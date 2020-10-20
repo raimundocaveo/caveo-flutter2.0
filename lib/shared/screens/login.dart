@@ -36,21 +36,21 @@ class LoginState extends State<Login> {
           Image(
             image: AssetImage("assets/login.png"),
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 250),
-            child: Card(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16.0),
-              ),
-              margin: EdgeInsets.zero,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 24.0, vertical: 16.0),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: SingleChildScrollView(
+          Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16.0),
+                ),
+                margin: EdgeInsets.zero,
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      left: 24.0, right: 24.0, top: 16.0, bottom: 16.0),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SingleChildScrollView(
                           child: Form(
                             key: _formKey,
                             child: Column(
@@ -62,7 +62,7 @@ class LoginState extends State<Login> {
                                 ),
                                 SizedBox(height: 32.0),
                                 ClearableInput(
-                                  hint: "Email",
+                                  labelText: "Email",
                                   controller: emailFieldController,
                                   onSaved: (String val) {
                                     username = val;
@@ -113,11 +113,12 @@ class LoginState extends State<Login> {
                                           .login(username, password);
 
                                       if (response.statusCode == 200) {
-                                        Navigator.pushReplacement(
+                                        Navigator.pushAndRemoveUntil(
                                             context,
                                             MaterialPageRoute(
                                                 builder: (context) =>
-                                                    MainView()));
+                                                    MainView()),
+                                            (r) => false);
                                       }
 
                                       print(response);
@@ -127,11 +128,11 @@ class LoginState extends State<Login> {
                               ],
                             ),
                           ),
-                        ),
-                      )
-                    ]),
+                        )
+                      ]),
+                ),
               ),
-            ),
+            ],
           ),
         ],
       ),
