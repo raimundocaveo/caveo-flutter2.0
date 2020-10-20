@@ -1,8 +1,20 @@
+import 'package:caveo/shared/repositories/apiclient.dart';
+import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'app_widget.dart';
 
 class AppModule extends StatelessWidget {
   Widget build(context) {
-    return CaveoApp();
+    return MultiProvider(
+      providers: [
+        Provider<ApiClient>(create: (_) => ApiClient()),
+        Provider<AuthService>(create: (context) {
+          final client = Provider.of<ApiClient>(context, listen: false);
+          return AuthService(client: client);
+        }),
+      ],
+      child: CaveoApp(),
+    );
   }
 }

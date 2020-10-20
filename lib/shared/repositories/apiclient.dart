@@ -18,9 +18,7 @@ class ApiClient {
       connectTimeout: 8000,
       receiveTimeout: 3000,
       headers: {
-        "x-app-name": "caveo-app",
         "Content-Type": "application/json",
-        "Authorization": apiKey
       },
     );
     this.httpClient = httpClient ?? Dio(options);

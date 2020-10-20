@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 
 class ApiClientInterceptor {
-  static bool debugEnabled = false;
+  static bool debugEnabled = true;
   static interceptor() {
     return InterceptorsWrapper(
       onError: (e) {
