@@ -36,106 +36,143 @@ class LoginState extends State<Login> {
           Image(
             image: AssetImage("assets/login.png"),
           ),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Card(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16.0),
-                ),
-                margin: EdgeInsets.zero,
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                      left: 24.0, right: 24.0, top: 16.0, bottom: 16.0),
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SingleChildScrollView(
-                          child: Form(
-                            key: _formKey,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Acesse sua conta",
-                                  style: Theme.of(context).textTheme.headline6,
-                                ),
-                                SizedBox(height: 32.0),
-                                ClearableInput(
-                                  labelText: "Email",
-                                  controller: emailFieldController,
-                                  onSaved: (String val) {
-                                    username = val;
-                                  },
-                                  validator: (String val) {
-                                    if (val.isEmpty) {
-                                      return "Digite o email";
-                                    }
-                                  },
-                                ),
-                                SizedBox(height: 24.0),
-                                PasswordInput(
-                                  hint: "Senha",
-                                  controller: passwordFieldController,
-                                  onChange: (String val) {
-                                    password = val;
-                                  },
-                                  validator: (String val) {
-                                    if (val.isEmpty) {
-                                      return "Digite a senha";
-                                    }
-                                  },
-                                ),
-                                Align(
-                                  alignment: Alignment.topRight,
-                                  child: FlatButton(
-                                    child: Text("Esqueceu sua senha?"),
-                                    onPressed: () {},
-                                  ),
-                                ),
-                                GradientButton(
-                                  borderRadius: BorderRadius.circular(32.0),
-                                  child: Text("Entrar",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyText2
-                                          .copyWith(color: Colors.white)),
-                                  startColor: Theme.of(context).primaryColor,
-                                  endColor: Theme.of(context).accentColor,
-                                  onPressed: () async {
-                                    if (_formKey.currentState.validate()) {
-                                      _formKey.currentState.save();
-                                      print("$username and $password");
-                                      final authService =
-                                          Provider.of<AuthService>(context,
-                                              listen: false);
-                                      Response response = await authService
-                                          .login(username, password);
-
-                                      if (response.statusCode == 200) {
-                                        Navigator.pushAndRemoveUntil(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    MainView()),
-                                            (r) => false);
-                                      }
-
-                                      print(response);
-                                    }
-                                  },
-                                )
-                              ],
-                            ),
-                          ),
-                        )
-                      ]),
-                ),
-              ),
-            ],
-          ),
+          _buildFormLayout(context),
         ],
       ),
     );
+  }
+
+  Widget _buildFormLayout(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Card(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16.0),
+          ),
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.only(
+                left: 24.0, right: 24.0, top: 16.0, bottom: 16.0),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SingleChildScrollView(
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Acesse sua conta",
+                            style: Theme.of(context).textTheme.headline6,
+                          ),
+                          SizedBox(height: 32.0),
+                          _buildUsernameField(),
+                          SizedBox(height: 24.0),
+                          _buildPasswordField(),
+                          _buildForgotPasswordButton(),
+                          _buildLoginButton(context)
+                        ],
+                      ),
+                    ),
+                  )
+                ]),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Align _buildForgotPasswordButton() {
+    return Align(
+      alignment: Alignment.topRight,
+      child: FlatButton(
+        child: Text("Esqueceu sua senha?"),
+        onPressed: () {},
+      ),
+    );
+  }
+
+  GradientButton _buildLoginButton(BuildContext context) {
+    return GradientButton(
+      borderRadius: BorderRadius.circular(32.0),
+      child: Text("Entrar",
+          style: Theme.of(context)
+              .textTheme
+              .bodyText2
+              .copyWith(color: Colors.white)),
+      startColor: Theme.of(context).primaryColor,
+      endColor: Theme.of(context).accentColor,
+      onPressed: () async {
+        await _login(context);
+      },
+    );
+  }
+
+  ClearableInput _buildUsernameField() {
+    return ClearableInput(
+      labelText: "Email",
+      controller: emailFieldController,
+      onSaved: (String val) {
+        username = val;
+      },
+      validator: (String val) {
+        if (val.isEmpty) {
+          return "Digite o email";
+        }
+      },
+    );
+  }
+
+  PasswordInput _buildPasswordField() {
+    return PasswordInput(
+      hint: "Senha",
+      controller: passwordFieldController,
+      onChange: (String val) {
+        password = val;
+      },
+      validator: (String val) {
+        if (val.isEmpty) {
+          return "Digite a senha";
+        }
+      },
+    );
+  }
+
+  Future _login(BuildContext context) async {
+    if (_formKey.currentState.validate()) {
+      _formKey.currentState.save();
+      print("$username and $password");
+      final authService = Provider.of<AuthService>(context, listen: false);
+
+      try {
+        Response response = await authService.login(username, password);
+        if (response.statusCode == 200) {
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => MainView()),
+              (r) => false);
+        }
+      } catch (e) {
+        showDialog(
+            context: context,
+            child: AlertDialog(
+              title: Text("Dados de login incorretos"),
+              content:
+                  Text("Verifique se o nome de usuário e senha estão corretos"),
+              actions: [
+                RaisedButton(
+                  child: Text('OK'),
+                  color: Theme.of(context).primaryColor,
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                )
+              ],
+            ));
+        print(e);
+      }
+    }
   }
 }
