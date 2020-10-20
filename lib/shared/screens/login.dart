@@ -4,6 +4,7 @@ import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/utils/input.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 class Login extends StatefulWidget {
@@ -18,6 +19,7 @@ class LoginState extends State<Login> {
   }
 
   final _formKey = GlobalKey<FormState>();
+  bool loginProgress = false;
   TextEditingController emailFieldController = TextEditingController();
   TextEditingController passwordFieldController = TextEditingController();
   String username, password;
@@ -97,11 +99,16 @@ class LoginState extends State<Login> {
   GradientButton _buildLoginButton(BuildContext context) {
     return GradientButton(
       borderRadius: BorderRadius.circular(32.0),
-      child: Text("Entrar",
-          style: Theme.of(context)
-              .textTheme
-              .bodyText2
-              .copyWith(color: Colors.white)),
+      child: loginProgress
+          ? FittedBox(
+              child: SpinKitThreeBounce(
+                  size: 30, color: Colors.white.withAlpha(100)),
+            )
+          : Text("Entrar",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyText2
+                  .copyWith(color: Colors.white)),
       startColor: Theme.of(context).primaryColor,
       endColor: Theme.of(context).accentColor,
       onPressed: () async {
@@ -141,7 +148,10 @@ class LoginState extends State<Login> {
   }
 
   Future _login(BuildContext context) async {
-    if (_formKey.currentState.validate()) {
+    if (!loginProgress && _formKey.currentState.validate()) {
+      setState(() {
+        loginProgress = true;
+      });
       _formKey.currentState.save();
       print("$username and $password");
       final authService = Provider.of<AuthService>(context, listen: false);
@@ -155,24 +165,31 @@ class LoginState extends State<Login> {
               (r) => false);
         }
       } catch (e) {
-        showDialog(
-            context: context,
-            child: AlertDialog(
-              title: Text("Dados de login incorretos"),
-              content:
-                  Text("Verifique se o nome de usuário e senha estão corretos"),
-              actions: [
-                RaisedButton(
-                  child: Text('OK'),
-                  color: Theme.of(context).primaryColor,
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                )
-              ],
-            ));
+        _showLoginErrorDialog(context);
         print(e);
       }
+      setState(() {
+        loginProgress = false;
+      });
     }
+  }
+
+  _showLoginErrorDialog(BuildContext context) {
+    return showDialog(
+        context: context,
+        child: AlertDialog(
+          title: Text("Dados de login incorretos"),
+          content:
+              Text("Verifique se o nome de usuário e senha estão corretos"),
+          actions: [
+            RaisedButton(
+              child: Text('OK'),
+              color: Theme.of(context).primaryColor,
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            )
+          ],
+        ));
   }
 }
