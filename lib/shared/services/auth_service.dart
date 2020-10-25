@@ -1,9 +1,11 @@
 import 'package:caveo/shared/repositories/apiclient.dart';
 import 'package:caveo/shared/repositories/request.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class AuthService {
   ApiClient client;
+  final storage = FlutterSecureStorage();
 
   AuthService({this.client});
 
@@ -14,10 +16,51 @@ class AuthService {
         resource: "auth/login",
         body: {"username": username, "password": password});
     Response response = await client.post(request);
+
+    if (response.statusCode == 200) {
+      String refresh = response.data['refresh'];
+      String access = response.data['access'];
+      saveTokens(refresh, access);
+    }
+
     return response;
   }
 
-  Future<dynamic> verify(String token) {}
+  Future<dynamic> verify(String token) async {
+    final token = await accessToken();
+    Request request = Request(resource: "auth/verify", body: {"token": token});
+    return client.post(request);
+  }
 
-  Future<dynamic> refresh(String token) {}
+  Future<dynamic> refresh(String token) async {
+    final refresh = await refreshToken();
+    Request request =
+        Request(resource: "auth/refresh", body: {"refresh": refresh});
+    Response response = await client.post(request);
+
+    if (response.statusCode == 200) {
+      String refresh = response.data['refresh'];
+      String access = response.data['access'];
+      saveTokens(refresh, access);
+    }
+  }
+
+  Future<String> accessToken() async {
+    return storage.read(key: "access_token");
+  }
+
+  Future<String> refreshToken() async {
+    return storage.read(key: "refresh_token");
+  }
+
+  saveTokens(String refresh, String access) async {
+    await storage.write(key: "refresh_token", value: refresh);
+    await storage.write(key: "access_token", value: access);
+  }
+
+  removeTokens() async {
+    final storage = FlutterSecureStorage();
+    await storage.delete(key: "access_token");
+    await storage.delete(key: "refresh_token");
+  }
 }
