@@ -43,6 +43,8 @@ class AuthService {
       String access = response.data['access'];
       saveTokens(refresh, access);
     }
+
+    return response;
   }
 
   Future<String> accessToken() async {
