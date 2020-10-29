@@ -1,13 +1,14 @@
 import 'package:caveo/shared/screens/main_view.dart';
 import 'package:caveo/shared/screens/onboarding.dart';
+import 'package:caveo/shared/services/auth_service.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
 class CaveoApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    Widget firstPage;
-    firstPage = Onboarding();
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Caveo',
@@ -28,7 +29,27 @@ class CaveoApp extends StatelessWidget {
           canvasColor: Color(0xff121212),
           primaryColor: Color(0xff003897),
           accentColor: Color(0xff0090FF)),
-      home: firstPage,
+      home: FutureBuilder<bool>(
+        future: verifyLogin(context),
+        builder: (
+          _,
+          snapshot,
+        ) {
+          if (snapshot.hasData && snapshot.data == true) {
+            print("login successful");
+            return MainView();
+          } else {
+            print("no tokens found");
+            return Onboarding();
+          }
+        },
+      ),
     );
+  }
+
+  Future<bool> verifyLogin(BuildContext context) async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    Response response = await authService.verify();
+    return response.statusCode == 200;
   }
 }

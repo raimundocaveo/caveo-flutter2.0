@@ -3,6 +3,13 @@ import 'package:caveo/shared/repositories/request.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+enum AuthenticationStatus {
+  connected,
+  never_connected,
+  not_authorized,
+  unknown
+}
+
 class AuthService {
   ApiClient client;
   final storage = FlutterSecureStorage();
@@ -26,13 +33,13 @@ class AuthService {
     return response;
   }
 
-  Future<dynamic> verify(String token) async {
+  Future<dynamic> verify() async {
     final token = await accessToken();
     Request request = Request(resource: "auth/verify", body: {"token": token});
     return client.post(request);
   }
 
-  Future<dynamic> refresh(String token) async {
+  Future<dynamic> refresh() async {
     final refresh = await refreshToken();
     Request request =
         Request(resource: "auth/refresh", body: {"refresh": refresh});
