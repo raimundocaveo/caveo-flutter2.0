@@ -1,3 +1,5 @@
+import 'package:caveo/shared/icons/caveo_icons_icons.dart';
+import 'package:caveo/shared/screens/servicos.dart';
 import 'package:flutter/material.dart';
 
 class MainView extends StatefulWidget {
@@ -15,6 +17,10 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         floatingActionButton: Padding(
           padding: EdgeInsets.only(bottom: 0.0, top: 12.0),
           child: FloatingActionButton(
+            child: Icon(
+              CaveoIcons.logo,
+              color: Color(0xff65E37C),
+            ),
             elevation: 0,
             backgroundColor: Theme.of(context).primaryColor,
             onPressed: () {},
@@ -35,7 +41,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        Icon(Icons.home),
+                        Icon(CaveoIcons.home),
                         Container(
                             padding: EdgeInsets.only(top: 8.0),
                             width: 64.0,
@@ -63,7 +69,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        Icon(Icons.pie_chart),
+                        Icon(CaveoIcons.charts),
                         Container(
                           padding: EdgeInsets.only(top: 8.0),
                           width: 64.0,
@@ -161,11 +167,19 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildFunctionButton("Serviços"),
+                          _buildFunctionButton("Serviços", CaveoIcons.servicos,
+                              () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => Servicos()));
+                          }),
                           SizedBox(width: 16.0),
-                          _buildFunctionButton("Faturar"),
+                          _buildFunctionButton(
+                              "Faturar", CaveoIcons.faturar, () {}),
                           SizedBox(width: 16.0),
-                          _buildFunctionButton("Tributos")
+                          _buildFunctionButton(
+                              "Tributos", CaveoIcons.tributos, () {})
                         ],
                       )
                     ],
@@ -177,10 +191,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         ));
   }
 
-  Widget _buildFunctionButton(String text) {
+  Widget _buildFunctionButton(String text, IconData icon, Function onPressed) {
     return Expanded(
         child: RaisedButton(
-      onPressed: () {},
+      onPressed: () {
+        onPressed();
+      },
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
       padding: const EdgeInsets.all(0.0),
       child: Ink(
@@ -201,7 +217,18 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
           alignment: Alignment.center,
           child: Column(
             children: [
-              SizedBox(height: 100),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Icon(
+                    icon,
+                    size: 48.0,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              SizedBox(height: 24.0),
               Align(
                 alignment: Alignment.bottomLeft,
                 child: Padding(

@@ -1,7 +1,6 @@
 import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:caveo/shared/components/page_indicator.dart';
 import 'package:caveo/shared/screens/login.dart';
-import 'package:caveo/shared/screens/main_view.dart';
 import 'package:flutter/material.dart';
 
 class Onboarding extends StatefulWidget {

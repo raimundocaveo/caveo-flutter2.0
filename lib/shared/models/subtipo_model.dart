@@ -1,4 +1,6 @@
-class Subtipo {
+import 'package:caveo/shared/models/model.dart';
+
+class Subtipo extends Model {
   String id;
   String createdAt;
   String updatedAt;

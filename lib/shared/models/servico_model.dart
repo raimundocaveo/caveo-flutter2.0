@@ -1,9 +1,10 @@
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/empresa_model.dart';
+import 'package:caveo/shared/models/model.dart';
 import 'package:caveo/shared/models/subtipo_model.dart';
 import 'package:caveo/shared/models/tipo_model.dart';
 
-class Servico {
+class Servico extends Model {
   String id;
   String createdAt;
   String updatedAt;

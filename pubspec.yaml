@@ -30,3 +30,7 @@ flutter:
     - assets/onboarding_01.png
     - assets/onboarding_02.png
     - assets/onboarding_03.png
+  fonts:
+    - family: CaveoIcons
+      fonts:
+        - asset: lib/shared/icons/fonts/CaveoIcons.ttf

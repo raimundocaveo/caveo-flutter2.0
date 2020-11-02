@@ -1,4 +1,6 @@
-class Tipo {
+import 'package:caveo/shared/models/model.dart';
+
+class Tipo extends Model {
   String id;
   String createdAt;
   String updatedAt;

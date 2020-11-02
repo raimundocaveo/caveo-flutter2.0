@@ -1,4 +1,6 @@
-class Empresa {
+import 'package:caveo/shared/models/model.dart';
+
+class Empresa extends Model {
   String id;
   String createdAt;
   String updatedAt;

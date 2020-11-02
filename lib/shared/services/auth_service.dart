@@ -54,15 +54,17 @@ class AuthService {
     return response;
   }
 
-  Future<String> accessToken() async {
+  static Future<String> accessToken() async {
+    final storage = FlutterSecureStorage();
     return storage.read(key: "access_token");
   }
 
-  Future<String> refreshToken() async {
+  static Future<String> refreshToken() async {
+    final storage = FlutterSecureStorage();
     return storage.read(key: "refresh_token");
   }
 
-  saveTokens(String refresh, String access) async {
+  Future<Map<String, String>> saveTokens(String refresh, String access) async {
     await storage.write(key: "refresh_token", value: refresh);
     await storage.write(key: "access_token", value: access);
   }

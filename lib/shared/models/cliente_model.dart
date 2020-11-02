@@ -1,6 +1,7 @@
 import 'package:caveo/shared/models/empresa_model.dart';
+import 'package:caveo/shared/models/model.dart';
 
-class Cliente {
+class Cliente extends Model {
   String id;
   String createdAt;
   String updatedAt;
