@@ -25,7 +25,11 @@ class CaveoIcons {
   static const IconData home = IconData(0xe801, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData success = IconData(0xe802, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData servicos = IconData(0xe803, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData particular = IconData(0xe804, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData logo = IconData(0xe805, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData plantao = IconData(0xe806, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData tributos = IconData(0xe807, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData charts = IconData(0xe808, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData convenio = IconData(0xe809, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData outros = IconData(0xe80a, fontFamily: _kFontFam, fontPackage: _kFontPkg);
 }
