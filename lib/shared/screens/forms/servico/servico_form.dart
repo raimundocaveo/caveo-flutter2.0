@@ -53,6 +53,9 @@ class ServicoFormState extends State<ServicoForm> {
                         return TipoButton(
                           icon: iconMap[model.state[index].descricao],
                           tipo: model.state[index],
+                          onPressed: () async {
+                            await _showDatePicker(context);
+                          },
                         );
                       },
                     );
@@ -74,5 +77,16 @@ class ServicoFormState extends State<ServicoForm> {
             );
           }
         });
+  }
+
+  _showDatePicker(BuildContext context) async {
+    DateTime datetime = await showDatePicker(
+      helpText: ("Confirme a data"),
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000, 1),
+      lastDate: DateTime.now(),
+    );
+    print(datetime.toString());
   }
 }

@@ -98,71 +98,9 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       EdgeInsets.symmetric(horizontal: 24.0, vertical: 48.0),
                   child: Column(
                     children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          CircleAvatar(),
-                          SizedBox(width: 16.0),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              RichText(
-                                text: TextSpan(children: <TextSpan>[
-                                  TextSpan(
-                                      text: "Bem-vindo, ",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headline5
-                                          .copyWith(color: Colors.white)),
-                                  TextSpan(
-                                      text: "Teste",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headline5
-                                          .copyWith(
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.white))
-                                ]),
-                              ),
-                              Text(
-                                "CRM 0000/0",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyText2
-                                    .copyWith(color: Colors.white),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                      buildUserRow(context),
                       SizedBox(height: 32.0),
-                      Card(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16.0),
-                        ),
-                        margin: EdgeInsets.zero,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text("Faturamento"),
-                                  Text("Últimos 3 meses"),
-                                ],
-                              ),
-                              Container(
-                                height: 250,
-                                child: Center(child: Text("gráfico")),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                      buildGraphCard(),
                       SizedBox(height: 20.0),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -189,6 +127,71 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
             ]),
           ],
         ));
+  }
+
+  Row buildUserRow(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        CircleAvatar(),
+        SizedBox(width: 16.0),
+        Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            RichText(
+              text: TextSpan(children: <TextSpan>[
+                TextSpan(
+                    text: "Bem-vindo, ",
+                    style: Theme.of(context)
+                        .textTheme
+                        .headline5
+                        .copyWith(color: Colors.white)),
+                TextSpan(
+                    text: "Teste",
+                    style: Theme.of(context).textTheme.headline5.copyWith(
+                        fontWeight: FontWeight.bold, color: Colors.white))
+              ]),
+            ),
+            Text(
+              "CRM 0000/0",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyText2
+                  .copyWith(color: Colors.white),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Card buildGraphCard() {
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16.0),
+      ),
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("Faturamento"),
+                Text("Últimos 3 meses"),
+              ],
+            ),
+            Container(
+              height: 250,
+              child: Center(child: Text("gráfico")),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildFunctionButton(String text, IconData icon, Function onPressed) {

@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 class TipoButton extends StatelessWidget {
   final Tipo tipo;
   final IconData icon;
-  const TipoButton({this.tipo, this.icon});
+  final Function onPressed;
+  const TipoButton({this.tipo, this.icon, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +22,7 @@ class TipoButton extends StatelessWidget {
             side: BorderSide(color: Colors.black12)),
         padding: EdgeInsets.zero,
         onPressed: () {
-          _showDatePicker(context);
+          this.onPressed();
         },
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -66,18 +67,5 @@ class TipoButton extends StatelessWidget {
         color: Theme.of(context).accentColor,
       ),
     );
-  }
-
-  _showDatePicker(BuildContext context) async {
-    DateTime datetime = await showDatePicker(
-      helpText: ("Confirme a data"),
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(2000, 1),
-      lastDate: DateTime.now(),
-    );
-    print(datetime.toString());
-    print(tipo.exibirCampoDescricao);
-    print(tipo.tipoPessoa);
   }
 }
