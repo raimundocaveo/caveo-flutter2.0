@@ -5,8 +5,13 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_analytics/observer.dart';
 
 class CaveoApp extends StatelessWidget {
+  static FirebaseAnalytics analytics = FirebaseAnalytics();
+  static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -29,6 +34,7 @@ class CaveoApp extends StatelessWidget {
           canvasColor: Color(0xff121212),
           primaryColor: Color(0xff003897),
           accentColor: Color(0xff0090FF)),
+      navigatorObservers: <NavigatorObserver>[observer],
       home: FutureBuilder<bool>(
         future: verifyLogin(context),
         builder: (
