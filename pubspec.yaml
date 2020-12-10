@@ -19,6 +19,7 @@ dependencies:
   flutter_secure_storage: ^3.3.5
   firebase_core: ^0.5.3
   firebase_analytics: ^6.3.0
+  firebase_messaging: ^7.0.3
 
 dev_dependencies:
   flutter_test:
