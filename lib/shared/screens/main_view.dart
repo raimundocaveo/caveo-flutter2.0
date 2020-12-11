@@ -1,4 +1,6 @@
+import 'package:caveo/shared/components/user_profile_widget.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
+import 'package:caveo/shared/screens/profile/profile_page.dart';
 import 'package:caveo/shared/screens/servicos.dart';
 import 'package:flutter/material.dart';
 
@@ -129,41 +131,16 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         ));
   }
 
-  Row buildUserRow(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        CircleAvatar(),
-        SizedBox(width: 16.0),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            RichText(
-              text: TextSpan(children: <TextSpan>[
-                TextSpan(
-                    text: "Bem-vindo, ",
-                    style: Theme.of(context)
-                        .textTheme
-                        .headline5
-                        .copyWith(color: Colors.white)),
-                TextSpan(
-                    text: "Teste",
-                    style: Theme.of(context).textTheme.headline5.copyWith(
-                        fontWeight: FontWeight.bold, color: Colors.white))
-              ]),
-            ),
-            Text(
-              "CRM 0000/0",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyText2
-                  .copyWith(color: Colors.white),
-            ),
-          ],
-        ),
-      ],
+  Widget buildUserRow(BuildContext context) {
+    return Hero(
+      tag: "user_profile_widget",
+      child: GestureDetector(
+        child: UserProfileWidget(expanded: false),
+        onTap: () {
+          Navigator.push(
+              context, MaterialPageRoute(builder: (context) => ProfilePage()));
+        },
+      ),
     );
   }
 

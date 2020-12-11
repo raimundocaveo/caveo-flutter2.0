@@ -32,4 +32,12 @@ class CaveoIcons {
   static const IconData charts = IconData(0xe808, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData convenio = IconData(0xe809, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData outros = IconData(0xe80a, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData quality = IconData(0xe80c, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData arrow_right = IconData(0xe80d, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData arrow_up = IconData(0xe80e, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData clientes = IconData(0xe80f, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData conta = IconData(0xe810, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData cartao = IconData(0xe811, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData sair = IconData(0xe812, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData arrow_down = IconData(0xe813, fontFamily: _kFontFam, fontPackage: _kFontPkg);
 }
