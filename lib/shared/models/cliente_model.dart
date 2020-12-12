@@ -27,7 +27,8 @@ class Cliente extends Model {
   String financeiroNome;
   String financeiroEmail;
   String financeiroTelefone;
-  Empresa clienteEmpresa;
+  // Empresa clienteEmpresa;
+  String clienteEmpresa;
 
   Cliente(
       {this.id,
@@ -83,9 +84,10 @@ class Cliente extends Model {
     financeiroNome = json['financeiro_nome'];
     financeiroEmail = json['financeiro_email'];
     financeiroTelefone = json['financeiro_telefone'];
-    clienteEmpresa = json['cliente_empresa'] != null
-        ? new Empresa.fromJson(json['cliente_empresa'])
-        : null;
+    clienteEmpresa = json['cliente_empresa'];
+    // clienteEmpresa = json['cliente_empresa'] != null
+    //     ? new Empresa.fromJson((json['cliente_empresa']))
+    //     : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -115,9 +117,10 @@ class Cliente extends Model {
     data['financeiro_nome'] = this.financeiroNome;
     data['financeiro_email'] = this.financeiroEmail;
     data['financeiro_telefone'] = this.financeiroTelefone;
-    if (this.clienteEmpresa != null) {
-      data['cliente_empresa'] = this.clienteEmpresa.toJson();
-    }
+    data['cliente_empresa'] = this.clienteEmpresa;
+    // if (this.clienteEmpresa != null) {
+    //   data['cliente_empresa'] = this.clienteEmpresa.toJson();
+    // }
     return data;
   }
 }

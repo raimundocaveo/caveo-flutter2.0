@@ -1,8 +1,9 @@
+import 'package:caveo/shared/components/cliente_button.dart';
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/tipo_model.dart';
+import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/services/tipo_service.dart';
+import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -27,7 +28,7 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
     String customerType =
         widget.servico.tipo.tipoPessoa == "FISICA" ? "cliente" : "hospital";
     return FormView(
-      content: Consumer<TipoService>(
+      content: Consumer<ClienteService>(
         builder: (_, service, child) {
           return Expanded(child: listBuilder(service));
         },
@@ -36,29 +37,24 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
     );
   }
 
-  Widget listBuilder(TipoService service) {
-    return FutureBuilder<List<Tipo>>(
+  Widget listBuilder(ClienteService service) {
+    return FutureBuilder<List<Cliente>>(
         future: service.list(),
-        builder: (context, AsyncSnapshot<List<Tipo>> snapshot) {
+        builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
           if (snapshot.hasData) {
-            List<Tipo> items = service.state;
+            List<Cliente> items = service.state;
             if (items.length > 0) {
               return RefreshIndicator(
-                onRefresh: () async {
-                  await service.fetch();
-                },
-                child: Consumer<TipoService>(
-                  builder: (context, model, child) {
-                    print(model.state);
-                    return ListView.builder(
-                      itemCount: snapshot.data.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return buildClienteButton(model, index);
-                      },
-                    );
+                  onRefresh: () async {
+                    await service.refresh();
                   },
-                ),
-              );
+                  child: ListView.separated(
+                    separatorBuilder: (_, __) => Divider(),
+                    itemCount: snapshot.data.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return buildClienteButton(service, index);
+                    },
+                  ));
             } else {
               // return EmptyState();
               return Container();
@@ -76,7 +72,7 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
         });
   }
 
-  Widget buildClienteButton(TipoService model, int index) {
-    return Container();
+  Widget buildClienteButton(ClienteService model, int index) {
+    return ClienteButton(cliente: model.state[index]);
   }
 }

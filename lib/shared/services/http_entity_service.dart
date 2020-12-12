@@ -1,5 +1,6 @@
 import 'package:caveo/shared/models/model.dart';
 import 'package:caveo/shared/repositories/apiclient.dart';
+import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/repositories/request.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/foundation.dart';
@@ -20,9 +21,13 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   Future<List<T>> list() async {
     if (this.state == null) {
-      await fetch();
+      await fetch(QueryParameters());
     }
     return this.state;
+  }
+
+  refresh() async {
+    await fetch(QueryParameters());
   }
 
   void printWrapped(String text) {
@@ -30,10 +35,17 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     pattern.allMatches(text).forEach((match) => print(match.group(0)));
   }
 
-  Future fetch() async {
+  Future fetch(QueryParameters params) async {
+    String requestUrl = this.resource;
+    if (params != null && params.length() > 0) {
+      requestUrl += "?${params.formatted()}";
+    } else {
+      print("no query parameters");
+    }
+
     dynamic accessToken = await this.tokens();
-    Request request = Request(
-        resource: this.resource, headers: {"Authorization": accessToken});
+    Request request =
+        Request(resource: requestUrl, headers: {"Authorization": accessToken});
     dynamic response = await client.getAll(request);
     List<dynamic> rawList = response['data'];
     this.state = (rawList.map((item) => fromJson(item)).toList());
