@@ -33,6 +33,10 @@ class AuthService {
     return response;
   }
 
+  Future<dynamic> logout() async {
+    await clearTokens();
+  }
+
   Future<dynamic> verify() async {
     final token = await accessToken();
     Request request = Request(resource: "auth/verify", body: {"token": token});
@@ -64,9 +68,14 @@ class AuthService {
     return storage.read(key: "refresh_token");
   }
 
-  Future<Map<String, String>> saveTokens(String refresh, String access) async {
+  Future<void> saveTokens(String refresh, String access) async {
     await storage.write(key: "refresh_token", value: refresh);
     await storage.write(key: "access_token", value: access);
+  }
+
+  Future<void> clearTokens() async {
+    await storage.delete(key: "refresh_token");
+    await storage.delete(key: "access_token");
   }
 
   removeTokens() async {

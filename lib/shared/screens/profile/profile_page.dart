@@ -1,7 +1,10 @@
 import 'package:caveo/shared/components/user_profile_widget.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
+import 'package:caveo/shared/screens/main_view.dart';
+import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ProfilePage extends StatefulWidget {
   @override
@@ -12,6 +15,13 @@ enum Menu { NOTIFICACOES, MINHA_CONTA, PAGAMENTOS, CLIENTES, CERTIFICADO, SAIR }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
+
+  Future<void> _doLogout(BuildContext context) async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    await authService.logout();
+    Navigator.pushAndRemoveUntil(context,
+        MaterialPageRoute(builder: (context) => MainView()), (r) => false);
+  }
 
   final List<dynamic> menuItens = [
     {
@@ -31,11 +41,18 @@ class _ProfilePageState extends State<ProfilePage> {
       "icon": CaveoIcons.quality,
       "menu": Menu.CERTIFICADO
     },
-    {"label": "Encerrar sessão", "icon": CaveoIcons.sair, "menu": Menu.SAIR},
+    {
+      "label": "Encerrar sessão",
+      "icon": CaveoIcons.sair,
+      "menu": Menu.SAIR
+    },
   ];
 
-  Widget buildListItem(Menu menu,
-      {IconData icon, String label, String description = ""}) {
+  Widget buildListItem(BuildContext context, Menu menu,
+      {IconData icon,
+      String label,
+      String description = "",
+      Function callback}) {
     final textStyle = TextStyle(color: Colors.white);
     final iconData = Icon(icon, color: Colors.white);
     final iconArrow = menu != Menu.SAIR
@@ -55,7 +72,7 @@ class _ProfilePageState extends State<ProfilePage> {
         value: notifiationsEnabled,
         onChanged: (bool value) {
           setState(() {
-            notifiationsEnabled = value;
+            onTapMenuItem(context, menu, value: value);
           });
         },
       );
@@ -66,6 +83,9 @@ class _ProfilePageState extends State<ProfilePage> {
       title: titleText,
       subtitle: subtitleText,
       trailing: iconArrow,
+      onTap: () {
+        onTapMenuItem(context, menu);
+      },
     );
   }
 
@@ -81,11 +101,34 @@ class _ProfilePageState extends State<ProfilePage> {
         IconData icon = item['icon'];
         Menu menu = item['menu'];
 
-        return buildListItem(menu,
+        return buildListItem(context, menu,
             icon: icon, label: label, description: description);
       },
       separatorBuilder: (BuildContext context, int index) => const Divider(),
     );
+  }
+
+  void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) {
+    switch (menu) {
+      case Menu.NOTIFICACOES:
+        // TODO: Handle this case.
+        break;
+      case Menu.MINHA_CONTA:
+        // TODO: Handle this case.
+        break;
+      case Menu.PAGAMENTOS:
+        // TODO: Handle this case.
+        break;
+      case Menu.CLIENTES:
+        // TODO: Handle this case.
+        break;
+      case Menu.CERTIFICADO:
+        // TODO: Handle this case.
+        break;
+      case Menu.SAIR:
+        _doLogout(context);
+        break;
+    }
   }
 
   @override
