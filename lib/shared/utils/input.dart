@@ -165,3 +165,38 @@ class _PasswordInputState extends State<PasswordInput> {
     );
   }
 }
+
+class HelpInfo extends StatefulWidget {
+  final String title;
+  final String content;
+
+  const HelpInfo({Key key, this.title, this.content}) : super(key: key);
+
+  @override
+  _HelpInfoState createState() => _HelpInfoState();
+}
+
+class _HelpInfoState extends State<HelpInfo> {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 8),
+      child: Tooltip(
+        padding: EdgeInsets.all(16),
+        margin: EdgeInsets.symmetric(horizontal: 16),
+        message: widget.content,
+        showDuration: Duration(seconds: 8),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Icon(Icons.info, color: Color(0xFF0090FF),),
+            SizedBox(
+              width: 8,
+            ),
+            Text(widget.title, style: Theme.of(context).textTheme.caption)
+          ],
+        ),
+      ),
+    );
+  }
+}

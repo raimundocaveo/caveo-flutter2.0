@@ -10,10 +10,19 @@ import 'package:firebase_analytics/observer.dart';
 
 class CaveoApp extends StatelessWidget {
   static FirebaseAnalytics analytics = FirebaseAnalytics();
-  static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
+  static FirebaseAnalyticsObserver observer =
+      FirebaseAnalyticsObserver(analytics: analytics);
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final TextTheme textTheme = theme.textTheme.copyWith(
+      headline5:
+          theme.textTheme.headline5.copyWith(fontWeight: FontWeight.bold),
+      subtitle2: theme.textTheme.bodyText1
+          .copyWith(fontSize: 18.0, fontWeight: FontWeight.w300),
+    );
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Caveo',
@@ -25,6 +34,7 @@ class CaveoApp extends StatelessWidget {
           disabledColor: Colors.black54,
           backgroundColor: Colors.white,
           errorColor: Colors.red,
+          textTheme: textTheme,
           canvasColor: Color(0xfffafafa)),
       darkTheme: ThemeData(
           brightness: Brightness.dark,

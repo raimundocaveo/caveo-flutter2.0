@@ -1,6 +1,6 @@
 import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:caveo/shared/components/page_indicator.dart';
-import 'package:caveo/shared/screens/login.dart';
+import 'package:caveo/shared/screens/auth/login.dart';
 import 'package:flutter/material.dart';
 
 class Onboarding extends StatefulWidget {
@@ -33,7 +33,6 @@ class OnboardingState extends State<Onboarding> {
   }
 
   void nextPage() {
-    print(currentIndex);
     if (currentIndex == 2) {
       Navigator.push(context, MaterialPageRoute(builder: (context) => Login()));
     } else {
@@ -106,15 +105,14 @@ class OnboardingState extends State<Onboarding> {
                   style: Theme.of(context)
                       .textTheme
                       .headline5
-                      .copyWith(fontWeight: FontWeight.bold),
                 ),
                 SizedBox(height: 16.0),
                 Text(body,
                     textAlign: TextAlign.center,
                     style: Theme.of(context)
                         .textTheme
-                        .headline3
-                        .copyWith(fontSize: 18.0, fontWeight: FontWeight.w300))
+                        .subtitle2
+                        )
               ],
             ),
           ),

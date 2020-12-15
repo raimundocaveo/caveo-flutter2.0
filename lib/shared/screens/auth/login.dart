@@ -1,4 +1,5 @@
 import 'package:caveo/shared/components/gradient_button.dart';
+import 'package:caveo/shared/screens/auth/signup.dart';
 import 'package:caveo/shared/screens/main_view.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/utils/input.dart';
@@ -104,7 +105,10 @@ class LoginState extends State<Login> {
         Text("Ainda não tem cadastro?"),
         FlatButton(
           child: Text("Cadastre-se"),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+                context, MaterialPageRoute(builder: (context) => Signup()));
+          },
         )
       ],
     );

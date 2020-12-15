@@ -1,8 +1,10 @@
+import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:flutter/material.dart';
 
 mixin FormProgressWizard {
   int _currentStep = 0;
   bool validResponse = true;
+  Color textBarColor = Color(0xFF676C76);
 
   int get currentStep {
     return _currentStep;
@@ -11,6 +13,10 @@ mixin FormProgressWizard {
   int get totalSteps {
     List pages = getFormWizardWidgets();
     return pages.length ?? 0;
+  }
+
+  double get progress {
+    return (currentStep + 1) / (totalSteps ?? 1);
   }
 
   bool get isFirstStep {
@@ -68,6 +74,7 @@ mixin FormProgressWizard {
   void initializeForm(BuildContext context, {int index});
   void resetForm(BuildContext context);
   void applyState(Function callback);
+  String getFormTitle();
 
   Widget buildFormWizardContainer(BuildContext context) {
     return SafeArea(
@@ -76,18 +83,41 @@ mixin FormProgressWizard {
     ));
   }
 
-  Widget buildFormWizardBody(BuildContext context) {
-    return Column(
+  Widget _buildFormTitle(BuildContext context) {
+    
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Align(
           alignment: Alignment.centerLeft,
           child: BackButton(
-            color: Color.fromRGBO(36, 179, 107, 1),
+            color: textBarColor,
             onPressed: () {
-              isFirstStep ? Navigator.pop(context) : _onPressBackButton(context);
+              isFirstStep
+                  ? Navigator.pop(context)
+                  : _onPressBackButton(context);
             },
           ),
         ),
+        Text(getFormTitle(), style: TextStyle(color: textBarColor),),
+        Align(
+          alignment: Alignment.centerRight,
+          child: IconButton(
+            color: textBarColor,
+            icon: Icon(Icons.close),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buildFormWizardBody(BuildContext context) {
+    return Column(
+      children: [
+        _buildFormTitle(context),
         Container(
           margin: EdgeInsets.symmetric(vertical: 16.0),
           child: Column(
@@ -106,15 +136,24 @@ mixin FormProgressWizard {
   }
 
   Widget _buildFormProgressBar(BuildContext context, int step) {
-    return Row(children: [
-      Expanded(
-          child: Container(
-        child: Text(
-          "Progresso",
-          style: TextStyle(color: Colors.red),
-        ),
-      ))
-    ]);
+    return Container(
+        padding: EdgeInsets.all(16),
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: Color(0xFFE9EEF6),
+              style: BorderStyle.solid,
+              width: 1.0,
+            ),
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(30.0),
+          ),
+          child: LinearProgressIndicator(
+            value: progress,
+            valueColor: new AlwaysStoppedAnimation<Color>(Color(0xFF12C869)),
+            backgroundColor: Color(0xFFE9EEF6),
+          ),
+        ));
   }
 
   Widget _buildFormCurrentView(BuildContext context, int step) {
@@ -132,19 +171,12 @@ mixin FormProgressWizard {
       child: Align(
         alignment: Alignment.bottomCenter,
         child: Container(
+          margin: EdgeInsets.symmetric(vertical: 16.0, horizontal: 16.0),
           child: ButtonTheme(
             minWidth: MediaQuery.of(context).size.width,
             height: 50,
-            child: FlatButton(
-              color: validResponse
-                  ? Theme.of(context).primaryColor
-                  : Theme.of(context).disabledColor,
-              child: Text(
-                'Continuar',
-                style: TextStyle(
-                    fontSize: 15,
-                    color: validResponse ? Colors.white : Colors.black),
-              ),
+            child: RoundedButton(
+              label: "Continuar",
               onPressed: () => _onPressNextButton(context),
             ),
           ),
