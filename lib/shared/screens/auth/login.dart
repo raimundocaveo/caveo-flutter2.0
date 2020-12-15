@@ -74,7 +74,8 @@ class LoginState extends State<Login> {
                           SizedBox(height: 24.0),
                           _buildPasswordField(),
                           _buildForgotPasswordButton(),
-                          _buildLoginButton(context)
+                          _buildLoginButton(context),
+                          _buildRegisterButton()
                         ],
                       ),
                     ),
@@ -93,6 +94,19 @@ class LoginState extends State<Login> {
         child: Text("Esqueceu sua senha?"),
         onPressed: () {},
       ),
+    );
+  }
+
+  Widget _buildRegisterButton() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text("Ainda não tem cadastro?"),
+        FlatButton(
+          child: Text("Cadastre-se"),
+          onPressed: () {},
+        )
+      ],
     );
   }
 
