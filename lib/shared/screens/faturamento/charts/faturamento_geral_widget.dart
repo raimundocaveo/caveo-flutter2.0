@@ -11,10 +11,12 @@ class FaturamentoGeralWidget extends StatefulWidget {
 class _FaturamentoGeralWidgetState extends State<FaturamentoGeralWidget> {
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [FaturamentoGeralChart(), _buildInformations(context)],
+    return Padding(
+      padding: EdgeInsets.all(16),
+      child: Expanded(
+        child: FaturamentoGeralChart(
+          child: _buildInformations(context),
+        ),
       ),
     );
   }
@@ -25,15 +27,19 @@ class _FaturamentoGeralWidgetState extends State<FaturamentoGeralWidget> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image(image: AssetImage("assets/credit-card.png")),
-          SizedBox(height: 16,),
+          SizedBox(
+            height: 8,
+          ),
           HideableText(
             "R\$ 200.000",
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headline5
                 .copyWith(color: Colors.black),
           ),
-          SizedBox(height: 16,),
+          SizedBox(
+            height: 8,
+          ),
           Text(
             "faturados",
             style: Theme.of(context).textTheme.caption,

@@ -15,7 +15,7 @@ class _FaturamentoPorMesWidgetState extends State<FaturamentoPorMesWidget> {
     return Column(
       children: [
         _buildInformations(context),
-        FaturamentoPorMesChart(),
+        FaturamentoPorMesChart(child: _buildInformations(context),),
       ],
     );
   }

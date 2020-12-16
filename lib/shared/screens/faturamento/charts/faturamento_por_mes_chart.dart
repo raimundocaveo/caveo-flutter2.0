@@ -2,6 +2,10 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 class FaturamentoPorMesChart extends StatefulWidget {
+  final Widget child;
+
+  const FaturamentoPorMesChart({Key key, this.child}) : super(key: key);
+
   @override
   _FaturamentoPorMesChartState createState() => _FaturamentoPorMesChartState();
 }
@@ -11,13 +15,18 @@ class _FaturamentoPorMesChartState extends State<FaturamentoPorMesChart> {
 
   @override
   Widget build(BuildContext context) {
+    return Expanded(
+        child: Padding(
+      padding: EdgeInsets.symmetric(vertical: 16),
+      child: _buildChart(),
+    ));
+  }
+
+  Widget _buildChart() {
     return AspectRatio(
-      aspectRatio: 1,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: BarChart(
-          mainBarData(),
-        ),
+      aspectRatio: 1.2,
+      child: BarChart(
+        mainBarData(),
       ),
     );
   }
@@ -42,7 +51,7 @@ class _FaturamentoPorMesChartState extends State<FaturamentoPorMesChart> {
     );
   }
 
-  List<BarChartGroupData> showingGroups() => List.generate(7, (i) {
+  List<BarChartGroupData> showingGroups() => List.generate(12, (i) {
         Color barColor = Color(0xFF12C869);
         switch (i) {
           case 0:
@@ -67,7 +76,8 @@ class _FaturamentoPorMesChartState extends State<FaturamentoPorMesChart> {
             return makeGroupData(6, 6.5,
                 isTouched: i == touchedIndex, barColor: barColor);
           default:
-            return null;
+            return makeGroupData(6, 6.5,
+                isTouched: i == touchedIndex, barColor: barColor);;
         }
       });
 

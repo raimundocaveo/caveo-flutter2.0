@@ -1,6 +1,5 @@
 import 'package:caveo/shared/components/page_indicator.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_geral_widget.dart';
-import 'package:caveo/shared/screens/faturamento/charts/faturamento_por_mes_chart.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_por_mes_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -55,12 +54,24 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
     );
   }
 
+  Widget _buildPaginator() {
+    return buildIndicatorRow();
+  }
+
+  Widget _buildHeader() {
+    return Row(children: [
+      Text("Faturamento"),
+      Text("Últimos 3 meses")
+    ],);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
         padding: EdgeInsets.all(16),
         child: Column(children: [
+          _buildHeader(),
           Expanded(
               child: PageView(
                   onPageChanged: onChangedFunction,
@@ -69,7 +80,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
                 FaturamentoGeralWidget(),
                 FaturamentoPorMesWidget()
               ])),
-          buildIndicatorRow()
+          _buildPaginator()
         ]),
       ),
     );

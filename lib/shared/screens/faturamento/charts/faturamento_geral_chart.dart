@@ -1,9 +1,38 @@
+import 'package:caveo/shared/components/indicator.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 class FaturamentoGeralChart extends StatelessWidget {
+  final Widget child;
+  final bool showIndicator;
+
+  const FaturamentoGeralChart({Key key, this.child, this.showIndicator = true})
+      : super(key: key);
+
   @override
   Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Expanded(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [Expanded(child: _buildChart()), child],
+          ),
+        ),
+        showIndicator
+            ? Padding(
+                padding: EdgeInsets.all(8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: _buildIndicator(),
+                ),
+              )
+            : Container()
+      ],
+    );
+  }
+
+  Widget _buildChart() {
     return AspectRatio(
         aspectRatio: 1.3,
         child: PieChart(
@@ -11,10 +40,21 @@ class FaturamentoGeralChart extends StatelessWidget {
               borderData: FlBorderData(
                 show: false,
               ),
-              sectionsSpace: 8,
-              centerSpaceRadius: 128,
+              sectionsSpace: 4,
               sections: showingSections()),
         ));
+  }
+
+  List<Widget> _buildIndicator() {
+    return List.generate(2, (index) {
+      return Indicator(
+        color: const Color(0xff0293ee),
+        text: 'One',
+        isSquare: false,
+        size: 16,
+        textColor: Colors.grey,
+      );
+    });
   }
 
   List<PieChartSectionData> showingSections() {
@@ -24,6 +64,7 @@ class FaturamentoGeralChart extends StatelessWidget {
       switch (i) {
         case 0:
           return PieChartSectionData(
+            showTitle: false,
             color: const Color(0xff0293ee),
             value: 40,
             title: '40%',
@@ -35,6 +76,7 @@ class FaturamentoGeralChart extends StatelessWidget {
           );
         case 1:
           return PieChartSectionData(
+            showTitle: false,
             color: const Color(0xfff8b250),
             value: 30,
             title: '30%',
