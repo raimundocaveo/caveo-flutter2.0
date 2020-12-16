@@ -28,7 +28,6 @@ class ClienteButton extends StatelessWidget {
             children: [
               _buildIcon(context, cliente.nome),
               _buildDescription(cliente, context),
-              Spacer(),
               Icon(
                 Icons.chevron_right,
                 size: 24.0,
@@ -41,9 +40,8 @@ class ClienteButton extends StatelessWidget {
     );
   }
 
-  Padding _buildDescription(Cliente cliente, BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+  Widget _buildDescription(Cliente cliente, BuildContext context) {
+    return Expanded(
       child: Text(cliente.nome,
           overflow: TextOverflow.ellipsis,
           style:

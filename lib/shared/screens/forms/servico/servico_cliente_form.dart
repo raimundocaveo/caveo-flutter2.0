@@ -48,13 +48,7 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
                   onRefresh: () async {
                     await service.refresh();
                   },
-                  child: ListView.separated(
-                    separatorBuilder: (_, __) => Divider(),
-                    itemCount: snapshot.data.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return buildClienteButton(service, index);
-                    },
-                  ));
+                  child: buildClienteButtonList(snapshot, service));
             } else {
               // return EmptyState();
               return Container();
@@ -70,6 +64,20 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
             );
           }
         });
+  }
+
+  Padding buildClienteButtonList(
+      AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12.0),
+      child: ListView.separated(
+        separatorBuilder: (_, __) => Divider(),
+        itemCount: snapshot.data.length,
+        itemBuilder: (BuildContext context, int index) {
+          return buildClienteButton(service, index);
+        },
+      ),
+    );
   }
 
   Widget buildClienteButton(ClienteService model, int index) {
