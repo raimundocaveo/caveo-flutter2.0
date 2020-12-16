@@ -1,0 +1,10 @@
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
+
+class DateFormatUtils {
+  static String dMMMY(String date) {
+    initializeDateFormatting("pt-BR");
+    DateTime dateTime = DateTime.parse(date);
+    return DateFormat.yMMMMd().format(dateTime).toString();
+  }
+}

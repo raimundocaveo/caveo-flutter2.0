@@ -70,19 +70,22 @@ class ServicoFormState extends State<ServicoForm> {
 
   Widget _buildTipoButtonList(
       AsyncSnapshot<List<Tipo>> snapshot, TipoService service) {
-    return ListView.builder(
-      itemCount: snapshot.data.length,
-      itemBuilder: (BuildContext context, int index) {
-        return TipoButton(
-          icon: iconMap[service.state[index].descricao],
-          tipo: service.state[index],
-          onPressed: () async {
-            servico.tipo = service.state[index];
-            print(servico.toJson());
-            await _showDatePicker(context);
-          },
-        );
-      },
+    return Padding(
+      padding: const EdgeInsets.only(top: 12.0),
+      child: ListView.builder(
+        itemCount: snapshot.data.length,
+        itemBuilder: (BuildContext context, int index) {
+          return TipoButton(
+            icon: iconMap[service.state[index].descricao],
+            tipo: service.state[index],
+            onPressed: () async {
+              servico.tipo = service.state[index];
+              print(servico.toJson());
+              await _showDatePicker(context);
+            },
+          );
+        },
+      ),
     );
   }
 

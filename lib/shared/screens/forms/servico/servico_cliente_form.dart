@@ -3,6 +3,7 @@ import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_description_form.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -48,13 +49,7 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
                   onRefresh: () async {
                     await service.refresh();
                   },
-                  child: ListView.separated(
-                    separatorBuilder: (_, __) => Divider(),
-                    itemCount: snapshot.data.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return buildClienteButton(service, index);
-                    },
-                  ));
+                  child: buildClienteButtonList(snapshot, service));
             } else {
               // return EmptyState();
               return Container();
@@ -72,7 +67,30 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
         });
   }
 
-  Widget buildClienteButton(ClienteService model, int index) {
-    return ClienteButton(cliente: model.state[index]);
+  Widget buildClienteButtonList(
+      AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12.0),
+      child: ListView.separated(
+        separatorBuilder: (_, __) => Divider(),
+        itemCount: snapshot.data.length,
+        itemBuilder: (BuildContext context, int index) {
+          return ClienteButton(
+            cliente: service.state[index],
+            onPressed: () {
+              Servico tempServico = widget.servico;
+              _confirmTipoServico(tempServico);
+            },
+          );
+        },
+      ),
+    );
+  }
+
+  _confirmTipoServico(Servico servico) {
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) => ServicoDescriptionForm(servico: servico)));
   }
 }
