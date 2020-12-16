@@ -1,5 +1,6 @@
 import 'package:caveo/shared/components/user_profile_widget.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
+import 'package:caveo/shared/screens/faturamento/faturamento_dashboard_card.dart';
 import 'package:caveo/shared/screens/profile/profile_page.dart';
 import 'package:caveo/shared/screens/servicos.dart';
 import 'package:flutter/material.dart';
@@ -102,7 +103,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     children: [
                       buildUserRow(context),
                       SizedBox(height: 32.0),
-                      buildGraphCard(),
+                      Expanded(child: buildGraphCard()),
                       SizedBox(height: 20.0),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -144,31 +145,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     );
   }
 
-  Card buildGraphCard() {
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.0),
-      ),
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("Faturamento"),
-                Text("Últimos 3 meses"),
-              ],
-            ),
-            Container(
-              height: 250,
-              child: Center(child: Text("gráfico")),
-            ),
-          ],
-        ),
-      ),
-    );
+  Widget buildGraphCard() {
+    return FaturamentoDashboardCard();
   }
 
   Widget _buildFunctionButton(String text, IconData icon, Function onPressed) {
