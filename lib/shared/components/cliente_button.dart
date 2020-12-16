@@ -42,10 +42,13 @@ class ClienteButton extends StatelessWidget {
 
   Widget _buildDescription(Cliente cliente, BuildContext context) {
     return Expanded(
-      child: Text(cliente.nome,
-          overflow: TextOverflow.ellipsis,
-          style:
-              Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12.0),
+        child: Text(cliente.nome,
+            overflow: TextOverflow.ellipsis,
+            style:
+                Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+      ),
     );
   }
 
