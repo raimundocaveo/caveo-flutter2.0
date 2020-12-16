@@ -137,7 +137,7 @@ class _SignupState extends State<Signup>
               });
             },
           ),
-          HelpInfo(
+          HelpBalloon(
               title: "Por que preciso dizer meu RG?",
               content: "Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF"),
         ]));
