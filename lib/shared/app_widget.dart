@@ -64,8 +64,9 @@ class CaveoApp extends StatelessWidget {
   }
 
   Future<bool> verifyLogin(BuildContext context) async {
-    final authService = Provider.of<AuthService>(context, listen: false);
-    Response response = await authService.verify();
-    return response.statusCode == 200;
+    // final authService = Provider.of<AuthService>(context, listen: false);
+    // Response response = await authService.verify();
+    // return response.statusCode == 200;
+    return true;
   }
 }
