@@ -59,10 +59,65 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   }
 
   Widget _buildHeader() {
-    return Row(children: [
-      Text("Faturamento"),
-      Text("Últimos 3 meses")
-    ],);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [_buildTitle(), _buildFilterButton()],
+    );
+  }
+
+  Widget _buildTitle() {
+    return Text(
+      "Faturamento",
+      style: Theme.of(context).textTheme.caption,
+    );
+  }
+
+  Widget _buildFilterLabel() {
+    Color filterColor = Color(0xFF003897);
+    return Row(
+      children: [
+        Icon(
+          Icons.calendar_today,
+          size: 16,
+          color: filterColor,
+        ),
+        SizedBox(
+          width: 2,
+        ),
+        Text(
+          "Últimos 3 meses",
+          style:
+              Theme.of(context).textTheme.caption.copyWith(color: filterColor),
+        ),
+        SizedBox(
+          width: 2,
+        ),
+        Icon(
+          Icons.arrow_drop_down,
+          size: 16,
+          color: filterColor,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFilterButton() {
+    return GestureDetector(
+      child: _buildFilterLabel(),
+      onTap: () async {
+        _showDatePicker(context);
+      },
+    );
+  }
+
+  _showDatePicker(BuildContext context) async {
+    DateTime datetime = await showDatePicker(
+      helpText: ("Confirme a data"),
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000, 1),
+      lastDate: DateTime.now(),
+    );
   }
 
   @override
