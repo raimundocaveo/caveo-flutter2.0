@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 
 mixin FormProgressWizard {
   int _currentStep = 0;
-  bool validResponse = true;
+  bool validResponse = false;
+  bool formProgress = false;
   Color textBarColor = Color(0xFF676C76);
+  final _formKey = GlobalKey<FormState>();
 
   int get currentStep {
     return _currentStep;
@@ -36,6 +38,9 @@ mixin FormProgressWizard {
   }
 
   void _onPressNextButton(BuildContext context) {
+    _formKey.currentState.validate();
+    _formKey.currentState.save();
+
     validateStep(index: currentStep);
 
     if (!isValidForm(index: currentStep) ||
@@ -65,7 +70,7 @@ mixin FormProgressWizard {
   }
 
   bool isValidForm({int index}) {
-    return true;
+    return validResponse;
   }
 
   List<Function(BuildContext context)> getFormWizardWidgets();
@@ -79,12 +84,14 @@ mixin FormProgressWizard {
   Widget buildFormWizardContainer(BuildContext context) {
     return SafeArea(
         child: Scaffold(
-      body: buildFormWizardBody(context),
+      body: Form(
+        key: _formKey,
+        child: buildFormWizardBody(context),
+      ),
     ));
   }
 
   Widget _buildFormTitle(BuildContext context) {
-    
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -99,7 +106,10 @@ mixin FormProgressWizard {
             },
           ),
         ),
-        Text(getFormTitle(), style: TextStyle(color: textBarColor),),
+        Text(
+          getFormTitle(),
+          style: TextStyle(color: textBarColor),
+        ),
         Align(
           alignment: Alignment.centerRight,
           child: IconButton(

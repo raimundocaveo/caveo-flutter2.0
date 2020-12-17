@@ -1,7 +1,9 @@
 import 'package:caveo/shared/utils/fieldset.dart';
 import 'package:caveo/shared/mixins/form_progress_wizard.dart';
 import 'package:caveo/shared/utils/input.dart';
+import 'package:caveo/shared/utils/validators.dart';
 import 'package:flutter/material.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class Signup extends StatefulWidget {
   @override
@@ -11,17 +13,27 @@ class Signup extends StatefulWidget {
 class _SignupState extends State<Signup>
     with TickerProviderStateMixin, FormProgressWizard {
   TextEditingController textEditingController;
+  TextEditingController passwordController;
+  TextEditingController passwordConfirmationController;
 
-  String userName;
-  String userCPF;
-  String userEmail;
-  String addressNumber;
-  String addressComplement;
+  String nome;
+  String email;
+  String senha;
+  String confirmaSenha;
+  String rg;
+  String cpf;
+
+  final cpfFormatter = MaskTextInputFormatter(
+      mask: '###.###.###-##', filter: {"#": RegExp(r'[0-9]')});
+  final checkChar = new RegExp(r'[a-zA-Z]+');
+  final checkNum = new RegExp(r'[0-9]+');
 
   @override
   void initState() {
     super.initState();
     textEditingController = new TextEditingController();
+    passwordController = new TextEditingController();
+    passwordConfirmationController = new TextEditingController();
   }
 
   @override
@@ -56,36 +68,10 @@ class _SignupState extends State<Signup>
 
   @override
   void onStepSubmit(BuildContext context, {int index}) {
-    print("STEP FINALIZADO: ${index}");
-  }
-
-  Widget _buildFieldSet(String label, Widget field) {
-    return Column(
-      children: <Widget>[
-        Container(
-          margin: EdgeInsets.symmetric(vertical: 20),
-          child: Align(
-            alignment: Alignment.topLeft,
-            child: Text(
-              label,
-              textAlign: TextAlign.left,
-              style: TextStyle(fontSize: 20),
-            ),
-          ),
-        ),
-        field,
-      ],
-    );
-  }
-
-  InputDecoration _buildInputDecoration(String placehold) {
-    return InputDecoration(
-        hintText: placehold,
-        isDense: true,
-        border: UnderlineInputBorder(
-          borderSide: BorderSide(color: Color(0xff999999)),
-        ),
-        hintStyle: Theme.of(context).textTheme.headline4);
+    // TODO: implement onStepSubmit
+    setState(() {
+      validResponse = false;
+    });
   }
 
   Widget _buildFieldName(BuildContext context) {
@@ -95,9 +81,14 @@ class _SignupState extends State<Signup>
         labelText: "",
         hint: "Seu nome",
         controller: textEditingController,
+        validator: (String val) {
+          if (val.isEmpty) {
+            return "Digite o seu nome";
+          }
+        },
         onSaved: (String value) async {
           setState(() {
-            userName = value;
+            nome = value;
             validResponse = value.length > 0;
           });
         },
@@ -111,11 +102,21 @@ class _SignupState extends State<Signup>
       child: ClearableInput(
         labelText: "",
         hint: "000.000.000-00",
+        inputFormatters: [cpfFormatter],
         controller: textEditingController,
+        validator: (String value) {
+          if (value.isEmpty) {
+            return "Digite o seu CPF";
+          }
+
+          if (!Validator.isCPF(value)) {
+            return "CPF inválido";
+          }
+        },
         onSaved: (String value) async {
           setState(() {
-            userName = value;
-            validResponse = value.length > 0;
+            cpf = value;
+            validResponse = Validator.isCPF(value);
           });
         },
       ),
@@ -130,16 +131,22 @@ class _SignupState extends State<Signup>
             labelText: "",
             hint: "00.000.000-0",
             controller: textEditingController,
+            validator: (String value) {
+              if (value.isEmpty) {
+                return "Digite o seu RG";
+              }
+            },
             onSaved: (String value) async {
               setState(() {
-                userName = value;
+                rg = value;
                 validResponse = value.length > 0;
               });
             },
           ),
           HelpBalloon(
               title: "Por que preciso dizer meu RG?",
-              content: "Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF"),
+              content:
+                  "Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF"),
         ]));
   }
 
@@ -150,10 +157,19 @@ class _SignupState extends State<Signup>
         labelText: "",
         hint: "seuemail@email.com",
         controller: textEditingController,
+        validator: (String value) {
+          if (value.isEmpty) {
+            return "Digite o seu e-mail";
+          }
+
+          if (!Validator.isEmail(value)) {
+            return "E-mail inválido";
+          }
+        },
         onSaved: (String value) async {
           setState(() {
-            userName = value;
-            validResponse = value.length > 0;
+            email = value;
+            validResponse = Validator.isEmail(value);
           });
         },
       ),
@@ -167,11 +183,20 @@ class _SignupState extends State<Signup>
           label: "Digite sua senha para este aplicativo",
           child: PasswordInput(
             hint: "",
-            controller: textEditingController,
+            controller: passwordController,
+            validator: (String value) {
+              if (value.isEmpty) {
+                return "Informe uma senha";
+              }
+
+              if (value.length <= 6) {
+                return "Informe uma senha com mais de 6 digitos";
+              }
+            },
             onChange: (String value) async {
               setState(() {
-                userName = value;
-                validResponse = value.length > 0;
+                senha = value;
+                validResponse = value.length >= 6;
               });
             },
           ),
@@ -180,11 +205,24 @@ class _SignupState extends State<Signup>
           label: "Confirme a senha",
           child: PasswordInput(
             hint: "",
-            controller: textEditingController,
+            controller: passwordConfirmationController,
+            validator: (String value) {
+              if (value.isEmpty) {
+                return "Informe uma senha";
+              }
+
+              if (value.length <= 6) {
+                return "Informe uma senha com mais de 6 digitos";
+              }
+
+              if (value != senha) {
+                return "As senhas não conferem";
+              }
+            },
             onChange: (String value) async {
               setState(() {
-                userName = value;
-                validResponse = value.length > 0;
+                confirmaSenha = value;
+                validResponse = value.length >= 6 && (senha == confirmaSenha);
               });
             },
           ),
@@ -197,16 +235,20 @@ class _SignupState extends State<Signup>
   void initializeForm(BuildContext context, {int index}) {
     switch (index) {
       case 0:
-        textEditingController.text = userName;
+        textEditingController.text = nome;
         break;
       case 1:
-        textEditingController.text = userCPF;
+        textEditingController.text = email;
         break;
       case 2:
-        textEditingController.text = userCPF;
+        textEditingController.text = rg;
         break;
       case 3:
-        textEditingController.text = userEmail;
+        textEditingController.text = cpf;
+        break;
+      case 4:
+        passwordController.text = senha;
+        passwordConfirmationController.text = confirmaSenha;
         break;
     }
   }
