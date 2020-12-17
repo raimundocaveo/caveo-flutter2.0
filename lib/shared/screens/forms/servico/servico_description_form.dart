@@ -1,44 +1,107 @@
 import 'package:caveo/shared/components/form_view.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
+import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/servico_model.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_observacao_form.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
+import 'package:caveo/shared/utils/tipo_icon_map.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 class ServicoDescriptionForm extends StatefulWidget {
   ServicoDescriptionForm({Key key, this.servico}) : super(key: key);
   final Servico servico;
-
+  final title = "Qual o serviço?";
   @override
   ServicoDescriptionFormState createState() => ServicoDescriptionFormState();
 }
 
 class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
+  final _formKey = GlobalKey<FormState>();
+  final fieldController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return FormView(
-      content: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _buildInfoHeader(),
-          _buildDescricaoField(),
-        ],
+      content: Expanded(
+        child: Column(
+          children: [
+            _buildInfoHeader(),
+            _buildDescricaoField(),
+            Spacer(),
+            buildContinueButton()
+          ],
+        ),
       ),
-      title: "Qual o serviço?",
+      title: widget.title,
+    );
+  }
+
+  @override
+  void dispose() {
+    fieldController.dispose();
+    super.dispose();
+  }
+
+  void submit() {
+    Servico tempServico = widget.servico;
+    tempServico.descricao = fieldController.text;
+    print(tempServico.tipo.toJson());
+
+    switch (widget.servico.tipo.descricao) {
+      case "Outros":
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) =>
+                    ServicoObservacaoForm(servico: tempServico)));
+        break;
+      default:
+        print("${widget.servico.tipo.descricao} selected");
+    }
+  }
+
+  Widget buildContinueButton() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+      child: RoundedButton(
+        label: "Continuar",
+        onPressed: () {
+          submit();
+        },
+      ),
     );
   }
 
   Widget _buildInfoHeader() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [_buildDateLabel(), _buildTypeChip()],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [_buildDateLabel(), _buildTypeChip()],
+          ),
+          SizedBox(height: 12.0),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                widget.servico.cliente.nome,
+                style: Theme.of(context).textTheme.bodyText2.copyWith(
+                    color: Theme.of(context).textTheme.headline3.color),
+              ),
+              Text(
+                widget.servico.descricao ?? "",
+                style: Theme.of(context).textTheme.bodyText2.copyWith(
+                    color: Theme.of(context).textTheme.headline3.color),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
 
-  Container _buildTypeChip() {
+  Widget _buildTypeChip() {
     return Container(
       decoration: BoxDecoration(
         shape: BoxShape.rectangle,
@@ -50,7 +113,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
         child: Row(
           children: [
             Icon(
-              CaveoIcons.convenio,
+              TipoIcons.icon[widget.servico.tipo.descricao],
               size: 16.0,
               color: Theme.of(context).accentColor,
             ),
@@ -66,7 +129,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     );
   }
 
-  Row _buildDateLabel() {
+  Widget _buildDateLabel() {
     return Row(
       children: [
         Icon(
@@ -87,6 +150,16 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   }
 
   Widget _buildDescricaoField() {
-    return Container();
+    return Form(
+      key: _formKey,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        child: TextFormField(
+            controller: fieldController,
+            keyboardType: TextInputType.multiline,
+            minLines: 1,
+            maxLines: 5),
+      ),
+    );
   }
 }

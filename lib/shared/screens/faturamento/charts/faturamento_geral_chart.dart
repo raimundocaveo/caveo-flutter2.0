@@ -16,7 +16,7 @@ class FaturamentoGeralChart extends StatelessWidget {
         Expanded(
           child: Stack(
             fit: StackFit.expand,
-            children: [Expanded(child: _buildChart()), child],
+            children: [_buildChart(), child],
           ),
         ),
         showIndicator
