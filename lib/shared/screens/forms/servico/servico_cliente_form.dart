@@ -79,6 +79,7 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
             cliente: service.state[index],
             onPressed: () {
               Servico tempServico = widget.servico;
+              tempServico.cliente = service.state[index];
               _confirmTipoServico(tempServico);
             },
           );

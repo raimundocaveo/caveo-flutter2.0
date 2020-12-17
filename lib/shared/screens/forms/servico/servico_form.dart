@@ -1,10 +1,10 @@
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/tipo_button.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/models/tipo_model.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_cliente_form.dart';
 import 'package:caveo/shared/services/tipo_service.dart';
+import 'package:caveo/shared/utils/tipo_icon_map.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,13 +16,6 @@ class ServicoForm extends StatefulWidget {
 }
 
 class ServicoFormState extends State<ServicoForm> {
-  Map<String, IconData> iconMap = {
-    "Plantão": CaveoIcons.plantao,
-    "Convênio": CaveoIcons.convenio,
-    "Particular": CaveoIcons.particular,
-    "Outros": CaveoIcons.outros,
-  };
-
   Servico servico = new Servico();
 
   @override
@@ -76,7 +69,7 @@ class ServicoFormState extends State<ServicoForm> {
         itemCount: snapshot.data.length,
         itemBuilder: (BuildContext context, int index) {
           return TipoButton(
-            icon: iconMap[service.state[index].descricao],
+            icon: TipoIcons.icon[service.state[index].descricao],
             tipo: service.state[index],
             onPressed: () async {
               servico.tipo = service.state[index];
