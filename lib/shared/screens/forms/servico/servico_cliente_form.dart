@@ -2,6 +2,7 @@ import 'package:caveo/shared/components/cliente_button.dart';
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
+import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_description_form.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_plantao_form.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
@@ -32,15 +33,17 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
   }
 
   Widget listBuilder(ClienteService service) {
+    QueryParameters params = QueryParameters(
+        params: {"tipo_pessoa": widget.servico.tipo.tipoPessoa});
     return FutureBuilder<List<Cliente>>(
-        future: service.list(),
+        future: service.list(params: params),
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
           if (snapshot.hasData) {
             List<Cliente> items = service.state;
             if (items.length > 0) {
               return RefreshIndicator(
                   onRefresh: () async {
-                    await service.refresh();
+                    await service.refresh(params: params);
                   },
                   child: buildClienteButtonList(snapshot, service));
             } else {
