@@ -1,4 +1,6 @@
+import 'package:caveo/shared/components/cep_detalhes.dart';
 import 'package:caveo/shared/components/cnpj_detalhes.dart';
+import 'package:caveo/shared/models/cep_info_model.dart';
 import 'package:caveo/shared/models/cnpj_info_model.dart';
 import 'package:caveo/shared/screens/forms/empresa/empresa_sucesso.dart';
 import 'package:caveo/shared/services/ferramenta_service.dart';
@@ -24,6 +26,7 @@ class _EmpresaFormState extends State<EmpresaForm>
   String cnpj;
   CNPJInfo cnpjInfo;
   String cep;
+  CEPInfo cepInfo;
   String logradouro;
   String numero;
   String bairro;
@@ -75,12 +78,22 @@ class _EmpresaFormState extends State<EmpresaForm>
 
   @override
   void onStepSubmit(BuildContext context, {int index}) async {
+    final ferramentaService =
+        Provider.of<FerramentaService>(context, listen: false);
+
     if (index == 0) {
-      final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
       final responseCNPJ = await ferramentaService.consultarCNPJ(cnpj);
 
       setState(() {
         cnpjInfo = responseCNPJ;
+      });
+    }
+
+    if (index == 2) {
+      final responseCEP = await ferramentaService.consultarCEP(cep);
+
+      setState(() {
+        cepInfo = responseCEP;
       });
     }
   }
@@ -163,6 +176,12 @@ class _EmpresaFormState extends State<EmpresaForm>
   Widget _buildFieldEndereco(BuildContext context) {
     return Column(
       children: [
+        Padding(
+          padding: EdgeInsets.only(bottom: 16),
+          child: CEPDetalhes(
+            cepInfo: cepInfo,
+          ),
+        ),
         FieldSet(
           label: "Qual o número?",
           child: ClearableInput(
@@ -171,11 +190,7 @@ class _EmpresaFormState extends State<EmpresaForm>
             controller: addressNumberController,
             validator: (String value) {
               if (value.isEmpty) {
-                return "Informe uma senha";
-              }
-
-              if (value.length <= 6) {
-                return "Informe uma senha com mais de 6 digitos";
+                return "Informe o número";
               }
             },
             onSaved: (String value) async {
@@ -192,19 +207,10 @@ class _EmpresaFormState extends State<EmpresaForm>
             labelText: "",
             hint: "",
             controller: addressComplementController,
-            validator: (String value) {
-              if (value.isEmpty) {
-                return "Informe uma senha";
-              }
-
-              if (value.length <= 6) {
-                return "Informe uma senha com mais de 6 digitos";
-              }
-            },
             onSaved: (String value) async {
               setState(() {
                 complemento = value;
-                validResponse = value.length >= 6;
+                validResponse = true;
               });
             },
           ),

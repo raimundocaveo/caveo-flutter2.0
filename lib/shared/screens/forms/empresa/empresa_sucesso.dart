@@ -1,4 +1,4 @@
-import 'package:caveo/shared/screens/forms/empresa/empresa_form.dart';
+import 'package:caveo/shared/screens/main_view.dart';
 import 'package:flutter/material.dart';
 
 class EmpresaSucesso extends StatelessWidget {
@@ -11,7 +11,7 @@ class EmpresaSucesso extends StatelessWidget {
       body: GestureDetector(
         onTap: () {
           Navigator.push(
-                context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                context, MaterialPageRoute(builder: (context) => MainView()));
         },
         child: Column(
           children: [
