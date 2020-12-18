@@ -23,7 +23,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   Future<List<T>> list({QueryParameters params}) async {
     if (this.state == null ||
-        (params != null && params.equals(lastUsedParameters))) {
+        (params != null && !params.equals(lastUsedParameters))) {
       await fetch(params);
     }
     return this.state;
