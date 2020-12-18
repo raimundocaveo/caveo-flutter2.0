@@ -46,6 +46,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     print(tempServico.tipo.toJson());
 
     switch (widget.servico.tipo.descricao) {
+      case "Particular":
       case "Outros":
         Navigator.push(
             context,

@@ -8,14 +8,14 @@ import 'package:caveo/shared/utils/tipo_icon_map.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class ServicoForm extends StatefulWidget {
-  ServicoForm({Key key}) : super(key: key);
+class ServicoTipoForm extends StatefulWidget {
+  ServicoTipoForm({Key key}) : super(key: key);
 
   @override
-  ServicoFormState createState() => ServicoFormState();
+  ServicoTipoFormState createState() => ServicoTipoFormState();
 }
 
-class ServicoFormState extends State<ServicoForm> {
+class ServicoTipoFormState extends State<ServicoTipoForm> {
   Servico servico = new Servico();
 
   @override

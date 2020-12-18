@@ -13,13 +13,6 @@ class ClienteService extends HttpEntityService<Cliente> {
     return Cliente.fromJson(json);
   }
 
-  Future<List<Cliente>> list() async {
-    if (this.state == null) {
-      await fetch(this.params);
-    }
-    return this.state;
-  }
-
   setResourceType(String tipoPessoa) {
     this.params["tipo_pessoa"] = tipoPessoa;
   }

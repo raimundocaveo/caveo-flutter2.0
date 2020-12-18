@@ -13,6 +13,7 @@ class Tipo extends Model {
   String sugestaoObservacao;
   bool exibirCampoDescricao;
   bool isAtivo;
+  bool temSubtipo;
 
   Tipo(
       {this.id,
@@ -26,7 +27,8 @@ class Tipo extends Model {
       this.descricaoSubtipo,
       this.sugestaoObservacao,
       this.exibirCampoDescricao,
-      this.isAtivo});
+      this.isAtivo,
+      this.temSubtipo});
 
   Tipo.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -41,6 +43,7 @@ class Tipo extends Model {
     sugestaoObservacao = json['sugestao_observacao'];
     exibirCampoDescricao = json['exibir_campo_descricao'];
     isAtivo = json['is_ativo'];
+    temSubtipo = json['tem_subtipo'];
   }
 
   Map<String, dynamic> toJson() {
@@ -57,6 +60,7 @@ class Tipo extends Model {
     data['sugestao_observacao'] = this.sugestaoObservacao;
     data['exibir_campo_descricao'] = this.exibirCampoDescricao;
     data['is_ativo'] = this.isAtivo;
+    data['tem_subtipo'] = this.temSubtipo;
     return data;
   }
 }

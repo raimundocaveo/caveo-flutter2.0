@@ -1,4 +1,4 @@
-import 'package:caveo/shared/screens/forms/servico/servico_form.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 
@@ -20,7 +20,7 @@ class ServicosState extends State<Servicos> with TickerProviderStateMixin {
             backgroundColor: Theme.of(context).primaryColor,
             onPressed: () {
               Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => ServicoForm()));
+                  MaterialPageRoute(builder: (context) => ServicoTipoForm()));
             },
           ),
         ),

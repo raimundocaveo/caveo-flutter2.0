@@ -19,15 +19,15 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     return accessToken;
   }
 
-  Future<List<T>> list() async {
+  Future<List<T>> list({QueryParameters params}) async {
     if (this.state == null) {
-      await fetch(QueryParameters());
+      await fetch(params);
     }
     return this.state;
   }
 
-  refresh() async {
-    await fetch(QueryParameters());
+  refresh({QueryParameters params}) async {
+    await fetch(params);
   }
 
   void printWrapped(String text) {
