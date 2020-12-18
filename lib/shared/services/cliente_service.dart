@@ -13,14 +13,6 @@ class ClienteService extends HttpEntityService<Cliente> {
     return Cliente.fromJson(json);
   }
 
-  setResourceType(String tipoPessoa) {
-    this.params["tipo_pessoa"] = tipoPessoa;
-  }
-
-  clearFilter() {
-    this.params.clear();
-  }
-
   void removeAll() {
     this.state = null;
     notifyListeners();

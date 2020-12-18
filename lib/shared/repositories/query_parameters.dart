@@ -6,6 +6,10 @@ class QueryParameters {
     params[key] = value;
   }
 
+  bool equals(QueryParameters other) {
+    return params.entries == other.params.entries;
+  }
+
   String formatted() {
     if (params.entries != null) {
       return params.entries

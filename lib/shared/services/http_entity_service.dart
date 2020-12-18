@@ -14,13 +14,16 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   List<T> state;
 
+  QueryParameters lastUsedParameters;
+
   dynamic tokens() async {
     final accessToken = "Bearer ${await AuthService.accessToken()}";
     return accessToken;
   }
 
   Future<List<T>> list({QueryParameters params}) async {
-    if (this.state == null) {
+    if (this.state == null ||
+        (params != null && params.equals(lastUsedParameters))) {
       await fetch(params);
     }
     return this.state;
@@ -38,6 +41,8 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   Future fetch(QueryParameters params) async {
     String requestUrl = this.resource;
     if (params != null && params.length() > 0) {
+      lastUsedParameters = params;
+      print("query parameters:");
       requestUrl += "?${params.formatted()}";
     } else {
       print("no query parameters");

@@ -2,6 +2,8 @@ import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_observacao_form.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_plantao_form.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_subtipo_form.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:caveo/shared/utils/tipo_icon_map.dart';
 import 'package:flutter/material.dart';
@@ -46,16 +48,19 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     print(tempServico.tipo.toJson());
 
     switch (widget.servico.tipo.descricao) {
-      case "Particular":
-      case "Outros":
+      case "Plantão":
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) =>
+                    ServicoPlantaoForm(servico: tempServico)));
+        break;
+      default:
         Navigator.push(
             context,
             MaterialPageRoute(
                 builder: (context) =>
                     ServicoObservacaoForm(servico: tempServico)));
-        break;
-      default:
-        print("${widget.servico.tipo.descricao} selected");
     }
   }
 

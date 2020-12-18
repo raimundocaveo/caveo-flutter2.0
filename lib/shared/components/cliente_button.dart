@@ -2,16 +2,16 @@ import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:flutter/material.dart';
 
 class ClienteButton extends StatelessWidget {
-  final Cliente cliente;
+  final String nome;
   final Function onPressed;
-  const ClienteButton({this.cliente, this.onPressed});
+  const ClienteButton({this.nome, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
-    return _buildClienteButton(this.cliente, context);
+    return _buildClienteButton(this.nome, context);
   }
 
-  Container _buildClienteButton(Cliente cliente, BuildContext context) {
+  Container _buildClienteButton(String nome, BuildContext context) {
     return Container(
       height: 64.0,
       child: FlatButton(
@@ -26,8 +26,8 @@ class ClienteButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildIcon(context, cliente.nome),
-              _buildDescription(cliente, context),
+              _buildIcon(context, nome),
+              _buildDescription(nome, context),
               Icon(
                 Icons.chevron_right,
                 size: 24.0,
@@ -40,11 +40,11 @@ class ClienteButton extends StatelessWidget {
     );
   }
 
-  Widget _buildDescription(Cliente cliente, BuildContext context) {
+  Widget _buildDescription(String nome, BuildContext context) {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12.0),
-        child: Text(cliente.nome,
+        child: Text(nome,
             overflow: TextOverflow.ellipsis,
             style:
                 Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),

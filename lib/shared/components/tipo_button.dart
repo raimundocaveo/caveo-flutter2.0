@@ -2,17 +2,18 @@ import 'package:caveo/shared/models/tipo_model.dart';
 import 'package:flutter/material.dart';
 
 class TipoButton extends StatelessWidget {
-  final Tipo tipo;
+  final String descricao;
   final IconData icon;
   final Function onPressed;
-  const TipoButton({this.tipo, this.icon, this.onPressed});
+  const TipoButton({this.descricao, this.icon, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
-    return _buildTipoButton(this.tipo, this.icon, context);
+    return _buildTipoButton(this.descricao, this.icon, context);
   }
 
-  Container _buildTipoButton(Tipo tipo, IconData icon, BuildContext context) {
+  Container _buildTipoButton(
+      String descricao, IconData icon, BuildContext context) {
     return Container(
       height: 72.0,
       margin: EdgeInsets.symmetric(horizontal: 24.0, vertical: 4.0),
@@ -32,7 +33,7 @@ class TipoButton extends StatelessWidget {
           child: Row(
             children: [
               _buildIcon(icon, context),
-              _buildDescription(tipo, context),
+              _buildDescription(descricao, context),
               Spacer(),
               Icon(
                 Icons.chevron_right,
@@ -46,10 +47,10 @@ class TipoButton extends StatelessWidget {
     );
   }
 
-  Padding _buildDescription(Tipo tipo, BuildContext context) {
+  Padding _buildDescription(String descricao, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(tipo.descricao,
+      child: Text(descricao,
           style:
               Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
     );

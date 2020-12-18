@@ -70,7 +70,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
         itemBuilder: (BuildContext context, int index) {
           return TipoButton(
             icon: TipoIcons.icon[service.state[index].descricao],
-            tipo: service.state[index],
+            descricao: service.state[index].descricao,
             onPressed: () async {
               servico.tipo = service.state[index];
               print(servico.toJson());

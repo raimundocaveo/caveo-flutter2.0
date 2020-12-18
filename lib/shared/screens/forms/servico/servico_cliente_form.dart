@@ -1,9 +1,9 @@
 import 'package:caveo/shared/components/cliente_button.dart';
 import 'package:caveo/shared/components/form_view.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_description_form.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_plantao_form.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -17,13 +17,6 @@ class ServicoClienteForm extends StatefulWidget {
 }
 
 class ServicoClienteFormState extends State<ServicoClienteForm> {
-  Map<String, IconData> iconMap = {
-    "Plantão": CaveoIcons.plantao,
-    "Convênio": CaveoIcons.convenio,
-    "Particular": CaveoIcons.particular,
-    "Outros": CaveoIcons.outros,
-  };
-
   @override
   Widget build(BuildContext context) {
     String customerType =
@@ -76,11 +69,11 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
         itemCount: snapshot.data.length,
         itemBuilder: (BuildContext context, int index) {
           return ClienteButton(
-            cliente: service.state[index],
+            nome: service.state[index].nome,
             onPressed: () {
               Servico tempServico = widget.servico;
               tempServico.cliente = service.state[index];
-              _confirmTipoServico(tempServico);
+              _confirmCliente(tempServico);
             },
           );
         },
@@ -88,10 +81,17 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
     );
   }
 
-  _confirmTipoServico(Servico servico) {
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => ServicoDescriptionForm(servico: servico)));
+  _confirmCliente(Servico servico) {
+    if (servico.tipo.descricao == "Plantão") {
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) => ServicoPlantaoForm(servico: servico)));
+    } else {
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) => ServicoDescriptionForm(servico: servico)));
+    }
   }
 }
