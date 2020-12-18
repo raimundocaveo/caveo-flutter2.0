@@ -1,7 +1,6 @@
 import 'package:caveo/shared/screens/main_view.dart';
 import 'package:caveo/shared/screens/onboarding.dart';
 import 'package:caveo/shared/services/auth_service.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -65,7 +64,6 @@ class CaveoApp extends StatelessWidget {
 
   Future<bool> verifyLogin(BuildContext context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
-    Response response = await authService.verify();
-    return response.statusCode == 200;
+    return await authService.isAuthenticated();
   }
 }

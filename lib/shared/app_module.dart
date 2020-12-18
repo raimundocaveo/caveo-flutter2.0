@@ -3,6 +3,7 @@ import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/services/subtipo_service.dart';
+import 'package:caveo/shared/services/ferramenta_service.dart';
 import 'package:caveo/shared/services/tipo_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -32,6 +33,10 @@ class AppModule extends StatelessWidget {
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return ServicoService(client: client);
+        }),
+        Provider<FerramentaService>(create: (context) {
+          final client = Provider.of<ApiClient>(context, listen: false);
+          return FerramentaService(client: client);
         }),
       ],
       child: CaveoApp(),
