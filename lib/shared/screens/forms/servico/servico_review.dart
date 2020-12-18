@@ -17,8 +17,10 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 class ServicoReview extends StatefulWidget {
-  ServicoReview({Key key, this.servico}) : super(key: key);
+  ServicoReview({Key key, this.servico, this.enableSubmit = true})
+      : super(key: key);
   final Servico servico;
+  final bool enableSubmit;
 
   @override
   ServicoReviewState createState() => ServicoReviewState();
@@ -41,7 +43,7 @@ class ServicoReviewState extends State<ServicoReview> {
             ),
             _buildReviewBody(),
             Spacer(),
-            _buildContinueButton(context)
+            widget.enableSubmit ? _buildContinueButton(context) : Container()
           ],
         ),
       ),

@@ -1,6 +1,7 @@
 import 'package:caveo/shared/components/cliente_button.dart';
 import 'package:caveo/shared/components/servico_button.dart';
 import 'package:caveo/shared/models/servico_model.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
 import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
@@ -99,7 +100,13 @@ class ServicosState extends State<Servicos> with TickerProviderStateMixin {
           return ServicoButton(
             descricao: service.state[index].cliente.nome,
             onPressed: () {
-              print("selected: ${service.state[index].toJson()}");
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => ServicoReview(
+                            servico: service.state[index],
+                            enableSubmit: false,
+                          )));
             },
           );
         },
