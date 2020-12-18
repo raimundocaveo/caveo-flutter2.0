@@ -1,4 +1,5 @@
 import 'package:caveo/shared/components/page_indicator.dart';
+import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_geral_widget.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_por_mes_widget.dart';
 import 'package:flutter/material.dart';
@@ -77,7 +78,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
     return Row(
       children: [
         Icon(
-          Icons.calendar_today,
+          CaveoIcons.calendar,
           size: 16,
           color: filterColor,
         ),
