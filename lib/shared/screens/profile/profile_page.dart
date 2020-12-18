@@ -1,6 +1,6 @@
 import 'package:caveo/shared/components/user_profile_widget.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/screens/main_view.dart';
+import 'package:caveo/shared/screens/auth/login.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +20,7 @@ class _ProfilePageState extends State<ProfilePage> {
     final authService = Provider.of<AuthService>(context, listen: false);
     await authService.logout();
     Navigator.pushAndRemoveUntil(context,
-        MaterialPageRoute(builder: (context) => MainView()), (r) => false);
+        MaterialPageRoute(builder: (context) => Login()), (r) => false);
   }
 
   final List<dynamic> menuItens = [

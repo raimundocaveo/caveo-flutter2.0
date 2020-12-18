@@ -1,10 +1,12 @@
 import 'package:caveo/shared/models/usuario_model.dart';
 import 'package:caveo/shared/screens/forms/registro/registro_sucesso.dart';
 import 'package:caveo/shared/services/auth_service.dart';
+import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/fieldset.dart';
 import 'package:caveo/shared/mixins/form_progress_wizard.dart';
 import 'package:caveo/shared/utils/input.dart';
 import 'package:caveo/shared/utils/validators.dart';
+import 'package:flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
@@ -65,21 +67,56 @@ class _RegistroFormState extends State<RegistroForm>
 
   @override
   void onFormSubmit(BuildContext context) async {
+    Flushbar loadingBar =
+        AlertUtils.notifyLoading(title: "Aguarde", message: "Criando conta");
+
     final authService = Provider.of<AuthService>(context, listen: false);
     final data = Usuario.fromJson({
-      "firstName": nome,
+      "first_name": nome,
       "email": email,
       "password": senha,
-      "profile": UsuarioPerfil.fromJson({
+      "profile": {
         "rg": rg,
-        "numero_documento": cpf,
-      }),
+        "numero_documento": cpf
+      },
     });
 
-    await authService.register(data);
+    loadingBar..show(context);
 
-    Navigator.push(
-        context, MaterialPageRoute(builder: (context) => RegistroSucesso()));
+    try {
+      await authService.register(data);
+      await authService.login(email, senha);
+      Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => RegistroSucesso()),
+          (r) => r.isFirst);
+      notifySuccess(context);
+    } catch (e) {
+      notifyFailure(context);
+    } finally {
+      loadingBar.dismiss();
+    }
+  }
+
+  notifyFailure(BuildContext context) {
+    AlertUtils.notify(
+      context: context,
+      title: "Erro",
+      message: "Não foi possível realizar o seu cadastro.",
+      color: Theme.of(context).errorColor,
+      icon: Icons.error,
+      iconColor: Theme.of(context).errorColor,
+    );
+  }
+
+  notifySuccess(BuildContext context) {
+    AlertUtils.notify(
+      context: context,
+      message: "Conta criada.",
+      color: Theme.of(context).primaryColor,
+      icon: Icons.check,
+      iconColor: Theme.of(context).primaryColor,
+    );
   }
 
   @override
