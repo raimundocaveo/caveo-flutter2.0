@@ -98,6 +98,9 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
       firstDate: DateTime(2000, 1),
       lastDate: DateTime.now(),
     );
-    _confirmTipoServico(datetime);
+
+    if (datetime != null) {
+      _confirmTipoServico(datetime);
+    }
   }
 }
