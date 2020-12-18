@@ -67,6 +67,11 @@ class ServicoReviewState extends State<ServicoReview> {
       try {
         Response response = await service.create(widget.servico);
         if (response.statusCode == 200) {
+          setState(() {
+            submitProgress = false;
+            loadingBar.dismiss();
+            notifySuccess(context);
+          });
           Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => Servicos()),
@@ -74,19 +79,12 @@ class ServicoReviewState extends State<ServicoReview> {
         }
       } catch (e) {
         print(e);
-        submitProgress = false;
+        setState(() {
+          submitProgress = false;
+        });
         loadingBar.dismiss();
         notifyFailure(context);
       }
-      setState(() {
-        submitProgress = false;
-        loadingBar.dismiss();
-        notifySuccess(context);
-      });
-      Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => Servicos()),
-          (r) => r.isFirst);
     }
   }
 
