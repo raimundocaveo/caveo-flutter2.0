@@ -76,6 +76,7 @@ class Servico extends Model {
     if (this.subtipo != null) {
       data['subtipo'] = this.subtipo.toJson();
     }
+    data.removeWhere((key, value) => value == null);
     return data;
   }
 }

@@ -1,9 +1,15 @@
 import 'package:caveo/shared/components/form_view.dart';
+import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/servico_model.dart';
+import 'package:caveo/shared/screens/servicos.dart';
+import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:caveo/shared/utils/tipo_icon_map.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:provider/provider.dart';
 
 class ServicoReview extends StatefulWidget {
   ServicoReview({Key key, this.servico}) : super(key: key);
@@ -14,6 +20,8 @@ class ServicoReview extends StatefulWidget {
 }
 
 class ServicoReviewState extends State<ServicoReview> {
+  bool submitProgress = false;
+
   @override
   Widget build(BuildContext context) {
     return FormView(
@@ -28,24 +36,56 @@ class ServicoReviewState extends State<ServicoReview> {
             ),
             _buildReviewBody(),
             Spacer(),
-            _buildContinueButton()
+            _buildContinueButton(context)
           ],
         ),
       ),
     );
   }
 
-  void submit() {
-    print("submit!");
+  Future _submit(BuildContext context) async {
+    if (!submitProgress) {
+      setState(() {
+        submitProgress = true;
+      });
+      final service = Provider.of<ServicoService>(context, listen: false);
+
+      try {
+        Response response = await service.create(widget.servico);
+        if (response.statusCode == 200) {
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => Servicos()),
+              (r) => r.isFirst);
+        }
+      } catch (e) {
+        print(e);
+      }
+      setState(() {
+        submitProgress = false;
+      });
+    }
   }
 
-  Widget _buildContinueButton() {
+  Widget _buildContinueButton(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-      child: RoundedButton(
-        label: "Registrar",
-        onPressed: () {
-          submit();
+      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
+      child: GradientButton(
+        borderRadius: BorderRadius.circular(32.0),
+        child: submitProgress
+            ? FittedBox(
+                child: SpinKitThreeBounce(
+                    size: 30, color: Colors.white.withAlpha(100)),
+              )
+            : Text("Registrar",
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyText2
+                    .copyWith(color: Colors.white, fontSize: 16.0)),
+        startColor: Theme.of(context).primaryColor,
+        endColor: Theme.of(context).accentColor,
+        onPressed: () async {
+          await _submit(context);
         },
       ),
     );
