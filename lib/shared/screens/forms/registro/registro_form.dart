@@ -1,10 +1,13 @@
+import 'package:caveo/shared/models/usuario_model.dart';
 import 'package:caveo/shared/screens/forms/registro/registro_sucesso.dart';
+import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/utils/fieldset.dart';
 import 'package:caveo/shared/mixins/form_progress_wizard.dart';
 import 'package:caveo/shared/utils/input.dart';
 import 'package:caveo/shared/utils/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:provider/provider.dart';
 
 class RegistroForm extends StatefulWidget {
   @override
@@ -61,7 +64,20 @@ class _RegistroFormState extends State<RegistroForm>
   }
 
   @override
-  void onFormSubmit(BuildContext context) {
+  void onFormSubmit(BuildContext context) async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    final data = Usuario.fromJson({
+      "firstName": nome,
+      "email": email,
+      "password": senha,
+      "profile": UsuarioPerfil.fromJson({
+        "rg": rg,
+        "numero_documento": cpf,
+      }),
+    });
+
+    await authService.register(data);
+
     Navigator.push(
         context, MaterialPageRoute(builder: (context) => RegistroSucesso()));
   }
