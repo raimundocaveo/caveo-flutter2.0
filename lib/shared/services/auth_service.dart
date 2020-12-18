@@ -37,10 +37,22 @@ class AuthService {
     await clearTokens();
   }
 
-  Future<dynamic> verify() async {
-    final token = await accessToken();
-    Request request = Request(resource: "auth/verify", body: {"token": token});
+  Future<dynamic> verify({String token}) async {
+    final _token = token ?? await accessToken();
+    Request request = Request(resource: "auth/verify", body: {"token": _token});
     return client.post(request);
+  }
+
+  Future<bool> isAuthenticated() async {
+    try {
+      final token = await accessToken();
+      if(token == null) return false;
+      Response response = await verify(token: token);
+      return response.statusCode == 200;
+    } catch (e) {
+      print(e);
+      return false;
+    }
   }
 
   Future<dynamic> refresh() async {
