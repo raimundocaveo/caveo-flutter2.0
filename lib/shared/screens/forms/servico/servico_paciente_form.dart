@@ -1,25 +1,25 @@
 import 'package:caveo/shared/models/servico_model.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_convenio_form.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_description_form.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_subtipo_form.dart';
 import 'package:flutter/material.dart';
 
-class ServicoObservacaoForm extends ServicoDescriptionForm {
-  ServicoObservacaoForm({Key key, this.servico}) : super(key: key);
+class ServicoPacienteForm extends ServicoDescriptionForm {
+  ServicoPacienteForm({Key key, this.servico}) : super(key: key);
   final Servico servico;
   final String title = "Qual o paciente?";
 
   @override
-  ServicoObservacaoFormState createState() => ServicoObservacaoFormState();
+  ServicoPacienteFormState createState() => ServicoPacienteFormState();
 }
 
-class ServicoObservacaoFormState extends ServicoDescriptionFormState {
+class ServicoPacienteFormState extends ServicoDescriptionFormState {
   @override
   void submit() {
     Servico tempServico = widget.servico;
-    tempServico.observacoes = fieldController.text;
+    tempServico.paciente = fieldController.text;
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) => ServicoSubtipoForm(servico: tempServico)));
+            builder: (context) => ServicoConvenioForm(servico: tempServico)));
   }
 }

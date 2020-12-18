@@ -1,7 +1,9 @@
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/servico_model.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_convenio_form.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_observacao_form.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_paciente_form.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_plantao_form.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_subtipo_form.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
@@ -48,12 +50,12 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     print(tempServico.tipo.toJson());
 
     switch (widget.servico.tipo.descricao) {
-      case "Plantão":
+      case "Convênio":
         Navigator.push(
             context,
             MaterialPageRoute(
                 builder: (context) =>
-                    ServicoPlantaoForm(servico: tempServico)));
+                    ServicoPacienteForm(servico: tempServico)));
         break;
       default:
         Navigator.push(
@@ -95,10 +97,14 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                 style: Theme.of(context).textTheme.bodyText2.copyWith(
                     color: Theme.of(context).textTheme.headline3.color),
               ),
-              Text(
-                widget.servico.descricao ?? "",
-                style: Theme.of(context).textTheme.bodyText2.copyWith(
-                    color: Theme.of(context).textTheme.headline3.color),
+              SizedBox(width: 12.0),
+              Flexible(
+                child: Text(
+                  widget.servico.descricao ?? "",
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyText2.copyWith(
+                      color: Theme.of(context).textTheme.headline3.color),
+                ),
               ),
             ],
           ),

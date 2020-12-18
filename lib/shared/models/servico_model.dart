@@ -17,6 +17,7 @@ class Servico extends Model {
   Cliente cliente;
   Tipo tipo;
   Subtipo subtipo;
+  String paciente;
 
   Servico(
       {this.id,
@@ -30,7 +31,8 @@ class Servico extends Model {
       this.empresa,
       this.cliente,
       this.tipo,
-      this.subtipo});
+      this.subtipo,
+      this.paciente});
 
   Servico.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -40,6 +42,7 @@ class Servico extends Model {
     descricao = json['descricao'];
     observacoes = json['observacoes'];
     data = json['data'];
+    paciente = json['nome_paciente'];
     isFaturado = json['is_faturado'];
     empresa =
         json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
@@ -60,6 +63,7 @@ class Servico extends Model {
     data['observacoes'] = this.observacoes;
     data['data'] = this.data;
     data['is_faturado'] = this.isFaturado;
+    data['nome_paciente'] = this.paciente;
     if (this.empresa != null) {
       data['empresa'] = this.empresa.toJson();
     }

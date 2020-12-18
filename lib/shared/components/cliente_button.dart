@@ -1,4 +1,3 @@
-import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:flutter/material.dart';
 
 class ClienteButton extends StatelessWidget {

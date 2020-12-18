@@ -52,6 +52,9 @@ class ServicoReviewState extends State<ServicoReview> {
   }
 
   Widget _buildReviewBody() {
+    String subtipoTitle = widget.servico.tipo.descricao == "Plantão"
+        ? "Plantão"
+        : "Plano de saúde";
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Column(
@@ -62,9 +65,10 @@ class ServicoReviewState extends State<ServicoReview> {
                   ? "Paciente"
                   : "Hospital",
               value: widget.servico.cliente.nome),
-          SizedBox(height: 16.0),
           _buildReviewItem(title: "Serviço", value: widget.servico.descricao),
-          SizedBox(height: 16.0),
+          _buildReviewItem(title: "Paciente", value: widget.servico.paciente),
+          _buildReviewItem(
+              title: subtipoTitle, value: widget.servico.subtipo.descricao),
           _buildReviewItem(
               title: "Observações", value: widget.servico.observacoes)
         ],
@@ -102,26 +106,30 @@ class ServicoReviewState extends State<ServicoReview> {
   }
 
   Widget _buildReviewItem({String title, String value, IconData icon}) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: Theme.of(context).textTheme.caption),
-          SizedBox(height: 8.0),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              ..._buildRowIcon(icon),
-              Flexible(
-                child:
-                    Text(value, style: Theme.of(context).textTheme.bodyText2),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
+    if (value != null && value.isNotEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 12.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.caption),
+            SizedBox(height: 8.0),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                ..._buildRowIcon(icon),
+                Flexible(
+                  child:
+                      Text(value, style: Theme.of(context).textTheme.bodyText2),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    } else {
+      return Container();
+    }
   }
 
   List<Widget> _buildRowIcon(IconData icon) {
