@@ -37,6 +37,7 @@ flutter:
     - assets/onboarding_01.png
     - assets/onboarding_02.png
     - assets/onboarding_03.png
+    - assets/servico-empty.png
   fonts:
     - family: CaveoIcons
       fonts:

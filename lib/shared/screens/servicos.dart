@@ -1,4 +1,5 @@
 import 'package:caveo/shared/components/cliente_button.dart';
+import 'package:caveo/shared/components/empty_state.dart';
 import 'package:caveo/shared/components/servico_button.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
@@ -73,8 +74,7 @@ class ServicosState extends State<Servicos> with TickerProviderStateMixin {
                 child: _buildServicoButtonList(snapshot, service),
               );
             } else {
-              // return EmptyState();
-              return Container();
+              return EmptyState();
             }
           } else if (snapshot.hasError) {
             print(snapshot.error);
