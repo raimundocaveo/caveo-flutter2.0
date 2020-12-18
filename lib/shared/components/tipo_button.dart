@@ -1,4 +1,3 @@
-import 'package:caveo/shared/models/tipo_model.dart';
 import 'package:flutter/material.dart';
 
 class TipoButton extends StatelessWidget {

@@ -56,9 +56,10 @@ class _SignupState extends State<Signup>
 
   @override
   void onStepSubmit(BuildContext context, {int index}) {
-    print("STEP FINALIZADO: ${index}");
+    print("STEP FINALIZADO: $index");
   }
 
+  // ignore: unused_element
   Widget _buildFieldSet(String label, Widget field) {
     return Column(
       children: <Widget>[
@@ -78,6 +79,7 @@ class _SignupState extends State<Signup>
     );
   }
 
+  // ignore: unused_element
   InputDecoration _buildInputDecoration(String placehold) {
     return InputDecoration(
         hintText: placehold,
@@ -139,7 +141,8 @@ class _SignupState extends State<Signup>
           ),
           HelpBalloon(
               title: "Por que preciso dizer meu RG?",
-              content: "Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF"),
+              content:
+                  "Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF"),
         ]));
   }
 

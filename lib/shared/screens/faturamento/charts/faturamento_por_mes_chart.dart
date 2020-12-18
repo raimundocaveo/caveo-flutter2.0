@@ -77,7 +77,7 @@ class _FaturamentoPorMesChartState extends State<FaturamentoPorMesChart> {
                 isTouched: i == touchedIndex, barColor: barColor);
           default:
             return makeGroupData(6, 6.5,
-                isTouched: i == touchedIndex, barColor: barColor);;
+                isTouched: i == touchedIndex, barColor: barColor);
         }
       });
 

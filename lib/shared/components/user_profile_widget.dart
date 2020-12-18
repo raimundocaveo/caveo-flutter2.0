@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class UserProfileWidget extends StatefulWidget {
-  bool expanded;
+  final bool expanded;
 
   UserProfileWidget({Key key, this.expanded}) : super(key: key);
 
@@ -9,7 +9,7 @@ class UserProfileWidget extends StatefulWidget {
   _UserProfileWidgetState createState() => _UserProfileWidgetState();
 }
 
-class _UserProfileWidgetState extends State<UserProfileWidget> {  
+class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget buildCollapsed() {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
