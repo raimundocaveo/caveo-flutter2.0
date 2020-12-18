@@ -1,4 +1,5 @@
 import 'package:caveo/shared/components/gradient_button.dart';
+import 'package:caveo/shared/screens/forms/empresa/empresa_form.dart';
 import 'package:caveo/shared/screens/forms/registro/registro_form.dart';
 import 'package:caveo/shared/screens/main_view.dart';
 import 'package:caveo/shared/services/auth_service.dart';
@@ -107,7 +108,7 @@ class LoginState extends State<Login> {
           child: Text("Cadastre-se"),
           onPressed: () {
             Navigator.push(
-                context, MaterialPageRoute(builder: (context) => RegistroForm()));
+                context, MaterialPageRoute(builder: (context) => EmpresaForm()));
           },
         )
       ],

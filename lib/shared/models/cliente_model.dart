@@ -1,4 +1,3 @@
-import 'package:caveo/shared/models/empresa_model.dart';
 import 'package:caveo/shared/models/model.dart';
 
 class Cliente extends Model {

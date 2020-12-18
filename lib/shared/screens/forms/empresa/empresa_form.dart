@@ -1,11 +1,14 @@
 import 'package:caveo/shared/components/cnpj_detalhes.dart';
+import 'package:caveo/shared/models/cnpj_info_model.dart';
 import 'package:caveo/shared/screens/forms/empresa/empresa_sucesso.dart';
+import 'package:caveo/shared/services/ferramenta_service.dart';
 import 'package:caveo/shared/utils/fieldset.dart';
 import 'package:caveo/shared/mixins/form_progress_wizard.dart';
 import 'package:caveo/shared/utils/input.dart';
 import 'package:caveo/shared/utils/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:provider/provider.dart';
 
 class EmpresaForm extends StatefulWidget {
   @override
@@ -19,6 +22,7 @@ class _EmpresaFormState extends State<EmpresaForm>
   TextEditingController addressComplementController;
 
   String cnpj;
+  CNPJInfo cnpjInfo;
   String cep;
   String logradouro;
   String numero;
@@ -70,15 +74,18 @@ class _EmpresaFormState extends State<EmpresaForm>
   }
 
   @override
-  void onStepSubmit(BuildContext context, {int index}) {
-    setState(() {
-      validResponse = false;
-    });
+  void onStepSubmit(BuildContext context, {int index}) async {
+    if (index == 0) {
+      final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
+      final responseCNPJ = await ferramentaService.consultarCNPJ(cnpj);
+
+      setState(() {
+        cnpjInfo = responseCNPJ;
+      });
+    }
   }
 
   Widget _buildCNPJDetalhes(BuildContext context) {
-    double c_width = MediaQuery.of(context).size.width*0.8;
-
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,7 +98,9 @@ class _EmpresaFormState extends State<EmpresaForm>
                     .headline6
                     .copyWith(fontWeight: FontWeight.bold)),
           ),
-          CNPJDetalhes()
+          CNPJDetalhes(
+            cnpjInfo: cnpjInfo,
+          )
         ],
       ),
     );
@@ -211,6 +220,7 @@ class _EmpresaFormState extends State<EmpresaForm>
         textEditingController.text = cnpj;
         break;
       case 1:
+        validResponse = true;
         textEditingController.text = cep;
         break;
       case 2:
@@ -222,6 +232,7 @@ class _EmpresaFormState extends State<EmpresaForm>
 
   @override
   void resetForm(BuildContext context) {
+    validResponse = true;
     textEditingController.clear();
     FocusScope.of(context).requestFocus(FocusNode());
   }

@@ -1,4 +1,5 @@
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
+import 'package:caveo/shared/models/cnpj_info_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
@@ -7,7 +8,47 @@ class CNPJDetalhes extends StatelessWidget {
   final iconSize = 20.0;
   final textColor = Color(0xFF707070);
 
+  final CNPJInfo cnpjInfo;
+
+  CNPJDetalhes({this.cnpjInfo});
+
+  CNPJInfo get info {
+    return cnpjInfo;
+  }
+
+  String get endereco {
+    final linhas = [
+      info?.logradouro ?? "",
+      info?.numero ?? "",
+      info?.bairro ?? "",
+      info?.municipio ?? "",
+    ];
+
+    return linhas.join(", ");
+  }
+
   Widget _buildNome(BuildContext context) {
+    List<Widget> lines = [];
+
+    if (cnpjInfo?.fantasia != null && cnpjInfo.fantasia.isNotEmpty) {
+      lines.addAll([
+        Text(cnpjInfo?.fantasia,
+            style: Theme.of(context)
+                .textTheme
+                .bodyText1
+                .copyWith(fontWeight: FontWeight.bold)),
+        SizedBox(
+          height: 4,
+        ),
+      ]);
+    }
+
+    lines.add(Text(cnpjInfo?.nome ?? "",
+        style: Theme.of(context)
+            .textTheme
+            .caption
+            .copyWith(fontWeight: FontWeight.bold, color: textColor)));
+
     return _buildRow(context,
         icon: Icon(
           CaveoIcons.clientes,
@@ -16,21 +57,7 @@ class CNPJDetalhes extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text("Mario Empresa",
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyText1
-                    .copyWith(fontWeight: FontWeight.bold)),
-            SizedBox(
-              height: 4,
-            ),
-            Text("Clininca Moreira de Fortaleza LTDA",
-                style: Theme.of(context)
-                    .textTheme
-                    .caption
-                    .copyWith(fontWeight: FontWeight.bold, color: textColor))
-          ],
+          children: lines,
         ));
   }
 
@@ -63,13 +90,18 @@ class CNPJDetalhes extends StatelessWidget {
           size: iconSize,
         ),
         child: Text(
-          "Av. Sargento Herminio, 1662, Monte Castro, Fortaleza",
+          endereco,
           textAlign: TextAlign.left,
           style: TextStyle(color: textColor),
         ));
   }
 
   Widget _buildSituacao(BuildContext context) {
+    if (info == null) return Container();
+
+    String situacaoTexto = info.isAtivo ? "Ativo" : "Inativo";
+    Color situacaoCor = info.isAtivo ? Color(0xFF12C869) : Color(0xFFF24750);
+
     return _buildRow(context,
         icon: Icon(
           CaveoIcons.archive,
@@ -78,14 +110,21 @@ class CNPJDetalhes extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Text("Situação: ",style: TextStyle(color: textColor),),
-            Text("Ativo",style: TextStyle(color: Color(0xFF12C869)),)
+            Text(
+              "Situação: ",
+              style: TextStyle(color: textColor),
+            ),
+            Text(
+              situacaoTexto,
+              style: TextStyle(color: situacaoCor),
+            )
           ],
         ));
   }
 
   Widget _buildAtividades(BuildContext context) {
     return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         _buildAtividadePrincipal(context),
         _buildAtividadeSecundarias(context),
@@ -94,8 +133,9 @@ class CNPJDetalhes extends StatelessWidget {
   }
 
   Widget _buildAtividadePrincipal(BuildContext context) {
-    final text = Text(
-        "Atividades de atendimento em pronto-socorro e unidades hospitalares para atendimento a urgências",
+    Atividade atividade = info?.atividadePrincipal;
+
+    final text = Text(atividade?.text ?? "",
         style: Theme.of(context).textTheme.bodyText1);
 
     return _buildRow(context,
@@ -104,26 +144,29 @@ class CNPJDetalhes extends StatelessWidget {
           color: iconColor,
           size: iconSize,
         ),
-        child: Column(
-          children: [text],
-        ));
+        child: text);
   }
 
   Widget _buildAtividadeSecundarias(BuildContext context) {
-    return Column(
-      children: List.generate(7,
-          (index) => _buildAtividadeSecundariaRow(context, "Atividade $index")),
-    );
+    List<Atividade> atividades = info?.atividadesSecundarias;
+    List<Widget> elements = [];
+
+    atividades?.forEach((atividade) {
+      elements.add(_buildAtividadeSecundariaRow(context, atividade));
+    });
+
+    return Column(children: elements);
   }
 
-  Widget _buildAtividadeSecundariaRow(BuildContext context, String atividade) {
+  Widget _buildAtividadeSecundariaRow(
+      BuildContext context, Atividade atividade) {
     return _buildRow(context,
         icon: Icon(
           Icons.circle,
           color: iconColor,
           size: 7,
         ),
-        child: Text(atividade,
+        child: Text(atividade.text,
             style: Theme.of(context)
                 .textTheme
                 .caption
