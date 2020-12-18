@@ -1,6 +1,7 @@
+import 'dart:convert';
+
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/gradient_button.dart';
-import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/myself_model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/servicos.dart';
@@ -66,16 +67,17 @@ class ServicoReviewState extends State<ServicoReview> {
       print(tempServico.empresa.id);
       try {
         Response response = await service.create(widget.servico);
-        if (response.statusCode == 200) {
+        if (response.statusCode == 201) {
           setState(() {
             submitProgress = false;
             loadingBar.dismiss();
-            notifySuccess(context);
           });
+          await service.commitAdd(jsonDecode(response.toString()));
           Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => Servicos()),
               (r) => r.isFirst);
+          notifySuccess(context);
         }
       } catch (e) {
         print(e);
