@@ -1,8 +1,10 @@
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
+import 'package:caveo/shared/models/myself_model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/servicos.dart';
+import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:caveo/shared/utils/tipo_icon_map.dart';
@@ -49,7 +51,13 @@ class ServicoReviewState extends State<ServicoReview> {
         submitProgress = true;
       });
       final service = Provider.of<ServicoService>(context, listen: false);
+      final authService = Provider.of<AuthService>(context, listen: false);
+      Myself myself = await authService.myself();
 
+      Servico tempServico = widget.servico;
+      tempServico.empresa = myself.empresa;
+      print(tempServico.toJson());
+      print(tempServico.empresa.id);
       try {
         Response response = await service.create(widget.servico);
         if (response.statusCode == 200) {
@@ -60,10 +68,15 @@ class ServicoReviewState extends State<ServicoReview> {
         }
       } catch (e) {
         print(e);
+        submitProgress = false;
       }
       setState(() {
         submitProgress = false;
       });
+      Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => Servicos()),
+          (r) => r.isFirst);
     }
   }
 

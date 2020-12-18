@@ -18,6 +18,10 @@ class Servico extends Model {
   Tipo tipo;
   Subtipo subtipo;
   String paciente;
+  String empresaId;
+  String clienteId;
+  String tipoId;
+  String subtipoId;
 
   Servico(
       {this.id,
@@ -64,17 +68,17 @@ class Servico extends Model {
     data['data'] = this.data;
     data['is_faturado'] = this.isFaturado;
     data['nome_paciente'] = this.paciente;
-    if (this.empresa != null) {
-      data['empresa'] = this.empresa.toJson();
-    }
     if (this.cliente != null) {
-      data['cliente'] = this.cliente.toJson();
+      data['cliente_id'] = this.cliente.id;
     }
     if (this.tipo != null) {
-      data['tipo'] = this.tipo.toJson();
+      data['tipo_id'] = this.tipo.id;
     }
     if (this.subtipo != null) {
-      data['subtipo'] = this.subtipo.toJson();
+      data['subtipo_id'] = this.subtipo.id;
+    }
+    if (this.empresa != null) {
+      data['empresa_id'] = this.empresa.id;
     }
     data.removeWhere((key, value) => value == null);
     return data;
