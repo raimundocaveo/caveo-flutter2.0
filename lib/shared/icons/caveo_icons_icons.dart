@@ -46,4 +46,7 @@ class CaveoIcons {
   static const IconData eye = IconData(0xe816, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData historico = IconData(0xe817, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData search = IconData(0xe818, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData diurno = IconData(0xe819, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData noturno = IconData(0xe81a, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData vintequatrohoras = IconData(0xe81b, fontFamily: _kFontFam, fontPackage: _kFontPkg);
 }

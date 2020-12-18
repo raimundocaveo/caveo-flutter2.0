@@ -7,5 +7,8 @@ class TipoIcons {
     "Convênio": CaveoIcons.convenio,
     "Particular": CaveoIcons.particular,
     "Outros": CaveoIcons.outros,
+    "Diurno": CaveoIcons.diurno,
+    "Noturno": CaveoIcons.noturno,
+    "24 Horas": CaveoIcons.vintequatrohoras,
   };
 }
