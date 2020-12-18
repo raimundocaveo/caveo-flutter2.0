@@ -7,7 +7,7 @@ class QueryParameters {
   }
 
   bool equals(QueryParameters other) {
-    return params.entries == other.params.entries;
+    return params.entries.toString() == other.params.entries.toString();
   }
 
   String formatted() {
