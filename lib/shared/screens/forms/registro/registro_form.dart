@@ -1,3 +1,4 @@
+import 'package:caveo/shared/screens/forms/registro/registro_sucesso.dart';
 import 'package:caveo/shared/utils/fieldset.dart';
 import 'package:caveo/shared/mixins/form_progress_wizard.dart';
 import 'package:caveo/shared/utils/input.dart';
@@ -5,12 +6,12 @@ import 'package:caveo/shared/utils/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
-class Signup extends StatefulWidget {
+class RegistroForm extends StatefulWidget {
   @override
-  _SignupState createState() => _SignupState();
+  _RegistroFormState createState() => _RegistroFormState();
 }
 
-class _SignupState extends State<Signup>
+class _RegistroFormState extends State<RegistroForm>
     with TickerProviderStateMixin, FormProgressWizard {
   TextEditingController textEditingController;
   TextEditingController passwordController;
@@ -61,14 +62,12 @@ class _SignupState extends State<Signup>
 
   @override
   void onFormSubmit(BuildContext context) {
-    // TODO: implement onFormSubmit
-    print("SUBMETER FORMULÁRIO");
-    Navigator.pop(context);
+    Navigator.push(
+        context, MaterialPageRoute(builder: (context) => RegistroSucesso()));
   }
 
   @override
   void onStepSubmit(BuildContext context, {int index}) {
-    // TODO: implement onStepSubmit
     setState(() {
       validResponse = false;
     });
