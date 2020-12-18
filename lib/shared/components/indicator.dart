@@ -19,6 +19,7 @@ class Indicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: <Widget>[
         Container(
           width: size,
@@ -33,8 +34,7 @@ class Indicator extends StatelessWidget {
         ),
         Text(
           text,
-          style: TextStyle(
-              fontSize: 16, fontWeight: FontWeight.bold, color: textColor),
+          style: Theme.of(context).textTheme.caption.copyWith(color: textColor, fontWeight: FontWeight.bold)
         )
       ],
     );
