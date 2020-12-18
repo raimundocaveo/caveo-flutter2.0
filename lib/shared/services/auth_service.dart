@@ -1,4 +1,5 @@
 import 'package:caveo/shared/models/usuario_model.dart';
+import 'package:caveo/shared/models/myself_model.dart';
 import 'package:caveo/shared/repositories/apiclient.dart';
 import 'package:caveo/shared/repositories/request.dart';
 import 'package:dio/dio.dart';
@@ -36,6 +37,19 @@ class AuthService {
     }
 
     return response;
+  }
+
+  Future<Myself> myself() async {
+    String accessToken = "Bearer ${await AuthService.accessToken()}";
+    Request request = Request(
+        resource: "/auth/myself", headers: {"Authorization": accessToken});
+    Response response = await client.getSimple(request);
+
+    if (response.statusCode == 200) {
+      Myself myself = Myself.fromJson(response.data);
+      return myself;
+    }
+    return Myself();
   }
 
   Future<dynamic> logout() async {

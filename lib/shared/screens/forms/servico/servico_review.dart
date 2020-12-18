@@ -1,12 +1,16 @@
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
+import 'package:caveo/shared/models/myself_model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/servicos.dart';
+import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/services/servico_service.dart';
+import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:caveo/shared/utils/tipo_icon_map.dart';
 import 'package:dio/dio.dart';
+import 'package:flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
@@ -44,12 +48,22 @@ class ServicoReviewState extends State<ServicoReview> {
   }
 
   Future _submit(BuildContext context) async {
+    Flushbar loadingBar =
+        AlertUtils.notifyLoading(title: "Aguarde", message: "Salvando serviço");
+    loadingBar..show(context);
+
     if (!submitProgress) {
       setState(() {
         submitProgress = true;
       });
       final service = Provider.of<ServicoService>(context, listen: false);
+      final authService = Provider.of<AuthService>(context, listen: false);
+      Myself myself = await authService.myself();
 
+      Servico tempServico = widget.servico;
+      tempServico.empresa = myself.empresa;
+      print(tempServico.toJson());
+      print(tempServico.empresa.id);
       try {
         Response response = await service.create(widget.servico);
         if (response.statusCode == 200) {
@@ -60,11 +74,41 @@ class ServicoReviewState extends State<ServicoReview> {
         }
       } catch (e) {
         print(e);
+        submitProgress = false;
+        loadingBar.dismiss();
+        notifyFailure(context);
       }
       setState(() {
         submitProgress = false;
+        loadingBar.dismiss();
+        notifySuccess(context);
       });
+      Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => Servicos()),
+          (r) => r.isFirst);
     }
+  }
+
+  notifyFailure(BuildContext context) {
+    AlertUtils.notify(
+      context: context,
+      title: "Erro",
+      message: "Não foi possível registrar o serviço.",
+      color: Theme.of(context).errorColor,
+      icon: Icons.error,
+      iconColor: Theme.of(context).errorColor,
+    );
+  }
+
+  notifySuccess(BuildContext context) {
+    AlertUtils.notify(
+      context: context,
+      message: "Serviço registrado com sucesso.",
+      color: Theme.of(context).primaryColor,
+      icon: Icons.check,
+      iconColor: Theme.of(context).primaryColor,
+    );
   }
 
   Widget _buildContinueButton(BuildContext context) {
@@ -108,7 +152,7 @@ class ServicoReviewState extends State<ServicoReview> {
           _buildReviewItem(title: "Serviço", value: widget.servico.descricao),
           _buildReviewItem(title: "Paciente", value: widget.servico.paciente),
           _buildReviewItem(
-              title: subtipoTitle, value: widget.servico.subtipo.descricao),
+              title: subtipoTitle, value: widget.servico.subtipo?.descricao),
           _buildReviewItem(
               title: "Observações", value: widget.servico.observacoes)
         ],

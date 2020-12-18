@@ -1,3 +1,4 @@
+import 'package:caveo/shared/utils/string_utils.dart';
 import 'package:flutter/material.dart';
 
 class ClienteButton extends StatelessWidget {
@@ -51,14 +52,6 @@ class ClienteButton extends StatelessWidget {
     );
   }
 
-  String getInitials(String name) {
-    List<String> splitName = name.split(" ");
-    if (splitName.length > 1) {
-      return "${splitName[0][0]}${splitName[1][0]}".toUpperCase();
-    }
-    return "${name[0]}${name[1]}".toUpperCase();
-  }
-
   Container _buildIcon(BuildContext context, String nome) {
     return Container(
         width: 40.0,
@@ -67,7 +60,7 @@ class ClienteButton extends StatelessWidget {
             color: Color(0xffE9EEF6), borderRadius: BorderRadius.circular(8.0)),
         child: Center(
             child: Text(
-          getInitials(nome),
+          StringUtils.getInitials(nome),
           style: Theme.of(context)
               .textTheme
               .bodyText1

@@ -1,4 +1,5 @@
 import 'package:caveo/shared/models/model.dart';
+import 'package:caveo/shared/models/tipo_model.dart';
 
 class Subtipo extends Model {
   String id;
@@ -7,7 +8,7 @@ class Subtipo extends Model {
   String deletedAt;
   String descricao;
   bool isAtivo;
-  String tipo;
+  Tipo tipo;
 
   Subtipo(
       {this.id,
@@ -25,7 +26,7 @@ class Subtipo extends Model {
     deletedAt = json['deleted_at'];
     descricao = json['descricao'];
     isAtivo = json['is_ativo'];
-    tipo = json['tipo'];
+    tipo = json['tipo'] != null ? new Tipo.fromJson(json['tipo']) : null;
   }
 
   Map<String, dynamic> toJson() {
