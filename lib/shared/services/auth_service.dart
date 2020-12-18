@@ -1,3 +1,4 @@
+import 'package:caveo/shared/models/usuario_model.dart';
 import 'package:caveo/shared/models/myself_model.dart';
 import 'package:caveo/shared/repositories/apiclient.dart';
 import 'package:caveo/shared/repositories/request.dart';
@@ -17,7 +18,11 @@ class AuthService {
 
   AuthService({this.client});
 
-  Future<dynamic> register(String username, String name, String password) {}
+  Future<dynamic> register(Usuario usuario) async {
+    Request request = Request(resource: "auth/register", body: usuario.toJson());
+    Response response = await client.post(request);
+    return response;
+  }
 
   Future<dynamic> login(String username, String password) async {
     Request request = Request(
