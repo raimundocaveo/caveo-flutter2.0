@@ -4,7 +4,7 @@ import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:caveo/shared/models/myself_model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/screens/servicos.dart';
+import 'package:caveo/shared/screens/servicos/servicos_main.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
@@ -77,7 +77,7 @@ class ServicoReviewState extends State<ServicoReview> {
           await service.commitAdd(jsonDecode(response.toString()));
           Navigator.pushAndRemoveUntil(
               context,
-              MaterialPageRoute(builder: (context) => Servicos()),
+              MaterialPageRoute(builder: (context) => ServicosMain()),
               (r) => r.isFirst);
           notifySuccess(context);
         }

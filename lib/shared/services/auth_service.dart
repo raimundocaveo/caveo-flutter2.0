@@ -15,6 +15,7 @@ enum AuthenticationStatus {
 class AuthService {
   ApiClient client;
   final storage = FlutterSecureStorage();
+  Myself _myselfCache;
 
   AuthService({this.client});
 
@@ -40,15 +41,20 @@ class AuthService {
   }
 
   Future<Myself> myself() async {
+    if(_myselfCache != null) return _myselfCache;
+
     String accessToken = "Bearer ${await AuthService.accessToken()}";
-    Request request = Request(
-        resource: "/auth/myself", headers: {"Authorization": accessToken});
+    Request request = Request(resource: "/auth/myself", headers: {"Authorization": accessToken});
     Response response = await client.getSimple(request);
 
     if (response.statusCode == 200) {
       Myself myself = Myself.fromJson(response.data);
-      return myself;
+      _myselfCache = myself;
+      return _myselfCache;
+    } else {
+      _myselfCache = null;
     }
+
     return Myself();
   }
 

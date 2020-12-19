@@ -1,4 +1,3 @@
-import 'package:caveo/shared/components/cliente_button.dart';
 import 'package:caveo/shared/components/empty_state.dart';
 import 'package:caveo/shared/components/servico_button.dart';
 import 'package:caveo/shared/models/servico_model.dart';
@@ -9,14 +8,14 @@ import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class Servicos extends StatefulWidget {
-  Servicos({Key key}) : super(key: key);
+class ServicosMain extends StatefulWidget {
+  ServicosMain({Key key}) : super(key: key);
 
   @override
-  ServicosState createState() => ServicosState();
+  ServicosMainState createState() => ServicosMainState();
 }
 
-class ServicosState extends State<Servicos> with TickerProviderStateMixin {
+class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

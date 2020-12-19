@@ -4,6 +4,7 @@ import 'package:caveo/shared/models/model.dart';
 import 'package:caveo/shared/models/subtipo_model.dart';
 import 'package:caveo/shared/models/tipo_model.dart';
 
+enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO }
 class Servico extends Model {
   String id;
   String createdAt;
