@@ -4,6 +4,7 @@ import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
+import 'package:caveo/shared/screens/servicos/servico_item_list.dart';
 import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
@@ -139,18 +140,17 @@ class ServicosListState extends State<ServicosList>
       child: ListView.builder(
         itemCount: snapshot.data.length,
         itemBuilder: (BuildContext context, int index) {
-          return ServicoButton(
-            descricao: service.state[index].cliente.nome,
-            onPressed: () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => ServicoReview(
-                            servico: service.state[index],
-                            enableSubmit: false,
-                          )));
-            },
-          );
+          return ServicoItemList(
+              servico: service.state[index],
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => ServicoReview(
+                              servico: service.state[index],
+                              enableSubmit: false,
+                            )));
+              });
         },
       ),
     );
