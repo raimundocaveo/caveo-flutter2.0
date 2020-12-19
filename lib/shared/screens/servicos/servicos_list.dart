@@ -10,7 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class ServicosList extends StatefulWidget {
-  ServicosList({Key key}) : super(key: key);
+  final Map<String, dynamic> filterParams;
+
+  ServicosList({Key key, this.filterParams}) : super(key: key);
 
   @override
   ServicosListState createState() => ServicosListState();
@@ -57,11 +59,13 @@ class ServicosListState extends State<ServicosList>
               ],
             ),
           ),
-          body: TabBarView(children: [
-            buildServiceList(context, ServicoStatus.TODOS),
-            buildServiceList(context, ServicoStatus.FATURADO),
-            buildServiceList(context, ServicoStatus.NAO_FATURADO),
-          ],),
+          body: TabBarView(
+            children: [
+              buildServiceList(context, ServicoStatus.TODOS),
+              buildServiceList(context, ServicoStatus.FATURADO),
+              buildServiceList(context, ServicoStatus.NAO_FATURADO),
+            ],
+          ),
         ));
   }
 
@@ -78,11 +82,15 @@ class ServicosListState extends State<ServicosList>
     );
   }
 
-  Widget listBuilder(ServicoService service, ServicoStatus status) {
+  QueryParameters _prepareQueryParams(Map<String, dynamic> params) {
+    params.addAll(widget.filterParams);
+    return QueryParameters(params: params);
+  }
 
+  Widget listBuilder(ServicoService service, ServicoStatus status) {
     Map<String, dynamic> paramsMap = {};
 
-    switch(status) {
+    switch (status) {
       case ServicoStatus.TODOS:
         break;
       case ServicoStatus.FATURADO:
@@ -93,7 +101,7 @@ class ServicosListState extends State<ServicosList>
         break;
     }
 
-    QueryParameters params = QueryParameters(params: paramsMap);
+    QueryParameters params = _prepareQueryParams(paramsMap);
 
     return FutureBuilder<List<Servico>>(
         future: service.list(params: params),

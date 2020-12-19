@@ -38,8 +38,17 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     pattern.allMatches(text).forEach((match) => print(match.group(0)));
   }
 
+  Future<Request> prepareRequest(String resource, {Map<String, String> headers, dynamic body}) async {
+    dynamic accessToken = await this.tokens();
+    Map<String, String> _headers = {"Authorization": accessToken};
+    _headers.addAll(headers ?? {});
+
+    return Request(resource: resource, headers: _headers, body: body);
+  }
+
   Future fetch(QueryParameters params) async {
     String requestUrl = this.resource;
+    
     if (params != null && params.length() > 0) {
       lastUsedParameters = params;
       print("query parameters:");
@@ -48,19 +57,17 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
       print("no query parameters");
     }
 
-    dynamic accessToken = await this.tokens();
-    Request request =
-        Request(resource: requestUrl, headers: {"Authorization": accessToken});
+    Request request = await prepareRequest(requestUrl);
     dynamic response = await client.getAll(request);
+
     List<dynamic> rawList = response['data'];
     this.state = (rawList.map((item) => fromJson(item)).toList());
+    
     notifyListeners();
   }
 
   Future<T> find(String id) async {
-    dynamic accessToken = await this.tokens();
-    Request request = Request(
-        resource: this.resource, headers: {"Authorization": accessToken});
+    Request request = await prepareRequest(this.resource);
     dynamic response = await client.getById(request, id);
     return fromJson(response.data);
   }
@@ -84,31 +91,17 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   create(T entity) async {
-    dynamic accessToken = await this.tokens();
-    Request request = Request(
-        resource: this.resource,
-        body: entity.toJson(),
-        headers: {"Authorization": accessToken});
+    Request request = await prepareRequest(this.resource, body: entity.toJson());
     return client.post(request);
   }
 
   update(T entity) async {
-    print("entity id is ${entity.id}");
-    dynamic accessToken = await this.tokens();
-    Request request = Request(
-      resource: this.resource,
-      body: entity.toJson(),
-      headers: {"Authorization": accessToken},
-    );
+    Request request = await prepareRequest(this.resource, body: entity.toJson());
     return client.put(request, entity.id);
   }
 
   delete(String id) async {
-    dynamic accessToken = await this.tokens();
-    Request request = Request(
-      resource: this.resource,
-      headers: {"Authorization": accessToken},
-    );
+    Request request = await prepareRequest(this.resource);
     return client.delete(request, id);
   }
 }

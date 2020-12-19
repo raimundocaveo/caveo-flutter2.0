@@ -1,8 +1,9 @@
+import 'package:caveo/shared/components/card_button.dart';
 import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/components/servico_button.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
+import 'package:caveo/shared/screens/servicos/servicos_list.dart';
 import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
@@ -60,9 +61,9 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
   }
 
   Widget listBuilder(ServicoService service) {
-    return FutureBuilder<List<Servico>>(
-        future: service.list(),
-        builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
+    return FutureBuilder<List<ServicosPorMes>>(
+        future: service.fetchPorMes(),
+        builder: (context, AsyncSnapshot<List<ServicosPorMes>> snapshot) {
           if (snapshot.hasData) {
             List<Servico> items = service.state;
             if (items.length > 0) {
@@ -89,23 +90,28 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         });
   }
 
-  Widget _buildServicoButtonList(
-      AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
+  Widget _buildServicoButtonList(AsyncSnapshot<List<ServicosPorMes>> snapshot, ServicoService service) {
+    List<ServicosPorMes> items = snapshot.data;
+    
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.builder(
-        itemCount: snapshot.data.length,
+        itemCount: items.length,
         itemBuilder: (BuildContext context, int index) {
-          return ServicoButton(
-            descricao: service.state[index].cliente.nome,
+          final item = items[index];
+          return CardButton(
+            labelText: item.formattedMonth,
+            subtitleText: item.formattedTotal,
             onPressed: () {
               Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) => ServicoReview(
-                            servico: service.state[index],
-                            enableSubmit: false,
-                          )));
+                      builder: (context) => ServicosList(
+                        filterParams: {
+                          "data_after": item.firstDayOfMonthFormatted,
+                          "data_before": item.lastDayOfMonthFormatted,
+                        }
+                      )));
             },
           );
         },

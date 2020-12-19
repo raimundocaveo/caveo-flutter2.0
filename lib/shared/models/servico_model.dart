@@ -3,8 +3,11 @@ import 'package:caveo/shared/models/empresa_model.dart';
 import 'package:caveo/shared/models/model.dart';
 import 'package:caveo/shared/models/subtipo_model.dart';
 import 'package:caveo/shared/models/tipo_model.dart';
+import 'package:caveo/shared/utils/date_format_utils.dart';
+import 'package:intl/intl.dart';
 
 enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO }
+
 class Servico extends Model {
   String id;
   String createdAt;
@@ -82,6 +85,57 @@ class Servico extends Model {
       data['empresa_id'] = this.empresa.id;
     }
     data.removeWhere((key, value) => value == null);
+    return data;
+  }
+}
+
+class ServicosPorMes {
+  String month;
+  int total;
+
+  ServicosPorMes({this.month, this.total});
+
+  ServicosPorMes.fromJson(Map<String, dynamic> json) {
+    month = json['month'];
+    total = json['total'];
+  }
+
+  DateTime get date {
+    return DateTime.parse(month);
+  }
+
+  DateTime get firstDayOfMonth {
+    return date;
+  }
+
+  DateTime get lastDayOfMonth {
+    return new DateTime(firstDayOfMonth.year, firstDayOfMonth.month + 1, 0);
+  }
+
+  String _formatDate(DateTime dateTime) {
+    return DateFormat("yyyy-MM-dd").format(dateTime).toString();
+  }
+
+  String get firstDayOfMonthFormatted {
+    return _formatDate(firstDayOfMonth);
+  }
+
+  String get lastDayOfMonthFormatted {
+    return _formatDate(lastDayOfMonth);
+  }
+
+  String get formattedMonth {
+    return DateFormatUtils.yMMMM(month);
+  }
+
+  String get formattedTotal {
+    return "$total serviços cadastrados";
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['month'] = this.month;
+    data['total'] = this.total;
     return data;
   }
 }

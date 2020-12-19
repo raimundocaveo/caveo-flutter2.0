@@ -7,4 +7,16 @@ class DateFormatUtils {
     DateTime dateTime = DateTime.parse(date);
     return DateFormat.yMMMMd().format(dateTime).toString();
   }
+
+  static String yMMMM(String date) {
+    initializeDateFormatting("pt-BR");
+    DateTime dateTime = DateTime.parse(date);
+    return DateFormat.yMMMM("pt-BR").format(dateTime).toString();
+  }
+
+  static String yMd(String date) {
+    initializeDateFormatting("pt-BR");
+    DateTime dateTime = DateTime.parse(date);
+    return DateFormat.yMd("pt-BR").format(dateTime).toString();
+  }
 }
