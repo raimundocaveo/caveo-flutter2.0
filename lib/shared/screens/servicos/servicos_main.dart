@@ -65,13 +65,13 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         future: service.fetchPorMes(),
         builder: (context, AsyncSnapshot<List<ServicosPorMes>> snapshot) {
           if (snapshot.hasData) {
-            List<Servico> items = service.state;
+            List<ServicosPorMes> items = snapshot.data;
             if (items.length > 0) {
               return RefreshIndicator(
                 onRefresh: () async {
                   await service.refresh();
                 },
-                child: _buildServicoButtonList(snapshot, service),
+                child: _buildServicoButtonList(items),
               );
             } else {
               return EmptyState();
@@ -90,9 +90,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         });
   }
 
-  Widget _buildServicoButtonList(AsyncSnapshot<List<ServicosPorMes>> snapshot, ServicoService service) {
-    List<ServicosPorMes> items = snapshot.data;
-    
+  Widget _buildServicoButtonList(List<ServicosPorMes> items) {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.builder(

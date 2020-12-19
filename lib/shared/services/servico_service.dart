@@ -15,8 +15,9 @@ class ServicoService extends HttpEntityService<Servico> {
   Future<List<ServicosPorMes>> fetchPorMes({QueryParameters params}) async {
     Request request = await prepareRequest("/servicos/por-mes");
     dynamic response = await client.getSimple(request);
-    List<dynamic> rawList = response.data['data'];
-    return (rawList.map((item) => ServicosPorMes.fromJson(item)).toList());
+    List<dynamic> rawList = response.data['data'] ?? [];
+    List<ServicosPorMes> rows = (rawList.map((item) => ServicosPorMes.fromJson(item)).toList());
+    return rows;
   }
 
   Future<List<Servico>> fetchRecentes({QueryParameters params}) async {
