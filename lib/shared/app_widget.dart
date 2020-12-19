@@ -1,5 +1,6 @@
 import 'package:caveo/shared/screens/main_view.dart';
 import 'package:caveo/shared/screens/onboarding.dart';
+import 'package:caveo/shared/screens/splash.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -50,13 +51,16 @@ class CaveoApp extends StatelessWidget {
           _,
           snapshot,
         ) {
+
+          if(!snapshot.hasData) return Splash();
+
           if (snapshot.hasData && snapshot.data == true) {
-            print("login successful");
             return MainView();
           } else {
-            print("no tokens found");
             return Onboarding();
           }
+
+          
         },
       ),
     );
