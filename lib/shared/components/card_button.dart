@@ -23,7 +23,7 @@ class CardButton extends StatelessWidget {
   Container _buildCardButton(String descricao, BuildContext context) {
     return Container(
       height: 54.0,
-      margin: EdgeInsets.symmetric(horizontal: 24.0, vertical: 4.0),
+      margin: EdgeInsets.symmetric(vertical: 4.0),
       child: FlatButton(
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.0),
@@ -83,7 +83,7 @@ class CardButton extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(subtitle,
-          style: Theme.of(context).textTheme.caption.copyWith()),
+          style: Theme.of(context).textTheme.caption),
     );
   }
 

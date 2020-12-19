@@ -5,7 +5,13 @@ class DateFormatUtils {
   static String dMMMY(String date) {
     initializeDateFormatting("pt-BR");
     DateTime dateTime = DateTime.parse(date);
-    return DateFormat.yMMMMd().format(dateTime).toString();
+    return DateFormat.yMMMMd("pt-BR").format(dateTime).toString();
+  }
+
+  static String yMMMMd(String date) {
+    initializeDateFormatting("pt-BR");
+    DateTime dateTime = DateTime.parse(date);
+    return DateFormat.yMMMMd("pt-BR").format(dateTime).toString();
   }
 
   static String yMMMM(String date) {

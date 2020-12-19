@@ -1,5 +1,6 @@
 import 'package:caveo/shared/components/card_button.dart';
 import 'package:caveo/shared/components/empty_state.dart';
+import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
@@ -16,7 +17,8 @@ class ServicosMain extends StatefulWidget {
   ServicosMainState createState() => ServicosMainState();
 }
 
-class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixin {
+class ServicosMainState extends State<ServicosMain>
+    with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,16 +49,15 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         ],
         title: Text("Serviços"),
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Consumer<ServicoService>(
-            builder: (_, service, child) {
-              return Expanded(child: listBuilder(service));
-            },
-          ),
-        ],
-      ),
+      body: Consumer<ServicoService>(builder: (_, service, child) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: listRecentsBuilder(service)),
+            Expanded(flex: 2, child: listBuilder(service)),
+          ],
+        );
+      }),
     );
   }
 
@@ -90,9 +91,84 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         });
   }
 
-  Widget _buildServicoButtonList(List<ServicosPorMes> items) {
+  Widget listRecentsBuilder(ServicoService service) {
+    return FutureBuilder<List<Servico>>(
+        future: service.fetchRecentes(),
+        builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
+          if (snapshot.hasData) {
+            List<Servico> items = snapshot.data;
+            if (items.length > 0) {
+              return RefreshIndicator(
+                onRefresh: () async {
+                  await service.refresh();
+                },
+                child: _buildServicoRecentesList(items),
+              );
+            } else {
+              return EmptyState();
+            }
+          } else if (snapshot.hasError) {
+            print(snapshot.error);
+            // return ErrorState();
+            return Container();
+          } else {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[CircularProgressIndicator()],
+            );
+          }
+        });
+  }
+
+  Widget _buildListCard(BuildContext context, {String title, Widget child}) {
     return Padding(
-      padding: const EdgeInsets.only(top: 12.0),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            child: Text(title,
+                style:
+                    Theme.of(context).textTheme.caption.copyWith(fontSize: 16)),
+            margin: const EdgeInsets.only(bottom: 4),
+          ),
+          Expanded(child: child)
+        ],
+      ),
+    );
+  }
+
+  Widget _buildServicoRecentesList(List<Servico> items) {
+    return _buildListCard(
+      context,
+      title: "Mais recente",
+      child: ListView.builder(
+        itemCount: items.length,
+        itemBuilder: (BuildContext context, int index) {
+          final item = items[index];
+          return CardButton(
+            icon: Icon(CaveoIcons.historico, color: Theme.of(context).accentColor,),
+            labelText: item.dataFormatada,
+            subtitleText: item.cliente.nome,
+            onPressed: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          ServicoReview(servico: item, enableSubmit: false)));
+            },
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildServicoButtonList(List<ServicosPorMes> items) {
+    return _buildListCard(
+      context,
+      title: "Servicos",
       child: ListView.builder(
         itemCount: items.length,
         itemBuilder: (BuildContext context, int index) {
@@ -104,12 +180,10 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) => ServicosList(
-                        filterParams: {
-                          "data_after": item.firstDayOfMonthFormatted,
-                          "data_before": item.lastDayOfMonthFormatted,
-                        }
-                      )));
+                      builder: (context) => ServicosList(filterParams: {
+                            "data_after": item.firstDayOfMonthFormatted,
+                            "data_before": item.lastDayOfMonthFormatted,
+                          })));
             },
           );
         },

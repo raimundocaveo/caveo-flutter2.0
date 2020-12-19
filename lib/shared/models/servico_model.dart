@@ -42,6 +42,10 @@ class Servico extends Model {
       this.subtipo,
       this.paciente});
 
+  String get dataFormatada {
+    return DateFormatUtils.yMMMMd(data);
+  }
+
   Servico.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     createdAt = json['created_at'];
