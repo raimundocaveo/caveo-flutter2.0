@@ -6,6 +6,7 @@ import 'package:caveo/shared/models/myself_model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/servicos/servicos_main.dart';
 import 'package:caveo/shared/services/auth_service.dart';
+import 'package:caveo/shared/services/http_entity_service.dart';
 import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
@@ -68,13 +69,12 @@ class ServicoReviewState extends State<ServicoReview> {
       print(tempServico.toJson());
       print(tempServico.empresa.id);
       try {
-        Response response = await service.create(widget.servico);
-        if (response.statusCode == 201) {
+        HttpEntityResponse response = await service.create(widget.servico, autoCommit: true);
+        if (response.ok) {
           setState(() {
             submitProgress = false;
             loadingBar.dismiss();
           });
-          await service.commitAdd(jsonDecode(response.toString()));
           Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => ServicosMain()),

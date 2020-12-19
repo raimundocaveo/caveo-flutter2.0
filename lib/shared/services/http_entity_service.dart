@@ -3,7 +3,36 @@ import 'package:caveo/shared/repositories/apiclient.dart';
 import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/repositories/request.dart';
 import 'package:caveo/shared/services/auth_service.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+
+abstract class HttpEntityResponseBase<T extends Model> {
+  Response originalReponse;
+
+  HttpEntityResponseBase({@required this.originalReponse});
+
+  bool get ok {
+    int statusCode = this.originalReponse.statusCode ?? 0;
+    return statusCode >= 200 && statusCode < 300;
+  }
+
+  dynamic get rawData {
+    return this.originalReponse.data;
+  }
+}
+class HttpEntityResponse<T extends Model> extends HttpEntityResponseBase {
+  T entity;
+  Response originalReponse;
+
+  HttpEntityResponse({@required this.originalReponse, @required this.entity});
+}
+
+class HttpEntityListResponse<T extends Model> extends HttpEntityResponseBase {
+  List<T> entities;
+  Response originalReponse;
+
+  HttpEntityListResponse({@required this.originalReponse, @required this.entities});
+}
 
 abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   ApiClient client = ApiClient();
@@ -12,7 +41,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   T fromJson(Map<String, dynamic> json);
 
-  List<T> state;
+  List<T> state = [];
 
   QueryParameters lastUsedParameters;
 
@@ -22,8 +51,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   Future<List<T>> list({QueryParameters params}) async {
-    if (this.state == null ||
-        (params != null && !params.equals(lastUsedParameters))) {
+    if (this.state == null || this.state.length == 0 || (params != null && !params.equals(lastUsedParameters))) {
       await fetch(params);
     }
     return this.state;
@@ -72,14 +100,16 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     return fromJson(response.data);
   }
 
-  commitAdd(responseData) {
-    T entity = fromJson(responseData);
+  commitAdd(data) {
+    T entity = data;
+    if ((data is T) == false) entity = fromJson(data);
     state.insert(0, entity);
     notifyListeners();
   }
 
-  commitUpdate(responseData) {
-    T entity = fromJson(responseData);
+  commitUpdate(data) {
+    T entity = data;
+    if ((data is T) == false) entity = fromJson(data);
     int index = state.indexWhere((item) => item.id == entity.id);
     state[index] = entity;
     notifyListeners();
@@ -90,9 +120,16 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     notifyListeners();
   }
 
-  create(T entity) async {
+  Future<HttpEntityResponse> _doCreate(T entity) async {
     Request request = await prepareRequest(this.resource, body: entity.toJson());
-    return client.post(request);
+    Response response = await client.post(request);
+    return HttpEntityResponse(originalReponse: response, entity: fromJson(response.data));
+  }
+
+  create(T entity, {bool autoCommit = false}) async {
+    HttpEntityResponse response = await _doCreate(entity);
+    if(response.ok && autoCommit) commitAdd(response.entity);
+    return response;
   }
 
   update(T entity) async {
