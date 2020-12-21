@@ -11,7 +11,6 @@ import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:caveo/shared/utils/tipo_icon_map.dart';
-import 'package:dio/dio.dart';
 import 'package:flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';

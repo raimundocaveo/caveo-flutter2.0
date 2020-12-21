@@ -1,4 +1,3 @@
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:flutter/material.dart';
 

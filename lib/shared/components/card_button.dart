@@ -5,7 +5,7 @@ class CardButton extends StatelessWidget {
   final String labelText;
   final String subtitleText;
   final Widget trailing;
-  final Icon icon;
+  final Widget icon;
   final Function onPressed;
 
   const CardButton(
@@ -60,13 +60,19 @@ class CardButton extends StatelessWidget {
   }
 
   Widget _buildContent(BuildContext context) {
+    List<Widget> children = [];
+
+    if (this.labelText != null)
+      children.add(_buildLabel(this.labelText, context));
+
+    if (this.subtitleText != null) {
+      children.add(Spacer());
+      children.add(_buildSubtitle(this.subtitleText, context));
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildLabel(this.labelText, context),
-        Spacer(),
-        _buildSubtitle(this.subtitleText, context)
-      ],
+      children: children,
     );
   }
 
@@ -82,8 +88,7 @@ class CardButton extends StatelessWidget {
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle,
-          style: Theme.of(context).textTheme.caption),
+      child: Text(subtitle, style: Theme.of(context).textTheme.caption),
     );
   }
 
