@@ -55,7 +55,9 @@ class _TributosListState extends State<TributosList> {
         }
 
         if (!snapshot.hasData) {
-          return CircularProgressIndicator();
+          return Center(
+            child: CircularProgressIndicator(),
+          );
         }
 
         final items = snapshot.data;
@@ -76,7 +78,7 @@ class _TributosListState extends State<TributosList> {
 
   Widget _buildList(List<Tributo> items, TributoService service) {
     return Padding(
-        padding: const EdgeInsets.only(top: 12.0),
+        padding: const EdgeInsets.all(16),
         child: ListView.builder(
           itemCount: items.length,
           itemBuilder: (BuildContext context, int index) {
