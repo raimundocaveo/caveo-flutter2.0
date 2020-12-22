@@ -108,8 +108,10 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   commitUpdate(data) {
-    T entity = data;
+    T entity;
     if ((data is T) == false) entity = fromJson(data);
+    else entity = data;
+
     int index = state.indexWhere((item) => item.id == entity.id);
     state[index] = entity;
     notifyListeners();
@@ -132,9 +134,14 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     return response;
   }
 
-  update(T entity) async {
-    Request request = await prepareRequest(this.resource, body: entity.toJson());
+  update(T entity, {dynamic body}) async {
+    Request request = await prepareRequest(this.resource, body: body ?? entity.toJson());
     return client.put(request, entity.id);
+  }
+
+  patch(T entity, {dynamic body}) async {
+    Request request = await prepareRequest(this.resource, body: body ?? entity.toJson());
+    return client.patch(request, entity.id);
   }
 
   delete(String id) async {

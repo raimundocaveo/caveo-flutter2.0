@@ -2,7 +2,11 @@ import 'package:caveo/shared/components/dots_separator.dart';
 import 'package:caveo/shared/components/page_container.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/tributo_model.dart';
+import 'package:caveo/shared/utils/alert_utils.dart';
+import 'package:caveo/shared/utils/clipboard_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'dart:async';
 
 class TributoReview extends StatelessWidget {
   final Tributo tributo;
@@ -32,26 +36,45 @@ class TributoReview extends StatelessWidget {
   }
 
   Widget _buildInformations(BuildContext context) {
-    return Column(
-      children: [
-        _buildLine(context,
-            title: "Valor",
-            value: tributo.valorFormatado,
-            valueStyle: Theme.of(context).textTheme.bodyText1.copyWith(
-                fontWeight: FontWeight.bold, color: Color(0xFF0090FF))),
-        _buildDotedLine(context),
-        _buildLine(context, title: "Beneficiário", value: "Banco Bradesco S.A"),
-        _buildLine(context, title: "CNPJ", value: "01.123.456/0001-01"),
-        _buildLine(context,
-            title: "Emissor",
-            value: "Documento de Arrecadação do Simples Nacional"),
-        _buildLine(context, title: "Vencimento", value: "30/07/2020"),
-        _buildLine(context,
-            title: "Código do boleto",
-            value: "23793.38128 60041. 981444 48000 609205 1 84140000184832",
-            breakLine: true),
-      ],
-    );
+    List<Widget> rows = [
+      _buildLine(context,
+          title: "Valor",
+          value: tributo.valorFormatado,
+          valueStyle: Theme.of(context)
+              .textTheme
+              .bodyText1
+              .copyWith(fontWeight: FontWeight.bold, color: Color(0xFF0090FF))),
+      _buildDotedLine(context)
+    ];
+
+    if (tributo?.boletoBenefiarioNome != null || tributo?.descricao != null) {
+      rows.add(_buildLine(context,
+          title: "Beneficiário",
+          value: tributo.boletoBenefiarioNome ?? tributo.descricao));
+    }
+
+    if (tributo?.boletoBenefiarioCnpj != null) {
+      rows.add(_buildLine(context,
+          title: "CNPJ", value: tributo.boletoBenefiarioCnpj ?? ""));
+    }
+
+    if (tributo?.boletoBenefiarioEmissor != null) {
+      rows.add(_buildLine(context,
+          title: "Emissor", value: tributo.boletoBenefiarioEmissor ?? ""));
+    }
+
+    if (tributo?.boletoBenefiarioEmissor != null) {
+      rows.add(_buildLine(context, title: "Vencimento", value: "30/07/2020"));
+    }
+
+    if (tributo?.boletoLinhaDigitavel != null) {
+      rows.add(_buildLine(context,
+          title: "Código do boleto",
+          value: tributo.boletoLinhaDigitavel ?? "",
+          breakLine: true));
+    }
+
+    return Column(children: rows);
   }
 
   Widget _buildDotedLine(BuildContext context) {
@@ -65,22 +88,45 @@ class TributoReview extends StatelessWidget {
   }
 
   Widget _buildActionButtons(BuildContext context) {
+    List<Widget> buttons = [];
+
+    if (tributo.boletoLinhaDigitavel != null) {
+      buttons.add(RoundedButton(
+          label: "Copiar código de barras",
+          flat: true,
+          leftIcon: Icon(Icons.copy),
+          onPressed: () {
+            try {
+              ClipboardUtils.copy(tributo.boletoLinhaDigitavel);
+              AlertUtils.notifySuccess(
+                context: context,
+                message: "Código de barras copiado.",
+              );
+            } catch (e) {
+              print(e);
+              AlertUtils.notifySuccess(
+                context: context,
+                message: "Erro ao copiar o código de barras.",
+              );
+            }
+          }));
+
+      buttons.add(SizedBox(height: 16));
+    }
+
+    if (tributo.arquivo != null) {
+      buttons.add(RoundedButton(
+        label: "Gerar boleto",
+        onPressed: () async {
+          await _launchInBrowser(tributo.arquivo);
+        },
+      ));
+    }
+
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
       child: Column(
-        children: [
-          RoundedButton(
-            label: "Copiar código de barras",
-            flat: true,
-            leftIcon: Icon(Icons.copy)
-          ),
-          SizedBox(
-            height: 16,
-          ),
-          RoundedButton(
-            label: "Gerar boleto",
-          )
-        ],
+        children: buttons,
       ),
     );
   }
@@ -135,5 +181,20 @@ class TributoReview extends StatelessWidget {
         children: children,
       ),
     );
+  }
+
+  Future<void> _launchInBrowser(String url) async {
+    print("URL $url");
+
+    if (await canLaunch(url)) {
+      await launch(
+        url,
+        forceSafariVC: false,
+        forceWebView: false,
+        headers: <String, String>{'my_header_key': 'my_header_value'},
+      );
+    } else {
+      throw 'Could not launch $url';
+    }
   }
 }

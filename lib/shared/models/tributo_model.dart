@@ -3,7 +3,6 @@ import 'package:caveo/shared/models/empresa_model.dart';
 import 'package:caveo/shared/models/model.dart';
 import 'package:caveo/shared/utils/currency_format.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
-import 'package:intl/intl.dart';
 
 class Tributo extends Model {
   String id;
@@ -22,7 +21,10 @@ class Tributo extends Model {
   double desconto;
   double acrescimo;
   String observacoes;
-  String linhaDigitavel;
+  String boletoBenefiarioNome;
+  String boletoBenefiarioCnpj;
+  String boletoBenefiarioEmissor;
+  String boletoLinhaDigitavel;
   String arquivo;
   bool isPago;
 
@@ -43,7 +45,10 @@ class Tributo extends Model {
       this.desconto,
       this.acrescimo,
       this.observacoes,
-      this.linhaDigitavel,
+      this.boletoBenefiarioNome,
+      this.boletoBenefiarioCnpj,
+      this.boletoBenefiarioEmissor,
+      this.boletoLinhaDigitavel,
       this.arquivo,
       this.isPago});
 
@@ -78,7 +83,10 @@ class Tributo extends Model {
     desconto = json['desconto'];
     acrescimo = json['acrescimo'];
     observacoes = json['observacoes'];
-    linhaDigitavel = json['linha_digitavel'];
+    boletoBenefiarioNome = json['boleto_benefiario_nome'];
+    boletoBenefiarioCnpj = json['boleto_benefiario_cnpj'];
+    boletoBenefiarioEmissor = json['boleto_benefiario_emissor'];
+    boletoLinhaDigitavel = json['boleto_linha_digitavel'];
     arquivo = json['arquivo'];
     isPago = json['is_pago'];
   }
@@ -105,7 +113,10 @@ class Tributo extends Model {
     data['desconto'] = this.desconto;
     data['acrescimo'] = this.acrescimo;
     data['observacoes'] = this.observacoes;
-    data['linha_digitavel'] = this.linhaDigitavel;
+    data['boleto_benefiario_nome'] = this.boletoBenefiarioNome;
+    data['boleto_benefiario_cnpj'] = this.boletoBenefiarioCnpj;
+    data['boleto_benefiario_emissor'] = this.boletoBenefiarioEmissor;
+    data['boleto_linha_digitavel'] = this.boletoLinhaDigitavel;
     data['arquivo'] = this.arquivo;
     data['is_pago'] = this.isPago;
     return data;

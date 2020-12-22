@@ -73,6 +73,12 @@ class ApiClient {
     return response;
   }
 
+  Future<dynamic> patch(Request request, String id) async {
+    final response = await this.httpClient.patch("/${request.resource}/$id",
+        options: Options(headers: request.headers), data: request.body);
+    return response;
+  }
+
   Future<dynamic> post(Request request) async {
     final response = await this.httpClient.post("/${request.resource}",
         options: Options(headers: request.headers), data: request.body);

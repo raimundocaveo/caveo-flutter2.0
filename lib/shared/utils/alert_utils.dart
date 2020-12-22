@@ -3,6 +3,27 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class AlertUtils {
+  static void notifySuccess({BuildContext context, String message}) {
+    return AlertUtils.notify(
+      context: context,
+      message: message,
+      color: Theme.of(context).primaryColor,
+      icon: Icons.check,
+      iconColor: Theme.of(context).primaryColor,
+    );
+  }
+
+  static void notifyError({BuildContext context, String message, String title = "Error"}) {
+    return AlertUtils.notify(
+      context: context,
+      title: title,
+      message: message,
+      color: Theme.of(context).primaryColor,
+      icon: Icons.error,
+      iconColor: Theme.of(context).primaryColor,
+    );
+  }
+
   static void notify(
       {BuildContext context,
       String title,

@@ -40,8 +40,7 @@ class CardButton extends StatelessWidget {
           child: Row(
             children: [
               _buildIcon(context, descricao),
-              _buildContent(context),
-              Spacer(),
+              Expanded(child: _buildContent(context),),
               _buildTrailing(context),
             ],
           ),
@@ -88,7 +87,11 @@ class CardButton extends StatelessWidget {
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, style: Theme.of(context).textTheme.caption),
+      child: Text(
+        subtitle,
+        style: Theme.of(context).textTheme.caption,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 

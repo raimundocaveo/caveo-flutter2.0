@@ -20,6 +20,9 @@ class TributoItemList extends StatelessWidget {
         trailing: _buildActions(context),
         labelText: tributo.valorFormatado,
         subtitleText: tributo.descricao,
+        onPressed: () {
+          goToDetails(context);
+        },
       ),
     );
   }
@@ -29,31 +32,46 @@ class TributoItemList extends StatelessWidget {
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [Text(tributo.mes, style: textStyle), Text(tributo.ano, style: textStyle)],
+      children: [
+        Text(tributo.mes, style: textStyle),
+        Text(tributo.ano, style: textStyle)
+      ],
     );
   }
 
+  void goToDetails(BuildContext context) {
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) => TributoReview(tributo: tributo)));
+  }
+
   Widget _buildActions(BuildContext context) {
+    final iconColor = Color(0xFFBBC0C8);
+    final paidColor = Color(0xFF12C869);
     return Row(
       children: [
-        GestureDetector(
-          child: Icon(CaveoIcons.faturar),
-          onTap: () {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => TributoReview(tributo: tributo)));
+        IconButton(
+          icon: Icon(Icons.receipt, color: iconColor),
+          onPressed: () {
+            goToDetails(context);
           },
         ),
-        GestureDetector(
-          child: Icon(Icons.check_circle),
-          onTap: () {
-            showModalBottomSheet(
-                context: context,
-                elevation: 32,
-                builder: (BuildContext bc) {
-                  return TributoPagamentoAction(tributo: tributo);
-                });
+        IconButton(
+          icon: Icon(
+              tributo.isPago
+                  ? CaveoIcons.success
+                  : Icons.radio_button_unchecked,
+              color: tributo.isPago ? paidColor : iconColor),
+          onPressed: () {
+            if (!tributo.isPago) {
+              showModalBottomSheet(
+                  context: context,
+                  elevation: 32,
+                  builder: (BuildContext bc) {
+                    return TributoPagamentoAction(tributo: tributo);
+                  });
+            }
           },
         ),
       ],
