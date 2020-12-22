@@ -1,6 +1,7 @@
 import 'package:caveo/shared/components/card_button.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/tributo_model.dart';
+import 'package:caveo/shared/screens/tributos/tributo_pagamento.dart';
 import 'package:caveo/shared/screens/tributos/tributo_review.dart';
 import 'package:flutter/material.dart';
 
@@ -28,13 +29,11 @@ class TributoItemList extends StatelessWidget {
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [Text("Jun", style: textStyle), Text("2020", style: textStyle)],
+      children: [Text(tributo.mes, style: textStyle), Text(tributo.ano, style: textStyle)],
     );
   }
 
   Widget _buildActions(BuildContext context) {
-    final TextStyle textStyle = const TextStyle(color: Color(0xFF0090FF));
-
     return Row(
       children: [
         GestureDetector(
@@ -46,7 +45,17 @@ class TributoItemList extends StatelessWidget {
                     builder: (context) => TributoReview(tributo: tributo)));
           },
         ),
-        Icon(Icons.check_circle),
+        GestureDetector(
+          child: Icon(Icons.check_circle),
+          onTap: () {
+            showModalBottomSheet(
+                context: context,
+                elevation: 32,
+                builder: (BuildContext bc) {
+                  return TributoPagamentoAction(tributo: tributo);
+                });
+          },
+        ),
       ],
     );
   }

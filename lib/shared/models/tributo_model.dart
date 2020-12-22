@@ -1,6 +1,9 @@
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/empresa_model.dart';
 import 'package:caveo/shared/models/model.dart';
+import 'package:caveo/shared/utils/currency_format.dart';
+import 'package:caveo/shared/utils/date_format_utils.dart';
+import 'package:intl/intl.dart';
 
 class Tributo extends Model {
   String id;
@@ -45,7 +48,15 @@ class Tributo extends Model {
       this.isPago});
 
   String get valorFormatado {
-    return valor.toString();
+    return CurrencyFormat.money(valor);
+  }
+
+  String get mes {
+    return DateFormatUtils.monthAbbr(dataVencimento);
+  }
+
+  String get ano {
+    return DateFormatUtils.year(dataVencimento);
   }
 
   Tributo.fromJson(Map<String, dynamic> json) {

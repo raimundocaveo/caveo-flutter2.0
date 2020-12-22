@@ -1,5 +1,4 @@
 import 'package:caveo/shared/components/dots_separator.dart';
-import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/page_container.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/tributo_model.dart';
@@ -37,7 +36,7 @@ class TributoReview extends StatelessWidget {
       children: [
         _buildLine(context,
             title: "Valor",
-            value: "R\$ 2.567",
+            value: tributo.valorFormatado,
             valueStyle: Theme.of(context).textTheme.bodyText1.copyWith(
                 fontWeight: FontWeight.bold, color: Color(0xFF0090FF))),
         _buildDotedLine(context),

@@ -25,4 +25,22 @@ class DateFormatUtils {
     DateTime dateTime = DateTime.parse(date);
     return DateFormat.yMd("pt-BR").format(dateTime).toString();
   }
+
+  static String month(String date) {
+    initializeDateFormatting("pt-BR");
+    DateTime dateTime = DateTime.parse(date);
+    return DateFormat.MMMM("pt-BR").format(dateTime).toString();
+  }
+
+  static String monthAbbr(String date) {
+    initializeDateFormatting("pt-BR");
+    DateTime dateTime = DateTime.parse(date);
+    return DateFormat.MMM("pt-BR").format(dateTime).toString();
+  }
+
+  static String year(String date) {
+    initializeDateFormatting("pt-BR");
+    DateTime dateTime = DateTime.parse(date);
+    return DateFormat.y("pt-BR").format(dateTime).toString();
+  }
 }
