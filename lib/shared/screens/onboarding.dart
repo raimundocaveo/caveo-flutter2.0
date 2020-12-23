@@ -2,7 +2,9 @@ import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:caveo/shared/components/skip_button.dart';
 import 'package:caveo/shared/components/page_indicator.dart';
 import 'package:caveo/shared/screens/auth/login.dart';
+import 'package:caveo/shared/services/storage_service.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class Onboarding extends StatefulWidget {
   @override
@@ -33,13 +35,15 @@ class OnboardingState extends State<Onboarding> {
     });
   }
 
-  void goToMainView() {
+  void goToMainView(BuildContext context) async {
+    final storage = Provider.of<StorageService>(context, listen: false);
+    await storage.setValue(key: "onboard_showed", value: true);    
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Login()));
   }
 
-  void nextPage() {
+  void nextPage(BuildContext context) {
     if (currentIndex == 2) {
-      goToMainView();
+      goToMainView(context);
     } else {
       _pageController.nextPage(
           duration: Duration(milliseconds: 400), curve: Curves.easeInOutQuad);
@@ -54,7 +58,7 @@ class OnboardingState extends State<Onboarding> {
           margin: EdgeInsets.symmetric(horizontal: 16),
           child: SkipButton(
           onPressed: () {
-            goToMainView();
+            goToMainView(context);
           },
         ),
         )
@@ -103,7 +107,7 @@ class OnboardingState extends State<Onboarding> {
               startColor: Theme.of(context).primaryColor,
               endColor: Theme.of(context).accentColor,
               onPressed: () {
-                nextPage();
+                nextPage(context);
               },
             )
           ],

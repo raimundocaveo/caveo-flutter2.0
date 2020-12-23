@@ -2,8 +2,8 @@ import 'package:caveo/shared/models/usuario_model.dart';
 import 'package:caveo/shared/models/myself_model.dart';
 import 'package:caveo/shared/repositories/apiclient.dart';
 import 'package:caveo/shared/repositories/request.dart';
+import 'package:caveo/shared/services/storage_service.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 enum AuthenticationStatus {
   connected,
@@ -14,7 +14,7 @@ enum AuthenticationStatus {
 
 class AuthService {
   ApiClient client;
-  final storage = FlutterSecureStorage();
+  final storageService = StorageService();
   Myself _myselfCache;
 
   AuthService({this.client});
@@ -96,28 +96,27 @@ class AuthService {
   }
 
   static Future<String> accessToken() async {
-    final storage = FlutterSecureStorage();
-    return storage.read(key: "access_token");
+    final storage = StorageService();
+    return storage.getSecureValue(key: "access_token");
   }
 
   static Future<String> refreshToken() async {
-    final storage = FlutterSecureStorage();
-    return storage.read(key: "refresh_token");
+    final storage = StorageService();
+    return storage.getSecureValue(key: "refresh_token");
   }
 
   Future<void> saveTokens(String refresh, String access) async {
-    await storage.write(key: "refresh_token", value: refresh);
-    await storage.write(key: "access_token", value: access);
+    await storageService.setSecureValue(key: "refresh_token", value: refresh);
+    await storageService.setSecureValue(key: "access_token", value: access);
   }
 
   Future<void> clearTokens() async {
-    await storage.delete(key: "refresh_token");
-    await storage.delete(key: "access_token");
+    await storageService.deleteSecureValue(key: "refresh_token");
+    await storageService.deleteSecureValue(key: "access_token");
   }
 
   removeTokens() async {
-    final storage = FlutterSecureStorage();
-    await storage.delete(key: "access_token");
-    await storage.delete(key: "refresh_token");
+    await storageService.deleteSecureValue(key: "access_token");
+    await storageService.deleteSecureValue(key: "refresh_token");
   }
 }

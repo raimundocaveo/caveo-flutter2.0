@@ -3,6 +3,7 @@ import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:caveo/shared/services/fatura_service.dart';
 import 'package:caveo/shared/services/servico_service.dart';
+import 'package:caveo/shared/services/storage_service.dart';
 import 'package:caveo/shared/services/subtipo_service.dart';
 import 'package:caveo/shared/services/ferramenta_service.dart';
 import 'package:caveo/shared/services/tipo_service.dart';
@@ -16,6 +17,7 @@ class AppModule extends StatelessWidget {
     return MultiProvider(
       providers: [
         Provider<ApiClient>(create: (_) => ApiClient()),
+        Provider<StorageService>(create: (_) => StorageService()),
         Provider<AuthService>(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return AuthService(client: client);
