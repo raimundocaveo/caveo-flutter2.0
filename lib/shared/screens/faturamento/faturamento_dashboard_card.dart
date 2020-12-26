@@ -80,8 +80,10 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
     );
   }
 
-  Widget _buildFilterLabel() {
+  Widget _buildFilterLabel(AnalyticsFilterProvider filter) {
     Color filterColor = Color(0xFF003897);
+    final range = DateFilterModel.from(filter.start, filter.end);
+
     return Row(
       children: [
         Icon(
@@ -93,7 +95,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
           width: 2,
         ),
         Text(
-          "Últimos 3 meses",
+          range.title,
           style:
               Theme.of(context).textTheme.caption.copyWith(color: filterColor),
         ),
@@ -113,6 +115,8 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
     return Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
       return DateFilter(
         key: _dateFilterKey,
+        flex: 0,
+        child: _buildFilterLabel(filter),
         initialValue: DateFilterModel.from(filter.start, filter.end),
         onChanged: (dateFilterModel) {
           filter.change(

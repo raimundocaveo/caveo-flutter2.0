@@ -72,7 +72,7 @@ class FaturamentoAnalytics extends Model {
     final data = new List<ChartData>();
 
     if (this.totalGeral == 0) {
-      data.add(new ChartData(title: "Faturado", value: 0, color: zeroColor));
+      data.add(new ChartData(title: "Faturado", value: 1, color: zeroColor));
     } else {
       if (this.totalFaturado > 0)
         data.add(new ChartData(

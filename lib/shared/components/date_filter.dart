@@ -78,10 +78,12 @@ class DateFilterModel {
 
 
 class DateFilter extends StatefulWidget {
-  const DateFilter({Key key, this.onChanged, this.initialValue})
+  const DateFilter({Key key, this.child, this.flex = 1, this.onChanged, this.initialValue})
       : super(key: key);
   final ValueChanged<DateFilterModel> onChanged;
   final DateFilterModel initialValue;
+  final Widget child;
+  final int flex;
 
   @override
   _DateFilterState createState() =>
@@ -178,7 +180,7 @@ class _DateFilterState extends State<DateFilter> {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      flex: 1,
+      flex: widget.flex,
       child: FlatButton(
         onPressed: () => showModalBottomSheet(
             isScrollControlled: true,
@@ -211,7 +213,7 @@ class _DateFilterState extends State<DateFilter> {
                 borderRadius: BorderRadius.only(
                     topRight: Radius.circular(10),
                     topLeft: Radius.circular(10)))),
-        child: Row(
+        child: widget.child ?? Row(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
