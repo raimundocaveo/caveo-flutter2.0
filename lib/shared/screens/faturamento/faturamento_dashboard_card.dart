@@ -1,8 +1,11 @@
 import 'package:caveo/shared/components/page_indicator.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
+import 'package:caveo/shared/models/faturamento_analytics_model.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_geral_widget.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_por_mes_widget.dart';
+import 'package:caveo/shared/services/analytics_service.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class FaturamentoDashboardCard extends StatefulWidget {
   @override
@@ -128,17 +131,40 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
         padding: EdgeInsets.all(16),
         child: Column(children: [
           _buildHeader(),
-          Expanded(
-              child: PageView(
-                  onPageChanged: onChangedFunction,
-                  controller: _pageController,
-                  children: <Widget>[
-                FaturamentoGeralWidget(),
-                FaturamentoPorMesWidget()
-              ])),
+          _buildCharts(context),
           _buildPaginator()
         ]),
       ),
+    );
+  }
+
+  Widget _buildCharts(BuildContext context) {
+    AnalyticsService service = Provider.of<AnalyticsService>(context, listen: false);
+
+    return FutureBuilder(
+      future: service.faturamentoPorMes(),
+      builder: (BuildContext context, AsyncSnapshot<FaturamentoAnalytics> snapshot) {
+
+        if(snapshot.hasError) {          
+          print(snapshot.error);
+          return Center(child: Text("Error"),);
+        }
+
+        if(!snapshot.hasData) {
+          return Center(child: CircularProgressIndicator(),);
+        }
+
+        final data = snapshot.data;
+
+        return Expanded(
+            child: PageView(
+                onPageChanged: onChangedFunction,
+                controller: _pageController,
+                children: <Widget>[
+              FaturamentoGeralWidget(data: data),
+              FaturamentoPorMesWidget(data: data)
+            ]));
+      },
     );
   }
 }

@@ -1,9 +1,14 @@
+import 'package:caveo/shared/models/faturamento_analytics_model.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_por_mes_chart.dart';
 import 'package:caveo/shared/utils/text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 class FaturamentoPorMesWidget extends StatefulWidget {
+  final FaturamentoAnalytics data;
+
+  const FaturamentoPorMesWidget({Key key, @required this.data}) : super(key: key);
+
   @override
   _FaturamentoPorMesWidgetState createState() =>
       _FaturamentoPorMesWidgetState();
@@ -15,7 +20,9 @@ class _FaturamentoPorMesWidgetState extends State<FaturamentoPorMesWidget> {
     return Column(
       children: [
         _buildInformations(context),
-        FaturamentoPorMesChart(child: _buildInformations(context),),
+        FaturamentoPorMesChart(
+            child: _buildInformations(context),
+            data: widget.data.faturamentoPorMesChartData),
       ],
     );
   }
@@ -29,7 +36,7 @@ class _FaturamentoPorMesWidgetState extends State<FaturamentoPorMesWidget> {
           Row(
             children: [
               HideableText(
-                "R\$ 200.0001",
+                widget.data.totalGeralFormatado,
                 style: Theme.of(context)
                     .textTheme
                     .headline4

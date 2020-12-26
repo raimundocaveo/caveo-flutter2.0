@@ -1,6 +1,7 @@
 import 'package:caveo/shared/repositories/apiclient.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
+import 'package:caveo/shared/services/analytics_service.dart';
 import 'package:caveo/shared/services/fatura_service.dart';
 import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/services/storage_service.dart';
@@ -49,6 +50,10 @@ class AppModule extends StatelessWidget {
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return FaturaService(client: client);
+        }),
+        ChangeNotifierProvider(create: (context) {
+          final client = Provider.of<ApiClient>(context, listen: false);
+          return AnalyticsService(client: client);
         }),
       ],
       child: CaveoApp(),
