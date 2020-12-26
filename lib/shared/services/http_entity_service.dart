@@ -66,8 +66,14 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     pattern.allMatches(text).forEach((match) => print(match.group(0)));
   }
 
-  Future<Request> prepareRequest(String resource, {Map<String, String> headers, dynamic body}) async {
+  Future<Request> prepareRequest(String resource, {QueryParameters params, Map<String, String> headers, dynamic body}) async {
     dynamic accessToken = await this.tokens();
+
+    if (params != null && params.length() > 0) {
+      lastUsedParameters = params;
+      resource += "?${params.formatted()}";
+    }
+
     Map<String, String> _headers = {"Authorization": accessToken};
     _headers.addAll(headers ?? {});
 
@@ -76,15 +82,6 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   Future fetch(QueryParameters params) async {
     String requestUrl = this.resource;
-    
-    if (params != null && params.length() > 0) {
-      lastUsedParameters = params;
-      print("query parameters:");
-      requestUrl += "?${params.formatted()}";
-    } else {
-      print("no query parameters");
-    }
-
     Request request = await prepareRequest(requestUrl);
     dynamic response = await client.getAll(request);
 

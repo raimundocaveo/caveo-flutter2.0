@@ -1,6 +1,8 @@
+import 'package:caveo/shared/components/date_filter.dart';
 import 'package:caveo/shared/components/page_indicator.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/faturamento_analytics_model.dart';
+import 'package:caveo/shared/providers/analytics_filter_provider.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_geral_widget.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_por_mes_widget.dart';
 import 'package:caveo/shared/services/analytics_service.dart';
@@ -14,6 +16,8 @@ class FaturamentoDashboardCard extends StatefulWidget {
 }
 
 class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
+  final GlobalKey _dateFilterKey = GlobalKey(debugLabel: '_dateFilterStateKey');
+
   PageController _pageController;
   int currentIndex = 0;
 
@@ -106,22 +110,17 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   }
 
   Widget _buildFilterButton() {
-    return GestureDetector(
-      child: _buildFilterLabel(),
-      onTap: () async {
-        _showDatePicker(context);
-      },
-    );
-  }
-
-  _showDatePicker(BuildContext context) async {
-    DateTime datetime = await showDatePicker(
-      helpText: ("Confirme a data"),
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(2000, 1),
-      lastDate: DateTime.now(),
-    );
+    return Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
+      return DateFilter(
+        key: _dateFilterKey,
+        initialValue: DateFilterModel.from(filter.start, filter.end),
+        onChanged: (dateFilterModel) {
+          filter.change(
+              start: dateFilterModel.interval.start,
+              end: dateFilterModel.interval.end);
+        },
+      );
+    });
   }
 
   @override
@@ -139,32 +138,38 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   }
 
   Widget _buildCharts(BuildContext context) {
-    AnalyticsService service = Provider.of<AnalyticsService>(context, listen: false);
+    return Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
+      AnalyticsService service =Provider.of<AnalyticsService>(context, listen: false);
+      
+      return FutureBuilder(
+        future: service.faturamentoPorMes(params: filter.toQueryParameters()),
+        builder: (BuildContext context,
+            AsyncSnapshot<FaturamentoAnalytics> snapshot) {
+          if (snapshot.hasError) {
+            print(snapshot.error);
+            return Center(
+              child: Text("Error"),
+            );
+          }
 
-    return FutureBuilder(
-      future: service.faturamentoPorMes(),
-      builder: (BuildContext context, AsyncSnapshot<FaturamentoAnalytics> snapshot) {
+          if (!snapshot.hasData) {
+            return Center(
+              child: CircularProgressIndicator(),
+            );
+          }
 
-        if(snapshot.hasError) {          
-          print(snapshot.error);
-          return Center(child: Text("Error"),);
-        }
+          final data = snapshot.data;
 
-        if(!snapshot.hasData) {
-          return Center(child: CircularProgressIndicator(),);
-        }
-
-        final data = snapshot.data;
-
-        return Expanded(
-            child: PageView(
-                onPageChanged: onChangedFunction,
-                controller: _pageController,
-                children: <Widget>[
-              FaturamentoGeralWidget(data: data),
-              FaturamentoPorMesWidget(data: data)
-            ]));
-      },
-    );
+          return Expanded(
+              child: PageView(
+                  onPageChanged: onChangedFunction,
+                  controller: _pageController,
+                  children: <Widget>[
+                FaturamentoGeralWidget(data: data),
+                FaturamentoPorMesWidget(data: data)
+              ]));
+        },
+      );
+    });
   }
 }

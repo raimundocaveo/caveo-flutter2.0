@@ -1,3 +1,4 @@
+import 'package:caveo/shared/providers/analytics_filter_provider.dart';
 import 'package:caveo/shared/repositories/apiclient.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
@@ -19,6 +20,7 @@ class AppModule extends StatelessWidget {
       providers: [
         Provider<ApiClient>(create: (_) => ApiClient()),
         Provider<StorageService>(create: (_) => StorageService()),
+        ChangeNotifierProvider.value(value: AnalyticsFilterProvider()),
         Provider<AuthService>(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return AuthService(client: client);
