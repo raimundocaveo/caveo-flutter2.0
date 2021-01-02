@@ -1,6 +1,7 @@
 import 'package:caveo/shared/components/dots_separator.dart';
 import 'package:caveo/shared/components/page_container.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
+import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/tributo_model.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/clipboard_utils.dart';
@@ -38,6 +39,7 @@ class TributoReview extends StatelessWidget {
   Widget _buildInformations(BuildContext context) {
     List<Widget> rows = [
       _buildLine(context,
+          icon: CaveoIcons.money,
           title: "Valor",
           value: tributo.valorFormatado,
           valueStyle: Theme.of(context)
@@ -49,26 +51,33 @@ class TributoReview extends StatelessWidget {
 
     if (tributo?.boletoBenefiarioNome != null || tributo?.descricao != null) {
       rows.add(_buildLine(context,
+          icon: CaveoIcons.bank,
           title: "Beneficiário",
           value: tributo.boletoBenefiarioNome ?? tributo.descricao));
     }
 
     if (tributo?.boletoBenefiarioCnpj != null) {
       rows.add(_buildLine(context,
-          title: "CNPJ", value: tributo.boletoBenefiarioCnpj ?? ""));
+          icon: CaveoIcons.suitcase,
+          title: "CNPJ",
+          value: tributo.boletoBenefiarioCnpj ?? ""));
     }
 
     if (tributo?.boletoBenefiarioEmissor != null) {
       rows.add(_buildLine(context,
-          title: "Emissor", value: tributo.boletoBenefiarioEmissor ?? ""));
+          icon: CaveoIcons.bank,
+          title: "Emissor",
+          value: tributo.boletoBenefiarioEmissor ?? ""));
     }
 
     if (tributo?.boletoBenefiarioEmissor != null) {
-      rows.add(_buildLine(context, title: "Vencimento", value: "30/07/2020"));
+      rows.add(_buildLine(context,
+          icon: CaveoIcons.calendar, title: "Vencimento", value: "30/07/2020"));
     }
 
     if (tributo?.boletoLinhaDigitavel != null) {
       rows.add(_buildLine(context,
+          icon: CaveoIcons.archive_text,
           title: "Código do boleto",
           value: tributo.boletoLinhaDigitavel ?? "",
           breakLine: true));
@@ -146,9 +155,13 @@ class TributoReview extends StatelessWidget {
 
     List<Widget> children = [];
 
-    children.add(Icon(
-      icon ?? Icons.home,
-      color: grayColor,
+    children.add(Padding(
+      padding: EdgeInsets.symmetric(horizontal: 8),
+      child: Icon(
+        icon ?? Icons.home,
+        color: grayColor,
+        size: 16,
+      ),
     ));
 
     final _titleWidget = Text(

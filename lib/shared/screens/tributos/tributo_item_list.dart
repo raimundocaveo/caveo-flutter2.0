@@ -52,7 +52,7 @@ class TributoItemList extends StatelessWidget {
     return Row(
       children: [
         IconButton(
-          icon: Icon(Icons.receipt, color: iconColor),
+          icon: Icon(CaveoIcons.archive_text, color: iconColor),
           onPressed: () {
             goToDetails(context);
           },
@@ -60,8 +60,8 @@ class TributoItemList extends StatelessWidget {
         IconButton(
           icon: Icon(
               tributo.isPago
-                  ? CaveoIcons.success
-                  : Icons.radio_button_unchecked,
+                  ? CaveoIcons.checked
+                  : CaveoIcons.check_empty,
               color: tributo.isPago ? paidColor : iconColor),
           onPressed: () {
             if (!tributo.isPago) {

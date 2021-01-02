@@ -104,7 +104,7 @@ class CNPJDetalhes extends StatelessWidget {
 
     return _buildRow(context,
         icon: Icon(
-          CaveoIcons.archive,
+          CaveoIcons.archive_checked,
           color: iconColor,
           size: iconSize,
         ),
