@@ -3,6 +3,7 @@ import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:caveo/shared/models/nota_fiscal_modal.dart';
 import 'package:caveo/shared/models/servico_model.dart';
+import 'package:caveo/shared/utils/input.dart';
 import 'package:flutter/material.dart';
 import 'package:expandable/expandable.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -44,6 +45,13 @@ class _FaturaViewState extends State<FaturaView> {
           shrinkWrap: true,
           children: [
             _buildInformations(context),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: HelpBalloon(
+                  title: "Política de cancelamento",
+                  content:
+                      "De acordo com Lorem Ipsum, você pode cancelar sua Nota Fiscal até 5 após emití-lo."),
+            ),
             SizedBox(
               height: 48,
             )
@@ -103,7 +111,7 @@ class _FaturaViewState extends State<FaturaView> {
     if (widget.fatura.urlDownloadInvoice != null) {
       actions.add(_buildHeaderActionItem(context,
           label: "Recibo",
-          imagePath: "assets/xml.invoice",
+          imagePath: "assets/invoice.png",
           onPressed: () => doDownload(widget.fatura.urlDownloadInvoice)));
     }
 
@@ -477,7 +485,7 @@ class _FaturaViewState extends State<FaturaView> {
         Theme.of(context).textTheme.bodyText1.copyWith(color: blackColor);
     List<Widget> lines = [];
 
-    if(meioPagamento == null && formaRecebimento == null) return Container();
+    if (meioPagamento == null && formaRecebimento == null) return Container();
 
     if (meioPagamento != null) {
       lines.add(Text(

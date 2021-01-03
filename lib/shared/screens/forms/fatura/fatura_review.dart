@@ -1,6 +1,7 @@
 import 'package:caveo/shared/components/page_container.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
+import 'package:caveo/shared/screens/forms/fatura/fatura_cancelamento_action.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_view.dart';
 import 'package:flutter/material.dart';
 
@@ -31,18 +32,29 @@ class _FaturaReviewState extends State<FaturaReview> {
   }
 
   Widget _buildFloatingActionButton(BuildContext context) {
-    if (widget.fatura.isFaturado) {
+    Fatura fatura = widget.fatura;
+
+    if (fatura.hasNotaFiscal && fatura.isNotaAutorizada) {
       return Container(
-        padding: EdgeInsets.only(left: 32),
-        child: RoundedButton(
-            label: "Cancelar Nota Fiscal",
-            flat: true,
-            flatColor: Color(0xFFDF5060),
-            flatBorderColor: Color(0xFFDF5060),
-            flatTextColor: Colors.white)
-      );
+          padding: EdgeInsets.only(left: 32),
+          child: RoundedButton(
+              label: "Cancelar Nota Fiscal",
+              onPressed: () {
+                if (!fatura.isCancelado) {
+                  showModalBottomSheet(
+                      context: context,
+                      elevation: 32,
+                      builder: (BuildContext bc) {
+                        return FaturaCancelamentoAction(fatura: fatura);
+                      });
+                }
+              },
+              flat: true,
+              flatColor: Color(0xFFDF5060),
+              flatBorderColor: Color(0xFFDF5060),
+              flatTextColor: Colors.white));
     }
-    
+
     return Container();
   }
 }

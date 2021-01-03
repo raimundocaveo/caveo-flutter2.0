@@ -102,7 +102,7 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
     } catch (e) {
       print(e);
 
-      AlertUtils.notifySuccess(
+      AlertUtils.notifyError(
         context: context,
         message: "Erro ao atualizar o tributo.",
       );
