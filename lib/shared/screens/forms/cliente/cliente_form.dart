@@ -1,0 +1,187 @@
+import 'package:caveo/shared/utils/alert_utils.dart';
+import 'package:caveo/shared/utils/fieldset.dart';
+import 'package:caveo/shared/mixins/form_progress_wizard.dart';
+import 'package:caveo/shared/utils/input.dart';
+import 'package:caveo/shared/utils/validators.dart';
+import 'package:flushbar/flushbar.dart';
+import 'package:flutter/material.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+
+class ClienteForm extends StatefulWidget {
+  @override
+  _ClienteFormState createState() => _ClienteFormState();
+}
+
+class _ClienteFormState extends State<ClienteForm>
+    with TickerProviderStateMixin, FormProgressWizard {
+  TextEditingController textEditingController;
+  TextEditingController passwordController;
+  TextEditingController passwordConfirmationController;
+
+  String documento;
+  String nomeResponsavel;
+  String telefone;
+  String email;
+
+  final cpfFormatter = MaskTextInputFormatter(
+      mask: '###.###.###-##', filter: {"#": RegExp(r'[0-9]')});
+  final cnpjFormatter = MaskTextInputFormatter(
+      mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
+  final checkChar = new RegExp(r'[a-zA-Z]+');
+  final checkNum = new RegExp(r'[0-9]+');
+
+  @override
+  void initState() {
+    super.initState();
+    textEditingController = new TextEditingController();
+    passwordController = new TextEditingController();
+    passwordConfirmationController = new TextEditingController();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return buildFormWizardContainer(context);
+  }
+
+  @override
+  List<Function(BuildContext context)> getFormWizardWidgets() {
+    return [
+      (context) => _buildDocumentField(context),
+      (context) => _buildEmailField(context),
+    ];
+  }
+
+  @override
+  void applyState(Function callback) {
+    setState(() {
+      callback();
+    });
+  }
+
+  @override
+  void onFormSubmit(BuildContext context) async {
+    Flushbar loadingBar = AlertUtils.notifyLoading(
+        title: "Aguarde", message: "Cadastrando cliente");
+
+    loadingBar..show(context);
+    try {
+      notifySuccess(context);
+    } catch (e) {
+      notifyFailure(context, "Não foi possível cadastrar o cliente");
+    } finally {
+      loadingBar.dismiss();
+    }
+  }
+
+  notifyFailure(BuildContext context, String message) {
+    AlertUtils.notify(
+      context: context,
+      title: "Erro",
+      message: message,
+      color: Theme.of(context).errorColor,
+      icon: Icons.error,
+      iconColor: Theme.of(context).errorColor,
+    );
+  }
+
+  notifySuccess(BuildContext context) {
+    AlertUtils.notify(
+      context: context,
+      message: "Cliente cadastrado.",
+      color: Theme.of(context).primaryColor,
+      icon: Icons.check,
+      iconColor: Theme.of(context).primaryColor,
+    );
+  }
+
+  @override
+  void onStepSubmit(BuildContext context, {int index}) {
+    setState(() {
+      validResponse = false;
+    });
+  }
+
+  Widget _buildDocumentField(BuildContext context) {
+    return FieldSet(
+      label: "Cadastre seu cliente, pode ser uma pessoa, clínica ou hospital",
+      child: ClearableInput(
+        labelText: "",
+        hint: "CPF ou CNPJ",
+        inputFormatters: [cpfFormatter],
+        controller: textEditingController,
+        validator: (String value) {
+          if (value.isEmpty || value.length < 11) {
+            return "Digite um CPF ou CNPJ valido";
+          }
+          if (value.length != 11 && !Validator.isCPF(value)) {
+            return "CPF inválido";
+          }
+          if (value.length != 14 && !Validator.isCNPJ(value)) {
+            return "CNPJ inválido";
+          }
+        },
+        onSaved: (String value) async {
+          setState(() {
+            documento = value;
+            validResponse = Validator.isCPF(value);
+          });
+        },
+      ),
+    );
+  }
+
+  Widget _buildEmailField(BuildContext context) {
+    return FieldSet(
+      label: "Qual o email?",
+      child: ClearableInput(
+        labelText: "",
+        hint: "nome@email.com",
+        controller: textEditingController,
+        validator: (String value) {
+          if (value.isEmpty) {
+            return "Digite o email";
+          }
+
+          if (!Validator.isEmail(value)) {
+            return "Email inválido";
+          }
+        },
+        onSaved: (String value) async {
+          setState(() {
+            email = value;
+            validResponse = Validator.isEmail(value);
+          });
+        },
+      ),
+    );
+  }
+
+  @override
+  void initializeForm(BuildContext context, {int index}) {
+    switch (index) {
+      case 0:
+        textEditingController.text = documento;
+        break;
+      case 1:
+        textEditingController.text = nomeResponsavel;
+        break;
+      case 2:
+        textEditingController.text = email;
+        break;
+      case 3:
+        textEditingController.text = telefone;
+        break;
+    }
+  }
+
+  @override
+  void resetForm(BuildContext context) {
+    textEditingController.clear();
+    FocusScope.of(context).requestFocus(FocusNode());
+  }
+
+  @override
+  String getFormTitle() {
+    return "Cadastro de cliente";
+  }
+}

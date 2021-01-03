@@ -3,6 +3,7 @@ import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/repositories/query_parameters.dart';
+import 'package:caveo/shared/screens/forms/cliente/cliente_form.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_description_form.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_plantao_form.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
@@ -25,7 +26,39 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
     return FormView(
       content: Consumer<ClienteService>(
         builder: (_, service, child) {
-          return Expanded(child: listBuilder(service));
+          return Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: Row(
+                    children: [
+                      Flexible(
+                          child: TextFormField(
+                        decoration: InputDecoration(
+                            hintText: "busque por nome",
+                            prefixIcon: IconButton(
+                              onPressed: () {},
+                              icon: Icon(Icons.search),
+                            ),
+                            suffixIcon: IconButton(
+                              onPressed: () {
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => ClienteForm()));
+                              },
+                              icon: Icon(Icons.add),
+                            )),
+                      ))
+                    ],
+                  ),
+                ),
+                Expanded(child: listBuilder(service)),
+              ],
+            ),
+          );
         },
       ),
       title: "Selecione ou busque o $customerType",
