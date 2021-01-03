@@ -168,12 +168,16 @@ class ServicosMainState extends State<ServicosMain>
   Widget _buildServicoButtonList(List<ServicosPorMes> items) {
     return _buildListCard(
       context,
-      title: "Servicos",
+      title: "Serviços",
       child: ListView.builder(
         itemCount: items.length,
         itemBuilder: (BuildContext context, int index) {
           final item = items[index];
           return CardButton(
+            icon: Text(
+              item.formattedMonthAbbr,
+              style: TextStyle(color: Color(0xFF0090FF)),
+            ),
             labelText: item.formattedMonth,
             subtitleText: item.formattedTotal,
             onPressed: () {

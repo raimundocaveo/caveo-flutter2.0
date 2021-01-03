@@ -150,22 +150,29 @@ class ServicosListState extends State<ServicosList>
 
   Widget _buildServicoButtonList(
       AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
+    List<Widget> values = [];
+
+    snapshot.data.forEach((item) {
+      values.add(ServicoItemList(
+          servico: item,
+          onPressed: () {
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => ServicoReview(
+                          servico: item,
+                          enableSubmit: false,
+                        )));
+          }));
+      values.add(Divider());
+    });
+
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.builder(
-        itemCount: snapshot.data.length,
+        itemCount: values.length,
         itemBuilder: (BuildContext context, int index) {
-          return ServicoItemList(
-              servico: service.state[index],
-              onPressed: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => ServicoReview(
-                              servico: service.state[index],
-                              enableSubmit: false,
-                            )));
-              });
+          return values[index];
         },
       ),
     );
