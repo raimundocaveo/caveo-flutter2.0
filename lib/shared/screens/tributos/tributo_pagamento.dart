@@ -70,6 +70,9 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
             child: RoundedButton(
           label: "Cancelar",
           flat: true,
+          onPressed: () {
+            Navigator.pop(context);
+          },
         )),
         SizedBox(
           width: 16,

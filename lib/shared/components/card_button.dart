@@ -7,13 +7,15 @@ class CardButton extends StatelessWidget {
   final Widget trailing;
   final Widget icon;
   final Function onPressed;
+  final bool borderless;
 
   const CardButton(
       {this.labelText,
       this.subtitleText,
       this.onPressed,
       this.trailing,
-      this.icon});
+      this.icon,
+      this.borderless = false});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class CardButton extends StatelessWidget {
       height: 54.0,
       margin: EdgeInsets.symmetric(vertical: 4.0),
       child: FlatButton(
-        shape: RoundedRectangleBorder(
+        shape: borderless ? null : RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.0),
             side: BorderSide(color: Colors.black12)),
         padding: EdgeInsets.zero,
