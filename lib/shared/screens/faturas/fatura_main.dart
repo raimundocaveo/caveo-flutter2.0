@@ -176,8 +176,19 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         itemBuilder: (BuildContext context, int index) {
           final item = items[index];
           return CardButton(
+            icon: Text(
+              item.formattedMonthAbbr,
+              style: TextStyle(color: Color(0xFF0090FF)),
+            ),
             labelText: item.formattedMonth,
-            subtitleText: item.formattedTotal,
+            trailing: Row(
+              children: [
+                Text(item.formattedValor,
+                    style: Theme.of(context).textTheme.bodyText1.copyWith(
+                        fontWeight: FontWeight.bold, color: Color(0xFF0090FF))),
+                CardButton.getChevronRightIcon()
+              ],
+            ),
             onPressed: () {
               Navigator.push(
                   context,

@@ -40,7 +40,9 @@ class CardButton extends StatelessWidget {
           child: Row(
             children: [
               _buildIcon(context, descricao),
-              Expanded(child: _buildContent(context),),
+              Expanded(
+                child: _buildContent(context),
+              ),
               _buildTrailing(context),
             ],
           ),
@@ -49,13 +51,16 @@ class CardButton extends StatelessWidget {
     );
   }
 
+  static Icon getChevronRightIcon() {
+    return Icon(
+      Icons.chevron_right,
+      size: 24.0,
+      color: Colors.black26,
+    );
+  }
+
   Widget _buildTrailing(BuildContext context) {
-    return this.trailing ??
-        Icon(
-          Icons.chevron_right,
-          size: 24.0,
-          color: Colors.black26,
-        );
+    return this.trailing ?? getChevronRightIcon();
   }
 
   Widget _buildContent(BuildContext context) {
@@ -70,6 +75,7 @@ class CardButton extends StatelessWidget {
     }
 
     return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: children,
     );

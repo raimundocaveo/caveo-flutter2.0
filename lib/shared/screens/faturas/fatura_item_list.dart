@@ -23,8 +23,7 @@ class FaturaItemList extends StatelessWidget {
           child: Row(
             children: [
               _buildIcon(context),
-              _buildContent(context),
-              Spacer(),
+              Expanded(child: _buildContent(context),),
               _buildTrailing(context),
             ],
           ),
@@ -34,45 +33,63 @@ class FaturaItemList extends StatelessWidget {
   }
 
   Widget _buildIcon(BuildContext context) {
-    return Icon(
-      Icons.query_builder,
-      size: 24.0,
-      color: Colors.black12,
-    );
+    return Container(
+        width: 40.0,
+        height: 40.0,
+        decoration: BoxDecoration(
+            color: fatura.style.color.withOpacity(0.15),
+            borderRadius: BorderRadius.circular(8.0)),
+        child: Center(
+            child: Icon(
+          fatura.style.icon,
+          size: 24.0,
+          color: fatura.style.color,
+        )));
   }
 
   Widget _buildContent(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel(fatura.dataEmissaoFormatada, context),
+        _buildLabel(fatura.cliente.nome, context),
         Spacer(),
-        _buildSubtitle(fatura.cliente.nome, context)
+        _buildSubtitle(fatura.dataEmissaoFormatada, context)
       ],
     );
   }
 
-  Padding _buildLabel(String label, BuildContext context) {
+  Padding _buildLabel(String label, BuildContext context,
+      {TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(label,
-          style:
-              Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context)
+              .textTheme
+              .bodyText1
+              .copyWith(fontSize: 16.0)
+              .merge(textStyle)),
     );
   }
 
-  Padding _buildSubtitle(String subtitle, BuildContext context) {
+  Padding _buildSubtitle(String subtitle, BuildContext context,
+      {TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, style: Theme.of(context).textTheme.caption),
+      child: Text(subtitle,
+          style: Theme.of(context).textTheme.caption.merge(textStyle)),
     );
   }
 
   Widget _buildTrailing(BuildContext context) {
-    return Icon(
-      Icons.chevron_right,
-      size: 24.0,
-      color: Colors.black26,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        _buildLabel(fatura.valorServicosFormatado, context,
+            textStyle: TextStyle(color: fatura.style.color)),
+        Spacer(),
+        _buildSubtitle(fatura.formattedCountServicos, context)
+      ],
     );
   }
 }

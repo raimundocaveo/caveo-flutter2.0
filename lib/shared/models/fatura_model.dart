@@ -4,6 +4,7 @@ import 'package:caveo/shared/models/model.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/utils/currency_format.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class FormaRecebimento extends Model {
@@ -108,6 +109,13 @@ enum FaturaStatus {
   ERROR
 }
 
+class FaturaStyle {
+  final IconData icon;
+  final Color color;
+
+  FaturaStyle({this.icon, this.color});
+}
+
 class Fatura extends Model {
   String id;
   String createdAt;
@@ -176,6 +184,44 @@ class Fatura extends Model {
 
   String get valorServicosFormatado {
     return CurrencyFormat.money(valorServicos);
+  }
+
+  String get formattedCountServicos {
+    return "${servicos.length} serviços";
+  }
+
+  FaturaStatus get statusEnum {
+    switch(status) {
+      case "FATURADO": return FaturaStatus.FATURADO;
+      case "NAO_FATURADO": return FaturaStatus.NAO_FATURADO;
+      case "FATURAMENTO_SOLICITADO": return FaturaStatus.FATURAMENTO_SOLICITADO;
+      case "CANCELAMENTO_SOLICITADO": return FaturaStatus.CANCELAMENTO_SOLICITADO;
+      case "ERROR_CANCELAMENTO": return FaturaStatus.ERROR_CANCELAMENTO;
+      case "CANCELADO": return FaturaStatus.CANCELADO;
+      case "ERROR": return FaturaStatus.ERROR;
+      default: return FaturaStatus.NAO_FATURADO;
+    }
+  }
+
+  FaturaStyle get style {
+    switch(statusEnum) {
+      case FaturaStatus.FATURADO:
+        return FaturaStyle(icon: Icons.check_circle, color: Color(0xFF12C869));
+      case FaturaStatus.FATURAMENTO_SOLICITADO:
+        return FaturaStyle(icon: Icons.query_builder, color: Color(0xFFFFBB00));
+      case FaturaStatus.CANCELAMENTO_SOLICITADO:
+        return FaturaStyle(icon: Icons.remove_circle, color: Color(0xFF77869E));
+      case FaturaStatus.CANCELADO:
+        return FaturaStyle(icon: Icons.remove_circle, color: Color(0xFF39404A));
+      case FaturaStatus.ERROR_FATURAMENTO:
+      case FaturaStatus.ERROR_CANCELAMENTO:
+      case FaturaStatus.ERROR:
+        return FaturaStyle(icon: Icons.error, color: Color(0xFFDF5060));
+      case FaturaStatus.TODOS:
+      case FaturaStatus.NAO_FATURADO:
+      default: 
+        return FaturaStyle(icon: Icons.query_builder, color: Colors.black12);
+    }
   }
 
   Fatura.fromJson(Map<String, dynamic> json) {
@@ -303,8 +349,16 @@ class FaturasPorMes {
     return DateFormatUtils.yMMMM(mes);
   }
 
+  String get formattedMonthAbbr {
+    return DateFormatUtils.monthAbbr(mes);
+  }
+
   String get formattedTotal {
     return "$total notas cadastradas";
+  }
+
+  String get formattedValor {
+    return CurrencyFormat.money(valor);
   }
 
   Map<String, dynamic> toJson() {
