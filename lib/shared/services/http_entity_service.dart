@@ -3,7 +3,36 @@ import 'package:caveo/shared/repositories/apiclient.dart';
 import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/repositories/request.dart';
 import 'package:caveo/shared/services/auth_service.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+
+abstract class HttpEntityResponseBase<T extends Model> {
+  Response originalReponse;
+
+  HttpEntityResponseBase({@required this.originalReponse});
+
+  bool get ok {
+    int statusCode = this.originalReponse.statusCode ?? 0;
+    return statusCode >= 200 && statusCode < 300;
+  }
+
+  dynamic get rawData {
+    return this.originalReponse.data;
+  }
+}
+class HttpEntityResponse<T extends Model> extends HttpEntityResponseBase {
+  T entity;
+  Response originalReponse;
+
+  HttpEntityResponse({@required this.originalReponse, @required this.entity});
+}
+
+class HttpEntityListResponse<T extends Model> extends HttpEntityResponseBase {
+  List<T> entities;
+  Response originalReponse;
+
+  HttpEntityListResponse({@required this.originalReponse, @required this.entities});
+}
 
 abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   ApiClient client = ApiClient();
@@ -12,7 +41,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   T fromJson(Map<String, dynamic> json);
 
-  List<T> state;
+  List<T> state = [];
 
   QueryParameters lastUsedParameters;
 
@@ -22,8 +51,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   Future<List<T>> list({QueryParameters params}) async {
-    if (this.state == null ||
-        (params != null && !params.equals(lastUsedParameters))) {
+    if (this.state == null || this.state.length == 0 || (params != null && !params.equals(lastUsedParameters))) {
       await fetch(params);
     }
     return this.state;
@@ -38,41 +66,49 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     pattern.allMatches(text).forEach((match) => print(match.group(0)));
   }
 
-  Future fetch(QueryParameters params) async {
-    String requestUrl = this.resource;
+  Future<Request> prepareRequest(String resource, {QueryParameters params, Map<String, String> headers, dynamic body}) async {
+    dynamic accessToken = await this.tokens();
+
     if (params != null && params.length() > 0) {
       lastUsedParameters = params;
-      print("query parameters:");
-      requestUrl += "?${params.formatted()}";
-    } else {
-      print("no query parameters");
+      resource += "?${params.formatted()}";
     }
 
-    dynamic accessToken = await this.tokens();
-    Request request =
-        Request(resource: requestUrl, headers: {"Authorization": accessToken});
+    Map<String, String> _headers = {"Authorization": accessToken};
+    _headers.addAll(headers ?? {});
+
+    return Request(resource: resource, headers: _headers, body: body);
+  }
+
+  Future fetch(QueryParameters params) async {
+    String requestUrl = this.resource;
+    Request request = await prepareRequest(requestUrl);
     dynamic response = await client.getAll(request);
+
     List<dynamic> rawList = response['data'];
     this.state = (rawList.map((item) => fromJson(item)).toList());
+    
     notifyListeners();
   }
 
   Future<T> find(String id) async {
-    dynamic accessToken = await this.tokens();
-    Request request = Request(
-        resource: this.resource, headers: {"Authorization": accessToken});
+    Request request = await prepareRequest(this.resource);
     dynamic response = await client.getById(request, id);
     return fromJson(response.data);
   }
 
-  commitAdd(responseData) {
-    T entity = fromJson(responseData);
+  commitAdd(data) {
+    T entity = data;
+    if ((data is T) == false) entity = fromJson(data);
     state.insert(0, entity);
     notifyListeners();
   }
 
-  commitUpdate(responseData) {
-    T entity = fromJson(responseData);
+  commitUpdate(data) {
+    T entity;
+    if ((data is T) == false) entity = fromJson(data);
+    else entity = data;
+
     int index = state.indexWhere((item) => item.id == entity.id);
     state[index] = entity;
     notifyListeners();
@@ -83,32 +119,30 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     notifyListeners();
   }
 
-  create(T entity) async {
-    dynamic accessToken = await this.tokens();
-    Request request = Request(
-        resource: this.resource,
-        body: entity.toJson(),
-        headers: {"Authorization": accessToken});
-    return client.post(request);
+  Future<HttpEntityResponse> _doCreate(T entity) async {
+    Request request = await prepareRequest(this.resource, body: entity.toJson());
+    Response response = await client.post(request);
+    return HttpEntityResponse(originalReponse: response, entity: fromJson(response.data));
   }
 
-  update(T entity) async {
-    print("entity id is ${entity.id}");
-    dynamic accessToken = await this.tokens();
-    Request request = Request(
-      resource: this.resource,
-      body: entity.toJson(),
-      headers: {"Authorization": accessToken},
-    );
+  create(T entity, {bool autoCommit = false}) async {
+    HttpEntityResponse response = await _doCreate(entity);
+    if(response.ok && autoCommit) commitAdd(response.entity);
+    return response;
+  }
+
+  update(T entity, {dynamic body}) async {
+    Request request = await prepareRequest(this.resource, body: body ?? entity.toJson());
     return client.put(request, entity.id);
   }
 
+  patch(T entity, {dynamic body}) async {
+    Request request = await prepareRequest(this.resource, body: body ?? entity.toJson());
+    return client.patch(request, entity.id);
+  }
+
   delete(String id) async {
-    dynamic accessToken = await this.tokens();
-    Request request = Request(
-      resource: this.resource,
-      headers: {"Authorization": accessToken},
-    );
+    Request request = await prepareRequest(this.resource);
     return client.delete(request, id);
   }
 }

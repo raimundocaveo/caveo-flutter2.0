@@ -66,8 +66,7 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
   }
 
   Widget listBuilder(ClienteService service) {
-    QueryParameters params = QueryParameters(
-        params: {"tipo_pessoa": widget.servico.tipo.tipoPessoa});
+    QueryParameters params = QueryParameters(params: {"tipo_pessoa": widget.servico.tipo.tipoPessoa});
     return FutureBuilder<List<Cliente>>(
         future: service.list(params: params),
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {

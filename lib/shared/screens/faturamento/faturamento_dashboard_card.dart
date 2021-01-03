@@ -1,8 +1,13 @@
+import 'package:caveo/shared/components/date_filter.dart';
 import 'package:caveo/shared/components/page_indicator.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
+import 'package:caveo/shared/models/faturamento_analytics_model.dart';
+import 'package:caveo/shared/providers/analytics_filter_provider.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_geral_widget.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_por_mes_widget.dart';
+import 'package:caveo/shared/services/analytics_service.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class FaturamentoDashboardCard extends StatefulWidget {
   @override
@@ -11,6 +16,8 @@ class FaturamentoDashboardCard extends StatefulWidget {
 }
 
 class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
+  final GlobalKey _dateFilterKey = GlobalKey(debugLabel: '_dateFilterStateKey');
+
   PageController _pageController;
   int currentIndex = 0;
 
@@ -73,8 +80,10 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
     );
   }
 
-  Widget _buildFilterLabel() {
+  Widget _buildFilterLabel(AnalyticsFilterProvider filter) {
     Color filterColor = Color(0xFF003897);
+    final range = DateFilterModel.from(filter.start, filter.end);
+
     return Row(
       children: [
         Icon(
@@ -86,7 +95,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
           width: 2,
         ),
         Text(
-          "Últimos 3 meses",
+          range.title,
           style:
               Theme.of(context).textTheme.caption.copyWith(color: filterColor),
         ),
@@ -103,22 +112,19 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   }
 
   Widget _buildFilterButton() {
-    return GestureDetector(
-      child: _buildFilterLabel(),
-      onTap: () async {
-        _showDatePicker(context);
-      },
-    );
-  }
-
-  _showDatePicker(BuildContext context) async {
-    DateTime datetime = await showDatePicker(
-      helpText: ("Confirme a data"),
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(2000, 1),
-      lastDate: DateTime.now(),
-    );
+    return Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
+      return DateFilter(
+        key: _dateFilterKey,
+        flex: 0,
+        child: _buildFilterLabel(filter),
+        initialValue: DateFilterModel.from(filter.start, filter.end),
+        onChanged: (dateFilterModel) {
+          filter.change(
+              start: dateFilterModel.interval.start,
+              end: dateFilterModel.interval.end);
+        },
+      );
+    });
   }
 
   @override
@@ -128,17 +134,46 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
         padding: EdgeInsets.all(16),
         child: Column(children: [
           _buildHeader(),
-          Expanded(
-              child: PageView(
-                  onPageChanged: onChangedFunction,
-                  controller: _pageController,
-                  children: <Widget>[
-                FaturamentoGeralWidget(),
-                FaturamentoPorMesWidget()
-              ])),
+          _buildCharts(context),
           _buildPaginator()
         ]),
       ),
     );
+  }
+
+  Widget _buildCharts(BuildContext context) {
+    return Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
+      AnalyticsService service =Provider.of<AnalyticsService>(context, listen: false);
+      
+      return FutureBuilder(
+        future: service.faturamentoPorMes(params: filter.toQueryParameters()),
+        builder: (BuildContext context,
+            AsyncSnapshot<FaturamentoAnalytics> snapshot) {
+          if (snapshot.hasError) {
+            print(snapshot.error);
+            return Center(
+              child: Text("Error"),
+            );
+          }
+
+          if (!snapshot.hasData) {
+            return Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+
+          final data = snapshot.data;
+
+          return Expanded(
+              child: PageView(
+                  onPageChanged: onChangedFunction,
+                  controller: _pageController,
+                  children: <Widget>[
+                FaturamentoGeralWidget(data: data),
+                FaturamentoPorMesWidget(data: data)
+              ]));
+        },
+      );
+    });
   }
 }

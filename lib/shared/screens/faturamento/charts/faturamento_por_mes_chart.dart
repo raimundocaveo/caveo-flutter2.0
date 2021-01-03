@@ -1,10 +1,14 @@
+import 'package:caveo/shared/models/chart_data.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 class FaturamentoPorMesChart extends StatefulWidget {
   final Widget child;
+  final List<ChartData> data;
+  
 
-  const FaturamentoPorMesChart({Key key, this.child}) : super(key: key);
+  const FaturamentoPorMesChart({Key key, this.child, @required this.data})
+      : super(key: key);
 
   @override
   _FaturamentoPorMesChartState createState() => _FaturamentoPorMesChartState();
@@ -51,35 +55,12 @@ class _FaturamentoPorMesChartState extends State<FaturamentoPorMesChart> {
     );
   }
 
-  List<BarChartGroupData> showingGroups() => List.generate(12, (i) {
-        Color barColor = Color(0xFF12C869);
-        switch (i) {
-          case 0:
-            return makeGroupData(0, 5,
-                isTouched: i == touchedIndex, barColor: barColor);
-          case 1:
-            return makeGroupData(1, 6.5,
-                isTouched: i == touchedIndex, barColor: barColor);
-          case 2:
-            return makeGroupData(2, 5,
-                isTouched: i == touchedIndex, barColor: barColor);
-          case 3:
-            return makeGroupData(3, 7.5,
-                isTouched: i == touchedIndex, barColor: barColor);
-          case 4:
-            return makeGroupData(4, 9,
-                isTouched: i == touchedIndex, barColor: barColor);
-          case 5:
-            return makeGroupData(5, 11.5,
-                isTouched: i == touchedIndex, barColor: barColor);
-          case 6:
-            return makeGroupData(6, 6.5,
-                isTouched: i == touchedIndex, barColor: barColor);
-          default:
-            return makeGroupData(6, 6.5,
-                isTouched: i == touchedIndex, barColor: barColor);
-        }
-      });
+  List<BarChartGroupData> showingGroups() {
+    int index = 0;
+    return widget.data.map<BarChartGroupData>((e) {
+      return makeGroupData(index++, e.value, isTouched: false, barColor: e.color);
+    }).toList();
+  }
 
   BarChartData mainBarData() {
     return BarChartData(
@@ -88,33 +69,8 @@ class _FaturamentoPorMesChartState extends State<FaturamentoPorMesChart> {
             tooltipBgColor: Colors.grey[100],
             tooltipRoundedRadius: 50,
             getTooltipItem: (group, groupIndex, rod, rodIndex) {
-              String weekDay;
-              switch (group.x.toInt()) {
-                case 0:
-                  weekDay = 'Monday';
-                  break;
-                case 1:
-                  weekDay = 'Tuesday';
-                  break;
-                case 2:
-                  weekDay = 'Wednesday';
-                  break;
-                case 3:
-                  weekDay = 'Thursday';
-                  break;
-                case 4:
-                  weekDay = 'Friday';
-                  break;
-                case 5:
-                  weekDay = 'Saturday';
-                  break;
-                case 6:
-                  weekDay = 'Sunday';
-                  break;
-              }
-
-              return BarTooltipItem(weekDay + '\n' + (rod.y - 1).toString(),
-                  TextStyle(color: Colors.black));
+              ChartData data = widget.data.elementAt(group.x.toInt());
+              return BarTooltipItem(data.title + '\n' + data.valueCurrency, TextStyle(color: Colors.black));
             }),
         touchCallback: (barTouchResponse) {
           setState(() {

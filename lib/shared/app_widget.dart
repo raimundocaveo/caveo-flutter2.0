@@ -1,6 +1,9 @@
+import 'package:caveo/shared/screens/auth/login.dart';
 import 'package:caveo/shared/screens/main_view.dart';
 import 'package:caveo/shared/screens/onboarding.dart';
+import 'package:caveo/shared/screens/splash.dart';
 import 'package:caveo/shared/services/auth_service.dart';
+import 'package:caveo/shared/services/storage_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -44,19 +47,27 @@ class CaveoApp extends StatelessWidget {
           primaryColor: Color(0xff003897),
           accentColor: Color(0xff0090FF)),
       navigatorObservers: <NavigatorObserver>[observer],
-      home: FutureBuilder<bool>(
-        future: verifyLogin(context),
+      home: FutureBuilder<List<bool>>(
+        future: Future.wait([
+          verifyLogin(context),
+          showOnboarding(context),
+        ]),
         builder: (
           _,
           snapshot,
         ) {
-          if (snapshot.hasData && snapshot.data == true) {
-            print("login successful");
-            return MainView();
-          } else {
-            print("no tokens found");
-            return Onboarding();
-          }
+
+          if(snapshot.hasError) return Center(child: Text("Error"),);
+          if(!snapshot.hasData) return Splash();
+
+          List<bool> checks = snapshot.data;
+          bool isLogged = checks.elementAt(0) ?? false;
+          bool onboardShowed = checks.elementAt(1) ?? false;
+
+          if (isLogged) return MainView();
+          if (onboardShowed) return Login();
+
+           return Onboarding();
         },
       ),
     );
@@ -65,5 +76,11 @@ class CaveoApp extends StatelessWidget {
   Future<bool> verifyLogin(BuildContext context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
     return await authService.isAuthenticated();
+  }
+
+  Future<bool> showOnboarding(BuildContext context) async {
+    final storage = Provider.of<StorageService>(context, listen: false);
+    bool showed = await storage.getValue(key: "onboard_showed");
+    return showed;
   }
 }

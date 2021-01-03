@@ -1,15 +1,13 @@
 import 'package:caveo/shared/components/indicator.dart';
+import 'package:caveo/shared/models/chart_data.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-
-const Color faturadoColor = Color(0xff13d38e);
-const Color naoFaturadoColor = Color(0xfff8b250);
-
 class FaturamentoGeralChart extends StatelessWidget {
   final Widget child;
   final bool showIndicator;
+  final List<ChartData> data;
 
-  const FaturamentoGeralChart({Key key, this.child, this.showIndicator = true})
+  const FaturamentoGeralChart({Key key, @required this.data, this.child, this.showIndicator = true})
       : super(key: key);
 
   @override
@@ -51,51 +49,32 @@ class FaturamentoGeralChart extends StatelessWidget {
   }
 
   List<Widget> _buildIndicator() {
-    return List.generate(2, (index) {
-      final color = index == 0 ? faturadoColor : naoFaturadoColor;
-      final title = index == 0 ? 'Faturado' : 'Não faturados';
+    return data.map<Widget>((element) {
       return Indicator(
-        color: color,
-        text: title,
+        color: element.color,
+        text: element.title,
         isSquare: false,
         size: 16,
         textColor: Colors.grey,
       );
-    });
+    }).toList();
   }
 
   List<PieChartSectionData> showingSections() {
-    return List.generate(2, (i) {
-      final double fontSize = 16;
-      final double radius = 16;
-      switch (i) {
-        case 0:
-          return PieChartSectionData(
+    final double fontSize = 16;
+    final double radius = 16;
+    return data.map<PieChartSectionData>((element) {
+      return PieChartSectionData(
             showTitle: false,
-            color: faturadoColor,
-            value: 40,
-            title: '40%',
+            color: element.color,
+            value: element.value,
+            title: element.title,
             radius: radius,
             titleStyle: TextStyle(
                 fontSize: fontSize,
                 fontWeight: FontWeight.bold,
                 color: const Color(0xffffffff)),
           );
-        case 1:
-          return PieChartSectionData(
-            showTitle: false,
-            color: naoFaturadoColor,
-            value: 30,
-            title: '30%',
-            radius: radius,
-            titleStyle: TextStyle(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xffffffff)),
-          );
-        default:
-          return null;
-      }
-    });
+    }).toList();
   }
 }

@@ -7,11 +7,12 @@ class QueryParameters {
   }
 
   bool equals(QueryParameters other) {
-    return params.entries.toString() == other.params.entries.toString();
+    if(other == null) return this.params == null;
+    return this.params.entries.toString() == other.params.entries.toString();
   }
 
   String formatted() {
-    if (params.entries != null) {
+    if (this.params.entries != null) {
       return params.entries
           .map((e) => "${e.key}=${e.value}")
           .toList()
@@ -29,6 +30,12 @@ class QueryParameters {
 
   clear() {
     params = {};
+  }
+
+  @override
+  toString() {
+    final str = formatted();
+    return "Query Parameters:: $str // $params";
   }
 
   QueryParameters({this.params});

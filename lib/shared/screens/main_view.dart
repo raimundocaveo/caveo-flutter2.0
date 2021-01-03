@@ -1,8 +1,10 @@
 import 'package:caveo/shared/components/user_profile_widget.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/screens/faturamento/faturamento_dashboard_card.dart';
+import 'package:caveo/shared/screens/faturas/fatura_main.dart';
 import 'package:caveo/shared/screens/profile/profile_page.dart';
-import 'package:caveo/shared/screens/servicos.dart';
+import 'package:caveo/shared/screens/servicos/servicos_main.dart';
+import 'package:caveo/shared/screens/tributos/tributos_list.dart';
 import 'package:flutter/material.dart';
 
 class MainView extends StatefulWidget {
@@ -113,14 +115,24 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => Servicos()));
+                                    builder: (context) => ServicosMain()));
                           }),
                           SizedBox(width: 16.0),
-                          _buildFunctionButton(
-                              "Faturar", CaveoIcons.faturar, () {}),
+                          _buildFunctionButton("Faturar", CaveoIcons.faturar,
+                              () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => FaturaMain()));
+                          }),
                           SizedBox(width: 16.0),
-                          _buildFunctionButton(
-                              "Tributos", CaveoIcons.tributos, () {})
+                          _buildFunctionButton("Tributos", CaveoIcons.tributos,
+                              () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => TributosList()));
+                          }),
                         ],
                       )
                     ],

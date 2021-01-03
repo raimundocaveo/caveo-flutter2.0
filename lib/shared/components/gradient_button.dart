@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 class GradientButton extends StatelessWidget {
+  final bool flat;
   final Widget child;
   final Color startColor;
   final Color endColor;
+  final Color flatColor;
   final Function onPressed;
   final ShapeBorder shape;
   final BorderRadiusGeometry borderRadius;
@@ -14,6 +16,8 @@ class GradientButton extends StatelessWidget {
       @required this.child,
       this.borderRadius,
       this.onPressed,
+      this.flatColor,
+      this.flat = false,
       this.shape})
       : super(key: key);
 
@@ -32,9 +36,11 @@ class GradientButton extends StatelessWidget {
             padding: const EdgeInsets.all(0.0),
             child: Ink(
               decoration: BoxDecoration(
+                color: flat ? flatColor : null,
                 shape: BoxShape.rectangle,
+                border: flat ? Border.all(width: 2.0, color: startColor) : null,
                 borderRadius: borderRadius ?? BorderRadius.circular(0.0),
-                gradient: LinearGradient(
+                gradient: flat ? null : LinearGradient(
                   begin: Alignment.bottomLeft,
                   end: Alignment.topRight,
                   stops: [0.5, 1],

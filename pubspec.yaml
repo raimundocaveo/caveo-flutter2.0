@@ -17,13 +17,15 @@ dependencies:
   provider: ^4.3.2
   flutter_spinkit: ^4.1.2+1
   flutter_secure_storage: ^3.3.5
+  shared_preferences: ^0.5.12+4
   firebase_core: ^0.5.3
   firebase_analytics: ^6.3.0
-  firebase_messaging: ^7.0.3
+  firebase_messaging: ^7.0.3  
   intl: ^0.16.1
   fl_chart: ^0.12.1
   mask_text_input_formatter: ^1.1.0
   flushbar: ^1.10.4
+  url_launcher: ^5.7.10
 
 dev_dependencies:
   flutter_test:

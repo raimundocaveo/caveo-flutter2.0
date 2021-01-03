@@ -1,4 +1,7 @@
+import 'package:caveo/shared/models/myself_model.dart';
+import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class UserProfileWidget extends StatefulWidget {
   final bool expanded;
@@ -10,7 +13,7 @@ class UserProfileWidget extends StatefulWidget {
 }
 
 class _UserProfileWidgetState extends State<UserProfileWidget> {
-  Widget buildCollapsed() {
+  Widget buildCollapsed(BuildContext context, Myself data) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.start,
@@ -30,7 +33,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                         .headline5
                         .copyWith(color: Colors.white)),
                 TextSpan(
-                    text: "Teste",
+                    text: data.firstName,
                     style: Theme.of(context).textTheme.headline5.copyWith(
                         fontWeight: FontWeight.bold, color: Colors.white))
               ]),
@@ -48,7 +51,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     );
   }
 
-  Widget buildExpanded() {
+  Widget buildExpanded(BuildContext context, Myself data) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.start,
@@ -62,7 +65,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
             RichText(
               text: TextSpan(children: <TextSpan>[
                 TextSpan(
-                    text: "Sol Miranda",
+                    text: data.firstName,
                     style: Theme.of(context).textTheme.headline5.copyWith(
                         fontWeight: FontWeight.bold, color: Colors.white))
               ]),
@@ -75,7 +78,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   .copyWith(color: Colors.white),
             ),
             Text(
-              "solmiranda@email.com.br",
+              data.email,
               style: Theme.of(context)
                   .textTheme
                   .bodyText2
@@ -90,6 +93,17 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return widget.expanded ? buildExpanded() : buildCollapsed();
+    final authService = Provider.of<AuthService>(context, listen: false);
+    return FutureBuilder<Myself>(
+        future: authService.myself(),
+        builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
+          if (snapshot.hasData) {
+            return widget.expanded
+                ? buildExpanded(context, snapshot.data)
+                : buildCollapsed(context, snapshot.data);
+          }
+
+          return Container();
+        });
   }
 }
