@@ -2,6 +2,7 @@ import 'package:caveo/shared/components/user_profile_widget.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/screens/faturamento/faturamento_dashboard_card.dart';
 import 'package:caveo/shared/screens/faturas/fatura_main.dart';
+import 'package:caveo/shared/screens/main_actions.dart';
 import 'package:caveo/shared/screens/profile/profile_page.dart';
 import 'package:caveo/shared/screens/servicos/servicos_main.dart';
 import 'package:caveo/shared/screens/tributos/tributos_list.dart';
@@ -15,6 +16,18 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
+  bool isActionSheetVisible;
+
+  @override
+  void initState() {
+    super.initState();
+    isActionSheetVisible = false;
+  }
+
+  void onActionClick() {
+    print("Clicou em alguma acao");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,7 +41,25 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
             ),
             elevation: 0,
             backgroundColor: Theme.of(context).primaryColor,
-            onPressed: () {},
+            onPressed: () {
+              showModalBottomSheet(
+                  context: context,
+                  elevation: 32,
+                  builder: (BuildContext bc) {
+                    return MainActions(
+                      itens: [
+                        ActionMenu(
+                            label: "Registrar serviço",
+                            icon: CaveoIcons.clientes,
+                            callback: onActionClick),
+                        ActionMenu(
+                            label: "Emitir nota fiscal",
+                            icon: CaveoIcons.money,
+                            callback: onActionClick)
+                      ],
+                    );
+                  });
+            },
           ),
         ),
         bottomNavigationBar: BottomAppBar(
