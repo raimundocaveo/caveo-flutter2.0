@@ -110,10 +110,12 @@ enum FaturaStatus {
 }
 
 class FaturaStyle {
+  final String statusLabel;
+  final String statusStage;
   final IconData icon;
   final Color color;
 
-  FaturaStyle({this.icon, this.color});
+  FaturaStyle({this.icon, this.color, this.statusLabel, this.statusStage});
 }
 
 class Fatura extends Model {
@@ -191,20 +193,49 @@ class Fatura extends Model {
   }
 
   FaturaStatus get statusEnum {
-    switch(status) {
-      case "FATURADO": return FaturaStatus.FATURADO;
-      case "NAO_FATURADO": return FaturaStatus.NAO_FATURADO;
-      case "FATURAMENTO_SOLICITADO": return FaturaStatus.FATURAMENTO_SOLICITADO;
-      case "CANCELAMENTO_SOLICITADO": return FaturaStatus.CANCELAMENTO_SOLICITADO;
-      case "ERROR_CANCELAMENTO": return FaturaStatus.ERROR_CANCELAMENTO;
-      case "CANCELADO": return FaturaStatus.CANCELADO;
-      case "ERROR": return FaturaStatus.ERROR;
-      default: return FaturaStatus.NAO_FATURADO;
+    switch (status) {
+      case "FATURADO":
+        return FaturaStatus.FATURADO;
+      case "NAO_FATURADO":
+        return FaturaStatus.NAO_FATURADO;
+      case "FATURAMENTO_SOLICITADO":
+        return FaturaStatus.FATURAMENTO_SOLICITADO;
+      case "CANCELAMENTO_SOLICITADO":
+        return FaturaStatus.CANCELAMENTO_SOLICITADO;
+      case "ERROR_CANCELAMENTO":
+        return FaturaStatus.ERROR_CANCELAMENTO;
+      case "CANCELADO":
+        return FaturaStatus.CANCELADO;
+      case "ERROR":
+        return FaturaStatus.ERROR;
+      default:
+        return FaturaStatus.NAO_FATURADO;
+    }
+  }
+
+  String get statusLabel {
+    switch (status) {
+      case "FATURADO":
+        return "Faturado";
+      case "NAO_FATURADO":
+        return "Não faturado";
+      case "FATURAMENTO_SOLICITADO":
+        return "Faturamento solicitado";
+      case "CANCELAMENTO_SOLICITADO":
+        return "Cancelamento solicitado";
+      case "ERROR_CANCELAMENTO":
+        return "Erro no cancelamento";
+      case "CANCELADO":
+        return "Cancelado";
+      case "ERROR":
+        return "Error";
+      default:
+        return "Não definido";
     }
   }
 
   FaturaStyle get style {
-    switch(statusEnum) {
+    switch (statusEnum) {
       case FaturaStatus.FATURADO:
         return FaturaStyle(icon: Icons.check_circle, color: Color(0xFF12C869));
       case FaturaStatus.FATURAMENTO_SOLICITADO:
@@ -219,9 +250,17 @@ class Fatura extends Model {
         return FaturaStyle(icon: Icons.error, color: Color(0xFFDF5060));
       case FaturaStatus.TODOS:
       case FaturaStatus.NAO_FATURADO:
-      default: 
+      default:
         return FaturaStyle(icon: Icons.query_builder, color: Colors.black12);
     }
+  }
+
+  bool get isFaturado {
+    return statusEnum == FaturaStatus.FATURADO;
+  }
+
+  bool get isCancelado {
+    return statusEnum == FaturaStatus.CANCELADO;
   }
 
   Fatura.fromJson(Map<String, dynamic> json) {

@@ -6,6 +6,7 @@ class GradientButton extends StatelessWidget {
   final Color startColor;
   final Color endColor;
   final Color flatColor;
+  final Color flatBorderColor;
   final Function onPressed;
   final ShapeBorder shape;
   final BorderRadiusGeometry borderRadius;
@@ -17,6 +18,7 @@ class GradientButton extends StatelessWidget {
       this.borderRadius,
       this.onPressed,
       this.flatColor,
+      this.flatBorderColor,
       this.flat = false,
       this.shape})
       : super(key: key);
@@ -38,7 +40,7 @@ class GradientButton extends StatelessWidget {
               decoration: BoxDecoration(
                 color: flat ? flatColor : null,
                 shape: BoxShape.rectangle,
-                border: flat ? Border.all(width: 2.0, color: startColor) : null,
+                border: flat ? Border.all(width: 2.0, color: flatBorderColor ?? startColor) : null,
                 borderRadius: borderRadius ?? BorderRadius.circular(0.0),
                 gradient: flat ? null : LinearGradient(
                   begin: Alignment.bottomLeft,

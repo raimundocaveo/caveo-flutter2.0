@@ -5,10 +5,11 @@ class PageContainer extends StatelessWidget {
   final bool rounded;
   final EdgeInsets padding;
   final Widget child;
+  final Widget floatingActionButton;
   final String pageTitle;
 
   const PageContainer(
-      {Key key, @required this.child, this.pageTitle, this.rounded = false, this.padding = EdgeInsets.zero})
+      {Key key, @required this.child, this.pageTitle, this.floatingActionButton, this.rounded = false, this.padding = EdgeInsets.zero})
       : super(key: key);
 
   Widget _buildAppBar(BuildContext context) {
@@ -57,6 +58,7 @@ class PageContainer extends StatelessWidget {
     return Scaffold(
       appBar: !rounded ? _buildAppBar(context) : null,
       body: _buildBody(context),
+      floatingActionButton: floatingActionButton,
     );
   }
 }

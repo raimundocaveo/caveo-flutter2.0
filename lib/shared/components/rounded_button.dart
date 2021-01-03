@@ -8,6 +8,8 @@ class RoundedButton extends StatelessWidget {
   final String label;
   final Function onPressed;
   final Color flatColor;
+  final Color flatTextColor;
+  final Color flatBorderColor;
   final Icon leftIcon;
 
   const RoundedButton({
@@ -18,6 +20,8 @@ class RoundedButton extends StatelessWidget {
     this.loading = false,
     this.flat = false,
     this.flatColor = const Color(0xFFE9EEF6),
+    this.flatBorderColor,
+    this.flatTextColor,
   }) : super(key: key);
 
   Widget buildLoading() {
@@ -28,7 +32,7 @@ class RoundedButton extends StatelessWidget {
   }
 
   Widget buildContent(BuildContext context) {
-    final textColor = flat ? Theme.of(context).primaryColor : Colors.white;
+    final textColor = flat ? (this.flatTextColor ?? Theme.of(context).primaryColor) : Colors.white;
     final textWidget = Text(label,
         style:
             Theme.of(context).textTheme.bodyText2.copyWith(color: textColor));
@@ -59,6 +63,7 @@ class RoundedButton extends StatelessWidget {
     return GradientButton(
         flat: flat,
         flatColor: flatColor,
+        flatBorderColor: flatBorderColor,
         borderRadius: BorderRadius.circular(32.0),
         child: loading ? buildLoading() : buildContent(context),
         startColor: Theme.of(context).primaryColor,
