@@ -321,7 +321,7 @@ class _FaturaViewState extends State<FaturaView> {
 
     if (cliente?.financeiroEmail != null) {
       infos.add(_buildContatoFinanceiroLine(context,
-          icon: Icons.phone, value: cliente.financeiroEmail));
+          icon: Icons.email_outlined, value: cliente.financeiroEmail));
     }
 
     if (infos.length == 0) return Container();
