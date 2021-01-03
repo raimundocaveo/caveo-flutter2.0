@@ -1,6 +1,7 @@
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/empresa_model.dart';
 import 'package:caveo/shared/models/model.dart';
+import 'package:caveo/shared/models/nota_fiscal_modal.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/utils/currency_format.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
@@ -67,6 +68,15 @@ class MeioPagamento extends Model {
       this.observacoes,
       this.empresa,
       this.formaRecebimento});
+
+  String get dadosBancarios {
+    List<String> values = [];
+
+    if(agencia != null) values.add(agencia);
+    if(conta != null) values.add(conta);
+
+    return values.join(" / ");
+  }
 
   MeioPagamento.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -146,6 +156,8 @@ class Fatura extends Model {
   String clienteId;
   String meioPagamentoId;
   List<Servico> servicos;
+  NotaFiscal notaFiscal;
+  String urlDownloadInvoice;
 
   Fatura(
       {this.id,
@@ -174,7 +186,9 @@ class Fatura extends Model {
       this.empresaId,
       this.clienteId,
       this.meioPagamentoId,
-      this.servicos});
+      this.servicos,
+      this.notaFiscal,
+      this.urlDownloadInvoice});
 
   String get dataEmissaoFormatada {
     return DateFormatUtils.yMMMMd(dataEmissao);
@@ -192,6 +206,48 @@ class Fatura extends Model {
     return "${servicos.length} serviços";
   }
 
+  String get urlDownloadNotaXML {
+    return this.notaFiscal != null ? this.notaFiscal.urlDownloadXml : null;
+  }
+
+  String get urlDownloadNotaPDF {
+    return this.notaFiscal != null ? this.notaFiscal.urlDownloadPdf : null;
+  }
+
+  bool get hasNotaFiscal {
+    return this.notaFiscal != null;
+  }
+
+  bool get isNotaAutorizada {
+    return this.hasNotaFiscal && this.notaFiscal.nfseStatus == "AUTORIZADO";
+  }
+
+  bool get isFaturado {
+    return statusEnum == FaturaStatus.FATURADO;
+  }
+
+  bool get isCancelado {
+    return statusEnum == FaturaStatus.CANCELADO;
+  }
+
+  bool get isPendente {
+    return [
+      FaturaStatus.FATURAMENTO_SOLICITADO,
+      FaturaStatus.CANCELAMENTO_SOLICITADO,
+    ].contains(statusEnum);
+  }
+
+  bool get isError {
+    return [
+      FaturaStatus.ERROR_CANCELAMENTO,
+      FaturaStatus.ERROR,
+    ].contains(statusEnum);
+  }
+
+  String get mensagemError {
+    return isError ? motivo : null;
+  }
+
   FaturaStatus get statusEnum {
     switch (status) {
       case "FATURADO":
@@ -202,6 +258,8 @@ class Fatura extends Model {
         return FaturaStatus.FATURAMENTO_SOLICITADO;
       case "CANCELAMENTO_SOLICITADO":
         return FaturaStatus.CANCELAMENTO_SOLICITADO;
+      case "ERROR_FATURAMENTO":
+        return FaturaStatus.ERROR_FATURAMENTO;
       case "ERROR_CANCELAMENTO":
         return FaturaStatus.ERROR_CANCELAMENTO;
       case "CANCELADO":
@@ -223,6 +281,8 @@ class Fatura extends Model {
         return "Faturamento solicitado";
       case "CANCELAMENTO_SOLICITADO":
         return "Cancelamento solicitado";
+      case "ERROR_FATURAMENTO":
+        return "Erro no faturamento";
       case "ERROR_CANCELAMENTO":
         return "Erro no cancelamento";
       case "CANCELADO":
@@ -253,14 +313,6 @@ class Fatura extends Model {
       default:
         return FaturaStyle(icon: Icons.query_builder, color: Colors.black12);
     }
-  }
-
-  bool get isFaturado {
-    return statusEnum == FaturaStatus.FATURADO;
-  }
-
-  bool get isCancelado {
-    return statusEnum == FaturaStatus.CANCELADO;
   }
 
   Fatura.fromJson(Map<String, dynamic> json) {
@@ -302,6 +354,12 @@ class Fatura extends Model {
         servicos.add(new Servico.fromJson(v));
       });
     }
+
+    notaFiscal = json['nota_fiscal'] != null
+        ? new NotaFiscal.fromJson(json['nota_fiscal'])
+        : null;
+
+    urlDownloadInvoice = json['url_download_invoice'];
   }
 
   Map<String, dynamic> toJson() {
@@ -343,6 +401,10 @@ class Fatura extends Model {
     if (this.servicos != null) {
       data['servicos'] = this.servicos.map((v) => v.toJson()).toList();
     }
+    if (this.notaFiscal != null) {
+      data['nota_fiscal'] = this.notaFiscal.toJson();
+    }
+    data['url_download_invoice'] = this.urlDownloadInvoice;
     return data;
   }
 }

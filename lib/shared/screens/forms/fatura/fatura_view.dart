@@ -1,9 +1,11 @@
 import 'package:caveo/shared/components/dots_separator.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
+import 'package:caveo/shared/models/nota_fiscal_modal.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:flutter/material.dart';
 import 'package:expandable/expandable.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class FaturaView extends StatefulWidget {
   final Fatura fatura;
@@ -59,21 +61,57 @@ class _FaturaViewState extends State<FaturaView> {
     );
   }
 
+  Future<void> _launchInBrowser(String url) async {
+    print("URL $url");
+
+    if (await canLaunch(url)) {
+      await launch(
+        url,
+        forceSafariVC: false,
+        forceWebView: false,
+      );
+    } else {
+      throw 'Não foi possível acessar a url $url';
+    }
+  }
+
   Widget _buildHeaderActions(BuildContext context) {
     if (!widget.fatura.isFaturado) return Container();
+
+    List<Widget> actions = [];
+    Function(String) doDownload = (String url) async {
+      await _launchInBrowser(url);
+    };
+
+    if (widget.fatura.hasNotaFiscal) {
+      NotaFiscal nota = widget.fatura.notaFiscal;
+      if (nota.urlDownloadPdf != null) {
+        actions.add(_buildHeaderActionItem(context,
+            label: "PDF",
+            imagePath: "assets/pdf.png",
+            onPressed: () => doDownload(nota.urlDownloadPdf)));
+      }
+
+      if (nota.urlDownloadXml != null) {
+        actions.add(_buildHeaderActionItem(context,
+            label: "XML",
+            imagePath: "assets/xml.png",
+            onPressed: () => doDownload(nota.urlDownloadXml)));
+      }
+    }
+
+    if (widget.fatura.urlDownloadInvoice != null) {
+      actions.add(_buildHeaderActionItem(context,
+          label: "Recibo",
+          imagePath: "assets/xml.invoice",
+          onPressed: () => doDownload(widget.fatura.urlDownloadInvoice)));
+    }
 
     return Padding(
       padding: EdgeInsets.only(top: 16, left: 16, right: 16),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildHeaderActionItem(context,
-              label: "PDF", imagePath: "assets/pdf.png"),
-          _buildHeaderActionItem(context,
-              label: "XML", imagePath: "assets/xml.png"),
-          _buildHeaderActionItem(context,
-              label: "Recibo", imagePath: "assets/invoice.png"),
-        ],
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: actions,
       ),
     );
   }
@@ -107,7 +145,22 @@ class _FaturaViewState extends State<FaturaView> {
     );
   }
 
+  String _getFaturaSubtitleText(Fatura fatura) {
+    if (fatura.isNotaAutorizada) {
+      NotaFiscal nota = fatura.notaFiscal;
+      return "Número: ${nota.nfseNumero ?? "----"}";
+    }
+
+    if (fatura.isCancelado) return "Cancelamento realizado pelo usuário";
+    if (fatura.isPendente) return "Aguardando prefeitura";
+    if (fatura.isError) return fatura.mensagemError;
+
+    return "";
+  }
+
   Widget _buildHeaderStatus(BuildContext context) {
+    String subtitleText = _getFaturaSubtitleText(widget.fatura);
+
     return Column(
       children: [
         Icon(
@@ -126,8 +179,7 @@ class _FaturaViewState extends State<FaturaView> {
         SizedBox(
           height: 8,
         ),
-        Text("Aguardando prefeirura",
-            style: Theme.of(context).textTheme.caption),
+        Text(subtitleText, style: Theme.of(context).textTheme.caption),
       ],
     );
   }
@@ -182,11 +234,13 @@ class _FaturaViewState extends State<FaturaView> {
       lines.add(Divider());
     }
 
-    if (widget.fatura?.meioPagamento != null) {
+    if (widget.fatura?.formaRecebimento != null) {
       lines.add(_buildLine(context,
           icon: CaveoIcons.cartao,
           title: "Recebimento",
-          value: widget.fatura?.meioPagamento?.nome));
+          valueWidget: _buildRecebimento(context,
+              formaRecebimento: widget.fatura?.formaRecebimento,
+              meioPagamento: widget.fatura?.meioPagamento)));
       lines.add(Divider());
     }
 
@@ -257,6 +311,7 @@ class _FaturaViewState extends State<FaturaView> {
       {IconData icon,
       String title,
       String value,
+      Widget valueWidget,
       TextStyle valueStyle,
       Widget trailing,
       bool breakLine = false}) {
@@ -278,7 +333,7 @@ class _FaturaViewState extends State<FaturaView> {
       title,
       style: textStyleTitle,
     );
-    final _valueWidget =
+    final _valueWidget = valueWidget ??
         Text(value, style: textStyleValue, textAlign: TextAlign.end);
 
     if (breakLine) {
@@ -383,6 +438,7 @@ class _FaturaViewState extends State<FaturaView> {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       child: Column(
+        mainAxisSize: MainAxisSize.max,
         children: [
           Row(
             children: [
@@ -403,6 +459,7 @@ class _FaturaViewState extends State<FaturaView> {
             height: 8,
           ),
           Container(
+            width: double.infinity,
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
                 color: Color(0xFFE9EEF6),
@@ -412,5 +469,34 @@ class _FaturaViewState extends State<FaturaView> {
         ],
       ),
     );
+  }
+
+  Widget _buildRecebimento(BuildContext context,
+      {FormaRecebimento formaRecebimento, MeioPagamento meioPagamento}) {
+    TextStyle textStyleTitle =
+        Theme.of(context).textTheme.bodyText1.copyWith(color: blackColor);
+    List<Widget> lines = [];
+
+    if(meioPagamento == null && formaRecebimento == null) return Container();
+
+    if (meioPagamento != null) {
+      lines.add(Text(
+        meioPagamento.nome,
+        style: textStyleTitle,
+      ));
+
+      if (meioPagamento.dadosBancarios != "")
+        lines.add(Text(
+          meioPagamento.dadosBancarios,
+          style: textStyleTitle,
+        ));
+    } else if (formaRecebimento != null) {
+      lines.add(Text(
+        formaRecebimento.nome,
+        style: textStyleTitle,
+      ));
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.end, children: lines);
   }
 }
