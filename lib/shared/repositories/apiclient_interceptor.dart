@@ -17,6 +17,7 @@ class ApiClientInterceptor {
         debugMessage('method: ${options.method}');
         debugMessage('base url: ${options.baseUrl}');
         debugMessage('path: ${options.path}');
+        debugMessage('queryParameters: ${options.queryParameters}');
         printWrapped('headers: ${options.headers}');
         debugMessage('body: ${options.data}');
         debugMessage('---------------------- END--------------------\n');

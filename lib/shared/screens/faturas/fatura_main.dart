@@ -183,8 +183,8 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
                   context,
                   MaterialPageRoute(
                       builder: (context) => FaturaList(filterParams: {
-                            "data_after": item.firstDayOfMonthFormatted,
-                            "data_before": item.lastDayOfMonthFormatted,
+                            "data_emissao_after": item.firstDayOfMonthFormatted,
+                            "data_emissao_before": item.lastDayOfMonthFormatted,
                           })));
             },
           );

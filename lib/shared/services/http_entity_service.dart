@@ -82,7 +82,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   Future<List<T>> fetchData({QueryParameters params}) async {
     String requestUrl = this.resource;
-    Request request = await prepareRequest(requestUrl);
+    Request request = await prepareRequest(requestUrl, params: params);
     dynamic response = await client.getAll(request);
 
     List<dynamic> rawList = response['data'];
