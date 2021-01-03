@@ -20,6 +20,8 @@ class FaturaMain extends StatefulWidget {
 class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
+    final service = Provider.of<FaturaService>(context, listen: false);
+
     return Scaffold(
       floatingActionButton: Padding(
         padding: EdgeInsets.only(bottom: 0.0, top: 12.0),
@@ -48,15 +50,13 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         ],
         title: Text("Faturar"),
       ),
-      body: Consumer<FaturaService>(builder: (_, service, child) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(child: listRecentsBuilder(service)),
-            Expanded(flex: 2, child: listBuilder(service)),
-          ],
-        );
-      }),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: listRecentsBuilder(service)),
+          Expanded(flex: 2, child: listBuilder(service)),
+        ],
+      ),
     );
   }
 
