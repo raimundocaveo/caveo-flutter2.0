@@ -40,7 +40,9 @@ class CardButton extends StatelessWidget {
           child: Row(
             children: [
               _buildIcon(context, descricao),
-              Expanded(child: _buildContent(context),),
+              Expanded(
+                child: _buildContent(context),
+              ),
               _buildTrailing(context),
             ],
           ),
@@ -104,7 +106,7 @@ class CardButton extends StatelessWidget {
         child: Center(
             child: this.icon ??
                 Text(
-                  StringUtils.getInitials(nome),
+                  StringUtils.getMonthInitials(nome),
                   style: Theme.of(context).textTheme.bodyText1.copyWith(
                       color: Theme.of(context).accentColor, fontSize: 16.0),
                 )));

@@ -6,4 +6,9 @@ class StringUtils {
     }
     return "${name[0]}${name[1]}".toUpperCase();
   }
+
+  static String getMonthInitials(String date) {
+    String month = date.split(" ")[0];
+    return "${month[0].toUpperCase()}${month.substring(1, 3)}";
+  }
 }
