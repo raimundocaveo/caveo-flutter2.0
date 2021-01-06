@@ -20,6 +20,7 @@ abstract class HttpEntityResponseBase<T extends Model> {
     return this.originalReponse.data;
   }
 }
+
 class HttpEntityResponse<T extends Model> extends HttpEntityResponseBase {
   T entity;
   Response originalReponse;
@@ -31,7 +32,8 @@ class HttpEntityListResponse<T extends Model> extends HttpEntityResponseBase {
   List<T> entities;
   Response originalReponse;
 
-  HttpEntityListResponse({@required this.originalReponse, @required this.entities});
+  HttpEntityListResponse(
+      {@required this.originalReponse, @required this.entities});
 }
 
 abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
@@ -51,7 +53,9 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   Future<List<T>> list({QueryParameters params}) async {
-    if (this.state == null || this.state.length == 0 || (params != null && !params.equals(lastUsedParameters))) {
+    if (this.state == null ||
+        this.state.length == 0 ||
+        (params != null && !params.equals(lastUsedParameters))) {
       await fetch(params);
     }
     return this.state;
@@ -66,7 +70,10 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     pattern.allMatches(text).forEach((match) => print(match.group(0)));
   }
 
-  Future<Request> prepareRequest(String resource, {QueryParameters params, Map<String, String> headers, dynamic body}) async {
+  Future<Request> prepareRequest(String resource,
+      {QueryParameters params,
+      Map<String, String> headers,
+      dynamic body}) async {
     dynamic accessToken = await this.tokens();
 
     if (params != null && params.length() > 0) {
@@ -82,12 +89,12 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   Future fetch(QueryParameters params) async {
     String requestUrl = this.resource;
-    Request request = await prepareRequest(requestUrl);
+    Request request = await prepareRequest(requestUrl, params: params);
     dynamic response = await client.getAll(request);
 
     List<dynamic> rawList = response['data'];
     this.state = (rawList.map((item) => fromJson(item)).toList());
-    
+
     notifyListeners();
   }
 
@@ -106,8 +113,10 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   commitUpdate(data) {
     T entity;
-    if ((data is T) == false) entity = fromJson(data);
-    else entity = data;
+    if ((data is T) == false)
+      entity = fromJson(data);
+    else
+      entity = data;
 
     int index = state.indexWhere((item) => item.id == entity.id);
     state[index] = entity;
@@ -120,24 +129,28 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   Future<HttpEntityResponse> _doCreate(T entity) async {
-    Request request = await prepareRequest(this.resource, body: entity.toJson());
+    Request request =
+        await prepareRequest(this.resource, body: entity.toJson());
     Response response = await client.post(request);
-    return HttpEntityResponse(originalReponse: response, entity: fromJson(response.data));
+    return HttpEntityResponse(
+        originalReponse: response, entity: fromJson(response.data));
   }
 
   create(T entity, {bool autoCommit = false}) async {
     HttpEntityResponse response = await _doCreate(entity);
-    if(response.ok && autoCommit) commitAdd(response.entity);
+    if (response.ok && autoCommit) commitAdd(response.entity);
     return response;
   }
 
   update(T entity, {dynamic body}) async {
-    Request request = await prepareRequest(this.resource, body: body ?? entity.toJson());
+    Request request =
+        await prepareRequest(this.resource, body: body ?? entity.toJson());
     return client.put(request, entity.id);
   }
 
   patch(T entity, {dynamic body}) async {
-    Request request = await prepareRequest(this.resource, body: body ?? entity.toJson());
+    Request request =
+        await prepareRequest(this.resource, body: body ?? entity.toJson());
     return client.patch(request, entity.id);
   }
 
