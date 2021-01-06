@@ -1,3 +1,6 @@
+import 'package:caveo/shared/components/cnpj_detalhes.dart';
+import 'package:caveo/shared/models/cnpj_info_model.dart';
+import 'package:caveo/shared/services/ferramenta_service.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/fieldset.dart';
 import 'package:caveo/shared/mixins/form_progress_wizard.dart';
@@ -6,6 +9,7 @@ import 'package:caveo/shared/utils/validators.dart';
 import 'package:flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:provider/provider.dart';
 
 class ClienteForm extends StatefulWidget {
   @override
@@ -22,9 +26,8 @@ class _ClienteFormState extends State<ClienteForm>
   String nomeResponsavel;
   String telefone;
   String email;
+  CNPJInfo cnpjInfo;
 
-  final cpfFormatter = MaskTextInputFormatter(
-      mask: '###.###.###-##', filter: {"#": RegExp(r'[0-9]')});
   final cnpjFormatter = MaskTextInputFormatter(
       mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
   final checkChar = new RegExp(r'[a-zA-Z]+');
@@ -47,7 +50,10 @@ class _ClienteFormState extends State<ClienteForm>
   List<Function(BuildContext context)> getFormWizardWidgets() {
     return [
       (context) => _buildDocumentField(context),
+      (context) => _buildCNPJDetalhes(context),
+      (context) => _buildNomeField(context),
       (context) => _buildEmailField(context),
+      (context) => _buildTelefoneField(context),
     ];
   }
 
@@ -95,10 +101,37 @@ class _ClienteFormState extends State<ClienteForm>
   }
 
   @override
-  void onStepSubmit(BuildContext context, {int index}) {
-    setState(() {
-      validResponse = false;
-    });
+  void onStepSubmit(BuildContext context, {int index}) async {
+    final ferramentaService =
+        Provider.of<FerramentaService>(context, listen: false);
+    if (index == 0) {
+      final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
+
+      setState(() {
+        cnpjInfo = responseCNPJ;
+      });
+    } else {}
+  }
+
+  Widget _buildCNPJDetalhes(BuildContext context) {
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(bottom: 16),
+            child: Text("Confirme seus dados",
+                style: Theme.of(context)
+                    .textTheme
+                    .headline6
+                    .copyWith(fontWeight: FontWeight.bold)),
+          ),
+          CNPJDetalhes(
+            cnpjInfo: cnpjInfo,
+          )
+        ],
+      ),
+    );
   }
 
   Widget _buildDocumentField(BuildContext context) {
@@ -107,15 +140,15 @@ class _ClienteFormState extends State<ClienteForm>
       child: ClearableInput(
         labelText: "",
         hint: "CPF ou CNPJ",
-        inputFormatters: [cpfFormatter],
+        inputFormatters: [cnpjFormatter],
         controller: textEditingController,
         validator: (String value) {
           if (value.isEmpty || value.length < 11) {
             return "Digite um CPF ou CNPJ valido";
           }
-          if (value.length != 11 && !Validator.isCPF(value)) {
-            return "CPF inválido";
-          }
+          // if (value.length != 11 && !Validator.isCPF(value)) {
+          //   return "CPF inválido";
+          // }
           if (value.length != 14 && !Validator.isCNPJ(value)) {
             return "CNPJ inválido";
           }
@@ -123,7 +156,7 @@ class _ClienteFormState extends State<ClienteForm>
         onSaved: (String value) async {
           setState(() {
             documento = value;
-            validResponse = Validator.isCPF(value);
+            validResponse = Validator.isCNPJ(value);
           });
         },
       ),
@@ -156,6 +189,53 @@ class _ClienteFormState extends State<ClienteForm>
     );
   }
 
+  Widget _buildTelefoneField(BuildContext context) {
+    return FieldSet(
+      label: "Qual o telefone?",
+      child: ClearableInput(
+        labelText: "",
+        hint: "(00) 0000.0000",
+        controller: textEditingController,
+        validator: (String value) {
+          if (value.isEmpty) {
+            return "Digite o telefone";
+          }
+
+          if (!Validator.isPhoneNumber(value)) {
+            return "Telefone inválido";
+          }
+        },
+        onSaved: (String value) async {
+          setState(() {
+            email = value;
+            validResponse = Validator.isPhoneNumber(value);
+          });
+        },
+      ),
+    );
+  }
+
+  Widget _buildNomeField(BuildContext context) {
+    return FieldSet(
+      label: "Qual o nome do responsável?",
+      child: ClearableInput(
+        labelText: "",
+        hint: "nome completo",
+        controller: textEditingController,
+        validator: (String value) {
+          if (value.isEmpty) {
+            return "Digite o nome do responsável";
+          }
+        },
+        onSaved: (String value) async {
+          setState(() {
+            nomeResponsavel = value;
+          });
+        },
+      ),
+    );
+  }
+
   @override
   void initializeForm(BuildContext context, {int index}) {
     switch (index) {
@@ -166,10 +246,10 @@ class _ClienteFormState extends State<ClienteForm>
         textEditingController.text = nomeResponsavel;
         break;
       case 2:
-        textEditingController.text = email;
+        textEditingController.text = telefone;
         break;
       case 3:
-        textEditingController.text = telefone;
+        textEditingController.text = email;
         break;
     }
   }
