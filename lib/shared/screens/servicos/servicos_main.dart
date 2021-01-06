@@ -149,7 +149,10 @@ class ServicosMainState extends State<ServicosMain>
         itemBuilder: (BuildContext context, int index) {
           final item = items[index];
           return CardButton(
-            icon: Icon(CaveoIcons.historico, color: Theme.of(context).accentColor,),
+            icon: Icon(
+              CaveoIcons.historico,
+              color: Theme.of(context).accentColor,
+            ),
             labelText: item.dataFormatada,
             subtitleText: item.cliente.nome,
             onPressed: () {
@@ -168,7 +171,7 @@ class ServicosMainState extends State<ServicosMain>
   Widget _buildServicoButtonList(List<ServicosPorMes> items) {
     return _buildListCard(
       context,
-      title: "Servicos",
+      title: "Serviços",
       child: ListView.builder(
         itemCount: items.length,
         itemBuilder: (BuildContext context, int index) {
