@@ -42,12 +42,19 @@ class ServicoItemList extends StatelessWidget {
   }
 
   Widget _buildContent(BuildContext context) {
+    String subtitle = [
+      (servico.tipo?.descricao ?? null),
+      (servico.subtipo?.descricao ?? null),
+      servico.cliente.nome,
+    ].where((element) => element != null).join(" - ");
+
     return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildLabel(servico.dataFormatada, context),
         Spacer(),
-        _buildSubtitle(servico.cliente.nome, context)
+        _buildSubtitle(subtitle, context)
       ],
     );
   }
@@ -56,6 +63,7 @@ class ServicoItemList extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(label,
+          overflow: TextOverflow.ellipsis,
           style:
               Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
     );
@@ -64,7 +72,9 @@ class ServicoItemList extends StatelessWidget {
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, style: Theme.of(context).textTheme.caption),
+      child: Text(subtitle,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.caption),
     );
   }
 

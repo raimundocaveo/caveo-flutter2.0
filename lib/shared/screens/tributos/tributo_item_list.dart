@@ -16,6 +16,7 @@ class TributoItemList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       child: CardButton(
+        borderless: true,
         icon: _buildDate(),
         trailing: _buildActions(context),
         labelText: tributo.valorFormatado,

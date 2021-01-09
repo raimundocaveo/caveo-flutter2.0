@@ -77,21 +77,26 @@ class _TributosListState extends State<TributosList> {
   }
 
   Widget _buildList(List<Tributo> items, TributoService service) {
+    List<Widget> values = [];
+
+    items.forEach((item) {
+      values.add(TributoItemList(
+          tributo: item,
+          onPressed: () {
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => TributoReview(tributo: item)));
+          }));
+      values.add(Divider());
+    });
+
     return Padding(
         padding: const EdgeInsets.all(16),
         child: ListView.builder(
-          itemCount: items.length,
+          itemCount: values.length,
           itemBuilder: (BuildContext context, int index) {
-            final entity = service.state[index];
-            return TributoItemList(
-                tributo: entity,
-                onPressed: () {
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) =>
-                              TributoReview(tributo: entity)));
-                });
+            return values[index];
           },
         ));
   }

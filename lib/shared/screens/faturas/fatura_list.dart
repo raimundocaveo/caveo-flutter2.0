@@ -19,6 +19,27 @@ class FaturaList extends StatefulWidget {
 }
 
 class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
+  TabController _tabController;
+
+  final Map<FaturaStatus, Tab> statusTabs = { 
+    FaturaStatus.TODOS: Tab(text: "Todas"),
+    FaturaStatus.FATURADO: Tab(text: "Faturado"),
+    FaturaStatus.ERROR_FATURAMENTO: Tab(text: "Erro no faturamento"),
+    FaturaStatus.CANCELADO: Tab(text: "Cancelado"),
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(vsync: this, length: statusTabs.values.length);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -51,35 +72,24 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
             ],
             title: Text("Faturar"),
             bottom: TabBar(
-              tabs: [
-                Tab(text: "Todas"),
-                Tab(text: "Faturadas"),
-                Tab(text: "Erro no faturamento"),
-                Tab(text: "Canceladas"),
-              ],
+              controller: _tabController,
+              tabs: statusTabs.values.toList(),
             ),
           ),
           body: TabBarView(
-            children: [
-              _buildFaturasList(context, FaturaStatus.TODOS),
-              _buildFaturasList(context, FaturaStatus.FATURADO),
-              _buildFaturasList(context, FaturaStatus.NAO_FATURADO),
-              _buildFaturasList(context, FaturaStatus.ERROR),
-            ],
-          ),
+              controller: _tabController,
+              children: statusTabs.keys.map((FaturaStatus status) {
+                return _buildFaturasList(context, status);
+              }).toList()),
         ));
   }
 
   Widget _buildFaturasList(BuildContext context, FaturaStatus status) {
+    final service = Provider.of<FaturaService>(context, listen: false);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Consumer<FaturaService>(
-          builder: (_, service, child) {
-            return Expanded(child: listBuilder(service, status));
-          },
-        ),
-      ],
+      children: [Expanded(child: listBuilder(service, status))],
     );
   }
 
@@ -123,16 +133,17 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
     QueryParameters params = _prepareQueryParams(paramsMap);
 
     return FutureBuilder<List<Fatura>>(
-        future: service.list(params: params),
+        future: service.fetchData(params: params),
         builder: (context, AsyncSnapshot<List<Fatura>> snapshot) {
           if (snapshot.hasData) {
-            List<Fatura> items = service.state;
+            List<Fatura> items = snapshot.data;
+
             if (items.length > 0) {
               return RefreshIndicator(
                 onRefresh: () async {
                   await service.refresh(params: params);
                 },
-                child: _buildServicoButtonList(snapshot, service),
+                child: _buildServicoButtonList(snapshot, items),
               );
             } else {
               return EmptyState();
@@ -140,7 +151,9 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
           } else if (snapshot.hasError) {
             print(snapshot.error);
             // return ErrorState();
-            return Container();
+            return Container(
+              child: Text("Error"),
+            );
           } else {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -152,20 +165,20 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
   }
 
   Widget _buildServicoButtonList(
-      AsyncSnapshot<List<Fatura>> snapshot, FaturaService service) {
+      AsyncSnapshot<List<Fatura>> snapshot, List<Fatura> itens) {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.builder(
         itemCount: snapshot.data.length,
         itemBuilder: (BuildContext context, int index) {
           return FaturaItemList(
-              fatura: service.state[index],
+              fatura: itens[index],
               onPressed: () {
                 Navigator.push(
                     context,
                     MaterialPageRoute(
                         builder: (context) => FaturaReview(
-                              fatura: service.state[index],
+                              fatura: itens[index],
                               enableSubmit: false,
                             )));
               });

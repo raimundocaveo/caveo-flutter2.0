@@ -7,13 +7,15 @@ class CardButton extends StatelessWidget {
   final Widget trailing;
   final Widget icon;
   final Function onPressed;
+  final bool borderless;
 
   const CardButton(
       {this.labelText,
       this.subtitleText,
       this.onPressed,
       this.trailing,
-      this.icon});
+      this.icon,
+      this.borderless = false});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class CardButton extends StatelessWidget {
       height: 54.0,
       margin: EdgeInsets.symmetric(vertical: 4.0),
       child: FlatButton(
-        shape: RoundedRectangleBorder(
+        shape: borderless ? null : RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.0),
             side: BorderSide(color: Colors.black12)),
         padding: EdgeInsets.zero,
@@ -51,13 +53,16 @@ class CardButton extends StatelessWidget {
     );
   }
 
+  static Icon getChevronRightIcon() {
+    return Icon(
+      Icons.chevron_right,
+      size: 24.0,
+      color: Colors.black26,
+    );
+  }
+
   Widget _buildTrailing(BuildContext context) {
-    return this.trailing ??
-        Icon(
-          Icons.chevron_right,
-          size: 24.0,
-          color: Colors.black26,
-        );
+    return this.trailing ?? getChevronRightIcon();
   }
 
   Widget _buildContent(BuildContext context) {
@@ -72,6 +77,7 @@ class CardButton extends StatelessWidget {
     }
 
     return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: children,
     );

@@ -20,6 +20,8 @@ class FaturaMain extends StatefulWidget {
 class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
+    final service = Provider.of<FaturaService>(context, listen: false);
+
     return Scaffold(
       floatingActionButton: Padding(
         padding: EdgeInsets.only(bottom: 0.0, top: 12.0),
@@ -48,15 +50,13 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         ],
         title: Text("Faturar"),
       ),
-      body: Consumer<FaturaService>(builder: (_, service, child) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(child: listRecentsBuilder(service)),
-            Expanded(flex: 2, child: listBuilder(service)),
-          ],
-        );
-      }),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: listRecentsBuilder(service)),
+          Expanded(flex: 2, child: listBuilder(service)),
+        ],
+      ),
     );
   }
 
@@ -176,15 +176,26 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         itemBuilder: (BuildContext context, int index) {
           final item = items[index];
           return CardButton(
+            icon: Text(
+              item.formattedMonthAbbr,
+              style: TextStyle(color: Color(0xFF0090FF)),
+            ),
             labelText: item.formattedMonth,
-            subtitleText: item.formattedTotal,
+            trailing: Row(
+              children: [
+                Text(item.formattedValor,
+                    style: Theme.of(context).textTheme.bodyText1.copyWith(
+                        fontWeight: FontWeight.bold, color: Color(0xFF0090FF))),
+                CardButton.getChevronRightIcon()
+              ],
+            ),
             onPressed: () {
               Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (context) => FaturaList(filterParams: {
-                            "data_after": item.firstDayOfMonthFormatted,
-                            "data_before": item.lastDayOfMonthFormatted,
+                            "data_emissao_after": item.firstDayOfMonthFormatted,
+                            "data_emissao_before": item.lastDayOfMonthFormatted,
                           })));
             },
           );

@@ -87,7 +87,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     return Request(resource: resource, headers: _headers, body: body);
   }
 
-  Future fetch(QueryParameters params) async {
+  Future<List<T>> fetchData({QueryParameters params}) async {
     String requestUrl = this.resource;
     Request request = await prepareRequest(requestUrl, params: params);
     dynamic response = await client.getAll(request);
@@ -95,6 +95,12 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     List<dynamic> rawList = response['data'];
     this.state = (rawList.map((item) => fromJson(item)).toList());
 
+
+    return (rawList.map((item) => fromJson(item)).toList());
+  }
+
+  Future fetch(QueryParameters params) async {
+    this.state = await fetchData(params: params);
     notifyListeners();
   }
 

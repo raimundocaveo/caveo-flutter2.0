@@ -132,6 +132,10 @@ class ServicosPorMes {
     return DateFormatUtils.yMMMM(month);
   }
 
+  String get formattedMonthAbbr {
+    return DateFormatUtils.monthAbbr(month);
+  }
+
   String get formattedTotal {
     return "$total serviços cadastrados";
   }

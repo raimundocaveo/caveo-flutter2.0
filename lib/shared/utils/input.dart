@@ -168,7 +168,14 @@ class _PasswordInputState extends State<PasswordInput> {
   }
 }
 
-enum HelpBalloonPosition { TOP_CENTER, TOP_LEFT, TOP_RIGHT, BOTTOM_CENTER, BOTTOM_LEFT, BOTTOM_RIGHT }
+enum HelpBalloonPosition {
+  TOP_CENTER,
+  TOP_LEFT,
+  TOP_RIGHT,
+  BOTTOM_CENTER,
+  BOTTOM_LEFT,
+  BOTTOM_RIGHT
+}
 
 class HelpBalloonShapeBorder extends ShapeBorder {
   final double arrowWidth;
@@ -177,13 +184,13 @@ class HelpBalloonShapeBorder extends ShapeBorder {
   final double radius;
   final HelpBalloonPosition position;
 
-  HelpBalloonShapeBorder({
-    this.radius = 16.0,
-    this.arrowWidth = 20.0,
-    this.arrowHeight = 10.0,
-    this.arrowArc = 0.0,
-    this.position = HelpBalloonPosition.BOTTOM_CENTER
-  }) : assert(arrowArc <= 1.0 && arrowArc >= 0.0);
+  HelpBalloonShapeBorder(
+      {this.radius = 16.0,
+      this.arrowWidth = 20.0,
+      this.arrowHeight = 10.0,
+      this.arrowArc = 0.0,
+      this.position = HelpBalloonPosition.BOTTOM_CENTER})
+      : assert(arrowArc <= 1.0 && arrowArc >= 0.0);
 
   @override
   EdgeInsetsGeometry get dimensions => EdgeInsets.only(bottom: arrowHeight);
@@ -194,7 +201,7 @@ class HelpBalloonShapeBorder extends ShapeBorder {
   Point arrowPositionOffset(Rect rect) {
     double x = arrowWidth;
 
-    switch(this.position) {
+    switch (this.position) {
       case HelpBalloonPosition.BOTTOM_CENTER:
         return Point(rect.bottomCenter.dx + x / 2, rect.bottomCenter.dy);
       case HelpBalloonPosition.BOTTOM_LEFT:
@@ -213,7 +220,8 @@ class HelpBalloonShapeBorder extends ShapeBorder {
 
   @override
   Path getOuterPath(Rect rect, {TextDirection textDirection}) {
-    rect = Rect.fromPoints(rect.topLeft, rect.bottomRight - Offset(0, arrowHeight));
+    rect = Rect.fromPoints(
+        rect.topLeft, rect.bottomRight - Offset(0, arrowHeight));
     double x = arrowWidth, y = arrowHeight, r = 1 - arrowArc;
     Point arrowOffset = arrowPositionOffset(rect);
 
@@ -282,7 +290,8 @@ class _HelpBalloonState extends State<HelpBalloon> {
       padding: EdgeInsets.all(16),
       decoration: ShapeDecoration(
         color: Color(0xFF495460),
-        shape: HelpBalloonShapeBorder(arrowArc: 0, position: HelpBalloonPosition.TOP_CENTER),
+        shape: HelpBalloonShapeBorder(
+            arrowArc: 0, position: HelpBalloonPosition.TOP_CENTER),
         shadows: [
           BoxShadow(
               color: Colors.black26, blurRadius: 4.0, offset: Offset(2, 2))
@@ -292,11 +301,12 @@ class _HelpBalloonState extends State<HelpBalloon> {
         onTap: toggleVisibility,
         child: Row(
           children: [
-            Text(widget.title,
-                style: Theme.of(context)
-                    .textTheme
-                    .caption
-                    .copyWith(color: Colors.white))
+            Expanded(
+                child: Text(widget.content,
+                    style: Theme.of(context)
+                        .textTheme
+                        .caption
+                        .copyWith(color: Colors.white)))
           ],
         ),
       ),

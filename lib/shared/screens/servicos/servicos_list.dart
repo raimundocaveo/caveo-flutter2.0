@@ -20,6 +20,27 @@ class ServicosList extends StatefulWidget {
 
 class ServicosListState extends State<ServicosList>
     with TickerProviderStateMixin {
+  TabController _tabController;
+
+  final Map<ServicoStatus, Tab> statusTabs = {
+    ServicoStatus.TODOS: Tab(text: "Todas"),
+    ServicoStatus.FATURADO: Tab(text: "Faturado"),
+    ServicoStatus.NAO_FATURADO: Tab(text: "Não faturado"),
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController =
+        TabController(vsync: this, length: statusTabs.values.length);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -52,20 +73,15 @@ class ServicosListState extends State<ServicosList>
             ],
             title: Text("Serviços"),
             bottom: TabBar(
-              tabs: [
-                Tab(text: "Todos"),
-                Tab(text: "Faturado"),
-                Tab(text: "Não faturado"),
-              ],
+              controller: _tabController,
+              tabs: statusTabs.values.toList(),
             ),
           ),
           body: TabBarView(
-            children: [
-              buildServiceList(context, ServicoStatus.TODOS),
-              buildServiceList(context, ServicoStatus.FATURADO),
-              buildServiceList(context, ServicoStatus.NAO_FATURADO),
-            ],
-          ),
+              controller: _tabController,
+              children: statusTabs.keys.map((ServicoStatus status) {
+                return buildServiceList(context, status);
+              }).toList()),
         ));
   }
 
@@ -134,22 +150,29 @@ class ServicosListState extends State<ServicosList>
 
   Widget _buildServicoButtonList(
       AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
+    List<Widget> values = [];
+
+    snapshot.data.forEach((item) {
+      values.add(ServicoItemList(
+          servico: item,
+          onPressed: () {
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => ServicoReview(
+                          servico: item,
+                          enableSubmit: false,
+                        )));
+          }));
+      values.add(Divider());
+    });
+
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.builder(
-        itemCount: snapshot.data.length,
+        itemCount: values.length,
         itemBuilder: (BuildContext context, int index) {
-          return ServicoItemList(
-              servico: service.state[index],
-              onPressed: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => ServicoReview(
-                              servico: service.state[index],
-                              enableSubmit: false,
-                            )));
-              });
+          return values[index];
         },
       ),
     );
