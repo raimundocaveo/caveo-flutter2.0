@@ -28,7 +28,7 @@ class _FaturamentoPorMesChartState extends State<FaturamentoPorMesChart> {
 
   Widget _buildChart() {
     return AspectRatio(
-      aspectRatio: 1.2,
+      aspectRatio: 0.9,
       child: BarChart(
         mainBarData(),
       ),

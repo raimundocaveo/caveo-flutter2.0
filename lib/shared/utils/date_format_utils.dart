@@ -21,6 +21,12 @@ class DateFormatUtils {
     return StringUtils.capitalize(DateFormat.yMMMM("pt-BR").format(dateTime).toString());
   }
 
+  static String yM(String date) {
+    initializeDateFormatting("pt-BR");
+    DateTime dateTime = DateTime.parse(date);
+    return StringUtils.capitalize(DateFormat.yM("pt-BR").format(dateTime).toString());
+  }
+
   static String yMd(String date) {
     initializeDateFormatting("pt-BR");
     DateTime dateTime = DateTime.parse(date);
