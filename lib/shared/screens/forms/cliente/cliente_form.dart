@@ -28,10 +28,7 @@ class _ClienteFormState extends State<ClienteForm>
   String email;
   CNPJInfo cnpjInfo;
 
-  final cnpjFormatter = MaskTextInputFormatter(
-      mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
-
-  final cpfFormatter = MaskTextInputFormatter(
+  final cpfcnpjFormatter = MaskTextInputFormatter(
       mask: '###.###.###-###', filter: {"#": RegExp(r'[0-9]')});
 
   final checkChar = new RegExp(r'[a-zA-Z]+');
@@ -144,7 +141,10 @@ class _ClienteFormState extends State<ClienteForm>
       child: ClearableInput(
         labelText: "",
         hint: "CPF ou CNPJ",
-        inputFormatters: [cnpjFormatter],
+        inputFormatters: [cpfcnpjFormatter],
+        onCleared: () {
+          cpfcnpjFormatter.clear();
+        },
         controller: textEditingController,
         validator: (String value) {
           if (value.isEmpty || value.length < 11) {
