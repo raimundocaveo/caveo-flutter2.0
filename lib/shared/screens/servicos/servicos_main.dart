@@ -53,8 +53,8 @@ class ServicosMainState extends State<ServicosMain>
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(child: listRecentsBuilder(service)),
-            Expanded(flex: 2, child: listBuilder(service)),
+            listRecentsBuilder(service),
+            Expanded(child: listBuilder(service)),
           ],
         );
       }),
@@ -98,32 +98,18 @@ class ServicosMainState extends State<ServicosMain>
           if (snapshot.hasData) {
             List<Servico> items = snapshot.data;
             if (items.length > 0) {
-              return RefreshIndicator(
-                onRefresh: () async {
-                  await service.refresh();
-                },
-                child: _buildServicoRecentesList(items),
-              );
-            } else {
-              return EmptyState();
+              return _buildServicoRecentesList(items);
             }
-          } else if (snapshot.hasError) {
-            print(snapshot.error);
-            // return ErrorState();
-            return Container();
-          } else {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[CircularProgressIndicator()],
-            );
-          }
+          } 
+          return Container();
         });
   }
 
-  Widget _buildListCard(BuildContext context, {String title, Widget child}) {
+  Widget _buildListCard(BuildContext context,
+      {String title, Widget child, bool expand = true}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16)
+          .copyWith(bottom: 0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,36 +120,35 @@ class ServicosMainState extends State<ServicosMain>
                     Theme.of(context).textTheme.caption.copyWith(fontSize: 16)),
             margin: const EdgeInsets.only(bottom: 4),
           ),
-          Expanded(child: child)
+          expand ? Expanded(child: child) : child
         ],
       ),
     );
   }
 
   Widget _buildServicoRecentesList(List<Servico> items) {
+    final buildItem = (Servico item) => CardButton(
+          icon: Icon(
+            CaveoIcons.historico,
+            color: Theme.of(context).accentColor,
+          ),
+          labelText: item.dataFormatada,
+          subtitleText: item.cliente.nome,
+          onPressed: () {
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        ServicoReview(servico: item, enableSubmit: false)));
+          },
+        );
+
     return _buildListCard(
       context,
       title: "Mais recente",
-      child: ListView.builder(
-        itemCount: items.length,
-        itemBuilder: (BuildContext context, int index) {
-          final item = items[index];
-          return CardButton(
-            icon: Icon(
-              CaveoIcons.historico,
-              color: Theme.of(context).accentColor,
-            ),
-            labelText: item.dataFormatada,
-            subtitleText: item.cliente.nome,
-            onPressed: () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) =>
-                          ServicoReview(servico: item, enableSubmit: false)));
-            },
-          );
-        },
+      expand: false,
+      child: Column(
+        children: items.map((e) => buildItem(e)).toList(),
       ),
     );
   }
