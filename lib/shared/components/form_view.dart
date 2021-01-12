@@ -1,24 +1,17 @@
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 
 class FormView extends StatefulWidget {
   final Widget content;
   final String title;
-  FormView({Key key, this.content, this.title}) : super(key: key);
+  final String pageTitle;
+  FormView({Key key, @required this.pageTitle, this.content,  this.title}) : super(key: key);
 
   @override
   FormViewState createState() => FormViewState();
 }
 
 class FormViewState extends State<FormView> {
-  Map<String, IconData> iconMap = {
-    "Plantão": CaveoIcons.plantao,
-    "Convênio": CaveoIcons.convenio,
-    "Particular": CaveoIcons.particular,
-    "Outros": CaveoIcons.outros,
-  };
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,7 +24,7 @@ class FormViewState extends State<FormView> {
             flexibleSpace: Container(
               decoration: CaveoGradients.baseGradient(context),
             ),
-            title: Text("Serviços"),
+            title: Text(widget.pageTitle),
           ),
         ),
         Container(

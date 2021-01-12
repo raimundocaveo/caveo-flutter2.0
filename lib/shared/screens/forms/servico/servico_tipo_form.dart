@@ -21,6 +21,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
   @override
   Widget build(BuildContext context) {
     return FormView(
+      pageTitle: "Serviços",
       content: Consumer<TipoService>(
         builder: (_, service, child) {
           return Expanded(child: listBuilder(service));

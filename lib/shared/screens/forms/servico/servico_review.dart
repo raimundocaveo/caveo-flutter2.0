@@ -32,6 +32,7 @@ class ServicoReviewState extends State<ServicoReview> {
   @override
   Widget build(BuildContext context) {
     return FormView(
+      pageTitle: "Serviços",
       title: "Resumo",
       content: Expanded(
         child: Column(
