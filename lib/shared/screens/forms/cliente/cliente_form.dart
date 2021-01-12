@@ -30,6 +30,10 @@ class _ClienteFormState extends State<ClienteForm>
 
   final cnpjFormatter = MaskTextInputFormatter(
       mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
+
+  final cpfFormatter = MaskTextInputFormatter(
+      mask: '###.###.###-###', filter: {"#": RegExp(r'[0-9]')});
+
   final checkChar = new RegExp(r'[a-zA-Z]+');
   final checkNum = new RegExp(r'[0-9]+');
 

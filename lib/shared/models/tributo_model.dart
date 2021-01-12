@@ -28,30 +28,6 @@ class Tributo extends Model {
   String arquivo;
   bool isPago;
 
-  Tributo(
-      {this.id,
-      this.empresa,
-      this.empresaId,
-      this.cliente,
-      this.clienteId,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.descricao,
-      this.dataEmissao,
-      this.dataVencimento,
-      this.dataPagamento,
-      this.valor,
-      this.desconto,
-      this.acrescimo,
-      this.observacoes,
-      this.boletoBenefiarioNome,
-      this.boletoBenefiarioCnpj,
-      this.boletoBenefiarioEmissor,
-      this.boletoLinhaDigitavel,
-      this.arquivo,
-      this.isPago});
-
   String get valorFormatado {
     return CurrencyFormat.money(valor);
   }

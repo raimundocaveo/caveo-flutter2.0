@@ -1,28 +1,8 @@
-import 'package:caveo/shared/models/model.dart';
+import 'package:caveo/shared/models/cep_info_model.dart';
+import 'package:caveo/shared/models/cnpj_info_model.dart';
+import 'package:caveo/shared/models/pessoa_model.dart';
 
-class Empresa extends Model {
-  String id;
-  String createdAt;
-  String updatedAt;
-  String deletedAt;
-  String tipoPessoa;
-  String nome;
-  String fantasia;
-  String numeroDocumento;
-  String inscricaoMunicipal;
-  String inscricaoEstadual;
-  String email;
-  String telefone;
-  String celular;
-  String cep;
-  String uf;
-  String logradouro;
-  String numero;
-  String bairro;
-  String complemento;
-  String municipio;
-  String municipioCodigoIbge;
-  String externalId;
+class Empresa extends Pessoa {
   String naturezaOperacao;
   String regimeEspecialTributacao;
   bool isMatriz;
@@ -36,43 +16,8 @@ class Empresa extends Model {
   String focusnfeTokenHomologacao;
   String focusnfeTokenProducao;
   String focusnfeHookId;
-
-  Empresa(
-      {this.id,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.tipoPessoa,
-      this.nome,
-      this.fantasia,
-      this.numeroDocumento,
-      this.inscricaoMunicipal,
-      this.inscricaoEstadual,
-      this.email,
-      this.telefone,
-      this.celular,
-      this.cep,
-      this.uf,
-      this.logradouro,
-      this.numero,
-      this.bairro,
-      this.complemento,
-      this.municipio,
-      this.municipioCodigoIbge,
-      this.externalId,
-      this.naturezaOperacao,
-      this.regimeEspecialTributacao,
-      this.isMatriz,
-      this.isSimplesNacional,
-      this.isIncentivadorCultural,
-      this.isIssRetido,
-      this.certificadoArquivo,
-      this.certificadoSenha,
-      this.arquivoContratoLocacao,
-      this.arquivoContratoSocial,
-      this.focusnfeTokenHomologacao,
-      this.focusnfeTokenProducao,
-      this.focusnfeHookId});
+  String cnaePrincipal;
+  String cnaeSencundario;
 
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -110,6 +55,8 @@ class Empresa extends Model {
     focusnfeTokenHomologacao = json['focusnfe_token_homologacao'];
     focusnfeTokenProducao = json['focusnfe_token_producao'];
     focusnfeHookId = json['focusnfe_hook_id'];
+    cnaePrincipal = json['cnae_principal'];
+    cnaeSencundario = json['cnae_sencundario'];
   }
 
   Map<String, dynamic> toJson() {
@@ -149,6 +96,23 @@ class Empresa extends Model {
     data['focusnfe_token_homologacao'] = this.focusnfeTokenHomologacao;
     data['focusnfe_token_producao'] = this.focusnfeTokenProducao;
     data['focusnfe_hook_id'] = this.focusnfeHookId;
+    data['cnae_principal'] = this.cnaePrincipal;
+    data['cnae_sencundario'] = this.cnaeSencundario;
     return data;
+  }
+
+  void importCNPJResult(CNPJInfo info) {
+    this.isMatriz = info.isMatriz;
+    this.naturezaOperacao = info.naturezaJuridica;
+    this.cnaePrincipal = info.atividadePrincipal.code;
+    this.cnaeSencundario = info.atividadesSecundarias.first.code ?? null;
+  }
+
+  void importCEPResult(CEPInfo info) {
+    this.municipioCodigoIbge = info.codigoIbge;
+    this.bairro = info.bairro;
+    this.municipio = info.nomeLocalidade;
+    this.logradouro = info.nomeLogradouro;
+    this.uf = info.uf;
   }
 }

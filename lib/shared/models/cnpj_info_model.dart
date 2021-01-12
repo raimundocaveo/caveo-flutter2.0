@@ -53,7 +53,7 @@ class CNPJInfo extends Model {
   }
 
   bool get isMatriz {
-    return tipo == "ATIVA";
+    return tipo == "MATRIZ";
   }
 
   CNPJInfo(
@@ -86,8 +86,10 @@ class CNPJInfo extends Model {
       this.capitalSocial});
 
   CNPJInfo.fromJson(Map<String, dynamic> json) {
-    if (json['atividade_principal'] != null && json['atividade_principal'].length > 0) {
-      atividadePrincipal = new Atividade.fromJson(json['atividade_principal'][0]);
+    if (json['atividade_principal'] != null &&
+        json['atividade_principal'].length > 0) {
+      atividadePrincipal =
+          new Atividade.fromJson(json['atividade_principal'][0]);
     }
     dataSituacao = json['data_situacao'];
     complemento = json['complemento'];
