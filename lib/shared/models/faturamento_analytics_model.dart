@@ -1,6 +1,7 @@
 import 'package:caveo/shared/models/chart_data.dart';
 import 'package:caveo/shared/models/model.dart';
 import 'package:caveo/shared/utils/currency_format.dart';
+import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:flutter/material.dart';
 
 const Color zeroColor = Color(0xFFCBD1DC);
@@ -21,6 +22,10 @@ class FaturamentoAnalyticsMes {
     data['mes'] = this.mes;
     data['valor'] = this.valor;
     return data;
+  }
+
+  String get formattedMonth {
+    return DateFormatUtils.yM(mes);
   }
 }
 
@@ -91,7 +96,7 @@ class FaturamentoAnalytics extends Model {
     if (this.totalFaturado > 0) {
       this.faturado.forEach((element) {
         data.add(new ChartData(
-            title: element.mes, value: element.valor, color: faturadoColor));
+            title: element.formattedMonth, value: element.valor, color: faturadoColor));
       });
     }
 
