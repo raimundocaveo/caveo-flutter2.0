@@ -4,17 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class ClearableInput extends StatefulWidget {
-  ClearableInput({
-    @required this.controller,
-    @required this.labelText,
-    this.hint,
-    this.keyboardType,
-    this.validator,
-    this.enabled,
-    this.inputFormatters,
-    this.onSaved,
-    this.onChange,
-  });
+  ClearableInput(
+      {@required this.controller,
+      @required this.labelText,
+      this.hint,
+      this.keyboardType,
+      this.validator,
+      this.enabled,
+      this.inputFormatters,
+      this.onSaved,
+      this.onChange,
+      this.onCleared});
   final VoidCallback onChange;
   final validator;
   final hint;
@@ -24,6 +24,7 @@ class ClearableInput extends StatefulWidget {
   final onSaved;
   final bool enabled;
   final List<TextInputFormatter> inputFormatters;
+  Function onCleared = () {};
 
   @override
   _ClearableInputState createState() => _ClearableInputState();
@@ -45,7 +46,8 @@ class _ClearableInputState extends State<ClearableInput> {
             icon: Icon(Icons.cancel, color: Colors.grey, size: 20),
             color: Color(0xff12b362),
             onPressed: () {
-              setState(() => widget.controller.clear());
+              widget.onCleared();
+              setState(() => {widget.controller.clear()});
               showCancel = false;
             },
           )
