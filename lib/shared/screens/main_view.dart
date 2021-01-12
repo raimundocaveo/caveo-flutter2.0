@@ -2,6 +2,8 @@ import 'package:caveo/shared/components/user_profile_widget.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/screens/faturamento/faturamento_dashboard_card.dart';
 import 'package:caveo/shared/screens/faturas/fatura_main.dart';
+import 'package:caveo/shared/screens/forms/fatura/faturar_form.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
 import 'package:caveo/shared/screens/main_actions.dart';
 import 'package:caveo/shared/screens/profile/profile_page.dart';
 import 'package:caveo/shared/screens/servicos/servicos_main.dart';
@@ -51,11 +53,21 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                         ActionMenu(
                             label: "Registrar serviço",
                             icon: CaveoIcons.clientes,
-                            callback: onActionClick),
+                            callback: () {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => ServicoTipoForm()));
+                            }),
                         ActionMenu(
                             label: "Emitir nota fiscal",
                             icon: CaveoIcons.money,
-                            callback: onActionClick)
+                            callback: () {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => FaturarForm()));
+                            })
                       ],
                     );
                   });
