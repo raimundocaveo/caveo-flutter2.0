@@ -97,11 +97,10 @@ class _ClienteFormState extends State<ClienteForm>
         setState(() {
           cepInfo = responseCep;
         });
-        break;
+        return true;
       default:
         return true;
     }
-    return false;
   }
 
   @override
