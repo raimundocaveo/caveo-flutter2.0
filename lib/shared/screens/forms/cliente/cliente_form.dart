@@ -1,4 +1,5 @@
 import 'package:caveo/shared/components/cnpj_detalhes.dart';
+import 'package:caveo/shared/models/cep_info_model.dart';
 import 'package:caveo/shared/models/cnpj_info_model.dart';
 import 'package:caveo/shared/services/ferramenta_service.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
@@ -26,10 +27,17 @@ class _ClienteFormState extends State<ClienteForm>
   String nomeResponsavel;
   String telefone;
   String email;
+
+  bool cepRequired = false;
+
   CNPJInfo cnpjInfo;
+  CEPInfo cepInfo;
 
   final cpfcnpjFormatter = MaskTextInputFormatter(
       mask: '###.###.###-###', filter: {"#": RegExp(r'[0-9]')});
+
+  final cepFormatter = MaskTextInputFormatter(
+      mask: '#####-###', filter: {"#": RegExp(r'[0-9]')});
 
   final checkChar = new RegExp(r'[a-zA-Z]+');
   final checkNum = new RegExp(r'[0-9]+');
@@ -47,8 +55,7 @@ class _ClienteFormState extends State<ClienteForm>
     return buildFormWizardContainer(context);
   }
 
-  @override
-  List<Function(BuildContext context)> getFormWizardWidgets() {
+  List<Function(BuildContext context)> getDefaultWidgets() {
     return [
       (context) => _buildDocumentField(context),
       (context) => _buildCNPJDetalhes(context),
@@ -56,6 +63,24 @@ class _ClienteFormState extends State<ClienteForm>
       (context) => _buildEmailField(context),
       (context) => _buildTelefoneField(context),
     ];
+  }
+
+  List<Function(BuildContext context)> getCEPMissingWidgets() {
+    List<Function(BuildContext context)> defaultPages = getDefaultWidgets();
+    defaultPages.insert(
+      2,
+      (context) => _buildCEPField(context),
+    );
+    return defaultPages;
+  }
+
+  @override
+  List<Function(BuildContext context)> getFormWizardWidgets() {
+    if (cepRequired) {
+      return getCEPMissingWidgets();
+    } else {
+      return getDefaultWidgets();
+    }
   }
 
   @override
@@ -106,11 +131,21 @@ class _ClienteFormState extends State<ClienteForm>
     final ferramentaService =
         Provider.of<FerramentaService>(context, listen: false);
     if (index == 0) {
-      final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
+      try {
+        final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
 
-      setState(() {
-        cnpjInfo = responseCNPJ;
-      });
+        if (responseCNPJ.cep != null && responseCNPJ.cep.isNotEmpty) {
+          cepInfo = await ferramentaService.consultarCEP(responseCNPJ.cep);
+        } else {
+          cepRequired = true;
+        }
+
+        setState(() {
+          cnpjInfo = responseCNPJ;
+        });
+      } catch (e) {
+        print(e.toString());
+      }
     } else {}
   }
 
@@ -145,16 +180,49 @@ class _ClienteFormState extends State<ClienteForm>
         onCleared: () {
           cpfcnpjFormatter.clear();
         },
+        onChange: () {
+          if (cpfcnpjFormatter.getUnmaskedText().length > 11) {
+            cpfcnpjFormatter.updateMask(
+                mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
+          } else {
+            cpfcnpjFormatter.updateMask(mask: '###.###.###-###');
+          }
+        },
         controller: textEditingController,
         validator: (String value) {
           if (value.isEmpty || value.length < 11) {
             return "Digite um CPF ou CNPJ valido";
           }
-          // if (value.length != 11 && !Validator.isCPF(value)) {
-          //   return "CPF inválido";
-          // }
+          if (value.length != 11 && !Validator.isCPF(value)) {
+            return "CPF inválido";
+          }
           if (value.length != 14 && !Validator.isCNPJ(value)) {
             return "CNPJ inválido";
+          }
+        },
+        onSaved: (String value) async {
+          setState(() {
+            documento = value;
+            validResponse = Validator.isCNPJ(value);
+          });
+        },
+      ),
+    );
+  }
+
+  Widget _buildCEPField(BuildContext context) {
+    return FieldSet(
+      label: "Digite o CEP do cliente",
+      child: ClearableInput(
+        labelText: "",
+        inputFormatters: [cepFormatter],
+        onCleared: () {
+          cpfcnpjFormatter.clear();
+        },
+        controller: textEditingController,
+        validator: (String value) {
+          if (value.isEmpty || value.length < 8) {
+            return "Digite um CEP valido";
           }
         },
         onSaved: (String value) async {
@@ -260,6 +328,7 @@ class _ClienteFormState extends State<ClienteForm>
 
   @override
   void resetForm(BuildContext context) {
+    cpfcnpjFormatter.clear();
     textEditingController.clear();
     FocusScope.of(context).requestFocus(FocusNode());
   }

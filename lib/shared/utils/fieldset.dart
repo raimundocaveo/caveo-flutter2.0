@@ -19,8 +19,9 @@ class FieldSet extends StatelessWidget {
                 label,
                 textAlign: TextAlign.left,
                 style: Theme.of(context)
-                      .textTheme
-                      .headline6.copyWith(fontWeight: FontWeight.bold),
+                    .textTheme
+                    .headline6
+                    .copyWith(fontWeight: FontWeight.bold),
               ),
             ),
           ),
