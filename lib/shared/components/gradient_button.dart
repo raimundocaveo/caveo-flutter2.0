@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class GradientButton extends StatelessWidget {
   final bool flat;
+  final bool disabled;
   final Widget child;
   final Color startColor;
   final Color endColor;
@@ -20,37 +21,46 @@ class GradientButton extends StatelessWidget {
       this.flatColor,
       this.flatBorderColor,
       this.flat = false,
+      this.disabled = false,
       this.shape})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final disabledColor = Color(0xFFE9EEF6);
+
     return Container(
       height: 48,
       child: Column(
         children: [
           Expanded(
               child: RaisedButton(
+            disabledColor: disabledColor,
             shape: RoundedRectangleBorder(
               borderRadius: borderRadius ?? BorderRadius.circular(0.0),
             ),
-            onPressed: onPressed,
+            onPressed: disabled ? null : onPressed,
             padding: const EdgeInsets.all(0.0),
             child: Ink(
               decoration: BoxDecoration(
-                color: flat ? flatColor : null,
+                color: disabled ? disabledColor : (flat ? flatColor : null),
                 shape: BoxShape.rectangle,
-                border: flat ? Border.all(width: 2.0, color: flatBorderColor ?? startColor) : null,
+                border: flat
+                    ? Border.all(
+                        width: 2.0, color: flatBorderColor ?? startColor)
+                    : null,
                 borderRadius: borderRadius ?? BorderRadius.circular(0.0),
-                gradient: flat ? null : LinearGradient(
-                  begin: Alignment.bottomLeft,
-                  end: Alignment.topRight,
-                  stops: [0.5, 1],
-                  colors: [
-                    startColor,
-                    endColor,
-                  ],
-                ),
+                gradient: (disabled || flat)
+                    ? null
+                    : LinearGradient(
+                        begin: Alignment.bottomLeft,
+                        end: Alignment.topRight,
+                        stops: [0.5, 1],
+                        colors: [
+                          startColor,
+                          endColor,
+                        ],
+                      ),
               ),
               child: Container(
                 alignment: Alignment.center,

@@ -4,6 +4,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class RoundedButton extends StatelessWidget {
   final bool loading;
+  final bool disabled;
   final bool flat;
   final String label;
   final Function onPressed;
@@ -19,6 +20,7 @@ class RoundedButton extends StatelessWidget {
     this.leftIcon,
     this.loading = false,
     this.flat = false,
+    this.disabled = false,
     this.flatColor = const Color(0xFFE9EEF6),
     this.flatBorderColor,
     this.flatTextColor,
@@ -61,6 +63,7 @@ class RoundedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GradientButton(
+        disabled: disabled,
         flat: flat,
         flatColor: flatColor,
         flatBorderColor: flatBorderColor,

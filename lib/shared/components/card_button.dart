@@ -6,6 +6,7 @@ class CardButton extends StatelessWidget {
   final String subtitleText;
   final Widget trailing;
   final Widget icon;
+  final Decoration iconDecoration;
   final Function onPressed;
   final bool borderless;
 
@@ -15,6 +16,7 @@ class CardButton extends StatelessWidget {
       this.onPressed,
       this.trailing,
       this.icon,
+      this.iconDecoration,
       this.borderless = false});
 
   @override
@@ -107,7 +109,7 @@ class CardButton extends StatelessWidget {
     return Container(
         width: 40.0,
         height: 40.0,
-        decoration: BoxDecoration(
+        decoration: iconDecoration ?? BoxDecoration(
             color: Color(0xffE9EEF6), borderRadius: BorderRadius.circular(8.0)),
         child: Center(
             child: this.icon ??

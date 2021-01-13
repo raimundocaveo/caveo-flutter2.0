@@ -3,9 +3,18 @@ import 'package:flutter/material.dart';
 
 class FormView extends StatefulWidget {
   final Widget content;
+  final Widget floatingActionButton;
+  final FloatingActionButtonLocation floatingActionButtonLocation;
   final String title;
   final String pageTitle;
-  FormView({Key key, @required this.pageTitle, this.content,  this.title}) : super(key: key);
+  FormView(
+      {Key key,
+      @required this.pageTitle,
+      this.content,
+      this.title,
+      this.floatingActionButton,
+      this.floatingActionButtonLocation})
+      : super(key: key);
 
   @override
   FormViewState createState() => FormViewState();
@@ -15,28 +24,30 @@ class FormViewState extends State<FormView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        floatingActionButton: widget.floatingActionButton,
+        floatingActionButtonLocation: widget.floatingActionButtonLocation,
         body: Stack(
-      children: [
-        Container(
-          height: 120.0,
-          child: AppBar(
-            centerTitle: true,
-            flexibleSpace: Container(
-              decoration: CaveoGradients.baseGradient(context),
+          children: [
+            Container(
+              height: 120.0,
+              child: AppBar(
+                centerTitle: true,
+                flexibleSpace: Container(
+                  decoration: CaveoGradients.baseGradient(context),
+                ),
+                title: Text(widget.pageTitle),
+              ),
             ),
-            title: Text(widget.pageTitle),
-          ),
-        ),
-        Container(
-          margin: EdgeInsets.only(top: 80.0),
-          decoration: _buildViewContainerDecoration(context),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [_buildTitleHeader(context), widget.content],
-          ),
-        ),
-      ],
-    ));
+            Container(
+              margin: EdgeInsets.only(top: 80.0),
+              decoration: _buildViewContainerDecoration(context),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [_buildTitleHeader(context), widget.content],
+              ),
+            ),
+          ],
+        ));
   }
 
   Padding _buildTitleHeader(BuildContext context) {

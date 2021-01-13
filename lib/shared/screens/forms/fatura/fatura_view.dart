@@ -214,11 +214,11 @@ class _FaturaViewState extends State<FaturaView> {
       lines.add(Divider());
     }
 
-    if (widget.fatura?.servicos != null && widget.fatura.servicosCount > 0) {
+    if (widget.fatura?.servicos != null && widget.fatura.servicosLength > 0) {
       lines.add(_buildExpandableLine(context,
           icon: CaveoIcons.plantao,
           title: "Serviços selecionados",
-          value: widget.fatura?.servicosCount.toString(),
+          value: widget.fatura?.servicosLength.toString(),
           expanded: _buildServicosList(context),
           controller: servicosExpansionController));
       lines.add(Divider());
@@ -431,7 +431,7 @@ class _FaturaViewState extends State<FaturaView> {
         .copyWith(color: blackColor, fontSize: 12);
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Text(
-        description,
+        description ?? "SEM DESCRIÇÃO",
         style: textStyleTitle,
       ),
       Text(date, style: textStyleTitle)
