@@ -37,13 +37,14 @@ mixin FormProgressWizard {
     });
   }
 
-  void _onPressNextButton(BuildContext context) {
+  void _onPressNextButton(BuildContext context) async {
     _formKey.currentState.validate();
     _formKey.currentState.save();
 
     validateStep(index: currentStep);
 
-    if (!isValidForm(index: currentStep) ||
+    final result = await isValidForm(index: currentStep);
+    if (!result ||
         preventNextPage(
             index: currentStep, isFirst: isFinalStep, isFinal: isFinalStep)) {
       return;
@@ -69,7 +70,7 @@ mixin FormProgressWizard {
     return false;
   }
 
-  bool isValidForm({int index}) {
+  Future<bool> isValidForm({int index}) async {
     return validResponse;
   }
 
