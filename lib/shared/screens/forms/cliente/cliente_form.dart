@@ -27,6 +27,7 @@ class _ClienteFormState extends State<ClienteForm>
   String nomeResponsavel;
   String telefone;
   String email;
+  String cep;
 
   bool cepRequired = false;
 
@@ -38,6 +39,9 @@ class _ClienteFormState extends State<ClienteForm>
 
   final cepFormatter = MaskTextInputFormatter(
       mask: '#####-###', filter: {"#": RegExp(r'[0-9]')});
+
+  final phoneFormatter = MaskTextInputFormatter(
+      mask: '(##) ##########', filter: {"#": RegExp(r'[0-9]')});
 
   final checkChar = new RegExp(r'[a-zA-Z]+');
   final checkNum = new RegExp(r'[0-9]+');
@@ -80,6 +84,22 @@ class _ClienteFormState extends State<ClienteForm>
       return getCEPMissingWidgets();
     } else {
       return getDefaultWidgets();
+    }
+  }
+
+  @override
+  Future<bool> isValidForm({int index}) async {
+    final ferramentaService =
+        Provider.of<FerramentaService>(context, listen: false);
+    switch (index) {
+      case 2:
+        final responseCep = await ferramentaService.consultarCEP(cep);
+        setState(() {
+          cepInfo = responseCep;
+        });
+        return true;
+      default:
+        return true;
     }
   }
 
@@ -133,9 +153,12 @@ class _ClienteFormState extends State<ClienteForm>
     if (index == 0) {
       try {
         final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
-
         if (responseCNPJ.cep != null && responseCNPJ.cep.isNotEmpty) {
-          cepInfo = await ferramentaService.consultarCEP(responseCNPJ.cep);
+          final responseCep =
+              await ferramentaService.consultarCEP(responseCNPJ.cep);
+          setState(() {
+            cepInfo = responseCep;
+          });
         } else {
           cepRequired = true;
         }
@@ -146,7 +169,7 @@ class _ClienteFormState extends State<ClienteForm>
       } catch (e) {
         print(e.toString());
       }
-    } else {}
+    }
   }
 
   Widget _buildCNPJDetalhes(BuildContext context) {
@@ -217,7 +240,7 @@ class _ClienteFormState extends State<ClienteForm>
         labelText: "",
         inputFormatters: [cepFormatter],
         onCleared: () {
-          cpfcnpjFormatter.clear();
+          cepFormatter.clear();
         },
         controller: textEditingController,
         validator: (String value) {
@@ -227,8 +250,8 @@ class _ClienteFormState extends State<ClienteForm>
         },
         onSaved: (String value) async {
           setState(() {
-            documento = value;
-            validResponse = Validator.isCNPJ(value);
+            cep = value;
+            validResponse = false;
           });
         },
       ),
@@ -267,6 +290,10 @@ class _ClienteFormState extends State<ClienteForm>
       child: ClearableInput(
         labelText: "",
         hint: "(00) 0000.0000",
+        onCleared: () {
+          phoneFormatter.clear();
+        },
+        inputFormatters: [phoneFormatter],
         controller: textEditingController,
         validator: (String value) {
           if (value.isEmpty) {
@@ -318,7 +345,11 @@ class _ClienteFormState extends State<ClienteForm>
         textEditingController.text = nomeResponsavel;
         break;
       case 2:
-        textEditingController.text = telefone;
+        if (cepRequired) {
+          textEditingController.text = cep;
+        } else {
+          textEditingController.text = telefone;
+        }
         break;
       case 3:
         textEditingController.text = email;
