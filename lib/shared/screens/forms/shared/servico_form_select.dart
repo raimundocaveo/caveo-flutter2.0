@@ -9,16 +9,18 @@ import 'package:provider/provider.dart';
 
 class ServicoFormSelect extends StatefulWidget {
   final String pageTitle;
-  final String tipoPessoa;
   final Widget floatingActionButton;
   final FloatingActionButtonLocation floatingActionButtonLocation;
   final Function(Servico) onSelected;
   final Function(List<Servico>) onSubmit;
+  final QueryParameters queryParams;
+  final Widget child;
 
   const ServicoFormSelect(
       {Key key,
+      this.child,
+      this.queryParams,
       this.pageTitle,
-      this.tipoPessoa,
       this.floatingActionButton,
       this.floatingActionButtonLocation,
       this.onSelected,
@@ -34,6 +36,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
 
   @override
   Widget build(BuildContext context) {
+    final childWidget = widget.child ?? Container();
     return FormView(
       pageTitle: widget.pageTitle,
       floatingActionButton: _buildFloatingActionButton(context),
@@ -44,6 +47,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                childWidget,
                 Padding(
                   padding: const EdgeInsets.only(top: 8.0),
                   child: Row(
@@ -72,19 +76,22 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   }
 
   Widget listBuilder(ServicoService service) {
-    QueryParameters params =
-        QueryParameters(params: {"tipo_pessoa": widget.tipoPessoa});
+    QueryParameters queryParams = widget.queryParams ?? QueryParameters();
+
     return FutureBuilder<List<Servico>>(
-        future: service.list(params: params),
+        future: service.list(params: queryParams),
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
             List<Servico> items = service.state;
-            selected = List.from(items);
 
             if (items.length > 0) {
+              populateSelected(items);
               return RefreshIndicator(
                   onRefresh: () async {
-                    await service.refresh(params: params);
+                    setState(() {
+                      selected = [];
+                    });
+                    await service.refresh(params: queryParams);
                   },
                   child: buildServicoButtonList(snapshot, service));
             } else {
@@ -104,25 +111,30 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
         });
   }
 
-  Widget buildServicoButtonList(
-      AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
+  void populateSelected(List<Servico> items) {
+    selected = items.where((element) => element.selected).toList();
+  }
+
+  Widget buildServicoButtonList(AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
+    final items = snapshot.data;
+    
+
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.separated(
         separatorBuilder: (_, __) => Divider(),
-        itemCount: snapshot.data.length,
+        itemCount: items.length,
         itemBuilder: (BuildContext context, int index) {
-          final servico = service.state[index];
+          final servico = items[index];
           return ServicoCheckboxButton(
-            checked: selected.contains(servico) ?? false,
+            checked: servico.selected ?? false,
             servico: servico,
             onPressed: (checked, value) {
-              final _entity = selected.firstWhere((el) => el.id == value.id);
-
               setState(() {
-                if (!checked && _entity != null) selected.remove(_entity);
-                else if (_entity != null) selected.add(value);
-              });
+                servico.selected = checked;
+                populateSelected(items);
+              });              
+
               if (widget.onSelected != null) {
                 widget.onSelected(value);
               }
@@ -140,7 +152,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
             padding: EdgeInsets.only(left: 32),
             child: RoundedButton(
                 disabled: disabled,
-                label: "Continuar ${selected.length}",
+                label: "Continuar",
                 onPressed: () {
                   if (widget.onSubmit != null && !disabled) {
                     widget.onSubmit(selected);

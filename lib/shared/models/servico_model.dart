@@ -17,6 +17,7 @@ class Servico extends Model {
   String observacoes;
   String data;
   bool isFaturado;
+  bool selected = true;
   Empresa empresa;
   Cliente cliente;
   Tipo tipo;
@@ -40,7 +41,9 @@ class Servico extends Model {
       this.cliente,
       this.tipo,
       this.subtipo,
-      this.paciente});
+      this.paciente,
+      this.selected
+    });
 
   String get dataFormatada {
     return DateFormatUtils.yMMMMd(data);

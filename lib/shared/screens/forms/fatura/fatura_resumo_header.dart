@@ -4,14 +4,27 @@ import 'package:flutter/material.dart';
 
 class FaturaResumoHeader extends StatelessWidget {
   final Fatura fatura;
+  final Widget child;
 
-  const FaturaResumoHeader({Key key, this.fatura}) : super(key: key);
+  const FaturaResumoHeader({Key key, this.fatura, this.child}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     if (fatura == null) return Container();
 
-    List<Widget> sections = [_buildTitle(context)];
+    List<Widget> sections = [];
+
+    if(child != null) {
+      sections.add(child);
+    }
+
+    if (fatura.cliente != null) {
+      sections.add(_buildCliente(context));
+    }
+
+    if (fatura.servicos != null && fatura.servicosLength > 0) {
+      sections.add(_buildTitle(context));
+    }
 
     if (fatura.valorServicos != null && fatura.valorServicos > 0) {
       sections.add(_buildValor(context));
@@ -44,6 +57,29 @@ class FaturaResumoHeader extends StatelessWidget {
           style: textStyle,
         ),
       ],
+    );
+  }
+
+  Widget _buildCliente(BuildContext context) {
+    final textStyle = Theme.of(context).textTheme.caption;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          Icon(
+            CaveoIcons.conta,
+            color: textStyle.color,
+            size: 18,
+          ),
+          SizedBox(
+            width: 4,
+          ),
+          Text(
+            fatura.cliente.nome,
+            style: textStyle,
+          ),
+        ],
+      ),
     );
   }
 
