@@ -3,6 +3,7 @@ import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/screens/faturas/fatura_item_list.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_review.dart';
+import 'package:caveo/shared/screens/forms/fatura/faturar_form.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
 import 'package:caveo/shared/services/fatura_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
@@ -52,7 +53,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
               backgroundColor: Theme.of(context).primaryColor,
               onPressed: () {
                 Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => ServicoTipoForm()));
+                    MaterialPageRoute(builder: (context) => FaturarForm()));
               },
             ),
           ),

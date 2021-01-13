@@ -1,5 +1,6 @@
 import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
+import 'package:caveo/shared/screens/faturas/fatura_main.dart';
 import 'package:caveo/shared/services/fatura_service.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:flutter/material.dart';
@@ -101,7 +102,8 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
       final response = await service.create(fatura);
 
       if (response.ok) {
-        Navigator.pop(context);
+        Navigator.pushReplacement(context,
+            MaterialPageRoute(builder: (BuildContext context) => FaturaMain()));
         AlertUtils.notifySuccess(
           context: context,
           message: "Faturamento solicitado",
