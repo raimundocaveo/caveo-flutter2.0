@@ -3,7 +3,7 @@ import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:caveo/shared/models/forma_recebimento.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_forma_pagamento_conta_corrente_form.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_forma_pagamento_observacoes_form.dart';
+import 'package:caveo/shared/screens/forms/fatura/fatura_observacoes_form.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_resumo_header.dart';
 import 'package:caveo/shared/services/forma_recebimento_service.dart';
 import 'package:flutter/material.dart';
@@ -55,19 +55,22 @@ class _FaturaFormaPagamentoFormState extends State<FaturaFormaPagamentoForm> {
 
   Widget _buildList(BuildContext context, FormaRecebimentoService service) {
     final onPressed = (FormaRecebimento formaRecebimento) {
+      final fatura =  widget.fatura;
+      fatura.formaRecebimento = formaRecebimento;
+
       if (formaRecebimento.nome.contains("Conta")) {
         Navigator.push(
             context,
             MaterialPageRoute(
                 builder: (context) => FaturaFormaPagamentoContaCorrenteForm(
-                    fatura: widget.fatura,
+                    fatura: fatura,
                     formaRecebimento: formaRecebimento)));
       } else {
         Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (context) => FaturaFormaPagamentoObservacoesForm(
-                    fatura: widget.fatura)));
+                builder: (context) => FaturaObservacoesForm(
+                    fatura: fatura)));
       }
     };
 

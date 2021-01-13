@@ -6,19 +6,19 @@ import 'package:caveo/shared/screens/forms/fatura/fatura_review.dart';
 import 'package:caveo/shared/utils/input.dart';
 import 'package:flutter/material.dart';
 
-class FaturaFormaPagamentoObservacoesForm extends StatefulWidget {
+class FaturaObservacoesForm extends StatefulWidget {
   final Fatura fatura;
 
-  const FaturaFormaPagamentoObservacoesForm({Key key, this.fatura})
+  const FaturaObservacoesForm({Key key, this.fatura})
       : super(key: key);
 
   @override
-  _FaturaFormaPagamentoObservacoesFormState createState() =>
-      _FaturaFormaPagamentoObservacoesFormState();
+  _FaturaObservacoesFormState createState() =>
+      _FaturaObservacoesFormState();
 }
 
-class _FaturaFormaPagamentoObservacoesFormState
-    extends State<FaturaFormaPagamentoObservacoesForm> {
+class _FaturaObservacoesFormState
+    extends State<FaturaObservacoesForm> {
   String observacoes = "";
   TextEditingController textEditingController;
   final _formKey = GlobalKey<FormState>();

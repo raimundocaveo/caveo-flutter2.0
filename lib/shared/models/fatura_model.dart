@@ -273,29 +273,47 @@ class Fatura extends Model {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.id != null) data['id'] = this.id;
+    data['id'] = this.id;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     data['deleted_at'] = this.deletedAt;
     data['assinante'] = this.assinante;
+    
     if (this.empresa != null) {
       data['empresa'] = this.empresa.toJson();
+      data['empresa_id'] = this.empresa.id;
+    } else {
+      data['empresa_id'] = this.empresaId;
     }
+
     if (this.cliente != null) {
       data['cliente'] = this.cliente.toJson();
+      data['cliente_id'] = this.cliente.id;
+    } else {
+      data['cliente_id'] = this.clienteId;
     }
+
     data['status'] = this.status;
     data['descricao'] = this.descricao;
     data['valor_servicos'] = this.valorServicos;
     data['item_lista_servico'] = this.itemListaServico;
     data['codigo_tributario_municipio'] = this.codigoTributarioMunicipio;
     data['codigo_cnae'] = this.codigoCnae;
+
     if (this.formaRecebimento != null) {
       data['forma_recebimento'] = this.formaRecebimento.toJson();
+      data['forma_recebimento_id'] = this.formaRecebimento.id;
+    } else {
+      data['forma_recebimento_id'] = this.formaRecebimentoId;
     }
+
     if (this.meioPagamento != null) {
       data['meio_pagamento'] = this.meioPagamento.toJson();
+      data['meio_pagamento'] = this.meioPagamento.id;
+    } else {
+      data['meio_pagamento_id'] = this.meioPagamentoId;
     }
+
     data['data_emissao'] = this.dataEmissao;
     data['data_vencimento'] = this.dataVencimento;
     data['data_pagamento'] = this.dataPagamento;
@@ -303,10 +321,6 @@ class Fatura extends Model {
     data['motivo'] = this.motivo;
     data['efetiva'] = this.efetiva;
     data['servicos_count'] = this.servicosCount;
-    data['forma_recebimento_id'] = this.formaRecebimentoId;
-    data['empresa_id'] = this.empresaId;
-    data['cliente_id'] = this.clienteId;
-    data['meio_pagamento_id'] = this.meioPagamentoId;
     if (this.servicos != null) {
       data['servicos'] = this.servicos.map((v) => v.toJson()).toList();
     }

@@ -3,6 +3,7 @@ import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:caveo/shared/models/forma_recebimento.dart';
 import 'package:caveo/shared/models/meio_pagamento.dart';
+import 'package:caveo/shared/screens/forms/fatura/fatura_observacoes_form.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_review.dart';
 import 'package:caveo/shared/screens/forms/meio_pagamento/meio_pagamento_form.dart';
 import 'package:caveo/shared/services/meio_pagamento_service.dart';
@@ -139,7 +140,7 @@ class _FaturaFormaPagamentoContaCorrenteFormState
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) => FaturaReview(fatura: fatura, enableSubmit: true,)));
+            builder: (context) => FaturaObservacoesForm(fatura: fatura,)));
   }
 
   Widget _buildSubmitButton(BuildContext context) {

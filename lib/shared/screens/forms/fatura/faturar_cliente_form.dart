@@ -1,8 +1,11 @@
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
+import 'package:caveo/shared/models/myself_model.dart';
 import 'package:caveo/shared/screens/forms/fatura/faturar_servicos_form.dart';
 import 'package:caveo/shared/screens/forms/shared/cliente_form_select.dart';
+import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class FaturaClienteForm extends StatefulWidget {
   FaturaClienteForm({Key key, this.fatura, this.tipoPessoa}) : super(key: key);
@@ -25,14 +28,20 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
   }
 
   void onClienteSelected(BuildContext context, Cliente cliente) async {
-    Fatura tempFatura = widget.fatura ?? new Fatura();
-    tempFatura.cliente = cliente;
+    final authService = Provider.of<AuthService>(context, listen: false);
+    Myself myself = await authService.myself();
+    
+    Fatura fatura = widget.fatura ?? new Fatura();
+    fatura.empresa = myself.empresa;
+    fatura.cliente = cliente;
+    fatura.efetiva = true;
+    fatura.status = 'NAO_FATURADO';
 
     DateTime datetime = await _showDatePicker(context);
 
     if (datetime != null) {
-      tempFatura.dataEmissao = datetime.toIso8601String();
-      _confirmCliente(tempFatura);
+      fatura.dataEmissao = datetime.toIso8601String();
+      _confirmCliente(fatura);
     }
   }
 

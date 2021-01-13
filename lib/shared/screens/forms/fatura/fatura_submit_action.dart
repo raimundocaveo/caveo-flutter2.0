@@ -78,7 +78,9 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
             sendAction(context);
           },
         ),
-        SizedBox(height: 16,),
+        SizedBox(
+          height: 16,
+        ),
         RoundedButton(
           label: "Cancelar Faturamento",
           flat: true,
@@ -96,13 +98,17 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
         isLoading = true;
       });
 
-      await service.solicitarCancelamento(fatura);
-      Navigator.pop(context);
+      final response = await service.create(fatura);
 
-      AlertUtils.notifySuccess(
-        context: context,
-        message: "Faturamento solicitado",
-      );
+      if (response.ok) {
+        Navigator.pop(context);
+        AlertUtils.notifySuccess(
+          context: context,
+          message: "Faturamento solicitado",
+        );
+      } else {
+        throw new Exception("Erro na criação do faturamento");
+      }
     } catch (e) {
       print(e);
       AlertUtils.notifyError(
