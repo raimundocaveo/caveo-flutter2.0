@@ -1,6 +1,8 @@
 import 'package:caveo/shared/components/dots_separator.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
+import 'package:caveo/shared/models/forma_recebimento.dart';
+import 'package:caveo/shared/models/meio_pagamento.dart';
 import 'package:caveo/shared/models/nota_fiscal_modal.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/utils/input.dart';

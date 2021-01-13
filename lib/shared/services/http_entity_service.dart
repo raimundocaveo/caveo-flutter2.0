@@ -142,7 +142,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
         originalReponse: response, entity: fromJson(response.data));
   }
 
-  create(T entity, {bool autoCommit = false}) async {
+  Future<HttpEntityResponse> create(T entity, {bool autoCommit = false}) async {
     HttpEntityResponse response = await _doCreate(entity);
     if (response.ok && autoCommit) commitAdd(response.entity);
     return response;

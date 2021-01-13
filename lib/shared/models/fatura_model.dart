@@ -1,5 +1,7 @@
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/empresa_model.dart';
+import 'package:caveo/shared/models/forma_recebimento.dart';
+import 'package:caveo/shared/models/meio_pagamento.dart';
 import 'package:caveo/shared/models/model.dart';
 import 'package:caveo/shared/models/nota_fiscal_modal.dart';
 import 'package:caveo/shared/models/servico_model.dart';
@@ -7,105 +9,6 @@ import 'package:caveo/shared/utils/currency_format.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
-class FormaRecebimento extends Model {
-  String id;
-  String createdAt;
-  String updatedAt;
-  Null deletedAt;
-  String nome;
-  Null icone;
-
-  FormaRecebimento(
-      {this.id,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.nome,
-      this.icone});
-
-  FormaRecebimento.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    deletedAt = json['deleted_at'];
-    nome = json['nome'];
-    icone = json['icone'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['deleted_at'] = this.deletedAt;
-    data['nome'] = this.nome;
-    data['icone'] = this.icone;
-    return data;
-  }
-}
-
-class MeioPagamento extends Model {
-  String id;
-  String createdAt;
-  String updatedAt;
-  Null deletedAt;
-  String nome;
-  String agencia;
-  String conta;
-  String observacoes;
-  String empresa;
-  String formaRecebimento;
-
-  MeioPagamento(
-      {this.id,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.nome,
-      this.agencia,
-      this.conta,
-      this.observacoes,
-      this.empresa,
-      this.formaRecebimento});
-
-  String get dadosBancarios {
-    List<String> values = [];
-
-    if(agencia != null) values.add(agencia);
-    if(conta != null) values.add(conta);
-
-    return values.join(" / ");
-  }
-
-  MeioPagamento.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    deletedAt = json['deleted_at'];
-    nome = json['nome'];
-    agencia = json['agencia'];
-    conta = json['conta'];
-    observacoes = json['observacoes'];
-    empresa = json['empresa'];
-    formaRecebimento = json['forma_recebimento'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['deleted_at'] = this.deletedAt;
-    data['nome'] = this.nome;
-    data['agencia'] = this.agencia;
-    data['conta'] = this.conta;
-    data['observacoes'] = this.observacoes;
-    data['empresa'] = this.empresa;
-    data['forma_recebimento'] = this.formaRecebimento;
-    return data;
-  }
-}
 
 enum FaturaStatus {
   TODOS,
@@ -231,7 +134,9 @@ class Fatura extends Model {
   }
 
   int get servicosLength {
-    return servicosCount != null ? servicosCount : (servicos != null ? servicos.length : 0);
+    return servicosCount != null
+        ? servicosCount
+        : (servicos != null ? servicos.length : 0);
   }
 
   bool get isPendente {
@@ -368,7 +273,7 @@ class Fatura extends Model {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
+    if (this.id != null) data['id'] = this.id;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     data['deleted_at'] = this.deletedAt;

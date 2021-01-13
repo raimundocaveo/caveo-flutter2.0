@@ -1,9 +1,13 @@
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
+import 'package:caveo/shared/models/forma_recebimento.dart';
+import 'package:caveo/shared/screens/forms/fatura/fatura_forma_pagamento_conta_corrente_form.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_forma_pagamento_observacoes_form.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_resumo_header.dart';
+import 'package:caveo/shared/services/forma_recebimento_service.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class FaturaFormaPagamentoForm extends StatefulWidget {
   final Fatura fatura;
@@ -21,14 +25,21 @@ class _FaturaFormaPagamentoFormState extends State<FaturaFormaPagamentoForm> {
     return FormView(
         pageTitle: "Faturar",
         title: "Escolha uma forma de pagamento",
-        content: _buildPage(context));
+        content: Expanded(child: _buildPage(context)));
   }
 
   Widget _buildPage(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       child: Column(
-        children: [_buildHeader(context), _buildList(context)],
+        children: [
+          _buildHeader(context),
+          Consumer<FormaRecebimentoService>(
+            builder: (_, service, child) {
+              return Expanded(child: _buildList(context, service));
+            },
+          ),
+        ],
       ),
     );
   }
@@ -42,30 +53,43 @@ class _FaturaFormaPagamentoFormState extends State<FaturaFormaPagamentoForm> {
     );
   }
 
-  Widget _buildList(BuildContext context) {
-    final onPressed = () {
-      Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (context) =>
-                  FaturaFormaPagamentoObservacoesForm(fatura: widget.fatura)));
+  Widget _buildList(BuildContext context, FormaRecebimentoService service) {
+    final onPressed = (FormaRecebimento formaRecebimento) {
+      if (formaRecebimento.nome.contains("Conta")) {
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => FaturaFormaPagamentoContaCorrenteForm(
+                    fatura: widget.fatura,
+                    formaRecebimento: formaRecebimento)));
+      } else {
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => FaturaFormaPagamentoObservacoesForm(
+                    fatura: widget.fatura)));
+      }
     };
 
-    return Column(
-      children: [
-        _buildListItem(
-            descricao: "Conta corrente",
-            icon: CaveoIcons.conta,
-            onPressed: onPressed),
-        _buildListItem(
-            descricao: "Cheque", icon: CaveoIcons.cartao, onPressed: onPressed),
-        _buildListItem(
-            descricao: "Dinheiro",
-            icon: CaveoIcons.money,
-            onPressed: onPressed),
-        _buildListItem(
-            descricao: "Outros", icon: CaveoIcons.outros, onPressed: onPressed),
-      ],
+    return FutureBuilder(
+      future: service.list(),
+      builder: (context, AsyncSnapshot<List<FormaRecebimento>> snapshot) {
+        if (snapshot.hasError) return Text("Error");
+        if (!snapshot.hasData)
+          return Center(
+            child: CircularProgressIndicator(),
+          );
+
+        final items = snapshot.data;
+
+        return Column(
+            children: items
+                .map((e) => _buildListItem(
+                    descricao: e.nome,
+                    icon: CaveoIcons.conta,
+                    onPressed: () => onPressed(e)))
+                .toList());
+      },
     );
   }
 
