@@ -138,6 +138,16 @@ class _ClienteFormState extends State<ClienteForm>
     };
 
     switch (index) {
+      case 0:
+        if (documento.length == 14) {
+          final ferramentaService =
+              Provider.of<FerramentaService>(context, listen: false);
+          final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
+          setState(() {
+            cnpjInfo = responseCNPJ;
+          });
+        }
+        return true;
       case 1:
         if (documento.length == 11 && cepRequired) {
           return await validateCEP();
@@ -233,20 +243,15 @@ class _ClienteFormState extends State<ClienteForm>
     if (index == 0) {
       if (documento.length == 14) {
         try {
-          final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
-          if (responseCNPJ.cep != null && responseCNPJ.cep.isNotEmpty) {
+          if (cnpjInfo.cep != null && cnpjInfo.cep.isNotEmpty) {
             final responseCep =
-                await ferramentaService.consultarCEP(responseCNPJ.cep);
+                await ferramentaService.consultarCEP(cnpjInfo.cep);
             setState(() {
               cepInfo = responseCep;
             });
           } else {
             cepRequired = true;
           }
-
-          setState(() {
-            cnpjInfo = responseCNPJ;
-          });
         } catch (e) {
           print(e.toString());
         }
@@ -300,11 +305,15 @@ class _ClienteFormState extends State<ClienteForm>
           if (value.isEmpty || value.length < 11) {
             return "Digite um CPF ou CNPJ valido";
           }
-          if (value.length != 11 && !Validator.isCPF(value)) {
-            return "CPF inválido";
-          }
-          if (value.length != 14 && !Validator.isCNPJ(value)) {
+          if (value.length != 14 &&
+              !Validator.isCNPJ(value) &&
+              !Validator.isCPF(value)) {
             return "CNPJ inválido";
+          }
+          if (value.length != 11 &&
+              !Validator.isCPF(value) &&
+              !Validator.isCNPJ(value)) {
+            return "CPF inválido";
           }
         },
         onSaved: (String value) async {
