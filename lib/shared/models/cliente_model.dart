@@ -1,61 +1,15 @@
-import 'package:caveo/shared/models/model.dart';
+import 'package:caveo/shared/models/pessoa_model.dart';
 
-class Cliente extends Model {
+class Cliente extends Pessoa {
   String id;
   String createdAt;
   String updatedAt;
   String deletedAt;
   String tipoPessoa;
-  String nome;
-  String fantasia;
-  String numeroDocumento;
-  String inscricaoMunicipal;
-  String inscricaoEstadual;
-  String email;
-  String telefone;
-  String celular;
-  String cep;
-  String uf;
-  String logradouro;
-  String numero;
-  String bairro;
-  String complemento;
-  String municipio;
-  String municipioCodigoIbge;
-  String externalId;
   String financeiroNome;
   String financeiroEmail;
   String financeiroTelefone;
-  // Empresa clienteEmpresa;
   String clienteEmpresa;
-
-  Cliente(
-      {this.id,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.tipoPessoa,
-      this.nome,
-      this.fantasia,
-      this.numeroDocumento,
-      this.inscricaoMunicipal,
-      this.inscricaoEstadual,
-      this.email,
-      this.telefone,
-      this.celular,
-      this.cep,
-      this.uf,
-      this.logradouro,
-      this.numero,
-      this.bairro,
-      this.complemento,
-      this.municipio,
-      this.municipioCodigoIbge,
-      this.externalId,
-      this.financeiroNome,
-      this.financeiroEmail,
-      this.financeiroTelefone,
-      this.clienteEmpresa});
 
   Cliente.fromJson(Map<String, dynamic> json) {
     id = json['id'];

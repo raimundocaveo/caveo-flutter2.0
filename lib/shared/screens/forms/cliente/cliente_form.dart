@@ -1,6 +1,7 @@
 import 'package:caveo/shared/components/cnpj_detalhes.dart';
 import 'package:caveo/shared/models/cep_info_model.dart';
 import 'package:caveo/shared/models/cnpj_info_model.dart';
+import 'package:caveo/shared/models/empresa_model.dart';
 import 'package:caveo/shared/services/ferramenta_service.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/fieldset.dart';
@@ -19,15 +20,21 @@ class ClienteForm extends StatefulWidget {
 
 class _ClienteFormState extends State<ClienteForm>
     with TickerProviderStateMixin, FormProgressWizard {
-  TextEditingController textEditingController;
-  TextEditingController passwordController;
-  TextEditingController passwordConfirmationController;
+  TextEditingController documentoController;
+  TextEditingController nomeResponsavelController;
+  TextEditingController telefoneController;
+  TextEditingController emailController;
+  TextEditingController cepController;
+  TextEditingController numeroController;
+  TextEditingController complementoController;
 
   String documento;
   String nomeResponsavel;
   String telefone;
   String email;
   String cep;
+  String numero;
+  String complemento;
 
   bool cepRequired = false;
 
@@ -49,9 +56,13 @@ class _ClienteFormState extends State<ClienteForm>
   @override
   void initState() {
     super.initState();
-    textEditingController = new TextEditingController();
-    passwordController = new TextEditingController();
-    passwordConfirmationController = new TextEditingController();
+    documentoController = new TextEditingController();
+    nomeResponsavelController = new TextEditingController();
+    telefoneController = new TextEditingController();
+    emailController = new TextEditingController();
+    cepController = new TextEditingController();
+    numeroController = new TextEditingController();
+    complementoController = new TextEditingController();
   }
 
   @override
@@ -74,6 +85,10 @@ class _ClienteFormState extends State<ClienteForm>
     defaultPages.insert(
       2,
       (context) => _buildCEPField(context),
+    );
+    defaultPages.insert(
+      3,
+      (context) => _buildComplementoField(context),
     );
     return defaultPages;
   }
@@ -114,6 +129,14 @@ class _ClienteFormState extends State<ClienteForm>
   void onFormSubmit(BuildContext context) async {
     Flushbar loadingBar = AlertUtils.notifyLoading(
         title: "Aguarde", message: "Cadastrando cliente");
+
+    Empresa empresa;
+    print(cnpjInfo.toJson());
+    print(cepInfo.toJson());
+
+    empresa.telefone = telefone;
+    empresa.importCNPJResult(cnpjInfo);
+    empresa.importCEPResult(cepInfo);
 
     loadingBar..show(context);
     try {
@@ -211,7 +234,7 @@ class _ClienteFormState extends State<ClienteForm>
             cpfcnpjFormatter.updateMask(mask: '###.###.###-###');
           }
         },
-        controller: textEditingController,
+        controller: documentoController,
         validator: (String value) {
           if (value.isEmpty || value.length < 11) {
             return "Digite um CPF ou CNPJ valido";
@@ -242,7 +265,7 @@ class _ClienteFormState extends State<ClienteForm>
         onCleared: () {
           cepFormatter.clear();
         },
-        controller: textEditingController,
+        controller: cepController,
         validator: (String value) {
           if (value.isEmpty || value.length < 8) {
             return "Digite um CEP valido";
@@ -258,13 +281,59 @@ class _ClienteFormState extends State<ClienteForm>
     );
   }
 
+  Widget _buildComplementoField(BuildContext context) {
+    return FieldSet(
+      label: "Digite o número do endereço",
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ClearableInput(
+            labelText: "",
+            onCleared: () {
+              numeroController.clear();
+            },
+            controller: numeroController,
+            onSaved: (String value) async {
+              setState(() {
+                numero = value;
+                validResponse = false;
+              });
+            },
+          ),
+          SizedBox(height: 24.0),
+          Text(
+            "Digite o complemento",
+            textAlign: TextAlign.left,
+            style: Theme.of(context)
+                .textTheme
+                .headline6
+                .copyWith(fontWeight: FontWeight.bold),
+          ),
+          ClearableInput(
+            onCleared: () {
+              complementoController.clear();
+            },
+            labelText: "",
+            controller: complementoController,
+            onSaved: (String value) async {
+              setState(() {
+                complemento = value;
+                validResponse = false;
+              });
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildEmailField(BuildContext context) {
     return FieldSet(
       label: "Qual o email?",
       child: ClearableInput(
         labelText: "",
         hint: "nome@email.com",
-        controller: textEditingController,
+        controller: emailController,
         validator: (String value) {
           if (value.isEmpty) {
             return "Digite o email";
@@ -294,7 +363,7 @@ class _ClienteFormState extends State<ClienteForm>
           phoneFormatter.clear();
         },
         inputFormatters: [phoneFormatter],
-        controller: textEditingController,
+        controller: telefoneController,
         validator: (String value) {
           if (value.isEmpty) {
             return "Digite o telefone";
@@ -320,7 +389,7 @@ class _ClienteFormState extends State<ClienteForm>
       child: ClearableInput(
         labelText: "",
         hint: "nome completo",
-        controller: textEditingController,
+        controller: nomeResponsavelController,
         validator: (String value) {
           if (value.isEmpty) {
             return "Digite o nome do responsável";
@@ -336,31 +405,19 @@ class _ClienteFormState extends State<ClienteForm>
   }
 
   @override
-  void initializeForm(BuildContext context, {int index}) {
-    switch (index) {
-      case 0:
-        textEditingController.text = documento;
-        break;
-      case 1:
-        textEditingController.text = nomeResponsavel;
-        break;
-      case 2:
-        if (cepRequired) {
-          textEditingController.text = cep;
-        } else {
-          textEditingController.text = telefone;
-        }
-        break;
-      case 3:
-        textEditingController.text = email;
-        break;
-    }
-  }
+  void initializeForm(BuildContext context, {int index}) {}
 
   @override
   void resetForm(BuildContext context) {
     cpfcnpjFormatter.clear();
-    textEditingController.clear();
+    documentoController.clear();
+    nomeResponsavelController.clear();
+    telefoneController.clear();
+    emailController.clear();
+    cepController.clear();
+    numeroController.clear();
+    complementoController.clear();
+
     FocusScope.of(context).requestFocus(FocusNode());
   }
 

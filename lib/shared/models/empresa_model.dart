@@ -102,6 +102,8 @@ class Empresa extends Pessoa {
   }
 
   void importCNPJResult(CNPJInfo info) {
+    this.nome = info.nome;
+    this.fantasia = info.fantasia;
     this.isMatriz = info.isMatriz;
     this.naturezaOperacao = info.naturezaJuridica;
     this.cnaePrincipal = info.atividadePrincipal.code;
