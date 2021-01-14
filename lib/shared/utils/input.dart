@@ -34,9 +34,6 @@ class _ClearableInputState extends State<ClearableInput> {
   bool showCancel = false;
 
   String _validator(value) {
-    if (value == null || value.isEmpty) {
-      return 'campo vazio';
-    }
     return null;
   }
 

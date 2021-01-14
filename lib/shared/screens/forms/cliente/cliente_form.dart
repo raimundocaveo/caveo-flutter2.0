@@ -345,7 +345,7 @@ class _ClienteFormState extends State<ClienteForm>
             onSaved: (String value) async {
               setState(() {
                 numero = value;
-                validResponse = false;
+                validResponse = numero.isNotEmpty;
               });
             },
           ),
@@ -367,7 +367,6 @@ class _ClienteFormState extends State<ClienteForm>
             onSaved: (String value) async {
               setState(() {
                 complemento = value;
-                validResponse = false;
               });
             },
           ),
@@ -478,15 +477,6 @@ class _ClienteFormState extends State<ClienteForm>
 
   @override
   void resetForm(BuildContext context) {
-    cpfcnpjFormatter.clear();
-    documentoController.clear();
-    nomeResponsavelController.clear();
-    telefoneController.clear();
-    emailController.clear();
-    cepController.clear();
-    numeroController.clear();
-    complementoController.clear();
-
     FocusScope.of(context).requestFocus(FocusNode());
   }
 

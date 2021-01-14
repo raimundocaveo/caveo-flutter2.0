@@ -1,5 +1,4 @@
 import 'package:caveo/shared/components/gradient_button.dart';
-import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
