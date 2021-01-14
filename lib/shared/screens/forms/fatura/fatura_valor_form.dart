@@ -58,7 +58,7 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
         child: Column(
           children: [
             ClearableInput(
-              labelText: "",
+              labelText: "Valor",
               hint: "R\$ 0,00",
               controller: textEditingController,
               keyboardType: TextInputType.number,

@@ -18,9 +18,7 @@ class Empresa extends Pessoa {
   String focusnfeHookId;
   String cnaePrincipal;
   String cnaeSencundario;
-
-  Empresa() {}
-
+ 
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     createdAt = json['created_at'];
@@ -85,7 +83,7 @@ class Empresa extends Pessoa {
     data['municipio'] = this.municipio;
     data['municipio_codigo_ibge'] = this.municipioCodigoIbge;
     data['external_id'] = this.externalId;
-    data['natureza_operacao'] = this.naturezaOperacao;
+    data['natureza_operacao'] = 1;
     data['regime_especial_tributacao'] = this.regimeEspecialTributacao;
     data['is_matriz'] = this.isMatriz;
     data['is_simples_nacional'] = this.isSimplesNacional;

@@ -99,7 +99,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
             if (items.length > 0) {
               return _buildServicoRecentesList(items);
             } else {
-              return EmptyState();
+              return Container();
             }
           } else if (snapshot.hasError) {
             print(snapshot.error);

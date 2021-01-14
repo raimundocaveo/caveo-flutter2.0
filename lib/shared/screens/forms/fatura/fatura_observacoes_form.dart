@@ -60,10 +60,9 @@ class _FaturaObservacoesFormState
         child: Column(
           children: [
             ClearableInput(
-              labelText: "",
-              hint: "observações",
-              controller: textEditingController,
-              keyboardType: TextInputType.number,
+              labelText: "Observações",
+              hint: "",
+              controller: textEditingController,              
               onChange: () => _formKey.currentState.save(),
               onSaved: (String value) async {
                 setState(() {
