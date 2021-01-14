@@ -100,7 +100,7 @@ class _ClienteFormState extends State<ClienteForm>
   List<Function(BuildContext context)> getCEPMissingWidgets() {
     List<Function(BuildContext context)> defaultPages = getDefaultWidgets();
     defaultPages.insert(
-      2,
+      documento.length == 11 ? 1 : 2,
       (context) => _buildCEPField(context),
     );
     return defaultPages;
@@ -117,18 +117,37 @@ class _ClienteFormState extends State<ClienteForm>
 
   @override
   Future<bool> isValidForm({int index}) async {
-    final ferramentaService =
-        Provider.of<FerramentaService>(context, listen: false);
-    switch (index) {
-      case 2:
+    Function validateCEP = () async {
+      try {
+        final ferramentaService =
+            Provider.of<FerramentaService>(context, listen: false);
         final responseCep = await ferramentaService.consultarCEP(cep);
         setState(() {
           cepInfo = responseCep;
         });
         return true;
+      } catch (e) {
+        _showFormErrorDialog(
+            context, "Erro ao validar CEP", "Digite um CEP válido");
+        return false;
+      }
+    };
+
+    switch (index) {
+      case 1:
+        if (documento.length == 11) {
+          return await validateCEP();
+        }
+        break;
+      case 2:
+        if (documento.length == 14) {
+          return await validateCEP();
+        }
+        break;
       default:
         return validResponse;
     }
+    return validResponse;
   }
 
   @override
@@ -187,23 +206,27 @@ class _ClienteFormState extends State<ClienteForm>
     final ferramentaService =
         Provider.of<FerramentaService>(context, listen: false);
     if (index == 0) {
-      try {
-        final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
-        if (responseCNPJ.cep != null && responseCNPJ.cep.isNotEmpty) {
-          final responseCep =
-              await ferramentaService.consultarCEP(responseCNPJ.cep);
-          setState(() {
-            cepInfo = responseCep;
-          });
-        } else {
-          cepRequired = true;
-        }
+      if (documento.length == 14) {
+        try {
+          final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
+          if (responseCNPJ.cep != null && responseCNPJ.cep.isNotEmpty) {
+            final responseCep =
+                await ferramentaService.consultarCEP(responseCNPJ.cep);
+            setState(() {
+              cepInfo = responseCep;
+            });
+          } else {
+            cepRequired = true;
+          }
 
-        setState(() {
-          cnpjInfo = responseCNPJ;
-        });
-      } catch (e) {
-        print(e.toString());
+          setState(() {
+            cnpjInfo = responseCNPJ;
+          });
+        } catch (e) {
+          print(e.toString());
+        }
+      } else {
+        cepRequired = true;
       }
     }
   }
@@ -261,8 +284,8 @@ class _ClienteFormState extends State<ClienteForm>
         },
         onSaved: (String value) async {
           setState(() {
-            documento = value;
-            validResponse = Validator.isCNPJ(value);
+            documento = cpfcnpjFormatter.unmaskText(value);
+            validResponse = Validator.isCNPJ(value) || Validator.isCPF(value);
           });
         },
       ),
@@ -470,5 +493,23 @@ class _ClienteFormState extends State<ClienteForm>
   @override
   String getFormTitle() {
     return "Cadastro de cliente";
+  }
+
+  _showFormErrorDialog(BuildContext context, String title, String content) {
+    return showDialog(
+        context: context,
+        child: AlertDialog(
+          title: Text(title),
+          content: Text(content),
+          actions: [
+            RaisedButton(
+              child: Text('OK'),
+              color: Theme.of(context).primaryColor,
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            )
+          ],
+        ));
   }
 }

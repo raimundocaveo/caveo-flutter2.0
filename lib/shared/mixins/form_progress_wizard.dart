@@ -1,10 +1,13 @@
+import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 mixin FormProgressWizard {
   int _currentStep = 0;
   bool validResponse = false;
   bool formProgress = false;
+  bool loading = false;
   Color textBarColor = Color(0xFF676C76);
   final _formKey = GlobalKey<FormState>();
 
@@ -38,6 +41,7 @@ mixin FormProgressWizard {
   }
 
   void _onPressNextButton(BuildContext context) async {
+    loading = true;
     _formKey.currentState.validate();
     _formKey.currentState.save();
 
@@ -47,11 +51,17 @@ mixin FormProgressWizard {
     if (!result ||
         preventNextPage(
             index: currentStep, isFirst: isFinalStep, isFinal: isFinalStep)) {
+      applyState(() {
+        loading = false;
+      });
       return;
     }
 
     if (isFinalStep) {
       onFormSubmit(context);
+      applyState(() {
+        loading = false;
+      });
       return;
     }
 
@@ -61,6 +71,7 @@ mixin FormProgressWizard {
       _currentStep++;
       resetForm(context);
       initializeForm(context, index: currentStep);
+      loading = false;
     });
   }
 
@@ -186,13 +197,33 @@ mixin FormProgressWizard {
           child: ButtonTheme(
             minWidth: MediaQuery.of(context).size.width,
             height: 50,
-            child: RoundedButton(
-              label: "Continuar",
-              onPressed: () => _onPressNextButton(context),
-            ),
+            child: _buildButtonComponent(context),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildButtonComponent(BuildContext context) {
+    return GradientButton(
+      borderRadius: BorderRadius.circular(32.0),
+      child: loading
+          ? FittedBox(
+              child: SpinKitThreeBounce(
+                  size: 30, color: Colors.white.withAlpha(100)),
+            )
+          : Text("Continuar",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyText2
+                  .copyWith(color: Colors.white, fontSize: 16.0)),
+      startColor: Theme.of(context).primaryColor,
+      endColor: Theme.of(context).accentColor,
+      onPressed: () {
+        if (!loading) {
+          _onPressNextButton(context);
+        }
+      },
     );
   }
 }
