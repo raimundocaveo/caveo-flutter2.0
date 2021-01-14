@@ -127,7 +127,7 @@ class _ClienteFormState extends State<ClienteForm>
         });
         return true;
       default:
-        return true;
+        return validResponse;
     }
   }
 
@@ -276,12 +276,13 @@ class _ClienteFormState extends State<ClienteForm>
         labelText: "",
         inputFormatters: [cepFormatter],
         onCleared: () {
+          cepController.clear();
           cepFormatter.clear();
         },
         controller: cepController,
         validator: (String value) {
           if (value.isEmpty || value.length < 8) {
-            return "Digite um CEP valido";
+            return "Digite um CEP válido";
           }
         },
         onSaved: (String value) async {
@@ -296,10 +297,22 @@ class _ClienteFormState extends State<ClienteForm>
 
   Widget _buildComplementoField(BuildContext context) {
     return FieldSet(
-      label: "Digite o número do endereço",
+      label: "Complete os dados do endereço",
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12.0),
+            child: Text(cepInfo.toReadableAddress()),
+          ),
+          Text(
+            "Digite o número",
+            textAlign: TextAlign.left,
+            style: Theme.of(context)
+                .textTheme
+                .headline6
+                .copyWith(fontWeight: FontWeight.bold),
+          ),
           ClearableInput(
             labelText: "",
             onCleared: () {

@@ -51,4 +51,13 @@ class CEPInfo extends Model {
     data['descricao'] = this.descricao;
     return data;
   }
+
+  String toReadableAddress() {
+    return "$cep - ${[
+      '${tipoLogradouro ?? null} ${nomeLogradouro ?? null}',
+      bairro ?? null,
+      nomeLocalidade ?? null,
+      uf ?? null,
+    ].join(", ")}";
+  }
 }
