@@ -116,5 +116,6 @@ class Empresa extends Pessoa {
     this.municipio = info.nomeLocalidade;
     this.logradouro = info.nomeLogradouro;
     this.uf = info.uf;
+    this.cep = info.cep;
   }
 }
