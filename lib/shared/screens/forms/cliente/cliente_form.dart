@@ -27,6 +27,7 @@ class _ClienteFormState extends State<ClienteForm>
   TextEditingController cepController;
   TextEditingController numeroController;
   TextEditingController complementoController;
+  TextEditingController inscricaoMunicipalController;
 
   String documento;
   String nomeResponsavel;
@@ -35,6 +36,7 @@ class _ClienteFormState extends State<ClienteForm>
   String cep;
   String numero;
   String complemento;
+  String inscricaoMunicipal;
 
   bool cepRequired = false;
 
@@ -63,6 +65,7 @@ class _ClienteFormState extends State<ClienteForm>
     cepController = new TextEditingController();
     numeroController = new TextEditingController();
     complementoController = new TextEditingController();
+    inscricaoMunicipalController = new TextEditingController();
   }
 
   @override
@@ -71,13 +74,27 @@ class _ClienteFormState extends State<ClienteForm>
   }
 
   List<Function(BuildContext context)> getDefaultWidgets() {
-    return [
+    List<Function(BuildContext context)> widgets = [
       (context) => _buildDocumentField(context),
-      (context) => _buildCNPJDetalhes(context),
+      (context) => _buildComplementoField(context),
       (context) => _buildNomeField(context),
       (context) => _buildEmailField(context),
       (context) => _buildTelefoneField(context),
     ];
+
+    if (documento != null && documento.length == 11) {
+      return widgets;
+    } else {
+      widgets.insert(
+        1,
+        (context) => _buildCNPJDetalhes(context),
+      );
+      widgets.insert(
+        3,
+        (context) => _buildIMField(context),
+      );
+      return widgets;
+    }
   }
 
   List<Function(BuildContext context)> getCEPMissingWidgets() {
@@ -85,10 +102,6 @@ class _ClienteFormState extends State<ClienteForm>
     defaultPages.insert(
       2,
       (context) => _buildCEPField(context),
-    );
-    defaultPages.insert(
-      3,
-      (context) => _buildComplementoField(context),
     );
     return defaultPages;
   }
@@ -398,6 +411,26 @@ class _ClienteFormState extends State<ClienteForm>
         onSaved: (String value) async {
           setState(() {
             nomeResponsavel = value;
+          });
+        },
+      ),
+    );
+  }
+
+  Widget _buildIMField(BuildContext context) {
+    return FieldSet(
+      label: "Qual a Inscrição Municipal?",
+      child: ClearableInput(
+        labelText: "",
+        controller: inscricaoMunicipalController,
+        validator: (String value) {
+          if (value.isEmpty) {
+            return "Digite o número da inscrição municipal";
+          }
+        },
+        onSaved: (String value) async {
+          setState(() {
+            inscricaoMunicipal = value;
           });
         },
       ),
