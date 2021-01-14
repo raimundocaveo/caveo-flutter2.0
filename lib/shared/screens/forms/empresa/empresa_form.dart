@@ -2,8 +2,11 @@ import 'package:caveo/shared/components/cep_detalhes.dart';
 import 'package:caveo/shared/components/cnpj_detalhes.dart';
 import 'package:caveo/shared/models/cep_info_model.dart';
 import 'package:caveo/shared/models/cnpj_info_model.dart';
+import 'package:caveo/shared/models/empresa_model.dart';
 import 'package:caveo/shared/screens/forms/empresa/empresa_sucesso.dart';
+import 'package:caveo/shared/services/empresa_service.dart';
 import 'package:caveo/shared/services/ferramenta_service.dart';
+import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/fieldset.dart';
 import 'package:caveo/shared/mixins/form_progress_wizard.dart';
 import 'package:caveo/shared/utils/input.dart';
@@ -34,6 +37,7 @@ class _EmpresaFormState extends State<EmpresaForm>
   String municipio;
   String municipioCodigoIbge;
   String complemento;
+  String telefone;
 
   final cnpjFormatter = MaskTextInputFormatter(
       mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
@@ -71,9 +75,44 @@ class _EmpresaFormState extends State<EmpresaForm>
   }
 
   @override
-  void onFormSubmit(BuildContext context) {
-    Navigator.push(
-        context, MaterialPageRoute(builder: (context) => EmpresaSucesso()));
+  void onFormSubmit(BuildContext context) async {
+    final service = Provider.of<EmpresaService>(context, listen: false);
+    final loadingBar = AlertUtils.notifyLoading(
+        title: "Aguarde", message: "Cadastrando cliente");
+
+    Empresa empresa = Empresa.fromJson({});
+    print(cnpjInfo.toJson());
+    print(cepInfo.toJson());
+
+    empresa.telefone = telefone ?? "";
+    empresa.tipoPessoa = 'JURIDICA';
+    empresa.importCNPJResult(cnpjInfo);
+    empresa.importCEPResult(cepInfo);
+
+    loadingBar..show(context);
+    try {
+      final response = await service.create(empresa);
+
+      if (response.ok) {
+        Navigator.push(
+            context, MaterialPageRoute(builder: (context) => EmpresaSucesso()));
+      }
+    } catch (e) {
+      notifyFailure(context, "Não foi possível cadastrar o cliente");
+    } finally {
+      loadingBar.dismiss();
+    }
+  }
+
+  notifyFailure(BuildContext context, String message) {
+    AlertUtils.notify(
+      context: context,
+      title: "Erro",
+      message: message,
+      color: Theme.of(context).errorColor,
+      icon: Icons.error,
+      iconColor: Theme.of(context).errorColor,
+    );
   }
 
   @override
