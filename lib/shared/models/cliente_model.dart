@@ -1,3 +1,5 @@
+import 'package:caveo/shared/models/cep_info_model.dart';
+import 'package:caveo/shared/models/cnpj_info_model.dart';
 import 'package:caveo/shared/models/pessoa_model.dart';
 
 class Cliente extends Pessoa {
@@ -10,6 +12,8 @@ class Cliente extends Pessoa {
   String financeiroEmail;
   String financeiroTelefone;
   String clienteEmpresa;
+
+  Cliente() {}
 
   Cliente.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -38,6 +42,7 @@ class Cliente extends Pessoa {
     financeiroEmail = json['financeiro_email'];
     financeiroTelefone = json['financeiro_telefone'];
     clienteEmpresa = json['cliente_empresa'];
+
     // clienteEmpresa = json['cliente_empresa'] != null
     //     ? new Empresa.fromJson((json['cliente_empresa']))
     //     : null;
@@ -75,5 +80,19 @@ class Cliente extends Pessoa {
     //   data['cliente_empresa'] = this.clienteEmpresa.toJson();
     // }
     return data;
+  }
+
+  void importCNPJResult(CNPJInfo info) {
+    this.nome = info.nome;
+    this.fantasia = info.fantasia;
+  }
+
+  void importCEPResult(CEPInfo info) {
+    this.municipioCodigoIbge = info.codigoIbge;
+    this.bairro = info.bairro;
+    this.municipio = info.nomeLocalidade;
+    this.logradouro = info.nomeLogradouro;
+    this.uf = info.uf;
+    this.cep = info.cep;
   }
 }

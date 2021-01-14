@@ -19,6 +19,8 @@ class Empresa extends Pessoa {
   String cnaePrincipal;
   String cnaeSencundario;
 
+  Empresa() {}
+
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     createdAt = json['created_at'];
@@ -116,5 +118,6 @@ class Empresa extends Pessoa {
     this.municipio = info.nomeLocalidade;
     this.logradouro = info.nomeLogradouro;
     this.uf = info.uf;
+    this.cep = info.cep;
   }
 }

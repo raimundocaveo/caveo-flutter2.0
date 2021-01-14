@@ -1,8 +1,12 @@
 import 'package:caveo/shared/components/cnpj_detalhes.dart';
 import 'package:caveo/shared/models/cep_info_model.dart';
+import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/cnpj_info_model.dart';
 import 'package:caveo/shared/models/empresa_model.dart';
+import 'package:caveo/shared/screens/servicos/servicos_main.dart';
+import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:caveo/shared/services/ferramenta_service.dart';
+import 'package:caveo/shared/services/http_entity_service.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/fieldset.dart';
 import 'package:caveo/shared/mixins/form_progress_wizard.dart';
@@ -135,12 +139,12 @@ class _ClienteFormState extends State<ClienteForm>
 
     switch (index) {
       case 1:
-        if (documento.length == 11) {
+        if (documento.length == 11 && cepRequired) {
           return await validateCEP();
         }
         break;
       case 2:
-        if (documento.length == 14) {
+        if (documento.length == 14 && cepRequired) {
           return await validateCEP();
         }
         break;
@@ -162,21 +166,42 @@ class _ClienteFormState extends State<ClienteForm>
     Flushbar loadingBar = AlertUtils.notifyLoading(
         title: "Aguarde", message: "Cadastrando cliente");
 
-    Empresa empresa;
-    print(cnpjInfo.toJson());
-    print(cepInfo.toJson());
+    Cliente cliente = new Cliente();
 
-    empresa.telefone = telefone;
-    empresa.importCNPJResult(cnpjInfo);
-    empresa.importCEPResult(cepInfo);
+    if (documento.length == 14) {
+      cliente.importCNPJResult(cnpjInfo);
+      cliente.financeiroNome = nomeResponsavel;
+      cliente.financeiroEmail = email;
+      cliente.financeiroTelefone = telefone;
+    } else {
+      cliente.nome = nomeResponsavel;
+      cliente.email = email;
+      cliente.telefone = telefone;
+    }
+    cliente.tipoPessoa = (documento.length == 11 ? "FISICA" : "JURIDICA");
+    cliente.importCEPResult(cepInfo);
+    cliente.numeroDocumento = documento;
+    cliente.numero = numero;
+    cliente.complemento = complemento;
+    cliente.inscricaoMunicipal = inscricaoMunicipal;
+
+    final service = Provider.of<ClienteService>(context, listen: false);
 
     loadingBar..show(context);
     try {
-      notifySuccess(context);
+      HttpEntityResponse response =
+          await service.create(cliente, autoCommit: true);
+      if (response.ok) {
+        setState(() {
+          loadingBar.dismiss();
+        });
+        Navigator.pop(context);
+        notifySuccess(context);
+      }
     } catch (e) {
-      notifyFailure(context, "Não foi possível cadastrar o cliente");
-    } finally {
+      print(e);
       loadingBar.dismiss();
+      notifyFailure(context, "Não foi possível cadastrar o cliente");
     }
   }
 
@@ -377,7 +402,7 @@ class _ClienteFormState extends State<ClienteForm>
 
   Widget _buildEmailField(BuildContext context) {
     return FieldSet(
-      label: "Qual o email?",
+      label: "Qual o email do contato financeiro?",
       child: ClearableInput(
         labelText: "",
         hint: "nome@email.com",
@@ -403,7 +428,7 @@ class _ClienteFormState extends State<ClienteForm>
 
   Widget _buildTelefoneField(BuildContext context) {
     return FieldSet(
-      label: "Qual o telefone?",
+      label: "Qual o telefone do contato financeiro?",
       child: ClearableInput(
         labelText: "",
         hint: "(00) 0000.0000",
@@ -423,7 +448,7 @@ class _ClienteFormState extends State<ClienteForm>
         },
         onSaved: (String value) async {
           setState(() {
-            email = value;
+            telefone = phoneFormatter.unmaskText(value);
             validResponse = Validator.isPhoneNumber(value);
           });
         },
@@ -433,14 +458,14 @@ class _ClienteFormState extends State<ClienteForm>
 
   Widget _buildNomeField(BuildContext context) {
     return FieldSet(
-      label: "Qual o nome do responsável?",
+      label: "Qual o nome do contato financeiro?",
       child: ClearableInput(
         labelText: "",
         hint: "nome completo",
         controller: nomeResponsavelController,
         validator: (String value) {
           if (value.isEmpty) {
-            return "Digite o nome do responsável";
+            return "Digite o nome do contato financeiro";
           }
         },
         onSaved: (String value) async {
