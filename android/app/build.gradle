@@ -6,6 +6,14 @@ if (localPropertiesFile.exists()) {
     }
 }
 
+def appProperties = new Properties()
+def appPropertiesFile = rootProject.file('app.properties')
+if (appPropertiesFile.exists()) {
+    appPropertiesFile.withReader('UTF-8') { reader ->
+        appProperties.load(reader)
+    }
+}
+
 def flutterRoot = localProperties.getProperty('flutter.sdk')
 if (flutterRoot == null) {
     throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
@@ -21,6 +29,10 @@ if (flutterVersionName == null) {
     flutterVersionName = '1.0'
 }
 
+def appKeyPath = appProperties.getProperty('app.keyPath')
+def appKeyPassword = appProperties.getProperty('app.keyPassword')
+def appKeyStorePassword = appProperties.getProperty('app.keyStorePassword')
+
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'com.google.gms.google-services'
@@ -35,6 +47,16 @@ android {
 
     lintOptions {
         disable 'InvalidPackage'
+        checkReleaseBuilds false
+    }
+
+    signingConfigs {
+        release {
+            keyAlias 'caveo'
+            keyPassword appKeyPassword
+            storeFile file(appKeyPath)
+            storePassword appKeyStorePassword
+        }
     }
 
     defaultConfig {
@@ -48,8 +70,12 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig signingConfigs.release
+        }
+        beta {
+            signingConfig signingConfigs.release
+        }
+        debug {
             signingConfig signingConfigs.debug
         }
     }
