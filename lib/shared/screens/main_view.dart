@@ -54,7 +54,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             label: "Registrar serviço",
                             icon: CaveoIcons.clientes,
                             callback: () {
-                              Navigator.push(
+                              Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) => ServicoTipoForm()));
@@ -63,7 +63,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             label: "Emitir nota fiscal",
                             icon: CaveoIcons.money,
                             callback: () {
-                              Navigator.push(
+                              Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) => FaturarForm()));

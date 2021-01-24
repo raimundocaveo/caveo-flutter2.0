@@ -1,4 +1,5 @@
 import 'package:caveo/shared/components/date_filter.dart';
+import 'package:caveo/shared/components/error_state.dart';
 import 'package:caveo/shared/components/page_indicator.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/faturamento_analytics_model.dart';
@@ -143,18 +144,15 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
 
   Widget _buildCharts(BuildContext context) {
     return Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
-      AnalyticsService service =Provider.of<AnalyticsService>(context, listen: false);
-      
+      AnalyticsService service =
+          Provider.of<AnalyticsService>(context, listen: false);
+
       return FutureBuilder(
         future: service.faturamentoPorMes(params: filter.toQueryParameters()),
         builder: (BuildContext context,
             AsyncSnapshot<FaturamentoAnalytics> snapshot) {
-          if (snapshot.hasError) {
-            print(snapshot.error);
-            return Center(
-              child: Text("Error"),
-            );
-          }
+          if (snapshot.hasError)
+            return ErrorState.generic(error: snapshot.error);
 
           if (!snapshot.hasData) {
             return Center(

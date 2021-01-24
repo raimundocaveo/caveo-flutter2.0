@@ -1,3 +1,4 @@
+import 'package:caveo/shared/components/empty_state.dart';
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/components/servico_checkbox_button.dart';
@@ -95,8 +96,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                   },
                   child: buildServicoButtonList(snapshot, service));
             } else {
-              // return EmptyState();
-              return Container();
+              return EmptyState.servicos();
             }
           } else if (snapshot.hasError) {
             // return ErrorState();

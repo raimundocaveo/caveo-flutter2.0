@@ -1,4 +1,5 @@
 import 'package:caveo/shared/components/empty_state.dart';
+import 'package:caveo/shared/components/error_state.dart';
 import 'package:caveo/shared/models/tributo_model.dart';
 import 'package:caveo/shared/screens/tributos/tributo_item_list.dart';
 import 'package:caveo/shared/screens/tributos/tributo_review.dart';
@@ -46,12 +47,7 @@ class _TributosListState extends State<TributosList> {
       future: service.list(),
       builder: (context, AsyncSnapshot<List<Tributo>> snapshot) {
         if (snapshot.hasError) {
-          print(snapshot.error);
-          return Container(
-            child: Center(
-              child: Text("Error"),
-            ),
-          );
+          return ErrorState.generic(error: snapshot.error);
         }
 
         if (!snapshot.hasData) {
@@ -70,7 +66,7 @@ class _TributosListState extends State<TributosList> {
             child: _buildList(items, service),
           );
         } else {
-          return EmptyState();
+          return EmptyState.tributos();
         }
       },
     );

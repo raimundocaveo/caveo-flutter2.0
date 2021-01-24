@@ -1,4 +1,5 @@
 import 'package:caveo/shared/components/empty_state.dart';
+import 'package:caveo/shared/components/error_state.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/screens/faturas/fatura_item_list.dart';
@@ -147,14 +148,10 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
                 child: _buildServicoButtonList(snapshot, items),
               );
             } else {
-              return EmptyState();
+              return EmptyState.faturas();
             }
           } else if (snapshot.hasError) {
-            print(snapshot.error);
-            // return ErrorState();
-            return Container(
-              child: Text("Error"),
-            );
+            return ErrorState.generic(error: snapshot.error);
           } else {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.center,

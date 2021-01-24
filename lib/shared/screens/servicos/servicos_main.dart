@@ -1,5 +1,6 @@
 import 'package:caveo/shared/components/card_button.dart';
 import 'package:caveo/shared/components/empty_state.dart';
+import 'package:caveo/shared/components/error_state.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
@@ -75,12 +76,10 @@ class ServicosMainState extends State<ServicosMain>
                 child: _buildServicoButtonList(items),
               );
             } else {
-              return EmptyState();
+              return EmptyState.servicos();
             }
           } else if (snapshot.hasError) {
-            print(snapshot.error);
-            // return ErrorState();
-            return Container();
+            return ErrorState.generic(error: snapshot.error);
           } else {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.center,

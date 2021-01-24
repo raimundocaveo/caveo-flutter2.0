@@ -1,4 +1,5 @@
 import 'package:caveo/shared/components/cliente_button.dart';
+import 'package:caveo/shared/components/empty_state.dart';
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/models/subtipo_model.dart';
@@ -56,8 +57,7 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
                   },
                   child: buildSubtipoButtonList(snapshot, service));
             } else {
-              // return EmptyState();
-              return Container();
+              return EmptyState.servicos();
             }
           } else if (snapshot.hasError) {
             // return ErrorState();

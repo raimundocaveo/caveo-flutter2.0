@@ -1,4 +1,5 @@
 import 'package:caveo/shared/components/cliente_button.dart';
+import 'package:caveo/shared/components/empty_state.dart';
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/repositories/query_parameters.dart';
@@ -85,8 +86,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                   },
                   child: buildClienteButtonList(snapshot, service));
             } else {
-              // return EmptyState();
-              return Container();
+              return EmptyState.clientes();
             }
           } else if (snapshot.hasError) {
             // return ErrorState();

@@ -1,12 +1,13 @@
 import 'package:caveo/shared/models/empresa_model.dart';
 import 'package:caveo/shared/models/model.dart';
+import 'package:caveo/shared/models/usuario_model.dart';
 
 class Myself extends Model {
   String firstName;
   String lastName;
   String username;
   String email;
-  Null profile;
+  UsuarioPerfil profile;
   Empresa empresa;
 
   Myself(
@@ -22,9 +23,8 @@ class Myself extends Model {
     lastName = json['last_name'];
     username = json['username'];
     email = json['email'];
-    profile = json['profile'];
-    empresa =
-        json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
+    profile = json['profile'] != null ? new UsuarioPerfil.fromJson(json['profile']) : null;
+    empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
   }
 
   Map<String, dynamic> toJson() {

@@ -1,3 +1,5 @@
+import 'package:caveo/shared/components/empty_state.dart';
+import 'package:caveo/shared/components/error_state.dart';
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/tipo_button.dart';
 import 'package:caveo/shared/models/servico_model.dart';
@@ -49,13 +51,10 @@ class ServicoSubtipoFormState extends State<ServicoSubtipoForm> {
                 child: _buildTipoButtonList(snapshot, service),
               );
             } else {
-              // return EmptyState();
-              return Container();
+              return EmptyState.servicos();
             }
           } else if (snapshot.hasError) {
-            print(snapshot.error);
-            // return ErrorState();
-            return Container();
+            return ErrorState.generic(error: snapshot.error);
           } else {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.center,
