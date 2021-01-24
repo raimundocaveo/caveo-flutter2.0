@@ -21,7 +21,7 @@ class ClienteFormSelect extends StatefulWidget {
 class _ClienteFormSelectState extends State<ClienteFormSelect> {
   @override
   Widget build(BuildContext context) {
-    String customerType = widget.tipoPessoa == "FISICA" ? "cliente" : "hospital";
+    String customerType = widget.tipoPessoa == "JURIDICA" ? "hospital" : "cliente";
     return FormView(
       pageTitle: widget.pageTitle,
       content: Consumer<ClienteService>(
@@ -66,7 +66,13 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
   }
 
   Widget listBuilder(ClienteService service) {
-    QueryParameters params = QueryParameters(params: {"tipo_pessoa": widget.tipoPessoa});
+    Map<String, dynamic> filterParams = {};
+
+    if(widget.tipoPessoa != null) {
+      filterParams['tipo_pessoa'] = widget.tipoPessoa;
+    }
+
+    QueryParameters params = QueryParameters(params: filterParams);
     return FutureBuilder<List<Cliente>>(
         future: service.list(params: params),
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
@@ -105,6 +111,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
         itemBuilder: (BuildContext context, int index) {
           return ClienteButton(
             nome: service.state[index].nome,
+            descricao: service.state[index].tipoPessoaDescricao,
             onPressed: () {
               if(widget.onSelected != null) {
                 widget.onSelected(service.state[index]);

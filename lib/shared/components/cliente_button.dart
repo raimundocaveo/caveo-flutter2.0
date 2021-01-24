@@ -3,17 +3,19 @@ import 'package:flutter/material.dart';
 
 class ClienteButton extends StatelessWidget {
   final String nome;
+  final String descricao;
   final Function onPressed;
-  const ClienteButton({this.nome, this.onPressed});
+  const ClienteButton({this.nome, this.descricao, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
-    return _buildClienteButton(this.nome, context);
+    return _buildClienteButton(context, this.nome, descricao: this.descricao);
   }
 
-  Container _buildClienteButton(String nome, BuildContext context) {
+  Container _buildClienteButton(BuildContext context, String nome,
+      {String descricao}) {
     return Container(
-      height: 64.0,
+      height: 40.0,
       child: FlatButton(
         padding: EdgeInsets.zero,
         onPressed: () {
@@ -24,10 +26,11 @@ class ClienteButton extends StatelessWidget {
             horizontal: 24.0,
           ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _buildIcon(context, nome),
-              _buildDescription(nome, context),
+              Expanded(
+                  child:
+                      _buildContent(context, nome: nome, descricao: descricao)),
               Icon(
                 Icons.chevron_right,
                 size: 24.0,
@@ -40,15 +43,41 @@ class ClienteButton extends StatelessWidget {
     );
   }
 
-  Widget _buildDescription(String nome, BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12.0),
-        child: Text(nome,
-            overflow: TextOverflow.ellipsis,
-            style:
-                Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
-      ),
+  Widget _buildContent(BuildContext context, {String nome, String descricao}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildLabel(nome, context),
+        Spacer(),
+        _buildSubtitle(descricao, context)
+      ],
+    );
+  }
+
+  Padding _buildLabel(String label, BuildContext context,
+      {TextStyle textStyle}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+      child: Text(label,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context)
+              .textTheme
+              .bodyText1
+              .copyWith(fontSize: 16.0)
+              .merge(textStyle)),
+    );
+  }
+
+  Padding _buildSubtitle(String subtitle, BuildContext context,
+      {TextStyle textStyle}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+      child: Text(subtitle,
+          style: Theme.of(context)
+              .textTheme
+              .caption
+              .merge(textStyle)
+              .copyWith(fontSize: 11.0)),
     );
   }
 

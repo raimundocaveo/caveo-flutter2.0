@@ -23,27 +23,44 @@ class FaturarServicosForm extends StatefulWidget {
 class _FaturarServicosFormState extends State<FaturarServicosForm> {
   @override
   Widget build(BuildContext context) {
+    Map<String, dynamic> filterParams = {};
+
+    filterParams['cliente'] = widget.fatura.cliente.id;
+    filterParams['is_faturado'] = false;
+
+    if (widget.startDate != null) {
+      filterParams['data_after'] = _formatDateParam(widget.startDate);
+    }
+
+    if (widget.startDate != null) {
+      filterParams['data_before'] = _formatDateParam(widget.endDate);
+    }
+
     return ServicoFormSelect(
       pageTitle: "Faturar",
       child: _buildHeader(context),
-      queryParams: QueryParameters(params: {
-        "data_after": _formatDateParam(widget.startDate),
-        "data_before": _formatDateParam(widget.endDate),
-        "cliente" : widget.fatura.cliente.id,
-        "is_faturado": false,
-      }),
+      queryParams: QueryParameters(params: filterParams),
       onSubmit: (servicos) => nextStep(context, servicos),
     );
   }
 
   Widget _buildDateRangeText(BuildContext context) {
-    final startDate = _formatDateLabel(widget.startDate);
-    final endDate = _formatDateLabel(widget.endDate);
-    final textStyle = Theme.of(context).textTheme.caption;
+    if (widget.startDate != null && widget.endDate != null) {
+      final startDate = _formatDateLabel(widget.startDate);
+      final endDate = _formatDateLabel(widget.endDate);
+      final textStyle = Theme.of(context).textTheme.caption;
 
-    return Row(children: [
-      Text("$startDate - $endDate", style: textStyle.copyWith(fontSize: 14),)
-    ],);
+      return Row(
+        children: [
+          Text(
+            "$startDate - $endDate",
+            style: textStyle.copyWith(fontSize: 14),
+          )
+        ],
+      );
+    }
+
+    return Container();
   }
 
   Widget _buildHeader(BuildContext context) {

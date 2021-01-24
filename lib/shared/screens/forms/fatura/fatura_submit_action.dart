@@ -102,8 +102,11 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
       final response = await service.create(fatura);
 
       if (response.ok) {
-        Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (BuildContext context) => FaturaMain()));
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => FaturaMain()),
+          (r) => r.isFirst);
+        
         AlertUtils.notifySuccess(
           context: context,
           message: "Faturamento solicitado",

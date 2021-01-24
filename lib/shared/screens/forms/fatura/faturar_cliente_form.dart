@@ -39,39 +39,13 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
     fatura.status = 'NAO_FATURADO';
     fatura.dataEmissao = DateTime.now().toIso8601String();
 
-    List<DateTime> range = await _showDatePicker(context);
-
-    if (range != null && range.isNotEmpty) {
-      _confirmCliente(fatura, range);
-    }
+    _confirmCliente(fatura);
   }
 
-  _confirmCliente(Fatura fatura, List<DateTime> range) {
+  _confirmCliente(Fatura fatura) {
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) => FaturarServicosForm(
-                  fatura: fatura,
-                  startDate: range.first,
-                  endDate: range.last,
-                )));
-  }
-
-  Future<List<DateTime>> _showDatePicker(BuildContext context) async {
-    final pickedDates = await date_range_picker.showDatePicker(
-      initialFirstDate: DateTime.now(),
-      initialLastDate: DateTime.now(),
-      firstDate: DateTime(2017),
-      lastDate: DateTime.now(),
-      context: context,
-    );
-
-    if (pickedDates == null) {
-      return [];
-    }
-
-    final startDate = pickedDates[0];
-    final endDate = pickedDates.length > 1 ? pickedDates[1] : startDate;
-    return [startDate, endDate];
+            builder: (context) => FaturarServicosForm(fatura: fatura)));
   }
 }

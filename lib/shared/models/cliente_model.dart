@@ -15,6 +15,10 @@ class Cliente extends Pessoa {
 
   Cliente() {}
 
+  String get tipoPessoaDescricao {
+    return this.tipoPessoa == "JURIDICA" ? "Pessoa Júridica" : "Pessoa Física";
+  }
+
   Cliente.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     createdAt = json['created_at'];

@@ -2,8 +2,6 @@ import 'package:caveo/shared/components/cnpj_detalhes.dart';
 import 'package:caveo/shared/models/cep_info_model.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/cnpj_info_model.dart';
-import 'package:caveo/shared/models/empresa_model.dart';
-import 'package:caveo/shared/screens/servicos/servicos_main.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:caveo/shared/services/ferramenta_service.dart';
 import 'package:caveo/shared/services/http_entity_service.dart';

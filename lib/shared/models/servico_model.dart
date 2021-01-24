@@ -17,7 +17,7 @@ class Servico extends Model {
   String observacoes;
   String data;
   bool isFaturado;
-  bool selected = true;
+  bool selected = false;
   Empresa empresa;
   Cliente cliente;
   Tipo tipo;
