@@ -6,6 +6,7 @@ import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/services/storage_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_analytics/observer.dart';
@@ -26,6 +27,7 @@ class CaveoApp extends StatelessWidget {
     );
 
     return MaterialApp(
+      localizationsDelegates: [GlobalMaterialLocalizations.delegate],
       debugShowCheckedModeBanner: false,
       title: 'Caveo',
       theme: ThemeData(
@@ -56,9 +58,11 @@ class CaveoApp extends StatelessWidget {
           _,
           snapshot,
         ) {
-
-          if(snapshot.hasError) return Center(child: Text("Error"),);
-          if(!snapshot.hasData) return Splash();
+          if (snapshot.hasError)
+            return Center(
+              child: Text("Error"),
+            );
+          if (!snapshot.hasData) return Splash();
 
           List<bool> checks = snapshot.data;
           bool isLogged = checks.elementAt(0) ?? false;
@@ -67,7 +71,7 @@ class CaveoApp extends StatelessWidget {
           if (isLogged) return MainView();
           if (onboardShowed) return Login();
 
-           return Onboarding();
+          return Onboarding();
         },
       ),
     );

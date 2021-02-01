@@ -20,32 +20,35 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
       children: [
         CircleAvatar(),
         SizedBox(width: 16.0),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            RichText(
-              text: TextSpan(children: <TextSpan>[
-                TextSpan(
-                    text: "Bem-vindo, ",
-                    style: Theme.of(context)
-                        .textTheme
-                        .headline5
-                        .copyWith(color: Colors.white)),
-                TextSpan(
-                    text: data.firstName,
-                    style: Theme.of(context).textTheme.headline5.copyWith(
-                        fontWeight: FontWeight.bold, color: Colors.white))
-              ]),
-            ),
-            Text(
-              "CRM 1234/5",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyText2
-                  .copyWith(color: Colors.white),
-            ),
-          ],
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              RichText(
+                overflow: TextOverflow.ellipsis,
+                text: TextSpan(children: <TextSpan>[
+                  TextSpan(
+                      text: "Bem-vindo, ",
+                      style: Theme.of(context)
+                          .textTheme
+                          .headline5
+                          .copyWith(color: Colors.white)),
+                  TextSpan(
+                      text: data.firstName,
+                      style: Theme.of(context).textTheme.headline5.copyWith(
+                          fontWeight: FontWeight.bold, color: Colors.white))
+                ]),
+              ),
+              Text(
+                "CRM 1234/5",
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyText2
+                    .copyWith(color: Colors.white),
+              ),
+            ],
+          ),
         ),
       ],
     );

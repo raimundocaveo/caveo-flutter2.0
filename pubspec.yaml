@@ -7,9 +7,10 @@ environment:
   sdk: '>=2.7.0 <3.0.0'
 
 dependencies:
+  flutter_localizations:
+    sdk: flutter
   flutter:
     sdk: flutter
-
   dio: ^3.0.9
   dio_retry: ^0.1.9-beta
   splashscreen: ^1.2.0
