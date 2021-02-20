@@ -69,7 +69,8 @@ class ServicoReviewState extends State<ServicoReview> {
       print(tempServico.toJson());
       print(tempServico.empresa.id);
       try {
-        HttpEntityResponse response = await service.create(widget.servico, autoCommit: true);
+        HttpEntityResponse response =
+            await service.create(widget.servico, autoCommit: true);
         if (response.ok) {
           setState(() {
             submitProgress = false;
