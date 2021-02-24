@@ -49,6 +49,5 @@ class FaturarTipoPessoa extends StatelessWidget {
         },
       ),
     );
-    ;
   }
 }

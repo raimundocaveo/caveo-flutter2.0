@@ -1,14 +1,9 @@
 import 'package:caveo/shared/components/cliente_button.dart';
 import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/components/error_state.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
-import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
-import 'package:caveo/shared/screens/servicos/servico_item_list.dart';
+import 'package:caveo/shared/screens/forms/cliente/cliente_form.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
-import 'package:caveo/shared/services/servico_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -33,7 +28,8 @@ class ClientesListState extends State<ClientesList>
           child: new Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
-            //TODO: adicionar cliente
+            Navigator.push(context,
+                MaterialPageRoute(builder: (context) => ClienteForm()));
           },
         ),
       ),
@@ -68,11 +64,6 @@ class ClientesListState extends State<ClientesList>
         ),
       ],
     );
-  }
-
-  QueryParameters _prepareQueryParams(Map<String, dynamic> params) {
-    params.addAll(widget.filterParams);
-    return QueryParameters(params: params);
   }
 
   Widget listBuilder(ClienteService service) {
@@ -126,36 +117,6 @@ class ClientesListState extends State<ClientesList>
               onClienteSelected(service.state[index]);
             },
           );
-        },
-      ),
-    );
-  }
-
-  Widget _buildServicoButtonList(
-      AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
-    List<Widget> values = [];
-
-    snapshot.data.forEach((item) {
-      values.add(ServicoItemList(
-          servico: item,
-          onPressed: () {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => ServicoReview(
-                          servico: item,
-                          enableSubmit: false,
-                        )));
-          }));
-      values.add(Divider());
-    });
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 12.0),
-      child: ListView.builder(
-        itemCount: values.length,
-        itemBuilder: (BuildContext context, int index) {
-          return values[index];
         },
       ),
     );

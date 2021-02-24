@@ -24,7 +24,7 @@ class ClearableInput extends StatefulWidget {
   final onSaved;
   final bool enabled;
   final List<TextInputFormatter> inputFormatters;
-  Function onCleared = () {};
+  final Function onCleared;
 
   @override
   _ClearableInputState createState() => _ClearableInputState();
@@ -43,7 +43,9 @@ class _ClearableInputState extends State<ClearableInput> {
             icon: Icon(Icons.cancel, color: Colors.grey, size: 20),
             color: Color(0xff12b362),
             onPressed: () {
-              widget.onCleared();
+              if (widget.onCleared != null) {
+                widget.onCleared();
+              }
               setState(() => {widget.controller.clear()});
               showCancel = false;
             },

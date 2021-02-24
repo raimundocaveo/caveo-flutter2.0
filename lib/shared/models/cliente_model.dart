@@ -13,7 +13,7 @@ class Cliente extends Pessoa {
   String financeiroTelefone;
   String clienteEmpresa;
 
-  Cliente() {}
+  Cliente();
 
   String get tipoPessoaDescricao {
     return this.tipoPessoa == "JURIDICA" ? "Pessoa Júridica" : "Pessoa Física";

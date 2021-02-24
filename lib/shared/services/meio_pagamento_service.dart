@@ -1,4 +1,3 @@
-import 'package:caveo/shared/models/forma_recebimento.dart';
 import 'package:caveo/shared/models/meio_pagamento.dart';
 import 'package:caveo/shared/repositories/apiclient.dart';
 import 'package:caveo/shared/services/http_entity_service.dart';

@@ -34,6 +34,7 @@ mixin FormProgressWizard {
   void _onPressBackButton(BuildContext context) {
     applyState(() {
       resetForm(context);
+      // ignore: unnecessary_statements
       _currentStep > 0 ? _currentStep-- : 0;
       initializeForm(context, index: currentStep);
     });
