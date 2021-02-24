@@ -99,4 +99,15 @@ class Cliente extends Pessoa {
     this.uf = info.uf;
     this.cep = info.cep;
   }
+
+  String endereco() {
+    final linhas = [
+      this.logradouro ?? "",
+      this.numero ?? "",
+      this.bairro ?? "",
+      this.municipio ?? "",
+    ];
+
+    return linhas.join(", ");
+  }
 }

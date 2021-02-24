@@ -2,6 +2,7 @@ import 'package:caveo/shared/components/cliente_button.dart';
 import 'package:caveo/shared/components/empty_state.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/repositories/query_parameters.dart';
+import 'package:caveo/shared/screens/cliente_detail.dart';
 import 'package:caveo/shared/screens/forms/cliente/cliente_form.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
@@ -97,9 +98,10 @@ class ClientesListState extends State<ClientesList>
   }
 
   void onClienteSelected(Cliente cliente) {
-    // Servico tempServico = widget.servico;
-    // tempServico.cliente = cliente;
-    // _confirmCliente(tempServico);
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) => ClienteDetail(cliente: cliente)));
   }
 
   Widget buildClienteButtonList(
