@@ -1,5 +1,4 @@
 import 'package:caveo/shared/components/detail_row.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/utils/cnpj.dart';
 import 'package:caveo/shared/utils/cpf.dart';
