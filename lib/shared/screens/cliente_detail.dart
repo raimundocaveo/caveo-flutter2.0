@@ -63,14 +63,19 @@ class ClienteDetailState extends State<ClienteDetail>
             new FlatButton(
               child: Text("Confirmar"),
               onPressed: () async {
-                await service.delete(widget.cliente.id);
                 Navigator.of(context).pop();
+                _deleteCliente(service);
               },
             ),
           ],
         );
       },
     );
+  }
+
+  _deleteCliente(ClienteService service) async {
+    await service.delete(widget.cliente.id);
+    Navigator.of(context).pop();
   }
 
   List<Widget> _getDetailItems() {

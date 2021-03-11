@@ -4,6 +4,7 @@ import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/tipo_button.dart';
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/models/tipo_model.dart';
+import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_cliente_form.dart';
 import 'package:caveo/shared/services/tipo_service.dart';
 import 'package:caveo/shared/utils/tipo_icon_map.dart';
@@ -35,7 +36,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
 
   Widget listBuilder(TipoService service) {
     return FutureBuilder<List<Tipo>>(
-        future: service.list(),
+        future: service.list(params: QueryParameters()),
         builder: (context, AsyncSnapshot<List<Tipo>> snapshot) {
           if (snapshot.hasData) {
             List<Tipo> items = service.state;
