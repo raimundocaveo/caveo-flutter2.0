@@ -1,6 +1,5 @@
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_forma_pagamento_form.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_resumo_header.dart';
@@ -49,7 +48,9 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
   }
 
   Widget _buildHeader(BuildContext context) {
-    return FaturaResumoHeader(fatura: widget.fatura,);
+    return FaturaResumoHeader(
+      fatura: widget.fatura,
+    );
   }
 
   Widget _buildForm(BuildContext context) {
@@ -84,10 +85,12 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
     return Container(
       padding: EdgeInsets.only(left: 32),
       child: RoundedButton(
-          disabled: disabled, label: "Continuar", onPressed: () {
+          disabled: disabled,
+          label: "Continuar",
+          onPressed: () {
             _formKey.currentState.validate();
             _formKey.currentState.save();
-            if(valorFatura > 0) nextStep(context, valorFatura);
+            if (valorFatura > 0) nextStep(context, valorFatura);
           }),
     );
   }
@@ -99,7 +102,6 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) =>
-                FaturaFormaPagamentoForm(fatura: fatura)));
+            builder: (context) => FaturaFormaPagamentoForm(fatura: fatura)));
   }
 }

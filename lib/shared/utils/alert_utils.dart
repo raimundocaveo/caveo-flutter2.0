@@ -13,7 +13,8 @@ class AlertUtils {
     );
   }
 
-  static void notifyError({BuildContext context, String message, String title = "Error"}) {
+  static void notifyError(
+      {BuildContext context, String message, String title = "Error"}) {
     return AlertUtils.notify(
       context: context,
       title: title,
@@ -121,7 +122,7 @@ class AlertUtils {
   }
 }
 
-class CupomVerdeDialog {
+class CaveoDialog {
   static show(context,
       {@required String text,
       bool barrierDismissible,
@@ -159,7 +160,7 @@ class CupomVerdeDialog {
   }
 }
 
-class CupomVerdeDialogCustom {
+class CaveoDialogCustom {
   static show(
     context, {
     Widget buildContent,

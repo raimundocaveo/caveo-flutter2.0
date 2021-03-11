@@ -1,6 +1,7 @@
 import 'package:caveo/shared/components/user_profile_widget.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/screens/auth/login.dart';
+import 'package:caveo/shared/screens/clientes/clientes_list.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
@@ -41,11 +42,7 @@ class _ProfilePageState extends State<ProfilePage> {
       "icon": CaveoIcons.quality,
       "menu": Menu.CERTIFICADO
     },
-    {
-      "label": "Encerrar sessão",
-      "icon": CaveoIcons.sair,
-      "menu": Menu.SAIR
-    },
+    {"label": "Encerrar sessão", "icon": CaveoIcons.sair, "menu": Menu.SAIR},
   ];
 
   Widget buildListItem(BuildContext context, Menu menu,
@@ -108,6 +105,11 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
+  _showClienteMenu(BuildContext context) {
+    Navigator.push(
+        context, MaterialPageRoute(builder: (context) => ClientesList()));
+  }
+
   void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) {
     switch (menu) {
       case Menu.NOTIFICACOES:
@@ -120,7 +122,7 @@ class _ProfilePageState extends State<ProfilePage> {
         // TODO: Handle this case.
         break;
       case Menu.CLIENTES:
-        // TODO: Handle this case.
+        _showClienteMenu(context);
         break;
       case Menu.CERTIFICADO:
         // TODO: Handle this case.
