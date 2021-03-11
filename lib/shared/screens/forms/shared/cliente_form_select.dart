@@ -13,7 +13,9 @@ class ClienteFormSelect extends StatefulWidget {
   final String tipoPessoa;
   final Function(Cliente) onSelected;
 
-  const ClienteFormSelect({Key key, this.pageTitle, this.tipoPessoa, this.onSelected}) : super(key: key);
+  const ClienteFormSelect(
+      {Key key, this.pageTitle, this.tipoPessoa, this.onSelected})
+      : super(key: key);
 
   @override
   _ClienteFormSelectState createState() => _ClienteFormSelectState();
@@ -22,7 +24,8 @@ class ClienteFormSelect extends StatefulWidget {
 class _ClienteFormSelectState extends State<ClienteFormSelect> {
   @override
   Widget build(BuildContext context) {
-    String customerType = widget.tipoPessoa == "JURIDICA" ? "hospital" : "cliente";
+    String customerType =
+        widget.tipoPessoa == "JURIDICA" ? "hospital" : "cliente";
     return FormView(
       pageTitle: widget.pageTitle,
       content: Consumer<ClienteService>(
@@ -69,7 +72,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
   Widget listBuilder(ClienteService service) {
     Map<String, dynamic> filterParams = {};
 
-    if(widget.tipoPessoa != null) {
+    if (widget.tipoPessoa != null) {
       filterParams['tipo_pessoa'] = widget.tipoPessoa;
     }
 
@@ -113,7 +116,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
             nome: service.state[index].nome,
             descricao: service.state[index].tipoPessoaDescricao,
             onPressed: () {
-              if(widget.onSelected != null) {
+              if (widget.onSelected != null) {
                 widget.onSelected(service.state[index]);
               }
             },
@@ -122,5 +125,4 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
       ),
     );
   }
-
 }

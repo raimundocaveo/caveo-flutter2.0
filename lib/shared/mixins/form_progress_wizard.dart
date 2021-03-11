@@ -34,6 +34,7 @@ mixin FormProgressWizard {
   void _onPressBackButton(BuildContext context) {
     applyState(() {
       resetForm(context);
+      // ignore: unnecessary_statements
       _currentStep > 0 ? _currentStep-- : 0;
       initializeForm(context, index: currentStep);
     });
@@ -147,10 +148,17 @@ mixin FormProgressWizard {
             ],
           ),
         ),
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: 16.0),
-          child: _buildFormCurrentView(context, currentStep),
-        ),
+        Expanded(
+            child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 16.0),
+                child: _buildFormCurrentView(context, currentStep),
+              ),
+            ],
+          ),
+        )),
         _buildFormNextButton(context)
       ],
     );
@@ -188,16 +196,14 @@ mixin FormProgressWizard {
   }
 
   Widget _buildFormNextButton(BuildContext context) {
-    return Expanded(
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: Container(
-          margin: EdgeInsets.symmetric(vertical: 16.0, horizontal: 16.0),
-          child: ButtonTheme(
-            minWidth: MediaQuery.of(context).size.width,
-            height: 50,
-            child: _buildButtonComponent(context),
-          ),
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: Container(
+        margin: EdgeInsets.symmetric(vertical: 16.0, horizontal: 16.0),
+        child: ButtonTheme(
+          minWidth: MediaQuery.of(context).size.width,
+          height: 50,
+          child: _buildButtonComponent(context),
         ),
       ),
     );

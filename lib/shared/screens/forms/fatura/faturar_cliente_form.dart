@@ -6,7 +6,6 @@ import 'package:caveo/shared/screens/forms/shared/cliente_form_select.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:caveo/shared/utils/date_range_picker.dart' as date_range_picker;
 
 class FaturaClienteForm extends StatefulWidget {
   FaturaClienteForm({Key key, this.fatura, this.tipoPessoa}) : super(key: key);

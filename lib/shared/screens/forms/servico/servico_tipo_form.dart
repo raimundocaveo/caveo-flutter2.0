@@ -92,6 +92,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
 
   _showDatePicker(BuildContext context) async {
     DateTime datetime = await showDatePicker(
+      locale: Locale('pt'),
       helpText: ("Confirme a data"),
       context: context,
       initialDate: DateTime.now(),

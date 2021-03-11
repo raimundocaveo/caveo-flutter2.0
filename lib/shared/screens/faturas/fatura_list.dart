@@ -5,7 +5,6 @@ import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/screens/faturas/fatura_item_list.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_review.dart';
 import 'package:caveo/shared/screens/forms/fatura/faturar_form.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
 import 'package:caveo/shared/services/fatura_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +22,7 @@ class FaturaList extends StatefulWidget {
 class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
   TabController _tabController;
 
-  final Map<FaturaStatus, Tab> statusTabs = { 
+  final Map<FaturaStatus, Tab> statusTabs = {
     FaturaStatus.TODOS: Tab(text: "Todas"),
     FaturaStatus.FATURADO: Tab(text: "Faturado"),
     FaturaStatus.ERROR_FATURAMENTO: Tab(text: "Erro no faturamento"),
@@ -33,7 +32,8 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(vsync: this, length: statusTabs.values.length);
+    _tabController =
+        TabController(vsync: this, length: statusTabs.values.length);
   }
 
   @override

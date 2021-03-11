@@ -287,6 +287,7 @@ class _ClienteFormState extends State<ClienteForm>
         labelText: "",
         hint: "CPF ou CNPJ",
         inputFormatters: [cpfcnpjFormatter],
+        keyboardType: TextInputType.number,
         onCleared: () {
           cpfcnpjFormatter.clear();
         },
@@ -330,6 +331,7 @@ class _ClienteFormState extends State<ClienteForm>
       child: ClearableInput(
         labelText: "",
         inputFormatters: [cepFormatter],
+        keyboardType: TextInputType.number,
         onCleared: () {
           cepController.clear();
           cepFormatter.clear();
@@ -413,6 +415,7 @@ class _ClienteFormState extends State<ClienteForm>
       child: ClearableInput(
         labelText: "",
         hint: "nome@email.com",
+        keyboardType: TextInputType.emailAddress,
         controller: emailController,
         validator: (String value) {
           if (value.isEmpty) {
@@ -444,6 +447,7 @@ class _ClienteFormState extends State<ClienteForm>
         },
         inputFormatters: [phoneFormatter],
         controller: telefoneController,
+        keyboardType: TextInputType.phone,
         validator: (String value) {
           if (value.isEmpty) {
             return "Digite o telefone";
@@ -489,6 +493,7 @@ class _ClienteFormState extends State<ClienteForm>
       label: "Qual a Inscrição Municipal?",
       child: ClearableInput(
         labelText: "",
+        keyboardType: TextInputType.number,
         controller: inscricaoMunicipalController,
         validator: (String value) {
           if (value.isEmpty) {

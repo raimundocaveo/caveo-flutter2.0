@@ -4,7 +4,6 @@ import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:caveo/shared/models/forma_recebimento.dart';
 import 'package:caveo/shared/models/meio_pagamento.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_observacoes_form.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_review.dart';
 import 'package:caveo/shared/screens/forms/meio_pagamento/meio_pagamento_form.dart';
 import 'package:caveo/shared/services/meio_pagamento_service.dart';
 import 'package:flutter/material.dart';
@@ -115,10 +114,12 @@ class _FaturaFormaPagamentoContaCorrenteFormState
   }
 
   Widget _buildCreateButton(BuildContext context) {
-    return IconButton(icon: Icon(Icons.add), onPressed: () async {
-      final created = await doCreate();
-      if(created != null) nextStep(context, created);
-    });
+    return IconButton(
+        icon: Icon(Icons.add),
+        onPressed: () async {
+          final created = await doCreate();
+          if (created != null) nextStep(context, created);
+        });
   }
 
   Future<MeioPagamento> doCreate() async {
@@ -140,7 +141,9 @@ class _FaturaFormaPagamentoContaCorrenteFormState
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) => FaturaObservacoesForm(fatura: fatura,)));
+            builder: (context) => FaturaObservacoesForm(
+                  fatura: fatura,
+                )));
   }
 
   Widget _buildSubmitButton(BuildContext context) {

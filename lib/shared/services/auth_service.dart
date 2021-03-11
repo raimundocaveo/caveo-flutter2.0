@@ -20,7 +20,8 @@ class AuthService {
   AuthService({this.client});
 
   Future<dynamic> register(Usuario usuario) async {
-    Request request = Request(resource: "auth/register", body: usuario.toJson());
+    Request request =
+        Request(resource: "auth/register", body: usuario.toJson());
     Response response = await client.post(request);
     return response;
   }
@@ -40,11 +41,12 @@ class AuthService {
     return response;
   }
 
-  Future<Myself> myself() async {
-    if(_myselfCache != null) return _myselfCache;
+  Future<Myself> myself({bool force = false}) async {
+    if (_myselfCache != null && !force) return _myselfCache;
 
     String accessToken = "Bearer ${await AuthService.accessToken()}";
-    Request request = Request(resource: "/auth/myself", headers: {"Authorization": accessToken});
+    Request request = Request(
+        resource: "/auth/myself", headers: {"Authorization": accessToken});
     Response response = await client.getSimple(request);
 
     if (response.statusCode == 200) {

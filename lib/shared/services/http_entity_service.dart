@@ -54,8 +54,9 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   Future<List<T>> list({QueryParameters params}) async {
     if (this.state == null ||
-        this.state.length == 0 ||
-        (params != null && !params.equals(lastUsedParameters))) {
+        (params != null &&
+            lastUsedParameters != null &&
+            !params.equals(lastUsedParameters))) {
       await fetch(params);
     }
     return this.state;
@@ -95,13 +96,14 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     List<dynamic> rawList = response['data'];
     this.state = (rawList.map((item) => fromJson(item)).toList());
 
-
     return (rawList.map((item) => fromJson(item)).toList());
   }
 
   Future fetch(QueryParameters params) async {
     this.state = await fetchData(params: params);
-    notifyListeners();
+    if (this.state.isNotEmpty) {
+      notifyListeners();
+    }
   }
 
   Future<T> find(String id) async {

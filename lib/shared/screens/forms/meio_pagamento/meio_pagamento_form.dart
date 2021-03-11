@@ -135,7 +135,8 @@ class _MeioPagamentoFormState extends State<MeioPagamentoForm> {
           _formKey.currentState.validate();
           _formKey.currentState.save();
 
-          if(isValid) {
+          if (isValid) {
+            // ignore: await_only_futures
             await doCreate(context);
           }
         },
@@ -162,11 +163,13 @@ class _MeioPagamentoFormState extends State<MeioPagamentoForm> {
 
       final response = await service.create(meioPagamento);
 
-      if (response.ok) Navigator.pop(context, response.entity);
-      else AlertUtils.notifyError(
-        context: context,
-        message: "Não foi possível cadastrar o meio de pagamento",
-      );
+      if (response.ok)
+        Navigator.pop(context, response.entity);
+      else
+        AlertUtils.notifyError(
+          context: context,
+          message: "Não foi possível cadastrar o meio de pagamento",
+        );
     } catch (e) {
       print(e);
 
