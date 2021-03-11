@@ -1,9 +1,11 @@
 import 'package:caveo/shared/components/detail_row.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
+import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:caveo/shared/utils/cnpj.dart';
 import 'package:caveo/shared/utils/cpf.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ClienteDetail extends StatefulWidget {
   final Cliente cliente;
@@ -17,6 +19,7 @@ class ClienteDetailState extends State<ClienteDetail>
     with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
+    ClienteService service = Provider.of<ClienteService>(context);
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -26,7 +29,7 @@ class ClienteDetailState extends State<ClienteDetail>
         actions: <Widget>[
           IconButton(
             onPressed: () {
-              //TODO: implementar delete
+              deleteConfirmationDialog(context, service);
             },
             icon: Icon(
               Icons.delete,
@@ -40,6 +43,33 @@ class ClienteDetailState extends State<ClienteDetail>
         padding: const EdgeInsets.only(top: 16.0, left: 8.0, right: 8.0),
         child: Column(children: _getDetailItems()),
       ),
+    );
+  }
+
+  deleteConfirmationDialog(BuildContext context, ClienteService service) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: new Text("Apagar cliente"),
+          content: new Text("Deseja apagar o cliente?"),
+          actions: <Widget>[
+            new FlatButton(
+              child: Text("Cancelar"),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            new FlatButton(
+              child: Text("Confirmar"),
+              onPressed: () async {
+                await service.delete(widget.cliente.id);
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 
