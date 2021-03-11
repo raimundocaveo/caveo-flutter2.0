@@ -53,7 +53,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   Future<List<T>> list({QueryParameters params}) async {
-    if (this.state == null ||
+    if (this.state.isEmpty ||
         (params != null &&
             lastUsedParameters != null &&
             !params.equals(lastUsedParameters))) {
@@ -164,6 +164,12 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   delete(String id) async {
     Request request = await prepareRequest(this.resource);
-    return client.delete(request, id);
+    Response response = await client.delete(request, id);
+    print(response.statusCode);
+    print("im gayt");
+    if (response.statusCode == 204) {
+      commitDelete(id);
+    }
+    return response;
   }
 }
