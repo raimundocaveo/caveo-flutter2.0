@@ -15,8 +15,8 @@ class FaturaService extends HttpEntityService<Fatura> {
   }
 
   Future<bool> solicitarCancelamento(Fatura fatura) async {
-    // TODO - Implementar solicitacao de cancelamento no backend
-    await Future.delayed(Duration(seconds: 2));
+    Request request = await prepareRequest("/faturas/${fatura.id}/cancelar");
+    await client.post(request);
     return true;
   }
 
