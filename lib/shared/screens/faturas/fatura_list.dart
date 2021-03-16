@@ -148,7 +148,13 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
                 child: _buildServicoButtonList(snapshot, items),
               );
             } else {
-              return EmptyState.faturas();
+              return EmptyState(
+                message:
+                    'Parece que você ainda não cadastrou nenhuma fatura. Cadastre algum fatura para começar.',
+                onRefresh: () async {
+                  await service.refresh(params: params);
+                },
+              );
             }
           } else if (snapshot.hasError) {
             return ErrorState.generic(error: snapshot.error);
