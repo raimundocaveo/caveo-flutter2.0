@@ -76,7 +76,13 @@ class ServicosMainState extends State<ServicosMain>
                 child: _buildServicoButtonList(items),
               );
             } else {
-              return EmptyState.servicos();
+              return EmptyState(
+                message:
+                    'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
+                onRefresh: () async {
+                  await service.refresh();
+                },
+              );
             }
           } else if (snapshot.hasError) {
             return ErrorState.generic(error: snapshot.error);
@@ -99,7 +105,7 @@ class ServicosMainState extends State<ServicosMain>
             if (items.length > 0) {
               return _buildServicoRecentesList(items);
             }
-          } 
+          }
           return Container();
         });
   }

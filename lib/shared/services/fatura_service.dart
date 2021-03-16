@@ -24,7 +24,8 @@ class FaturaService extends HttpEntityService<Fatura> {
     Request request = await prepareRequest("/faturas/por-mes");
     dynamic response = await client.getSimple(request);
     List<dynamic> rawList = response.data['data'] ?? [];
-    List<FaturasPorMes> rows = (rawList.map((item) => FaturasPorMes.fromJson(item)).toList());
+    List<FaturasPorMes> rows =
+        (rawList.map((item) => FaturasPorMes.fromJson(item)).toList());
     return rows;
   }
 
