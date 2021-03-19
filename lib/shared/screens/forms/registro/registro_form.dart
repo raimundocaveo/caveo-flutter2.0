@@ -75,10 +75,7 @@ class _RegistroFormState extends State<RegistroForm>
       "first_name": nome,
       "email": email,
       "password": senha,
-      "profile": {
-        "rg": rg,
-        "numero_documento": cpf
-      },
+      "profile": {"rg": rg, "numero_documento": cpf},
     });
 
     loadingBar..show(context);
@@ -88,7 +85,7 @@ class _RegistroFormState extends State<RegistroForm>
       await authService.login(email, senha);
       Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => RegistroSucesso()),
+          MaterialPageRoute(builder: (context) => RegistroSucesso(nome: nome)),
           (r) => r.isFirst);
       notifySuccess(context);
     } catch (e) {

@@ -89,7 +89,13 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                   },
                   child: buildClienteButtonList(snapshot, service));
             } else {
-              return EmptyState.clientes();
+              return EmptyState(
+                message:
+                    'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
+                onRefresh: () async {
+                  await service.refresh(params: params);
+                },
+              );
             }
           } else if (snapshot.hasError) {
             // return ErrorState();

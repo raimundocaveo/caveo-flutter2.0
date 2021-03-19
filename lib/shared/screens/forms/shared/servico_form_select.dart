@@ -96,7 +96,13 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                   },
                   child: buildServicoButtonList(snapshot, service));
             } else {
-              return EmptyState.servicos();
+              return EmptyState(
+                message:
+                    'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
+                onRefresh: () async {
+                  await service.refresh();
+                },
+              );
             }
           } else if (snapshot.hasError) {
             // return ErrorState();
@@ -115,9 +121,9 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
     selected = items.where((element) => element.selected).toList();
   }
 
-  Widget buildServicoButtonList(AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
+  Widget buildServicoButtonList(
+      AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
     final items = snapshot.data;
-    
 
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
@@ -133,7 +139,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
               setState(() {
                 servico.selected = checked;
                 populateSelected(items);
-              });              
+              });
 
               if (widget.onSelected != null) {
                 widget.onSelected(value);

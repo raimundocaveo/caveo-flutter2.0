@@ -2,6 +2,10 @@ import 'package:caveo/shared/screens/forms/empresa/empresa_form.dart';
 import 'package:flutter/material.dart';
 
 class RegistroSucesso extends StatelessWidget {
+  final String nome;
+
+  RegistroSucesso({this.nome});
+
   @override
   Widget build(BuildContext context) {
     String imagePath = 'assets/cadastro_sucesso.png';
@@ -12,7 +16,7 @@ class RegistroSucesso extends StatelessWidget {
       body: GestureDetector(
         onTap: () {
           Navigator.push(
-                context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+              context, MaterialPageRoute(builder: (context) => EmpresaForm()));
         },
         child: Column(
           children: [
@@ -29,7 +33,7 @@ class RegistroSucesso extends StatelessWidget {
                         child: Image(image: AssetImage(imagePath)),
                       ),
                     ),
-                    Text("Bem vindo(a), Sol!",
+                    Text("Bem vindo(a), ${this.nome}",
                         style: Theme.of(context).textTheme.headline6),
                     SizedBox(height: 16.0),
                     Text(message,

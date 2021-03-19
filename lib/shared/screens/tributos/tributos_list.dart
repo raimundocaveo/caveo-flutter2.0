@@ -66,7 +66,12 @@ class _TributosListState extends State<TributosList> {
             child: _buildList(items, service),
           );
         } else {
-          return EmptyState.tributos();
+          return EmptyState(
+            message: 'Não há nenhum tributo disponivel.',
+            onRefresh: () async {
+              await service.refresh();
+            },
+          );
         }
       },
     );
