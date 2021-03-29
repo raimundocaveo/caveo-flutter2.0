@@ -27,6 +27,7 @@ class CaveoApp extends StatelessWidget {
     );
 
     return MaterialApp(
+      themeMode: ThemeMode.light,
       localizationsDelegates: [GlobalMaterialLocalizations.delegate],
       debugShowCheckedModeBanner: false,
       title: 'Caveo',
