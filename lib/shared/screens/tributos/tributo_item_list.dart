@@ -34,8 +34,8 @@ class TributoItemList extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        Text(tributo.mes, style: textStyle),
-        Text(tributo.ano, style: textStyle)
+        Text(tributo?.mes ?? "", style: textStyle),
+        Text(tributo?.ano ?? "", style: textStyle)
       ],
     );
   }

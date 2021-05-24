@@ -33,11 +33,11 @@ class Tributo extends Model {
   }
 
   String get mes {
-    return DateFormatUtils.monthAbbr(dataVencimento);
+    return dataVencimento != null ? DateFormatUtils.monthAbbr(dataVencimento) : null;
   }
 
   String get ano {
-    return DateFormatUtils.year(dataVencimento);
+    return dataVencimento != null ? DateFormatUtils.year(dataVencimento) : null;
   }
 
   Tributo.fromJson(Map<String, dynamic> json) {
