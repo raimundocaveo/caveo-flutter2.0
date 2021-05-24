@@ -507,18 +507,18 @@ class _EmpresaFormState extends State<EmpresaForm>
   _showFormErrorDialog(BuildContext context, String title, String content) {
     return showDialog(
         context: context,
-        child: AlertDialog(
-          title: Text(title),
-          content: Text(content),
-          actions: [
-            RaisedButton(
-              child: Text('OK'),
-              color: Theme.of(context).primaryColor,
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            )
-          ],
-        ));
+        builder: (context) => AlertDialog(
+              title: Text(title),
+              content: Text(content),
+              actions: [
+                RaisedButton(
+                  child: Text('OK'),
+                  color: Theme.of(context).primaryColor,
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                )
+              ],
+            ));
   }
 }

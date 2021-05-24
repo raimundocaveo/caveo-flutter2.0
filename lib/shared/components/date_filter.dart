@@ -76,9 +76,9 @@ class DateFilterModel {
   }
 }
 
-
 class DateFilter extends StatefulWidget {
-  const DateFilter({Key key, this.child, this.flex = 1, this.onChanged, this.initialValue})
+  const DateFilter(
+      {Key key, this.child, this.flex = 1, this.onChanged, this.initialValue})
       : super(key: key);
   final ValueChanged<DateFilterModel> onChanged;
   final DateFilterModel initialValue;
@@ -163,18 +163,18 @@ class _DateFilterState extends State<DateFilter> {
   Future<Widget> _showDialog() {
     return showDialog(
         context: context,
-        child: AlertDialog(
-          title: const Text('Algo deu errado'),
-          content: const Text(
-              'O Periodo selecionado não pode ser superior a 6 meses.'),
-          actions: [
-            FlatButton(
-                child: const Text('Ok'),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                })
-          ],
-        ));
+        builder: (context) => AlertDialog(
+              title: const Text('Algo deu errado'),
+              content: const Text(
+                  'O Periodo selecionado não pode ser superior a 6 meses.'),
+              actions: [
+                FlatButton(
+                    child: const Text('Ok'),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    })
+              ],
+            ));
   }
 
   @override
@@ -213,28 +213,29 @@ class _DateFilterState extends State<DateFilter> {
                 borderRadius: BorderRadius.only(
                     topRight: Radius.circular(10),
                     topLeft: Radius.circular(10)))),
-        child: widget.child ?? Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            Icon(
-              Icons.calendar_today,
-              size: 22,
-              color: Theme.of(context).accentColor,
+        child: widget.child ??
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Icon(
+                  Icons.calendar_today,
+                  size: 22,
+                  color: Theme.of(context).accentColor,
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                Center(
+                    child: Text(
+                  _currentValue?.title ?? '',
+                  style: Theme.of(context).typography.black.button.copyWith(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 15,
+                      ),
+                ))
+              ],
             ),
-            const SizedBox(
-              width: 10,
-            ),
-            Center(
-                child: Text(
-              _currentValue?.title ?? '',
-              style: Theme.of(context).typography.black.button.copyWith(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 15,
-                  ),
-            ))
-          ],
-        ),
       ),
     );
   }

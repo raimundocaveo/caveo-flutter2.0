@@ -3,6 +3,7 @@ import 'package:caveo/shared/screens/forms/registro/registro_form.dart';
 import 'package:caveo/shared/screens/main_view.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/utils/input.dart';
+import 'package:caveo/shared/utils/validators.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -23,6 +24,9 @@ class LoginState extends State<Login> {
   bool loginProgress = false;
   TextEditingController emailFieldController = TextEditingController();
   TextEditingController passwordFieldController = TextEditingController();
+  TextEditingController recoveryController = TextEditingController();
+  final _recoveryFormKey = GlobalKey<FormState>();
+
   String username, password;
 
   @override
@@ -93,8 +97,61 @@ class LoginState extends State<Login> {
       alignment: Alignment.topRight,
       child: FlatButton(
         child: Text("Esqueceu sua senha?"),
-        onPressed: () {},
+        onPressed: () {
+          _showPasswordRecoveryDialog(context);
+        },
       ),
+    );
+  }
+
+  _showPasswordRecoveryDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Form(
+          child: AlertDialog(
+            title: Text("Recuperar senha"),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                    "Um email será enviado com o link de recuperação de senha."),
+                SizedBox(height: 16.0),
+                ClearableInput(
+                  onCleared: () {
+                    recoveryController.clear();
+                  },
+                  labelText: "Digite seu email",
+                  controller: recoveryController,
+                  validator: (String value) {
+                    if (value.isEmpty) {
+                      return "Digite o email";
+                    }
+                    if (!Validator.isEmail(value)) {
+                      return "Email inválido";
+                    }
+                  },
+                )
+              ],
+            ),
+            actions: <Widget>[
+              FlatButton(
+                child: Text("CANCELAR"),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+              FlatButton(
+                child: Text("OK"),
+                onPressed: () async {
+                  Navigator.of(context).pop();
+                  _recoveryFormKey.currentState.save();
+                },
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -106,8 +163,8 @@ class LoginState extends State<Login> {
         FlatButton(
           child: Text("Cadastre-se"),
           onPressed: () {
-            Navigator.push(
-                context, MaterialPageRoute(builder: (context) => RegistroForm()));
+            Navigator.push(context,
+                MaterialPageRoute(builder: (context) => RegistroForm()));
           },
         )
       ],
@@ -195,19 +252,19 @@ class LoginState extends State<Login> {
   _showLoginErrorDialog(BuildContext context) {
     return showDialog(
         context: context,
-        child: AlertDialog(
-          title: Text("Dados de login incorretos"),
-          content:
-              Text("Verifique se o nome de usuário e senha estão corretos"),
-          actions: [
-            RaisedButton(
-              child: Text('OK'),
-              color: Theme.of(context).primaryColor,
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            )
-          ],
-        ));
+        builder: (context) => AlertDialog(
+              title: Text("Dados de login incorretos"),
+              content:
+                  Text("Verifique se o nome de usuário e senha estão corretos"),
+              actions: [
+                RaisedButton(
+                  child: Text('OK'),
+                  color: Theme.of(context).primaryColor,
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                )
+              ],
+            ));
   }
 }

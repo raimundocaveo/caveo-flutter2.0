@@ -132,7 +132,7 @@ class CaveoDialog {
     showDialog(
       barrierDismissible: barrierDismissible ?? true,
       context: context,
-      child: WillPopScope(
+      builder: (context) => WillPopScope(
         onWillPop: () async => barrierDismissible ?? true,
         child: AlertDialog(
           title: Center(
@@ -175,7 +175,7 @@ class CaveoDialogCustom {
     showDialog(
       barrierDismissible: barrierDismissible ?? true,
       context: context,
-      child: WillPopScope(
+      builder: (context) => WillPopScope(
         onWillPop: () async => barrierDismissible ?? true,
         child: AlertDialog(
           title: _buildTitle(context, buildTitle: buildTitle, title: title),
