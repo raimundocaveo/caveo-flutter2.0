@@ -111,10 +111,10 @@ class _ProfilePageState extends State<ProfilePage> {
         context, MaterialPageRoute(builder: (context) => ClientesList()));
   }
 
-  _showContaMenu(BuildContext context) {
-    Navigator.push(
-        context, MaterialPageRoute(builder: (context) => EditProfile()));
-  }
+  // _showContaMenu(BuildContext context) {
+  //   Navigator.push(
+  //       context, MaterialPageRoute(builder: (context) => EditProfile()));
+  // }
 
   void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) {
     switch (menu) {
@@ -122,7 +122,8 @@ class _ProfilePageState extends State<ProfilePage> {
         // TODO: Handle this case.
         break;
       case Menu.MINHA_CONTA:
-        _showContaMenu(context);
+        // _showContaMenu(context);
+        // TODO: Handle this case (link above does not work).
         break;
       case Menu.PAGAMENTOS:
         // TODO: Handle this case.
