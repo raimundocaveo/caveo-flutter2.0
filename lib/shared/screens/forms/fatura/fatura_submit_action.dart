@@ -59,14 +59,11 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
   }
 
   Widget _buildTitle(BuildContext context) {
-    return Text("Confirmar faturamento",
-        style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 18));
+    return Text("Confirmar faturamento", style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 18));
   }
 
   Widget _buildMessage(BuildContext context) {
-    return Text(
-        "Em caso de cancelamento futuro das notas pode haver casos de cobrança adicional de acordo com o seu plano.",
-        style: Theme.of(context).textTheme.bodyText2);
+    return Text("Em caso de cancelamento futuro das notas pode haver casos de cobrança adicional de acordo com o seu plano.", style: Theme.of(context).textTheme.bodyText2);
   }
 
   Widget _buildActionButton(BuildContext context) {
@@ -101,12 +98,16 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
 
       final response = await service.create(fatura);
 
+      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => FaturaMain()), (r) => r.isFirst);
+
+      // AlertUtils.notifySuccess(
+      //   context: context,
+      //   message: "Faturamento solicitado",
+      // );
+
       if (response.ok) {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => FaturaMain()),
-          (r) => r.isFirst);
-        
+        Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => FaturaMain()), (r) => r.isFirst);
+
         AlertUtils.notifySuccess(
           context: context,
           message: "Faturamento solicitado",
@@ -115,6 +116,7 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
         throw new Exception("Erro na criação do faturamento");
       }
     } catch (e) {
+      print('AQUI');
       print(e);
       AlertUtils.notifyError(
         context: context,

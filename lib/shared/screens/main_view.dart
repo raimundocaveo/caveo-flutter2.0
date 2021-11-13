@@ -85,7 +85,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     print('---INICIO---');
 
                     // Navigator.pu(context, MaterialPageRoute(builder: (context) => ResetPassword()));
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ResetPassword()));
+                    // Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ResetPassword()));
                   },
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 12.0),
@@ -114,13 +114,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   ),
                 ),
                 MaterialButton(
-                  onPressed: () {
-                    print('tela relatorios');
-
-                    final authService = Provider.of<AuthService>(context, listen: false);
-
-                    authService.logout();
-                  },
+                  onPressed: () {},
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 12.0),
                     child: Column(

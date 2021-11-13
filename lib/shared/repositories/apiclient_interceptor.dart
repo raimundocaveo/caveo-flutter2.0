@@ -5,9 +5,21 @@ class ApiClientInterceptor {
 
   static interceptor() {
     return InterceptorsWrapper(
+      /*
+ method: method ?? this.method,
+      sendTimeout: sendTimeout ?? this.sendTimeout,
+      receiveTimeout: receiveTimeout ?? this.receiveTimeout,
+      connectTimeout: connectTimeout ?? this.connectTimeout,
+      data: data ?? this.data,
+      path: path ?? this.path,
+      baseUrl: baseUrl ?? this.baseUrl,
+      */
       onError: (e, errorInterceptorHandler) {
         debugMessage('\n\n\n----------------- ERROR -------------------');
         debugMessage('request:  ${e.requestOptions}');
+        debugMessage('method:  ${e.requestOptions.method}');
+        debugMessage('baseUrl:  ${e.requestOptions.baseUrl}');
+        debugMessage('path:  ${e.requestOptions.path}');
         debugMessage('error:  ${e.error}');
         debugMessage('response:  ${e.response}');
         debugMessage('type:  ${e.type}');

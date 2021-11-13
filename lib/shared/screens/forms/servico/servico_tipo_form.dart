@@ -49,8 +49,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
               );
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
+                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
                 onRefresh: () async {
                   await service.refresh();
                 },
@@ -68,8 +67,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
         });
   }
 
-  Widget _buildTipoButtonList(
-      AsyncSnapshot<List<Tipo>> snapshot, TipoService service) {
+  Widget _buildTipoButtonList(AsyncSnapshot<List<Tipo>> snapshot, TipoService service) {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.builder(
@@ -91,10 +89,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
 
   _confirmTipoServico(DateTime datetime) {
     this.servico.data = datetime.toIso8601String();
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => ServicoClienteForm(servico: this.servico)));
+    Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: this.servico)));
   }
 
   _showDatePicker(BuildContext context) async {

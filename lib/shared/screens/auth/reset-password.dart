@@ -105,7 +105,7 @@ class LoginState extends State<ResetPassword> {
 
   PasswordInput _buildPasswordField() {
     return PasswordInput(
-      // hint: "Nova Senha",
+      hint: "Nova Senha",
       controller: passwordFieldController,
       onChange: (String val) {
         password = val;

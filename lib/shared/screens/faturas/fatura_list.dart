@@ -32,8 +32,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _tabController =
-        TabController(vsync: this, length: statusTabs.values.length);
+    _tabController = TabController(vsync: this, length: statusTabs.values.length);
   }
 
   @override
@@ -53,8 +52,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
               child: new Icon(Icons.add),
               backgroundColor: Theme.of(context).primaryColor,
               onPressed: () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => FaturarForm()));
+                Navigator.push(context, MaterialPageRoute(builder: (context) => FaturarForm()));
               },
             ),
           ),
@@ -149,8 +147,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
               );
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhuma fatura. Cadastre algum fatura para começar.',
+                message: 'Parece que você ainda não cadastrou nenhuma fatura. Cadastre algum fatura para começar.',
                 onRefresh: () async {
                   await service.refresh(params: params);
                 },
@@ -168,8 +165,8 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
         });
   }
 
-  Widget _buildServicoButtonList(
-      AsyncSnapshot<List<Fatura>> snapshot, List<Fatura> itens) {
+  Widget _buildServicoButtonList(AsyncSnapshot<List<Fatura>> snapshot, List<Fatura> itens) {
+    print('FODASE LIST: ' + snapshot.data.toString());
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.builder(

@@ -42,30 +42,27 @@ class Servico extends Model {
       this.tipo,
       this.subtipo,
       this.paciente,
-      this.selected
-    });
+      this.selected});
 
   String get dataFormatada {
     return DateFormatUtils.yMMMMd(data);
   }
 
   Servico.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
+    // print('DADO JSON:' + json['cliente'].toString());
+    id = json['id'].toString();
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
     deletedAt = json['deleted_at'];
     descricao = json['descricao'];
     observacoes = json['observacoes'];
     data = json['data'];
     paciente = json['nome_paciente'];
-    isFaturado = json['is_faturado'];
-    empresa =
-        json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
-    cliente =
-        json['cliente'] != null ? new Cliente.fromJson(json['cliente']) : null;
+    isFaturado = json['is_faturado'] == 1 ? true : false;
+    empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
+    cliente = json['cliente'] != null ? new Cliente.fromJson(json['cliente']) : null;
     tipo = json['tipo'] != null ? new Tipo.fromJson(json['tipo']) : null;
-    subtipo =
-        json['subtipo'] != null ? new Subtipo.fromJson(json['subtipo']) : null;
+    subtipo = json['subtipo'] != null ? new Subtipo.fromJson(json['subtipo']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -97,18 +94,21 @@ class Servico extends Model {
 }
 
 class ServicosPorMes {
+  String year;
   String month;
   int total;
 
   ServicosPorMes({this.month, this.total});
 
   ServicosPorMes.fromJson(Map<String, dynamic> json) {
-    month = json['month'];
+    year = json['year'].toString();
+    month = json['month'].toString();
     total = json['total'];
   }
 
   DateTime get date {
-    return DateTime.parse(month);
+    // return DateTime.parse(month);
+    return DateTime.parse('$year-$month-01');
   }
 
   DateTime get firstDayOfMonth {
@@ -132,11 +132,12 @@ class ServicosPorMes {
   }
 
   String get formattedMonth {
-    return DateFormatUtils.yMMMM(month);
+    // return DateFormatUtils.yMMMM(month);
+    return DateFormatUtils.yMMMM('$year-$month-01');
   }
 
   String get formattedMonthAbbr {
-    return DateFormatUtils.monthAbbr(month);
+    return DateFormatUtils.monthAbbr('$year-$month-01');
   }
 
   String get formattedTotal {

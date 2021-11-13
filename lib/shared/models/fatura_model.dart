@@ -96,7 +96,7 @@ class Fatura extends Model {
   }
 
   String get formattedCountServicos {
-    return "${servicos.length} serviços";
+    return "${servicos?.length ?? 0} serviços";
   }
 
   String get urlDownloadNotaXML {
@@ -213,17 +213,16 @@ class Fatura extends Model {
   }
 
   Fatura.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
+    id = json['id'].toString();
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
     deletedAt = json['deleted_at'];
-    assinante = json['assinante'];
+    // assinante = json['assinante'];
     empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
     cliente = json['cliente'] != null ? new Cliente.fromJson(json['cliente']) : null;
     status = json['status'];
     descricao = json['descricao'];
-    valorServicos = json['valor_servicos'];
-    itemListaServico = json['item_lista_servico'];
+    valorServicos = double.tryParse(json['valor_servicos'].toString()); // is double ? temp : double.parse(temp.toString())
     codigoTributarioMunicipio = json['codigo_tributario_municipio'];
     codigoCnae = json['codigo_cnae'];
     formaRecebimento = json['forma_recebimento'] != null ? new FormaRecebimento.fromJson(json['forma_recebimento']) : null;
@@ -233,12 +232,12 @@ class Fatura extends Model {
     dataPagamento = json['data_pagamento'];
     observacoes = json['observacoes'];
     motivo = json['motivo'];
-    efetiva = json['efetiva'];
+    efetiva = json['efetiva'] == 1 ? true : false;
     servicosCount = json['servicos_count'];
-    formaRecebimentoId = json['forma_recebimento_id'];
-    empresaId = json['empresa_id'];
-    clienteId = json['cliente_id'];
-    meioPagamentoId = json['meio_pagamento_id'];
+    formaRecebimentoId = json['id_forma_recebimento'].toString();
+    empresaId = json['id_empresa'].toString();
+    clienteId = json['id_cliente'].toString();
+    meioPagamentoId = json['id_meio_pagamento'].toString();
     if (json['servicos'] != null) {
       servicos = <Servico>[];
       json['servicos'].forEach((v) {
@@ -314,19 +313,31 @@ class Fatura extends Model {
 
 class FaturasPorMes {
   String mes;
+  String ano;
   int total;
   double valor;
+
+  static double checkDouble(dynamic value) {
+    if (value is String) {
+      return double.parse(value);
+    } else {
+      return value;
+    }
+  }
 
   FaturasPorMes({this.mes, this.total, this.valor});
 
   FaturasPorMes.fromJson(Map<String, dynamic> json) {
-    mes = json['mes'];
-    total = json['total'];
-    valor = json['valor'];
+    mes = json['mes'].toString();
+    ano = json['ano'].toString();
+    total = int.parse(json['total'].toString());
+    valor = double.parse(json['valor'].toString());
+    // valor = json['valor'] as double;
+    // valor = checkDouble(json['valor']);
   }
 
   DateTime get date {
-    return DateTime.parse(mes);
+    return DateTime.parse('$ano-$mes-01');
   }
 
   DateTime get firstDayOfMonth {
@@ -350,11 +361,11 @@ class FaturasPorMes {
   }
 
   String get formattedMonth {
-    return DateFormatUtils.yMMMM(mes);
+    return DateFormatUtils.yMMMM('$ano-$mes-01');
   }
 
   String get formattedMonthAbbr {
-    return DateFormatUtils.monthAbbr(mes);
+    return DateFormatUtils.monthAbbr('$ano-$mes-01');
   }
 
   String get formattedTotal {

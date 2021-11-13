@@ -131,7 +131,8 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataFormatada,
-          subtitleText: item.cliente.nome,
+          subtitleText: item.cliente != null ? item.cliente.nome : '...',
+          // subtitleText: 'NOME CLIENTE', //
           onPressed: () {
             Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoReview(servico: item, enableSubmit: false)));
           },
@@ -161,6 +162,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               style: TextStyle(color: Color(0xFF0090FF)),
             ),
             labelText: item.formattedMonth,
+            // labelText: item.formattedMonthAbbr, // item.formattedTotal + '--' +
             subtitleText: item.formattedTotal,
             onPressed: () {
               Navigator.push(

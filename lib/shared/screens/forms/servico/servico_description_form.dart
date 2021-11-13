@@ -40,7 +40,6 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   void submit() {
     Servico tempServico = widget.servico;
     tempServico.descricao = fieldController.text;
-    print(tempServico.tipo.toJson());
 
     switch (widget.servico.tipo.descricao) {
       case "Convênio":

@@ -13,9 +13,7 @@ class ClienteFormSelect extends StatefulWidget {
   final String tipoPessoa;
   final Function(Cliente) onSelected;
 
-  const ClienteFormSelect(
-      {Key key, this.pageTitle, this.tipoPessoa, this.onSelected})
-      : super(key: key);
+  const ClienteFormSelect({Key key, this.pageTitle, this.tipoPessoa, this.onSelected}) : super(key: key);
 
   @override
   _ClienteFormSelectState createState() => _ClienteFormSelectState();
@@ -24,8 +22,7 @@ class ClienteFormSelect extends StatefulWidget {
 class _ClienteFormSelectState extends State<ClienteFormSelect> {
   @override
   Widget build(BuildContext context) {
-    String customerType =
-        widget.tipoPessoa == "JURIDICA" ? "hospital" : "cliente";
+    String customerType = widget.tipoPessoa == "JURIDICA" ? "hospital" : "cliente";
     return FormView(
       pageTitle: widget.pageTitle,
       content: Consumer<ClienteService>(
@@ -48,10 +45,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                             ),
                             suffixIcon: IconButton(
                               onPressed: () {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => ClienteForm()));
+                                Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteForm()));
                               },
                               icon: Icon(Icons.add),
                             )),
@@ -59,7 +53,8 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                     ],
                   ),
                 ),
-                Expanded(child: listBuilder(service)),
+                Expanded(flex: 28, child: listRecentsBuilder(service)),
+                Expanded(flex: 72, child: listBuilder(service)),
               ],
             ),
           );
@@ -67,6 +62,36 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
       ),
       title: "Selecione ou busque o $customerType",
     );
+  }
+
+  Widget listRecentsBuilder(ClienteService service) {
+    return FutureBuilder<List<Cliente>>(
+        future: service.fetchRecentes(),
+        builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
+          if (snapshot.hasData) {
+            print('TOMA 2:' + service.state.toString());
+            print('TOMA 3:' + snapshot.data.toString());
+            List<Cliente> items = service.state;
+            if (items.length > 0) {
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(25, 20, 25, 0),
+                    child: Text(
+                      'Recentes:',
+                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black38),
+                    ),
+                  ),
+                  Expanded(child: buildClienteButtonList(snapshot, service)),
+                ],
+              );
+            }
+          }
+          return Container();
+        });
   }
 
   Widget listBuilder(ClienteService service) {
@@ -90,8 +115,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                   child: buildClienteButtonList(snapshot, service));
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
+                message: 'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
                 onRefresh: () async {
                   await service.refresh(params: params);
                 },
@@ -110,20 +134,19 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
         });
   }
 
-  Widget buildClienteButtonList(
-      AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
+  Widget buildClienteButtonList(AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
     return Padding(
-      padding: const EdgeInsets.only(top: 12.0),
+      padding: const EdgeInsets.only(top: 6.0),
       child: ListView.separated(
         separatorBuilder: (_, __) => Divider(),
         itemCount: snapshot.data.length,
         itemBuilder: (BuildContext context, int index) {
           return ClienteButton(
-            nome: service.state[index].nome,
-            descricao: service.state[index].tipoPessoaDescricao,
+            nome: snapshot.data[index].nome, // + snapshot.data[index].id
+            descricao: snapshot.data[index].tipoPessoaDescricao,
             onPressed: () {
               if (widget.onSelected != null) {
-                widget.onSelected(service.state[index]);
+                widget.onSelected(snapshot.data[index]);
               }
             },
           );

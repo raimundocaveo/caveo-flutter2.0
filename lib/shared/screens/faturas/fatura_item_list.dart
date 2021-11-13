@@ -10,7 +10,7 @@ class FaturaItemList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 55.0,
+      height: 70.0,
       margin: EdgeInsets.symmetric(vertical: 4.0),
       child: TextButton(
         style: TextButton.styleFrom(primary: Colors.black),
@@ -50,7 +50,11 @@ class FaturaItemList extends StatelessWidget {
   Widget _buildContent(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_buildLabel(fatura.cliente.nome, context), Spacer(), _buildSubtitle(fatura.dataEmissaoFormatada, context)],
+      children: [
+        _buildLabel(fatura.cliente.nome, context),
+        Spacer(),
+        _buildSubtitle(fatura.dataEmissaoFormatada, context),
+      ],
     );
   }
 

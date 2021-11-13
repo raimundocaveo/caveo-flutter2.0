@@ -20,12 +20,12 @@ class Cliente extends Pessoa {
   }
 
   Cliente.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
+    id = json['id'].toString();
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     deletedAt = json['deleted_at'];
     tipoPessoa = json['tipo_pessoa'];
-    nome = json['nome'];
+    nome = json['nome'] ?? '';
     fantasia = json['fantasia'];
     numeroDocumento = json['numero_documento'];
     inscricaoMunicipal = json['inscricao_municipal'];
@@ -41,7 +41,7 @@ class Cliente extends Pessoa {
     complemento = json['complemento'];
     municipio = json['municipio'];
     municipioCodigoIbge = json['municipio_codigo_ibge'];
-    externalId = json['external_id'];
+    externalId = json['external_id'].toString();
     financeiroNome = json['financeiro_nome'];
     financeiroEmail = json['financeiro_email'];
     financeiroTelefone = json['financeiro_telefone'];

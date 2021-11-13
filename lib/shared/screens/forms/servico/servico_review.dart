@@ -126,6 +126,7 @@ class ServicoReviewState extends State<ServicoReview> {
   }
 
   Widget _buildReviewBody() {
+    // print('FODASE:' + widget.servico.toString());
     String subtipoTitle = widget.servico.tipo.descricao == "Plantão" ? "Plantão" : "Plano de saúde";
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),

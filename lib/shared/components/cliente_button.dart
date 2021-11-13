@@ -6,7 +6,7 @@ class ClienteButton extends StatelessWidget {
   final String nome;
   final String descricao;
   final Function onPressed;
-  const ClienteButton({this.nome, this.descricao, this.onPressed});
+  const ClienteButton({this.nome = '', this.descricao, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,11 @@ class ClienteButton extends StatelessWidget {
   Widget _buildContent(BuildContext context, {String nome, String descricao}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_buildLabel(nome, context), Spacer(), _buildSubtitle(descricao, context)],
+      children: [
+        _buildLabel(nome, context),
+        if (descricao != null) Spacer(),
+        if (descricao != null) _buildSubtitle(descricao, context),
+      ],
     );
   }
 

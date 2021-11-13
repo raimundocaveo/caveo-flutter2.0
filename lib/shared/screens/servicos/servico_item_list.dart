@@ -10,8 +10,9 @@ class ServicoItemList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 55.0,
-      margin: EdgeInsets.symmetric(vertical: 4.0),
+      // color: Colors.green,
+      height: 65.0,
+      margin: EdgeInsets.symmetric(vertical: 2.0),
       child: TextButton(
         style: TextButton.styleFrom(
           primary: Colors.black,
@@ -20,7 +21,7 @@ class ServicoItemList extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: 8.0,
-            vertical: 8.0,
+            vertical: 6.0,
           ),
           child: Row(
             children: [
@@ -45,15 +46,19 @@ class ServicoItemList extends StatelessWidget {
 
   Widget _buildContent(BuildContext context) {
     String subtitle = [
-      (servico.tipo?.descricao ?? null),
-      (servico.subtipo?.descricao ?? null),
-      servico.cliente.nome,
+      if (servico.tipo != null) servico.tipo?.descricao,
+      if (servico.subtipo != null) servico.subtipo?.descricao,
+      if (servico.cliente != null) servico.cliente?.nome,
     ].where((element) => element != null).join(" - ");
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_buildLabel(servico.dataFormatada, context), Spacer(), _buildSubtitle(subtitle, context)],
+      children: [
+        _buildLabel(servico.dataFormatada, context),
+        Spacer(),
+        _buildSubtitle(subtitle, context),
+      ],
     );
   }
 

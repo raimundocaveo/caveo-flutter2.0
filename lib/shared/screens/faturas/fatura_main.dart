@@ -99,6 +99,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         builder: (context, AsyncSnapshot<List<Fatura>> snapshot) {
           if (snapshot.hasData) {
             List<Fatura> items = snapshot.data;
+
             if (items.length > 0) {
               return _buildServicoRecentesList(items);
             } else {
