@@ -15,11 +15,12 @@ class ServicoButton extends StatelessWidget {
     return Container(
       height: 54.0,
       margin: EdgeInsets.symmetric(horizontal: 24.0, vertical: 4.0),
-      child: FlatButton(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.0),
-            side: BorderSide(color: Colors.black12)),
-        padding: EdgeInsets.zero,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          primary: Colors.black,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0), side: BorderSide(color: Colors.black12)),
+          padding: EdgeInsets.zero,
+        ),
         onPressed: () {
           this.onPressed();
         },
@@ -48,9 +49,7 @@ class ServicoButton extends StatelessWidget {
   Padding _buildDescription(String descricao, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(descricao,
-          style:
-              Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+      child: Text(descricao, style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
     );
   }
 
@@ -58,15 +57,11 @@ class ServicoButton extends StatelessWidget {
     return Container(
         width: 40.0,
         height: 40.0,
-        decoration: BoxDecoration(
-            color: Color(0xffE9EEF6), borderRadius: BorderRadius.circular(8.0)),
+        decoration: BoxDecoration(color: Color(0xffE9EEF6), borderRadius: BorderRadius.circular(8.0)),
         child: Center(
             child: Text(
           StringUtils.getInitials(nome),
-          style: Theme.of(context)
-              .textTheme
-              .bodyText1
-              .copyWith(color: Theme.of(context).accentColor, fontSize: 16.0),
+          style: Theme.of(context).textTheme.bodyText1.copyWith(color: Theme.of(context).colorScheme.secondary, fontSize: 16.0),
         )));
   }
 }

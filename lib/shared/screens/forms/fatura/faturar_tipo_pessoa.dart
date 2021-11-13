@@ -3,7 +3,6 @@ import 'package:caveo/shared/components/tipo_button.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/screens/forms/fatura/faturar_cliente_form.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 class FaturarTipoPessoa extends StatelessWidget {
   @override
@@ -17,10 +16,7 @@ class FaturarTipoPessoa extends StatelessWidget {
 
   Widget listBuilder(BuildContext context) {
     final nextAction = (String tipoPessoa) {
-      Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (context) => FaturaClienteForm(tipoPessoa: tipoPessoa)));
+      Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaClienteForm(tipoPessoa: tipoPessoa)));
     };
 
     List<Widget> buttons = [

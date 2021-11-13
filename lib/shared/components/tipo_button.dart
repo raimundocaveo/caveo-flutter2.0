@@ -11,16 +11,15 @@ class TipoButton extends StatelessWidget {
     return _buildTipoButton(this.descricao, this.icon, context);
   }
 
-  Container _buildTipoButton(
-      String descricao, IconData icon, BuildContext context) {
+  Container _buildTipoButton(String descricao, IconData icon, BuildContext context) {
     return Container(
       height: 72.0,
       margin: EdgeInsets.symmetric(horizontal: 24.0, vertical: 4.0),
-      child: FlatButton(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.0),
-            side: BorderSide(color: Colors.black12)),
-        padding: EdgeInsets.zero,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0), side: BorderSide(color: Colors.black12)),
+          padding: EdgeInsets.zero,
+        ),
         onPressed: () {
           this.onPressed();
         },
@@ -49,9 +48,7 @@ class TipoButton extends StatelessWidget {
   Padding _buildDescription(String descricao, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(descricao,
-          style:
-              Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+      child: Text(descricao, style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
     );
   }
 
@@ -59,12 +56,11 @@ class TipoButton extends StatelessWidget {
     return Container(
       width: 52.0,
       height: 52.0,
-      decoration: BoxDecoration(
-          color: Color(0xffE9EEF6), borderRadius: BorderRadius.circular(8.0)),
+      decoration: BoxDecoration(color: Color(0xffE9EEF6), borderRadius: BorderRadius.circular(8.0)),
       child: Icon(
         icon,
         size: 26.0,
-        color: Theme.of(context).accentColor,
+        color: Theme.of(context).colorScheme.secondary,
       ),
     );
   }

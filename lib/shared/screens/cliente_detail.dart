@@ -15,8 +15,7 @@ class ClienteDetail extends StatefulWidget {
   ClienteDetailState createState() => ClienteDetailState();
 }
 
-class ClienteDetailState extends State<ClienteDetail>
-    with TickerProviderStateMixin {
+class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     ClienteService service = Provider.of<ClienteService>(context);
@@ -54,13 +53,15 @@ class ClienteDetailState extends State<ClienteDetail>
           title: new Text("Apagar cliente"),
           content: new Text("Deseja apagar o cliente?"),
           actions: <Widget>[
-            new FlatButton(
+            TextButton(
+              style: TextButton.styleFrom(primary: Colors.black),
               child: Text("Cancelar"),
               onPressed: () {
                 Navigator.of(context).pop();
               },
             ),
-            new FlatButton(
+            TextButton(
+              style: TextButton.styleFrom(primary: Colors.black),
               child: Text("Confirmar"),
               onPressed: () async {
                 Navigator.of(context).pop();
@@ -117,9 +118,7 @@ class ClienteDetailState extends State<ClienteDetail>
       },
       {
         "title": widget.cliente.tipoPessoa == "JURIDICA" ? "CNPJ" : "CPF",
-        "body": widget.cliente.tipoPessoa == "JURIDICA"
-            ? CNPJ.format(widget.cliente.numeroDocumento)
-            : CPF.format(widget.cliente.numeroDocumento),
+        "body": widget.cliente.tipoPessoa == "JURIDICA" ? CNPJ.format(widget.cliente.numeroDocumento) : CPF.format(widget.cliente.numeroDocumento),
         "icon": Icons.receipt
       },
       {

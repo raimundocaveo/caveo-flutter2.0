@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 class ErrorState extends StatelessWidget {
   static generic({Object error}) {
-    if (error) print(error);
+    if (error != null) print(error);
     return new ErrorState();
   }
 

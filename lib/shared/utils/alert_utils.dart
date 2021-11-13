@@ -1,5 +1,4 @@
 import 'package:flushbar/flushbar.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class AlertUtils {
@@ -13,8 +12,7 @@ class AlertUtils {
     );
   }
 
-  static void notifyError(
-      {BuildContext context, String message, String title = "Error"}) {
+  static void notifyError({BuildContext context, String message, String title = "Error"}) {
     return AlertUtils.notify(
       context: context,
       title: title,
@@ -25,14 +23,7 @@ class AlertUtils {
     );
   }
 
-  static void notify(
-      {BuildContext context,
-      String title,
-      IconData icon,
-      String message,
-      Color color,
-      Color iconColor,
-      int duration = 3}) {
+  static void notify({BuildContext context, String title, IconData icon, String message, Color color, Color iconColor, int duration = 3}) {
     Flushbar(
       margin: EdgeInsets.all(8.0),
       titleText: Row(
@@ -86,14 +77,7 @@ class AlertUtils {
     );
   }
 
-  static void notificationQRcode(
-      {BuildContext context,
-      String title,
-      IconData icon,
-      String message,
-      Color color,
-      Color iconColor,
-      int duration = 3}) {
+  static void notificationQRcode({BuildContext context, String title, IconData icon, String message, Color color, Color iconColor, int duration = 3}) {
     Flushbar(
       backgroundColor: Theme.of(context).backgroundColor,
       flushbarPosition: FlushbarPosition.TOP,
@@ -104,10 +88,7 @@ class AlertUtils {
           SizedBox(width: 8.0),
           Text(
             (title ?? ""),
-            style: Theme.of(context)
-                .textTheme
-                .bodyText2
-                .copyWith(color: Colors.grey), //TextStyle(color: Colors.white),
+            style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.grey), //TextStyle(color: Colors.white),
           ),
         ],
       ),
@@ -123,12 +104,7 @@ class AlertUtils {
 }
 
 class CaveoDialog {
-  static show(context,
-      {@required String text,
-      bool barrierDismissible,
-      List<Widget> actions,
-      bool confirm = false,
-      Function onConfirm}) {
+  static show(context, {@required String text, bool barrierDismissible, List<Widget> actions, bool confirm = false, Function onConfirm}) {
     showDialog(
       barrierDismissible: barrierDismissible ?? true,
       context: context,
@@ -146,11 +122,12 @@ class CaveoDialog {
           actions: actions ??
               [
                 if (confirm)
-                  RaisedButton(
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.0)),
+                      primary: Theme.of(context).primaryColor,
+                    ),
                     child: Text("OK"),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0)),
-                    color: Theme.of(context).primaryColor,
                     onPressed: onConfirm,
                   )
               ],
@@ -179,19 +156,19 @@ class CaveoDialogCustom {
         onWillPop: () async => barrierDismissible ?? true,
         child: AlertDialog(
           title: _buildTitle(context, buildTitle: buildTitle, title: title),
-          content:
-              _buildContent(context, buildContent: buildContent, text: text),
+          content: _buildContent(context, buildContent: buildContent, text: text),
           actions: actions ??
               [
                 if (onConfirm != null)
                   Container(
                     height: MediaQuery.of(context).size.width * 0.1,
                     width: MediaQuery.of(context).size.width * 0.3,
-                    child: RaisedButton(
+                    child: TextButton(
+                      style: TextButton.styleFrom(
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.0)),
+                        primary: Theme.of(context).primaryColor,
+                      ),
                       child: Text("OK", style: TextStyle(fontSize: 15)),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30.0)),
-                      color: Theme.of(context).primaryColor,
                       onPressed: onConfirm,
                     ),
                   ),
@@ -199,11 +176,12 @@ class CaveoDialogCustom {
                   Container(
                     height: MediaQuery.of(context).size.width * 0.1,
                     width: MediaQuery.of(context).size.width * 0.3,
-                    child: RaisedButton(
+                    child: TextButton(
+                      style: TextButton.styleFrom(
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.0)),
+                        primary: Theme.of(context).primaryColor,
+                      ),
                       child: Text("OK", style: TextStyle(fontSize: 15)),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30.0)),
-                      color: Theme.of(context).primaryColor,
                       onPressed: onCancel,
                     ),
                   ),
@@ -233,10 +211,7 @@ class CaveoDialogCustom {
       return Text(
         title,
         textAlign: TextAlign.start,
-        style: Theme.of(context)
-            .textTheme
-            .headline5
-            .copyWith(fontWeight: FontWeight.bold),
+        style: Theme.of(context).textTheme.headline5.copyWith(fontWeight: FontWeight.bold),
       );
     else
       return Center(child: Image.asset('images/app_logo.png', scale: 1.8));

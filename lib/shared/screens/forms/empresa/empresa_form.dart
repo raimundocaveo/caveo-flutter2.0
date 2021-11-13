@@ -23,8 +23,7 @@ class EmpresaForm extends StatefulWidget {
   _EmpresaFormState createState() => _EmpresaFormState();
 }
 
-class _EmpresaFormState extends State<EmpresaForm>
-    with TickerProviderStateMixin, FormProgressWizard {
+class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin, FormProgressWizard {
   TextEditingController documentoController;
   TextEditingController nomeResponsavelController;
   TextEditingController telefoneController;
@@ -48,14 +47,11 @@ class _EmpresaFormState extends State<EmpresaForm>
   CNPJInfo cnpjInfo;
   CEPInfo cepInfo;
 
-  final cpfcnpjFormatter = MaskTextInputFormatter(
-      mask: '###.###.###-###', filter: {"#": RegExp(r'[0-9]')});
+  final cpfcnpjFormatter = MaskTextInputFormatter(mask: '###.###.###-###', filter: {"#": RegExp(r'[0-9]')});
 
-  final cepFormatter = MaskTextInputFormatter(
-      mask: '#####-###', filter: {"#": RegExp(r'[0-9]')});
+  final cepFormatter = MaskTextInputFormatter(mask: '#####-###', filter: {"#": RegExp(r'[0-9]')});
 
-  final phoneFormatter = MaskTextInputFormatter(
-      mask: '(##) ##########', filter: {"#": RegExp(r'[0-9]')});
+  final phoneFormatter = MaskTextInputFormatter(mask: '(##) ##########', filter: {"#": RegExp(r'[0-9]')});
 
   final checkChar = new RegExp(r'[a-zA-Z]+');
   final checkNum = new RegExp(r'[0-9]+');
@@ -123,16 +119,14 @@ class _EmpresaFormState extends State<EmpresaForm>
   Future<bool> isValidForm({int index}) async {
     Function validateCEP = () async {
       try {
-        final ferramentaService =
-            Provider.of<FerramentaService>(context, listen: false);
+        final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
         final responseCep = await ferramentaService.consultarCEP(cep);
         setState(() {
           cepInfo = responseCep;
         });
         return true;
       } catch (e) {
-        _showFormErrorDialog(
-            context, "Erro ao validar CEP", "Digite um CEP válido");
+        _showFormErrorDialog(context, "Erro ao validar CEP", "Digite um CEP válido");
         return false;
       }
     };
@@ -140,8 +134,7 @@ class _EmpresaFormState extends State<EmpresaForm>
     switch (index) {
       case 0:
         if (documento.length == 14) {
-          final ferramentaService =
-              Provider.of<FerramentaService>(context, listen: false);
+          final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
           final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
           setState(() {
             cnpjInfo = responseCNPJ;
@@ -178,8 +171,7 @@ class _EmpresaFormState extends State<EmpresaForm>
 
   @override
   void onFormSubmit(BuildContext context) async {
-    Flushbar loadingBar = AlertUtils.notifyLoading(
-        title: "Aguarde", message: "Cadastrando empresa");
+    Flushbar loadingBar = AlertUtils.notifyLoading(title: "Aguarde", message: "Cadastrando empresa");
 
     Empresa empresa = Empresa.fromJson({});
 
@@ -198,14 +190,12 @@ class _EmpresaFormState extends State<EmpresaForm>
 
     loadingBar..show(context);
     try {
-      HttpEntityResponse response =
-          await service.create(empresa, autoCommit: true);
+      HttpEntityResponse response = await service.create(empresa, autoCommit: true);
       if (response.ok) {
         setState(() {
           loadingBar.dismiss();
         });
-        Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => EmpresaSucesso()));
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => EmpresaSucesso()));
       }
     } catch (e) {
       print(e);
@@ -227,14 +217,12 @@ class _EmpresaFormState extends State<EmpresaForm>
 
   @override
   void onStepSubmit(BuildContext context, {int index}) async {
-    final ferramentaService =
-        Provider.of<FerramentaService>(context, listen: false);
+    final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
     if (index == 0) {
       if (documento.length == 14) {
         try {
           if (cnpjInfo.cep != null && cnpjInfo.cep.isNotEmpty) {
-            final responseCep =
-                await ferramentaService.consultarCEP(cnpjInfo.cep);
+            final responseCep = await ferramentaService.consultarCEP(cnpjInfo.cep);
             setState(() {
               cepInfo = responseCep;
             });
@@ -257,11 +245,7 @@ class _EmpresaFormState extends State<EmpresaForm>
         children: [
           Padding(
             padding: EdgeInsets.only(bottom: 16),
-            child: Text("Confirme seus dados",
-                style: Theme.of(context)
-                    .textTheme
-                    .headline6
-                    .copyWith(fontWeight: FontWeight.bold)),
+            child: Text("Confirme seus dados", style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold)),
           ),
           CNPJDetalhes(
             cnpjInfo: cnpjInfo,
@@ -286,9 +270,7 @@ class _EmpresaFormState extends State<EmpresaForm>
             },
             onChange: () {
               if (cpfcnpjFormatter.getUnmaskedText().length > 11) {
-                cpfcnpjFormatter.updateMask(
-                    mask: '##.###.###/####-##',
-                    filter: {"#": RegExp(r'[0-9]')});
+                cpfcnpjFormatter.updateMask(mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
               } else {
                 cpfcnpjFormatter.updateMask(mask: '###.###.###-###');
               }
@@ -298,22 +280,17 @@ class _EmpresaFormState extends State<EmpresaForm>
               if (value.isEmpty || value.length < 11) {
                 return "Digite um CPF ou CNPJ valido";
               }
-              if (value.length != 14 &&
-                  !Validator.isCNPJ(value) &&
-                  !Validator.isCPF(value)) {
+              if (value.length != 14 && !Validator.isCNPJ(value) && !Validator.isCPF(value)) {
                 return "CNPJ inválido";
               }
-              if (value.length != 11 &&
-                  !Validator.isCPF(value) &&
-                  !Validator.isCNPJ(value)) {
+              if (value.length != 11 && !Validator.isCPF(value) && !Validator.isCNPJ(value)) {
                 return "CPF inválido";
               }
             },
             onSaved: (String value) async {
               setState(() {
                 documento = cpfcnpjFormatter.unmaskText(value);
-                validResponse =
-                    Validator.isCNPJ(value) || Validator.isCPF(value);
+                validResponse = Validator.isCNPJ(value) || Validator.isCPF(value);
               });
             },
           ),
@@ -321,8 +298,7 @@ class _EmpresaFormState extends State<EmpresaForm>
         Align(
             alignment: Alignment.centerRight,
             child: SkipButton(onPressed: () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (context) => MainView()));
+              Navigator.push(context, MaterialPageRoute(builder: (context) => MainView()));
             })),
       ],
     );
@@ -368,10 +344,7 @@ class _EmpresaFormState extends State<EmpresaForm>
           Text(
             "Digite o número",
             textAlign: TextAlign.left,
-            style: Theme.of(context)
-                .textTheme
-                .headline6
-                .copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold),
           ),
           ClearableInput(
             labelText: "",
@@ -390,10 +363,7 @@ class _EmpresaFormState extends State<EmpresaForm>
           Text(
             "Digite o complemento",
             textAlign: TextAlign.left,
-            style: Theme.of(context)
-                .textTheme
-                .headline6
-                .copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold),
           ),
           ClearableInput(
             onCleared: () {
@@ -511,9 +481,10 @@ class _EmpresaFormState extends State<EmpresaForm>
               title: Text(title),
               content: Text(content),
               actions: [
-                RaisedButton(
+                TextButton(
+                  style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
                   child: Text('OK'),
-                  color: Theme.of(context).primaryColor,
+                  // color: Theme.of(context).primaryColor,
                   onPressed: () {
                     Navigator.pop(context);
                   },

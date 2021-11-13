@@ -50,14 +50,14 @@ android {
         checkReleaseBuilds false
     }
 
-    signingConfigs {
-        release {
-            keyAlias 'caveo'
-            keyPassword appKeyPassword
-            storeFile file(appKeyPath)
-            storePassword appKeyStorePassword
-        }
-    }
+    // signingConfigs {
+    //     release {
+    //         keyAlias 'caveo'
+    //         keyPassword appKeyPassword
+    //         storeFile file(appKeyPath)
+    //         storePassword appKeyStorePassword
+    //     }
+    // }
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
@@ -70,14 +70,15 @@ android {
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
-        }
-        beta {
-            signingConfig signingConfigs.release
-        }
-        debug {
+            // signingConfig signingConfigs.release
             signingConfig signingConfigs.debug
         }
+        // beta {
+        //     signingConfig signingConfigs.release
+        // }
+        // debug {
+        //     signingConfig signingConfigs.debug
+        // }
     }
 }
 

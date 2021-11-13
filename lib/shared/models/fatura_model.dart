@@ -10,17 +10,7 @@ import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-enum FaturaStatus {
-  TODOS,
-  FATURADO,
-  NAO_FATURADO,
-  FATURAMENTO_SOLICITADO,
-  ERROR_FATURAMENTO,
-  CANCELAMENTO_SOLICITADO,
-  ERROR_CANCELAMENTO,
-  CANCELADO,
-  ERROR
-}
+enum FaturaStatus { TODOS, FATURADO, NAO_FATURADO, FATURAMENTO_SOLICITADO, ERROR_FATURAMENTO, CANCELAMENTO_SOLICITADO, ERROR_CANCELAMENTO, CANCELADO, ERROR }
 
 class FaturaStyle {
   final String statusLabel;
@@ -134,9 +124,7 @@ class Fatura extends Model {
   }
 
   int get servicosLength {
-    return servicosCount != null
-        ? servicosCount
-        : (servicos != null ? servicos.length : 0);
+    return servicosCount != null ? servicosCount : (servicos != null ? servicos.length : 0);
   }
 
   bool get isPendente {
@@ -230,22 +218,16 @@ class Fatura extends Model {
     updatedAt = json['updated_at'];
     deletedAt = json['deleted_at'];
     assinante = json['assinante'];
-    empresa =
-        json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
-    cliente =
-        json['cliente'] != null ? new Cliente.fromJson(json['cliente']) : null;
+    empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
+    cliente = json['cliente'] != null ? new Cliente.fromJson(json['cliente']) : null;
     status = json['status'];
     descricao = json['descricao'];
     valorServicos = json['valor_servicos'];
     itemListaServico = json['item_lista_servico'];
     codigoTributarioMunicipio = json['codigo_tributario_municipio'];
     codigoCnae = json['codigo_cnae'];
-    formaRecebimento = json['forma_recebimento'] != null
-        ? new FormaRecebimento.fromJson(json['forma_recebimento'])
-        : null;
-    meioPagamento = json['meio_pagamento'] != null
-        ? new MeioPagamento.fromJson(json['meio_pagamento'])
-        : null;
+    formaRecebimento = json['forma_recebimento'] != null ? new FormaRecebimento.fromJson(json['forma_recebimento']) : null;
+    meioPagamento = json['meio_pagamento'] != null ? new MeioPagamento.fromJson(json['meio_pagamento']) : null;
     dataEmissao = json['data_emissao'];
     dataVencimento = json['data_vencimento'];
     dataPagamento = json['data_pagamento'];
@@ -258,15 +240,13 @@ class Fatura extends Model {
     clienteId = json['cliente_id'];
     meioPagamentoId = json['meio_pagamento_id'];
     if (json['servicos'] != null) {
-      servicos = new List<Servico>();
+      servicos = <Servico>[];
       json['servicos'].forEach((v) {
         servicos.add(new Servico.fromJson(v));
       });
     }
 
-    notaFiscal = json['nota_fiscal'] != null
-        ? new NotaFiscal.fromJson(json['nota_fiscal'])
-        : null;
+    notaFiscal = json['nota_fiscal'] != null ? new NotaFiscal.fromJson(json['nota_fiscal']) : null;
 
     urlDownloadInvoice = json['url_download_invoice'];
   }
@@ -278,7 +258,7 @@ class Fatura extends Model {
     data['updated_at'] = this.updatedAt;
     data['deleted_at'] = this.deletedAt;
     data['assinante'] = this.assinante;
-    
+
     if (this.empresa != null) {
       data['empresa'] = this.empresa.toJson();
       data['empresa_id'] = this.empresa.id;

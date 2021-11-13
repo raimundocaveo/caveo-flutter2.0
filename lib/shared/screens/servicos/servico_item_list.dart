@@ -5,15 +5,17 @@ class ServicoItemList extends StatelessWidget {
   final Servico servico;
   final Function onPressed;
 
-  const ServicoItemList({Key key, this.servico, this.onPressed})
-      : super(key: key);
+  const ServicoItemList({Key key, this.servico, this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 55.0,
       margin: EdgeInsets.symmetric(vertical: 4.0),
-      child: FlatButton(
+      child: TextButton(
+        style: TextButton.styleFrom(
+          primary: Colors.black,
+        ),
         onPressed: onPressed,
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -51,30 +53,21 @@ class ServicoItemList extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildLabel(servico.dataFormatada, context),
-        Spacer(),
-        _buildSubtitle(subtitle, context)
-      ],
+      children: [_buildLabel(servico.dataFormatada, context), Spacer(), _buildSubtitle(subtitle, context)],
     );
   }
 
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label,
-          overflow: TextOverflow.ellipsis,
-          style:
-              Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+      child: Text(label, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
     );
   }
 
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.caption),
+      child: Text(subtitle, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.caption),
     );
   }
 

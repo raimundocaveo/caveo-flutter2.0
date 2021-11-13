@@ -34,21 +34,22 @@ class GradientButton extends StatelessWidget {
       child: Column(
         children: [
           Expanded(
-              child: RaisedButton(
-            disabledColor: disabledColor,
-            shape: RoundedRectangleBorder(
-              borderRadius: borderRadius ?? BorderRadius.circular(0.0),
+              child: TextButton(
+            style: TextButton.styleFrom(
+              primary: Colors.black,
+
+              // disabledColor: disabledColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: borderRadius ?? BorderRadius.circular(0.0),
+              ),
+              padding: const EdgeInsets.all(0.0),
             ),
             onPressed: disabled ? null : onPressed,
-            padding: const EdgeInsets.all(0.0),
             child: Ink(
               decoration: BoxDecoration(
                 color: disabled ? disabledColor : (flat ? flatColor : null),
                 shape: BoxShape.rectangle,
-                border: flat
-                    ? Border.all(
-                        width: 2.0, color: flatBorderColor ?? startColor)
-                    : null,
+                border: flat ? Border.all(width: 2.0, color: flatBorderColor ?? startColor) : null,
                 borderRadius: borderRadius ?? BorderRadius.circular(0.0),
                 gradient: (disabled || flat)
                     ? null

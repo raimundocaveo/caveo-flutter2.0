@@ -1,6 +1,7 @@
-import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+
+import 'gradient_button.dart';
 
 class RoundedButton extends StatelessWidget {
   final bool loading;
@@ -35,9 +36,7 @@ class RoundedButton extends StatelessWidget {
 
   Widget buildContent(BuildContext context) {
     final textColor = flat ? (this.flatTextColor ?? Theme.of(context).primaryColor) : Colors.white;
-    final textWidget = Text(label,
-        style:
-            Theme.of(context).textTheme.bodyText2.copyWith(color: textColor));
+    final textWidget = Text(label, style: Theme.of(context).textTheme.bodyText2.copyWith(color: textColor));
 
     List<Widget> children = [];
 
@@ -70,7 +69,7 @@ class RoundedButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(32.0),
         child: loading ? buildLoading() : buildContent(context),
         startColor: Theme.of(context).primaryColor,
-        endColor: Theme.of(context).accentColor,
+        endColor: Theme.of(context).colorScheme.secondary,
         onPressed: onPressed);
   }
 }

@@ -24,12 +24,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
       pageTitle: "Serviços",
       content: Expanded(
         child: Column(
-          children: [
-            _buildInfoHeader(),
-            _buildDescricaoField(),
-            Spacer(),
-            buildContinueButton()
-          ],
+          children: [_buildInfoHeader(), _buildDescricaoField(), Spacer(), buildContinueButton()],
         ),
       ),
       title: widget.title,
@@ -49,18 +44,10 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
 
     switch (widget.servico.tipo.descricao) {
       case "Convênio":
-        Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) =>
-                    ServicoPacienteForm(servico: tempServico)));
+        Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: tempServico)));
         break;
       default:
-        Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) =>
-                    ServicoObservacaoForm(servico: tempServico)));
+        Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
     }
   }
 
@@ -92,16 +79,14 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
             children: [
               Text(
                 widget.servico.cliente.nome,
-                style: Theme.of(context).textTheme.bodyText2.copyWith(
-                    color: Theme.of(context).textTheme.headline3.color),
+                style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).textTheme.headline3.color),
               ),
               SizedBox(width: 12.0),
               Flexible(
                 child: Text(
                   widget.servico.descricao ?? "",
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyText2.copyWith(
-                      color: Theme.of(context).textTheme.headline3.color),
+                  style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).textTheme.headline3.color),
                 ),
               ),
             ],
@@ -125,14 +110,10 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
             Icon(
               TipoIcons.icon[widget.servico.tipo.descricao],
               size: 16.0,
-              color: Theme.of(context).accentColor,
+              color: Theme.of(context).colorScheme.secondary,
             ),
             SizedBox(width: 8.0),
-            Text(widget.servico.tipo.descricao,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyText2
-                    .copyWith(color: Theme.of(context).accentColor)),
+            Text(widget.servico.tipo.descricao, style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).colorScheme.secondary)),
           ],
         ),
       ),
@@ -145,15 +126,12 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
         Icon(
           Icons.circle,
           size: 16.0,
-          color: Theme.of(context).accentColor,
+          color: Theme.of(context).colorScheme.secondary,
         ),
         SizedBox(width: 8.0),
         Text(
           DateFormatUtils.dMMMY(widget.servico.data),
-          style: Theme.of(context)
-              .textTheme
-              .bodyText2
-              .copyWith(color: Theme.of(context).accentColor),
+          style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).colorScheme.secondary),
         )
       ],
     );
@@ -164,11 +142,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
       key: _formKey,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
-        child: TextFormField(
-            controller: fieldController,
-            keyboardType: TextInputType.multiline,
-            minLines: 1,
-            maxLines: 5),
+        child: TextFormField(controller: fieldController, keyboardType: TextInputType.multiline, minLines: 1, maxLines: 5),
       ),
     );
   }

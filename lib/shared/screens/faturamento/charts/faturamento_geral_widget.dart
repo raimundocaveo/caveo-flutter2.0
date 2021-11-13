@@ -1,7 +1,6 @@
 import 'package:caveo/shared/models/faturamento_analytics_model.dart';
 import 'package:caveo/shared/utils/text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'faturamento_geral_chart.dart';
 
 class FaturamentoGeralWidget extends StatefulWidget {
@@ -36,10 +35,7 @@ class _FaturamentoGeralWidgetState extends State<FaturamentoGeralWidget> {
           ),
           HideableText(
             widget.data.totalGeralFormatado,
-            style: Theme.of(context)
-                .textTheme
-                .headline5
-                .copyWith(color: Colors.black),
+            style: Theme.of(context).textTheme.headline5.copyWith(color: Colors.black),
           ),
           SizedBox(
             height: 8,

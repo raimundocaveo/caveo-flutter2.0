@@ -1,5 +1,6 @@
-import 'package:caveo/shared/utils/string_utils.dart';
 import 'package:flutter/material.dart';
+
+import '../utils/string_utils.dart';
 
 class CardButton extends StatelessWidget {
   final String labelText;
@@ -10,14 +11,7 @@ class CardButton extends StatelessWidget {
   final Function onPressed;
   final bool borderless;
 
-  const CardButton(
-      {this.labelText,
-      this.subtitleText,
-      this.onPressed,
-      this.trailing,
-      this.icon,
-      this.iconDecoration,
-      this.borderless = false});
+  const CardButton({this.labelText, this.subtitleText, this.onPressed, this.trailing, this.icon, this.iconDecoration, this.borderless = false});
 
   @override
   Widget build(BuildContext context) {
@@ -28,11 +22,11 @@ class CardButton extends StatelessWidget {
     return Container(
       height: 54.0,
       margin: EdgeInsets.symmetric(vertical: 4.0),
-      child: FlatButton(
-        shape: borderless ? null : RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.0),
-            side: BorderSide(color: Colors.black12)),
-        padding: EdgeInsets.zero,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          shape: borderless ? null : RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0), side: BorderSide(color: Colors.black12)),
+          padding: EdgeInsets.zero,
+        ),
         onPressed: () {
           this.onPressed();
         },
@@ -70,8 +64,7 @@ class CardButton extends StatelessWidget {
   Widget _buildContent(BuildContext context) {
     List<Widget> children = [];
 
-    if (this.labelText != null)
-      children.add(_buildLabel(this.labelText, context));
+    if (this.labelText != null) children.add(_buildLabel(this.labelText, context));
 
     if (this.subtitleText != null) {
       children.add(Spacer());
@@ -88,9 +81,7 @@ class CardButton extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label,
-          style:
-              Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+      child: Text(label, style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
     );
   }
 
@@ -109,14 +100,12 @@ class CardButton extends StatelessWidget {
     return Container(
         width: 40.0,
         height: 40.0,
-        decoration: iconDecoration ?? BoxDecoration(
-            color: Color(0xffE9EEF6), borderRadius: BorderRadius.circular(8.0)),
+        decoration: iconDecoration ?? BoxDecoration(color: Color(0xffE9EEF6), borderRadius: BorderRadius.circular(8.0)),
         child: Center(
             child: this.icon ??
                 Text(
                   StringUtils.getMonthInitials(nome),
-                  style: Theme.of(context).textTheme.bodyText1.copyWith(
-                      color: Theme.of(context).accentColor, fontSize: 16.0),
+                  style: Theme.of(context).textTheme.bodyText1.copyWith(color: Theme.of(context).colorScheme.secondary, fontSize: 16.0),
                 )));
   }
 }

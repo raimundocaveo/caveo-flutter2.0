@@ -16,7 +16,7 @@ class _SplashState extends State<Splash> {
             end: Alignment.topRight,
             colors: [
               Theme.of(context).primaryColor,
-              Theme.of(context).accentColor
+              Theme.of(context).colorScheme.secondary,
             ],
           ),
         ),

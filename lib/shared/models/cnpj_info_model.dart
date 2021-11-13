@@ -86,10 +86,8 @@ class CNPJInfo extends Model {
       this.capitalSocial});
 
   CNPJInfo.fromJson(Map<String, dynamic> json) {
-    if (json['atividade_principal'] != null &&
-        json['atividade_principal'].length > 0) {
-      atividadePrincipal =
-          new Atividade.fromJson(json['atividade_principal'][0]);
+    if (json['atividade_principal'] != null && json['atividade_principal'].length > 0) {
+      atividadePrincipal = new Atividade.fromJson(json['atividade_principal'][0]);
     }
     dataSituacao = json['data_situacao'];
     complemento = json['complemento'];
@@ -98,7 +96,7 @@ class CNPJInfo extends Model {
     telefone = json['telefone'];
     email = json['email'];
     if (json['atividades_secundarias'] != null) {
-      atividadesSecundarias = new List<Atividade>();
+      atividadesSecundarias = <Atividade>[];
       json['atividades_secundarias'].forEach((v) {
         atividadesSecundarias.add(new Atividade.fromJson(v));
       });
@@ -136,8 +134,7 @@ class CNPJInfo extends Model {
     data['telefone'] = this.telefone;
     data['email'] = this.email;
     if (this.atividadesSecundarias != null) {
-      data['atividades_secundarias'] =
-          this.atividadesSecundarias.map((v) => v.toJson()).toList();
+      data['atividades_secundarias'] = this.atividadesSecundarias.map((v) => v.toJson()).toList();
     }
     data['situacao'] = this.situacao;
     data['bairro'] = this.bairro;

@@ -24,14 +24,13 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
 
   @override
   Widget build(BuildContext context) {
-    
     return CardButton(
       borderless: true,
       trailing: Container(),
       iconDecoration: BoxDecoration(),
       icon: Icon(
         isChecked ? CaveoIcons.checked : CaveoIcons.check_empty,
-        color: Theme.of(context).accentColor,
+        color: Theme.of(context).colorScheme.secondary,
       ),
       labelText: widget.servico.dataFormatada,
       subtitleText: widget.servico.cliente.nome,
@@ -40,7 +39,7 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
           isChecked = !isChecked;
         });
 
-        if(widget.onPressed != null) {
+        if (widget.onPressed != null) {
           widget.onPressed(isChecked, widget.servico);
         }
       },
