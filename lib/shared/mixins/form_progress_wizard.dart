@@ -16,7 +16,7 @@ mixin FormProgressWizard {
 
   int get totalSteps {
     List pages = getFormWizardWidgets();
-    return pages.length ?? 0;
+    return pages?.length ?? 0;
   }
 
   double get progress {

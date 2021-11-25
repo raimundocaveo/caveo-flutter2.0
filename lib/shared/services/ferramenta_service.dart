@@ -1,8 +1,9 @@
-import 'package:caveo/shared/models/cep_info_model.dart';
-import 'package:caveo/shared/models/cnpj_info_model.dart';
-import 'package:caveo/shared/repositories/apiclient.dart';
-import 'package:caveo/shared/repositories/request.dart';
 import 'package:dio/dio.dart';
+
+import '../models/cep_info_model.dart';
+import '../models/cnpj_info_model.dart';
+import '../repositories/apiclient.dart';
+import '../repositories/request.dart';
 
 class FerramentaService {
   final ApiClient client;

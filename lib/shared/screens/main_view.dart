@@ -1,12 +1,12 @@
-import 'package:caveo/shared/screens/auth/reset-password.dart';
-import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../components/user_profile_widget.dart';
 import '../icons/caveo_icons_icons.dart';
+import '../services/auth_service.dart';
 import 'faturamento/faturamento_dashboard_card.dart';
 import 'faturas/fatura_main.dart';
+import 'forms/empresa/empresa_form.dart';
 import 'forms/fatura/faturar_form.dart';
 import 'forms/servico/servico_tipo_form.dart';
 import 'main_actions.dart';
@@ -23,15 +23,30 @@ class MainView extends StatefulWidget {
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
   bool isActionSheetVisible;
+  bool hasEmpresa = false;
+  var authService;
 
   @override
   void initState() {
     super.initState();
     isActionSheetVisible = false;
+    authService = Provider.of<AuthService>(context, listen: false);
+    prepareCacheCheckHasEmpresa();
   }
 
   void onActionClick() {
     print("Clicou em alguma acao");
+  }
+
+  void prepareCacheCheckHasEmpresa() async {
+    print('--- - prepareCacheCheckHasEmpresa rodou');
+    var mySelf = await authService.myself();
+  }
+
+  Future<bool> checkHasEmpresaV2() async {
+    // print('--- - checkHasEmpresa rodou');
+    var mySelf = await authService.myself();
+    return (mySelf?.empresa?.nome != null);
   }
 
   @override
@@ -57,14 +72,26 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                         ActionMenu(
                             label: "Registrar serviço",
                             icon: CaveoIcons.clientes,
-                            callback: () {
-                              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
+                            callback: () async {
+                              var checkHasEmpresa = await checkHasEmpresaV2();
+
+                              if (checkHasEmpresa) {
+                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
+                              } else {
+                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                              }
                             }),
                         ActionMenu(
                             label: "Emitir nota fiscal",
                             icon: CaveoIcons.money,
-                            callback: () {
-                              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => FaturarForm()));
+                            callback: () async {
+                              var checkHasEmpresa = await checkHasEmpresaV2();
+
+                              if (checkHasEmpresa) {
+                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => FaturarForm()));
+                              } else {
+                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                              }
                             })
                       ],
                     );
@@ -155,16 +182,34 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildFunctionButton("Serviços", CaveoIcons.servicos, () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => ServicosMain()));
+                          _buildFunctionButton("Serviços", CaveoIcons.servicos, () async {
+                            var checkHasEmpresa = await checkHasEmpresaV2();
+
+                            if (checkHasEmpresa) {
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => ServicosMain()));
+                            } else {
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                            }
                           }),
                           SizedBox(width: 16.0),
-                          _buildFunctionButton("Faturar", CaveoIcons.faturar, () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaMain()));
+                          _buildFunctionButton("Faturar", CaveoIcons.faturar, () async {
+                            var checkHasEmpresa = await checkHasEmpresaV2();
+
+                            if (checkHasEmpresa) {
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaMain()));
+                            } else {
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                            }
                           }),
                           SizedBox(width: 16.0),
-                          _buildFunctionButton("Tributos", CaveoIcons.tributos, () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => TributosList()));
+                          _buildFunctionButton("Tributos", CaveoIcons.tributos, () async {
+                            var checkHasEmpresa = await checkHasEmpresaV2();
+
+                            if (checkHasEmpresa) {
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => TributosList()));
+                            } else {
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                            }
                           }),
                         ],
                       )

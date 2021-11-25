@@ -10,13 +10,7 @@ class Myself extends Model {
   UsuarioPerfil profile;
   Empresa empresa;
 
-  Myself(
-      {this.firstName,
-      this.lastName,
-      this.username,
-      this.email,
-      this.profile,
-      this.empresa});
+  Myself({this.firstName, this.lastName, this.username, this.email, this.profile, this.empresa});
 
   Myself.fromJson(Map<String, dynamic> json) {
     firstName = json['first_name'];
@@ -38,5 +32,12 @@ class Myself extends Model {
       data['empresa'] = this.empresa.toJson();
     }
     return data;
+  }
+
+  @override
+  String toString() {
+    return '''Myself(firstName: $firstName, lastName: $lastName, username: $username, email: $email, 
+            profile: $profile, empresa: $empresa)
+            ''';
   }
 }

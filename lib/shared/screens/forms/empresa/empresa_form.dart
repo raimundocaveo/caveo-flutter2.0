@@ -1,22 +1,23 @@
-import 'package:caveo/shared/components/cnpj_detalhes.dart';
-import 'package:caveo/shared/components/skip_button.dart';
-import 'package:caveo/shared/models/cep_info_model.dart';
-import 'package:caveo/shared/models/cnpj_info_model.dart';
-import 'package:caveo/shared/models/empresa_model.dart';
-import 'package:caveo/shared/screens/forms/empresa/empresa_sucesso.dart';
-import 'package:caveo/shared/screens/main_view.dart';
-import 'package:caveo/shared/services/empresa_service.dart';
-import 'package:caveo/shared/services/ferramenta_service.dart';
-import 'package:caveo/shared/services/http_entity_service.dart';
-import 'package:caveo/shared/utils/alert_utils.dart';
-import 'package:caveo/shared/utils/fieldset.dart';
-import 'package:caveo/shared/mixins/form_progress_wizard.dart';
-import 'package:caveo/shared/utils/input.dart';
-import 'package:caveo/shared/utils/validators.dart';
 import 'package:flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
+
+import '../../../components/cnpj_detalhes.dart';
+import '../../../components/skip_button.dart';
+import '../../../mixins/form_progress_wizard.dart';
+import '../../../models/cep_info_model.dart';
+import '../../../models/cnpj_info_model.dart';
+import '../../../models/empresa_model.dart';
+import '../../../services/empresa_service.dart';
+import '../../../services/ferramenta_service.dart';
+import '../../../services/http_entity_service.dart';
+import '../../../utils/alert_utils.dart';
+import '../../../utils/fieldset.dart';
+import '../../../utils/input.dart';
+import '../../../utils/validators.dart';
+import '../../main_view.dart';
+import 'empresa_sucesso.dart';
 
 class EmpresaForm extends StatefulWidget {
   @override
@@ -42,7 +43,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
   String complemento;
   String inscricaoMunicipal;
 
-  bool cepRequired = false;
+  bool cepRequired = true;
 
   CNPJInfo cnpjInfo;
   CEPInfo cepInfo;
@@ -82,7 +83,8 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
       (context) => _buildTelefoneField(context),
     ];
 
-    if (documento != null && documento.length == 11) {
+    if (documento != null) {
+      // && documento.length == 11
       return widgets;
     } else {
       widgets.insert(
@@ -100,7 +102,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
   List<Function(BuildContext context)> getCEPMissingWidgets() {
     List<Function(BuildContext context)> defaultPages = getDefaultWidgets();
     defaultPages.insert(
-      documento.length == 11 ? 1 : 2,
+      documento?.length == 11 ? 1 : 2,
       (context) => _buildCEPField(context),
     );
     return defaultPages;
@@ -339,7 +341,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12.0),
-            child: Text(cepInfo.toReadableAddress()),
+            child: Text(cepInfo?.toReadableAddress() ?? '...'),
           ),
           Text(
             "Digite o número",

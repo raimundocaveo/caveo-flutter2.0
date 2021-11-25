@@ -161,6 +161,7 @@ class CNPJDetalhes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(cnpjInfo);
     return Column(
       children: [
         _buildNome(context),

@@ -2,6 +2,7 @@ import 'package:caveo/shared/components/user_profile_widget.dart';
 import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/screens/auth/login.dart';
 import 'package:caveo/shared/screens/clientes/clientes_list.dart';
+import 'package:caveo/shared/screens/forms/empresa/empresa_form.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
@@ -94,6 +95,10 @@ class _ProfilePageState extends State<ProfilePage> {
   //       context, MaterialPageRoute(builder: (context) => EditProfile()));
   // }
 
+  _showContaComplementoMenu(BuildContext context) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+  }
+
   void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) {
     switch (menu) {
       case Menu.NOTIFICACOES:
@@ -101,6 +106,7 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case Menu.MINHA_CONTA:
         // _showContaMenu(context);
+        _showContaComplementoMenu(context);
         // TODO: Handle this case (link above does not work).
         break;
       case Menu.PAGAMENTOS:

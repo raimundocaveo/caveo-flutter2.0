@@ -118,4 +118,11 @@ class Empresa extends Pessoa {
     this.uf = info.uf;
     this.cep = info.cep;
   }
+
+  @override
+  String toString() {
+    return '''Empresa(
+      naturezaOperacao: $naturezaOperacao, regimeEspecialTributacao: $regimeEspecialTributacao, isMatriz: $isMatriz, isSimplesNacional: $isSimplesNacional, isIncentivadorCultural: $isIncentivadorCultural, isIssRetido: $isIssRetido, 
+      certificadoArquivo: $certificadoArquivo, certificadoSenha: $certificadoSenha, arquivoContratoLocacao: $arquivoContratoLocacao, arquivoContratoSocial: $arquivoContratoSocial, focusnfeTokenHomologacao: $focusnfeTokenHomologacao, focusnfeTokenProducao: $focusnfeTokenProducao, focusnfeHookId: $focusnfeHookId, cnaePrincipal: $cnaePrincipal, cnaeSencundario: $cnaeSencundario)''';
+  }
 }
