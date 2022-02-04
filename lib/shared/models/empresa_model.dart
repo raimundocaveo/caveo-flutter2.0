@@ -18,11 +18,11 @@ class Empresa extends Pessoa {
   String focusnfeHookId;
   String cnaePrincipal;
   String cnaeSencundario;
- 
+
   Empresa.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
+    id = json['id'].toString();
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
     deletedAt = json['deleted_at'];
     tipoPessoa = json['tipo_pessoa'];
     nome = json['nome'];
@@ -41,13 +41,13 @@ class Empresa extends Pessoa {
     complemento = json['complemento'];
     municipio = json['municipio'];
     municipioCodigoIbge = json['municipio_codigo_ibge'];
-    externalId = json['external_id'];
-    naturezaOperacao = json['natureza_operacao'];
-    regimeEspecialTributacao = json['regime_especial_tributacao'];
-    isMatriz = json['is_matriz'];
-    isSimplesNacional = json['is_simples_nacional'];
-    isIncentivadorCultural = json['is_incentivador_cultural'];
-    isIssRetido = json['is_iss_retido'];
+    externalId = json['external_id'].toString();
+    naturezaOperacao = json['natureza_operacao'].toString();
+    regimeEspecialTributacao = json['regime_especial_tributacao'].toString();
+    isMatriz = json['is_matriz'] == 1 ? true : false;
+    isSimplesNacional = json['is_simples_nacional'] == 1 ? true : false;
+    isIncentivadorCultural = json['is_incentivador_cultural'] == 1 ? true : false;
+    isIssRetido = json['is_iss_retido'] == 1 ? true : false;
     certificadoArquivo = json['certificado_arquivo'];
     certificadoSenha = json['certificado_senha'];
     arquivoContratoLocacao = json['arquivo_contrato_locacao'];
@@ -117,5 +117,12 @@ class Empresa extends Pessoa {
     this.logradouro = info.nomeLogradouro;
     this.uf = info.uf;
     this.cep = info.cep;
+  }
+
+  @override
+  String toString() {
+    return '''Empresa(
+      naturezaOperacao: $naturezaOperacao, regimeEspecialTributacao: $regimeEspecialTributacao, isMatriz: $isMatriz, isSimplesNacional: $isSimplesNacional, isIncentivadorCultural: $isIncentivadorCultural, isIssRetido: $isIssRetido, 
+      certificadoArquivo: $certificadoArquivo, certificadoSenha: $certificadoSenha, arquivoContratoLocacao: $arquivoContratoLocacao, arquivoContratoSocial: $arquivoContratoSocial, focusnfeTokenHomologacao: $focusnfeTokenHomologacao, focusnfeTokenProducao: $focusnfeTokenProducao, focusnfeHookId: $focusnfeHookId, cnaePrincipal: $cnaePrincipal, cnaeSencundario: $cnaeSencundario)''';
   }
 }

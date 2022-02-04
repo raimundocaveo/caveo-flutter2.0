@@ -56,14 +56,13 @@ class MainActions extends StatelessWidget {
 
   Widget _buildMenu(BuildContext context) {
     return Column(
-      children: itens
-          .map((action) => _buildMenuItem(context, action))
-          .toList(),
+      children: itens.map((action) => _buildMenuItem(context, action)).toList(),
     );
   }
 
   Widget _buildMenuItem(BuildContext context, ActionMenu action) {
-    return FlatButton(
+    return TextButton(
+      style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
       onPressed: () async {
         final callback = action.callback ?? (v) => v;
         await callback();
@@ -83,9 +82,7 @@ class MainActions extends StatelessWidget {
             Container(
                 width: 32,
                 height: 32,
-                decoration: BoxDecoration(
-                    color: Color(0xFFC4E4FE),
-                    borderRadius: BorderRadius.circular(8.0)),
+                decoration: BoxDecoration(color: Color(0xFFC4E4FE), borderRadius: BorderRadius.circular(8.0)),
                 child: Center(
                   child: Icon(
                     action.icon,

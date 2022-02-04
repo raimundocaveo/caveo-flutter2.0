@@ -18,13 +18,11 @@ class FieldSet extends StatelessWidget {
               child: Text(
                 label,
                 textAlign: TextAlign.left,
-                style: Theme.of(context)
-                    .textTheme
-                    .headline6
-                    .copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold),
               ),
             ),
           ),
+          SizedBox(height: 15),
           child,
         ],
       ),

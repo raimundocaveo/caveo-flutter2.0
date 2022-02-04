@@ -1,6 +1,6 @@
-import 'package:caveo/shared/models/empresa_model.dart';
-import 'package:caveo/shared/models/forma_recebimento.dart';
-import 'package:caveo/shared/models/model.dart';
+import 'empresa_model.dart';
+import 'forma_recebimento.dart';
+import 'model.dart';
 
 class MeioPagamento extends Model {
   String id;
@@ -17,18 +17,7 @@ class MeioPagamento extends Model {
   String formaRecebimentoId;
 
   MeioPagamento(
-      {this.id,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.nome,
-      this.agencia,
-      this.conta,
-      this.observacoes,
-      this.empresa,
-      this.empresaId,
-      this.formaRecebimento,
-      this.formaRecebimentoId});
+      {this.id, this.createdAt, this.updatedAt, this.deletedAt, this.nome, this.agencia, this.conta, this.observacoes, this.empresa, this.empresaId, this.formaRecebimento, this.formaRecebimentoId});
 
   String get dadosBancarios {
     List<String> values = [];
@@ -40,9 +29,9 @@ class MeioPagamento extends Model {
   }
 
   MeioPagamento.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
+    id = json['id'].toString();
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
     deletedAt = json['deleted_at'];
     nome = json['nome'];
     agencia = json['agencia'];
@@ -51,20 +40,20 @@ class MeioPagamento extends Model {
     empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
     empresaId = json['empresa_id'];
     formaRecebimento = json['forma_recebimento'] != null ? new FormaRecebimento.fromJson(json['forma_recebimento']) : null;
-    formaRecebimentoId = json['forma_recebimento_id'];
+    formaRecebimentoId = json['id_forma_recebimento'].toString();
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.id != null) data['id'] = this.id;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
     data['deleted_at'] = this.deletedAt;
     data['nome'] = this.nome;
     data['agencia'] = this.agencia;
     data['conta'] = this.conta;
     data['observacoes'] = this.observacoes;
-    
+
     if (this.empresa != null) {
       data['empresa'] = this.empresa.toJson();
       data['empresa_id'] = this.empresa.id;

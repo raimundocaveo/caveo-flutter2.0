@@ -20,8 +20,7 @@ class ClienteForm extends StatefulWidget {
   _ClienteFormState createState() => _ClienteFormState();
 }
 
-class _ClienteFormState extends State<ClienteForm>
-    with TickerProviderStateMixin, FormProgressWizard {
+class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin, FormProgressWizard {
   TextEditingController documentoController;
   TextEditingController nomeResponsavelController;
   TextEditingController telefoneController;
@@ -45,14 +44,11 @@ class _ClienteFormState extends State<ClienteForm>
   CNPJInfo cnpjInfo;
   CEPInfo cepInfo;
 
-  final cpfcnpjFormatter = MaskTextInputFormatter(
-      mask: '###.###.###-###', filter: {"#": RegExp(r'[0-9]')});
+  final cpfcnpjFormatter = MaskTextInputFormatter(mask: '###.###.###-###', filter: {"#": RegExp(r'[0-9]')});
 
-  final cepFormatter = MaskTextInputFormatter(
-      mask: '#####-###', filter: {"#": RegExp(r'[0-9]')});
+  final cepFormatter = MaskTextInputFormatter(mask: '#####-###', filter: {"#": RegExp(r'[0-9]')});
 
-  final phoneFormatter = MaskTextInputFormatter(
-      mask: '(##) ##########', filter: {"#": RegExp(r'[0-9]')});
+  final phoneFormatter = MaskTextInputFormatter(mask: '(##) ##########', filter: {"#": RegExp(r'[0-9]')});
 
   final checkChar = new RegExp(r'[a-zA-Z]+');
   final checkNum = new RegExp(r'[0-9]+');
@@ -121,16 +117,14 @@ class _ClienteFormState extends State<ClienteForm>
   Future<bool> isValidForm({int index}) async {
     Function validateCEP = () async {
       try {
-        final ferramentaService =
-            Provider.of<FerramentaService>(context, listen: false);
+        final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
         final responseCep = await ferramentaService.consultarCEP(cep);
         setState(() {
           cepInfo = responseCep;
         });
         return true;
       } catch (e) {
-        _showFormErrorDialog(
-            context, "Erro ao validar CEP", "Digite um CEP válido");
+        _showFormErrorDialog(context, "Erro ao validar CEP", "Digite um CEP válido");
         return false;
       }
     };
@@ -138,8 +132,7 @@ class _ClienteFormState extends State<ClienteForm>
     switch (index) {
       case 0:
         if (documento.length == 14) {
-          final ferramentaService =
-              Provider.of<FerramentaService>(context, listen: false);
+          final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
           final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
           setState(() {
             cnpjInfo = responseCNPJ;
@@ -171,8 +164,7 @@ class _ClienteFormState extends State<ClienteForm>
 
   @override
   void onFormSubmit(BuildContext context) async {
-    Flushbar loadingBar = AlertUtils.notifyLoading(
-        title: "Aguarde", message: "Cadastrando cliente");
+    Flushbar loadingBar = AlertUtils.notifyLoading(title: "Aguarde", message: "Cadastrando cliente");
 
     Cliente cliente = new Cliente();
 
@@ -197,8 +189,7 @@ class _ClienteFormState extends State<ClienteForm>
 
     loadingBar..show(context);
     try {
-      HttpEntityResponse response =
-          await service.create(cliente, autoCommit: true);
+      HttpEntityResponse response = await service.create(cliente, autoCommit: true);
       if (response.ok) {
         setState(() {
           loadingBar.dismiss();
@@ -236,14 +227,12 @@ class _ClienteFormState extends State<ClienteForm>
 
   @override
   void onStepSubmit(BuildContext context, {int index}) async {
-    final ferramentaService =
-        Provider.of<FerramentaService>(context, listen: false);
+    final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
     if (index == 0) {
       if (documento.length == 14) {
         try {
           if (cnpjInfo.cep != null && cnpjInfo.cep.isNotEmpty) {
-            final responseCep =
-                await ferramentaService.consultarCEP(cnpjInfo.cep);
+            final responseCep = await ferramentaService.consultarCEP(cnpjInfo.cep);
             setState(() {
               cepInfo = responseCep;
             });
@@ -266,11 +255,7 @@ class _ClienteFormState extends State<ClienteForm>
         children: [
           Padding(
             padding: EdgeInsets.only(bottom: 16),
-            child: Text("Confirme seus dados",
-                style: Theme.of(context)
-                    .textTheme
-                    .headline6
-                    .copyWith(fontWeight: FontWeight.bold)),
+            child: Text("Confirme seus dados", style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold)),
           ),
           CNPJDetalhes(
             cnpjInfo: cnpjInfo,
@@ -293,8 +278,7 @@ class _ClienteFormState extends State<ClienteForm>
         },
         onChange: () {
           if (cpfcnpjFormatter.getUnmaskedText().length > 11) {
-            cpfcnpjFormatter.updateMask(
-                mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
+            cpfcnpjFormatter.updateMask(mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
           } else {
             cpfcnpjFormatter.updateMask(mask: '###.###.###-###');
           }
@@ -304,14 +288,10 @@ class _ClienteFormState extends State<ClienteForm>
           if (value.isEmpty || value.length < 11) {
             return "Digite um CPF ou CNPJ valido";
           }
-          if (value.length != 14 &&
-              !Validator.isCNPJ(value) &&
-              !Validator.isCPF(value)) {
+          if (value.length != 14 && !Validator.isCNPJ(value) && !Validator.isCPF(value)) {
             return "CNPJ inválido";
           }
-          if (value.length != 11 &&
-              !Validator.isCPF(value) &&
-              !Validator.isCNPJ(value)) {
+          if (value.length != 11 && !Validator.isCPF(value) && !Validator.isCNPJ(value)) {
             return "CPF inválido";
           }
         },
@@ -365,10 +345,7 @@ class _ClienteFormState extends State<ClienteForm>
           Text(
             "Digite o número",
             textAlign: TextAlign.left,
-            style: Theme.of(context)
-                .textTheme
-                .headline6
-                .copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold),
           ),
           ClearableInput(
             labelText: "",
@@ -387,10 +364,7 @@ class _ClienteFormState extends State<ClienteForm>
           Text(
             "Digite o complemento",
             textAlign: TextAlign.left,
-            style: Theme.of(context)
-                .textTheme
-                .headline6
-                .copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold),
           ),
           ClearableInput(
             onCleared: () {
@@ -525,18 +499,19 @@ class _ClienteFormState extends State<ClienteForm>
   _showFormErrorDialog(BuildContext context, String title, String content) {
     return showDialog(
         context: context,
-        child: AlertDialog(
-          title: Text(title),
-          content: Text(content),
-          actions: [
-            RaisedButton(
-              child: Text('OK'),
-              color: Theme.of(context).primaryColor,
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            )
-          ],
-        ));
+        builder: (context) => AlertDialog(
+              title: Text(title),
+              content: Text(content),
+              actions: [
+                TextButton(
+                  style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
+                  child: Text('OK'),
+                  // color: Theme.of(context).primaryColor,
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                )
+              ],
+            ));
   }
 }

@@ -35,15 +35,11 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
   void selected(Subtipo subtipo) {
     Servico tempServico = widget.servico;
     tempServico.subtipo = subtipo;
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => ServicoObservacaoForm(servico: tempServico)));
+    Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
   }
 
   Widget listBuilder(SubtipoService service) {
-    QueryParameters params =
-        QueryParameters(params: {"tipo": widget.servico.tipo.id});
+    QueryParameters params = QueryParameters(params: {"tipo": widget.servico.tipo.id});
 
     return FutureBuilder<List<Subtipo>>(
         future: service.list(params: params),
@@ -58,8 +54,7 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
                   child: buildSubtipoButtonList(snapshot, service));
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
+                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
                 onRefresh: () async {
                   await service.refresh(params: params);
                 },
@@ -78,8 +73,7 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
         });
   }
 
-  Widget buildSubtipoButtonList(
-      AsyncSnapshot<List<Subtipo>> snapshot, SubtipoService service) {
+  Widget buildSubtipoButtonList(AsyncSnapshot<List<Subtipo>> snapshot, SubtipoService service) {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.separated(

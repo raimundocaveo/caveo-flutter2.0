@@ -16,7 +16,7 @@ mixin FormProgressWizard {
 
   int get totalSteps {
     List pages = getFormWizardWidgets();
-    return pages.length ?? 0;
+    return pages?.length ?? 0;
   }
 
   double get progress {
@@ -48,9 +48,7 @@ mixin FormProgressWizard {
     validateStep(index: currentStep);
 
     final result = await isValidForm(index: currentStep);
-    if (!result ||
-        preventNextPage(
-            index: currentStep, isFirst: isFinalStep, isFinal: isFinalStep)) {
+    if (!result || preventNextPage(index: currentStep, isFirst: isFinalStep, isFinal: isFinalStep)) {
       applyState(() {
         loading = false;
       });
@@ -112,9 +110,7 @@ mixin FormProgressWizard {
           child: BackButton(
             color: textBarColor,
             onPressed: () {
-              isFirstStep
-                  ? Navigator.pop(context)
-                  : _onPressBackButton(context);
+              isFirstStep ? Navigator.pop(context) : _onPressBackButton(context);
             },
           ),
         ),
@@ -214,16 +210,11 @@ mixin FormProgressWizard {
       borderRadius: BorderRadius.circular(32.0),
       child: loading
           ? FittedBox(
-              child: SpinKitThreeBounce(
-                  size: 30, color: Colors.white.withAlpha(100)),
+              child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
             )
-          : Text("Continuar",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyText2
-                  .copyWith(color: Colors.white, fontSize: 16.0)),
+          : Text("Continuar", style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white, fontSize: 16.0)),
       startColor: Theme.of(context).primaryColor,
-      endColor: Theme.of(context).accentColor,
+      endColor: Theme.of(context).colorScheme.secondary,
       onPressed: () {
         if (!loading) {
           _onPressNextButton(context);

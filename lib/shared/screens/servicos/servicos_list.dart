@@ -19,8 +19,7 @@ class ServicosList extends StatefulWidget {
   ServicosListState createState() => ServicosListState();
 }
 
-class ServicosListState extends State<ServicosList>
-    with TickerProviderStateMixin {
+class ServicosListState extends State<ServicosList> with TickerProviderStateMixin {
   TabController _tabController;
 
   final Map<ServicoStatus, Tab> statusTabs = {
@@ -32,8 +31,7 @@ class ServicosListState extends State<ServicosList>
   @override
   void initState() {
     super.initState();
-    _tabController =
-        TabController(vsync: this, length: statusTabs.values.length);
+    _tabController = TabController(vsync: this, length: statusTabs.values.length);
   }
 
   @override
@@ -53,8 +51,8 @@ class ServicosListState extends State<ServicosList>
               child: new Icon(Icons.add),
               backgroundColor: Theme.of(context).primaryColor,
               onPressed: () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => ServicoTipoForm()));
+                print('RODOU O MAIS\n\n\n\n\n\n');
+                Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
               },
             ),
           ),
@@ -125,6 +123,7 @@ class ServicosListState extends State<ServicosList>
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
             List<Servico> items = service.state;
+            print('DADO: ' + snapshot.data.toString());
             if (items.length > 0) {
               return RefreshIndicator(
                 onRefresh: () async {
@@ -134,8 +133,7 @@ class ServicosListState extends State<ServicosList>
               );
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
+                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
                 onRefresh: () async {
                   await service.refresh(params: params);
                 },
@@ -153,11 +151,11 @@ class ServicosListState extends State<ServicosList>
         });
   }
 
-  Widget _buildServicoButtonList(
-      AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
+  Widget _buildServicoButtonList(AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
     List<Widget> values = [];
 
     snapshot.data.forEach((item) {
+      print('FODASE: ' + item.cliente.toString());
       values.add(ServicoItemList(
           servico: item,
           onPressed: () {

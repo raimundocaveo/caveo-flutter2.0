@@ -1,23 +1,25 @@
-import 'package:caveo/shared/models/usuario_model.dart';
-import 'package:caveo/shared/screens/forms/registro/registro_sucesso.dart';
-import 'package:caveo/shared/services/auth_service.dart';
-import 'package:caveo/shared/utils/alert_utils.dart';
-import 'package:caveo/shared/utils/fieldset.dart';
-import 'package:caveo/shared/mixins/form_progress_wizard.dart';
-import 'package:caveo/shared/utils/input.dart';
-import 'package:caveo/shared/utils/validators.dart';
+// ignore_for_file: null_aware_before_operator
+
 import 'package:flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
+
+import '../../../mixins/form_progress_wizard.dart';
+import '../../../models/usuario_model.dart';
+import '../../../services/auth_service.dart';
+import '../../../utils/alert_utils.dart';
+import '../../../utils/fieldset.dart';
+import '../../../utils/input.dart';
+import '../../../utils/validators.dart';
+import 'registro_sucesso.dart';
 
 class RegistroForm extends StatefulWidget {
   @override
   _RegistroFormState createState() => _RegistroFormState();
 }
 
-class _RegistroFormState extends State<RegistroForm>
-    with TickerProviderStateMixin, FormProgressWizard {
+class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMixin, FormProgressWizard {
   TextEditingController textEditingController;
   TextEditingController passwordController;
   TextEditingController passwordConfirmationController;
@@ -29,8 +31,7 @@ class _RegistroFormState extends State<RegistroForm>
   String rg;
   String cpf;
 
-  final cpfFormatter = MaskTextInputFormatter(
-      mask: '###.###.###-##', filter: {"#": RegExp(r'[0-9]')});
+  final cpfFormatter = MaskTextInputFormatter(mask: '###.###.###-##', filter: {"#": RegExp(r'[0-9]')});
   final checkChar = new RegExp(r'[a-zA-Z]+');
   final checkNum = new RegExp(r'[0-9]+');
 
@@ -67,8 +68,7 @@ class _RegistroFormState extends State<RegistroForm>
 
   @override
   void onFormSubmit(BuildContext context) async {
-    Flushbar loadingBar =
-        AlertUtils.notifyLoading(title: "Aguarde", message: "Criando conta");
+    Flushbar loadingBar = AlertUtils.notifyLoading(title: "Aguarde", message: "Criando conta");
 
     final authService = Provider.of<AuthService>(context, listen: false);
     final data = Usuario.fromJson({
@@ -83,12 +83,12 @@ class _RegistroFormState extends State<RegistroForm>
     try {
       await authService.register(data);
       await authService.login(email, senha);
-      Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => RegistroSucesso(nome: nome)),
-          (r) => r.isFirst);
+      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => RegistroSucesso(nome: nome)), (r) => r.isFirst);
       notifySuccess(context);
-    } catch (e) {
+    } catch (e, s) {
+      print('------------------ ERRO NO REGISTRO --------- ');
+      print(e);
+      print(s);
       notifyFailure(context);
     } finally {
       loadingBar.dismiss();
@@ -138,7 +138,7 @@ class _RegistroFormState extends State<RegistroForm>
         onSaved: (String value) async {
           setState(() {
             nome = value;
-            validResponse = value.length > 0;
+            validResponse = value?.length > 0;
           });
         },
       ),
@@ -188,14 +188,11 @@ class _RegistroFormState extends State<RegistroForm>
             onSaved: (String value) async {
               setState(() {
                 rg = value;
-                validResponse = value.length > 0;
+                validResponse = value?.length > 0;
               });
             },
           ),
-          HelpBalloon(
-              title: "Por que preciso dizer meu RG?",
-              content:
-                  "Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF"),
+          HelpBalloon(title: "Por que preciso dizer meu RG?", content: "Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF"),
         ]));
   }
 
@@ -238,14 +235,14 @@ class _RegistroFormState extends State<RegistroForm>
                 return "Informe uma senha";
               }
 
-              if (value.length <= 6) {
+              if (value?.length < 6) {
                 return "Informe uma senha com mais de 6 digitos";
               }
             },
             onChange: (String value) async {
               setState(() {
                 senha = value;
-                validResponse = value.length >= 6;
+                validResponse = value?.length >= 6;
               });
             },
           ),
@@ -260,7 +257,7 @@ class _RegistroFormState extends State<RegistroForm>
                 return "Informe uma senha";
               }
 
-              if (value.length <= 6) {
+              if (value?.length <= 6) {
                 return "Informe uma senha com mais de 6 digitos";
               }
 
@@ -271,7 +268,7 @@ class _RegistroFormState extends State<RegistroForm>
             onChange: (String value) async {
               setState(() {
                 confirmaSenha = value;
-                validResponse = value.length >= 6 && (senha == confirmaSenha);
+                validResponse = value?.length >= 6 && (senha == confirmaSenha);
               });
             },
           ),

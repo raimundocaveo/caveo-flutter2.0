@@ -74,29 +74,24 @@ class FaturamentoAnalytics extends Model {
   }
 
   List<ChartData> get faturamentoGeralChartData {
-    final data = new List<ChartData>();
+    final data = <ChartData>[];
 
     if (this.totalGeral == 0) {
       data.add(new ChartData(title: "Faturado", value: 1, color: zeroColor));
     } else {
-      if (this.totalFaturado > 0)
-        data.add(new ChartData(
-            title: "Faturado", value: this.totalFaturado, color: faturadoColor));
-      if (this.totalNaoFaturado > 0)
-        data.add(new ChartData(
-            title: "Não faturado", value: this.totalNaoFaturado, color: naoFaturadoColor));
+      if (this.totalFaturado > 0) data.add(new ChartData(title: "Faturado", value: this.totalFaturado, color: faturadoColor));
+      if (this.totalNaoFaturado > 0) data.add(new ChartData(title: "Não faturado", value: this.totalNaoFaturado, color: naoFaturadoColor));
     }
 
     return data;
   }
 
   List<ChartData> get faturamentoPorMesChartData {
-    final data = new List<ChartData>();
+    final data = <ChartData>[];
 
     if (this.totalFaturado > 0) {
       this.faturado.forEach((element) {
-        data.add(new ChartData(
-            title: element.formattedMonth, value: element.valor, color: faturadoColor));
+        data.add(new ChartData(title: element.formattedMonth, value: element.valor, color: faturadoColor));
       });
     }
 
@@ -105,14 +100,14 @@ class FaturamentoAnalytics extends Model {
 
   FaturamentoAnalytics.fromJson(Map<String, dynamic> json) {
     if (json['faturado'] != null) {
-      faturado = new List<FaturamentoAnalyticsMes>();
+      faturado = <FaturamentoAnalyticsMes>[];
       json['faturado'].forEach((v) {
         faturado.add(new FaturamentoAnalyticsMes.fromJson(v));
       });
     }
 
     if (json['nao_faturado'] != null) {
-      naoFaturado = new List<FaturamentoAnalyticsMes>();
+      naoFaturado = <FaturamentoAnalyticsMes>[];
       json['nao_faturado'].forEach((v) {
         naoFaturado.add(new FaturamentoAnalyticsMes.fromJson(v));
       });

@@ -2,7 +2,6 @@ import 'package:caveo/shared/models/faturamento_analytics_model.dart';
 import 'package:caveo/shared/screens/faturamento/charts/faturamento_por_mes_chart.dart';
 import 'package:caveo/shared/utils/text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 class FaturamentoPorMesWidget extends StatefulWidget {
   final FaturamentoAnalytics data;
@@ -10,8 +9,7 @@ class FaturamentoPorMesWidget extends StatefulWidget {
   const FaturamentoPorMesWidget({Key key, @required this.data}) : super(key: key);
 
   @override
-  _FaturamentoPorMesWidgetState createState() =>
-      _FaturamentoPorMesWidgetState();
+  _FaturamentoPorMesWidgetState createState() => _FaturamentoPorMesWidgetState();
 }
 
 class _FaturamentoPorMesWidgetState extends State<FaturamentoPorMesWidget> {
@@ -20,9 +18,7 @@ class _FaturamentoPorMesWidgetState extends State<FaturamentoPorMesWidget> {
     return Column(
       children: [
         _buildInformations(context),
-        FaturamentoPorMesChart(
-            child: _buildInformations(context),
-            data: widget.data.faturamentoPorMesChartData),
+        FaturamentoPorMesChart(child: _buildInformations(context), data: widget.data.faturamentoPorMesChartData),
       ],
     );
   }
@@ -37,10 +33,7 @@ class _FaturamentoPorMesWidgetState extends State<FaturamentoPorMesWidget> {
             children: [
               HideableText(
                 widget.data.totalGeralFormatado,
-                style: Theme.of(context)
-                    .textTheme
-                    .headline4
-                    .copyWith(color: Colors.black),
+                style: Theme.of(context).textTheme.headline4.copyWith(color: Colors.black),
               )
             ],
           ),

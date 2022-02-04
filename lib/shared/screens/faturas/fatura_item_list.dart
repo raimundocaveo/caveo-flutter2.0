@@ -5,15 +5,15 @@ class FaturaItemList extends StatelessWidget {
   final Fatura fatura;
   final Function onPressed;
 
-  const FaturaItemList({Key key, this.fatura, this.onPressed})
-      : super(key: key);
+  const FaturaItemList({Key key, this.fatura, this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 55.0,
+      height: 70.0,
       margin: EdgeInsets.symmetric(vertical: 4.0),
-      child: FlatButton(
+      child: TextButton(
+        style: TextButton.styleFrom(primary: Colors.black),
         onPressed: onPressed,
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -23,7 +23,9 @@ class FaturaItemList extends StatelessWidget {
           child: Row(
             children: [
               _buildIcon(context),
-              Expanded(child: _buildContent(context),),
+              Expanded(
+                child: _buildContent(context),
+              ),
               _buildTrailing(context),
             ],
           ),
@@ -36,9 +38,7 @@ class FaturaItemList extends StatelessWidget {
     return Container(
         width: 40.0,
         height: 40.0,
-        decoration: BoxDecoration(
-            color: fatura.style.color.withOpacity(0.15),
-            borderRadius: BorderRadius.circular(8.0)),
+        decoration: BoxDecoration(color: fatura.style.color.withOpacity(0.15), borderRadius: BorderRadius.circular(8.0)),
         child: Center(
             child: Icon(
           fatura.style.icon,
@@ -53,43 +53,29 @@ class FaturaItemList extends StatelessWidget {
       children: [
         _buildLabel(fatura.cliente.nome, context),
         Spacer(),
-        _buildSubtitle(fatura.dataEmissaoFormatada, context)
+        _buildSubtitle(fatura.dataEmissaoFormatada, context),
       ],
     );
   }
 
-  Padding _buildLabel(String label, BuildContext context,
-      {TextStyle textStyle}) {
+  Padding _buildLabel(String label, BuildContext context, {TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context)
-              .textTheme
-              .bodyText1
-              .copyWith(fontSize: 16.0)
-              .merge(textStyle)),
+      child: Text(label, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0).merge(textStyle)),
     );
   }
 
-  Padding _buildSubtitle(String subtitle, BuildContext context,
-      {TextStyle textStyle}) {
+  Padding _buildSubtitle(String subtitle, BuildContext context, {TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle,
-          style: Theme.of(context).textTheme.caption.merge(textStyle)),
+      child: Text(subtitle, style: Theme.of(context).textTheme.caption.merge(textStyle)),
     );
   }
 
   Widget _buildTrailing(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        _buildLabel(fatura.valorServicosFormatado, context,
-            textStyle: TextStyle(color: fatura.style.color)),
-        Spacer(),
-        _buildSubtitle(fatura.formattedCountServicos, context)
-      ],
+      children: [_buildLabel(fatura.valorServicosFormatado, context, textStyle: TextStyle(color: fatura.style.color)), Spacer(), _buildSubtitle(fatura.formattedCountServicos, context)],
     );
   }
 }

@@ -10,22 +10,15 @@ class Subtipo extends Model {
   bool isAtivo;
   Tipo tipo;
 
-  Subtipo(
-      {this.id,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.descricao,
-      this.isAtivo,
-      this.tipo});
+  Subtipo({this.id, this.createdAt, this.updatedAt, this.deletedAt, this.descricao, this.isAtivo, this.tipo});
 
   Subtipo.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
+    id = json['id'].toString();
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     deletedAt = json['deleted_at'];
     descricao = json['descricao'];
-    isAtivo = json['is_ativo'];
+    isAtivo = json['is_ativo'] == 1 ? true : false;
     tipo = json['tipo'] != null ? new Tipo.fromJson(json['tipo']) : null;
   }
 
@@ -39,5 +32,10 @@ class Subtipo extends Model {
     data['is_ativo'] = this.isAtivo;
     data['tipo'] = this.tipo;
     return data;
+  }
+
+  @override
+  String toString() {
+    return 'Subtipo(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt, descricao: $descricao, isAtivo: $isAtivo, tipo: $tipo)';
   }
 }

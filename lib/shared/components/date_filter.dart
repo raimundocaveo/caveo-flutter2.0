@@ -1,8 +1,8 @@
-import 'package:caveo/shared/utils/date_range_picker.dart' as date_range_picker;
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:caveo/shared/utils/datetime_util.dart';
+
+import '../utils/date_range_picker.dart' as date_range_picker;
+import '../utils/datetime_util.dart';
 
 class DateRange {
   DateRange({this.start, this.end});
@@ -29,8 +29,7 @@ class DateFilterModel {
 
   DateRange interval;
 
-  static DateFilterModel initial() => DateFilterModel(
-      interval: DateRange(start: DateTime.now(), end: DateTime.now()));
+  static DateFilterModel initial() => DateFilterModel(interval: DateRange(start: DateTime.now(), end: DateTime.now()));
 
   DateFilterModel.from(DateTime start, DateTime end) {
     interval = DateRange(start: start, end: end);
@@ -41,31 +40,21 @@ class DateFilterModel {
   }
 
   DateFilterModel.ontem() {
-    interval = DateRange(
-        start: DateTime.now().subtract(const Duration(days: 1)).toDate(),
-        end: DateTime.now().subtract(const Duration(days: 1)).toDate());
+    interval = DateRange(start: DateTime.now().subtract(const Duration(days: 1)).toDate(), end: DateTime.now().subtract(const Duration(days: 1)).toDate());
   }
   DateFilterModel.semanaAtual() {
-    interval = DateRange(
-        start: DateTime.now().firstDayOfWeek(),
-        end: DateTime.now().lastDayOfWeek());
+    interval = DateRange(start: DateTime.now().firstDayOfWeek(), end: DateTime.now().lastDayOfWeek());
   }
   DateFilterModel.semanaAnterior() {
-    interval = DateRange(
-        start: DateTime.now().add(const Duration(days: -7)).firstDayOfWeek(),
-        end: DateTime.now().add(const Duration(days: -7)).lastDayOfWeek());
+    interval = DateRange(start: DateTime.now().add(const Duration(days: -7)).firstDayOfWeek(), end: DateTime.now().add(const Duration(days: -7)).lastDayOfWeek());
   }
 
   DateFilterModel.mesAtual() {
-    interval = DateRange(
-        start: DateTime.now().firstDayOfMonth(),
-        end: DateTime.now().lastDayOfMonth());
+    interval = DateRange(start: DateTime.now().firstDayOfMonth(), end: DateTime.now().lastDayOfMonth());
   }
 
   DateFilterModel.mesAnterior() {
-    interval = DateRange(
-        start: DateTime.now().subtractMonths(months: 1).firstDayOfMonth(),
-        end: DateTime.now().subtractMonths(months: 1).lastDayOfMonth());
+    interval = DateRange(start: DateTime.now().subtractMonths(months: 1).firstDayOfMonth(), end: DateTime.now().subtractMonths(months: 1).lastDayOfMonth());
   }
 
   DateFilterModel.ultimosSeisMeses() {
@@ -76,18 +65,15 @@ class DateFilterModel {
   }
 }
 
-
 class DateFilter extends StatefulWidget {
-  const DateFilter({Key key, this.child, this.flex = 1, this.onChanged, this.initialValue})
-      : super(key: key);
+  const DateFilter({Key key, this.child, this.flex = 1, this.onChanged, this.initialValue}) : super(key: key);
   final ValueChanged<DateFilterModel> onChanged;
   final DateFilterModel initialValue;
   final Widget child;
   final int flex;
 
   @override
-  _DateFilterState createState() =>
-      _DateFilterState(initialValue ?? DateFilterModel.initial());
+  _DateFilterState createState() => _DateFilterState(initialValue ?? DateFilterModel.initial());
 }
 
 class _DateFilterState extends State<DateFilter> {
@@ -105,27 +91,13 @@ class _DateFilterState extends State<DateFilter> {
   }
 
   List<Widget> getDateFilterItems(BuildContext context) => [
-        _DateFilterItem(
-            title: 'Hoje',
-            action: () => _changeInterval(DateFilterModel.hoje())),
-        _DateFilterItem(
-            title: 'Ontem',
-            action: () => _changeInterval(DateFilterModel.ontem())),
-        _DateFilterItem(
-            title: 'Semana atual',
-            action: () => _changeInterval(DateFilterModel.semanaAtual())),
-        _DateFilterItem(
-            title: 'Semana anterior',
-            action: () => _changeInterval(DateFilterModel.semanaAnterior())),
-        _DateFilterItem(
-            title: 'Mês atual',
-            action: () => _changeInterval(DateFilterModel.mesAtual())),
-        _DateFilterItem(
-            title: 'Mês anterior',
-            action: () => _changeInterval(DateFilterModel.mesAnterior())),
-        _DateFilterItem(
-            title: 'Últimos 6 meses',
-            action: () => _changeInterval(DateFilterModel.ultimosSeisMeses())),
+        _DateFilterItem(title: 'Hoje', action: () => _changeInterval(DateFilterModel.hoje())),
+        _DateFilterItem(title: 'Ontem', action: () => _changeInterval(DateFilterModel.ontem())),
+        _DateFilterItem(title: 'Semana atual', action: () => _changeInterval(DateFilterModel.semanaAtual())),
+        _DateFilterItem(title: 'Semana anterior', action: () => _changeInterval(DateFilterModel.semanaAnterior())),
+        _DateFilterItem(title: 'Mês atual', action: () => _changeInterval(DateFilterModel.mesAtual())),
+        _DateFilterItem(title: 'Mês anterior', action: () => _changeInterval(DateFilterModel.mesAnterior())),
+        _DateFilterItem(title: 'Últimos 6 meses', action: () => _changeInterval(DateFilterModel.ultimosSeisMeses())),
         _DateFilterItem(
             title: 'Período',
             action: () async {
@@ -163,25 +135,26 @@ class _DateFilterState extends State<DateFilter> {
   Future<Widget> _showDialog() {
     return showDialog(
         context: context,
-        child: AlertDialog(
-          title: const Text('Algo deu errado'),
-          content: const Text(
-              'O Periodo selecionado não pode ser superior a 6 meses.'),
-          actions: [
-            FlatButton(
-                child: const Text('Ok'),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                })
-          ],
-        ));
+        builder: (context) => AlertDialog(
+              title: const Text('Algo deu errado'),
+              content: const Text('O Periodo selecionado não pode ser superior a 6 meses.'),
+              actions: [
+                TextButton(
+                    style: TextButton.styleFrom(primary: Colors.black),
+                    child: const Text('Ok'),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    })
+              ],
+            ));
   }
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
       flex: widget.flex,
-      child: FlatButton(
+      child: TextButton(
+        style: TextButton.styleFrom(primary: Colors.black),
         onPressed: () => showModalBottomSheet(
             isScrollControlled: true,
             context: context,
@@ -202,47 +175,40 @@ class _DateFilterState extends State<DateFilter> {
                         child: const Divider(
                           height: 2,
                         )),
-                    ListView(
-                        scrollDirection: Axis.vertical,
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        shrinkWrap: true,
-                        children: getDateFilterItems(context))
+                    ListView(scrollDirection: Axis.vertical, physics: const AlwaysScrollableScrollPhysics(), shrinkWrap: true, children: getDateFilterItems(context))
                   ],
                 )),
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.only(
-                    topRight: Radius.circular(10),
-                    topLeft: Radius.circular(10)))),
-        child: widget.child ?? Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            Icon(
-              Icons.calendar_today,
-              size: 22,
-              color: Theme.of(context).accentColor,
+            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.only(topRight: Radius.circular(10), topLeft: Radius.circular(10)))),
+        child: widget.child ??
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Icon(
+                  Icons.calendar_today,
+                  size: 22,
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                Center(
+                    child: Text(
+                  _currentValue?.title ?? '',
+                  style: Theme.of(context).typography.black.button.copyWith(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 15,
+                      ),
+                ))
+              ],
             ),
-            const SizedBox(
-              width: 10,
-            ),
-            Center(
-                child: Text(
-              _currentValue?.title ?? '',
-              style: Theme.of(context).typography.black.button.copyWith(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 15,
-                  ),
-            ))
-          ],
-        ),
       ),
     );
   }
 }
 
 class _DateFilterItem extends StatelessWidget {
-  const _DateFilterItem(
-      {@required this.action, this.icon, @required this.title});
+  const _DateFilterItem({@required this.action, this.icon, @required this.title});
 
   final Function action;
   final Icon icon;

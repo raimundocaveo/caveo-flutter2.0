@@ -1,16 +1,21 @@
-# caveo
+# Caveo
 
-A new Flutter project.
+## Configuração
 
-## Getting Started
+### Variáveis
 
-This project is a starting point for a Flutter application.
+Criar o arquivo `lib/.env.dart` com base no template `lib/template.env.dart`:
 
-A few resources to get you started if this is your first Flutter project:
+```
+const API_URL = 'https://endpoint/api/v1';
+```
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
+### Projeto Android
 
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Criar o arquivo `android/app.properties` baseado no exemplo `android/app.sample.properties`:
+
+```
+app.keyPath=/path/to/key/caveo.jks
+app.keyPassword=KEY_PASS
+app.keyStorePassword=KEY_STORE_PASS
+```

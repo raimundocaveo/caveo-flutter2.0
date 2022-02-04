@@ -50,7 +50,7 @@ class Pessoa extends Model {
   });
 
   Pessoa.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
+    id = json['id'].toString();
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     deletedAt = json['deleted_at'];

@@ -1,7 +1,7 @@
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/cnpj_info_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+
+import '../icons/caveo_icons_icons.dart';
+import '../models/cnpj_info_model.dart';
 
 class CNPJDetalhes extends StatelessWidget {
   final iconColor = Color(0xFF77869E);
@@ -32,22 +32,14 @@ class CNPJDetalhes extends StatelessWidget {
 
     if (cnpjInfo?.fantasia != null && cnpjInfo.fantasia.isNotEmpty) {
       lines.addAll([
-        Text(cnpjInfo?.fantasia,
-            style: Theme.of(context)
-                .textTheme
-                .bodyText1
-                .copyWith(fontWeight: FontWeight.bold)),
+        Text(cnpjInfo?.fantasia, style: Theme.of(context).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold)),
         SizedBox(
           height: 4,
         ),
       ]);
     }
 
-    lines.add(Text(cnpjInfo?.nome ?? "",
-        style: Theme.of(context)
-            .textTheme
-            .caption
-            .copyWith(fontWeight: FontWeight.bold, color: textColor)));
+    lines.add(Text(cnpjInfo?.nome ?? "", style: Theme.of(context).textTheme.caption.copyWith(fontWeight: FontWeight.bold, color: textColor)));
 
     return _buildRow(context,
         icon: Icon(
@@ -135,8 +127,7 @@ class CNPJDetalhes extends StatelessWidget {
   Widget _buildAtividadePrincipal(BuildContext context) {
     Atividade atividade = info?.atividadePrincipal;
 
-    final text = Text(atividade?.text ?? "",
-        style: Theme.of(context).textTheme.bodyText1);
+    final text = Text(atividade?.text ?? "", style: Theme.of(context).textTheme.bodyText1);
 
     return _buildRow(context,
         icon: Icon(
@@ -158,23 +149,19 @@ class CNPJDetalhes extends StatelessWidget {
     return Column(children: elements);
   }
 
-  Widget _buildAtividadeSecundariaRow(
-      BuildContext context, Atividade atividade) {
+  Widget _buildAtividadeSecundariaRow(BuildContext context, Atividade atividade) {
     return _buildRow(context,
         icon: Icon(
           Icons.circle,
           color: iconColor,
           size: 7,
         ),
-        child: Text(atividade.text,
-            style: Theme.of(context)
-                .textTheme
-                .caption
-                .copyWith(color: textColor)));
+        child: Text(atividade.text, style: Theme.of(context).textTheme.caption.copyWith(color: textColor)));
   }
 
   @override
   Widget build(BuildContext context) {
+    print(cnpjInfo);
     return Column(
       children: [
         _buildNome(context),

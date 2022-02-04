@@ -5,20 +5,23 @@ class ServicoItemList extends StatelessWidget {
   final Servico servico;
   final Function onPressed;
 
-  const ServicoItemList({Key key, this.servico, this.onPressed})
-      : super(key: key);
+  const ServicoItemList({Key key, this.servico, this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 55.0,
-      margin: EdgeInsets.symmetric(vertical: 4.0),
-      child: FlatButton(
+      // color: Colors.green,
+      height: 65.0,
+      margin: EdgeInsets.symmetric(vertical: 2.0),
+      child: TextButton(
+        style: TextButton.styleFrom(
+          primary: Colors.black,
+        ),
         onPressed: onPressed,
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: 8.0,
-            vertical: 8.0,
+            vertical: 6.0,
           ),
           child: Row(
             children: [
@@ -43,9 +46,9 @@ class ServicoItemList extends StatelessWidget {
 
   Widget _buildContent(BuildContext context) {
     String subtitle = [
-      (servico.tipo?.descricao ?? null),
-      (servico.subtipo?.descricao ?? null),
-      servico.cliente.nome,
+      if (servico.tipo != null) servico.tipo?.descricao,
+      if (servico.subtipo != null) servico.subtipo?.descricao,
+      if (servico.cliente != null) servico.cliente?.nome,
     ].where((element) => element != null).join(" - ");
 
     return Column(
@@ -54,7 +57,7 @@ class ServicoItemList extends StatelessWidget {
       children: [
         _buildLabel(servico.dataFormatada, context),
         Spacer(),
-        _buildSubtitle(subtitle, context)
+        _buildSubtitle(subtitle, context),
       ],
     );
   }
@@ -62,19 +65,14 @@ class ServicoItemList extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label,
-          overflow: TextOverflow.ellipsis,
-          style:
-              Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+      child: Text(label, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
     );
   }
 
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.caption),
+      child: Text(subtitle, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.caption),
     );
   }
 

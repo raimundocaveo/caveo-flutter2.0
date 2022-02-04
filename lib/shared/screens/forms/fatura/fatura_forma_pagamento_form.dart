@@ -15,17 +15,13 @@ class FaturaFormaPagamentoForm extends StatefulWidget {
   const FaturaFormaPagamentoForm({Key key, this.fatura}) : super(key: key);
 
   @override
-  _FaturaFormaPagamentoFormState createState() =>
-      _FaturaFormaPagamentoFormState();
+  _FaturaFormaPagamentoFormState createState() => _FaturaFormaPagamentoFormState();
 }
 
 class _FaturaFormaPagamentoFormState extends State<FaturaFormaPagamentoForm> {
   @override
   Widget build(BuildContext context) {
-    return FormView(
-        pageTitle: "Faturar",
-        title: "Escolha uma forma de pagamento",
-        content: Expanded(child: _buildPage(context)));
+    return FormView(pageTitle: "Faturar", title: "Escolha uma forma de pagamento", content: Expanded(child: _buildPage(context)));
   }
 
   Widget _buildPage(BuildContext context) {
@@ -55,29 +51,20 @@ class _FaturaFormaPagamentoFormState extends State<FaturaFormaPagamentoForm> {
 
   Widget _buildList(BuildContext context, FormaRecebimentoService service) {
     final onPressed = (FormaRecebimento formaRecebimento) {
-      final fatura =  widget.fatura;
+      final fatura = widget.fatura;
       fatura.formaRecebimento = formaRecebimento;
 
       if (formaRecebimento.nome.contains("Conta")) {
-        Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => FaturaFormaPagamentoContaCorrenteForm(
-                    fatura: fatura,
-                    formaRecebimento: formaRecebimento)));
+        Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaFormaPagamentoContaCorrenteForm(fatura: fatura, formaRecebimento: formaRecebimento)));
       } else {
-        Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => FaturaObservacoesForm(
-                    fatura: fatura)));
+        Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaObservacoesForm(fatura: fatura)));
       }
     };
 
     return FutureBuilder(
       future: service.list(),
       builder: (context, AsyncSnapshot<List<FormaRecebimento>> snapshot) {
-        if (snapshot.hasError) return Text("Error");
+        if (snapshot.hasError) return Text("Error: " + snapshot.error.toString());
         if (!snapshot.hasData)
           return Center(
             child: CircularProgressIndicator(),
@@ -85,13 +72,7 @@ class _FaturaFormaPagamentoFormState extends State<FaturaFormaPagamentoForm> {
 
         final items = snapshot.data;
 
-        return Column(
-            children: items
-                .map((e) => _buildListItem(
-                    descricao: e.nome,
-                    icon: CaveoIcons.conta,
-                    onPressed: () => onPressed(e)))
-                .toList());
+        return Column(children: items.map((e) => _buildListItem(descricao: e.nome, icon: CaveoIcons.conta, onPressed: () => onPressed(e))).toList());
       },
     );
   }
@@ -102,9 +83,7 @@ class _FaturaFormaPagamentoFormState extends State<FaturaFormaPagamentoForm> {
       child: Container(
         padding: EdgeInsets.all(16),
         margin: EdgeInsets.only(bottom: 8),
-        decoration: BoxDecoration(
-            color: Color(0xFFE9EEF6),
-            borderRadius: BorderRadius.circular(50.0)),
+        decoration: BoxDecoration(color: Color(0xFFE9EEF6), borderRadius: BorderRadius.circular(50.0)),
         child: Row(
           children: [Icon(icon), Spacer(), Text(descricao)],
         ),

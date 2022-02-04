@@ -2,18 +2,16 @@ import 'package:caveo/shared/components/indicator.dart';
 import 'package:caveo/shared/models/chart_data.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+
 class FaturamentoGeralChart extends StatelessWidget {
   final Widget child;
   final bool showIndicator;
   final List<ChartData> data;
 
-  const FaturamentoGeralChart({Key key, @required this.data, this.child, this.showIndicator = true})
-      : super(key: key);
+  const FaturamentoGeralChart({Key key, @required this.data, this.child, this.showIndicator = true}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    
-
     return Column(
       children: [
         Expanded(
@@ -65,16 +63,13 @@ class FaturamentoGeralChart extends StatelessWidget {
     final double radius = 16;
     return data.map<PieChartSectionData>((element) {
       return PieChartSectionData(
-            showTitle: false,
-            color: element.color,
-            value: element.value,
-            title: element.title,
-            radius: radius,
-            titleStyle: TextStyle(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xffffffff)),
-          );
+        showTitle: false,
+        color: element.color,
+        value: element.value,
+        title: element.title,
+        radius: radius,
+        titleStyle: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold, color: const Color(0xffffffff)),
+      );
     }).toList();
   }
 }

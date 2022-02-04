@@ -11,27 +11,40 @@ dependencies:
     sdk: flutter
   flutter:
     sdk: flutter
-  dio: ^3.0.9
-  dio_retry: ^0.1.9-beta
+  # dio: ^3.0.9
+  dio: ^4.0.1
+  # dio_retry: ^0.1.9-beta
   splashscreen: ^1.2.0
   cupertino_icons: ^1.0.0
   provider: ^4.3.2
   flutter_spinkit: ^4.1.2+1
-  flutter_secure_storage: ^3.3.5
-  shared_preferences: ^0.5.12+4
-  firebase_core: ^0.5.3
-  firebase_analytics: ^6.3.0
-  firebase_messaging: ^7.0.3  
-  intl: ^0.16.1
+  # flutter_secure_storage: ^3.3.5
+  flutter_secure_storage: ^4.2.1
+  # shared_preferences: ^0.5.12+4
+  shared_preferences: ^2.0.8
+  # firebase_core: ^0.5.3  #firebase_core: ^1.8.0
+  firebase_core: ^1.8.0
+  # firebase_analytics: ^6.3.0
+  firebase_analytics: ^8.3.4
+  # firebase_messaging: ^7.0.3  #firebase_messaging: ^10.0.9
+  firebase_messaging: ^10.0.9
+  intl: ^0.17.0
   fl_chart: ^0.12.1
   mask_text_input_formatter: ^1.1.0
   flushbar: ^1.10.4
-  url_launcher: ^5.7.10
+  # url_launcher: ^5.7.10
+  url_launcher: ^6.0.12
   expandable: ^4.1.4
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: "^0.9.1"
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/caveo_app_icon.png"
 
 flutter:
   uses-material-design: true

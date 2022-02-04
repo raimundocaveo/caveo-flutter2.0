@@ -1,8 +1,8 @@
-import 'package:caveo/shared/models/cliente_model.dart';
-import 'package:caveo/shared/models/empresa_model.dart';
-import 'package:caveo/shared/models/model.dart';
-import 'package:caveo/shared/utils/currency_format.dart';
-import 'package:caveo/shared/utils/date_format_utils.dart';
+import '../utils/currency_format.dart';
+import '../utils/date_format_utils.dart';
+import 'cliente_model.dart';
+import 'empresa_model.dart';
+import 'model.dart';
 
 class Tributo extends Model {
   String id;
@@ -33,20 +33,18 @@ class Tributo extends Model {
   }
 
   String get mes {
-    return DateFormatUtils.monthAbbr(dataVencimento);
+    return dataVencimento != null ? DateFormatUtils.monthAbbr(dataVencimento) : null;
   }
 
   String get ano {
-    return DateFormatUtils.year(dataVencimento);
+    return dataVencimento != null ? DateFormatUtils.year(dataVencimento) : null;
   }
 
   Tributo.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    empresa =
-        json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
+    id = json['id'].toString();
+    empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
     empresaId = json['empresa_id'];
-    cliente =
-        json['cliente'] != null ? new Cliente.fromJson(json['cliente']) : null;
+    cliente = json['cliente'] != null ? new Cliente.fromJson(json['cliente']) : null;
     clienteId = json['cliente_id'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -64,7 +62,7 @@ class Tributo extends Model {
     boletoBenefiarioEmissor = json['boleto_benefiario_emissor'];
     boletoLinhaDigitavel = json['boleto_linha_digitavel'];
     arquivo = json['arquivo'];
-    isPago = json['is_pago'];
+    isPago = json['is_pago'] == 1 ? true : false;
   }
 
   Map<String, dynamic> toJson() {

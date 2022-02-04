@@ -31,7 +31,7 @@ class Tipo extends Model {
       this.temSubtipo});
 
   Tipo.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
+    id = json['id'].toString();
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     deletedAt = json['deleted_at'];
@@ -42,8 +42,9 @@ class Tipo extends Model {
     descricaoSubtipo = json['descricao_subtipo'];
     sugestaoObservacao = json['sugestao_observacao'];
     exibirCampoDescricao = json['exibir_campo_descricao'];
-    isAtivo = json['is_ativo'];
-    temSubtipo = json['tem_subtipo'];
+    isAtivo = json['is_ativo'] == 1 ? true : false;
+    // temSubtipo = json['tem_subtipo'];
+    temSubtipo = false;
   }
 
   Map<String, dynamic> toJson() {

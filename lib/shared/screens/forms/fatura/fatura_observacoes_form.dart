@@ -9,16 +9,13 @@ import 'package:flutter/material.dart';
 class FaturaObservacoesForm extends StatefulWidget {
   final Fatura fatura;
 
-  const FaturaObservacoesForm({Key key, this.fatura})
-      : super(key: key);
+  const FaturaObservacoesForm({Key key, this.fatura}) : super(key: key);
 
   @override
-  _FaturaObservacoesFormState createState() =>
-      _FaturaObservacoesFormState();
+  _FaturaObservacoesFormState createState() => _FaturaObservacoesFormState();
 }
 
-class _FaturaObservacoesFormState
-    extends State<FaturaObservacoesForm> {
+class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   String observacoes = "";
   TextEditingController textEditingController;
   final _formKey = GlobalKey<FormState>();
@@ -31,11 +28,7 @@ class _FaturaObservacoesFormState
 
   @override
   Widget build(BuildContext context) {
-    return FormView(
-        pageTitle: "Faturar",
-        title: "Escolha uma forma de pagamento",
-        floatingActionButton: _buildSubmitButton(context),
-        content: _buildPage(context));
+    return FormView(pageTitle: "Faturar", title: "Digite as observação sobre sua forma de pagamento", floatingActionButton: _buildSubmitButton(context), content: _buildPage(context));
   }
 
   Widget _buildPage(BuildContext context) {
@@ -44,6 +37,7 @@ class _FaturaObservacoesFormState
       child: Column(
         children: [
           _buildHeader(context),
+          SizedBox(height: 20),
           _buildForm(context),
         ],
       ),
@@ -51,7 +45,9 @@ class _FaturaObservacoesFormState
   }
 
   Widget _buildHeader(BuildContext context) {
-    return FaturaResumoHeader(fatura: widget.fatura,);
+    return FaturaResumoHeader(
+      fatura: widget.fatura,
+    );
   }
 
   Widget _buildForm(BuildContext context) {
@@ -62,7 +58,7 @@ class _FaturaObservacoesFormState
             ClearableInput(
               labelText: "Observações",
               hint: "",
-              controller: textEditingController,              
+              controller: textEditingController,
               onChange: () => _formKey.currentState.save(),
               onSaved: (String value) async {
                 setState(() {
@@ -97,6 +93,9 @@ class _FaturaObservacoesFormState
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) => FaturaReview(fatura: fatura, enableSubmit: true,)));
+            builder: (context) => FaturaReview(
+                  fatura: fatura,
+                  enableSubmit: true,
+                )));
   }
 }

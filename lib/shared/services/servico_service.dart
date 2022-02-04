@@ -5,15 +5,14 @@ import 'package:caveo/shared/repositories/request.dart';
 import 'package:caveo/shared/services/http_entity_service.dart';
 
 class ServicoService extends HttpEntityService<Servico> {
-  ServicoService({ApiClient client})
-      : super(client: client, resource: "/servicos");
+  ServicoService({ApiClient client}) : super(client: client, resource: "/servico");
 
   Servico fromJson(Map<String, dynamic> json) {
     return Servico.fromJson(json);
   }
 
   Future<List<ServicosPorMes>> fetchPorMes({QueryParameters params}) async {
-    Request request = await prepareRequest("/servicos/por-mes");
+    Request request = await prepareRequest("/servico/por-mes");
     dynamic response = await client.getSimple(request);
     List<dynamic> rawList = response.data['data'] ?? [];
     List<ServicosPorMes> rows = (rawList.map((item) => ServicosPorMes.fromJson(item)).toList());
@@ -21,7 +20,7 @@ class ServicoService extends HttpEntityService<Servico> {
   }
 
   Future<List<Servico>> fetchRecentes({QueryParameters params}) async {
-    Request request = await prepareRequest("/servicos/servicos-recentes");
+    Request request = await prepareRequest("/servico/servicos-recentes");
     dynamic response = await client.getSimple(request);
     List<dynamic> rawList = response.data['data'];
     return (rawList.map((item) => fromJson(item)).toList());

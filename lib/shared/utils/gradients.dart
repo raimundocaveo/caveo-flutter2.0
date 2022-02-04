@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class CaveoGradients {
@@ -7,7 +6,7 @@ class CaveoGradients {
         gradient: LinearGradient(
       begin: Alignment.bottomLeft,
       end: Alignment.topRight,
-      colors: [Theme.of(context).primaryColor, Theme.of(context).accentColor],
+      colors: [Theme.of(context).primaryColor, Theme.of(context).colorScheme.secondary],
     ));
   }
 }

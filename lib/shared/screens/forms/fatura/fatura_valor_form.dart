@@ -28,11 +28,7 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
 
   @override
   Widget build(BuildContext context) {
-    return FormView(
-        pageTitle: "Faturar",
-        title: "Qual o valor que deve constar na Nota Fiscal?",
-        content: _buildPage(context),
-        floatingActionButton: _buildSubmitButton(context));
+    return FormView(pageTitle: "Faturar", title: "Qual o valor que deve constar na Nota Fiscal?", content: _buildPage(context), floatingActionButton: _buildSubmitButton(context));
   }
 
   Widget _buildPage(BuildContext context) {
@@ -41,6 +37,7 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
       child: Column(
         children: [
           _buildHeader(context),
+          SizedBox(height: 30),
           _buildForm(context),
         ],
       ),
@@ -99,9 +96,6 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
     Fatura fatura = widget.fatura;
     fatura.valorServicos = valor;
 
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => FaturaFormaPagamentoForm(fatura: fatura)));
+    Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaFormaPagamentoForm(fatura: fatura)));
   }
 }

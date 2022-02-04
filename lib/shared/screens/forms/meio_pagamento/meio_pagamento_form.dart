@@ -1,3 +1,5 @@
+// ignore_for_file: null_aware_in_logical_operator
+
 import 'package:caveo/shared/components/form_view.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/forma_recebimento.dart';
@@ -13,8 +15,7 @@ import 'package:provider/provider.dart';
 class MeioPagamentoForm extends StatefulWidget {
   final FormaRecebimento formaRecebimento;
 
-  const MeioPagamentoForm({Key key, @required this.formaRecebimento})
-      : super(key: key);
+  const MeioPagamentoForm({Key key, @required this.formaRecebimento}) : super(key: key);
 
   @override
   _MeioPagamentoFormState createState() => _MeioPagamentoFormState();
@@ -61,7 +62,9 @@ class _MeioPagamentoFormState extends State<MeioPagamentoForm> {
         child: Column(
           children: [
             _buildFieldBanco(context),
+            SizedBox(height: 25),
             _buildFieldAgencia(context),
+            SizedBox(height: 25),
             _buildFieldConta(context),
           ],
         ));
@@ -124,7 +127,7 @@ class _MeioPagamentoFormState extends State<MeioPagamentoForm> {
   }
 
   Widget _buildSubmitButton(BuildContext context) {
-    final isValid = banco.isNotEmpty && agencia.isNotEmpty && conta.isNotEmpty;
+    final isValid = (banco != null) && (agencia != null) && (conta != null);
     return Padding(
       padding: EdgeInsets.only(left: 32),
       child: RoundedButton(
