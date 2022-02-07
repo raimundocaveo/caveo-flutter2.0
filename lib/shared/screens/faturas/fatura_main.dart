@@ -30,7 +30,8 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
           child: new Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => FaturarForm()));
+            Navigator.push(context,
+                MaterialPageRoute(builder: (context) => FaturarForm()));
           },
         ),
       ),
@@ -39,15 +40,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        actions: <Widget>[
-          IconButton(
-            onPressed: () {},
-            icon: Icon(
-              Icons.search,
-              color: Colors.white,
-            ),
-          ),
-        ],
+        actions: <Widget>[],
         title: Text("Faturar"),
       ),
       body: Column(
@@ -75,7 +68,8 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
               );
             } else {
               return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhuma fatura. Cadastre alguma fatura para começar.',
+                message:
+                    'Parece que você ainda não cadastrou nenhuma fatura. Cadastre alguma fatura para começar.',
                 onRefresh: () async {
                   await service.refresh();
                 },
@@ -113,15 +107,19 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         });
   }
 
-  Widget _buildListCard(BuildContext context, {String title, Widget child, bool expand = true}) {
+  Widget _buildListCard(BuildContext context,
+      {String title, Widget child, bool expand = true}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16).copyWith(bottom: 0),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16)
+          .copyWith(bottom: 0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            child: Text(title, style: Theme.of(context).textTheme.caption.copyWith(fontSize: 16)),
+            child: Text(title,
+                style:
+                    Theme.of(context).textTheme.caption.copyWith(fontSize: 16)),
             margin: const EdgeInsets.only(bottom: 4),
           ),
           expand ? Expanded(child: child) : child
@@ -139,7 +137,11 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
           labelText: item.dataEmissaoFormatada,
           subtitleText: item.cliente.nome,
           onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaReview(fatura: item, enableSubmit: false)));
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        FaturaReview(fatura: item, enableSubmit: false)));
           },
         );
     return _buildListCard(
@@ -167,7 +169,12 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
             ),
             labelText: item.formattedMonth,
             trailing: Row(
-              children: [Text(item.formattedValor, style: Theme.of(context).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: Color(0xFF0090FF))), CardButton.getChevronRightIcon()],
+              children: [
+                Text(item.formattedValor,
+                    style: Theme.of(context).textTheme.bodyText1.copyWith(
+                        fontWeight: FontWeight.bold, color: Color(0xFF0090FF))),
+                CardButton.getChevronRightIcon()
+              ],
             ),
             onPressed: () {
               Navigator.push(

@@ -39,15 +39,7 @@ class ClientesListState extends State<ClientesList>
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        actions: <Widget>[
-          IconButton(
-            onPressed: () {},
-            icon: Icon(
-              Icons.search,
-              color: Colors.white,
-            ),
-          ),
-        ],
+        actions: <Widget>[],
         title: Text("Clientes"),
       ),
       body: buildClienteList(context),
