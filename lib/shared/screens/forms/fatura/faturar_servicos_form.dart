@@ -25,7 +25,7 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
   Widget build(BuildContext context) {
     Map<String, dynamic> filterParams = {};
 
-    filterParams['cliente'] = widget.fatura.cliente.id;
+    filterParams['cliente'] = widget.fatura.cliente.nome;
     filterParams['is_faturado'] = false;
 
     if (widget.startDate != null) {

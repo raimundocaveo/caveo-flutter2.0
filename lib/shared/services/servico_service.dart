@@ -5,7 +5,8 @@ import 'package:caveo/shared/repositories/request.dart';
 import 'package:caveo/shared/services/http_entity_service.dart';
 
 class ServicoService extends HttpEntityService<Servico> {
-  ServicoService({ApiClient client}) : super(client: client, resource: "/servico");
+  ServicoService({ApiClient client})
+      : super(client: client, resource: "/servico");
 
   Servico fromJson(Map<String, dynamic> json) {
     return Servico.fromJson(json);
@@ -15,7 +16,8 @@ class ServicoService extends HttpEntityService<Servico> {
     Request request = await prepareRequest("/servico/por-mes");
     dynamic response = await client.getSimple(request);
     List<dynamic> rawList = response.data['data'] ?? [];
-    List<ServicosPorMes> rows = (rawList.map((item) => ServicosPorMes.fromJson(item)).toList());
+    List<ServicosPorMes> rows =
+        (rawList.map((item) => ServicosPorMes.fromJson(item)).toList());
     return rows;
   }
 
@@ -24,6 +26,20 @@ class ServicoService extends HttpEntityService<Servico> {
     dynamic response = await client.getSimple(request);
     List<dynamic> rawList = response.data['data'];
     return (rawList.map((item) => fromJson(item)).toList());
+  }
+
+  Future<List<Servico>> searchServiceByClientName(String filter) async {
+    Request request = await prepareRequest("/servico");
+    dynamic response = await client.getSimple(request);
+
+    List<dynamic> rawList = response.data['data'];
+    List<Servico> filterList = rawList.map((item) => fromJson(item)).toList();
+    List<Servico> filtered = filterList
+        .where((element) =>
+            element.cliente.nome.toLowerCase().contains(filter.toLowerCase()))
+        .toList();
+
+    return filtered;
   }
 
   void removeAll() {

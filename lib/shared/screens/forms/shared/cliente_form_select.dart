@@ -13,16 +13,27 @@ class ClienteFormSelect extends StatefulWidget {
   final String tipoPessoa;
   final Function(Cliente) onSelected;
 
-  const ClienteFormSelect({Key key, this.pageTitle, this.tipoPessoa, this.onSelected}) : super(key: key);
+  const ClienteFormSelect(
+      {Key key, this.pageTitle, this.tipoPessoa, this.onSelected})
+      : super(key: key);
 
   @override
   _ClienteFormSelectState createState() => _ClienteFormSelectState();
 }
 
 class _ClienteFormSelectState extends State<ClienteFormSelect> {
+  TextEditingController _filterInputText = TextEditingController();
+
+  @override
+  void dispose() {
+    _filterInputText.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    String customerType = widget.tipoPessoa == "JURIDICA" ? "hospital" : "cliente";
+    String customerType =
+        widget.tipoPessoa == "JURIDICA" ? "hospital" : "cliente";
     return FormView(
       pageTitle: widget.pageTitle,
       content: Consumer<ClienteService>(
@@ -37,15 +48,22 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                     children: [
                       Flexible(
                           child: TextFormField(
+                        controller: _filterInputText,
+                        textInputAction: TextInputAction.search,
+                        onFieldSubmitted: (_) =>
+                            _filterFunctionSetState(service),
                         decoration: InputDecoration(
-                            hintText: "busque por nome",
+                            hintText: "Busque por nome",
                             prefixIcon: IconButton(
-                              onPressed: () {},
+                              onPressed: () => _filterFunctionSetState(service),
                               icon: Icon(Icons.search),
                             ),
                             suffixIcon: IconButton(
                               onPressed: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteForm()));
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => ClienteForm()));
                               },
                               icon: Icon(Icons.add),
                             )),
@@ -64,13 +82,17 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
     );
   }
 
+  void _filterFunctionSetState(ClienteService service) {
+    setState(() {
+      service.filterClientName = _filterInputText.text;
+    });
+  }
+
   Widget listRecentsBuilder(ClienteService service) {
     return FutureBuilder<List<Cliente>>(
         future: service.fetchRecentes(),
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
           if (snapshot.hasData) {
-            print('TOMA 2:' + service.state.toString());
-            print('TOMA 3:' + snapshot.data.toString());
             List<Cliente> items = service.state;
             if (items.length > 0) {
               return Column(
@@ -82,7 +104,8 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                     padding: const EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
                       'Recentes:',
-                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black38),
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black38),
                     ),
                   ),
                   Expanded(child: buildClienteButtonList(snapshot, service)),
@@ -103,10 +126,10 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
 
     QueryParameters params = QueryParameters(params: filterParams);
     return FutureBuilder<List<Cliente>>(
-        future: service.list(params: params),
+        future: service.searchClientName(),
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
           if (snapshot.hasData) {
-            List<Cliente> items = service.state;
+            List<Cliente> items = snapshot.data;
             if (items.length > 0) {
               return RefreshIndicator(
                   onRefresh: () async {
@@ -115,7 +138,8 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                   child: buildClienteButtonList(snapshot, service));
             } else {
               return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
+                message:
+                    'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
                 onRefresh: () async {
                   await service.refresh(params: params);
                 },
@@ -134,7 +158,8 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
         });
   }
 
-  Widget buildClienteButtonList(AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
+  Widget buildClienteButtonList(
+      AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
     return Padding(
       padding: const EdgeInsets.only(top: 6.0),
       child: ListView.separated(

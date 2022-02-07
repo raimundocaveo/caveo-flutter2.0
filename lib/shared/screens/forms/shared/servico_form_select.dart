@@ -56,7 +56,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                       Flexible(
                           child: TextFormField(
                         decoration: InputDecoration(
-                          hintText: "busque por nome",
+                          hintText: "Busque por nome",
                           prefixIcon: IconButton(
                             onPressed: () {},
                             icon: Icon(Icons.search),
@@ -80,11 +80,11 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
     QueryParameters queryParams = widget.queryParams ?? QueryParameters();
 
     return FutureBuilder<List<Servico>>(
-        future: service.list(params: queryParams),
+        future: service.searchServiceByClientName(
+            queryParams.params.values.first.toString()),
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
-            List<Servico> items = service.state;
-
+            List<Servico> items = snapshot.data;
             if (items.length > 0) {
               populateSelected(items);
               return RefreshIndicator(
