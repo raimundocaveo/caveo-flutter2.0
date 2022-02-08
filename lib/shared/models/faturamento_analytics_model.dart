@@ -1,8 +1,9 @@
-import 'package:caveo/shared/models/chart_data.dart';
-import 'package:caveo/shared/models/model.dart';
-import 'package:caveo/shared/utils/currency_format.dart';
-import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:flutter/material.dart';
+
+import '../utils/currency_format.dart';
+import '../utils/date_format_utils.dart';
+import 'chart_data.dart';
+import 'model.dart';
 
 const Color zeroColor = Color(0xFFCBD1DC);
 const Color faturadoColor = Color(0xff13d38e);
@@ -10,22 +11,32 @@ const Color naoFaturadoColor = Color(0xfff8b250);
 
 class FaturamentoAnalyticsMes {
   String mes;
+  String ano;
   double valor;
+  double qtdeServico; 
 
   FaturamentoAnalyticsMes.fromJson(Map<String, dynamic> json) {
-    mes = json['mes'];
-    valor = json['valor'];
+    mes = json['mes'].toString().padLeft(2,'0') ?? '';
+    ano = json['ano'].toString() ?? '';
+    valor = double.parse(json['valor'].toString());
+    qtdeServico = json['qtde_servico'] != null ? double.parse(json['qtde_servico'].toString()) : 0;
   }
+
+  num get qtde_servico => null;
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['ano'] = this.ano;
     data['mes'] = this.mes;
     data['valor'] = this.valor;
+    data['qtde_servico'] = this.qtdeServico; 
     return data;
   }
 
   String get formattedMonth {
-    return DateFormatUtils.yM(mes);
+    print('PASSOU AQUI $ano-$mes-01');
+    // return DateFormatUtils.yM("01");
+    return DateFormatUtils.yMMMM('$ano-$mes-01');
   }
 }
 
@@ -36,7 +47,7 @@ class FaturamentoAnalytics extends Model {
   FaturamentoAnalytics({this.faturado});
 
   double get totalGeral {
-    return this.totalFaturado + this.totalNaoFaturado;
+    return (this.totalFaturado + this.totalNaoFaturado);
   }
 
   String get totalGeralFormatado {
@@ -46,6 +57,9 @@ class FaturamentoAnalytics extends Model {
   double get totalFaturado {
     return this._sumValues(faturado);
   }
+  double get totalFaturadoQtde {
+    return this._sumQty(faturado);
+  }
 
   String get totalFaturadoFormatado {
     return CurrencyFormat.money(this.totalFaturado);
@@ -53,6 +67,10 @@ class FaturamentoAnalytics extends Model {
 
   double get totalNaoFaturado {
     return this._sumValues(naoFaturado);
+  }
+
+  double get totalNaoFaturadoQtde {
+    return this._sumQty(naoFaturado);
   }
 
   String get totalNaoFaturadoFormatado {
@@ -73,14 +91,33 @@ class FaturamentoAnalytics extends Model {
     return sum;
   }
 
+  double _sumQty(List<FaturamentoAnalyticsMes> values) {
+    if (values == null || values.length == 0) return 0;
+
+    double sum = 0;
+
+    values.forEach((element) {
+      if (element != null && element is FaturamentoAnalyticsMes) {
+        sum += element.qtdeServico;
+      }
+    });
+
+    return sum;
+  }
+
   List<ChartData> get faturamentoGeralChartData {
+   
     final data = <ChartData>[];
 
-    if (this.totalGeral == 0) {
+    // if (this.totalGeral == 0) {
+    if((this.totalFaturadoQtde + this.totalNaoFaturadoQtde) ==0 ) { 
       data.add(new ChartData(title: "Faturado", value: 1, color: zeroColor));
     } else {
-      if (this.totalFaturado > 0) data.add(new ChartData(title: "Faturado", value: this.totalFaturado, color: faturadoColor));
-      if (this.totalNaoFaturado > 0) data.add(new ChartData(title: "Não faturado", value: this.totalNaoFaturado, color: naoFaturadoColor));
+      // 2021-01-25: grafico passou a ser feito considerando a qtde de servicos faturado vs nao faturado 
+      //if (this.totalFaturado > 0) data.add(new ChartData(title: "Faturado", value: this.totalFaturado, color: faturadoColor));
+      //if (this.totalNaoFaturado > 0) data.add(new ChartData(title: "Não faturado", value: this.totalNaoFaturado, color: naoFaturadoColor));
+      if (this.totalFaturadoQtde > 0) data.add(new ChartData(title: "Faturado", value: this.totalFaturadoQtde, color: faturadoColor));
+      if (this.totalNaoFaturadoQtde > 0) data.add(new ChartData(title: "Não faturado", value: this.totalNaoFaturadoQtde, color: naoFaturadoColor));
     }
 
     return data;
@@ -99,15 +136,18 @@ class FaturamentoAnalytics extends Model {
   }
 
   FaturamentoAnalytics.fromJson(Map<String, dynamic> json) {
+    
+    faturado = <FaturamentoAnalyticsMes>[];
+    naoFaturado = <FaturamentoAnalyticsMes>[];
     if (json['faturado'] != null) {
-      faturado = <FaturamentoAnalyticsMes>[];
+      
       json['faturado'].forEach((v) {
         faturado.add(new FaturamentoAnalyticsMes.fromJson(v));
       });
     }
 
     if (json['nao_faturado'] != null) {
-      naoFaturado = <FaturamentoAnalyticsMes>[];
+      
       json['nao_faturado'].forEach((v) {
         naoFaturado.add(new FaturamentoAnalyticsMes.fromJson(v));
       });

@@ -18,8 +18,7 @@ class ClientesList extends StatefulWidget {
   ClientesListState createState() => ClientesListState();
 }
 
-class ClientesListState extends State<ClientesList>
-    with TickerProviderStateMixin {
+class ClientesListState extends State<ClientesList> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,8 +28,7 @@ class ClientesListState extends State<ClientesList>
           child: new Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => ClienteForm()));
+            Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteForm()));
           },
         ),
       ),
@@ -83,8 +81,7 @@ class ClientesListState extends State<ClientesList>
                   child: buildClienteButtonList(snapshot, service));
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
+                message: 'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
                 onRefresh: () async {
                   await service.refresh(params: params);
                 },
@@ -104,27 +101,29 @@ class ClientesListState extends State<ClientesList>
   }
 
   void onClienteSelected(Cliente cliente) {
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => ClienteDetail(cliente: cliente)));
+    Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteDetail(cliente: cliente)));
   }
 
-  Widget buildClienteButtonList(
-      AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
+  Widget buildClienteButtonList(AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
+    print('RODOU ESSA PARTE');
+    print(snapshot.toString());
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.separated(
         separatorBuilder: (_, __) => Divider(),
         itemCount: snapshot.data.length,
         itemBuilder: (BuildContext context, int index) {
-          return ClienteButton(
-            nome: service.state[index].nome,
-            descricao: service.state[index].tipoPessoaDescricao,
-            onPressed: () {
-              onClienteSelected(service.state[index]);
-            },
-          );
+          try {
+            return ClienteButton(
+              nome: service.state[index].nome,
+              descricao: service.state[index].tipoPessoaDescricao,
+              onPressed: () {
+                onClienteSelected(service.state[index]);
+              },
+            );
+          } catch (e) {
+            return Container();
+          }
         },
       ),
     );

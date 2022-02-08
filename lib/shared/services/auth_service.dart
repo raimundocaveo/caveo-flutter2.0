@@ -65,7 +65,7 @@ class AuthService {
   }
 
   Future<dynamic> passwordReset(String email) {
-    Request request = Request(resource: "auth/password-reset", body: {"token": email});
+    Request request = Request(resource: "auth/password-reset", body: {"email": email});
     return client.post(request);
   }
 

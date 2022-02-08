@@ -1,7 +1,9 @@
-import 'package:caveo/shared/models/myself_model.dart';
-import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../models/myself_model.dart';
+import '../screens/auth/login.dart';
+import '../services/auth_service.dart';
 
 class UserProfileWidget extends StatefulWidget {
   final bool expanded;
@@ -28,24 +30,13 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               RichText(
                 overflow: TextOverflow.ellipsis,
                 text: TextSpan(children: <TextSpan>[
-                  TextSpan(
-                      text: "Bem-vindo, ",
-                      style: Theme.of(context)
-                          .textTheme
-                          .headline5
-                          .copyWith(color: Colors.white)),
-                  TextSpan(
-                      text: data.firstName,
-                      style: Theme.of(context).textTheme.headline5.copyWith(
-                          fontWeight: FontWeight.bold, color: Colors.white))
+                  TextSpan(text: "Bem-vindo, ", style: Theme.of(context).textTheme.headline5.copyWith(color: Colors.white)),
+                  TextSpan(text: data.firstName, style: Theme.of(context).textTheme.headline5.copyWith(fontWeight: FontWeight.bold, color: Colors.white))
                 ]),
               ),
               Text(
                 "CRM 1234/5",
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyText2
-                    .copyWith(color: Colors.white),
+                style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white),
               ),
             ],
           ),
@@ -66,26 +57,15 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             RichText(
-              text: TextSpan(children: <TextSpan>[
-                TextSpan(
-                    text: data.firstName,
-                    style: Theme.of(context).textTheme.headline5.copyWith(
-                        fontWeight: FontWeight.bold, color: Colors.white))
-              ]),
+              text: TextSpan(children: <TextSpan>[TextSpan(text: data.firstName, style: Theme.of(context).textTheme.headline5.copyWith(fontWeight: FontWeight.bold, color: Colors.white))]),
             ),
             Text(
               "CRM 1234/5",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyText2
-                  .copyWith(color: Colors.white),
+              style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white),
             ),
             Text(
               data.email,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyText2
-                  .copyWith(color: Colors.white),
+              style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white),
             ),
             Divider()
           ],
@@ -101,9 +81,12 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
         future: authService.myself(),
         builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
           if (snapshot.hasData) {
-            return widget.expanded
-                ? buildExpanded(context, snapshot.data)
-                : buildCollapsed(context, snapshot.data);
+            return widget.expanded ? buildExpanded(context, snapshot.data) : buildCollapsed(context, snapshot.data);
+          }
+
+          if (snapshot.hasError) {
+            authService.logout();
+            // Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Login()));
           }
 
           return Container();

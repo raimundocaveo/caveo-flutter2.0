@@ -70,9 +70,11 @@ class DateFormatUtils {
   }
 
   static String monthAbbr(String date) {
+     
     try{
       initializeDateFormatting("pt-BR");
       DateTime dateTime = DateTime.parse(date);
+     
       return StringUtils.capitalize(DateFormat.MMM("pt-BR").format(dateTime).toString());
     } catch (e) {
       print(e);

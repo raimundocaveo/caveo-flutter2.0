@@ -19,3 +19,4 @@ app.keyPath=/path/to/key/caveo.jks
 app.keyPassword=KEY_PASS
 app.keyStorePassword=KEY_STORE_PASS
 ```
+

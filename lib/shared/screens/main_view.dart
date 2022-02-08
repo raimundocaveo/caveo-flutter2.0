@@ -40,7 +40,16 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
 
   void prepareCacheCheckHasEmpresa() async {
     print('--- - prepareCacheCheckHasEmpresa rodou');
-    var mySelf = await authService.myself();
+    
+    try {
+      var mySelf = await authService.myself();
+    } catch (e) {
+      // authService
+      print('XXX');
+      print('XXX '+e.toString());
+      // authService.logout();
+      // Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Login()));
+    }
   }
 
   Future<bool> checkHasEmpresaV2() async {

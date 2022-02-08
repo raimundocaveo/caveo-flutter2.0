@@ -20,7 +20,7 @@ class FaturaService extends HttpEntityService<Fatura> {
   }
 
   Future<List<FaturasPorMes>> fetchPorMes({QueryParameters params}) async {
-    Request request = await prepareRequest("/fatura/por-mes");
+    Request request = await prepareRequest("fatura/por-mes");
     dynamic response = await client.getSimple(request);
     List<dynamic> rawList = response.data['data'] ?? [];
     List<FaturasPorMes> rows = (rawList.map((item) => FaturasPorMes.fromJson(item)).toList());
