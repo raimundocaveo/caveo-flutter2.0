@@ -47,6 +47,7 @@ class FaturamentoGeralChart extends StatelessWidget {
   }
 
   List<Widget> _buildIndicator() {
+ 
     return data.map<Widget>((element) {
       return Indicator(
         color: element.color,

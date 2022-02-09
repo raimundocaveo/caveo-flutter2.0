@@ -144,13 +144,14 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
 
   Widget _buildCharts(BuildContext context) {
     return Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
-      AnalyticsService service =
-          Provider.of<AnalyticsService>(context, listen: false);
-
+      AnalyticsService service = Provider.of<AnalyticsService>(context, listen: false);
+      print('\n xxx filter.toQueryParameters()='+filter.toQueryParameters().toString());
       return FutureBuilder(
         future: service.faturamentoPorMes(params: filter.toQueryParameters()),
         builder: (BuildContext context,
             AsyncSnapshot<FaturamentoAnalytics> snapshot) {
+              print('xxx trecho rodou start='+filter.start.toString());
+              print('xxx trecho rodou end='+filter.end.toString());
           if (snapshot.hasError)
             return ErrorState.generic(error: snapshot.error);
 

@@ -160,7 +160,7 @@ class ServicosMainState extends State<ServicosMain>
           final item = items[index];
           return CardButton(
             icon: Text(
-              item.formattedMonthAbbr,
+              item.formattedMonthAbbr ?? 'XXX',
               style: TextStyle(color: Color(0xFF0090FF)),
             ),
             labelText: item.formattedMonth,

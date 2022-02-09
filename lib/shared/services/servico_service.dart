@@ -1,8 +1,8 @@
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/repositories/apiclient.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/repositories/request.dart';
-import 'package:caveo/shared/services/http_entity_service.dart';
+import '../models/servico_model.dart';
+import '../repositories/apiclient.dart';
+import '../repositories/query_parameters.dart';
+import '../repositories/request.dart';
+import 'http_entity_service.dart';
 
 class ServicoService extends HttpEntityService<Servico> {
   ServicoService({ApiClient client})
@@ -15,6 +15,7 @@ class ServicoService extends HttpEntityService<Servico> {
   Future<List<ServicosPorMes>> fetchPorMes({QueryParameters params}) async {
     Request request = await prepareRequest("/servico/por-mes");
     dynamic response = await client.getSimple(request);
+
     List<dynamic> rawList = response.data['data'] ?? [];
     List<ServicosPorMes> rows =
         (rawList.map((item) => ServicosPorMes.fromJson(item)).toList());
