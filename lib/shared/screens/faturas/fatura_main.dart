@@ -1,15 +1,16 @@
-import 'package:caveo/shared/components/card_button.dart';
-import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/components/error_state.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/fatura_model.dart';
-import 'package:caveo/shared/screens/faturas/fatura_list.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_review.dart';
-import 'package:caveo/shared/screens/forms/fatura/faturar_form.dart';
-import 'package:caveo/shared/services/fatura_service.dart';
-import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../components/card_button.dart';
+import '../../components/empty_state.dart';
+import '../../components/error_state.dart';
+import '../../icons/caveo_icons_icons.dart';
+import '../../models/fatura_model.dart';
+import '../../services/fatura_service.dart';
+import '../../utils/gradients.dart';
+import '../forms/fatura/fatura_review.dart';
+import '../forms/fatura/faturar_form.dart';
+import 'fatura_list.dart';
 
 class FaturaMain extends StatefulWidget {
   FaturaMain({Key key}) : super(key: key);
@@ -25,7 +26,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
 
     return Scaffold(
       floatingActionButton: Padding(
-        padding: EdgeInsets.only(bottom: 0.0, top: 12.0),
+        padding: EdgeInsets.only(top: 12.0),
         child: FloatingActionButton(
           child: new Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
@@ -40,8 +41,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        actions: <Widget>[],
-        title: Text("Faturar"),
+        title: Text('Faturar'),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

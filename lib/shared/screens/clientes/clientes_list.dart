@@ -24,9 +24,9 @@ class ClientesListState extends State<ClientesList>
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: Padding(
-        padding: EdgeInsets.only(bottom: 0.0, top: 12.0),
+        padding: EdgeInsets.only(top: 12.0),
         child: FloatingActionButton(
-          child: new Icon(Icons.add),
+          child: Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
             Navigator.push(context,
@@ -39,8 +39,7 @@ class ClientesListState extends State<ClientesList>
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        actions: <Widget>[],
-        title: Text("Clientes"),
+        title: Text('Clientes'),
       ),
       body: buildClienteList(context),
     );
@@ -62,6 +61,7 @@ class ClientesListState extends State<ClientesList>
   Widget listBuilder(ClienteService service) {
     Map<String, dynamic> filterParams = {};
     QueryParameters params = QueryParameters(params: filterParams);
+
     return FutureBuilder<List<Cliente>>(
         future: service.list(params: params),
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {

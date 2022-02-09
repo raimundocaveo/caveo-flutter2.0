@@ -18,7 +18,8 @@ class ServicosMain extends StatefulWidget {
   ServicosMainState createState() => ServicosMainState();
 }
 
-class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixin {
+class ServicosMainState extends State<ServicosMain>
+    with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,7 +29,8 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           child: new Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
+            Navigator.push(context,
+                MaterialPageRoute(builder: (context) => ServicoTipoForm()));
           },
         ),
       ),
@@ -37,15 +39,6 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        actions: <Widget>[
-          IconButton(
-            onPressed: () {},
-            icon: Icon(
-              Icons.search,
-              color: Colors.white,
-            ),
-          ),
-        ],
         title: Text("Serviços"),
       ),
       body: Consumer<ServicoService>(builder: (_, service, child) {
@@ -75,7 +68,8 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               );
             } else {
               return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
+                message:
+                    'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
                 onRefresh: () async {
                   await service.refresh();
                 },
@@ -107,15 +101,19 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         });
   }
 
-  Widget _buildListCard(BuildContext context, {String title, Widget child, bool expand = true}) {
+  Widget _buildListCard(BuildContext context,
+      {String title, Widget child, bool expand = true}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16).copyWith(bottom: 0),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16)
+          .copyWith(bottom: 0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            child: Text(title, style: Theme.of(context).textTheme.caption.copyWith(fontSize: 16)),
+            child: Text(title,
+                style:
+                    Theme.of(context).textTheme.caption.copyWith(fontSize: 16)),
             margin: const EdgeInsets.only(bottom: 4),
           ),
           expand ? Expanded(child: child) : child
@@ -134,7 +132,11 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           subtitleText: item.cliente != null ? item.cliente.nome : '...',
           // subtitleText: 'NOME CLIENTE', //
           onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoReview(servico: item, enableSubmit: false)));
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        ServicoReview(servico: item, enableSubmit: false)));
           },
         );
 

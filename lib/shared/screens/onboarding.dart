@@ -38,14 +38,16 @@ class OnboardingState extends State<Onboarding> {
   void goToMainView(BuildContext context) async {
     final storage = Provider.of<StorageService>(context, listen: false);
     await storage.setValue(key: "onboard_showed", value: true);
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Login()));
+    Navigator.pushReplacement(
+        context, MaterialPageRoute(builder: (context) => Login()));
   }
 
   void nextPage(BuildContext context) {
     if (currentIndex == 2) {
       goToMainView(context);
     } else {
-      _pageController.nextPage(duration: Duration(milliseconds: 400), curve: Curves.easeInOutQuad);
+      _pageController.nextPage(
+          duration: Duration(milliseconds: 400), curve: Curves.easeInOutQuad);
     }
   }
 
@@ -78,15 +80,31 @@ class OnboardingState extends State<Onboarding> {
                 onPageChanged: onChangedFunction,
                 controller: _pageController,
                 children: <Widget>[
-                  buildOnboardingPage(context, "assets/onboarding_01.png", "Controle seus serviços", "Tome nota de todos os seus serviços e clientes. Chega de planilhas extensas!"),
-                  buildOnboardingPage(context, "assets/onboarding_02.png", "Acompanhe seu faturamento", "Veja os detalhes dos seus pagamentos e faturas mensais."),
-                  buildOnboardingPage(context, "assets/onboarding_03.png", "Bem-vindo ao Caveo", "Agora você pode ter toda a sua contabilidade na palma da mão."),
+                  buildOnboardingPage(
+                      context,
+                      "assets/onboarding_01.png",
+                      "Controle seus serviços",
+                      "Tome nota de todos os seus serviços e clientes. Chega de planilhas extensas!"),
+                  buildOnboardingPage(
+                      context,
+                      "assets/onboarding_02.png",
+                      "Acompanhe seu faturamento",
+                      "Veja os detalhes dos seus pagamentos e faturas mensais."),
+                  buildOnboardingPage(
+                      context,
+                      "assets/onboarding_03.png",
+                      "Bem-vindo ao Caveo",
+                      "Agora você pode ter toda a sua contabilidade na palma da mão."),
                 ],
               ),
             ),
             buildIndicatorRow(),
             GradientButton(
-              child: Text("Continuar", style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white)),
+              child: Text("Continuar",
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyText2
+                      .copyWith(color: Colors.white)),
               startColor: Theme.of(context).primaryColor,
               endColor: Theme.of(context).colorScheme.secondary,
               onPressed: () {
@@ -99,7 +117,8 @@ class OnboardingState extends State<Onboarding> {
     );
   }
 
-  Widget buildOnboardingPage(BuildContext context, String imagePath, String title, String body) {
+  Widget buildOnboardingPage(
+      BuildContext context, String imagePath, String title, String body) {
     return Column(
       children: <Widget>[
         AspectRatio(
@@ -109,7 +128,13 @@ class OnboardingState extends State<Onboarding> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
           child: Column(
-            children: [Text(title, style: Theme.of(context).textTheme.headline5), SizedBox(height: 16.0), Text(body, textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle2)],
+            children: [
+              Text(title, style: Theme.of(context).textTheme.headline5),
+              SizedBox(height: 16.0),
+              Text(body,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.subtitle2)
+            ],
           ),
         ),
       ],
