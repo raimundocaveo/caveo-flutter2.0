@@ -50,28 +50,28 @@ class _EmpresaFormState extends State<EmpresaForm>
   CEPInfo cepInfo;
 
   final cpfcnpjFormatter = MaskTextInputFormatter(
-      mask: '###.###.###-###', filter: {"#": RegExp(r'[0-9]')});
+      mask: '###.###.###-###', filter: {'#': RegExp(r'[0-9]')});
 
   final cepFormatter = MaskTextInputFormatter(
-      mask: '#####-###', filter: {"#": RegExp(r'[0-9]')});
+      mask: '#####-###', filter: {'#': RegExp(r'[0-9]')});
 
   final phoneFormatter = MaskTextInputFormatter(
-      mask: '(##) ##########', filter: {"#": RegExp(r'[0-9]')});
+      mask: '(##) ##########', filter: {'#': RegExp(r'[0-9]')});
 
-  final checkChar = new RegExp(r'[a-zA-Z]+');
-  final checkNum = new RegExp(r'[0-9]+');
+  final checkChar = RegExp(r'[a-zA-Z]+');
+  final checkNum = RegExp(r'[0-9]+');
 
   @override
   void initState() {
     super.initState();
-    documentoController = new TextEditingController();
-    nomeResponsavelController = new TextEditingController();
-    telefoneController = new TextEditingController();
-    emailController = new TextEditingController();
-    cepController = new TextEditingController();
-    numeroController = new TextEditingController();
-    complementoController = new TextEditingController();
-    inscricaoMunicipalController = new TextEditingController();
+    documentoController = TextEditingController();
+    nomeResponsavelController = TextEditingController();
+    telefoneController = TextEditingController();
+    emailController = TextEditingController();
+    cepController = TextEditingController();
+    numeroController = TextEditingController();
+    complementoController = TextEditingController();
+    inscricaoMunicipalController = TextEditingController();
   }
 
   @override

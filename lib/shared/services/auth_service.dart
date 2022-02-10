@@ -1,11 +1,17 @@
-import 'package:caveo/shared/models/usuario_model.dart';
-import 'package:caveo/shared/models/myself_model.dart';
-import 'package:caveo/shared/repositories/apiclient.dart';
-import 'package:caveo/shared/repositories/request.dart';
-import 'package:caveo/shared/services/storage_service.dart';
 import 'package:dio/dio.dart';
 
-enum AuthenticationStatus { connected, never_connected, not_authorized, unknown }
+import '../models/myself_model.dart';
+import '../models/usuario_model.dart';
+import '../repositories/apiclient.dart';
+import '../repositories/request.dart';
+import 'storage_service.dart';
+
+enum AuthenticationStatus {
+  connected,
+  never_connected,
+  not_authorized,
+  unknown
+}
 
 class AuthService {
   ApiClient client;
@@ -15,13 +21,16 @@ class AuthService {
   AuthService({this.client});
 
   Future<dynamic> register(Usuario usuario) async {
-    Request request = Request(resource: "auth/register", body: usuario.toJson());
+    Request request =
+        Request(resource: "auth/register", body: usuario.toJson());
     Response response = await client.post(request);
     return response;
   }
 
   Future<dynamic> login(String username, String password) async {
-    Request request = Request(resource: "auth/login", body: {"username": username, "password": password});
+    Request request = Request(
+        resource: "auth/login",
+        body: {"username": username, "password": password});
     Response response = await client.post(request);
 
     if (response.statusCode == 200) {
@@ -35,7 +44,10 @@ class AuthService {
 
   Future<dynamic> changePassword(String password) async {
     String accessToken = "Bearer ${await AuthService.accessToken()}";
-    Request request = Request(resource: "auth/change-password", headers: {"Authorization": accessToken}, body: {"new": password});
+    Request request = Request(
+        resource: "auth/change-password",
+        headers: {"Authorization": accessToken},
+        body: {"new": password});
     Response response = await client.post(request);
 
     return response;
@@ -45,7 +57,8 @@ class AuthService {
     if (_myselfCache != null && !force) return _myselfCache;
 
     String accessToken = "Bearer ${await AuthService.accessToken()}";
-    Request request = Request(resource: "auth/myself", headers: {"Authorization": accessToken});
+    Request request = Request(
+        resource: "auth/myself", headers: {"Authorization": accessToken});
     Response response = await client.getSimple(request);
 
     if (response.statusCode == 200) {
@@ -65,19 +78,18 @@ class AuthService {
   }
 
   Future<dynamic> passwordReset(String email) {
-    Request request = Request(resource: "auth/password-reset", body: {"email": email});
+    Request request =
+        Request(resource: "auth/password-reset", body: {"email": email});
     return client.post(request);
   }
 
   Future<dynamic> verify({String token}) async {
-    print('verify RODOU token=$token');
     final _token = token ?? await accessToken();
     Request request = Request(resource: "auth/verify", body: {"token": _token});
     return client.post(request);
   }
 
   Future<bool> isAuthenticated() async {
-    print('isAuthenticated RODOU');
     try {
       final token = await accessToken();
       print('isAuthenticated token=$token');
@@ -92,7 +104,8 @@ class AuthService {
 
   Future<dynamic> refresh() async {
     final refresh = await refreshToken();
-    Request request = Request(resource: "auth/refresh", body: {"refresh": refresh});
+    Request request =
+        Request(resource: "auth/refresh", body: {"refresh": refresh});
     Response response = await client.post(request);
 
     if (response.statusCode == 200) {

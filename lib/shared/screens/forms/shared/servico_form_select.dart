@@ -60,7 +60,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                           hintText: 'busque por nome',
                           prefixIcon: IconButton(
                             onPressed: () {},
-                            icon: Icon(Icons.search),
+                            icon: const Icon(Icons.search),
                           ),
                         ),
                       ))
@@ -85,7 +85,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
             final items = snapshot.data;
-            if (items.length > 0) {
+            if (items.isNotEmpty) {
               populateSelected(items);
               return RefreshIndicator(
                   onRefresh: () async {
@@ -105,9 +105,8 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
               );
             }
           } else {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[CircularProgressIndicator()],
+            return const Center(
+              child: CircularProgressIndicator(),
             );
           }
         });
@@ -120,11 +119,10 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   Widget buildServicoButtonList(
       AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
     final items = snapshot.data;
-
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.separated(
-        separatorBuilder: (_, __) => Divider(),
+        separatorBuilder: (_, __) => const Divider(),
         itemCount: items.length,
         itemBuilder: (BuildContext context, int index) {
           final servico = items[index];
@@ -147,10 +145,10 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   }
 
   Widget _buildFloatingActionButton(BuildContext context) {
-    final disabled = selected == null || selected.length == 0;
+    final disabled = selected == null || selected.isEmpty;
     return widget.floatingActionButton ??
         Container(
-            padding: EdgeInsets.only(left: 32),
+            padding: const EdgeInsets.only(left: 32),
             child: RoundedButton(
                 disabled: disabled,
                 label: 'Continuar',

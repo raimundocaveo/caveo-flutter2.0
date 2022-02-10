@@ -23,7 +23,8 @@ class ClienteFormSelect extends StatefulWidget {
 }
 
 class _ClienteFormSelectState extends State<ClienteFormSelect> {
-  TextEditingController _filterInputText = TextEditingController(text: '');
+  final TextEditingController _filterInputText =
+      TextEditingController(text: '');
   Map<String, dynamic> filterParams = {};
 
   @override
@@ -60,12 +61,12 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                           child: TextFormField(
                         controller: _filterInputText,
                         textInputAction: TextInputAction.search,
-                        onFieldSubmitted: (_) => _filterFunctionSetState(),
+                        onFieldSubmitted: (_) => _filterFunctionSetState,
                         decoration: InputDecoration(
                             hintText: 'busque por nome',
                             prefixIcon: IconButton(
-                              onPressed: () => _filterFunctionSetState(),
-                              icon: Icon(Icons.search),
+                              onPressed: _filterFunctionSetState,
+                              icon: const Icon(Icons.search),
                             ),
                             suffixIcon: IconButton(
                               onPressed: () {
@@ -74,14 +75,14 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                                     MaterialPageRoute(
                                         builder: (context) => ClienteForm()));
                               },
-                              icon: Icon(Icons.add),
+                              icon: const Icon(Icons.add),
                             )),
                       ))
                     ],
                   ),
                 ),
                 Expanded(flex: 30, child: listRecentsBuilder(service)),
-                Divider(
+                const Divider(
                   thickness: 1,
                 ),
                 Expanded(flex: 70, child: listClientsBuilder(service)),
@@ -104,13 +105,13 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
           if (snapshot.hasData) {
             final items = snapshot.data;
-            if (items.length > 0) {
+            if (items.isNotEmpty) {
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(25, 20, 25, 0),
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
                       'Mais recentes',
                       style: TextStyle(
@@ -133,13 +134,13 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
           if (snapshot.hasData) {
             final items = snapshot.data;
-            if (items.length > 0) {
+            if (items.isNotEmpty) {
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(25, 20, 25, 0),
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
                       'Outros clientes',
                       style: TextStyle(
@@ -164,7 +165,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
               );
             }
           } else {
-            return Center(
+            return const Center(
               child: CircularProgressIndicator(),
             );
           }
@@ -173,13 +174,13 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
 
   Widget buildClienteButtonList(
       AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 6.0),
-      child: ListView.separated(
-        separatorBuilder: (_, __) => Divider(),
-        itemCount: snapshot.data.length,
-        itemBuilder: (BuildContext context, int index) {
-          return ClienteButton(
+    return ListView.separated(
+      separatorBuilder: (_, __) => const Divider(thickness: 1),
+      itemCount: snapshot.data.length,
+      itemBuilder: (BuildContext context, int index) {
+        return Padding(
+          padding: const EdgeInsets.only(top: 8, bottom: 8),
+          child: ClienteButton(
             nome: snapshot.data[index].nome,
             descricao: snapshot.data[index].tipoPessoaDescricao,
             onPressed: () {
@@ -187,9 +188,9 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                 widget.onSelected(snapshot.data[index]);
               }
             },
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

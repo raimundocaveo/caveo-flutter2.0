@@ -1,14 +1,15 @@
-import 'package:caveo/shared/components/date_filter.dart';
-import 'package:caveo/shared/components/error_state.dart';
-import 'package:caveo/shared/components/page_indicator.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/faturamento_analytics_model.dart';
-import 'package:caveo/shared/providers/analytics_filter_provider.dart';
-import 'package:caveo/shared/screens/faturamento/charts/faturamento_geral_widget.dart';
-import 'package:caveo/shared/screens/faturamento/charts/faturamento_por_mes_widget.dart';
-import 'package:caveo/shared/services/analytics_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../components/date_filter.dart';
+import '../../components/error_state.dart';
+import '../../components/page_indicator.dart';
+import '../../icons/caveo_icons_icons.dart';
+import '../../models/faturamento_analytics_model.dart';
+import '../../providers/analytics_filter_provider.dart';
+import '../../services/analytics_service.dart';
+import 'charts/faturamento_geral_widget.dart';
+import 'charts/faturamento_por_mes_widget.dart';
 
 class FaturamentoDashboardCard extends StatefulWidget {
   @override
@@ -144,14 +145,16 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
 
   Widget _buildCharts(BuildContext context) {
     return Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
-      AnalyticsService service = Provider.of<AnalyticsService>(context, listen: false);
-      print('\n xxx filter.toQueryParameters()='+filter.toQueryParameters().toString());
+      AnalyticsService service =
+          Provider.of<AnalyticsService>(context, listen: false);
+      print('\n xxx filter.toQueryParameters()=' +
+          filter.toQueryParameters().toString());
       return FutureBuilder(
         future: service.faturamentoPorMes(params: filter.toQueryParameters()),
         builder: (BuildContext context,
             AsyncSnapshot<FaturamentoAnalytics> snapshot) {
-              print('xxx trecho rodou start='+filter.start.toString());
-              print('xxx trecho rodou end='+filter.end.toString());
+          print('xxx trecho rodou start=' + filter.start.toString());
+          print('xxx trecho rodou end=' + filter.end.toString());
           if (snapshot.hasError)
             return ErrorState.generic(error: snapshot.error);
 

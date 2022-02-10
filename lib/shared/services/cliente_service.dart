@@ -22,11 +22,11 @@ class ClienteService extends HttpEntityService<Cliente> {
     return (rawList.map((item) => fromJson(item)).toList());
   }
 
-  Future<List<Cliente>> fetchAllClient({QueryParameters params}) async {
+  Future<List<Cliente>> fetchAllClient() async {
     Request request = await prepareRequest('/servico/clientes');
     dynamic response = await client.getSimple(request);
-
     List<dynamic> rawList = response.data['data'];
+
     return (rawList.map((item) => fromJson(item)).toList());
   }
 
@@ -38,7 +38,7 @@ class ClienteService extends HttpEntityService<Cliente> {
   }
 
   void removeAll() {
-    this.state = null;
+    state = null;
     notifyListeners();
   }
 }

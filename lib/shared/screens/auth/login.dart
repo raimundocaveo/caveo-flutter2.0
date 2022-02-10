@@ -1,14 +1,15 @@
-import 'package:caveo/shared/components/gradient_button.dart';
-import 'package:caveo/shared/screens/auth/reset-password.dart';
-import 'package:caveo/shared/screens/forms/registro/registro_form.dart';
-import 'package:caveo/shared/screens/main_view.dart';
-import 'package:caveo/shared/services/auth_service.dart';
-import 'package:caveo/shared/utils/input.dart';
-import 'package:caveo/shared/utils/validators.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
+
+import '../../components/gradient_button.dart';
+import '../../services/auth_service.dart';
+import '../../utils/input.dart';
+import '../../utils/validators.dart';
+import '../forms/registro/registro_form.dart';
+import '../main_view.dart';
+import 'reset-password.dart';
 
 class Login extends StatefulWidget {
   @override
@@ -28,7 +29,8 @@ class LoginState extends State<Login> {
   TextEditingController passwordFieldController = TextEditingController();
   TextEditingController recoveryController = TextEditingController();
 
-  String username, password;
+  String username;
+  String password;
 
   @override
   Widget build(BuildContext context) {
@@ -36,11 +38,12 @@ class LoginState extends State<Login> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).backgroundColor,
         elevation: 0,
-        iconTheme: IconThemeData(color: Theme.of(context).textTheme.bodyText1.color),
+        iconTheme:
+            IconThemeData(color: Theme.of(context).textTheme.bodyText1.color),
       ),
       body: Stack(
         children: [
-          Image(
+          const Image(
             image: AssetImage("assets/login.png"),
           ),
           _buildFormLayout(context),
@@ -59,30 +62,33 @@ class LoginState extends State<Login> {
           ),
           margin: EdgeInsets.zero,
           child: Padding(
-            padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 16.0, bottom: 16.0),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              SingleChildScrollView(
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Acesse sua conta",
-                        style: Theme.of(context).textTheme.headline6,
+            padding: const EdgeInsets.only(
+                left: 24.0, right: 24.0, top: 16.0, bottom: 16.0),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SingleChildScrollView(
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Acesse sua conta",
+                            style: Theme.of(context).textTheme.headline6,
+                          ),
+                          SizedBox(height: 32.0),
+                          _buildUsernameField(),
+                          SizedBox(height: 24.0),
+                          _buildPasswordField(),
+                          _buildForgotPasswordButton(),
+                          _buildLoginButton(context),
+                          _buildRegisterButton()
+                        ],
                       ),
-                      SizedBox(height: 32.0),
-                      _buildUsernameField(),
-                      SizedBox(height: 24.0),
-                      _buildPasswordField(),
-                      _buildForgotPasswordButton(),
-                      _buildLoginButton(context),
-                      _buildRegisterButton()
-                    ],
-                  ),
-                ),
-              )
-            ]),
+                    ),
+                  )
+                ]),
           ),
         ),
       ],
@@ -113,7 +119,8 @@ class LoginState extends State<Login> {
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text("Um email será enviado com o link de recuperação de senha."),
+                Text(
+                    "Um email será enviado com o link de recuperação de senha."),
                 SizedBox(height: 16.0),
                 ClearableInput(
                   onCleared: () {
@@ -146,12 +153,14 @@ class LoginState extends State<Login> {
                 child: Text("OK"),
                 onPressed: () async {
                   if (_recoveryFormKey.currentState.validate() == true) {
-                    final authService = Provider.of<AuthService>(context, listen: false);
+                    final authService =
+                        Provider.of<AuthService>(context, listen: false);
 
                     Navigator.of(context).pop();
                     _recoveryFormKey.currentState.save();
 
-                    await authService.passwordReset(recoveryController.text.trim());
+                    await authService
+                        .passwordReset(recoveryController.text.trim());
                   }
                 },
               ),
@@ -171,7 +180,8 @@ class LoginState extends State<Login> {
           style: TextButton.styleFrom(primary: Colors.black),
           child: Text("Cadastre-se"),
           onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => RegistroForm()));
+            Navigator.push(context,
+                MaterialPageRoute(builder: (context) => RegistroForm()));
           },
         )
       ],
@@ -183,9 +193,14 @@ class LoginState extends State<Login> {
       borderRadius: BorderRadius.circular(32.0),
       child: loginProgress
           ? FittedBox(
-              child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
+              child: SpinKitThreeBounce(
+                  size: 30, color: Colors.white.withAlpha(100)),
             )
-          : Text("Entrar", style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white)),
+          : Text("Entrar",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyText2
+                  .copyWith(color: Colors.white)),
       startColor: Theme.of(context).primaryColor,
       endColor: Theme.of(context).colorScheme.secondary,
       onPressed: () async {
@@ -238,11 +253,18 @@ class LoginState extends State<Login> {
         if (response.statusCode == 200) {
           // print('response.reset_pass' + response.data?.reset_pass.toString());
           // print('response.data=' + response.data.toString());
-          print('response.data[\'reset_data\']=' + response.data['reset_pass'].toString());
+          print('response.data[\'reset_data\']=' +
+              response.data['reset_pass'].toString());
           if (response.data['reset_pass'] == true) {
-            Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => ResetPassword()), (r) => false);
+            Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (context) => ResetPassword()),
+                (r) => false);
           } else {
-            Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => MainView()), (r) => false);
+            Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (context) => MainView()),
+                (r) => false);
           }
         }
       } catch (e) {
@@ -260,7 +282,8 @@ class LoginState extends State<Login> {
         context: context,
         builder: (context) => AlertDialog(
               title: Text("Dados de login incorretos"),
-              content: Text("Verifique se o nome de usuário e senha estão corretos"),
+              content:
+                  Text("Verifique se o nome de usuário e senha estão corretos"),
               actions: [
                 TextButton(
                   style: TextButton.styleFrom(
