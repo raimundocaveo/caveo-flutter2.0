@@ -8,7 +8,6 @@ class AnalyticsService extends HttpEntityService<FaturamentoAnalytics> {
   AnalyticsService({ApiClient client}) : super(client: client, resource: "/fatura");
  
   Future<FaturamentoAnalytics> faturamentoPorMes({QueryParameters params}) async {
-    print('xxx get analytics params='+params.toString());
     Request request = await prepareRequest("fatura/por-mes", params: params);
     dynamic response = await client.getSimple(request);
  
