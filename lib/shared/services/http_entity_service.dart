@@ -1,10 +1,11 @@
-import 'package:caveo/shared/models/model.dart';
-import 'package:caveo/shared/repositories/apiclient.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/repositories/request.dart';
-import 'package:caveo/shared/services/auth_service.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+
+import '../models/model.dart';
+import '../repositories/apiclient.dart';
+import '../repositories/query_parameters.dart';
+import '../repositories/request.dart';
+import 'auth_service.dart';
 
 abstract class HttpEntityResponseBase<T extends Model> {
   Response originalReponse;
@@ -12,12 +13,12 @@ abstract class HttpEntityResponseBase<T extends Model> {
   HttpEntityResponseBase({@required this.originalReponse});
 
   bool get ok {
-    int statusCode = this.originalReponse.statusCode ?? 0;
+    int statusCode = originalReponse.statusCode ?? 0;
     return statusCode >= 200 && statusCode < 300;
   }
 
   dynamic get rawData {
-    return this.originalReponse.data;
+    return originalReponse.data;
   }
 }
 
@@ -48,18 +49,15 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   QueryParameters lastUsedParameters;
 
   dynamic tokens() async {
-    final accessToken = "Bearer ${await AuthService.accessToken()}";
+    final accessToken = 'Bearer ${await AuthService.accessToken()}';
     return accessToken;
   }
 
   Future<List<T>> list({QueryParameters params}) async {
-    if (this.state.isEmpty ||
-        (params != null &&
-            lastUsedParameters != null &&
-            !params.equals(lastUsedParameters))) {
+    if (state.isEmpty || (params != null && lastUsedParameters != null && !params.equals(lastUsedParameters))) {
       await fetch(params);
     }
-    return this.state;
+    return state;
   }
 
   refresh({QueryParameters params}) async {
@@ -67,7 +65,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   void printWrapped(String text) {
-    final pattern = new RegExp('.{1,501}');
+    final pattern = RegExp('.{1,501}');
     pattern.allMatches(text).forEach((match) => print(match.group(0)));
   }
 
@@ -75,11 +73,11 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
       {QueryParameters params,
       Map<String, String> headers,
       dynamic body}) async {
-    dynamic accessToken = await this.tokens();
+    dynamic accessToken = await tokens();
 
     if (params != null && params.length() > 0) {
       lastUsedParameters = params;
-      resource += "?${params.formatted()}";
+      resource += '?${params.formatted()}';
     }
 
     Map<String, String> _headers = {"Authorization": accessToken};
@@ -89,25 +87,27 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   Future<List<T>> fetchData({QueryParameters params}) async {
-    String requestUrl = this.resource;
+    String requestUrl = resource;
     Request request = await prepareRequest(requestUrl, params: params);
     dynamic response = await client.getAll(request);
 
     List<dynamic> rawList = response['data'];
-    this.state = (rawList.map((item) => fromJson(item)).toList());
+    state = (rawList.map((item) => fromJson(item)).toList());
+
+
 
     return (rawList.map((item) => fromJson(item)).toList());
   }
 
   Future fetch(QueryParameters params) async {
-    this.state = await fetchData(params: params);
-    if (this.state.isNotEmpty) {
+    state = await fetchData(params: params);
+    if (state.isNotEmpty) {
       notifyListeners();
     }
   }
 
   Future<T> find(String id) async {
-    Request request = await prepareRequest(this.resource);
+    Request request = await prepareRequest(resource);
     dynamic response = await client.getById(request, id);
     return fromJson(response.data);
   }
@@ -138,7 +138,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   Future<HttpEntityResponse> _doCreate(T entity) async {
     Request request =
-        await prepareRequest(this.resource, body: entity.toJson());
+        await prepareRequest(resource, body: entity.toJson());
     Response response = await client.post(request);
     return HttpEntityResponse(
         originalReponse: response, entity: fromJson(response.data));
@@ -152,21 +152,20 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   update(T entity, {dynamic body}) async {
     Request request =
-        await prepareRequest(this.resource, body: body ?? entity.toJson());
+        await prepareRequest(resource, body: body ?? entity.toJson());
     return client.put(request, entity.id);
   }
 
   patch(T entity, {dynamic body}) async {
     Request request =
-        await prepareRequest(this.resource, body: body ?? entity.toJson());
+        await prepareRequest(resource, body: body ?? entity.toJson());
     return client.patch(request, entity.id);
   }
 
   delete(String id) async {
-    Request request = await prepareRequest(this.resource);
+    Request request = await prepareRequest(resource);
     Response response = await client.delete(request, id);
-    print(response.statusCode);
-    print("im gayt");
+    //print(response.statusCode);
     if (response.statusCode == 204) {
       commitDelete(id);
     }
