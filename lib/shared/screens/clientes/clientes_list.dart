@@ -1,18 +1,20 @@
-import 'package:caveo/shared/components/cliente_button.dart';
-import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/models/cliente_model.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/screens/cliente_detail.dart';
-import 'package:caveo/shared/screens/forms/cliente/cliente_form.dart';
-import 'package:caveo/shared/services/cliente_service.dart';
-import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../components/cliente_button.dart';
+import '../../components/empty_state.dart';
+import '../../models/cliente_model.dart';
+import '../../repositories/query_parameters.dart';
+import '../../services/cliente_service.dart';
+import '../../utils/app_text_styles.dart';
+import '../../utils/gradients.dart';
+import '../cliente_detail.dart';
+import '../forms/cliente/cliente_form.dart';
 
 class ClientesList extends StatefulWidget {
   final Map<String, dynamic> filterParams;
 
-  ClientesList({Key key, this.filterParams}) : super(key: key);
+  const ClientesList({Key key, this.filterParams}) : super(key: key);
 
   @override
   ClientesListState createState() => ClientesListState();
@@ -23,9 +25,9 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: Padding(
-        padding: EdgeInsets.only(top: 12.0),
+        padding: const EdgeInsets.only(top: 12.0),
         child: FloatingActionButton(
-          child: Icon(Icons.add),
+          child: const Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
             Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteForm()));
@@ -37,7 +39,7 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text('Clientes'),
+        title: Text('Clientes',  style: TextStyles.appbar_text,),
       ),
       body: buildClienteList(context),
     );
@@ -80,13 +82,11 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
               );
             }
           } else if (snapshot.hasError) {
-            // return ErrorState();
-            return Container();
+            return const Center(child: Text('FALHA'),);
           } else {
             return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[CircularProgressIndicator()],
+              children:const <Widget>[ CircularProgressIndicator()],
             );
           }
         });
@@ -97,12 +97,10 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
   }
 
   Widget buildClienteButtonList(AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
-    print('RODOU ESSA PARTE');
-    print(snapshot.toString());
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.separated(
-        separatorBuilder: (_, __) => Divider(),
+        separatorBuilder: (_, __) => const Divider(),
         itemCount: snapshot.data.length,
         itemBuilder: (BuildContext context, int index) {
           try {

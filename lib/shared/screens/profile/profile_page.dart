@@ -1,12 +1,14 @@
-import 'package:caveo/shared/components/user_profile_widget.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/screens/auth/login.dart';
-import 'package:caveo/shared/screens/clientes/clientes_list.dart';
-import 'package:caveo/shared/screens/forms/empresa/empresa_form.dart';
-import 'package:caveo/shared/services/auth_service.dart';
-import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../components/user_profile_widget.dart';
+import '../../icons/caveo_icons_icons.dart';
+import '../../services/auth_service.dart';
+import '../../utils/app_text_styles.dart';
+import '../../utils/gradients.dart';
+import '../auth/login.dart';
+import '../clientes/clientes_list.dart';
+import '../forms/empresa/empresa_form.dart';
 
 class ProfilePage extends StatefulWidget {
   @override
@@ -25,19 +27,20 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   final List<dynamic> menuItens = [
-    {"label": "Notificacoes", "description": "Deseja receber notificacoes do aplicativo?", "menu": Menu.NOTIFICACOES},
-    {"label": "Minha conta", "icon": CaveoIcons.conta, "menu": Menu.MINHA_CONTA},
-    {"label": "Pagamentos", "icon": CaveoIcons.cartao, "menu": Menu.PAGAMENTOS},
-    {"label": "Clientes", "icon": CaveoIcons.clientes, "menu": Menu.CLIENTES},
-    {"label": "Certificado", "icon": CaveoIcons.quality, "menu": Menu.CERTIFICADO},
-    {"label": "Encerrar sessão", "icon": CaveoIcons.sair, "menu": Menu.SAIR},
+    {'label': 'Notificacoes', 'description': 'Deseja receber notificacoes do aplicativo?', 'menu': Menu.NOTIFICACOES},
+    {'label': 'Minha conta', 'icon': CaveoIcons.conta, 'menu': Menu.MINHA_CONTA},
+    {'label': 'Pagamentos', 'icon': CaveoIcons.cartao, 'menu': Menu.PAGAMENTOS},
+    {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
+    {'label': 'Certificado', 'icon': CaveoIcons.quality, 'menu': Menu.CERTIFICADO},
+    {'label': 'Encerrar sessão', 'icon': CaveoIcons.sair, 'menu': Menu.SAIR},
   ];
 
-  Widget buildListItem(BuildContext context, Menu menu, {IconData icon, String label, String description = "", Function callback}) {
-    final textStyle = TextStyle(color: Colors.white);
+  Widget buildListItem(BuildContext context, Menu menu, {IconData icon, String label, String description = '', Function callback}) {
+    final textStyle = TextStyles.label_profile_page;
     final iconData = Icon(icon, color: Colors.white);
     final iconArrow = menu != Menu.SAIR ? Icon(Icons.keyboard_arrow_right, color: Colors.white) : null;
     final titleText = Text(label, style: textStyle);
+
     Text subtitleText;
 
     if (description != null && description.isNotEmpty) {
@@ -71,7 +74,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget buildList(BuildContext context) {
     return ListView.separated(
       shrinkWrap: true,
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(20),
       itemCount: menuItens.length,
       itemBuilder: (BuildContext context, int index) {
         dynamic item = menuItens[index];
@@ -89,11 +92,6 @@ class _ProfilePageState extends State<ProfilePage> {
   _showClienteMenu(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context) => ClientesList()));
   }
-
-  // _showContaMenu(BuildContext context) {
-  //   Navigator.push(
-  //       context, MaterialPageRoute(builder: (context) => EditProfile()));
-  // }
 
   _showContaComplementoMenu(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
@@ -130,10 +128,10 @@ class _ProfilePageState extends State<ProfilePage> {
       body: Container(
           padding: const EdgeInsets.only(top: 32),
           decoration: CaveoGradients.baseGradient(context),
-          child: Column(
-            children: [
-              Hero(
-                tag: "user_profile_widget",
+          child: Column(         
+            children:  [
+              const Hero(
+                tag: 'user_profile_widget',
                 child: UserProfileWidget(expanded: true),
               ),
               buildList(context)

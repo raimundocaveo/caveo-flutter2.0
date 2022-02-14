@@ -1,15 +1,17 @@
-import 'package:caveo/shared/components/card_button.dart';
-import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/components/error_state.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
-import 'package:caveo/shared/screens/servicos/servicos_list.dart';
-import 'package:caveo/shared/services/servico_service.dart';
-import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../components/card_button.dart';
+import '../../components/empty_state.dart';
+import '../../components/error_state.dart';
+import '../../icons/caveo_icons_icons.dart';
+import '../../models/servico_model.dart';
+import '../../services/servico_service.dart';
+import '../../utils/app_text_styles.dart';
+import '../../utils/gradients.dart';
+import '../forms/servico/servico_review.dart';
+import '../forms/servico/servico_tipo_form.dart';
+import 'servicos_list.dart';
 
 class ServicosMain extends StatefulWidget {
   ServicosMain({Key key}) : super(key: key);
@@ -21,12 +23,18 @@ class ServicosMain extends StatefulWidget {
 class ServicosMainState extends State<ServicosMain>
     with TickerProviderStateMixin {
   @override
+  void initState() {
+    setState(() {});
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: Padding(
-        padding: EdgeInsets.only(bottom: 0.0, top: 12.0),
+        padding: const EdgeInsets.only(bottom: 0.0, top: 12.0),
         child: FloatingActionButton(
-          child: new Icon(Icons.add),
+          child: const Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
             Navigator.push(context,
@@ -39,7 +47,10 @@ class ServicosMainState extends State<ServicosMain>
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text("Serviços"),
+        title: Text(
+          'Serviços',
+          style: TextStyles.appbar_text,
+        ),
       ),
       body: Consumer<ServicoService>(builder: (_, service, child) {
         return Column(
@@ -59,7 +70,7 @@ class ServicosMainState extends State<ServicosMain>
         builder: (context, AsyncSnapshot<List<ServicosPorMes>> snapshot) {
           if (snapshot.hasData) {
             List<ServicosPorMes> items = snapshot.data;
-            if (items.length > 0) {
+            if (items.isNotEmpty) {
               return RefreshIndicator(
                 onRefresh: () async {
                   await service.refresh();
@@ -79,9 +90,8 @@ class ServicosMainState extends State<ServicosMain>
             return ErrorState.generic(error: snapshot.error);
           } else {
             return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[CircularProgressIndicator()],
+              children: const <Widget>[ CircularProgressIndicator()],
             );
           }
         });
@@ -93,7 +103,7 @@ class ServicosMainState extends State<ServicosMain>
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
             List<Servico> items = snapshot.data;
-            if (items.length > 0) {
+            if (items.isNotEmpty) {
               return _buildServicoRecentesList(items);
             }
           }
@@ -107,13 +117,10 @@ class ServicosMainState extends State<ServicosMain>
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16)
           .copyWith(bottom: 0),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            child: Text(title,
-                style:
-                    Theme.of(context).textTheme.caption.copyWith(fontSize: 16)),
+            child: Text(title, style: TextStyles.label_body),
             margin: const EdgeInsets.only(bottom: 4),
           ),
           expand ? Expanded(child: child) : child
@@ -130,7 +137,6 @@ class ServicosMainState extends State<ServicosMain>
           ),
           labelText: item.dataFormatada,
           subtitleText: item.cliente != null ? item.cliente.nome : '...',
-          // subtitleText: 'NOME CLIENTE', //
           onPressed: () {
             Navigator.push(
                 context,
@@ -142,7 +148,7 @@ class ServicosMainState extends State<ServicosMain>
 
     return _buildListCard(
       context,
-      title: "Mais recente",
+      title: 'Mais recente',
       expand: false,
       child: Column(
         children: items.map((e) => buildItem(e)).toList(),
@@ -153,7 +159,7 @@ class ServicosMainState extends State<ServicosMain>
   Widget _buildServicoButtonList(List<ServicosPorMes> items) {
     return _buildListCard(
       context,
-      title: "Serviços",
+      title: 'Serviços',
       child: ListView.builder(
         itemCount: items.length,
         itemBuilder: (BuildContext context, int index) {
@@ -161,18 +167,17 @@ class ServicosMainState extends State<ServicosMain>
           return CardButton(
             icon: Text(
               item.formattedMonthAbbr ?? 'XXX',
-              style: TextStyle(color: Color(0xFF0090FF)),
+              style: TextStyles.mes_icon,
             ),
             labelText: item.formattedMonth,
-            // labelText: item.formattedMonthAbbr, // item.formattedTotal + '--' +
             subtitleText: item.formattedTotal,
             onPressed: () {
               Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (context) => ServicosList(filterParams: {
-                            "data_after": item.firstDayOfMonthFormatted,
-                            "data_before": item.lastDayOfMonthFormatted,
+                            'data_before': item.firstDayOfMonthFormatted,
+                            'data_after': item.lastDayOfMonthFormatted,
                           })));
             },
           );

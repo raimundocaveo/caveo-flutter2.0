@@ -1,14 +1,15 @@
-import 'package:caveo/shared/components/dots_separator.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/fatura_model.dart';
-import 'package:caveo/shared/models/forma_recebimento.dart';
-import 'package:caveo/shared/models/meio_pagamento.dart';
-import 'package:caveo/shared/models/nota_fiscal_modal.dart';
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/utils/input.dart';
-import 'package:flutter/material.dart';
 import 'package:expandable/expandable.dart';
+import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../../../components/dots_separator.dart';
+import '../../../icons/caveo_icons_icons.dart';
+import '../../../models/fatura_model.dart';
+import '../../../models/forma_recebimento.dart';
+import '../../../models/meio_pagamento.dart';
+import '../../../models/nota_fiscal_modal.dart';
+import '../../../models/servico_model.dart';
+import '../../../utils/input.dart';
 
 class FaturaView extends StatefulWidget {
   final Fatura fatura;
@@ -20,23 +21,19 @@ class FaturaView extends StatefulWidget {
 }
 
 class _FaturaViewState extends State<FaturaView> {
-  final Color grayColor = Color(0xFF93979E);
-  final Color blackColor = Color(0xFF39404A);
+  final Color grayColor = const Color(0xFF93979E);
+  final Color blackColor = const Color(0xFF39404A);
   final contatoExpansionController = ExpandableController();
   final servicosExpansionController = ExpandableController();
 
   @override
   void initState() {
-    print('JSON empresa:' + widget.fatura.empresa?.toJson().toString());
-    print('JSON cliente:' + widget.fatura.cliente?.toJson().toString() ?? 'FUDEU');
-    // print('JSON meioPagamento:' + widget.fatura.meioPagamento?.toJson().toString() ?? 'FUDEU');
-
-    // print('JSON tipo:' + widget.fatura.tipo.toJson().toString());
     super.initState();
     contatoExpansionController.expanded = false;
     servicosExpansionController.expanded = false;
   }
 
+//TODO : Refatorar tudo - Componentizar
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -52,11 +49,11 @@ class _FaturaViewState extends State<FaturaView> {
           shrinkWrap: true,
           children: [
             _buildInformations(context),
-            Padding(
+            const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
-              child: HelpBalloon(title: "Política de cancelamento", content: "De acordo com Lorem Ipsum, você pode cancelar sua Nota Fiscal até 5 após emití-lo."),
+              child: HelpBalloon(title: 'Política de cancelamento', content: 'De acordo com Lorem Ipsum, você pode cancelar sua Nota Fiscal até 5 após emití-lo.'),
             ),
-            SizedBox(
+            const SizedBox(
               height: 48,
             )
           ],
@@ -66,15 +63,13 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildHeader(BuildContext context) {
-    return Container(
-      child: Column(
-        children: [_buildHeaderStatus(context), _buildHeaderActions(context)],
-      ),
+    return Column(
+      children: [_buildHeaderStatus(context), _buildHeaderActions(context)],
     );
   }
 
   Future<void> _launchInBrowser(String url) async {
-    print("URL $url");
+    print('URL $url');
 
     if (await canLaunch(url)) {
       await launch(
@@ -98,20 +93,20 @@ class _FaturaViewState extends State<FaturaView> {
     if (widget.fatura.hasNotaFiscal) {
       NotaFiscal nota = widget.fatura.notaFiscal;
       if (nota.urlDownloadPdf != null) {
-        actions.add(_buildHeaderActionItem(context, label: "PDF", imagePath: "assets/pdf.png", onPressed: () => doDownload(nota.urlDownloadPdf)));
+        actions.add(_buildHeaderActionItem(context, label: 'PDF', imagePath: 'assets/pdf.png', onPressed: () => doDownload(nota.urlDownloadPdf)));
       }
 
       if (nota.urlDownloadXml != null) {
-        actions.add(_buildHeaderActionItem(context, label: "XML", imagePath: "assets/xml.png", onPressed: () => doDownload(nota.urlDownloadXml)));
+        actions.add(_buildHeaderActionItem(context, label: 'XML', imagePath: 'assets/xml.png', onPressed: () => doDownload(nota.urlDownloadXml)));
       }
     }
 
     if (widget.fatura.urlDownloadInvoice != null) {
-      actions.add(_buildHeaderActionItem(context, label: "Recibo", imagePath: "assets/invoice.png", onPressed: () => doDownload(widget.fatura.urlDownloadInvoice)));
+      actions.add(_buildHeaderActionItem(context, label: 'Recibo', imagePath: 'assets/invoice.png', onPressed: () => doDownload(widget.fatura.urlDownloadInvoice)));
     }
 
     return Padding(
-      padding: EdgeInsets.only(top: 16, left: 16, right: 16),
+      padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: actions,
@@ -131,10 +126,10 @@ class _FaturaViewState extends State<FaturaView> {
           Container(
             width: 48.0,
             height: 48.0,
-            decoration: BoxDecoration(color: Color(0xFFE9EEF6), borderRadius: BorderRadius.circular(50.0)),
+            decoration: BoxDecoration(color: const Color(0xFFE9EEF6), borderRadius: BorderRadius.circular(50.0)),
             child: iconWidget,
           ),
-          SizedBox(
+          const SizedBox(
             height: 8,
           ),
           Text(label != null ? label : 'label', style: Theme.of(context).textTheme.caption.copyWith(fontSize: 14)),
@@ -149,11 +144,11 @@ class _FaturaViewState extends State<FaturaView> {
       return "Número: ${nota.nfseNumero ?? "----"}";
     }
 
-    if (fatura.isCancelado) return "Cancelamento realizado pelo usuário";
-    if (fatura.isPendente) return "Aguardando prefeitura";
+    if (fatura.isCancelado) return 'Cancelamento realizado pelo usuário';
+    if (fatura.isPendente) return 'Aguardando prefeitura';
     if (fatura.isError) return fatura.mensagemError;
 
-    return "";
+    return '';
   }
 
   Widget _buildHeaderStatus(BuildContext context) {
@@ -166,11 +161,11 @@ class _FaturaViewState extends State<FaturaView> {
           color: widget.fatura.style.color,
           size: 48,
         ),
-        SizedBox(
+        const SizedBox(
           height: 8,
         ),
         Text(widget.fatura.statusLabel != null ? widget.fatura.statusLabel : 'widget.fatura.statusLabel', style: Theme.of(context).textTheme.bodyText1.copyWith(color: widget.fatura.style.color)),
-        SizedBox(
+        const SizedBox(
           height: 8,
         ),
         Text(subtitleText != null ? subtitleText : 'subtitleText', style: Theme.of(context).textTheme.caption),
@@ -182,40 +177,40 @@ class _FaturaViewState extends State<FaturaView> {
     List<Widget> lines = [_buildHeader(context), _buildDotedLine(context)];
 
     if (widget.fatura?.cliente != null) {
-      lines.add(_buildLine(context, icon: CaveoIcons.clientes, title: "Hospital", value: widget.fatura?.cliente?.nome));
-      lines.add(Divider());
+      lines.add(_buildLine(context, icon: CaveoIcons.clientes, title: 'Hospital', value: widget.fatura?.cliente?.nome));
+      lines.add(const Divider());
     }
 
     if (widget.fatura?.cliente != null && widget.fatura?.cliente?.financeiroNome != null) {
       lines.add(_buildExpandableLine(context,
-          icon: CaveoIcons.clientes, title: "Contato Financeiro", value: widget.fatura?.cliente?.financeiroNome, expanded: _buildContatoFinanceiro(context), controller: contatoExpansionController));
-      lines.add(Divider());
+          icon: CaveoIcons.clientes, title: 'Contato Financeiro', value: widget.fatura?.cliente?.financeiroNome, expanded: _buildContatoFinanceiro(context), controller: contatoExpansionController));
+      lines.add(const Divider());
     }
 
     if (widget.fatura?.servicos != null && widget.fatura.servicosLength > 0) {
       lines.add(_buildExpandableLine(context,
-          icon: CaveoIcons.plantao, title: "Serviços selecionados", value: widget.fatura?.servicosLength.toString(), expanded: _buildServicosList(context), controller: servicosExpansionController));
-      lines.add(Divider());
+          icon: CaveoIcons.plantao, title: 'Serviços selecionados', value: widget.fatura?.servicosLength.toString(), expanded: _buildServicosList(context), controller: servicosExpansionController));
+      lines.add(const Divider());
     }
 
     if (widget.fatura?.valorServicos != null) {
       lines.add(_buildLine(context,
           icon: CaveoIcons.money,
-          title: "Valor",
+          title: 'Valor',
           value: widget.fatura?.valorServicosFormatado,
-          valueStyle: Theme.of(context).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: Color(0xFF0090FF))));
-      lines.add(Divider());
+          valueStyle: Theme.of(context).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: const Color(0xFF0090FF))));
+      lines.add(const Divider());
     }
 
     if (widget.fatura?.dataVencimento != null) {
-      lines.add(_buildLine(context, icon: CaveoIcons.calendar, title: "Vencimento", value: widget.fatura?.dataVencimentoFormatada));
-      lines.add(Divider());
+      lines.add(_buildLine(context, icon: CaveoIcons.calendar, title: 'Vencimento', value: widget.fatura?.dataVencimentoFormatada));
+      lines.add(const Divider());
     }
 
     if (widget.fatura?.formaRecebimento != null) {
       lines.add(_buildLine(context,
-          icon: CaveoIcons.cartao, title: "Recebimento", valueWidget: _buildRecebimento(context, formaRecebimento: widget.fatura?.formaRecebimento, meioPagamento: widget.fatura?.meioPagamento)));
-      lines.add(Divider());
+          icon: CaveoIcons.cartao, title: 'Recebimento', valueWidget: _buildRecebimento(context, formaRecebimento: widget.fatura?.formaRecebimento, meioPagamento: widget.fatura?.meioPagamento)));
+      lines.add(const Divider());
     }
 
     if (widget.fatura?.observacoes != null) {
@@ -226,7 +221,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildDotedLine(BuildContext context) {
-    return Padding(
+    return const Padding(
       padding: EdgeInsets.symmetric(vertical: 16),
       child: DotsSeparator(
         height: 1,
@@ -289,7 +284,7 @@ class _FaturaViewState extends State<FaturaView> {
       icon ?? Icons.home,
       color: grayColor,
     ));
-    children.add(SizedBox(
+    children.add(const SizedBox(
       width: 8,
     ));
 
@@ -307,7 +302,7 @@ class _FaturaViewState extends State<FaturaView> {
       ));
     } else {
       children.add(Expanded(child: _titleWidget));
-      children.add(SizedBox(
+      children.add(const SizedBox(
         width: 22.0,
       ));
       children.add(Expanded(
@@ -321,7 +316,7 @@ class _FaturaViewState extends State<FaturaView> {
     }
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       child: Row(
         children: children,
       ),
@@ -343,7 +338,7 @@ class _FaturaViewState extends State<FaturaView> {
     if (infos.length == 0) return Container();
 
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: Column(children: infos),
     );
   }
@@ -365,7 +360,7 @@ class _FaturaViewState extends State<FaturaView> {
     if (servicos == null || servicos.length == 0) return Container();
 
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: Column(
           children: servicos.map((servico) {
         return _buildServicosListItem(context, description: servico.descricao, date: servico.dataFormatada);
@@ -377,7 +372,7 @@ class _FaturaViewState extends State<FaturaView> {
     TextStyle textStyleTitle = Theme.of(context).textTheme.bodyText1.copyWith(color: blackColor, fontSize: 12);
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Text(
-        description != null ? description : "SEM DESCRIÇÃO",
+        description != null ? description : 'SEM DESCRIÇÃO',
         style: textStyleTitle,
       ),
       Text(date != null ? date : 'date_x', style: textStyleTitle)
@@ -389,7 +384,7 @@ class _FaturaViewState extends State<FaturaView> {
     TextStyle textStyleTitle = textStyleValue.copyWith(color: grayColor);
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       child: Column(
         mainAxisSize: MainAxisSize.max,
         children: [
@@ -399,22 +394,22 @@ class _FaturaViewState extends State<FaturaView> {
                 Icons.ac_unit,
                 color: grayColor,
               ),
-              SizedBox(
+              const SizedBox(
                 width: 8,
               ),
               Text(
-                "Observações",
+                'Observações',
                 style: textStyleTitle,
               )
             ],
           ),
-          SizedBox(
+          const SizedBox(
             height: 8,
           ),
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(16),
-            decoration: BoxDecoration(color: Color(0xFFE9EEF6), borderRadius: BorderRadius.circular(8.0)),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(color: const Color(0xFFE9EEF6), borderRadius: BorderRadius.circular(8.0)),
             child: Text(text != null ? text : 'text_x'),
           )
         ],
@@ -436,7 +431,7 @@ class _FaturaViewState extends State<FaturaView> {
         style: textStyleTitle,
       ));
 
-      if (meioPagamento.dadosBancarios != "")
+      if (meioPagamento.dadosBancarios != '')
         lines.add(Text(
           meioPagamento != null ? meioPagamento.dadosBancarios : 'dados_x',
           style: textStyleTitle,

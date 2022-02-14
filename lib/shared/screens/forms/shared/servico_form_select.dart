@@ -80,8 +80,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   Widget listBuilder(ServicoService service) {
     final queryParams = widget.queryParams ?? QueryParameters();
     return FutureBuilder<List<Servico>>(
-        future: service.searchServiceByClientName(
-            queryParams.params.values.first.toString()),
+      future: service.list(params: queryParams),
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
             final items = snapshot.data;

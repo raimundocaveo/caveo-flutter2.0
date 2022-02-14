@@ -1,10 +1,10 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 import '../../components/gradient_button.dart';
 import '../../services/auth_service.dart';
+import '../../utils/app_text_styles.dart';
 import '../../utils/input.dart';
 import '../../utils/validators.dart';
 import '../forms/registro/registro_form.dart';
@@ -36,15 +36,14 @@ class LoginState extends State<Login> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).backgroundColor,
+        backgroundColor: const Color(0xffF9F9FA),
         elevation: 0,
-        iconTheme:
-            IconThemeData(color: Theme.of(context).textTheme.bodyText1.color),
+        iconTheme:IconThemeData(color: Theme.of(context).textTheme.bodyText1.color),
       ),
       body: Stack(
         children: [
           const Image(
-            image: AssetImage("assets/login.png"),
+            image: AssetImage('assets/login.png'),
           ),
           _buildFormLayout(context),
         ],
@@ -73,13 +72,10 @@ class LoginState extends State<Login> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            "Acesse sua conta",
-                            style: Theme.of(context).textTheme.headline6,
-                          ),
-                          SizedBox(height: 32.0),
+                          Text('Acesse sua conta',style: TextStyles.title_login,),
+                          const SizedBox(height: 32.0),
                           _buildUsernameField(),
-                          SizedBox(height: 24.0),
+                          const SizedBox(height: 24.0),
                           _buildPasswordField(),
                           _buildForgotPasswordButton(),
                           _buildLoginButton(context),
@@ -99,8 +95,7 @@ class LoginState extends State<Login> {
     return Align(
       alignment: Alignment.topRight,
       child: TextButton(
-        style: TextButton.styleFrom(primary: Colors.black),
-        child: Text("Esqueceu sua senha?"),
+        child: Text('Esqueceu sua senha?', style: TextStyles.label_destaque),
         onPressed: () {
           _showPasswordRecoveryDialog(context);
         },
@@ -108,33 +103,33 @@ class LoginState extends State<Login> {
     );
   }
 
-  _showPasswordRecoveryDialog(BuildContext context) {
+  void _showPasswordRecoveryDialog(BuildContext context) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return Form(
           key: _recoveryFormKey,
           child: AlertDialog(
-            title: Text("Recuperar senha"),
+            title: const Text('Recuperar senha'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                    "Um email será enviado com o link de recuperação de senha."),
-                SizedBox(height: 16.0),
+                const Text(
+                    'Um email será enviado com o link de recuperação de senha.'),
+                const SizedBox(height: 16.0),
                 ClearableInput(
                   onCleared: () {
                     recoveryController.clear();
                   },
-                  labelText: "Digite seu email",
+                  labelText: 'Digite seu email',
                   controller: recoveryController,
                   validator: (String value) {
                     print('value=' + value);
                     if (value.isEmpty) {
-                      return "Digite o email";
+                      return 'Digite o email';
                     }
                     if (!Validator.isEmail(value)) {
-                      return "Email inválido";
+                      return 'Email inválido';
                     }
                   },
                 )
@@ -143,14 +138,14 @@ class LoginState extends State<Login> {
             actions: <Widget>[
               TextButton(
                 style: TextButton.styleFrom(primary: Colors.black),
-                child: Text("CANCELAR"),
+                child: const Text('CANCELAR'),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
                 style: TextButton.styleFrom(primary: Colors.black),
-                child: Text("OK"),
+                child: const Text('OK'),
                 onPressed: () async {
                   if (_recoveryFormKey.currentState.validate() == true) {
                     final authService =
@@ -175,10 +170,9 @@ class LoginState extends State<Login> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text("Ainda não tem cadastro?"),
+        Text('Ainda não tem cadastro?', style: TextStyles.subtitle_2),
         TextButton(
-          style: TextButton.styleFrom(primary: Colors.black),
-          child: Text("Cadastre-se"),
+          child: Text('Cadastre-se', style: TextStyles.label_destaque),
           onPressed: () {
             Navigator.push(context,
                 MaterialPageRoute(builder: (context) => RegistroForm()));
@@ -196,11 +190,7 @@ class LoginState extends State<Login> {
               child: SpinKitThreeBounce(
                   size: 30, color: Colors.white.withAlpha(100)),
             )
-          : Text("Entrar",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyText2
-                  .copyWith(color: Colors.white)),
+          : Text('Entrar', style: TextStyles.label_light_button),
       startColor: Theme.of(context).primaryColor,
       endColor: Theme.of(context).colorScheme.secondary,
       onPressed: () async {
@@ -211,14 +201,14 @@ class LoginState extends State<Login> {
 
   ClearableInput _buildUsernameField() {
     return ClearableInput(
-      labelText: "Email",
+      labelText: 'Email',
       controller: emailFieldController,
       onSaved: (String val) {
         username = val;
       },
       validator: (String val) {
         if (val.isEmpty) {
-          return "Digite o email";
+          return 'Digite o email';
         }
       },
     );
@@ -226,14 +216,14 @@ class LoginState extends State<Login> {
 
   PasswordInput _buildPasswordField() {
     return PasswordInput(
-      hint: "Senha",
+      hint: 'Senha',
       controller: passwordFieldController,
       onChange: (String val) {
         password = val;
       },
       validator: (String val) {
         if (val.isEmpty) {
-          return "Digite a senha";
+          return 'Digite a senha';
         }
       },
     );
@@ -245,28 +235,25 @@ class LoginState extends State<Login> {
         loginProgress = true;
       });
       _formKey.currentState.save();
-      print("$username and $password");
       final authService = Provider.of<AuthService>(context, listen: false);
 
       try {
-        Response response = await authService.login(username, password);
-        if (response.statusCode == 200) {
-          // print('response.reset_pass' + response.data?.reset_pass.toString());
-          // print('response.data=' + response.data.toString());
-          print('response.data[\'reset_data\']=' +
-              response.data['reset_pass'].toString());
-          if (response.data['reset_pass'] == true) {
-            Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(builder: (context) => ResetPassword()),
-                (r) => false);
-          } else {
-            Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(builder: (context) => MainView()),
-                (r) => false);
+        var response =
+            await authService.login(username, password).then((res) {
+          if (res.statusCode == 200) {
+            if (res.data['reset_pass'] == true) {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => ResetPassword()),
+                  (r) => false);
+            } else {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => const MainView()),
+                  (r) => false);
+            }
           }
-        }
+        });
       } catch (e) {
         _showLoginErrorDialog(context);
         print(e);
@@ -281,15 +268,15 @@ class LoginState extends State<Login> {
     return showDialog(
         context: context,
         builder: (context) => AlertDialog(
-              title: Text("Dados de login incorretos"),
+              title: const Text('Dados de login incorretos'),
               content:
-                  Text("Verifique se o nome de usuário e senha estão corretos"),
+                  const Text('Verifique se o nome de usuário e senha estão corretos'),
               actions: [
                 TextButton(
                   style: TextButton.styleFrom(
                     primary: Theme.of(context).primaryColor,
                   ),
-                  child: Text('OK'),
+                  child: const Text('OK'),
                   onPressed: () {
                     Navigator.pop(context);
                   },

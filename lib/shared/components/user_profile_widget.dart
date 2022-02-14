@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/myself_model.dart';
-import '../screens/auth/login.dart';
 import '../services/auth_service.dart';
+import '../utils/app_text_styles.dart';
 
 class UserProfileWidget extends StatefulWidget {
   final bool expanded;
 
-  UserProfileWidget({Key key, this.expanded}) : super(key: key);
+  const UserProfileWidget({Key key, this.expanded}) : super(key: key);
 
   @override
   _UserProfileWidgetState createState() => _UserProfileWidgetState();
@@ -18,10 +18,9 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget buildCollapsed(BuildContext context, Myself data) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        CircleAvatar(),
-        SizedBox(width: 16.0),
+        const CircleAvatar(),
+        const SizedBox(width: 16.0),
         Expanded(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -30,13 +29,13 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               RichText(
                 overflow: TextOverflow.ellipsis,
                 text: TextSpan(children: <TextSpan>[
-                  TextSpan(text: "Bem-vindo, ", style: Theme.of(context).textTheme.headline5.copyWith(color: Colors.white)),
-                  TextSpan(text: data.firstName, style: Theme.of(context).textTheme.headline5.copyWith(fontWeight: FontWeight.bold, color: Colors.white))
+                  TextSpan(text: 'Bem vindo, ', style: TextStyles.title_welcome),
+                  TextSpan(text: data.firstName, style: TextStyles.title_name)
                 ]),
               ),
               Text(
-                "CRM 1234/5",
-                style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white),
+                'CRM 1234/5',
+                style: TextStyles.title_crm,
               ),
             ],
           ),
@@ -47,27 +46,23 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
   Widget buildExpanded(BuildContext context, Myself data) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        CircleAvatar(),
-        SizedBox(width: 16.0),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
+        const CircleAvatar(),
+        const SizedBox(width: 16.0),
+        Column(         
           children: [
             RichText(
-              text: TextSpan(children: <TextSpan>[TextSpan(text: data.firstName, style: Theme.of(context).textTheme.headline5.copyWith(fontWeight: FontWeight.bold, color: Colors.white))]),
+              text: TextSpan(children: <TextSpan>[TextSpan(text: data.firstName, style:TextStyles.title_name)]),
             ),
             Text(
-              "CRM 1234/5",
-              style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white),
+              'CRM 1234/5',
+              style:TextStyles.subtitle_hero,
             ),
             Text(
               data.email,
-              style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white),
+              style:TextStyles.subtitle_hero,
             ),
-            Divider()
+            const Divider()
           ],
         ),
       ],
@@ -85,8 +80,9 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
           }
 
           if (snapshot.hasError) {
-            authService.logout();
-            // Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Login()));
+            //authService.logout();
+            return Center(child: Text('Falha API', style:TextStyles.title_name));
+           
           }
 
           return Container();

@@ -1,5 +1,7 @@
-import 'package:caveo/shared/models/servico_model.dart';
 import 'package:flutter/material.dart';
+
+import '../../models/servico_model.dart';
+import '../../utils/app_text_styles.dart';
 
 class ServicoItemList extends StatelessWidget {
   final Servico servico;
@@ -12,22 +14,22 @@ class ServicoItemList extends StatelessWidget {
     return Container(
       // color: Colors.green,
       height: 65.0,
-      margin: EdgeInsets.symmetric(vertical: 2.0),
+      margin: const EdgeInsets.symmetric(vertical: 2.0),
       child: TextButton(
         style: TextButton.styleFrom(
           primary: Colors.black,
         ),
         onPressed: onPressed,
         child: Padding(
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: 8.0,
-            vertical: 6.0,
+            vertical: 4.0,
           ),
           child: Row(
             children: [
               _buildIcon(context),
               _buildContent(context),
-              Spacer(),
+              const Spacer(),
               _buildTrailing(context),
             ],
           ),
@@ -45,18 +47,18 @@ class ServicoItemList extends StatelessWidget {
   }
 
   Widget _buildContent(BuildContext context) {
-    String subtitle = [
+    final subtitle = [
       if (servico.tipo != null) servico.tipo?.descricao,
       if (servico.subtipo != null) servico.subtipo?.descricao,
       if (servico.cliente != null) servico.cliente?.nome,
-    ].where((element) => element != null).join(" - ");
+    ].where((element) => element != null).join(' - ');
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildLabel(servico.dataFormatada, context),
-        Spacer(),
+        const Spacer(),
         _buildSubtitle(subtitle, context),
       ],
     );
@@ -65,19 +67,19 @@ class ServicoItemList extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+      child: Text(label, overflow: TextOverflow.ellipsis, style: TextStyles.card_button_label_text),
     );
   }
 
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.caption),
+      child: Text(subtitle, overflow: TextOverflow.ellipsis, style: TextStyles.card_button_subtitle_text),
     );
   }
 
   Widget _buildTrailing(BuildContext context) {
-    return Icon(
+    return const Icon(
       Icons.chevron_right,
       size: 24.0,
       color: Colors.black26,

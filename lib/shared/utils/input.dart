@@ -1,8 +1,11 @@
 import 'dart:math';
 
+import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+
+//TODO : Refatorar - Bagunça
 class ClearableInput extends StatefulWidget {
   ClearableInput(
       {@required this.controller,
@@ -70,10 +73,7 @@ class _ClearableInputState extends State<ClearableInput> {
           },
           validator: widget.validator ?? _validator,
           controller: widget.controller,
-          style: TextStyle(
-              color: Theme.of(context).textTheme.bodyText1.color,
-              fontSize: 16.0,
-              height: 1.5),
+          style: TextStyles.label_textinput,
           cursorColor: Theme.of(context).primaryColor,
           keyboardType: widget.keyboardType,
           decoration: InputDecoration(
@@ -147,10 +147,7 @@ class _PasswordInputState extends State<PasswordInput> {
           onChanged: widget.onChange ?? (String string) => {},
           validator: widget.validator ?? _validator,
           controller: widget.controller,
-          style: TextStyle(
-              color: Theme.of(context).textTheme.bodyText1.color,
-              fontSize: 16.0,
-              height: 1.5),
+          style: TextStyles.label_textinput,
           cursorColor: Color(0xff18a865),
           obscureText: cachePassword,
           keyboardType: widget.keyboardType ?? TextInputType.text,

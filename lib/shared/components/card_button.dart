@@ -1,3 +1,4 @@
+import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/string_utils.dart';
@@ -95,9 +96,7 @@ class CardButton extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label,
-          style:
-              Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+      child: Text(label,style:TextStyles.card_button_label_text),
     );
   }
 
@@ -106,7 +105,7 @@ class CardButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(
         subtitle,
-        style: Theme.of(context).textTheme.caption,
+        style: TextStyles.card_button_subtitle_text,
         overflow: TextOverflow.ellipsis,
       ),
     );
@@ -124,9 +123,7 @@ class CardButton extends StatelessWidget {
             child: icon ??
                 Text(
                   StringUtils.getMonthInitials(nome),
-                  style: Theme.of(context).textTheme.bodyText1.copyWith(
-                      color: Theme.of(context).colorScheme.secondary,
-                      fontSize: 16.0),
+                  style: TextStyles.mes_icon,
                 )));
   }
 }

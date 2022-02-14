@@ -1,3 +1,5 @@
+import 'package:caveo/shared/models/myself_model.dart';
+import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -34,23 +36,13 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     prepareCacheCheckHasEmpresa();
   }
 
-  void onActionClick() {
-    print("Clicou em alguma acao");
-  }
-
   void prepareCacheCheckHasEmpresa() async {
-    print('--- - prepareCacheCheckHasEmpresa rodou');
-
     try {
       var mySelf = await authService.myself();
+      print('prepareCacheCheckHasEmpresa +++++++++++++++++++');
     } catch (e) {
-      print('XXX ' + e.toString());
+      print('Erro: $e');
     }
-  }
-
-  Future<bool> checkHasEmpresaV2() async {
-    final mySelf = await authService.myself();
-    return (mySelf?.empresa?.nome != null);
   }
 
   @override
@@ -77,8 +69,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             label: 'Registrar serviço',
                             icon: CaveoIcons.clientes,
                             callback: () async {
-                              final checkHasEmpresa = await checkHasEmpresaV2();
-                              if (checkHasEmpresa) {
+                              // final checkHasEmpresa = await checkHasEmpresaV2();
+                              if (true) {
                                 await Navigator.pushReplacement(
                                     context,
                                     MaterialPageRoute(
@@ -95,8 +87,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             label: 'Emitir nota fiscal',
                             icon: CaveoIcons.money,
                             callback: () async {
-                              final checkHasEmpresa = await checkHasEmpresaV2();
-                              if (checkHasEmpresa) {
+                              // final checkHasEmpresa = await checkHasEmpresaV2();
+                              if (true) {
                                 await Navigator.pushReplacement(
                                     context,
                                     MaterialPageRoute(
@@ -129,14 +121,17 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        const Icon(CaveoIcons.home),
+                        const Icon(
+                          CaveoIcons.home,
+                          color: Color(0xff78839C),
+                        ),
                         Container(
                             padding: const EdgeInsets.only(top: 8.0),
                             width: 64.0,
                             child: Text(
                               'Início',
                               textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.caption,
+                              style: TextStyles.label_bottombar,
                             ))
                       ],
                     ),
@@ -147,7 +142,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   child: Text(
                     'Cadastrar',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.caption,
+                    style: TextStyles.label_bottombar,
                   ),
                 ),
                 InkWell(
@@ -163,8 +158,9 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           Container(
                             padding: const EdgeInsets.only(top: 8.0),
                             width: 64.0,
-                            child: const Text(
+                            child: Text(
                               'Relatórios',
+                              style: TextStyles.label_bottombar_disable,
                               textAlign: TextAlign.center,
                             ),
                           )
@@ -189,62 +185,70 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   child: Column(
                     children: [
                       buildUserRow(context),
-                      const SizedBox(height: 32.0),
+                      const SizedBox(height: 10.0),
                       Expanded(child: buildGraphCard()),
                       const SizedBox(height: 20.0),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildFunctionButton('Serviços', CaveoIcons.servicos,
-                              () async {
-                            final checkHasEmpresa = await checkHasEmpresaV2();
+                          _buildFunctionButton(
+                              text: 'Serviços',
+                              icon: CaveoIcons.servicos,
+                              isReady: true,
+                              onPressed: () async {
+                                //final checkHasEmpresa = await checkHasEmpresaV2();
 
-                            if (checkHasEmpresa) {
-                              await Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => ServicosMain()));
-                            } else {
-                              await Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => EmpresaForm()));
-                            }
-                          }),
+                                if (true) {
+                                  await Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) =>
+                                              ServicosMain()));
+                                } else {
+                                  await Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => EmpresaForm()));
+                                }
+                              }),
                           const SizedBox(width: 16.0),
-                          _buildFunctionButton('Faturar', CaveoIcons.faturar,
-                              () async {
-                            final checkHasEmpresa = await checkHasEmpresaV2();
+                          _buildFunctionButton(
+                              text: 'Faturar',
+                              icon: CaveoIcons.faturar,
+                              isReady: true,
+                              onPressed: () async {
+                                //final checkHasEmpresa = await checkHasEmpresaV2();
 
-                            if (checkHasEmpresa) {
-                              await Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => FaturaMain()));
-                            } else {
-                              await Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => EmpresaForm()));
-                            }
-                          }),
+                                if (true) {
+                                  await Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => FaturaMain()));
+                                } else {
+                                  await Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => EmpresaForm()));
+                                }
+                              }),
                           const SizedBox(width: 16.0),
-                          _buildFunctionButton('Tributos', CaveoIcons.tributos,
-                              () async {
-                            final checkHasEmpresa = await checkHasEmpresaV2();
+                          _buildFunctionButton(
+                            text: 'Tributos',
+                            icon: CaveoIcons.tributos,
+                            isReady: false,
+                            onPressed: () async {
+                              //final checkHasEmpresa = await checkHasEmpresaV2();
 
-                            if (checkHasEmpresa) {
-                              await Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => TributosList()));
-                            } else {
-                              await Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => EmpresaForm()));
-                            }
-                          }),
+                              if (true) {
+                                _showToast(context);
+                              } else {
+                                await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => EmpresaForm()));
+                              }
+                            },
+                          ),
                         ],
                       )
                     ],
@@ -259,15 +263,15 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   void _showToast(BuildContext context) {
     final scaffold = ScaffoldMessenger.of(context);
     scaffold.showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Text(
           'Esta funcionalidade está sendo desenvolvida.',
-          style: TextStyle(color: Colors.white),
+          style: TextStyles.subtitle_light,
           textAlign: TextAlign.center,
         ),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: Color(0xef474a51),
-        duration: Duration(seconds: 2),
+        backgroundColor: const Color(0xef474a51),
+        duration: const Duration(seconds: 2),
       ),
     );
   }
@@ -276,10 +280,13 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return Hero(
       tag: 'user_profile_widget',
       child: GestureDetector(
-        child: UserProfileWidget(expanded: false),
+        child: const UserProfileWidget(expanded: false),
         onTap: () {
           Navigator.push(
-              context, MaterialPageRoute(builder: (context) => ProfilePage()));
+              context,
+              MaterialPageRoute(
+                builder: (context) => ProfilePage(),
+              ));
         },
       ),
     );
@@ -289,7 +296,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return FaturamentoDashboardCard();
   }
 
-  Widget _buildFunctionButton(String text, IconData icon, Function onPressed) {
+  Widget _buildFunctionButton(
+      {String text, IconData icon, Function onPressed, bool isReady}) {
     return Expanded(
         child: TextButton(
       style: TextButton.styleFrom(
@@ -297,10 +305,9 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
         padding: const EdgeInsets.all(0.0),
       ),
-      onPressed: onPressed,
+      onPressed: isReady ? onPressed : () => _showToast(context),
       child: Ink(
         decoration: const BoxDecoration(
-          shape: BoxShape.rectangle,
           gradient: LinearGradient(
             begin: Alignment.bottomLeft,
             end: Alignment.topRight,
@@ -323,7 +330,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   child: Icon(
                     icon,
                     size: 48.0,
-                    color: Colors.white,
+                    color: isReady ? Colors.white : const Color(0x65f8f9fc),
                   ),
                 ),
               ),
@@ -334,10 +341,9 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   padding: const EdgeInsets.symmetric(
                       vertical: 8.0, horizontal: 12.0),
                   child: Text(text,
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodyText2
-                          .copyWith(color: Colors.white)),
+                      style: isReady
+                          ? TextStyles.subtitle_light
+                          : TextStyles.subtitle_light_disable),
                 ),
               ),
             ],

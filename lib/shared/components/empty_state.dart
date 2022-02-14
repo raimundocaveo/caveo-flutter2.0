@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-// ignore: must_be_immutable
+import '../utils/app_text_styles.dart';
+
 class EmptyState extends StatelessWidget {
   final String imagePath;
   final String message;
@@ -11,7 +12,7 @@ class EmptyState extends StatelessWidget {
       : super(key: key);
 
   String get emptyStateImage {
-    return this.imagePath != null ? this.imagePath : 'assets/servico-empty.png';
+    return imagePath ?? 'assets/servico-empty.png';
   }
 
   @override
@@ -21,29 +22,20 @@ class EmptyState extends StatelessWidget {
         buildRefreshIndicator(),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
             Container(
-              padding: EdgeInsets.only(bottom: 36.0, left: 36.0, right: 36.0),
-              child: emptyStateImage != ''
-                  ? Image(
-                      image: AssetImage(emptyStateImage),
-                    )
-                  : null,
-            ),
+              padding: const EdgeInsets.only(bottom: 36.0, left: 60.0, right: 60.0),
+              child: emptyStateImage != '' ? Image(image: AssetImage(emptyStateImage)): null),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 36.0),
+              padding: const EdgeInsets.symmetric(horizontal: 36.0),
               child: RichText(
                 textAlign: TextAlign.center,
-                text: new TextSpan(
-                    style: new TextStyle(
-                      fontSize: 14.0,
-                      color: Colors.black,
-                    ),
+                text:  TextSpan(
+                    style:   TextStyles.label_16sp,
                     children: <TextSpan>[
                       TextSpan(
                           text: message,
-                          style: Theme.of(context).textTheme.subtitle2),
+                          style: TextStyles.label_16sp,),
                     ]),
               ),
             )
@@ -63,8 +55,8 @@ class EmptyState extends StatelessWidget {
           ],
         ),
         onRefresh: () async {
-          if (this.onRefresh != null) {
-            this.onRefresh();
+          if (onRefresh != null) {
+            onRefresh();
           }
         });
   }

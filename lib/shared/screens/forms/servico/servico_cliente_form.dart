@@ -1,12 +1,13 @@
-import 'package:caveo/shared/models/cliente_model.dart';
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_description_form.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_plantao_form.dart';
-import 'package:caveo/shared/screens/forms/shared/cliente_form_select.dart';
 import 'package:flutter/material.dart';
 
+import '../../../models/cliente_model.dart';
+import '../../../models/servico_model.dart';
+import '../shared/cliente_form_select.dart';
+import 'servico_description_form.dart';
+import 'servico_plantao_form.dart';
+
 class ServicoClienteForm extends StatefulWidget {
-  ServicoClienteForm({Key key, this.servico}) : super(key: key);
+  const ServicoClienteForm({Key key, this.servico}) : super(key: key);
   final Servico servico;
 
   @override
@@ -16,8 +17,8 @@ class ServicoClienteForm extends StatefulWidget {
 class ServicoClienteFormState extends State<ServicoClienteForm> {
   @override
   Widget build(BuildContext context) {
-    return new ClienteFormSelect(
-      pageTitle: "Serviços",
+    return  ClienteFormSelect(
+      pageTitle: 'Serviços',
       tipoPessoa: widget.servico.tipo.tipoPessoa,
       onSelected: onClienteSelected,
     );
@@ -30,7 +31,7 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
   }
 
   _confirmCliente(Servico servico) {
-    if (servico.tipo.descricao == "Plantão") {
+    if (servico.tipo.descricao == 'Plantão') {
       Navigator.push(
           context,
           MaterialPageRoute(

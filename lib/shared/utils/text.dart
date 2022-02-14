@@ -1,3 +1,4 @@
+import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class HideableText extends StatefulWidget {
@@ -18,7 +19,7 @@ class _HideableTextState extends State<HideableText> {
     return visible
         ? Text(
             widget.data,
-            style: widget.style,
+            style: TextStyles.number_dash,
           )
         : Container(
             decoration: new BoxDecoration(color: Color(0xFFB2BBC8), borderRadius: BorderRadius.circular(50)),

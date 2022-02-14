@@ -7,13 +7,14 @@ import '../../components/error_state.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/fatura_model.dart';
 import '../../services/fatura_service.dart';
+import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
 import '../forms/fatura/fatura_review.dart';
 import '../forms/fatura/faturar_form.dart';
 import 'fatura_list.dart';
 
 class FaturaMain extends StatefulWidget {
-  FaturaMain({Key key}) : super(key: key);
+  const FaturaMain({Key key}) : super(key: key);
 
   @override
   FaturaMainState createState() => FaturaMainState();
@@ -26,9 +27,9 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
 
     return Scaffold(
       floatingActionButton: Padding(
-        padding: EdgeInsets.only(top: 12.0),
+        padding: const EdgeInsets.only(top: 12.0),
         child: FloatingActionButton(
-          child: new Icon(Icons.add),
+          child:  const Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
             Navigator.push(context,
@@ -41,7 +42,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text('Faturar'),
+        title: Text('Faturar', style: TextStyles.appbar_text,),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -53,13 +54,15 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
     );
   }
 
+  // TODO : Componentizar esse tipo de widget
+
   Widget listBuilder(FaturaService service) {
     return FutureBuilder<List<FaturasPorMes>>(
         future: service.fetchPorMes(),
         builder: (context, AsyncSnapshot<List<FaturasPorMes>> snapshot) {
           if (snapshot.hasData) {
             List<FaturasPorMes> items = snapshot.data;
-            if (items.length > 0) {
+            if (items.isNotEmpty) {
               return RefreshIndicator(
                 onRefresh: () async {
                   await service.refresh();
@@ -79,9 +82,8 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
             return ErrorState.generic(error: snapshot.error);
           } else {
             return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[CircularProgressIndicator()],
+              children: const <Widget>[ CircularProgressIndicator()],
             );
           }
         });
@@ -94,7 +96,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
           if (snapshot.hasData) {
             List<Fatura> items = snapshot.data;
 
-            if (items.length > 0) {
+            if (items.isNotEmpty) {
               return _buildServicoRecentesList(items);
             } else {
               return Container();
@@ -110,16 +112,15 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
   Widget _buildListCard(BuildContext context,
       {String title, Widget child, bool expand = true}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16)
-          .copyWith(bottom: 0),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16).copyWith(bottom: 0),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
+    
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             child: Text(title,
                 style:
-                    Theme.of(context).textTheme.caption.copyWith(fontSize: 16)),
+                TextStyles.label_body),
             margin: const EdgeInsets.only(bottom: 4),
           ),
           expand ? Expanded(child: child) : child
@@ -146,10 +147,10 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         );
     return _buildListCard(
       context,
-      title: "Nota fiscal mais recente",
+      title: 'Nota fiscal mais recente',
       expand: false,
       child: Column(
-        children: items.take(1).map((e) => buildItem(e)).toList(),
+        children: items.take(2).map((e) => buildItem(e)).toList(),
       ),
     );
   }
@@ -157,7 +158,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
   Widget _buildServicoButtonList(List<FaturasPorMes> items) {
     return _buildListCard(
       context,
-      title: "Notas",
+      title: 'Notas',
       child: ListView.builder(
         itemCount: items.length,
         itemBuilder: (BuildContext context, int index) {
@@ -165,14 +166,14 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
           return CardButton(
             icon: Text(
               item.formattedMonthAbbr,
-              style: TextStyle(color: Color(0xFF0090FF)),
+              style: TextStyles.mes_icon,
             ),
             labelText: item.formattedMonth,
             trailing: Row(
               children: [
                 Text(item.formattedValor,
                     style: Theme.of(context).textTheme.bodyText1.copyWith(
-                        fontWeight: FontWeight.bold, color: Color(0xFF0090FF))),
+                        fontWeight: FontWeight.bold, color: const Color(0xFF0090FF))),
                 CardButton.getChevronRightIcon()
               ],
             ),
@@ -181,8 +182,8 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
                   context,
                   MaterialPageRoute(
                       builder: (context) => FaturaList(filterParams: {
-                            "data_emissao_after": item.firstDayOfMonthFormatted,
-                            "data_emissao_before": item.lastDayOfMonthFormatted,
+                            'data_emissao_before': item.firstDayOfMonthFormatted,
+                            'data_emissao_after': item.lastDayOfMonthFormatted,
                           })));
             },
           );

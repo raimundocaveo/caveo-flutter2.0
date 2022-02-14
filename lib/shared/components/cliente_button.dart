@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../utils/app_text_styles.dart';
 import '../utils/string_utils.dart';
 
 class ClienteButton extends StatelessWidget {
@@ -10,11 +11,10 @@ class ClienteButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _buildClienteButton(context, this.nome, descricao: this.descricao);
+    return _buildClienteButton(context, nome, descricao: descricao);
   }
 
-  Container _buildClienteButton(BuildContext context, String nome,
-      {String descricao}) {
+  Container _buildClienteButton(BuildContext context, String nome,{String descricao}) {
     return Container(
       height: 40.0,
       child: TextButton(
@@ -22,9 +22,7 @@ class ClienteButton extends StatelessWidget {
           primary: Colors.black,
           padding: EdgeInsets.zero,
         ),
-        onPressed: () {
-          this.onPressed();
-        },
+        onPressed: onPressed,
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: 24.0,
@@ -58,30 +56,17 @@ class ClienteButton extends StatelessWidget {
     );
   }
 
-  Padding _buildLabel(String label, BuildContext context,
-      {TextStyle textStyle}) {
+  Padding _buildLabel(String label, BuildContext context,{TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context)
-              .textTheme
-              .bodyText1
-              .copyWith(fontSize: 16.0)
-              .merge(textStyle)),
+      child: Text(label, style: TextStyles.card_button_label_text),
     );
   }
 
-  Padding _buildSubtitle(String subtitle, BuildContext context,
-      {TextStyle textStyle}) {
+  Padding _buildSubtitle(String subtitle, BuildContext context,{TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle,
-          style: Theme.of(context)
-              .textTheme
-              .caption
-              .merge(textStyle)
-              .copyWith(fontSize: 11.0)),
+      child: Text(subtitle, style: TextStyles.card_button_subtitle_text),
     );
   }
 
@@ -94,8 +79,7 @@ class ClienteButton extends StatelessWidget {
         child: Center(
             child: Text(
           StringUtils.getInitials(nome),
-          style: Theme.of(context).textTheme.bodyText1.copyWith(
-              color: Theme.of(context).colorScheme.secondary, fontSize: 16.0),
+          style: TextStyles.mes_icon,
         )));
   }
 }

@@ -8,6 +8,7 @@ import '../../icons/caveo_icons_icons.dart';
 import '../../models/faturamento_analytics_model.dart';
 import '../../providers/analytics_filter_provider.dart';
 import '../../services/analytics_service.dart';
+import '../../utils/app_text_styles.dart';
 import 'charts/faturamento_geral_widget.dart';
 import 'charts/faturamento_por_mes_widget.dart';
 
@@ -27,7 +28,6 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   void initState() {
     super.initState();
     _pageController = PageController(
-      initialPage: 0,
     );
   }
 
@@ -45,17 +45,13 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
 
   Widget buildIndicatorRow() {
     return Row(
-      mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
         PageIndicator(
           positionIndex: 0,
           currentIndex: currentIndex,
         ),
-        SizedBox(
-          width: 8.0,
-        ),
+        const SizedBox(width: 8.0,),
         PageIndicator(
           positionIndex: 1,
           currentIndex: currentIndex,
@@ -77,15 +73,14 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
 
   Widget _buildTitle() {
     return Text(
-      "Faturamento",
-      style: Theme.of(context).textTheme.caption,
+      'Faturamento',
+      style:TextStyles.label,
     );
   }
 
   Widget _buildFilterLabel(AnalyticsFilterProvider filter) {
-    Color filterColor = Color(0xFF003897);
+    Color filterColor = const Color(0xFF003897);
     final range = DateFilterModel.from(filter.start, filter.end);
-
     return Row(
       children: [
         Icon(
@@ -93,7 +88,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
           size: 16,
           color: filterColor,
         ),
-        SizedBox(
+        const SizedBox(
           width: 2,
         ),
         Text(
@@ -101,7 +96,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
           style:
               Theme.of(context).textTheme.caption.copyWith(color: filterColor),
         ),
-        SizedBox(
+        const SizedBox(
           width: 2,
         ),
         Icon(
@@ -133,7 +128,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(children: [
           _buildHeader(),
           _buildCharts(context),
@@ -145,21 +140,18 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
 
   Widget _buildCharts(BuildContext context) {
     return Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
-      AnalyticsService service =
-          Provider.of<AnalyticsService>(context, listen: false);
-      print('\n xxx filter.toQueryParameters()=' +
-          filter.toQueryParameters().toString());
+      AnalyticsService service = Provider.of<AnalyticsService>(context, listen: false);
+
       return FutureBuilder(
         future: service.faturamentoPorMes(params: filter.toQueryParameters()),
         builder: (BuildContext context,
             AsyncSnapshot<FaturamentoAnalytics> snapshot) {
-          print('xxx trecho rodou start=' + filter.start.toString());
-          print('xxx trecho rodou end=' + filter.end.toString());
+
           if (snapshot.hasError)
             return ErrorState.generic(error: snapshot.error);
 
           if (!snapshot.hasData) {
-            return Center(
+            return const Center(
               child: CircularProgressIndicator(),
             );
           }
