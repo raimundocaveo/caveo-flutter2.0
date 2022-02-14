@@ -1,6 +1,7 @@
-import 'package:caveo/shared/models/empresa_model.dart';
-import 'package:caveo/shared/models/model.dart';
-import 'package:caveo/shared/models/usuario_model.dart';
+import '../utils/string_utils.dart';
+import 'empresa_model.dart';
+import 'model.dart';
+import 'usuario_model.dart';
 
 class Myself extends Model {
   String firstName;
@@ -13,7 +14,7 @@ class Myself extends Model {
   Myself({this.firstName, this.lastName, this.username, this.email, this.profile, this.empresa});
 
   Myself.fromJson(Map<String, dynamic> json) {
-    firstName = json['first_name'];
+    firstName = StringUtils.capitalize( json['first_name']);
     lastName = json['last_name'];
     username = json['username'];
     email = json['email'];
@@ -21,23 +22,23 @@ class Myself extends Model {
     empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
   }
 
+
+
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['first_name'] = this.firstName;
-    data['last_name'] = this.lastName;
-    data['username'] = this.username;
-    data['email'] = this.email;
-    data['profile'] = this.profile;
-    if (this.empresa != null) {
-      data['empresa'] = this.empresa.toJson();
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['first_name'] = firstName;
+    data['last_name'] = lastName;
+    data['username'] = username;
+    data['email'] = email;
+    data['profile'] = profile;
+    if (empresa != null) {
+      data['empresa'] = empresa.toJson();
     }
     return data;
   }
 
   @override
   String toString() {
-    return '''Myself(firstName: $firstName, lastName: $lastName, username: $username, email: $email, 
-            profile: $profile, empresa: $empresa)
-            ''';
+    return '''Myself(firstName: $firstName, lastName: $lastName, username: $username, email: $email, profile: $profile, empresa: $empresa)''';
   }
 }
