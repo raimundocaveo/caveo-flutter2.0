@@ -29,9 +29,11 @@ if (flutterVersionName == null) {
     flutterVersionName = '1.0'
 }
 
-def appKeyPath = appProperties.getProperty('app.keyPath')
-def appKeyPassword = appProperties.getProperty('app.keyPassword')
-def appKeyStorePassword = appProperties.getProperty('app.keyStorePassword')
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
 
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
@@ -39,7 +41,7 @@ apply plugin: 'com.google.gms.google-services'
 apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
 
 android {
-    compileSdkVersion 29
+    compileSdkVersion 31
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -50,34 +52,29 @@ android {
         checkReleaseBuilds false
     }
 
-    // signingConfigs {
-    //     release {
-    //         keyAlias 'caveo'
-    //         keyPassword appKeyPassword
-    //         storeFile file(appKeyPath)
-    //         storePassword appKeyStorePassword
-    //     }
-    // }
-
     defaultConfig {
         applicationId "br.com.caveo.app"
         minSdkVersion 19
-        targetSdkVersion 29
+        targetSdkVersion 31
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
 
+    signingConfigs {
+        release {
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+            storePassword keystoreProperties['storePassword']
+        }
+    }
     buildTypes {
         release {
-            // signingConfig signingConfigs.release
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
+            //shrinkResources false
+            // minifyEnabled false
+            //signingConfig signingConfigs.debug
         }
-        // beta {
-        //     signingConfig signingConfigs.release
-        // }
-        // debug {
-        //     signingConfig signingConfigs.debug
-        // }
     }
 }
 
