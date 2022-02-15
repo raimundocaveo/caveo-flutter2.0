@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
-import '../../components/error_state.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/fatura_model.dart';
 import '../../services/fatura_service.dart';
@@ -79,7 +78,8 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
               );
             }
           } else if (snapshot.hasError) {
-            return ErrorState.generic(error: snapshot.error);
+
+            return Center(child: Text('Usuário Expirado', style: TextStyles.label_16sp,),);
           } else {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -102,7 +102,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
               return Container();
             }
           } else if (snapshot.hasError) {
-            return ErrorState.generic(error: snapshot.error);
+            return Container();
           }
 
           return Container();

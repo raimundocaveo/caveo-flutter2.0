@@ -16,56 +16,69 @@ class UserProfileWidget extends StatefulWidget {
 
 class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget buildCollapsed(BuildContext context, Myself data) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const CircleAvatar(),
-        const SizedBox(width: 16.0),
-        Expanded(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              RichText(
-                overflow: TextOverflow.ellipsis,
-                text: TextSpan(children: <TextSpan>[
-                  TextSpan(text: 'Bem vindo, ', style: TextStyles.title_welcome),
-                  TextSpan(text: data.firstName, style: TextStyles.title_name)
-                ]),
-              ),
-              Text(
-                'CRM 1234/5',
-                style: TextStyles.title_crm,
-              ),
-            ],
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const CircleAvatar(),
+          const SizedBox(width: 16.0),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                RichText(
+                  overflow: TextOverflow.ellipsis,
+                  text: TextSpan(children: <TextSpan>[
+                    TextSpan(
+                        text: 'Bem vindo, ', style: TextStyles.title_welcome),
+                    TextSpan(text: data.firstName, style: TextStyles.title_name)
+                  ]),
+                ),
+                Text(
+                  //TODO : Verificar API
+                  data.profile.crm == ' ' ? data.profile.crm : '1234/MS',
+                  style: TextStyles.title_crm,
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   Widget buildExpanded(BuildContext context, Myself data) {
-    return Column(
-      children: [
-        const CircleAvatar(),
-        const SizedBox(width: 16.0),
-        Column(         
-          children: [
-            RichText(
-              text: TextSpan(children: <TextSpan>[TextSpan(text: data.firstName, style:TextStyles.title_name)]),
-            ),
-            Text(
-              'CRM 1234/5',
-              style:TextStyles.subtitle_hero,
-            ),
-            Text(
-              data.email,
-              style:TextStyles.subtitle_hero,
-            ),
-            const Divider()
-          ],
-        ),
-      ],
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      height: MediaQuery.of(context).size.height/6,
+
+      child: Column(
+        children: [
+          const CircleAvatar(),
+          const SizedBox(width: 16.0),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              RichText(
+                text: TextSpan(children: <TextSpan>[
+                  TextSpan(text: data.firstName, style: TextStyles.title_name)
+                ]),
+              ),
+              Text(
+                data.profile.crm == ' ' ? data.profile.crm : '1234/MS' ,
+                style: TextStyles.subtitle_hero,
+              ),
+              Text(
+                data.email,
+                style: TextStyles.subtitle_hero,
+              ),
+              const Divider()
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -76,16 +89,16 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
         future: authService.myself(),
         builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
           if (snapshot.hasData) {
-            return widget.expanded ? buildExpanded(context, snapshot.data) : buildCollapsed(context, snapshot.data);
+            return widget.expanded
+                ? buildExpanded(context, snapshot.data)
+                : buildCollapsed(context, snapshot.data);
           }
-
           if (snapshot.hasError) {
-            //authService.logout();
-            return Center(child: Text('Falha API', style:TextStyles.title_name));
-           
+            authService.logout();
+            return Center(
+                child: Text('Falha API', style: TextStyles.title_name));
           }
-
-          return Container();
+          return SizedBox();
         });
   }
 }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../components/date_filter.dart';
-import '../../components/error_state.dart';
 import '../../components/page_indicator.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/faturamento_analytics_model.dart';
@@ -14,8 +13,7 @@ import 'charts/faturamento_por_mes_widget.dart';
 
 class FaturamentoDashboardCard extends StatefulWidget {
   @override
-  _FaturamentoDashboardCardState createState() =>
-      _FaturamentoDashboardCardState();
+  _FaturamentoDashboardCardState createState() => _FaturamentoDashboardCardState();
 }
 
 class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
@@ -27,8 +25,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   @override
   void initState() {
     super.initState();
-    _pageController = PageController(
-    );
+    _pageController = PageController();
   }
 
   @override
@@ -51,7 +48,9 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
           positionIndex: 0,
           currentIndex: currentIndex,
         ),
-        const SizedBox(width: 8.0,),
+        const SizedBox(
+          width: 8.0,
+        ),
         PageIndicator(
           positionIndex: 1,
           currentIndex: currentIndex,
@@ -74,7 +73,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   Widget _buildTitle() {
     return Text(
       'Faturamento',
-      style:TextStyles.label,
+      style: TextStyles.label,
     );
   }
 
@@ -93,8 +92,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
         ),
         Text(
           range.title,
-          style:
-              Theme.of(context).textTheme.caption.copyWith(color: filterColor),
+          style: Theme.of(context).textTheme.caption.copyWith(color: filterColor),
         ),
         const SizedBox(
           width: 2,
@@ -116,9 +114,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
         child: _buildFilterLabel(filter),
         initialValue: DateFilterModel.from(filter.start, filter.end),
         onChanged: (dateFilterModel) {
-          filter.change(
-              start: dateFilterModel.interval.start,
-              end: dateFilterModel.interval.end);
+          filter.change(start: dateFilterModel.interval.start, end: dateFilterModel.interval.end);
         },
       );
     });
@@ -129,11 +125,9 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(children: [
-          _buildHeader(),
-          _buildCharts(context),
-          _buildPaginator()
-        ]),
+        child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [_buildHeader(), _buildCharts(context), _buildPaginator()]),
       ),
     );
   }
@@ -144,15 +138,18 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
 
       return FutureBuilder(
         future: service.faturamentoPorMes(params: filter.toQueryParameters()),
-        builder: (BuildContext context,
-            AsyncSnapshot<FaturamentoAnalytics> snapshot) {
-
-          if (snapshot.hasError)
-            return ErrorState.generic(error: snapshot.error);
+        builder: (BuildContext context, AsyncSnapshot<FaturamentoAnalytics> snapshot) {
+          if (snapshot.hasError) {
+            return Center(child: Text('Usuário Expirado', style: TextStyles.label_16sp,),);
+          }
 
           if (!snapshot.hasData) {
-            return const Center(
-              child: CircularProgressIndicator(),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Center(),
+              ],
             );
           }
 
@@ -162,10 +159,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
               child: PageView(
                   onPageChanged: onChangedFunction,
                   controller: _pageController,
-                  children: <Widget>[
-                FaturamentoGeralWidget(data: data),
-                FaturamentoPorMesWidget(data: data)
-              ]));
+                  children: <Widget>[FaturamentoGeralWidget(data: data), FaturamentoPorMesWidget(data: data)]));
         },
       );
     });

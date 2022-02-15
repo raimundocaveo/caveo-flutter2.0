@@ -17,10 +17,10 @@ class UsuarioPerfil extends Model {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['avatar'] = this.avatar;
-    data['crm'] = this.crm;
-    data['rg'] = this.rg;
-    data['numero_documento'] = this.numeroDocumento;
+    data['avatar'] = avatar;
+    data['crm'] = crm;
+    data['rg'] = rg;
+    data['numero_documento'] = numeroDocumento;
     return data;
   }
 }
@@ -60,15 +60,15 @@ class Usuario {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['first_name'] = this.firstName;
-    data['last_name'] = this.lastName;
-    data['password'] = this.password;
-    data['url'] = this.url;
-    data['username'] = this.username;
-    data['email'] = this.email;
-    data['is_staff'] = this.isStaff;
-    if (this.profile != null) {
-      data['profile'] = this.profile.toJson();
+    data['first_name'] = firstName;
+    data['last_name'] = lastName;
+    data['password'] = password;
+    data['url'] = url;
+    data['username'] = username;
+    data['email'] = email;
+    data['is_staff'] = isStaff;
+    if (profile != null) {
+      data['profile'] = profile.toJson();
     }
     return data;
   }

@@ -28,7 +28,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
 
   @override
   Widget build(BuildContext context) {
-    return FormView(pageTitle: "Faturar", title: "Digite as observação sobre sua forma de pagamento", floatingActionButton: _buildSubmitButton(context), content: _buildPage(context));
+    return FormView(pageTitle: "Faturar", title: "Digite as observações sobre sua forma de pagamento", floatingActionButton: _buildSubmitButton(context), content: _buildPage(context));
   }
 
   Widget _buildPage(BuildContext context) {

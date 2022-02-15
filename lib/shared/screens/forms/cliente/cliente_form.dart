@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
+//TODO : Refatorar isso
+
 class ClienteForm extends StatefulWidget {
   @override
   _ClienteFormState createState() => _ClienteFormState();

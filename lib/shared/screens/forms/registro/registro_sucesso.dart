@@ -11,7 +11,7 @@ class RegistroSucesso extends StatelessWidget {
   Widget build(BuildContext context) {
     String imagePath = 'assets/cadastro_sucesso.png';
     String message =
-        'Agora que sabemos mais sobre você, você pode tudo por aqui! Cadastre sua empresa, seus clientes e tenha total controle sobre seus servicos e faturamento.';
+        'Agora que sabemos mais sobre você, você pode tudo por aqui! Cadastre sua empresa, seus clientes e tenha total controle sobre seus serviços e faturamento.';
 
     return Scaffold(
       body: GestureDetector(

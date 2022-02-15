@@ -34,7 +34,7 @@ class AuthService {
     if (response.statusCode == 200) {
       String refresh = response.data['refresh'];
        access = response.data['access'];
-      saveTokens(refresh, access);
+       await saveTokens(refresh, access);
     }
 
     return response;
@@ -53,12 +53,14 @@ class AuthService {
 
   Future<Myself> myself({bool force = false}) async {
     if (_myselfCache != null && !force) return _myselfCache;
-    String accessToken = 'Bearer ${await AuthService.accessToken()}';
-    Request request = Request(resource: 'auth/myself', headers: {'Authorization': accessToken});
-    Response response = await client.getSimple(request);
+    final token = await AuthService.accessToken();
+    final accessToken = await 'Bearer ${token}';
+    final request = Request(resource: 'auth/myself', headers: {'Authorization':
+    accessToken});
+    final response = await client.getSimple(request);
 
     if (response.statusCode == 200) {
-      Myself myself = Myself.fromJson(response.data);
+      final myself = Myself.fromJson(response.data);
       _myselfCache = myself;
       return _myselfCache;
     } else {
@@ -73,9 +75,11 @@ class AuthService {
     await clearTokens();
   }
 
-  Future<dynamic> passwordReset(String email) {
+  Future<dynamic>  passwordReset(String email) async  {
     Request request = Request(resource: 'auth/password-reset', body: {'email': email});
-    return client.post(request);
+
+    return await client.post(request);
+
   }
 
   Future<dynamic> verify({String token}) async {
@@ -87,7 +91,6 @@ class AuthService {
   Future<bool> isAuthenticated() async {
     try {
       final token = await accessToken();
-      //  print('isAuthenticated token=$token');
       if (token == null) return false;
       Response response = await verify(token: token);
       return response.statusCode == 200;

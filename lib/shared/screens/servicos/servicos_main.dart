@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
-import '../../components/error_state.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/servico_model.dart';
 import '../../services/servico_service.dart';
@@ -20,13 +19,7 @@ class ServicosMain extends StatefulWidget {
   ServicosMainState createState() => ServicosMainState();
 }
 
-class ServicosMainState extends State<ServicosMain>
-    with TickerProviderStateMixin {
-  @override
-  void initState() {
-    setState(() {});
-    super.initState();
-  }
+class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
@@ -37,8 +30,7 @@ class ServicosMainState extends State<ServicosMain>
           child: const Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => ServicoTipoForm()));
+            Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
           },
         ),
       ),
@@ -79,19 +71,18 @@ class ServicosMainState extends State<ServicosMain>
               );
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
+                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
                 onRefresh: () async {
                   await service.refresh();
                 },
               );
             }
           } else if (snapshot.hasError) {
-            return ErrorState.generic(error: snapshot.error);
+            return Center(child: Text('Usuário Expirado', style: TextStyles.label_16sp,),);
           } else {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: const <Widget>[ CircularProgressIndicator()],
+              children: const <Widget>[CircularProgressIndicator()],
             );
           }
         });
@@ -111,11 +102,9 @@ class ServicosMainState extends State<ServicosMain>
         });
   }
 
-  Widget _buildListCard(BuildContext context,
-      {String title, Widget child, bool expand = true}) {
+  Widget _buildListCard(BuildContext context, {String title, Widget child, bool expand = true}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16)
-          .copyWith(bottom: 0),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16).copyWith(bottom: 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -139,10 +128,7 @@ class ServicosMainState extends State<ServicosMain>
           subtitleText: item.cliente != null ? item.cliente.nome : '...',
           onPressed: () {
             Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) =>
-                        ServicoReview(servico: item, enableSubmit: false)));
+                context, MaterialPageRoute(builder: (context) => ServicoReview(servico: item, enableSubmit: false)));
           },
         );
 

@@ -29,6 +29,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   String senha;
   String confirmaSenha;
   String rg;
+  String crm;
   String cpf;
 
   final cpfFormatter = MaskTextInputFormatter(mask: '###.###.###-##', filter: {"#": RegExp(r'[0-9]')});
@@ -53,8 +54,9 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
     return [
       (context) => _buildFieldName(context),
       (context) => _buildFieldEmail(context),
-      (context) => _buildFieldRG(context),
-      (context) => _buildFieldCPF(context),
+      (context) => _buildFieldCRM(context),
+      //(context) => _buildFieldRG(context),
+      //(context) => _buildFieldCPF(context),
       (context) => _buildFieldSenha(context),
     ];
   }
@@ -75,7 +77,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
       "first_name": nome,
       "email": email,
       "password": senha,
-      "profile": {"rg": rg, "numero_documento": cpf},
+      "profile": {"crm": crm, "numero_documento": cpf},
     });
 
     loadingBar..show(context);
@@ -83,7 +85,8 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
     try {
       await authService.register(data);
       await authService.login(email, senha);
-      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => RegistroSucesso(nome: nome)), (r) => r.isFirst);
+      Navigator.pushAndRemoveUntil(
+          context, MaterialPageRoute(builder: (context) => RegistroSucesso(nome: nome)), (r) => r.isFirst);
       notifySuccess(context);
     } catch (e, s) {
       print('------------------ ERRO NO REGISTRO --------- ');
@@ -192,7 +195,35 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
               });
             },
           ),
-          HelpBalloon(title: "Por que preciso dizer meu RG?", content: "Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF"),
+          HelpBalloon(
+              title: "Por que preciso dizer meu RG?",
+              content: "Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF"),
+        ]));
+  }
+
+  Widget _buildFieldCRM(BuildContext context) {
+    return FieldSet(
+        label: "Digite seu CRM",
+        child: Column(children: [
+          ClearableInput(
+            labelText: "",
+            hint: "00000/UF",
+            controller: textEditingController,
+            validator: (String value) {
+              if (value.isEmpty) {
+                return "Digite o seu CRM";
+              }
+            },
+            onSaved: (String value) async {
+              setState(() {
+                crm = value;
+                validResponse = value?.length > 4;
+              });
+            },
+          ),
+          HelpBalloon(
+              title: "Por que preciso dizer meu CRM?",
+              content: "Como somos um servico de contabilidade, precisamos confirmar seu CRM"),
         ]));
   }
 

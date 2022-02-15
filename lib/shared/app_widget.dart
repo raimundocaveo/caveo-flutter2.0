@@ -15,6 +15,7 @@ class CaveoApp extends StatelessWidget {
   static FirebaseAnalytics analytics = FirebaseAnalytics();
   static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
 
+
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
@@ -59,17 +60,20 @@ class CaveoApp extends StatelessWidget {
       home: FutureBuilder<List<bool>>(
         future:  Future.wait([verifyLogin(context), showOnboarding(context)]),
         builder: (_, snapshot) {
-          if (snapshot.hasError)
+          if (snapshot.hasError) {
             return const Center(
-              child: Text('Erro'),
+              child: Text('Erro Future'),
             );
+          }
           if (!snapshot.hasData) return Splash();
 
           List<bool> checks = snapshot.data;
           bool isLogged = checks.elementAt(0) ?? false;
           bool onboardShowed = checks.elementAt(1) ?? false;
 
-          if (isLogged) return const MainView();
+          if (isLogged){
+            return const MainView();
+          }
           if (onboardShowed) return Login();
 
           return Onboarding();

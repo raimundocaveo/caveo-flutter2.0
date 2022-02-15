@@ -9,6 +9,6 @@ class TipoIcons {
     "Outros": CaveoIcons.outros,
     "Diurno": CaveoIcons.diurno,
     "Noturno": CaveoIcons.noturno,
-    "24 Horas": CaveoIcons.vintequatrohoras,
+    "24 horas": CaveoIcons.vintequatrohoras,
   };
 }

@@ -126,6 +126,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        height: MediaQuery.of(context).size.height,
           padding: const EdgeInsets.only(top: 32),
           decoration: CaveoGradients.baseGradient(context),
           child: Column(         

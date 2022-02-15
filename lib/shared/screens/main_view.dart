@@ -1,4 +1,3 @@
-import 'package:caveo/shared/models/myself_model.dart';
 import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,7 +13,6 @@ import 'forms/servico/servico_tipo_form.dart';
 import 'main_actions.dart';
 import 'profile/profile_page.dart';
 import 'servicos/servicos_main.dart';
-import 'tributos/tributos_list.dart';
 
 class MainView extends StatefulWidget {
   const MainView({Key key}) : super(key: key);
@@ -24,25 +22,17 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
-  bool isActionSheetVisible;
-  bool hasEmpresa = false;
   AuthService authService;
 
   @override
   void initState() {
-    super.initState();
-    isActionSheetVisible = false;
     authService = Provider.of<AuthService>(context, listen: false);
-    prepareCacheCheckHasEmpresa();
+    super.initState();
   }
 
-  void prepareCacheCheckHasEmpresa() async {
-    try {
-      var mySelf = await authService.myself();
-      print('prepareCacheCheckHasEmpresa +++++++++++++++++++');
-    } catch (e) {
-      print('Erro: $e');
-    }
+  Future<bool> checkHasEmpresa() async {
+    var mySelf = await authService.myself();
+    return (mySelf?.empresa?.nome != null);
   }
 
   @override
@@ -69,35 +59,26 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             label: 'Registrar serviço',
                             icon: CaveoIcons.clientes,
                             callback: () async {
-                              // final checkHasEmpresa = await checkHasEmpresaV2();
-                              if (true) {
+                              final checkHasEmpresaSet = await checkHasEmpresa();
+                              if (checkHasEmpresaSet) {
                                 await Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) =>
-                                            ServicoTipoForm()));
+                                    context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
                               } else {
                                 await Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => EmpresaForm()));
+                                    context, MaterialPageRoute(builder: (context) => EmpresaForm()));
                               }
                             }),
                         ActionMenu(
                             label: 'Emitir nota fiscal',
                             icon: CaveoIcons.money,
                             callback: () async {
-                              // final checkHasEmpresa = await checkHasEmpresaV2();
-                              if (true) {
+                              final checkHasEmpresaSet = await checkHasEmpresa();
+                              if (checkHasEmpresaSet) {
                                 await Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => FaturarForm()));
+                                    context, MaterialPageRoute(builder: (context) => FaturarForm()));
                               } else {
                                 await Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => EmpresaForm()));
+                                    context, MaterialPageRoute(builder: (context) => EmpresaForm()));
                               }
                             })
                       ],
@@ -180,8 +161,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               Expanded(
                 child: Container(
                   height: 40.0,
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 24.0, vertical: 48.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 48.0),
                   child: Column(
                     children: [
                       buildUserRow(context),
@@ -196,19 +176,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                               icon: CaveoIcons.servicos,
                               isReady: true,
                               onPressed: () async {
-                                //final checkHasEmpresa = await checkHasEmpresaV2();
-
-                                if (true) {
+                                final checkHasEmpresaSet = await checkHasEmpresa();
+                                if (checkHasEmpresaSet) {
                                   await Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) =>
-                                              ServicosMain()));
+                                      context, MaterialPageRoute(builder: (context) => ServicosMain()));
                                 } else {
-                                  await Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => EmpresaForm()));
+                                  await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
                                 }
                               }),
                           const SizedBox(width: 16.0),
@@ -217,18 +190,11 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                               icon: CaveoIcons.faturar,
                               isReady: true,
                               onPressed: () async {
-                                //final checkHasEmpresa = await checkHasEmpresaV2();
-
-                                if (true) {
-                                  await Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => FaturaMain()));
+                                final checkHasEmpresaSet = await checkHasEmpresa();
+                                if (checkHasEmpresaSet) {
+                                  await Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaMain()));
                                 } else {
-                                  await Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => EmpresaForm()));
+                                  await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
                                 }
                               }),
                           const SizedBox(width: 16.0),
@@ -237,16 +203,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             icon: CaveoIcons.tributos,
                             isReady: false,
                             onPressed: () async {
-                              //final checkHasEmpresa = await checkHasEmpresaV2();
-
-                              if (true) {
-                                _showToast(context);
-                              } else {
-                                await Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => EmpresaForm()));
-                              }
+                              _showToast(context);
                             },
                           ),
                         ],
@@ -280,13 +237,15 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return Hero(
       tag: 'user_profile_widget',
       child: GestureDetector(
-        child: const UserProfileWidget(expanded: false),
+        child: UserProfileWidget(expanded: false),
         onTap: () {
           Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => ProfilePage(),
-              ));
+            context,
+            PageRouteBuilder(
+              pageBuilder: (_, __, ___) => ProfilePage(),
+              transitionDuration: Duration(seconds: 0),
+            ),
+          );
         },
       ),
     );
@@ -296,8 +255,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return FaturamentoDashboardCard();
   }
 
-  Widget _buildFunctionButton(
-      {String text, IconData icon, Function onPressed, bool isReady}) {
+  Widget _buildFunctionButton({String text, IconData icon, Function onPressed, bool isReady}) {
     return Expanded(
         child: TextButton(
       style: TextButton.styleFrom(
@@ -338,12 +296,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               Align(
                 alignment: Alignment.bottomLeft,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 8.0, horizontal: 12.0),
-                  child: Text(text,
-                      style: isReady
-                          ? TextStyles.subtitle_light
-                          : TextStyles.subtitle_light_disable),
+                  padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                  child: Text(text, style: isReady ? TextStyles.subtitle_light : TextStyles.subtitle_light_disable),
                 ),
               ),
             ],
@@ -361,10 +315,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         gradient: LinearGradient(
           begin: Alignment.bottomLeft,
           end: Alignment.topRight,
-          colors: [
-            Theme.of(context).primaryColor,
-            Theme.of(context).colorScheme.secondary
-          ],
+          colors: [Theme.of(context).primaryColor, Theme.of(context).colorScheme.secondary],
         ),
       ),
     );

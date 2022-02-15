@@ -25,7 +25,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
   TabController _tabController;
 
   final Map<ServicoStatus, Tab> statusTabs = {
-    ServicoStatus.TODOS: const Tab(text: 'Todas'),
+    ServicoStatus.TODOS: const Tab(text: 'Todos'),
     ServicoStatus.FATURADO: const Tab(text: 'Faturado'),
     ServicoStatus.NAO_FATURADO: const Tab(text: 'Não faturado'),
   };
@@ -100,6 +100,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
 
     switch (status) {
       case ServicoStatus.TODOS:
+        paramsMap = {'is_faturado': false};
         break;
       case ServicoStatus.FATURADO:
         paramsMap = {'is_faturado': true};

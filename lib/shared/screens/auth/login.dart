@@ -36,6 +36,7 @@ class LoginState extends State<Login> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: const Color(0xffF9F9FA),
         elevation: 0,
         iconTheme:IconThemeData(color: Theme.of(context).textTheme.bodyText1.color),
@@ -110,12 +111,12 @@ class LoginState extends State<Login> {
         return Form(
           key: _recoveryFormKey,
           child: AlertDialog(
-            title: const Text('Recuperar senha'),
+            title:  Text('Recuperar senha', style: TextStyles.title_login,),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                    'Um email será enviado com o link de recuperação de senha.'),
+                 Text(
+                    'Um email será enviado com o link de recuperação de senha.', style: TextStyles.label_16sp),
                 const SizedBox(height: 16.0),
                 ClearableInput(
                   onCleared: () {
@@ -124,7 +125,6 @@ class LoginState extends State<Login> {
                   labelText: 'Digite seu email',
                   controller: recoveryController,
                   validator: (String value) {
-                    print('value=' + value);
                     if (value.isEmpty) {
                       return 'Digite o email';
                     }
@@ -138,24 +138,24 @@ class LoginState extends State<Login> {
             actions: <Widget>[
               TextButton(
                 style: TextButton.styleFrom(primary: Colors.black),
-                child: const Text('CANCELAR'),
+                child:  Text('CANCELAR', style: TextStyles.card_button_label_text),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
                 style: TextButton.styleFrom(primary: Colors.black),
-                child: const Text('OK'),
+                child:  Text('OK', style: TextStyles.card_button_label_text),
                 onPressed: () async {
                   if (_recoveryFormKey.currentState.validate() == true) {
-                    final authService =
-                        Provider.of<AuthService>(context, listen: false);
-
-                    Navigator.of(context).pop();
+                    final authService = Provider.of<AuthService>(context, listen: false);
                     _recoveryFormKey.currentState.save();
-
-                    await authService
-                        .passwordReset(recoveryController.text.trim());
+                    //TODO : Verificar API
+                     await authService.passwordReset(recoveryController.text.trim()).then((value) {
+                       if(value != null){
+                         Navigator.of(context).pop();
+                       }
+                     });
                   }
                 },
               ),
@@ -235,10 +235,9 @@ class LoginState extends State<Login> {
         loginProgress = true;
       });
       _formKey.currentState.save();
-      final authService = Provider.of<AuthService>(context, listen: false);
+      var authService = Provider.of<AuthService>(context, listen: false);
 
       try {
-        var response =
             await authService.login(username, password).then((res) {
           if (res.statusCode == 200) {
             if (res.data['reset_pass'] == true) {
@@ -250,7 +249,7 @@ class LoginState extends State<Login> {
               Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (context) => const MainView()),
-                  (r) => false);
+                  (r) => true);
             }
           }
         });
@@ -258,6 +257,8 @@ class LoginState extends State<Login> {
         _showLoginErrorDialog(context);
         print(e);
       }
+
+
       setState(() {
         loginProgress = false;
       });
