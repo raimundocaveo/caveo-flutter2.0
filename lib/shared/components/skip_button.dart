@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../utils/app_text_styles.dart';
+
 class SkipButton extends StatelessWidget {
   final Function onPressed;
   final String label;
@@ -15,7 +17,7 @@ class SkipButton extends StatelessWidget {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18.0)),
         ),
         onPressed: onPressed,
-        child: Text(label),
+        child: Text(label, style: TextStyles.labelDestaque),
       ),
     );
   }

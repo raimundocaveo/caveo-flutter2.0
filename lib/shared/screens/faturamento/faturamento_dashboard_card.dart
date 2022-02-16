@@ -140,7 +140,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
         future: service.faturamentoPorMes(params: filter.toQueryParameters()),
         builder: (BuildContext context, AsyncSnapshot<FaturamentoAnalytics> snapshot) {
           if (snapshot.hasError) {
-            return Center(child: Text('Usuário Expirado', style: TextStyles.label_16sp,),);
+            return Center(child: Text('Usuário Expirado', style: TextStyles.label6sp,),);
           }
 
           if (!snapshot.hasData) {

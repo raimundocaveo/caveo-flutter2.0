@@ -16,43 +16,45 @@ class UserProfileWidget extends StatefulWidget {
 
 class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget buildCollapsed(BuildContext context, Myself data) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const CircleAvatar(),
-          const SizedBox(width: 16.0),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                RichText(
-                  overflow: TextOverflow.ellipsis,
-                  text: TextSpan(children: <TextSpan>[
-                    TextSpan(
-                        text: 'Bem vindo, ', style: TextStyles.title_welcome),
-                    TextSpan(text: data.firstName, style: TextStyles.title_name)
-                  ]),
-                ),
-                Text(
-                  //TODO : Verificar API
-                  data.profile.crm == ' ' ? data.profile.crm : '1234/MS',
-                  style: TextStyles.title_crm,
-                ),
-              ],
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Container(
+
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const CircleAvatar(),
+            const SizedBox(width: 16.0),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  RichText(
+                    overflow: TextOverflow.ellipsis,
+                    text: TextSpan(children: <TextSpan>[
+                      TextSpan(
+                          text: 'Bem vindo, ', style: TextStyles.titleWelcome),
+                      TextSpan(text: data.firstName, style: TextStyles.titleName)
+                    ]),
+                  ),
+                  Text(
+                    //TODO : Verificar API
+                    data.profile.crm == ' ' ? data.profile.crm : '1234/MS',
+                    style: TextStyles.titleCrm,
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
   Widget buildExpanded(BuildContext context, Myself data) {
     return Container(
-      width: MediaQuery.of(context).size.width,
-      height: MediaQuery.of(context).size.height/6,
+
 
       child: Column(
         children: [
@@ -63,16 +65,16 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
             children: [
               RichText(
                 text: TextSpan(children: <TextSpan>[
-                  TextSpan(text: data.firstName, style: TextStyles.title_name)
+                  TextSpan(text: data.firstName, style: TextStyles.titleName)
                 ]),
               ),
               Text(
                 data.profile.crm == ' ' ? data.profile.crm : '1234/MS' ,
-                style: TextStyles.subtitle_hero,
+                style: TextStyles.subtitleHero,
               ),
               Text(
                 data.email,
-                style: TextStyles.subtitle_hero,
+                style: TextStyles.subtitleHero,
               ),
               const Divider()
             ],
@@ -96,7 +98,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
           if (snapshot.hasError) {
             authService.logout();
             return Center(
-                child: Text('Falha API', style: TextStyles.title_name));
+                child: Text('Falha API', style: TextStyles.titleName));
           }
           return SizedBox();
         });

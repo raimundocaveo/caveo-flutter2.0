@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../utils/app_text_styles.dart';
+
 class GradientButton extends StatelessWidget {
   final bool flat;
   final bool disabled;
@@ -11,6 +13,7 @@ class GradientButton extends StatelessWidget {
   final Function onPressed;
   final ShapeBorder shape;
   final BorderRadiusGeometry borderRadius;
+
   const GradientButton(
       {Key key,
       @required this.startColor,
@@ -35,10 +38,10 @@ class GradientButton extends StatelessWidget {
         children: [
           Expanded(
               child: TextButton(
+
             style: TextButton.styleFrom(
               primary: Colors.black,
-
-              // disabledColor: disabledColor,
+              textStyle: TextStyles.labelLightButton,
               shape: RoundedRectangleBorder(
                 borderRadius: borderRadius ?? BorderRadius.circular(0.0),
               ),

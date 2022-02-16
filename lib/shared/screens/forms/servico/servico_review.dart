@@ -29,21 +29,25 @@ class ServicoReviewState extends State<ServicoReview> {
 
   @override
   Widget build(BuildContext context) {
-    return FormView(
-      pageTitle: 'Serviços',
-      title: 'Resumo',
-      content: Expanded(
-        child: Column(
-          children: [
-            _buildReviewHeader(),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0),
-              child:  Divider(),
-            ),
-            _buildReviewBody(),
-            const Spacer(),
-            widget.enableSubmit ? _buildContinueButton(context) : Container()
-          ],
+    return SafeArea(
+
+      child: FormView(
+        pageTitle: 'Serviços',
+        title: 'Resumo',
+        content: Expanded(
+          child: Column(
+            children: [
+
+              _buildReviewHeader(),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.0),
+                child:  Divider(),
+              ),
+              _buildReviewBody(),
+              const Spacer(),
+              widget.enableSubmit ? _buildContinueButton(context) : Container()
+            ],
+          ),
         ),
       ),
     );
@@ -58,13 +62,11 @@ class ServicoReviewState extends State<ServicoReview> {
         submitProgress = true;
       });
       final service = Provider.of<ServicoService>(context, listen: false);
-      final authService = Provider.of<AuthService>(context, listen: false);
-      Myself myself = await authService.myself();
 
-      Servico tempServico = widget.servico;
-      tempServico.empresa = myself.empresa;
       try {
-        HttpEntityResponse response = await service.create(widget.servico, autoCommit: true);
+        Servico servico = widget.servico;
+
+        final response = await service.create(servico);
         if (response.ok) {
           setState(() {
             submitProgress = false;

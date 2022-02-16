@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../utils/app_text_styles.dart';
+
 class ActionMenu {
   final String label;
   final IconData icon;
@@ -25,7 +27,7 @@ class MainActions extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 16),
             child: Text(
               "O que você deseja cadastrar?",
-              style: Theme.of(context).textTheme.headline5,
+              style: TextStyles.titleLogin,
             ),
           ),
           _buildMenu(context),
@@ -74,7 +76,7 @@ class MainActions extends StatelessWidget {
           children: [
             Text(
               action.label,
-              style: Theme.of(context).textTheme.subtitle2,
+              style: TextStyles.labelOptionDialog,
             ),
             SizedBox(
               width: 16,

@@ -25,6 +25,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
     final service = Provider.of<FaturaService>(context, listen: false);
 
     return Scaffold(
+
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(top: 12.0),
         child: FloatingActionButton(
@@ -38,10 +39,11 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
       ),
       appBar: AppBar(
         centerTitle: true,
+
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text('Faturar', style: TextStyles.appbar_text,),
+        title: Text('Faturar', style: TextStyles.appbarText,),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -79,7 +81,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
             }
           } else if (snapshot.hasError) {
 
-            return Center(child: Text('Usuário Expirado', style: TextStyles.label_16sp,),);
+            return Center(child: Text('Usuário Expirado', style: TextStyles.label6sp,),);
           } else {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -120,7 +122,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
           Container(
             child: Text(title,
                 style:
-                TextStyles.label_body),
+                TextStyles.labelBody),
             margin: const EdgeInsets.only(bottom: 4),
           ),
           expand ? Expanded(child: child) : child
@@ -166,7 +168,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
           return CardButton(
             icon: Text(
               item.formattedMonthAbbr,
-              style: TextStyles.mes_icon,
+              style: TextStyles.mesIcon,
             ),
             labelText: item.formattedMonth,
             trailing: Row(

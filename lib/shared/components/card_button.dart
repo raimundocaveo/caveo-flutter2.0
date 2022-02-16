@@ -96,7 +96,7 @@ class CardButton extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label,style:TextStyles.card_button_label_text),
+      child: Text(label,style:TextStyles.cardButtonLabelText),
     );
   }
 
@@ -105,7 +105,7 @@ class CardButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(
         subtitle,
-        style: TextStyles.card_button_subtitle_text,
+        style: TextStyles.cardButtonSubtitleText,
         overflow: TextOverflow.ellipsis,
       ),
     );
@@ -123,7 +123,7 @@ class CardButton extends StatelessWidget {
             child: icon ??
                 Text(
                   StringUtils.getMonthInitials(nome),
-                  style: TextStyles.mes_icon,
+                  style: TextStyles.mesIcon,
                 )));
   }
 }

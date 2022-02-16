@@ -63,7 +63,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
               decoration: CaveoGradients.baseGradient(context),
             ),
 
-            title: Text('Serviços', style: TextStyles.appbar_text,),
+            title: Text('Serviços', style: TextStyles.appbarText,),
             bottom: TabBar(
               controller: _tabController,
               tabs: statusTabs.values.toList(),
