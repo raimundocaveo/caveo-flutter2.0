@@ -36,7 +36,7 @@ class _ProfilePageState extends State<ProfilePage> {
   ];
 
   Widget buildListItem(BuildContext context, Menu menu, {IconData icon, String label, String description = '', Function callback}) {
-    final textStyle = TextStyles.label_profile_page;
+    final textStyle = TextStyles.labelProfilePage;
     final iconData = Icon(icon, color: Colors.white);
     final iconArrow = menu != Menu.SAIR ? Icon(Icons.keyboard_arrow_right, color: Colors.white) : null;
     final titleText = Text(label, style: textStyle);
@@ -74,7 +74,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget buildList(BuildContext context) {
     return ListView.separated(
       shrinkWrap: true,
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(12),
       itemCount: menuItens.length,
       itemBuilder: (BuildContext context, int index) {
         dynamic item = menuItens[index];
@@ -124,20 +124,30 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        height: MediaQuery.of(context).size.height,
-          padding: const EdgeInsets.only(top: 32),
-          decoration: CaveoGradients.baseGradient(context),
-          child: Column(         
-            children:  [
-              const Hero(
-                tag: 'user_profile_widget',
-                child: UserProfileWidget(expanded: true),
-              ),
-              buildList(context)
-            ],
-          )),
+    return GestureDetector(
+      onPanUpdate: ((details) {
+        if (details.delta.dx > 10) {
+          Navigator.pop(context);
+        }
+      }),
+      child: Scaffold(
+        body: InkWell(
+          onTap: () => Navigator.pop(context),
+          child: Container(
+              padding: const EdgeInsets.only(top: 40),
+              decoration: CaveoGradients.baseGradient(context),
+              child: Column(
+                children:  [
+                  const Hero(
+                    tag: 'user_profile_widget',
+                    child: UserProfileWidget(expanded: true),
+                  ),
+                  buildList(context),
+
+                ],
+              )),
+        ),
+      ),
     );
   }
 }

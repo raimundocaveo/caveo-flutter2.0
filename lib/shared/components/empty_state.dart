@@ -31,11 +31,11 @@ class EmptyState extends StatelessWidget {
               child: RichText(
                 textAlign: TextAlign.center,
                 text:  TextSpan(
-                    style:   TextStyles.label_16sp,
+                    style:   TextStyles.label6sp,
                     children: <TextSpan>[
                       TextSpan(
                           text: message,
-                          style: TextStyles.label_16sp,),
+                          style: TextStyles.label6sp,),
                     ]),
               ),
             )

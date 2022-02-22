@@ -19,7 +19,7 @@ class _HideableTextState extends State<HideableText> {
     return visible
         ? Text(
             widget.data,
-            style: TextStyles.number_dash,
+            style: TextStyles.numberDash,
           )
         : Container(
             decoration: new BoxDecoration(color: Color(0xFFB2BBC8), borderRadius: BorderRadius.circular(50)),

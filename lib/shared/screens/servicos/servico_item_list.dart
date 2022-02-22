@@ -67,14 +67,14 @@ class ServicoItemList extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label, overflow: TextOverflow.ellipsis, style: TextStyles.card_button_label_text),
+      child: Text(label, overflow: TextOverflow.ellipsis, style: TextStyles.cardButtonLabelText),
     );
   }
 
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, overflow: TextOverflow.ellipsis, style: TextStyles.card_button_subtitle_text),
+      child: Text(subtitle, overflow: TextOverflow.ellipsis, style: TextStyles.cardButtonSubtitleText),
     );
   }
 

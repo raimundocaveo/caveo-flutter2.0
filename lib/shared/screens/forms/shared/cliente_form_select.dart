@@ -7,6 +7,7 @@ import '../../../components/form_view.dart';
 import '../../../models/cliente_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/cliente_service.dart';
+import '../../../utils/app_text_styles.dart';
 import '../cliente/cliente_form.dart';
 
 class ClienteFormSelect extends StatefulWidget {
@@ -59,11 +60,13 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                     children: [
                       Flexible(
                           child: TextFormField(
+                            style: TextStyles.labelTextinput,
                         controller: _filterInputText,
                         textInputAction: TextInputAction.search,
                         onFieldSubmitted: (_) => _filterFunctionSetState,
                         decoration: InputDecoration(
                             hintText: 'busque por nome',
+
                             prefixIcon: IconButton(
                               onPressed: _filterFunctionSetState,
                               icon: const Icon(Icons.search),
@@ -110,12 +113,11 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
+                   Padding(
                     padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
                       'Mais recentes',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black38),
+                      style: TextStyles.labelBody,
                     ),
                   ),
                   Expanded(child: buildClienteButtonList(snapshot, service)),
@@ -139,12 +141,11 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
+                   Padding(
                     padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
                       'Outros clientes',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black38),
+                      style: TextStyles.labelBody,
                     ),
                   ),
                   Expanded(

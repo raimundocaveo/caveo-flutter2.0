@@ -13,6 +13,7 @@ import '../../../services/empresa_service.dart';
 import '../../../services/ferramenta_service.dart';
 import '../../../services/http_entity_service.dart';
 import '../../../utils/alert_utils.dart';
+import '../../../utils/app_text_styles.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
@@ -370,10 +371,7 @@ class _EmpresaFormState extends State<EmpresaForm>
           Text(
             "Digite o número",
             textAlign: TextAlign.left,
-            style: Theme.of(context)
-                .textTheme
-                .headline6
-                .copyWith(fontWeight: FontWeight.bold),
+              style: TextStyles.titleLogin,
           ),
           ClearableInput(
             labelText: "",
@@ -392,10 +390,7 @@ class _EmpresaFormState extends State<EmpresaForm>
           Text(
             "Digite o complemento",
             textAlign: TextAlign.left,
-            style: Theme.of(context)
-                .textTheme
-                .headline6
-                .copyWith(fontWeight: FontWeight.bold),
+            style: TextStyles.titleLogin,
           ),
           ClearableInput(
             onCleared: () {
@@ -516,8 +511,7 @@ class _EmpresaFormState extends State<EmpresaForm>
                 TextButton(
                   style: TextButton.styleFrom(
                       primary: Theme.of(context).primaryColor),
-                  child: Text('OK'),
-                  // color: Theme.of(context).primaryColor,
+                  child: Text('OK', style: TextStyles.labelLightButton,),
                   onPressed: () {
                     Navigator.pop(context);
                   },

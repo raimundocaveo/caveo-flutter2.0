@@ -8,6 +8,7 @@ import '../../../components/servico_checkbox_button.dart';
 import '../../../models/servico_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/servico_service.dart';
+import '../../../utils/app_text_styles.dart';
 
 class ServicoFormSelect extends StatefulWidget {
   final String pageTitle;
@@ -50,23 +51,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 childWidget,
-                Padding(
-                  padding: const EdgeInsets.only(top: 8.0),
-                  child: Row(
-                    children: [
-                      Flexible(
-                          child: TextFormField(
-                        decoration: InputDecoration(
-                          hintText: 'busque por nome',
-                          prefixIcon: IconButton(
-                            onPressed: () {},
-                            icon: const Icon(Icons.search),
-                          ),
-                        ),
-                      ))
-                    ],
-                  ),
-                ),
+
                 Expanded(child: listBuilder(service)),
               ],
             ),
@@ -119,7 +104,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
       AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
     final items = snapshot.data;
     return Padding(
-      padding: const EdgeInsets.only(top: 12.0),
+      padding: const EdgeInsets.only(top: 2.0),
       child: ListView.separated(
         separatorBuilder: (_, __) => const Divider(),
         itemCount: items.length,

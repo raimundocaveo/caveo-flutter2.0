@@ -112,7 +112,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             child: Text(
                               'Início',
                               textAlign: TextAlign.center,
-                              style: TextStyles.label_bottombar,
+                              style: TextStyles.labelBottomBar,
                             ))
                       ],
                     ),
@@ -123,7 +123,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   child: Text(
                     'Cadastrar',
                     textAlign: TextAlign.center,
-                    style: TextStyles.label_bottombar,
+                    style: TextStyles.labelBottomBar,
                   ),
                 ),
                 InkWell(
@@ -141,7 +141,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             width: 64.0,
                             child: Text(
                               'Relatórios',
-                              style: TextStyles.label_bottombar_disable,
+                              style: TextStyles.labelBottomBarDisable,
                               textAlign: TextAlign.center,
                             ),
                           )
@@ -223,7 +223,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
       SnackBar(
         content: Text(
           'Esta funcionalidade está sendo desenvolvida.',
-          style: TextStyles.subtitle_light,
+          style: TextStyles.subtitleLight,
           textAlign: TextAlign.center,
         ),
         behavior: SnackBarBehavior.floating,
@@ -237,6 +237,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return Hero(
       tag: 'user_profile_widget',
       child: GestureDetector(
+
         child: UserProfileWidget(expanded: false),
         onTap: () {
           Navigator.push(
@@ -297,7 +298,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                 alignment: Alignment.bottomLeft,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-                  child: Text(text, style: isReady ? TextStyles.subtitle_light : TextStyles.subtitle_light_disable),
+                  child: Text(text, style: isReady ? TextStyles.subtitleLight : TextStyles.subtitleLightDisable),
                 ),
               ),
             ],

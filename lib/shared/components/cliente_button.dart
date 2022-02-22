@@ -59,14 +59,14 @@ class ClienteButton extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context,{TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label, style: TextStyles.card_button_label_text),
+      child: Text(label, style: TextStyles.cardButtonLabelText),
     );
   }
 
   Padding _buildSubtitle(String subtitle, BuildContext context,{TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, style: TextStyles.card_button_subtitle_text),
+      child: Text(subtitle, style: TextStyles.cardButtonSubtitleText),
     );
   }
 
@@ -79,7 +79,7 @@ class ClienteButton extends StatelessWidget {
         child: Center(
             child: Text(
           StringUtils.getInitials(nome),
-          style: TextStyles.mes_icon,
+          style: TextStyles.mesIcon,
         )));
   }
 }

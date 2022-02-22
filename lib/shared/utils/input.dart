@@ -73,7 +73,7 @@ class _ClearableInputState extends State<ClearableInput> {
           },
           validator: widget.validator ?? _validator,
           controller: widget.controller,
-          style: TextStyles.label_textinput,
+          style: TextStyles.labelTextinput,
           cursorColor: Theme.of(context).primaryColor,
           keyboardType: widget.keyboardType,
           decoration: InputDecoration(
@@ -147,7 +147,7 @@ class _PasswordInputState extends State<PasswordInput> {
           onChanged: widget.onChange ?? (String string) => {},
           validator: widget.validator ?? _validator,
           controller: widget.controller,
-          style: TextStyles.label_textinput,
+          style: TextStyles.labelTextinput,
           cursorColor: Color(0xff18a865),
           obscureText: cachePassword,
           keyboardType: widget.keyboardType ?? TextInputType.text,

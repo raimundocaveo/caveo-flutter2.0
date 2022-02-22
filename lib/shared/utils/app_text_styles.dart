@@ -1,57 +1,57 @@
 import 'package:flutter/material.dart';
 
 class TextStyles {
-  static final title_welcome = TextStyle(
+  static final titleWelcome = TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w400,
       color: Color(0xffF8F9FC),
       fontSize: 20);
 
-  static final title_name = TextStyle(
+  static final titleName = TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w600,
       color: Color(0xffF8F9FC),
       fontSize: 20);
 
-  static final title_login = TextStyle(
+  static final titleLogin = TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w600,
       color: Color(0xff39404A),
       fontSize: 18);
 
-  static final title_crm = TextStyle(
+  static final titleCrm = TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w400,
       color: Color(0xff7CA0DC),
       decoration: TextDecoration.none,
       fontSize: 13);
 
-  static final subtitle_hero = TextStyle(
+  static final subtitleHero = TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w400,
       color:  Color(0xffE9EEF6),
       decoration: TextDecoration.none,
       fontSize: 13);
 
-  static final subtitle_light =  TextStyle(
+  static final subtitleLight =  TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
       color: Colors.white,
       fontSize: 13);
 
-  static final subtitle_light_disable =  TextStyle(
+  static final subtitleLightDisable =  TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
       color: Color(0x65f8f9fc),
       fontSize: 13);
 
-  static final appbar_text =  TextStyle(
+  static final appbarText =  TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
       color: Colors.white,
       fontSize: 18);
 
-  static final number_dash =  TextStyle(
+  static final numberDash =  TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
       color:  Color(0xff39404A),
@@ -63,79 +63,87 @@ class TextStyles {
       color:  Color(0xff77869E),
       fontSize: 13);
 
-  static final label_textinput =  TextStyle(
+  static final labelTextinput =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
       color:  Color(0xff676C76),
       fontSize: 18);
 
-  static final label_destaque =  TextStyle(
+  static final labelOptionDialog =  TextStyle(
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w400,
+      color:  Color(0xff39404A),
+      fontSize: 18);
+
+  static final labelDestaque =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w600,
       color:  Color(0xff003897),
       fontSize: 15);
 
-  static final subtitle_2 =  TextStyle(
+  static final subtitle2 =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
       color:  Color(0xff676C76),
       fontSize: 15);
 
-  static final subtitle_3 =  TextStyle(
+  static final subtitle3 =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
       color:  Color(0xff7CA0DC),
       fontSize: 12);
 
-  static final label_16sp =  TextStyle(
+  static final label6sp =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
       color:  Color(0xff77869E),
       fontSize: 16);
 
-  static final label_bottombar =  TextStyle(
+  static final labelBottomBar =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
       color:  Color(0xff78839C),
       fontSize: 13);
 
-  static final label_bottombar_disable =  TextStyle(
+  static final labelBottomBarDisable =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
       color:  Color(0x8078839c),
       fontSize: 13);
 
-  static final mes_icon =  TextStyle(
+  static final mesIcon =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w600,
       color:  Color(0xff0090FF),
       fontSize: 16);
 
-  static final card_button_label_text =  TextStyle(
+  static final cardButtonLabelText =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w600,
       color:  Color(0xff676C76),
       fontSize: 16);
 
-  static final card_button_subtitle_text =  TextStyle(
+
+
+  static final cardButtonSubtitleText =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
       color:  Color(0xff77869E),
       fontSize: 13);
 
-  static final label_body =  TextStyle(
+  static final labelBody =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
       color:  Color(0xff676C76),
       fontSize: 14);
 
-  static final label_profile_page =  TextStyle(
+  static final labelProfilePage =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
       color:  Color(0xffE9EEF6),
       fontSize: 14);
 
-  static final label_light_button =  TextStyle(
+  static final labelLightButton =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w600,
       color:  Color(0xffffffff),

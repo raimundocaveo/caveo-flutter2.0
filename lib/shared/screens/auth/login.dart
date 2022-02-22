@@ -73,7 +73,7 @@ class LoginState extends State<Login> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Acesse sua conta',style: TextStyles.title_login,),
+                          Text('Acesse sua conta',style: TextStyles.titleLogin,),
                           const SizedBox(height: 32.0),
                           _buildUsernameField(),
                           const SizedBox(height: 24.0),
@@ -96,7 +96,7 @@ class LoginState extends State<Login> {
     return Align(
       alignment: Alignment.topRight,
       child: TextButton(
-        child: Text('Esqueceu sua senha?', style: TextStyles.label_destaque),
+        child: Text('Esqueceu sua senha?', style: TextStyles.labelDestaque),
         onPressed: () {
           _showPasswordRecoveryDialog(context);
         },
@@ -111,12 +111,12 @@ class LoginState extends State<Login> {
         return Form(
           key: _recoveryFormKey,
           child: AlertDialog(
-            title:  Text('Recuperar senha', style: TextStyles.title_login,),
+            title:  Text('Recuperar senha', style: TextStyles.titleLogin,),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                  Text(
-                    'Um email será enviado com o link de recuperação de senha.', style: TextStyles.label_16sp),
+                    'Um email será enviado com o link de recuperação de senha.', style: TextStyles.label6sp),
                 const SizedBox(height: 16.0),
                 ClearableInput(
                   onCleared: () {
@@ -138,14 +138,14 @@ class LoginState extends State<Login> {
             actions: <Widget>[
               TextButton(
                 style: TextButton.styleFrom(primary: Colors.black),
-                child:  Text('CANCELAR', style: TextStyles.card_button_label_text),
+                child:  Text('CANCELAR', style: TextStyles.cardButtonLabelText),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
                 style: TextButton.styleFrom(primary: Colors.black),
-                child:  Text('OK', style: TextStyles.card_button_label_text),
+                child:  Text('OK', style: TextStyles.labelTextinput),
                 onPressed: () async {
                   if (_recoveryFormKey.currentState.validate() == true) {
                     final authService = Provider.of<AuthService>(context, listen: false);
@@ -170,9 +170,9 @@ class LoginState extends State<Login> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text('Ainda não tem cadastro?', style: TextStyles.subtitle_2),
+        Text('Ainda não tem cadastro?', style: TextStyles.subtitle2),
         TextButton(
-          child: Text('Cadastre-se', style: TextStyles.label_destaque),
+          child: Text('Cadastre-se', style: TextStyles.labelDestaque),
           onPressed: () {
             Navigator.push(context,
                 MaterialPageRoute(builder: (context) => RegistroForm()));
@@ -190,7 +190,7 @@ class LoginState extends State<Login> {
               child: SpinKitThreeBounce(
                   size: 30, color: Colors.white.withAlpha(100)),
             )
-          : Text('Entrar', style: TextStyles.label_light_button),
+          : Text('Entrar', style: TextStyles.labelLightButton),
       startColor: Theme.of(context).primaryColor,
       endColor: Theme.of(context).colorScheme.secondary,
       onPressed: () async {

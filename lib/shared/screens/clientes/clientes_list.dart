@@ -39,7 +39,7 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text('Clientes',  style: TextStyles.appbar_text,),
+        title: Text('Clientes',  style: TextStyles.appbarText,),
       ),
       body: buildClienteList(context),
     );

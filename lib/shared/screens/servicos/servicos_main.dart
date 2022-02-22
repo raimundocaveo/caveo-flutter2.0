@@ -22,6 +22,14 @@ class ServicosMain extends StatefulWidget {
 class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixin {
 
   @override
+  void initState() {
+   setState(() {
+
+   });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: Padding(
@@ -41,7 +49,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         ),
         title: Text(
           'Serviços',
-          style: TextStyles.appbar_text,
+          style: TextStyles.appbarText,
         ),
       ),
       body: Consumer<ServicoService>(builder: (_, service, child) {
@@ -78,7 +86,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               );
             }
           } else if (snapshot.hasError) {
-            return Center(child: Text('Usuário Expirado', style: TextStyles.label_16sp,),);
+            return Center(child: Text('Usuário Expirado', style: TextStyles.label6sp,),);
           } else {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -109,7 +117,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            child: Text(title, style: TextStyles.label_body),
+            child: Text(title, style: TextStyles.labelBody),
             margin: const EdgeInsets.only(bottom: 4),
           ),
           expand ? Expanded(child: child) : child
@@ -153,7 +161,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           return CardButton(
             icon: Text(
               item.formattedMonthAbbr ?? 'XXX',
-              style: TextStyles.mes_icon,
+              style: TextStyles.mesIcon,
             ),
             labelText: item.formattedMonth,
             subtitleText: item.formattedTotal,

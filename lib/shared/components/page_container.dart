@@ -1,6 +1,8 @@
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 
+import '../utils/app_text_styles.dart';
+
 class PageContainer extends StatelessWidget {
   final bool rounded;
   final EdgeInsets padding;
@@ -18,7 +20,7 @@ class PageContainer extends StatelessWidget {
       flexibleSpace: Container(
         decoration: CaveoGradients.baseGradient(context),
       ),
-      title: Text(pageTitle),
+      title: Text(pageTitle, style: TextStyles.appbarText,),
     );
   }
 
@@ -27,13 +29,14 @@ class PageContainer extends StatelessWidget {
 
     if (rounded) {
       children.add(Container(
+
         height: 120.0,
         child: _buildAppBar(context),
       ));
     }
 
     children.add(Container(
-      margin: rounded ? EdgeInsets.only(top: 80.0) : null,
+      margin: rounded ? EdgeInsets.only(top: 100.0) : null,
       decoration: _buildViewContainerDecoration(context),
       child: Padding(
         padding: padding ?? null,

@@ -7,10 +7,12 @@ import 'package:flutter/material.dart';
 class FaturarTipoPessoa extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return FormView(
-      pageTitle: "Faturar",
-      content: Expanded(child: listBuilder(context)),
-      title: "Para quem essa nota será emitida?",
+    return SafeArea(
+      child: FormView(
+        pageTitle: "Faturar",
+        content: Expanded(child: listBuilder(context)),
+        title: "Para quem essa nota será emitida?",
+      ),
     );
   }
 
