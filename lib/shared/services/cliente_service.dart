@@ -5,7 +5,8 @@ import '../repositories/request.dart';
 import 'http_entity_service.dart';
 
 class ClienteService extends HttpEntityService<Cliente> {
-  ClienteService({ApiClient client}) : super(client: client, resource: "/servico/clientes");
+  ClienteService({ApiClient client})
+      : super(client: client, resource: '/servico/clientes');
 
   QueryParameters params;
 
@@ -14,15 +15,30 @@ class ClienteService extends HttpEntityService<Cliente> {
   }
 
   Future<List<Cliente>> fetchRecentes({QueryParameters params}) async {
-    Request request = await prepareRequest("/servico/clientes-recentes");
+    Request request = await prepareRequest('/servico/clientes-recentes');
     dynamic response = await client.getSimple(request);
 
     List<dynamic> rawList = response.data['data'];
     return (rawList.map((item) => fromJson(item)).toList());
   }
 
+  Future<List<Cliente>> fetchAllClient() async {
+    Request request = await prepareRequest('/servico/clientes');
+    dynamic response = await client.getSimple(request);
+    List<dynamic> rawList = response.data['data'];
+
+    return (rawList.map((item) => fromJson(item)).toList());
+  }
+
+  Future<List<Cliente>> searchClientName(String clientName) async {
+    return fetchAllClient().then((value) => value
+        .where((element) =>
+            element.nome.toLowerCase().contains(clientName.toLowerCase()))
+        .toList());
+  }
+
   void removeAll() {
-    this.state = null;
+    state = null;
     notifyListeners();
   }
 }

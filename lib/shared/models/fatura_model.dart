@@ -316,6 +316,8 @@ class FaturasPorMes {
   String ano;
   int total;
   double valor;
+  int qtdeServicoFaturado;
+  int qtdeServicoNaoFaturado;
 
   static double checkDouble(dynamic value) {
     if (value is String) {
@@ -328,12 +330,21 @@ class FaturasPorMes {
   FaturasPorMes({this.mes, this.total, this.valor});
 
   FaturasPorMes.fromJson(Map<String, dynamic> json) {
-    mes = json['mes'].toString();
+    mes = json['mes'].toString().padLeft(2,'0');
     ano = json['ano'].toString();
     total = int.parse(json['total'].toString());
     valor = double.parse(json['valor'].toString());
+
+    qtdeServicoFaturado = json['qtde_servico_faturado'] != null ? int.parse(json['qtde_servico_faturado'].toString()) : 0;
+    qtdeServicoNaoFaturado = json['qtde_servico_nao_faturado'] != null ? int.parse(json['qtde_servico_nao_faturado'].toString()) : 0;
     // valor = json['valor'] as double;
     // valor = checkDouble(json['valor']);
+    print('xxx FaturasPorMes.fromJson rodou');
+    print('xxx FaturasPorMes.fromJson mes=$mes');
+    print('xxx FaturasPorMes.fromJson total=$total');
+    print('xxx FaturasPorMes.fromJson total=$valor');
+    print('xxx FaturasPorMes.fromJson qtdeServicoFaturado=$qtdeServicoFaturado');
+    print('xxx FaturasPorMes.fromJson qtdeServicoNaoFaturado=$qtdeServicoNaoFaturado');
   }
 
   DateTime get date {

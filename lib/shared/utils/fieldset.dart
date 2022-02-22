@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'app_text_styles.dart';
+
 class FieldSet extends StatelessWidget {
   final Widget child;
   final String label;
@@ -18,7 +20,7 @@ class FieldSet extends StatelessWidget {
               child: Text(
                 label,
                 textAlign: TextAlign.left,
-                style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold),
+                style: TextStyles.titleLogin,
               ),
             ),
           ),

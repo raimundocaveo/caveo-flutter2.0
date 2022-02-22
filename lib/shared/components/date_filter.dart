@@ -1,5 +1,7 @@
+import 'package:caveo/shared/providers/analytics_filter_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 import '../utils/date_range_picker.dart' as date_range_picker;
 import '../utils/datetime_util.dart';
@@ -12,6 +14,9 @@ class DateRange {
 
 class DateFilterModel {
   DateFilterModel({this.interval});
+
+  DateTime get start => interval.start;
+  DateTime get end => interval.end;
 
   String get title {
     final DateFormat formatter = DateFormat('dd/MM/yyyy');
@@ -79,12 +84,17 @@ class DateFilter extends StatefulWidget {
 class _DateFilterState extends State<DateFilter> {
   _DateFilterState(this._currentValue);
   DateFilterModel _currentValue;
+  AnalyticsFilterProvider serviceFilter;
 
   _changeInterval(DateFilterModel interval) {
     if (mounted) {
       setState(() {
         widget?.onChanged(interval);
         _currentValue = interval;
+
+        print('xxx filter start'+ interval.start.toString());
+        print('xxx filter end'+ interval.end.toString());
+        serviceFilter.change(start: interval.start, end: interval.end);
       });
       Navigator.pop(context);
     }
@@ -151,6 +161,7 @@ class _DateFilterState extends State<DateFilter> {
 
   @override
   Widget build(BuildContext context) {
+    serviceFilter = Provider.of<AnalyticsFilterProvider>(context, listen: false);
     return Expanded(
       flex: widget.flex,
       child: TextButton(

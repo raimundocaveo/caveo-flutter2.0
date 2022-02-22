@@ -1,12 +1,14 @@
-import 'package:caveo/shared/models/myself_model.dart';
-import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../models/myself_model.dart';
+import '../services/auth_service.dart';
+import '../utils/app_text_styles.dart';
 
 class UserProfileWidget extends StatefulWidget {
   final bool expanded;
 
-  UserProfileWidget({Key key, this.expanded}) : super(key: key);
+  const UserProfileWidget({Key key, this.expanded}) : super(key: key);
 
   @override
   _UserProfileWidgetState createState() => _UserProfileWidgetState();
@@ -14,83 +16,71 @@ class UserProfileWidget extends StatefulWidget {
 
 class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget buildCollapsed(BuildContext context, Myself data) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        CircleAvatar(),
-        SizedBox(width: 16.0),
-        Expanded(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              RichText(
-                overflow: TextOverflow.ellipsis,
-                text: TextSpan(children: <TextSpan>[
-                  TextSpan(
-                      text: "Bem-vindo, ",
-                      style: Theme.of(context)
-                          .textTheme
-                          .headline5
-                          .copyWith(color: Colors.white)),
-                  TextSpan(
-                      text: data.firstName,
-                      style: Theme.of(context).textTheme.headline5.copyWith(
-                          fontWeight: FontWeight.bold, color: Colors.white))
-                ]),
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Container(
+
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const CircleAvatar(),
+            const SizedBox(width: 16.0),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  RichText(
+                    overflow: TextOverflow.ellipsis,
+                    text: TextSpan(children: <TextSpan>[
+                      TextSpan(
+                          text: 'Bem vindo, ', style: TextStyles.titleWelcome),
+                      TextSpan(text: data.firstName, style: TextStyles.titleName)
+                    ]),
+                  ),
+                  Text(
+                    //TODO : Verificar API
+                    data.profile.crm == ' ' ? data.profile.crm : '1234/MS',
+                    style: TextStyles.titleCrm,
+                  ),
+                ],
               ),
-              Text(
-                "CRM 1234/5",
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyText2
-                    .copyWith(color: Colors.white),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 
   Widget buildExpanded(BuildContext context, Myself data) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        CircleAvatar(),
-        SizedBox(width: 16.0),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            RichText(
-              text: TextSpan(children: <TextSpan>[
-                TextSpan(
-                    text: data.firstName,
-                    style: Theme.of(context).textTheme.headline5.copyWith(
-                        fontWeight: FontWeight.bold, color: Colors.white))
-              ]),
-            ),
-            Text(
-              "CRM 1234/5",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyText2
-                  .copyWith(color: Colors.white),
-            ),
-            Text(
-              data.email,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyText2
-                  .copyWith(color: Colors.white),
-            ),
-            Divider()
-          ],
-        ),
-      ],
+    return Container(
+
+
+      child: Column(
+        children: [
+          const CircleAvatar(),
+          const SizedBox(width: 16.0),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              RichText(
+                text: TextSpan(children: <TextSpan>[
+                  TextSpan(text: data.firstName, style: TextStyles.titleName)
+                ]),
+              ),
+              Text(
+                data.profile.crm == ' ' ? data.profile.crm : '1234/MS' ,
+                style: TextStyles.subtitleHero,
+              ),
+              Text(
+                data.email,
+                style: TextStyles.subtitleHero,
+              ),
+              const Divider()
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -105,8 +95,12 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                 ? buildExpanded(context, snapshot.data)
                 : buildCollapsed(context, snapshot.data);
           }
-
-          return Container();
+          if (snapshot.hasError) {
+            authService.logout();
+            return Center(
+                child: Text('Falha API', style: TextStyles.titleName));
+          }
+          return SizedBox();
         });
   }
 }

@@ -1,10 +1,11 @@
-import 'package:caveo/shared/components/form_view.dart';
-import 'package:caveo/shared/components/rounded_button.dart';
-import 'package:caveo/shared/models/fatura_model.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_forma_pagamento_form.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_resumo_header.dart';
-import 'package:caveo/shared/utils/input.dart';
 import 'package:flutter/material.dart';
+
+import '../../../components/form_view.dart';
+import '../../../components/rounded_button.dart';
+import '../../../models/fatura_model.dart';
+import '../../../utils/input.dart';
+import 'fatura_observacoes_form.dart';
+import 'fatura_resumo_header.dart';
 
 class FaturaValorForm extends StatefulWidget {
   final Fatura fatura;
@@ -23,21 +24,21 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
   @override
   void initState() {
     super.initState();
-    textEditingController = new TextEditingController();
+    textEditingController = TextEditingController();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FormView(pageTitle: "Faturar", title: "Qual o valor que deve constar na Nota Fiscal?", content: _buildPage(context), floatingActionButton: _buildSubmitButton(context));
+    return FormView(pageTitle: 'Faturar', title: 'Qual o valor que deve constar na Nota Fiscal?', content: _buildPage(context), floatingActionButton: _buildSubmitButton(context));
   }
 
   Widget _buildPage(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       child: Column(
         children: [
           _buildHeader(context),
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
           _buildForm(context),
         ],
       ),
@@ -56,13 +57,13 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
         child: Column(
           children: [
             ClearableInput(
-              labelText: "Valor",
-              hint: "R\$ 0,00",
+              labelText: 'Valor',
+              hint: 'R\$ 0,00',
               controller: textEditingController,
               keyboardType: TextInputType.number,
               validator: (String val) {
                 if (val.isEmpty) {
-                  return "Digite o valor";
+                  return 'Digite o valor';
                 }
               },
               onChange: () => _formKey.currentState.save(),
@@ -80,10 +81,10 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
     final disabled = valorFatura <= 0;
 
     return Container(
-      padding: EdgeInsets.only(left: 32),
+      padding: const EdgeInsets.only(left: 32),
       child: RoundedButton(
           disabled: disabled,
-          label: "Continuar",
+          label: 'Continuar',
           onPressed: () {
             _formKey.currentState.validate();
             _formKey.currentState.save();
@@ -96,6 +97,6 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
     Fatura fatura = widget.fatura;
     fatura.valorServicos = valor;
 
-    Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaFormaPagamentoForm(fatura: fatura)));
+    Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaObservacoesForm(fatura: fatura)));
   }
 }

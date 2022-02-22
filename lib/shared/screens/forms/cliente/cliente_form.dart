@@ -2,6 +2,7 @@ import 'package:caveo/shared/components/cnpj_detalhes.dart';
 import 'package:caveo/shared/models/cep_info_model.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/models/cnpj_info_model.dart';
+import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:caveo/shared/services/ferramenta_service.dart';
 import 'package:caveo/shared/services/http_entity_service.dart';
@@ -14,6 +15,8 @@ import 'package:flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
+
+//TODO : Refatorar isso
 
 class ClienteForm extends StatefulWidget {
   @override
@@ -190,12 +193,17 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     loadingBar..show(context);
     try {
       HttpEntityResponse response = await service.create(cliente, autoCommit: true);
+      Map<String, dynamic> filterParams = {};
+      QueryParameters params = QueryParameters(params: filterParams);
       if (response.ok) {
         setState(() {
           loadingBar.dismiss();
         });
+        // notifySuccess(context);
+        service.refresh(params: params);
+        await Future.delayed(Duration(seconds: 1));
+
         Navigator.pop(context);
-        notifySuccess(context);
       }
     } catch (e) {
       print(e);
@@ -427,14 +435,15 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             return "Digite o telefone";
           }
 
-          if (!Validator.isPhoneNumber(value)) {
-            return "Telefone inválido";
-          }
+          // if (!Validator.isPhoneNumber(value)) {
+          //   return "Telefone inválido";
+          // }
         },
         onSaved: (String value) async {
           setState(() {
             telefone = phoneFormatter.unmaskText(value);
-            validResponse = Validator.isPhoneNumber(value);
+            // validResponse = Validator.isPhoneNumber(value);
+            validResponse = true;
           });
         },
       ),

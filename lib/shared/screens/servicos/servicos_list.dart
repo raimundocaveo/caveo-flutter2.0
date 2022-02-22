@@ -1,19 +1,21 @@
-import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/components/error_state.dart';
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_tipo_form.dart';
-import 'package:caveo/shared/screens/servicos/servico_item_list.dart';
-import 'package:caveo/shared/services/servico_service.dart';
-import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../components/empty_state.dart';
+import '../../components/error_state.dart';
+import '../../models/servico_model.dart';
+import '../../repositories/query_parameters.dart';
+import '../../services/servico_service.dart';
+import '../../utils/app_text_styles.dart';
+import '../../utils/gradients.dart';
+import '../forms/servico/servico_review.dart';
+import '../forms/servico/servico_tipo_form.dart';
+import 'servico_item_list.dart';
 
 class ServicosList extends StatefulWidget {
   final Map<String, dynamic> filterParams;
 
-  ServicosList({Key key, this.filterParams}) : super(key: key);
+  const ServicosList({Key key, this.filterParams}) : super(key: key);
 
   @override
   ServicosListState createState() => ServicosListState();
@@ -23,9 +25,9 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
   TabController _tabController;
 
   final Map<ServicoStatus, Tab> statusTabs = {
-    ServicoStatus.TODOS: Tab(text: "Todas"),
-    ServicoStatus.FATURADO: Tab(text: "Faturado"),
-    ServicoStatus.NAO_FATURADO: Tab(text: "Não faturado"),
+    ServicoStatus.TODOS: const Tab(text: 'Todos'),
+    ServicoStatus.FATURADO: const Tab(text: 'Faturado'),
+    ServicoStatus.NAO_FATURADO: const Tab(text: 'Não faturado'),
   };
 
   @override
@@ -46,12 +48,11 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
         length: 3,
         child: Scaffold(
           floatingActionButton: Padding(
-            padding: EdgeInsets.only(bottom: 0.0, top: 12.0),
+            padding: const EdgeInsets.only(bottom: 0.0, top: 12.0),
             child: FloatingActionButton(
-              child: new Icon(Icons.add),
+              child:  const Icon(Icons.add),
               backgroundColor: Theme.of(context).primaryColor,
               onPressed: () {
-                print('RODOU O MAIS\n\n\n\n\n\n');
                 Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
               },
             ),
@@ -61,16 +62,8 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
             flexibleSpace: Container(
               decoration: CaveoGradients.baseGradient(context),
             ),
-            actions: <Widget>[
-              IconButton(
-                onPressed: () {},
-                icon: Icon(
-                  Icons.search,
-                  color: Colors.white,
-                ),
-              ),
-            ],
-            title: Text("Serviços"),
+
+            title: Text('Serviços', style: TextStyles.appbarText,),
             bottom: TabBar(
               controller: _tabController,
               tabs: statusTabs.values.toList(),
@@ -107,12 +100,13 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
 
     switch (status) {
       case ServicoStatus.TODOS:
+        paramsMap = {'is_faturado': false};
         break;
       case ServicoStatus.FATURADO:
-        paramsMap = {"is_faturado": true};
+        paramsMap = {'is_faturado': true};
         break;
       case ServicoStatus.NAO_FATURADO:
-        paramsMap = {"is_faturado": false};
+        paramsMap = {'is_faturado': false};
         break;
     }
 
@@ -123,8 +117,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
             List<Servico> items = service.state;
-            print('DADO: ' + snapshot.data.toString());
-            if (items.length > 0) {
+            if (items.isNotEmpty) {
               return RefreshIndicator(
                 onRefresh: () async {
                   await service.refresh(params: params);
@@ -143,9 +136,9 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
             return ErrorState.generic(error: snapshot.error);
           } else {
             return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
+             
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[CircularProgressIndicator()],
+              children:const <Widget>[ CircularProgressIndicator()],
             );
           }
         });
@@ -155,7 +148,6 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
     List<Widget> values = [];
 
     snapshot.data.forEach((item) {
-      print('FODASE: ' + item.cliente.toString());
       values.add(ServicoItemList(
           servico: item,
           onPressed: () {
@@ -167,7 +159,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
                           enableSubmit: false,
                         )));
           }));
-      values.add(Divider());
+      values.add(const Divider());
     });
 
     return Padding(

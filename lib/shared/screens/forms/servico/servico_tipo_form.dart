@@ -1,15 +1,16 @@
-import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/components/error_state.dart';
-import 'package:caveo/shared/components/form_view.dart';
-import 'package:caveo/shared/components/tipo_button.dart';
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/models/tipo_model.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_cliente_form.dart';
-import 'package:caveo/shared/services/tipo_service.dart';
-import 'package:caveo/shared/utils/tipo_icon_map.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../components/empty_state.dart';
+import '../../../components/error_state.dart';
+import '../../../components/form_view.dart';
+import '../../../components/tipo_button.dart';
+import '../../../models/servico_model.dart';
+import '../../../models/tipo_model.dart';
+import '../../../repositories/query_parameters.dart';
+import '../../../services/tipo_service.dart';
+import '../../../utils/tipo_icon_map.dart';
+import 'servico_cliente_form.dart';
 
 class ServicoTipoForm extends StatefulWidget {
   ServicoTipoForm({Key key}) : super(key: key);
@@ -19,18 +20,18 @@ class ServicoTipoForm extends StatefulWidget {
 }
 
 class ServicoTipoFormState extends State<ServicoTipoForm> {
-  Servico servico = new Servico();
+  Servico servico =  Servico();
 
   @override
   Widget build(BuildContext context) {
     return FormView(
-      pageTitle: "Serviços",
+      pageTitle: 'Serviços',
       content: Consumer<TipoService>(
         builder: (_, service, child) {
           return Expanded(child: listBuilder(service));
         },
       ),
-      title: "Selecione o tipo de serviço",
+      title: 'Selecione o tipo de serviço',
     );
   }
 
@@ -40,7 +41,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
         builder: (context, AsyncSnapshot<List<Tipo>> snapshot) {
           if (snapshot.hasData) {
             List<Tipo> items = service.state;
-            if (items.length > 0) {
+            if (items.isNotEmpty) {
               return RefreshIndicator(
                 onRefresh: () async {
                   await service.refresh();
@@ -59,9 +60,8 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
             return ErrorState.generic(error: snapshot.error);
           } else {
             return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[CircularProgressIndicator()],
+              children: const <Widget>[CircularProgressIndicator()],
             );
           }
         });
@@ -78,7 +78,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
             descricao: service.state[index].descricao,
             onPressed: () async {
               servico.tipo = service.state[index];
-              print(servico.toJson());
+
               await _showDatePicker(context);
             },
           );
@@ -88,14 +88,14 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
   }
 
   _confirmTipoServico(DateTime datetime) {
-    this.servico.data = datetime.toIso8601String();
-    Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: this.servico)));
+    servico.data = datetime.toIso8601String();
+    Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: servico)));
   }
 
   _showDatePicker(BuildContext context) async {
     DateTime datetime = await showDatePicker(
       locale: Locale('pt'),
-      helpText: ("Confirme a data"),
+      helpText: ('Confirme a data'),
       context: context,
       initialDate: DateTime.now(),
       firstDate: DateTime(2000, 1),

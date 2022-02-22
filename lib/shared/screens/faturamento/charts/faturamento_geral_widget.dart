@@ -1,6 +1,8 @@
-import 'package:caveo/shared/models/faturamento_analytics_model.dart';
-import 'package:caveo/shared/utils/text.dart';
 import 'package:flutter/material.dart';
+
+import '../../../models/faturamento_analytics_model.dart';
+import '../../../utils/app_text_styles.dart';
+import '../../../utils/text.dart';
 import 'faturamento_geral_chart.dart';
 
 class FaturamentoGeralWidget extends StatefulWidget {
@@ -16,7 +18,7 @@ class _FaturamentoGeralWidgetState extends State<FaturamentoGeralWidget> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: FaturamentoGeralChart(
         data: widget.data.faturamentoGeralChartData,
         child: _buildInformations(context),
@@ -29,20 +31,20 @@ class _FaturamentoGeralWidgetState extends State<FaturamentoGeralWidget> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image(image: AssetImage("assets/credit-card.png")),
-          SizedBox(
+          const Image(image: const AssetImage('assets/credit-card.png')),
+          const SizedBox(
             height: 8,
           ),
           HideableText(
-            widget.data.totalGeralFormatado,
-            style: Theme.of(context).textTheme.headline5.copyWith(color: Colors.black),
+            widget.data.totalGeralFormatado ?? '',
+            style: Theme.of(context).textTheme.headline6.copyWith(color: Colors.black),
           ),
-          SizedBox(
+          const SizedBox(
             height: 8,
           ),
           Text(
-            "faturados",
-            style: Theme.of(context).textTheme.caption,
+            'faturados',
+            style: TextStyles.label,
           ),
         ],
       ),

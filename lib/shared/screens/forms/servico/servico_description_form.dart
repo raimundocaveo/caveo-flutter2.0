@@ -1,16 +1,17 @@
-import 'package:caveo/shared/components/form_view.dart';
-import 'package:caveo/shared/components/rounded_button.dart';
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_observacao_form.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_paciente_form.dart';
-import 'package:caveo/shared/utils/date_format_utils.dart';
-import 'package:caveo/shared/utils/tipo_icon_map.dart';
 import 'package:flutter/material.dart';
 
+import '../../../components/form_view.dart';
+import '../../../components/rounded_button.dart';
+import '../../../models/servico_model.dart';
+import '../../../utils/date_format_utils.dart';
+import '../../../utils/tipo_icon_map.dart';
+import 'servico_observacao_form.dart';
+import 'servico_paciente_form.dart';
+
 class ServicoDescriptionForm extends StatefulWidget {
-  ServicoDescriptionForm({Key key, this.servico}) : super(key: key);
+  const ServicoDescriptionForm({Key key, this.servico}) : super(key: key);
   final Servico servico;
-  final title = "Qual o serviço?";
+  final title = 'Qual o serviço?';
   @override
   ServicoDescriptionFormState createState() => ServicoDescriptionFormState();
 }
@@ -21,10 +22,10 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   @override
   Widget build(BuildContext context) {
     return FormView(
-      pageTitle: "Serviços",
+      pageTitle: 'Serviços',
       content: Expanded(
         child: Column(
-          children: [_buildInfoHeader(), _buildDescricaoField(), Spacer(), buildContinueButton()],
+          children: [_buildInfoHeader(), _buildDescricaoField(), const Spacer(), buildContinueButton()],
         ),
       ),
       title: widget.title,
@@ -42,7 +43,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     tempServico.descricao = fieldController.text;
 
     switch (widget.servico.tipo.descricao) {
-      case "Convênio":
+      case 'Convênio':
         Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: tempServico)));
         break;
       default:
@@ -54,7 +55,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
       child: RoundedButton(
-        label: "Continuar",
+        label: 'Continuar',
         onPressed: () {
           submit();
         },
@@ -72,7 +73,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [_buildDateLabel(), _buildTypeChip()],
           ),
-          SizedBox(height: 12.0),
+          const SizedBox(height: 12.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -80,10 +81,10 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                 widget.servico.cliente.nome,
                 style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).textTheme.headline3.color),
               ),
-              SizedBox(width: 12.0),
+              const SizedBox(width: 12.0),
               Flexible(
                 child: Text(
-                  widget.servico.descricao ?? "",
+                  widget.servico.descricao ?? '',
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).textTheme.headline3.color),
                 ),
@@ -98,7 +99,6 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   Widget _buildTypeChip() {
     return Container(
       decoration: BoxDecoration(
-        shape: BoxShape.rectangle,
         borderRadius: BorderRadius.circular(16.0),
         color: Colors.grey.shade300,
       ),
@@ -111,7 +111,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
               size: 16.0,
               color: Theme.of(context).colorScheme.secondary,
             ),
-            SizedBox(width: 8.0),
+            const SizedBox(width: 8.0),
             Text(widget.servico.tipo.descricao, style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).colorScheme.secondary)),
           ],
         ),
@@ -127,7 +127,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           size: 16.0,
           color: Theme.of(context).colorScheme.secondary,
         ),
-        SizedBox(width: 8.0),
+        const SizedBox(width: 8.0),
         Text(
           DateFormatUtils.dMMMY(widget.servico.data),
           style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).colorScheme.secondary),

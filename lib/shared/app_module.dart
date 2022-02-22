@@ -1,21 +1,22 @@
-import 'package:caveo/shared/providers/analytics_filter_provider.dart';
-import 'package:caveo/shared/repositories/apiclient.dart';
-import 'package:caveo/shared/services/auth_service.dart';
-import 'package:caveo/shared/services/cliente_service.dart';
-import 'package:caveo/shared/services/analytics_service.dart';
-import 'package:caveo/shared/services/empresa_service.dart';
-import 'package:caveo/shared/services/fatura_service.dart';
-import 'package:caveo/shared/services/forma_recebimento_service.dart';
-import 'package:caveo/shared/services/meio_pagamento_service.dart';
-import 'package:caveo/shared/services/servico_service.dart';
-import 'package:caveo/shared/services/storage_service.dart';
-import 'package:caveo/shared/services/subtipo_service.dart';
-import 'package:caveo/shared/services/ferramenta_service.dart';
-import 'package:caveo/shared/services/tipo_service.dart';
-import 'package:caveo/shared/services/tributo_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import 'app_widget.dart';
+import 'providers/analytics_filter_provider.dart';
+import 'repositories/apiclient.dart';
+import 'services/analytics_service.dart';
+import 'services/auth_service.dart';
+import 'services/cliente_service.dart';
+import 'services/empresa_service.dart';
+import 'services/fatura_service.dart';
+import 'services/ferramenta_service.dart';
+import 'services/forma_recebimento_service.dart';
+import 'services/meio_pagamento_service.dart';
+import 'services/servico_service.dart';
+import 'services/storage_service.dart';
+import 'services/subtipo_service.dart';
+import 'services/tipo_service.dart';
+import 'services/tributo_service.dart';
 
 class AppModule extends StatelessWidget {
   Widget build(context) {

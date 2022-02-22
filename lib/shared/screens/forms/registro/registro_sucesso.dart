@@ -10,31 +10,36 @@ class RegistroSucesso extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String imagePath = 'assets/cadastro_sucesso.png';
-    String message = 'Agora que sabemos mais sobre você, você pode tudo por aqui! Cadastre sua empresa, seus clientes e tenha total controle sobre seus servicos e faturamento.';
+    String message =
+        'Agora que sabemos mais sobre você, você pode tudo por aqui! Cadastre sua empresa, seus clientes e tenha total controle sobre seus serviços e faturamento.';
 
     return Scaffold(
       body: GestureDetector(
         onTap: () {
-          Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+          Navigator.push(
+              context, MaterialPageRoute(builder: (context) => EmpresaForm()));
         },
         child: Column(
           children: [
             Flexible(
               child: Padding(
-                padding: EdgeInsets.all(32),
+                padding: const EdgeInsets.all(32),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Padding(
-                      padding: EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(16),
                       child: AspectRatio(
                         aspectRatio: 0.8,
                         child: Image(image: AssetImage(imagePath)),
                       ),
                     ),
-                    Text("Bem vindo(a), ${this.nome}", style: Theme.of(context).textTheme.headline6),
-                    SizedBox(height: 16.0),
-                    Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle2)
+                    Text('Bem vindo(a), $nome',
+                        style: Theme.of(context).textTheme.headline6),
+                    const SizedBox(height: 16.0),
+                    Text(message,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.subtitle2)
                   ],
                 ),
               ),

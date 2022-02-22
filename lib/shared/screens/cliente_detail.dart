@@ -1,5 +1,6 @@
 import 'package:caveo/shared/components/detail_row.dart';
 import 'package:caveo/shared/models/cliente_model.dart';
+import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:caveo/shared/utils/cnpj.dart';
 import 'package:caveo/shared/utils/cpf.dart';
@@ -76,6 +77,13 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
 
   _deleteCliente(ClienteService service) async {
     await service.delete(widget.cliente.id);
+
+    Map<String, dynamic> filterParams = {};
+    QueryParameters params = QueryParameters(params: filterParams);
+    service.refresh(params: params);
+
+    await Future.delayed(Duration(seconds: 1));
+
     Navigator.of(context).pop();
   }
 

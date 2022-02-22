@@ -1,28 +1,51 @@
-import 'package:caveo/shared/components/cliente_button.dart';
-import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/components/form_view.dart';
-import 'package:caveo/shared/models/cliente_model.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/screens/forms/cliente/cliente_form.dart';
-import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../components/cliente_button.dart';
+import '../../../components/empty_state.dart';
+import '../../../components/form_view.dart';
+import '../../../models/cliente_model.dart';
+import '../../../repositories/query_parameters.dart';
+import '../../../services/cliente_service.dart';
+import '../../../utils/app_text_styles.dart';
+import '../cliente/cliente_form.dart';
 
 class ClienteFormSelect extends StatefulWidget {
   final String pageTitle;
   final String tipoPessoa;
   final Function(Cliente) onSelected;
 
-  const ClienteFormSelect({Key key, this.pageTitle, this.tipoPessoa, this.onSelected}) : super(key: key);
+  const ClienteFormSelect(
+      {Key key, this.pageTitle, this.tipoPessoa, this.onSelected})
+      : super(key: key);
 
   @override
   _ClienteFormSelectState createState() => _ClienteFormSelectState();
 }
 
 class _ClienteFormSelectState extends State<ClienteFormSelect> {
+  final TextEditingController _filterInputText =
+      TextEditingController(text: '');
+  Map<String, dynamic> filterParams = {};
+
+  @override
+  void initState() {
+    if (widget.tipoPessoa != null) {
+      filterParams['tipo_pessoa'] = widget.tipoPessoa;
+    }
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _filterInputText.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    String customerType = widget.tipoPessoa == "JURIDICA" ? "hospital" : "cliente";
+    final customerType =
+        widget.tipoPessoa == 'JURIDICA' ? 'hospital' : 'cliente';
     return FormView(
       pageTitle: widget.pageTitle,
       content: Consumer<ClienteService>(
@@ -37,31 +60,46 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                     children: [
                       Flexible(
                           child: TextFormField(
+                            style: TextStyles.labelTextinput,
+                        controller: _filterInputText,
+                        textInputAction: TextInputAction.search,
+                        onFieldSubmitted: (_) => _filterFunctionSetState,
                         decoration: InputDecoration(
-                            hintText: "busque por nome",
+                            hintText: 'busque por nome',
+
                             prefixIcon: IconButton(
-                              onPressed: () {},
-                              icon: Icon(Icons.search),
+                              onPressed: _filterFunctionSetState,
+                              icon: const Icon(Icons.search),
                             ),
                             suffixIcon: IconButton(
                               onPressed: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteForm()));
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => ClienteForm()));
                               },
-                              icon: Icon(Icons.add),
+                              icon: const Icon(Icons.add),
                             )),
                       ))
                     ],
                   ),
                 ),
-                Expanded(flex: 28, child: listRecentsBuilder(service)),
-                Expanded(flex: 72, child: listBuilder(service)),
+                Expanded(flex: 30, child: listRecentsBuilder(service)),
+                const Divider(
+                  thickness: 1,
+                ),
+                Expanded(flex: 70, child: listClientsBuilder(service)),
               ],
             ),
           );
         },
       ),
-      title: "Selecione ou busque o $customerType",
+      title: 'Selecione ou busque o $customerType',
     );
+  }
+
+  void _filterFunctionSetState() {
+    setState(() {});
   }
 
   Widget listRecentsBuilder(ClienteService service) {
@@ -69,20 +107,17 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
         future: service.fetchRecentes(),
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
           if (snapshot.hasData) {
-            print('TOMA 2:' + service.state.toString());
-            print('TOMA 3:' + snapshot.data.toString());
-            List<Cliente> items = service.state;
-            if (items.length > 0) {
+            final items = snapshot.data;
+            if (items.isNotEmpty) {
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(25, 20, 25, 0),
+                   Padding(
+                    padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
-                      'Recentes:',
-                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black38),
+                      'Mais recentes',
+                      style: TextStyles.labelBody,
                     ),
                   ),
                   Expanded(child: buildClienteButtonList(snapshot, service)),
@@ -94,64 +129,69 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
         });
   }
 
-  Widget listBuilder(ClienteService service) {
-    Map<String, dynamic> filterParams = {};
-
-    if (widget.tipoPessoa != null) {
-      filterParams['tipo_pessoa'] = widget.tipoPessoa;
-    }
-
-    QueryParameters params = QueryParameters(params: filterParams);
+  Widget listClientsBuilder(ClienteService service) {
+    final params = QueryParameters(params: filterParams);
     return FutureBuilder<List<Cliente>>(
-        future: service.list(params: params),
+        future: service.searchClientName(_filterInputText.text),
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
           if (snapshot.hasData) {
-            List<Cliente> items = service.state;
-            if (items.length > 0) {
-              return RefreshIndicator(
-                  onRefresh: () async {
-                    await service.refresh(params: params);
-                  },
-                  child: buildClienteButtonList(snapshot, service));
+            final items = snapshot.data;
+            if (items.isNotEmpty) {
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                   Padding(
+                    padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
+                    child: Text(
+                      'Outros clientes',
+                      style: TextStyles.labelBody,
+                    ),
+                  ),
+                  Expanded(
+                      child: RefreshIndicator(
+                          onRefresh: () async {
+                            await service.refresh(params: params);
+                          },
+                          child: buildClienteButtonList(snapshot, service))),
+                ],
+              );
             } else {
               return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
+                message:
+                    'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
                 onRefresh: () async {
                   await service.refresh(params: params);
                 },
               );
             }
-          } else if (snapshot.hasError) {
-            // return ErrorState();
-            return Container();
           } else {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[CircularProgressIndicator()],
+            return const Center(
+              child: CircularProgressIndicator(),
             );
           }
         });
   }
 
-  Widget buildClienteButtonList(AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 6.0),
-      child: ListView.separated(
-        separatorBuilder: (_, __) => Divider(),
-        itemCount: snapshot.data.length,
-        itemBuilder: (BuildContext context, int index) {
-          return ClienteButton(
-            nome: snapshot.data[index].nome, // + snapshot.data[index].id
+  Widget buildClienteButtonList(
+      AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
+    return ListView.separated(
+      separatorBuilder: (_, __) => const Divider(thickness: 1),
+      itemCount: snapshot.data.length,
+      itemBuilder: (BuildContext context, int index) {
+        return Padding(
+          padding: const EdgeInsets.only(top: 8, bottom: 8),
+          child: ClienteButton(
+            nome: snapshot.data[index].nome,
             descricao: snapshot.data[index].tipoPessoaDescricao,
             onPressed: () {
               if (widget.onSelected != null) {
                 widget.onSelected(snapshot.data[index]);
               }
             },
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

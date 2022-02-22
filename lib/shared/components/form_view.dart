@@ -1,6 +1,8 @@
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 
+import '../utils/app_text_styles.dart';
+
 class FormView extends StatefulWidget {
   final Widget content;
   final Widget floatingActionButton;
@@ -23,43 +25,45 @@ class FormView extends StatefulWidget {
 class FormViewState extends State<FormView> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        floatingActionButton: widget.floatingActionButton,
-        floatingActionButtonLocation: widget.floatingActionButtonLocation,
-        body: Stack(
-          children: [
-            Container(
-              height: 120.0,
-              child: AppBar(
-                centerTitle: true,
-                flexibleSpace: Container(
-                  decoration: CaveoGradients.baseGradient(context),
+    return SafeArea(
+      child: Scaffold(
+          floatingActionButton: widget.floatingActionButton,
+          floatingActionButtonLocation: widget.floatingActionButtonLocation,
+          body: Stack(
+            children: [
+              Container(
+                height: 120.0,
+                child: AppBar(
+                  centerTitle: true,
+                  flexibleSpace: Container(
+                    decoration: CaveoGradients.baseGradient(context),
+                  ),
+                  title: Text(widget.pageTitle, style: TextStyles.appbarText),
                 ),
-                title: Text(widget.pageTitle),
               ),
-            ),
-            Container(
-              margin: EdgeInsets.only(top: 80.0),
-              decoration: _buildViewContainerDecoration(context),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [_buildTitleHeader(context), widget.content],
+              Container(
+                margin: EdgeInsets.only(top:60.0),
+                decoration: _buildViewContainerDecoration(context),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [_buildTitleHeader(context), widget.content],
+                ),
               ),
-            ),
-          ],
-        ));
+            ],
+          )),
+    );
   }
 
   Padding _buildTitleHeader(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-        top: 36.0,
+        top: 20.0,
         left: 24.0,
         right: 24.0,
       ),
       child: Text(
         widget.title,
-        style: Theme.of(context).textTheme.headline6.copyWith(fontSize: 18.0),
+        style: TextStyles.titleLogin,
       ),
     );
   }

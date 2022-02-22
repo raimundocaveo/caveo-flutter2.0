@@ -101,8 +101,8 @@ class ServicosPorMes {
   ServicosPorMes({this.month, this.total});
 
   ServicosPorMes.fromJson(Map<String, dynamic> json) {
-    year = json['year'].toString();
-    month = json['month'].toString();
+    year = json['ano'].toString();
+    month = json['mes'].toString().padLeft(2,'0');
     total = json['total'];
   }
 
@@ -136,7 +136,7 @@ class ServicosPorMes {
     return DateFormatUtils.yMMMM('$year-$month-01');
   }
 
-  String get formattedMonthAbbr {
+  String get formattedMonthAbbr { 
     return DateFormatUtils.monthAbbr('$year-$month-01');
   }
 

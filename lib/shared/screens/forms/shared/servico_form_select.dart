@@ -1,12 +1,14 @@
-import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/components/form_view.dart';
-import 'package:caveo/shared/components/rounded_button.dart';
-import 'package:caveo/shared/components/servico_checkbox_button.dart';
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/services/servico_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../components/empty_state.dart';
+import '../../../components/form_view.dart';
+import '../../../components/rounded_button.dart';
+import '../../../components/servico_checkbox_button.dart';
+import '../../../models/servico_model.dart';
+import '../../../repositories/query_parameters.dart';
+import '../../../services/servico_service.dart';
+import '../../../utils/app_text_styles.dart';
 
 class ServicoFormSelect extends StatefulWidget {
   final String pageTitle;
@@ -49,43 +51,25 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 childWidget,
-                Padding(
-                  padding: const EdgeInsets.only(top: 8.0),
-                  child: Row(
-                    children: [
-                      Flexible(
-                          child: TextFormField(
-                        decoration: InputDecoration(
-                          hintText: "busque por nome",
-                          prefixIcon: IconButton(
-                            onPressed: () {},
-                            icon: Icon(Icons.search),
-                          ),
-                        ),
-                      ))
-                    ],
-                  ),
-                ),
+
                 Expanded(child: listBuilder(service)),
               ],
             ),
           );
         },
       ),
-      title: "Lista de serviços feitos dentro do período",
+      title: 'Lista de serviços feitos dentro do período',
     );
   }
 
   Widget listBuilder(ServicoService service) {
-    QueryParameters queryParams = widget.queryParams ?? QueryParameters();
-
+    final queryParams = widget.queryParams ?? QueryParameters();
     return FutureBuilder<List<Servico>>(
-        future: service.list(params: queryParams),
+      future: service.list(params: queryParams),
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
-            List<Servico> items = service.state;
-
-            if (items.length > 0) {
+            final items = snapshot.data;
+            if (items.isNotEmpty) {
               populateSelected(items);
               return RefreshIndicator(
                   onRefresh: () async {
@@ -104,14 +88,9 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                 },
               );
             }
-          } else if (snapshot.hasError) {
-            // return ErrorState();
-            return Container();
           } else {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[CircularProgressIndicator()],
+            return const Center(
+              child: CircularProgressIndicator(),
             );
           }
         });
@@ -124,11 +103,10 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   Widget buildServicoButtonList(
       AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
     final items = snapshot.data;
-
     return Padding(
-      padding: const EdgeInsets.only(top: 12.0),
+      padding: const EdgeInsets.only(top: 2.0),
       child: ListView.separated(
-        separatorBuilder: (_, __) => Divider(),
+        separatorBuilder: (_, __) => const Divider(),
         itemCount: items.length,
         itemBuilder: (BuildContext context, int index) {
           final servico = items[index];
@@ -140,7 +118,6 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                 servico.selected = checked;
                 populateSelected(items);
               });
-
               if (widget.onSelected != null) {
                 widget.onSelected(value);
               }
@@ -152,13 +129,13 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   }
 
   Widget _buildFloatingActionButton(BuildContext context) {
-    final disabled = selected == null || selected.length == 0;
+    final disabled = selected == null || selected.isEmpty;
     return widget.floatingActionButton ??
         Container(
-            padding: EdgeInsets.only(left: 32),
+            padding: const EdgeInsets.only(left: 32),
             child: RoundedButton(
                 disabled: disabled,
-                label: "Continuar",
+                label: 'Continuar',
                 onPressed: () {
                   if (widget.onSubmit != null && !disabled) {
                     widget.onSubmit(selected);

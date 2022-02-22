@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../utils/app_text_styles.dart';
+
 class Indicator extends StatelessWidget {
   final Color color;
   final String text;
@@ -32,10 +34,7 @@ class Indicator extends StatelessWidget {
         const SizedBox(
           width: 4,
         ),
-        Text(
-          text,
-          style: Theme.of(context).textTheme.caption.copyWith(color: textColor, fontWeight: FontWeight.bold)
-        )
+        Text(text,style: TextStyles.label)
       ],
     );
   }

@@ -1,11 +1,12 @@
-import 'package:caveo/shared/models/fatura_model.dart';
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_resumo_header.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_valor_form.dart';
-import 'package:caveo/shared/screens/forms/shared/servico_form_select.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
+import '../../../models/fatura_model.dart';
+import '../../../models/servico_model.dart';
+import '../../../repositories/query_parameters.dart';
+import '../shared/servico_form_select.dart';
+import 'fatura_resumo_header.dart';
+import 'fatura_valor_form.dart';
 
 class FaturarServicosForm extends StatefulWidget {
   final Fatura fatura;
@@ -21,10 +22,9 @@ class FaturarServicosForm extends StatefulWidget {
 }
 
 class _FaturarServicosFormState extends State<FaturarServicosForm> {
+  Map<String, dynamic> filterParams = {};
   @override
-  Widget build(BuildContext context) {
-    Map<String, dynamic> filterParams = {};
-
+  void initState() {
     filterParams['cliente'] = widget.fatura.cliente.id;
     filterParams['is_faturado'] = false;
 
@@ -35,9 +35,13 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
     if (widget.startDate != null) {
       filterParams['data_before'] = _formatDateParam(widget.endDate);
     }
+    super.initState();
+  }
 
+  @override
+  Widget build(BuildContext context) {
     return ServicoFormSelect(
-      pageTitle: "Faturar",
+      pageTitle: 'Faturar',
       child: _buildHeader(context),
       queryParams: QueryParameters(params: filterParams),
       onSubmit: (servicos) => nextStep(context, servicos),
@@ -50,13 +54,9 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
       final endDate = _formatDateLabel(widget.endDate);
       final textStyle = Theme.of(context).textTheme.caption;
 
-      return Row(
-        children: [
-          Text(
-            "$startDate - $endDate",
-            style: textStyle.copyWith(fontSize: 14),
-          )
-        ],
+      return Text(
+        '$startDate - $endDate',
+        style: textStyle.copyWith(fontSize: 14),
       );
     }
 

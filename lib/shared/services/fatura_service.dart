@@ -5,7 +5,8 @@ import 'package:caveo/shared/repositories/request.dart';
 import 'package:caveo/shared/services/http_entity_service.dart';
 
 class FaturaService extends HttpEntityService<Fatura> {
-  FaturaService({ApiClient client}) : super(client: client, resource: "/fatura");
+  FaturaService({ApiClient client})
+      : super(client: client, resource: "/fatura");
 
   QueryParameters params;
 
@@ -20,10 +21,12 @@ class FaturaService extends HttpEntityService<Fatura> {
   }
 
   Future<List<FaturasPorMes>> fetchPorMes({QueryParameters params}) async {
-    Request request = await prepareRequest("/fatura/por-mes");
+    Request request = await prepareRequest("fatura/por-mes");
     dynamic response = await client.getSimple(request);
-    List<dynamic> rawList = response.data['data'] ?? [];
-    List<FaturasPorMes> rows = (rawList.map((item) => FaturasPorMes.fromJson(item)).toList());
+    List<dynamic> rawList = response.data['faturado'] ?? [];
+    List<FaturasPorMes> rows =
+        (rawList.map((item) => FaturasPorMes.fromJson(item)).toList());
+
     return rows;
   }
 

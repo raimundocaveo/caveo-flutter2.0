@@ -1,18 +1,19 @@
-import 'package:caveo/shared/components/cliente_button.dart';
-import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/components/form_view.dart';
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/models/subtipo_model.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_observacao_form.dart';
-import 'package:caveo/shared/services/subtipo_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../components/cliente_button.dart';
+import '../../../components/empty_state.dart';
+import '../../../components/form_view.dart';
+import '../../../models/servico_model.dart';
+import '../../../models/subtipo_model.dart';
+import '../../../repositories/query_parameters.dart';
+import '../../../services/subtipo_service.dart';
+import 'servico_observacao_form.dart';
+
 class ServicoConvenioForm extends StatefulWidget {
-  ServicoConvenioForm({Key key, this.servico}) : super(key: key);
+  const ServicoConvenioForm({Key key, this.servico}) : super(key: key);
   final Servico servico;
-  final String title = "Qual o plano de saúde?";
+  final String title = 'Qual o plano de saúde?';
 
   @override
   ServicoConvenioFormState createState() => ServicoConvenioFormState();
@@ -22,7 +23,7 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
   @override
   Widget build(BuildContext context) {
     return FormView(
-      pageTitle: "Serviços",
+      pageTitle: 'Serviços',
       content: Consumer<SubtipoService>(
         builder: (_, service, child) {
           return Expanded(child: listBuilder(service));
@@ -39,13 +40,15 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
   }
 
   Widget listBuilder(SubtipoService service) {
-    QueryParameters params = QueryParameters(params: {"tipo": widget.servico.tipo.id});
+    QueryParameters params = QueryParameters(params: {'tipo': widget.servico.tipo.id});
 
     return FutureBuilder<List<Subtipo>>(
         future: service.list(params: params),
         builder: (context, AsyncSnapshot<List<Subtipo>> snapshot) {
           if (snapshot.hasData) {
             List<Subtipo> items = service.state;
+
+
             if (items.length > 0) {
               return RefreshIndicator(
                   onRefresh: () async {
@@ -62,7 +65,7 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
             }
           } else if (snapshot.hasError) {
             // return ErrorState();
-            return Container();
+            return Center(child: Text('Erro'),);
           } else {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.center,

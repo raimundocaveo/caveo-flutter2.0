@@ -22,7 +22,7 @@ class FaturamentoGeralChart extends StatelessWidget {
         ),
         showIndicator
             ? Padding(
-                padding: EdgeInsets.all(8),
+                padding: EdgeInsets.all(2),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: _buildIndicator(),
@@ -47,12 +47,13 @@ class FaturamentoGeralChart extends StatelessWidget {
   }
 
   List<Widget> _buildIndicator() {
+ 
     return data.map<Widget>((element) {
       return Indicator(
         color: element.color,
         text: element.title,
         isSquare: false,
-        size: 16,
+        size: 15,
         textColor: Colors.grey,
       );
     }).toList();
