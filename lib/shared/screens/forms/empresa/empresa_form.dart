@@ -51,13 +51,13 @@ class _EmpresaFormState extends State<EmpresaForm>
   CEPInfo cepInfo;
 
   final cpfcnpjFormatter = MaskTextInputFormatter(
-      mask: '###.###.###-###', filter: {'#': RegExp(r'[0-9]')});
+      mask: '##############', filter: {'#': RegExp(r'[0-9]')});
 
   final cepFormatter = MaskTextInputFormatter(
       mask: '#####-###', filter: {'#': RegExp(r'[0-9]')});
 
   final phoneFormatter = MaskTextInputFormatter(
-      mask: '(##) ##########', filter: {'#': RegExp(r'[0-9]')});
+      mask: '(##) #########', filter: {'#': RegExp(r'[0-9]')});
 
   final checkChar = RegExp(r'[a-zA-Z]+');
   final checkNum = RegExp(r'[0-9]+');
@@ -89,7 +89,6 @@ class _EmpresaFormState extends State<EmpresaForm>
     ];
 
     if (documento != null) {
-      // && documento.length == 11
       return widgets;
     } else {
       widgets.insert(
@@ -441,7 +440,7 @@ class _EmpresaFormState extends State<EmpresaForm>
       label: "Qual o telefone do contato?",
       child: ClearableInput(
         labelText: "",
-        hint: "(00) 0000.0000",
+        hint: "(00) 00000-0000",
         keyboardType: TextInputType.phone,
         onCleared: () {
           phoneFormatter.clear();

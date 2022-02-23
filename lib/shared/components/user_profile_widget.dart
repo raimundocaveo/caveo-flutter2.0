@@ -23,7 +23,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const CircleAvatar(),
+             const CircleAvatar(),
             const SizedBox(width: 16.0),
             Expanded(
               child: Column(
@@ -34,13 +34,12 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                     overflow: TextOverflow.ellipsis,
                     text: TextSpan(children: <TextSpan>[
                       TextSpan(
-                          text: 'Bem vindo, ', style: TextStyles.titleWelcome),
+                          text: 'Olá, ', style: TextStyles.titleWelcome),
                       TextSpan(text: data.firstName, style: TextStyles.titleName)
                     ]),
                   ),
                   Text(
-                    //TODO : Verificar API
-                    data.profile.crm == ' ' ? data.profile.crm : '1234/MS',
+                    data.profile.crm ?? 'CRM',
                     style: TextStyles.titleCrm,
                   ),
                 ],
@@ -69,7 +68,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                 ]),
               ),
               Text(
-                data.profile.crm == ' ' ? data.profile.crm : '1234/MS' ,
+                data.profile.crm ?? 'CRM',
                 style: TextStyles.subtitleHero,
               ),
               Text(

@@ -6,6 +6,7 @@ import '../../components/error_state.dart';
 import '../../models/fatura_model.dart';
 import '../../repositories/query_parameters.dart';
 import '../../services/fatura_service.dart';
+import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
 import '../forms/fatura/fatura_review.dart';
 import '../forms/fatura/faturar_form.dart';
@@ -63,7 +64,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
               decoration: CaveoGradients.baseGradient(context),
             ),
 
-            title: const Text('Faturar'),
+            title: Text('Faturar', style: TextStyles.appbarText,),
             bottom: TabBar(
               controller: _tabController,
               tabs: statusTabs.values.toList(),

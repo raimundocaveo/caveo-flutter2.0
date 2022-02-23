@@ -59,8 +59,9 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
   }
 
   Widget listBuilder(ClienteService service) {
-    Map<String, dynamic> filterParams = {};
-    QueryParameters params = QueryParameters(params: filterParams);
+
+    QueryParameters params = QueryParameters(params: {'tipo_pessoa': 'TODAS'});
+
 
     return FutureBuilder<List<Cliente>>(
         future: service.list(params: params),

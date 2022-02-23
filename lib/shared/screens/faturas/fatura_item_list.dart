@@ -1,6 +1,8 @@
 import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:flutter/material.dart';
 
+import '../../utils/app_text_styles.dart';
+
 class FaturaItemList extends StatelessWidget {
   final Fatura fatura;
   final Function onPressed;
@@ -61,14 +63,14 @@ class FaturaItemList extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context, {TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0).merge(textStyle)),
+      child: Text(label, overflow: TextOverflow.ellipsis, style:  TextStyles.cardButtonLabelText),
     );
   }
 
   Padding _buildSubtitle(String subtitle, BuildContext context, {TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, style: Theme.of(context).textTheme.caption.merge(textStyle)),
+      child: Text(subtitle, style: TextStyles.cardButtonSubtitleText),
     );
   }
 

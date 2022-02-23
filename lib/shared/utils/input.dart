@@ -4,7 +4,6 @@ import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-
 //TODO : Refatorar - Bagunça
 class ClearableInput extends StatefulWidget {
   ClearableInput(
@@ -18,6 +17,7 @@ class ClearableInput extends StatefulWidget {
       this.onSaved,
       this.onChange,
       this.onCleared});
+
   final VoidCallback onChange;
   final validator;
   final hint;
@@ -101,12 +101,8 @@ class _ClearableInputState extends State<ClearableInput> {
 }
 
 class PasswordInput extends StatefulWidget {
-  PasswordInput(
-      {@required this.hint,
-      @required this.controller,
-      this.keyboardType,
-      this.validator,
-      this.onChange});
+  PasswordInput({@required this.hint, @required this.controller, this.keyboardType, this.validator, this.onChange});
+
   final onChange;
   final validator;
   final hint;
@@ -145,6 +141,7 @@ class _PasswordInputState extends State<PasswordInput> {
       children: [
         TextFormField(
           onChanged: widget.onChange ?? (String string) => {},
+          onSaved: widget.onChange ?? (String string) => {},
           validator: widget.validator ?? _validator,
           controller: widget.controller,
           style: TextStyles.labelTextinput,
@@ -166,14 +163,7 @@ class _PasswordInputState extends State<PasswordInput> {
   }
 }
 
-enum HelpBalloonPosition {
-  TOP_CENTER,
-  TOP_LEFT,
-  TOP_RIGHT,
-  BOTTOM_CENTER,
-  BOTTOM_LEFT,
-  BOTTOM_RIGHT
-}
+enum HelpBalloonPosition { TOP_CENTER, TOP_LEFT, TOP_RIGHT, BOTTOM_CENTER, BOTTOM_LEFT, BOTTOM_RIGHT }
 
 class HelpBalloonShapeBorder extends ShapeBorder {
   final double arrowWidth;
@@ -218,8 +208,7 @@ class HelpBalloonShapeBorder extends ShapeBorder {
 
   @override
   Path getOuterPath(Rect rect, {TextDirection textDirection}) {
-    rect = Rect.fromPoints(
-        rect.topLeft, rect.bottomRight - Offset(0, arrowHeight));
+    rect = Rect.fromPoints(rect.topLeft, rect.bottomRight - Offset(0, arrowHeight));
     double x = arrowWidth, y = arrowHeight, r = 1 - arrowArc;
     Point arrowOffset = arrowPositionOffset(rect);
 
@@ -229,8 +218,7 @@ class HelpBalloonShapeBorder extends ShapeBorder {
       ..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius)))
       ..moveTo(arrowOffset.x, arrowOffset.y)
       ..relativeLineTo(-x / 2 * r, y * r)
-      ..relativeQuadraticBezierTo(
-          -x / 2 * (1 - r), y * (1 - r), -x * (1 - r), 0)
+      ..relativeQuadraticBezierTo(-x / 2 * (1 - r), y * (1 - r), -x * (1 - r), 0)
       ..relativeLineTo(-x / 2 * r, -y * r);
   }
 
@@ -288,23 +276,15 @@ class _HelpBalloonState extends State<HelpBalloon> {
       padding: EdgeInsets.all(16),
       decoration: ShapeDecoration(
         color: Color(0xFF495460),
-        shape: HelpBalloonShapeBorder(
-            arrowArc: 0, position: HelpBalloonPosition.TOP_CENTER),
-        shadows: [
-          BoxShadow(
-              color: Colors.black26, blurRadius: 4.0, offset: Offset(2, 2))
-        ],
+        shape: HelpBalloonShapeBorder(arrowArc: 0, position: HelpBalloonPosition.TOP_CENTER),
+        shadows: [BoxShadow(color: Colors.black26, blurRadius: 4.0, offset: Offset(2, 2))],
       ),
       child: GestureDetector(
         onTap: toggleVisibility,
         child: Row(
           children: [
             Expanded(
-                child: Text(widget.content,
-                    style: Theme.of(context)
-                        .textTheme
-                        .caption
-                        .copyWith(color: Colors.white)))
+                child: Text(widget.content, style: Theme.of(context).textTheme.caption.copyWith(color: Colors.white)))
           ],
         ),
       ),

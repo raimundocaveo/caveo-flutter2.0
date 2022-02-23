@@ -31,7 +31,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
   @override
   void initState() {
     if (widget.tipoPessoa != null) {
-      filterParams['tipo_pessoa'] = widget.tipoPessoa;
+      filterParams['tipo_pessoa'] = 'TODAS';
     }
     super.initState();
   }

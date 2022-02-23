@@ -47,7 +47,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   CNPJInfo cnpjInfo;
   CEPInfo cepInfo;
 
-  final cpfcnpjFormatter = MaskTextInputFormatter(mask: '###.###.###-###', filter: {"#": RegExp(r'[0-9]')});
+  final cpfcnpjFormatter = MaskTextInputFormatter(mask: '##############', filter: {"#": RegExp(r'[0-9]')});
 
   final cepFormatter = MaskTextInputFormatter(mask: '#####-###', filter: {"#": RegExp(r'[0-9]')});
 
@@ -423,7 +423,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
       label: "Qual o telefone do contato financeiro?",
       child: ClearableInput(
         labelText: "",
-        hint: "(00) 0000.0000",
+        hint: "(00) 00000-0000",
         onCleared: () {
           phoneFormatter.clear();
         },
