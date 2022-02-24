@@ -1,14 +1,17 @@
 // ignore_for_file: null_aware_before_operator
 
 import 'package:flushbar/flushbar.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../mixins/form_progress_wizard.dart';
 import '../../../models/usuario_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../utils/alert_utils.dart';
+import '../../../utils/app_text_styles.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
@@ -23,6 +26,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   TextEditingController textEditingController;
   TextEditingController passwordController;
   TextEditingController passwordConfirmationController;
+  bool checkedTerms = false;
 
   String nome;
   String email;
@@ -52,12 +56,10 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   @override
   List<Function(BuildContext context)> getFormWizardWidgets() {
     return [
-      (context) => _buildFieldName(context),
-      (context) => _buildFieldEmail(context),
-      (context) => _buildFieldCRM(context),
-      //(context) => _buildFieldRG(context),
-      //(context) => _buildFieldCPF(context),
-      (context) => _buildFieldSenha(context),
+          (context) => _buildFieldName(context),
+          (context) => _buildFieldEmail(context),
+          (context) => _buildFieldCRM(context),
+          (context) => _buildFieldSenha(context),
     ];
   }
 
@@ -89,9 +91,6 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
           context, MaterialPageRoute(builder: (context) => RegistroSucesso(nome: nome)), (r) => r.isFirst);
       notifySuccess(context);
     } catch (e, s) {
-      print('------------------ ERRO NO REGISTRO --------- ');
-      print(e);
-      print(s);
       notifyFailure(context);
     } finally {
       loadingBar.dismiss();
@@ -103,9 +102,13 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
       context: context,
       title: "Erro",
       message: "Não foi possível realizar o seu cadastro.",
-      color: Theme.of(context).errorColor,
+      color: Theme
+          .of(context)
+          .errorColor,
       icon: Icons.error,
-      iconColor: Theme.of(context).errorColor,
+      iconColor: Theme
+          .of(context)
+          .errorColor,
     );
   }
 
@@ -113,9 +116,13 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
     AlertUtils.notify(
       context: context,
       message: "Conta criada.",
-      color: Theme.of(context).primaryColor,
+      color: Theme
+          .of(context)
+          .primaryColor,
       icon: Icons.check,
-      iconColor: Theme.of(context).primaryColor,
+      iconColor: Theme
+          .of(context)
+          .primaryColor,
     );
   }
 
@@ -253,58 +260,102 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
     );
   }
 
+  Widget _buildTerms() {
+    return CheckboxListTile(
+      title: RichText(
+        text: TextSpan(
+          children: [
+            TextSpan(
+              style: TextStyles.labelTerms,
+              text: 'Li e aceito os ',
+            ),
+            TextSpan(
+              style: TextStyles.labelDestaque,
+              text: 'termos de uso',
+              recognizer: TapGestureRecognizer()
+                ..onTap = () async {
+                  final url =
+                      'https://docs.google.com/document/d/e/2PACX-1vRVYxBCOm5PsmpbBn24tLDLDsSjGX8p1GNzOmqT5ff2elyDRoFY_jiONsMbxpUu7_6AaG5Fn_YA9I6W/pub';
+                  if (await canLaunch(url)) {
+                    await launch(
+                      url,
+                      forceSafariVC: false,
+                    );
+                  }
+                },
+            ),
+          ],
+        ),
+      ),
+      value: checkedTerms,
+      onChanged: (newValue) {
+        setState(() {
+          checkedTerms = newValue;
+        });
+      },
+      controlAffinity: ListTileControlAffinity.leading,
+    );
+  }
+
   Widget _buildFieldSenha(BuildContext context) {
-    return Column(
-      children: [
-        FieldSet(
-          label: "Digite sua senha para este aplicativo",
-          child: PasswordInput(
-            hint: "",
-            controller: passwordController,
-            validator: (String value) {
-              if (value.isEmpty) {
-                return "Informe uma senha";
-              }
+    return Container(
+      height: MediaQuery.of(context).size.height * 0.66,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            children: [
+              FieldSet(
+                label: "Digite sua senha para este aplicativo",
+                child: PasswordInput(
+                  hint: "",
+                  controller: passwordController,
+                  validator: (String value) {
+                    if (value.isEmpty) {
+                      return "Informe uma senha";
+                    }
 
-              if (value?.length < 6) {
-                return "Informe uma senha com mais de 6 digitos";
-              }
-            },
-            onChange: (String value) async {
-              setState(() {
-                senha = value;
-                validResponse = value?.length >= 6;
-              });
-            },
+                    if (value?.length < 6) {
+                      return "Informe uma senha com mais de 6 digitos";
+                    }
+                  },
+                  onChange: (String value) async {
+                    setState(() {
+                      senha = value;
+                      validResponse = value?.length >= 6 && checkedTerms;
+                    });
+                  },
+                ),
+              ),
+              FieldSet(
+                label: "Confirme a senha",
+                child: PasswordInput(
+                  hint: "",
+                  controller: passwordConfirmationController,
+                  validator: (String value) {
+                    if (value.isEmpty) {
+                      return "Informe uma senha";
+                    }
+                    if (value?.length < 6) {
+                      return "Informe uma senha com mais de 6 digitos";
+                    }
+                    if (value != senha) {
+                      return "As senhas não conferem";
+                    }
+                  },
+                  onChange: (String value) async {
+                    setState(() {
+                      confirmaSenha = value;
+                      validResponse = value?.length >= 6 && (senha == confirmaSenha) && checkedTerms;
+                    });
+                  },
+                ),
+              )
+            ],
           ),
-        ),
-        FieldSet(
-          label: "Confirme a senha",
-          child: PasswordInput(
-            hint: "",
-            controller: passwordConfirmationController,
-            validator: (String value) {
-              if (value.isEmpty) {
-                return "Informe uma senha";
-              }
-
-              if (value?.length <= 6) {
-                return "Informe uma senha com mais de 6 digitos";
-              }
-
-              if (value != senha) {
-                return "As senhas não conferem";
-              }
-            },
-            onChange: (String value) async {
-              setState(() {
-                confirmaSenha = value;
-                validResponse = value?.length >= 6 && (senha == confirmaSenha);
-              });
-            },
-          ),
-        ),
-      ],
+          _buildTerms(),
+        ],
+      ),
     );
   }
 

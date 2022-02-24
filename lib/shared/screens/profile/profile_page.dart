@@ -27,11 +27,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   final List<dynamic> menuItens = [
-    {'label': 'Notificacoes', 'description': 'Deseja receber notificacoes do aplicativo?', 'menu': Menu.NOTIFICACOES},
-    {'label': 'Minha conta', 'icon': CaveoIcons.conta, 'menu': Menu.MINHA_CONTA},
-    {'label': 'Pagamentos', 'icon': CaveoIcons.cartao, 'menu': Menu.PAGAMENTOS},
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
-    {'label': 'Certificado', 'icon': CaveoIcons.quality, 'menu': Menu.CERTIFICADO},
     {'label': 'Encerrar sessão', 'icon': CaveoIcons.sair, 'menu': Menu.SAIR},
   ];
 
@@ -103,8 +99,6 @@ class _ProfilePageState extends State<ProfilePage> {
         // TODO: Handle this case.
         break;
       case Menu.MINHA_CONTA:
-        // _showContaMenu(context);
-        _showContaComplementoMenu(context);
         // TODO: Handle this case (link above does not work).
         break;
       case Menu.PAGAMENTOS:

@@ -237,7 +237,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return Hero(
       tag: 'user_profile_widget',
       child: GestureDetector(
-
         child: UserProfileWidget(expanded: false),
         onTap: () {
           Navigator.push(

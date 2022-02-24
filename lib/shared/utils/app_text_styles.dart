@@ -81,6 +81,12 @@ class TextStyles {
       color:  Color(0xff003897),
       fontSize: 15);
 
+  static final labelTerms =  TextStyle(
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w400,
+      color:  Color(0xff39404A),
+      fontSize: 15);
+
   static final subtitle2 =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,

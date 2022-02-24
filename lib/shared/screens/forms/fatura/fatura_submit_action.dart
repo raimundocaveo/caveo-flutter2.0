@@ -71,7 +71,7 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
     return Column(
       children: [
         RoundedButton(
-          label: 'Faturar mesmo assim',
+          label: 'Faturar Agora',
           onPressed: () {
             sendAction(context);
           },
@@ -92,7 +92,6 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
     try {
       final service = Provider.of<FaturaService>(context, listen: false);
       Fatura fatura = widget.fatura;
-
       setState(() {
         isLoading = true;
       });
