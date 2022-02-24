@@ -111,9 +111,42 @@ class _ProfilePageState extends State<ProfilePage> {
         // TODO: Handle this case.
         break;
       case Menu.SAIR:
-        _doLogout(context);
+        _showExitDialog(context);
         break;
     }
+  }
+
+  _showExitDialog(BuildContext context) {
+    return showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title:  Text('Deseja sair?', style: TextStyles.labelOptionDialog,),
+          actions: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  style: TextButton.styleFrom(
+                    primary: Theme.of(context).primaryColor,
+                  ),
+                  child:  Text('Não', style: TextStyles.labelDestaque,),
+                  onPressed: () {
+                   Navigator.pop(context);
+                  },
+                ),
+                TextButton(
+                  style: TextButton.styleFrom(
+                    primary: Theme.of(context).primaryColor,
+                  ),
+                  child:  Text('Sim', style: TextStyles.labelDestaque,),
+                  onPressed: () {
+                    _doLogout(context);
+                  },
+                ),
+              ],
+            )
+          ],
+        ));
   }
 
   @override
@@ -137,7 +170,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     child: UserProfileWidget(expanded: true),
                   ),
                   buildList(context),
-
                 ],
               )),
         ),

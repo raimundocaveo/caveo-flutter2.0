@@ -34,7 +34,7 @@ class RegistroSucesso extends StatelessWidget {
                         child: Image(image: AssetImage(imagePath)),
                       ),
                     ),
-                    Text('Bem vindo(a), $nome',
+                    Text('Olá, $nome',
                         style: Theme.of(context).textTheme.headline6),
                     const SizedBox(height: 16.0),
                     Text(message,

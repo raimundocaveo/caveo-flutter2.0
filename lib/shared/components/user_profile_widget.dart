@@ -95,7 +95,6 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                 : buildCollapsed(context, snapshot.data);
           }
           if (snapshot.hasError) {
-            authService.logout();
             return Center(
                 child: Text('Falha API', style: TextStyles.titleName));
           }

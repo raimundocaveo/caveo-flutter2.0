@@ -9,6 +9,7 @@ import '../../../mixins/form_progress_wizard.dart';
 import '../../../models/cep_info_model.dart';
 import '../../../models/cnpj_info_model.dart';
 import '../../../models/empresa_model.dart';
+import '../../../services/auth_service.dart';
 import '../../../services/empresa_service.dart';
 import '../../../services/ferramenta_service.dart';
 import '../../../services/http_entity_service.dart';
@@ -17,6 +18,7 @@ import '../../../utils/app_text_styles.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
+import '../../auth/login.dart';
 import '../../main_view.dart';
 import 'empresa_sucesso.dart';
 
@@ -35,6 +37,7 @@ class _EmpresaFormState extends State<EmpresaForm>
   TextEditingController numeroController;
   TextEditingController complementoController;
   TextEditingController inscricaoMunicipalController;
+
 
   String documento;
   String nomeResponsavel;
@@ -73,10 +76,21 @@ class _EmpresaFormState extends State<EmpresaForm>
     numeroController = TextEditingController();
     complementoController = TextEditingController();
     inscricaoMunicipalController = TextEditingController();
+
+
+  }
+  Future<void> _checkSession(BuildContext context) async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    final auth = await authService.isAuthenticated();
+    if(!auth){
+      await authService.logout();
+      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => Login()), (r) => false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    _checkSession(context);
     return buildFormWizardContainer(context);
   }
 
@@ -84,7 +98,6 @@ class _EmpresaFormState extends State<EmpresaForm>
     List<Function(BuildContext context)> widgets = [
       (context) => _buildDocumentField(context),
       (context) => _buildComplementoField(context),
-      (context) => _buildEmailField(context),
       (context) => _buildTelefoneField(context),
     ];
 

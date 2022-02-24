@@ -28,7 +28,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
 
   @override
   Widget build(BuildContext context) {
-    return FormView(pageTitle: "Faturar", title: "Digite as observações sobre sua forma de pagamento", floatingActionButton: _buildSubmitButton(context), content: _buildPage(context));
+    return FormView(pageTitle: "Faturar", title: "Digite as observações sobre sua fatura", floatingActionButton: _buildSubmitButton(context), content: _buildPage(context));
   }
 
   Widget _buildPage(BuildContext context) {
@@ -56,7 +56,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
         child: Column(
           children: [
             ClearableInput(
-              labelText: "Observações",
+              labelText: "Descrição",
               hint: "",
               controller: textEditingController,
               onChange: () => _formKey.currentState.save(),

@@ -391,14 +391,14 @@ class _FaturaViewState extends State<FaturaView> {
           Row(
             children: [
               Icon(
-                Icons.ac_unit,
+                Icons.description_outlined,
                 color: grayColor,
               ),
               const SizedBox(
                 width: 8,
               ),
               Text(
-                'Observações',
+                'Descrição',
                 style: textStyleTitle,
               )
             ],

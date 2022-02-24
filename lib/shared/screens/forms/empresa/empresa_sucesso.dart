@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 class EmpresaSucesso extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    String imagePath = 'assets/empresa_sucesso.png';
+    String imagePath = 'assets/cadastro_sucesso.png';
     String message = 'Sua empresa foi cadastradas com sucesso!';
     var authService = Provider.of<AuthService>(context, listen: false);
 

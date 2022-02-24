@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../components/user_profile_widget.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../services/auth_service.dart';
+import 'auth/login.dart';
 import 'faturamento/faturamento_dashboard_card.dart';
 import 'faturas/fatura_main.dart';
 import 'forms/empresa/empresa_form.dart';
@@ -233,12 +234,23 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     );
   }
 
+//TODO :  Reutilizacoes - utils
+  Future<void> _checkSession(BuildContext context) async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    final auth = await authService.isAuthenticated();
+    if(!auth){
+      await authService.logout();
+      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => Login()), (r) => false);
+    }
+
+  }
   Widget buildUserRow(BuildContext context) {
     return Hero(
       tag: 'user_profile_widget',
       child: GestureDetector(
         child: UserProfileWidget(expanded: false),
         onTap: () {
+          _checkSession(context);
           Navigator.push(
             context,
             PageRouteBuilder(
