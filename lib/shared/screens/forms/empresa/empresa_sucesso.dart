@@ -3,6 +3,8 @@ import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../components/gradient_button.dart';
+
 class EmpresaSucesso extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -13,32 +15,40 @@ class EmpresaSucesso extends StatelessWidget {
     authService.myself(force: true);
 
     return Scaffold(
-      body: GestureDetector(
-        onTap: () {
-          Navigator.push(context, MaterialPageRoute(builder: (context) => MainView()));
-        },
-        child: Column(
-          children: [
-            Flexible(
-              child: Padding(
-                padding: EdgeInsets.all(32),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.all(16),
-                      child: AspectRatio(
-                        aspectRatio: 0.8,
-                        child: Image(image: AssetImage(imagePath)),
-                      ),
+      body: Column(
+        children: [
+          Flexible(
+            child: Padding(
+              padding: EdgeInsets.all(32),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.all(16),
+                    child: AspectRatio(
+                      aspectRatio: 0.8,
+                      child: Image(image: AssetImage(imagePath)),
                     ),
-                    Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle2)
-                  ],
-                ),
+                  ),
+                  Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle2)
+                ],
               ),
-            )
-          ],
-        ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: GradientButton(
+              borderRadius: BorderRadius.circular(32.0),
+              child: Text("Continuar",
+                  style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white, fontSize: 16.0)),
+              startColor: Theme.of(context).primaryColor,
+              endColor: Theme.of(context).colorScheme.secondary,
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => MainView()));
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
