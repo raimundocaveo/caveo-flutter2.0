@@ -97,7 +97,7 @@ class _EmpresaFormState extends State<EmpresaForm>
   List<Function(BuildContext context)> getDefaultWidgets() {
     List<Function(BuildContext context)> widgets = [
       (context) => _buildDocumentField(context),
-      (context) => _buildComplementoField(context),
+      //(context) => _buildComplementoField(context),
       (context) => _buildTelefoneField(context),
     ];
 
