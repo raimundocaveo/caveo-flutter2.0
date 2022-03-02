@@ -17,69 +17,77 @@ class UserProfileWidget extends StatefulWidget {
 class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget buildCollapsed(BuildContext context, Myself data) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Container(
-
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-             const CircleAvatar(),
-            const SizedBox(width: 16.0),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  RichText(
-                    overflow: TextOverflow.ellipsis,
-                    text: TextSpan(children: <TextSpan>[
-                      TextSpan(
-                          text: 'Olá, ', style: TextStyles.titleWelcome),
-                      TextSpan(text: data.firstName, style: TextStyles.titleName)
-                    ]),
-                  ),
-                  Text(
-                    data.profile.crm ?? 'CRM',
-                    style: TextStyles.titleCrm,
-                  ),
-                ],
-              ),
+      padding: const EdgeInsets.all(2.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const CircleAvatar(),
+          const SizedBox(width: 16.0),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    RichText(
+                      overflow: TextOverflow.ellipsis,
+                      text: TextSpan(children: <TextSpan>[
+                        TextSpan(text: 'Olá, ', style: TextStyles.titleWelcome),
+                        TextSpan(text: data.firstName, style: TextStyles.titleName)
+                      ]),
+                    ),
+                    SizedBox(
+                      width: 5,
+                    ),
+                    Icon(Icons.keyboard_arrow_down, color: Colors.white70),
+                  ],
+                ),
+                Text(
+                data.profile.crm ?? 'CRM',
+                  style: TextStyles.titleCrm,
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   Widget buildExpanded(BuildContext context, Myself data) {
-    return Container(
-
-
-      child: Column(
-        children: [
-          const CircleAvatar(),
-          const SizedBox(width: 16.0),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              RichText(
-                text: TextSpan(children: <TextSpan>[
-                  TextSpan(text: data.firstName, style: TextStyles.titleName)
-                ]),
-              ),
-              Text(
-                data.profile.crm ?? 'CRM',
-                style: TextStyles.subtitleHero,
-              ),
-              Text(
-                data.email,
-                style: TextStyles.subtitleHero,
-              ),
-              const Divider()
-            ],
-          ),
-        ],
-      ),
+    return Column(
+      children: [
+        const CircleAvatar(minRadius: 25.0),
+        const SizedBox(width: 16.0),
+        Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                RichText(
+                  text: TextSpan(children: <TextSpan>[TextSpan(text: data.firstName, style: TextStyles.titleName)]),
+                ),
+                SizedBox(width: 5),
+                Icon(Icons.keyboard_arrow_up, color: Colors.white70),
+              ],
+            ),
+            Text(
+             data.profile.crm ?? 'CRM',
+              style: TextStyles.subtitleHero,
+            ),
+            Text(
+              data.email,
+              style: TextStyles.subtitleHero,
+            ),
+            Text(
+             'v1.0.2',
+              style: TextStyles.subtitle3,
+            ),
+            const Divider(thickness: 1)
+          ],
+        ),
+      ],
     );
   }
 
@@ -90,13 +98,10 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
         future: authService.myself(),
         builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
           if (snapshot.hasData) {
-            return widget.expanded
-                ? buildExpanded(context, snapshot.data)
-                : buildCollapsed(context, snapshot.data);
+            return widget.expanded ? buildExpanded(context, snapshot.data) : buildCollapsed(context, snapshot.data);
           }
           if (snapshot.hasError) {
-            return Center(
-                child: Text('Falha API', style: TextStyles.titleName));
+            return Center(child: Text('Falha API', style: TextStyles.titleName));
           }
           return SizedBox();
         });

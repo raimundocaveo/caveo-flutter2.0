@@ -29,25 +29,22 @@ class ServicoReviewState extends State<ServicoReview> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
+    return FormView(
+      pageTitle: 'Serviços',
+      title: 'Resumo',
+      content: Expanded(
+        child: Column(
+          children: [
 
-      child: FormView(
-        pageTitle: 'Serviços',
-        title: 'Resumo',
-        content: Expanded(
-          child: Column(
-            children: [
-
-              _buildReviewHeader(),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.0),
-                child:  Divider(),
-              ),
-              _buildReviewBody(),
-              const Spacer(),
-              widget.enableSubmit ? _buildContinueButton(context) : Container()
-            ],
-          ),
+            _buildReviewHeader(),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.0),
+              child:  Divider(),
+            ),
+            _buildReviewBody(),
+            const Spacer(),
+            widget.enableSubmit ? _buildContinueButton(context) : Container()
+          ],
         ),
       ),
     );

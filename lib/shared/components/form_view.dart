@@ -9,6 +9,7 @@ class FormView extends StatefulWidget {
   final FloatingActionButtonLocation floatingActionButtonLocation;
   final String title;
   final String pageTitle;
+
   FormView(
       {Key key,
       @required this.pageTitle,
@@ -25,33 +26,34 @@ class FormView extends StatefulWidget {
 class FormViewState extends State<FormView> {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-          floatingActionButton: widget.floatingActionButton,
-          floatingActionButtonLocation: widget.floatingActionButtonLocation,
-          body: Stack(
-            children: [
-              Container(
-                height: 120.0,
-                child: AppBar(
-                  centerTitle: true,
-                  flexibleSpace: Container(
-                    decoration: CaveoGradients.baseGradient(context),
-                  ),
-                  title: Text(widget.pageTitle, style: TextStyles.appbarText),
-                ),
+    return Scaffold(
+        floatingActionButton: widget.floatingActionButton,
+
+        floatingActionButtonLocation: widget.floatingActionButtonLocation,
+        appBar: AppBar(
+          centerTitle: true,
+          elevation: 0,
+          flexibleSpace: Container(
+            decoration: CaveoGradients.baseGradient(context),
+          ),
+          title: Text(widget.pageTitle, style: TextStyles.appbarText),
+        ),
+        body: Stack(
+          children: [
+            Container(
+              height:70,
+              decoration: CaveoGradients.baseGradient(context),
+            ),
+            Container(
+
+              decoration: _buildViewContainerDecoration(context),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [_buildTitleHeader(context), widget.content],
               ),
-              Container(
-                margin: EdgeInsets.only(top:60.0),
-                decoration: _buildViewContainerDecoration(context),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [_buildTitleHeader(context), widget.content],
-                ),
-              ),
-            ],
-          )),
-    );
+            ),
+          ],
+        ));
   }
 
   Padding _buildTitleHeader(BuildContext context) {
