@@ -2,6 +2,8 @@ import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
+import '../utils/app_text_styles.dart';
+
 mixin FormProgressWizard {
   int _currentStep = 0;
   bool validResponse = false;
@@ -84,58 +86,51 @@ mixin FormProgressWizard {
   }
 
   List<Function(BuildContext context)> getFormWizardWidgets();
+
   void onFormSubmit(BuildContext context);
+
   void onStepSubmit(BuildContext context, {int index});
+
   void initializeForm(BuildContext context, {int index});
+
   void resetForm(BuildContext context);
+
   void applyState(Function callback);
+
   String getFormTitle();
 
   Widget buildFormWizardContainer(BuildContext context) {
-    return SafeArea(
-        child: Scaffold(
-      body: Form(
-        key: _formKey,
-        child: buildFormWizardBody(context),
-      ),
-    ));
-  }
-
-  Widget _buildFormTitle(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: BackButton(
-            color: textBarColor,
-            onPressed: () {
-              isFirstStep ? Navigator.pop(context) : _onPressBackButton(context);
-            },
-          ),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Color(0xFFF9F9FA),
+        title: Text('Cadastro', style: TextStyles.appbarTextDark,),
+        centerTitle: true,
+        elevation: 0,
+        leading:  BackButton(
+          color: textBarColor,
+          onPressed: () {
+            isFirstStep ? Navigator.pop(context) : _onPressBackButton(context);
+          },
         ),
-        Text(
-          getFormTitle(),
-          style: TextStyle(color: textBarColor),
-        ),
-        Align(
-          alignment: Alignment.centerRight,
-          child: IconButton(
+        actions: [
+          IconButton(
             color: textBarColor,
             icon: Icon(Icons.close),
             onPressed: () {
               Navigator.pop(context);
             },
           ),
-        ),
-      ],
+        ],
+      ),
+      body: Form(
+        key: _formKey,
+        child: buildFormWizardBody(context),
+      ),
     );
   }
-
   Widget buildFormWizardBody(BuildContext context) {
     return Column(
       children: [
-        _buildFormTitle(context),
         Container(
           margin: EdgeInsets.symmetric(vertical: 16.0),
           child: Column(
@@ -212,7 +207,8 @@ mixin FormProgressWizard {
           ? FittedBox(
               child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
             )
-          : Text("Continuar", style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white, fontSize: 16.0)),
+          : Text("Continuar",
+              style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white, fontSize: 16.0)),
       startColor: Theme.of(context).primaryColor,
       endColor: Theme.of(context).colorScheme.secondary,
       onPressed: () {
