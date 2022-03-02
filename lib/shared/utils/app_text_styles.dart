@@ -51,6 +51,12 @@ class TextStyles {
       color: Colors.white,
       fontSize: 18);
 
+  static final appbarTextDark =  TextStyle(
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+      color: Color(0xff676C76),
+      fontSize: 18);
+      
   static final numberDash =  TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
