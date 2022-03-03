@@ -1,16 +1,15 @@
 import 'package:flushbar/flushbar.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 import '../../../components/form_view.dart';
 import '../../../components/gradient_button.dart';
-import '../../../models/myself_model.dart';
 import '../../../models/servico_model.dart';
-import '../../../services/auth_service.dart';
-import '../../../services/http_entity_service.dart';
 import '../../../services/servico_service.dart';
 import '../../../utils/alert_utils.dart';
+import '../../../utils/app_text_styles.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../../utils/tipo_icon_map.dart';
 import '../../servicos/servicos_main.dart';
@@ -35,7 +34,6 @@ class ServicoReviewState extends State<ServicoReview> {
       content: Expanded(
         child: Column(
           children: [
-
             _buildReviewHeader(),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0),
@@ -127,7 +125,7 @@ class ServicoReviewState extends State<ServicoReview> {
 
     String subtipoTitle = widget.servico.tipo.descricao == 'Plantão' ? 'Plantão' : 'Plano de saúde';
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -143,7 +141,7 @@ class ServicoReviewState extends State<ServicoReview> {
 
   Widget _buildReviewHeader() {
     return Padding(
-      padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 16.0, bottom: 8.0),
+      padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 3.0, bottom: 3.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -171,13 +169,13 @@ class ServicoReviewState extends State<ServicoReview> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: Theme.of(context).textTheme.caption),
-            const SizedBox(height: 8.0),
+            Text(title, style: TextStyles.label_reviews),
+
             Row(
               children: [
                 ..._buildRowIcon(icon),
                 Flexible(
-                  child: Text(value, style: Theme.of(context).textTheme.bodyText2),
+                  child: Text(value,style: TextStyles.labelOptionDialog),
                 ),
               ],
             ),
