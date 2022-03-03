@@ -162,8 +162,6 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).primaryColor,
-
-
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingButtonCaveo(),
       body: Container(
@@ -175,7 +173,7 @@ class _ProfilePageState extends State<ProfilePage> {
               buildList(context),
             ],
           )),
-      bottomNavigationBar: BottomAppBarCaveo(),
+      bottomNavigationBar: BottomAppBarCaveo(setMain: false),
 
     );
   }

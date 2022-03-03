@@ -6,6 +6,7 @@ import '../components/bottom_appbar_caveo.dart';
 import '../components/floating_button_caveo.dart';
 import '../components/user_profile_widget.dart';
 import '../icons/caveo_icons_icons.dart';
+import '../routes/app_routes.dart';
 import '../services/auth_service.dart';
 import '../utils/check_function.dart';
 import 'auth/login.dart';
@@ -30,7 +31,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: FloatingButtonCaveo(),
         body: _homeScaffoldBody(context),
-        bottomNavigationBar: BottomAppBarCaveo());
+        bottomNavigationBar: BottomAppBarCaveo(setMain: true,));
   }
 
   Widget _homeScaffoldBody(BuildContext context) {
@@ -55,8 +56,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           icon: CaveoIcons.servicos,
                           isReady: true,
                           onPressed: () async {
-                            //final checkHasEmpresaSet = await CheckFunctions.checkhasEmpresa(context);
-                            if (true) {
+                            final checkHasEmpresaSet = await CheckFunctions.checkhasEmpresa(context);
+                            if (checkHasEmpresaSet) {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => ServicosMain()));
                             } else {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
@@ -116,7 +117,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
       child: UserProfileWidget(expanded: false),
       onTap: () {
         CheckFunctions.checkSession(context);
-        Navigator.push(context, MaterialPageRoute(builder: (context) => ProfilePage()));
+        Navigator.pushNamed(context, AppRoutes.menu);
+
       },
     );
   }

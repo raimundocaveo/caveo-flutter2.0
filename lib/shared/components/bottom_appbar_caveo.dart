@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../icons/caveo_icons_icons.dart';
+import '../routes/app_routes.dart';
 import '../screens/main_view.dart';
 import '../utils/app_text_styles.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {
-  const BottomAppBarCaveo({Key key}) : super(key: key);
+  final bool setMain;
+  const BottomAppBarCaveo({Key key,this.setMain}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,9 @@ class BottomAppBarCaveo extends StatelessWidget {
           children: [
             MaterialButton(
               onPressed: () {
-                Navigator.of(context).pop();
+                if(!setMain){
+                  Navigator.pop(context);
+                }
               },
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 12.0),

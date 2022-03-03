@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
+import 'routes/app_routes.dart';
 import 'screens/auth/login.dart';
 import 'screens/main_view.dart';
 import 'screens/onboarding.dart';
+import 'screens/profile/profile_page.dart';
 import 'screens/splash.dart';
 import 'services/auth_service.dart';
 import 'services/storage_service.dart';
@@ -35,7 +37,6 @@ class CaveoApp extends StatelessWidget {
           colorScheme: theme.colorScheme.copyWith(
             secondary: const Color(0xff0090FF),
           ),
-          // accentColor: Color(0xff0090FF),
           focusColor: const Color(0xffe0005f),
           disabledColor: Colors.black54,
           fontFamily: 'Segoe',
@@ -50,13 +51,18 @@ class CaveoApp extends StatelessWidget {
         bottomAppBarColor: Colors.grey.shade900,
         canvasColor: const Color(0xff121212),
         primaryColor: const Color(0xff003897),
-        // accentColor: Color(0xff0090FF)
         colorScheme: theme.colorScheme.copyWith(
           secondary: const Color(0xff0090FF),
           brightness: Brightness.dark,
         ),
       ),
       navigatorObservers: <NavigatorObserver>[observer],
+      routes: {
+        AppRoutes.home: (ctx) => MainView(),
+        AppRoutes.splash: (ctx) =>  Splash(),
+        AppRoutes.menu: (ctx) =>  ProfilePage(),
+
+      },
       home: FutureBuilder<List<bool>>(
         future:  Future.wait([verifyLogin(context), showOnboarding(context)]),
         builder: (_, snapshot) {

@@ -68,8 +68,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                 RichText(
                   text: TextSpan(children: <TextSpan>[TextSpan(text: data.firstName, style: TextStyles.titleName)]),
                 ),
-                SizedBox(width: 5),
-                Icon(Icons.keyboard_arrow_up, color: Colors.white70),
+                IconButton(onPressed: ()=>Navigator.pop(context), icon:  Icon(Icons.keyboard_arrow_up, color: Colors.white70),)
+
               ],
             ),
             Text(
