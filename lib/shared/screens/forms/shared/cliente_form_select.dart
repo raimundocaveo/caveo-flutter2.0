@@ -84,7 +84,8 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                     ],
                   ),
                 ),
-                Expanded(flex: 30, child: listRecentsBuilder(service)),
+                //TODO : Implementar na API
+                //Expanded(flex: 30, child: listRecentsBuilder(service)),
                 const Divider(
                   thickness: 1,
                 ),
@@ -144,7 +145,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                    Padding(
                     padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
-                      'Outros clientes',
+                      'Clientes',
                       style: TextStyles.labelBody,
                     ),
                   ),
