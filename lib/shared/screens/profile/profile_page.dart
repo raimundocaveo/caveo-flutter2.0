@@ -25,7 +25,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   void initState() {
-    CheckFunctions.checkSession(context);
+    CheckFunctions.checkHasCompany(context);
   }
 
 

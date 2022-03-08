@@ -56,7 +56,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           icon: CaveoIcons.servicos,
                           isReady: true,
                           onPressed: () async {
-                            final checkHasEmpresaSet = await CheckFunctions.checkhasEmpresa(context);
+                            final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                             if (checkHasEmpresaSet) {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => ServicosMain()));
                             } else {
@@ -69,7 +69,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           icon: CaveoIcons.faturar,
                           isReady: true,
                           onPressed: () async {
-                            final checkHasEmpresaSet = await CheckFunctions.checkhasEmpresa(context);
+                            final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                             if (checkHasEmpresaSet) {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaMain()));
                             } else {
@@ -116,7 +116,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return InkWell(
       child: UserProfileWidget(expanded: false),
       onTap: () {
-        CheckFunctions.checkSession(context);
+        CheckFunctions.checkHasCompany(context);
         Navigator.pushNamed(context, AppRoutes.menu);
 
       },

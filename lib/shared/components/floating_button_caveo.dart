@@ -27,14 +27,14 @@ class FloatingButtonCaveo extends StatelessWidget {
               context: context,
               elevation: 32,
               builder: (BuildContext bc) {
-                CheckFunctions.checkSession(context);
+                CheckFunctions.logoutUserIfNotAuthenticated(context);
                 return MainActions(
                   itens: [
                     ActionMenu(
                         label: 'Registrar serviço',
                         icon: CaveoIcons.clientes,
                         callback: () async {
-                          final checkHasEmpresaSet = await CheckFunctions.checkhasEmpresa(context);
+                          final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                           if (checkHasEmpresaSet) {
                             await Navigator.pushReplacement(
                                 context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
@@ -47,7 +47,7 @@ class FloatingButtonCaveo extends StatelessWidget {
                         label: 'Emitir nota fiscal',
                         icon: CaveoIcons.money,
                         callback: () async {
-                          final checkHasEmpresaSet = await CheckFunctions.checkhasEmpresa(context);
+                          final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                           if (checkHasEmpresaSet) {
                             await Navigator.pushReplacement(
                                 context, MaterialPageRoute(builder: (context) => FaturarForm()));

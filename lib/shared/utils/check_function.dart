@@ -8,14 +8,13 @@ import '../services/auth_service.dart';
 class CheckFunctions {
 
 
-  static Future<bool> checkhasEmpresa(context) async {
-    AuthService authService;
-    authService = Provider.of<AuthService>(context, listen: false);
-    var mySelf = await authService.myself();
+  static Future<bool> checkHasCompany(context) async {
+    AuthService authService = Provider.of<AuthService>(context, listen: false);
+    final mySelf = await authService.myself();
     return (mySelf?.empresa?.nome != null);
   }
 
-  static Future<void> checkSession(context) async {
+  static Future<void> logoutUserIfNotAuthenticated(context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
     final auth = await authService.isAuthenticated();
     if (!auth) {
