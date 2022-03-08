@@ -5,11 +5,10 @@ import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/servico_model.dart';
-import '../../services/auth_service.dart';
 import '../../services/servico_service.dart';
 import '../../utils/app_text_styles.dart';
+import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
-import '../auth/login.dart';
 import '../forms/servico/servico_review.dart';
 import '../forms/servico/servico_tipo_form.dart';
 import 'servicos_list.dart';
@@ -25,15 +24,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
 
   @override
   void initState() {
-   setState(() {
-
-   });
-    super.initState();
-  }
-  Future<void> _doLogout(BuildContext context) async {
-    final authService = Provider.of<AuthService>(context, listen: false);
-    await authService.logout();
-    Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => Login()), (r) => false);
+    CheckFunctions.checkHasCompany(context);
   }
 
   @override
@@ -93,7 +84,6 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               );
             }
           } else if (snapshot.hasError) {
-            _doLogout(context);
             return Center(child: Text('Usuário Expirado', style: TextStyles.label6sp,),);
           } else {
             return Column(

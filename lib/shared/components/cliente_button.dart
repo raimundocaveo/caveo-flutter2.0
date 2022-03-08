@@ -59,7 +59,7 @@ class ClienteButton extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context,{TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label, style: TextStyles.cardButtonLabelText),
+      child: Text(label, style: TextStyles.cardButtonLabelText, overflow: TextOverflow.ellipsis,),
     );
   }
 

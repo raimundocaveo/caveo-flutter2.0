@@ -5,8 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
-
+import '../../../components/dialog_terms_of_use.dart';
 import '../../../mixins/form_progress_wizard.dart';
 import '../../../models/usuario_model.dart';
 import '../../../services/auth_service.dart';
@@ -272,17 +271,11 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
             TextSpan(
               style: TextStyles.labelDestaque,
               text: 'termos de uso',
-              recognizer: TapGestureRecognizer()
-                ..onTap = () async {
-                  final url =
-                      'https://docs.google.com/document/d/e/2PACX-1vRVYxBCOm5PsmpbBn24tLDLDsSjGX8p1GNzOmqT5ff2elyDRoFY_jiONsMbxpUu7_6AaG5Fn_YA9I6W/pub';
-                  if (await canLaunch(url)) {
-                    await launch(
-                      url,
-                      forceSafariVC: false,
-                    );
-                  }
-                },
+              recognizer: TapGestureRecognizer( )
+                ..onTap = (){
+                  Navigator.push(
+                      context, MaterialPageRoute(builder: (context) => DialogTermsOfUse()));
+                }
             ),
           ],
         ),

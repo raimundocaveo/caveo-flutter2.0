@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../components/bottom_appbar_caveo.dart';
+import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
+import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
 import '../auth/login.dart';
 import '../clientes/clientes_list.dart';
@@ -19,6 +22,12 @@ enum Menu { NOTIFICACOES, MINHA_CONTA, PAGAMENTOS, CLIENTES, CERTIFICADO, SAIR }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
+
+  @override
+  void initState() {
+    CheckFunctions.checkHasCompany(context);
+  }
+
 
   Future<void> _doLogout(BuildContext context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
@@ -70,7 +79,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget buildList(BuildContext context) {
     return ListView.separated(
       shrinkWrap: true,
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       itemCount: menuItens.length,
       itemBuilder: (BuildContext context, int index) {
         dynamic item = menuItens[index];
@@ -81,7 +90,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
         return buildListItem(context, menu, icon: icon, label: label, description: description);
       },
-      separatorBuilder: (BuildContext context, int index) => const Divider(),
+      separatorBuilder: (BuildContext context, int index) => const Divider(thickness: 1),
     );
   }
 
@@ -111,37 +120,61 @@ class _ProfilePageState extends State<ProfilePage> {
         // TODO: Handle this case.
         break;
       case Menu.SAIR:
-        _doLogout(context);
+        _showExitDialog(context);
         break;
     }
   }
 
+  _showExitDialog(BuildContext context) {
+    return showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title:  Text('Deseja sair?', style: TextStyles.labelOptionDialog,),
+          actions: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  style: TextButton.styleFrom(
+                    primary: Theme.of(context).primaryColor,
+                  ),
+                  child:  Text('Não', style: TextStyles.labelDestaque,),
+                  onPressed: () {
+                   Navigator.pop(context);
+                  },
+                ),
+                TextButton(
+                  style: TextButton.styleFrom(
+                    primary: Theme.of(context).primaryColor,
+                  ),
+                  child:  Text('Sim', style: TextStyles.labelDestaque,),
+                  onPressed: () {
+                    _doLogout(context);
+                  },
+                ),
+              ],
+            )
+          ],
+        ));
+  }
+
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onPanUpdate: ((details) {
-        if (details.delta.dx > 10) {
-          Navigator.pop(context);
-        }
-      }),
-      child: Scaffold(
-        body: InkWell(
-          onTap: () => Navigator.pop(context),
-          child: Container(
-              padding: const EdgeInsets.only(top: 40),
-              decoration: CaveoGradients.baseGradient(context),
-              child: Column(
-                children:  [
-                  const Hero(
-                    tag: 'user_profile_widget',
-                    child: UserProfileWidget(expanded: true),
-                  ),
-                  buildList(context),
+    return Scaffold(
+      backgroundColor: Theme.of(context).primaryColor,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: FloatingButtonCaveo(),
+      body: Container(
+          padding: const EdgeInsets.only(top: 40),
+          decoration: CaveoGradients.baseGradient(context),
+          child: Column(
+            children:  [
+              UserProfileWidget(expanded: true),
+              buildList(context),
+            ],
+          )),
+      bottomNavigationBar: BottomAppBarCaveo(setMain: false),
 
-                ],
-              )),
-        ),
-      ),
     );
   }
 }

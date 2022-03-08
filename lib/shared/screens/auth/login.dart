@@ -249,7 +249,7 @@ class LoginState extends State<Login> {
               Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (context) => const MainView()),
-                  (r) => true);
+                  (r) => false);
             }
           }
         });
@@ -264,20 +264,20 @@ class LoginState extends State<Login> {
       });
     }
   }
-
+//TODO : Componentizar
   _showLoginErrorDialog(BuildContext context) {
     return showDialog(
         context: context,
         builder: (context) => AlertDialog(
-              title: const Text('Dados de login incorretos'),
+              title:  Text('Dados de login incorretos', style: TextStyles.titleLogin,),
               content:
-                  const Text('Verifique se o nome de usuário e senha estão corretos'),
+                  Text('Verifique se o nome de usuário e senha estão corretos', style: TextStyles.labelTextinput,),
               actions: [
                 TextButton(
                   style: TextButton.styleFrom(
                     primary: Theme.of(context).primaryColor,
                   ),
-                  child: const Text('OK'),
+                  child:  Text('OK', style: TextStyles.labelDestaque,),
                   onPressed: () {
                     Navigator.pop(context);
                   },

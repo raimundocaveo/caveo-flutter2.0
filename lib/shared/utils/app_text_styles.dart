@@ -51,6 +51,18 @@ class TextStyles {
       color: Colors.white,
       fontSize: 18);
 
+  static final appbarTextDark =  TextStyle(
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+      color: Color(0xff676C76),
+      fontSize: 17);
+
+  static final label_reviews =  TextStyle(
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+      color: Color(0xff93979E),
+      fontSize: 14);
+
   static final numberDash =  TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
@@ -73,7 +85,7 @@ class TextStyles {
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
       color:  Color(0xff39404A),
-      fontSize: 18);
+      fontSize: 16);
 
   static final labelDestaque =  TextStyle(
       fontFamily: 'Segoe',

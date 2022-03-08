@@ -275,10 +275,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   Widget _buildDocumentField(BuildContext context) {
     return FieldSet(
-      label: "Cadastre seu cliente, pode ser uma pessoa, clínica ou hospital",
+      label: "Cadastre seu cliente, clínica ou hospital",
       child: ClearableInput(
         labelText: "",
-        hint: "CPF ou CNPJ",
+        hint: "CNPJ",
         inputFormatters: [cpfcnpjFormatter],
         keyboardType: TextInputType.number,
         onCleared: () {
@@ -294,7 +294,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         controller: documentoController,
         validator: (String value) {
           if (value.isEmpty || value.length < 11) {
-            return "Digite um CPF ou CNPJ valido";
+            return "Digite um CNPJ valido";
           }
           if (value.length != 14 && !Validator.isCNPJ(value) && !Validator.isCPF(value)) {
             return "CNPJ inválido";

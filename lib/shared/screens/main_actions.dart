@@ -17,14 +17,14 @@ class MainActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double listSize = itens.length * 64.0;
-    final double containerSize = 170 + listSize;
+    final double listSize = itens.length * 50.0;
+    final double containerSize = 160 + listSize;
     return Container(
       height: containerSize,
       child: Column(
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(vertical: 16),
+            padding: EdgeInsets.symmetric(vertical: 10),
             child: Text(
               "O que você deseja cadastrar?",
               style: TextStyles.titleLogin,
@@ -32,7 +32,7 @@ class MainActions extends StatelessWidget {
           ),
           _buildMenu(context),
           SizedBox(
-            height: 16,
+            height: 10,
           ),
           _buildCloseButton(context)
         ],
@@ -70,7 +70,7 @@ class MainActions extends StatelessWidget {
         await callback();
       },
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
+        padding: EdgeInsets.symmetric(vertical: 10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [

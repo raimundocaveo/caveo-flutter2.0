@@ -1,6 +1,8 @@
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:flutter/material.dart';
+
+import '../../../icons/caveo_icons_icons.dart';
+import '../../../models/fatura_model.dart';
+import '../../../utils/app_text_styles.dart';
 
 class FaturaResumoHeader extends StatelessWidget {
   final Fatura fatura;
@@ -61,7 +63,7 @@ class FaturaResumoHeader extends StatelessWidget {
   }
 
   Widget _buildCliente(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.caption;
+    final textStyle = TextStyles.label;
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(

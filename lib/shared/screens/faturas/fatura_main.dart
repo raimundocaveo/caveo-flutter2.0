@@ -8,6 +8,7 @@ import '../../models/fatura_model.dart';
 import '../../services/auth_service.dart';
 import '../../services/fatura_service.dart';
 import '../../utils/app_text_styles.dart';
+import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
 import '../auth/login.dart';
 import '../forms/fatura/fatura_review.dart';
@@ -23,11 +24,11 @@ class FaturaMain extends StatefulWidget {
 
 class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
 
-  Future<void> _doLogout(BuildContext context) async {
-    final authService = Provider.of<AuthService>(context, listen: false);
-    await authService.logout();
-    Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => Login()), (r) => false);
+  @override
+  void initState() {
+    CheckFunctions.checkHasCompany(context);
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -89,8 +90,6 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
               );
             }
           } else if (snapshot.hasError) {
-
-            _doLogout(context);
             return Center(child: Text('Usuário Expirado', style: TextStyles.label6sp,),);
           } else {
             return Column(

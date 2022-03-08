@@ -9,6 +9,7 @@ import '../../../models/forma_recebimento.dart';
 import '../../../models/meio_pagamento.dart';
 import '../../../models/nota_fiscal_modal.dart';
 import '../../../models/servico_model.dart';
+import '../../../utils/app_text_styles.dart';
 import '../../../utils/input.dart';
 
 class FaturaView extends StatefulWidget {
@@ -132,7 +133,7 @@ class _FaturaViewState extends State<FaturaView> {
           const SizedBox(
             height: 8,
           ),
-          Text(label != null ? label : 'label', style: Theme.of(context).textTheme.caption.copyWith(fontSize: 14)),
+          Text(label != null ? label : 'label', style: TextStyles.label_reviews),
         ],
       ),
     );
@@ -168,7 +169,7 @@ class _FaturaViewState extends State<FaturaView> {
         const SizedBox(
           height: 8,
         ),
-        Text(subtitleText != null ? subtitleText : 'subtitleText', style: Theme.of(context).textTheme.caption),
+        Text(subtitleText != null ? subtitleText : 'subtitleText', style: TextStyles.label_reviews),
       ],
     );
   }
@@ -275,8 +276,8 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildLine(BuildContext context, {IconData icon, String title, String value, Widget valueWidget, TextStyle valueStyle, Widget trailing, bool breakLine = false}) {
-    TextStyle textStyleValue = (valueStyle ?? Theme.of(context).textTheme.bodyText1.copyWith(color: blackColor));
-    TextStyle textStyleTitle = textStyleValue.copyWith(color: grayColor);
+    TextStyle textStyleValue =TextStyles.labelTerms;
+    TextStyle textStyleTitle =  TextStyles.label6sp;
 
     List<Widget> children = [];
 
@@ -303,10 +304,10 @@ class _FaturaViewState extends State<FaturaView> {
     } else {
       children.add(Expanded(child: _titleWidget));
       children.add(const SizedBox(
-        width: 22.0,
+        width: 26.0,
       ));
       children.add(Expanded(
-        flex: 2,
+        flex: 1,
         child: _valueWidget,
       ));
     }
@@ -369,7 +370,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildServicosListItem(BuildContext context, {String description, String date}) {
-    TextStyle textStyleTitle = Theme.of(context).textTheme.bodyText1.copyWith(color: blackColor, fontSize: 12);
+    TextStyle textStyleTitle = TextStyles.label6sp;
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Text(
         description != null ? description : 'SEM DESCRIÇÃO',
@@ -380,8 +381,8 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildObservacoes(BuildContext context, String text) {
-    TextStyle textStyleValue = Theme.of(context).textTheme.bodyText1.copyWith(color: blackColor);
-    TextStyle textStyleTitle = textStyleValue.copyWith(color: grayColor);
+    TextStyle textStyleValue = TextStyles.labelOptionDialog;
+    TextStyle textStyleTitle =TextStyles.label6sp;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -391,14 +392,14 @@ class _FaturaViewState extends State<FaturaView> {
           Row(
             children: [
               Icon(
-                Icons.ac_unit,
+                Icons.description_outlined,
                 color: grayColor,
               ),
               const SizedBox(
                 width: 8,
               ),
               Text(
-                'Observações',
+                'Descrição',
                 style: textStyleTitle,
               )
             ],
