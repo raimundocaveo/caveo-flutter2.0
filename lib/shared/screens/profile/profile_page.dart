@@ -90,7 +90,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
         return buildListItem(context, menu, icon: icon, label: label, description: description);
       },
-      separatorBuilder: (BuildContext context, int index) => const Divider(thickness: 1),
+      separatorBuilder: (BuildContext context, int index) => const Divider(),
     );
   }
 
