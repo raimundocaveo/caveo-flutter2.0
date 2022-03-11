@@ -1,16 +1,19 @@
 // ignore_for_file: null_aware_before_operator
 
+import 'dart:async';
+
 import 'package:flushbar/flushbar.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
-import '../../../components/dialog_terms_of_use.dart';
+import '../../../components/terms_of_use_page.dart';
 import '../../../mixins/form_progress_wizard.dart';
 import '../../../models/usuario_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../utils/alert_utils.dart';
 import '../../../utils/app_text_styles.dart';
+import '../../../utils/crm.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
@@ -36,15 +39,15 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   String cpf;
 
   final cpfFormatter = MaskTextInputFormatter(mask: '###.###.###-##', filter: {"#": RegExp(r'[0-9]')});
-  final checkChar = new RegExp(r'[a-zA-Z]+');
-  final checkNum = new RegExp(r'[0-9]+');
+  final checkChar = RegExp(r'[a-zA-Z]+');
+  final checkNum = RegExp(r'[0-9]+');
 
   @override
   void initState() {
     super.initState();
-    textEditingController = new TextEditingController();
-    passwordController = new TextEditingController();
-    passwordConfirmationController = new TextEditingController();
+    textEditingController = TextEditingController();
+    passwordController = TextEditingController();
+    passwordConfirmationController = TextEditingController();
   }
 
   @override
@@ -55,10 +58,10 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   @override
   List<Function(BuildContext context)> getFormWizardWidgets() {
     return [
-          (context) => _buildFieldName(context),
-          (context) => _buildFieldEmail(context),
-          (context) => _buildFieldCRM(context),
-          (context) => _buildFieldSenha(context),
+      (context) => _buildFieldName(context),
+      (context) => _buildFieldEmail(context),
+      (context) => _buildFieldCRM(context),
+      (context) => _buildFieldSenha(context),
     ];
   }
 
@@ -101,13 +104,9 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
       context: context,
       title: "Erro",
       message: "Não foi possível realizar o seu cadastro.",
-      color: Theme
-          .of(context)
-          .errorColor,
+      color: Theme.of(context).errorColor,
       icon: Icons.error,
-      iconColor: Theme
-          .of(context)
-          .errorColor,
+      iconColor: Theme.of(context).errorColor,
     );
   }
 
@@ -115,13 +114,9 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
     AlertUtils.notify(
       context: context,
       message: "Conta criada.",
-      color: Theme
-          .of(context)
-          .primaryColor,
+      color: Theme.of(context).primaryColor,
       icon: Icons.check,
-      iconColor: Theme
-          .of(context)
-          .primaryColor,
+      iconColor: Theme.of(context).primaryColor,
     );
   }
 
@@ -213,17 +208,18 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
         child: Column(children: [
           ClearableInput(
             labelText: "",
-            hint: "00000/UF",
+            hint: "0000UF",
             controller: textEditingController,
             validator: (String value) {
               if (value.isEmpty) {
                 return "Digite o seu CRM";
               }
+              return Crm.messageValidator(value);
             },
             onSaved: (String value) async {
               setState(() {
                 crm = value;
-                validResponse = value?.length > 4;
+                validResponse = Validator.isCRM(value);
               });
             },
           ),
@@ -236,143 +232,180 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   Widget _buildFieldEmail(BuildContext context) {
     return FieldSet(
       label: "Digite seu e-mail",
-      child: ClearableInput(
-        labelText: "",
-        hint: "seuemail@email.com",
-        controller: textEditingController,
+      child: TextFormField(
+        onSaved: (String emailForm) async {
+          if (validResponse) {
+            setState(() {
+              email = emailForm.trim();
+            });
+          }
+        },
+        onChanged: (String emailForm) async {
+          validResponse = false;
+          if (Validator.isEmail(emailForm.trim())) {
+            Validator.isEmailExist(emailForm.trim(), context).then((value) {
+              validResponse = value;
+              setState(() {
+                email = emailForm.trim();
+              });
+            });
+          }
+        },
         validator: (String value) {
           if (value.isEmpty) {
             return "Digite o seu e-mail";
           }
-
-          if (!Validator.isEmail(value)) {
+          if (!Validator.isEmail(value.trim())) {
             return "E-mail inválido";
           }
+          if (!validResponse) {
+            return "E-mail em uso";
+          }
         },
-        onSaved: (String value) async {
-          setState(() {
-            email = value;
-            validResponse = Validator.isEmail(value);
-          });
-        },
+        controller: textEditingController,
+        style: TextStyles.labelTextinput,
+        cursorColor: Theme.of(context).primaryColor,
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.only(top: -5, bottom: 0),
+          focusedBorder: UnderlineInputBorder(
+            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+          ),
+          border: UnderlineInputBorder(
+            borderSide: BorderSide(color: Color(0xff999999)),
+          ),
+          errorBorder: UnderlineInputBorder(
+            borderSide: BorderSide(color: Theme.of(context).errorColor),
+          ),
+          focusedErrorBorder: UnderlineInputBorder(
+            borderSide: BorderSide(color: Theme.of(context).errorColor),
+          ),
+          hintText: "seuemail@email.com",
+          labelText: "",
+        ),
       ),
     );
   }
 
   Widget _buildTerms() {
-    return CheckboxListTile(
-      title: RichText(
-        text: TextSpan(
-          children: [
-            TextSpan(
-              style: TextStyles.labelTerms,
-              text: 'Li e aceito os ',
+    return FormField<bool>(
+      builder: (state) {
+        return Column(
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Checkbox(
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    value: checkedTerms,
+                    onChanged: (value) {
+                      setState(() {
+                        checkedTerms = value;
+                      });
+                    }),
+                RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        style: TextStyles.labelTerms,
+                        text: 'Li e aceito os ',
+                      ),
+                      TextSpan(
+                          style: TextStyles.labelDestaque,
+                          text: 'termos de uso',
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => TermsOfUsePage()));
+                            }),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            TextSpan(
-              style: TextStyles.labelDestaque,
-              text: 'termos de uso',
-              recognizer: TapGestureRecognizer( )
-                ..onTap = (){
-                  Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => DialogTermsOfUse()));
-                }
-            ),
+            Align(
+              alignment: Alignment.bottomLeft,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 10),
+                child: Text(
+                  state.errorText ?? '',
+                  textAlign: TextAlign.left,
+                  style: TextStyles.errorStyle,
+                  ),
+                ),
+              ),
+
           ],
-        ),
-      ),
-      value: checkedTerms,
-      onChanged: (newValue) {
-        setState(() {
-          checkedTerms = newValue;
-        });
+        );
       },
-      controlAffinity: ListTileControlAffinity.leading,
+      validator: (_) {
+        if (!checkedTerms) {
+          return 'Obrigatório';
+        }else{
+          return null;
+        }
+      },
     );
   }
 
   Widget _buildFieldSenha(BuildContext context) {
-    return Container(
-      height: MediaQuery.of(context).size.height * 0.66,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Column(
-            children: [
-              FieldSet(
-                label: "Digite sua senha para este aplicativo",
-                child: PasswordInput(
-                  hint: "",
-                  controller: passwordController,
-                  validator: (String value) {
-                    if (value.isEmpty) {
-                      return "Informe uma senha";
-                    }
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          children: [
+            FieldSet(
+              label: "Digite sua senha para este aplicativo",
+              child: PasswordInput(
+                hint: "",
+                controller: passwordController,
+                validator: (String value) {
+                  if (value.isEmpty) {
+                    return "Informe uma senha";
+                  }
 
-                    if (value?.length < 6) {
-                      return "Informe uma senha com mais de 6 digitos";
-                    }
-                  },
-                  onChange: (String value) async {
-                    setState(() {
-                      senha = value;
-                      validResponse = value?.length >= 6 && checkedTerms;
-                    });
-                  },
-                ),
+                  if (value?.length < 6) {
+                    return "Informe uma senha com mais de 6 digitos";
+                  }
+                },
+                onChange: (String value) async {
+                  setState(() {
+                    senha = value;
+                    validResponse = value?.length >= 6 && checkedTerms;
+                  });
+                },
               ),
-              FieldSet(
-                label: "Confirme a senha",
-                child: PasswordInput(
-                  hint: "",
-                  controller: passwordConfirmationController,
-                  validator: (String value) {
-                    if (value.isEmpty) {
-                      return "Informe uma senha";
-                    }
-                    if (value?.length < 6) {
-                      return "Informe uma senha com mais de 6 digitos";
-                    }
-                    if (value != senha) {
-                      return "As senhas não conferem";
-                    }
-                  },
-                  onChange: (String value) async {
-                    setState(() {
-                      confirmaSenha = value;
-                      validResponse = value?.length >= 6 && (senha == confirmaSenha) && checkedTerms;
-                    });
-                  },
-                ),
-              )
-            ],
-          ),
-          _buildTerms(),
-        ],
-      ),
+            ),
+            FieldSet(
+              label: "Confirme a senha",
+              child: PasswordInput(
+                hint: "",
+                controller: passwordConfirmationController,
+                validator: (String value) {
+                  if (value.isEmpty) {
+                    return "Informe uma senha";
+                  }
+                  if (value?.length < 6) {
+                    return "Informe uma senha com mais de 6 digitos";
+                  }
+                  if (value != senha) {
+                    return "As senhas não conferem";
+                  }
+                },
+                onChange: (String value) async {
+                  setState(() {
+                    confirmaSenha = value;
+                    validResponse = value?.length >= 6 && (senha == confirmaSenha) && checkedTerms;
+                  });
+                },
+              ),
+            )
+          ],
+        ),
+        _buildTerms(),
+      ],
     );
   }
 
   @override
-  void initializeForm(BuildContext context, {int index}) {
-    switch (index) {
-      case 0:
-        textEditingController.text = nome;
-        break;
-      case 1:
-        textEditingController.text = email;
-        break;
-      case 2:
-        textEditingController.text = rg;
-        break;
-      case 3:
-        textEditingController.text = cpf;
-        break;
-      case 4:
-        passwordController.text = senha;
-        passwordConfirmationController.text = confirmaSenha;
-        break;
-    }
-  }
+  void initializeForm(BuildContext context, {int index}) {}
 
   @override
   void resetForm(BuildContext context) {

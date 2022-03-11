@@ -33,8 +33,8 @@ class AuthService {
 
     if (response.statusCode == 200) {
       String refresh = response.data['refresh'];
-       access = response.data['access'];
-       await saveTokens(refresh, access);
+      access = response.data['access'];
+      await saveTokens(refresh, access);
     }
 
     return response;
@@ -49,6 +49,18 @@ class AuthService {
     Response response = await client.post(request);
 
     return response;
+  }
+
+  Future<bool> verifyEmail(String email) async {
+    try {
+      Request request = Request(
+          resource: 'auth/verify-email',
+          body: {'email': email});
+      Response response = await client.post(request);
+      return response.statusCode == 200;
+    } catch (e) {
+      return false;
+    }
   }
 
   Future<Myself> myself({bool force = false}) async {
@@ -75,11 +87,10 @@ class AuthService {
     await clearTokens();
   }
 
-  Future<dynamic>  passwordReset(String email) async  {
+  Future<dynamic>  passwordReset(String email) async  { 
     Request request = Request(resource: 'auth/password-reset', body: {'email': email});
 
     return await client.post(request);
-
   }
 
   Future<dynamic> verify({String token}) async {
@@ -103,7 +114,7 @@ class AuthService {
   Future<dynamic> refresh() async {
     final refresh = await refreshToken();
     Request request =
-        Request(resource: 'auth/refresh', body: {'refresh': refresh});
+    Request(resource: 'auth/refresh', body: {'refresh': refresh});
     Response response = await client.post(request);
 
     if (response.statusCode == 200) {
