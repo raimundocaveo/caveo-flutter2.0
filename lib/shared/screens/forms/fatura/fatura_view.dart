@@ -50,9 +50,22 @@ class _FaturaViewState extends State<FaturaView> {
           shrinkWrap: true,
           children: [
             _buildInformations(context),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: HelpBalloon(title: 'Política de cancelamento', content: 'De acordo com Lorem Ipsum, você pode cancelar sua Nota Fiscal até 5 após emití-lo.'),
+             Padding(
+              padding: EdgeInsets.all(16),
+              child: InkWell(onTap: ()=> _launchInBrowser('mailto:caveoapp@gmail.com?subject=Cancelamento de nota'),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.info,
+                        color: Color(0xFF0090FF),
+                      ),
+                      SizedBox(
+                        width: 8,
+                      ),
+                      Text('Política de cancelamento', style: Theme.of(context).textTheme.caption)
+                    ],
+                  ),),
             ),
             const SizedBox(
               height: 48,
