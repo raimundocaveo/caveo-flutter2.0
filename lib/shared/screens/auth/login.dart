@@ -128,7 +128,7 @@ class LoginState extends State<Login> {
                     if (value.isEmpty) {
                       return 'Digite o email';
                     }
-                    if (!Validator.isEmail(value)) {
+                    if (!Validator.isEmail(value.trim())) {
                       return 'Email inválido';
                     }
                   },
@@ -204,7 +204,7 @@ class LoginState extends State<Login> {
       labelText: 'Email',
       controller: emailFieldController,
       onSaved: (String val) {
-        username = val;
+        username = val.trim();
       },
       validator: (String val) {
         if (val.isEmpty) {
@@ -219,7 +219,7 @@ class LoginState extends State<Login> {
       hint: 'Senha',
       controller: passwordFieldController,
       onChange: (String val) {
-        password = val;
+        password = val.trim();
       },
       validator: (String val) {
         if (val.isEmpty) {
