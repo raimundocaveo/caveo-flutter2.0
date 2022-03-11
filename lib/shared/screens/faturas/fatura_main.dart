@@ -38,8 +38,9 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
 
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(top: 12.0),
-        child: FloatingActionButton(
-          child:  const Icon(Icons.add),
+        child: FloatingActionButton.extended(
+          label: Text('Faturar', style: TextStyles.subtitleLight,),
+          icon:  const Icon(Icons.add, size: 15,),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
             Navigator.push(context,
@@ -53,7 +54,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text('Faturar', style: TextStyles.appbarText,),
+        title: Text('Faturas', style: TextStyles.appbarText,),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -81,7 +81,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               style: TextStyles.subtitleHero,
             ),
             Text(
-             'v1.0.2',
+             'v1.0.3',
               style: TextStyles.subtitle3,
             ),
             const Divider(thickness: 1)

@@ -1,19 +1,15 @@
 import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../components/bottom_appbar_caveo.dart';
 import '../components/floating_button_caveo.dart';
 import '../components/user_profile_widget.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../routes/app_routes.dart';
-import '../services/auth_service.dart';
 import '../utils/check_function.dart';
-import 'auth/login.dart';
 import 'faturamento/faturamento_dashboard_card.dart';
 import 'faturas/fatura_main.dart';
 import 'forms/empresa/empresa_form.dart';
-import 'profile/profile_page.dart';
 import 'servicos/servicos_main.dart';
 
 class MainView extends StatefulWidget {
@@ -45,7 +41,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               child: Column(
                 children: [
                   buildUserRow(context),
-                  const SizedBox(height: 10.0),
+                  const SizedBox(height: 5.0),
                   Expanded(child: buildGraphCard()),
                   const SizedBox(height: 20.0),
                   Row(
@@ -56,8 +52,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           icon: CaveoIcons.servicos,
                           isReady: true,
                           onPressed: () async {
-                            final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
-                            if (checkHasEmpresaSet) {
+                            final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                            if (checkHasCompanySet) {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => ServicosMain()));
                             } else {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
@@ -65,12 +61,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           }),
                       const SizedBox(width: 16.0),
                       _buildFunctionButton(
-                          text: 'Faturar',
+                          text: 'Faturas',
                           icon: CaveoIcons.faturar,
                           isReady: true,
                           onPressed: () async {
-                            final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
-                            if (checkHasEmpresaSet) {
+                            final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                            if (checkHasCompanySet) {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaMain()));
                             } else {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
