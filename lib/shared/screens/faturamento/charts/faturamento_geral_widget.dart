@@ -17,12 +17,9 @@ class FaturamentoGeralWidget extends StatefulWidget {
 class _FaturamentoGeralWidgetState extends State<FaturamentoGeralWidget> {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: FaturamentoGeralChart(
-        data: widget.data.faturamentoGeralChartData,
-        child: _buildInformations(context),
-      ),
+    return FaturamentoGeralChart(
+      data: widget.data.faturamentoGeralChartData,
+      child: _buildInformations(context),
     );
   }
 
@@ -31,6 +28,7 @@ class _FaturamentoGeralWidgetState extends State<FaturamentoGeralWidget> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          //TODO : Trocar essa imagem
           const Image(image: const AssetImage('assets/credit-card.png')),
           const SizedBox(
             height: 8,

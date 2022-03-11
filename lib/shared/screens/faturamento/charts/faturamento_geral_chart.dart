@@ -61,7 +61,7 @@ class FaturamentoGeralChart extends StatelessWidget {
 
   List<PieChartSectionData> showingSections() {
     final double fontSize = 16;
-    final double radius = 16;
+    final double radius = 12;
     return data.map<PieChartSectionData>((element) {
       return PieChartSectionData(
         showTitle: false,

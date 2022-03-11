@@ -24,7 +24,7 @@ class _HideableTextState extends State<HideableText> {
         : Container(
             decoration: new BoxDecoration(color: Color(0xFFB2BBC8), borderRadius: BorderRadius.circular(50)),
             child: SizedBox(
-              width: 150,
+              width: 95.0,
               height: 25,
             ),
           );
@@ -43,6 +43,7 @@ class _HideableTextState extends State<HideableText> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: MediaQuery.of(context).size.width * 0.40,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [_buildValue(), _buildToggleButton()],
