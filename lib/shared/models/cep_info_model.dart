@@ -54,10 +54,10 @@ class CEPInfo extends Model {
 
   String toReadableAddress() {
     return "$cep - ${[
-      '${tipoLogradouro ?? null} ${nomeLogradouro ?? null}',
-      bairro ?? null,
-      nomeLocalidade ?? null,
-      uf ?? null,
-    ].join(", ")}";
+      '${tipoLogradouro ?? 'Ausente'} ${nomeLogradouro ?? 'Ausente'}',
+      bairro ?? 'Ausente',
+      nomeLocalidade ?? 'Ausente',
+      uf ?? 'Ausente',
+    ].join(", ")}" ?? 'Ausente';
   }
 }

@@ -132,7 +132,6 @@ mixin FormProgressWizard {
     return Column(
       children: [
         Container(
-          margin: EdgeInsets.symmetric(vertical: 16.0),
           child: Column(
             children: <Widget>[
               _buildFormProgressBar(context, currentStep),

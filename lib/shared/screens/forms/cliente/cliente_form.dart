@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../utils/app_text_styles.dart';
+
 //TODO : Refatorar isso
 
 class ClienteForm extends StatefulWidget {
@@ -47,26 +49,26 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   CNPJInfo cnpjInfo;
   CEPInfo cepInfo;
 
-  final cpfcnpjFormatter = MaskTextInputFormatter(mask: '##############', filter: {"#": RegExp(r'[0-9]')});
+  final cnpjFormatter = MaskTextInputFormatter(mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
 
   final cepFormatter = MaskTextInputFormatter(mask: '#####-###', filter: {"#": RegExp(r'[0-9]')});
 
   final phoneFormatter = MaskTextInputFormatter(mask: '(##) ##########', filter: {"#": RegExp(r'[0-9]')});
 
-  final checkChar = new RegExp(r'[a-zA-Z]+');
-  final checkNum = new RegExp(r'[0-9]+');
+  final checkChar = RegExp(r'[a-zA-Z]+');
+  final checkNum = RegExp(r'[0-9]+');
 
   @override
   void initState() {
     super.initState();
-    documentoController = new TextEditingController();
-    nomeResponsavelController = new TextEditingController();
-    telefoneController = new TextEditingController();
-    emailController = new TextEditingController();
-    cepController = new TextEditingController();
-    numeroController = new TextEditingController();
-    complementoController = new TextEditingController();
-    inscricaoMunicipalController = new TextEditingController();
+    documentoController = TextEditingController();
+    nomeResponsavelController = TextEditingController();
+    telefoneController = TextEditingController();
+    emailController = TextEditingController();
+    cepController = TextEditingController();
+    numeroController = TextEditingController();
+    complementoController = TextEditingController();
+    inscricaoMunicipalController = TextEditingController();
   }
 
   @override
@@ -137,14 +139,14 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         if (documento.length == 14) {
           final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
           final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
+          if (!responseCNPJ.isAtivo) {
+            return false;
+          }
           setState(() {
             cnpjInfo = responseCNPJ;
           });
-        }
-        return true;
-      case 1:
-        if (documento.length == 11 && cepRequired) {
-          return await validateCEP();
+        }else{
+          return validResponse;
         }
         break;
       case 2:
@@ -169,7 +171,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   void onFormSubmit(BuildContext context) async {
     Flushbar loadingBar = AlertUtils.notifyLoading(title: "Aguarde", message: "Cadastrando cliente");
 
-    Cliente cliente = new Cliente();
+    Cliente cliente = Cliente();
 
     if (documento.length == 14) {
       cliente.importCNPJResult(cnpjInfo);
@@ -181,11 +183,12 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
       cliente.email = email;
       cliente.telefone = telefone;
     }
-    cliente.tipoPessoa = (documento.length == 11 ? "FISICA" : "JURIDICA");
+    cliente.tipoPessoa = "JURIDICA";
     cliente.importCEPResult(cepInfo);
     cliente.numeroDocumento = documento;
     cliente.numero = numero;
     cliente.complemento = complemento;
+    cliente.logradouro =
     cliente.inscricaoMunicipal = inscricaoMunicipal;
 
     final service = Provider.of<ClienteService>(context, listen: false);
@@ -199,10 +202,8 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         setState(() {
           loadingBar.dismiss();
         });
-        // notifySuccess(context);
         service.refresh(params: params);
         await Future.delayed(Duration(seconds: 1));
-
         Navigator.pop(context);
       }
     } catch (e) {
@@ -263,7 +264,8 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         children: [
           Padding(
             padding: EdgeInsets.only(bottom: 16),
-            child: Text("Confirme seus dados", style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold)),
+            child: Text("Confirme seus dados",
+                style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold)),
           ),
           CNPJDetalhes(
             cnpjInfo: cnpjInfo,
@@ -279,34 +281,24 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
       child: ClearableInput(
         labelText: "",
         hint: "CNPJ",
-        inputFormatters: [cpfcnpjFormatter],
+        inputFormatters: [cnpjFormatter],
         keyboardType: TextInputType.number,
         onCleared: () {
-          cpfcnpjFormatter.clear();
-        },
-        onChange: () {
-          if (cpfcnpjFormatter.getUnmaskedText().length > 11) {
-            cpfcnpjFormatter.updateMask(mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
-          } else {
-            cpfcnpjFormatter.updateMask(mask: '###.###.###-###');
-          }
+          cnpjFormatter.clear();
         },
         controller: documentoController,
         validator: (String value) {
           if (value.isEmpty || value.length < 11) {
             return "Digite um CNPJ valido";
           }
-          if (value.length != 14 && !Validator.isCNPJ(value) && !Validator.isCPF(value)) {
+          if (value.length != 14 && !Validator.isCNPJ(value)) {
             return "CNPJ inválido";
-          }
-          if (value.length != 11 && !Validator.isCPF(value) && !Validator.isCNPJ(value)) {
-            return "CPF inválido";
           }
         },
         onSaved: (String value) async {
           setState(() {
-            documento = cpfcnpjFormatter.unmaskText(value);
-            validResponse = Validator.isCNPJ(value) || Validator.isCPF(value);
+            documento = cnpjFormatter.unmaskText(value);
+            validResponse = Validator.isCNPJ(value);
           });
         },
       ),
@@ -353,7 +345,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           Text(
             "Digite o número",
             textAlign: TextAlign.left,
-            style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold),
+              style: TextStyles.titleLogin
           ),
           ClearableInput(
             labelText: "",
@@ -372,7 +364,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           Text(
             "Digite o complemento",
             textAlign: TextAlign.left,
-            style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold),
+              style: TextStyles.titleLogin
           ),
           ClearableInput(
             onCleared: () {
@@ -404,14 +396,14 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             return "Digite o email";
           }
 
-          if (!Validator.isEmail(value)) {
+          if (!Validator.isEmail(value.trim())) {
             return "Email inválido";
           }
         },
         onSaved: (String value) async {
           setState(() {
-            email = value;
-            validResponse = Validator.isEmail(value);
+            email = value.trim();
+            validResponse = Validator.isEmail(email);
           });
         },
       ),
