@@ -20,19 +20,22 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor:  Color(0xffE9EEF6),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: FloatingButtonCaveo(),
         body: _homeScaffoldBody(context),
-        bottomNavigationBar: BottomAppBarCaveo(setMain: true,));
+        bottomNavigationBar: BottomAppBarCaveo(
+          setMain: true,
+        ));
   }
 
   Widget _homeScaffoldBody(BuildContext context) {
     return Stack(
       children: [
+        Container(color: Color(0xffF8F9F9),height: double.infinity),
         _buildGradientBackground(context),
         Column(children: [
           Expanded(
@@ -114,7 +117,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
       onTap: () {
         CheckFunctions.checkHasCompany(context);
         Navigator.pushNamed(context, AppRoutes.menu);
-
       },
     );
   }
@@ -179,7 +181,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return Container(
       height: MediaQuery.of(context).size.height * 0.5,
       decoration: BoxDecoration(
-        borderRadius:  BorderRadius.only(bottomLeft:  Radius.circular(16.0), bottomRight:  Radius.circular(16.0)),
+        borderRadius: BorderRadius.only(bottomLeft: Radius.circular(16.0), bottomRight: Radius.circular(16.0)),
         gradient: LinearGradient(
           begin: Alignment.bottomLeft,
           end: Alignment.topRight,
