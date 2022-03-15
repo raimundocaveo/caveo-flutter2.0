@@ -129,7 +129,7 @@ class ServicoReviewState extends State<ServicoReview> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _buildReviewItem(title: widget.servico.tipo.tipoPessoa == 'FISICA' ? 'Paciente' : 'Hospital', value: widget.servico.cliente.nome),
+          _buildReviewItem(title: 'Hospital', value: widget.servico.cliente.nome),
           _buildReviewItem(title: 'Serviço', value: widget.servico.descricao),
           _buildReviewItem(title: 'Paciente', value: widget.servico.paciente),
           _buildReviewItem(title: subtipoTitle, value: widget.servico.subtipo?.descricao),
