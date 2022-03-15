@@ -93,6 +93,12 @@ class TextStyles {
       color:  Color(0xff003897),
       fontSize: 15);
 
+  static final errorStyle =  TextStyle(
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w500,
+      color:  Color(0xffef2a2a),
+      fontSize: 14);
+
   static final labelTerms =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,

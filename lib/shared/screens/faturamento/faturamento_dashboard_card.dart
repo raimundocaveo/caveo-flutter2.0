@@ -8,6 +8,7 @@ import '../../models/faturamento_analytics_model.dart';
 import '../../providers/analytics_filter_provider.dart';
 import '../../services/analytics_service.dart';
 import '../../utils/app_text_styles.dart';
+import '../../utils/check_function.dart';
 import 'charts/faturamento_geral_widget.dart';
 import 'charts/faturamento_por_mes_widget.dart';
 
@@ -124,7 +125,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.only(bottom: 16, right: 10, left: 10),
         child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [_buildHeader(), _buildCharts(context), _buildPaginator()]),
@@ -140,7 +141,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
         future: service.faturamentoPorMes(params: filter.toQueryParameters()),
         builder: (BuildContext context, AsyncSnapshot<FaturamentoAnalytics> snapshot) {
           if (snapshot.hasError) {
-            return Center(child: Text('Usuário Expirado', style: TextStyles.label6sp,),);
+            CheckFunctions.logoutUserIfNotAuthenticated(context);
           }
 
           if (!snapshot.hasData) {

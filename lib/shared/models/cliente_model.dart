@@ -16,7 +16,7 @@ class Cliente extends Pessoa {
   Cliente();
 
   String get tipoPessoaDescricao {
-    return this.tipoPessoa == "JURIDICA" ? "Pessoa Júridica" : "Pessoa Física";
+    return tipoPessoa == 'JURIDICA' ? 'Pessoa Júridica' : 'Pessoa Física';
   }
 
   Cliente.fromJson(Map<String, dynamic> json) {
@@ -54,32 +54,32 @@ class Cliente extends Pessoa {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['deleted_at'] = this.deletedAt;
-    data['tipo_pessoa'] = this.tipoPessoa;
-    data['nome'] = this.nome;
-    data['fantasia'] = this.fantasia;
-    data['numero_documento'] = this.numeroDocumento;
-    data['inscricao_municipal'] = this.inscricaoMunicipal;
-    data['inscricao_estadual'] = this.inscricaoEstadual;
-    data['email'] = this.email;
-    data['telefone'] = this.telefone;
-    data['celular'] = this.celular;
-    data['cep'] = this.cep;
-    data['uf'] = this.uf;
-    data['logradouro'] = this.logradouro;
-    data['numero'] = this.numero;
-    data['bairro'] = this.bairro;
-    data['complemento'] = this.complemento;
-    data['municipio'] = this.municipio;
-    data['municipio_codigo_ibge'] = this.municipioCodigoIbge;
-    data['external_id'] = this.externalId;
-    data['financeiro_nome'] = this.financeiroNome;
-    data['financeiro_email'] = this.financeiroEmail;
-    data['financeiro_telefone'] = this.financeiroTelefone;
-    data['cliente_empresa'] = this.clienteEmpresa;
+    data['id'] = id;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    data['deleted_at'] = deletedAt;
+    data['tipo_pessoa'] = tipoPessoa;
+    data['nome'] = nome;
+    data['fantasia'] = fantasia;
+    data['numero_documento'] = numeroDocumento;
+    data['inscricao_municipal'] = inscricaoMunicipal;
+    data['inscricao_estadual'] = inscricaoEstadual;
+    data['email'] = email;
+    data['telefone'] = telefone;
+    data['celular'] = celular;
+    data['cep'] = cep;
+    data['uf'] = uf;
+    data['logradouro'] = logradouro;
+    data['numero'] = numero;
+    data['bairro'] = bairro;
+    data['complemento'] = complemento;
+    data['municipio'] = municipio;
+    data['municipio_codigo_ibge'] = municipioCodigoIbge;
+    data['external_id'] = externalId;
+    data['financeiro_nome'] = financeiroNome;
+    data['financeiro_email'] = financeiroEmail;
+    data['financeiro_telefone'] = financeiroTelefone;
+    data['cliente_empresa'] = clienteEmpresa;
     // if (this.clienteEmpresa != null) {
     //   data['cliente_empresa'] = this.clienteEmpresa.toJson();
     // }
@@ -87,27 +87,27 @@ class Cliente extends Pessoa {
   }
 
   void importCNPJResult(CNPJInfo info) {
-    this.nome = info.nome;
-    this.fantasia = info.fantasia;
+    nome = info.nome;
+    fantasia = info.fantasia;
   }
 
   void importCEPResult(CEPInfo info) {
-    this.municipioCodigoIbge = info.codigoIbge;
-    this.bairro = info.bairro;
-    this.municipio = info.nomeLocalidade;
-    this.logradouro = info.nomeLogradouro;
-    this.uf = info.uf;
-    this.cep = info.cep;
+    municipioCodigoIbge = info.codigoIbge;
+    bairro = info.bairro ?? 'Ausente';
+    municipio = info.nomeLocalidade ?? 'Ausente';
+    logradouro = info.nomeLogradouro ?? 'Ausente';
+    uf = info.uf ?? 'Ausente';
+    cep = info.cep ?? 'Ausente';
   }
 
   String endereco() {
     final linhas = [
-      this.logradouro ?? "",
-      this.numero ?? "",
-      this.bairro ?? "",
-      this.municipio ?? "",
+      logradouro ?? 'Ausente',
+      numero ?? 'Ausente',
+      bairro ?? 'Ausente',
+      municipio ?? 'Ausente',
     ];
 
-    return linhas.join(", ");
+    return linhas.join(', ');
   }
 }

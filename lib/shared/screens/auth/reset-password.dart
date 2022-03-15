@@ -111,7 +111,7 @@ class LoginState extends State<ResetPassword> {
       hint: 'Nova Senha',
       controller: passwordFieldController,
       onChange: (String val) {
-        password = val;
+        password = val.trim();
       },
       validator: (String val) {
         if (val.isEmpty) {

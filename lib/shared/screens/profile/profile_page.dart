@@ -90,7 +90,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
         return buildListItem(context, menu, icon: icon, label: label, description: description);
       },
-      separatorBuilder: (BuildContext context, int index) => const Divider(thickness: 1),
+      separatorBuilder: (BuildContext context, int index) => const Divider(),
     );
   }
 
@@ -161,7 +161,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).primaryColor,
+      backgroundColor: Color(0xffE9EEF6),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingButtonCaveo(),
       body: Container(

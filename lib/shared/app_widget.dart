@@ -1,3 +1,4 @@
+import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_analytics/observer.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,9 @@ class CaveoApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Caveo',
       theme: ThemeData(
+          inputDecorationTheme:  InputDecorationTheme(
+            errorStyle: TextStyles.errorStyle,
+          ),
           primarySwatch: Colors.blue,
           primaryColor: const Color(0xff003897),
           colorScheme: theme.colorScheme.copyWith(

@@ -1,19 +1,15 @@
 import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../components/bottom_appbar_caveo.dart';
 import '../components/floating_button_caveo.dart';
 import '../components/user_profile_widget.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../routes/app_routes.dart';
-import '../services/auth_service.dart';
 import '../utils/check_function.dart';
-import 'auth/login.dart';
 import 'faturamento/faturamento_dashboard_card.dart';
 import 'faturas/fatura_main.dart';
 import 'forms/empresa/empresa_form.dart';
-import 'profile/profile_page.dart';
 import 'servicos/servicos_main.dart';
 
 class MainView extends StatefulWidget {
@@ -24,19 +20,22 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor:  Color(0xffE9EEF6),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: FloatingButtonCaveo(),
         body: _homeScaffoldBody(context),
-        bottomNavigationBar: BottomAppBarCaveo(setMain: true,));
+        bottomNavigationBar: BottomAppBarCaveo(
+          setMain: true,
+        ));
   }
 
   Widget _homeScaffoldBody(BuildContext context) {
     return Stack(
       children: [
+        Container(color: Color(0xffF8F9F9),height: double.infinity),
         _buildGradientBackground(context),
         Column(children: [
           Expanded(
@@ -45,7 +44,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               child: Column(
                 children: [
                   buildUserRow(context),
-                  const SizedBox(height: 10.0),
+                  const SizedBox(height: 5.0),
                   Expanded(child: buildGraphCard()),
                   const SizedBox(height: 20.0),
                   Row(
@@ -56,8 +55,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           icon: CaveoIcons.servicos,
                           isReady: true,
                           onPressed: () async {
-                            final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
-                            if (checkHasEmpresaSet) {
+                            final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                            if (checkHasCompanySet) {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => ServicosMain()));
                             } else {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
@@ -65,12 +64,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           }),
                       const SizedBox(width: 16.0),
                       _buildFunctionButton(
-                          text: 'Faturar',
+                          text: 'Faturas',
                           icon: CaveoIcons.faturar,
                           isReady: true,
                           onPressed: () async {
-                            final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
-                            if (checkHasEmpresaSet) {
+                            final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                            if (checkHasCompanySet) {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaMain()));
                             } else {
                               await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
@@ -118,7 +117,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
       onTap: () {
         CheckFunctions.checkHasCompany(context);
         Navigator.pushNamed(context, AppRoutes.menu);
-
       },
     );
   }
@@ -183,7 +181,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return Container(
       height: MediaQuery.of(context).size.height * 0.5,
       decoration: BoxDecoration(
-        borderRadius:  BorderRadius.only(bottomLeft:  Radius.circular(16.0), bottomRight:  Radius.circular(16.0)),
+        borderRadius: BorderRadius.only(bottomLeft: Radius.circular(16.0), bottomRight: Radius.circular(16.0)),
         gradient: LinearGradient(
           begin: Alignment.bottomLeft,
           end: Alignment.topRight,

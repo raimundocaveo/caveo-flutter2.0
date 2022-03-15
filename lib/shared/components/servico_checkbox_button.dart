@@ -19,7 +19,7 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
   @override
   void initState() {
     super.initState();
-    isChecked = widget.checked;
+    isChecked =false;
   }
 
   @override

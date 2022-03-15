@@ -59,26 +59,22 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
   }
 
   Widget listBuilder(ClienteService service) {
-
-    QueryParameters params = QueryParameters(params: {'tipo_pessoa': 'TODAS'});
-
-
     return FutureBuilder<List<Cliente>>(
-        future: service.list(params: params),
+        future: service.fetchAllClient(),
         builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
           if (snapshot.hasData) {
-            List<Cliente> items = service.state;
-            if (items.length > 0) {
+            List<Cliente> items = snapshot.data;
+            if (items.isNotEmpty) {
               return RefreshIndicator(
                   onRefresh: () async {
-                    await service.refresh(params: params);
+                    await service.fetchAllClient();
                   },
-                  child: buildClienteButtonList(snapshot, service));
+                  child: buildClienteButtonList(snapshot));
             } else {
               return EmptyState(
                 message: 'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
                 onRefresh: () async {
-                  await service.refresh(params: params);
+                  await service.fetchAllClient();
                 },
               );
             }
@@ -97,7 +93,7 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
     Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteDetail(cliente: cliente)));
   }
 
-  Widget buildClienteButtonList(AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
+  Widget buildClienteButtonList(AsyncSnapshot<List<Cliente>> snapshot) {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.separated(
@@ -106,10 +102,10 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
         itemBuilder: (BuildContext context, int index) {
           try {
             return ClienteButton(
-              nome: service.state[index].nome,
-              descricao: service.state[index].tipoPessoaDescricao,
+              nome: snapshot.data[index].nome ,
+              descricao: snapshot.data[index].tipoPessoaDescricao,
               onPressed: () {
-                onClienteSelected(service.state[index]);
+                onClienteSelected( snapshot.data[index]);
               },
             );
           } catch (e) {

@@ -12,12 +12,9 @@ class BottomAppBarCaveo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomAppBar(
-      elevation: 20,
-      color: Colors.transparent,
+      elevation: 0,
+      color:  Color(0xffE9EEF6),
       child: Container(
-        decoration: BoxDecoration(
-            color: Color(0xffE9EEF6),
-            borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))),
         height: 72.0,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,

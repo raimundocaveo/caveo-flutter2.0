@@ -1,10 +1,17 @@
-import 'package:caveo/shared/utils/cnpj.dart';
-import 'package:caveo/shared/utils/cpf.dart';
-import 'package:caveo/shared/utils/email_validator.dart';
+import 'cnpj.dart';
+import 'cpf.dart';
+import 'email_validator.dart';
+import 'package:provider/provider.dart';
+
+import '../services/auth_service.dart';
+import 'crm.dart';
 
 class Validator {
   static bool isCNPJ(String value) {
     return CNPJ.isValid(value);
+  }
+  static bool isCRM(String value) {
+    return Crm.isValid(value);
   }
 
   static bool isCPF(String value) {
@@ -13,6 +20,11 @@ class Validator {
 
   static bool isEmail(String email) {
     return EmailValidator.validate(email);
+  }
+
+  static Future<bool> isEmailExist(String email, context) async{
+    final authService = Provider.of<AuthService>(context, listen: false);
+    return  authService.verifyEmail(email);
   }
 
   static bool isPhoneNumber(String phone) {

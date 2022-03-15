@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../utils/app_text_styles.dart';
 import '../utils/date_range_picker.dart' as date_range_picker;
 import '../utils/datetime_util.dart';
 
@@ -91,9 +92,6 @@ class _DateFilterState extends State<DateFilter> {
       setState(() {
         widget?.onChanged(interval);
         _currentValue = interval;
-
-        print('xxx filter start'+ interval.start.toString());
-        print('xxx filter end'+ interval.end.toString());
         serviceFilter.change(start: interval.start, end: interval.end);
       });
       Navigator.pop(context);
@@ -170,7 +168,7 @@ class _DateFilterState extends State<DateFilter> {
             isScrollControlled: true,
             context: context,
             builder: (context) => Container(
-                padding: const EdgeInsets.all(15),
+                padding: const EdgeInsets.all(10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
@@ -179,10 +177,9 @@ class _DateFilterState extends State<DateFilter> {
                         alignment: Alignment.topLeft,
                         child: Text(
                           'Data',
-                          style: Theme.of(context).textTheme.headline5,
+                          style: TextStyles.numberDash,
                         )),
                     Container(
-                        margin: const EdgeInsets.only(top: 10, bottom: 10),
                         child: const Divider(
                           height: 2,
                         )),
@@ -206,10 +203,7 @@ class _DateFilterState extends State<DateFilter> {
                 Center(
                     child: Text(
                   _currentValue?.title ?? '',
-                  style: Theme.of(context).typography.black.button.copyWith(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 15,
-                      ),
+                      style: TextStyles.titleLogin,
                 ))
               ],
             ),
@@ -229,7 +223,7 @@ class _DateFilterItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       onTap: action,
-      title: Text(title),
+      title: Text(title,  style: TextStyles.labelTextinput,),
       trailing: icon,
     );
   }
