@@ -19,7 +19,28 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
   @override
   void initState() {
     super.initState();
-    isChecked =false;
+    isChecked = widget.checked;
+  }
+
+  String _buildSubtitelString() {
+    final subtitle = [
+      if (widget.servico.descricao != null) widget.servico.descricao,
+      if (widget.servico.observacoes != null) widget.servico.observacoes,
+      if (widget.servico.tipo.descricao != null) widget.servico.tipo.descricao,
+    ].where((element) => element != null).join(' - ');
+    return subtitle.toString();
+  }
+
+  void _verifyDateForSelect(){
+    if (DateTime.now().isAfter(DateTime.parse(widget.servico.data))) {
+      setState(() {
+        isChecked = !isChecked;
+      });
+    }
+
+    if (widget.onPressed != null) {
+      widget.onPressed(isChecked, widget.servico);
+    }
   }
 
   @override
@@ -33,16 +54,8 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
         color: Theme.of(context).colorScheme.secondary,
       ),
       labelText: widget.servico.dataFormatada,
-      subtitleText: widget.servico.cliente.nome,
-      onPressed: () {
-        setState(() {
-          isChecked = !isChecked;
-        });
-
-        if (widget.onPressed != null) {
-          widget.onPressed(isChecked, widget.servico);
-        }
-      },
+      subtitleText: _buildSubtitelString(),
+      onPressed: () =>  _verifyDateForSelect(),
     );
   }
 }

@@ -8,7 +8,6 @@ import '../../../components/servico_checkbox_button.dart';
 import '../../../models/servico_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/servico_service.dart';
-import '../../../utils/app_text_styles.dart';
 
 class ServicoFormSelect extends StatefulWidget {
   final String pageTitle;
@@ -111,35 +110,33 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
         itemBuilder: (BuildContext context, int index) {
           final servico = items[index];
           return ServicoCheckboxButton(
-            checked: servico.selected ?? false,
-            servico: servico,
-            onPressed: (checked, value) {
-              setState(() {
-                servico.selected = checked;
-                populateSelected(items);
+              checked: servico.selected ?? false,
+              servico: servico,
+              onPressed: (checked, value) {
+                if (DateTime.now().isAfter(DateTime.parse(servico.data))) {
+                  setState(() {
+                    servico.selected = checked;
+                    populateSelected(items);
+                  });
+                  if (widget.onSelected != null) {
+                    widget.onSelected(value);
+                  }
+                }
               });
-              if (widget.onSelected != null) {
-                widget.onSelected(value);
-              }
-            },
-          );
         },
       ),
     );
   }
 
   Widget _buildFloatingActionButton(BuildContext context) {
-    final disabled = selected == null || selected.isEmpty;
     return widget.floatingActionButton ??
         Container(
             padding: const EdgeInsets.only(left: 32),
             child: RoundedButton(
-                disabled: disabled,
+                disabled: false,
                 label: 'Continuar',
                 onPressed: () {
-                  if (widget.onSubmit != null && !disabled) {
-                    widget.onSubmit(selected);
-                  }
+                  widget.onSubmit(selected);
                 }));
   }
 }
