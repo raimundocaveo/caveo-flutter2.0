@@ -24,7 +24,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
 
   @override
   void initState() {
-    CheckFunctions.checkHasCompany(context);
+    CheckFunctions.logoutUserIfNotAuthenticated(context);
   }
 
   @override

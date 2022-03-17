@@ -26,7 +26,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
 
   @override
   void initState() {
-    CheckFunctions.checkHasCompany(context);
+    CheckFunctions.logoutUserIfNotAuthenticated(context);
   }
 
 

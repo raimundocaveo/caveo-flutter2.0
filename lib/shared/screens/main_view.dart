@@ -115,7 +115,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return InkWell(
       child: UserProfileWidget(expanded: false),
       onTap: () {
-        CheckFunctions.checkHasCompany(context);
+        CheckFunctions.logoutUserIfNotAuthenticated(context);
         Navigator.pushNamed(context, AppRoutes.menu);
       },
     );
