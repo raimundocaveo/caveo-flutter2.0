@@ -100,13 +100,13 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
 
     switch (status) {
       case ServicoStatus.TODOS:
-        paramsMap = {'is_faturado': false};
+        paramsMap = {'is_faturado': -1};
         break;
       case ServicoStatus.FATURADO:
-        paramsMap = {'is_faturado': true};
+        paramsMap = {'is_faturado': 1};
         break;
       case ServicoStatus.NAO_FATURADO:
-        paramsMap = {'is_faturado': false};
+        paramsMap = {'is_faturado': 0};
         break;
     }
 
