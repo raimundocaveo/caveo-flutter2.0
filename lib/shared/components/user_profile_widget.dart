@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/myself_model.dart';
 import '../services/auth_service.dart';
 import '../utils/app_text_styles.dart';
+import '../utils/string_utils.dart';
 
 class UserProfileWidget extends StatefulWidget {
   final bool expanded;
@@ -33,7 +34,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       overflow: TextOverflow.ellipsis,
                       text: TextSpan(children: <TextSpan>[
                         TextSpan(text: 'Olá, ', style: TextStyles.titleWelcome),
-                        TextSpan(text: data.firstName, style: TextStyles.titleName)
+                        TextSpan(text: StringUtils.getTwoWordsString(data.firstName), style: TextStyles.titleName)
                       ]),
                     ),
                     SizedBox(
@@ -43,7 +44,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   ],
                 ),
                 Text(
-                data.profile.crm ?? 'CRM',
+                  'CRM ${data.profile.crm}',
                   style: TextStyles.titleCrm,
                 ),
               ],
@@ -66,14 +67,18 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 RichText(
-                  text: TextSpan(children: <TextSpan>[TextSpan(text: data.firstName, style: TextStyles.titleName)]),
+                  text: TextSpan(children: <TextSpan>[TextSpan(text: StringUtils.getTwoWordsString(data.firstName), style: TextStyles.titleName)]),
                 ),
-                IconButton(onPressed: ()=>Navigator.pop(context), icon:  Icon(Icons.keyboard_arrow_up, color: Colors.white70),)
-
+                IconButton(
+                  padding:  EdgeInsets.zero,
+                  constraints: BoxConstraints(),
+                  onPressed: () => Navigator.pop(context),
+                  icon: Icon (Icons.keyboard_arrow_up, color: Colors.white70),
+                )
               ],
             ),
             Text(
-             data.profile.crm ?? 'CRM',
+              'CRM ${data.profile.crm}',
               style: TextStyles.subtitleHero,
             ),
             Text(
@@ -84,7 +89,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               'v1.0.4',
               style: TextStyles.subtitle3,
             ),
-            const Divider(thickness: 1)
+
           ],
         ),
       ],
