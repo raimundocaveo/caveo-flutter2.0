@@ -279,8 +279,8 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     return FieldSet(
       label: "Cadastre seu cliente, clínica ou hospital",
       child: ClearableInput(
-        labelText: "",
-        hint: "CNPJ",
+        labelText: "CNPJ",
+        hint: "00.000.000/0000-00",
         inputFormatters: [cnpjFormatter],
         keyboardType: TextInputType.number,
         onCleared: () {
