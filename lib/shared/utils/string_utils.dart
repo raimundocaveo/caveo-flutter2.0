@@ -16,4 +16,11 @@ class StringUtils {
   static String capitalize(String value) {
     return "${value[0].toUpperCase()}${value.substring(1)}";
   }
+
+  static String getTwoWordsString(String value) {
+    if (value.contains(' ')) {
+      return value.split(' ')[0] + ' ' + value.split(' ')[1];
+    }
+    return value;
+  }
 }

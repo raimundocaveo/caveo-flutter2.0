@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/servico_model.dart';
 import '../../utils/app_text_styles.dart';
+import '../../utils/string_utils.dart';
 
 class ServicoItemList extends StatelessWidget {
   final Servico servico;
@@ -50,7 +51,7 @@ class ServicoItemList extends StatelessWidget {
     final subtitle = [
       if (servico.tipo != null) servico.tipo?.descricao,
       if (servico.subtipo != null) servico.subtipo?.descricao,
-      if (servico.cliente != null) servico.cliente?.nome,
+      if (servico.cliente != null) StringUtils.getTwoWordsString(servico.cliente?.nome),
     ].where((element) => element != null).join(' - ');
 
     return Column(

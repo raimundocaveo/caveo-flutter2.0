@@ -9,6 +9,7 @@ import '../../services/servico_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
+import '../../utils/string_utils.dart';
 import '../forms/servico/servico_review.dart';
 import '../forms/servico/servico_tipo_form.dart';
 import 'servicos_list.dart';
@@ -131,7 +132,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataFormatada,
-          subtitleText: item.cliente != null ? item.cliente.nome : '...',
+          subtitleText: StringUtils.getTwoWordsString(item.cliente?.nome ),
           onPressed: () {
             Navigator.push(
                 context, MaterialPageRoute(builder: (context) => ServicoReview(servico: item, enableSubmit: false)));
