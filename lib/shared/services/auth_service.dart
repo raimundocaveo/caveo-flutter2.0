@@ -87,10 +87,14 @@ class AuthService {
     await clearTokens();
   }
 
-  Future<dynamic>  passwordReset(String email) async  { 
-    Request request = Request(resource: 'auth/password-reset', body: {'email': email});
-
-    return await client.post(request);
+  Future<bool>  passwordReset(String email) async  {
+    try{
+      Request request = Request(resource: 'auth/password-reset', body: {'email': email});
+      Response response = await  client.post(request);
+      return response.statusCode == 200;
+    }catch(e){
+      return false;
+    }
   }
 
   Future<dynamic> verify({String token}) async {
