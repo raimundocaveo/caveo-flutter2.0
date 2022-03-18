@@ -52,7 +52,7 @@ class _FaturaViewState extends State<FaturaView> {
             _buildInformations(context),
              Padding(
               padding: EdgeInsets.all(16),
-              child: InkWell(onTap: ()=> _launchInBrowser('mailto:caveoapp@gmail.com?subject=Cancelamento de nota'),
+              child: InkWell(onTap: ()=> _launchInBrowser('mailto:caveoapp@gmail.com?subject=Solicitar cancelamento'),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -88,8 +88,8 @@ class _FaturaViewState extends State<FaturaView> {
     if (await canLaunch(url)) {
       await launch(
         url,
-        forceSafariVC: false,
-        forceWebView: false,
+        forceSafariVC: true,
+        forceWebView: true,
       );
     } else {
       throw 'Não foi possível acessar a url $url';
