@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
@@ -18,7 +19,7 @@ class ProfilePage extends StatefulWidget {
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu { NOTIFICACOES, MINHA_CONTA, PAGAMENTOS, CLIENTES, CERTIFICADO, SAIR }
+enum Menu { NOTIFICACOES, MINHA_CONTA, PAGAMENTOS, CLIENTES, CERTIFICADO, SAIR, SUPORTE }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
@@ -37,6 +38,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   final List<dynamic> menuItens = [
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
+    {'label': 'Me ajuda', 'icon': Icons.help_outline, 'menu': Menu.SUPORTE},
     {'label': 'Encerrar sessão', 'icon': CaveoIcons.sair, 'menu': Menu.SAIR},
   ];
 
@@ -101,6 +103,19 @@ class _ProfilePageState extends State<ProfilePage> {
   _showContaComplementoMenu(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
   }
+  Future<void> _launchInBrowser(String url) async {
+    print('URL $url');
+
+    if (await canLaunch(url)) {
+      await launch(
+        url,
+        forceSafariVC: false,
+        forceWebView: false,
+      );
+    } else {
+      throw 'Não foi possível acessar a url $url';
+    }
+  }
 
   void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) {
     switch (menu) {
@@ -112,6 +127,9 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case Menu.PAGAMENTOS:
         // TODO: Handle this case.
+        break;
+      case Menu.SUPORTE:
+            _launchInBrowser('https://wa.me/5511970818648');
         break;
       case Menu.CLIENTES:
         _showClienteMenu(context);

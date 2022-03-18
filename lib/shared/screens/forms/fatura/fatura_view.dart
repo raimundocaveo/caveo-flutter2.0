@@ -88,8 +88,8 @@ class _FaturaViewState extends State<FaturaView> {
     if (await canLaunch(url)) {
       await launch(
         url,
-        forceSafariVC: true,
-        forceWebView: true,
+        forceSafariVC: false,
+        forceWebView: false,
       );
     } else {
       throw 'Não foi possível acessar a url $url';

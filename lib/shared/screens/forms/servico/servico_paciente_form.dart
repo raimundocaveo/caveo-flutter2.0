@@ -1,6 +1,7 @@
 import 'package:caveo/shared/models/servico_model.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_convenio_form.dart';
 import 'package:caveo/shared/screens/forms/servico/servico_description_form.dart';
+import 'package:caveo/shared/screens/forms/servico/servico_observacao_form.dart';
 import 'package:flutter/material.dart';
 
 class ServicoPacienteForm extends ServicoDescriptionForm {
@@ -17,9 +18,21 @@ class ServicoPacienteFormState extends ServicoDescriptionFormState {
   void submit() {
     Servico tempServico = widget.servico;
     tempServico.paciente = fieldController.text;
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => ServicoConvenioForm(servico: tempServico)));
+
+    switch (widget.servico.tipo.descricao) {
+      case 'Convênio':
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => ServicoConvenioForm(servico: tempServico)));
+        break;
+      case 'Particular':
+        Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
+        break;
+      default:
+        Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
+    }
+
+
   }
 }

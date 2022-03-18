@@ -124,7 +124,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16).copyWith(bottom: 0),
       child: Column(
-    
+
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
@@ -173,30 +173,34 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         itemCount: items.length,
         itemBuilder: (BuildContext context, int index) {
           final item = items[index];
-          return CardButton(
-            icon: Text(
-              item.formattedMonthAbbr,
-              style: TextStyles.mesIcon,
-            ),
-            labelText: item.formattedMonth,
-            trailing: Row(
-              children: [
-                Text(item.formattedValor,
-                    style: Theme.of(context).textTheme.bodyText1.copyWith(
-                        fontWeight: FontWeight.bold, color: const Color(0xFF0090FF))),
-                CardButton.getChevronRightIcon()
-              ],
-            ),
-            onPressed: () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => FaturaList(filterParams: {
-                            'data_emissao_before': item.firstDayOfMonthFormatted,
-                            'data_emissao_after': item.lastDayOfMonthFormatted,
-                          })));
-            },
-          );
+          if (item.valor != 0) {
+            return CardButton(
+              icon: Text(
+                item.formattedMonthAbbr,
+                style: TextStyles.mesIcon,
+              ),
+              labelText: item.formattedMonth,
+              trailing: Row(
+                children: [
+                  Text(item.formattedValor,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyText1
+                          .copyWith(fontWeight: FontWeight.bold, color: const Color(0xFF0090FF))),
+                  CardButton.getChevronRightIcon()
+                ],
+              ),
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => FaturaList(filterParams: {
+                              'data_emissao_before': item.firstDayOfMonthFormatted,
+                              'data_emissao_after': item.lastDayOfMonthFormatted,
+                            })));
+              },
+            );
+          }
         },
       ),
     );

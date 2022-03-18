@@ -122,8 +122,15 @@ class ServicoReviewState extends State<ServicoReview> {
   }
 
   Widget _buildReviewBody() {
+    String subtipoTitle;
+    if (widget.servico.tipo.descricao == 'Plantão') {
+      subtipoTitle = 'Plantão';
+    } else if (widget.servico.tipo.descricao == 'Convênio') {
+      subtipoTitle = 'Plano de saúde';
+    } else {
+      subtipoTitle = 'Outros';
+    }
 
-    String subtipoTitle = widget.servico.tipo.descricao == 'Plantão' ? 'Plantão' : 'Plano de saúde';
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
       child: Column(
@@ -132,7 +139,9 @@ class ServicoReviewState extends State<ServicoReview> {
           _buildReviewItem(title: 'Hospital', value: widget.servico.cliente.nome),
           _buildReviewItem(title: 'Serviço', value: widget.servico.descricao),
           _buildReviewItem(title: 'Paciente', value: widget.servico.paciente),
-          _buildReviewItem(title: subtipoTitle, value: widget.servico.subtipo?.descricao),
+          subtipoTitle != 'Outros'
+              ? _buildReviewItem(title: subtipoTitle, value: widget.servico.subtipo?.descricao)
+              : SizedBox(),
           _buildReviewItem(title: 'Observações', value: widget.servico.observacoes)
         ],
       ),
