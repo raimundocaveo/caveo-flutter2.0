@@ -17,9 +17,13 @@ class FerramentaService {
   }
 
   Future<CEPInfo> consultarCEP(String cep) async {
-    final value = cep.replaceAll(RegExp('[^0-9]'), '');
-    Request request = Request(resource: "ferramentas/consultar-cep/$value");
-    Response response = await client.getSimple(request);
-    return CEPInfo.fromJson(response.data);
+    try {
+      final value = cep.replaceAll(RegExp('[^0-9]'), '');
+      Request request = Request(resource: "ferramentas/consultar-cep/$value");
+      Response response = await client.getSimple(request);
+      return CEPInfo.fromJson(response.data);
+    } catch (e) {
+      return CEPInfo(nome: 'Ausente', cep: 'xxxxx-xxx');
+    }
   }
 }
