@@ -20,9 +20,7 @@ class FaturaResumoHeader extends StatelessWidget {
       sections.add(child);
     }
 
-    if (fatura.cliente != null) {
-      sections.add(_buildCliente(context));
-    }
+
 
     if (fatura.servicos != null && fatura.servicosLength > 0) {
       sections.add(_buildTitle(context));
