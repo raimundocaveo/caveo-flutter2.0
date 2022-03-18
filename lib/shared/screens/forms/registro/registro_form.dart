@@ -81,7 +81,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
       "first_name": nome,
       "email": email,
       "password": senha,
-      "profile": {"crm": crm, "numero_documento": cpf},
+      "profile": {"crm": crm.toUpperCase(), "numero_documento": cpf},
     });
 
     loadingBar..show(context);

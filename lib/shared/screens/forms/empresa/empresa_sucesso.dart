@@ -4,12 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../components/gradient_button.dart';
+import '../../../utils/app_text_styles.dart';
 
 class EmpresaSucesso extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String imagePath = 'assets/cadastro_sucesso.png';
-    String message = 'Sua empresa foi cadastradas com sucesso!';
+    String message = 'Sua empresa foi cadastrada com sucesso!';
     var authService = Provider.of<AuthService>(context, listen: false);
 
     authService.myself(force: true);
@@ -30,7 +31,7 @@ class EmpresaSucesso extends StatelessWidget {
                       child: Image(image: AssetImage(imagePath)),
                     ),
                   ),
-                  Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle2)
+                  Text(message, textAlign: TextAlign.center, style:TextStyles.numberDash)
                 ],
               ),
             ),

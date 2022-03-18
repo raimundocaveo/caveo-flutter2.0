@@ -85,7 +85,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               );
             }
           } else if (snapshot.hasError) {
-            return Center(child: Text('Usuário Expirado', style: TextStyles.label6sp,),);
+            return Center(child: Text('Tente novamente mais tarde.', style: TextStyles.label6sp,),);
           } else {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -159,7 +159,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           final item = items[index];
           return CardButton(
             icon: Text(
-              item.formattedMonthAbbr ?? 'XXX',
+              item.formattedMonthAbbr,
               style: TextStyles.mesIcon,
             ),
             labelText: item.formattedMonth,

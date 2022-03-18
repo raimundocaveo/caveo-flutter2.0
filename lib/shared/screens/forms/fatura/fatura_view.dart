@@ -63,7 +63,7 @@ class _FaturaViewState extends State<FaturaView> {
                       SizedBox(
                         width: 8,
                       ),
-                      Text('Política de cancelamento', style: Theme.of(context).textTheme.caption)
+                      Text('Solicitar cancelamento', style: Theme.of(context).textTheme.caption)
                     ],
                   ),),
             ),
