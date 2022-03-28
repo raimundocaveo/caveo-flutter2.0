@@ -4,7 +4,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 import '../../components/gradient_button.dart';
+import '../../components/toast.dart';
 import '../../services/auth_service.dart';
+import '../../utils/app_text_styles.dart';
 import '../../utils/input.dart';
 import '../main_view.dart';
 
@@ -57,12 +59,13 @@ class LoginState extends State<ResetPassword> {
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         Card(
+          elevation: 30,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16.0),
+            borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
           ),
           margin: EdgeInsets.zero,
           child: Padding(
-            padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 16.0, bottom: 16.0),
+            padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 16.0),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               SingleChildScrollView(
                 child: Form(
@@ -72,7 +75,7 @@ class LoginState extends State<ResetPassword> {
                     children: [
                       Text(
                         'Digite sua nova senha',
-                        style: Theme.of(context).textTheme.headline6,
+                        style: TextStyles.titleLogin,
                       ),
                       const SizedBox(height: 32.0),
                       _buildPasswordField(),
@@ -90,19 +93,22 @@ class LoginState extends State<ResetPassword> {
     );
   }
 
-  GradientButton _buildLoginButton(BuildContext context) {
-    return GradientButton(
-      borderRadius: BorderRadius.circular(32.0),
-      child: loginProgress
-          ? FittedBox(
-              child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
-            )
-          : Text('Entrar', style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white)),
-      startColor: Theme.of(context).primaryColor,
-      endColor: Theme.of(context).colorScheme.secondary,
-      onPressed: () async {
-        await _login(context);
-      },
+  Widget _buildLoginButton(BuildContext context) {
+    return Padding(
+      padding:  EdgeInsets.only(bottom: 15.0),
+      child: GradientButton(
+        borderRadius: BorderRadius.circular(32.0),
+        child: loginProgress
+            ? FittedBox(
+                child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
+              )
+            : Text('Entrar', style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white)),
+        startColor: Theme.of(context).primaryColor,
+        endColor: Theme.of(context).colorScheme.secondary,
+        onPressed: () async {
+          await _login(context);
+        },
+      ),
     );
   }
 
@@ -132,7 +138,10 @@ class LoginState extends State<ResetPassword> {
       try {
         Response response = await authService.changePassword(password);
         if (response.statusCode == 200) {
-          await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const MainView()), (r) => false);
+          ScaffoldMessenger.of(context)
+              .showSnackBar(ToastAlerts.successMessage(message: 'Senha alterada com sucesso.'));
+          await Navigator.pushAndRemoveUntil(
+              context, MaterialPageRoute(builder: (context) => const MainView()), (r) => false);
         }
       } catch (e) {
         _showLoginErrorDialog(context);
@@ -148,7 +157,7 @@ class LoginState extends State<ResetPassword> {
         context: context,
         builder: (context) => AlertDialog(
               title: const Text('Dados de login incorretos'),
-              content: const Text('Verifique se o nome de usuário e senha estão corretos'),
+              content: const Text('Tente novamente.'),
               actions: [
                 TextButton(
                   style: TextButton.styleFrom(
