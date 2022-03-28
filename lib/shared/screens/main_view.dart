@@ -1,3 +1,4 @@
+import 'package:caveo/shared/screens/tributos/tributos_list.dart';
 import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
