@@ -40,12 +40,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         Column(children: [
           Expanded(
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 48.0),
+              padding:  EdgeInsets.only(left: 24.0, right: 24.0, top: MediaQuery.of(context).padding.top + 5, bottom: 30 ),
               child: Column(
                 children: [
                   buildUserRow(context),
                   const SizedBox(height: 5.0),
-                  Expanded(child: buildGraphCard()),
+                  Expanded(flex : 2,child: buildGraphCard()),
                   const SizedBox(height: 20.0),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -41,13 +41,14 @@ class FaturamentoGeralChart extends StatelessWidget {
               borderData: FlBorderData(
                 show: false,
               ),
-              sectionsSpace: 4,
+              sectionsSpace: 7,
+
               sections: showingSections()),
         ));
   }
 
   List<Widget> _buildIndicator() {
- 
+
     return data.map<Widget>((element) {
       return Indicator(
         color: element.color,

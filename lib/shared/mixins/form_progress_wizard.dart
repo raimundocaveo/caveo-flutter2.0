@@ -189,7 +189,7 @@ mixin FormProgressWizard {
     return Align(
       alignment: Alignment.bottomCenter,
       child: Container(
-        margin: EdgeInsets.symmetric(vertical: 16.0, horizontal: 16.0),
+        margin: EdgeInsets.symmetric(horizontal: 16.0),
         child: ButtonTheme(
           minWidth: MediaQuery.of(context).size.width,
           height: 50,
@@ -200,21 +200,30 @@ mixin FormProgressWizard {
   }
 
   Widget _buildButtonComponent(BuildContext context) {
-    return GradientButton(
-      borderRadius: BorderRadius.circular(32.0),
-      child: loading
-          ? FittedBox(
-              child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
-            )
-          : Text("Continuar",
-              style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white, fontSize: 16.0)),
-      startColor: Theme.of(context).primaryColor,
-      endColor: Theme.of(context).colorScheme.secondary,
-      onPressed: () {
-        if (!loading) {
-          _onPressNextButton(context);
-        }
-      },
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 15.0),
+      child: GradientButton(
+        borderRadius: BorderRadius.circular(32.0),
+        child: loading
+            ? FittedBox(
+                child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
+              )
+            : Text("Continuar",
+                style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white, fontSize: 16.0)),
+        startColor: Theme.of(context).primaryColor,
+        endColor: Theme.of(context).colorScheme.secondary,
+        onPressed: () {
+          if (!loading) {
+            if (currentStep == 1) {
+              loading = true;
+
+              Future.delayed(Duration(seconds: 3)).then((value) => _onPressNextButton(context));
+            } else {
+              _onPressNextButton(context);
+            }
+          }
+        },
+      ),
     );
   }
 }

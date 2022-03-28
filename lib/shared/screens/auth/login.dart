@@ -39,7 +39,7 @@ class LoginState extends State<Login> {
         automaticallyImplyLeading: false,
         backgroundColor: const Color(0xffF9F9FA),
         elevation: 0,
-        iconTheme:IconThemeData(color: Theme.of(context).textTheme.bodyText1.color),
+        iconTheme: IconThemeData(color: Theme.of(context).textTheme.bodyText1.color),
       ),
       body: Stack(
         children: [
@@ -275,7 +275,33 @@ class LoginState extends State<Login> {
               actions: [
                 TextButton(
                   style: TextButton.styleFrom(
-                    primary: Theme.of(context).primaryColor,
+                    primary: Theme
+                        .of(context)
+                        .primaryColor,
+                  ),
+                  child: Text('OK', style: TextStyles.labelDestaque,),
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                )
+              ],
+            ));
+  }
+
+  _showUserDontExist(BuildContext context) {
+    return showDialog(
+        context: context,
+        builder: (context) =>
+            AlertDialog(
+              title: Text('Atenção', style: TextStyles.titleLogin,),
+              content:
+              Text('Não foi possível encontrar sua conta da Caveo. Cadastre-se', style: TextStyles.labelTextinput,),
+              actions: [
+                TextButton(
+                  style: TextButton.styleFrom(
+                    primary: Theme
+                        .of(context)
+                        .errorColor,
                   ),
                   child:  Text('OK', style: TextStyles.labelDestaque,),
                   onPressed: () {

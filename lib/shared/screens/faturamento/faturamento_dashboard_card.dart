@@ -124,6 +124,9 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15.0),
+      ),
       child: Padding(
         padding: const EdgeInsets.only(bottom: 16, right: 10, left: 10),
         child: Column(
