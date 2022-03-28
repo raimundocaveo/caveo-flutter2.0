@@ -79,9 +79,14 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       _buildFunctionButton(
                         text: 'Tributos',
                         icon: CaveoIcons.tributos,
-                        isReady: false,
+                        isReady: true,
                         onPressed: () async {
-                          _showToast(context);
+                          final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                          if (checkHasCompanySet) {
+                            await Navigator.push(context, MaterialPageRoute(builder: (context) => TributosList()));
+                          } else {
+                            await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                          }
                         },
                       ),
                     ],
