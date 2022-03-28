@@ -254,8 +254,13 @@ class LoginState extends State<Login> {
           }
         });
       } catch (e) {
-        _showLoginErrorDialog(context);
-        print(e);
+        await authService.verifyEmail(username).then((res) {
+          if (res) {
+            _showUserDontExist(context);
+          } else {
+            _showLoginErrorDialog(context);
+          }
+        });
       }
 
 
