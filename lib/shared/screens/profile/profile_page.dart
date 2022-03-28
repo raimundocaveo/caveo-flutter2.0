@@ -117,7 +117,7 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
-  void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) {
+  void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) async {
     switch (menu) {
       case Menu.NOTIFICACOES:
         // TODO: Handle this case.
@@ -129,7 +129,9 @@ class _ProfilePageState extends State<ProfilePage> {
         // TODO: Handle this case.
         break;
       case Menu.SUPORTE:
-            _launchInBrowser('https://wa.me/5511970818648');
+        AuthService suporte = Provider.of<AuthService>(context, listen: false);
+        await suporte.whatsAppNumber().then((res) => _launchInBrowser(res));
+
         break;
       case Menu.CLIENTES:
         _showClienteMenu(context);
@@ -146,34 +148,39 @@ class _ProfilePageState extends State<ProfilePage> {
   _showExitDialog(BuildContext context) {
     return showDialog(
         context: context,
-        builder: (context) => AlertDialog(
-          title:  Text('Deseja sair?', style: TextStyles.labelOptionDialog,),
-          actions: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(
-                  style: TextButton.styleFrom(
-                    primary: Theme.of(context).primaryColor,
-                  ),
-                  child:  Text('Não', style: TextStyles.labelDestaque,),
-                  onPressed: () {
-                   Navigator.pop(context);
-                  },
-                ),
-                TextButton(
-                  style: TextButton.styleFrom(
-                    primary: Theme.of(context).primaryColor,
-                  ),
-                  child:  Text('Sim', style: TextStyles.labelDestaque,),
-                  onPressed: () {
-                    _doLogout(context);
-                  },
-                ),
+        builder: (context) =>
+            AlertDialog(
+              title: Text('Deseja sair?', style: TextStyles.labelOptionDialog,),
+              actions: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        primary: Theme
+                            .of(context)
+                            .primaryColor,
+                      ),
+                      child: Text('Não', style: TextStyles.labelDestaque,),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                    ),
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        primary: Theme
+                            .of(context)
+                            .primaryColor,
+                      ),
+                      child: Text('Sim', style: TextStyles.labelDestaque,),
+                      onPressed: () {
+                        _doLogout(context);
+                      },
+                    ),
+                  ],
+                )
               ],
-            )
-          ],
-        ));
+            ));
   }
 
   @override
@@ -184,7 +191,7 @@ class _ProfilePageState extends State<ProfilePage> {
       floatingActionButton: FloatingButtonCaveo(),
       body: Container(
           padding: const EdgeInsets.only(top: 40),
-          decoration: CaveoGradients.baseGradient(context),
+          decoration: CaveoGradients.baseGradientDiagonal(context),
           child: Column(
             children:  [
               UserProfileWidget(expanded: true),

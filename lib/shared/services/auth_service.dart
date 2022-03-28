@@ -51,6 +51,15 @@ class AuthService {
     return response;
   }
 
+  Future<String> whatsAppNumber() async {
+    final token = await AuthService.accessToken();
+    final accessToken = await 'Bearer ${token}';
+    final request = Request(resource: 'app-informacoes', headers: {'Authorization': accessToken});
+    Response response = await client.getSimple(request);
+
+    return response.data['informacoes']['numero_whatsapp'];
+  }
+
   Future<bool> verifyEmail(String email) async {
     try {
       Request request = Request(
