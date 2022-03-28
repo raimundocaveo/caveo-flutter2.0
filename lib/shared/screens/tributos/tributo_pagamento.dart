@@ -5,6 +5,8 @@ import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../utils/app_text_styles.dart';
+
 class TributoPagamentoAction extends StatefulWidget {
   final Tributo tributo;
 
@@ -47,20 +49,17 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text("Total "),
+        Text("Total: ",  style: TextStyles.labelTerms, textAlign: TextAlign.center,),
         Text(
-          widget.tributo.valorFormatado,
-          style: Theme.of(context).textTheme.bodyText1.copyWith(
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF0090FF),
-              fontSize: 16),
-        )
+         'R\$ ${widget.tributo.valor}',
+          style: TextStyles.labelDestaqueValor),
+
       ],
     );
   }
 
   Widget _buildMessage(BuildContext context) {
-    return Text("Confirma que realizou o pagamento deste boleto?");
+    return Text("Confirma que realizou o pagamento deste boleto?", style: TextStyles.labelTerms, textAlign: TextAlign.center,);
   }
 
   Widget _buildActionButton(BuildContext context) {
@@ -97,14 +96,13 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
         isLoading = true;
       });
 
-      await service.patch(tributo, body: {"is_pago": true});
-      tributo.isPago = true;
+      await service.patch(tributo, body: {"situacao_pagamento_medico": true});
+      tributo.situacaoPagamentoMedico = true;
       service.commitUpdate(tributo);
 
       Navigator.pop(context);
     } catch (e) {
       print(e);
-
       AlertUtils.notifyError(
         context: context,
         message: "Erro ao atualizar o tributo.",

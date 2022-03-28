@@ -8,6 +8,8 @@ import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../utils/app_text_styles.dart';
+
 class TributosList extends StatefulWidget {
   @override
   _TributosListState createState() => _TributosListState();
@@ -28,16 +30,7 @@ class _TributosListState extends State<TributosList> {
       flexibleSpace: Container(
         decoration: CaveoGradients.baseGradient(context),
       ),
-      actions: <Widget>[
-        IconButton(
-          onPressed: () {},
-          icon: Icon(
-            Icons.search,
-            color: Colors.white,
-          ),
-        ),
-      ],
-      title: Text("Tributos"),
+      title: Text("Tributos", style: TextStyles.appbarText),
     );
   }
 

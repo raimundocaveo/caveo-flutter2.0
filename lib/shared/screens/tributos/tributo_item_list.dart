@@ -5,22 +5,24 @@ import 'package:caveo/shared/screens/tributos/tributo_pagamento.dart';
 import 'package:caveo/shared/screens/tributos/tributo_review.dart';
 import 'package:flutter/material.dart';
 
+import '../../utils/app_text_styles.dart';
+
 class TributoItemList extends StatelessWidget {
   final Tributo tributo;
   final Function onPressed;
 
-  const TributoItemList({Key key, @required this.tributo, this.onPressed})
-      : super(key: key);
+  const TributoItemList({Key key, @required this.tributo, this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       child: CardButton(
+        isTaxes: true,
         borderless: true,
         icon: _buildDate(),
         trailing: _buildActions(context),
-        labelText: tributo.valorFormatado,
-        subtitleText: tributo.descricao,
+        labelText:'R\$ ${tributo.valor}',
+        subtitleText: tributo.emissor,
         onPressed: () {
           goToDetails(context);
         },
@@ -29,22 +31,19 @@ class TributoItemList extends StatelessWidget {
   }
 
   Widget _buildDate() {
-    final TextStyle textStyle = const TextStyle(color: Color(0xFF0090FF));
-
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        Text(tributo?.mes ?? "", style: textStyle),
-        Text(tributo?.ano ?? "", style: textStyle)
-      ],
+    return FittedBox(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Text(tributo?.mes, style: TextStyles.mesIcon),
+          Text(tributo?.ano.toString(), style: TextStyles.mesIcon)
+        ],
+      ),
     );
   }
 
   void goToDetails(BuildContext context) {
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => TributoReview(tributo: tributo)));
+    Navigator.push(context, MaterialPageRoute(builder: (context) => TributoReview(tributo: tributo)));
   }
 
   Widget _buildActions(BuildContext context) {
@@ -59,18 +58,16 @@ class TributoItemList extends StatelessWidget {
           },
         ),
         IconButton(
-          icon: Icon(
-              tributo.isPago
-                  ? CaveoIcons.checked
-                  : CaveoIcons.check_empty,
-              color: tributo.isPago ? paidColor : iconColor),
+          icon: Icon(tributo.situacaoPagamentoMedico ? CaveoIcons.checked : CaveoIcons.check_empty,
+              color: tributo.situacaoPagamentoMedico ? paidColor : iconColor),
           onPressed: () {
-            if (!tributo.isPago) {
+            if (!tributo.situacaoPagamentoMedico) {
               showModalBottomSheet(
                   context: context,
                   elevation: 32,
                   builder: (BuildContext bc) {
                     return TributoPagamentoAction(tributo: tributo);
+
                   });
             }
           },
