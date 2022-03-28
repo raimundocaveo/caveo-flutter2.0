@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
+import '../../components/rounded_button.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/fatura_model.dart';
 import '../../services/fatura_service.dart';
@@ -34,18 +35,6 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
 
     return Scaffold(
 
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(top: 12.0),
-        child: FloatingActionButton.extended(
-          label: Text('Faturar', style: TextStyles.subtitleLight,),
-          icon:  const Icon(Icons.add, size: 15,),
-          backgroundColor: Theme.of(context).primaryColor,
-          onPressed: () {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => FaturarForm()));
-          },
-        ),
-      ),
       appBar: AppBar(
         centerTitle: true,
 
@@ -59,6 +48,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         children: [
           listRecentsBuilder(service),
           Expanded(child: listBuilder(service)),
+          _buildFixedActionButton(),
         ],
       ),
     );
@@ -161,6 +151,18 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
       expand: false,
       child: Column(
         children: items.take(2).map((e) => buildItem(e)).toList(),
+      ),
+    );
+  }
+  Widget _buildFixedActionButton() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 15.0, left: 20, right: 20, top: 10),
+      child: RoundedButton(
+        label: 'Faturar',
+        onPressed: () {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => FaturarForm()));
+        },
       ),
     );
   }

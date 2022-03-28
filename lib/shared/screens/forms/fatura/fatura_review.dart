@@ -20,14 +20,11 @@ class _FaturaReviewState extends State<FaturaReview> {
   @override
   Widget build(BuildContext context) {
     return PageContainer(
-      rounded: false,
+      rounded: true,
       pageTitle: "Detalhes da Nota Fiscal",
       floatingActionButton: _buildFloatingActionButton(context),
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
-        child: FaturaView(
-          fatura: widget.fatura,
-        ),
+      child: FaturaView(
+        fatura: widget.fatura,
       ),
     );
   }

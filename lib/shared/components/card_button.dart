@@ -7,6 +7,7 @@ class CardButton extends StatelessWidget {
   final String labelText;
   final String subtitleText;
   final Widget trailing;
+  final bool isTaxes;
   final Widget icon;
   final Decoration iconDecoration;
   final Function onPressed;
@@ -20,7 +21,8 @@ class CardButton extends StatelessWidget {
       this.trailing,
       this.icon,
       this.iconDecoration,
-      this.borderless = false})
+      this.borderless = false,
+      this.isTaxes = false})
       : super(key: key);
 
   @override
@@ -34,7 +36,7 @@ class CardButton extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 4.0),
       child: TextButton(
         style: TextButton.styleFrom(
-          backgroundColor: Colors.white,
+          backgroundColor: !isTaxes ? Colors.white : Colors.transparent,
           shape: borderless
               ? null
               : RoundedRectangleBorder(

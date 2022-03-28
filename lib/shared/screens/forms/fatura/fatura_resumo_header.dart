@@ -19,12 +19,12 @@ class FaturaResumoHeader extends StatelessWidget {
     if(child != null) {
       sections.add(child);
     }
-
-
-
-    if (fatura.servicos != null && fatura.servicosLength > 0) {
-      sections.add(_buildTitle(context));
+    if (fatura.cliente != null) {
+      sections.add(_buildCliente(context));
     }
+
+
+
 
     if (fatura.valorServicos != null && fatura.valorServicos > 0) {
       sections.add(_buildValor(context));
@@ -67,7 +67,7 @@ class FaturaResumoHeader extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            CaveoIcons.conta,
+            CaveoIcons.clientes,
             color: textStyle.color,
             size: 18,
           ),

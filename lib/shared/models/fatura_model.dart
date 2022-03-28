@@ -337,14 +337,6 @@ class FaturasPorMes {
 
     qtdeServicoFaturado = json['qtde_servico_faturado'] != null ? int.parse(json['qtde_servico_faturado'].toString()) : 0;
     qtdeServicoNaoFaturado = json['qtde_servico_nao_faturado'] != null ? int.parse(json['qtde_servico_nao_faturado'].toString()) : 0;
-    // valor = json['valor'] as double;
-    // valor = checkDouble(json['valor']);
-    print('xxx FaturasPorMes.fromJson rodou');
-    print('xxx FaturasPorMes.fromJson mes=$mes');
-    print('xxx FaturasPorMes.fromJson total=$total');
-    print('xxx FaturasPorMes.fromJson total=$valor');
-    print('xxx FaturasPorMes.fromJson qtdeServicoFaturado=$qtdeServicoFaturado');
-    print('xxx FaturasPorMes.fromJson qtdeServicoNaoFaturado=$qtdeServicoNaoFaturado');
   }
 
   DateTime get date {

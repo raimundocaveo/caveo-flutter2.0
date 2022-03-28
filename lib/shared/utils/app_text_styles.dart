@@ -39,6 +39,12 @@ class TextStyles {
       color: Colors.white,
       fontSize: 13);
 
+  static final labelSnackBar =  TextStyle(
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w400,
+      color: Colors.white,
+      fontSize: 14);
+
   static final subtitleLightDisable =  TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
@@ -57,7 +63,7 @@ class TextStyles {
       color: Color(0xff676C76),
       fontSize: 17);
 
-  static final label_reviews =  TextStyle(
+  static final labelReviews =  TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
       color: Color(0xff93979E),
@@ -75,6 +81,12 @@ class TextStyles {
       color:  Color(0xff77869E),
       fontSize: 13);
 
+  static final labelReviewResult =  TextStyle(
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w500,
+      color:  Color(0xff39404A),
+      fontSize: 14);
+
   static final labelTextinput =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
@@ -91,7 +103,13 @@ class TextStyles {
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w600,
       color:  Color(0xff003897),
-      fontSize: 15);
+      fontSize: 16);
+
+  static final labelDestaqueValor =  TextStyle(
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w600,
+      color:  Color(0xff0090FF),
+      fontSize: 17);
 
   static final errorStyle =  TextStyle(
       fontFamily: 'Segoe',
@@ -139,7 +157,7 @@ class TextStyles {
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w600,
       color:  Color(0xff0090FF),
-      fontSize: 16);
+      fontSize: 14);
 
   static final cardButtonLabelText =  TextStyle(
       fontFamily: 'Segoe',
@@ -147,7 +165,11 @@ class TextStyles {
       color:  Color(0xff676C76),
       fontSize: 16);
 
-
+  static final labelButtonText =  TextStyle(
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w600,
+      color:  Colors.white,
+      fontSize: 16);
 
   static final cardButtonSubtitleText =  TextStyle(
       fontFamily: 'Segoe',
