@@ -3,9 +3,9 @@ import 'package:provider/provider.dart';
 
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
-import '../../../components/sugestion_tag.dart';
+import '../../../components/sugestion_tag_area_widget.dart';
+import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/servico_model.dart';
-import '../../../models/servicos/sugestao_servico_model.dart';
 import '../../../services/servico_service.dart';
 import '../../../utils/app_text_styles.dart';
 import '../../../utils/date_format_utils.dart';
@@ -28,6 +28,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
 
   @override
   Widget build(BuildContext context) {
+    ServicoService service = Provider.of<ServicoService>(context, listen: false);
     return FormView(
       pageTitle: 'Serviços',
       content: Expanded(
@@ -35,7 +36,18 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
         children: [
           _buildInfoHeader(),
           _buildDescricaoField(),
-          widget.title == 'Qual o serviço?' ? sugestionBuilder() : Container(),
+          widget.title == 'Qual o serviço?'
+              ? SugestionTagAreaWidget(
+                  textInput: fieldController.text,
+                  service: service,
+                  textfieldFunction: (String value) {
+                    fieldController.text = value;
+                  },
+                  removeCheck: () {
+                    setState(() {});
+                  },
+                )
+              : Spacer(),
           const Spacer(),
           buildContinueButton()
         ],
@@ -70,7 +82,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
 
   Widget buildContinueButton() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+      padding: const EdgeInsets.only(bottom: 15.0, left: 24, right: 24),
       child: RoundedButton(
         label: 'Continuar',
         onPressed: () {
@@ -92,8 +104,9 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           ),
           const SizedBox(height: 12.0),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              Icon(CaveoIcons.clientes, size: 18),
+              SizedBox(width: 4),
               Text(
                 widget.servico.cliente.nome,
                 style: TextStyles.subtitle2,
@@ -103,7 +116,10 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                 child: Text(
                   widget.servico.descricao ?? '',
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).textTheme.headline3.color),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyText2
+                      .copyWith(color: Theme.of(context).textTheme.headline3.color),
                 ),
               ),
             ],
@@ -185,76 +201,6 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
             minLines: 1,
             maxLines: 1),
       ),
-    );
-  }
-
-  Widget sugestionBuilder() {
-    ServicoService service = Provider.of<ServicoService>(context, listen: false);
-    return Column(
-      children: [
-        Align(
-            alignment: Alignment.bottomLeft,
-            child: Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: Text(
-                'Favoritos:',
-                style: TextStyles.labelTextinput,
-              ),
-            )),
-        FutureBuilder<List<SugestaoServico>>(
-            future: service.fetchAllSugestionServices(),
-            builder: (context, AsyncSnapshot<List<SugestaoServico>> snapshot) {
-              if (snapshot.hasData) {
-                final items = snapshot.data;
-                if (items.isNotEmpty) {
-                  return RefreshIndicator(
-                    onRefresh: () async {
-                      await service.fetchAllSugestionServices();
-                    },
-                    child: _buildSugestionTagList(items, service),
-                  );
-                } else {
-                  return Padding(
-                    padding: const EdgeInsets.all(15),
-                    child: Text(
-                      'Vazio',
-                      style: TextStyles.labelDestaque,
-                    ),
-                  );
-                }
-              } else if (snapshot.hasError) {
-                return Text('Tente novamente mais tarde.');
-              } else {
-                return Padding(
-                  padding: const EdgeInsets.all(15.0),
-                  child: Text(
-                    'Carregando Favoritos..',
-                    style: TextStyles.labelDestaque,
-                  ),
-                );
-              }
-            }),
-      ],
-    );
-  }
-
-  Widget _buildSugestionTagList(List<SugestaoServico> items, ServicoService service) {
-    final tags = items
-        .map((e) => SugestionTag(
-            textfieldCallback: () {
-              fieldController.text = e.name;
-              setState(() {});
-            },
-            removeCheck: () {
-              setState(() {});
-            },
-            service: service,
-            favorito: SugestaoServico(e.id, e.name)))
-        .toList();
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: tags,
     );
   }
 }

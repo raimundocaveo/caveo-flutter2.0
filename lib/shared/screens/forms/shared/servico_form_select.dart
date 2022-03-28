@@ -3,8 +3,10 @@ import 'package:provider/provider.dart';
 
 import '../../../components/empty_state.dart';
 import '../../../components/form_view.dart';
+import '../../../components/gradient_button.dart';
 import '../../../components/rounded_button.dart';
 import '../../../components/servico_checkbox_button.dart';
+import '../../../components/toast.dart';
 import '../../../models/servico_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/servico_service.dart';
@@ -50,8 +52,8 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 childWidget,
-
                 Expanded(child: listBuilder(service)),
+                _buildFixedActionButton(),
               ],
             ),
           );
@@ -64,7 +66,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   Widget listBuilder(ServicoService service) {
     final queryParams = widget.queryParams ?? QueryParameters();
     return FutureBuilder<List<Servico>>(
-      future: service.list(params: queryParams),
+        future: service.fetchAllServices(),
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
             final items = snapshot.data;
@@ -80,8 +82,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                   child: buildServicoButtonList(snapshot, service));
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
+                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
                 onRefresh: () async {
                   await service.refresh();
                 },
@@ -99,8 +100,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
     selected = items.where((element) => element.selected).toList();
   }
 
-  Widget buildServicoButtonList(
-      AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
+  Widget buildServicoButtonList(AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
     final items = snapshot.data;
     return Padding(
       padding: const EdgeInsets.only(top: 2.0),
@@ -121,6 +121,9 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                   if (widget.onSelected != null) {
                     widget.onSelected(value);
                   }
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                      ToastAlerts.alertMessage(message: 'Não é possível selecionar serviços ainda não prestados.'));
                 }
               });
         },
@@ -129,14 +132,18 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   }
 
   Widget _buildFloatingActionButton(BuildContext context) {
-    return widget.floatingActionButton ??
-        Container(
-            padding: const EdgeInsets.only(left: 32),
-            child: RoundedButton(
-                disabled: false,
-                label: 'Continuar',
-                onPressed: () {
-                  widget.onSubmit(selected);
-                }));
+    return widget.floatingActionButton;
+  }
+
+  Widget _buildFixedActionButton() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 15.0, left: 20, right: 20, top: 10),
+      child: RoundedButton(
+        label: 'Continuar',
+        onPressed: () {
+          widget.onSubmit(selected);
+        },
+      ),
+    );
   }
 }

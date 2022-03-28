@@ -104,7 +104,7 @@ class ServicoReviewState extends State<ServicoReview> {
 
   Widget _buildContinueButton(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
+      padding: const EdgeInsets.only(bottom: 15.0, left: 24, right: 24),
       child: GradientButton(
         borderRadius: BorderRadius.circular(32.0),
         child: submitProgress
@@ -178,7 +178,7 @@ class ServicoReviewState extends State<ServicoReview> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: TextStyles.label_reviews),
+            Text(title, style: TextStyles.labelReviews),
 
             Row(
               children: [
