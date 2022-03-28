@@ -37,7 +37,7 @@ class _TributosListState extends State<TributosList> {
   Widget _buildPage(BuildContext context) {
     final service = Provider.of<TributoService>(context);
     return FutureBuilder<List<Tributo>>(
-      future: service.list(),
+      future: service.fetchLessDataBody(),
       builder: (context, AsyncSnapshot<List<Tributo>> snapshot) {
         if (snapshot.hasError) {
           return ErrorState.generic(error: snapshot.error);
