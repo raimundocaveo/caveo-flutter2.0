@@ -1,6 +1,4 @@
 import 'package:caveo/shared/utils/app_text_styles.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:firebase_analytics/observer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
@@ -15,10 +13,6 @@ import 'services/auth_service.dart';
 import 'services/storage_service.dart';
 
 class CaveoApp extends StatelessWidget {
-  static FirebaseAnalytics analytics = FirebaseAnalytics();
-  static FirebaseAnalyticsObserver observer = FirebaseAnalyticsObserver(analytics: analytics);
-
-
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
@@ -60,7 +54,6 @@ class CaveoApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      navigatorObservers: <NavigatorObserver>[observer],
       routes: {
         AppRoutes.home: (ctx) => MainView(),
         AppRoutes.splash: (ctx) =>  Splash(),
