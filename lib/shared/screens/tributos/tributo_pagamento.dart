@@ -5,6 +5,7 @@ import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../providers/home_app_provider.dart';
 import '../../utils/app_text_styles.dart';
 
 class TributoPagamentoAction extends StatefulWidget {
@@ -40,8 +41,8 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
   }
 
   Widget _buildLoading() {
-    return Center(
-      child: CircularProgressIndicator(),
+    return const Center(
+      child: const CircularProgressIndicator(),
     );
   }
 
@@ -49,40 +50,47 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text("Total: ",  style: TextStyles.labelTerms, textAlign: TextAlign.center,),
         Text(
-         'R\$ ${widget.tributo.valor}',
-          style: TextStyles.labelDestaqueValor),
-
+          'Total: ',
+          style: TextStyles.labelTerms,
+          textAlign: TextAlign.center,
+        ),
+        Text('R\$ ${widget.tributo.valor}', style: TextStyles.labelDestaqueValor),
       ],
     );
   }
 
   Widget _buildMessage(BuildContext context) {
-    return Text("Confirma que realizou o pagamento deste boleto?", style: TextStyles.labelTerms, textAlign: TextAlign.center,);
+    return Text(
+      'Confirma que realizou o pagamento deste boleto?',
+      style: TextStyles.labelTerms,
+      textAlign: TextAlign.center,
+    );
   }
 
   Widget _buildActionButton(BuildContext context) {
     return Row(
       children: [
         Expanded(
-            child: RoundedButton(
-          label: "Cancelar",
-          flat: true,
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        )),
+          child: RoundedButton(
+            label: 'Cancelar',
+            flat: true,
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
+        ),
         SizedBox(
           width: 16,
         ),
         Expanded(
-            child: RoundedButton(
-          label: "Confirmar",
-          onPressed: () {
-            sendAction(context);
-          },
-        )),
+          child: RoundedButton(
+            label: 'Confirmar',
+            onPressed: () {
+              sendAction(context);
+            },
+          ),
+        ),
       ],
     );
   }
@@ -100,12 +108,15 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
       tributo.situacaoPagamentoMedico = true;
       service.commitUpdate(tributo);
 
+      final tributosProvider = Provider.of<HomeAppProvider>(context, listen: false);
+      tributosProvider.updateCounter();
+
       Navigator.pop(context);
     } catch (e) {
       print(e);
       AlertUtils.notifyError(
         context: context,
-        message: "Erro ao atualizar o tributo.",
+        message: 'Erro ao atualizar o tributo.',
       );
     } finally {
       setState(() {

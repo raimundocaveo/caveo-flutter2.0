@@ -78,6 +78,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           }),
                       const SizedBox(width: 16.0),
                       _buildFunctionButton(
+                        taxesCount: true,
                         text: 'Tributos',
                         icon: CaveoIcons.tributos,
                         isReady: true,
@@ -131,7 +132,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return FaturamentoDashboardCard();
   }
 
-  Widget _buildFunctionButton({String text, IconData icon, Function onPressed, bool isReady}) {
+  Widget _buildFunctionButton({String text, IconData icon, Function onPressed, bool taxesCount = false}) {
     return Expanded(
         child: TextButton(
       style: TextButton.styleFrom(

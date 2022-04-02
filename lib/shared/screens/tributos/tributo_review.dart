@@ -96,7 +96,7 @@ class TributoReview extends StatelessWidget {
   Widget _buildInformations(BuildContext context) {
     List<Widget> rows = [_buildValorLine(), _buildDotedLine(context)];
 
-    if (tributo?.cnpjBeneficiario != null) {
+    if (tributo?.cnpjBeneficiario != '') {
       rows.add(_buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: tributo.cnpjBeneficiario ?? ""));
     }
 
@@ -148,7 +148,7 @@ class TributoReview extends StatelessWidget {
       buttons.add(SizedBox(height: 16));
     }
 
-    if (tributo.arquivo != null) {
+    if (tributo.arquivo != '') {
       buttons.add(RoundedButton(
         label: "Gerar boleto",
         onPressed: () async {
