@@ -1,7 +1,7 @@
 import 'package:expandable/expandable.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../components/dots_separator.dart';
 import '../../../icons/caveo_icons_icons.dart';
@@ -12,6 +12,7 @@ import '../../../models/nota_fiscal_modal.dart';
 import '../../../models/servico_model.dart';
 import '../../../utils/app_text_styles.dart';
 import '../../../utils/gradients.dart';
+import '../../../utils/launch_url.dart';
 
 class FaturaView extends StatefulWidget {
   final Fatura fatura;
@@ -59,6 +60,7 @@ class _FaturaViewState extends State<FaturaView> {
         alignment: Alignment.center,
         children: [
           Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
                 height: 25,
@@ -66,38 +68,41 @@ class _FaturaViewState extends State<FaturaView> {
               Expanded(
                   child: Container(
                 decoration: _buildViewContainerDecoration(context),
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    _buildInformations(context),
-                    Padding(
-                      padding: EdgeInsets.all(16),
-                      child: InkWell(
-                        onTap: () => _launchInBrowser('mailto:caveoapp@gmail.com?subject=Solicitar cancelamento'),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Icon(
-                              Icons.info,
-                              color: Color(0xFF0090FF),
-                            ),
-                            SizedBox(
-                              width: 8,
-                            ),
-                            Text('Solicitar cancelamento', style: Theme.of(context).textTheme.caption)
-                          ],
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.vertical,
+                  child: Column(
+                    children: [
+                      _buildHeaderStatus(context),
+                      _buildInformations(context),
+                      Padding(
+                        padding: EdgeInsets.all(16),
+                        child: InkWell(
+                          onTap: () => LaunchUrl.launchInBrowser('mailto:caveoapp@gmail.com?subject=Solicitar cancelamento'),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.info,
+                                color: Color(0xFF0090FF),
+                              ),
+                              SizedBox(
+                                width: 8,
+                              ),
+                              Text('Solicitar cancelamento', style: Theme.of(context).textTheme.caption)
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 48,
-                    )
-                  ],
+                      SizedBox(
+                        height: 50,
+                      ),
+                    ],
+                  ),
                 ),
               ))
             ],
           ),
-          _buildHeaderStatus(context),
+          _buildHeaderStatusIcon(context),
+          //_buildHeaderStatus(context),
         ],
       ),
     );
@@ -109,47 +114,33 @@ class _FaturaViewState extends State<FaturaView> {
     );
   }
 
-  Future<void> _launchInBrowser(String url) async {
-    print('URL $url');
-
-    if (await canLaunch(url)) {
-      await launch(
-        url,
-        forceSafariVC: false,
-        forceWebView: false,
-      );
-    } else {
-      throw 'Não foi possível acessar a url $url';
-    }
-  }
 
   Widget _buildHeaderActions(BuildContext context) {
     if (!widget.fatura.isFaturado) return Container();
 
     List<Widget> actions = [];
     Function(String) doDownload = (String url) async {
-      await _launchInBrowser(url);
+      await LaunchUrl.launchInBrowser(url);
     };
 
-    if (widget.fatura.hasNotaFiscal) {
-      NotaFiscal nota = widget.fatura.notaFiscal;
+    if (widget.fatura.status == 'FATURADO') {
+      //NotaFiscal nota = widget.fatura.notaFiscal;
+      NotaFiscal nota = NotaFiscal(urlDownloadXml: 'mock', urlDownloadPdf: 'mock');
       if (nota.urlDownloadPdf != null) {
-        actions.add(_buildHeaderActionItem(context, label: 'PDF', imagePath: 'assets/pdf.png', onPressed: () => doDownload(nota.urlDownloadPdf)));
+        actions.add(_buildHeaderActionItem(context,
+            label: 'PDF', imagePath: 'assets/pdf.png', onPressed: () => doDownload(nota.urlDownloadPdf)));
       }
 
       if (nota.urlDownloadXml != null) {
-        actions.add(_buildHeaderActionItem(context, label: 'XML', imagePath: 'assets/xml.png', onPressed: () => doDownload(nota.urlDownloadXml)));
+        actions.add(_buildHeaderActionItem(context,
+            label: 'XML', imagePath: 'assets/xml.png', onPressed: () => doDownload(nota.urlDownloadXml)));
       }
-    }
-
-    if (widget.fatura.urlDownloadInvoice != null) {
-      actions.add(_buildHeaderActionItem(context, label: 'Recibo', imagePath: 'assets/invoice.png', onPressed: () => doDownload(widget.fatura.urlDownloadInvoice)));
     }
 
     return Padding(
       padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: actions,
       ),
     );
@@ -184,17 +175,13 @@ class _FaturaViewState extends State<FaturaView> {
       NotaFiscal nota = fatura.notaFiscal;
       return "Número: ${nota.nfseNumero ?? "----"}";
     }
-
     if (fatura.isCancelado) return 'Cancelamento realizado pelo usuário';
-    if (fatura.isPendente) return 'Aguardando prefeitura';
     if (fatura.isError) return fatura.mensagemError;
 
     return '';
   }
 
-  Widget _buildHeaderStatus(BuildContext context) {
-    String subtitleText = _getFaturaSubtitleText(widget.fatura);
-
+  Widget _buildHeaderStatusIcon(BuildContext context) {
     return Column(
       children: [
         Stack(
@@ -212,59 +199,106 @@ class _FaturaViewState extends State<FaturaView> {
             ),
           ],
         ),
-        const SizedBox(
-          height: 8,
-        ),
-        Text(widget.fatura.statusLabel != null ? widget.fatura.statusLabel : 'widget.fatura.statusLabel',
-            style: TextStyles.labelReviews.copyWith(fontSize: 17)),
-        const SizedBox(
-          height: 8,
-        ),
-        Text(subtitleText != null ? subtitleText : 'subtitleText', style: TextStyles.labelReviews),
       ],
     );
   }
 
+  Widget _buildHeaderStatus(BuildContext context) {
+    String subtitleText = _getFaturaSubtitleText(widget.fatura);
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 30.0),
+      child: Column(
+        children: [
+          Text(widget.fatura.statusLabel != null ? widget.fatura.statusLabel : 'widget.fatura.statusLabel',
+              style: TextStyles.labelReviews.copyWith(fontSize: 17)),
+          const SizedBox(
+            height: 8,
+          ),
+          Text(subtitleText != null ? subtitleText : 'subtitleText', style: TextStyles.labelReviews),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildValorLine() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Icon(CaveoIcons.money, size: 20, color: Color(0xFF93979E)),
+              SizedBox(
+                width: 8,
+              ),
+              Text(
+                'Valor',
+                style: TextStyles.label6sp,
+              ),
+            ],
+          ),
+          Text(
+            'R\$ ${widget.fatura?.valorServicos}',
+            style: TextStyles.labelDestaqueValor,
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildInformations(BuildContext context) {
-    List<Widget> lines = [Padding(
-      padding: const EdgeInsets.only(bottom: 30.0),
-      child: _buildHeader(context),
-    ), _buildDotedLine(context)];
+    final lines = [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 20.0),
+        child: _buildHeader(context),
+      ),
+      _buildDotedLine(context)
+    ];
 
     if (widget.fatura?.cliente != null) {
       lines.add(_buildLine(context, icon: CaveoIcons.clientes, title: 'Hospital', value: widget.fatura?.cliente?.nome));
       lines.add(const Divider());
     }
 
-    if (widget.fatura?.cliente != null && widget.fatura?.cliente?.financeiroNome != null) {
+    if (true) {
       lines.add(_buildExpandableLine(context,
-          icon: CaveoIcons.clientes, title: 'Contato Financeiro', value: widget.fatura?.cliente?.financeiroNome, expanded: _buildContatoFinanceiro(context), controller: contatoExpansionController));
+          icon: CaveoIcons.conta,
+          title: 'Contato Financeiro',
+          value: widget.fatura?.cliente?.financeiroNome ?? 'Financeiro',
+          expanded: _buildContatoFinanceiro(context),
+          controller: contatoExpansionController));
       lines.add(const Divider());
     }
 
     if (widget.fatura?.servicos != null && widget.fatura.servicosLength > 0) {
       lines.add(_buildExpandableLine(context,
-          icon: CaveoIcons.plantao, title: 'Serviços selecionados', value: widget.fatura?.servicosLength.toString(), expanded: _buildServicosList(context), controller: servicosExpansionController));
+          icon: CaveoIcons.plantao,
+          title: 'Serviços selecionados',
+          value: widget.fatura?.servicosLength.toString(),
+          expanded: _buildServicosList(context),
+          controller: servicosExpansionController));
       lines.add(const Divider());
     }
 
     if (widget.fatura?.valorServicos != null) {
-      lines.add(_buildLine(context,
-          icon: CaveoIcons.money,
-          title: 'Valor',
-          value: widget.fatura?.valorServicosFormatado,
-          valueStyle: Theme.of(context).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: const Color(0xFF0090FF))));
+      lines.add(_buildValorLine());
       lines.add(const Divider());
     }
 
-    if (widget.fatura?.dataVencimento != null) {
-      lines.add(_buildLine(context, icon: CaveoIcons.calendar, title: 'Vencimento', value: widget.fatura?.dataVencimentoFormatada));
+    if (widget.fatura?.dataEmissao != null) {
+      lines.add(_buildLine(context,
+          icon: CaveoIcons.calendar, title: 'Data de emissão', value: widget.fatura?.dataEmissaoFormatada));
       lines.add(const Divider());
     }
 
     if (widget.fatura?.formaRecebimento != null) {
       lines.add(_buildLine(context,
-          icon: CaveoIcons.cartao, title: 'Recebimento', valueWidget: _buildRecebimento(context, formaRecebimento: widget.fatura?.formaRecebimento, meioPagamento: widget.fatura?.meioPagamento)));
+          icon: CaveoIcons.cartao,
+          title: 'Recebimento',
+          valueWidget: _buildRecebimento(context,
+              formaRecebimento: widget.fatura?.formaRecebimento, meioPagamento: widget.fatura?.meioPagamento)));
       lines.add(const Divider());
     }
 
@@ -277,7 +311,7 @@ class _FaturaViewState extends State<FaturaView> {
 
   Widget _buildDotedLine(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 16),
+      padding: EdgeInsets.symmetric(vertical: 5),
       child: DotsSeparator(
         height: 1,
       ),
@@ -353,8 +387,7 @@ class _FaturaViewState extends State<FaturaView> {
       title != null ? title : 'title_x',
       style: textStyleTitle,
     );
-    final _valueWidget =
-        valueWidget ?? Text(value, style: textStyleValue, textAlign: TextAlign.end);
+    final _valueWidget = valueWidget ?? Text(value, style: textStyleValue, textAlign: TextAlign.end);
 
     if (breakLine) {
       children.add(Column(
@@ -389,12 +422,12 @@ class _FaturaViewState extends State<FaturaView> {
     final cliente = widget?.fatura?.cliente;
     List<Widget> infos = [];
 
-    if (cliente?.financeiroTelefone != null) {
-      infos.add(_buildContatoFinanceiroLine(context, icon: Icons.phone, value: cliente.financeiroTelefone));
+    if (cliente?.telefone != null) {
+      infos.add(_buildContatoFinanceiroLine(context, icon: Icons.phone, value: cliente.telefone));
     }
 
-    if (cliente?.financeiroEmail != null) {
-      infos.add(_buildContatoFinanceiroLine(context, icon: Icons.email_outlined, value: cliente.financeiroEmail));
+    if (cliente?.email != null) {
+      infos.add(_buildContatoFinanceiroLine(context, icon: Icons.email_outlined, value: cliente.email));
     }
 
     if (infos.length == 0) return Container();
@@ -406,7 +439,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildContatoFinanceiroLine(BuildContext context, {IconData icon, String value}) {
-    TextStyle textStyleTitle = Theme.of(context).textTheme.bodyText1.copyWith(color: blackColor);
+    TextStyle textStyleTitle = TextStyles.labelReviews.copyWith(color: blackColor);
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Icon(icon, color: grayColor),
       Text(

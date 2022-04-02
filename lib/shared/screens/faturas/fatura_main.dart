@@ -22,35 +22,34 @@ class FaturaMain extends StatefulWidget {
 }
 
 class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
-
   @override
   void initState() {
     CheckFunctions.logoutUserIfNotAuthenticated(context);
   }
-
 
   @override
   Widget build(BuildContext context) {
     final service = Provider.of<FaturaService>(context, listen: false);
 
     return Scaffold(
-
       appBar: AppBar(
         centerTitle: true,
-
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text('Faturas', style: TextStyles.appbarText,),
+        title: Text(
+          'Faturas',
+          style: TextStyles.appbarText,
+        ),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           listRecentsBuilder(service),
           Expanded(child: listBuilder(service)),
-          _buildFixedActionButton(),
         ],
       ),
+      bottomNavigationBar: _buildFixedActionButton(),
     );
   }
 
@@ -71,19 +70,23 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
               );
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhuma fatura. Cadastre alguma fatura para começar.',
+                message: 'Parece que você ainda não cadastrou nenhuma fatura. Cadastre alguma fatura para começar.',
                 onRefresh: () async {
                   await service.refresh();
                 },
               );
             }
           } else if (snapshot.hasError) {
-            return Center(child: Text('Tente novamente mais tarde.', style: TextStyles.label6sp,),);
+            return Center(
+              child: Text(
+                'Tente novamente mais tarde.',
+                style: TextStyles.label6sp,
+              ),
+            );
           } else {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: const <Widget>[ CircularProgressIndicator()],
+              children: const <Widget>[CircularProgressIndicator()],
             );
           }
         });
@@ -109,18 +112,14 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
         });
   }
 
-  Widget _buildListCard(BuildContext context,
-      {String title, Widget child, bool expand = true}) {
+  Widget _buildListCard(BuildContext context, {String title, Widget child, bool expand = true}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16).copyWith(bottom: 0),
       child: Column(
-
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            child: Text(title,
-                style:
-                TextStyles.labelBody),
+            child: Text(title, style: TextStyles.labelBody),
             margin: const EdgeInsets.only(bottom: 4),
           ),
           expand ? Expanded(child: child) : child
@@ -139,10 +138,7 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
           subtitleText: item.cliente.nome,
           onPressed: () {
             Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) =>
-                        FaturaReview(fatura: item, enableSubmit: false)));
+                context, MaterialPageRoute(builder: (context) => FaturaReview(fatura: item, enableSubmit: false)));
           },
         );
     return _buildListCard(
@@ -150,19 +146,35 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
       title: 'Nota fiscal mais recente',
       expand: false,
       child: Column(
-        children: items.take(2).map((e) => buildItem(e)).toList(),
+        children: items.take(1).map((e) => buildItem(e)).toList(),
       ),
     );
   }
+
   Widget _buildFixedActionButton() {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 15.0, left: 20, right: 20, top: 10),
-      child: RoundedButton(
-        label: 'Faturar',
-        onPressed: () {
-          Navigator.push(context,
-              MaterialPageRoute(builder: (context) => FaturarForm()));
-        },
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      height: MediaQuery.of(context).size.height * 0.12,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.5),
+            spreadRadius: 5,
+            blurRadius: 7,
+            offset: Offset(0, 3), // changes position of shadow
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+            horizontal: MediaQuery.of(context).size.width * 0.05, vertical: MediaQuery.of(context).size.width * 0.05),
+        child: RoundedButton(
+          label: 'Faturar',
+          onPressed: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => FaturarForm()));
+          },
+        ),
       ),
     );
   }
@@ -194,12 +206,14 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
               ),
               onPressed: () {
                 Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => FaturaList(filterParams: {
-                              'data_emissao_before': item.firstDayOfMonthFormatted,
-                              'data_emissao_after': item.lastDayOfMonthFormatted,
-                            })));
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => FaturaList(filterParams: {
+                      'data_emissao_before': item.firstDayOfMonthFormatted,
+                      'data_emissao_after': item.lastDayOfMonthFormatted,
+                    }),
+                  ),
+                );
               },
             );
           }

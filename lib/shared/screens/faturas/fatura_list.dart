@@ -26,6 +26,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
 
   final Map<FaturaStatus, Tab> statusTabs = {
     FaturaStatus.TODOS: const Tab(text: 'Todas'),
+    FaturaStatus.FATURAMENTO_SOLICITADO: const Tab(text: 'Solicitado'),
     FaturaStatus.FATURADO: const Tab(text: 'Faturado'),
     FaturaStatus.ERROR_FATURAMENTO: const Tab(text: 'Erro no faturamento'),
     FaturaStatus.CANCELADO: const Tab(text: 'Cancelado'),
@@ -46,10 +47,10 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-        length: 4,
+        length: 5,
         child: Scaffold(
           floatingActionButton: Padding(
-            padding: const EdgeInsets.only( top: 12.0),
+            padding: const EdgeInsets.only(top: 12.0),
             child: FloatingActionButton(
               child: const Icon(Icons.add),
               backgroundColor: Theme.of(context).primaryColor,
@@ -63,8 +64,10 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
             flexibleSpace: Container(
               decoration: CaveoGradients.baseGradient(context),
             ),
-
-            title: Text('Faturar', style: TextStyles.appbarText,),
+            title: Text(
+              'Faturar',
+              style: TextStyles.appbarText,
+            ),
             bottom: TabBar(
               controller: _tabController,
               tabs: statusTabs.values.toList(),
@@ -150,9 +153,8 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
             return ErrorState.generic(error: snapshot.error);
           } else {
             return Column(
-              
               mainAxisAlignment: MainAxisAlignment.center,
-              children:const <Widget>[ CircularProgressIndicator()],
+              children: const <Widget>[CircularProgressIndicator()],
             );
           }
         });
@@ -168,12 +170,14 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
               fatura: itens[index],
               onPressed: () {
                 Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => FaturaReview(
-                              fatura: itens[index],
-                              enableSubmit: false,
-                            )));
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => FaturaReview(
+                      fatura: itens[index],
+                      enableSubmit: false,
+                    ),
+                  ),
+                );
               });
         },
       ),
