@@ -9,6 +9,7 @@ import '../../../models/servico_model.dart';
 import '../../../services/servico_service.dart';
 import '../../../utils/app_text_styles.dart';
 import '../../../utils/date_format_utils.dart';
+import '../../../utils/string_utils.dart';
 import '../../../utils/tipo_icon_map.dart';
 import 'servico_observacao_form.dart';
 import 'servico_paciente_form.dart';
@@ -28,8 +29,8 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
 
   @override
   Widget build(BuildContext context) {
-    ServicoService service = Provider.of<ServicoService>(context, listen: false);
     return FormView(
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       pageTitle: 'Serviços',
       content: Expanded(
           child: Column(
@@ -38,9 +39,9 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           _buildDescricaoField(),
           _buildSugestionArea(),
           const Spacer(),
-          buildContinueButton()
         ],
       )),
+      floatingActionButton: buildContinueButton(context),
       title: widget.title,
     );
   }
@@ -114,7 +115,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
               Icon(CaveoIcons.clientes, size: 18),
               SizedBox(width: 4),
               Text(
-                widget.servico.cliente.nome,
+                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.nome),
                 style: TextStyles.subtitle2,
               ),
               const SizedBox(width: 12.0),
@@ -182,30 +183,27 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14.0),
         child: TextFormField(
-            controller: fieldController,
-
-            style: TextStyles.labelTextinput,
-            cursorColor: Theme.of(context).primaryColor,
-            decoration: InputDecoration(
-              contentPadding: EdgeInsets.only(top: -5, bottom: 0),
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Theme.of(context).primaryColor),
-              ),
-              border: UnderlineInputBorder(
-                borderSide: BorderSide(color: Color(0xff999999)),
-              ),
-              errorBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Theme.of(context).errorColor),
-              ),
-              focusedErrorBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Theme.of(context).errorColor),
-              ),
-
+          controller: fieldController,
+          style: TextStyles.labelTextinput,
+          cursorColor: Theme.of(context).primaryColor,
+          decoration: InputDecoration(
+            focusedBorder: UnderlineInputBorder(
+              borderSide: BorderSide(color: Theme.of(context).primaryColor),
             ),
-            textInputAction: TextInputAction.done,
-            keyboardType: TextInputType.multiline,
-            minLines: 1,
-            maxLines: 1),
+            border: const UnderlineInputBorder(
+              borderSide: BorderSide(color: Color(0xff999999)),
+            ),
+            errorBorder: UnderlineInputBorder(
+              borderSide: BorderSide(color: Theme.of(context).errorColor),
+            ),
+            focusedErrorBorder: UnderlineInputBorder(
+              borderSide: BorderSide(color: Theme.of(context).errorColor),
+            ),
+          ),
+          textInputAction: TextInputAction.done,
+          keyboardType: TextInputType.multiline,
+          minLines: 1,
+        ),
       ),
     );
   }

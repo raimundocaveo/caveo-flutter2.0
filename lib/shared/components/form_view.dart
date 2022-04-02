@@ -5,6 +5,7 @@ import '../utils/app_text_styles.dart';
 
 class FormView extends StatefulWidget {
   final Widget content;
+  final Widget bottonButton;
   final Widget floatingActionButton;
   final FloatingActionButtonLocation floatingActionButtonLocation;
   final String title;
@@ -16,7 +17,7 @@ class FormView extends StatefulWidget {
       this.content,
       this.title,
       this.floatingActionButton,
-      this.floatingActionButtonLocation})
+      this.floatingActionButtonLocation, this.bottonButton})
       : super(key: key);
 
   @override
@@ -27,7 +28,10 @@ class FormViewState extends State<FormView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        floatingActionButton: widget.floatingActionButton,
+        floatingActionButton: Padding(
+          padding: EdgeInsets.zero,
+          child: widget.floatingActionButton,
+        ),
 
         floatingActionButtonLocation: widget.floatingActionButtonLocation,
         appBar: AppBar(
@@ -38,6 +42,7 @@ class FormViewState extends State<FormView> {
           ),
           title: Text(widget.pageTitle, style: TextStyles.appbarText),
         ),
+        bottomNavigationBar: widget.bottonButton,
         body: Stack(
           children: [
             Container(

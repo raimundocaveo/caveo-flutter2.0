@@ -66,7 +66,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   Widget listBuilder(ServicoService service) {
     final queryParams = widget.queryParams ?? QueryParameters();
     return FutureBuilder<List<Servico>>(
-        future: service.fetchAllServices(),
+        future: service.list(params: queryParams),
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
             final items = snapshot.data;
@@ -135,14 +135,19 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
     return widget.floatingActionButton;
   }
 
+
   Widget _buildFixedActionButton() {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 15.0, left: 20, right: 20, top: 10),
-      child: RoundedButton(
-        label: 'Continuar',
-        onPressed: () {
-          widget.onSubmit(selected);
-        },
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      height:MediaQuery.of(context).size.height * 0.12 ,
+      child: Padding(
+        padding:  EdgeInsets.symmetric(horizontal: MediaQuery.of(context).size.width * 0.05, vertical: MediaQuery.of(context).size.width * 0.05),
+        child: RoundedButton(
+          label: 'Continuar',
+          onPressed: () {
+            widget.onSubmit(selected);
+          },
+        ),
       ),
     );
   }
