@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
@@ -10,6 +9,7 @@ import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
+import '../../utils/launch_url.dart';
 import '../auth/login.dart';
 import '../clientes/clientes_list.dart';
 import '../forms/empresa/empresa_form.dart';
@@ -130,8 +130,7 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case Menu.SUPORTE:
         AuthService suporte = Provider.of<AuthService>(context, listen: false);
-        await suporte.whatsAppNumber().then((res) => _launchInBrowser(res));
-
+        await suporte.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
         break;
       case Menu.CLIENTES:
         _showClienteMenu(context);
@@ -145,7 +144,7 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
-  _showExitDialog(BuildContext context) {
+  Future _showExitDialog(BuildContext context) {
     return showDialog(
         context: context,
         builder: (context) =>
