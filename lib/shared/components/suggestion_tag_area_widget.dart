@@ -4,22 +4,21 @@ import '../models/servicos/sugestao_servico_model.dart';
 import '../services/servico_service.dart';
 import '../utils/app_text_styles.dart';
 
-class SugestionTagAreaWidget extends StatelessWidget {
-  String textInput;
+class SuggestionTagAreaWidget extends StatelessWidget {
+  final String textInput;
   final ServicoService service;
-  final Function textfieldFunction;
+  final Function textFieldFunction;
   final VoidCallback removeCheck;
 
-  SugestionTagAreaWidget({Key key, this.service, this.textInput,  this.removeCheck, this.textfieldFunction})
+  const SuggestionTagAreaWidget({Key key, this.service, this.textInput, this.removeCheck, this.textFieldFunction})
       : super(key: key);
-
 
   @override
   Widget build(BuildContext context) {
-    return _sugestionBuilder(context);
+    return _suggestionBuilder(context);
   }
 
-  Widget _sugestionBuilder(BuildContext context) {
+  Widget _suggestionBuilder(BuildContext context) {
     return Column(
       children: [
         Align(
@@ -30,20 +29,21 @@ class SugestionTagAreaWidget extends StatelessWidget {
                 'Favoritos:',
                 style: TextStyles.labelTextinput,
               ),
-            )),
+            ),
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 5.0),
           child: FutureBuilder<List<SugestaoServico>>(
-              future: service.fetchAllSugestionServices(),
+              future: service.fetchAllSuggestionServices(),
               builder: (context, AsyncSnapshot<List<SugestaoServico>> snapshot) {
                 if (snapshot.hasData) {
                   final items = snapshot.data;
                   if (items.isNotEmpty) {
                     return RefreshIndicator(
                       onRefresh: () async {
-                        await service.fetchAllSugestionServices();
+                        await service.fetchAllSuggestionServices();
                       },
-                      child: _buildSugestionTagList(items, service),
+                      child: _buildSuggestionTagList(items),
                     );
                   } else {
                     return Padding(
@@ -71,10 +71,11 @@ class SugestionTagAreaWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildSugestionTagList(List<dynamic> items, dynamic service) {
-    final tags = items.map((e) => _buildTag(name: e.name, id: e.id,)).toList();
+  Widget _buildSuggestionTagList(List<dynamic> items) {
+    final tags = items.map((e) => _buildTag(name: e.name, id: e.id)).toList();
     return Wrap(
-      spacing: 8,
+      alignment: WrapAlignment.center,
+      spacing: 10,
       runSpacing: 8,
       children: tags,
     );
@@ -82,41 +83,41 @@ class SugestionTagAreaWidget extends StatelessWidget {
 
   Widget _buildTag({String name, int id}) {
     return FittedBox(
-        fit: BoxFit.cover,
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            color: Color(0xff003897),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.only(top: 5, bottom: 5, right: 10, left: 10),
-            child: Row(
-              children: [
-                InkWell(
-                  onTap:() => textfieldFunction(name),
-                  child: Text(
-                    name,
-                    style: TextStyles.subtitleLight,
-                  ),
+      fit: BoxFit.cover,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          color: const Color(0xff414855),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+          child: Row(
+            children: [
+              InkWell(
+                onTap: () => textFieldFunction(name),
+                child: Text(
+                  name,
+                  style: TextStyles.subtitleLight,
                 ),
-                IconButton(
-                    padding: EdgeInsets.only(left: 10),
-                    constraints: BoxConstraints(),
-                    onPressed: () {
-                      service.removeSugestionTag(id).then((value) {
-                        removeCheck();
-                      });
-                    },
-                    icon: const Icon(
-                      Icons.close_rounded,
-                      color: Colors.white,
-                      size: 20,
-                    ))
-              ],
-            ),
+              ),
+              IconButton(
+                  padding: const EdgeInsets.only(left: 10),
+                  constraints: const BoxConstraints(),
+                  onPressed: () {
+                    service.deleteSuggestionTag(id).then((value) {
+                      removeCheck();
+                    });
+                  },
+                  icon: const Icon(
+                    Icons.close_rounded,
+                    color: Colors.white,
+                    size: 20,
+                  ),
+              ),
+            ],
           ),
-        ));
+        ),
+      ),
+    );
   }
 }
-
-

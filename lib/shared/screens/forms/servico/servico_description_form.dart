@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
-import '../../../components/sugestion_tag_area_widget.dart';
+import '../../../components/suggestion_tag_area_widget.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/servico_model.dart';
 import '../../../services/servico_service.dart';
@@ -36,18 +36,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
         children: [
           _buildInfoHeader(),
           _buildDescricaoField(),
-          widget.title == 'Qual o serviço?'
-              ? SugestionTagAreaWidget(
-                  textInput: fieldController.text,
-                  service: service,
-                  textfieldFunction: (String value) {
-                    fieldController.text = value;
-                  },
-                  removeCheck: () {
-                    setState(() {});
-                  },
-                )
-              : Spacer(),
+          _buildSugestionArea(),
           const Spacer(),
           buildContinueButton()
         ],
@@ -66,7 +55,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     Servico tempServico = widget.servico;
     tempServico.descricao = fieldController.text;
     ServicoService service = Provider.of<ServicoService>(context, listen: false);
-    service.insertSugestionTag(fieldController.text);
+    service.insertSuggestionTag(fieldController.text);
 
     switch (widget.servico.tipo.descricao) {
       case 'Convênio':
@@ -80,9 +69,26 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     }
   }
 
-  Widget buildContinueButton() {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 15.0, left: 24, right: 24),
+  Widget _buildSugestionArea() {
+    ServicoService service = Provider.of<ServicoService>(context, listen: false);
+    return widget.title == 'Qual o serviço?'
+        ? SuggestionTagAreaWidget(
+            textInput: fieldController.text,
+            service: service,
+            textFieldFunction: (String value) {
+              fieldController.text = value;
+            },
+            removeCheck: () {
+              setState(() {});
+            },
+          )
+        : const Spacer();
+  }
+
+  Widget buildContinueButton(BuildContext context) {
+    return Container(
+      color: Colors.white,
+      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
       child: RoundedButton(
         label: 'Continuar',
         onPressed: () {
