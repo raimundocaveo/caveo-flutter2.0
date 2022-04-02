@@ -1,12 +1,15 @@
 import 'package:caveo/shared/screens/tributos/tributos_list.dart';
 import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../components/bottom_appbar_caveo.dart';
 import '../components/floating_button_caveo.dart';
+import '../components/taxes_counter_widget.dart';
 import '../components/user_profile_widget.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../routes/app_routes.dart';
+import '../services/tributo_service.dart';
 import '../utils/check_function.dart';
 import 'faturamento/faturamento_dashboard_card.dart';
 import 'faturas/fatura_main.dart';
@@ -158,16 +161,23 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
           alignment: Alignment.center,
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Icon(
-                    icon,
-                    size: 48.0,
-                    color: isReady ? Colors.white : const Color(0x65f8f9fc),
+              Stack(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Icon(
+                        icon,
+                        size: 48.0,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
-                ),
+                  taxesCount
+                      ? TaxesCounterWidget()
+                      : Container(),
+                ],
               ),
               const SizedBox(height: 24.0),
               Align(
