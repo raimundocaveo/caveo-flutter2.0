@@ -17,10 +17,12 @@ class StringUtils {
     return "${value[0].toUpperCase()}${value.substring(1)}";
   }
 
-  static String getTwoWordsString(String value) {
-    if (value.contains(' ')) {
-      return value.split(' ')[0] + ' ' + value.split(' ')[1];
-    }
-    return value;
+  static String getTheFirstTwoWordsOfASentence(String sentence) {
+    final words = sentence.split(' ');
+
+    if (words.length == 1) return words.first;
+
+    return '${words.elementAt(0)} ${words.elementAt(1)}';
+
   }
 }

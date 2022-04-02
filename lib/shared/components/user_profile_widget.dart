@@ -34,7 +34,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       overflow: TextOverflow.ellipsis,
                       text: TextSpan(children: <TextSpan>[
                         TextSpan(text: 'Olá, ', style: TextStyles.titleWelcome),
-                        TextSpan(text: StringUtils.getTwoWordsString(data.firstName), style: TextStyles.titleName)
+                        TextSpan(text: StringUtils.getTheFirstTwoWordsOfASentence(data.firstName), style: TextStyles.titleName)
                       ]),
                     ),
                     SizedBox(
@@ -67,7 +67,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 RichText(
-                  text: TextSpan(children: <TextSpan>[TextSpan(text: StringUtils.getTwoWordsString(data.firstName), style: TextStyles.titleName)]),
+                  text: TextSpan(children: <TextSpan>[TextSpan(text: StringUtils.getTheFirstTwoWordsOfASentence(data.firstName), style: TextStyles.titleName)]),
                 ),
                 IconButton(
                   padding:  EdgeInsets.zero,
