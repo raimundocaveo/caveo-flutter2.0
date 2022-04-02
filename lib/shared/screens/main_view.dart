@@ -27,7 +27,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:  Color(0xffE9EEF6),
+        backgroundColor: Color(0xffE9EEF6),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: FloatingButtonCaveo(),
         body: _homeScaffoldBody(context),
@@ -39,17 +39,18 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   Widget _homeScaffoldBody(BuildContext context) {
     return Stack(
       children: [
-        Container(color: Color(0xffF8F9F9),height: double.infinity),
+        Container(color: Color(0xffF8F9F9), height: double.infinity),
         _buildGradientBackground(context),
         Column(children: [
           Expanded(
             child: Container(
-              padding:  EdgeInsets.only(left: 24.0, right: 24.0, top: MediaQuery.of(context).padding.top + 5, bottom: 30 ),
+              padding:
+                  EdgeInsets.only(left: 24.0, right: 24.0, top: MediaQuery.of(context).padding.top + 5, bottom: 30),
               child: Column(
                 children: [
                   buildUserRow(context),
                   const SizedBox(height: 5.0),
-                  Expanded(flex : 2,child: buildGraphCard()),
+                  Expanded(flex: 2, child: buildGraphCard()),
                   const SizedBox(height: 20.0),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -57,7 +58,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       _buildFunctionButton(
                           text: 'Serviços',
                           icon: CaveoIcons.servicos,
-                          isReady: true,
                           onPressed: () async {
                             final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                             if (checkHasCompanySet) {
@@ -70,7 +70,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       _buildFunctionButton(
                           text: 'Faturas',
                           icon: CaveoIcons.faturar,
-                          isReady: true,
                           onPressed: () async {
                             final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                             if (checkHasCompanySet) {
@@ -84,7 +83,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                         taxesCount: true,
                         text: 'Tributos',
                         icon: CaveoIcons.tributos,
-                        isReady: true,
                         onPressed: () async {
                           final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                           if (checkHasCompanySet) {
@@ -102,22 +100,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
           ),
         ]),
       ],
-    );
-  }
-
-  void _showToast(BuildContext context) {
-    final scaffold = ScaffoldMessenger.of(context);
-    scaffold.showSnackBar(
-      SnackBar(
-        content: Text(
-          'Esta funcionalidade está sendo desenvolvida.',
-          style: TextStyles.subtitleLight,
-          textAlign: TextAlign.center,
-        ),
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xef474a51),
-        duration: const Duration(seconds: 2),
-      ),
     );
   }
 
@@ -143,7 +125,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
         padding: const EdgeInsets.all(0.0),
       ),
-      onPressed: isReady ? onPressed : () => _showToast(context),
+      onPressed: onPressed,
       child: Ink(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
@@ -184,7 +166,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                 alignment: Alignment.bottomLeft,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-                  child: Text(text, style: isReady ? TextStyles.subtitleLight : TextStyles.subtitleLightDisable),
+                  child: Text(text, style: TextStyles.subtitleLight),
                 ),
               ),
             ],

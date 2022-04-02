@@ -103,19 +103,6 @@ class _ProfilePageState extends State<ProfilePage> {
   _showContaComplementoMenu(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
   }
-  Future<void> _launchInBrowser(String url) async {
-    print('URL $url');
-
-    if (await canLaunch(url)) {
-      await launch(
-        url,
-        forceSafariVC: false,
-        forceWebView: false,
-      );
-    } else {
-      throw 'Não foi possível acessar a url $url';
-    }
-  }
 
   void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) async {
     switch (menu) {
