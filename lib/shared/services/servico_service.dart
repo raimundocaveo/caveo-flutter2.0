@@ -1,12 +1,12 @@
 import '../models/servico_model.dart';
+import '../models/servicos/sugestao_servico_model.dart';
 import '../repositories/apiclient.dart';
 import '../repositories/query_parameters.dart';
 import '../repositories/request.dart';
 import 'http_entity_service.dart';
 
 class ServicoService extends HttpEntityService<Servico> {
-  ServicoService({ApiClient client})
-      : super(client: client, resource: '/servico');
+  ServicoService({ApiClient client}) : super(client: client, resource: '/servico');
 
   Servico fromJson(Map<String, dynamic> json) {
     return Servico.fromJson(json);
@@ -37,16 +37,42 @@ class ServicoService extends HttpEntityService<Servico> {
     return (rawList.map((item) => fromJson(item)).toList());
   }
 
-  Future<List<Servico>> searchServiceByClientName(String clientName) async {
-    return fetchAllServices().then((value) => value
-        .where((element) => element.cliente.nome
-            .toLowerCase()
-            .contains(clientName.toLowerCase()))
-        .toList());
+  Future<List<SugestaoServico>> fetchAllSuggestionServices() async {
+    final request = await prepareRequest('/servico/sugestoes');
+    final response = await client.getSimple(request);
+    final List<dynamic> rawList = response.data;
+    return (rawList.map((item) => SugestaoServico.fromJson(item)).toList());
   }
 
-  void removeAll() {
-    state = null;
-    notifyListeners();
+  Future<bool> deleteSuggestionTag(int id) async {
+    try {
+      final request = await prepareRequest('/servico/sugestoes', body: {'id': id});
+      final response = await client.deleteSimple(request);
+      return response.statusCode == 200;
+    } on Exception catch (e) {
+      return false;
+    }
+  }
+
+  Future<bool> insertSuggestionTag(String name) async {
+    final allSuggestions = await fetchAllSuggestionServices();
+    final listSuggestion = allSuggestions.map((e) => e.name);
+
+    final tagNotExists = listSuggestion.fold<bool>(true, ((previousValue, element) {
+      if (element.contains(name)) return false;
+      return previousValue;
+    }));
+
+    if (tagNotExists && name != '') {
+      final request = await prepareRequest('/servico/sugestoes', body: {'name': name});
+      final response = await client.post(request);
+      return response.statusCode == 200;
+    }
+    return false;
+  }
+
+  Future<List<Servico>> searchServiceByClientName(String clientName) async {
+    return fetchAllServices().then((value) =>
+        value.where((element) => element.cliente.nome.toLowerCase().contains(clientName.toLowerCase())).toList());
   }
 }

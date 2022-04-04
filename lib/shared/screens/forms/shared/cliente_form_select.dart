@@ -86,9 +86,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                 ),
                 //TODO : Implementar na API
                 //Expanded(flex: 30, child: listRecentsBuilder(service)),
-                const Divider(
-                  thickness: 1,
-                ),
+
                 Expanded(flex: 70, child: listClientsBuilder(service)),
               ],
             ),

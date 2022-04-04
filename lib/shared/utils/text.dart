@@ -43,7 +43,7 @@ class _HideableTextState extends State<HideableText> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width * 0.40,
+      width: MediaQuery.of(context).size.width * 0.5,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [_buildValue(), _buildToggleButton()],

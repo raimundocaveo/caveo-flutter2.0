@@ -104,7 +104,7 @@ class ServicoReviewState extends State<ServicoReview> {
 
   Widget _buildContinueButton(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
+      padding: const EdgeInsets.only(bottom: 15.0, left: 24, right: 24),
       child: GradientButton(
         borderRadius: BorderRadius.circular(32.0),
         child: submitProgress
@@ -122,8 +122,15 @@ class ServicoReviewState extends State<ServicoReview> {
   }
 
   Widget _buildReviewBody() {
+    String subtipoTitle;
+    if (widget.servico.tipo.descricao == 'Plantão') {
+      subtipoTitle = 'Plantão';
+    } else if (widget.servico.tipo.descricao == 'Convênio') {
+      subtipoTitle = 'Plano de saúde';
+    } else {
+      subtipoTitle = 'Outros';
+    }
 
-    String subtipoTitle = widget.servico.tipo.descricao == 'Plantão' ? 'Plantão' : 'Plano de saúde';
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
       child: Column(
@@ -132,7 +139,9 @@ class ServicoReviewState extends State<ServicoReview> {
           _buildReviewItem(title: 'Hospital', value: widget.servico.cliente.nome),
           _buildReviewItem(title: 'Serviço', value: widget.servico.descricao),
           _buildReviewItem(title: 'Paciente', value: widget.servico.paciente),
-          _buildReviewItem(title: subtipoTitle, value: widget.servico.subtipo?.descricao),
+          subtipoTitle != 'Outros'
+              ? _buildReviewItem(title: subtipoTitle, value: widget.servico.subtipo?.descricao)
+              : SizedBox(),
           _buildReviewItem(title: 'Observações', value: widget.servico.observacoes)
         ],
       ),
@@ -169,7 +178,7 @@ class ServicoReviewState extends State<ServicoReview> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: TextStyles.label_reviews),
+            Text(title, style: TextStyles.labelReviews),
 
             Row(
               children: [

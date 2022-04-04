@@ -8,6 +8,7 @@ class Myself extends Model {
   String lastName;
   String username;
   String email;
+  String contadorTributosPendentes;
   UsuarioPerfil profile;
   Empresa empresa;
 
@@ -17,6 +18,7 @@ class Myself extends Model {
     firstName = StringUtils.capitalize( json['first_name']);
     lastName = json['last_name'];
     username = json['username'];
+    contadorTributosPendentes = json['tributos_pendentes'].toString();
     email = json['email'];
     profile = json['profile'] != null ? new UsuarioPerfil.fromJson(json['profile']) : null;
     empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
@@ -26,6 +28,7 @@ class Myself extends Model {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['tributos_pendentes'] = contadorTributosPendentes;
     data['first_name'] = firstName;
     data['last_name'] = lastName;
     data['username'] = username;
@@ -39,6 +42,6 @@ class Myself extends Model {
 
   @override
   String toString() {
-    return '''Myself(firstName: $firstName, lastName: $lastName, username: $username, email: $email, profile: $profile, empresa: $empresa)''';
+    return '''Myself(firstName: $firstName,contador: $contadorTributosPendentes, lastName: $lastName, username: $username, email: $email, profile: $profile, empresa: $empresa)''';
   }
 }

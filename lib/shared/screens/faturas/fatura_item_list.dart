@@ -12,10 +12,15 @@ class FaturaItemList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 70.0,
-      margin: EdgeInsets.symmetric(vertical: 4.0),
+      height: 56.0,
+      margin: EdgeInsets.symmetric(vertical: 4.0, horizontal: 20),
       child: TextButton(
-        style: TextButton.styleFrom(primary: Colors.black),
+        style: TextButton.styleFrom(
+          backgroundColor:  Colors.white ,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8.0), side: const BorderSide(color: Colors.black12)),
+          padding: EdgeInsets.zero,
+        ),
         onPressed: onPressed,
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -62,14 +67,14 @@ class FaturaItemList extends StatelessWidget {
 
   Padding _buildLabel(String label, BuildContext context, {TextStyle textStyle}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label, overflow: TextOverflow.ellipsis, style:  TextStyles.cardButtonLabelText),
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      child: Text(label, overflow: TextOverflow.ellipsis, style: textStyle ?? TextStyles.cardButtonLabelText.copyWith()),
     );
   }
 
   Padding _buildSubtitle(String subtitle, BuildContext context, {TextStyle textStyle}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
       child: Text(subtitle, style: TextStyles.cardButtonSubtitleText),
     );
   }
@@ -77,7 +82,11 @@ class FaturaItemList extends StatelessWidget {
   Widget _buildTrailing(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
-      children: [_buildLabel(fatura.valorServicosFormatado, context, textStyle: TextStyle(color: fatura.style.color)), Spacer(), _buildSubtitle(fatura.formattedCountServicos, context)],
+      children: [
+        _buildLabel(fatura.valorServicosFormatado, context, textStyle: TextStyle(color: fatura.style.color)),
+        Spacer(),
+        _buildSubtitle(fatura.formattedCountServicos, context)
+      ],
     );
   }
 }

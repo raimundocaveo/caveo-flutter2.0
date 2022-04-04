@@ -20,7 +20,10 @@ class PageContainer extends StatelessWidget {
       flexibleSpace: Container(
         decoration: CaveoGradients.baseGradient(context),
       ),
-      title: Text(pageTitle, style: TextStyles.appbarText,),
+      title: Text(
+        pageTitle,
+        style: TextStyles.appbarText,
+      ),
     );
   }
 
@@ -29,31 +32,28 @@ class PageContainer extends StatelessWidget {
 
     if (rounded) {
       children.add(Container(
-
-        height: 120.0,
+        height: 250.0,
         child: _buildAppBar(context),
       ));
     }
-
     children.add(Container(
-      margin: rounded ? EdgeInsets.only(top: 100.0) : null,
-      decoration: _buildViewContainerDecoration(context),
-      child: Padding(
-        padding: padding ?? null,
-        child: child,
-      )
-    ));
+        margin: rounded ? EdgeInsets.only(top: 60 + AppBar().preferredSize.height) : null,
+        decoration: _buildViewContainerDecoration(context),
+        child: Padding(
+          padding: padding ?? null,
+          child: child,
+        )));
 
     return Stack(children: children);
   }
 
   BoxDecoration _buildViewContainerDecoration(BuildContext context) {
-    return rounded ? BoxDecoration(
+    return BoxDecoration(
         color: Theme.of(context).backgroundColor,
-        borderRadius: BorderRadius.only(
-          topLeft: const Radius.circular(24.0),
-          topRight: const Radius.circular(24.0),
-        )) : null;
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(15.0),
+          topRight: Radius.circular(15.0),
+        ));
   }
 
   @override

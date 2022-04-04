@@ -38,7 +38,7 @@ class RegistroSucesso extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(15.0),
+            padding: const EdgeInsets.only(bottom: 25, left: 15, right: 15),
             child: GradientButton(
               borderRadius: BorderRadius.circular(32.0),
               child: Text("Continuar",

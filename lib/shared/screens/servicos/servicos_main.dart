@@ -9,6 +9,7 @@ import '../../services/servico_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
+import '../../utils/string_utils.dart';
 import '../forms/servico/servico_review.dart';
 import '../forms/servico/servico_tipo_form.dart';
 import 'servicos_list.dart';
@@ -24,7 +25,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
 
   @override
   void initState() {
-    CheckFunctions.checkHasCompany(context);
+    CheckFunctions.logoutUserIfNotAuthenticated(context);
   }
 
   @override
@@ -84,7 +85,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               );
             }
           } else if (snapshot.hasError) {
-            return Center(child: Text('Usuário Expirado', style: TextStyles.label6sp,),);
+            return Center(child: Text('Tente novamente mais tarde.', style: TextStyles.label6sp,),);
           } else {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -131,7 +132,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataFormatada,
-          subtitleText: item.cliente != null ? item.cliente.nome : '...',
+          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente?.nome ),
           onPressed: () {
             Navigator.push(
                 context, MaterialPageRoute(builder: (context) => ServicoReview(servico: item, enableSubmit: false)));
@@ -158,7 +159,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           final item = items[index];
           return CardButton(
             icon: Text(
-              item.formattedMonthAbbr ?? 'XXX',
+              item.formattedMonthAbbr,
               style: TextStyles.mesIcon,
             ),
             labelText: item.formattedMonth,

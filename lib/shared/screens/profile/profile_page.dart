@@ -9,6 +9,7 @@ import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
+import '../../utils/launch_url.dart';
 import '../auth/login.dart';
 import '../clientes/clientes_list.dart';
 import '../forms/empresa/empresa_form.dart';
@@ -18,7 +19,7 @@ class ProfilePage extends StatefulWidget {
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu { NOTIFICACOES, MINHA_CONTA, PAGAMENTOS, CLIENTES, CERTIFICADO, SAIR }
+enum Menu { NOTIFICACOES, MINHA_CONTA, PAGAMENTOS, CLIENTES, CERTIFICADO, SAIR, SUPORTE }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
@@ -37,6 +38,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   final List<dynamic> menuItens = [
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
+    {'label': 'Me ajuda', 'icon': Icons.help_outline, 'menu': Menu.SUPORTE},
     {'label': 'Encerrar sessão', 'icon': CaveoIcons.sair, 'menu': Menu.SAIR},
   ];
 
@@ -102,7 +104,7 @@ class _ProfilePageState extends State<ProfilePage> {
     Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
   }
 
-  void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) {
+  void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) async {
     switch (menu) {
       case Menu.NOTIFICACOES:
         // TODO: Handle this case.
@@ -112,6 +114,10 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case Menu.PAGAMENTOS:
         // TODO: Handle this case.
+        break;
+      case Menu.SUPORTE:
+        AuthService suporte = Provider.of<AuthService>(context, listen: false);
+        await suporte.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
         break;
       case Menu.CLIENTES:
         _showClienteMenu(context);
@@ -125,37 +131,42 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
-  _showExitDialog(BuildContext context) {
+  Future _showExitDialog(BuildContext context) {
     return showDialog(
         context: context,
-        builder: (context) => AlertDialog(
-          title:  Text('Deseja sair?', style: TextStyles.labelOptionDialog,),
-          actions: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(
-                  style: TextButton.styleFrom(
-                    primary: Theme.of(context).primaryColor,
-                  ),
-                  child:  Text('Não', style: TextStyles.labelDestaque,),
-                  onPressed: () {
-                   Navigator.pop(context);
-                  },
-                ),
-                TextButton(
-                  style: TextButton.styleFrom(
-                    primary: Theme.of(context).primaryColor,
-                  ),
-                  child:  Text('Sim', style: TextStyles.labelDestaque,),
-                  onPressed: () {
-                    _doLogout(context);
-                  },
-                ),
+        builder: (context) =>
+            AlertDialog(
+              title: Text('Deseja sair?', style: TextStyles.labelOptionDialog,),
+              actions: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        primary: Theme
+                            .of(context)
+                            .primaryColor,
+                      ),
+                      child: Text('Não', style: TextStyles.labelDestaque,),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                    ),
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        primary: Theme
+                            .of(context)
+                            .primaryColor,
+                      ),
+                      child: Text('Sim', style: TextStyles.labelDestaque,),
+                      onPressed: () {
+                        _doLogout(context);
+                      },
+                    ),
+                  ],
+                )
               ],
-            )
-          ],
-        ));
+            ));
   }
 
   @override
@@ -166,7 +177,7 @@ class _ProfilePageState extends State<ProfilePage> {
       floatingActionButton: FloatingButtonCaveo(),
       body: Container(
           padding: const EdgeInsets.only(top: 40),
-          decoration: CaveoGradients.baseGradient(context),
+          decoration: CaveoGradients.baseGradientDiagonal(context),
           child: Column(
             children:  [
               UserProfileWidget(expanded: true),

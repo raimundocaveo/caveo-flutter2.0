@@ -53,8 +53,7 @@ class _EmpresaFormState extends State<EmpresaForm>
   CNPJInfo cnpjInfo;
   CEPInfo cepInfo;
 
-  final cpfcnpjFormatter = MaskTextInputFormatter(
-      mask: '##############', filter: {'#': RegExp(r'[0-9]')});
+  final cnpjFormatter = MaskTextInputFormatter(mask: '##.###.###/####-##', filter: {'#': RegExp(r'[0-9]')});
 
   final cepFormatter = MaskTextInputFormatter(
       mask: '#####-###', filter: {'#': RegExp(r'[0-9]')});
@@ -97,7 +96,6 @@ class _EmpresaFormState extends State<EmpresaForm>
   List<Function(BuildContext context)> getDefaultWidgets() {
     List<Function(BuildContext context)> widgets = [
       (context) => _buildDocumentField(context),
-      //(context) => _buildComplementoField(context),
       (context) => _buildTelefoneField(context),
     ];
 
@@ -223,7 +221,6 @@ class _EmpresaFormState extends State<EmpresaForm>
             context, MaterialPageRoute(builder: (context) => EmpresaSucesso()));
       }
     } catch (e) {
-      print(e);
       loadingBar.dismiss();
       notifyFailure(context, 'Não foi possível cadastrar a empresa');
     }
@@ -255,7 +252,7 @@ class _EmpresaFormState extends State<EmpresaForm>
             cepRequired = true;
           }
         } catch (e) {
-          print(e.toString());
+
         }
       } else {
         cepRequired = true;
@@ -290,43 +287,26 @@ class _EmpresaFormState extends State<EmpresaForm>
         FieldSet(
           label: 'Precisamos saber sobre a sua empresa',
           child: ClearableInput(
-            labelText: 'Digite o CNPJ',
+            labelText: 'CNPJ',
             hint: '00.000.000/0000-00',
-            inputFormatters: [cpfcnpjFormatter],
+            inputFormatters: [cnpjFormatter],
             keyboardType: TextInputType.number,
             onCleared: () {
-              cpfcnpjFormatter.clear();
-            },
-            onChange: () {
-              if (cpfcnpjFormatter.getUnmaskedText().length > 11) {
-                cpfcnpjFormatter.updateMask(
-                    mask: '##.###.###/####-##',
-                    filter: {'#': RegExp(r'[0-9]')});
-              } else {
-                cpfcnpjFormatter.updateMask(mask: '###.###.###-###');
-              }
+              cnpjFormatter.clear();
             },
             controller: documentoController,
             validator: (String value) {
               if (value.isEmpty || value.length < 11) {
-                return 'Digite um CPF ou CNPJ valido';
+                return 'Digite um CNPJ valido';
               }
-              if (value.length != 14 &&
-                  !Validator.isCNPJ(value) &&
-                  !Validator.isCPF(value)) {
+              if (value.length != 14 && !Validator.isCNPJ(value)) {
                 return 'CNPJ inválido';
-              }
-              if (value.length != 11 &&
-                  !Validator.isCPF(value) &&
-                  !Validator.isCNPJ(value)) {
-                return 'CPF inválido';
               }
             },
             onSaved: (String value) async {
               setState(() {
-                documento = cpfcnpjFormatter.unmaskText(value);
-                validResponse =
-                    Validator.isCNPJ(value) || Validator.isCPF(value);
+                documento = cnpjFormatter.unmaskText(value);
+                validResponse = Validator.isCNPJ(value);
               });
             },
           ),
@@ -336,7 +316,8 @@ class _EmpresaFormState extends State<EmpresaForm>
             child: SkipButton(onPressed: () {
               Navigator.push(
                   context, MaterialPageRoute(builder: (context) => MainView()));
-            })),
+            }),
+        ),
       ],
     );
   }
@@ -527,6 +508,7 @@ class _EmpresaFormState extends State<EmpresaForm>
                   },
                 )
               ],
-            ));
+            ),
+    );
   }
 }

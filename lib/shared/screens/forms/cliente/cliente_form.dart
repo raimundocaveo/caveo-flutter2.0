@@ -49,11 +49,11 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   CNPJInfo cnpjInfo;
   CEPInfo cepInfo;
 
-  final cnpjFormatter = MaskTextInputFormatter(mask: '##.###.###/####-##', filter: {"#": RegExp(r'[0-9]')});
+  final cnpjFormatter = MaskTextInputFormatter(mask: '##.###.###/####-##', filter: {'#': RegExp(r'[0-9]')});
 
-  final cepFormatter = MaskTextInputFormatter(mask: '#####-###', filter: {"#": RegExp(r'[0-9]')});
+  final cepFormatter = MaskTextInputFormatter(mask: '#####-###', filter: {'#': RegExp(r'[0-9]')});
 
-  final phoneFormatter = MaskTextInputFormatter(mask: '(##) ##########', filter: {"#": RegExp(r'[0-9]')});
+  final phoneFormatter = MaskTextInputFormatter(mask: '(##) ##########', filter: {'#': RegExp(r'[0-9]')});
 
   final checkChar = RegExp(r'[a-zA-Z]+');
   final checkNum = RegExp(r'[0-9]+');
@@ -129,7 +129,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         });
         return true;
       } catch (e) {
-        _showFormErrorDialog(context, "Erro ao validar CEP", "Digite um CEP válido");
+        _showFormErrorDialog(context, 'Erro ao validar CEP', 'Digite um CEP válido');
         return false;
       }
     };
@@ -145,7 +145,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           setState(() {
             cnpjInfo = responseCNPJ;
           });
-        }else{
+        } else {
           return validResponse;
         }
         break;
@@ -169,26 +169,21 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   @override
   void onFormSubmit(BuildContext context) async {
-    Flushbar loadingBar = AlertUtils.notifyLoading(title: "Aguarde", message: "Cadastrando cliente");
+    Flushbar loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Cadastrando cliente');
 
     Cliente cliente = Cliente();
 
-    if (documento.length == 14) {
-      cliente.importCNPJResult(cnpjInfo);
-      cliente.financeiroNome = nomeResponsavel;
-      cliente.financeiroEmail = email;
-      cliente.financeiroTelefone = telefone;
-    } else {
-      cliente.nome = nomeResponsavel;
-      cliente.email = email;
-      cliente.telefone = telefone;
-    }
-    cliente.tipoPessoa = "JURIDICA";
+    cliente.importCNPJResult(cnpjInfo);
+    cliente.financeiroNome = nomeResponsavel;
+    cliente.financeiroEmail = email;
+    cliente.financeiroTelefone = telefone;
+    cliente.email = email;
+    cliente.telefone = telefone;
+    cliente.tipoPessoa = 'JURIDICA';
     cliente.importCEPResult(cepInfo);
     cliente.numeroDocumento = documento;
     cliente.numero = numero;
     cliente.complemento = complemento;
-    cliente.logradouro =
     cliente.inscricaoMunicipal = inscricaoMunicipal;
 
     final service = Provider.of<ClienteService>(context, listen: false);
@@ -209,14 +204,14 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     } catch (e) {
       print(e);
       loadingBar.dismiss();
-      notifyFailure(context, "Não foi possível cadastrar o cliente");
+      notifyFailure(context, 'Não foi possível cadastrar o cliente');
     }
   }
 
   notifyFailure(BuildContext context, String message) {
     AlertUtils.notify(
       context: context,
-      title: "Erro",
+      title: 'Erro',
       message: message,
       color: Theme.of(context).errorColor,
       icon: Icons.error,
@@ -227,7 +222,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   notifySuccess(BuildContext context) {
     AlertUtils.notify(
       context: context,
-      message: "Cliente cadastrado.",
+      message: 'Cliente cadastrado.',
       color: Theme.of(context).primaryColor,
       icon: Icons.check,
       iconColor: Theme.of(context).primaryColor,
@@ -264,7 +259,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         children: [
           Padding(
             padding: EdgeInsets.only(bottom: 16),
-            child: Text("Confirme seus dados",
+            child: Text('Confirme seus dados',
                 style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold)),
           ),
           CNPJDetalhes(
@@ -277,10 +272,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   Widget _buildDocumentField(BuildContext context) {
     return FieldSet(
-      label: "Cadastre seu cliente, clínica ou hospital",
+      label: 'Cadastre seu cliente, clínica ou hospital',
       child: ClearableInput(
-        labelText: "",
-        hint: "CNPJ",
+        labelText: 'CNPJ',
+        hint: '00.000.000/0000-00',
         inputFormatters: [cnpjFormatter],
         keyboardType: TextInputType.number,
         onCleared: () {
@@ -289,10 +284,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         controller: documentoController,
         validator: (String value) {
           if (value.isEmpty || value.length < 11) {
-            return "Digite um CNPJ valido";
+            return 'Digite um CNPJ valido';
           }
           if (value.length != 14 && !Validator.isCNPJ(value)) {
-            return "CNPJ inválido";
+            return 'CNPJ inválido';
           }
         },
         onSaved: (String value) async {
@@ -307,9 +302,9 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   Widget _buildCEPField(BuildContext context) {
     return FieldSet(
-      label: "Digite o CEP do cliente",
+      label: 'Digite o CEP do cliente',
       child: ClearableInput(
-        labelText: "",
+        labelText: '',
         inputFormatters: [cepFormatter],
         keyboardType: TextInputType.number,
         onCleared: () {
@@ -319,7 +314,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         controller: cepController,
         validator: (String value) {
           if (value.isEmpty || value.length < 8) {
-            return "Digite um CEP válido";
+            return 'Digite um CEP válido';
           }
         },
         onSaved: (String value) async {
@@ -334,7 +329,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   Widget _buildComplementoField(BuildContext context) {
     return FieldSet(
-      label: "Complete os dados do endereço",
+      label: 'Complete os dados do endereço',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -342,13 +337,9 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             padding: const EdgeInsets.symmetric(vertical: 12.0),
             child: Text(cepInfo.toReadableAddress()),
           ),
-          Text(
-            "Digite o número",
-            textAlign: TextAlign.left,
-              style: TextStyles.titleLogin
-          ),
+          Text('Digite o número', textAlign: TextAlign.left, style: TextStyles.titleLogin),
           ClearableInput(
-            labelText: "",
+            labelText: '',
             onCleared: () {
               numeroController.clear();
             },
@@ -361,16 +352,12 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             },
           ),
           SizedBox(height: 24.0),
-          Text(
-            "Digite o complemento",
-            textAlign: TextAlign.left,
-              style: TextStyles.titleLogin
-          ),
+          Text('Digite o complemento', textAlign: TextAlign.left, style: TextStyles.titleLogin),
           ClearableInput(
             onCleared: () {
               complementoController.clear();
             },
-            labelText: "",
+            labelText: '',
             controller: complementoController,
             onSaved: (String value) async {
               setState(() {
@@ -385,19 +372,19 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   Widget _buildEmailField(BuildContext context) {
     return FieldSet(
-      label: "Qual o email do contato financeiro?",
+      label: 'Qual o email do contato financeiro?',
       child: ClearableInput(
-        labelText: "",
-        hint: "nome@email.com",
+        labelText: '',
+        hint: 'nome@email.com',
         keyboardType: TextInputType.emailAddress,
         controller: emailController,
         validator: (String value) {
           if (value.isEmpty) {
-            return "Digite o email";
+            return 'Digite o email';
           }
 
           if (!Validator.isEmail(value.trim())) {
-            return "Email inválido";
+            return 'Email inválido';
           }
         },
         onSaved: (String value) async {
@@ -412,10 +399,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   Widget _buildTelefoneField(BuildContext context) {
     return FieldSet(
-      label: "Qual o telefone do contato financeiro?",
+      label: 'Qual o telefone do contato financeiro?',
       child: ClearableInput(
-        labelText: "",
-        hint: "(00) 00000-0000",
+        labelText: '',
+        hint: '(00) 00000-0000',
         onCleared: () {
           phoneFormatter.clear();
         },
@@ -424,7 +411,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         keyboardType: TextInputType.phone,
         validator: (String value) {
           if (value.isEmpty) {
-            return "Digite o telefone";
+            return 'Digite o telefone';
           }
 
           // if (!Validator.isPhoneNumber(value)) {
@@ -444,17 +431,17 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   Widget _buildNomeField(BuildContext context) {
     return FieldSet(
-      label: "Qual o nome do contato financeiro?",
+      label: 'Qual o nome do contato financeiro?',
       child: ClearableInput(
-        labelText: "",
-        hint: "nome completo",
+        labelText: '',
+        hint: 'nome completo',
         controller: nomeResponsavelController,
         validator: (String value) {
           if (value.isEmpty) {
-            return "Digite o nome do contato financeiro";
+            return 'Digite o nome do contato financeiro';
           }
         },
-        onSaved: (String value) async {
+        onSaved: (String value) {
           setState(() {
             nomeResponsavel = value;
           });
@@ -465,16 +452,11 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   Widget _buildIMField(BuildContext context) {
     return FieldSet(
-      label: "Qual a Inscrição Municipal?",
+      label: 'Qual a Inscrição Municipal?',
       child: ClearableInput(
-        labelText: "",
+        labelText: 'Não obrigatório',
         keyboardType: TextInputType.number,
         controller: inscricaoMunicipalController,
-        validator: (String value) {
-          if (value.isEmpty) {
-            return "Digite o número da inscrição municipal";
-          }
-        },
         onSaved: (String value) async {
           setState(() {
             inscricaoMunicipal = value;
@@ -494,7 +476,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   @override
   String getFormTitle() {
-    return "Cadastro de cliente";
+    return 'Cadastro de cliente';
   }
 
   _showFormErrorDialog(BuildContext context, String title, String content) {

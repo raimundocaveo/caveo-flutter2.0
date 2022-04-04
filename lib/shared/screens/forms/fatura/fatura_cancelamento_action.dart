@@ -2,8 +2,13 @@ import 'package:caveo/shared/components/rounded_button.dart';
 import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:caveo/shared/services/fatura_service.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../services/auth_service.dart';
+import '../../../utils/app_text_styles.dart';
+import '../../../utils/launch_url.dart';
 
 class FaturaCancelamentoAction extends StatefulWidget {
   final Fatura fatura;
@@ -18,12 +23,22 @@ class FaturaCancelamentoAction extends StatefulWidget {
 class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
   bool isLoading = false;
 
+  BoxDecoration _buildViewContainerDecoration(BuildContext context) {
+    return BoxDecoration(
+        color: Theme.of(context).backgroundColor,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(15.0),
+          topRight: Radius.circular(15.0),
+        ));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 350,
+      decoration: _buildViewContainerDecoration(context),
+      height: 300,
       child: Padding(
-        padding: EdgeInsets.all(32),
+        padding: const EdgeInsets.all(20),
         child: isLoading
             ? _buildLoading()
             : Column(
@@ -31,15 +46,15 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
                 children: [
                   _buildImage(context),
                   SizedBox(
-                    height: 16,
+                    height: 5,
                   ),
                   _buildTitle(context),
                   SizedBox(
-                    height: 16,
+                    height: 5,
                   ),
                   _buildMessage(context),
                   SizedBox(
-                    height: 16,
+                    height: 5,
                   ),
                   _buildActionButton(context),
                 ],
@@ -60,37 +75,55 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
 
   Widget _buildTitle(BuildContext context) {
     return Text("Cancelar nota fiscal",
-        style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 18));
+        style: TextStyles.titleLogin);
   }
 
   Widget _buildMessage(BuildContext context) {
-    return Text(
-        "A solicitação de cancelamento de uma nota acarretará em uma cobrança adicional de acordo com o seu plano. Deseja cancelar mesmo assim?",
-        style: Theme.of(context).textTheme.bodyText2);
+    return RichText(
+      textAlign: TextAlign.center,
+      text: TextSpan(
+          text: 'Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em ',
+          style: TextStyles.labelReviews,
+          children: <TextSpan>[
+            TextSpan(text: ' contato ',
+                style: TextStyles.labelDestaque,
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () async {
+                    AuthService suporte = Provider.of<AuthService>(context, listen: false);
+                    await suporte.whatsAppNumber().then((res) =>  LaunchUrl.launchInBrowser(res),);
+                  }
+            ),
+            TextSpan(text: 'com nosso suporte.', style: TextStyles.labelReviews),
+          ]
+      ),
+    );
+
   }
 
   Widget _buildActionButton(BuildContext context) {
     return Row(
       children: [
         Expanded(
-            child: RoundedButton(
-          label: "Sim, desejo",
-          flat: true,
-          flatColor: Color(0xFFDF5060),
-          flatBorderColor: Color(0xFFDF5060),
-          flatTextColor: Colors.white,
-          onPressed: () {
-            print("CANCELAR");
-            sendAction(context);
-          },
-        )),
+          child: RoundedButton(
+            label: "Sim, desejo",
+            flat: true,
+            flatColor: Color(0xFFDF5060),
+            flatBorderColor: Color(0xFFDF5060),
+            flatTextColor: Colors.white,
+            onPressed: () {
+              sendAction(context);
+            },
+          ),
+        ),
         SizedBox(
           width: 16,
         ),
         Expanded(
-            child: RoundedButton(
-          label: "Não",
-        )),
+          child: RoundedButton(
+            label: "Não",
+            onPressed: () => Navigator.pop(context),
+          ),
+        ),
       ],
     );
   }

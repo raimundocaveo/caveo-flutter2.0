@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'app_widget.dart';
 import 'providers/analytics_filter_provider.dart';
+import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
 import 'services/analytics_service.dart';
 import 'services/auth_service.dart';
@@ -25,6 +26,7 @@ class AppModule extends StatelessWidget {
         Provider<ApiClient>(create: (_) => ApiClient()),
         Provider<StorageService>(create: (_) => StorageService()),
         ChangeNotifierProvider.value(value: AnalyticsFilterProvider()),
+        ChangeNotifierProvider.value(value: HomeAppProvider()),
         Provider<AuthService>(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return AuthService(client: client);

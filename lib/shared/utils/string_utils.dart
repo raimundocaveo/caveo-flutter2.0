@@ -16,4 +16,13 @@ class StringUtils {
   static String capitalize(String value) {
     return "${value[0].toUpperCase()}${value.substring(1)}";
   }
+
+  static String getTheFirstTwoWordsOfASentence(String sentence) {
+    final words = sentence.split(' ');
+
+    if (words.length == 1) return words.first;
+
+    return '${words.elementAt(0)} ${words.elementAt(1)}';
+
+  }
 }

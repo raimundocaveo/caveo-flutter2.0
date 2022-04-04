@@ -20,29 +20,25 @@ class _FaturaReviewState extends State<FaturaReview> {
   @override
   Widget build(BuildContext context) {
     return PageContainer(
-      rounded: false,
+      rounded: true,
       pageTitle: "Detalhes da Nota Fiscal",
       floatingActionButton: _buildFloatingActionButton(context),
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
-        child: FaturaView(
-          fatura: widget.fatura,
-        ),
+      child: FaturaView(
+        fatura: widget.fatura,
       ),
     );
   }
 
   Widget _buildFloatingActionButton(BuildContext context) {
     Fatura fatura = widget.fatura;
-    bool showCancelButton = (fatura.hasNotaFiscal && fatura.isNotaAutorizada);
+    //bool showCancelButton = (fatura.hasNotaFiscal && fatura.isNotaAutorizada);
+    bool showCancelButton = (fatura.status == 'FATURADO');
     bool buttonVisible = widget.enableSubmit || showCancelButton;
 
     if (buttonVisible) {
       return Container(
           padding: EdgeInsets.only(left: 32),
-          child: widget.enableSubmit
-              ? _buildSubmitButton(context, fatura)
-              : _buildCancelButton(context, fatura));
+          child: widget.enableSubmit ? _buildSubmitButton(context, fatura) : _buildCancelButton(context, fatura));
     }
 
     return Container();
@@ -69,6 +65,7 @@ class _FaturaReviewState extends State<FaturaReview> {
         onPressed: () {
           if (!fatura.isCancelado) {
             showModalBottomSheet(
+                backgroundColor: Colors.transparent,
                 context: context,
                 elevation: 32,
                 builder: (BuildContext bc) {

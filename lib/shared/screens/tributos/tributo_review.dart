@@ -5,9 +5,13 @@ import 'package:caveo/shared/icons/caveo_icons_icons.dart';
 import 'package:caveo/shared/models/tributo_model.dart';
 import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/clipboard_utils.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:async';
+
+import '../../utils/app_text_styles.dart';
+import '../../utils/date_format_utils.dart';
 
 class TributoReview extends StatelessWidget {
   final Tributo tributo;
@@ -18,7 +22,7 @@ class TributoReview extends StatelessWidget {
   Widget build(BuildContext context) {
     return PageContainer(
       rounded: true,
-      pageTitle: "Tributos",
+      pageTitle: "Dados do boleto",
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 16),
         child: _buildBody(context),
@@ -28,91 +32,112 @@ class TributoReview extends StatelessWidget {
 
   Widget _buildBody(BuildContext context) {
     return Column(
-      children: [
-        _buildInformations(context),
-        Spacer(),
-        _buildActionButtons(context)
-      ],
+      children: [_buildInformations(context), Spacer(), _buildActionButtons(context)],
+    );
+  }
+
+  Widget _buildValorLine() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Icon(CaveoIcons.money, size: 20, color: Color(0xFF93979E)),
+              SizedBox(
+                width: 8,
+              ),
+              Text(
+                'Valor',
+                style: TextStyles.labelReviews,
+              ),
+            ],
+          ),
+          Text(
+            'R\$ ${tributo.valor}',
+            style: TextStyles.labelDestaqueValor,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBoletoLine() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Icon(CaveoIcons.archive_text, size: 20, color: Color(0xFF93979E)),
+              SizedBox(
+                width: 8,
+              ),
+              Text(
+                'Código do boleto',
+                style: TextStyles.labelReviews,
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: Text(
+              tributo.codigoBoleto,
+              style: TextStyles.labelReviewResult,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildInformations(BuildContext context) {
-    List<Widget> rows = [
-      _buildLine(context,
-          icon: CaveoIcons.money,
-          title: "Valor",
-          value: tributo.valorFormatado,
-          valueStyle: Theme.of(context)
-              .textTheme
-              .bodyText1
-              .copyWith(fontWeight: FontWeight.bold, color: Color(0xFF0090FF))),
-      _buildDotedLine(context)
-    ];
+    List<Widget> rows = [_buildValorLine(), _buildDotedLine(context)];
 
-    if (tributo?.boletoBenefiarioNome != null || tributo?.descricao != null) {
-      rows.add(_buildLine(context,
-          icon: CaveoIcons.bank,
-          title: "Beneficiário",
-          value: tributo.boletoBenefiarioNome ?? tributo.descricao));
+    if (tributo?.cnpjBeneficiario != '') {
+      rows.add(_buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: tributo.cnpjBeneficiario ?? ""));
     }
 
-    if (tributo?.boletoBenefiarioCnpj != null) {
-      rows.add(_buildLine(context,
-          icon: CaveoIcons.suitcase,
-          title: "CNPJ",
-          value: tributo.boletoBenefiarioCnpj ?? ""));
+    if (tributo?.emissor != null) {
+      rows.add(_buildLine(context, icon: CaveoIcons.bank, title: "Emissor", value: tributo.emissor));
     }
 
-    if (tributo?.boletoBenefiarioEmissor != null) {
+    if (tributo?.emissor != null) {
       rows.add(_buildLine(context,
-          icon: CaveoIcons.bank,
-          title: "Emissor",
-          value: tributo.boletoBenefiarioEmissor ?? ""));
+          icon: CaveoIcons.calendar, title: "Vencimento", value: DateFormatUtils.yMd(tributo.vencimento)));
     }
 
-    if (tributo?.boletoBenefiarioEmissor != null) {
-      rows.add(_buildLine(context,
-          icon: CaveoIcons.calendar, title: "Vencimento", value: "30/07/2020"));
-    }
-
-    if (tributo?.boletoLinhaDigitavel != null) {
-      rows.add(_buildLine(context,
-          icon: CaveoIcons.archive_text,
-          title: "Código do boleto",
-          value: tributo.boletoLinhaDigitavel ?? "",
-          breakLine: true));
+    if (tributo?.codigoBoleto != null) {
+      rows.add(_buildBoletoLine());
     }
 
     return Column(children: rows);
   }
 
   Widget _buildDotedLine(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 16),
-      child: DotsSeparator(
-        height: 1,
-        color: Color(0xFF93979E),
-      ),
+    return DotsSeparator(
+      height: 1,
     );
   }
 
   Widget _buildActionButtons(BuildContext context) {
     List<Widget> buttons = [];
 
-    if (tributo.boletoLinhaDigitavel != null) {
+    if (tributo.codigoBoleto != null) {
       buttons.add(RoundedButton(
           label: "Copiar código de barras",
           flat: true,
           leftIcon: Icon(Icons.copy),
           onPressed: () {
             try {
-              ClipboardUtils.copy(tributo.boletoLinhaDigitavel);
+              ClipboardUtils.copy(tributo.codigoBoleto);
               AlertUtils.notifySuccess(
                 context: context,
                 message: "Código de barras copiado.",
               );
             } catch (e) {
-              print(e);
               AlertUtils.notifySuccess(
                 context: context,
                 message: "Erro ao copiar o código de barras.",
@@ -123,7 +148,7 @@ class TributoReview extends StatelessWidget {
       buttons.add(SizedBox(height: 16));
     }
 
-    if (tributo.arquivo != null) {
+    if (tributo.arquivo != '') {
       buttons.add(RoundedButton(
         label: "Gerar boleto",
         onPressed: () async {
@@ -140,56 +165,45 @@ class TributoReview extends StatelessWidget {
     );
   }
 
-  Widget _buildLine(BuildContext context,
-      {IconData icon,
-      String title,
-      String value,
-      TextStyle valueStyle,
-      bool breakLine = false}) {
+  Widget _buildLine(BuildContext context, {IconData icon, String title, String value}) {
     Color grayColor = Color(0xFF93979E);
-    Color blackColor = Color(0xFF39404A);
-
-    TextStyle textStyleValue = (valueStyle ??
-        Theme.of(context).textTheme.bodyText1.copyWith(color: blackColor));
-    TextStyle textStyleTitle = textStyleValue.copyWith(color: grayColor);
 
     List<Widget> children = [];
 
     children.add(Padding(
-      padding: EdgeInsets.symmetric(horizontal: 8),
+      padding: EdgeInsets.only(right: 0),
       child: Icon(
         icon ?? Icons.home,
         color: grayColor,
-        size: 16,
+        size: 20,
       ),
     ));
 
     final _titleWidget = Text(
       title,
-      style: textStyleTitle,
+      style: TextStyles.labelReviews,
     );
-    final _valueWidget =
-        Text(value, style: textStyleValue, textAlign: TextAlign.end);
+    final _valueWidget = Text(
+      value,
+      style: TextStyles.labelReviewResult,
+      textAlign: TextAlign.end,
+    );
 
-    if (breakLine) {
-      children.add(Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [_titleWidget, _valueWidget],
-      ));
-    } else {
-      children.add(Expanded(child: _titleWidget));
-      children.add(SizedBox(
-        width: 32.0,
-      ));
-      children.add(Expanded(
-        flex: 2,
-        child: _valueWidget,
-      ));
-    }
+    children.add(Expanded(
+        child: Padding(
+      padding: const EdgeInsets.only(left: 8.0),
+      child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: _titleWidget)),
+    )));
+    children.add(SizedBox(
+      width: 32.0,
+    ));
+    children.add(Expanded(
+      flex: 2,
+      child: _valueWidget,
+    ));
 
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
       child: Row(
         children: children,
       ),
