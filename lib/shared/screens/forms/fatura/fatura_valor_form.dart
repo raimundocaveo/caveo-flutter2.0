@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
+import '../../../utils/currency _input_formatter.dart';
 import '../../../utils/input.dart';
 import 'fatura_observacoes_form.dart';
 import 'fatura_resumo_header.dart';
@@ -29,7 +31,11 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
 
   @override
   Widget build(BuildContext context) {
-    return FormView(pageTitle: 'Faturar', title: 'Qual o valor que deve constar na Nota Fiscal?', content: _buildPage(context), floatingActionButton: _buildSubmitButton(context));
+    return FormView(
+        pageTitle: 'Faturar',
+        title: 'Qual o valor que deve constar na Nota Fiscal?',
+        content: _buildPage(context),
+        floatingActionButton: _buildSubmitButton(context));
   }
 
   Widget _buildPage(BuildContext context) {
@@ -58,7 +64,7 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
           children: [
             ClearableInput(
               labelText: 'Valor',
-              hint: 'R\$ 0,00',
+              inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()],
               controller: textEditingController,
               keyboardType: TextInputType.number,
               validator: (String val) {
@@ -69,7 +75,7 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
               onChange: () => _formKey.currentState.save(),
               onSaved: (String value) async {
                 setState(() {
-                  valorFatura = double.tryParse(value) ?? 0;
+                  valorFatura = _removeCurrencyPattern(value);
                 });
               },
             )
@@ -99,4 +105,10 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
 
     Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaObservacoesForm(fatura: fatura)));
   }
+
+  double _removeCurrencyPattern(String value){
+    return double.tryParse(value.replaceRange(0, 3, '').replaceAll('.', '').replaceAll(',', '.')) ?? 0;
+  }
+
 }
+
