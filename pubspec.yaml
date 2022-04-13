@@ -25,6 +25,7 @@ dependencies:
   url_launcher: ^6.0.12
   webview_flutter: ^3.0.1
   expandable: ^4.1.4
+  table_calendar: ^3.0.5
 
 dev_dependencies:
   flutter_test:

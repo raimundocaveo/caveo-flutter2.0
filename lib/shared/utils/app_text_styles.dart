@@ -84,8 +84,20 @@ class TextStyles {
   static final labelReviewResult =  TextStyle(
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w500,
-      color:  Color(0xff39404A),
+      color:  Color(0xff676C76),
       fontSize: 14);
+
+  static final TextStyle defaultDaysCalendar =  TextStyle(
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+      color:  Color(0xff000000),
+      fontSize: 14);
+
+  static final TextStyle disableDaysCalendar =  TextStyle(
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+      color:  Color(0xff77869E),
+      fontSize: 13);
 
   static final labelTextinput =  TextStyle(
       fontFamily: 'Segoe',
@@ -170,6 +182,20 @@ class TextStyles {
       fontWeight: FontWeight.w600,
       color:  Colors.white,
       fontSize: 16);
+
+
+  static final labelStatusPlantao =  TextStyle(
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w600,
+      color:  Colors.white,
+      fontSize: 12);
+
+  static final labelPricePlantao =  TextStyle(
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w600,
+      color:  Color(0xff39404A),
+      fontSize: 16);
+
 
   static final cardButtonSubtitleText =  TextStyle(
       fontFamily: 'Segoe',

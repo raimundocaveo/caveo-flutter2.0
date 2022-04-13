@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../screens/forms/empresa/empresa_form.dart';
 import '../screens/forms/fatura/faturar_form.dart';
+import '../screens/forms/servico/plantao/plantao_recorrencia_calendar.dart';
 import '../screens/forms/servico/servico_tipo_form.dart';
 import '../screens/main_actions.dart';
 import '../utils/check_function.dart';
@@ -38,6 +39,19 @@ class FloatingButtonCaveo extends StatelessWidget {
                           if (checkHasEmpresaSet) {
                             await Navigator.pushReplacement(
                                 context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
+                          } else {
+                            await Navigator.pushReplacement(
+                                context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                          }
+                        }),
+                    ActionMenu(
+                        label: 'Registrar Plantão',
+                        icon: CaveoIcons.servicos,
+                        callback: () async {
+                          final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
+                          if (checkHasEmpresaSet) {
+                            await Navigator.pushReplacement(
+                                context, MaterialPageRoute(builder: (context) => PlantaoRecorrenciaCalendar()));
                           } else {
                             await Navigator.pushReplacement(
                                 context, MaterialPageRoute(builder: (context) => EmpresaForm()));

@@ -18,7 +18,7 @@ class MainActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double listSize = itens.length * 50.0;
-    final double containerSize = 160 + listSize;
+    final double containerSize = 175 + listSize;
     return Container(
       height: containerSize,
       child: Column(
