@@ -10,6 +10,7 @@ import '../../../models/tipo_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/tipo_service.dart';
 import '../../../utils/tipo_icon_map.dart';
+import 'plantao/plantao_recorrencia_selecao.dart';
 import 'servico_cliente_form.dart';
 
 class ServicoTipoForm extends StatefulWidget {
@@ -78,8 +79,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
             descricao: service.state[index].descricao,
             onPressed: () async {
               servico.tipo = service.state[index];
-
-              await _showDatePicker(context);
+              _servicoDelegate(service.state[index].descricao);
             },
           );
         },
@@ -90,6 +90,14 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
   _confirmTipoServico(DateTime datetime) {
     servico.data = datetime.toIso8601String();
     Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: servico)));
+  }
+
+  _servicoDelegate(String typeService) async{
+    if(typeService == 'Plantão'){
+      Navigator.push(context, MaterialPageRoute(builder: (context) => PlantaoRecorrenciaSelecao(servico: servico)));
+    }else{
+      await _showDatePicker(context);
+    }
   }
 
   _showDatePicker(BuildContext context) async {

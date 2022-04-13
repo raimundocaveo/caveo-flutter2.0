@@ -3,13 +3,12 @@ import 'package:provider/provider.dart';
 
 import '../../../components/empty_state.dart';
 import '../../../components/form_view.dart';
-import '../../../components/gradient_button.dart';
 import '../../../components/rounded_button.dart';
 import '../../../components/servico_checkbox_button.dart';
 import '../../../components/toast.dart';
 import '../../../models/servico_model.dart';
 import '../../../repositories/query_parameters.dart';
-import '../../../services/servico_service.dart';
+import '../../../services/servico_por_status_service.dart';
 
 class ServicoFormSelect extends StatefulWidget {
   final String pageTitle;
@@ -37,6 +36,14 @@ class ServicoFormSelect extends StatefulWidget {
 
 class _ServicoFormSelectState extends State<ServicoFormSelect> {
   List<Servico> selected = [];
+  Future listServices;
+
+  @override
+  void initState() {
+    super.initState();
+    final service = Provider.of<ServicoPorStatusService>(context, listen: false);
+    listServices = service.list(params: widget.queryParams ?? QueryParameters());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +52,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
       pageTitle: widget.pageTitle,
       floatingActionButton: _buildFloatingActionButton(context),
       floatingActionButtonLocation: widget.floatingActionButtonLocation,
-      content: Consumer<ServicoService>(
+      content: Consumer<ServicoPorStatusService>(
         builder: (_, service, child) {
           return Expanded(
             child: Column(
@@ -63,10 +70,9 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
     );
   }
 
-  Widget listBuilder(ServicoService service) {
-    final queryParams = widget.queryParams ?? QueryParameters();
+  Widget listBuilder(ServicoPorStatusService service) {
     return FutureBuilder<List<Servico>>(
-        future: service.list(params: queryParams),
+        future: listServices,
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
             final items = snapshot.data;
@@ -77,7 +83,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                     setState(() {
                       selected = [];
                     });
-                    await service.refresh(params: queryParams);
+                    await service.refresh();
                   },
                   child: buildServicoButtonList(snapshot, service));
             } else {
@@ -100,7 +106,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
     selected = items.where((element) => element.selected).toList();
   }
 
-  Widget buildServicoButtonList(AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
+  Widget buildServicoButtonList(AsyncSnapshot<List<Servico>> snapshot, ServicoPorStatusService service) {
     final items = snapshot.data;
     return Padding(
       padding: const EdgeInsets.only(top: 2.0),
