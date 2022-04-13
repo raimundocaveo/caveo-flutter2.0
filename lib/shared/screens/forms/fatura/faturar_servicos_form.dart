@@ -26,7 +26,7 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
   @override
   void initState() {
     filterParams['cliente'] = widget.fatura.cliente.id;
-    filterParams['is_faturado'] = false;
+    filterParams['status_fatura'] = 'NAO_FATURADO';
 
     if (widget.startDate != null) {
       filterParams['data_after'] = _formatDateParam(widget.startDate);

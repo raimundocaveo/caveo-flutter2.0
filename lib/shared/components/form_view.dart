@@ -10,6 +10,7 @@ class FormView extends StatefulWidget {
   final FloatingActionButtonLocation floatingActionButtonLocation;
   final String title;
   final String pageTitle;
+  final List<Widget> actions;
 
   FormView(
       {Key key,
@@ -17,7 +18,7 @@ class FormView extends StatefulWidget {
       this.content,
       this.title,
       this.floatingActionButton,
-      this.floatingActionButtonLocation, this.bottonButton})
+      this.floatingActionButtonLocation, this.bottonButton, this.actions})
       : super(key: key);
 
   @override
@@ -61,18 +62,23 @@ class FormViewState extends State<FormView> {
         ));
   }
 
-  Padding _buildTitleHeader(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(
-        top: 20.0,
-        left: 24.0,
-        right: 24.0,
-      ),
-      child: Text(
-        widget.title,
-        style: TextStyles.titleLogin,
-      ),
-    );
+  Widget _buildTitleHeader(BuildContext context) {
+    if(widget.title != null){
+      return Padding(
+        padding: const EdgeInsets.only(
+          top: 20.0,
+          left: 24.0,
+          right: 24.0,
+        ),
+        child: Text(
+          widget.title ?? '',
+          style: TextStyles.titleLogin,
+        ),
+      );
+    }else{
+      return SizedBox();
+    }
+
   }
 
   BoxDecoration _buildViewContainerDecoration(BuildContext context) {

@@ -57,7 +57,6 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
           children: [
             ClearableInput(
               labelText: "Descrição",
-              hint: "",
               controller: textEditingController,
               onChange: () => _formKey.currentState.save(),
               onSaved: (String value) async {
@@ -91,11 +90,13 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
     fatura.observacoes = observacoes;
 
     Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => FaturaReview(
-                  fatura: fatura,
-                  enableSubmit: true,
-                )));
+      context,
+      MaterialPageRoute(
+        builder: (context) => FaturaReview(
+          fatura: fatura,
+          enableSubmit: true,
+        ),
+      ),
+    );
   }
 }

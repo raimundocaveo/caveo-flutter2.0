@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
+import '../../../providers/analytics_filter_provider.dart';
 import '../../../services/fatura_service.dart';
+import '../../../services/servico_por_status_service.dart';
 import '../../../utils/alert_utils.dart';
 import '../../faturas/fatura_main.dart';
 
@@ -91,10 +93,17 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
   void sendAction(BuildContext context) async {
     try {
       final service = Provider.of<FaturaService>(context, listen: false);
+      final servicoService = Provider.of<ServicoPorStatusService>(context, listen: false);
+      final chartsService = Provider.of<AnalyticsFilterProvider>(context, listen: false);
+
       Fatura fatura = widget.fatura;
       setState(() {
         isLoading = true;
       });
+
+      servicoService.state = [];
+      await chartsService.refresh();
+
 
       final response = await service.create(fatura);
 

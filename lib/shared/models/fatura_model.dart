@@ -10,7 +10,17 @@ import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-enum FaturaStatus { TODOS, FATURADO, NAO_FATURADO, FATURAMENTO_SOLICITADO, ERROR_FATURAMENTO, CANCELAMENTO_SOLICITADO, ERROR_CANCELAMENTO, CANCELADO, ERROR }
+enum FaturaStatus {
+  TODOS,
+  FATURADO,
+  NAO_FATURADO,
+  FATURAMENTO_SOLICITADO,
+  ERRO_FATURAMENTO,
+  CANCELAMENTO_SOLICITADO,
+  ERRO_CANCELAMENTO,
+  CANCELADO,
+  ERRO
+}
 
 class FaturaStyle {
   final String statusLabel;
@@ -49,39 +59,40 @@ class Fatura extends Model {
   String clienteId;
   String meioPagamentoId;
   List<Servico> servicos;
-  NotaFiscal notaFiscal;
-  String urlDownloadInvoice;
+  String arquivoXml;
+  String arquivoPdf;
 
-  Fatura(
-      {this.id,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt,
-      this.assinante,
-      this.empresa,
-      this.cliente,
-      this.status,
-      this.descricao,
-      this.valorServicos,
-      this.itemListaServico,
-      this.codigoTributarioMunicipio,
-      this.codigoCnae,
-      this.formaRecebimento,
-      this.meioPagamento,
-      this.dataEmissao,
-      this.dataVencimento,
-      this.dataPagamento,
-      this.observacoes,
-      this.motivo,
-      this.efetiva,
-      this.servicosCount,
-      this.formaRecebimentoId,
-      this.empresaId,
-      this.clienteId,
-      this.meioPagamentoId,
-      this.servicos,
-      this.notaFiscal,
-      this.urlDownloadInvoice});
+  Fatura({
+    this.id,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.assinante,
+    this.empresa,
+    this.cliente,
+    this.status,
+    this.descricao,
+    this.valorServicos,
+    this.itemListaServico,
+    this.codigoTributarioMunicipio,
+    this.codigoCnae,
+    this.formaRecebimento,
+    this.meioPagamento,
+    this.dataEmissao,
+    this.dataVencimento,
+    this.dataPagamento,
+    this.observacoes,
+    this.motivo,
+    this.efetiva,
+    this.servicosCount,
+    this.formaRecebimentoId,
+    this.empresaId,
+    this.clienteId,
+    this.meioPagamentoId,
+    this.servicos,
+    this.arquivoXml,
+    this.arquivoPdf,
+  });
 
   String get dataEmissaoFormatada {
     return DateFormatUtils.yMMMMd(dataEmissao);
@@ -96,23 +107,7 @@ class Fatura extends Model {
   }
 
   String get formattedCountServicos {
-    return "${servicos?.length ?? 0} serviços";
-  }
-
-  String get urlDownloadNotaXML {
-    return this.notaFiscal != null ? this.notaFiscal.urlDownloadXml : null;
-  }
-
-  String get urlDownloadNotaPDF {
-    return this.notaFiscal != null ? this.notaFiscal.urlDownloadPdf : null;
-  }
-
-  bool get hasNotaFiscal {
-    return this.notaFiscal != null;
-  }
-
-  bool get isNotaAutorizada {
-    return this.hasNotaFiscal && this.notaFiscal.nfseStatus == "AUTORIZADO";
+    return '${servicos?.length ?? 0} serviços';
   }
 
   bool get isFaturado {
@@ -136,8 +131,8 @@ class Fatura extends Model {
 
   bool get isError {
     return [
-      FaturaStatus.ERROR_CANCELAMENTO,
-      FaturaStatus.ERROR,
+      FaturaStatus.ERRO_CANCELAMENTO,
+      FaturaStatus.ERRO,
     ].contains(statusEnum);
   }
 
@@ -147,22 +142,22 @@ class Fatura extends Model {
 
   FaturaStatus get statusEnum {
     switch (status) {
-      case "FATURADO":
+      case 'FATURADO':
         return FaturaStatus.FATURADO;
-      case "NAO_FATURADO":
+      case 'NAO_FATURADO':
         return FaturaStatus.NAO_FATURADO;
-      case "FATURAMENTO_SOLICITADO":
+      case 'FATURAMENTO_SOLICITADO':
         return FaturaStatus.FATURAMENTO_SOLICITADO;
-      case "CANCELAMENTO_SOLICITADO":
+      case 'CANCELAMENTO_SOLICITADO':
         return FaturaStatus.CANCELAMENTO_SOLICITADO;
-      case "ERROR_FATURAMENTO":
-        return FaturaStatus.ERROR_FATURAMENTO;
-      case "ERROR_CANCELAMENTO":
-        return FaturaStatus.ERROR_CANCELAMENTO;
-      case "CANCELADO":
+      case 'ERROR_FATURAMENTO':
+        return FaturaStatus.ERRO_FATURAMENTO;
+      case 'ERROR_CANCELAMENTO':
+        return FaturaStatus.ERRO_CANCELAMENTO;
+      case 'CANCELADO':
         return FaturaStatus.CANCELADO;
-      case "ERROR":
-        return FaturaStatus.ERROR;
+      case 'ERROR':
+        return FaturaStatus.ERRO;
       default:
         return FaturaStatus.NAO_FATURADO;
     }
@@ -170,24 +165,24 @@ class Fatura extends Model {
 
   String get statusLabel {
     switch (status) {
-      case "FATURADO":
-        return "Faturado";
-      case "NAO_FATURADO":
-        return "Não faturado";
-      case "FATURAMENTO_SOLICITADO":
-        return "Faturamento solicitado";
-      case "CANCELAMENTO_SOLICITADO":
-        return "Cancelamento solicitado";
-      case "ERROR_FATURAMENTO":
-        return "Erro no faturamento";
-      case "ERROR_CANCELAMENTO":
-        return "Erro no cancelamento";
-      case "CANCELADO":
-        return "Cancelado";
-      case "ERROR":
-        return "Error";
+      case 'FATURADO':
+        return 'Faturado';
+      case 'NAO_FATURADO':
+        return 'Não faturado';
+      case 'FATURAMENTO_SOLICITADO':
+        return 'Faturamento solicitado';
+      case 'CANCELAMENTO_SOLICITADO':
+        return 'Cancelamento solicitado';
+      case 'ERRO_FATURAMENTO':
+        return 'Erro no faturamento';
+      case 'ERRO_CANCELAMENTO':
+        return 'Erro no cancelamento';
+      case 'CANCELADO':
+        return 'Cancelado';
+      case 'ERRO':
+        return 'Error';
       default:
-        return "Não definido";
+        return 'Não definido';
     }
   }
 
@@ -196,14 +191,14 @@ class Fatura extends Model {
       case FaturaStatus.FATURADO:
         return FaturaStyle(icon: Icons.check_circle, color: Color(0xFF12C869));
       case FaturaStatus.FATURAMENTO_SOLICITADO:
-        return FaturaStyle(icon: Icons.query_builder, color: Color(0xFFFFBB00));
+        return FaturaStyle(icon: Icons.query_builder_sharp, color: Color(0xFFFFBB00));
       case FaturaStatus.CANCELAMENTO_SOLICITADO:
         return FaturaStyle(icon: Icons.remove_circle, color: Color(0xFF77869E));
       case FaturaStatus.CANCELADO:
         return FaturaStyle(icon: Icons.remove_circle, color: Color(0xFF39404A));
-      case FaturaStatus.ERROR_FATURAMENTO:
-      case FaturaStatus.ERROR_CANCELAMENTO:
-      case FaturaStatus.ERROR:
+      case FaturaStatus.ERRO_FATURAMENTO:
+      case FaturaStatus.ERRO_CANCELAMENTO:
+      case FaturaStatus.ERRO:
         return FaturaStyle(icon: Icons.error, color: Color(0xFFDF5060));
       case FaturaStatus.TODOS:
       case FaturaStatus.NAO_FATURADO:
@@ -222,10 +217,12 @@ class Fatura extends Model {
     cliente = json['cliente'] != null ? new Cliente.fromJson(json['cliente']) : null;
     status = json['status'];
     descricao = json['descricao'];
-    valorServicos = double.tryParse(json['valor_servicos'].toString()); // is double ? temp : double.parse(temp.toString())
+    valorServicos =
+        double.tryParse(json['valor_servicos'].toString()); // is double ? temp : double.parse(temp.toString())
     codigoTributarioMunicipio = json['codigo_tributario_municipio'];
     codigoCnae = json['codigo_cnae'];
-    formaRecebimento = json['forma_recebimento'] != null ? new FormaRecebimento.fromJson(json['forma_recebimento']) : null;
+    formaRecebimento =
+        json['forma_recebimento'] != null ? new FormaRecebimento.fromJson(json['forma_recebimento']) : null;
     meioPagamento = json['meio_pagamento'] != null ? new MeioPagamento.fromJson(json['meio_pagamento']) : null;
     dataEmissao = json['data_emissao'];
     dataVencimento = json['data_vencimento'];
@@ -244,10 +241,9 @@ class Fatura extends Model {
         servicos.add(new Servico.fromJson(v));
       });
     }
-
-    notaFiscal = json['nota_fiscal'] != null ? new NotaFiscal.fromJson(json['nota_fiscal']) : null;
-
-    urlDownloadInvoice = json['url_download_invoice'];
+    //notaFiscal = json['nota_fiscal'] != null ? new NotaFiscal.fromJson(json['nota_fiscal']) : null;
+    arquivoXml = json['arquivo_xml'];
+    arquivoPdf = json['arquivo_pdf'];
   }
 
   Map<String, dynamic> toJson() {
@@ -303,15 +299,15 @@ class Fatura extends Model {
     if (this.servicos != null) {
       data['servicos'] = this.servicos.map((v) => v.toJson()).toList();
     }
-    if (this.notaFiscal != null) {
-      data['nota_fiscal'] = this.notaFiscal.toJson();
-    }
-    data['url_download_invoice'] = this.urlDownloadInvoice;
+    data['arquivo_pdf'] = this.arquivoPdf;
+    data['arquivo_xml'] = this.arquivoXml;
+
     return data;
   }
 }
 
-class FaturasPorMes {
+class FaturasPorMes extends Model{
+
   String mes;
   String ano;
   int total;
@@ -330,13 +326,15 @@ class FaturasPorMes {
   FaturasPorMes({this.mes, this.total, this.valor});
 
   FaturasPorMes.fromJson(Map<String, dynamic> json) {
-    mes = json['mes'].toString().padLeft(2,'0');
+    mes = json['mes'].toString().padLeft(2, '0');
     ano = json['ano'].toString();
     total = int.parse(json['total'].toString());
     valor = double.parse(json['valor'].toString());
 
-    qtdeServicoFaturado = json['qtde_servico_faturado'] != null ? int.parse(json['qtde_servico_faturado'].toString()) : 0;
-    qtdeServicoNaoFaturado = json['qtde_servico_nao_faturado'] != null ? int.parse(json['qtde_servico_nao_faturado'].toString()) : 0;
+    qtdeServicoFaturado =
+        json['qtde_servico_faturado'] != null ? int.parse(json['qtde_servico_faturado'].toString()) : 0;
+    qtdeServicoNaoFaturado =
+        json['qtde_servico_nao_faturado'] != null ? int.parse(json['qtde_servico_nao_faturado'].toString()) : 0;
   }
 
   DateTime get date {
@@ -352,7 +350,7 @@ class FaturasPorMes {
   }
 
   String _formatDate(DateTime dateTime) {
-    return DateFormat("yyyy-MM-dd").format(dateTime).toString();
+    return DateFormat('yyyy-MM-dd').format(dateTime).toString();
   }
 
   String get firstDayOfMonthFormatted {
@@ -372,7 +370,7 @@ class FaturasPorMes {
   }
 
   String get formattedTotal {
-    return "$total notas cadastradas";
+    return '$total notas cadastradas';
   }
 
   String get formattedValor {
