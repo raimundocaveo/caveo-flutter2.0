@@ -31,8 +31,7 @@ class _FaturaReviewState extends State<FaturaReview> {
 
   Widget _buildFloatingActionButton(BuildContext context) {
     Fatura fatura = widget.fatura;
-    //bool showCancelButton = (fatura.hasNotaFiscal && fatura.isNotaAutorizada);
-    bool showCancelButton = (fatura.status == 'FATURADO');
+    bool showCancelButton = (fatura.status == 'FATURADO' || fatura.status == 'FATURAMENTO_SOLICITADO');
     bool buttonVisible = widget.enableSubmit || showCancelButton;
 
     if (buttonVisible) {
@@ -61,7 +60,7 @@ class _FaturaReviewState extends State<FaturaReview> {
 
   Widget _buildCancelButton(BuildContext context, Fatura fatura) {
     return RoundedButton(
-        label: "Cancelar Nota Fiscal",
+        label: fatura.status == 'FATURAMENTO_SOLICITADO' ? "Cancelar Solicitação" :  "Cancelar Nota Fiscal",
         onPressed: () {
           if (!fatura.isCancelado) {
             showModalBottomSheet(
