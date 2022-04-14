@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
 import '../../../../shared/components/rounded_button.dart';
+import '../../../../shared/components/toast.dart';
 import '../../../../shared/models/servico_model.dart';
 import '../../../../shared/utils/app_text_styles.dart';
 import '../../../../shared/utils/currency _input_formatter.dart';
@@ -408,7 +409,10 @@ class PlantaoRecorrenciaCadastroState extends State<PlantaoRecorrenciaCadastro> 
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         child: RoundedButton(
           label: 'Registrar',
-          onPressed: () {},
+          onPressed: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+                ToastAlerts.alertMessage(message: 'Funcionalidade em desenvolvimento'));
+          },
         ),
       ),
     );

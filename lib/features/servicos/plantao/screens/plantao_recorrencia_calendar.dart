@@ -160,7 +160,7 @@ class PlantaoRecorrenciaCalendarState extends State<PlantaoRecorrenciaCalendar> 
             onRangeSelected: _onRangeSelected,
             calendarFormat: _calendarFormat,
             daysOfWeekStyle:
-                DaysOfWeekStyle(weekdayStyle: TextStyles.labelReviews, weekendStyle: TextStyles.labelReviews),
+            DaysOfWeekStyle(weekdayStyle: TextStyles.labelReviews, weekendStyle: TextStyles.labelReviews),
             headerStyle: HeaderStyle(
               titleTextStyle: TextStyles.appbarTextDark,
               titleCentered: true,

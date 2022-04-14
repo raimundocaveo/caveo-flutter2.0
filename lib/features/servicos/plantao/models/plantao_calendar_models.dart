@@ -1,5 +1,6 @@
 
 import 'dart:collection';
+import 'dart:ui';
 
 import 'package:table_calendar/table_calendar.dart';
 
@@ -7,8 +8,9 @@ class Event {
   final String title;
   final String price;
   final String status;
+  final Color color;
 
-  const Event(this.title, this.price, this.status);
+  const Event(this.title, this.price, this.status, this.color);
 
   @override
   String toString() => title;
@@ -19,7 +21,7 @@ final kEvents = LinkedHashMap<DateTime, List<Event>>(
   hashCode: getHashCode,
 )..addAll(_kEventSource);
 
-final _kEventSource = {kToday : [Event('Plantao Marcio', 'R\$ 1.230,00', 'PAGO')]};
+final _kEventSource = {kToday : [Event('Plantão ', 'R\$ 1.230,00', 'PAGO', Color(0xff44c664))]};
 
 int getHashCode(DateTime key) {
   return key.day * 1000000 + key.month * 10000 + key.year;
