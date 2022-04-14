@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../../../../components/form_view.dart';
-import '../../../../components/tipo_button.dart';
-import '../../../../models/servico_model.dart';
-import '../../../../services/tipo_service.dart';
-import '../servico_cliente_form.dart';
+import '../../../../shared/components/form_view.dart';
+import '../../../../shared/components/tipo_button.dart';
+import '../../../../shared/models/servico_model.dart';
+import '../../../../shared/screens/forms/servico/servico_cliente_form.dart';
 import 'plantao_recorrencia_calendar.dart';
 
 class PlantaoRecorrenciaSelecao extends StatefulWidget {

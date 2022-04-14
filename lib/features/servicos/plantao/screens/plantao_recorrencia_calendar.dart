@@ -1,14 +1,13 @@
-import 'package:caveo/shared/screens/forms/servico/plantao/plantao_recorrencia_cadastro.dart';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-import '../../../../components/form_view.dart';
-import '../../../../components/tipo_button.dart';
-import '../../../../models/servico_model.dart';
-import '../../../../utils/app_text_styles.dart';
-import '../../../../utils/gradients.dart';
-import '../../../../utils/plantao_utils/plantao_calendar_utils.dart';
-import '../servico_cliente_form.dart';
+import '../../../../shared/models/servico_model.dart';
+import '../../../../shared/screens/forms/servico/servico_cliente_form.dart';
+import '../../../../shared/utils/app_text_styles.dart';
+import '../../../../shared/utils/gradients.dart';
+
+import '../models/plantao_calendar_models.dart';
+import 'plantao_recorrencia_cadastro.dart';
 
 class PlantaoRecorrenciaCalendar extends StatefulWidget {
   final Servico servico;
@@ -182,40 +181,58 @@ class PlantaoRecorrenciaCalendarState extends State<PlantaoRecorrenciaCalendar> 
                 itemCount: value.length,
                 itemExtent: 80,
                 itemBuilder: (context, index) {
-                  return Container(
-                    margin: const EdgeInsets.symmetric(
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(
                       horizontal: 12.0,
                       vertical: 4.0,
                     ),
-                    decoration: _EventsContainerDecoration(context),
-                    child: ListTile(
-                      dense: true,
-                      onTap: () => print('${value[index]}'),
-                      title: Text(
-                        '${value[index]}',
-                        style: TextStyles.labelPricePlantao,
-                      ),
-                      subtitle: Text('Local'),
-                      trailing: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            value[index].price,
-                            style: TextStyles.labelPricePlantao,
-                          ),
-                          Container(
-                              decoration: BoxDecoration(
-                                  color: value[index].status == 'PENDENTE' ? Colors.red : Colors.green,
-                                  borderRadius: BorderRadius.all(Radius.circular(5))),
-                              child: Padding(
-                                padding: const EdgeInsets.all(5.0),
-                                child: Text(
-                                  value[index].status,
-                                  style: TextStyles.labelStatusPlantao,
+                    child: Column(
+                      children: [
+                        Container(
+                          decoration: _EventsContainerDecoration(context),
+                          child: ListTile(
+                            dense: true,
+                            onTap: () => print('${value[index]}'),
+                            title: Text(
+                              '${value[index]}',
+                              style: TextStyles.labelPricePlantao,
+                            ),
+                            subtitle: Text('Local'),
+                            trailing: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  value[index].price,
+                                  style: TextStyles.labelPricePlantao,
                                 ),
-                              )),
-                        ],
-                      ),
+                                Container(
+                                  decoration: BoxDecoration(
+                                      color: value[index].status == 'PENDENTE' ? Colors.red : Colors.green,
+                                      borderRadius: BorderRadius.all(Radius.circular(5))),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(5.0),
+                                    child: Text(
+                                      value[index].status,
+                                      style: TextStyles.labelStatusPlantao,
+                                    ),
+                                  ),
+                                ),
+
+                              ],
+                            ),
+                          ),
+                        ),
+                        Container(
+                          decoration: BoxDecoration(
+                            color: value[index].color,
+                            borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(12),
+                              bottomRight: Radius.circular(12),
+                            ),
+                          ),
+                          height: 8,
+                        ),
+                      ],
                     ),
                   );
                 },
@@ -257,6 +274,9 @@ class PlantaoRecorrenciaCalendarState extends State<PlantaoRecorrenciaCalendar> 
   }
 
   BoxDecoration _EventsContainerDecoration(BuildContext context) {
-    return BoxDecoration(color: Theme.of(context).hoverColor, borderRadius: BorderRadius.all(Radius.circular(12)));
+    return BoxDecoration(color: Theme.of(context).hoverColor,     borderRadius: BorderRadius.only(
+      topLeft: Radius.circular(12),
+      topRight: Radius.circular(12),
+    ),);
   }
 }
