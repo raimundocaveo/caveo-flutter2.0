@@ -70,7 +70,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   }
 
   Widget _buildSubmitButton(BuildContext context) {
-    final disabled = observacoes.isEmpty;
+    final disabled = false;
 
     return Container(
       padding: EdgeInsets.only(left: 32),
@@ -80,7 +80,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
           onPressed: () {
             _formKey.currentState.validate();
             _formKey.currentState.save();
-            if (observacoes.isNotEmpty) nextStep(context, observacoes);
+            nextStep(context, observacoes);
           }),
     );
   }

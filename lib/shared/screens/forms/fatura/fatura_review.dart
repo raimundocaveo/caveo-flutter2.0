@@ -6,6 +6,8 @@ import 'package:caveo/shared/screens/forms/fatura/fatura_submit_action.dart';
 import 'package:caveo/shared/screens/forms/fatura/fatura_view.dart';
 import 'package:flutter/material.dart';
 
+import '../../../utils/date_format_utils.dart';
+
 class FaturaReview extends StatefulWidget {
   final Fatura fatura;
   final bool enableSubmit;
@@ -59,6 +61,8 @@ class _FaturaReviewState extends State<FaturaReview> {
   }
 
   Widget _buildCancelButton(BuildContext context, Fatura fatura) {
+    bool isExpired = DateFormatUtils.month(fatura.dataEmissao) != DateFormatUtils.month(DateTime.now().toString());
+
     return RoundedButton(
         label: fatura.status == 'FATURAMENTO_SOLICITADO' ? "Cancelar Solicitação" :  "Cancelar Nota Fiscal",
         onPressed: () {
@@ -68,13 +72,13 @@ class _FaturaReviewState extends State<FaturaReview> {
                 context: context,
                 elevation: 32,
                 builder: (BuildContext bc) {
-                  return FaturaCancelamentoAction(fatura: fatura);
+                  return FaturaCancelamentoAction(fatura: fatura, isExpired: isExpired);
                 });
           }
         },
         flat: true,
-        flatColor: Color(0xFFDF5060),
-        flatBorderColor: Color(0xFFDF5060),
+        flatColor: isExpired ? Color(0xFFE88E97) : Color(0xFFDF5060),
+        flatBorderColor: isExpired ? Color(0xFFE88E97) : Color(0xFFDF5060),
         flatTextColor: Colors.white);
   }
 }

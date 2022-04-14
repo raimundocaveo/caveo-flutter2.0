@@ -9,15 +9,16 @@ import 'package:provider/provider.dart';
 import '../../../services/auth_service.dart';
 import '../../../utils/app_text_styles.dart';
 import '../../../utils/launch_url.dart';
+import '../../faturas/fatura_list.dart';
 
 class FaturaCancelamentoAction extends StatefulWidget {
   final Fatura fatura;
+  final bool isExpired;
 
-  const FaturaCancelamentoAction({Key key, this.fatura}) : super(key: key);
+  const FaturaCancelamentoAction({Key key, this.fatura, this.isExpired}) : super(key: key);
 
   @override
-  _FaturaCancelamentoActionState createState() =>
-      _FaturaCancelamentoActionState();
+  _FaturaCancelamentoActionState createState() => _FaturaCancelamentoActionState();
 }
 
 class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
@@ -74,58 +75,78 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
   }
 
   Widget _buildTitle(BuildContext context) {
-    return Text("Cancelar nota fiscal",
-        style: TextStyles.titleLogin);
+    return widget.isExpired ? Text("Atenção", style: TextStyles.titleLogin) :  Text("Cancelar nota fiscal", style: TextStyles.titleLogin);
   }
 
   Widget _buildMessage(BuildContext context) {
-    return RichText(
-      textAlign: TextAlign.center,
-      text: TextSpan(
-          text: 'Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em ',
-          style: TextStyles.labelReviews,
-          children: <TextSpan>[
-            TextSpan(text: ' contato ',
-                style: TextStyles.labelDestaque,
-                recognizer: TapGestureRecognizer()
-                  ..onTap = () async {
-                    AuthService suporte = Provider.of<AuthService>(context, listen: false);
-                    await suporte.whatsAppNumber().then((res) =>  LaunchUrl.launchInBrowser(res),);
-                  }
-            ),
-            TextSpan(text: 'com nosso suporte.', style: TextStyles.labelReviews),
-          ]
-      ),
-    );
-
+    if (widget.isExpired) {
+      return Text(
+        'O cancelamento só pode ser solicitado até o último dia do mês da emissão da nota fiscal.',
+        style: TextStyles.labelReviews,
+        textAlign: TextAlign.center,
+      );
+    } else {
+      return RichText(
+        textAlign: TextAlign.center,
+        text: TextSpan(
+            text: 'Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em ',
+            style: TextStyles.labelReviews,
+            children: <TextSpan>[
+              TextSpan(
+                  text: ' contato ',
+                  style: TextStyles.labelDestaque,
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () async {
+                      AuthService suporte = Provider.of<AuthService>(context, listen: false);
+                      await suporte.whatsAppNumber().then(
+                            (res) => LaunchUrl.launchInBrowser(res),
+                          );
+                    }),
+              TextSpan(text: 'com nosso suporte.', style: TextStyles.labelReviews),
+            ]),
+      );
+    }
   }
 
   Widget _buildActionButton(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: RoundedButton(
-            label: "Sim, desejo",
-            flat: true,
-            flatColor: Color(0xFFDF5060),
-            flatBorderColor: Color(0xFFDF5060),
-            flatTextColor: Colors.white,
-            onPressed: () {
-              sendAction(context);
-            },
+    if (widget.isExpired) {
+      return Row(
+        children: [
+          Expanded(
+            child: RoundedButton(
+              label: "Ok",
+              onPressed: () => Navigator.pop(context),
+            ),
           ),
-        ),
-        SizedBox(
-          width: 16,
-        ),
-        Expanded(
-          child: RoundedButton(
-            label: "Não",
-            onPressed: () => Navigator.pop(context),
+        ],
+      );
+    } else {
+      return Row(
+        children: [
+          Expanded(
+            child: RoundedButton(
+              label: "Sim, desejo",
+              flat: true,
+              flatColor: Color(0xFFDF5060),
+              flatBorderColor: Color(0xFFDF5060),
+              flatTextColor: Colors.white,
+              onPressed: () {
+                sendAction(context);
+              },
+            ),
           ),
-        ),
-      ],
-    );
+          SizedBox(
+            width: 16,
+          ),
+          Expanded(
+            child: RoundedButton(
+              label: "Não",
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
+        ],
+      );
+    }
   }
 
   void sendAction(BuildContext context) async {
