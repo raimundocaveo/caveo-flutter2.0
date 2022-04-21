@@ -80,7 +80,7 @@ class ServicoSubtipoFormState extends State<ServicoSubtipoForm> {
         itemCount: snapshot.data.length,
         itemBuilder: (BuildContext context, int index) {
           return TipoButton(
-            icon: TipoIcons.icon[service.state[index].descricao],
+            icon: TipoIcons.icon[service.state[index].descricao] ?? TipoIcons.icon['Plantão'],
             descricao: service.state[index].descricao,
             onPressed: () async {
               selected(service.state[index]);
