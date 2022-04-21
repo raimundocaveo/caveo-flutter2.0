@@ -1,23 +1,26 @@
 import 'package:flutter/material.dart';
 
-import '../../features/servicos/plantao/screens/plantao_recorrencia_calendar.dart';
 import '../icons/caveo_icons_icons.dart';
+import '../models/servico_model.dart';
+import '../models/subtipo_model.dart';
+import '../models/tipo_model.dart';
 import '../screens/forms/empresa/empresa_form.dart';
 import '../screens/forms/fatura/faturar_form.dart';
+import '../screens/forms/servico/plantao/calendar_view.dart';
 import '../screens/forms/servico/servico_tipo_form.dart';
-import '../screens/main_actions.dart';
+import 'main_actions.dart';
 import '../utils/check_function.dart';
 
 class FloatingButtonCaveo extends StatelessWidget {
-  FloatingButtonCaveo({Key key}) : super(key: key);
+  const FloatingButtonCaveo({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: FloatingActionButton(
-        shape: CircleBorder(side: BorderSide(width: 4.0, color: const Color(0xffE9EEF6))),
-        child: Icon(
+        shape: const CircleBorder(side: BorderSide(width: 4.0, color:  Color(0xffE9EEF6))),
+        child: const Icon(
           CaveoIcons.logo,
           color: Color(0xff65E37C),
         ),
@@ -51,7 +54,15 @@ class FloatingButtonCaveo extends StatelessWidget {
                           final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                           if (checkHasEmpresaSet) {
                             await Navigator.pushReplacement(
-                                context, MaterialPageRoute(builder: (context) => PlantaoRecorrenciaCalendar()));
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => PlantaoRecorrenciaCalendar(
+                                  servico: Servico(
+                                    tipo: Tipo(descricao: 'Plantão', id: '3'),
+                                  ),
+                                ),
+                              ),
+                            );
                           } else {
                             await Navigator.pushReplacement(
                                 context, MaterialPageRoute(builder: (context) => EmpresaForm()));

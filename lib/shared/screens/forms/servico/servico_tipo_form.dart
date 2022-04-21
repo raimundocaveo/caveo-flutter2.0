@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../features/servicos/plantao/screens/plantao_recorrencia_calendar.dart';
 import '../../../components/empty_state.dart';
 import '../../../components/error_state.dart';
 import '../../../components/form_view.dart';
@@ -11,6 +10,7 @@ import '../../../models/tipo_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/tipo_service.dart';
 import '../../../utils/tipo_icon_map.dart';
+import 'plantao/calendar_view.dart';
 import 'servico_cliente_form.dart';
 
 class ServicoTipoForm extends StatefulWidget {

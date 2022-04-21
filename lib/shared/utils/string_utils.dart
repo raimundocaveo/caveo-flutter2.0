@@ -17,7 +17,7 @@ class StringUtils {
     return "${value[0].toUpperCase()}${value.substring(1)}";
   }
 
-  static String getTheFirstTwoWordsOfASentence(String sentence) {
+  static String getTheFirstTwoWordsOfASentence(String sentence, int size) {
     final words = sentence.split(' ');
 
     if (words.length == 1) return words.first;

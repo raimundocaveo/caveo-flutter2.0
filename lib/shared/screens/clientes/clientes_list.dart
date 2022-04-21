@@ -4,11 +4,10 @@ import 'package:provider/provider.dart';
 import '../../components/cliente_button.dart';
 import '../../components/empty_state.dart';
 import '../../models/cliente_model.dart';
-import '../../repositories/query_parameters.dart';
 import '../../services/cliente_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
-import '../cliente_detail.dart';
+import 'cliente_detail.dart';
 import '../forms/cliente/cliente_form.dart';
 
 class ClientesList extends StatefulWidget {

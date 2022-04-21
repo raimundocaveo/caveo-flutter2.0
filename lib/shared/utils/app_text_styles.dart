@@ -57,6 +57,14 @@ class TextStyles {
       color: Colors.white,
       fontSize: 18);
 
+  static final poppinsWhite15 =  TextStyle(
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+      color: Colors.white,
+      fontSize: 15);
+
+
+
   static final appbarTextDark =  TextStyle(
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
@@ -188,7 +196,7 @@ class TextStyles {
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w600,
       color:  Colors.white,
-      fontSize: 12);
+      fontSize: 10);
 
   static final labelPricePlantao =  TextStyle(
       fontFamily: 'Segoe',

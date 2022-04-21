@@ -10,14 +10,17 @@ import '../../../models/servico_model.dart';
 import '../../../services/servico_service.dart';
 import '../../../utils/alert_utils.dart';
 import '../../../utils/app_text_styles.dart';
+import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../../utils/tipo_icon_map.dart';
 import '../../servicos/servicos_main.dart';
 
 class ServicoReview extends StatefulWidget {
-  const ServicoReview({Key key, this.servico, this.enableSubmit = true}) : super(key: key);
   final Servico servico;
   final bool enableSubmit;
+
+  const ServicoReview({Key key, this.servico, this.enableSubmit = true}) : super(key: key);
+
 
   @override
   ServicoReviewState createState() => ServicoReviewState();
@@ -37,7 +40,7 @@ class ServicoReviewState extends State<ServicoReview> {
             _buildReviewHeader(),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0),
-              child:  Divider(),
+              child: Divider(),
             ),
             _buildReviewBody(),
             const Spacer(),
@@ -59,15 +62,16 @@ class ServicoReviewState extends State<ServicoReview> {
       final service = Provider.of<ServicoService>(context, listen: false);
 
       try {
-        Servico servico = widget.servico;
-
+        final servico = widget.servico;
         final response = await service.create(servico);
+
         if (response.ok) {
           setState(() {
             submitProgress = false;
             loadingBar.dismiss();
           });
-          Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => ServicosMain()), (r) => r.isFirst);
+          Navigator.pushAndRemoveUntil(
+              context, MaterialPageRoute(builder: (context) => ServicosMain()), (r) => r.isFirst);
           notifySuccess(context);
         }
       } catch (e) {
@@ -111,7 +115,8 @@ class ServicoReviewState extends State<ServicoReview> {
             ? FittedBox(
                 child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
               )
-            : Text('Registrar', style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white, fontSize: 16.0)),
+            : Text('Registrar',
+                style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white, fontSize: 16.0)),
         startColor: Theme.of(context).primaryColor,
         endColor: Theme.of(context).colorScheme.secondary,
         onPressed: () async {
@@ -131,18 +136,22 @@ class ServicoReviewState extends State<ServicoReview> {
       subtipoTitle = 'Outros';
     }
 
+    print('bateu aqui');
+    print(widget.servico.subtipo.descricao);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _buildReviewItem(title: 'Hospital', value: widget.servico.cliente.nome),
-          _buildReviewItem(title: 'Serviço', value: widget.servico.descricao),
+          _buildReviewItem(title: 'Serviço', value: widget.servico.descricao ?? ''),
           _buildReviewItem(title: 'Paciente', value: widget.servico.paciente),
           subtipoTitle != 'Outros'
-              ? _buildReviewItem(title: subtipoTitle, value: widget.servico.subtipo?.descricao)
-              : SizedBox(),
-          _buildReviewItem(title: 'Observações', value: widget.servico.observacoes)
+              ? _buildReviewItem(title: subtipoTitle, value: widget.servico.subtipo.descricao ?? '')
+              : const SizedBox(),
+          _buildReviewItem(title: 'Observações', value: widget.servico.observacoes),
+          _buildReviewItem(title: 'Valor', value: CurrencyFormat.money(widget.servico.valorServico) ?? ''),
+          _buildReviewItem(title: 'Cor', value: widget.servico.cor ?? '')
         ],
       ),
     );
@@ -162,7 +171,10 @@ class ServicoReviewState extends State<ServicoReview> {
               ),
               const SizedBox(width: 36.0),
               Flexible(
-                child: _buildReviewItem(title: 'Tipo de serviço', value: widget.servico.tipo.descricao, icon: TipoIcons.icon[widget.servico.tipo.descricao]),
+                child: _buildReviewItem(
+                    title: 'Tipo de serviço',
+                    value: widget.servico.tipo.descricao ?? 'asd',
+                    icon: TipoIcons.icon[widget.servico.tipo.descricao  ?? 'asdasd']),
               )
             ],
           ),
@@ -179,12 +191,22 @@ class ServicoReviewState extends State<ServicoReview> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title, style: TextStyles.labelReviews),
-
             Row(
               children: [
                 ..._buildRowIcon(icon),
                 Flexible(
-                  child: Text(value,style: TextStyles.labelOptionDialog),
+                  child: title == 'Cor'
+                      ? Container(
+                          width: 80,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            color: Color(int.parse(value)),
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                          ),
+                        )
+                      : Text(value, style: TextStyles.labelOptionDialog),
                 ),
               ],
             ),

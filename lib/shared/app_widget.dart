@@ -5,10 +5,10 @@ import 'package:provider/provider.dart';
 
 import 'routes/app_routes.dart';
 import 'screens/auth/login.dart';
-import 'screens/main_view.dart';
-import 'screens/onboarding.dart';
-import 'screens/profile/profile_page.dart';
-import 'screens/splash.dart';
+import 'screens/home/main_view.dart';
+import 'screens/onboarding/onboarding.dart';
+import 'screens/menu/profile_page.dart';
+import 'screens/splash/splash.dart';
 import 'services/auth_service.dart';
 import 'services/storage_service.dart';
 

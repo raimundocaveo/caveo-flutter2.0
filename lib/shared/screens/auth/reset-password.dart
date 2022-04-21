@@ -8,7 +8,7 @@ import '../../components/toast.dart';
 import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/input.dart';
-import '../main_view.dart';
+import '../home/main_view.dart';
 
 class ResetPassword extends StatefulWidget {
   const ResetPassword({Key key}) : super(key: key);

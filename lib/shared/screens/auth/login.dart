@@ -8,7 +8,7 @@ import '../../utils/app_text_styles.dart';
 import '../../utils/input.dart';
 import '../../utils/validators.dart';
 import '../forms/registro/registro_form.dart';
-import '../main_view.dart';
+import '../home/main_view.dart';
 import 'reset-password.dart';
 
 class Login extends StatefulWidget {

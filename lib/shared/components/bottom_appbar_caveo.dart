@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../icons/caveo_icons_icons.dart';
-import '../routes/app_routes.dart';
-import '../screens/main_view.dart';
 import '../utils/app_text_styles.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {

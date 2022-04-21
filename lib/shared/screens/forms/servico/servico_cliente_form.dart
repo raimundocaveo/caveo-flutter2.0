@@ -19,7 +19,7 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
   Widget build(BuildContext context) {
     return  ClienteFormSelect(
       pageTitle: 'Serviços',
-      tipoPessoa: widget.servico.tipo.tipoPessoa,
+      tipoPessoa: widget.servico.tipo.tipoPessoa ?? 'TODAS',
       onSelected: onClienteSelected,
     );
   }

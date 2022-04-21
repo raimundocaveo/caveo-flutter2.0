@@ -128,7 +128,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
         borderRadius: BorderRadius.circular(15.0),
       ),
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 16, right: 10, left: 10),
+        padding: const EdgeInsets.only(bottom: 16, right: 30, left: 30),
         child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           _buildHeader(),
           Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {

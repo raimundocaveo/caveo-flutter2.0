@@ -1,5 +1,5 @@
 import 'package:caveo/shared/models/faturamento_analytics_model.dart';
-import 'package:caveo/shared/screens/faturamento/charts/faturamento_por_mes_chart.dart';
+import 'package:caveo/shared/screens/dashboard/charts/faturamento_por_mes_chart.dart';
 import 'package:caveo/shared/utils/text.dart';
 import 'package:flutter/material.dart';
 

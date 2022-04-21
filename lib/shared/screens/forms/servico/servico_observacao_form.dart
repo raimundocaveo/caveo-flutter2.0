@@ -3,6 +3,8 @@ import 'package:caveo/shared/screens/forms/servico/servico_description_form.dart
 import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
 import 'package:flutter/material.dart';
 
+import 'servico_valor_form.dart';
+
 class ServicoObservacaoForm extends ServicoDescriptionForm {
   ServicoObservacaoForm({Key key, this.servico}) : super(key: key);
   final Servico servico;
@@ -17,9 +19,21 @@ class ServicoObservacaoFormState extends ServicoDescriptionFormState {
   void submit() {
     Servico tempServico = widget.servico;
     tempServico.observacoes = fieldController.text;
-    Navigator.push(
+
+    if (widget.servico.tipo.descricao == 'Plantão') {
+      Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) => ServicoReview(servico: tempServico)));
+          builder: (context) => ServicoValorForm(servico: tempServico),
+        ),
+      );
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ServicoReview(servico: tempServico),
+        ),
+      );
+    }
   }
 }

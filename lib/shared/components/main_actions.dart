@@ -43,7 +43,7 @@ class MainActions extends StatelessWidget {
   Widget _buildCloseButton(BuildContext context) {
     return Center(
       child: FloatingActionButton(
-        child: Icon(
+        child: const Icon(
           Icons.close,
           color: Color(0xff65E37C),
         ),
@@ -70,7 +70,7 @@ class MainActions extends StatelessWidget {
         await callback();
       },
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
@@ -82,15 +82,16 @@ class MainActions extends StatelessWidget {
               width: 16,
             ),
             Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(color: Color(0xFFC4E4FE), borderRadius: BorderRadius.circular(8.0)),
-                child: Center(
-                  child: Icon(
-                    action.icon,
-                    color: Color(0xFF3C94E1),
-                  ),
-                )),
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(color: Color(0xFFC4E4FE), borderRadius: BorderRadius.circular(8.0)),
+              child: Center(
+                child: Icon(
+                  action.icon,
+                  color: Color(0xFF3C94E1),
+                ),
+              ),
+            ),
           ],
         ),
       ),

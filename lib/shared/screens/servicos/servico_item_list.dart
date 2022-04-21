@@ -51,7 +51,7 @@ class ServicoItemList extends StatelessWidget {
     final subtitle = [
       if (servico.tipo != null) servico.tipo?.descricao,
       if (servico.subtipo != null) servico.subtipo?.descricao,
-      if (servico.cliente != null) StringUtils.getTheFirstTwoWordsOfASentence(servico.cliente?.nome),
+      if (servico.cliente != null) StringUtils.getTheFirstTwoWordsOfASentence(servico.cliente?.nome, 2),
     ].where((element) => element != null).join(' - ');
 
     return Column(

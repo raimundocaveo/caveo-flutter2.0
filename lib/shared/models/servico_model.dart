@@ -27,9 +27,13 @@ class Servico extends Model {
   String clienteId;
   String tipoId;
   String subtipoId;
+  String cor;
+  double valorServico;
+  String status;
 
   Servico(
       {this.id,
+      this.status,
       this.createdAt,
       this.updatedAt,
       this.deletedAt,
@@ -42,6 +46,8 @@ class Servico extends Model {
       this.tipo,
       this.subtipo,
       this.paciente,
+      this.cor,
+      this.valorServico,
       this.selected});
 
   String get dataFormatada {
@@ -49,44 +55,50 @@ class Servico extends Model {
   }
 
   Servico.fromJson(Map<String, dynamic> json) {
-    // print('DADO JSON:' + json['cliente'].toString());
     id = json['id'].toString();
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     deletedAt = json['deleted_at'];
-    descricao = json['descricao'];
+    descricao = json['descricao'] ?? 'asd';
+    cor = json['cor_referencia'];
+    status = json['status_fatura'];
+    valorServico = json['valor'] != null ? double.parse(json['valor'].toString()) : 0.0;
     observacoes = json['observacoes'];
     data = json['data'];
     paciente = json['nome_paciente'];
     isFaturado = json['is_faturado'] == 1 ? true : false;
-    empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
-    cliente = json['cliente'] != null ? new Cliente.fromJson(json['cliente']) : null;
-    tipo = json['tipo'] != null ? new Tipo.fromJson(json['tipo']) : null;
-    subtipo = json['subtipo'] != null ? new Subtipo.fromJson(json['subtipo']) : null;
+    empresa = json['empresa'] != null ? Empresa.fromJson(json['empresa']) : null;
+    cliente = json['cliente'] != null ? Cliente.fromJson(json['cliente']) : null;
+    tipo = json['tipo'] != null ? Tipo.fromJson(json['tipo']) : null;
+    subtipo = json['subtipo'] != null ? Subtipo.fromJson(json['subtipo']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['deleted_at'] = this.deletedAt;
-    data['descricao'] = this.descricao;
-    data['observacoes'] = this.observacoes;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = id;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    data['deleted_at'] = deletedAt;
+    data['descricao'] = descricao;
+    data['status_fatura'] = status;
+    data['observacoes'] = observacoes;
     data['data'] = this.data;
-    data['is_faturado'] = this.isFaturado;
-    data['nome_paciente'] = this.paciente;
-    if (this.cliente != null) {
-      data['cliente_id'] = this.cliente.id;
+    data['is_faturado'] = isFaturado;
+    data['cor_referencia'] = cor;
+    data['valor'] = valorServico;
+    data['nome_paciente'] = paciente;
+
+    if (cliente != null) {
+      data['cliente_id'] = cliente.id;
     }
-    if (this.tipo != null) {
-      data['tipo_id'] = this.tipo.id;
+    if (tipo != null) {
+      data['tipo_id'] = tipo.id;
     }
-    if (this.subtipo != null) {
-      data['subtipo_id'] = this.subtipo.id;
+    if (subtipo != null) {
+      data['subtipo_id'] = subtipo.id;
     }
-    if (this.empresa != null) {
-      data['empresa_id'] = this.empresa.id;
+    if (empresa != null) {
+      data['empresa_id'] = empresa.id;
     }
     data.removeWhere((key, value) => value == null);
     return data;
@@ -102,12 +114,11 @@ class ServicosPorMes {
 
   ServicosPorMes.fromJson(Map<String, dynamic> json) {
     year = json['ano'].toString();
-    month = json['mes'].toString().padLeft(2,'0');
+    month = json['mes'].toString().padLeft(2, '0');
     total = json['total'];
   }
 
   DateTime get date {
-    // return DateTime.parse(month);
     return DateTime.parse('$year-$month-01');
   }
 
@@ -116,7 +127,7 @@ class ServicosPorMes {
   }
 
   DateTime get lastDayOfMonth {
-    return new DateTime(firstDayOfMonth.year, firstDayOfMonth.month + 1, 0);
+    return DateTime(firstDayOfMonth.year, firstDayOfMonth.month + 1, 0);
   }
 
   String _formatDate(DateTime dateTime) {
@@ -132,11 +143,10 @@ class ServicosPorMes {
   }
 
   String get formattedMonth {
-    // return DateFormatUtils.yMMMM(month);
     return DateFormatUtils.yMMMM('$year-$month-01');
   }
 
-  String get formattedMonthAbbr { 
+  String get formattedMonthAbbr {
     return DateFormatUtils.monthAbbr('$year-$month-01');
   }
 
@@ -145,9 +155,9 @@ class ServicosPorMes {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['month'] = this.month;
-    data['total'] = this.total;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['month'] = month;
+    data['total'] = total;
     return data;
   }
 }
