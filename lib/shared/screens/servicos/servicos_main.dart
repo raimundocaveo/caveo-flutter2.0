@@ -22,7 +22,6 @@ class ServicosMain extends StatefulWidget {
 }
 
 class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixin {
-
   @override
   void initState() {
     CheckFunctions.logoutUserIfNotAuthenticated(context);
@@ -85,7 +84,12 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               );
             }
           } else if (snapshot.hasError) {
-            return Center(child: Text('Tente novamente mais tarde.', style: TextStyles.label6sp,),);
+            return Center(
+              child: Text(
+                'Tente novamente mais tarde.',
+                style: TextStyles.label6sp,
+              ),
+            );
           } else {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -132,7 +136,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataFormatada,
-          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente?.nome ),
+          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente?.nome, 2),
           onPressed: () {
             Navigator.push(
                 context, MaterialPageRoute(builder: (context) => ServicoReview(servico: item, enableSubmit: false)));
@@ -166,12 +170,14 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             subtitleText: item.formattedTotal,
             onPressed: () {
               Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => ServicosList(filterParams: {
-                            'data_before': item.firstDayOfMonthFormatted,
-                            'data_after': item.lastDayOfMonthFormatted,
-                          })));
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ServicosList(filterParams: {
+                    'data_before': item.firstDayOfMonthFormatted,
+                    'data_after': item.lastDayOfMonthFormatted,
+                  }),
+                ),
+              );
             },
           );
         },

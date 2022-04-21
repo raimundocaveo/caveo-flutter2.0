@@ -1,8 +1,11 @@
+import 'dart:collection';
+
 import '../models/servico_model.dart';
 import '../models/servicos/sugestao_servico_model.dart';
 import '../repositories/apiclient.dart';
 import '../repositories/query_parameters.dart';
 import '../repositories/request.dart';
+import '../utils/date_format_utils.dart';
 import 'http_entity_service.dart';
 
 class ServicoService extends HttpEntityService<Servico> {
@@ -27,6 +30,13 @@ class ServicoService extends HttpEntityService<Servico> {
     dynamic response = await client.getSimple(request);
     List<dynamic> rawList = response.data['data'];
     return (rawList.map((item) => fromJson(item)).toList());
+  }
+
+  Future<List<Servico>> fetchCalendario() async {
+    Request request = await prepareRequest('/servico/calendario');
+    dynamic response = await client.getSimple(request);
+    List<dynamic> rawList = response.data['servicos'];
+    return (rawList.map((item) => Servico.fromJson(item)).toList());
   }
 
   Future<List<Servico>> fetchAllServices() async {

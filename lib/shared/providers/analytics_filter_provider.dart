@@ -22,16 +22,14 @@ class AnalyticsFilterProvider extends ChangeNotifier {
 
   Future<void> refresh() async {
     notifyListeners();
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 1));
   }
 
   QueryParameters toQueryParameters() {
     Map<String, dynamic> paramsMap = {};
 
-    // if(this._start != null) paramsMap["start"] = this._start.toIsoMonthString();
-    // if(this._end != null) paramsMap["end"] = this._end.toIsoMonthString();
-    if(this._start != null) paramsMap["start"] = this._start.toIsoDateString();
-    if(this._end != null) paramsMap["end"] = this._end.toIsoDateString();
+    if(this._start != null) paramsMap['start'] = this._start.toIsoDateString();
+    if(this._end != null) paramsMap['end'] = this._end.toIsoDateString();
     
     return QueryParameters(params: paramsMap);
   }

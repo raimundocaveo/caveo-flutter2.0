@@ -13,6 +13,7 @@ import 'services/fatura_service.dart';
 import 'services/ferramenta_service.dart';
 import 'services/forma_recebimento_service.dart';
 import 'services/meio_pagamento_service.dart';
+import 'services/servico_por_status_service.dart';
 import 'services/servico_service.dart';
 import 'services/storage_service.dart';
 import 'services/subtipo_service.dart';
@@ -58,6 +59,10 @@ class AppModule extends StatelessWidget {
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return ServicoService(client: client);
+        }),
+        ChangeNotifierProvider(create: (context) {
+          final client = Provider.of<ApiClient>(context, listen: false);
+          return ServicoPorStatusService(client: client);
         }),
         Provider<FerramentaService>(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);

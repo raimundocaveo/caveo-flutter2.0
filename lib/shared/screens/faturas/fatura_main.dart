@@ -21,16 +21,20 @@ class FaturaMain extends StatefulWidget {
   FaturaMainState createState() => FaturaMainState();
 }
 
-class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
+class FaturaMainState extends State<FaturaMain> {
+  Future fetchPorMes;
+  Future fetchRecentes;
+
   @override
   void initState() {
+    final service = Provider.of<FaturaService>(context, listen: false);
     CheckFunctions.logoutUserIfNotAuthenticated(context);
+    fetchPorMes = service.fetchPorMes();
+    fetchRecentes = service.fetchRecentes();
   }
 
   @override
   Widget build(BuildContext context) {
-    final service = Provider.of<FaturaService>(context, listen: false);
-
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -45,56 +49,49 @@ class FaturaMainState extends State<FaturaMain> with TickerProviderStateMixin {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          listRecentsBuilder(service),
-          Expanded(child: listBuilder(service)),
+          listRecentsBuilder(),
+          Expanded(
+            child: FutureBuilder<List<FaturasPorMes>>(
+                future: fetchPorMes,
+                builder: (context, AsyncSnapshot<List<FaturasPorMes>> snapshot) {
+                  if (snapshot.hasData) {
+                    final items = snapshot.data;
+                    if (items.isNotEmpty) {
+                      return RefreshIndicator(
+                        onRefresh: () async {},
+                        child: _buildServicoButtonList(items),
+                      );
+                    } else {
+                      return EmptyState(
+                        message:
+                            'Parece que você ainda não cadastrou nenhuma fatura. Cadastre alguma fatura para começar.',
+                        onRefresh: () async {},
+                      );
+                    }
+                  } else if (snapshot.hasError) {
+                    return Center(
+                      child: Text(
+                        'Tente novamente mais tarde.',
+                        style: TextStyles.label6sp,
+                      ),
+                    );
+                  } else {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: const <Widget>[CircularProgressIndicator()],
+                    );
+                  }
+                }),
+          ),
         ],
       ),
       bottomNavigationBar: _buildFixedActionButton(),
     );
   }
 
-  // TODO : Componentizar esse tipo de widget
-
-  Widget listBuilder(FaturaService service) {
-    return FutureBuilder<List<FaturasPorMes>>(
-        future: service.fetchPorMes(),
-        builder: (context, AsyncSnapshot<List<FaturasPorMes>> snapshot) {
-          if (snapshot.hasData) {
-            List<FaturasPorMes> items = snapshot.data;
-            if (items.isNotEmpty) {
-              return RefreshIndicator(
-                onRefresh: () async {
-                  await service.refresh();
-                },
-                child: _buildServicoButtonList(items),
-              );
-            } else {
-              return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhuma fatura. Cadastre alguma fatura para começar.',
-                onRefresh: () async {
-                  await service.refresh();
-                },
-              );
-            }
-          } else if (snapshot.hasError) {
-            return Center(
-              child: Text(
-                'Tente novamente mais tarde.',
-                style: TextStyles.label6sp,
-              ),
-            );
-          } else {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: const <Widget>[CircularProgressIndicator()],
-            );
-          }
-        });
-  }
-
-  Widget listRecentsBuilder(FaturaService service) {
+  Widget listRecentsBuilder() {
     return FutureBuilder<List<Fatura>>(
-        future: service.fetchRecentes(),
+        future: fetchRecentes,
         builder: (context, AsyncSnapshot<List<Fatura>> snapshot) {
           if (snapshot.hasData) {
             List<Fatura> items = snapshot.data;

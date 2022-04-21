@@ -15,8 +15,8 @@ class FaturaService extends HttpEntityService<Fatura> {
   }
 
   Future<bool> solicitarCancelamento(Fatura fatura) async {
-    Request request = await prepareRequest("/faturas/${fatura.id}/cancelar");
-    await client.post(request);
+    Request request = await prepareRequest("/fatura/cancelar");
+    await client.patch(request, fatura.id);
     return true;
   }
 

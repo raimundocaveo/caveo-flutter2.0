@@ -32,7 +32,7 @@ class CardButton extends StatelessWidget {
 
   Container _buildCardButton(String descricao, BuildContext context) {
     return Container(
-      height: 54.0,
+      height: 58.0,
       margin: const EdgeInsets.symmetric(vertical: 4.0),
       child: TextButton(
         style: TextButton.styleFrom(

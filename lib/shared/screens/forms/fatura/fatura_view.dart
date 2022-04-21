@@ -8,9 +8,9 @@ import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/fatura_model.dart';
 import '../../../models/forma_recebimento.dart';
 import '../../../models/meio_pagamento.dart';
-import '../../../models/nota_fiscal_modal.dart';
 import '../../../models/servico_model.dart';
 import '../../../utils/app_text_styles.dart';
+import '../../../utils/currency_format.dart';
 import '../../../utils/gradients.dart';
 import '../../../utils/launch_url.dart';
 
@@ -74,26 +74,8 @@ class _FaturaViewState extends State<FaturaView> {
                     children: [
                       _buildHeaderStatus(context),
                       _buildInformations(context),
-                      Padding(
-                        padding: EdgeInsets.all(16),
-                        child: InkWell(
-                          onTap: () => LaunchUrl.launchInBrowser('mailto:caveoapp@gmail.com?subject=Solicitar cancelamento'),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.info,
-                                color: Color(0xFF0090FF),
-                              ),
-                              SizedBox(
-                                width: 8,
-                              ),
-                              Text('Solicitar cancelamento', style: Theme.of(context).textTheme.caption)
-                            ],
-                          ),
-                        ),
-                      ),
                       SizedBox(
-                        height: 50,
+                        height: 70,
                       ),
                     ],
                   ),
@@ -124,16 +106,14 @@ class _FaturaViewState extends State<FaturaView> {
     };
 
     if (widget.fatura.status == 'FATURADO') {
-      //NotaFiscal nota = widget.fatura.notaFiscal;
-      NotaFiscal nota = NotaFiscal(urlDownloadXml: 'mock', urlDownloadPdf: 'mock');
-      if (nota.urlDownloadPdf != null) {
+      if (widget.fatura.arquivoPdf != null) {
         actions.add(_buildHeaderActionItem(context,
-            label: 'PDF', imagePath: 'assets/pdf.png', onPressed: () => doDownload(nota.urlDownloadPdf)));
+            label: 'PDF', imagePath: 'assets/pdf.png', onPressed: () => doDownload(widget.fatura.arquivoPdf)));
       }
 
-      if (nota.urlDownloadXml != null) {
+      if (widget.fatura.arquivoXml != null) {
         actions.add(_buildHeaderActionItem(context,
-            label: 'XML', imagePath: 'assets/xml.png', onPressed: () => doDownload(nota.urlDownloadXml)));
+            label: 'XML', imagePath: 'assets/xml.png', onPressed: () => doDownload(widget.fatura.arquivoXml)));
       }
     }
 
@@ -171,10 +151,6 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   String _getFaturaSubtitleText(Fatura fatura) {
-    if (fatura.isNotaAutorizada) {
-      NotaFiscal nota = fatura.notaFiscal;
-      return "Número: ${nota.nfseNumero ?? "----"}";
-    }
     if (fatura.isCancelado) return 'Cancelamento realizado pelo usuário';
     if (fatura.isError) return fatura.mensagemError;
 
@@ -240,7 +216,7 @@ class _FaturaViewState extends State<FaturaView> {
             ],
           ),
           Text(
-            'R\$ ${widget.fatura?.valorServicos}',
+            CurrencyFormat.money(widget.fatura?.valorServicos),
             style: TextStyles.labelDestaqueValor,
           ),
         ],
@@ -266,7 +242,7 @@ class _FaturaViewState extends State<FaturaView> {
       lines.add(_buildExpandableLine(context,
           icon: CaveoIcons.conta,
           title: 'Contato Financeiro',
-          value: widget.fatura?.cliente?.financeiroNome ?? 'Financeiro',
+          value: '',
           expanded: _buildContatoFinanceiro(context),
           controller: contatoExpansionController));
       lines.add(const Divider());

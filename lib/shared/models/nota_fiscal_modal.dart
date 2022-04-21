@@ -57,8 +57,8 @@ class NotaFiscal {
     nfseSerie = json['nfse_serie'];
     nfseNumero = json['nfse_numero'];
     nfseCodigoVerificacao = json['nfse_codigo_verificacao'];
-    urlDownloadXml = json['url_download_xml'];
-    urlDownloadPdf = json['url_download_pdf'];
+    urlDownloadXml = json['arquivo_xml'];
+    urlDownloadPdf = json['arquivo_pdf'];
     observacoes = json['observacoes'];
   }
 
@@ -80,8 +80,8 @@ class NotaFiscal {
     data['nfse_serie'] = this.nfseSerie;
     data['nfse_numero'] = this.nfseNumero;
     data['nfse_codigo_verificacao'] = this.nfseCodigoVerificacao;
-    data['url_download_xml'] = this.urlDownloadXml;
-    data['url_download_pdf'] = this.urlDownloadPdf;
+    data['arquivo_xml'] = this.urlDownloadXml;
+    data['arquivo_pdf'] = this.urlDownloadPdf;
     data['observacoes'] = this.observacoes;
     return data;
   }

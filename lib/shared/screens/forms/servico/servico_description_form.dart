@@ -115,7 +115,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
               Icon(CaveoIcons.clientes, size: 18),
               SizedBox(width: 4),
               Text(
-                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.nome),
+                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.nome, 2),
                 style: TextStyles.subtitle2,
               ),
               const SizedBox(width: 12.0),

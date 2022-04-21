@@ -57,7 +57,6 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
           children: [
             ClearableInput(
               labelText: "Descrição",
-              hint: "",
               controller: textEditingController,
               onChange: () => _formKey.currentState.save(),
               onSaved: (String value) async {
@@ -71,7 +70,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   }
 
   Widget _buildSubmitButton(BuildContext context) {
-    final disabled = observacoes.isEmpty;
+    final disabled = false;
 
     return Container(
       padding: EdgeInsets.only(left: 32),
@@ -81,7 +80,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
           onPressed: () {
             _formKey.currentState.validate();
             _formKey.currentState.save();
-            if (observacoes.isNotEmpty) nextStep(context, observacoes);
+            nextStep(context, observacoes);
           }),
     );
   }
@@ -91,11 +90,13 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
     fatura.observacoes = observacoes;
 
     Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => FaturaReview(
-                  fatura: fatura,
-                  enableSubmit: true,
-                )));
+      context,
+      MaterialPageRoute(
+        builder: (context) => FaturaReview(
+          fatura: fatura,
+          enableSubmit: true,
+        ),
+      ),
+    );
   }
 }

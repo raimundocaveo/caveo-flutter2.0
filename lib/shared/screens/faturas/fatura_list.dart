@@ -28,7 +28,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
     FaturaStatus.TODOS: const Tab(text: 'Todas'),
     FaturaStatus.FATURAMENTO_SOLICITADO: const Tab(text: 'Solicitado'),
     FaturaStatus.FATURADO: const Tab(text: 'Faturado'),
-    FaturaStatus.ERROR_FATURAMENTO: const Tab(text: 'Erro no faturamento'),
+    FaturaStatus.ERRO_FATURAMENTO: const Tab(text: 'Erro no faturamento'),
     FaturaStatus.CANCELADO: const Tab(text: 'Cancelado'),
   };
 
@@ -107,19 +107,19 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
       case FaturaStatus.NAO_FATURADO:
         paramsMap = {'status': 'NAO_FATURADO'};
         break;
-      case FaturaStatus.ERROR:
+      case FaturaStatus.ERRO:
         paramsMap = {'status': 'ERROR'};
         break;
       case FaturaStatus.FATURAMENTO_SOLICITADO:
         paramsMap = {'status': 'FATURAMENTO_SOLICITADO'};
         break;
-      case FaturaStatus.ERROR_FATURAMENTO:
+      case FaturaStatus.ERRO_FATURAMENTO:
         paramsMap = {'status': 'ERROR_FATURAMENTO'};
         break;
       case FaturaStatus.CANCELAMENTO_SOLICITADO:
         paramsMap = {'status': 'CANCELAMENTO_SOLICITADO'};
         break;
-      case FaturaStatus.ERROR_CANCELAMENTO:
+      case FaturaStatus.ERRO_CANCELAMENTO:
         paramsMap = {'status': 'ERROR_CANCELAMENTO'};
         break;
       case FaturaStatus.CANCELADO:

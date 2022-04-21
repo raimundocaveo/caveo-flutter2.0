@@ -1,20 +1,19 @@
 import 'package:caveo/shared/screens/tributos/tributos_list.dart';
 import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../components/bottom_appbar_caveo.dart';
-import '../components/floating_button_caveo.dart';
-import '../components/taxes_counter_widget.dart';
-import '../components/user_profile_widget.dart';
-import '../icons/caveo_icons_icons.dart';
-import '../routes/app_routes.dart';
-import '../services/tributo_service.dart';
-import '../utils/check_function.dart';
-import 'faturamento/faturamento_dashboard_card.dart';
-import 'faturas/fatura_main.dart';
-import 'forms/empresa/empresa_form.dart';
-import 'servicos/servicos_main.dart';
+import '../../../core/styles/colors/colors_app.dart';
+import '../../components/bottom_appbar_caveo.dart';
+import '../../components/floating_button_caveo.dart';
+import '../../components/taxes_counter_widget.dart';
+import '../../components/user_profile_widget.dart';
+import '../../icons/caveo_icons_icons.dart';
+import '../../routes/app_routes.dart';
+import '../../utils/check_function.dart';
+import '../dashboard/faturamento_dashboard_card.dart';
+import '../faturas/fatura_main.dart';
+import '../forms/empresa/empresa_form.dart';
+import '../servicos/servicos_main.dart';
 
 class MainView extends StatefulWidget {
   const MainView({Key key}) : super(key: key);
@@ -50,7 +49,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                 children: [
                   buildUserRow(context),
                   const SizedBox(height: 5.0),
-                  Expanded(flex: 2, child: buildGraphCard()),
+                  Expanded(flex: 4, child: buildGraphCard()),
                   const SizedBox(height: 20.0),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -156,9 +155,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       ),
                     ),
                   ),
-                  taxesCount
-                      ? TaxesCounterWidget()
-                      : Container(),
+                  taxesCount ? TaxesCounterWidget() : Container(),
                 ],
               ),
               const SizedBox(height: 24.0),

@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 import '../../.env.dart' as env;
 import 'apiclient_interceptor.dart';
 import 'request.dart';
-// import 'package:dio_retry/dio_retry.dart';
+import 'package:flutter/foundation.dart';
 
 class ApiClient {
   String baseUrl;
@@ -11,9 +11,17 @@ class ApiClient {
   BaseOptions options;
   Dio httpClient;
 
+  static String get baseURL {
+    if (kDebugMode) {
+      return env.API_URL_STAGING;
+    } else {
+      return env.API_URL_PRODUCTION;
+    }
+  }
+
   ApiClient({httpClient, baseUrl}) {
     apiKey = 'apikey';
-    this.baseUrl = baseUrl ?? env.API_URL;
+    this.baseUrl = baseURL;
     options = BaseOptions(
       baseUrl: this.baseUrl,
       connectTimeout: 8000,
@@ -30,7 +38,7 @@ class ApiClient {
     String queryFilter = filter ?? '';
 
     try {
-      httpClient.options.baseUrl = httpClient.options.baseUrl ?? env.API_URL;
+      httpClient.options.baseUrl = httpClient.options.baseUrl;
       final response = await httpClient.get("${request.resource}$queryFilter",
           options: Options(headers: request.headers));
       return response.data;

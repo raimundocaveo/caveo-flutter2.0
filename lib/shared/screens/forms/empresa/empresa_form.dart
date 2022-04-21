@@ -19,7 +19,7 @@ import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
 import '../../auth/login.dart';
-import '../../main_view.dart';
+import '../../home/main_view.dart';
 import 'empresa_sucesso.dart';
 
 class EmpresaForm extends StatefulWidget {

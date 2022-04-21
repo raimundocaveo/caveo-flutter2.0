@@ -12,7 +12,7 @@ class FaturaItemList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 56.0,
+      height: 58.0,
       margin: EdgeInsets.symmetric(vertical: 4.0, horizontal: 20),
       child: TextButton(
         style: TextButton.styleFrom(

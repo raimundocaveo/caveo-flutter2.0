@@ -1,4 +1,4 @@
-import 'package:caveo/shared/screens/main_view.dart';
+import 'package:caveo/shared/screens/home/main_view.dart';
 import 'package:caveo/shared/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

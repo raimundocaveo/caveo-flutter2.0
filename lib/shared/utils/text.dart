@@ -23,7 +23,7 @@ class _HideableTextState extends State<HideableText> {
           )
         : Container(
             decoration: new BoxDecoration(color: Color(0xFFB2BBC8), borderRadius: BorderRadius.circular(50)),
-            child: SizedBox(
+            child: const SizedBox(
               width: 95.0,
               height: 25,
             ),
@@ -33,7 +33,7 @@ class _HideableTextState extends State<HideableText> {
   Widget _buildToggleButton() {
     return IconButton(
       icon: Icon(visible ? Icons.remove_red_eye : Icons.visibility_off, color: Colors.grey, size: 20),
-      color: Color(0xff12b362),
+      color: const Color(0xff12b362),
       onPressed: () {
         setState(() => visible = !visible);
       },

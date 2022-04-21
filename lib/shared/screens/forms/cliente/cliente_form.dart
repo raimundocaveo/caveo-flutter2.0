@@ -80,7 +80,6 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     List<Function(BuildContext context)> widgets = [
       (context) => _buildDocumentField(context),
       (context) => _buildComplementoField(context),
-      (context) => _buildNomeField(context),
       (context) => _buildEmailField(context),
       (context) => _buildTelefoneField(context),
     ];

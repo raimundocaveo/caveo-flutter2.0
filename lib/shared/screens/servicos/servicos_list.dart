@@ -50,7 +50,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
           floatingActionButton: Padding(
             padding: const EdgeInsets.only(bottom: 0.0, top: 12.0),
             child: FloatingActionButton(
-              child:  const Icon(Icons.add),
+              child: const Icon(Icons.add),
               backgroundColor: Theme.of(context).primaryColor,
               onPressed: () {
                 Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
@@ -62,8 +62,10 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
             flexibleSpace: Container(
               decoration: CaveoGradients.baseGradient(context),
             ),
-
-            title: Text('Serviços', style: TextStyles.appbarText,),
+            title: Text(
+              'Serviços',
+              style: TextStyles.appbarText,
+            ),
             bottom: TabBar(
               controller: _tabController,
               tabs: statusTabs.values.toList(),
@@ -136,9 +138,8 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
             return ErrorState.generic(error: snapshot.error);
           } else {
             return Column(
-             
               mainAxisAlignment: MainAxisAlignment.center,
-              children:const <Widget>[ CircularProgressIndicator()],
+              children: const <Widget>[CircularProgressIndicator()],
             );
           }
         });
@@ -148,17 +149,21 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
     List<Widget> values = [];
 
     snapshot.data.forEach((item) {
-      values.add(ServicoItemList(
-          servico: item,
-          onPressed: () {
-            Navigator.push(
+      values.add(
+        ServicoItemList(
+            servico: item,
+            onPressed: () {
+              Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => ServicoReview(
-                          servico: item,
-                          enableSubmit: false,
-                        )));
-          }));
+                  builder: (context) => ServicoReview(
+                    servico: item,
+                    enableSubmit: false,
+                  ),
+                ),
+              );
+            }),
+      );
       values.add(const Divider());
     });
 

@@ -16,7 +16,7 @@ class ClienteButton extends StatelessWidget {
 
   Container _buildClienteButton(BuildContext context, String nome,{String descricao}) {
     return Container(
-      height: 40.0,
+      height: 45.0,
       child: TextButton(
         style: TextButton.styleFrom(
           primary: Colors.black,

@@ -128,44 +128,41 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
         borderRadius: BorderRadius.circular(15.0),
       ),
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 16, right: 10, left: 10),
-        child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [_buildHeader(), _buildCharts(context), _buildPaginator()]),
+        padding: const EdgeInsets.only(bottom: 16, right: 30, left: 30),
+        child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          _buildHeader(),
+          Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
+            AnalyticsService service = Provider.of<AnalyticsService>(context, listen: false);
+            return FutureBuilder(
+              future: service.faturamentoPorMes(params: filter.toQueryParameters(), force: false),
+              builder: (BuildContext context, AsyncSnapshot<FaturamentoAnalytics> snapshot) {
+                if (snapshot.hasError) {
+                  CheckFunctions.logoutUserIfNotAuthenticated(context);
+                }
+
+                if (!snapshot.hasData) {
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                       Center(),
+                    ],
+                  );
+                }
+
+                final data = snapshot.data;
+
+                return Expanded(
+                  child: PageView(
+                      onPageChanged: onChangedFunction,
+                      controller: _pageController,
+                      children: <Widget>[FaturamentoGeralWidget(data: data), FaturamentoPorMesWidget(data: data)]),
+                );
+              },
+            );
+          }),
+          _buildPaginator()
+        ]),
       ),
     );
-  }
-
-  Widget _buildCharts(BuildContext context) {
-    return Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
-      AnalyticsService service = Provider.of<AnalyticsService>(context, listen: false);
-
-      return FutureBuilder(
-        future: service.faturamentoPorMes(params: filter.toQueryParameters()),
-        builder: (BuildContext context, AsyncSnapshot<FaturamentoAnalytics> snapshot) {
-          if (snapshot.hasError) {
-            CheckFunctions.logoutUserIfNotAuthenticated(context);
-          }
-
-          if (!snapshot.hasData) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Center(),
-              ],
-            );
-          }
-
-          final data = snapshot.data;
-
-          return Expanded(
-              child: PageView(
-                  onPageChanged: onChangedFunction,
-                  controller: _pageController,
-                  children: <Widget>[FaturamentoGeralWidget(data: data), FaturamentoPorMesWidget(data: data)]));
-        },
-      );
-    });
   }
 }

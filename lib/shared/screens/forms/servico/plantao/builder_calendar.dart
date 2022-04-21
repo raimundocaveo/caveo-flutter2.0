@@ -1,0 +1,309 @@
+import 'package:flutter/material.dart';
+import 'package:table_calendar/table_calendar.dart';
+
+import '../../../../../core/styles/colors/colors_app.dart';
+import '../../../../components/rounded_button.dart';
+import '../../../../models/servico_model.dart';
+import '../../../../utils/app_text_styles.dart';
+import '../../../../utils/currency_format.dart';
+import '../servico_cliente_form.dart';
+import '../servico_review.dart';
+
+class BuilderCalendar extends StatefulWidget {
+  final controller;
+  final data;
+  final servico;
+
+  const BuilderCalendar({Key key, this.controller, this.data, this.servico}) : super(key: key);
+
+  @override
+  State<BuilderCalendar> createState() => _BuilderCalendarState();
+}
+
+class _BuilderCalendarState extends State<BuilderCalendar> {
+  ValueNotifier<List<Servico>> _selectedEvents;
+  RangeSelectionMode _rangeSelectionMode = RangeSelectionMode.toggledOff;
+  DateTime _focusedDay = DateTime.now();
+  DateTime _selectedDay;
+  DateTime _rangeStart;
+  DateTime _rangeEnd;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedDay = _focusedDay;
+    _selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay));
+  }
+
+  @override
+  void dispose() {
+    _selectedEvents.dispose();
+    super.dispose();
+  }
+
+  List<Servico> _getEventsForDay(DateTime day) {
+    return widget.data[day] ?? [];
+  }
+
+  List<Servico> _getEventsForRange(DateTime start, DateTime end) {
+    final days = widget.controller.daysInRange(start, end);
+    return [
+      for (final d in days) ..._getEventsForDay(d),
+    ];
+  }
+
+  void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
+    if (!isSameDay(_selectedDay, selectedDay)) {
+      setState(() {
+        _selectedDay = selectedDay;
+        _focusedDay = focusedDay;
+        _rangeStart = null;
+        _rangeEnd = null;
+        _rangeSelectionMode = RangeSelectionMode.toggledOff;
+      });
+
+      _selectedEvents.value = _getEventsForDay(selectedDay);
+    }
+  }
+
+  void _onRangeSelected(DateTime start, DateTime end, DateTime focusedDay) {
+    setState(() {
+      _selectedDay = null;
+      _focusedDay = focusedDay;
+      _rangeStart = start;
+      _rangeEnd = end;
+      _rangeSelectionMode = RangeSelectionMode.toggledOn;
+    });
+
+    if (start != null && end != null) {
+      _selectedEvents.value = _getEventsForRange(start, end);
+    } else if (start != null) {
+      _selectedEvents.value = _getEventsForDay(start);
+    } else if (end != null) {
+      _selectedEvents.value = _getEventsForDay(end);
+    }
+  }
+
+  Widget buildContinueButton(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(left: 25, right: 25, bottom: 25, top: 10),
+      child: RoundedButton(
+        label: 'Cadastrar Plantão',
+        onPressed: () {
+          if (_selectedDay != null) {
+            _confirmTipoServico(_selectedDay);
+          }
+        },
+      ),
+    );
+  }
+
+  void _confirmTipoServico(DateTime datetime) {
+    widget.servico.data = datetime.toIso8601String();
+    Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: widget.servico)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          child: TableCalendar<Servico>(
+            firstDay: widget.controller.kFirstDay,
+            lastDay: widget.controller.kLastDay,
+            focusedDay: _focusedDay,
+            selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+            rangeStartDay: _rangeStart,
+            locale: 'pt_BR',
+            rangeEndDay: _rangeEnd,
+            rangeSelectionMode: _rangeSelectionMode,
+            eventLoader: _getEventsForDay,
+            startingDayOfWeek: StartingDayOfWeek.monday,
+            calendarStyle: CalendarStyle(
+              defaultTextStyle: TextStyles.defaultDaysCalendar,
+              todayTextStyle: TextStyles.defaultDaysCalendar,
+              weekendTextStyle: TextStyles.defaultDaysCalendar,
+              outsideTextStyle: TextStyles.disableDaysCalendar,
+            ),
+            onDaySelected: _onDaySelected,
+            onRangeSelected: _onRangeSelected,
+            daysOfWeekStyle:
+                DaysOfWeekStyle(weekdayStyle: TextStyles.labelReviews, weekendStyle: TextStyles.labelReviews),
+            headerStyle: HeaderStyle(
+              titleTextStyle: TextStyles.appbarTextDark,
+              titleCentered: true,
+              formatButtonVisible: false,
+            ),
+            onPageChanged: (focusedDay) {
+              _focusedDay = focusedDay;
+            },
+          ),
+        ),
+        const SizedBox(height: 8.0),
+        Expanded(
+          child: ValueListenableBuilder<List<Servico>>(
+            valueListenable: _selectedEvents,
+            builder: (context, value, _) {
+              if(value.isEmpty){
+                return Center(child: Text('Sem Eventos', style: TextStyles.labelDestaque,),);
+              }
+              return ListView.builder(
+                itemCount: value.length,
+                itemBuilder: (context, index) {
+                  if (index == value.length) {
+                    return const SizedBox();
+                  }
+                  return InkWell(
+                    onTap: () => {},
+                    child: ListTileServiceCalendar(
+                      priceService: value[index].valorServico,
+                      localServiceName: value[index].cliente.nome,
+                      observationService: value[index].observacoes,
+                      statusService: value[index].status,
+                      color: value[index].cor,
+                    ),
+                  );
+                },
+              );
+            },
+          ),
+        ),
+        buildContinueButton(context),
+      ],
+    );
+  }
+
+  void _navigateDetailsServices(Servico service) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoReview(servico: service)));
+  }
+}
+
+class ListTileServiceCalendar extends StatelessWidget {
+  final String localServiceName;
+  final double priceService;
+  final String observationService;
+  final String statusService;
+  final String color;
+
+  const ListTileServiceCalendar(
+      {Key key, this.localServiceName, this.priceService, this.observationService, this.statusService, this.color})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Container(
+        height: 70,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Container(
+              decoration:  BoxDecoration(
+                color: _delegateColor(color),
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(12),
+                  bottomLeft: Radius.circular(12),
+                ),
+              ),
+              width: 9,
+            ),
+            Expanded(
+              child: Container(
+                width: 200,
+                decoration: _eventsContainerDecoration(context),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Container(
+                        width: 230,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              localServiceName  ?? 'Plantão',
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyles.labelPricePlantao,
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 10.0),
+                              child: Text(
+                                observationService,
+                                style: TextStyles.subtitle2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          _getPriceServiceTextWiget(priceService),
+                          _delegateStatus(statusService),
+                         ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Color _delegateColor(String color){
+    if(color != ''){
+      return Color(int.parse(color));
+    }else{
+      return const Color(0xffe7e4e4);
+    }
+  }
+
+  Widget _getPriceServiceTextWiget(double value){
+    if(value == 0){
+      return SizedBox();
+    }else{
+      return Text(CurrencyFormat.money(value), style: TextStyles.labelPricePlantao,);
+    }
+  }
+
+  BoxDecoration _eventsContainerDecoration(BuildContext context) {
+    return BoxDecoration(
+      color: Theme.of(context).hoverColor,
+      borderRadius: const BorderRadius.only(
+        bottomRight: Radius.circular(12),
+        topRight: Radius.circular(12),
+      ),
+    );
+  }
+
+  Widget _delegateStatus(String status) {
+    if(status != 'FATURADO' && status != 'PREVISTO'){
+      status = 'NÃO FATURADO';
+    }
+    return Container(
+      decoration: BoxDecoration(
+          color: statusService == 'FATURADO' ? Colors.green : Colors.blueGrey,
+          borderRadius: const BorderRadius.all(Radius.circular(5))),
+      child: Padding(
+        padding: const EdgeInsets.all(5.0),
+        child: Text(
+          status,
+          style: TextStyles.labelStatusPlantao,
+        ),
+      ),
+    );
+  }
+}
