@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../icons/caveo_icons_icons.dart';
 import '../models/servico_model.dart';
-import '../models/subtipo_model.dart';
 import '../models/tipo_model.dart';
 import '../screens/forms/empresa/empresa_form.dart';
 import '../screens/forms/fatura/faturar_form.dart';
@@ -56,7 +55,7 @@ class FloatingButtonCaveo extends StatelessWidget {
                             await Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => PlantaoRecorrenciaCalendar(
+                                builder: (context) => CalendarView(
                                   servico: Servico(
                                     tipo: Tipo(descricao: 'Plantão', id: '3'),
                                   ),

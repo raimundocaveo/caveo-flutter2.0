@@ -94,14 +94,14 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
 
   _servicoDelegate(String typeService) async{
     if(typeService == 'Plantão'){
-      Navigator.push(context, MaterialPageRoute(builder: (context) => PlantaoRecorrenciaCalendar(servico: servico)));
+      await Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarView(servico: servico)));
     }else{
       await _showDatePicker(context);
     }
   }
 
   _showDatePicker(BuildContext context) async {
-    DateTime datetime = await showDatePicker(
+    final datetime = await showDatePicker(
       locale: Locale('pt'),
       helpText: ('Confirme a data'),
       context: context,

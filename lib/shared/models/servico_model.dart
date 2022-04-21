@@ -59,7 +59,7 @@ class Servico extends Model {
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     deletedAt = json['deleted_at'];
-    descricao = json['descricao'] ?? 'asd';
+    descricao = json['descricao'];
     cor = json['cor_referencia'];
     status = json['status_fatura'];
     valorServico = json['valor'] != null ? double.parse(json['valor'].toString()) : 0.0;

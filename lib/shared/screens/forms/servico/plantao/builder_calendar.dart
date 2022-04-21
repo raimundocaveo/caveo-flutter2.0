@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-import '../../../../../core/styles/colors/colors_app.dart';
 import '../../../../components/rounded_button.dart';
 import '../../../../models/servico_model.dart';
 import '../../../../utils/app_text_styles.dart';
@@ -84,7 +83,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
     }
   }
 
-  Widget buildContinueButton(BuildContext context) {
+  Widget _buildContinueButton(BuildContext context) {
     return Container(
       padding: const EdgeInsets.only(left: 25, right: 25, bottom: 25, top: 10),
       child: RoundedButton(
@@ -145,8 +144,13 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
           child: ValueListenableBuilder<List<Servico>>(
             valueListenable: _selectedEvents,
             builder: (context, value, _) {
-              if(value.isEmpty){
-                return Center(child: Text('Sem Eventos', style: TextStyles.labelDestaque,),);
+              if (value.isEmpty) {
+                return Center(
+                  child: Text(
+                    'Sem Eventos',
+                    style: TextStyles.labelDestaque,
+                  ),
+                );
               }
               return ListView.builder(
                 itemCount: value.length,
@@ -155,7 +159,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                     return const SizedBox();
                   }
                   return InkWell(
-                    onTap: () => {},
+                    onTap: () => _navigateDetailsServices(value[index]),
                     child: ListTileServiceCalendar(
                       priceService: value[index].valorServico,
                       localServiceName: value[index].cliente.nome,
@@ -169,13 +173,21 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
             },
           ),
         ),
-        buildContinueButton(context),
+        _buildContinueButton(context),
       ],
     );
   }
 
   void _navigateDetailsServices(Servico service) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoReview(servico: service)));
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ServicoReview(
+          servico: service,
+          enableSubmit: false,
+        ),
+      ),
+    );
   }
 }
 
@@ -226,7 +238,7 @@ class ListTileServiceCalendar extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              localServiceName  ?? 'Plantão',
+                              localServiceName ?? 'Serviço',
                               overflow: TextOverflow.ellipsis,
                               style: TextStyles.labelPricePlantao,
                             ),
@@ -263,19 +275,24 @@ class ListTileServiceCalendar extends StatelessWidget {
     );
   }
 
-  Color _delegateColor(String color){
-    if(color != ''){
-      return Color(int.parse(color));
-    }else{
+  Color _delegateColor(String color) {
+    if (color == null) {
+      return const Color(0xff3b0ab1);
+    } else if (color == '') {
       return const Color(0xffe7e4e4);
+    } else {
+      return Color(int.parse(color));
     }
   }
 
-  Widget _getPriceServiceTextWiget(double value){
-    if(value == 0){
-      return SizedBox();
-    }else{
-      return Text(CurrencyFormat.money(value), style: TextStyles.labelPricePlantao,);
+  Widget _getPriceServiceTextWiget(double value) {
+    if (value == 0) {
+      return const SizedBox();
+    } else {
+      return Text(
+        CurrencyFormat.money(value),
+        style: TextStyles.labelPricePlantao,
+      );
     }
   }
 
@@ -290,7 +307,7 @@ class ListTileServiceCalendar extends StatelessWidget {
   }
 
   Widget _delegateStatus(String status) {
-    if(status != 'FATURADO' && status != 'PREVISTO'){
+    if (status != 'FATURADO' && status != 'PREVISTO') {
       status = 'NÃO FATURADO';
     }
     return Container(

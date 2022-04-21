@@ -32,13 +32,6 @@ class ServicoService extends HttpEntityService<Servico> {
     return (rawList.map((item) => fromJson(item)).toList());
   }
 
-  Future<List<Servico>> fetchCalendario() async {
-    Request request = await prepareRequest('/servico/calendario');
-    dynamic response = await client.getSimple(request);
-    List<dynamic> rawList = response.data['servicos'];
-    return (rawList.map((item) => Servico.fromJson(item)).toList());
-  }
-
   Future<List<Servico>> fetchAllServices() async {
     Request request = await prepareRequest('/servico');
     dynamic response = await client.getSimple(request);
