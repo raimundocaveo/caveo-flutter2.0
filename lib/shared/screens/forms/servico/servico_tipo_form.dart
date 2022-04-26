@@ -87,21 +87,21 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
     );
   }
 
-  _confirmTipoServico(DateTime datetime) {
+  void _confirmTipoServico(DateTime datetime) {
     servico.data = datetime.toIso8601String();
     Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: servico)));
   }
 
-  _servicoDelegate(String typeService) async{
+  void _servicoDelegate(String typeService) async{
     if(typeService == 'Plantão'){
-      Navigator.push(context, MaterialPageRoute(builder: (context) => PlantaoRecorrenciaCalendar(servico: servico)));
+      await Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarView(servico: servico)));
     }else{
       await _showDatePicker(context);
     }
   }
 
-  _showDatePicker(BuildContext context) async {
-    DateTime datetime = await showDatePicker(
+  void _showDatePicker(BuildContext context) async {
+    final datetime = await showDatePicker(
       locale: Locale('pt'),
       helpText: ('Confirme a data'),
       context: context,

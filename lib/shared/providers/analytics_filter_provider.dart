@@ -28,8 +28,8 @@ class AnalyticsFilterProvider extends ChangeNotifier {
   QueryParameters toQueryParameters() {
     Map<String, dynamic> paramsMap = {};
 
-    if(this._start != null) paramsMap['start'] = this._start.toIsoDateString();
-    if(this._end != null) paramsMap['end'] = this._end.toIsoDateString();
+    if(_start != null) paramsMap['start'] = _start.toIsoDateString();
+    if(_end != null) paramsMap['end'] = _end.toIsoDateString();
     
     return QueryParameters(params: paramsMap);
   }

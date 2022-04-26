@@ -88,7 +88,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                   child: buildServicoButtonList(snapshot, service));
             } else {
               return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
+                message: 'Parece que você ainda não cadastrou nenhum serviço. Você pode criar uma fatura sem serviços.',
                 onRefresh: () async {
                   await service.refresh();
                 },

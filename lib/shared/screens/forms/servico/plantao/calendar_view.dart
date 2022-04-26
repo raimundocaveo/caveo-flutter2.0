@@ -4,24 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'builder_calendar.dart';
 import 'calendar_controller.dart';
-import '../../../../components/rounded_button.dart';
 import '../../../../models/servico_model.dart';
 import '../../../../services/servico_service.dart';
 import '../../../../utils/app_text_styles.dart';
 import '../../../../utils/gradients.dart';
 
-import '../servico_cliente_form.dart';
-
-class PlantaoRecorrenciaCalendar extends StatefulWidget {
+class CalendarView extends StatefulWidget {
   final Servico servico;
 
-  PlantaoRecorrenciaCalendar({Key key, this.servico}) : super(key: key);
+  CalendarView({Key key, this.servico}) : super(key: key);
 
   @override
-  PlantaoRecorrenciaCalendarState createState() => PlantaoRecorrenciaCalendarState();
+  CalendarViewState createState() => CalendarViewState();
 }
 
-class PlantaoRecorrenciaCalendarState extends State<PlantaoRecorrenciaCalendar> {
+class CalendarViewState extends State<CalendarView> {
   CalendarController controller = CalendarController();
   Future fetchServicesForCalendar;
 
@@ -29,7 +26,7 @@ class PlantaoRecorrenciaCalendarState extends State<PlantaoRecorrenciaCalendar> 
   void initState() {
     super.initState();
     final service = Provider.of<ServicoService>(context, listen: false);
-    fetchServicesForCalendar = service.fetchCalendario();
+    fetchServicesForCalendar = service.fetchAllServices();
   }
 
   @override
