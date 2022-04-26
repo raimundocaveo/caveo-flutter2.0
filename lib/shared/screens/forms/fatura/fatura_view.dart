@@ -1,7 +1,5 @@
 import 'package:expandable/expandable.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 import '../../../components/dots_separator.dart';
 import '../../../icons/caveo_icons_icons.dart';
@@ -36,7 +34,6 @@ class _FaturaViewState extends State<FaturaView> {
     servicosExpansionController.expanded = false;
   }
 
-//TODO : Refatorar tudo - Componentizar
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -57,7 +54,7 @@ class _FaturaViewState extends State<FaturaView> {
     return Container(
       decoration: CaveoGradients.baseGradient(context),
       child: Stack(
-        alignment: Alignment.center,
+        alignment: Alignment.topCenter,
         children: [
           Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -65,26 +62,21 @@ class _FaturaViewState extends State<FaturaView> {
               Container(
                 height: 25,
               ),
-              Expanded(
-                  child: Container(
+              Container(
                 decoration: _buildViewContainerDecoration(context),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.vertical,
-                  child: Column(
-                    children: [
-                      _buildHeaderStatus(context),
-                      _buildInformations(context),
-                      SizedBox(
-                        height: 70,
-                      ),
-                    ],
-                  ),
+                child: Column(
+                  children: [
+                    _buildHeaderStatus(context),
+                    _buildInformations(context),
+                    const SizedBox(
+                      height: 100,
+                    ),
+                  ],
                 ),
-              ))
+              ),
             ],
           ),
           _buildHeaderStatusIcon(context),
-          //_buildHeaderStatus(context),
         ],
       ),
     );
@@ -95,7 +87,6 @@ class _FaturaViewState extends State<FaturaView> {
       children: [_buildHeaderActions(context)],
     );
   }
-
 
   Widget _buildHeaderActions(BuildContext context) {
     if (!widget.fatura.isFaturado) return Container();
@@ -117,12 +108,9 @@ class _FaturaViewState extends State<FaturaView> {
       }
     }
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: actions,
-      ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: actions,
     );
   }
 
@@ -163,7 +151,7 @@ class _FaturaViewState extends State<FaturaView> {
         Stack(
           alignment: Alignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.circle,
               color: Colors.white,
               size: 62,
@@ -186,12 +174,12 @@ class _FaturaViewState extends State<FaturaView> {
       padding: const EdgeInsets.only(top: 30.0),
       child: Column(
         children: [
-          Text(widget.fatura.statusLabel != null ? widget.fatura.statusLabel : 'widget.fatura.statusLabel',
+          Text(widget.fatura.statusLabel ?? 'widget.fatura.statusLabel',
               style: TextStyles.labelReviews.copyWith(fontSize: 17)),
           const SizedBox(
             height: 8,
           ),
-          Text(subtitleText != null ? subtitleText : 'subtitleText', style: TextStyles.labelReviews),
+          Text(subtitleText ?? 'subtitleText', style: TextStyles.labelReviews),
         ],
       ),
     );
@@ -226,10 +214,7 @@ class _FaturaViewState extends State<FaturaView> {
 
   Widget _buildInformations(BuildContext context) {
     final lines = [
-      Padding(
-        padding: const EdgeInsets.only(bottom: 20.0),
-        child: _buildHeader(context),
-      ),
+      _buildHeader(context),
       _buildDotedLine(context)
     ];
 
@@ -360,7 +345,7 @@ class _FaturaViewState extends State<FaturaView> {
     ));
 
     final _titleWidget = Text(
-      title != null ? title : 'title_x',
+      title ?? 'title_x',
       style: textStyleTitle,
     );
     final _valueWidget = valueWidget ?? Text(value, style: textStyleValue, textAlign: TextAlign.end);
@@ -377,7 +362,6 @@ class _FaturaViewState extends State<FaturaView> {
         width: 26.0,
       ));
       children.add(Expanded(
-        flex: 1,
         child: _valueWidget,
       ));
     }
@@ -452,7 +436,7 @@ class _FaturaViewState extends State<FaturaView> {
 
   Widget _buildObservacoes(BuildContext context, String text) {
     TextStyle textStyleValue = TextStyles.labelOptionDialog;
-    TextStyle textStyleTitle =TextStyles.label6sp;
+    TextStyle textStyleTitle = TextStyles.label6sp;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),

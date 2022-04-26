@@ -40,7 +40,7 @@ class PageContainer extends StatelessWidget {
         margin: rounded ? EdgeInsets.only(top: 60 + AppBar().preferredSize.height) : null,
         decoration: _buildViewContainerDecoration(context),
         child: Padding(
-          padding: padding ?? null,
+          padding: padding,
           child: child,
         )));
 

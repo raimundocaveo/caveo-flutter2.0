@@ -1,18 +1,19 @@
-import 'package:caveo/shared/components/page_container.dart';
-import 'package:caveo/shared/components/rounded_button.dart';
-import 'package:caveo/shared/models/fatura_model.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_cancelamento_action.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_submit_action.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_view.dart';
 import 'package:flutter/material.dart';
 
+import '../../../components/rounded_button.dart';
+import '../../../models/fatura_model.dart';
+import '../../../utils/app_text_styles.dart';
 import '../../../utils/date_format_utils.dart';
+import '../../../utils/gradients.dart';
+import 'fatura_cancelamento_action.dart';
+import 'fatura_submit_action.dart';
+import 'fatura_view.dart';
 
 class FaturaReview extends StatefulWidget {
   final Fatura fatura;
   final bool enableSubmit;
 
-  FaturaReview({this.fatura, this.enableSubmit});
+  const FaturaReview({Key key, this.fatura, this.enableSubmit}) : super(key: key);
 
   @override
   _FaturaReviewState createState() => _FaturaReviewState();
@@ -21,12 +22,43 @@ class FaturaReview extends StatefulWidget {
 class _FaturaReviewState extends State<FaturaReview> {
   @override
   Widget build(BuildContext context) {
-    return PageContainer(
-      rounded: true,
-      pageTitle: "Detalhes da Nota Fiscal",
+    return Scaffold(
+      appBar: _buildAppBar(context),
+      body: Container(
+        decoration: CaveoGradients.baseGradient(context),
+        child: Stack(
+          children: [
+            Align(
+                alignment: Alignment.bottomCenter,
+                child: Container(
+                  color: Colors.white,
+                  height: 300,
+                )),
+            SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 10.0),
+                child: FaturaView(
+                  fatura: widget.fatura,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
       floatingActionButton: _buildFloatingActionButton(context),
-      child: FaturaView(
-        fatura: widget.fatura,
+    );
+  }
+
+  Widget _buildAppBar(BuildContext context) {
+    return AppBar(
+      centerTitle: true,
+      elevation: 0,
+      flexibleSpace: Container(
+        decoration: CaveoGradients.baseGradient(context),
+      ),
+      title: Text(
+        'Detalhes da Nota Fiscal',
+        style: TextStyles.appbarText,
       ),
     );
   }
