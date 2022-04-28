@@ -139,6 +139,18 @@ class AuthService {
     return response;
   }
 
+  void registerDeviceTokenFirebase(String tokenFirebase) async {
+    final token = await AuthService.accessToken();
+    final accessToken = await 'Bearer ${token}';
+    final request = Request(resource: '/device', headers: {'Authorization': accessToken}, body: {'device_id': tokenFirebase});
+    final response = await client.post(request);
+    if (response.statusCode == 200) {
+      print('Token Cadastrado');
+    } else {
+      print('Erro cadastro do token');
+    }
+  }
+
   static Future<String> accessToken() async {
     var storage = StorageService();
     return storage.getSecureValue(key: 'access_token');

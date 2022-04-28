@@ -13,6 +13,8 @@ import 'services/fatura_service.dart';
 import 'services/ferramenta_service.dart';
 import 'services/forma_recebimento_service.dart';
 import 'services/meio_pagamento_service.dart';
+import 'services/notification/cloud_messaging_service.dart';
+import 'services/notification/notification_service.dart';
 import 'services/servico_por_status_service.dart';
 import 'services/servico_service.dart';
 import 'services/storage_service.dart';
@@ -26,6 +28,12 @@ class AppModule extends StatelessWidget {
       providers: [
         Provider<ApiClient>(create: (_) => ApiClient()),
         Provider<StorageService>(create: (_) => StorageService()),
+        Provider<NotificationService>(create: (context) => NotificationService()),
+        Provider<CloudMessagingService>(
+          create: (context) => CloudMessagingService(
+            context.read<NotificationService>(),
+          ),
+        ),
         ChangeNotifierProvider.value(value: AnalyticsFilterProvider()),
         ChangeNotifierProvider.value(value: HomeAppProvider()),
         Provider<AuthService>(create: (context) {
