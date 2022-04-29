@@ -6,7 +6,6 @@ import '../screens/home/main_view.dart';
 import '../screens/menu/profile_page.dart';
 import '../screens/splash/splash.dart';
 import '../screens/tributos/tributo_review.dart';
-import '../screens/tributos/tributos_list.dart';
 
 class AppRoutes {
   static const home = '/home';
@@ -14,12 +13,12 @@ class AppRoutes {
   static const menu = '/menu';
   static const splash = '/splash';
 
+
   static Map<String, Widget Function(BuildContext)> list = <String, WidgetBuilder>{
-    '/home': (_) => const MainView(),
-    '/tributo': (_) =>  TributosList(),
-    '/servico': (_) =>  const MainView(),
-    '/splash': (_) =>  Splash(),
-    '/menu': (_) =>  ProfilePage(),
+    'home': (_) => const MainView(),
+    'tributo': (_) =>  TributoReview(),
+    'splash': (_) =>  Splash(),
+    'menu': (_) =>  ProfilePage(),
 
   };
 

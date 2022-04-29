@@ -14,13 +14,7 @@ class CloudMessagingService {
 
   Future<void> initialize(context) async {
     final messaging = FirebaseMessaging.instance;
-
-    await messaging.setForegroundNotificationPresentationOptions(
-      badge: true,
-      sound: true,
-      alert: true,
-    );
-
+    await messaging.setForegroundNotificationPresentationOptions(badge: true, sound: true, alert: true);
     await messaging.requestPermission(
       alert: true,
       announcement: false,
@@ -34,8 +28,8 @@ class CloudMessagingService {
     final token = await getDeviceFirebaseToken();
     await _saveTokentoDataBase(context, token);
     messaging.onTokenRefresh.listen((newToken) => _saveTokentoDataBase(context, token));
-    _onMessage();
-    _onMessageOpenedApp();
+    _onMessageListen();
+    _onMessageOpen();
   }
 
   Future<void> _saveTokentoDataBase(BuildContext context, String token) async {
@@ -44,16 +38,13 @@ class CloudMessagingService {
 
   Future<String> getDeviceFirebaseToken() async {
     final tokenFirebase = await FirebaseMessaging.instance.getToken();
-    debugPrint('TOKEN FIREBASE=========================: $tokenFirebase');
     return tokenFirebase;
   }
 
-  void _onMessage() {
+  void _onMessageListen() {
     FirebaseMessaging.onMessage.listen((message) {
       final notification = message.notification;
       final android = message.notification.android;
-
-      //final ios = message.notification.apple;
 
       if (notification != null && android != null) {
         _notificationService.showLocalNotification(
@@ -68,15 +59,15 @@ class CloudMessagingService {
     });
   }
 
-  void _onMessageOpenedApp() {
+  void _onMessageOpen() {
     FirebaseMessaging.onMessageOpenedApp.listen(_goToPageAfterMessage);
   }
 
   void _goToPageAfterMessage(message) {
     final String route = message.data['route'] ?? '';
-    final splitRoute = '/' + route.split('/').first;
     if (route.isNotEmpty) {
-      AppRoutes.navigatorKey?.currentState?.pushNamed(splitRoute);
+      final splitRoute =  route.split('/').first;
+      AppRoutes.navigatorKey?.currentState?.pushNamed(splitRoute, arguments: message.data['body']);
     }
   }
 }
