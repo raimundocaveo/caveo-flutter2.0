@@ -21,10 +21,9 @@ class TributoReview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageContainer(
-      rounded: true,
       pageTitle: "Dados do boleto",
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
+        padding: const EdgeInsets.symmetric(vertical: 16),
         child: _buildBody(context),
       ),
     );

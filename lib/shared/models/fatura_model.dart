@@ -118,6 +118,10 @@ class Fatura extends Model {
     return statusEnum == FaturaStatus.CANCELADO;
   }
 
+  bool get isSolicitado {
+    return statusEnum == FaturaStatus.FATURAMENTO_SOLICITADO;
+  }
+
   int get servicosLength {
     return servicosCount != null ? servicosCount : (servicos != null ? servicos.length : 0);
   }
