@@ -3,32 +3,30 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>855425484247-0h0jd5c2bpfsqc4ap9323d23jqd8bp9c.apps.googleusercontent.com</string>
+	<string>1049058299183-bo7tq365hb5jccv4rd0jn7ib5ivcrjep.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.855425484247-0h0jd5c2bpfsqc4ap9323d23jqd8bp9c</string>
+	<string>com.googleusercontent.apps.1049058299183-bo7tq365hb5jccv4rd0jn7ib5ivcrjep</string>
 	<key>API_KEY</key>
-	<string>AIzaSyBbEeqCX_yEoJJgxNc2lgWV6waH2OITwj4</string>
+	<string>AIzaSyCzSIjTeKDZPiBLUkIk1NIyJlC0UCxvhqw</string>
 	<key>GCM_SENDER_ID</key>
-	<string>855425484247</string>
+	<string>1049058299183</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>br.com.caveo.app</string>
+	<string>br.com.caveo.caveoapp</string>
 	<key>PROJECT_ID</key>
-	<string>caveofixup</string>
-	<key>STORAGE_BUCKET</key>
-	<string>caveofixup.appspot.com</string>
+	<string>caveo-app-notification</string>
 	<key>IS_ADS_ENABLED</key>
-	<false></false>
+	<false/>
 	<key>IS_ANALYTICS_ENABLED</key>
-	<false></false>
+	<false/>
 	<key>IS_APPINVITE_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>IS_GCM_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>IS_SIGNIN_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:855425484247:ios:b5bed8f6c1317f22ae3792</string>
+	<string>1:1049058299183:ios:a0c46a089f336caf8e25da</string>
 </dict>
 </plist>

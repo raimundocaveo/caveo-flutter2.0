@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:caveo/shared/components/dots_separator.dart';
 import 'package:caveo/shared/components/page_container.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
@@ -13,10 +15,30 @@ import 'dart:async';
 import '../../utils/app_text_styles.dart';
 import '../../utils/date_format_utils.dart';
 
-class TributoReview extends StatelessWidget {
+class TributoReview extends StatefulWidget {
   final Tributo tributo;
 
-  const TributoReview({Key key, @required this.tributo}) : super(key: key);
+  TributoReview({Key key, this.tributo}) : super(key: key);
+
+  @override
+  State<TributoReview> createState() => _TributoReviewState();
+}
+
+class _TributoReviewState extends State<TributoReview> {
+
+  // @override
+  // void initState() {
+  //
+  //   if(widget.tributo == null){
+  //     var x = ModalRoute.of(context).settings.arguments as String ?? 'asd';
+  //     print('PRINTANDO X ===============');
+  //     print(x);
+  //     Map<String, dynamic> tributoMap = jsonDecode(x);
+  //     widget.tributo = Tributo.fromJson(tributoMap);
+  //   }
+  //   super.initState();
+  // }
+
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +76,7 @@ class TributoReview extends StatelessWidget {
             ],
           ),
           Text(
-            'R\$ ${tributo.valor}',
+            'R\$ ${widget.tributo.valor}',
             style: TextStyles.labelDestaqueValor,
           ),
         ],
@@ -83,7 +105,7 @@ class TributoReview extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 8.0),
             child: Text(
-              tributo.codigoBoleto,
+              widget.tributo.codigoBoleto,
               style: TextStyles.labelReviewResult,
             ),
           ),
@@ -95,20 +117,20 @@ class TributoReview extends StatelessWidget {
   Widget _buildInformations(BuildContext context) {
     List<Widget> rows = [_buildValorLine(), _buildDotedLine(context)];
 
-    if (tributo?.cnpjBeneficiario != '') {
-      rows.add(_buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: tributo.cnpjBeneficiario ?? ""));
+    if (widget.tributo?.cnpjBeneficiario != '') {
+      rows.add(_buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: widget.tributo.cnpjBeneficiario ?? ""));
     }
 
-    if (tributo?.emissor != null) {
-      rows.add(_buildLine(context, icon: CaveoIcons.bank, title: "Emissor", value: tributo.emissor));
+    if (widget.tributo?.emissor != null) {
+      rows.add(_buildLine(context, icon: CaveoIcons.bank, title: "Emissor", value: widget.tributo.emissor));
     }
 
-    if (tributo?.emissor != null) {
+    if (widget.tributo?.emissor != null) {
       rows.add(_buildLine(context,
-          icon: CaveoIcons.calendar, title: "Vencimento", value: DateFormatUtils.yMd(tributo.vencimento)));
+          icon: CaveoIcons.calendar, title: "Vencimento", value: DateFormatUtils.yMd(widget.tributo.vencimento)));
     }
 
-    if (tributo?.codigoBoleto != null) {
+    if (widget.tributo?.codigoBoleto != null) {
       rows.add(_buildBoletoLine());
     }
 
@@ -124,14 +146,14 @@ class TributoReview extends StatelessWidget {
   Widget _buildActionButtons(BuildContext context) {
     List<Widget> buttons = [];
 
-    if (tributo.codigoBoleto != null) {
+    if (widget.tributo.codigoBoleto != null) {
       buttons.add(RoundedButton(
           label: "Copiar código de barras",
           flat: true,
           leftIcon: Icon(Icons.copy),
           onPressed: () {
             try {
-              ClipboardUtils.copy(tributo.codigoBoleto);
+              ClipboardUtils.copy(widget.tributo.codigoBoleto);
               AlertUtils.notifySuccess(
                 context: context,
                 message: "Código de barras copiado.",
@@ -147,11 +169,11 @@ class TributoReview extends StatelessWidget {
       buttons.add(SizedBox(height: 16));
     }
 
-    if (tributo.arquivo != '') {
+    if (widget.tributo.arquivo != '') {
       buttons.add(RoundedButton(
         label: "Gerar boleto",
         onPressed: () async {
-          await _launchInBrowser(tributo.arquivo);
+          await _launchInBrowser(widget.tributo.arquivo);
         },
       ));
     }
