@@ -33,7 +33,7 @@ class CloudMessagingService {
 
     final token = await getDeviceFirebaseToken();
     await _saveTokentoDataBase(context, token);
-    //messaging.onTokenRefresh.listen(_saveTokentoDataBase(context, token));
+    messaging.onTokenRefresh.listen((newToken) => _saveTokentoDataBase(context, token));
     _onMessage();
     _onMessageOpenedApp();
   }
