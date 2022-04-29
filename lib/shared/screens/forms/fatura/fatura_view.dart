@@ -1,8 +1,8 @@
 import 'package:expandable/expandable.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
+import '../../../../core/styles/colors/colors_app.dart';
+import '../../../../core/styles/decorations/box_decorations.dart';
 import '../../../components/dots_separator.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/fatura_model.dart';
@@ -11,21 +11,18 @@ import '../../../models/meio_pagamento.dart';
 import '../../../models/servico_model.dart';
 import '../../../utils/app_text_styles.dart';
 import '../../../utils/currency_format.dart';
-import '../../../utils/gradients.dart';
 import '../../../utils/launch_url.dart';
 
 class FaturaView extends StatefulWidget {
   final Fatura fatura;
 
-  const FaturaView({Key key, this.fatura}) : super(key: key);
+  const FaturaView({Key key, @required this.fatura}) : super(key: key);
 
   @override
   _FaturaViewState createState() => _FaturaViewState();
 }
 
 class _FaturaViewState extends State<FaturaView> {
-  final Color grayColor = const Color(0xFF93979E);
-  final Color blackColor = const Color(0xFF39404A);
   final contatoExpansionController = ExpandableController();
   final servicosExpansionController = ExpandableController();
 
@@ -36,28 +33,12 @@ class _FaturaViewState extends State<FaturaView> {
     servicosExpansionController.expanded = false;
   }
 
-//TODO : Refatorar tudo - Componentizar
   @override
   Widget build(BuildContext context) {
     return Container(
-      child: _buildBody(context),
-    );
-  }
-
-  BoxDecoration _buildViewContainerDecoration(BuildContext context) {
-    return BoxDecoration(
-        color: Theme.of(context).backgroundColor,
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(15.0),
-          topRight: Radius.circular(15.0),
-        ));
-  }
-
-  Widget _buildBody(BuildContext context) {
-    return Container(
-      decoration: CaveoGradients.baseGradient(context),
+      decoration: BoxDecorationApp.baseGradientBackground,
       child: Stack(
-        alignment: Alignment.center,
+        alignment: Alignment.topCenter,
         children: [
           Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -65,26 +46,21 @@ class _FaturaViewState extends State<FaturaView> {
               Container(
                 height: 25,
               ),
-              Expanded(
-                  child: Container(
-                decoration: _buildViewContainerDecoration(context),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.vertical,
-                  child: Column(
-                    children: [
-                      _buildHeaderStatus(context),
-                      _buildInformations(context),
-                      SizedBox(
-                        height: 70,
-                      ),
-                    ],
-                  ),
+              Container(
+                decoration: BoxDecorationApp.containerTopRounded,
+                child: Column(
+                  children: [
+                    _buildHeaderStatus(context),
+                    _buildInformations(context),
+                    const SizedBox(
+                      height: 100,
+                    ),
+                  ],
                 ),
-              ))
+              ),
             ],
           ),
           _buildHeaderStatusIcon(context),
-          //_buildHeaderStatus(context),
         ],
       ),
     );
@@ -95,7 +71,6 @@ class _FaturaViewState extends State<FaturaView> {
       children: [_buildHeaderActions(context)],
     );
   }
-
 
   Widget _buildHeaderActions(BuildContext context) {
     if (!widget.fatura.isFaturado) return Container();
@@ -117,12 +92,9 @@ class _FaturaViewState extends State<FaturaView> {
       }
     }
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: actions,
-      ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: actions,
     );
   }
 
@@ -144,16 +116,15 @@ class _FaturaViewState extends State<FaturaView> {
           const SizedBox(
             height: 8,
           ),
-          Text(label ?? 'label', style: TextStyles.labelReviews),
+          Text(label, style: TextStyles.labelReviews),
         ],
       ),
     );
   }
 
-  String _getFaturaSubtitleText(Fatura fatura) {
+  String _getFaturaSubtitleTextHelper(Fatura fatura) {
     if (fatura.isCancelado) return 'Cancelamento realizado pelo usuário';
     if (fatura.isError) return fatura.mensagemError;
-
     return '';
   }
 
@@ -163,7 +134,7 @@ class _FaturaViewState extends State<FaturaView> {
         Stack(
           alignment: Alignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.circle,
               color: Colors.white,
               size: 62,
@@ -180,18 +151,18 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildHeaderStatus(BuildContext context) {
-    String subtitleText = _getFaturaSubtitleText(widget.fatura);
-
     return Padding(
       padding: const EdgeInsets.only(top: 30.0),
       child: Column(
         children: [
-          Text(widget.fatura.statusLabel != null ? widget.fatura.statusLabel : 'widget.fatura.statusLabel',
-              style: TextStyles.labelReviews.copyWith(fontSize: 17)),
+          Text(
+            widget.fatura.statusLabel,
+            style: TextStyles.labelReviews.copyWith(fontSize: 17),
+          ),
           const SizedBox(
             height: 8,
           ),
-          Text(subtitleText != null ? subtitleText : 'subtitleText', style: TextStyles.labelReviews),
+          Text(_getFaturaSubtitleTextHelper(widget.fatura), style: TextStyles.labelReviews),
         ],
       ),
     );
@@ -225,13 +196,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildInformations(BuildContext context) {
-    final lines = [
-      Padding(
-        padding: const EdgeInsets.only(bottom: 20.0),
-        child: _buildHeader(context),
-      ),
-      _buildDotedLine(context)
-    ];
+    final lines = [_buildHeader(context), _buildDotedLine(context)];
 
     if (widget.fatura?.cliente != null) {
       lines.add(_buildLine(context, icon: CaveoIcons.clientes, title: 'Hospital', value: widget.fatura?.cliente?.nome));
@@ -317,15 +282,7 @@ class _FaturaViewState extends State<FaturaView> {
               value: value,
               valueStyle: valueStyle,
               trailing: IconButton(
-                icon: controller.expanded
-                    ? Icon(
-                        Icons.expand_less,
-                        color: grayColor,
-                      )
-                    : Icon(
-                        Icons.expand_more,
-                        color: grayColor,
-                      ),
+                icon: _iconHelper(controller.expanded),
                 onPressed: () {
                   setState(() {
                     controller.toggle();
@@ -336,6 +293,14 @@ class _FaturaViewState extends State<FaturaView> {
         ExpandableNotifier(controller: controller, child: Expandable(expanded: expanded, collapsed: Container()))
       ],
     );
+  }
+
+  Icon _iconHelper(bool state) {
+    if(state){
+      return const Icon(Icons.expand_less, color: ColorsApp.iconGreyColor);
+    }else{
+      return const Icon(Icons.expand_more, color: ColorsApp.iconGreyColor);
+    }
   }
 
   Widget _buildLine(BuildContext context,
@@ -353,14 +318,14 @@ class _FaturaViewState extends State<FaturaView> {
 
     children.add(Icon(
       icon ?? Icons.home,
-      color: grayColor,
+      color: ColorsApp.iconGreyColor,
     ));
     children.add(const SizedBox(
       width: 8,
     ));
 
     final _titleWidget = Text(
-      title != null ? title : 'title_x',
+      title ?? 'title_x',
       style: textStyleTitle,
     );
     final _valueWidget = valueWidget ?? Text(value, style: textStyleValue, textAlign: TextAlign.end);
@@ -377,7 +342,6 @@ class _FaturaViewState extends State<FaturaView> {
         width: 26.0,
       ));
       children.add(Expanded(
-        flex: 1,
         child: _valueWidget,
       ));
     }
@@ -415,9 +379,9 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildContatoFinanceiroLine(BuildContext context, {IconData icon, String value}) {
-    TextStyle textStyleTitle = TextStyles.labelReviews.copyWith(color: blackColor);
+    TextStyle textStyleTitle = TextStyles.labelReviews;
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      Icon(icon, color: grayColor),
+      Icon(icon, color: ColorsApp.iconGreyColor),
       Text(
         value != null ? value : 'value_x',
         style: textStyleTitle,
@@ -452,7 +416,7 @@ class _FaturaViewState extends State<FaturaView> {
 
   Widget _buildObservacoes(BuildContext context, String text) {
     TextStyle textStyleValue = TextStyles.labelOptionDialog;
-    TextStyle textStyleTitle =TextStyles.label6sp;
+    TextStyle textStyleTitle = TextStyles.label6sp;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -463,7 +427,7 @@ class _FaturaViewState extends State<FaturaView> {
             children: [
               Icon(
                 Icons.description_outlined,
-                color: grayColor,
+                color: ColorsApp.iconGreyColor,
               ),
               const SizedBox(
                 width: 8,
@@ -489,10 +453,8 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildRecebimento(BuildContext context, {FormaRecebimento formaRecebimento, MeioPagamento meioPagamento}) {
-    TextStyle textStyleTitle = Theme.of(context).textTheme.bodyText1.copyWith(color: blackColor);
+    TextStyle textStyleTitle = Theme.of(context).textTheme.bodyText1;
     List<Widget> lines = [];
-
-    // return Container();
 
     if (meioPagamento == null && formaRecebimento == null) return Container();
 
