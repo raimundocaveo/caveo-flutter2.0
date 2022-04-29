@@ -15,33 +15,13 @@ import 'dart:async';
 import '../../utils/app_text_styles.dart';
 import '../../utils/date_format_utils.dart';
 
-class TributoReview extends StatefulWidget {
-  final Tributo tributo;
-
+class TributoReview extends StatelessWidget {
+  Tributo tributo;
   TributoReview({Key key, this.tributo}) : super(key: key);
 
   @override
-  State<TributoReview> createState() => _TributoReviewState();
-}
-
-class _TributoReviewState extends State<TributoReview> {
-
-  // @override
-  // void initState() {
-  //
-  //   if(widget.tributo == null){
-  //     var x = ModalRoute.of(context).settings.arguments as String ?? 'asd';
-  //     print('PRINTANDO X ===============');
-  //     print(x);
-  //     Map<String, dynamic> tributoMap = jsonDecode(x);
-  //     widget.tributo = Tributo.fromJson(tributoMap);
-  //   }
-  //   super.initState();
-  // }
-
-
-  @override
   Widget build(BuildContext context) {
+    _buildTributeArgs(context);
     return PageContainer(
       pageTitle: "Dados do boleto",
       child: Padding(
@@ -76,7 +56,7 @@ class _TributoReviewState extends State<TributoReview> {
             ],
           ),
           Text(
-            'R\$ ${widget.tributo.valor}',
+            'R\$ ${tributo.valor}',
             style: TextStyles.labelDestaqueValor,
           ),
         ],
@@ -105,7 +85,7 @@ class _TributoReviewState extends State<TributoReview> {
           Padding(
             padding: const EdgeInsets.only(top: 8.0),
             child: Text(
-              widget.tributo.codigoBoleto,
+              tributo.codigoBoleto,
               style: TextStyles.labelReviewResult,
             ),
           ),
@@ -117,20 +97,21 @@ class _TributoReviewState extends State<TributoReview> {
   Widget _buildInformations(BuildContext context) {
     List<Widget> rows = [_buildValorLine(), _buildDotedLine(context)];
 
-    if (widget.tributo?.cnpjBeneficiario != '') {
-      rows.add(_buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: widget.tributo.cnpjBeneficiario ?? ""));
+    if (tributo?.cnpjBeneficiario != '') {
+      rows.add(
+          _buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: tributo.cnpjBeneficiario ?? ""));
     }
 
-    if (widget.tributo?.emissor != null) {
-      rows.add(_buildLine(context, icon: CaveoIcons.bank, title: "Emissor", value: widget.tributo.emissor));
+    if (tributo?.emissor != null) {
+      rows.add(_buildLine(context, icon: CaveoIcons.bank, title: "Emissor", value: tributo.emissor));
     }
 
-    if (widget.tributo?.emissor != null) {
+    if (tributo?.emissor != null) {
       rows.add(_buildLine(context,
-          icon: CaveoIcons.calendar, title: "Vencimento", value: DateFormatUtils.yMd(widget.tributo.vencimento)));
+          icon: CaveoIcons.calendar, title: "Vencimento", value: DateFormatUtils.yMd(tributo.vencimento)));
     }
 
-    if (widget.tributo?.codigoBoleto != null) {
+    if (tributo?.codigoBoleto != null) {
       rows.add(_buildBoletoLine());
     }
 
@@ -146,14 +127,14 @@ class _TributoReviewState extends State<TributoReview> {
   Widget _buildActionButtons(BuildContext context) {
     List<Widget> buttons = [];
 
-    if (widget.tributo.codigoBoleto != null) {
+    if (tributo.codigoBoleto != null) {
       buttons.add(RoundedButton(
           label: "Copiar código de barras",
           flat: true,
           leftIcon: Icon(Icons.copy),
           onPressed: () {
             try {
-              ClipboardUtils.copy(widget.tributo.codigoBoleto);
+              ClipboardUtils.copy(tributo.codigoBoleto);
               AlertUtils.notifySuccess(
                 context: context,
                 message: "Código de barras copiado.",
@@ -169,11 +150,11 @@ class _TributoReviewState extends State<TributoReview> {
       buttons.add(SizedBox(height: 16));
     }
 
-    if (widget.tributo.arquivo != '') {
+    if (tributo.arquivo != '') {
       buttons.add(RoundedButton(
         label: "Gerar boleto",
         onPressed: () async {
-          await _launchInBrowser(widget.tributo.arquivo);
+          await _launchInBrowser(tributo.arquivo);
         },
       ));
     }
@@ -212,9 +193,9 @@ class _TributoReviewState extends State<TributoReview> {
 
     children.add(Expanded(
         child: Padding(
-      padding: const EdgeInsets.only(left: 8.0),
-      child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: _titleWidget)),
-    )));
+          padding: const EdgeInsets.only(left: 8.0),
+          child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: _titleWidget)),
+        )));
     children.add(SizedBox(
       width: 32.0,
     ));
@@ -243,6 +224,14 @@ class _TributoReviewState extends State<TributoReview> {
       );
     } else {
       throw 'Could not launch $url';
+    }
+  }
+
+  void _buildTributeArgs(BuildContext context){
+    if (tributo == null) {
+      final x = ModalRoute.of(context).settings.arguments as String;
+      final Map<String, dynamic> tributeMap = jsonDecode(x);
+      tributo = Tributo.fromJson(tributeMap);
     }
   }
 }
