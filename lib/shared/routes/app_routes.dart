@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../models/tributo_model.dart';
-import '../screens/forms/servico/servico_review.dart';
 import '../screens/home/main_view.dart';
 import '../screens/menu/profile_page.dart';
 import '../screens/splash/splash.dart';
@@ -13,12 +11,12 @@ class AppRoutes {
   static const menu = '/menu';
   static const splash = '/splash';
 
-
-  static Map<String, Widget Function(BuildContext)> list = <String, WidgetBuilder>{
-    'home': (_) => const MainView(),
-    'tributo': (_) =>  TributoReview(),
-    'splash': (_) =>  Splash(),
-    'menu': (_) =>  ProfilePage(),
+  static Map<String, Widget Function(BuildContext)> routes = {
+    '/home': (_) => const MainView(),
+    '/tributo': (_) =>  TributoReview(),
+    '/servico': (_) =>  const MainView(),
+    '/splash': (_) =>  Splash(),
+    '/menu': (_) =>  ProfilePage(),
 
   };
 
