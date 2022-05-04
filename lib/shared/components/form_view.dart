@@ -1,6 +1,6 @@
-import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/styles/decorations/box_decorations.dart';
 import '../utils/app_text_styles.dart';
 
 class FormView extends StatefulWidget {
@@ -12,13 +12,15 @@ class FormView extends StatefulWidget {
   final String pageTitle;
   final List<Widget> actions;
 
-  FormView(
+  const FormView(
       {Key key,
       @required this.pageTitle,
       this.content,
       this.title,
       this.floatingActionButton,
-      this.floatingActionButtonLocation, this.bottonButton, this.actions})
+      this.floatingActionButtonLocation,
+      this.bottonButton,
+      this.actions})
       : super(key: key);
 
   @override
@@ -29,41 +31,40 @@ class FormViewState extends State<FormView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        floatingActionButton: Padding(
-          padding: EdgeInsets.zero,
-          child: widget.floatingActionButton,
+      floatingActionButton: Padding(
+        padding: EdgeInsets.zero,
+        child: widget.floatingActionButton,
+      ),
+      floatingActionButtonLocation: widget.floatingActionButtonLocation,
+      appBar: AppBar(
+        centerTitle: true,
+        elevation: 0,
+        flexibleSpace: Container(
+          decoration: BoxDecorationApp.baseGradientBackground,
         ),
-
-        floatingActionButtonLocation: widget.floatingActionButtonLocation,
-        appBar: AppBar(
-          centerTitle: true,
-          elevation: 0,
-          flexibleSpace: Container(
-            decoration: CaveoGradients.baseGradient(context),
+        title: Text(widget.pageTitle, style: TextStyles.appbarText),
+      ),
+      bottomNavigationBar: widget.bottonButton,
+      body: Stack(
+        children: [
+          Container(
+            height: 70,
+            decoration: BoxDecorationApp.baseGradientBackground,
           ),
-          title: Text(widget.pageTitle, style: TextStyles.appbarText),
-        ),
-        bottomNavigationBar: widget.bottonButton,
-        body: Stack(
-          children: [
-            Container(
-              height:70,
-              decoration: CaveoGradients.baseGradient(context),
+          Container(
+            decoration: BoxDecorationApp.containerTopRounded,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [_buildTitleHeader(context), widget.content],
             ),
-            Container(
-
-              decoration: _buildViewContainerDecoration(context),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [_buildTitleHeader(context), widget.content],
-              ),
-            ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildTitleHeader(BuildContext context) {
-    if(widget.title != null){
+    if (widget.title != null) {
       return Padding(
         padding: const EdgeInsets.only(
           top: 20.0,
@@ -75,18 +76,8 @@ class FormViewState extends State<FormView> {
           style: TextStyles.titleLogin,
         ),
       );
-    }else{
-      return SizedBox();
+    } else {
+      return Container();
     }
-
-  }
-
-  BoxDecoration _buildViewContainerDecoration(BuildContext context) {
-    return BoxDecoration(
-        color: Theme.of(context).backgroundColor,
-        borderRadius: BorderRadius.only(
-          topLeft: const Radius.circular(24.0),
-          topRight: const Radius.circular(24.0),
-        ));
   }
 }
