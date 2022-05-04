@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:caveo/shared/components/dots_separator.dart';
 import 'package:caveo/shared/components/page_container.dart';
 import 'package:caveo/shared/components/rounded_button.dart';
@@ -14,12 +16,12 @@ import '../../utils/app_text_styles.dart';
 import '../../utils/date_format_utils.dart';
 
 class TributoReview extends StatelessWidget {
-  final Tributo tributo;
-
-  const TributoReview({Key key, @required this.tributo}) : super(key: key);
+  Tributo tributo;
+  TributoReview({Key key, this.tributo}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    _buildTributeArgs(context);
     return PageContainer(
       pageTitle: "Dados do boleto",
       child: Padding(
@@ -96,7 +98,8 @@ class TributoReview extends StatelessWidget {
     List<Widget> rows = [_buildValorLine(), _buildDotedLine(context)];
 
     if (tributo?.cnpjBeneficiario != '') {
-      rows.add(_buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: tributo.cnpjBeneficiario ?? ""));
+      rows.add(
+          _buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: tributo.cnpjBeneficiario ?? ""));
     }
 
     if (tributo?.emissor != null) {
@@ -190,9 +193,9 @@ class TributoReview extends StatelessWidget {
 
     children.add(Expanded(
         child: Padding(
-      padding: const EdgeInsets.only(left: 8.0),
-      child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: _titleWidget)),
-    )));
+          padding: const EdgeInsets.only(left: 8.0),
+          child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: _titleWidget)),
+        )));
     children.add(SizedBox(
       width: 32.0,
     ));
@@ -221,6 +224,14 @@ class TributoReview extends StatelessWidget {
       );
     } else {
       throw 'Could not launch $url';
+    }
+  }
+
+  void _buildTributeArgs(BuildContext context){
+    if (tributo == null) {
+      final x = ModalRoute.of(context).settings.arguments as String;
+      final Map<String, dynamic> tributeMap = jsonDecode(x);
+      tributo = Tributo.fromJson(tributeMap);
     }
   }
 }

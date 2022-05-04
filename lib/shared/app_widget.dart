@@ -54,12 +54,8 @@ class CaveoApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      routes: {
-        AppRoutes.home: (ctx) => MainView(),
-        AppRoutes.splash: (ctx) =>  Splash(),
-        AppRoutes.menu: (ctx) =>  ProfilePage(),
-
-      },
+      routes:  AppRoutes.routes,
+      navigatorKey: AppRoutes.navigatorKey,
       home: FutureBuilder<List<bool>>(
         future:  Future.wait([verifyLogin(context), showOnboarding(context)]),
         builder: (_, snapshot) {

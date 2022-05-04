@@ -1,14 +1,17 @@
 import 'package:caveo/shared/screens/tributos/tributos_list.dart';
 import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../../../core/styles/colors/colors_app.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/taxes_counter_widget.dart';
 import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../routes/app_routes.dart';
+import '../../services/auth_service.dart';
+import '../../services/notification/cloud_messaging_service.dart';
+import '../../services/notification/notification_service.dart';
 import '../../utils/check_function.dart';
 import '../dashboard/faturamento_dashboard_card.dart';
 import '../faturas/fatura_main.dart';
@@ -23,6 +26,21 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
+  @override
+  void initState() {
+    super.initState();
+    initilizeFirebaseMessaging();
+    checkNotifications();
+  }
+
+  void initilizeFirebaseMessaging() {
+    Provider.of<CloudMessagingService>(context, listen: false).initialize(context);
+  }
+
+  void checkNotifications() {
+    Provider.of<NotificationService>(context, listen: false).checkForNotifications();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

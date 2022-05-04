@@ -139,6 +139,13 @@ class AuthService {
     return response;
   }
 
+  Future registerDeviceTokenFirebase(String tokenFirebase) async {
+    final token = await AuthService.accessToken();
+    final accessToken = await 'Bearer ${token}';
+    final request = Request(resource: '/device', headers: {'Authorization': accessToken}, body: {'device_id': tokenFirebase});
+    return await client.post(request);
+  }
+
   static Future<String> accessToken() async {
     var storage = StorageService();
     return storage.getSecureValue(key: 'access_token');
