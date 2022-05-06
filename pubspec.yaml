@@ -1,7 +1,7 @@
 name: caveo
 description: A new Flutter project.
 publish_to: 'none'
-version: 1.0.10+11
+version: 1.0.11+13
 
 environment:
   sdk: '>=2.7.0 <3.0.0'
@@ -31,6 +31,7 @@ dependencies:
   flutter_native_timezone: ^2.0.0
   timezone: ^0.8.0
   flutter_local_notifications: ^9.4.1
+  flutter_app_badger: ^1.4.0
 
 dev_dependencies:
   flutter_test:
