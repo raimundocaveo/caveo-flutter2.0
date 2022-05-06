@@ -85,7 +85,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           }),
                       const SizedBox(width: 16.0),
                       _buildFunctionButton(
-                          text: 'Faturas',
+                        size: 12,
+                          text: 'Notas Fiscais',
                           icon: CaveoIcons.faturar,
                           onPressed: () async {
                             final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
@@ -98,7 +99,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       const SizedBox(width: 16.0),
                       _buildFunctionButton(
                         taxesCount: true,
-                        text: 'Tributos',
+                        text: 'Impostos',
                         icon: CaveoIcons.tributos,
                         onPressed: () async {
                           final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
@@ -134,7 +135,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return FaturamentoDashboardCard();
   }
 
-  Widget _buildFunctionButton({String text, IconData icon, Function onPressed, bool taxesCount = false}) {
+  Widget _buildFunctionButton({double size, String text, IconData icon, Function onPressed, bool taxesCount = false}) {
     return Expanded(
         child: TextButton(
       style: TextButton.styleFrom(
@@ -181,7 +182,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                 alignment: Alignment.bottomLeft,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-                  child: Text(text, style: TextStyles.subtitleLight),
+                  child: Text(text, style: TextStyles.subtitleLight.copyWith(fontSize: size)),
                 ),
               ),
             ],

@@ -54,7 +54,7 @@ class FaturaMainState extends State<FaturaMain> {
           decoration: CaveoGradients.baseGradient(context),
         ),
         title: Text(
-          'Faturas',
+          'Notas Fiscais',
           style: TextStyles.appbarText,
         ),
       ),
