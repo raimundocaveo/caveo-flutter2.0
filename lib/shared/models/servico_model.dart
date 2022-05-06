@@ -6,7 +6,7 @@ import 'package:caveo/shared/models/tipo_model.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:intl/intl.dart';
 
-enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO }
+enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO, PREVISTO, NAO_PRESTADO}
 
 class Servico extends Model {
   String id;
@@ -30,6 +30,7 @@ class Servico extends Model {
   String cor;
   double valorServico;
   String status;
+  String nomeCliente;
 
   Servico(
       {this.id,

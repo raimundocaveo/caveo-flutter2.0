@@ -1,6 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_app_badger/flutter_app_badger.dart';
 
 import '../../models/notification/custom_notification_model.dart';
 import '../../routes/app_routes.dart';
@@ -33,7 +34,7 @@ class CloudMessagingService {
   }
 
   Future<void> _saveTokentoDataBase(BuildContext context, String token) async {
-    Provider.of<AuthService>(context, listen: false).registerDeviceTokenFirebase(token);
+    await Provider.of<AuthService>(context, listen: false).registerDeviceTokenFirebase(token);
   }
 
   Future<String> getDeviceFirebaseToken() async {
@@ -45,7 +46,7 @@ class CloudMessagingService {
     FirebaseMessaging.onMessage.listen((message) {
       final notification = message.notification;
       final android = message.notification.android;
-
+      FlutterAppBadger.updateBadgeCount(1);
       if (notification != null && android != null) {
         _notificationService.showLocalNotification(
           CustomNotificationModel(
@@ -64,10 +65,11 @@ class CloudMessagingService {
   }
 
   void _goToPageAfterMessage(message) {
+    FlutterAppBadger.removeBadge();
     final String route = message.data['route'] ?? '';
-    if (route.isNotEmpty) {
-      final splitRoute =  route.split('/').first;
-      AppRoutes.navigatorKey?.currentState?.pushNamed(splitRoute, arguments: message.data['body']);
+    final String body = message.data['body'] ?? '';
+    if (route.isNotEmpty && body.isNotEmpty) {
+      AppRoutes.navigatorKey?.currentState?.pushNamed(route, arguments: body);
     }
   }
 }
