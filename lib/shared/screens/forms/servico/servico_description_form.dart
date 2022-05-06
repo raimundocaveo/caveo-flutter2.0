@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/styles/colors/colors_app.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../components/suggestion_tag_area_widget.dart';
@@ -42,8 +43,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           ],
         ),
       ),
-      floatingActionButton: Container(
-        color: Colors.white,
+      floatingActionButton: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
         child: RoundedButton(
           label: 'Continuar',
@@ -81,19 +81,19 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   }
 
   Widget _buildSugestionArea() {
-    final service = Provider.of<ServicoService>(context, listen: false);
-    return widget.title == 'Qual o serviço?'
-        ? SuggestionTagAreaWidget(
-            textInput: fieldController.text,
-            service: service,
-            textFieldFunction: (String value) {
-              fieldController.text = value;
-            },
-            removeCheck: () {
-              setState(() {});
-            },
-          )
-        : const Spacer();
+    if (widget.title == 'Qual o serviço?') {
+      return SuggestionTagAreaWidget(
+        textInput: fieldController.text,
+        service: Provider.of<ServicoService>(context, listen: false),
+        textFieldFunction: (String value) {
+          fieldController.text = value;
+        },
+        removeCheck: () {
+          setState(() {});
+        },
+      );
+    }
+    return const Spacer();
   }
 
   Widget _buildInfoHeader() {
@@ -107,15 +107,15 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
             children: [
               Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.circle,
                     size: 16.0,
-                    color: Theme.of(context).colorScheme.secondary,
+                    color: ColorsApp.baseBlue02,
                   ),
                   const SizedBox(width: 8.0),
                   Text(
                     DateFormatUtils.dMMMY(widget.servico.data),
-                    style: TextStyles.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary),
+                    style: TextStyles.labelTerms.copyWith(color: ColorsApp.baseBlue02),
                   )
                 ],
               ),
@@ -131,11 +131,11 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                       Icon(
                         TipoIcons.icon[widget.servico.tipo.descricao],
                         size: 16.0,
-                        color: Theme.of(context).colorScheme.secondary,
+                        color: ColorsApp.baseBlue02,
                       ),
                       const SizedBox(width: 8.0),
                       Text(widget.servico.tipo.descricao,
-                          style: TextStyles.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary)),
+                          style: TextStyles.labelTerms.copyWith(color: ColorsApp.baseBlue02)),
                     ],
                   ),
                 ),
@@ -156,10 +156,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                 child: Text(
                   widget.servico.descricao ?? '',
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyText2
-                      .copyWith(color: Theme.of(context).textTheme.headline3.color),
+                  style: TextStyles.label,
                 ),
               ),
             ],
@@ -177,19 +174,19 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
         child: TextFormField(
           controller: fieldController,
           style: TextStyles.labelTextinput,
-          cursorColor: Theme.of(context).primaryColor,
-          decoration: InputDecoration(
+          cursorColor: ColorsApp.baseBlue01,
+          decoration: const InputDecoration(
             focusedBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).primaryColor),
+              borderSide: BorderSide(color: ColorsApp.baseBlue01),
             ),
-            border: const UnderlineInputBorder(
+            border: UnderlineInputBorder(
               borderSide: BorderSide(color: Color(0xff999999)),
             ),
             errorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).errorColor),
+              borderSide: BorderSide(color: ColorsApp.error),
             ),
             focusedErrorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).errorColor),
+              borderSide: BorderSide(color: ColorsApp.error),
             ),
           ),
           textInputAction: TextInputAction.done,
