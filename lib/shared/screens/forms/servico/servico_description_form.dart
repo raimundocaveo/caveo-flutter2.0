@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/styles/colors/colors_app.dart';
+import '../../../../core/styles/decorations/input_decoration_forms.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../components/suggestion_tag_area_widget.dart';
@@ -175,20 +176,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           controller: fieldController,
           style: TextStyles.labelTextinput,
           cursorColor: ColorsApp.baseBlue01,
-          decoration: const InputDecoration(
-            focusedBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: ColorsApp.baseBlue01),
-            ),
-            border: UnderlineInputBorder(
-              borderSide: BorderSide(color: Color(0xff999999)),
-            ),
-            errorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: ColorsApp.error),
-            ),
-            focusedErrorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: ColorsApp.error),
-            ),
-          ),
+          decoration: InputDecorationForms.inputDecorationUnderline,
           textInputAction: TextInputAction.done,
           keyboardType: TextInputType.multiline,
           minLines: 1,
