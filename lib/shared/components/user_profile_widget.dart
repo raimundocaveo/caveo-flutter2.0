@@ -22,7 +22,13 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CircleAvatar(),
+          const CircleAvatar(
+            child: Icon(
+              Icons.person_sharp,
+              size: 35,
+              color: Color(0xff7CA0DC),
+            ),
+          ),
           const SizedBox(width: 16.0),
           Expanded(
             child: Column(
@@ -58,7 +64,14 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget buildExpanded(BuildContext context, Myself data) {
     return Column(
       children: [
-        const CircleAvatar(minRadius: 25.0),
+        const CircleAvatar(
+          radius: 25,
+          child: Icon(
+            Icons.person_sharp,
+            size: 25,
+            color: Color(0xff7CA0DC),
+          ),
+        ),
         const SizedBox(width: 16.0),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
