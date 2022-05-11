@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/styles/colors/colors_app.dart';
 import '../../../../core/styles/decorations/input_decoration_forms.dart';
-import '../../../../support/componets/custom_elevatedButton.dart';
 import '../../../components/form_view.dart';
+import '../../../components/rounded_button.dart';
 import '../../../components/suggestion_tag_area_widget.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/servico_model.dart';
@@ -41,10 +41,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
             _buildDescricaoField(),
             _buildSugestionArea(),
             const Spacer(),
-            CustomElevatedButton(
-              onTap: submit,
-              title: 'Continuar',
-            ),
+            _buildContinueButton(context),
           ],
         ),
       ),
@@ -74,6 +71,18 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
       default:
         Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
     }
+  }
+
+  Widget _buildContinueButton(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+      child: RoundedButton(
+        label: 'Continuar',
+        onPressed: () {
+          submit();
+        },
+      ),
+    );
   }
 
   Widget _buildSugestionArea() {
@@ -173,6 +182,9 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           cursorColor: ColorsApp.baseBlue01,
           decoration: InputDecorationForms.inputDecorationUnderline,
           textInputAction: TextInputAction.done,
+          onFieldSubmitted: (_) {
+            submit();
+          },
           keyboardType: TextInputType.multiline,
           minLines: 1,
         ),

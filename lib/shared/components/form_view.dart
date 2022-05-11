@@ -14,13 +14,13 @@ class FormView extends StatefulWidget {
 
   const FormView(
       {Key key,
-      @required this.pageTitle,
-      this.content,
-      this.title,
-      this.floatingActionButton,
-      this.floatingActionButtonLocation,
-      this.bottonButton,
-      this.actions})
+        @required this.pageTitle,
+        this.content,
+        this.title,
+        this.floatingActionButton,
+        this.floatingActionButtonLocation,
+        this.bottonButton,
+        this.actions})
       : super(key: key);
 
   @override
@@ -45,20 +45,18 @@ class FormViewState extends State<FormView> {
         title: Text(widget.pageTitle, style: TextStyles.appbarText),
       ),
       bottomNavigationBar: widget.bottonButton,
-      body: Stack(
-        children: [
-          Container(
-            height: 70,
-            decoration: BoxDecorationApp.baseGradientBackground,
-          ),
-          Container(
+      body: Container(
+        decoration: BoxDecorationApp.baseGradientBackground,
+        child: SingleChildScrollView(
+          child: Container(
             decoration: BoxDecorationApp.containerTopRounded,
+            height: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top - kToolbarHeight,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [_buildTitleHeader(context), widget.content],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
