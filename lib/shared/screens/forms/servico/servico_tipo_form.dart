@@ -23,13 +23,6 @@ class ServicoTipoForm extends StatefulWidget {
 }
 
 class ServicoTipoFormState extends State<ServicoTipoForm> {
-
-  @override
-  void initState() {
-    widget.servico ??= Servico();
-    super.initState();
-  }
-
   @override
   Widget build(BuildContext context) {
     return FormView(
@@ -85,6 +78,7 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
             icon: TipoIcons.icon[service.state[index].descricao],
             descricao: service.state[index].descricao,
             onPressed: () async {
+              widget.servico ??= Servico();
               widget.servico.tipo = service.state[index];
               _servicoDelegate(service.state[index].descricao);
             },

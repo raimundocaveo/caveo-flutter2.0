@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/styles/colors/colors_app.dart';
+import '../../../../support/styles/colors/application_colors.dart';
 import '../../../components/form_view.dart';
 import '../../../components/gradient_button.dart';
 import '../../../components/rounded_button.dart';
@@ -165,8 +165,8 @@ class ServicoReviewState extends State<ServicoReview> {
       child: GradientButton(
         borderRadius: BorderRadius.circular(32.0),
         child: _labelButtonHelper(),
-        startColor: ColorsApp.baseBlue01,
-        endColor: ColorsApp.baseBlue02,
+        startColor: ApplicationColors.baseBlue01,
+        endColor: ApplicationColors.baseBlue02,
         onPressed: onPressed,
       ),
     );

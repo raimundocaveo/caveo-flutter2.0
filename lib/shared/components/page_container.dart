@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/styles/decorations/box_decorations.dart';
+import '../../support/styles/decorations/box_decorations.dart';
 import '../utils/app_text_styles.dart';
 import '../utils/gradients.dart';
 

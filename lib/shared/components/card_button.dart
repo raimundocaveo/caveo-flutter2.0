@@ -1,6 +1,7 @@
 import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
+import '../../support/styles/colors/application_colors.dart';
 import '../utils/string_utils.dart';
 
 class CardButton extends StatelessWidget {
@@ -40,8 +41,7 @@ class CardButton extends StatelessWidget {
           shape: borderless
               ? null
               : RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                  side: const BorderSide(color: Colors.black12)),
+                  borderRadius: BorderRadius.circular(8.0), side: const BorderSide(color: Colors.black12)),
           padding: EdgeInsets.zero,
         ),
         onPressed: onPressed,
@@ -98,7 +98,7 @@ class CardButton extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label,style:TextStyles.cardButtonLabelText),
+      child: Text(label, style: TextStyles.cardButtonLabelText),
     );
   }
 
@@ -115,17 +115,17 @@ class CardButton extends StatelessWidget {
 
   Container _buildIcon(BuildContext context, String nome) {
     return Container(
-        width: 40.0,
-        height: 40.0,
-        decoration: iconDecoration ??
-            BoxDecoration(
-                color: const Color(0xffE9EEF6),
-                borderRadius: BorderRadius.circular(8.0)),
-        child: Center(
-            child: icon ??
-                Text(
-                  StringUtils.getMonthInitials(nome),
-                  style: TextStyles.mesIcon,
-                )));
+      width: 40.0,
+      height: 40.0,
+      decoration: iconDecoration ??
+          BoxDecoration(color: ApplicationColors.backgroundDot, borderRadius: BorderRadius.circular(8.0)),
+      child: Center(
+        child: icon ??
+            Text(
+              StringUtils.getMonthInitials(nome),
+              style: TextStyles.mesIcon,
+            ),
+      ),
+    );
   }
 }

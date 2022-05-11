@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../support/styles/colors/application_colors.dart';
 import '../models/myself_model.dart';
 import '../services/auth_service.dart';
 import '../utils/app_text_styles.dart';
@@ -23,11 +24,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const CircleAvatar(
-            child: Icon(
-              Icons.person_sharp,
-              size: 35,
-              color: Color(0xff7CA0DC),
-            ),
+            child: Icon(Icons.person_sharp, size: 35, color: ApplicationColors.blueCircleAvatar),
           ),
           const SizedBox(width: 16.0),
           Expanded(
@@ -40,13 +37,15 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       overflow: TextOverflow.ellipsis,
                       text: TextSpan(children: <TextSpan>[
                         TextSpan(text: 'Olá, ', style: TextStyles.titleWelcome),
-                        TextSpan(text: StringUtils.getTheFirstTwoWordsOfASentence(data.firstName, 2), style: TextStyles.titleName)
+                        TextSpan(
+                            text: StringUtils.getTheFirstTwoWordsOfASentence(data.firstName, 2),
+                            style: TextStyles.titleName)
                       ]),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 5,
                     ),
-                    Icon(Icons.keyboard_arrow_down, color: Colors.white70),
+                    const Icon(Icons.keyboard_arrow_down, color: Colors.white70),
                   ],
                 ),
                 Text(
@@ -80,13 +79,18 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 RichText(
-                  text: TextSpan(children: <TextSpan>[TextSpan(text: StringUtils.getTheFirstTwoWordsOfASentence(data.firstName, 2), style: TextStyles.titleName)]),
+                  text: TextSpan(children: <TextSpan>[
+                    TextSpan(
+                      style: TextStyles.titleName,
+                      text: StringUtils.getTheFirstTwoWordsOfASentence(data.firstName, 2),
+                    )
+                  ]),
                 ),
                 IconButton(
-                  padding:  EdgeInsets.zero,
-                  constraints: BoxConstraints(),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
                   onPressed: () => Navigator.pop(context),
-                  icon: Icon (Icons.keyboard_arrow_up, color: Colors.white70),
+                  icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white70),
                 )
               ],
             ),
@@ -102,7 +106,6 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               'v1.0.11',
               style: TextStyles.subtitle3,
             ),
-
           ],
         ),
       ],

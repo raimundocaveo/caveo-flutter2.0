@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/colors/application_colors.dart';
+
 class DotsSeparator extends StatelessWidget {
   final double height;
 
@@ -33,24 +35,21 @@ class DotsSeparator extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.only(bottomRight: Radius.circular(100), topRight: Radius.circular(100)),
-                    color: Color(0xFFE9EEF6),
-                    shape: BoxShape.rectangle,
-                  ),
-                  height: 20,
                   width: 12,
+                  height: 20,
+                  decoration: const BoxDecoration(
+                    color: ApplicationColors.backgroundDot,
+                    borderRadius: BorderRadius.only(bottomRight: Radius.circular(100), topRight: Radius.circular(100)),
+                  ),
                 ),
                 Container(
-                  decoration:const BoxDecoration(
-                    borderRadius: BorderRadius.only(bottomLeft: Radius.circular(100), topLeft: Radius.circular(100)),
-                    color: Color(0xFFE9EEF6),
-                    shape: BoxShape.rectangle,
-                  ),
-                  height: 20,
                   width: 12,
+                  height: 20,
+                  decoration:const BoxDecoration(
+                    color:  ApplicationColors.backgroundDot,
+                    borderRadius: BorderRadius.only(bottomLeft: Radius.circular(100), topLeft: Radius.circular(100)),
+                  ),
                 ),
-
               ],
             ),
           ],

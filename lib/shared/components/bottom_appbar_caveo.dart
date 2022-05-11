@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/colors/application_colors.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../utils/app_text_styles.dart';
 
@@ -11,7 +12,7 @@ class BottomAppBarCaveo extends StatelessWidget {
   Widget build(BuildContext context) {
     return BottomAppBar(
       elevation: 0,
-      color:  Color(0xffE9EEF6),
+      color: ApplicationColors.backgroundDot,
       child: Container(
         height: 72.0,
         child: Row(

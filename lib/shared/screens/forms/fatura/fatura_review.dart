@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/styles/colors/colors_app.dart';
-import '../../../../core/styles/decorations/box_decorations.dart';
+import '../../../../support/styles/colors/application_colors.dart';
+import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
 import '../../../utils/app_text_styles.dart';
@@ -112,6 +112,6 @@ class _FaturaReviewState extends State<FaturaReview> {
   }
 
   Color _colorRoundedButtonHelper(bool isExpired) {
-    return isExpired ? ColorsApp.disabledCancelButtonColor : ColorsApp.activeCancelButtonColor;
+    return isExpired ? ApplicationColors.disabledCancelButtonColor : ApplicationColors.activeCancelButtonColor;
   }
 }
