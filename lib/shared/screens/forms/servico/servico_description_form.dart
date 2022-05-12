@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../support/components/continue_button.dart';
 import '../../../components/form_view.dart';
-import '../../../components/rounded_button.dart';
 import '../../../components/suggestion_tag_area_widget.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/servico_model.dart';
@@ -41,7 +41,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           const Spacer(),
         ],
       )),
-      floatingActionButton: buildContinueButton(context),
+      floatingActionButton: ContinueButton(onPressed: submit),
       title: widget.title,
     );
   }
@@ -53,9 +53,9 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   }
 
   void submit() {
-    Servico tempServico = widget.servico;
+    final tempServico = widget.servico;
     tempServico.descricao = fieldController.text;
-    ServicoService service = Provider.of<ServicoService>(context, listen: false);
+    final service = Provider.of<ServicoService>(context, listen: false);
     service.insertSuggestionTag(fieldController.text);
 
     switch (widget.servico.tipo.descricao) {
@@ -71,7 +71,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   }
 
   Widget _buildSugestionArea() {
-    ServicoService service = Provider.of<ServicoService>(context, listen: false);
+    final service = Provider.of<ServicoService>(context, listen: false);
     return widget.title == 'Qual o serviço?'
         ? SuggestionTagAreaWidget(
             textInput: fieldController.text,
@@ -84,19 +84,6 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
             },
           )
         : const Spacer();
-  }
-
-  Widget buildContinueButton(BuildContext context) {
-    return Container(
-      color: Colors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-      child: RoundedButton(
-        label: 'Continuar',
-        onPressed: () {
-          submit();
-        },
-      ),
-    );
   }
 
   Widget _buildInfoHeader() {
@@ -112,8 +99,8 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           const SizedBox(height: 12.0),
           Row(
             children: [
-              Icon(CaveoIcons.clientes, size: 18),
-              SizedBox(width: 4),
+              const Icon(CaveoIcons.clientes, size: 18),
+              const SizedBox(width: 4),
               Text(
                 StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.nome, 2),
                 style: TextStyles.subtitle2,
