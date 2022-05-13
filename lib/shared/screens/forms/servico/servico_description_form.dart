@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../support/components/continue_button.dart';
+import '../../../../support/styles/colors/application_colors.dart';
+import '../../../../support/styles/decorations/input_decoration_forms.dart';
 import '../../../components/form_view.dart';
 import '../../../components/suggestion_tag_area_widget.dart';
 import '../../../icons/caveo_icons_icons.dart';
@@ -71,19 +73,19 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   }
 
   Widget _buildSugestionArea() {
-    final service = Provider.of<ServicoService>(context, listen: false);
-    return widget.title == 'Qual o serviço?'
-        ? SuggestionTagAreaWidget(
-            textInput: fieldController.text,
-            service: service,
-            textFieldFunction: (String value) {
-              fieldController.text = value;
-            },
-            removeCheck: () {
-              setState(() {});
-            },
-          )
-        : const Spacer();
+    if (widget.title == 'Qual o serviço?') {
+      return SuggestionTagAreaWidget(
+        textInput: fieldController.text,
+        service: Provider.of<ServicoService>(context, listen: false),
+        textFieldFunction: (String value) {
+          fieldController.text = value;
+        },
+        removeCheck: () {
+          setState(() {});
+        },
+      );
+    }
+    return const Spacer();
   }
 
   Widget _buildInfoHeader() {
@@ -94,7 +96,45 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [_buildDateLabel(), _buildTypeChip()],
+            children: [
+              Row(
+                children: [
+                  const Icon(
+                    Icons.circle,
+                    size: 16.0,
+                    color: ApplicationColors.baseBlue02,
+                  ),
+                  const SizedBox(width: 8.0),
+                  Text(
+                    DateFormatUtils.dMMMY(widget.servico.data),
+                    style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
+                  )
+                ],
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16.0),
+                  color: Colors.grey.shade300,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+                  child: Row(
+                    children: [
+                      Icon(
+                        TipoIcons.icon[widget.servico.tipo.descricao],
+                        size: 16.0,
+                        color: ApplicationColors.baseBlue02,
+                      ),
+                      const SizedBox(width: 8.0),
+                      Text(
+                        widget.servico.tipo.descricao,
+                        style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 12.0),
           Row(
@@ -110,57 +150,13 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                 child: Text(
                   widget.servico.descricao ?? '',
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyText2
-                      .copyWith(color: Theme.of(context).textTheme.headline3.color),
+                  style: TextStyles.label,
                 ),
               ),
             ],
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildTypeChip() {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.0),
-        color: Colors.grey.shade300,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-        child: Row(
-          children: [
-            Icon(
-              TipoIcons.icon[widget.servico.tipo.descricao],
-              size: 16.0,
-              color: Theme.of(context).colorScheme.secondary,
-            ),
-            const SizedBox(width: 8.0),
-            Text(widget.servico.tipo.descricao,
-                style: TextStyles.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary)),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDateLabel() {
-    return Row(
-      children: [
-        Icon(
-          Icons.circle,
-          size: 16.0,
-          color: Theme.of(context).colorScheme.secondary,
-        ),
-        const SizedBox(width: 8.0),
-        Text(
-          DateFormatUtils.dMMMY(widget.servico.data),
-          style: TextStyles.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary),
-        )
-      ],
     );
   }
 
@@ -172,22 +168,12 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
         child: TextFormField(
           controller: fieldController,
           style: TextStyles.labelTextinput,
-          cursorColor: Theme.of(context).primaryColor,
-          decoration: InputDecoration(
-            focusedBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).primaryColor),
-            ),
-            border: const UnderlineInputBorder(
-              borderSide: BorderSide(color: Color(0xff999999)),
-            ),
-            errorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).errorColor),
-            ),
-            focusedErrorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).errorColor),
-            ),
-          ),
+          cursorColor: ApplicationColors.baseBlue01,
+          decoration: InputDecorationForms.inputDecorationUnderline,
           textInputAction: TextInputAction.done,
+          onFieldSubmitted: (_) {
+            submit();
+          },
           keyboardType: TextInputType.multiline,
           minLines: 1,
         ),
