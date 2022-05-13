@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import '../../shared/components/gradient_button.dart';
 import '../../shared/utils/app_text_styles.dart';
@@ -9,13 +8,13 @@ class ContinueButton extends StatelessWidget {
   final bool submitProgress;
   final Function() onPressed;
 
-  const ContinueButton({Key key, this.submitProgress, @required this.onPressed}) : super(key: key);
+  const ContinueButton({Key key, this.submitProgress = false, @required this.onPressed}) : super(key: key);
 
   Widget get _labelButtonHelper {
     if (submitProgress) {
-      return FittedBox(child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)));
+      return Text('Registrar', style: TextStyles.labelButtonText);
     }
-    return Text('Registrar', style: TextStyles.labelButtonText);
+    return Text('Continuar', style: TextStyles.labelButtonText);
   }
 
   @override

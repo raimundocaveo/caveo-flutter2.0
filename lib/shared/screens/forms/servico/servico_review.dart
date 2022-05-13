@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -43,13 +44,13 @@ class ServicoReviewState extends State<ServicoReview> {
               children: [
                 ReviewItem(title: 'Data', value: DateFormatUtils.dMMMY(widget.servico.data)),
                 ReviewItem(title: 'Hospital', value: widget.servico.cliente.nome),
-                ReviewItem(title: 'Serviço', value: widget.servico.descricao ?? ''),
-                ReviewItem(title: 'Tipo', value: widget.servico.tipo.descricao ?? ''),
+                ReviewItem(title: 'Serviço', value: widget.servico.descricao),
+                ReviewItem(title: 'Tipo', value: widget.servico.tipo.descricao),
                 ReviewItem(title: 'Paciente', value: widget.servico.paciente),
                 ReviewItem(title: 'Observações', value: widget.servico.observacoes),
                 _buildPriceReviewItem(title: 'Valor', price: widget.servico.valorServico),
-                ReviewItem(title: 'Cor', value: widget.servico.cor ?? ''),
-                ReviewItem(title: 'Status', value: widget.servico.status ?? ''),
+                ReviewItem(title: 'Cor', value: widget.servico.cor),
+                ReviewItem(title: 'Status', value: widget.servico.status),
                 const SizedBox(height: 80),
               ],
             ),
@@ -63,20 +64,17 @@ class ServicoReviewState extends State<ServicoReview> {
 
   Widget _buttonTypeHelper() {
     if (widget.servico.status == 'PREVISTO') {
-      return _checkStatusService();
-    }
-    if (widget.enableEdit) {
-      return Container();
-    }
-    if (widget.enableSubmit) {
+      return _checkStatusService;
+    } else if (widget.enableSubmit) {
       return ContinueButton(
-        submitProgress: widget.enableSubmit,
+        submitProgress: true,
         onPressed: () async => await _submit(context),
       );
     }
+    return Container();
   }
 
-  Widget _checkStatusService() {
+  Widget get _checkStatusService {
     if (widget.servico.status == ServicoStatus.PREVISTO.name) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -107,6 +105,7 @@ class ServicoReviewState extends State<ServicoReview> {
         ),
       );
     }
+    return Container();
   }
 
   Future _updateStatusService({String status}) async {
@@ -116,14 +115,14 @@ class ServicoReviewState extends State<ServicoReview> {
       await service.update(widget.servico);
       Navigator.pop(context);
       AlertUtils.notifySuccess(context: context, message: 'Serviço Atualizado');
-    } catch (e) {
+    } on Exception catch (_) {
       AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
     }
   }
 
   Future _submit(BuildContext context) async {
-    final loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Salvando serviço');
-    await loadingBar.show(context);
+    Flushbar loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Salvando serviço');
+    loadingBar..show(context);
 
     if (!submitProgress) {
       setState(() {
@@ -144,7 +143,7 @@ class ServicoReviewState extends State<ServicoReview> {
 
           AlertUtils.notifySuccess(context: context, message: 'Serviço registrado com sucesso.');
         }
-      } catch (e) {
+      } on Exception catch (_) {
         setState(() {
           submitProgress = false;
         });

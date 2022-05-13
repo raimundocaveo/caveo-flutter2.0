@@ -7,8 +7,7 @@ class ReviewItem extends StatelessWidget {
   final String value;
   final String title;
   final IconData icon;
-  final String description;
-  const ReviewItem({Key key, this.title, this.value, this.icon, this.description}) : super(key: key);
+  const ReviewItem({Key key, this.title, this.value, this.icon}) : super(key: key);
 
   Widget get _buildRowIcon {
     if (icon != null) {
@@ -34,7 +33,7 @@ class ReviewItem extends StatelessWidget {
         ),
       );
     }
-    return Text(value, style: TextStyles.labelOptionDialog);
+    return Text(value ?? '', style: TextStyles.labelOptionDialog);
   }
 
   Widget get _buildComponentMain {
@@ -44,7 +43,7 @@ class ReviewItem extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(description, style: TextStyles.labelReviews),
+            Text(title ?? '', style: TextStyles.labelReviews),
             Row(
               children: [
                 _buildRowIcon,

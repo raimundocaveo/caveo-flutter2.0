@@ -296,15 +296,10 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Icon _iconHelper(bool state) {
-    return state
-        ? const Icon(
-            Icons.expand_less,
-            color: ApplicationColors.iconGreyColor,
-          )
-        : const Icon(
-            Icons.expand_more,
-            color: ApplicationColors.iconGreyColor,
-          );
+    if (state) {
+      return const Icon(Icons.expand_less, color: ApplicationColors.iconGreyColor);
+    }
+    return const Icon(Icons.expand_more, color: ApplicationColors.iconGreyColor);
   }
 
   Widget _buildLine(BuildContext context,
