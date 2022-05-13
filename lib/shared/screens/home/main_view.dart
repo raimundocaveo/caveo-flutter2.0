@@ -111,6 +111,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           GradientTextButton(
                               icon: CaveoIcons.tributos,
                               description: 'Impostos',
+                              taxesCount: true,
                               onPressed: () async {
                                 final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                                 if (checkHasCompanySet) {
