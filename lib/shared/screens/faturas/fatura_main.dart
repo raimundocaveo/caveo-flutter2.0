@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/colors/application_colors.dart';
 import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
 import '../../components/rounded_button.dart';
@@ -47,7 +48,10 @@ class FaturaMainState extends State<FaturaMain> {
               ),
             );
           },
-          icon: const Icon(Icons.chevron_left_outlined, size: 40,),
+          icon: const Icon(
+            Icons.chevron_left_outlined,
+            size: 40,
+          ),
         ),
         centerTitle: true,
         flexibleSpace: Container(
@@ -210,7 +214,11 @@ class FaturaMainState extends State<FaturaMain> {
                           .textTheme
                           .bodyText1
                           .copyWith(fontWeight: FontWeight.bold, color: const Color(0xFF0090FF))),
-                  CardButton.getChevronRightIcon()
+                  const Icon(
+                    Icons.chevron_right,
+                    size: 24.0,
+                    color: ApplicationColors.black66,
+                  ),
                 ],
               ),
               onPressed: () {
@@ -226,6 +234,7 @@ class FaturaMainState extends State<FaturaMain> {
               },
             );
           }
+          return Container();
         },
       ),
     );

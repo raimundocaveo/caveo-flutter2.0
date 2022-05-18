@@ -6,13 +6,13 @@ import '../utils/app_text_styles.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {
   final bool setMain;
-  const BottomAppBarCaveo({Key key,this.setMain}) : super(key: key);
+  const BottomAppBarCaveo({Key key, this.setMain}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return BottomAppBar(
       elevation: 0,
-      color: ApplicationColors.backgroundDot,
+      color: ApplicationColors.backgroundAppBarDefault,
       child: Container(
         height: 72.0,
         child: Row(
@@ -21,7 +21,7 @@ class BottomAppBarCaveo extends StatelessWidget {
           children: [
             MaterialButton(
               onPressed: () {
-                if(!setMain){
+                if (!setMain) {
                   Navigator.pop(context);
                 }
               },

@@ -36,7 +36,8 @@ class ReviewItem extends StatelessWidget {
     return Text(value ?? '', style: TextStyles.labelOptionDialog);
   }
 
-  Widget get _buildComponentMain {
+  @override
+  Widget build(BuildContext context) {
     if (value != null && value.isNotEmpty) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
@@ -58,10 +59,5 @@ class ReviewItem extends StatelessWidget {
       );
     }
     return Container();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return _buildComponentMain;
   }
 }

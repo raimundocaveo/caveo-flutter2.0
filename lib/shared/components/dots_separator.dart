@@ -24,7 +24,9 @@ class DotsSeparator extends StatelessWidget {
                   width: dashWidth,
                   height: dashHeight,
                   child: const DecoratedBox(
-                    decoration:  BoxDecoration(  color: Color(0xFFBBC0C8),),
+                    decoration: BoxDecoration(
+                      color: Color(0xFFBBC0C8),
+                    ),
                   ),
                 );
               }),
@@ -38,15 +40,15 @@ class DotsSeparator extends StatelessWidget {
                   width: 12,
                   height: 20,
                   decoration: const BoxDecoration(
-                    color: ApplicationColors.backgroundDot,
+                    color: ApplicationColors.backgroundAppBarDefault,
                     borderRadius: BorderRadius.only(bottomRight: Radius.circular(100), topRight: Radius.circular(100)),
                   ),
                 ),
                 Container(
                   width: 12,
                   height: 20,
-                  decoration:const BoxDecoration(
-                    color:  ApplicationColors.backgroundDot,
+                  decoration: const BoxDecoration(
+                    color: ApplicationColors.backgroundAppBarDefault,
                     borderRadius: BorderRadius.only(bottomLeft: Radius.circular(100), topLeft: Radius.circular(100)),
                   ),
                 ),

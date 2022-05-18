@@ -43,7 +43,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ApplicationColors.backgroundDot,
+      backgroundColor: ApplicationColors.backgroundAppBarDefault,
       floatingActionButton: const FloatingButtonCaveo(),
       bottomNavigationBar: const BottomAppBarCaveo(setMain: true),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
