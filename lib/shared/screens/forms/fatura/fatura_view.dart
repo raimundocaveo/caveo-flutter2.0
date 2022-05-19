@@ -1,8 +1,8 @@
 import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/styles/colors/colors_app.dart';
-import '../../../../core/styles/decorations/box_decorations.dart';
+import '../../../../support/styles/colors/application_colors.dart';
+import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../components/dots_separator.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/fatura_model.dart';
@@ -296,11 +296,10 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Icon _iconHelper(bool state) {
-    if(state){
-      return const Icon(Icons.expand_less, color: ColorsApp.iconGreyColor);
-    }else{
-      return const Icon(Icons.expand_more, color: ColorsApp.iconGreyColor);
+    if (state) {
+      return const Icon(Icons.expand_less, color: ApplicationColors.iconGreyColor);
     }
+    return const Icon(Icons.expand_more, color: ApplicationColors.iconGreyColor);
   }
 
   Widget _buildLine(BuildContext context,
@@ -318,7 +317,7 @@ class _FaturaViewState extends State<FaturaView> {
 
     children.add(Icon(
       icon ?? Icons.home,
-      color: ColorsApp.iconGreyColor,
+      color: ApplicationColors.iconGreyColor,
     ));
     children.add(const SizedBox(
       width: 8,
@@ -381,7 +380,7 @@ class _FaturaViewState extends State<FaturaView> {
   Widget _buildContatoFinanceiroLine(BuildContext context, {IconData icon, String value}) {
     TextStyle textStyleTitle = TextStyles.labelReviews;
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      Icon(icon, color: ColorsApp.iconGreyColor),
+      Icon(icon, color: ApplicationColors.iconGreyColor),
       Text(
         value != null ? value : 'value_x',
         style: textStyleTitle,
@@ -427,7 +426,7 @@ class _FaturaViewState extends State<FaturaView> {
             children: [
               Icon(
                 Icons.description_outlined,
-                color: ColorsApp.iconGreyColor,
+                color: ApplicationColors.iconGreyColor,
               ),
               const SizedBox(
                 width: 8,

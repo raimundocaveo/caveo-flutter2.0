@@ -51,7 +51,10 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               ),
             );
           },
-          icon: const Icon(Icons.chevron_left_outlined, size: 40,),
+          icon: const Icon(
+            Icons.chevron_left_outlined,
+            size: 40,
+          ),
         ),
         centerTitle: true,
         flexibleSpace: Container(

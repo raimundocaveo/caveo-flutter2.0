@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/colors/application_colors.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../utils/app_text_styles.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {
   final bool setMain;
-  const BottomAppBarCaveo({Key key,this.setMain}) : super(key: key);
+  const BottomAppBarCaveo({Key key, this.setMain}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return BottomAppBar(
       elevation: 0,
-      color:  Color(0xffE9EEF6),
+      color: ApplicationColors.backgroundAppBarDefault,
       child: Container(
         height: 72.0,
         child: Row(
@@ -20,7 +21,7 @@ class BottomAppBarCaveo extends StatelessWidget {
           children: [
             MaterialButton(
               onPressed: () {
-                if(!setMain){
+                if (!setMain) {
                   Navigator.pop(context);
                 }
               },

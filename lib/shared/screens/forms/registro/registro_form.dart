@@ -1,7 +1,3 @@
-// ignore_for_file: null_aware_before_operator
-
-import 'dart:async';
-
 import 'package:flushbar/flushbar.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -405,7 +401,20 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   }
 
   @override
-  void initializeForm(BuildContext context, {int index}) {}
+  void initializeForm(BuildContext context, {int index}) {
+    switch (index) {
+      case 0:
+        textEditingController.text = nome;
+        break;
+      case 2:
+        textEditingController.text = crm;
+        break;
+      case 4:
+        passwordController.text = senha;
+        passwordConfirmationController.text = confirmaSenha;
+        break;
+    }
+  }
 
   @override
   void resetForm(BuildContext context) {

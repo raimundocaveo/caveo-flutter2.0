@@ -6,7 +6,7 @@ import 'package:caveo/shared/models/tipo_model.dart';
 import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:intl/intl.dart';
 
-enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO }
+enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO, PREVISTO, NAO_PRESTADO}
 
 class Servico extends Model {
   String id;
@@ -30,6 +30,8 @@ class Servico extends Model {
   String cor;
   double valorServico;
   String status;
+  String nomeCliente;
+  bool previsto;
 
   Servico(
       {this.id,
@@ -61,6 +63,7 @@ class Servico extends Model {
     deletedAt = json['deleted_at'];
     descricao = json['descricao'];
     cor = json['cor_referencia'];
+    previsto = json['previsto'];
     status = json['status_fatura'];
     valorServico = json['valor'] != null ? double.parse(json['valor'].toString()) : 0.0;
     observacoes = json['observacoes'];
@@ -79,6 +82,7 @@ class Servico extends Model {
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     data['deleted_at'] = deletedAt;
+    data['previsto'] = previsto;
     data['descricao'] = descricao;
     data['status_fatura'] = status;
     data['observacoes'] = observacoes;

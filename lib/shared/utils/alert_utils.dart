@@ -12,14 +12,14 @@ class AlertUtils {
     );
   }
 
-  static void notifyError({BuildContext context, String message, String title = "Error"}) {
+  static void notifyError({BuildContext context, String message, String title = "Erro"}) {
     return AlertUtils.notify(
       context: context,
       title: title,
       message: message,
-      color: Theme.of(context).primaryColor,
+      color: Theme.of(context).errorColor,
       icon: Icons.error,
-      iconColor: Theme.of(context).primaryColor,
+      iconColor: Theme.of(context).errorColor,
     );
   }
 

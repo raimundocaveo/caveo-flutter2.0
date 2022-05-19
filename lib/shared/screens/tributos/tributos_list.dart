@@ -30,7 +30,7 @@ class _TributosListState extends State<TributosList> {
       flexibleSpace: Container(
         decoration: CaveoGradients.baseGradient(context),
       ),
-      title: Text("Tributos", style: TextStyles.appbarText),
+      title: Text("Impostos", style: TextStyles.appbarText),
     );
   }
 
@@ -74,24 +74,24 @@ class _TributosListState extends State<TributosList> {
     List<Widget> values = [];
 
     items.forEach((item) {
-      values.add(TributoItemList(
-          tributo: item,
-          onPressed: () {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => TributoReview(tributo: item)));
-          }));
+      values.add(
+        TributoItemList(
+            tributo: item,
+            onPressed: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => TributoReview(tributo: item)));
+            }),
+      );
       values.add(Divider());
     });
 
     return Padding(
-        padding: const EdgeInsets.all(16),
-        child: ListView.builder(
-          itemCount: values.length,
-          itemBuilder: (BuildContext context, int index) {
-            return values[index];
-          },
-        ));
+      padding: const EdgeInsets.all(16),
+      child: ListView.builder(
+        itemCount: values.length,
+        itemBuilder: (BuildContext context, int index) {
+          return values[index];
+        },
+      ),
+    );
   }
 }

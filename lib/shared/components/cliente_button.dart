@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/colors/application_colors.dart';
 import '../utils/app_text_styles.dart';
 import '../utils/string_utils.dart';
 
@@ -7,6 +8,7 @@ class ClienteButton extends StatelessWidget {
   final String nome;
   final String descricao;
   final Function onPressed;
+
   const ClienteButton({this.nome = '', this.descricao, this.onPressed});
 
   @override
@@ -14,7 +16,7 @@ class ClienteButton extends StatelessWidget {
     return _buildClienteButton(context, nome, descricao: descricao);
   }
 
-  Container _buildClienteButton(BuildContext context, String nome,{String descricao}) {
+  Container _buildClienteButton(BuildContext context, String nome, {String descricao}) {
     return Container(
       height: 45.0,
       child: TextButton(
@@ -30,9 +32,7 @@ class ClienteButton extends StatelessWidget {
           child: Row(
             children: [
               _buildIcon(context, nome),
-              Expanded(
-                  child:
-                      _buildContent(context, nome: nome, descricao: descricao)),
+              Expanded(child: _buildContent(context, nome: nome, descricao: descricao)),
               Icon(
                 Icons.chevron_right,
                 size: 24.0,
@@ -56,14 +56,18 @@ class ClienteButton extends StatelessWidget {
     );
   }
 
-  Padding _buildLabel(String label, BuildContext context,{TextStyle textStyle}) {
+  Padding _buildLabel(String label, BuildContext context, {TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label, style: TextStyles.cardButtonLabelText, overflow: TextOverflow.ellipsis,),
+      child: Text(
+        label,
+        style: TextStyles.cardButtonLabelText,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 
-  Padding _buildSubtitle(String subtitle, BuildContext context,{TextStyle textStyle}) {
+  Padding _buildSubtitle(String subtitle, BuildContext context, {TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(subtitle, style: TextStyles.cardButtonSubtitleText),
@@ -72,14 +76,15 @@ class ClienteButton extends StatelessWidget {
 
   Container _buildIcon(BuildContext context, String nome) {
     return Container(
-        width: 40.0,
-        height: 40.0,
-        decoration: BoxDecoration(
-            color: Color(0xffE9EEF6), borderRadius: BorderRadius.circular(8.0)),
-        child: Center(
-            child: Text(
+      width: 40.0,
+      height: 40.0,
+      child: Center(
+        child: Text(
           StringUtils.getInitials(nome),
           style: TextStyles.mesIcon,
-        )));
+        ),
+      ),
+      decoration: BoxDecoration(color: ApplicationColors.backgroundColor, borderRadius: BorderRadius.circular(8.0)),
+    );
   }
 }

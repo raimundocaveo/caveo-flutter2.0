@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../colors/colors_app.dart';
+import '../../../support/styles/colors/application_colors.dart';
 
 class BoxDecorationApp {
   static const BoxDecoration containerTopRounded = BoxDecoration(
-    color: ColorsApp.backgroundColor,
+    color: ApplicationColors.backgroundColor,
     borderRadius: BorderRadius.only(
       topLeft: Radius.circular(15.0),
       topRight: Radius.circular(15.0),
@@ -15,7 +15,7 @@ class BoxDecorationApp {
     gradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.topRight,
-      colors: [ColorsApp.baseBlue01, ColorsApp.baseBlue02],
+      colors: [ApplicationColors.baseBlue01, ApplicationColors.baseBlue02],
     ),
   );
 }
