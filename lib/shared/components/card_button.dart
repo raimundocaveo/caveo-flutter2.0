@@ -38,7 +38,9 @@ class CardButton extends StatelessWidget {
       return null;
     }
     return RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8.0), side: const BorderSide(color: Colors.black12));
+      borderRadius: BorderRadius.circular(8.0),
+      side: const BorderSide(color: Colors.black12),
+    );
   }
 
   Widget get _buildTrailing {
@@ -52,11 +54,15 @@ class CardButton extends StatelessWidget {
     return trailing;
   }
 
-  Decoration get _decorationIcon {
-    if (iconDecoration == null) {
-      BoxDecoration(color: ApplicationColors.backgroundAppBarDefault, borderRadius: BorderRadius.circular(8.0));
+  Widget get _buildSubtitle {
+    if (subtitleText != null) {
+      return Text(
+        subtitleText,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyles.cardButtonSubtitleText,
+      );
     }
-    return iconDecoration;
+    return Container();
   }
 
   Widget get _icon {
@@ -90,50 +96,29 @@ class CardButton extends StatelessWidget {
               Container(
                 width: 40.0,
                 height: 40.0,
+                decoration: BoxDecoration(
+                    color: ApplicationColors.backgroundAppBarDefault,
+                    borderRadius: BorderRadius.circular(8.0)),
                 child: Center(child: _icon),
-                decoration: _decorationIcon,
               ),
               Expanded(
-                child: _buildContent(context),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(labelText, style: TextStyles.cardButtonLabelText),
+                      _buildSubtitle,
+                    ],
+                  ),
+                ),
               ),
               _buildTrailing,
             ],
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildContent(BuildContext context) {
-    List<Widget> children = [];
-
-    if (labelText != null) {
-      children.add(
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-          child: Text(labelText, style: TextStyles.cardButtonLabelText),
-        ),
-      );
-    }
-
-    if (subtitleText != null) {
-      children.add(const Spacer());
-      children.add(
-        Padding(
-          child: Text(
-            subtitleText,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyles.cardButtonSubtitleText,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-        ),
-      );
-    }
-
-    return Column(
-      children: children,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
     );
   }
 }
