@@ -120,6 +120,14 @@ class ServicoReviewState extends State<ServicoReview> {
     }
   }
 
+  void get _checkFutureServicePlan {
+    if (DateTime.now().isBefore(DateTime.parse(widget.servico.data))) {
+      widget.servico.previsto = true;
+    }else{
+      widget.servico.previsto = false;
+    }
+  }
+
   Future _submit(BuildContext context) async {
     Flushbar loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Salvando serviço');
     loadingBar..show(context);
@@ -129,6 +137,7 @@ class ServicoReviewState extends State<ServicoReview> {
         submitProgress = true;
       });
       final service = Provider.of<ServicoService>(context, listen: false);
+      _checkFutureServicePlan;
       final servico = widget.servico;
       try {
         final response = await service.create(servico);

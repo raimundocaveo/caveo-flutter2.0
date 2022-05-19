@@ -31,6 +31,7 @@ class Servico extends Model {
   double valorServico;
   String status;
   String nomeCliente;
+  bool previsto;
 
   Servico(
       {this.id,
@@ -62,6 +63,7 @@ class Servico extends Model {
     deletedAt = json['deleted_at'];
     descricao = json['descricao'];
     cor = json['cor_referencia'];
+    previsto = json['previsto'];
     status = json['status_fatura'];
     valorServico = json['valor'] != null ? double.parse(json['valor'].toString()) : 0.0;
     observacoes = json['observacoes'];
@@ -80,6 +82,7 @@ class Servico extends Model {
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     data['deleted_at'] = deletedAt;
+    data['previsto'] = previsto;
     data['descricao'] = descricao;
     data['status_fatura'] = status;
     data['observacoes'] = observacoes;
