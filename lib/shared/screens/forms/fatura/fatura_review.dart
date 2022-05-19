@@ -30,7 +30,7 @@ class _FaturaReviewState extends State<FaturaReview> {
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
-        title: Text(
+        title: const Text(
           'Detalhes da Nota Fiscal',
           style: TextStyles.appbarText,
         ),
@@ -82,8 +82,9 @@ class _FaturaReviewState extends State<FaturaReview> {
         onPressed: () {
           showModalBottomSheet(
               context: context,
+              backgroundColor: Colors.transparent,
               elevation: 32,
-              builder: (BuildContext bc) {
+              builder: (_) {
                 return FaturaSubmitAction(fatura: fatura);
               });
         });
