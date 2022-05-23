@@ -42,7 +42,10 @@ dev_dependencies:
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/caveo_app_icon.png"
+  image_path_android: "assets/android.png"
+  image_path_ios: "assets/ios.png"
+  adaptive_icon_background: "assets/background.png"
+  adaptive_icon_foreground: "assets/foreground.png"
 
 flutter:
   uses-material-design: true
