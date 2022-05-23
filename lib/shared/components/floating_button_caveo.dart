@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/colors/application_colors.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../models/servico_model.dart';
 import '../models/tipo_model.dart';
@@ -18,37 +19,30 @@ class FloatingButtonCaveo extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: FloatingActionButton(
-        shape: const CircleBorder(side: BorderSide(width: 4.0, color:  Color(0xffE9EEF6))),
+        shape: const CircleBorder(
+          side: BorderSide(
+            width: 5.0,
+            color: ApplicationColors.backgroundAppBarDefault,
+          ),
+        ),
         child: const Icon(
           CaveoIcons.logo,
-          color: Color(0xff65E37C),
+          color: ApplicationColors.greenMainButton02,
         ),
         elevation: 0,
         backgroundColor: Theme.of(context).primaryColor,
         onPressed: () {
           showModalBottomSheet(
               context: context,
+              backgroundColor: ApplicationColors.transparent,
               elevation: 32,
               builder: (BuildContext bc) {
                 CheckFunctions.logoutUserIfNotAuthenticated(context);
                 return MainActions(
                   itens: [
                     ActionMenu(
-                        label: 'Registrar serviço',
-                        icon: CaveoIcons.clientes,
-                        callback: () async {
-                          final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
-                          if (checkHasEmpresaSet) {
-                            await Navigator.pushReplacement(
-                                context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
-                          } else {
-                            await Navigator.pushReplacement(
-                                context, MaterialPageRoute(builder: (context) => EmpresaForm()));
-                          }
-                        }),
-                    ActionMenu(
-                        label: 'Registrar Plantão',
-                        icon: CaveoIcons.servicos,
+                        label: 'Calendário',
+                        icon: Icons.calendar_today_outlined,
                         callback: () async {
                           final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                           if (checkHasEmpresaSet) {
@@ -62,6 +56,19 @@ class FloatingButtonCaveo extends StatelessWidget {
                                 ),
                               ),
                             );
+                          } else {
+                            await Navigator.pushReplacement(
+                                context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                          }
+                        }),
+                    ActionMenu(
+                        label: 'Registrar serviço',
+                        icon: CaveoIcons.clientes,
+                        callback: () async {
+                          final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
+                          if (checkHasEmpresaSet) {
+                            await Navigator.pushReplacement(
+                                context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
                           } else {
                             await Navigator.pushReplacement(
                                 context, MaterialPageRoute(builder: (context) => EmpresaForm()));
