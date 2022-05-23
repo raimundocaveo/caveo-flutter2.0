@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/colors/application_colors.dart';
+import '../../support/styles/decorations/box_decorations.dart';
 import '../utils/app_text_styles.dart';
 
 class ActionMenu {
@@ -17,13 +19,14 @@ class MainActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double listSize = itens.length * 50.0;
-    final double containerSize = 175 + listSize;
+    final listSize = itens.length * 50.0;
+    final containerSize = 175 + listSize;
     return Container(
+      decoration: BoxDecorationApp.containerTopRounded,
       height: containerSize,
       child: Column(
         children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.symmetric(vertical: 10),
             child: Text(
               "O que você deseja cadastrar?",
@@ -31,30 +34,28 @@ class MainActions extends StatelessWidget {
             ),
           ),
           _buildMenu(context),
-          SizedBox(
-            height: 10,
+          const SizedBox(
+            height: 5,
           ),
-          _buildCloseButton(context)
+          Center(
+            child: FloatingActionButton(
+              child: const Icon(
+                Icons.close,
+                color: ApplicationColors.greenMainButton02,
+              ),
+              elevation: 0,
+              backgroundColor: ApplicationColors.baseBlue01,
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
+          ),
+
         ],
       ),
     );
   }
 
-  Widget _buildCloseButton(BuildContext context) {
-    return Center(
-      child: FloatingActionButton(
-        child: const Icon(
-          Icons.close,
-          color: Color(0xff65E37C),
-        ),
-        elevation: 0,
-        backgroundColor: Theme.of(context).primaryColor,
-        onPressed: () {
-          Navigator.pop(context);
-        },
-      ),
-    );
-  }
 
   Widget _buildMenu(BuildContext context) {
     return Column(
@@ -70,7 +71,7 @@ class MainActions extends StatelessWidget {
         await callback();
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 20),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
@@ -78,17 +79,17 @@ class MainActions extends StatelessWidget {
               action.label,
               style: TextStyles.labelOptionDialog,
             ),
-            SizedBox(
+            const SizedBox(
               width: 16,
             ),
             Container(
               width: 32,
               height: 32,
-              decoration: BoxDecoration(color: Color(0xFFC4E4FE), borderRadius: BorderRadius.circular(8.0)),
+              decoration: BoxDecoration(color: ApplicationColors.backgroundAppBarDefault, borderRadius: BorderRadius.circular(8)),
               child: Center(
                 child: Icon(
                   action.icon,
-                  color: Color(0xFF3C94E1),
+                  color: ApplicationColors.baseBlue02,
                 ),
               ),
             ),
