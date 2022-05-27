@@ -1,0 +1,21 @@
+import '../models/bank_data_model.dart';
+import '../repositories/apiclient.dart';
+import '../repositories/query_parameters.dart';
+import 'http_entity_service.dart';
+
+class BankDataService extends HttpEntityService<BankDataModel> {
+  BankDataService({ApiClient client})
+      : super(client: client, resource: "/dados-bancarios");
+
+  QueryParameters params;
+
+  @override
+  BankDataModel fromJson(Map<String, dynamic> json) {
+    return BankDataModel.fromJson(json);
+  }
+
+  void removeAll() {
+    state = null;
+    notifyListeners();
+  }
+}

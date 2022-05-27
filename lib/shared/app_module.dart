@@ -1,3 +1,4 @@
+import 'package:caveo/shared/services/bank_data_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -7,6 +8,7 @@ import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
 import 'services/analytics_service.dart';
 import 'services/auth_service.dart';
+import 'services/bank_service.dart';
 import 'services/cliente_service.dart';
 import 'services/empresa_service.dart';
 import 'services/fatura_service.dart';
@@ -43,6 +45,14 @@ class AppModule extends StatelessWidget {
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return TipoService(client: client);
+        }),
+        ChangeNotifierProvider(create: (context) {
+          final client = Provider.of<ApiClient>(context, listen: false);
+          return BankService(client: client);
+        }),
+        ChangeNotifierProvider(create: (context) {
+          final client = Provider.of<ApiClient>(context, listen: false);
+          return BankDataService(client: client);
         }),
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
