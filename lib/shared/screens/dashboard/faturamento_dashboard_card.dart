@@ -134,7 +134,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
           Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
             AnalyticsService service = Provider.of<AnalyticsService>(context, listen: false);
             return FutureBuilder(
-              future: service.faturamentoPorMes(params: filter.toQueryParameters(), force: true),
+              future: service.faturamentoPorMes(params: filter.toQueryParameters(), force: false),
               builder: (BuildContext context, AsyncSnapshot<FaturamentoAnalytics> snapshot) {
                 if (snapshot.hasError) {
                   CheckFunctions.logoutUserIfNotAuthenticated(context);

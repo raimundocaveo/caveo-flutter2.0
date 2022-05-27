@@ -11,15 +11,15 @@ import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
 import '../../utils/launch_url.dart';
 import '../auth/login.dart';
-import '../clientes/clientes_list.dart';
-import '../forms/empresa/empresa_form.dart';
+import '../bank/bank_view.dart';
+
 
 class ProfilePage extends StatefulWidget {
   @override
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu { NOTIFICACOES, MINHA_CONTA, PAGAMENTOS, CLIENTES, CERTIFICADO, SAIR, SUPORTE }
+enum Menu { NOTIFICACOES, MINHA_CONTA, DADOSBANCARIOS, CLIENTES, CERTIFICADO, SAIR, SUPORTE }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
@@ -29,15 +29,15 @@ class _ProfilePageState extends State<ProfilePage> {
     CheckFunctions.checkHasCompany(context);
   }
 
-
   Future<void> _doLogout(BuildContext context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
     await authService.logout();
-    Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => Login()), (r) => false);
+    await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => Login()), (r) => false);
   }
 
   final List<dynamic> menuItens = [
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
+    {'label': 'Dados bancários', 'icon': Icons.attach_money, 'menu': Menu.DADOSBANCARIOS},
     {'label': 'Me ajuda', 'icon': Icons.help_outline, 'menu': Menu.SUPORTE},
     {'label': 'Encerrar sessão', 'icon': CaveoIcons.sair, 'menu': Menu.SAIR},
   ];
@@ -97,11 +97,6 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   _showClienteMenu(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => ClientesList()));
-  }
-
-  _showContaComplementoMenu(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
   }
 
   void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) async {
@@ -112,8 +107,8 @@ class _ProfilePageState extends State<ProfilePage> {
       case Menu.MINHA_CONTA:
         // TODO: Handle this case (link above does not work).
         break;
-      case Menu.PAGAMENTOS:
-        // TODO: Handle this case.
+      case Menu.DADOSBANCARIOS:
+        await Navigator.push(context, MaterialPageRoute(builder: (context) => BankView()));
         break;
       case Menu.SUPORTE:
         AuthService suporte = Provider.of<AuthService>(context, listen: false);
