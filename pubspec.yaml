@@ -28,6 +28,7 @@ dependencies:
   table_calendar: ^3.0.5
   firebase_messaging: ^11.2.14
   firebase_core: ^1.15.0
+  firebase_crashlytics: ^2.8.1
   flutter_native_timezone: ^2.0.0
   timezone: ^0.8.0
   flutter_local_notifications: ^9.4.1
