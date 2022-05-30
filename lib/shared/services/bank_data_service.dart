@@ -14,6 +14,18 @@ class BankDataService extends HttpEntityService<BankDataModel> {
     return BankDataModel.fromJson(json);
   }
 
+  Future<List<BankDataModel>> fetchAllBanksAccounts() async {
+    final request = await prepareRequest('/dados-bancarios');
+    final response = await client.getSimple(request);
+    final List<dynamic> rawList = response.data;
+    return (rawList.map((item) => fromJson(item)).toList());
+  }
+
+  Future<BankDataModel> getFirstBankAccount() async {
+    final result = await fetchAllBanksAccounts();
+    return  result.first;
+  }
+
   void removeAll() {
     state = null;
     notifyListeners();

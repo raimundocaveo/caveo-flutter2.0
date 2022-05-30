@@ -6,15 +6,16 @@ import '../styles/colors/application_colors.dart';
 
 class ContinueButton extends StatelessWidget {
   final bool submitProgress;
+  final String label;
   final Function() onPressed;
 
-  const ContinueButton({Key key, this.submitProgress = false, @required this.onPressed}) : super(key: key);
+  const ContinueButton({Key key, this.submitProgress = false, @required this.onPressed, this.label}) : super(key: key);
 
   Widget get _labelButtonHelper {
     if (submitProgress) {
-      return Text('Registrar', style: TextStyles.labelButtonText);
+      return Text(label ?? 'Registrar', style: TextStyles.labelButtonText);
     }
-    return Text('Continuar', style: TextStyles.labelButtonText);
+    return const Text('Continuar', style: TextStyles.labelButtonText);
   }
 
   @override

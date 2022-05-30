@@ -12,6 +12,7 @@ import '../../utils/gradients.dart';
 import '../../utils/launch_url.dart';
 import '../auth/login.dart';
 import '../bank/bank_view.dart';
+import '../clientes/clientes_list.dart';
 
 
 class ProfilePage extends StatefulWidget {
@@ -96,10 +97,12 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  _showClienteMenu(BuildContext context) {
+  void _showClienteMenu(BuildContext context) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) => const ClientesList()));
   }
 
-  void onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) async {
+
+  Future<void> onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) async {
     switch (menu) {
       case Menu.NOTIFICACOES:
         // TODO: Handle this case.
@@ -111,8 +114,8 @@ class _ProfilePageState extends State<ProfilePage> {
         await Navigator.push(context, MaterialPageRoute(builder: (context) => BankView()));
         break;
       case Menu.SUPORTE:
-        AuthService suporte = Provider.of<AuthService>(context, listen: false);
-        await suporte.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
+        final supportTools = Provider.of<AuthService>(context, listen: false);
+        await supportTools.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
         break;
       case Menu.CLIENTES:
         _showClienteMenu(context);
@@ -121,7 +124,7 @@ class _ProfilePageState extends State<ProfilePage> {
         // TODO: Handle this case.
         break;
       case Menu.SAIR:
-        _showExitDialog(context);
+        await _showExitDialog(context);
         break;
     }
   }

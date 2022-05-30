@@ -6,7 +6,7 @@ class BankDataModel extends Model{
   String agencia;
   String conta;
 
-  BankDataModel({this.banco, this.agencia, this.conta});
+  BankDataModel({this.id, this.banco, this.agencia, this.conta});
 
   @override
   BankDataModel.fromJson(Map<String, dynamic> json) {
