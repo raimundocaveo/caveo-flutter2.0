@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
+import '../../../../support/styles/colors/application_colors.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/servico_model.dart';
@@ -15,18 +16,14 @@ import '../../../utils/alert_utils.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../servicos/servicos_main.dart';
+import 'plantao/calendar_view.dart';
 
 class ServicoReview extends StatefulWidget {
   Servico servico;
   final bool enableSubmit;
   final bool enableEdit;
 
-  ServicoReview(
-      {Key key,
-      this.servico,
-      this.enableSubmit = true,
-      this.enableEdit = false})
-      : super(key: key);
+  ServicoReview({Key key, this.servico, this.enableSubmit = true, this.enableEdit = false}) : super(key: key);
 
   @override
   ServicoReviewState createState() => ServicoReviewState();
@@ -44,23 +41,17 @@ class ServicoReviewState extends State<ServicoReview> {
       content: Column(
         children: [
           Padding(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ReviewItem(
-                    title: 'Data',
-                    value: DateFormatUtils.dMMMY(widget.servico.data)),
-                ReviewItem(
-                    title: 'Hospital', value: widget.servico.cliente.nome),
+                ReviewItem(title: 'Data', value: DateFormatUtils.dMMMY(widget.servico.data)),
+                ReviewItem(title: 'Hospital', value: widget.servico.cliente.nome),
                 ReviewItem(title: 'Serviço', value: widget.servico.descricao),
                 ReviewItem(title: 'Tipo', value: widget.servico.tipo.descricao),
                 ReviewItem(title: 'Paciente', value: widget.servico.paciente),
-                ReviewItem(
-                    title: 'Observações', value: widget.servico.observacoes),
-                _buildPriceReviewItem(
-                    title: 'Valor', price: widget.servico.valorServico),
+                ReviewItem(title: 'Observações', value: widget.servico.observacoes),
+                _buildPriceReviewItem(title: 'Valor', price: widget.servico.valorServico),
                 ReviewItem(title: 'Cor', value: widget.servico.cor),
                 ReviewItem(title: 'Status', value: widget.servico.status),
                 const SizedBox(height: 80),
@@ -102,15 +93,14 @@ class ServicoReviewState extends State<ServicoReview> {
                 onPressed: () {
                   showModalBottomSheet(
                     context: context,
+                    backgroundColor: ApplicationColors.transparent,
                     builder: (_) => DialogConfirmMessage(
-                      title: 'Cancelar serviço',
+                      title: 'Alterar status do serviço',
                       image: 'assets/faturar.png',
-                      subtitle:
-                          'Após a ação, poderão ser adicionados impostos posteriores',
                       textButtonCancel: 'Cancelar',
                       textButtonConfirm: 'Confirmar',
                       onPressed: () async {
-                        await _updateStatusService(status: 'FATURADO');
+                        await _updateStatusService(status: 'NAO_PRESTADO');
                       },
                     ),
                   );
@@ -124,11 +114,10 @@ class ServicoReviewState extends State<ServicoReview> {
                 onPressed: () {
                   showModalBottomSheet(
                     context: context,
+                    backgroundColor: ApplicationColors.transparent,
                     builder: (_) => DialogConfirmMessage(
-                      title: 'Cancelar serviço',
+                      title: 'Alterar status do serviço',
                       image: 'assets/faturar.png',
-                      subtitle:
-                          'Após a ação, poderão ser adicionados impostos posteriores',
                       textButtonCancel: 'Cancelar',
                       textButtonConfirm: 'Confirmar',
                       onPressed: () async {
@@ -151,11 +140,12 @@ class ServicoReviewState extends State<ServicoReview> {
     widget.servico.status = status;
     try {
       await service.update(widget.servico);
-      Navigator.pop(context);
       AlertUtils.notifySuccess(context: context, message: 'Serviço Atualizado');
+      await Navigator.pushAndRemoveUntil(
+          context, MaterialPageRoute(builder: (context) => CalendarView()), (r) => r.isFirst);
+
     } on Exception catch (_) {
-      AlertUtils.notifyError(
-          context: context, message: 'Erro ao atualizar serviço');
+      AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
     }
   }
 
@@ -168,8 +158,7 @@ class ServicoReviewState extends State<ServicoReview> {
   }
 
   Future _submit(BuildContext context) async {
-    Flushbar loadingBar =
-        AlertUtils.notifyLoading(title: 'Aguarde', message: 'Salvando serviço');
+    Flushbar loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Salvando serviço');
     loadingBar..show(context);
 
     if (!submitProgress) {
@@ -188,12 +177,9 @@ class ServicoReviewState extends State<ServicoReview> {
           });
 
           await Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (context) => ServicosMain()),
-              (r) => r.isFirst);
+              context, MaterialPageRoute(builder: (context) => ServicosMain()), (r) => r.isFirst);
 
-          AlertUtils.notifySuccess(
-              context: context, message: 'Serviço registrado com sucesso.');
+          AlertUtils.notifySuccess(context: context, message: 'Serviço registrado com sucesso.');
         }
       } on Exception catch (_) {
         setState(() {
