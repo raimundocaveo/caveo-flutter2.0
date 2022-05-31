@@ -58,9 +58,31 @@ class SelectionInputWidget extends StatelessWidget {
                           future: service.searchBankName(_filterInputTextController.text),
                           builder: (context, AsyncSnapshot<List<BankModel>> snapshot) {
                             if (snapshot.hasData) {
-                              final items = snapshot.data;
-                              if (items.isNotEmpty) {
-                                return _buildBanksName(items);
+                              if (snapshot.data.isNotEmpty) {
+                                return Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(top: 12),
+                                    child: ListView.builder(
+                                      shrinkWrap: true,
+                                      itemCount: snapshot.data.length,
+                                      itemBuilder: (BuildContext context, int index) {
+                                        return Padding(
+                                          padding: const EdgeInsets.all(6),
+                                          child: InkWell(
+                                            onTap: () {
+                                              inputTextController.text = snapshot.data[index].nome;
+                                              textFieldFunction(snapshot.data[index].nome);
+                                            },
+                                            child: Text(
+                                              snapshot.data[index].nome,
+                                              style: TextStyles.poppinsSemiBoldDark14,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                );
                               } else {
                                 return Container(
                                   padding: const EdgeInsets.only(top: 18),
@@ -94,33 +116,6 @@ class SelectionInputWidget extends StatelessWidget {
         suffixIcon: Icon(
           Icons.arrow_drop_down_sharp,
           size: 30,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBanksName(List<BankModel> snapshot) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: ListView.builder(
-          shrinkWrap: true,
-          itemCount: snapshot.length,
-          itemBuilder: (BuildContext context, int index) {
-            return Padding(
-              padding: const EdgeInsets.all(6),
-              child: InkWell(
-                onTap: () {
-                  inputTextController.text = snapshot[index].nome;
-                  textFieldFunction(snapshot[index].nome);
-                },
-                child: Text(
-                  snapshot[index].nome,
-                  style: TextStyles.poppinsSemiBoldDark14,
-                ),
-              ),
-            );
-          },
         ),
       ),
     );
