@@ -119,7 +119,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
             rangeSelectionMode: _rangeSelectionMode,
             eventLoader: _getEventsForDay,
             startingDayOfWeek: StartingDayOfWeek.monday,
-            calendarStyle: CalendarStyle(
+            calendarStyle: const CalendarStyle(
               defaultTextStyle: TextStyles.defaultDaysCalendar,
               todayTextStyle: TextStyles.defaultDaysCalendar,
               weekendTextStyle: TextStyles.defaultDaysCalendar,
@@ -127,9 +127,11 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
             ),
             onDaySelected: _onDaySelected,
             onRangeSelected: _onRangeSelected,
-            daysOfWeekStyle:
-                DaysOfWeekStyle(weekdayStyle: TextStyles.labelReviews, weekendStyle: TextStyles.labelReviews),
-            headerStyle: HeaderStyle(
+            daysOfWeekStyle: const DaysOfWeekStyle(
+              weekdayStyle: TextStyles.labelReviews,
+              weekendStyle: TextStyles.labelReviews,
+            ),
+            headerStyle: const HeaderStyle(
               titleTextStyle: TextStyles.appbarTextDark,
               titleCentered: true,
               formatButtonVisible: false,
@@ -145,7 +147,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
             valueListenable: _selectedEvents,
             builder: (context, value, _) {
               if (value.isEmpty) {
-                return Center(
+                return const Center(
                   child: Text(
                     'Sem Eventos',
                     style: TextStyles.labelDestaque,
@@ -213,7 +215,7 @@ class ListTileServiceCalendar extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             Container(
-              decoration:  BoxDecoration(
+              decoration: BoxDecoration(
                 color: _delegateColor(color),
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(12),
@@ -262,7 +264,7 @@ class ListTileServiceCalendar extends StatelessWidget {
                         children: [
                           _getPriceServiceTextWiget(priceService),
                           _delegateStatus(statusService),
-                         ],
+                        ],
                       ),
                     ),
                   ],
@@ -307,13 +309,19 @@ class ListTileServiceCalendar extends StatelessWidget {
   }
 
   Widget _delegateStatus(String status) {
-    if (status != 'FATURADO' && status != 'PREVISTO') {
+    if (status == 'NAO_PRESTADO') {
+      status = 'NÃO PRESTADO';
+    } else if (status != 'FATURADO' && status != 'PREVISTO') {
       status = 'NÃO FATURADO';
     }
+
     return Container(
       decoration: BoxDecoration(
-          color: statusService == 'FATURADO' ? Colors.green : Colors.blueGrey,
-          borderRadius: const BorderRadius.all(Radius.circular(5))),
+        color: statusService == 'FATURADO' ? Colors.green : Colors.blueGrey,
+        borderRadius: const BorderRadius.all(
+          Radius.circular(5),
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(5.0),
         child: Text(

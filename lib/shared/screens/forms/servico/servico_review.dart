@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../support/components/continue_button.dart';
+import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
+import '../../../../support/styles/colors/application_colors.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/servico_model.dart';
@@ -14,6 +16,7 @@ import '../../../utils/alert_utils.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../servicos/servicos_main.dart';
+import 'plantao/calendar_view.dart';
 
 class ServicoReview extends StatefulWidget {
   Servico servico;
@@ -87,8 +90,20 @@ class ServicoReviewState extends State<ServicoReview> {
                 flatColor: const Color(0xFFDF5060),
                 flatBorderColor: const Color(0xFFDF5060),
                 flatTextColor: Colors.white,
-                onPressed: () async {
-                  await _updateStatusService(status: 'NAO_PRESTADO');
+                onPressed: () {
+                  showModalBottomSheet(
+                    context: context,
+                    backgroundColor: ApplicationColors.transparent,
+                    builder: (_) => DialogConfirmMessage(
+                      title: 'Alterar status do serviço',
+                      image: 'assets/faturar.png',
+                      textButtonCancel: 'Cancelar',
+                      textButtonConfirm: 'Confirmar',
+                      onPressed: () async {
+                        await _updateStatusService(status: 'NAO_PRESTADO');
+                      },
+                    ),
+                  );
                 },
               ),
             ),
@@ -96,8 +111,20 @@ class ServicoReviewState extends State<ServicoReview> {
             Expanded(
               child: RoundedButton(
                 label: 'Realizado',
-                onPressed: () async {
-                  await _updateStatusService(status: 'NAO_FATURADO');
+                onPressed: () {
+                  showModalBottomSheet(
+                    context: context,
+                    backgroundColor: ApplicationColors.transparent,
+                    builder: (_) => DialogConfirmMessage(
+                      title: 'Alterar status do serviço',
+                      image: 'assets/faturar.png',
+                      textButtonCancel: 'Cancelar',
+                      textButtonConfirm: 'Confirmar',
+                      onPressed: () async {
+                        await _updateStatusService(status: 'NAO_FATURADO');
+                      },
+                    ),
+                  );
                 },
               ),
             ),
@@ -113,8 +140,10 @@ class ServicoReviewState extends State<ServicoReview> {
     widget.servico.status = status;
     try {
       await service.update(widget.servico);
-      Navigator.pop(context);
       AlertUtils.notifySuccess(context: context, message: 'Serviço Atualizado');
+      await Navigator.pushAndRemoveUntil(
+          context, MaterialPageRoute(builder: (context) => CalendarView()), (r) => r.isFirst);
+
     } on Exception catch (_) {
       AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
     }
@@ -123,7 +152,7 @@ class ServicoReviewState extends State<ServicoReview> {
   void get _checkFutureServicePlan {
     if (DateTime.now().isBefore(DateTime.parse(widget.servico.data))) {
       widget.servico.previsto = true;
-    }else{
+    } else {
       widget.servico.previsto = false;
     }
   }
