@@ -19,10 +19,11 @@ class BankView extends StatefulWidget {
 }
 
 class _BankViewState extends State<BankView> {
-  String idBank;
+  int idBank;
   String labelButton;
   BankService serviceBankList;
   BankDataService serviceBankData;
+  Future<BankDataModel> firstBankAccount;
   final TextEditingController _controllerBankAgencyInput = TextEditingController();
   final TextEditingController _controllerBankAccountInput = TextEditingController();
   final TextEditingController _controllerBankNameInput = TextEditingController();
@@ -32,6 +33,7 @@ class _BankViewState extends State<BankView> {
     super.initState();
     serviceBankList = Provider.of<BankService>(context, listen: false);
     serviceBankData = Provider.of<BankDataService>(context, listen: false);
+    firstBankAccount =  serviceBankData.getFirstBankAccount();
   }
 
   @override
@@ -48,19 +50,12 @@ class _BankViewState extends State<BankView> {
       pageTitle: 'Dados bancários',
       title: 'Digite os dados da sua conta',
       content: FutureBuilder<BankDataModel>(
-          future: serviceBankData.getFirstBankAccount(),
-          builder: (context, AsyncSnapshot<BankDataModel> snapshot) {
+          future: firstBankAccount,
+          builder: (_, AsyncSnapshot<BankDataModel> snapshot) {
             if (snapshot.hasData) {
-              final items = snapshot.data;
-              idBank = items.id;
-              _controllerBankNameInput.text = items.banco;
-              _controllerBankAccountInput.text = items.conta;
-              _controllerBankAgencyInput.text = items.agencia;
-              if (items.conta != '') {
-                labelButton = 'Atualizar';
-              }
-              if (items != null) {
-                return _form;
+              _initFormHelper(snapshot.data);
+              if (snapshot.data != null) {
+                return _formWidget;
               } else {
                 return Container(
                   padding: const EdgeInsets.only(top: 18),
@@ -72,7 +67,7 @@ class _BankViewState extends State<BankView> {
                 );
               }
             } else if (snapshot.hasError) {
-              return _form;
+              return _formWidget;
             } else {
               return const Expanded(
                 child: Center(
@@ -84,14 +79,24 @@ class _BankViewState extends State<BankView> {
     );
   }
 
-  Widget get _form {
+  void _initFormHelper(BankDataModel item){
+    idBank = item.id;
+    _controllerBankNameInput.text = item.banco;
+    _controllerBankAccountInput.text = item.conta;
+    _controllerBankAgencyInput.text = item.agencia;
+    if (item.conta != '') {
+      labelButton = 'Atualizar';
+    }
+  }
+
+  Widget get _formWidget {
     return Expanded(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           ListView(
             shrinkWrap: true,
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
             children: [
               const SizedBox(height: 20),
               SelectionInputWidget(

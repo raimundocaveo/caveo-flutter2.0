@@ -17,16 +17,17 @@ class BankService extends HttpEntityService<BankModel> {
   Future<List<BankModel>> fetchAllBanks() async {
     final request = await prepareRequest('/ferramentas/agencias-bancarias');
     final response = await client.getSimple(request);
-    final List<dynamic> rawList = response.data;
+    final List rawList = response.data;
 
-    return (rawList.map((item) => fromJson(item)).toList());
+    return rawList.map((item) => fromJson(item)).toList();
   }
 
   Future<List<BankModel>> searchBankName(String bankName) async {
-    return await fetchAllBanks().then((value) => value
-        .where((element) =>
-        element.nome.toLowerCase().contains(bankName.toLowerCase()))
-        .toList());
+    return await fetchAllBanks().then((value) {
+      return value.where((element) {
+        return element.nome.toLowerCase().contains(bankName.toLowerCase());
+      }).toList();
+    });
   }
 
   void removeAll() {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/colors/application_colors.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
@@ -14,13 +15,12 @@ import '../auth/login.dart';
 import '../bank/bank_view.dart';
 import '../clientes/clientes_list.dart';
 
-
 class ProfilePage extends StatefulWidget {
   @override
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu { NOTIFICACOES, MINHA_CONTA, DADOSBANCARIOS, CLIENTES, CERTIFICADO, SAIR, SUPORTE }
+enum Menu { DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
@@ -28,6 +28,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     CheckFunctions.checkHasCompany(context);
+    super.initState();
   }
 
   Future<void> _doLogout(BuildContext context) async {
@@ -43,29 +44,17 @@ class _ProfilePageState extends State<ProfilePage> {
     {'label': 'Encerrar sessão', 'icon': CaveoIcons.sair, 'menu': Menu.SAIR},
   ];
 
-  Widget buildListItem(BuildContext context, Menu menu, {IconData icon, String label, String description = '', Function callback}) {
-    final textStyle = TextStyles.labelProfilePage;
+  Widget buildListItem(BuildContext context, Menu menu,
+      {IconData icon, String label, String description = '', Function callback}) {
+    const textStyle = TextStyles.labelProfilePage;
     final iconData = Icon(icon, color: Colors.white);
-    final iconArrow = menu != Menu.SAIR ? Icon(Icons.keyboard_arrow_right, color: Colors.white) : null;
+    final iconArrow = menu != Menu.SAIR ? const Icon(Icons.keyboard_arrow_right, color: Colors.white) : null;
     final titleText = Text(label, style: textStyle);
 
     Text subtitleText;
 
     if (description != null && description.isNotEmpty) {
       subtitleText = Text(description, style: textStyle);
-    }
-
-    if (menu == Menu.NOTIFICACOES) {
-      return SwitchListTile(
-        title: titleText,
-        subtitle: subtitleText,
-        value: notifiationsEnabled,
-        onChanged: (bool value) {
-          setState(() {
-            onTapMenuItem(context, menu, value: value);
-          });
-        },
-      );
     }
 
     return ListTile(
@@ -82,14 +71,14 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget buildList(BuildContext context) {
     return ListView.separated(
       shrinkWrap: true,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
       itemCount: menuItens.length,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       itemBuilder: (BuildContext context, int index) {
-        dynamic item = menuItens[index];
-        String label = item['label'];
-        String description = item['description'];
-        IconData icon = item['icon'];
-        Menu menu = item['menu'];
+        final item = menuItens[index];
+        final Menu menu = item['menu'];
+        final String label = item['label'];
+        final IconData icon = item['icon'];
+        final String description = item['description'];
 
         return buildListItem(context, menu, icon: icon, label: label, description: description);
       },
@@ -101,17 +90,10 @@ class _ProfilePageState extends State<ProfilePage> {
     Navigator.push(context, MaterialPageRoute(builder: (context) => const ClientesList()));
   }
 
-
   Future<void> onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) async {
     switch (menu) {
-      case Menu.NOTIFICACOES:
-        // TODO: Handle this case.
-        break;
-      case Menu.MINHA_CONTA:
-        // TODO: Handle this case (link above does not work).
-        break;
       case Menu.DADOSBANCARIOS:
-        await Navigator.push(context, MaterialPageRoute(builder: (context) => BankView()));
+        await Navigator.push(context, MaterialPageRoute(builder: (context) => const BankView()));
         break;
       case Menu.SUPORTE:
         final supportTools = Provider.of<AuthService>(context, listen: false);
@@ -119,9 +101,6 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case Menu.CLIENTES:
         _showClienteMenu(context);
-        break;
-      case Menu.CERTIFICADO:
-        // TODO: Handle this case.
         break;
       case Menu.SAIR:
         await _showExitDialog(context);
@@ -131,59 +110,62 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future _showExitDialog(BuildContext context) {
     return showDialog(
-        context: context,
-        builder: (context) =>
-            AlertDialog(
-              title: Text('Deseja sair?', style: TextStyles.labelOptionDialog,),
-              actions: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        primary: Theme
-                            .of(context)
-                            .primaryColor,
-                      ),
-                      child: Text('Não', style: TextStyles.labelDestaque,),
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                    ),
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        primary: Theme
-                            .of(context)
-                            .primaryColor,
-                      ),
-                      child: Text('Sim', style: TextStyles.labelDestaque,),
-                      onPressed: () {
-                        _doLogout(context);
-                      },
-                    ),
-                  ],
-                )
-              ],
-            ));
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text(
+          'Deseja sair?',
+          style: TextStyles.labelOptionDialog,
+        ),
+        actions: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text(
+                  'Não',
+                  style: TextStyles.labelDestaque,
+                ),
+                style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
+              ),
+              TextButton(
+                onPressed: () {
+                  _doLogout(context);
+                },
+                style: TextButton.styleFrom(
+                  primary: Theme.of(context).primaryColor,
+                ),
+                child: const Text(
+                  'Sim',
+                  style: TextStyles.labelDestaque,
+                ),
+              ),
+            ],
+          )
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffE9EEF6),
+      floatingActionButton: const FloatingButtonCaveo(),
+      backgroundColor: ApplicationColors.backgroundAppBarDefault,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: FloatingButtonCaveo(),
       body: Container(
-          padding: const EdgeInsets.only(top: 40),
-          decoration: CaveoGradients.baseGradientDiagonal(context),
-          child: Column(
-            children:  [
-              UserProfileWidget(expanded: true),
-              buildList(context),
-            ],
-          )),
-      bottomNavigationBar: BottomAppBarCaveo(setMain: false),
-
+        padding: const EdgeInsets.only(top: 40),
+        decoration: CaveoGradients.baseGradientDiagonal(context),
+        child: Column(
+          children: [
+            const UserProfileWidget(expanded: true),
+            buildList(context),
+          ],
+        ),
+      ),
+      bottomNavigationBar: const BottomAppBarCaveo(setMain: false),
     );
   }
 }
