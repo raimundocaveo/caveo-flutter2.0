@@ -13,7 +13,7 @@ abstract class HttpEntityResponseBase<T extends Model> {
   HttpEntityResponseBase({@required this.originalReponse});
 
   bool get ok {
-    int statusCode = originalReponse.statusCode ?? 0;
+    final statusCode = originalReponse.statusCode ?? 0;
     return statusCode >= 200 && statusCode < 300;
   }
 
@@ -33,13 +33,13 @@ class HttpEntityListResponse<T extends Model> extends HttpEntityResponseBase {
   List<T> entities;
   Response originalReponse;
 
-  HttpEntityListResponse(
-      {@required this.originalReponse, @required this.entities});
+  HttpEntityListResponse({@required this.originalReponse, @required this.entities});
 }
 
 abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   ApiClient client = ApiClient();
   String resource;
+
   HttpEntityService({@required this.client, @required this.resource});
 
   T fromJson(Map<String, dynamic> json);
@@ -60,8 +60,8 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     return state;
   }
 
-  refresh({QueryParameters params}) async {
-    await fetch(params);
+  void refresh({QueryParameters params}) {
+     fetch(params);
   }
 
   void printWrapped(String text) {
@@ -70,49 +70,41 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   Future<Request> prepareRequest(String resource,
-      {QueryParameters params,
-      Map<String, String> headers,
-      dynamic body}) async {
-    dynamic accessToken = await tokens();
+      {QueryParameters params, Map<String, String> headers, dynamic body}) async {
+    final accessToken = await tokens();
 
     if (params != null && params.length() > 0) {
       lastUsedParameters = params;
       resource += '?${params.formatted()}';
     }
 
-    Map<String, String> _headers = {"Authorization": accessToken};
+    final _headers = <String, String>{'Authorization': accessToken};
     _headers.addAll(headers ?? {});
 
     return Request(resource: resource, headers: _headers, body: body);
   }
 
   Future<List<T>> fetchData({QueryParameters params}) async {
-    String requestUrl = resource;
-    Request request = await prepareRequest(requestUrl, params: params);
-    dynamic response = await client.getAll(request);
+    final requestUrl = resource;
+    final request = await prepareRequest(requestUrl, params: params);
+    final response = await client.getAll(request);
 
-    List<dynamic> rawList = response['data'];
-    state = (rawList.map((item) => fromJson(item)).toList());
+    final List rawList = response['data'];
 
+    state = rawList.map((item) => fromJson(item)).toList();
 
-
-    return (rawList.map((item) => fromJson(item)).toList());
+    return rawList.map((item) => fromJson(item)).toList();
   }
 
   Future<List<T>> fetchLessDataBody({QueryParameters params}) async {
-    String requestUrl = resource;
-    Request request = await prepareRequest(requestUrl, params: params);
-    dynamic response = await client.getAll(request);
-    List<dynamic> rawList = response;
+    final request = await prepareRequest(resource, params: params);
+    final response = await client.getAll(request);
+    final List rawList = response;
 
+    state = rawList.map((item) => fromJson(item)).toList();
 
-    state = (rawList.map((item) => fromJson(item)).toList());
-
-    return (rawList.map((item) => fromJson(item)).toList());
+    return rawList.map((item) => fromJson(item)).toList();
   }
-
-
-
 
   Future fetch(QueryParameters params) async {
     state = await fetchData(params: params);
@@ -122,65 +114,61 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   Future<T> find(String id) async {
-    Request request = await prepareRequest(resource);
-    dynamic response = await client.getById(request, id);
+    final request = await prepareRequest(resource);
+    final response = await client.getById(request, id);
     return fromJson(response.data);
   }
 
-  commitAdd(data) {
+  void commitAdd(data) {
     T entity = data;
     if ((data is T) == false) entity = fromJson(data);
     state.insert(0, entity);
     notifyListeners();
   }
 
-  commitUpdate(data) {
+  void commitUpdate(data) {
     T entity;
-    if ((data is T) == false)
+    if ((data is T) == false) {
       entity = fromJson(data);
-    else
+    } else {
       entity = data;
+    }
 
-    int index = state.indexWhere((item) => item.id == entity.id);
+    final index = state.indexWhere((item) => item.id == entity.id);
     state[index] = entity;
     notifyListeners();
   }
 
-  commitDelete(String id) {
+  void commitDelete(String id) {
     state.removeWhere((item) => item.id == id);
     notifyListeners();
   }
 
   Future<HttpEntityResponse> _doCreate(T entity) async {
-    Request request =
-        await prepareRequest(resource, body: entity.toJson());
-    Response response = await client.post(request);
-    return HttpEntityResponse(
-        originalReponse: response, entity: fromJson(response.data));
+    final request = await prepareRequest(resource, body: entity.toJson());
+    final response = await client.post(request);
+    return HttpEntityResponse(originalReponse: response, entity: fromJson(response.data));
   }
 
   Future<HttpEntityResponse> create(T entity, {bool autoCommit = false}) async {
-    HttpEntityResponse response = await _doCreate(entity);
+    final response = await _doCreate(entity);
     if (response.ok && autoCommit) commitAdd(response.entity);
     return response;
   }
 
-  update(T entity, {dynamic body}) async {
-    Request request =
-        await prepareRequest(resource, body: body ?? entity.toJson());
+  Future<void> update(T entity, {dynamic body}) async {
+    final request = await prepareRequest(resource, body: body ?? entity.toJson());
     return client.put(request, entity.id);
   }
 
-  patch(T entity, {dynamic body}) async {
-    Request request =
-        await prepareRequest(resource, body: body ?? entity.toJson());
+  Future<void> patch(T entity, {dynamic body}) async {
+    final request = await prepareRequest(resource, body: body ?? entity.toJson());
     return client.patch(request, entity.id);
   }
 
-  delete(String id) async {
-    Request request = await prepareRequest(resource);
-    Response response = await client.delete(request, id);
-    //print(response.statusCode);
+  Future<Response> delete(String id) async {
+    final request = await prepareRequest(resource);
+    final response = await client.delete(request, id);
     if (response.statusCode == 204) {
       commitDelete(id);
     }

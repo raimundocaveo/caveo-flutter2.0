@@ -1,6 +1,8 @@
 import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
+import '../../support/styles/colors/application_colors.dart';
+
 class HideableText extends StatefulWidget {
   final String data;
   final TextStyle style;
@@ -15,38 +17,33 @@ class HideableText extends StatefulWidget {
 class _HideableTextState extends State<HideableText> {
   bool visible = true;
 
-  Widget _buildValue() {
-    return visible
-        ? Text(
-            widget.data,
-            style: TextStyles.numberDash,
-          )
-        : Container(
-            decoration: new BoxDecoration(color: Color(0xFFB2BBC8), borderRadius: BorderRadius.circular(50)),
-            child: const SizedBox(
-              width: 95.0,
-              height: 25,
-            ),
-          );
-  }
-
-  Widget _buildToggleButton() {
+  Widget get _buildToggleButton {
     return IconButton(
       icon: Icon(visible ? Icons.remove_red_eye : Icons.visibility_off, color: Colors.grey, size: 20),
-      color: const Color(0xff12b362),
+      color: ApplicationColors.greenMainButton01,
       onPressed: () {
         setState(() => visible = !visible);
       },
     );
   }
 
+  Widget get _selectWidget {
+    if (visible) {
+      return Text(widget.data, style: TextStyles.numberDash);
+    }
+    return Container(
+      decoration: BoxDecoration(color: ApplicationColors.backgroundAppBarDefault, borderRadius: BorderRadius.circular(50)),
+      child: const SizedBox(width: 95.0, height: 25),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: MediaQuery.of(context).size.width * 0.5,
+    return SizedBox(
+      width: MediaQuery.of(context).size.width * 0.6,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [_buildValue(), _buildToggleButton()],
+        children: [_selectWidget, _buildToggleButton],
       ),
     );
   }

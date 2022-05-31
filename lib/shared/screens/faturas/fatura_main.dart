@@ -13,7 +13,6 @@ import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
 import '../forms/fatura/fatura_review.dart';
 import '../forms/fatura/faturar_form.dart';
-import '../home/main_view.dart';
 import 'fatura_list.dart';
 
 class FaturaMain extends StatefulWidget {
@@ -39,20 +38,6 @@ class FaturaMainState extends State<FaturaMain> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const MainView(),
-              ),
-            );
-          },
-          icon: const Icon(
-            Icons.chevron_left_outlined,
-            size: 40,
-          ),
-        ),
         centerTitle: true,
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),

@@ -12,7 +12,6 @@ import '../../utils/gradients.dart';
 import '../../utils/string_utils.dart';
 import '../forms/servico/servico_review.dart';
 import '../forms/servico/servico_tipo_form.dart';
-import '../home/main_view.dart';
 import 'servicos_list.dart';
 
 class ServicosMain extends StatefulWidget {
@@ -42,20 +41,6 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         ),
       ),
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => MainView(),
-              ),
-            );
-          },
-          icon: const Icon(
-            Icons.chevron_left_outlined,
-            size: 40,
-          ),
-        ),
         centerTitle: true,
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),

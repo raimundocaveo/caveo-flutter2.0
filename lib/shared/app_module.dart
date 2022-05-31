@@ -7,6 +7,8 @@ import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
 import 'services/analytics_service.dart';
 import 'services/auth_service.dart';
+import 'services/bank_data_service.dart';
+import 'services/bank_service.dart';
 import 'services/cliente_service.dart';
 import 'services/empresa_service.dart';
 import 'services/fatura_service.dart';
@@ -23,6 +25,8 @@ import 'services/tipo_service.dart';
 import 'services/tributo_service.dart';
 
 class AppModule extends StatelessWidget {
+  const AppModule({Key key}) : super(key: key);
+  @override
   Widget build(context) {
     return MultiProvider(
       providers: [
@@ -43,6 +47,14 @@ class AppModule extends StatelessWidget {
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return TipoService(client: client);
+        }),
+        ChangeNotifierProvider(create: (context) {
+          final client = Provider.of<ApiClient>(context, listen: false);
+          return BankService(client: client);
+        }),
+        ChangeNotifierProvider(create: (context) {
+          final client = Provider.of<ApiClient>(context, listen: false);
+          return BankDataService(client: client);
         }),
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);

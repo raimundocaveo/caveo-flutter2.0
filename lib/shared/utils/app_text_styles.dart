@@ -165,6 +165,13 @@ class TextStyles {
     fontSize: 15,
   );
 
+  static const TextStyle poppinsSemiBoldDark14 = TextStyle(
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w500,
+    color: Color(0xff39404A),
+    fontSize: 14,
+  );
+
   static const TextStyle subtitle2 = TextStyle(
     fontFamily: 'Segoe',
     fontWeight: FontWeight.w400,
