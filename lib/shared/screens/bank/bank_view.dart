@@ -19,7 +19,7 @@ class BankView extends StatefulWidget {
 }
 
 class _BankViewState extends State<BankView> {
-  int idBank;
+  String idBank;
   String labelButton;
   BankService serviceBankList;
   BankDataService serviceBankData;
@@ -33,7 +33,7 @@ class _BankViewState extends State<BankView> {
     super.initState();
     serviceBankList = Provider.of<BankService>(context, listen: false);
     serviceBankData = Provider.of<BankDataService>(context, listen: false);
-    firstBankAccount =  serviceBankData.getFirstBankAccount();
+    firstBankAccount = serviceBankData.getFirstBankAccount();
   }
 
   @override
@@ -79,16 +79,6 @@ class _BankViewState extends State<BankView> {
     );
   }
 
-  void _initFormHelper(BankDataModel item){
-    idBank = item.id;
-    _controllerBankNameInput.text = item.banco;
-    _controllerBankAccountInput.text = item.conta;
-    _controllerBankAgencyInput.text = item.agencia;
-    if (item.conta != '') {
-      labelButton = 'Atualizar';
-    }
-  }
-
   Widget get _formWidget {
     return Expanded(
       child: Column(
@@ -131,14 +121,22 @@ class _BankViewState extends State<BankView> {
             child: ContinueButton(
               submitProgress: true,
               label: labelButton,
-              onPressed: () {
-                _registerBank();
-              },
+              onPressed: _registerBank,
             ),
           ),
         ],
       ),
     );
+  }
+
+  void _initFormHelper(BankDataModel item) {
+    idBank = item.id;
+    _controllerBankNameInput.text = item.banco;
+    _controllerBankAccountInput.text = item.conta;
+    _controllerBankAgencyInput.text = item.agencia;
+    if (item.conta != '') {
+      labelButton = 'Atualizar';
+    }
   }
 
   Future<void> _registerBank() async {

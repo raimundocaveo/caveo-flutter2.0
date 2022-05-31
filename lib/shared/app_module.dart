@@ -1,4 +1,3 @@
-import 'package:caveo/shared/services/bank_data_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +7,7 @@ import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
 import 'services/analytics_service.dart';
 import 'services/auth_service.dart';
+import 'services/bank_data_service.dart';
 import 'services/bank_service.dart';
 import 'services/cliente_service.dart';
 import 'services/empresa_service.dart';
@@ -25,6 +25,8 @@ import 'services/tipo_service.dart';
 import 'services/tributo_service.dart';
 
 class AppModule extends StatelessWidget {
+  const AppModule({Key key}) : super(key: key);
+  @override
   Widget build(context) {
     return MultiProvider(
       providers: [

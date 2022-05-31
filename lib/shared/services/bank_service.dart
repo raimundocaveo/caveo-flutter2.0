@@ -29,9 +29,4 @@ class BankService extends HttpEntityService<BankModel> {
       }).toList();
     });
   }
-
-  void removeAll() {
-    state = null;
-    notifyListeners();
-  }
 }

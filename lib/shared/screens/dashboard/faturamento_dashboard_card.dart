@@ -35,7 +35,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
     super.dispose();
   }
 
-  onChangedFunction(int index) {
+  void onChangedFunction(int index) {
     setState(() {
       currentIndex = index;
     });
@@ -72,7 +72,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   }
 
   Widget _buildTitle() {
-    return Text(
+    return const Text(
       'Faturamento',
       style: TextStyles.label,
     );
@@ -125,16 +125,16 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   Widget build(BuildContext context) {
     return Card(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15.0),
+        borderRadius: BorderRadius.circular(15),
       ),
       child: Padding(
         padding: const EdgeInsets.only(bottom: 16, right: 30, left: 30),
         child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           _buildHeader(),
           Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
-            AnalyticsService service = Provider.of<AnalyticsService>(context, listen: false);
+            final service = Provider.of<AnalyticsService>(context, listen: false);
             return FutureBuilder(
-              future: service.faturamentoPorMes(params: filter.toQueryParameters(), force: false),
+              future: service.faturamentoPorMes(params: filter.toQueryParameters(), force: true),
               builder: (BuildContext context, AsyncSnapshot<FaturamentoAnalytics> snapshot) {
                 if (snapshot.hasError) {
                   CheckFunctions.logoutUserIfNotAuthenticated(context);

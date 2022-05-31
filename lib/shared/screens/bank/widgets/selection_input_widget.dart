@@ -87,8 +87,8 @@ class SelectionInputWidget extends StatelessWidget {
               );
             });
       },
-      controller: inputTextController,
       style: TextStyles.label6sp,
+      controller: inputTextController,
       decoration: const InputDecoration(
         hintText: 'Banco',
         suffixIcon: Icon(
@@ -102,7 +102,7 @@ class SelectionInputWidget extends StatelessWidget {
   Widget _buildBanksName(List<BankModel> snapshot) {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.only(top: 12.0),
+        padding: const EdgeInsets.only(top: 12),
         child: ListView.builder(
           shrinkWrap: true,
           itemCount: snapshot.length,
