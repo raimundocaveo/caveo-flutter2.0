@@ -5,8 +5,9 @@ class BankDataModel extends Model{
   String banco;
   String agencia;
   String conta;
+  String codigoBanco;
 
-  BankDataModel({this.id, this.banco, this.agencia, this.conta});
+  BankDataModel({this.id, this.banco, this.agencia, this.conta, this.codigoBanco});
 
   @override
   BankDataModel.fromJson(Map<String, dynamic> json) {
@@ -14,6 +15,7 @@ class BankDataModel extends Model{
     agencia = json['agencia'];
     banco = json['banco'];
     conta = json['conta'];
+    codigoBanco = json['codigo_banco'];
   }
 
   @override
@@ -22,11 +24,13 @@ class BankDataModel extends Model{
     data['conta'] = conta;
     data['agencia'] = agencia;
     data['banco'] = banco;
+    data['codigo_banco'] = codigoBanco;
+
     return data;
   }
 
   @override
   String toString() {
-    return 'BankDataModel{id: $id, banco: $banco, agencia: $agencia, conta: $conta}';
+    return 'BankDataModel{id: $id, banco: $banco, agencia: $agencia, conta: $conta , codigo: $codigoBanco}';
   }
 }

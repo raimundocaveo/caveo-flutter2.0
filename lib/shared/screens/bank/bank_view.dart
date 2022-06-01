@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../support/components/continue_button.dart';
 import '../../components/form_view.dart';
 import '../../models/bank_data_model.dart';
+import '../../models/bank_model.dart';
 import '../../services/bank_data_service.dart';
 import '../../services/bank_service.dart';
 import '../../utils/alert_utils.dart';
@@ -21,6 +22,7 @@ class BankView extends StatefulWidget {
 class _BankViewState extends State<BankView> {
   String idBank;
   String labelButton;
+  String codigoBanco;
   BankService serviceBankList;
   BankDataService serviceBankData;
   Future<BankDataModel> firstBankAccount;
@@ -91,8 +93,9 @@ class _BankViewState extends State<BankView> {
               const SizedBox(height: 20),
               SelectionInputWidget(
                 service: serviceBankList,
-                textFieldFunction: (String value) {
-                  _controllerBankNameInput.text = value;
+                textFieldFunction: (BankModel value) {
+                  _controllerBankNameInput.text = value.nome;
+                  codigoBanco = value.codigo;
                 },
                 inputTextController: _controllerBankNameInput,
               ),
@@ -142,6 +145,7 @@ class _BankViewState extends State<BankView> {
   Future<void> _registerBank() async {
     final dataBank = BankDataModel(
       id: idBank,
+      codigoBanco: codigoBanco,
       banco: _controllerBankNameInput.text,
       agencia: _controllerBankAgencyInput.text,
       conta: _controllerBankAccountInput.text,
