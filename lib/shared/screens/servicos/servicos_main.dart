@@ -84,7 +84,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               );
             }
           } else if (snapshot.hasError) {
-            return Center(
+            return const Center(
               child: Text(
                 'Tente novamente mais tarde.',
                 style: TextStyles.label6sp,
@@ -136,10 +136,10 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataFormatada,
-          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente?.nome, 2),
+          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente.nome, 2),
           onPressed: () {
             Navigator.push(
-                context, MaterialPageRoute(builder: (context) => ServicoReview(servico: item, enableSubmit: false)));
+                context, MaterialPageRoute(builder: (context) => ServicoReview(servico: item, enableSubmit: false, enableEdit: true,)));
           },
         );
 

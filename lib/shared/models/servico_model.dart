@@ -93,16 +93,24 @@ class Servico extends Model {
     data['nome_paciente'] = paciente;
 
     if (cliente != null) {
+      data['id_cliente'] = cliente.id;
       data['cliente_id'] = cliente.id;
+
     }
     if (tipo != null) {
+      data['id_tipo'] = tipo.id;
       data['tipo_id'] = tipo.id;
+
     }
     if (subtipo != null) {
+      data['id_subtipo'] = subtipo.id;
       data['subtipo_id'] = subtipo.id;
+
     }
     if (empresa != null) {
+      data['id_empresa'] = empresa.id;
       data['empresa_id'] = empresa.id;
+
     }
     data.removeWhere((key, value) => value == null);
     return data;

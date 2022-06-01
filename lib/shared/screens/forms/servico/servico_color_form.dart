@@ -1,35 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../../../components/empty_state.dart';
-import '../../../components/error_state.dart';
 import '../../../components/form_view.dart';
-import '../../../components/rounded_button.dart';
-import '../../../components/suggestion_tag_area_widget.dart';
-import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/servico_model.dart';
-import '../../../models/tipo_model.dart';
-import '../../../repositories/query_parameters.dart';
-import '../../../services/servico_service.dart';
-import '../../../services/tipo_service.dart';
 import '../../../utils/app_text_styles.dart';
-import '../../../utils/date_format_utils.dart';
-import '../../../utils/string_utils.dart';
-import '../../../utils/tipo_icon_map.dart';
-import 'servico_observacao_form.dart';
-import 'servico_paciente_form.dart';
 import 'servico_review.dart';
 
 class ServicoColorForm extends StatefulWidget {
-  const ServicoColorForm({Key key, this.servico}) : super(key: key);
+  final bool editMode;
   final Servico servico;
+
+  const ServicoColorForm({Key key, this.servico, this.editMode = false}) : super(key: key);
 
   @override
   ServicoColorFormState createState() => ServicoColorFormState();
 }
 
 class ServicoColorFormState extends State<ServicoColorForm> {
-
   List<Map<String, String>> colorbank = [
     {'Laranja': '0xfffea00f'},
     {'Vermelho': '0xffff453b'},
@@ -39,6 +25,7 @@ class ServicoColorFormState extends State<ServicoColorForm> {
     {'Rosa': '0xfffe365e'},
     {'Preto': '0xff000000'},
   ];
+
   @override
   Widget build(BuildContext context) {
     return FormView(
@@ -61,7 +48,7 @@ class ServicoColorFormState extends State<ServicoColorForm> {
               child: Container(
                 child: Card(
                   elevation: 0,
-                  color:  Color(int.parse(colorbank[index].values.first)),
+                  color: Color(int.parse(colorbank[index].values.first)),
                   child: Container(
                     height: 50,
                     child: Row(
@@ -89,6 +76,10 @@ class ServicoColorFormState extends State<ServicoColorForm> {
     final tempServico = widget.servico;
     tempServico.cor = color;
 
-    Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoReview(servico: tempServico)));
+    if (widget.editMode) {
+      Navigator.pop(context, color);
+    } else {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoReview(servico: tempServico)));
+    }
   }
 }

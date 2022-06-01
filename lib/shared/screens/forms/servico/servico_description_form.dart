@@ -17,9 +17,11 @@ import 'servico_observacao_form.dart';
 import 'servico_paciente_form.dart';
 
 class ServicoDescriptionForm extends StatefulWidget {
-  const ServicoDescriptionForm({Key key, this.servico}) : super(key: key);
+  final bool editMode;
   final Servico servico;
   final title = 'Qual o serviço?';
+
+  const ServicoDescriptionForm({Key key, this.servico, this.editMode = false}) : super(key: key);
 
   @override
   ServicoDescriptionFormState createState() => ServicoDescriptionFormState();
@@ -35,14 +37,32 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       pageTitle: 'Serviços',
       content: Expanded(
-          child: Column(
-        children: [
-          _buildInfoHeader(),
-          _buildDescricaoField(),
-          _buildSugestionArea(),
-          const Spacer(),
-        ],
-      )),
+        child: Column(
+          children: [
+            _buildInfoHeader(),
+            Form(
+              key: _formKey,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                child: TextFormField(
+                  controller: fieldController,
+                  style: TextStyles.labelTextinput,
+                  cursorColor: ApplicationColors.baseBlue01,
+                  decoration: InputDecorationForms.inputDecorationUnderline,
+                  textInputAction: TextInputAction.done,
+                  onFieldSubmitted: (_) {
+                    submit();
+                  },
+                  keyboardType: TextInputType.multiline,
+                  minLines: 1,
+                ),
+              ),
+            ),
+            _buildSugestionArea(),
+            const Spacer(),
+          ],
+        ),
+      ),
       floatingActionButton: ContinueButton(onPressed: submit),
       title: widget.title,
     );
@@ -60,15 +80,19 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     final service = Provider.of<ServicoService>(context, listen: false);
     service.insertSuggestionTag(fieldController.text);
 
-    switch (widget.servico.tipo.descricao) {
-      case 'Convênio':
-        Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: tempServico)));
-        break;
-      case 'Particular':
-        Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: tempServico)));
-        break;
-      default:
-        Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
+    if (widget.editMode) {
+      Navigator.pop(context, fieldController.text);
+    } else {
+      switch (widget.servico.tipo.descricao) {
+        case 'Convênio':
+          Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: tempServico)));
+          break;
+        case 'Particular':
+          Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: tempServico)));
+          break;
+        default:
+          Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
+      }
     }
   }
 
@@ -90,7 +114,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
 
   Widget _buildInfoHeader() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 16.0),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -99,37 +123,28 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
             children: [
               Row(
                 children: [
-                  const Icon(
-                    Icons.circle,
-                    size: 16.0,
-                    color: ApplicationColors.baseBlue02,
-                  ),
+                  const Icon(Icons.circle, size: 16.0, color: ApplicationColors.baseBlue02),
                   const SizedBox(width: 8.0),
                   Text(
-                    DateFormatUtils.dMMMY(widget.servico.data),
+                    DateFormatUtils.dMMMY(widget.servico.data) ?? '',
                     style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
                   )
                 ],
               ),
               Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.0),
-                  color: Colors.grey.shade300,
-                ),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: Colors.grey.shade300),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   child: Row(
                     children: [
                       Icon(
                         TipoIcons.icon[widget.servico.tipo.descricao],
-                        size: 16.0,
+                        size: 16,
                         color: ApplicationColors.baseBlue02,
                       ),
-                      const SizedBox(width: 8.0),
-                      Text(
-                        widget.servico.tipo.descricao,
-                        style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
-                      ),
+                      const SizedBox(width: 8),
+                      Text(widget.servico.tipo.descricao,
+                          style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02)),
                     ],
                   ),
                 ),
@@ -145,7 +160,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                 StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.nome, 2),
                 style: TextStyles.subtitle2,
               ),
-              const SizedBox(width: 12.0),
+              const SizedBox(width: 12),
               Flexible(
                 child: Text(
                   widget.servico.descricao ?? '',
@@ -156,27 +171,6 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildDescricaoField() {
-    return Form(
-      key: _formKey,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14.0),
-        child: TextFormField(
-          controller: fieldController,
-          style: TextStyles.labelTextinput,
-          cursorColor: ApplicationColors.baseBlue01,
-          decoration: InputDecorationForms.inputDecorationUnderline,
-          textInputAction: TextInputAction.done,
-          onFieldSubmitted: (_) {
-            submit();
-          },
-          keyboardType: TextInputType.multiline,
-          minLines: 1,
-        ),
       ),
     );
   }
