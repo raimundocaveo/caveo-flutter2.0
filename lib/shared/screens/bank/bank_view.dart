@@ -99,7 +99,7 @@ class _BankViewState extends State<BankView> {
               const SizedBox(height: 20),
               TextFormField(
                 style: TextStyles.label6sp,
-                keyboardType: TextInputType.number,
+                keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
                 decoration: const InputDecoration(
                   labelText: 'Agência',
                 ),
@@ -108,7 +108,7 @@ class _BankViewState extends State<BankView> {
               const SizedBox(height: 20),
               TextFormField(
                 style: TextStyles.label6sp,
-                keyboardType: TextInputType.number,
+                keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
                 decoration: const InputDecoration(
                   labelText: 'Conta',
                 ),
