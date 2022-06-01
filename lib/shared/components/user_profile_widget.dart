@@ -19,14 +19,14 @@ class UserProfileWidget extends StatefulWidget {
 class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget buildCollapsed(BuildContext context, Myself data) {
     return Padding(
-      padding: const EdgeInsets.all(2.0),
+      padding: const EdgeInsets.all(2),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const CircleAvatar(
             child: Icon(Icons.person_sharp, size: 35, color: ApplicationColors.blueCircleAvatar),
           ),
-          const SizedBox(width: 16.0),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,22 +36,17 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                     RichText(
                       overflow: TextOverflow.ellipsis,
                       text: TextSpan(children: <TextSpan>[
-                        TextSpan(text: 'Olá, ', style: TextStyles.titleWelcome),
+                        const TextSpan(text: 'Olá, ', style: TextStyles.titleWelcome),
                         TextSpan(
                             text: StringUtils.getTheFirstTwoWordsOfASentence(data.firstName, 2),
                             style: TextStyles.titleName)
                       ]),
                     ),
-                    const SizedBox(
-                      width: 5,
-                    ),
+                    const SizedBox(width: 5),
                     const Icon(Icons.keyboard_arrow_down, color: Colors.white70),
                   ],
                 ),
-                Text(
-                  'CRM ${data.profile.crm}',
-                  style: TextStyles.titleCrm,
-                ),
+                Text('CRM ${data.profile.crm}', style: TextStyles.titleCrm),
               ],
             ),
           ),
@@ -65,13 +60,9 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
       children: [
         const CircleAvatar(
           radius: 25,
-          child: Icon(
-            Icons.person_sharp,
-            size: 25,
-            color: Color(0xff7CA0DC),
-          ),
+          child: Icon(Icons.person_sharp, size: 25, color: ApplicationColors.blueCircleAvatar)
         ),
-        const SizedBox(width: 16.0),
+        const SizedBox(width: 16),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -103,6 +94,10 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               style: TextStyles.subtitleHero,
             ),
             Text(
+              StringUtils.formatCnpj(data.empresa.numeroDocumento),
+              style: TextStyles.subtitleHero,
+            ),
+            const Text(
               'v1.0.12',
               style: TextStyles.subtitle3,
             ),
@@ -122,9 +117,9 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
             return widget.expanded ? buildExpanded(context, snapshot.data) : buildCollapsed(context, snapshot.data);
           }
           if (snapshot.hasError) {
-            return Center(child: Text('Falha API', style: TextStyles.titleName));
+            return const Center(child: Text('Tente novamente mais tarde', style: TextStyles.titleName));
           }
-          return SizedBox();
+          return const SizedBox();
         });
   }
 }
