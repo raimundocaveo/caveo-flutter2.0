@@ -106,8 +106,6 @@ class Empresa extends Pessoa {
     this.fantasia = info.fantasia;
     this.isMatriz = info.isMatriz;
     this.naturezaOperacao = info.naturezaJuridica;
-    this.cnaePrincipal = info.atividadePrincipal.code;
-    this.cnaeSencundario = info.atividadesSecundarias.first.code ?? null;
   }
 
   void importCEPResult(CEPInfo info) {
