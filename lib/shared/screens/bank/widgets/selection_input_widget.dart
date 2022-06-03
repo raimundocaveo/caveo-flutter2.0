@@ -67,7 +67,8 @@ class SelectionInputWidget extends StatelessWidget {
                                           child: InkWell(
                                             onTap: () {
                                               inputTextController.text = snapshot.data[index].nome;
-                                              textFieldFunction(snapshot.data[index].nome);
+                                              textFieldFunction(snapshot.data[index]);
+                                              Navigator.pop(context);
                                             },
                                             child: Text(
                                               snapshot.data[index].nome,

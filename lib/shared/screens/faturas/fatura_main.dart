@@ -30,6 +30,7 @@ class FaturaMainState extends State<FaturaMain> {
   void initState() {
     final service = Provider.of<FaturaService>(context, listen: false);
     CheckFunctions.logoutUserIfNotAuthenticated(context);
+    CheckFunctions.bankInitialRegister(context);
     fetchPorMes = service.fetchPorMes();
     fetchRecentes = service.fetchRecentes();
   }
@@ -42,7 +43,7 @@ class FaturaMainState extends State<FaturaMain> {
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text(
+        title: const Text(
           'Notas Fiscais',
           style: TextStyles.appbarText,
         ),
@@ -70,7 +71,7 @@ class FaturaMainState extends State<FaturaMain> {
                       );
                     }
                   } else if (snapshot.hasError) {
-                    return Center(
+                    return const Center(
                       child: Text(
                         'Tente novamente mais tarde.',
                         style: TextStyles.label6sp,
