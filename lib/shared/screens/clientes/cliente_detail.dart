@@ -3,7 +3,6 @@ import 'package:caveo/shared/models/cliente_model.dart';
 import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:caveo/shared/services/cliente_service.dart';
 import 'package:caveo/shared/utils/cnpj.dart';
-import 'package:caveo/shared/utils/cpf.dart';
 import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -11,17 +10,18 @@ import 'package:provider/provider.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/styles/colors/application_colors.dart';
 import '../../utils/app_text_styles.dart';
+import 'clientes_list.dart';
 
 class ClienteDetail extends StatefulWidget {
   final Cliente cliente;
+
   ClienteDetail({Key key, @required this.cliente}) : super(key: key);
 
   @override
   ClienteDetailState createState() => ClienteDetailState();
 }
 
-class ClienteDetailState extends State<ClienteDetail>
-    with TickerProviderStateMixin {
+class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     ClienteService service = Provider.of<ClienteService>(context);
@@ -51,8 +51,7 @@ class ClienteDetailState extends State<ClienteDetail>
                 backgroundColor: ApplicationColors.transparent,
               );
             },
-            icon: const Icon(Icons.delete,
-                color: ApplicationColors.backgroundColor),
+            icon: const Icon(Icons.delete, color: ApplicationColors.backgroundColor),
           ),
         ],
       ),
@@ -61,17 +60,25 @@ class ClienteDetailState extends State<ClienteDetail>
         child: Column(
           children: [
             DetailRow(
-                title: 'Nome', body: widget.cliente.nome, icon: Icons.person),
+              title: 'Nome',
+              body: widget.cliente.nome,
+              icon: Icons.person,
+            ),
             DetailRow(
-                title: 'Endereço',
-                body: widget.cliente.endereco(),
-                icon: Icons.location_pin),
+              title: 'Endereço',
+              body: widget.cliente.endereco(),
+              icon: Icons.location_pin,
+            ),
             DetailRow(
-                title: 'Email', body: widget.cliente.email, icon: Icons.email),
+              title: 'Email',
+              body: widget.cliente.email,
+              icon: Icons.email,
+            ),
             DetailRow(
-                title: 'JURIDICA',
-                body: CNPJ.format(widget.cliente.numeroDocumento),
-                icon: Icons.receipt)
+              title: 'JURIDICA',
+              body: CNPJ.format(widget.cliente.numeroDocumento),
+              icon: Icons.receipt,
+            )
           ],
         ),
       ),
@@ -87,6 +94,7 @@ class ClienteDetailState extends State<ClienteDetail>
 
     await Future.delayed(Duration(seconds: 1));
 
-    Navigator.of(context).pop();
+    await Navigator.pushAndRemoveUntil(
+        context, MaterialPageRoute(builder: (context) => const ClientesList()), (r) => r.isFirst);
   }
 }
