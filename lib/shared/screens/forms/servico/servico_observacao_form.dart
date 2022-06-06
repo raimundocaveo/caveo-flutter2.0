@@ -25,7 +25,6 @@ class ServicoObservacaoFormState extends ServicoDescriptionFormState {
     if(widget.editMode){
       Navigator.pop(context, fieldController.text);
     }else{
-      print('entrou else');
       if (widget.servico.tipo.descricao == 'Plantão') {
         Navigator.push(
           context,

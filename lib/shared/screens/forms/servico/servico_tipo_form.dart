@@ -82,7 +82,6 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
               if (widget.editMode) {
                 Navigator.pop(context, service.state[index]);
               } else {
-                print('entrou certinho');
                 widget.servico ??= Servico();
                 widget.servico.tipo = service.state[index];
                 _servicoDelegate(service.state[index].descricao);
@@ -99,11 +98,11 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
     Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: widget.servico)));
   }
 
-  void _servicoDelegate(String typeService) async {
+  Future<void> _servicoDelegate(String typeService) async {
     if (typeService == 'Plantão') {
       await Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarView(servico: widget.servico)));
     } else {
-      await _showDatePicker(context);
+      _showDatePicker(context);
     }
   }
 

@@ -54,21 +54,19 @@ class CalendarViewState extends State<CalendarView> {
               builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
-                } else if (snapshot.connectionState == ConnectionState.done) {
-                  if (snapshot.hasError) {
-                    return const Text('Tente novamente mais tarde');
-                  } else if (snapshot.hasData) {
+                }
+                if (snapshot.connectionState == ConnectionState.done) {
+                  if (snapshot.hasError) return const Text('Tente novamente mais tarde');
+                  if (snapshot.hasData) {
                     return BuilderCalendar(
                       servico: widget.servico,
                       controller: controller,
                       data: controller.convertListOfServices(listServices: snapshot.data),
                     );
-                  } else {
-                    return const Center(child: Text('Sem Dados'));
                   }
-                } else {
-                  return const Text('Tente novamente mais tarde');
+                  return const Center(child: Text('Sem Dados'));
                 }
+                return const Text('Tente novamente mais tarde');
               },
             ),
           ),

@@ -49,7 +49,7 @@ class ReviewItem extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         child: InkWell(
-          onTap: editMode ? onPressed : () {},
+          onTap: _onPressed,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -73,4 +73,11 @@ class ReviewItem extends StatelessWidget {
     }
     return Container();
   }
+
+  Function get _onPressed {
+    if(editMode){
+      return onPressed;
+    }
+    return null;
+}
 }
