@@ -22,6 +22,13 @@ class DialogConfirmMessage extends StatelessWidget {
     this.textButtonConfirm,
   }) : super(key: key);
 
+  Image get ImageIconConfirm {
+    if (image == null) {
+      return Image.asset('assets/faturar.png');
+    }
+    return Image.asset(image);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -32,7 +39,7 @@ class DialogConfirmMessage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            Image(image: AssetImage(image)),
+            ImageIconConfirm,
             const SizedBox(
               height: 16,
             ),
@@ -40,12 +47,16 @@ class DialogConfirmMessage extends StatelessWidget {
             const SizedBox(
               height: 5,
             ),
-            Text(subtitle ?? '', style: TextStyles.labelReviews, textAlign: TextAlign.center),
+            Text(subtitle ?? '',
+                style: TextStyles.labelReviews, textAlign: TextAlign.center),
             Column(
               children: [
                 RoundedButton(label: textButtonConfirm, onPressed: onPressed),
                 const SizedBox(height: 16),
-                RoundedButton(label: textButtonCancel, flat: true, onPressed: () => Navigator.pop(context)),
+                RoundedButton(
+                    label: textButtonCancel,
+                    flat: true,
+                    onPressed: () => Navigator.pop(context)),
               ],
             ),
           ],
