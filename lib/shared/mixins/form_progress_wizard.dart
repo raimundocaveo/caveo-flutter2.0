@@ -46,9 +46,16 @@ mixin FormProgressWizard {
   void _onPressBackButton(BuildContext context) {
     applyState(() {
       resetForm(context);
-      _currentStep > 0 ? _currentStep-- : 0;
+      _currentStepCondicional;
       initializeForm(context, index: currentStep);
     });
+  }
+
+  int get _currentStepCondicional {
+    if (_currentStep > 0) {
+      return _currentStep--;
+    }
+    return 0;
   }
 
   void validateStep({int index}) {}
@@ -57,7 +64,7 @@ mixin FormProgressWizard {
     return false;
   }
 
-  Future<bool> isValidForm({int index}) async {
+  Future<bool> isAValidForm({int index}) async {
     return validResponse;
   }
 
@@ -173,6 +180,7 @@ mixin FormProgressWizard {
       const Center(child: Text("Vazio"));
     }
   }
+
   Future<void> _onPressNextButton(BuildContext context) async {
     loading = true;
     _formKey.currentState.validate();
@@ -180,7 +188,7 @@ mixin FormProgressWizard {
 
     validateStep(index: currentStep);
 
-    final result = await isValidForm(index: currentStep);
+    final result = await isAValidForm(index: currentStep);
     if (!result || preventNextPage(index: currentStep, isFirst: isFinalStep, isFinal: isFinalStep)) {
       applyState(() {
         loading = false;
@@ -205,5 +213,4 @@ mixin FormProgressWizard {
       loading = false;
     });
   }
-
 }
