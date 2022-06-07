@@ -8,11 +8,10 @@ class DetailRow extends StatelessWidget {
   final String body;
   const DetailRow({this.icon, @required this.title, @required this.body});
 
-  Text get hasExistsText {
-    if (body != null) {
-      return Text(body, style: TextStyles.label6sp);
-    }
-    return const Text('');
+  Widget get _subtitleWidget {
+    if (body == null) return Container();
+
+    return Text(body, style: TextStyles.label6sp);
   }
 
   @override
@@ -26,7 +25,7 @@ class DetailRow extends StatelessWidget {
         title,
         style: TextStyles.poppinsSemiBoldDark14,
       ),
-      subtitle: hasExistsText,
+      subtitle: _subtitleWidget,
     );
   }
 }

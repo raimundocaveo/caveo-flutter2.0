@@ -1,21 +1,21 @@
-import 'package:caveo/shared/components/detail_row.dart';
-import 'package:caveo/shared/models/cliente_model.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/services/cliente_service.dart';
-import 'package:caveo/shared/utils/cnpj.dart';
-import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/styles/colors/application_colors.dart';
+import '../../components/detail_row.dart';
+import '../../models/cliente_model.dart';
+import '../../repositories/query_parameters.dart';
+import '../../services/cliente_service.dart';
 import '../../utils/app_text_styles.dart';
+import '../../utils/cnpj.dart';
+import '../../utils/gradients.dart';
 import 'clientes_list.dart';
 
 class ClienteDetail extends StatefulWidget {
   final Cliente cliente;
 
-  ClienteDetail({Key key, @required this.cliente}) : super(key: key);
+  const ClienteDetail({Key key, @required this.cliente}) : super(key: key);
 
   @override
   ClienteDetailState createState() => ClienteDetailState();
@@ -24,7 +24,7 @@ class ClienteDetail extends StatefulWidget {
 class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
-    ClienteService service = Provider.of<ClienteService>(context);
+    final service = Provider.of<ClienteService>(context);
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -34,23 +34,7 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
         title: Text(widget.cliente.nome, style: TextStyles.appbarText),
         actions: <Widget>[
           IconButton(
-            onPressed: () {
-              showModalBottomSheet(
-                context: context,
-                builder: (_) {
-                  return DialogConfirmMessage(
-                    title: 'Deletar cliente',
-                    textButtonCancel: 'Cancelar',
-                    textButtonConfirm: 'Deletar',
-                    subtitle: 'Deseja realmente deletar cliente ?',
-                    onPressed: () async {
-                      await _deleteCliente(service);
-                    },
-                  );
-                },
-                backgroundColor: ApplicationColors.transparent,
-              );
-            },
+            onPressed: () => _showModelMessageDialog(service),
             icon: const Icon(Icons.delete, color: ApplicationColors.backgroundColor),
           ),
         ],
@@ -85,14 +69,32 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
     );
   }
 
+  void _showModelMessageDialog(ClienteService service) {
+    showModalBottomSheet(
+      context: context,
+      builder: (_) {
+        return DialogConfirmMessage(
+          title: 'Deletar cliente',
+          textButtonCancel: 'Cancelar',
+          textButtonConfirm: 'Deletar',
+          subtitle: 'Deseja realmente deletar cliente ?',
+          onPressed: () async {
+            await _deleteCliente(service);
+          },
+        );
+      },
+      backgroundColor: ApplicationColors.transparent,
+    );
+  }
+
   Future<void> _deleteCliente(ClienteService service) async {
     await service.delete(widget.cliente.id);
 
-    Map<String, dynamic> filterParams = {};
-    QueryParameters params = QueryParameters(params: filterParams);
+    final filterParams = <String, dynamic>{};
+    final params = QueryParameters(params: filterParams);
     service.refresh(params: params);
 
-    await Future.delayed(Duration(seconds: 1));
+    await Future.delayed(const Duration(seconds: 1));
 
     await Navigator.pushAndRemoveUntil(
         context, MaterialPageRoute(builder: (context) => const ClientesList()), (r) => r.isFirst);
