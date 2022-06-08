@@ -22,7 +22,7 @@ class BankView extends StatefulWidget {
 class _BankViewState extends State<BankView> {
   String idBank;
   String labelButton;
-  String codigoBanco;
+  String bankCode;
   BankService serviceBankList;
   BankDataService serviceBankData;
   Future<BankDataModel> firstBankAccount;
@@ -95,7 +95,7 @@ class _BankViewState extends State<BankView> {
                 service: serviceBankList,
                 textFieldFunction: (BankModel value) {
                   _controllerBankNameInput.text = value.name;
-                  codigoBanco = value.code;
+                  bankCode = value.code;
                 },
                 inputTextController: _controllerBankNameInput,
               ),
@@ -145,7 +145,7 @@ class _BankViewState extends State<BankView> {
   Future<void> _registerBank() async {
     final dataBank = BankDataModel(
       id: idBank,
-      bankCode: codigoBanco,
+      bankCode: bankCode,
       bankName: _controllerBankNameInput.text,
       agency: _controllerBankAgencyInput.text,
       account: _controllerBankAccountInput.text,
