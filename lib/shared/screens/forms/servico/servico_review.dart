@@ -281,7 +281,7 @@ class ServicoReviewState extends State<ServicoReview> {
   }
 
   List<Widget> get _buttonTools {
-    if (widget.enableEdit) {
+    if (widget.enableEdit && !widget.servico.isFaturado) {
       return [
         IconButton(
             onPressed: () {
