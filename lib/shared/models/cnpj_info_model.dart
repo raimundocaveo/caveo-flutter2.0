@@ -86,7 +86,6 @@ class CNPJInfo extends Model {
       this.capitalSocial});
 
   CNPJInfo.fromJson(Map<String, dynamic> json) {
-    print('--- JSON:' + json.toString());
     if (json['atividade_principal'] != null && json['atividade_principal'].length > 0) {
       atividadePrincipal = new Atividade.fromJson(json['atividade_principal'][0]);
     }
