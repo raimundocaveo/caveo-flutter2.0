@@ -70,11 +70,11 @@ class SelectionInputWidget extends StatelessWidget {
                                           padding: const EdgeInsets.all(6),
                                           child: InkWell(
                                             onTap: () {
-                                              inputTextController.text = snapshot.data[index].nome;
+                                              inputTextController.text = snapshot.data[index].name;
                                               textFieldFunction(snapshot.data[index]);
                                             },
                                             child: Text(
-                                              snapshot.data[index].nome,
+                                              snapshot.data[index].name,
                                               style: TextStyles.poppinsSemiBoldDark14,
                                             ),
                                           ),

@@ -2,21 +2,21 @@ import 'model.dart';
 
 class BankModel extends Model {
   String id;
-  String nome;
-  String codigo;
+  String name;
+  String code;
 
   BankModel.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
-    nome = json['nome'];
-    codigo = json['codigo'];
+    name = json['nome'];
+    code = json['codigo'];
   }
 
   @override
   Map<String, dynamic> toJson() {
     final data =  <String, dynamic>{};
-    data['nome'] = nome;
-    data['codigo'] = codigo;
+    data['nome'] = name;
+    data['codigo'] = code;
   }
 
-  BankModel({this.nome, this.codigo});
+  BankModel({this.name, this.code});
 }

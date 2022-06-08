@@ -94,8 +94,8 @@ class _BankViewState extends State<BankView> {
               SelectionInputWidget(
                 service: serviceBankList,
                 textFieldFunction: (BankModel value) {
-                  _controllerBankNameInput.text = value.nome;
-                  codigoBanco = value.codigo;
+                  _controllerBankNameInput.text = value.name;
+                  codigoBanco = value.code;
                 },
                 inputTextController: _controllerBankNameInput,
               ),
@@ -134,10 +134,10 @@ class _BankViewState extends State<BankView> {
 
   void _initFormHelper(BankDataModel item) {
     idBank = item.id;
-    _controllerBankNameInput.text = item.banco;
-    _controllerBankAccountInput.text = item.conta;
-    _controllerBankAgencyInput.text = item.agencia;
-    if (item.conta != '') {
+    _controllerBankNameInput.text = item.bankName;
+    _controllerBankAccountInput.text = item.account;
+    _controllerBankAgencyInput.text = item.agency;
+    if (item.account != '') {
       labelButton = 'Atualizar';
     }
   }
@@ -145,10 +145,10 @@ class _BankViewState extends State<BankView> {
   Future<void> _registerBank() async {
     final dataBank = BankDataModel(
       id: idBank,
-      codigoBanco: codigoBanco,
-      banco: _controllerBankNameInput.text,
-      agencia: _controllerBankAgencyInput.text,
-      conta: _controllerBankAccountInput.text,
+      bankCode: codigoBanco,
+      bankName: _controllerBankNameInput.text,
+      agency: _controllerBankAgencyInput.text,
+      account: _controllerBankAccountInput.text,
     );
     try {
       if (idBank == null) {
