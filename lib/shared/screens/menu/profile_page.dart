@@ -6,6 +6,7 @@ import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
+import '../../models/myself_model.dart';
 import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
@@ -14,6 +15,7 @@ import '../../utils/launch_url.dart';
 import '../auth/login.dart';
 import '../bank/bank_view.dart';
 import '../clientes/clientes_list.dart';
+import 'account_profile_page.dart';
 
 class ProfilePage extends StatefulWidget {
   @override
@@ -95,6 +97,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Future<void> onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) async {
     switch (menu) {
       case Menu.MEUSDADOS:
+        await Navigator.push(context, MaterialPageRoute(builder: (context) =>  AccountProfilePage(profile: Myself(firstName: 'Marcio'))));
 
         break;
       case Menu.DADOSBANCARIOS:
