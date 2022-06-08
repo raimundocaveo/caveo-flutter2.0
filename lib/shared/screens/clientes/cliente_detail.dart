@@ -1,16 +1,21 @@
-import 'package:caveo/shared/components/detail_row.dart';
-import 'package:caveo/shared/models/cliente_model.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/services/cliente_service.dart';
-import 'package:caveo/shared/utils/cnpj.dart';
-import 'package:caveo/shared/utils/cpf.dart';
-import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/components/dialog_confirmation_message.dart';
+import '../../../support/styles/colors/application_colors.dart';
+import '../../components/detail_row.dart';
+import '../../models/cliente_model.dart';
+import '../../repositories/query_parameters.dart';
+import '../../services/cliente_service.dart';
+import '../../utils/app_text_styles.dart';
+import '../../utils/cnpj.dart';
+import '../../utils/gradients.dart';
+import 'clientes_list.dart';
+
 class ClienteDetail extends StatefulWidget {
   final Cliente cliente;
-  ClienteDetail({Key key, @required this.cliente}) : super(key: key);
+
+  const ClienteDetail({Key key, @required this.cliente}) : super(key: key);
 
   @override
   ClienteDetailState createState() => ClienteDetailState();
@@ -19,136 +24,79 @@ class ClienteDetail extends StatefulWidget {
 class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
-    ClienteService service = Provider.of<ClienteService>(context);
+    final service = Provider.of<ClienteService>(context);
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
+        title: Text(widget.cliente.nome, style: TextStyles.appbarText),
         actions: <Widget>[
           IconButton(
-            onPressed: () {
-              deleteConfirmationDialog(context, service);
-            },
-            icon: Icon(
-              Icons.delete,
-              color: Colors.white,
-            ),
+            onPressed: () => _showModelMessageDialog(service),
+            icon: const Icon(Icons.delete, color: ApplicationColors.backgroundColor),
           ),
         ],
-        title: Text(widget.cliente.nome),
       ),
       body: Padding(
         padding: const EdgeInsets.only(top: 16.0, left: 8.0, right: 8.0),
-        child: Column(children: _getDetailItems()),
+        child: Column(
+          children: [
+            DetailRow(
+              title: 'Nome',
+              body: widget.cliente.nome,
+              icon: Icons.person,
+            ),
+            DetailRow(
+              title: 'Endereço',
+              body: widget.cliente.endereco(),
+              icon: Icons.location_pin,
+            ),
+            DetailRow(
+              title: 'Email',
+              body: widget.cliente.email,
+              icon: Icons.email,
+            ),
+            DetailRow(
+              title: 'JURIDICA',
+              body: CNPJ.format(widget.cliente.numeroDocumento),
+              icon: Icons.receipt,
+            )
+          ],
+        ),
       ),
     );
   }
 
-  deleteConfirmationDialog(BuildContext context, ClienteService service) {
-    showDialog(
+  void _showModelMessageDialog(ClienteService service) {
+    showModalBottomSheet(
       context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: new Text("Apagar cliente"),
-          content: new Text("Deseja apagar o cliente?"),
-          actions: <Widget>[
-            TextButton(
-              style: TextButton.styleFrom(primary: Colors.black),
-              child: Text("Cancelar"),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              style: TextButton.styleFrom(primary: Colors.black),
-              child: Text("Confirmar"),
-              onPressed: () async {
-                Navigator.of(context).pop();
-                _deleteCliente(service);
-              },
-            ),
-          ],
+      builder: (_) {
+        return DialogConfirmMessage(
+          title: 'Deletar cliente',
+          textButtonCancel: 'Cancelar',
+          textButtonConfirm: 'Deletar',
+          subtitle: 'Deseja realmente deletar cliente ?',
+          onPressed: () async {
+            await _deleteCliente(service);
+          },
         );
       },
+      backgroundColor: ApplicationColors.transparent,
     );
   }
 
-  _deleteCliente(ClienteService service) async {
+  Future<void> _deleteCliente(ClienteService service) async {
     await service.delete(widget.cliente.id);
 
-    Map<String, dynamic> filterParams = {};
-    QueryParameters params = QueryParameters(params: filterParams);
+    final filterParams = <String, dynamic>{};
+    final params = QueryParameters(params: filterParams);
     service.refresh(params: params);
 
-    await Future.delayed(Duration(seconds: 1));
+    await Future.delayed(const Duration(seconds: 1));
 
-    Navigator.of(context).pop();
-  }
-
-  List<Widget> _getDetailItems() {
-    return [
-      {
-        "title": "Nome",
-        "body": widget.cliente.nome,
-        "icon": Icons.person,
-      },
-      {
-        "title": "Nome fantasia",
-        "body": widget.cliente.fantasia,
-        "icon": Icons.person,
-      },
-      {
-        "title": "Endereço",
-        "body": widget.cliente.endereco(),
-        "icon": Icons.location_pin,
-      },
-      {
-        "title": "Telefone",
-        "body": widget.cliente.telefone ?? widget.cliente.celular,
-        "icon": Icons.phone,
-      },
-      {
-        "title": "Telefone do financeiro",
-        "body": widget.cliente.financeiroTelefone,
-        "icon": Icons.phone,
-      },
-      {
-        "title": "Email",
-        "body": widget.cliente.email,
-        "icon": Icons.email,
-      },
-      {
-        "title": "Email do financeiro",
-        "body": widget.cliente.financeiroEmail,
-        "icon": Icons.email,
-      },
-      {
-        "title": widget.cliente.tipoPessoa == "JURIDICA" ? "CNPJ" : "CPF",
-        "body": widget.cliente.tipoPessoa == "JURIDICA" ? CNPJ.format(widget.cliente.numeroDocumento) : CPF.format(widget.cliente.numeroDocumento),
-        "icon": Icons.receipt
-      },
-      {
-        "title": "Inscricão estadual",
-        "body": widget.cliente.inscricaoEstadual,
-        "icon": Icons.receipt,
-      },
-      {
-        "title": "Inscrição municipal",
-        "body": widget.cliente.inscricaoMunicipal,
-        "icon": Icons.receipt,
-      },
-    ]
-        .map(
-          (e) => (e['body'] == "" || e['body'] == null
-              ? Container()
-              : DetailRow(
-                  title: e['title'],
-                  body: e['body'],
-                  icon: e['icon'],
-                )),
-        )
-        .toList();
+    await Navigator.pushAndRemoveUntil(
+        context, MaterialPageRoute(builder: (context) => const ClientesList()), (r) => r.isFirst);
   }
 }
