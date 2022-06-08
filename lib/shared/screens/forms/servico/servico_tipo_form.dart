@@ -14,9 +14,10 @@ import 'plantao/calendar_view.dart';
 import 'servico_cliente_form.dart';
 
 class ServicoTipoForm extends StatefulWidget {
+  final bool editMode;
   Servico servico;
 
-  ServicoTipoForm({Key key, this.servico}) : super(key: key);
+  ServicoTipoForm({Key key, this.servico, this.editMode = false}) : super(key: key);
 
   @override
   ServicoTipoFormState createState() => ServicoTipoFormState();
@@ -78,9 +79,13 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
             icon: TipoIcons.icon[service.state[index].descricao],
             descricao: service.state[index].descricao,
             onPressed: () async {
-              widget.servico ??= Servico();
-              widget.servico.tipo = service.state[index];
-              _servicoDelegate(service.state[index].descricao);
+              if (widget.editMode) {
+                Navigator.pop(context, service.state[index]);
+              } else {
+                widget.servico ??= Servico();
+                widget.servico.tipo = service.state[index];
+                _servicoDelegate(service.state[index].descricao);
+              }
             },
           );
         },
@@ -93,11 +98,11 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
     Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: widget.servico)));
   }
 
-  void _servicoDelegate(String typeService) async {
+  Future<void> _servicoDelegate(String typeService) async {
     if (typeService == 'Plantão') {
       await Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarView(servico: widget.servico)));
     } else {
-      await _showDatePicker(context);
+      _showDatePicker(context);
     }
   }
 

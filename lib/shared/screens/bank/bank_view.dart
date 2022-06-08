@@ -9,11 +9,15 @@ import '../../services/bank_data_service.dart';
 import '../../services/bank_service.dart';
 import '../../utils/alert_utils.dart';
 import '../../utils/app_text_styles.dart';
+import '../../utils/input.dart';
+import '../faturas/fatura_main.dart';
 import '../menu/profile_page.dart';
 import 'widgets/selection_input_widget.dart';
 
 class BankView extends StatefulWidget {
-  const BankView({Key key}) : super(key: key);
+  final bool firstRegister;
+
+  const BankView({Key key, this.firstRegister = false}) : super(key: key);
 
   @override
   State<BankView> createState() => _BankViewState();
@@ -29,6 +33,8 @@ class _BankViewState extends State<BankView> {
   final TextEditingController _controllerBankAgencyInput = TextEditingController();
   final TextEditingController _controllerBankAccountInput = TextEditingController();
   final TextEditingController _controllerBankNameInput = TextEditingController();
+
+  final _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -105,19 +111,29 @@ class _BankViewState extends State<BankView> {
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
                   labelText: 'Agência',
+                  keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
+                  controller: _controllerBankAgencyInput,
+                  validator: (String val) {
+                    if (val.isEmpty) {
+                      return 'Informe a agência';
+                    }
+                  },
+                  onChange: () => _formKey.currentState.save(),
                 ),
-                controller: _controllerBankAgencyInput,
-              ),
-              const SizedBox(height: 20),
-              TextFormField(
-                style: TextStyles.label6sp,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
+                const SizedBox(height: 20),
+                ClearableInput(
                   labelText: 'Conta',
-                ),
-                controller: _controllerBankAccountInput,
-              ),
-            ],
+                  keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
+                  controller: _controllerBankAccountInput,
+                  validator: (String val) {
+                    if (val.isEmpty) {
+                      return 'Informe a conta';
+                    }
+                  },
+                  onChange: () => _formKey.currentState.save(),
+                )
+              ],
+            ),
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 18),
@@ -156,14 +172,15 @@ class _BankViewState extends State<BankView> {
         if (response.ok) {
           AlertUtils.notifySuccess(context: context, message: 'Conta bancária registrada.');
         }
-      } else {
-        await serviceBankData.update(dataBank);
-        AlertUtils.notifySuccess(context: context, message: 'Conta bancária atualizada.');
+      } on Exception catch (_) {
+        AlertUtils.notifyError(context: context);
       }
-    } on Exception catch (_) {
-      AlertUtils.notifyError(context: context);
+      if (widget.firstRegister) {
+        return await Future.delayed(const Duration(seconds: 1)).then((value) => Navigator.pushAndRemoveUntil(
+            context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst));
+      }
+      return await Future.delayed(const Duration(seconds: 1)).then((value) => Navigator.pushAndRemoveUntil(
+          context, MaterialPageRoute(builder: (context) => ProfilePage()), (r) => r.isFirst));
     }
-    await Future.delayed(const Duration(seconds: 2)).then((value) => Navigator.pushAndRemoveUntil(
-        context, MaterialPageRoute(builder: (context) => ProfilePage()), (r) => r.isFirst));
   }
 }

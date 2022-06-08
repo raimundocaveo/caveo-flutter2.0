@@ -6,6 +6,8 @@ import 'package:caveo/shared/services/storage_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../utils/app_text_styles.dart';
+
 class Onboarding extends StatefulWidget {
   @override
   OnboardingState createState() => OnboardingState();
@@ -54,9 +56,9 @@ class OnboardingState extends State<Onboarding> {
   Widget _buildSkipButton(BuildContext context) {
     return Row(
       children: [
-        Spacer(),
+        const Spacer(),
         Container(
-          margin: EdgeInsets.symmetric(horizontal: 16),
+          margin: const EdgeInsets.symmetric(horizontal: 16),
           child: SkipButton(
             onPressed: () {
               goToMainView(context);
@@ -100,11 +102,9 @@ class OnboardingState extends State<Onboarding> {
             ),
             buildIndicatorRow(),
             GradientButton(
-              child: Text("Continuar",
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyText2
-                      .copyWith(color: Colors.white)),
+              sizeButtonHeight: 70,
+              child: const Text("Continuar",
+                  style: TextStyles.labelButtonText),
               startColor: Theme.of(context).primaryColor,
               endColor: Theme.of(context).colorScheme.secondary,
               onPressed: () {
@@ -117,8 +117,7 @@ class OnboardingState extends State<Onboarding> {
     );
   }
 
-  Widget buildOnboardingPage(
-      BuildContext context, String imagePath, String title, String body) {
+  Widget buildOnboardingPage(BuildContext context, String imagePath, String title, String body) {
     return Column(
       children: <Widget>[
         AspectRatio(
@@ -126,14 +125,14 @@ class OnboardingState extends State<Onboarding> {
           child: Image(image: AssetImage(imagePath)),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+          padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              Text(title, style: Theme.of(context).textTheme.headline5),
-              SizedBox(height: 16.0),
+              Text(title, style: TextStyles.titleLogin.copyWith(fontSize: 20)),
+              const SizedBox(height: 16),
               Text(body,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.subtitle2)
+                  style: TextStyles.labelReviews)
             ],
           ),
         ),
@@ -143,24 +142,22 @@ class OnboardingState extends State<Onboarding> {
 
   Widget buildIndicatorRow() {
     return Container(
-      margin: EdgeInsets.only(bottom: 16),
+      margin: const EdgeInsets.only(bottom: 16),
       child: Row(
-        mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           PageIndicator(
             positionIndex: 0,
             currentIndex: currentIndex,
           ),
-          SizedBox(
+          const SizedBox(
             width: 8.0,
           ),
           PageIndicator(
             positionIndex: 1,
             currentIndex: currentIndex,
           ),
-          SizedBox(
+          const SizedBox(
             width: 8.0,
           ),
           PageIndicator(

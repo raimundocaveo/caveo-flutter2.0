@@ -1,7 +1,6 @@
-import 'dart:collection';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../../support/styles/decorations/box_decorations.dart';
 import 'builder_calendar.dart';
 import 'calendar_controller.dart';
 import '../../../../models/servico_model.dart';
@@ -20,7 +19,7 @@ class CalendarView extends StatefulWidget {
 
 class CalendarViewState extends State<CalendarView> {
   CalendarController controller = CalendarController();
-  Future fetchServicesForCalendar;
+  Future<List<Servico>> fetchServicesForCalendar;
 
   @override
   void initState() {
@@ -38,7 +37,7 @@ class CalendarViewState extends State<CalendarView> {
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text('Planejamento', style: TextStyles.appbarText),
+        title: const Text('Planejamento', style: TextStyles.appbarText),
       ),
       body: Stack(
         alignment: Alignment.topCenter,
@@ -49,49 +48,29 @@ class CalendarViewState extends State<CalendarView> {
           ),
           Container(
             alignment: Alignment.topCenter,
-            decoration: _buildViewContainerDecoration(context),
-            child: _builderCalendar(),
+            decoration: BoxDecorationApp.containerTopRounded,
+            child: FutureBuilder<List<Servico>>(
+              future: fetchServicesForCalendar,
+              builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (snapshot.connectionState == ConnectionState.done) {
+                  if (snapshot.hasError) return const Text('Tente novamente mais tarde');
+                  if (snapshot.hasData) {
+                    return BuilderCalendar(
+                      servico: widget.servico,
+                      controller: controller,
+                      data: controller.convertListOfServices(listServices: snapshot.data),
+                    );
+                  }
+                  return const Center(child: Text('Sem Dados'));
+                }
+                return const Text('Tente novamente mais tarde');
+              },
+            ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _builderCalendar() {
-    return FutureBuilder<List<Servico>>(
-      future: fetchServicesForCalendar,
-      builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        } else if (snapshot.connectionState == ConnectionState.done) {
-          if (snapshot.hasError) {
-            return const Text('Error');
-          } else if (snapshot.hasData) {
-            return _body(controller.convertListOfServices(listServices: snapshot.data));
-          } else {
-            return const Center(child: Text('Sem Dados'));
-          }
-        } else {
-          return Text('State: ${snapshot.connectionState}');
-        }
-      },
-    );
-  }
-
-  Widget _body(data) {
-    return BuilderCalendar(
-      servico: widget.servico,
-      controller: controller,
-      data: data,
-    );
-  }
-
-  BoxDecoration _buildViewContainerDecoration(BuildContext context) {
-    return BoxDecoration(
-      color: Theme.of(context).backgroundColor,
-      borderRadius: const BorderRadius.only(
-        topLeft: Radius.circular(24.0),
-        topRight: Radius.circular(24.0),
       ),
     );
   }

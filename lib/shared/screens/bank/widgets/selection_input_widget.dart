@@ -27,7 +27,7 @@ class SelectionInputWidget extends StatelessWidget {
             elevation: 32,
             builder: (_) {
               return Container(
-                height: 420,
+                height: 520,
                 decoration: BoxDecorationApp.containerTopRounded,
                 child: Padding(
                   padding: const EdgeInsets.all(20),
@@ -46,10 +46,6 @@ class SelectionInputWidget extends StatelessWidget {
                           decoration: InputDecorationForms.outlineInputDecoration.copyWith(
                             hintText: 'Pesquisar',
                             hintStyle: TextStyles.labelTextinput,
-                            suffixIcon: IconButton(
-                              onPressed: () {},
-                              icon: const Icon(Icons.search_sharp),
-                            ),
                           ),
                         ),
                       ),

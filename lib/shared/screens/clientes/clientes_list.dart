@@ -19,7 +19,8 @@ class ClientesList extends StatefulWidget {
   ClientesListState createState() => ClientesListState();
 }
 
-class ClientesListState extends State<ClientesList> with TickerProviderStateMixin {
+class ClientesListState extends State<ClientesList>
+    with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,7 +30,8 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
           child: const Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteForm()));
+            Navigator.push(context,
+                MaterialPageRoute(builder: (context) => ClienteForm()));
           },
         ),
       ),
@@ -38,79 +40,79 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text('Clientes',  style: TextStyles.appbarText,),
+        title: const Text('Clientes', style: TextStyles.appbarText),
       ),
-      body: buildClienteList(context),
-    );
-  }
-
-  Widget buildClienteList(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Consumer<ClienteService>(
-          builder: (_, service, child) {
-            return Expanded(child: listBuilder(service));
-          },
-        ),
-      ],
-    );
-  }
-
-  Widget listBuilder(ClienteService service) {
-    return FutureBuilder<List<Cliente>>(
-        future: service.fetchAllClient(),
-        builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
-          if (snapshot.hasData) {
-            List<Cliente> items = snapshot.data;
-            if (items.isNotEmpty) {
-              return RefreshIndicator(
-                  onRefresh: () async {
-                    await service.fetchAllClient();
-                  },
-                  child: buildClienteButtonList(snapshot));
-            } else {
-              return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
-                onRefresh: () async {
-                  await service.fetchAllClient();
-                },
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Consumer<ClienteService>(
+            builder: (_, service, child) {
+              return Expanded(
+                child: FutureBuilder<List<Cliente>>(
+                    future: service.fetchAllClient(),
+                    builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
+                      if (snapshot.hasData) {
+                        List<Cliente> items = snapshot.data;
+                        if (items.isNotEmpty) {
+                          return RefreshIndicator(
+                            onRefresh: () async {
+                              await service.fetchAllClient();
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 12.0),
+                              child: ListView.separated(
+                                separatorBuilder: (_, __) => const Divider(),
+                                itemCount: snapshot.data.length,
+                                itemBuilder: (BuildContext context, int index) {
+                                  try {
+                                    return ClienteButton(
+                                      nome: snapshot.data[index].nome,
+                                      descricao: snapshot
+                                          .data[index].tipoPessoaDescricao,
+                                      onPressed: () {
+                                        onClienteSelected(snapshot.data[index]);
+                                      },
+                                    );
+                                  } catch (e) {
+                                    return Container();
+                                  }
+                                },
+                              ),
+                            ),
+                          );
+                        } else {
+                          return EmptyState(
+                            message:
+                                'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
+                            onRefresh: () async {
+                              await service.fetchAllClient();
+                            },
+                          );
+                        }
+                      } else if (snapshot.hasError) {
+                        return const Center(
+                          child: Text('FALHA'),
+                        );
+                      } else {
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const <Widget>[CircularProgressIndicator()],
+                        );
+                      }
+                    }),
               );
-            }
-          } else if (snapshot.hasError) {
-            return const Center(child: Text('FALHA'),);
-          } else {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children:const <Widget>[ CircularProgressIndicator()],
-            );
-          }
-        });
+            },
+          ),
+        ],
+      ),
+    );
   }
 
   void onClienteSelected(Cliente cliente) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteDetail(cliente: cliente)));
-  }
-
-  Widget buildClienteButtonList(AsyncSnapshot<List<Cliente>> snapshot) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 12.0),
-      child: ListView.separated(
-        separatorBuilder: (_, __) => const Divider(),
-        itemCount: snapshot.data.length,
-        itemBuilder: (BuildContext context, int index) {
-          try {
-            return ClienteButton(
-              nome: snapshot.data[index].nome ,
-              descricao: snapshot.data[index].tipoPessoaDescricao,
-              onPressed: () {
-                onClienteSelected( snapshot.data[index]);
-              },
-            );
-          } catch (e) {
-            return Container();
-          }
-        },
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ClienteDetail(cliente: cliente),
       ),
     );
   }
