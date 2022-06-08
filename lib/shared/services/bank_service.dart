@@ -25,7 +25,7 @@ class BankService extends HttpEntityService<BankModel> {
   Future<List<BankModel>> searchBankName(String bankName) async {
     return await fetchAllBanks().then((value) {
       return value.where((element) {
-        return element.nome.toLowerCase().contains(bankName.toLowerCase());
+        return element.name.toLowerCase().contains(bankName.toLowerCase());
       }).toList();
     });
   }

@@ -2,37 +2,30 @@ import 'model.dart';
 
 class BankDataModel extends Model{
   String id;
-  String banco;
-  String agencia;
-  String conta;
-  String codigoBanco;
+  String bankName;
+  String agency;
+  String account;
+  String bankCode;
 
-
-  BankDataModel({this.id, this.banco, this.agencia, this.conta, this.codigoBanco});
+  BankDataModel({this.id, this.bankName, this.agency, this.account, this.bankCode});
 
   @override
   BankDataModel.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
-    agencia = json['agencia'];
-    banco = json['banco'];
-    conta = json['conta'];
-    codigoBanco = json['codigo_banco'];
-
+    agency = json['agencia'];
+    bankName = json['banco'];
+    account = json['conta'];
+    bankCode = json['codigo_banco'];
   }
 
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = Map<String, dynamic>();
-    data['conta'] = conta;
-    data['agencia'] = agencia;
-    data['banco'] = banco;
-    data['codigo_banco'] = codigoBanco;
+    data['conta'] = account;
+    data['agencia'] = agency;
+    data['banco'] = bankName;
+    data['codigo_banco'] = bankCode;
 
     return data;
-  }
-
-  @override
-  String toString() {
-    return 'BankDataModel{id: $id, banco: $banco, agencia: $agencia, conta: $conta , codigo: $codigoBanco}';
   }
 }

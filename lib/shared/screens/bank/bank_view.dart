@@ -26,7 +26,7 @@ class BankView extends StatefulWidget {
 class _BankViewState extends State<BankView> {
   String idBank;
   String labelButton;
-  String codigoBanco;
+  String bankCode;
   BankService serviceBankList;
   BankDataService serviceBankData;
   Future<BankDataModel> firstBankAccount;
@@ -92,23 +92,24 @@ class _BankViewState extends State<BankView> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Form(
-            key: _formKey,
-            child: ListView(
-              shrinkWrap: true,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-              children: [
-                const SizedBox(height: 20),
-                SelectionInputWidget(
-                  service: serviceBankList,
-                  textFieldFunction: (BankModel value) {
-                    _controllerBankNameInput.text = value.nome;
-                    codigoBanco = value.codigo;
-                  },
-                  inputTextController: _controllerBankNameInput,
-                ),
-                const SizedBox(height: 20),
-                ClearableInput(
+          ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+            children: [
+              const SizedBox(height: 20),
+              SelectionInputWidget(
+                service: serviceBankList,
+                textFieldFunction: (BankModel value) {
+                  _controllerBankNameInput.text = value.name;
+                  bankCode = value.code;
+                },
+                inputTextController: _controllerBankNameInput,
+              ),
+              const SizedBox(height: 20),
+              TextFormField(
+                style: TextStyles.label6sp,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
                   labelText: 'Agência',
                   keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
                   controller: _controllerBankAgencyInput,
@@ -149,39 +150,27 @@ class _BankViewState extends State<BankView> {
 
   void _initFormHelper(BankDataModel item) {
     idBank = item.id;
-    _controllerBankNameInput.text = item.banco;
-    _controllerBankAccountInput.text = item.conta;
-    _controllerBankAgencyInput.text = item.agencia;
-    if (item.conta != '') {
+    _controllerBankNameInput.text = item.bankName;
+    _controllerBankAccountInput.text = item.account;
+    _controllerBankAgencyInput.text = item.agency;
+    if (item.account != '') {
       labelButton = 'Atualizar';
     }
   }
 
   Future<void> _registerBank() async {
-    _formKey.currentState.validate();
-    _formKey.currentState.save();
-
-    if(_controllerBankNameInput.text == ''){
-      AlertUtils.notifyError(context: context, message: 'Informe todos os dados');
-    }
-
-    if (_formKey.currentState.validate() && _controllerBankNameInput.text != '') {
-      final dataBank = BankDataModel(
-        id: idBank,
-        codigoBanco: codigoBanco,
-        banco: _controllerBankNameInput.text,
-        agencia: _controllerBankAgencyInput.text,
-        conta: _controllerBankAccountInput.text,
-      );
-      try {
-        if (idBank == null) {
-          final response = await serviceBankData.create(dataBank);
-          if (response.ok) {
-            AlertUtils.notifySuccess(context: context, message: 'Conta bancária registrada.');
-          }
-        } else {
-          await serviceBankData.update(dataBank);
-          AlertUtils.notifySuccess(context: context, message: 'Conta bancária atualizada.');
+    final dataBank = BankDataModel(
+      id: idBank,
+      bankCode: bankCode,
+      bankName: _controllerBankNameInput.text,
+      agency: _controllerBankAgencyInput.text,
+      account: _controllerBankAccountInput.text,
+    );
+    try {
+      if (idBank == null) {
+        final response = await serviceBankData.create(dataBank);
+        if (response.ok) {
+          AlertUtils.notifySuccess(context: context, message: 'Conta bancária registrada.');
         }
       } on Exception catch (_) {
         AlertUtils.notifyError(context: context);
