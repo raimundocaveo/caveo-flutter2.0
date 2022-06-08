@@ -11,12 +11,12 @@ import '../../../utils/app_text_styles.dart';
 import '../cliente/cliente_form.dart';
 
 class ClienteFormSelect extends StatefulWidget {
+  final bool editMode;
   final String pageTitle;
   final String tipoPessoa;
   final Function(Cliente) onSelected;
 
-  const ClienteFormSelect(
-      {Key key, this.pageTitle, this.tipoPessoa, this.onSelected})
+  const ClienteFormSelect({Key key, this.pageTitle, this.tipoPessoa, this.onSelected, this.editMode = false})
       : super(key: key);
 
   @override
@@ -24,8 +24,7 @@ class ClienteFormSelect extends StatefulWidget {
 }
 
 class _ClienteFormSelectState extends State<ClienteFormSelect> {
-  final TextEditingController _filterInputText =
-      TextEditingController(text: '');
+  final TextEditingController _filterInputText = TextEditingController(text: '');
   Map<String, dynamic> filterParams = {};
 
   @override
@@ -44,10 +43,9 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
 
   @override
   Widget build(BuildContext context) {
-    final customerType =
-        widget.tipoPessoa == 'JURIDICA' ? 'hospital' : 'cliente';
+    final customerType = widget.tipoPessoa == 'JURIDICA' ? 'hospital' : 'cliente';
     return FormView(
-      pageTitle: widget.pageTitle,
+      pageTitle: widget.pageTitle ?? 'Cliente',
       content: Consumer<ClienteService>(
         builder: (_, service, child) {
           return Expanded(
@@ -59,34 +57,29 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                   child: Row(
                     children: [
                       Flexible(
-                          child: TextFormField(
-                            style: TextStyles.labelTextinput,
-                        controller: _filterInputText,
-                        textInputAction: TextInputAction.search,
-                        onFieldSubmitted: (_) => _filterFunctionSetState,
-                        decoration: InputDecoration(
+                        child: TextFormField(
+                          style: TextStyles.labelTextinput,
+                          controller: _filterInputText,
+                          textInputAction: TextInputAction.search,
+                          onFieldSubmitted: (_) => _filterFunctionSetState,
+                          decoration: InputDecoration(
                             hintText: 'busque por nome',
-
                             prefixIcon: IconButton(
                               onPressed: _filterFunctionSetState,
                               icon: const Icon(Icons.search),
                             ),
                             suffixIcon: IconButton(
                               onPressed: () {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => ClienteForm()));
+                                Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteForm()));
                               },
                               icon: const Icon(Icons.add),
-                            )),
-                      ))
+                            ),
+                          ),
+                        ),
+                      )
                     ],
                   ),
                 ),
-                //TODO : Implementar na API
-                //Expanded(flex: 30, child: listRecentsBuilder(service)),
-
                 Expanded(flex: 70, child: listClientsBuilder(service)),
               ],
             ),
@@ -112,7 +105,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                   Padding(
+                  const Padding(
                     padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
                       'Mais recentes',
@@ -140,7 +133,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                   Padding(
+                  const Padding(
                     padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
                       'Clientes',
@@ -157,8 +150,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
               );
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
+                message: 'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
                 onRefresh: () async {
                   await service.refresh(params: params);
                 },
@@ -172,21 +164,22 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
         });
   }
 
-  Widget buildClienteButtonList(
-      AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
+  Widget buildClienteButtonList(AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
     return ListView.separated(
       separatorBuilder: (_, __) => const Divider(thickness: 1),
       itemCount: snapshot.data.length,
       itemBuilder: (BuildContext context, int index) {
         return Padding(
-          padding: const EdgeInsets.only(top: 8, bottom: 8),
+          padding: const EdgeInsets.all(8),
           child: ClienteButton(
             nome: snapshot.data[index].nome,
             descricao: snapshot.data[index].tipoPessoaDescricao,
             onPressed: () {
               if (widget.onSelected != null) {
+                print('entrou no client select');
                 widget.onSelected(snapshot.data[index]);
               }
+              if (widget.editMode) Navigator.pop(context, snapshot.data[index]);
             },
           ),
         );

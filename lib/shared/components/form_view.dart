@@ -31,11 +31,7 @@ class FormViewState extends State<FormView> {
   Widget _buildTitleHeader(BuildContext context) {
     if (widget.title != null) {
       return Padding(
-        padding: const EdgeInsets.only(
-          top: 20.0,
-          left: 24.0,
-          right: 24.0,
-        ),
+        padding: const EdgeInsets.only(top: 20.0, left: 24.0, right: 24.0),
         child: Text(
           widget.title ?? '',
           style: TextStyles.titleLogin,
@@ -56,6 +52,7 @@ class FormViewState extends State<FormView> {
       appBar: AppBar(
         centerTitle: true,
         elevation: 0,
+        actions: widget.actions,
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),

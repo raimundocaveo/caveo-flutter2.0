@@ -95,7 +95,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                                   await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
                                 }
                               }),
-                          const SizedBox(width: 16.0),
+                          const SizedBox(width: 16),
                           GradientTextButton(
                               icon: CaveoIcons.faturar,
                               description: 'Notas Fiscais',
@@ -107,7 +107,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                                   await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
                                 }
                               }),
-                          const SizedBox(width: 16.0),
+                          const SizedBox(width: 16),
                           GradientTextButton(
                               icon: CaveoIcons.tributos,
                               description: 'Impostos',

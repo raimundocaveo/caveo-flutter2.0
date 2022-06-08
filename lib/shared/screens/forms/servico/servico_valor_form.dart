@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
 
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
-import '../../../components/suggestion_tag_area_widget.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/servico_model.dart';
-import '../../../services/servico_service.dart';
 import '../../../utils/app_text_styles.dart';
 import '../../../utils/currency _input_formatter.dart';
 import '../../../utils/currency_format.dart';
@@ -15,13 +12,13 @@ import '../../../utils/date_format_utils.dart';
 import '../../../utils/string_utils.dart';
 import '../../../utils/tipo_icon_map.dart';
 import 'servico_color_form.dart';
-import 'servico_observacao_form.dart';
-import 'servico_paciente_form.dart';
 
 class ServicoValorForm extends StatefulWidget {
-  const ServicoValorForm({Key key, this.servico}) : super(key: key);
+  final bool editMode;
   final Servico servico;
   final title = 'Qual o valor?';
+
+  const ServicoValorForm({Key key, this.servico, this.editMode = false}) : super(key: key);
 
   @override
   ServicoValorFormState createState() => ServicoValorFormState();
@@ -37,13 +34,14 @@ class ServicoValorFormState extends State<ServicoValorForm> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       pageTitle: 'Serviços',
       content: Expanded(
-          child: Column(
-        children: [
-          _buildInfoHeader(),
-          _buildDescricaoField(),
-          const Spacer(),
-        ],
-      )),
+        child: Column(
+          children: [
+            _buildInfoHeader(),
+            _buildDescricaoField(),
+            const Spacer(),
+          ],
+        ),
+      ),
       floatingActionButton: buildContinueButton(context),
       title: widget.title,
     );
@@ -58,15 +56,17 @@ class ServicoValorFormState extends State<ServicoValorForm> {
   void submit() {
     final tempServico = widget.servico;
 
-    if(fieldController.text == ''){
+    if (fieldController.text == '') {
       fieldController.text = 'R\$ 0,00';
     }
-
     tempServico.valorServico = CurrencyFormat.removeCurrencyPattern(fieldController.text);
-    Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoColorForm(servico: tempServico)));
+
+    if (widget.editMode) {
+      Navigator.pop(context, tempServico.valorServico);
+    } else {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoColorForm(servico: tempServico)));
+    }
   }
-
-
 
   Widget buildContinueButton(BuildContext context) {
     return Container(
@@ -170,7 +170,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
           style: TextStyles.labelTextinput,
           cursorColor: Theme.of(context).primaryColor,
           decoration: InputDecoration(
-            hintText : 'R\$ 0,00',
+            hintText: 'R\$ 0,00',
             focusedBorder: UnderlineInputBorder(
               borderSide: BorderSide(color: Theme.of(context).primaryColor),
             ),

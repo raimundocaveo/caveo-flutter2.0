@@ -158,7 +158,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
                 MaterialPageRoute(
                   builder: (context) => ServicoReview(
                     servico: item,
-                    enableSubmit: false,
+                    enableEdit: true,
                   ),
                 ),
               );

@@ -6,9 +6,11 @@ import 'package:flutter/material.dart';
 import 'servico_valor_form.dart';
 
 class ServicoObservacaoForm extends ServicoDescriptionForm {
-  ServicoObservacaoForm({Key key, this.servico}) : super(key: key);
+  final bool editMode;
   final Servico servico;
   final String title = "Alguma observação?";
+
+  ServicoObservacaoForm({Key key, this.servico, this.editMode = false}) : super(key: key);
 
   @override
   ServicoObservacaoFormState createState() => ServicoObservacaoFormState();
@@ -17,23 +19,27 @@ class ServicoObservacaoForm extends ServicoDescriptionForm {
 class ServicoObservacaoFormState extends ServicoDescriptionFormState {
   @override
   void submit() {
-    Servico tempServico = widget.servico;
+    final tempServico = widget.servico;
     tempServico.observacoes = fieldController.text;
 
-    if (widget.servico.tipo.descricao == 'Plantão') {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => ServicoValorForm(servico: tempServico),
-        ),
-      );
-    } else {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => ServicoReview(servico: tempServico),
-        ),
-      );
+    if(widget.editMode){
+      Navigator.pop(context, fieldController.text);
+    }else{
+      if (widget.servico.tipo.descricao == 'Plantão') {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ServicoValorForm(servico: tempServico),
+          ),
+        );
+      } else {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ServicoReview(servico: tempServico, enableSubmit: true),
+          ),
+        );
+      }
     }
   }
 }

@@ -102,8 +102,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               data.email,
               style: TextStyles.subtitleHero,
             ),
-            Text(
-              'v1.0.12',
+            const Text(
+              'v1.0.13',
               style: TextStyles.subtitle3,
             ),
           ],
@@ -122,7 +122,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
             return widget.expanded ? buildExpanded(context, snapshot.data) : buildCollapsed(context, snapshot.data);
           }
           if (snapshot.hasError) {
-            return Center(child: Text('Falha API', style: TextStyles.titleName));
+            return const Center(child: Text('Tente novamente mais tarde.', style: TextStyles.titleName));
           }
           return SizedBox();
         });

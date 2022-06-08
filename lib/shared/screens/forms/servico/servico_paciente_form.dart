@@ -5,9 +5,11 @@ import 'package:caveo/shared/screens/forms/servico/servico_observacao_form.dart'
 import 'package:flutter/material.dart';
 
 class ServicoPacienteForm extends ServicoDescriptionForm {
-  ServicoPacienteForm({Key key, this.servico}) : super(key: key);
+  final bool editMode;
   final Servico servico;
   final String title = "Qual o paciente?";
+
+  const ServicoPacienteForm({Key key, this.servico, this.editMode = false}) : super(key: key);
 
   @override
   ServicoPacienteFormState createState() => ServicoPacienteFormState();
@@ -19,20 +21,22 @@ class ServicoPacienteFormState extends ServicoDescriptionFormState {
     Servico tempServico = widget.servico;
     tempServico.paciente = fieldController.text;
 
-    switch (widget.servico.tipo.descricao) {
-      case 'Convênio':
-        Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => ServicoConvenioForm(servico: tempServico)));
-        break;
-      case 'Particular':
-        Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
-        break;
-      default:
-        Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
+    if(widget.editMode){
+      Navigator.pop(context, fieldController.text);
+    }else{
+      switch (widget.servico.tipo.descricao) {
+        case 'Convênio':
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => ServicoConvenioForm(servico: tempServico)));
+          break;
+        case 'Particular':
+          Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
+          break;
+        default:
+          Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
+      }
     }
-
-
   }
 }
