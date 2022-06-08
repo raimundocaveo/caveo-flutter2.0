@@ -36,7 +36,7 @@ class ServicoObservacaoFormState extends ServicoDescriptionFormState {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => ServicoReview(servico: tempServico),
+            builder: (context) => ServicoReview(servico: tempServico, enableSubmit: true),
           ),
         );
       }

@@ -29,7 +29,7 @@ class ServicoReview extends StatefulWidget {
   final bool enableEdit;
   final bool enableSubmit;
 
-  ServicoReview({Key key, this.servico, this.enableSubmit = true, this.enableEdit = true}) : super(key: key);
+  ServicoReview({Key key, this.servico, this.enableSubmit = false, this.enableEdit = false}) : super(key: key);
 
   @override
   ServicoReviewState createState() => ServicoReviewState();

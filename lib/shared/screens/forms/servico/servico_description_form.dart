@@ -31,6 +31,29 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   final _formKey = GlobalKey<FormState>();
   final fieldController = TextEditingController();
 
+
+  @override
+  void dispose() {
+    fieldController.dispose();
+    super.dispose();
+  }
+
+  Widget get _suggestionAreaWidget {
+    if (widget.title == 'Qual o serviço?') {
+      return SuggestionTagAreaWidget(
+        textInput: fieldController.text,
+        service: Provider.of<ServicoService>(context, listen: false),
+        textFieldFunction: (String value) {
+          fieldController.text = value;
+        },
+        removeCheck: () {
+          setState(() {});
+        },
+      );
+    }
+    return const Spacer();
+  }
+
   @override
   Widget build(BuildContext context) {
     return FormView(
@@ -39,7 +62,66 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
       content: Expanded(
         child: Column(
           children: [
-            _buildInfoHeader(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(Icons.circle, size: 16.0, color: ApplicationColors.baseBlue02),
+                          const SizedBox(width: 8.0),
+                          Text(
+                            DateFormatUtils.dMMMY(widget.servico.data) ?? '',
+                            style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
+                          )
+                        ],
+                      ),
+                      Container(
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: Colors.grey.shade300),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          child: Row(
+                            children: [
+                              Icon(
+                                TipoIcons.icon[widget.servico.tipo.descricao],
+                                size: 16,
+                                color: ApplicationColors.baseBlue02,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(widget.servico.tipo.descricao,
+                                  style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12.0),
+                  Row(
+                    children: [
+                      const Icon(CaveoIcons.clientes, size: 18),
+                      const SizedBox(width: 4),
+                      Text(
+                        StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.nome, 2),
+                        style: TextStyles.subtitle2,
+                      ),
+                      const SizedBox(width: 12),
+                      Flexible(
+                        child: Text(
+                          widget.servico.descricao ?? '',
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyles.label,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
             Form(
               key: _formKey,
               child: Padding(
@@ -58,7 +140,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                 ),
               ),
             ),
-            _buildSugestionArea(),
+            _suggestionAreaWidget,
             const Spacer(),
           ],
         ),
@@ -68,11 +150,6 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     );
   }
 
-  @override
-  void dispose() {
-    fieldController.dispose();
-    super.dispose();
-  }
 
   void submit() {
     final tempServico = widget.servico;
@@ -94,84 +171,5 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
       }
     }
-  }
-
-  Widget _buildSugestionArea() {
-    if (widget.title == 'Qual o serviço?') {
-      return SuggestionTagAreaWidget(
-        textInput: fieldController.text,
-        service: Provider.of<ServicoService>(context, listen: false),
-        textFieldFunction: (String value) {
-          fieldController.text = value;
-        },
-        removeCheck: () {
-          setState(() {});
-        },
-      );
-    }
-    return const Spacer();
-  }
-
-  Widget _buildInfoHeader() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  const Icon(Icons.circle, size: 16.0, color: ApplicationColors.baseBlue02),
-                  const SizedBox(width: 8.0),
-                  Text(
-                    DateFormatUtils.dMMMY(widget.servico.data) ?? '',
-                    style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
-                  )
-                ],
-              ),
-              Container(
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: Colors.grey.shade300),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  child: Row(
-                    children: [
-                      Icon(
-                        TipoIcons.icon[widget.servico.tipo.descricao],
-                        size: 16,
-                        color: ApplicationColors.baseBlue02,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(widget.servico.tipo.descricao,
-                          style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02)),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12.0),
-          Row(
-            children: [
-              const Icon(CaveoIcons.clientes, size: 18),
-              const SizedBox(width: 4),
-              Text(
-                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.nome, 2),
-                style: TextStyles.subtitle2,
-              ),
-              const SizedBox(width: 12),
-              Flexible(
-                child: Text(
-                  widget.servico.descricao ?? '',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyles.label,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
   }
 }

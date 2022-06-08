@@ -79,7 +79,7 @@ class ServicoColorFormState extends State<ServicoColorForm> {
     if (widget.editMode) {
       Navigator.pop(context, color);
     } else {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoReview(servico: tempServico)));
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoReview(servico: tempServico, enableSubmit: true,)));
     }
   }
 }
