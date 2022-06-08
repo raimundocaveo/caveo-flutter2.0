@@ -98,7 +98,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               style: TextStyles.subtitleHero,
             ),
             const Text(
-              'v1.0.12',
+              'v1.0.14',
               style: TextStyles.subtitle3,
             ),
           ],
