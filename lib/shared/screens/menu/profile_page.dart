@@ -6,7 +6,6 @@ import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
-import '../../models/myself_model.dart';
 import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
@@ -22,7 +21,7 @@ class ProfilePage extends StatefulWidget {
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu {MEUSDADOS, DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE }
+enum Menu { MEUSDADOS, DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
@@ -41,7 +40,6 @@ class _ProfilePageState extends State<ProfilePage> {
 
   final List<dynamic> menuItens = [
     {'label': 'Minha conta', 'icon': Icons.person_sharp, 'menu': Menu.MEUSDADOS},
-
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
     {'label': 'Dados bancários', 'icon': Icons.attach_money, 'menu': Menu.DADOSBANCARIOS},
     {'label': 'Me ajuda', 'icon': Icons.help_outline, 'menu': Menu.SUPORTE},
@@ -67,38 +65,16 @@ class _ProfilePageState extends State<ProfilePage> {
       subtitle: subtitleText,
       trailing: iconArrow,
       onTap: () {
-        onTapMenuItem(context, menu);
+        _onTapMenuItem(context, menu);
       },
     );
   }
 
-  Widget buildList(BuildContext context) {
-    return ListView.separated(
-      shrinkWrap: true,
-      itemCount: menuItens.length,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      itemBuilder: (BuildContext context, int index) {
-        final item = menuItens[index];
-        final Menu menu = item['menu'];
-        final String label = item['label'];
-        final IconData icon = item['icon'];
-        final String description = item['description'];
-
-        return buildListItem(context, menu, icon: icon, label: label, description: description);
-      },
-      separatorBuilder: (BuildContext context, int index) => const Divider(),
-    );
-  }
-
-  void _showClienteMenu(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => const ClientesList()));
-  }
-
-  Future<void> onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) async {
+  Future<void> _onTapMenuItem(BuildContext context, Menu menu) async {
     switch (menu) {
       case Menu.MEUSDADOS:
-        await Navigator.push(context, MaterialPageRoute(builder: (context) =>  AccountProfilePage(profile: Myself(firstName: 'Marcio'))));
-
+        await Navigator.push(
+            context, MaterialPageRoute(builder: (context) => const AccountProfilePage()));
         break;
       case Menu.DADOSBANCARIOS:
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const BankView()));
@@ -108,7 +84,7 @@ class _ProfilePageState extends State<ProfilePage> {
         await supportTools.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
         break;
       case Menu.CLIENTES:
-        _showClienteMenu(context);
+        await Navigator.push(context, MaterialPageRoute(builder: (context) => const ClientesList()));
         break;
       case Menu.SAIR:
         await _showExitDialog(context);
@@ -169,7 +145,21 @@ class _ProfilePageState extends State<ProfilePage> {
         child: Column(
           children: [
             const UserProfileWidget(expanded: true),
-            buildList(context),
+            ListView.separated(
+              shrinkWrap: true,
+              itemCount: menuItens.length,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              itemBuilder: (BuildContext context, int index) {
+                final item = menuItens[index];
+                final Menu menu = item['menu'];
+                final String label = item['label'];
+                final IconData icon = item['icon'];
+                final String description = item['description'];
+
+                return buildListItem(context, menu, icon: icon, label: label, description: description);
+              },
+              separatorBuilder: (BuildContext context, int index) => const Divider(),
+            )
           ],
         ),
       ),

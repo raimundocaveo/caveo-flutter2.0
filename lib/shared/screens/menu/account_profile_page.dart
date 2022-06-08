@@ -9,9 +9,7 @@ import '../../utils/gradients.dart';
 import '../../utils/string_utils.dart';
 
 class AccountProfilePage extends StatefulWidget {
-  final Myself profile;
-
-  const AccountProfilePage({Key key, @required this.profile}) : super(key: key);
+  const AccountProfilePage({Key key}) : super(key: key);
 
   @override
   AccountProfilePagelState createState() => AccountProfilePagelState();
@@ -68,7 +66,9 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                       style: TextStyles.titleLogin,
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 10,),
+                    const SizedBox(
+                      height: 10,
+                    ),
                     DetailRow(
                       title: 'Empresa',
                       body: snapshot.data.empresa.nome,
