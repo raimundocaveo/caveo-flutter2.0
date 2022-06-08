@@ -20,7 +20,7 @@ class ProfilePage extends StatefulWidget {
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu { DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE }
+enum Menu {MEUSDADOS, DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
@@ -38,6 +38,8 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   final List<dynamic> menuItens = [
+    {'label': 'Minha conta', 'icon': Icons.person_sharp, 'menu': Menu.MEUSDADOS},
+
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
     {'label': 'Dados bancários', 'icon': Icons.attach_money, 'menu': Menu.DADOSBANCARIOS},
     {'label': 'Me ajuda', 'icon': Icons.help_outline, 'menu': Menu.SUPORTE},
@@ -92,6 +94,9 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future<void> onTapMenuItem(BuildContext context, Menu menu, {dynamic value}) async {
     switch (menu) {
+      case Menu.MEUSDADOS:
+
+        break;
       case Menu.DADOSBANCARIOS:
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const BankView()));
         break;
