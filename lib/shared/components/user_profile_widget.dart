@@ -5,10 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
-import '../../support/components/dialog_confirmation_message.dart';
 import '../../support/styles/colors/application_colors.dart';
 import '../models/myself_model.dart';
-import '../screens/home/main_view.dart';
 import '../services/auth_service.dart';
 import '../utils/app_text_styles.dart';
 import '../utils/string_utils.dart';
@@ -118,9 +116,13 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   String _imageToBase64(XFile file) {
     final filePath = File(file.path);
     final bytes = filePath.readAsBytesSync();
+    print('CAMINHO DO ARQUIVO');
+    print(filePath.path.split('/').last);
     final b64 = base64.encode(bytes);
+
+    //"avatar": "data:image/png;base64,b64",
     context.read<AuthService>().photoUploud('3', b64);
-    Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=> const MainView()), (r) => r.isFirst);
+    //Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=> const MainView()), (r) => r.isFirst);
   }
 
   Widget _iconPhotoToUserWidget(String urlImage) {
