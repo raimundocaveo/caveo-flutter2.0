@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/components/continue_button.dart';
 import '../../components/detail_row.dart';
+import '../../components/rounded_button.dart';
 import '../../models/myself_model.dart';
 import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
@@ -16,9 +18,13 @@ class AccountProfilePage extends StatefulWidget {
 }
 
 class AccountProfilePagelState extends State<AccountProfilePage> {
+  String labelButton = 'Teste';
+  bool submitProgress = false;
+  final TextEditingController _controller = TextEditingController(text: '');
+
   @override
   Widget build(BuildContext context) {
-    final authService = Provider.of<AuthService>(context, listen: false);
+    print('buildou');
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -28,7 +34,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
         title: const Text('Minha Conta', style: TextStyles.appbarText),
       ),
       body: FutureBuilder<Myself>(
-          future: authService.myself(),
+          future: context.read<AuthService>().myself(),
           builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
             if (snapshot.hasData) {
               return Padding(
@@ -52,13 +58,29 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                     ),
                     DetailRow(
                       title: 'Telefone',
-                      body: snapshot.data.empresa.telefone,
+                      body: _smartString(snapshot.data.empresa.telefone),
                       icon: Icons.phone_android_sharp,
+                      trailing: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            _newCrm();
+                          });
+                        },
+                        icon: const Icon(Icons.edit),
+                      ),
                     ),
                     DetailRow(
                       title: 'CRM',
                       body: snapshot.data.profile.crm,
                       icon: Icons.account_box_rounded,
+                      trailing: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            snapshot.data.profile.crm = 'CRM NOVO';
+                          });
+                        },
+                        icon: const Icon(Icons.edit),
+                      ),
                     ),
                     const Divider(),
                     const Text(
@@ -88,6 +110,72 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
             }
             return const SizedBox();
           }),
+      floatingActionButton: submitProgress
+          ? ContinueButton(
+              label: labelButton,
+              submitProgress: true,
+            )
+          : null,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
+  }
+
+  String _smartString(String initialString){
+    if(_controller.text == ''){
+      return initialString;
+    }
+    return _controller.text;
+  }
+  Future _newCrm() {
+    return showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) {
+          return AlertDialog(
+            title: const Text(
+              'Novo telefone',
+              style: TextStyles.titleLogin,
+            ),
+            content: TextFormField(
+              controller: _controller,
+              onChanged: (value) {
+                setState(() {
+                  // valueText = value;
+                });
+              },
+              validator: (value) {
+               print(value);
+              },
+
+              //controller: _textFieldController,
+              decoration: InputDecoration(),
+            ),
+            actions: <Widget>[
+              ElevatedButton(
+                child: const Text('Cancelar'),
+                onPressed: () {
+                  setState(() {
+                    labelButton = 'Cancelar';
+                    _controller.text = '';
+                    submitProgress = !submitProgress;
+                    Navigator.pop(context);
+                  });
+                },
+              ),
+              ElevatedButton(
+                child: const Text('Inserir'),
+                onPressed: () {
+                  setState(() {
+                    labelButton = 'Inserir';
+                    _controller.text = '';
+                    submitProgress = !submitProgress;
+                    print(submitProgress);
+                    Navigator.pop(context);
+                  });
+                },
+              ),
+            ],
+          );
+        });
   }
 }
