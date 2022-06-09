@@ -7,9 +7,12 @@ import 'package:provider/provider.dart';
 
 import '../../support/styles/colors/application_colors.dart';
 import '../models/myself_model.dart';
+import '../providers/home_app_provider.dart';
+import '../screens/home/main_view.dart';
 import '../services/auth_service.dart';
 import '../utils/app_text_styles.dart';
 import '../utils/string_utils.dart';
+import 'toast.dart';
 
 class UserProfileWidget extends StatefulWidget {
   final bool expanded;
@@ -25,7 +28,14 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   XFile image;
 
   Widget _iconProfileWidget({String urlImage}) {
-    return CircleAvatar(radius: 25, backgroundImage: Image.network(urlImage).image);
+    return CircleAvatar(radius: 25, backgroundImage: Image.network(selectUrlAvatar(urlImage)).image);
+  }
+
+  String selectUrlAvatar(String urlImage) {
+    if (context.read<HomeAppProvider>().urlAvatarImage == '') {
+      return urlImage;
+    }
+    return context.read<HomeAppProvider>().urlAvatarImage;
   }
 
   Widget buildCollapsed(BuildContext context, Myself data) {
@@ -113,16 +123,22 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     );
   }
 
-  String _imageToBase64(XFile file) {
+  void _imageToBase64(XFile file) async {
     final filePath = File(file.path);
     final bytes = filePath.readAsBytesSync();
-    print('CAMINHO DO ARQUIVO');
-    print(filePath.path.split('/').last);
     final b64 = base64.encode(bytes);
+    final format = filePath.path.split('/').last.split('.').last;
+    final struct = 'data:image/$format;base64,$b64';
 
-    //"avatar": "data:image/png;base64,b64",
-    context.read<AuthService>().photoUploud('3', b64);
-    //Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=> const MainView()), (r) => r.isFirst);
+    Navigator.pop(context);
+    ScaffoldMessenger.of(context).showSnackBar(ToastAlerts().alertMessage(message: 'Atualizando foto de perfil...', showIcon: false));
+
+    final newUrl = await context.read<AuthService>().photoUploud('', struct);
+
+    await Provider.of<HomeAppProvider>(context, listen: false).updateAvatar(newUrl).then((value) {
+      Navigator.pushAndRemoveUntil(
+          context, MaterialPageRoute(builder: (context) => const MainView()), (r) => r.isFirst);
+    });
   }
 
   Widget _iconPhotoToUserWidget(String urlImage) {
@@ -139,11 +155,16 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       image = await _picker.pickImage(source: ImageSource.camera, maxHeight: 700, maxWidth: 700);
                       _imageToBase64(image);
                     },
-                    child:Row(
+                    child: Row(
                       children: const [
                         Icon(Icons.camera_alt),
-                        SizedBox(width: 10,),
-                        Text('Camêra', style: TextStyles.titleLogin,),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Text(
+                          'Camêra',
+                          style: TextStyles.titleLogin,
+                        ),
                       ],
                     ),
                   ),
@@ -155,8 +176,13 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                     child: Row(
                       children: const [
                         Icon(Icons.photo_library_rounded),
-                        SizedBox(width: 10,),
-                        Text('Galeria', style: TextStyles.titleLogin,),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Text(
+                          'Galeria',
+                          style: TextStyles.titleLogin,
+                        ),
                       ],
                     ),
                   ),
@@ -168,8 +194,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
         alignment: AlignmentDirectional.bottomEnd,
         children: [
           CircleAvatar(
-            radius: 30,
-            backgroundImage: Image.network(urlImage).image,
+            radius: 35,
+            backgroundImage: Image.network(selectUrlAvatar(urlImage)).image,
           ),
           const Icon(Icons.photo_camera, size: 15, color: ApplicationColors.backgroundColor)
         ],

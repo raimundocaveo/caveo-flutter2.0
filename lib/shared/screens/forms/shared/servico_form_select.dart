@@ -129,7 +129,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                   }
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                      ToastAlerts.alertMessage(message: 'Não é possível selecionar serviços ainda não prestados.'));
+                      ToastAlerts().alertMessage(message: 'Não é possível selecionar serviços ainda não prestados.'));
                 }
               });
         },

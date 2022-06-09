@@ -81,26 +81,19 @@ class AuthService {
     return Myself();
   }
 
-  Future<bool> photoUploud(String id, String imageBase64) async {
+  Future<String> photoUploud(String id, String imageBase64) async {
     final token = await AuthService.accessToken();
     final accessToken = 'Bearer $token';
 
-    try {
-      final request = Request(
-        resource: 'auth/upload-avatar',
-        headers: {'Authorization': accessToken},
-        body: {'avatar': imageBase64},
-      );
-      final response = await client.patch(request, id);
+    final request = Request(
+      resource: 'auth/upload-avatar',
+      headers: {'Authorization': accessToken},
+      body: {'avatar': imageBase64},
+    );
+    final response = await client.patch(request, id);
 
-      if (response.statusCode == 200) {
-        return true;
-      }
-      return false;
-    } on Exception catch (e) {
-      print('PRINT UPLOUD PHOTO ERRO');
-      print(e);
-      return false;
+    if (response.statusCode == 200) {
+      return response.data['avatar'];
     }
   }
 

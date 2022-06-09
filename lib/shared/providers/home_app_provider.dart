@@ -6,10 +6,13 @@ import '../services/auth_service.dart';
 class HomeAppProvider extends ChangeNotifier {
   int counterTaxes = -1;
 
+  String urlAvatarImage = '';
+
   void updateCounter()  {
     counterTaxes--;
     notifyListeners();
   }
+
   Future<String> getCounter(context) async {
     if(counterTaxes == -1){
       final authService = Provider.of<AuthService>(context, listen: false);
@@ -17,5 +20,10 @@ class HomeAppProvider extends ChangeNotifier {
       counterTaxes = int.parse(mySelf.contadorTributosPendentes);
     }
     return counterTaxes.toString();
+  }
+
+  Future updateAvatar(String newUrl) async {
+    urlAvatarImage = newUrl;
+    notifyListeners();
   }
 }
