@@ -1,8 +1,14 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
+import '../../support/components/dialog_confirmation_message.dart';
 import '../../support/styles/colors/application_colors.dart';
 import '../models/myself_model.dart';
+import '../screens/home/main_view.dart';
 import '../services/auth_service.dart';
 import '../utils/app_text_styles.dart';
 import '../utils/string_utils.dart';
@@ -17,15 +23,20 @@ class UserProfileWidget extends StatefulWidget {
 }
 
 class _UserProfileWidgetState extends State<UserProfileWidget> {
+  final ImagePicker _picker = ImagePicker();
+  XFile image;
+
+  Widget _iconProfileWidget({String urlImage}) {
+    return CircleAvatar(radius: 25, backgroundImage: Image.network(urlImage).image);
+  }
+
   Widget buildCollapsed(BuildContext context, Myself data) {
     return Padding(
       padding: const EdgeInsets.all(2),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CircleAvatar(
-            child: Icon(Icons.person_sharp, size: 35, color: ApplicationColors.blueCircleAvatar),
-          ),
+          _iconProfileWidget(urlImage: data.profile.avatar),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -58,10 +69,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget buildExpanded(BuildContext context, Myself data) {
     return Column(
       children: [
-        const CircleAvatar(
-          radius: 25,
-          child: Icon(Icons.person_sharp, size: 25, color: ApplicationColors.blueCircleAvatar)
-        ),
+        _iconPhotoToUserWidget(data.profile.avatar),
         const SizedBox(width: 16),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -104,6 +112,66 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
           ],
         ),
       ],
+    );
+  }
+
+  String _imageToBase64(XFile file) {
+    final filePath = File(file.path);
+    final bytes = filePath.readAsBytesSync();
+    final b64 = base64.encode(bytes);
+    context.read<AuthService>().photoUploud('3', b64);
+    Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=> const MainView()), (r) => r.isFirst);
+  }
+
+  Widget _iconPhotoToUserWidget(String urlImage) {
+    return InkWell(
+      onTap: () {
+        showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return AlertDialog(
+                title: const Text('Escolha uma opção', style: TextStyles.titleLogin),
+                content: Column(mainAxisSize: MainAxisSize.min, children: [
+                  TextButton(
+                    onPressed: () async {
+                      image = await _picker.pickImage(source: ImageSource.camera, maxHeight: 700, maxWidth: 700);
+                      _imageToBase64(image);
+                    },
+                    child:Row(
+                      children: const [
+                        Icon(Icons.camera_alt),
+                        SizedBox(width: 10,),
+                        Text('Camêra', style: TextStyles.titleLogin,),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      image = await _picker.pickImage(source: ImageSource.gallery);
+                      _imageToBase64(image);
+                    },
+                    child: Row(
+                      children: const [
+                        Icon(Icons.photo_library_rounded),
+                        SizedBox(width: 10,),
+                        Text('Galeria', style: TextStyles.titleLogin,),
+                      ],
+                    ),
+                  ),
+                ]),
+              );
+            });
+      },
+      child: Stack(
+        alignment: AlignmentDirectional.bottomEnd,
+        children: [
+          CircleAvatar(
+            radius: 30,
+            backgroundImage: Image.network(urlImage).image,
+          ),
+          const Icon(Icons.photo_camera, size: 15, color: ApplicationColors.backgroundColor)
+        ],
+      ),
     );
   }
 
