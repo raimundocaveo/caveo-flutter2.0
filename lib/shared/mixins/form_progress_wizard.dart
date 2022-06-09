@@ -64,7 +64,7 @@ mixin FormProgressWizard {
     return false;
   }
 
-  Future<bool> isAValidForm({int index}) async {
+  Future<bool> isValidForm({int index}) async {
     return validResponse;
   }
 
@@ -156,9 +156,11 @@ mixin FormProgressWizard {
                       endColor: Theme.of(context).colorScheme.secondary,
                       borderRadius: BorderRadius.circular(32.0),
                       child: labelButton,
+                      borderRadius: BorderRadius.circular(32.0),
+                      startColor: Theme.of(context).primaryColor,
+                      endColor: Theme.of(context).colorScheme.secondary,
                       onPressed: () {
                         if (!loading) {
-                          loading = true;
                           _onPressNextButton(context);
                         }
                       },
@@ -183,14 +185,14 @@ mixin FormProgressWizard {
     }
   }
 
-  Future<void> _onPressNextButton(BuildContext context) async {
+  Future<void>  _onPressNextButton(BuildContext context) async {
     loading = true;
     _formKey.currentState.validate();
     _formKey.currentState.save();
 
     validateStep(index: currentStep);
 
-    final result = await isAValidForm(index: currentStep);
+    final result = await isValidForm(index: currentStep);
     if (!result || preventNextPage(index: currentStep, isFirst: isFinalStep, isFinal: isFinalStep)) {
       applyState(() {
         loading = false;
