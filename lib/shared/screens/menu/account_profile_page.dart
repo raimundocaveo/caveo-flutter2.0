@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/continue_button.dart';
@@ -8,7 +9,9 @@ import '../../models/myself_model.dart';
 import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
+import '../../utils/input.dart';
 import '../../utils/string_utils.dart';
+import '../../utils/validators.dart';
 
 class AccountProfilePage extends StatefulWidget {
   const AccountProfilePage({Key key}) : super(key: key);
@@ -20,11 +23,32 @@ class AccountProfilePage extends StatefulWidget {
 class AccountProfilePagelState extends State<AccountProfilePage> {
   String labelButton = 'Teste';
   bool submitProgress = false;
-  final TextEditingController _controller = TextEditingController(text: '');
+  Myself account = Myself();
+  final _formKey = GlobalKey<FormState>();
+
+  final TextEditingController _controllerInputCrm = TextEditingController(text: '');
+  final TextEditingController _controllerInputPhoneNumber = TextEditingController(text: '');
+
+  @override
+  void dispose() {
+    _controllerInputCrm.dispose();
+    _controllerInputPhoneNumber.dispose();
+    super.dispose();
+  }
+
+  Widget get _buttonWidget {
+    if (submitProgress) {
+      return ContinueButton(
+        label: labelButton,
+        submitProgress: true,
+        onPressed: () {},
+      );
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
-    print('buildou');
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -58,12 +82,12 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                     ),
                     DetailRow(
                       title: 'Telefone',
-                      body: _smartString(snapshot.data.empresa.telefone),
+                      body: _smartStringPhoneNumber(snapshot.data.phoneNumber),
                       icon: Icons.phone_android_sharp,
                       trailing: IconButton(
                         onPressed: () {
                           setState(() {
-                            _newCrm();
+                            _newPhoneNumber();
                           });
                         },
                         icon: const Icon(Icons.edit),
@@ -71,12 +95,12 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                     ),
                     DetailRow(
                       title: 'CRM',
-                      body: snapshot.data.profile.crm,
+                      body: _smartStringCrm(snapshot.data.profile.crm),
                       icon: Icons.account_box_rounded,
                       trailing: IconButton(
                         onPressed: () {
                           setState(() {
-                            snapshot.data.profile.crm = 'CRM NOVO';
+                            _newCrmNumber();
                           });
                         },
                         icon: const Icon(Icons.edit),
@@ -110,71 +134,122 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
             }
             return const SizedBox();
           }),
-      floatingActionButton: submitProgress
-          ? ContinueButton(
-              label: labelButton,
-              submitProgress: true,
-            )
-          : null,
+      floatingActionButton: _buttonWidget,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 
-  String _smartString(String initialString){
-    if(_controller.text == ''){
+  String _smartStringCrm(String initialString) {
+    if (_controllerInputCrm.text == '') {
       return initialString;
     }
-    return _controller.text;
+    return _controllerInputCrm.text;
   }
-  Future _newCrm() {
+
+  String _smartStringPhoneNumber(String initialString) {
+    if (_controllerInputPhoneNumber.text == '') {
+      return initialString;
+    }
+    return _controllerInputPhoneNumber.text;
+  }
+
+  final phoneFormatter = MaskTextInputFormatter(mask: '(##) #########', filter: {'#': RegExp(r'[0-9]')});
+
+  Future _newPhoneNumber() {
     return showDialog(
         context: context,
         barrierDismissible: false,
         builder: (context) {
-          return AlertDialog(
-            title: const Text(
-              'Novo telefone',
-              style: TextStyles.titleLogin,
+          return Form(
+            key: _formKey,
+            child: AlertDialog(
+              title: const Text(
+                'Novo telefone',
+                style: TextStyles.titleLogin,
+              ),
+              content: TextFormField(
+                keyboardType: TextInputType.phone,
+                inputFormatters: [phoneFormatter],
+                controller: _controllerInputPhoneNumber,
+                decoration: const InputDecoration(hintText: '(00) 00000-0000'),
+                validator: (value) => value.isEmpty ? 'Informe um telefone' : null,
+                onSaved: (value) {
+                  account.phoneNumber = value;
+                },
+              ),
+              actions: <Widget>[
+                ElevatedButton(
+                  child: const Text('Cancelar'),
+                  onPressed: () {
+                    setState(() {
+                      _controllerInputPhoneNumber.text = '';
+                      Navigator.pop(context);
+                    });
+                  },
+                ),
+                ElevatedButton(
+                  child: const Text('Inserir'),
+                  onPressed: () {
+                    setState(() {
+                      if (_formKey.currentState.validate()) {
+                        labelButton = 'Salvar';
+                        Navigator.pop(context);
+                        submitProgress = true;
+                        _formKey.currentState.save();
+                      }
+                    });
+                  },
+                ),
+              ],
             ),
-            content: TextFormField(
-              controller: _controller,
-              onChanged: (value) {
-                setState(() {
-                  // valueText = value;
-                });
-              },
-              validator: (value) {
-               print(value);
-              },
+          );
+        });
+  }
 
-              //controller: _textFieldController,
-              decoration: InputDecoration(),
+  Future _newCrmNumber() {
+    return showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) {
+          return Form(
+            key: _formKey,
+            child: AlertDialog(
+              title: const Text(
+                'Novo CRM',
+                style: TextStyles.titleLogin,
+              ),
+              content: TextFormField(
+                controller: _controllerInputCrm,
+                validator: (value) => value.isEmpty ? 'Informe um CRM' : null,
+                onSaved: (value) {
+                  print('salvou');
+                },
+              ),
+              actions: <Widget>[
+                ElevatedButton(
+                  child: const Text('Cancelar'),
+                  onPressed: () {
+                    setState(() {
+                      _controllerInputCrm.text = '';
+                      Navigator.pop(context);
+                    });
+                  },
+                ),
+                ElevatedButton(
+                  child: const Text('Inserir'),
+                  onPressed: () {
+                    setState(() {
+                      if (_formKey.currentState.validate()) {
+                        labelButton = 'Salvar';
+                        Navigator.pop(context);
+                        submitProgress = true;
+                        _formKey.currentState.save();
+                      }
+                    });
+                  },
+                ),
+              ],
             ),
-            actions: <Widget>[
-              ElevatedButton(
-                child: const Text('Cancelar'),
-                onPressed: () {
-                  setState(() {
-                    labelButton = 'Cancelar';
-                    _controller.text = '';
-                    submitProgress = !submitProgress;
-                    Navigator.pop(context);
-                  });
-                },
-              ),
-              ElevatedButton(
-                child: const Text('Inserir'),
-                onPressed: () {
-                  setState(() {
-                    labelButton = 'Inserir';
-                    _controller.text = '';
-                    submitProgress = !submitProgress;
-                    print(submitProgress);
-                    Navigator.pop(context);
-                  });
-                },
-              ),
-            ],
           );
         });
   }

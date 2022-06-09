@@ -58,6 +58,7 @@ class _ClearableInputState extends State<ClearableInput> {
 
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextFormField(
