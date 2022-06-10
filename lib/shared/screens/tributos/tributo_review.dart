@@ -9,11 +9,10 @@ import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/clipboard_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'dart:async';
 
 import '../../utils/app_text_styles.dart';
 import '../../utils/date_format_utils.dart';
+import '../../utils/launch_url.dart';
 
 class TributoReview extends StatelessWidget {
   Tributo tributo;
@@ -154,7 +153,7 @@ class TributoReview extends StatelessWidget {
       buttons.add(RoundedButton(
         label: "Gerar boleto",
         onPressed: () async {
-          await _launchInBrowser(tributo.arquivo);
+          await LaunchUrl.launchInBrowser(tributo.arquivo);
         },
       ));
     }
@@ -210,21 +209,6 @@ class TributoReview extends StatelessWidget {
         children: children,
       ),
     );
-  }
-
-  Future<void> _launchInBrowser(String url) async {
-    print("URL $url");
-
-    if (await canLaunch(url)) {
-      await launch(
-        url,
-        forceSafariVC: false,
-        forceWebView: false,
-        headers: <String, String>{'my_header_key': 'my_header_value'},
-      );
-    } else {
-      throw 'Could not launch $url';
-    }
   }
 
   void _buildTributeArgs(BuildContext context){
