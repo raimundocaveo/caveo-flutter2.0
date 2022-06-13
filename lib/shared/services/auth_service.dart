@@ -102,8 +102,19 @@ class AuthService {
     await clearTokens();
   }
 
-  Future<bool> passwordReset(String email) async {
-    try {
+  Future<String> updateAccount({String phoneNumber, String crm}) async {
+    final token = await AuthService.accessToken();
+    final accessToken = await 'Bearer ${token}';
+    final request = Request(resource: 'auth/update-user', headers: {'Authorization':
+    accessToken}, body: {'account' : {'telefone': phoneNumber}, 'profile': {'crm': crm}});
+    final response = await client.put(request, '');
+
+
+    return response.data['message'];
+  }
+
+  Future<bool>  passwordReset(String email) async  {
+    try{
       Request request = Request(resource: 'auth/password-reset', body: {'email': email});
       Response response = await client.post(request);
       return response.statusCode == 200;

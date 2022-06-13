@@ -8,6 +8,7 @@ class Myself extends Model {
   String lastName;
   String username;
   String email;
+  String phoneNumber;
   String contadorTributosPendentes;
   UsuarioPerfil profile;
   Empresa empresa;
@@ -18,6 +19,7 @@ class Myself extends Model {
     firstName = StringUtils.capitalize( json['first_name']);
     lastName = json['last_name'];
     username = json['username'];
+    phoneNumber = json['telefone'];
     contadorTributosPendentes = json['tributos_pendentes'].toString();
     email = json['email'];
     profile = json['profile'] != null ? new UsuarioPerfil.fromJson(json['profile']) : null;
@@ -31,6 +33,7 @@ class Myself extends Model {
     data['tributos_pendentes'] = contadorTributosPendentes;
     data['first_name'] = firstName;
     data['last_name'] = lastName;
+    data['telefone'] = phoneNumber;
     data['username'] = username;
     data['email'] = email;
     data['profile'] = profile;

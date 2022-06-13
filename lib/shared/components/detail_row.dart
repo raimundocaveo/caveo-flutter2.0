@@ -6,7 +6,8 @@ class DetailRow extends StatelessWidget {
   final IconData icon;
   final String title;
   final String body;
-  const DetailRow({this.icon, @required this.title, @required this.body});
+  final Widget trailing;
+  const DetailRow({this.icon, @required this.title, @required this.body, this.trailing});
 
   Widget get _subtitleWidget {
     if (body == null) return Container();
@@ -26,6 +27,7 @@ class DetailRow extends StatelessWidget {
         style: TextStyles.poppinsSemiBoldDark14,
       ),
       subtitle: _subtitleWidget,
+      trailing: trailing,
     );
   }
 }
