@@ -153,9 +153,9 @@ mixin FormProgressWizard {
                     padding: const EdgeInsets.only(bottom: 15.0),
                     child: GradientButton(
                       child: labelButton,
-                      borderRadius: BorderRadius.circular(32.0),
                       startColor: Theme.of(context).primaryColor,
                       endColor: Theme.of(context).colorScheme.secondary,
+                      borderRadius: BorderRadius.circular(32.0),
                       onPressed: () {
                         if (!loading) {
                           _onPressNextButton(context);
