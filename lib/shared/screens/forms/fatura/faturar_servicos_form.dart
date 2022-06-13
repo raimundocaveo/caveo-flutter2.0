@@ -13,9 +13,7 @@ class FaturarServicosForm extends StatefulWidget {
   final DateTime startDate;
   final DateTime endDate;
 
-  const FaturarServicosForm(
-      {Key key, this.fatura, this.startDate, this.endDate})
-      : super(key: key);
+  const FaturarServicosForm({Key key, this.fatura, this.startDate, this.endDate}) : super(key: key);
 
   @override
   _FaturarServicosFormState createState() => _FaturarServicosFormState();
@@ -23,18 +21,14 @@ class FaturarServicosForm extends StatefulWidget {
 
 class _FaturarServicosFormState extends State<FaturarServicosForm> {
   Map<String, dynamic> filterParams = {};
+
   @override
   void initState() {
     filterParams['cliente'] = widget.fatura.cliente.id;
+    filterParams['data_after'] = _formatDateParam(DateTime.now());
     filterParams['status_fatura'] = 'NAO_FATURADO';
+    filterParams['status_final'] = 'PREVISTO';
 
-    if (widget.startDate != null) {
-      filterParams['data_after'] = _formatDateParam(widget.startDate);
-    }
-
-    if (widget.startDate != null) {
-      filterParams['data_before'] = _formatDateParam(widget.endDate);
-    }
     super.initState();
   }
 
@@ -74,11 +68,11 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
   }
 
   String _formatDateParam(DateTime dateTime) {
-    return DateFormat("yyyy-MM-dd").format(dateTime).toString();
+    return DateFormat('yyyy-MM-dd').format(dateTime).toString();
   }
 
   String _formatDateLabel(DateTime dateTime) {
-    return DateFormat.yMMMEd("pt-BR").format(dateTime).toString();
+    return DateFormat.yMMMEd('pt-BR').format(dateTime).toString();
   }
 
   void nextStep(BuildContext context, List<Servico> servicos) {
@@ -86,8 +80,10 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
     fatura.servicos = servicos;
 
     Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => FaturaValorForm(fatura: fatura)));
+      context,
+      MaterialPageRoute(
+        builder: (context) => FaturaValorForm(fatura: fatura),
+      ),
+    );
   }
 }

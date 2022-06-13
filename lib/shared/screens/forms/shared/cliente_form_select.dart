@@ -176,7 +176,6 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
             descricao: snapshot.data[index].tipoPessoaDescricao,
             onPressed: () {
               if (widget.onSelected != null) {
-                print('entrou no client select');
                 widget.onSelected(snapshot.data[index]);
               }
               if (widget.editMode) Navigator.pop(context, snapshot.data[index]);
