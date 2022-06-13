@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/colors/application_colors.dart';
 import '../utils/app_text_styles.dart';
 
 class ToastAlerts {
   static Widget successMessage({BuildContext context, String message}) {
     return SnackBar(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))),
       content: Container(
         height: 30,
         child: Row(
           children: [
             Stack(
-              children: [
+              children: const [
                 Icon(
                   Icons.circle,
                   color: Color(0xffffffff),
@@ -22,7 +23,7 @@ class ToastAlerts {
                 ),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               width: 9,
             ),
             Text(
@@ -39,34 +40,24 @@ class ToastAlerts {
     );
   }
 
-  static Widget alertMessage({BuildContext context, String message}) {
+  Widget alertMessage({BuildContext context, String message, bool showIcon}) {
     return SnackBar(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
       content: Container(
         height: 30,
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Stack(
-                children: [
-                  Icon(
-                    Icons.circle,
-                    color: Color(0xffffffff),
-                  ),
-                  Icon(
-                    Icons.info,
-                    color: Color(0xffff713c),
-                  ),
-                ],
-              ),
-              SizedBox(
+              _getIcon(showIcon),
+              const SizedBox(
                 width: 9,
               ),
               Text(
                 message ?? 'Alerta',
-                style: TextStyles.labelSnackBar,
+                style: TextStyles.labelLightButton,
                 textAlign: TextAlign.center,
               )
             ],
@@ -74,8 +65,26 @@ class ToastAlerts {
         ),
       ),
       behavior: SnackBarBehavior.floating,
-      backgroundColor: const Color(0xff39404A),
+      backgroundColor: ApplicationColors.baseBlue01,
       duration: const Duration(seconds: 2),
     );
+  }
+
+  Widget _getIcon(bool showIcon){
+     if(showIcon){
+       Stack(
+         children: const [
+           Icon(
+             Icons.circle,
+             color: Color(0xffffffff),
+           ),
+           Icon(
+             Icons.info,
+             color: Color(0xffff713c),
+           ),
+         ],
+       );
+     }
+     return Container();
   }
 }

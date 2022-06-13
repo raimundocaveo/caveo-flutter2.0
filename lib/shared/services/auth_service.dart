@@ -6,12 +6,7 @@ import '../repositories/apiclient.dart';
 import '../repositories/request.dart';
 import 'storage_service.dart';
 
-enum AuthenticationStatus {
-  connected,
-  never_connected,
-  not_authorized,
-  unknown
-}
+enum AuthenticationStatus { connected, never_connected, not_authorized, unknown }
 
 class AuthService {
   ApiClient client;
@@ -27,7 +22,7 @@ class AuthService {
   }
 
   Future<dynamic> login(String username, String password) async {
-    String access ;
+    String access;
     Request request = Request(resource: 'auth/login', body: {'username': username, 'password': password});
     Response response = await client.post(request);
 
@@ -42,10 +37,8 @@ class AuthService {
 
   Future<dynamic> changePassword(String password) async {
     String accessToken = 'Bearer ${await AuthService.accessToken()}';
-    Request request = Request(
-        resource: 'auth/change-password',
-        headers: {'Authorization': accessToken},
-        body: {'new': password});
+    Request request =
+        Request(resource: 'auth/change-password', headers: {'Authorization': accessToken}, body: {'new': password});
     Response response = await client.post(request);
 
     return response;
@@ -62,9 +55,7 @@ class AuthService {
 
   Future<bool> verifyEmail(String email) async {
     try {
-      Request request = Request(
-          resource: 'auth/verify-email',
-          body: {'email': email});
+      Request request = Request(resource: 'auth/verify-email', body: {'email': email});
       Response response = await client.post(request);
       return response.statusCode == 200;
     } catch (e) {
@@ -76,8 +67,7 @@ class AuthService {
     if (_myselfCache != null && !force) return _myselfCache;
     final token = await AuthService.accessToken();
     final accessToken = await 'Bearer ${token}';
-    final request = Request(resource: 'auth/myself', headers: {'Authorization':
-    accessToken});
+    final request = Request(resource: 'auth/myself', headers: {'Authorization': accessToken});
     final response = await client.getSimple(request);
 
     if (response.statusCode == 200) {
@@ -89,6 +79,22 @@ class AuthService {
     }
 
     return Myself();
+  }
+
+  Future<String> photoUploud(String id, String imageBase64) async {
+    final token = await AuthService.accessToken();
+    final accessToken = 'Bearer $token';
+
+    final request = Request(
+      resource: 'auth/upload-avatar',
+      headers: {'Authorization': accessToken},
+      body: {'avatar': imageBase64},
+    );
+    final response = await client.patch(request, id);
+
+    if (response.statusCode == 200) {
+      return response.data['avatar'];
+    }
   }
 
   Future<dynamic> logout() async {
@@ -110,9 +116,9 @@ class AuthService {
   Future<bool>  passwordReset(String email) async  {
     try{
       Request request = Request(resource: 'auth/password-reset', body: {'email': email});
-      Response response = await  client.post(request);
+      Response response = await client.post(request);
       return response.statusCode == 200;
-    }catch(e){
+    } catch (e) {
       return false;
     }
   }
@@ -137,8 +143,7 @@ class AuthService {
 
   Future<dynamic> refresh() async {
     final refresh = await refreshToken();
-    Request request =
-    Request(resource: 'auth/refresh', body: {'refresh': refresh});
+    Request request = Request(resource: 'auth/refresh', body: {'refresh': refresh});
     Response response = await client.post(request);
 
     if (response.statusCode == 200) {
@@ -153,7 +158,8 @@ class AuthService {
   Future registerDeviceTokenFirebase(String tokenFirebase) async {
     final token = await AuthService.accessToken();
     final accessToken = await 'Bearer ${token}';
-    final request = Request(resource: '/device', headers: {'Authorization': accessToken}, body: {'device_id': tokenFirebase});
+    final request =
+        Request(resource: '/device', headers: {'Authorization': accessToken}, body: {'device_id': tokenFirebase});
     return await client.post(request);
   }
 

@@ -380,7 +380,7 @@ class ServicoReviewState extends State<ServicoReview> {
         setState(() {
           submitProgress = false;
         });
-        ToastAlerts.alertMessage(context: context, message: 'Cadastro de serviço falhou.');
+        ToastAlerts().alertMessage(context: context, message: 'Cadastro de serviço falhou.');
       }
     }
   }
