@@ -9,14 +9,14 @@ import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:caveo/shared/utils/clipboard_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'dart:async';
 
 import '../../utils/app_text_styles.dart';
 import '../../utils/date_format_utils.dart';
+import '../../utils/launch_url.dart';
 
 class TributoReview extends StatelessWidget {
   Tributo tributo;
+
   TributoReview({Key key, this.tributo}) : super(key: key);
 
   @override
@@ -26,14 +26,14 @@ class TributoReview extends StatelessWidget {
       pageTitle: "Dados do boleto",
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 16),
-        child: _buildBody(context),
+        child: Column(
+          children: [
+            _buildInformations(context),
+            const Spacer(),
+            _buildActionButtons(context),
+          ],
+        ),
       ),
-    );
-  }
-
-  Widget _buildBody(BuildContext context) {
-    return Column(
-      children: [_buildInformations(context), Spacer(), _buildActionButtons(context)],
     );
   }
 
@@ -98,8 +98,7 @@ class TributoReview extends StatelessWidget {
     List<Widget> rows = [_buildValorLine(), _buildDotedLine(context)];
 
     if (tributo?.cnpjBeneficiario != '') {
-      rows.add(
-          _buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: tributo.cnpjBeneficiario ?? ""));
+      rows.add(_buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: tributo.cnpjBeneficiario ?? ""));
     }
 
     if (tributo?.emissor != null) {
@@ -119,44 +118,46 @@ class TributoReview extends StatelessWidget {
   }
 
   Widget _buildDotedLine(BuildContext context) {
-    return DotsSeparator(
-      height: 1,
-    );
+    return const DotsSeparator(height: 1);
   }
 
   Widget _buildActionButtons(BuildContext context) {
     List<Widget> buttons = [];
 
     if (tributo.codigoBoleto != null) {
-      buttons.add(RoundedButton(
-          label: "Copiar código de barras",
-          flat: true,
-          leftIcon: Icon(Icons.copy),
-          onPressed: () {
-            try {
-              ClipboardUtils.copy(tributo.codigoBoleto);
-              AlertUtils.notifySuccess(
-                context: context,
-                message: "Código de barras copiado.",
-              );
-            } catch (e) {
-              AlertUtils.notifySuccess(
-                context: context,
-                message: "Erro ao copiar o código de barras.",
-              );
-            }
-          }));
+      buttons.add(
+        RoundedButton(
+            label: "Copiar código de barras",
+            flat: true,
+            leftIcon: const Icon(Icons.copy),
+            onPressed: () {
+              try {
+                ClipboardUtils.copy(tributo.codigoBoleto);
+                AlertUtils.notifySuccess(
+                  context: context,
+                  message: "Código de barras copiado.",
+                );
+              } on Exception catch (e) {
+                AlertUtils.notifySuccess(
+                  context: context,
+                  message: "Erro ao copiar o código de barras.",
+                );
+              }
+            }),
+      );
 
       buttons.add(SizedBox(height: 16));
     }
 
     if (tributo.arquivo != '') {
-      buttons.add(RoundedButton(
-        label: "Gerar boleto",
-        onPressed: () async {
-          await _launchInBrowser(tributo.arquivo);
-        },
-      ));
+      buttons.add(
+        RoundedButton(
+          label: "Gerar boleto",
+          onPressed: () async {
+            await LaunchUrl.launchInBrowser(tributo.arquivo);
+          },
+        ),
+      );
     }
 
     return Padding(
@@ -172,14 +173,16 @@ class TributoReview extends StatelessWidget {
 
     List<Widget> children = [];
 
-    children.add(Padding(
-      padding: EdgeInsets.only(right: 0),
-      child: Icon(
-        icon ?? Icons.home,
-        color: grayColor,
-        size: 20,
+    children.add(
+      Padding(
+        padding: EdgeInsets.only(right: 0),
+        child: Icon(
+          icon ?? Icons.home,
+          color: grayColor,
+          size: 20,
+        ),
       ),
-    ));
+    );
 
     final _titleWidget = Text(
       title,
@@ -191,18 +194,25 @@ class TributoReview extends StatelessWidget {
       textAlign: TextAlign.end,
     );
 
-    children.add(Expanded(
+    children.add(
+      Expanded(
         child: Padding(
           padding: const EdgeInsets.only(left: 8.0),
           child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: _titleWidget)),
-        )));
-    children.add(SizedBox(
-      width: 32.0,
-    ));
-    children.add(Expanded(
-      flex: 2,
-      child: _valueWidget,
-    ));
+        ),
+      ),
+    );
+    children.add(
+      const SizedBox(
+        width: 32.0,
+      ),
+    );
+    children.add(
+      Expanded(
+        flex: 2,
+        child: _valueWidget,
+      ),
+    );
 
     return Container(
       margin: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
@@ -212,22 +222,7 @@ class TributoReview extends StatelessWidget {
     );
   }
 
-  Future<void> _launchInBrowser(String url) async {
-    print("URL $url");
-
-    if (await canLaunch(url)) {
-      await launch(
-        url,
-        forceSafariVC: false,
-        forceWebView: false,
-        headers: <String, String>{'my_header_key': 'my_header_value'},
-      );
-    } else {
-      throw 'Could not launch $url';
-    }
-  }
-
-  void _buildTributeArgs(BuildContext context){
+  void _buildTributeArgs(BuildContext context) {
     if (tributo == null) {
       final x = ModalRoute.of(context).settings.arguments as String;
       final Map<String, dynamic> tributeMap = jsonDecode(x);
