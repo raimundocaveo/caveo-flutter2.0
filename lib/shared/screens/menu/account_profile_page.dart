@@ -3,13 +3,12 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/continue_button.dart';
+import '../../../support/styles/colors/application_colors.dart';
 import '../../components/detail_row.dart';
-import '../../components/rounded_button.dart';
 import '../../models/myself_model.dart';
 import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
-import '../../utils/input.dart';
 import '../../utils/string_utils.dart';
 import '../../utils/validators.dart';
 
@@ -21,7 +20,7 @@ class AccountProfilePage extends StatefulWidget {
 }
 
 class AccountProfilePagelState extends State<AccountProfilePage> {
-  String labelButton = 'Teste';
+  String labelButton;
   bool submitProgress = false;
   Myself account = Myself();
   final _formKey = GlobalKey<FormState>();
@@ -41,7 +40,13 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
       return ContinueButton(
         label: labelButton,
         submitProgress: true,
-        onPressed: () {},
+        onPressed: () {
+          context.read<AuthService>().updateAccount(
+            crm: _controllerInputCrm.text,
+            phoneNumber: _controllerInputPhoneNumber.text,
+          );
+          Navigator.pop(context);
+        },
       );
     }
     return null;
@@ -58,7 +63,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
         title: const Text('Minha Conta', style: TextStyles.appbarText),
       ),
       body: FutureBuilder<Myself>(
-          future: context.read<AuthService>().myself(),
+          future: context.read<AuthService>().myself(force: true),
           builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
             if (snapshot.hasData) {
               return Padding(
@@ -141,6 +146,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
 
   String _smartStringCrm(String initialString) {
     if (_controllerInputCrm.text == '') {
+      _controllerInputCrm.text = initialString;
       return initialString;
     }
     return _controllerInputCrm.text;
@@ -148,6 +154,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
 
   String _smartStringPhoneNumber(String initialString) {
     if (_controllerInputPhoneNumber.text == '') {
+      _controllerInputPhoneNumber.text = initialString;
       return initialString;
     }
     return _controllerInputPhoneNumber.text;
@@ -172,13 +179,22 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                 inputFormatters: [phoneFormatter],
                 controller: _controllerInputPhoneNumber,
                 decoration: const InputDecoration(hintText: '(00) 00000-0000'),
-                validator: (value) => value.isEmpty ? 'Informe um telefone' : null,
+                validator: (value) {
+                  if (value.isEmpty) {
+                    return 'Informe um telefone';
+                  }
+                  if (!Validator.isPhoneNumber(value)) {
+                    return 'Informe um telefone válido';
+                  }
+                  return null;
+                },
                 onSaved: (value) {
                   account.phoneNumber = value;
                 },
               ),
               actions: <Widget>[
                 ElevatedButton(
+                  style: ElevatedButton.styleFrom(primary: ApplicationColors.error),
                   child: const Text('Cancelar'),
                   onPressed: () {
                     setState(() {
@@ -220,14 +236,23 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
               ),
               content: TextFormField(
                 controller: _controllerInputCrm,
-                validator: (value) => value.isEmpty ? 'Informe um CRM' : null,
+                validator: (value) {
+                  if (value.isEmpty) {
+                    return 'Informe um CRM';
+                  }
+                  if (!Validator.isCRM(value)) {
+                    return 'Informe um CRM válido';
+                  }
+                  return null;
+                },
                 onSaved: (value) {
-                  print('salvou');
+                  Validator.isCRM(value);
                 },
               ),
               actions: <Widget>[
                 ElevatedButton(
                   child: const Text('Cancelar'),
+                  style: ElevatedButton.styleFrom(primary: ApplicationColors.error),
                   onPressed: () {
                     setState(() {
                       _controllerInputCrm.text = '';
@@ -241,9 +266,9 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                     setState(() {
                       if (_formKey.currentState.validate()) {
                         labelButton = 'Salvar';
-                        Navigator.pop(context);
                         submitProgress = true;
                         _formKey.currentState.save();
+                        Navigator.pop(context);
                       }
                     });
                   },
