@@ -7,6 +7,7 @@ class HomeAppProvider extends ChangeNotifier {
   int counterTaxes = -1;
 
   String urlAvatarImage = '';
+  String crmNumber = '';
 
   void updateCounter()  {
     counterTaxes--;
@@ -25,5 +26,9 @@ class HomeAppProvider extends ChangeNotifier {
   Future updateAvatar(String newUrl) async {
     urlAvatarImage = newUrl;
     notifyListeners();
+  }
+
+  Future updateCrmNumber(String crm){
+    crmNumber = crm;
   }
 }

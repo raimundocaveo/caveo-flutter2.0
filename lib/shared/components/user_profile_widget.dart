@@ -38,6 +38,13 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     return context.read<HomeAppProvider>().urlAvatarImage;
   }
 
+  String selectCrmNumber(String crmNumber){
+    if (context.read<HomeAppProvider>().crmNumber == '') {
+      return crmNumber;
+    }
+    return context.read<HomeAppProvider>().crmNumber;
+  }
+
   Widget buildCollapsed(BuildContext context, Myself data) {
     return Padding(
       padding: const EdgeInsets.all(2),
@@ -65,7 +72,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                     const Icon(Icons.keyboard_arrow_down, color: Colors.white70),
                   ],
                 ),
-                Text('CRM ${data.profile.crm}', style: TextStyles.titleCrm),
+                Text('CRM ${selectCrmNumber(data.profile.crm)}', style: TextStyles.titleCrm),
               ],
             ),
           ),
@@ -102,7 +109,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               ],
             ),
             Text(
-              'CRM ${data.profile.crm}',
+              'CRM ${selectCrmNumber(data.profile.crm)}',
               style: TextStyles.subtitleHero,
             ),
             Text(
@@ -152,7 +159,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                 content: Column(mainAxisSize: MainAxisSize.min, children: [
                   TextButton(
                     onPressed: () async {
-                      image = await _picker.pickImage(source: ImageSource.camera, maxHeight: 700, maxWidth: 700);
+                      image = await _picker.pickImage(source: ImageSource.camera, maxHeight: 300, maxWidth: 300);
                       _imageToBase64(image);
                     },
                     child: Row(
@@ -170,7 +177,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   ),
                   TextButton(
                     onPressed: () async {
-                      image = await _picker.pickImage(source: ImageSource.gallery);
+                      image = await _picker.pickImage(source: ImageSource.gallery,maxWidth: 300, maxHeight: 300);
                       _imageToBase64(image);
                     },
                     child: Row(

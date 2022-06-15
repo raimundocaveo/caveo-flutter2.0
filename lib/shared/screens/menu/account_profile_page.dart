@@ -6,11 +6,13 @@ import '../../../support/components/continue_button.dart';
 import '../../../support/styles/colors/application_colors.dart';
 import '../../components/detail_row.dart';
 import '../../models/myself_model.dart';
+import '../../providers/home_app_provider.dart';
 import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
 import '../../utils/string_utils.dart';
 import '../../utils/validators.dart';
+import '../home/main_view.dart';
 
 class AccountProfilePage extends StatefulWidget {
   const AccountProfilePage({Key key}) : super(key: key);
@@ -42,10 +44,12 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
         submitProgress: true,
         onPressed: () {
           context.read<AuthService>().updateAccount(
-            crm: _controllerInputCrm.text,
-            phoneNumber: _controllerInputPhoneNumber.text,
-          );
-          Navigator.pop(context);
+                crm: _controllerInputCrm.text,
+                phoneNumber: _controllerInputPhoneNumber.text,
+              );
+          context.read<HomeAppProvider>().updateCrmNumber(_controllerInputCrm.text);
+          Navigator.pushAndRemoveUntil(
+              context, MaterialPageRoute(builder: (context) => const MainView()), (route) => false,);
         },
       );
     }
