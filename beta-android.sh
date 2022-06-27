@@ -1,1 +1,0 @@
-flutter build apk --release && cd android && fastlane beta
