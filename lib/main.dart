@@ -18,6 +18,6 @@ void main() async {
 
     runApp(const AppModule());
   }, (error, stack) {
-    return FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
   });
 }
