@@ -30,18 +30,18 @@ if (flutterVersionName == null) {
 }
 
 def keystoreProperties = new Properties()
-def keystorePropertiesFile = rootProject.file('key.properties')
+def keystorePropertiesFile = rootProject.file('keystore/key.properties')
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
-apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'com.android.application'
 apply plugin: 'com.google.gms.google-services'
 apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
 
 android {
-    compileSdkVersion 32
+    compileSdkVersion flutter.compileSdkVersion
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -53,28 +53,31 @@ android {
     }
 
     defaultConfig {
-        multiDexEnabled true
-        applicationId "br.com.caveo.app"
         minSdkVersion 19
-        targetSdkVersion 32
-        versionCode flutterVersionCode.toInteger()
+        multiDexEnabled true
         versionName flutterVersionName
+        applicationId "br.com.caveo.app"
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
     }
 
     signingConfigs {
         release {
             keyAlias keystoreProperties['keyAlias']
             keyPassword keystoreProperties['keyPassword']
-            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
             storePassword keystoreProperties['storePassword']
+            storeFile rootProject.file(keystoreProperties['storeFile'])
         }
     }
+
     buildTypes {
-        release {
+        debug {
             signingConfig signingConfigs.release
-            shrinkResources false
+        }
+        release {
             minifyEnabled false
-            //signingConfig signingConfigs.debug
+            shrinkResources false
+            signingConfig signingConfigs.release
         }
     }
 }
