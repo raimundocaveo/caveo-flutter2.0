@@ -38,7 +38,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     return context.read<HomeAppProvider>().urlAvatarImage;
   }
 
-  String selectCrmNumber(String crmNumber){
+  String selectCrmNumber(String crmNumber) {
     if (context.read<HomeAppProvider>().crmNumber == '') {
       return crmNumber;
     }
@@ -121,7 +121,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               style: TextStyles.subtitleHero,
             ),
             const Text(
-              'v1.0.15',
+              'v1.0.16',
               style: TextStyles.subtitle3,
             ),
           ],
@@ -130,7 +130,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     );
   }
 
-  void _imageToBase64(XFile file) async {
+  Future<void> _imageToBase64(XFile file) async {
     final filePath = File(file.path);
     final bytes = filePath.readAsBytesSync();
     final b64 = base64.encode(bytes);
@@ -138,7 +138,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     final struct = 'data:image/$format;base64,$b64';
 
     Navigator.pop(context);
-    ScaffoldMessenger.of(context).showSnackBar(ToastAlerts().alertMessage(message: 'Atualizando foto de perfil...', showIcon: false));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(ToastAlerts().alertMessage(message: 'Atualizando foto de perfil...', showIcon: false));
 
     final newUrl = await context.read<AuthService>().photoUploud('', struct);
 
@@ -177,7 +178,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   ),
                   TextButton(
                     onPressed: () async {
-                      image = await _picker.pickImage(source: ImageSource.gallery,maxWidth: 300, maxHeight: 300);
+                      image = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 300, maxHeight: 300);
                       _imageToBase64(image);
                     },
                     child: Row(
