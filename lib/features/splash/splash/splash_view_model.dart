@@ -1,38 +1,61 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'dart:io';
 
+import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../../shared/services/auth_service.dart';
 import '../../../shared/services/storage_service.dart';
+import '../../../support/utils/constants.dart';
 import '../use_cases/force_update_use_case.dart';
 import 'splash_view_controller.dart';
 
 class SplashViewModel extends SplashProtocol {
-  ForceUpdateUseCaseProtocol useCase;
+  ForceUpdateUseCaseProtocol forceUpdateUseCase;
 
-  SplashViewModel({@required this.useCase});
+  SplashViewModel({@required this.forceUpdateUseCase});
 
   @override
-  Future<void> verifyVersion(BuildContext context) async {
-    final storage = Provider.of<StorageService>(context, listen: false);
-    final String versionDevice = await storage.getValue(key: 'version');
-    String versionApi;
+  void updateToNewerVersion() {
+    final storeLink = Platform.isAndroid ? Constants.playStore : Constants.appStore;
 
-    useCase.execute(
-      success: (result) {
-        versionApi = result.version;
-        if (versionApi == versionDevice) onGetUpdateVersion(true);
-        onGetUpdateVersion(false);
-      },
-      failure: (error) {
-        onFailureVersion?.call(error);
-      },
-    );
+    launchUrl(Uri.parse(storeLink));
   }
 
   @override
-  Future<void> verifyFirstAcess(BuildContext context) async {
-    final storage = Provider.of<StorageService>(context, listen: false);
-    final bool showed = await storage.getValue(key: 'onboard_showed');
-    onGetIsFirstAccess(showed);
+  void verifyIfNeedToUpdate() {
+    PackageInfo.fromPlatform().then((info) {
+      forceUpdateUseCase.execute(
+        success: (minimumVersion) {
+          final currentVersion = info.version;
+          final isRequired = minimumVersion.isRequired;
+          final needToUpdate = isRequired && currentVersion != minimumVersion.versionNumber;
+
+          onSuccessGetMinimumVersion?.call(needToUpdate);
+        },
+        failure: (error) {
+          onFailureGetMinimumVersion?.call(error);
+        },
+      );
+    });
+  }
+
+  @override
+  void verifyIfIsFirstAccess(BuildContext context) {
+    final storage = context.read<StorageService>();
+
+    storage.getValue(key: 'is_first_access').then((isFirstAccess) {
+      onFinishedGetIsFirstAccess?.call(isFirstAccess ?? true);
+    });
+  }
+
+  @override
+  void verifyIfUserIsAuthenticated(BuildContext context) {
+    final authService = context.read<AuthService>();
+
+    authService.isAuthenticated().then((isAuthenticated) {
+      onFinishedGetIsAuthenticated?.call(isAuthenticated ?? false);
+    });
   }
 }

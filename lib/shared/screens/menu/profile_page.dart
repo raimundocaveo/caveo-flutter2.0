@@ -17,6 +17,10 @@ import '../clientes/clientes_list.dart';
 import 'account_profile_page.dart';
 
 class ProfilePage extends StatefulWidget {
+  static const String route = '/menu';
+
+  const ProfilePage({Key key}) : super(key: key);
+
   @override
   _ProfilePageState createState() => _ProfilePageState();
 }
@@ -35,7 +39,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Future<void> _doLogout(BuildContext context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
     await authService.logout();
-    await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => Login()), (r) => false);
+    await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
   }
 
   final List<dynamic> menuItens = [
@@ -73,8 +77,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Future<void> _onTapMenuItem(BuildContext context, Menu menu) async {
     switch (menu) {
       case Menu.MEUSDADOS:
-        await Navigator.push(
-            context, MaterialPageRoute(builder: (context) => const AccountProfilePage()));
+        await Navigator.push(context, MaterialPageRoute(builder: (context) => const AccountProfilePage()));
         break;
       case Menu.DADOSBANCARIOS:
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const BankView()));

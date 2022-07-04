@@ -1,16 +1,15 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_native_timezone/flutter_native_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../support/utils/mobile_router.dart';
 import '../../models/notification/custom_notification_model.dart';
-import '../../routes/app_routes.dart';
 
 class NotificationService {
-   FlutterLocalNotificationsPlugin localNotificationsPlugin;
-   AndroidNotificationDetails androidDetails;
-   IOSNotificationDetails iosDetails;
+  FlutterLocalNotificationsPlugin localNotificationsPlugin;
+  AndroidNotificationDetails androidDetails;
+  IOSNotificationDetails iosDetails;
 
   NotificationService() {
     localNotificationsPlugin = FlutterLocalNotificationsPlugin();
@@ -29,18 +28,18 @@ class NotificationService {
     );
   }
 
-   void _setupIOSDetails() {
-     iosDetails = const IOSNotificationDetails(
-         presentAlert: true,
-         presentBadge: true,
-         presentSound: true,
-         badgeNumber: 1,
-         subtitle: 'Caveo',
-         threadIdentifier: 'Caveo App',
-     );
-   }
+  void _setupIOSDetails() {
+    iosDetails = const IOSNotificationDetails(
+      presentAlert: true,
+      presentBadge: true,
+      presentSound: true,
+      badgeNumber: 1,
+      subtitle: 'Caveo',
+      threadIdentifier: 'Caveo App',
+    );
+  }
 
-  void _setupNotifications() async {
+  Future<void> _setupNotifications() async {
     await _setupTimezone();
     await _initializeNotifications();
   }
@@ -51,7 +50,7 @@ class NotificationService {
     tz.setLocalLocation(tz.getLocation(timeZoneName));
   }
 
-  void _initializeNotifications() async {
+  Future<void> _initializeNotifications() async {
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
     const ios = IOSInitializationSettings();
 
@@ -66,7 +65,7 @@ class NotificationService {
 
   void _onSelectNotification(String payload) {
     if (payload != null && payload.isNotEmpty) {
-      Navigator.of(AppRoutes.navigatorKey.currentContext).pushNamed(payload);
+      MobileRouter.navigatorKey?.currentState?.pushNamed(payload);
     }
   }
 
@@ -101,7 +100,7 @@ class NotificationService {
     );
   }
 
-  void checkForNotifications() async {
+  Future<void> checkForNotifications() async {
     final details = await localNotificationsPlugin.getNotificationAppLaunchDetails();
     if (details != null && details.didNotificationLaunchApp) {
       _onSelectNotification(details.payload);

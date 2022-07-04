@@ -1,25 +1,25 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../api/routes/force_update_routes.dart';
-import '../../../models/force_update.dart';
+import '../../../models/minimum_version.dart';
 
 typedef Failure = void Function(String error);
-typedef Success = void Function(ForceUpdate result);
+typedef Success = void Function(MinimumVersion minimumVersion);
 
 abstract class ForceUpdateUseCaseProtocol {
-  void execute({@required Success success, @required Failure failure});
+  void execute({Success success, Failure failure});
 }
 
 class ForceUpdateUseCase extends ForceUpdateUseCaseProtocol {
-  ForceUpdateRoutes api;
+  ForceUpdateRoutesProtocol routes;
 
-  ForceUpdateUseCase({@required this.api});
+  ForceUpdateUseCase({@required this.routes});
 
   @override
-  void execute({@required Success success, @required Failure failure}) {
-    api.update(
+  void execute({Success success, Failure failure}) {
+    routes.getMinimumVersion(
       success: (result) {
-        final forceUpdate = ForceUpdate.fromMap(result);
+        final forceUpdate = MinimumVersion.fromMap(result);
         success?.call(forceUpdate);
       },
       failure: (error) {

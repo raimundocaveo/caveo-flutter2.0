@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../support/utils/constants.dart';
 
-abstract class SplashViewModelProtocol {
-  void verifyVersion(BuildContext context);
-  void verifyFirstAcess(BuildContext context);
-}
+abstract class SplashViewModelProtocol {}
 
 class SplashView<ViewModel extends SplashViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;

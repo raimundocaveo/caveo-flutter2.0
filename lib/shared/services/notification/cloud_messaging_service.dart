@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/utils/mobile_router.dart';
 import '../../models/notification/custom_notification_model.dart';
-import '../../routes/app_routes.dart';
 import '../auth_service.dart';
 import 'notification_service.dart';
 
@@ -69,7 +69,7 @@ class CloudMessagingService {
     final String route = message.data['route'] ?? '';
     final String body = message.data['body'] ?? '';
     if (route.isNotEmpty && body.isNotEmpty) {
-      AppRoutes.navigatorKey?.currentState?.pushNamed(route, arguments: body);
+      MobileRouter.navigatorKey?.currentState?.pushNamed(route, arguments: body);
     }
   }
 }

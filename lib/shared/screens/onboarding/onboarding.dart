@@ -1,14 +1,16 @@
-import 'package:caveo/shared/components/gradient_button.dart';
-import 'package:caveo/shared/components/skip_button.dart';
-import 'package:caveo/shared/components/page_indicator.dart';
-import 'package:caveo/shared/screens/auth/login.dart';
-import 'package:caveo/shared/services/storage_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../components/gradient_button.dart';
+import '../../components/page_indicator.dart';
+import '../../components/skip_button.dart';
+import '../../services/storage_service.dart';
 import '../../utils/app_text_styles.dart';
+import '../auth/login.dart';
 
 class Onboarding extends StatefulWidget {
+  const Onboarding({Key key}) : super(key: key);
+
   @override
   OnboardingState createState() => OnboardingState();
 }
@@ -20,9 +22,7 @@ class OnboardingState extends State<Onboarding> {
   @override
   void initState() {
     super.initState();
-    _pageController = PageController(
-      initialPage: 0,
-    );
+    _pageController = PageController();
   }
 
   @override
@@ -37,19 +37,17 @@ class OnboardingState extends State<Onboarding> {
     });
   }
 
-  void goToMainView(BuildContext context) async {
+  Future<void> goToMainView(BuildContext context) async {
     final storage = Provider.of<StorageService>(context, listen: false);
-    await storage.setValue(key: "onboard_showed", value: true);
-    Navigator.pushReplacement(
-        context, MaterialPageRoute(builder: (context) => Login()));
+    await storage.setValue(key: 'is_first_access', value: false);
+    await Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const Login()));
   }
 
   void nextPage(BuildContext context) {
     if (currentIndex == 2) {
       goToMainView(context);
     } else {
-      _pageController.nextPage(
-          duration: Duration(milliseconds: 400), curve: Curves.easeInOutQuad);
+      _pageController.nextPage(duration: const Duration(milliseconds: 400), curve: Curves.easeInOutQuad);
     }
   }
 
@@ -82,29 +80,19 @@ class OnboardingState extends State<Onboarding> {
                 onPageChanged: onChangedFunction,
                 controller: _pageController,
                 children: <Widget>[
-                  buildOnboardingPage(
-                      context,
-                      "assets/onboarding_01.png",
-                      "Controle seus serviços",
-                      "Tome nota de todos os seus serviços e clientes. Chega de planilhas extensas!"),
-                  buildOnboardingPage(
-                      context,
-                      "assets/onboarding_02.png",
-                      "Acompanhe seu faturamento",
-                      "Veja os detalhes dos seus pagamentos e faturas mensais."),
-                  buildOnboardingPage(
-                      context,
-                      "assets/onboarding_03.png",
-                      "Bem-vindo ao Caveo",
-                      "Agora você pode ter toda a sua contabilidade na palma da mão."),
+                  buildOnboardingPage(context, 'assets/onboarding_01.png', 'Controle seus serviços',
+                      'Tome nota de todos os seus serviços e clientes. Chega de planilhas extensas!'),
+                  buildOnboardingPage(context, 'assets/onboarding_02.png', 'Acompanhe seu faturamento',
+                      'Veja os detalhes dos seus pagamentos e faturas mensais.'),
+                  buildOnboardingPage(context, 'assets/onboarding_03.png', 'Bem-vindo ao Caveo',
+                      'Agora você pode ter toda a sua contabilidade na palma da mão.'),
                 ],
               ),
             ),
             buildIndicatorRow(),
             GradientButton(
               sizeButtonHeight: 70,
-              child: const Text("Continuar",
-                  style: TextStyles.labelButtonText),
+              child: const Text('Continuar', style: TextStyles.labelButtonText),
               startColor: Theme.of(context).primaryColor,
               endColor: Theme.of(context).colorScheme.secondary,
               onPressed: () {
@@ -130,9 +118,7 @@ class OnboardingState extends State<Onboarding> {
             children: [
               Text(title, style: TextStyles.titleLogin.copyWith(fontSize: 20)),
               const SizedBox(height: 16),
-              Text(body,
-                  textAlign: TextAlign.center,
-                  style: TextStyles.labelReviews)
+              Text(body, textAlign: TextAlign.center, style: TextStyles.labelReviews)
             ],
           ),
         ),

@@ -16,6 +16,6 @@ class ApiHost {
   static Future<Map<String, dynamic>> get sessionHeaders async {
     final accessToken = 'Bearer ${await AuthService.accessToken()}';
 
-    return <String, dynamic>{'Autorization': accessToken};
+    return <String, dynamic>{'Authorization': accessToken};
   }
 }
