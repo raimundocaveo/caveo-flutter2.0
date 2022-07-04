@@ -11,7 +11,7 @@ import 'shared/app_module.dart';
 void main() async {
   await runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    await Firebase.initializeApp(name: 'caveo', options: DefaultFirebaseOptions.currentPlatform);
 
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
     if (kDebugMode) await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false);
