@@ -5,17 +5,13 @@ import '../../../shared/screens/home/main_view.dart';
 import '../../../shared/screens/onboarding/onboarding.dart';
 import '../../../support/components/update_dialog.dart';
 import 'splash_view.dart';
+import 'splash_view_model.dart';
 
 abstract class SplashProtocol extends SplashViewModelProtocol {
-  void Function(String error) onFailureGetMinimumVersion;
-  void Function(bool needToUpdate) onSuccessGetMinimumVersion;
-  void Function(bool isFirstAccess) onFinishedGetIsFirstAccess;
-  void Function(bool isAuthenticated) onFinishedGetIsAuthenticated;
+  void Function(AppState state) onSuccessVerifyAppState;
 
   void updateToNewerVersion();
-  void verifyIfNeedToUpdate();
-  void verifyIfIsFirstAccess(BuildContext context);
-  void verifyIfUserIsAuthenticated(BuildContext context);
+  void verifyAppState(BuildContext context);
 }
 
 class SplashViewController<ViewModel extends SplashProtocol> extends StatefulWidget {
@@ -32,7 +28,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
   @override
   void initState() {
     _bind();
-    widget.viewModel.verifyIfNeedToUpdate();
+    widget.viewModel.verifyAppState(context);
     super.initState();
   }
 
@@ -42,31 +38,19 @@ class _SplashViewControllerState extends State<SplashViewController> {
   }
 
   void _bind() {
-    widget.viewModel.onSuccessGetMinimumVersion = (needToUpdate) {
-      if (needToUpdate) {
-        _showNeedToUpdateAlert();
-      } else {
-        widget.viewModel.verifyIfUserIsAuthenticated(context);
-      }
-    };
-
-    widget.viewModel.onFailureGetMinimumVersion = (_) {
-      _showErrorDialog();
-    };
-
-    widget.viewModel.onFinishedGetIsFirstAccess = (isFirstAccess) {
-      if (isFirstAccess) {
-        _pushReplacementTo(const Onboarding());
-      } else {
-        _pushReplacementTo(const Login());
-      }
-    };
-
-    widget.viewModel.onFinishedGetIsAuthenticated = (isAuthenticated) {
-      if (isAuthenticated) {
-        _pushReplacementTo(const MainView());
-      } else {
-        widget.viewModel.verifyIfIsFirstAccess(context);
+    widget.viewModel.onSuccessVerifyAppState = (appState) {
+      switch (appState) {
+        case AppState.isFirstAccess:
+          _pushReplacementTo(const Onboarding());
+          break;
+        case AppState.needToSignIn:
+          _pushReplacementTo(const Login());
+          break;
+        case AppState.authenticated:
+          _pushReplacementTo(const MainView());
+          break;
+        case AppState.needToUpdate:
+          _showNeedToUpdateAlert();
       }
     };
   }
@@ -82,27 +66,6 @@ class _SplashViewControllerState extends State<SplashViewController> {
       context: context,
       barrierDismissible: false,
       builder: (context) => UpdateDialog(action: widget.viewModel.updateToNewerVersion),
-    );
-  }
-
-  void _showErrorDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Atenção'),
-          content: const Text(
-            'Não foi possível estabelecer uma conexão com os nossos servidores. Tente novamente mais tarde',
-          ),
-          actions: [
-            TextButton(
-              child: const Text('Ok'),
-              onPressed: () => widget.viewModel.verifyIfUserIsAuthenticated(context),
-            ),
-          ],
-        );
-      },
     );
   }
 }
