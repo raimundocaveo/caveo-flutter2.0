@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'app_widget.dart';
+import 'caveo_app.dart';
 import 'providers/analytics_filter_provider.dart';
 import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';

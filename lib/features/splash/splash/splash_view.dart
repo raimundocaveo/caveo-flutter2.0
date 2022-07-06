@@ -1,27 +1,28 @@
 import 'package:flutter/material.dart';
 
-class Splash extends StatefulWidget {
-  @override
-  _SplashState createState() => _SplashState();
-}
+import '../../../support/utils/constants.dart';
 
-class _SplashState extends State<Splash> {
+abstract class SplashViewModelProtocol {}
+
+class SplashView<ViewModel extends SplashViewModelProtocol> extends StatelessWidget {
+  final ViewModel viewModel;
+
+  const SplashView({Key key, @required this.viewModel}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        child: Center(child: Image.asset(Constants.caveoIconPath)),
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.bottomLeft,
             end: Alignment.topRight,
+            begin: Alignment.bottomLeft,
             colors: [
               Theme.of(context).primaryColor,
               Theme.of(context).colorScheme.secondary,
             ],
           ),
-        ),
-        child: Center(
-          child: Image(image: AssetImage('assets/caveo_icon.png')),
         ),
       ),
     );

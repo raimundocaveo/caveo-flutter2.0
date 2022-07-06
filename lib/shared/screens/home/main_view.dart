@@ -1,4 +1,3 @@
-import 'package:caveo/shared/screens/tributos/tributos_list.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,14 +7,15 @@ import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
-import '../../routes/app_routes.dart';
 import '../../services/notification/cloud_messaging_service.dart';
 import '../../services/notification/notification_service.dart';
 import '../../utils/check_function.dart';
 import '../dashboard/faturamento_dashboard_card.dart';
 import '../faturas/fatura_main.dart';
 import '../forms/empresa/empresa_form.dart';
+import '../menu/profile_page.dart';
 import '../servicos/servicos_main.dart';
+import '../tributos/tributos_list.dart';
 
 class MainView extends StatefulWidget {
   const MainView({Key key}) : super(key: key);
@@ -71,7 +71,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     InkWell(
                       child: const UserProfileWidget(expanded: false),
                       onTap: () {
-                        Navigator.pushNamed(context, AppRoutes.menu);
+                        Navigator.pushNamed(context, ProfilePage.route);
                         CheckFunctions.logoutUserIfNotAuthenticated(context);
                       },
                     ),
@@ -102,7 +102,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                               onPressed: () async {
                                 final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                                 if (checkHasCompanySet) {
-                                  await Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaMain()));
+                                  await Navigator.push(
+                                      context, MaterialPageRoute(builder: (context) => const FaturaMain()));
                                 } else {
                                   await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
                                 }
