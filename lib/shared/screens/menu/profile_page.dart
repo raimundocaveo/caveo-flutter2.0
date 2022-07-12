@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/wallet/wallet/wallet_view_controller.dart';
+import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/styles/colors/application_colors.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
@@ -25,7 +27,7 @@ class ProfilePage extends StatefulWidget {
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu { MEUSDADOS, DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE }
+enum Menu { MEUSDADOS, DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE, WALLET }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
@@ -46,6 +48,7 @@ class _ProfilePageState extends State<ProfilePage> {
     {'label': 'Minha conta', 'icon': Icons.person_sharp, 'menu': Menu.MEUSDADOS},
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
     {'label': 'Dados bancários', 'icon': Icons.attach_money, 'menu': Menu.DADOSBANCARIOS},
+    {'label': 'Meus Documentos', 'icon': Icons.folder, 'menu': Menu.WALLET},
     {'label': 'Me ajuda', 'icon': Icons.help_outline, 'menu': Menu.SUPORTE},
     {'label': 'Encerrar sessão', 'icon': CaveoIcons.sair, 'menu': Menu.SAIR},
   ];
@@ -75,6 +78,8 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Future<void> _onTapMenuItem(BuildContext context, Menu menu) async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+
     switch (menu) {
       case Menu.MEUSDADOS:
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const AccountProfilePage()));
@@ -83,8 +88,7 @@ class _ProfilePageState extends State<ProfilePage> {
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const BankView()));
         break;
       case Menu.SUPORTE:
-        final supportTools = Provider.of<AuthService>(context, listen: false);
-        await supportTools.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
+        await authService.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
         break;
       case Menu.CLIENTES:
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const ClientesList()));
@@ -92,6 +96,16 @@ class _ProfilePageState extends State<ProfilePage> {
       case Menu.SAIR:
         await _showExitDialog(context);
         break;
+      case Menu.WALLET:
+        final myself = await authService.myself();
+        final hasNotLink = myself.docUser == null && myself.docEnterprise == null;
+
+        if (hasNotLink) {
+          showEmptyLinkDialog();
+          return;
+        } else {
+          await Navigator.pushNamed(context, WalletViewController.route);
+        }
     }
   }
 
@@ -167,6 +181,20 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
       ),
       bottomNavigationBar: const BottomAppBarCaveo(setMain: false),
+    );
+  }
+
+  void showEmptyLinkDialog() {
+    showModalBottomSheet(
+      context: context,
+      builder: (_) {
+        return DialogConfirmMessage(
+            title: 'Sessão de documentos indisponível',
+            subtitle: 'Os documentos ainda não foram cadastrados',
+            textButtonConfirm: 'Voltar',
+            buttonInable: true,
+            onPressed: () => Navigator.pop(context));
+      },
     );
   }
 }
