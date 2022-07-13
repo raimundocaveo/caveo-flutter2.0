@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../shared/services/auth_service.dart';
 
 class ApiHost {
-  static String get versionPath => 'v1';
+  static String get versionPath => 'v2';
 
   static String get baseURL {
     if (kDebugMode) {
