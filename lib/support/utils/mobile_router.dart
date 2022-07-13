@@ -12,7 +12,11 @@ class MobileRouter {
   static const String initialRoute = SplashViewController.route;
   static final Map<String, WidgetBuilder> routes = {
     SplashViewController.route: (_) => SplashFactory.splash(),
-    WalletViewController.route: (_) => WalletFactory.wallet(),
+    WalletViewController.route: (context) {
+      final driveUrl = ModalRoute.of(context).settings.arguments;
+
+      return WalletFactory.wallet(driveUrl);
+    },
     // TODO(Tiburcio): Refactor legacy routes
     '/menu': (_) => ProfilePage(),
     '/home': (_) => const MainView(),

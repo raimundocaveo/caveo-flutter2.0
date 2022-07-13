@@ -102,9 +102,8 @@ class _ProfilePageState extends State<ProfilePage> {
 
         if (hasNotLink) {
           showEmptyLinkDialog();
-          return;
         } else {
-          await Navigator.pushNamed(context, WalletViewController.route);
+          await Navigator.pushNamed(context, WalletViewController.route, arguments: myself.docUser);
         }
     }
   }
@@ -189,11 +188,12 @@ class _ProfilePageState extends State<ProfilePage> {
       context: context,
       builder: (_) {
         return DialogConfirmMessage(
-            title: 'Sessão de documentos indisponível',
-            subtitle: 'Os documentos ainda não foram cadastrados',
-            textButtonConfirm: 'Voltar',
-            buttonInable: true,
-            onPressed: () => Navigator.pop(context));
+          buttonEnable: true,
+          textButtonConfirm: 'Voltar',
+          onPressed: () => Navigator.pop(context),
+          title: 'Sessão de documentos indisponível',
+          subtitle: 'Os documentos ainda não foram cadastrados',
+        );
       },
     );
   }

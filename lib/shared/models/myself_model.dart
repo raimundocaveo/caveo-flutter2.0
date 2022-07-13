@@ -24,8 +24,8 @@ class Myself extends Model {
     phoneNumber = json['telefone'];
     contadorTributosPendentes = json['tributos_pendentes'].toString();
     email = json['email'];
-    docUser = json['docuser'] ?? '';
-    docEnterprise = json['docuenterprise'] ?? '';
+    docUser = json['docUser'];
+    docEnterprise = json['docEnterprise'];
     profile = json['profile'] != null ? new UsuarioPerfil.fromJson(json['profile']) : null;
     empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
   }

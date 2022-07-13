@@ -4,8 +4,9 @@ import 'wallet_view.dart';
 
 abstract class WalletProtocol extends WalletViewModelProtocol {}
 
-class WalletViewController extends StatefulWidget {
-  final WalletProtocol viewModel;
+class WalletViewController<ViewModel extends WalletProtocol> extends StatefulWidget {
+  final ViewModel viewModel;
+
   static const String route = '/wallet';
 
   const WalletViewController({Key key, @required this.viewModel}) : super(key: key);
@@ -17,6 +18,6 @@ class WalletViewController extends StatefulWidget {
 class _WalletViewControllerState extends State<WalletViewController> {
   @override
   Widget build(BuildContext context) {
-    return WalletViewController(viewModel: widget.viewModel);
+    return WalletView(viewModel: widget.viewModel);
   }
 }
