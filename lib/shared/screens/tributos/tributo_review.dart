@@ -1,16 +1,16 @@
 import 'dart:convert';
 
-import 'package:caveo/shared/components/dots_separator.dart';
-import 'package:caveo/shared/components/page_container.dart';
-import 'package:caveo/shared/components/rounded_button.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/tributo_model.dart';
-import 'package:caveo/shared/utils/alert_utils.dart';
-import 'package:caveo/shared/utils/clipboard_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../../components/dots_separator.dart';
+import '../../components/page_container.dart';
+import '../../components/rounded_button.dart';
+import '../../icons/caveo_icons_icons.dart';
+import '../../models/tributo_model.dart';
+import '../../utils/alert_utils.dart';
 import '../../utils/app_text_styles.dart';
+import '../../utils/clipboard_utils.dart';
 import '../../utils/date_format_utils.dart';
 import '../../utils/launch_url.dart';
 
@@ -23,7 +23,7 @@ class TributoReview extends StatelessWidget {
   Widget build(BuildContext context) {
     _buildTributeArgs(context);
     return PageContainer(
-      pageTitle: "Dados do boleto",
+      pageTitle: 'Dados do boleto',
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
@@ -44,7 +44,7 @@ class TributoReview extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
-            children: [
+            children: const [
               Icon(CaveoIcons.money, size: 20, color: Color(0xFF93979E)),
               SizedBox(
                 width: 8,
@@ -56,7 +56,7 @@ class TributoReview extends StatelessWidget {
             ],
           ),
           Text(
-            'R\$ ${tributo.valor}',
+            'R\$ ${tributo.value}',
             style: TextStyles.labelDestaqueValor,
           ),
         ],
@@ -71,7 +71,7 @@ class TributoReview extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
-            children: [
+            children: const [
               Icon(CaveoIcons.archive_text, size: 20, color: Color(0xFF93979E)),
               SizedBox(
                 width: 8,
@@ -85,7 +85,7 @@ class TributoReview extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 8.0),
             child: Text(
-              tributo.codigoBoleto,
+              tributo.billCode,
               style: TextStyles.labelReviewResult,
             ),
           ),
@@ -95,22 +95,18 @@ class TributoReview extends StatelessWidget {
   }
 
   Widget _buildInformations(BuildContext context) {
-    List<Widget> rows = [_buildValorLine(), _buildDotedLine(context)];
+    final rows = <Widget>[_buildValorLine(), _buildDotedLine(context)];
 
-    if (tributo?.cnpjBeneficiario != '') {
-      rows.add(_buildLine(context, icon: CaveoIcons.suitcase, title: "CNPJ", value: tributo.cnpjBeneficiario ?? ""));
+    if (tributo?.issuer != null) {
+      rows.add(_buildLine(context, icon: CaveoIcons.bank, title: 'Emissor', value: tributo.issuer));
     }
 
-    if (tributo?.emissor != null) {
-      rows.add(_buildLine(context, icon: CaveoIcons.bank, title: "Emissor", value: tributo.emissor));
-    }
-
-    if (tributo?.emissor != null) {
+    if (tributo?.issuer != null) {
       rows.add(_buildLine(context,
-          icon: CaveoIcons.calendar, title: "Vencimento", value: DateFormatUtils.yMd(tributo.vencimento)));
+          icon: CaveoIcons.calendar, title: 'Vencimento', value: DateFormatUtils.yMd(tributo.deadline)));
     }
 
-    if (tributo?.codigoBoleto != null) {
+    if (tributo?.billCode != null) {
       rows.add(_buildBoletoLine());
     }
 
@@ -122,46 +118,46 @@ class TributoReview extends StatelessWidget {
   }
 
   Widget _buildActionButtons(BuildContext context) {
-    List<Widget> buttons = [];
+    final buttons = <Widget>[];
 
-    if (tributo.codigoBoleto != null) {
+    if (tributo.billCode != null) {
       buttons.add(
         RoundedButton(
-            label: "Copiar código de barras",
+            label: 'Copiar código de barras',
             flat: true,
             leftIcon: const Icon(Icons.copy),
             onPressed: () {
               try {
-                ClipboardUtils.copy(tributo.codigoBoleto);
+                ClipboardUtils.copy(tributo.billCode);
                 AlertUtils.notifySuccess(
                   context: context,
-                  message: "Código de barras copiado.",
+                  message: 'Código de barras copiado.',
                 );
-              } on Exception catch (e) {
+              } on Exception {
                 AlertUtils.notifySuccess(
                   context: context,
-                  message: "Erro ao copiar o código de barras.",
+                  message: 'Erro ao copiar o código de barras.',
                 );
               }
             }),
       );
 
-      buttons.add(SizedBox(height: 16));
+      buttons.add(const SizedBox(height: 16));
     }
 
-    if (tributo.arquivo != '') {
+    if (tributo.file != '') {
       buttons.add(
         RoundedButton(
-          label: "Gerar boleto",
+          label: 'Gerar boleto',
           onPressed: () async {
-            await LaunchUrl.launchInBrowser(tributo.arquivo);
+            await LaunchUrl.launchInBrowser(tributo.file);
           },
         ),
       );
     }
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
       child: Column(
         children: buttons,
       ),
@@ -169,13 +165,13 @@ class TributoReview extends StatelessWidget {
   }
 
   Widget _buildLine(BuildContext context, {IconData icon, String title, String value}) {
-    Color grayColor = Color(0xFF93979E);
+    const grayColor = Color(0xFF93979E);
 
-    List<Widget> children = [];
+    final children = <Widget>[];
 
     children.add(
       Padding(
-        padding: EdgeInsets.only(right: 0),
+        padding: const EdgeInsets.only(),
         child: Icon(
           icon ?? Icons.home,
           color: grayColor,
@@ -215,7 +211,7 @@ class TributoReview extends StatelessWidget {
     );
 
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+      margin: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
       child: Row(
         children: children,
       ),

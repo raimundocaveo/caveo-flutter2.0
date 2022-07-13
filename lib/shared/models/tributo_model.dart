@@ -1,59 +1,39 @@
-import '../utils/currency_format.dart';
 import 'model.dart';
 
 class Tributo extends Model {
-  String id;
-  String mes;
-  String valor;
-  int ano;
-  String cnpjBeneficiario;
-  String codigoBoleto;
-  String vencimento;
-  String emissor;
-  String arquivo;
-  bool situacaoPagamentoMedico;
-
-  Tributo(
-      {this.id,
-      this.mes,
-      this.valor,
-      this.ano,
-      this.cnpjBeneficiario,
-      this.codigoBoleto,
-      this.vencimento,
-      this.emissor,
-      this.arquivo,
-      this.situacaoPagamentoMedico});
-
-  String get valorFormatado {
-    return CurrencyFormat.money(double.parse(valor));
-  }
+  String month;
+  String value;
+  String year;
+  String billCode;
+  String deadline;
+  String issuer;
+  String file;
+  bool isEnterprisePaymentVerified;
 
   Tributo.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
-    mes = json['mes'];
-    ano = json['ano'];
-    valor = json['valor'];
-    emissor = json['emissor'];
-    arquivo = json['arquivo'];
-    vencimento = json['vencimento'];
-    cnpjBeneficiario = json['cnpj_beneficiario'];
-    codigoBoleto = json['codigo_boleto'];
-    situacaoPagamentoMedico = json['situacao_pagamento_medico'];
+    month = json['month'];
+    year = json['year'];
+    value = json['value'].toString();
+    issuer = json['issuer'];
+    file = json['file'];
+    deadline = json['deadline'];
+    billCode = json['billCode'];
+    isEnterprisePaymentVerified = json['enterprisePaymentVerified'];
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = id;
-    data['mes'] = mes;
-    data['ano'] = ano;
-    data['valor'] = valor;
-    data['emissor'] = emissor;
-    data['arquivo'] = arquivo;
-    data['vencimento'] = vencimento;
-    data['cnpj_beneficiario'] = cnpjBeneficiario;
-    data['codigo_boleto'] = codigoBoleto;
-    data['situacao_pagamento_medico'] = situacaoPagamentoMedico;
-    return data;
+    return <String, dynamic>{
+      'id': id,
+      'month': month,
+      'year': year,
+      'value': value,
+      'issuer': issuer,
+      'file': file,
+      'deadline': deadline,
+      'billCode': billCode,
+      'enterprisePaymentVerified': isEnterprisePaymentVerified,
+    };
   }
 }

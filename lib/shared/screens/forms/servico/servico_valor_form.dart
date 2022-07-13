@@ -97,7 +97,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
               Icon(CaveoIcons.clientes, size: 18),
               SizedBox(width: 4),
               Text(
-                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.nome, 3),
+                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.name, 3),
                 style: TextStyles.subtitle2,
               ),
               const SizedBox(width: 12.0),
@@ -129,12 +129,12 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         child: Row(
           children: [
             Icon(
-              TipoIcons.icon[widget.servico.tipo.descricao],
+              TipoIcons.icon[widget.servico.tipo.description],
               size: 16.0,
               color: Theme.of(context).colorScheme.secondary,
             ),
             const SizedBox(width: 8.0),
-            Text(widget.servico.tipo.descricao,
+            Text(widget.servico.tipo.description,
                 style: TextStyles.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary)),
           ],
         ),

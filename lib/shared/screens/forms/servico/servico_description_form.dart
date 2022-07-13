@@ -31,7 +31,6 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   final _formKey = GlobalKey<FormState>();
   final fieldController = TextEditingController();
 
-
   @override
   void dispose() {
     fieldController.dispose();
@@ -87,12 +86,12 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                           child: Row(
                             children: [
                               Icon(
-                                TipoIcons.icon[widget.servico.tipo.descricao],
+                                TipoIcons.icon[widget.servico.tipo.description],
                                 size: 16,
                                 color: ApplicationColors.baseBlue02,
                               ),
                               const SizedBox(width: 8),
-                              Text(widget.servico.tipo.descricao,
+                              Text(widget.servico.tipo.description,
                                   style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02)),
                             ],
                           ),
@@ -106,7 +105,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                       const Icon(CaveoIcons.clientes, size: 18),
                       const SizedBox(width: 4),
                       Text(
-                        StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.nome, 2),
+                        StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.name, 2),
                         style: TextStyles.subtitle2,
                       ),
                       const SizedBox(width: 12),
@@ -150,7 +149,6 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     );
   }
 
-
   void submit() {
     final tempServico = widget.servico;
     tempServico.descricao = fieldController.text;
@@ -160,7 +158,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
     if (widget.editMode) {
       Navigator.pop(context, fieldController.text);
     } else {
-      switch (widget.servico.tipo.descricao) {
+      switch (widget.servico.tipo.description) {
         case 'Convênio':
           Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: tempServico)));
           break;

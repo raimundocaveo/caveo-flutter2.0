@@ -1,22 +1,22 @@
-import 'package:caveo/shared/components/cnpj_detalhes.dart';
-import 'package:caveo/shared/models/cep_info_model.dart';
-import 'package:caveo/shared/models/cliente_model.dart';
-import 'package:caveo/shared/models/cnpj_info_model.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/services/cliente_service.dart';
-import 'package:caveo/shared/services/ferramenta_service.dart';
-import 'package:caveo/shared/services/http_entity_service.dart';
-import 'package:caveo/shared/utils/alert_utils.dart';
-import 'package:caveo/shared/utils/fieldset.dart';
-import 'package:caveo/shared/mixins/form_progress_wizard.dart';
-import 'package:caveo/shared/utils/input.dart';
-import 'package:caveo/shared/utils/validators.dart';
-import 'package:flushbar/flushbar.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../components/cnpj_detalhes.dart';
+import '../../../mixins/form_progress_wizard.dart';
+import '../../../models/cep_info_model.dart';
+import '../../../models/cliente_model.dart';
+import '../../../models/cnpj_info_model.dart';
+import '../../../repositories/query_parameters.dart';
+import '../../../services/cliente_service.dart';
+import '../../../services/ferramenta_service.dart';
+import '../../../utils/alert_utils.dart';
 import '../../../utils/app_text_styles.dart';
+import '../../../utils/fieldset.dart';
+import '../../../utils/input.dart';
+import '../../../utils/validators.dart';
 
 //TODO : Refatorar isso
 
@@ -29,7 +29,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   TextEditingController documentoController;
   TextEditingController nomeResponsavelController;
   TextEditingController telefoneController;
-  TextEditingController emailController;
+  TextEditingController financialEmailController;
   TextEditingController cepController;
   TextEditingController numeroController;
   TextEditingController complementoController;
@@ -38,7 +38,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   String documento;
   String nomeResponsavel;
   String telefone;
-  String email;
+  String financialEmail;
   String cep;
   String numero;
   String complemento;
@@ -64,7 +64,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     documentoController = TextEditingController();
     nomeResponsavelController = TextEditingController();
     telefoneController = TextEditingController();
-    emailController = TextEditingController();
+    financialEmailController = TextEditingController();
     cepController = TextEditingController();
     numeroController = TextEditingController();
     complementoController = TextEditingController();
@@ -77,7 +77,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   List<Function(BuildContext context)> getDefaultWidgets() {
-    List<Function(BuildContext context)> widgets = [
+    final widgets = <Function(BuildContext context)>[
       (context) => _buildDocumentField(context),
       (context) => _buildComplementoField(context),
       (context) => _buildEmailField(context),
@@ -100,7 +100,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   List<Function(BuildContext context)> getCEPMissingWidgets() {
-    List<Function(BuildContext context)> defaultPages = getDefaultWidgets();
+    final defaultPages = getDefaultWidgets();
     defaultPages.insert(
       documento.length == 11 ? 1 : 2,
       (context) => _buildCEPField(context),
@@ -119,7 +119,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
   @override
   Future<bool> isValidForm({int index}) async {
-    Function validateCEP = () async {
+    final Function validateCEP = () async {
       try {
         final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
         final responseCep = await ferramentaService.consultarCEP(cep);
@@ -167,42 +167,41 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   @override
-  void onFormSubmit(BuildContext context) async {
-    Flushbar loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Cadastrando cliente');
+  Future<void> onFormSubmit(BuildContext context) async {
+    final loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Cadastrando cliente');
 
-    Cliente cliente = Cliente();
+    final cliente = Cliente();
 
     cliente.importCNPJResult(cnpjInfo);
-    cliente.financeiroNome = nomeResponsavel;
-    cliente.financeiroEmail = email;
-    cliente.financeiroTelefone = telefone;
-    cliente.email = email;
-    cliente.telefone = telefone;
-    cliente.tipoPessoa = 'JURIDICA';
+    cliente.financialName = nomeResponsavel;
+    cliente.financialEmail = financialEmail;
+    cliente.financialPhone = telefone;
+    cliente.phone = telefone;
+    cliente.personKind = 'JURIDICA';
     cliente.importCEPResult(cepInfo);
-    cliente.numeroDocumento = documento;
-    cliente.numero = numero;
-    cliente.complemento = complemento;
-    cliente.inscricaoMunicipal = inscricaoMunicipal;
+    cliente.documentNumber = documento;
+    cliente.number = numero;
+    cliente.complement = complemento;
+    cliente.municipalRegistration = inscricaoMunicipal;
 
     final service = Provider.of<ClienteService>(context, listen: false);
 
-    loadingBar..show(context);
+    unawaited(loadingBar.show(context));
     try {
-      HttpEntityResponse response = await service.create(cliente, autoCommit: true);
-      Map<String, dynamic> filterParams = {};
-      QueryParameters params = QueryParameters(params: filterParams);
+      final response = await service.create(cliente, autoCommit: true);
+      final filterParams = <String, dynamic>{};
+      final params = QueryParameters(params: filterParams);
       if (response.ok) {
         setState(() {
           loadingBar.dismiss();
         });
         service.refresh(params: params);
-        await Future.delayed(Duration(seconds: 1));
+        await Future.delayed(const Duration(seconds: 1));
         Navigator.pop(context);
       }
     } catch (e) {
       print(e);
-      loadingBar.dismiss();
+      await loadingBar.dismiss();
       notifyFailure(context, 'Não foi possível cadastrar o cliente');
     }
   }
@@ -229,7 +228,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   @override
-  void onStepSubmit(BuildContext context, {int index}) async {
+  Future<void> onStepSubmit(BuildContext context, {int index}) async {
     final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
     if (index == 0) {
       if (documento.length == 14) {
@@ -257,7 +256,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.only(bottom: 16),
             child: Text('Confirme seus dados',
                 style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold)),
           ),
@@ -336,7 +335,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             padding: const EdgeInsets.symmetric(vertical: 12.0),
             child: Text(cepInfo.toReadableAddress()),
           ),
-          Text('Digite o número', textAlign: TextAlign.left, style: TextStyles.titleLogin),
+          const Text('Digite o número', textAlign: TextAlign.left, style: TextStyles.titleLogin),
           ClearableInput(
             labelText: '',
             onCleared: () {
@@ -350,8 +349,8 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
               });
             },
           ),
-          SizedBox(height: 24.0),
-          Text('Digite o complemento', textAlign: TextAlign.left, style: TextStyles.titleLogin),
+          const SizedBox(height: 24.0),
+          const Text('Digite o complemento', textAlign: TextAlign.left, style: TextStyles.titleLogin),
           ClearableInput(
             onCleared: () {
               complementoController.clear();
@@ -376,7 +375,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         labelText: '',
         hint: 'nome@email.com',
         keyboardType: TextInputType.emailAddress,
-        controller: emailController,
+        controller: financialEmailController,
         validator: (String value) {
           if (value.isEmpty) {
             return 'Digite o email';
@@ -388,8 +387,8 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         },
         onSaved: (String value) async {
           setState(() {
-            email = value.trim();
-            validResponse = Validator.isEmail(email);
+            financialEmail = value.trim();
+            validResponse = Validator.isEmail(financialEmail);
           });
         },
       ),
@@ -478,22 +477,23 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     return 'Cadastro de cliente';
   }
 
-  _showFormErrorDialog(BuildContext context, String title, String content) {
-    return showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-              title: Text(title),
-              content: Text(content),
-              actions: [
-                TextButton(
-                  style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
-                  child: Text('OK'),
-                  // color: Theme.of(context).primaryColor,
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                )
-              ],
-            ));
+  void _showFormErrorDialog(BuildContext context, String title, String content) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(content),
+        actions: [
+          TextButton(
+            style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
+            child: const Text('OK'),
+            // color: Theme.of(context).primaryColor,
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          )
+        ],
+      ),
+    );
   }
 }

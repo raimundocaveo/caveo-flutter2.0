@@ -31,7 +31,7 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text(widget.cliente.nome, style: TextStyles.appbarText),
+        title: Text(widget.cliente.name, style: TextStyles.appbarText),
         actions: <Widget>[
           IconButton(
             onPressed: () => _showModelMessageDialog(service),
@@ -45,22 +45,22 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
           children: [
             DetailRow(
               title: 'Nome',
-              body: widget.cliente.nome,
+              body: widget.cliente.name,
               icon: Icons.person,
             ),
             DetailRow(
               title: 'Endereço',
-              body: widget.cliente.endereco(),
+              body: widget.cliente.address(),
               icon: Icons.location_pin,
             ),
             DetailRow(
               title: 'Email',
-              body: widget.cliente.email,
+              body: widget.cliente.financialEmail,
               icon: Icons.email,
             ),
             DetailRow(
               title: 'JURIDICA',
-              body: CNPJ.format(widget.cliente.numeroDocumento),
+              body: CNPJ.format(widget.cliente.documentNumber),
               icon: Icons.receipt,
             )
           ],

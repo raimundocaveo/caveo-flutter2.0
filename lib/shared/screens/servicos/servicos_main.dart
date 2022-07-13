@@ -15,7 +15,7 @@ import '../forms/servico/servico_tipo_form.dart';
 import 'servicos_list.dart';
 
 class ServicosMain extends StatefulWidget {
-  ServicosMain({Key key}) : super(key: key);
+  const ServicosMain({Key key}) : super(key: key);
 
   @override
   ServicosMainState createState() => ServicosMainState();
@@ -31,7 +31,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 0.0, top: 12.0),
+        padding: const EdgeInsets.only(top: 12.0),
         child: FloatingActionButton(
           child: const Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
@@ -45,7 +45,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text(
+        title: const Text(
           'Serviços',
           style: TextStyles.appbarText,
         ),
@@ -67,11 +67,11 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         future: service.fetchPorMes(),
         builder: (context, AsyncSnapshot<List<ServicosPorMes>> snapshot) {
           if (snapshot.hasData) {
-            List<ServicosPorMes> items = snapshot.data;
+            final items = snapshot.data;
             if (items.isNotEmpty) {
               return RefreshIndicator(
                 onRefresh: () async {
-                  await service.refresh();
+                  service.refresh();
                 },
                 child: _buildServicoButtonList(items),
               );
@@ -79,7 +79,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
               return EmptyState(
                 message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
                 onRefresh: () async {
-                  await service.refresh();
+                  service.refresh();
                 },
               );
             }
@@ -104,7 +104,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         future: service.fetchRecentes(),
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
-            List<Servico> items = snapshot.data;
+            final items = snapshot.data;
             if (items.isNotEmpty) {
               return _buildServicoRecentesList(items);
             }
@@ -136,10 +136,16 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataFormatada,
-          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente.nome, 2),
+          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente.name, 2),
           onPressed: () {
-            Navigator.push(
-                context, MaterialPageRoute(builder: (context) => ServicoReview(servico: item, enableSubmit: false, enableEdit: true,)));
+            Navigator.push(context, MaterialPageRoute(
+              builder: (context) {
+                return ServicoReview(
+                  servico: item,
+                  enableEdit: true,
+                );
+              },
+            ));
           },
         );
 
@@ -173,8 +179,8 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
                 context,
                 MaterialPageRoute(
                   builder: (context) => ServicosList(filterParams: {
-                    'data_before': item.firstDayOfMonthFormatted,
-                    'data_after': item.lastDayOfMonthFormatted,
+                    'dateEnd': item.lastDayOfMonthFormatted,
+                    'dateStart': item.firstDayOfMonthFormatted,
                   }),
                 ),
               );

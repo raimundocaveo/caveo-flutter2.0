@@ -100,15 +100,13 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
   }
 
   void nextStep(BuildContext context, double valor) {
-    Fatura fatura = widget.fatura;
-    fatura.valorServicos = valor;
+    var fatura = widget.fatura;
+    fatura.total = valor;
 
     Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaObservacoesForm(fatura: fatura)));
   }
 
-  double _removeCurrencyPattern(String value){
+  double _removeCurrencyPattern(String value) {
     return double.tryParse(value.replaceRange(0, 3, '').replaceAll('.', '').replaceAll(',', '.')) ?? 0;
   }
-
 }
-

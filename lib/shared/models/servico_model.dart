@@ -1,18 +1,19 @@
-import 'package:caveo/shared/models/cliente_model.dart';
-import 'package:caveo/shared/models/empresa_model.dart';
-import 'package:caveo/shared/models/model.dart';
-import 'package:caveo/shared/models/subtipo_model.dart';
-import 'package:caveo/shared/models/tipo_model.dart';
-import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:intl/intl.dart';
 
-enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO, PREVISTO, NAO_PRESTADO}
+import '../utils/date_format_utils.dart';
+import 'cliente_model.dart';
+import 'empresa_model.dart';
+import 'model.dart';
+import 'subtipo_model.dart';
+import 'tipo_model.dart';
+
+enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO, PREVISTO, NAO_PRESTADO }
 
 class Servico extends Model {
+  @override
   String id;
   String createdAt;
   String updatedAt;
-  String deletedAt;
   String descricao;
   String observacoes;
   String data;
@@ -38,7 +39,6 @@ class Servico extends Model {
       this.status,
       this.createdAt,
       this.updatedAt,
-      this.deletedAt,
       this.descricao,
       this.observacoes,
       this.data,
@@ -57,61 +57,48 @@ class Servico extends Model {
   }
 
   Servico.fromJson(Map<String, dynamic> json) {
+    if (json['service_subtype'] != null) json['service_subtype']['type'] = json['service_type'];
+
     id = json['id'].toString();
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
-    deletedAt = json['deleted_at'];
-    descricao = json['descricao'];
-    cor = json['cor_referencia'];
-    previsto = json['previsto'];
-    status = json['status_fatura'];
-    valorServico = json['valor'] != null ? double.parse(json['valor'].toString()) : 0.0;
-    observacoes = json['observacoes'];
-    data = json['data'];
-    paciente = json['nome_paciente'];
-    isFaturado = json['is_faturado'] == 1 ? true : false;
-    empresa = json['empresa'] != null ? Empresa.fromJson(json['empresa']) : null;
-    cliente = json['cliente'] != null ? Cliente.fromJson(json['cliente']) : null;
-    tipo = json['tipo'] != null ? Tipo.fromJson(json['tipo']) : null;
-    subtipo = json['subtipo'] != null ? Subtipo.fromJson(json['subtipo']) : null;
+    cor = json['color'];
+    status = json['status'];
+    descricao = json['description'];
+    data = json['date'];
+    observacoes = json['observation'];
+    paciente = json['patientName'];
+    cliente = json['client'] != null ? Cliente.fromJson(json['client']) : null;
+    tipo = json['service_type'] != null ? Tipo.fromJson(json['service_type']) : null;
+    isFaturado = json['invoiceFinished'];
+    valorServico = json['total'] != null ? double.parse(json['total'].toString()) : 0.0;
+    empresa = json['enterprise'] != null ? Empresa.fromJson(json['enterprise']) : null;
+    subtipo = json['service_subtype'] != null ? Subtipo.fromJson(json['service_subtype']) : null;
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['id'] = id;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
-    data['deleted_at'] = deletedAt;
-    data['previsto'] = previsto;
-    data['descricao'] = descricao;
-    data['status_fatura'] = status;
-    data['observacoes'] = observacoes;
-    data['data'] = this.data;
-    data['is_faturado'] = isFaturado;
-    data['cor_referencia'] = cor;
-    data['valor'] = valorServico;
-    data['nome_paciente'] = paciente;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
 
-    if (cliente != null) {
-      data['id_cliente'] = cliente.id;
-      data['cliente_id'] = cliente.id;
+    data['scheduled'] = previsto;
 
-    }
-    if (tipo != null) {
-      data['id_tipo'] = tipo.id;
-      data['tipo_id'] = tipo.id;
+    data['description'] = descricao;
+    data['status'] = status;
+    data['observation'] = observacoes;
+    data['date'] = this.data;
+    data['invoiceFinished'] = isFaturado;
+    data['color'] = cor;
+    data['total'] = valorServico;
+    data['patientName'] = paciente;
 
-    }
-    if (subtipo != null) {
-      data['id_subtipo'] = subtipo.id;
-      data['subtipo_id'] = subtipo.id;
+    if (tipo != null) data['serviceTypeId'] = tipo.id;
+    if (cliente != null) data['clientId'] = cliente.id;
+    if (empresa != null) data['enterpriseId'] = empresa.id;
+    if (subtipo != null) data['serviceSubtypeId'] = subtipo.id;
 
-    }
-    if (empresa != null) {
-      data['id_empresa'] = empresa.id;
-      data['empresa_id'] = empresa.id;
-
-    }
     data.removeWhere((key, value) => value == null);
     return data;
   }
@@ -125,8 +112,8 @@ class ServicosPorMes {
   ServicosPorMes({this.month, this.total});
 
   ServicosPorMes.fromJson(Map<String, dynamic> json) {
-    year = json['ano'].toString();
-    month = json['mes'].toString().padLeft(2, '0');
+    year = json['year'].toString();
+    month = json['month'].toString().padLeft(2, '0');
     total = json['total'];
   }
 
@@ -143,7 +130,7 @@ class ServicosPorMes {
   }
 
   String _formatDate(DateTime dateTime) {
-    return DateFormat("yyyy-MM-dd").format(dateTime).toString();
+    return DateFormat('yyyy-MM-dd').format(dateTime).toString();
   }
 
   String get firstDayOfMonthFormatted {
@@ -163,11 +150,11 @@ class ServicosPorMes {
   }
 
   String get formattedTotal {
-    return "$total serviços cadastrados";
+    return '$total serviços cadastrados';
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['month'] = month;
     data['total'] = total;
     return data;

@@ -1,4 +1,5 @@
-import 'package:flushbar/flushbar.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
@@ -12,7 +13,6 @@ import '../../../models/empresa_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/empresa_service.dart';
 import '../../../services/ferramenta_service.dart';
-import '../../../services/http_entity_service.dart';
 import '../../../utils/alert_utils.dart';
 import '../../../utils/app_text_styles.dart';
 import '../../../utils/fieldset.dart';
@@ -27,8 +27,7 @@ class EmpresaForm extends StatefulWidget {
   _EmpresaFormState createState() => _EmpresaFormState();
 }
 
-class _EmpresaFormState extends State<EmpresaForm>
-    with TickerProviderStateMixin, FormProgressWizard {
+class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin, FormProgressWizard {
   TextEditingController documentoController;
   TextEditingController nomeResponsavelController;
   TextEditingController telefoneController;
@@ -37,7 +36,6 @@ class _EmpresaFormState extends State<EmpresaForm>
   TextEditingController numeroController;
   TextEditingController complementoController;
   TextEditingController inscricaoMunicipalController;
-
 
   String documento;
   String nomeResponsavel;
@@ -55,11 +53,9 @@ class _EmpresaFormState extends State<EmpresaForm>
 
   final cnpjFormatter = MaskTextInputFormatter(mask: '##.###.###/####-##', filter: {'#': RegExp(r'[0-9]')});
 
-  final cepFormatter = MaskTextInputFormatter(
-      mask: '#####-###', filter: {'#': RegExp(r'[0-9]')});
+  final cepFormatter = MaskTextInputFormatter(mask: '#####-###', filter: {'#': RegExp(r'[0-9]')});
 
-  final phoneFormatter = MaskTextInputFormatter(
-      mask: '(##) #########', filter: {'#': RegExp(r'[0-9]')});
+  final phoneFormatter = MaskTextInputFormatter(mask: '(##) #########', filter: {'#': RegExp(r'[0-9]')});
 
   final checkChar = RegExp(r'[a-zA-Z]+');
   final checkNum = RegExp(r'[0-9]+');
@@ -75,15 +71,14 @@ class _EmpresaFormState extends State<EmpresaForm>
     numeroController = TextEditingController();
     complementoController = TextEditingController();
     inscricaoMunicipalController = TextEditingController();
-
-
   }
+
   Future<void> _checkSession(BuildContext context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
     final auth = await authService.isAuthenticated();
-    if(!auth){
+    if (!auth) {
       await authService.logout();
-      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => Login()), (r) => false);
+      await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
     }
   }
 
@@ -94,7 +89,7 @@ class _EmpresaFormState extends State<EmpresaForm>
   }
 
   List<Function(BuildContext context)> getDefaultWidgets() {
-    List<Function(BuildContext context)> widgets = [
+    final widgets = <Function(BuildContext context)>[
       (context) => _buildDocumentField(context),
       (context) => _buildTelefoneField(context),
     ];
@@ -115,7 +110,7 @@ class _EmpresaFormState extends State<EmpresaForm>
   }
 
   List<Function(BuildContext context)> getCEPMissingWidgets() {
-    List<Function(BuildContext context)> defaultPages = getDefaultWidgets();
+    final defaultPages = getDefaultWidgets();
     defaultPages.insert(
       documento?.length == 11 ? 1 : 2,
       (context) => _buildCEPField(context),
@@ -134,18 +129,16 @@ class _EmpresaFormState extends State<EmpresaForm>
 
   @override
   Future<bool> isValidForm({int index}) async {
-    Function validateCEP = () async {
+    final Function validateCEP = () async {
       try {
-        final ferramentaService =
-            Provider.of<FerramentaService>(context, listen: false);
+        final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
         final responseCep = await ferramentaService.consultarCEP(cep);
         setState(() {
           cepInfo = responseCep;
         });
         return true;
       } catch (e) {
-        _showFormErrorDialog(
-            context, 'Erro ao validar CEP', 'Digite um CEP válido');
+        _showFormErrorDialog(context, 'Erro ao validar CEP', 'Digite um CEP válido');
         return false;
       }
     };
@@ -153,8 +146,7 @@ class _EmpresaFormState extends State<EmpresaForm>
     switch (index) {
       case 0:
         if (documento.length == 14) {
-          final ferramentaService =
-              Provider.of<FerramentaService>(context, listen: false);
+          final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
           final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
           setState(() {
             cnpjInfo = responseCNPJ;
@@ -190,38 +182,35 @@ class _EmpresaFormState extends State<EmpresaForm>
   }
 
   @override
-  void onFormSubmit(BuildContext context) async {
-    Flushbar loadingBar = AlertUtils.notifyLoading(
-        title: 'Aguarde', message: 'Cadastrando empresa');
+  Future<void> onFormSubmit(BuildContext context) async {
+    final loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Cadastrando empresa');
 
-    Empresa empresa = Empresa.fromJson({});
+    final empresa = Empresa.fromJson({});
 
-    empresa.telefone = telefone ?? '';
-    empresa.tipoPessoa = 'JURIDICA';
+    empresa.phone = telefone ?? '';
+    empresa.personKind = 'JURIDICA';
     empresa.importCNPJResult(cnpjInfo);
     empresa.importCEPResult(cepInfo);
-    empresa.numero = numero;
-    empresa.complemento = complemento;
-    empresa.numeroDocumento = documento;
-    empresa.inscricaoMunicipal = inscricaoMunicipal;
+    empresa.number = numero;
+    empresa.complement = complemento;
+    empresa.documentNumber = documento;
+    empresa.municipalRegistration = inscricaoMunicipal;
     empresa.email = email;
-    empresa.telefone = telefone;
+    empresa.phone = telefone;
 
     final service = Provider.of<EmpresaService>(context, listen: false);
 
-    loadingBar..show(context);
+    unawaited(loadingBar.show(context));
     try {
-      HttpEntityResponse response =
-          await service.create(empresa, autoCommit: true);
+      final response = await service.create(empresa, autoCommit: true);
       if (response.ok) {
         setState(() {
           loadingBar.dismiss();
         });
-        Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => EmpresaSucesso()));
+        await Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => EmpresaSucesso()));
       }
     } catch (e) {
-      loadingBar.dismiss();
+      await loadingBar.dismiss();
       notifyFailure(context, 'Não foi possível cadastrar a empresa');
     }
   }
@@ -238,7 +227,7 @@ class _EmpresaFormState extends State<EmpresaForm>
   }
 
   @override
-  void onStepSubmit(BuildContext context, {int index}) async {
+  Future<void> onStepSubmit(BuildContext context, {int index}) async {
     final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
     if (index == 0) {
       if (documento.length == 14) {
@@ -251,9 +240,7 @@ class _EmpresaFormState extends State<EmpresaForm>
           } else {
             cepRequired = true;
           }
-        } catch (e) {
-
-        }
+        } catch (e) {}
       } else {
         cepRequired = true;
       }
@@ -266,12 +253,11 @@ class _EmpresaFormState extends State<EmpresaForm>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.only(bottom: 16),
-            child: Text('Confirme seus dados',
-                style: Theme.of(context)
-                    .textTheme
-                    .headline6
-                    .copyWith(fontWeight: FontWeight.bold)),
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Text(
+              'Confirme seus dados',
+              style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold),
+            ),
           ),
           CNPJDetalhes(
             cnpjInfo: cnpjInfo,
@@ -312,11 +298,10 @@ class _EmpresaFormState extends State<EmpresaForm>
           ),
         ),
         Align(
-            alignment: Alignment.centerRight,
-            child: SkipButton(onPressed: () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (context) => MainView()));
-            }),
+          alignment: Alignment.centerRight,
+          child: SkipButton(onPressed: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => const MainView()));
+          }),
         ),
       ],
     );
@@ -359,10 +344,10 @@ class _EmpresaFormState extends State<EmpresaForm>
             padding: const EdgeInsets.symmetric(vertical: 12.0),
             child: Text(cepInfo?.toReadableAddress() ?? '...'),
           ),
-          Text(
+          const Text(
             'Digite o número',
             textAlign: TextAlign.left,
-              style: TextStyles.titleLogin,
+            style: TextStyles.titleLogin,
           ),
           ClearableInput(
             labelText: '',
@@ -377,8 +362,8 @@ class _EmpresaFormState extends State<EmpresaForm>
               });
             },
           ),
-          SizedBox(height: 24.0),
-          Text(
+          const SizedBox(height: 24.0),
+          const Text(
             'Digite o complemento',
             textAlign: TextAlign.left,
             style: TextStyles.titleLogin,
@@ -492,23 +477,25 @@ class _EmpresaFormState extends State<EmpresaForm>
     return 'Cadastro da Empresa';
   }
 
-  _showFormErrorDialog(BuildContext context, String title, String content) {
-    return showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-              title: Text(title),
-              content: Text(content),
-              actions: [
-                TextButton(
-                  style: TextButton.styleFrom(
-                      primary: Theme.of(context).primaryColor),
-                  child: Text('OK', style: TextStyles.labelLightButton,),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                )
-              ],
+  void _showFormErrorDialog(BuildContext context, String title, String content) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(content),
+        actions: [
+          TextButton(
+            style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
+            child: const Text(
+              'OK',
+              style: TextStyles.labelLightButton,
             ),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          )
+        ],
+      ),
     );
   }
 }

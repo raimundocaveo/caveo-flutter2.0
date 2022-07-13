@@ -1,14 +1,14 @@
-import 'package:caveo/shared/models/cliente_model.dart';
-import 'package:caveo/shared/models/empresa_model.dart';
-import 'package:caveo/shared/models/forma_recebimento.dart';
-import 'package:caveo/shared/models/meio_pagamento.dart';
-import 'package:caveo/shared/models/model.dart';
-import 'package:caveo/shared/models/nota_fiscal_modal.dart';
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/utils/currency_format.dart';
-import 'package:caveo/shared/utils/date_format_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
+import '../utils/currency_format.dart';
+import '../utils/date_format_utils.dart';
+import 'cliente_model.dart';
+import 'empresa_model.dart';
+import 'forma_recebimento.dart';
+import 'meio_pagamento.dart';
+import 'model.dart';
+import 'servico_model.dart';
 
 enum FaturaStatus {
   TODOS,
@@ -32,78 +32,38 @@ class FaturaStyle {
 }
 
 class Fatura extends Model {
-  String id;
   String createdAt;
   String updatedAt;
-  String deletedAt;
-  String assinante;
-  Empresa empresa;
-  Cliente cliente;
+  Empresa enterprise;
+  Cliente client;
   String status;
-  String descricao;
-  double valorServicos;
-  String itemListaServico;
-  String codigoTributarioMunicipio;
-  String codigoCnae;
+  String description;
+  double total;
+  String cnaeCode;
   FormaRecebimento formaRecebimento;
   MeioPagamento meioPagamento;
-  String dataEmissao;
-  String dataVencimento;
-  String dataPagamento;
-  String observacoes;
-  String motivo;
+  String issueDate;
+  String payday;
+  String observation;
+  String cancellationReason;
   bool efetiva;
   int servicosCount;
   String formaRecebimentoId;
-  String empresaId;
-  String clienteId;
+  String enterpriseId;
+  String clientId;
   String meioPagamentoId;
   List<Servico> servicos;
-  String arquivoXml;
-  String arquivoPdf;
+  String xmlFile;
+  String pdfFile;
 
-  Fatura({
-    this.id,
-    this.createdAt,
-    this.updatedAt,
-    this.deletedAt,
-    this.assinante,
-    this.empresa,
-    this.cliente,
-    this.status,
-    this.descricao,
-    this.valorServicos,
-    this.itemListaServico,
-    this.codigoTributarioMunicipio,
-    this.codigoCnae,
-    this.formaRecebimento,
-    this.meioPagamento,
-    this.dataEmissao,
-    this.dataVencimento,
-    this.dataPagamento,
-    this.observacoes,
-    this.motivo,
-    this.efetiva,
-    this.servicosCount,
-    this.formaRecebimentoId,
-    this.empresaId,
-    this.clienteId,
-    this.meioPagamentoId,
-    this.servicos,
-    this.arquivoXml,
-    this.arquivoPdf,
-  });
+  Fatura();
 
   String get dataEmissaoFormatada {
-    return DateFormatUtils.yMMMMd(dataEmissao);
-  }
-
-  String get dataVencimentoFormatada {
-    return DateFormatUtils.yMMMMd(dataVencimento);
+    return DateFormatUtils.yMMMMd(issueDate);
   }
 
   String get valorServicosFormatado {
-    return CurrencyFormat.money(valorServicos);
+    return CurrencyFormat.money(total);
   }
 
   String get formattedCountServicos {
@@ -123,7 +83,7 @@ class Fatura extends Model {
   }
 
   int get servicosLength {
-    return servicosCount != null ? servicosCount : (servicos != null ? servicos.length : 0);
+    return servicosCount ?? (servicos != null ? servicos.length : 0);
   }
 
   bool get isPendente {
@@ -141,7 +101,7 @@ class Fatura extends Model {
   }
 
   String get mensagemError {
-    return isError ? motivo : null;
+    return isError ? cancellationReason : null;
   }
 
   FaturaStatus get statusEnum {
@@ -193,17 +153,17 @@ class Fatura extends Model {
   FaturaStyle get style {
     switch (statusEnum) {
       case FaturaStatus.FATURADO:
-        return FaturaStyle(icon: Icons.check_circle, color: Color(0xFF12C869));
+        return FaturaStyle(icon: Icons.check_circle, color: const Color(0xFF12C869));
       case FaturaStatus.FATURAMENTO_SOLICITADO:
-        return FaturaStyle(icon: Icons.query_builder_sharp, color: Color(0xFFFFBB00));
+        return FaturaStyle(icon: Icons.query_builder_sharp, color: const Color(0xFFFFBB00));
       case FaturaStatus.CANCELAMENTO_SOLICITADO:
-        return FaturaStyle(icon: Icons.remove_circle, color: Color(0xFF77869E));
+        return FaturaStyle(icon: Icons.remove_circle, color: const Color(0xFF77869E));
       case FaturaStatus.CANCELADO:
-        return FaturaStyle(icon: Icons.remove_circle, color: Color(0xFF39404A));
+        return FaturaStyle(icon: Icons.remove_circle, color: const Color(0xFF39404A));
       case FaturaStatus.ERRO_FATURAMENTO:
       case FaturaStatus.ERRO_CANCELAMENTO:
       case FaturaStatus.ERRO:
-        return FaturaStyle(icon: Icons.error, color: Color(0xFFDF5060));
+        return FaturaStyle(icon: Icons.error, color: const Color(0xFFDF5060));
       case FaturaStatus.TODOS:
       case FaturaStatus.NAO_FATURADO:
       default:
@@ -215,103 +175,72 @@ class Fatura extends Model {
     id = json['id'].toString();
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
-    deletedAt = json['deleted_at'];
-    // assinante = json['assinante'];
-    empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
-    cliente = json['cliente'] != null ? new Cliente.fromJson(json['cliente']) : null;
+    enterprise = json['enterprise'] != null ? Empresa.fromJson(json['enterprise']) : null;
+    client = json['client'] != null ? Cliente.fromJson(json['client']) : null;
     status = json['status'];
-    descricao = json['descricao'];
-    valorServicos =
-        double.tryParse(json['valor_servicos'].toString()); // is double ? temp : double.parse(temp.toString())
-    codigoTributarioMunicipio = json['codigo_tributario_municipio'];
-    codigoCnae = json['codigo_cnae'];
-    formaRecebimento =
-        json['forma_recebimento'] != null ? new FormaRecebimento.fromJson(json['forma_recebimento']) : null;
-    meioPagamento = json['meio_pagamento'] != null ? new MeioPagamento.fromJson(json['meio_pagamento']) : null;
-    dataEmissao = json['data_emissao'];
-    dataVencimento = json['data_vencimento'];
-    dataPagamento = json['data_pagamento'];
-    observacoes = json['observacoes'];
-    motivo = json['motivo'];
-    efetiva = json['efetiva'] == 1 ? true : false;
+    description = json['description'];
+    total = double.tryParse(json['total'].toString());
+    cnaeCode = json['cnaeCode'];
+    xmlFile = json['xmlFile'];
+    pdfFile = json['pdfFile'];
+    issueDate = json['issueDate'];
+    payday = json['payday'];
+    observation = json['observation'];
+    clientId = json['clientId'].toString();
+    enterpriseId = json['enterpriseId'].toString();
+    cancellationReason = json['cancellationReason'];
+
+    // TODO(Tiburcio): Remover apos confirmação de que não será realmente utilizado
     servicosCount = json['servicos_count'];
-    formaRecebimentoId = json['id_forma_recebimento'].toString();
-    empresaId = json['id_empresa'].toString();
-    clienteId = json['id_cliente'].toString();
     meioPagamentoId = json['id_meio_pagamento'].toString();
-    if (json['servicos'] != null) {
+    formaRecebimentoId = json['id_forma_recebimento'].toString();
+    meioPagamento = json['meio_pagamento'] != null ? MeioPagamento.fromJson(json['meio_pagamento']) : null;
+    formaRecebimento = json['forma_recebimento'] != null ? FormaRecebimento.fromJson(json['forma_recebimento']) : null;
+
+    if (json['services'] != null) {
       servicos = <Servico>[];
-      json['servicos'].forEach((v) {
-        servicos.add(new Servico.fromJson(v));
+      json['services'].forEach((v) {
+        v.addAll({'client': json['client'], 'enterprise': json['enterprise']});
+        servicos.add(Servico.fromJson(v));
       });
     }
-    //notaFiscal = json['nota_fiscal'] != null ? new NotaFiscal.fromJson(json['nota_fiscal']) : null;
-    arquivoXml = json['arquivo_xml'];
-    arquivoPdf = json['arquivo_pdf'];
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['deleted_at'] = this.deletedAt;
-    data['assinante'] = this.assinante;
+    final data = <String, dynamic>{};
+    data['id'] = id;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['status'] = status;
+    data['description'] = description;
+    data['total'] = total;
+    data['cnaeCode'] = cnaeCode;
+    data['issueDate'] = issueDate;
+    data['payday'] = payday;
+    data['observation'] = observation;
+    data['cancellationReason'] = cancellationReason;
+    data['pdfFile'] = pdfFile;
+    data['xmlFile'] = xmlFile;
+    if (servicos != null) data['servicesIds'] = servicos.map((v) => v.id).toList();
 
-    if (this.empresa != null) {
-      data['empresa'] = this.empresa.toJson();
-      data['empresa_id'] = this.empresa.id;
+    if (enterprise != null) {
+      data['enterpriseId'] = enterprise.id;
     } else {
-      data['empresa_id'] = this.empresaId;
+      data['enterpriseId'] = enterpriseId;
     }
 
-    if (this.cliente != null) {
-      data['cliente'] = this.cliente.toJson();
-      data['cliente_id'] = this.cliente.id;
+    if (client != null) {
+      data['clientId'] = client.id;
     } else {
-      data['cliente_id'] = this.clienteId;
+      data['clientId'] = clientId;
     }
-
-    data['status'] = this.status;
-    data['descricao'] = this.descricao;
-    data['valor_servicos'] = this.valorServicos;
-    data['item_lista_servico'] = this.itemListaServico;
-    data['codigo_tributario_municipio'] = this.codigoTributarioMunicipio;
-    data['codigo_cnae'] = this.codigoCnae;
-
-    if (this.formaRecebimento != null) {
-      data['forma_recebimento'] = this.formaRecebimento.toJson();
-      data['forma_recebimento_id'] = this.formaRecebimento.id;
-    } else {
-      data['forma_recebimento_id'] = this.formaRecebimentoId;
-    }
-
-    if (this.meioPagamento != null) {
-      data['meio_pagamento'] = this.meioPagamento.toJson();
-      data['meio_pagamento'] = this.meioPagamento.id;
-    } else {
-      data['meio_pagamento_id'] = this.meioPagamentoId;
-    }
-
-    data['data_emissao'] = this.dataEmissao;
-    data['data_vencimento'] = this.dataVencimento;
-    data['data_pagamento'] = this.dataPagamento;
-    data['observacoes'] = this.observacoes;
-    data['motivo'] = this.motivo;
-    data['efetiva'] = this.efetiva;
-    data['servicos_count'] = this.servicosCount;
-    if (this.servicos != null) {
-      data['servicos'] = this.servicos.map((v) => v.toJson()).toList();
-    }
-    data['arquivo_pdf'] = this.arquivoPdf;
-    data['arquivo_xml'] = this.arquivoXml;
 
     return data;
   }
 }
 
-class FaturasPorMes extends Model{
-
+class FaturasPorMes extends Model {
   String mes;
   String ano;
   int total;
@@ -350,7 +279,7 @@ class FaturasPorMes extends Model{
   }
 
   DateTime get lastDayOfMonth {
-    return new DateTime(firstDayOfMonth.year, firstDayOfMonth.month + 1, 0);
+    return DateTime(firstDayOfMonth.year, firstDayOfMonth.month + 1, 0);
   }
 
   String _formatDate(DateTime dateTime) {
@@ -381,11 +310,12 @@ class FaturasPorMes extends Model{
     return CurrencyFormat.money(valor);
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['mes'] = this.mes;
-    data['total'] = this.total;
-    data['valor'] = this.valor;
+    final data = <String, dynamic>{};
+    data['mes'] = mes;
+    data['total'] = total;
+    data['valor'] = valor;
     return data;
   }
 }

@@ -141,19 +141,17 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                     ),
                   ),
                   Expanded(
-                      child: RefreshIndicator(
-                          onRefresh: () async {
-                            await service.refresh(params: params);
-                          },
-                          child: buildClienteButtonList(snapshot, service))),
+                    child: RefreshIndicator(
+                      child: buildClienteButtonList(snapshot, service),
+                      onRefresh: () async => service.refresh(params: params),
+                    ),
+                  ),
                 ],
               );
             } else {
               return EmptyState(
+                onRefresh: () async => service.refresh(params: params),
                 message: 'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
-                onRefresh: () async {
-                  await service.refresh(params: params);
-                },
               );
             }
           } else {
@@ -172,8 +170,8 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
         return Padding(
           padding: const EdgeInsets.all(8),
           child: ClienteButton(
-            nome: snapshot.data[index].nome,
-            descricao: snapshot.data[index].tipoPessoaDescricao,
+            nome: snapshot.data[index].name,
+            descricao: snapshot.data[index].personKindDescription,
             onPressed: () {
               if (widget.onSelected != null) {
                 widget.onSelected(snapshot.data[index]);

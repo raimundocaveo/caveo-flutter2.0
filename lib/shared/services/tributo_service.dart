@@ -1,20 +1,26 @@
-import 'package:caveo/shared/models/tributo_model.dart';
-import 'package:caveo/shared/repositories/apiclient.dart';
-import 'package:caveo/shared/repositories/query_parameters.dart';
-import 'package:caveo/shared/services/http_entity_service.dart';
+import '../models/tributo_model.dart';
+import '../repositories/apiclient.dart';
+import '../repositories/query_parameters.dart';
+import 'http_entity_service.dart';
 
 class TributoService extends HttpEntityService<Tributo> {
-  TributoService({ApiClient client})
-      : super(client: client, resource: "/tributos");
+  TributoService({ApiClient client}) : super(client: client, resource: '/tributos');
 
   QueryParameters params;
 
+  @override
   Tributo fromJson(Map<String, dynamic> json) {
     return Tributo.fromJson(json);
   }
 
+  @override
+  Future<void> fetch(QueryParameters params) async {
+    state = await fetchLessDataBody(params: params);
+    if (state.isNotEmpty) notifyListeners();
+  }
+
   void removeAll() {
-    this.state = null;
+    state = null;
     notifyListeners();
   }
 }

@@ -64,7 +64,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
             flexibleSpace: Container(
               decoration: CaveoGradients.baseGradient(context),
             ),
-            title: Text(
+            title: const Text(
               'Faturar',
               style: TextStyles.appbarText,
             ),
@@ -96,7 +96,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
   }
 
   Widget listBuilder(FaturaService service, FaturaStatus status) {
-    Map<String, dynamic> paramsMap = {};
+    var paramsMap = <String, dynamic>{};
 
     switch (status) {
       case FaturaStatus.TODOS:
@@ -127,17 +127,17 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
         break;
     }
 
-    QueryParameters params = _prepareQueryParams(paramsMap);
+    var params = _prepareQueryParams(paramsMap);
 
     return FutureBuilder<List<Fatura>>(
-        future: service.fetchData(params: params),
+        future: service.fetchLessDataBody(params: params),
         builder: (context, AsyncSnapshot<List<Fatura>> snapshot) {
           if (snapshot.hasData) {
-            List<Fatura> items = snapshot.data;
+            var items = snapshot.data;
             if (items.isNotEmpty) {
               return RefreshIndicator(
                 onRefresh: () async {
-                  await service.refresh(params: params);
+                  service.refresh(params: params);
                 },
                 child: _buildServicoButtonList(snapshot, items),
               );
@@ -145,7 +145,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
               return EmptyState(
                 message: 'Parece que você ainda não cadastrou nenhuma fatura. Cadastre algum fatura para começar.',
                 onRefresh: () async {
-                  await service.refresh(params: params);
+                  service.refresh(params: params);
                 },
               );
             }

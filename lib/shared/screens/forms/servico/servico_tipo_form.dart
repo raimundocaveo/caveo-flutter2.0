@@ -42,20 +42,16 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
         future: service.list(params: QueryParameters()),
         builder: (context, AsyncSnapshot<List<Tipo>> snapshot) {
           if (snapshot.hasData) {
-            List<Tipo> items = service.state;
+            final items = service.state;
             if (items.isNotEmpty) {
               return RefreshIndicator(
-                onRefresh: () async {
-                  await service.refresh();
-                },
+                onRefresh: () async => service.refresh(),
                 child: _buildTipoButtonList(snapshot, service),
               );
             } else {
               return EmptyState(
+                onRefresh: () async => service.refresh(),
                 message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
-                onRefresh: () async {
-                  await service.refresh();
-                },
               );
             }
           } else if (snapshot.hasError) {
@@ -76,15 +72,15 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
         itemCount: snapshot.data.length,
         itemBuilder: (BuildContext context, int index) {
           return TipoButton(
-            icon: TipoIcons.icon[service.state[index].descricao],
-            descricao: service.state[index].descricao,
+            icon: TipoIcons.icon[service.state[index].description],
+            descricao: service.state[index].description,
             onPressed: () async {
               if (widget.editMode) {
                 Navigator.pop(context, service.state[index]);
               } else {
                 widget.servico ??= Servico();
                 widget.servico.tipo = service.state[index];
-                _servicoDelegate(service.state[index].descricao);
+                await _servicoDelegate(service.state[index].description);
               }
             },
           );
@@ -102,17 +98,17 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
     if (typeService == 'Plantão') {
       await Navigator.push(context, MaterialPageRoute(builder: (context) => CalendarView(servico: widget.servico)));
     } else {
-      _showDatePicker(context);
+      await _showDatePicker(context);
     }
   }
 
-  void _showDatePicker(BuildContext context) async {
+  Future<void> _showDatePicker(BuildContext context) async {
     final datetime = await showDatePicker(
-      locale: Locale('pt'),
+      locale: const Locale('pt'),
       helpText: ('Confirme a data'),
       context: context,
       initialDate: DateTime.now(),
-      firstDate: DateTime(2020, 1),
+      firstDate: DateTime(2020),
       lastDate: DateTime(2030),
     );
 
