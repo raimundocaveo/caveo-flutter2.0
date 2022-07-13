@@ -11,6 +11,8 @@ import '../../../support/utils/constants.dart';
 import '../use_cases/force_update_use_case.dart';
 import 'splash_view_controller.dart';
 
+enum AppState { authenticated, isFirstAccess, needToSignIn, needToUpdate }
+
 class SplashViewModel extends SplashProtocol {
   ForceUpdateUseCaseProtocol forceUpdateUseCase;
 
@@ -24,7 +26,7 @@ class SplashViewModel extends SplashProtocol {
   }
 
   @override
-  void verifyIfNeedToUpdate() {
+  void verifyAppState(BuildContext context) {
     PackageInfo.fromPlatform().then((info) {
       forceUpdateUseCase.execute(
         success: (minimumVersion) {
@@ -32,30 +34,40 @@ class SplashViewModel extends SplashProtocol {
           final isRequired = minimumVersion.isRequired;
           final needToUpdate = isRequired && currentVersion != minimumVersion.versionNumber;
 
-          onSuccessGetMinimumVersion?.call(needToUpdate);
+          if (needToUpdate) {
+            onSuccessVerifyAppState?.call(AppState.needToUpdate);
+          } else {
+            _verifyIfUserIsAuthenticated(context);
+          }
         },
         failure: (error) {
-          onFailureGetMinimumVersion?.call(error);
+          _verifyIfUserIsAuthenticated(context);
         },
       );
     });
   }
 
-  @override
-  void verifyIfIsFirstAccess(BuildContext context) {
+  void _verifyIfIsFirstAccess(BuildContext context) {
     final storage = context.read<StorageService>();
 
     storage.getValue(key: 'is_first_access').then((isFirstAccess) {
-      onFinishedGetIsFirstAccess?.call(isFirstAccess ?? true);
+      if (isFirstAccess ?? true) {
+        onSuccessVerifyAppState?.call(AppState.isFirstAccess);
+      } else {
+        onSuccessVerifyAppState?.call(AppState.needToSignIn);
+      }
     });
   }
 
-  @override
-  void verifyIfUserIsAuthenticated(BuildContext context) {
+  void _verifyIfUserIsAuthenticated(BuildContext context) {
     final authService = context.read<AuthService>();
 
     authService.isAuthenticated().then((isAuthenticated) {
-      onFinishedGetIsAuthenticated?.call(isAuthenticated ?? false);
+      if (isAuthenticated ?? false) {
+        onSuccessVerifyAppState?.call(AppState.authenticated);
+      } else {
+        _verifyIfIsFirstAccess(context);
+      }
     });
   }
 }
