@@ -8,8 +8,8 @@ import '../screens/forms/empresa/empresa_form.dart';
 import '../screens/forms/fatura/faturar_form.dart';
 import '../screens/forms/servico/plantao/calendar_view.dart';
 import '../screens/forms/servico/servico_tipo_form.dart';
-import 'main_actions.dart';
 import '../utils/check_function.dart';
+import 'main_actions.dart';
 
 class FloatingButtonCaveo extends StatelessWidget {
   const FloatingButtonCaveo({Key key}) : super(key: key);
@@ -51,7 +51,7 @@ class FloatingButtonCaveo extends StatelessWidget {
                               MaterialPageRoute(
                                 builder: (context) => CalendarView(
                                   servico: Servico(
-                                    tipo: Tipo(descricao: 'Plantão', id: '3'),
+                                    tipo: Tipo(description: 'Plantão', id: '3'),
                                   ),
                                 ),
                               ),
