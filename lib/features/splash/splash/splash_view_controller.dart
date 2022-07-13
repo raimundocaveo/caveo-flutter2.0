@@ -98,7 +98,10 @@ class _SplashViewControllerState extends State<SplashViewController> {
           actions: [
             TextButton(
               child: const Text('Ok'),
-              onPressed: () => widget.viewModel.verifyIfUserIsAuthenticated(context),
+              onPressed: () {
+                Navigator.pop(context);
+                widget.viewModel.verifyIfUserIsAuthenticated(context);
+              },
             ),
           ],
         );
