@@ -4,10 +4,10 @@ import '../../../support/utils/constants.dart';
 import 'wallet_view_controller.dart';
 
 class WalletViewModel extends WalletProtocol {
-  String _driveUrl;
+  String driveLink;
 
-  WalletViewModel({@required String drive}) : _driveUrl = drive;
+  WalletViewModel({@required String drive}) : driveLink = drive;
 
   @override
-  String get driveUrl => _driveUrl ?? Constants.urlDrive;
+  String get driveUrl => driveLink ?? Constants.urlDrive;
 }
