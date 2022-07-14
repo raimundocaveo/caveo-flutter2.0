@@ -12,24 +12,35 @@ class Myself extends Model {
   String contadorTributosPendentes;
   UsuarioPerfil profile;
   Empresa empresa;
+  String userDocument;
+  String enterpriseDocument;
 
-  Myself({this.firstName, this.lastName, this.username, this.email, this.profile, this.empresa});
+  Myself(
+      {this.firstName,
+      this.lastName,
+      this.username,
+      this.email,
+      this.profile,
+      this.empresa,
+      this.userDocument,
+      this.enterpriseDocument});
 
   Myself.fromJson(Map<String, dynamic> json) {
-    firstName = StringUtils.capitalize( json['first_name']);
+    firstName = StringUtils.capitalize(json['first_name']);
     lastName = json['last_name'];
     username = json['username'];
     phoneNumber = json['telefone'];
     contadorTributosPendentes = json['tributos_pendentes'].toString();
     email = json['email'];
-    profile = json['profile'] != null ? new UsuarioPerfil.fromJson(json['profile']) : null;
-    empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
+    userDocument = json['userDocument'];
+    enterpriseDocument = json['empresa']['enterpriseDocument'];
+    profile = json['profile'] != null ? UsuarioPerfil.fromJson(json['profile']) : null;
+    empresa = json['empresa'] != null ? Empresa.fromJson(json['empresa']) : null;
   }
 
-
-
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data =  Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['tributos_pendentes'] = contadorTributosPendentes;
     data['first_name'] = firstName;
     data['last_name'] = lastName;
@@ -37,6 +48,8 @@ class Myself extends Model {
     data['username'] = username;
     data['email'] = email;
     data['profile'] = profile;
+    data['userDocument'] = userDocument;
+    data['enterpriseDocument'] = enterpriseDocument;
     if (empresa != null) {
       data['empresa'] = empresa.toJson();
     }

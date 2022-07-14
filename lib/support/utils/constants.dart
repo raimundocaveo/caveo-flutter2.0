@@ -5,4 +5,6 @@ class Constants {
   static const String _imagesPath = 'assets/images';
 
   static const String caveoIconPath = '$_imagesPath/caveo_icon.png';
+
+  static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
 }
