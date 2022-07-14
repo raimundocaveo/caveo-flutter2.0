@@ -35,8 +35,11 @@ class AuthService {
 
   Future<dynamic> changePassword(String password) async {
     final accessToken = 'Bearer ${await AuthService.accessToken()}';
-    final request =
-        Request(resource: 'auth/change-password', headers: {'Authorization': accessToken}, body: {'new': password});
+    final request = Request(
+      body: {'password': password},
+      resource: 'auth/change-password',
+      headers: {'Authorization': accessToken},
+    );
     final Response response = await client.post(request);
 
     return response;

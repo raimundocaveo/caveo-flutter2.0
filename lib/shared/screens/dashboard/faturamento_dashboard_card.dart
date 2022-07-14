@@ -79,7 +79,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   }
 
   Widget _buildFilterLabel(AnalyticsFilterProvider filter) {
-    Color filterColor = const Color(0xFF003897);
+    final filterColor = const Color(0xFF003897);
     final range = DateFilterModel.from(filter.start, filter.end);
     return Row(
       children: [
@@ -134,7 +134,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
           Consumer<AnalyticsFilterProvider>(builder: (context, filter, child) {
             final service = Provider.of<AnalyticsService>(context, listen: false);
             return FutureBuilder(
-              future: service.faturamentoPorMes(params: filter.toQueryParameters(), force: true),
+              future: service.faturamentoPorMes(params: filter.toQueryParameters()),
               builder: (BuildContext context, AsyncSnapshot<FaturamentoAnalytics> snapshot) {
                 if (snapshot.hasError) {
                   CheckFunctions.logoutUserIfNotAuthenticated(context);
