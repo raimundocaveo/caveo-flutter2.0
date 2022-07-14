@@ -8,9 +8,10 @@ class DialogConfirmMessage extends StatelessWidget {
   final String image;
   final String title;
   final String subtitle;
-  final void Function() onPressed;
+  final bool buttonEnable;
   final String textButtonCancel;
   final String textButtonConfirm;
+  final void Function() onPressed;
 
   const DialogConfirmMessage({
     Key key,
@@ -18,6 +19,7 @@ class DialogConfirmMessage extends StatelessWidget {
     this.title,
     this.subtitle,
     this.onPressed,
+    this.buttonEnable,
     this.textButtonCancel,
     this.textButtonConfirm,
   }) : super(key: key);
@@ -52,12 +54,20 @@ class DialogConfirmMessage extends StatelessWidget {
               children: [
                 RoundedButton(label: textButtonConfirm, onPressed: onPressed),
                 const SizedBox(height: 16),
-                RoundedButton(label: textButtonCancel, flat: true, onPressed: () => Navigator.pop(context)),
+                _buttonIsActive(context)
               ],
             ),
           ],
         ),
       ),
     );
+  }
+
+  Widget _buttonIsActive(BuildContext context) {
+    if (buttonEnable) {
+      return Container();
+    }
+
+    return RoundedButton(label: textButtonCancel, flat: true, onPressed: () => Navigator.pop(context));
   }
 }

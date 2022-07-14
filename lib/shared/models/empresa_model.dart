@@ -3,6 +3,8 @@ import 'cnpj_info_model.dart';
 import 'pessoa_model.dart';
 
 class Empresa extends Pessoa {
+  String enterpriseDocument;
+
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
     createdAt = json['createdAt'];
@@ -23,6 +25,7 @@ class Empresa extends Pessoa {
     complement = json['complement'];
     city = json['city'];
     municipalIbgeCode = json['municipalIbgeCode'];
+    enterpriseDocument = json['enterpriseDocument'];
   }
 
   @override
@@ -48,6 +51,7 @@ class Empresa extends Pessoa {
       'city': city,
       'municipalIbgeCode': municipalIbgeCode,
       'natureza_operacao': 1,
+      'enterpriseDocument': enterpriseDocument,
     };
   }
 
