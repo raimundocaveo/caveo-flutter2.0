@@ -5,7 +5,7 @@ import 'wallet/wallet_view_model.dart';
 
 class WalletFactory {
   static StatefulWidget wallet(String driveUrl) {
-    final viewModel = WalletViewModel(drive: driveUrl);
+    final viewModel = WalletViewModel(driveLink: driveUrl);
 
     return WalletViewController(viewModel: viewModel);
   }

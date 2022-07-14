@@ -33,13 +33,14 @@ class Myself extends Model {
     contadorTributosPendentes = json['tributos_pendentes'].toString();
     email = json['email'];
     userDocument = json['userDocument'];
-    enterpriseDocument = json['enterpriseDocument'];
-    profile = json['profile'] != null ? new UsuarioPerfil.fromJson(json['profile']) : null;
-    empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
+    enterpriseDocument = json['empresa']['enterpriseDocument'];
+    profile = json['profile'] != null ? UsuarioPerfil.fromJson(json['profile']) : null;
+    empresa = json['empresa'] != null ? Empresa.fromJson(json['empresa']) : null;
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['tributos_pendentes'] = contadorTributosPendentes;
     data['first_name'] = firstName;
     data['last_name'] = lastName;

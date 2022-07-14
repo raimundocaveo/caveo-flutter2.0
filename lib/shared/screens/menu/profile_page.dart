@@ -49,7 +49,7 @@ class _ProfilePageState extends State<ProfilePage> {
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
     {'label': 'Dados bancários', 'icon': Icons.attach_money, 'menu': Menu.DADOSBANCARIOS},
     {'label': 'Meus Documentos', 'icon': Icons.folder, 'menu': Menu.WALLETUSER},
-    {'label': 'Meus Documentos', 'icon': Icons.folder, 'menu': Menu.WALLETEENTERPRISE},
+    {'label': 'Documentos da empresa', 'icon': Icons.folder, 'menu': Menu.WALLETEENTERPRISE},
     {'label': 'Me ajuda', 'icon': Icons.help_outline, 'menu': Menu.SUPORTE},
     {'label': 'Encerrar sessão', 'icon': CaveoIcons.sair, 'menu': Menu.SAIR},
   ];
@@ -99,17 +99,31 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case Menu.WALLETUSER:
         final myself = await authService.myself();
-        final hasNotLink = myself.userDocument != null;
+        final hasNoLink = myself.userDocument == null;
 
-        if (hasNotLink) await Navigator.pushNamed(context, WalletViewController.route, arguments: myself.userDocument);
-        showEmptyLinkDialog();
+        if (hasNoLink) {
+          showEmptyLinkDialog();
+        } else {
+          await Navigator.pushNamed(
+            context,
+            WalletViewController.route,
+            arguments: myself.userDocument,
+          );
+        }
         break;
       case Menu.WALLETEENTERPRISE:
         final myself = await authService.myself();
-        final hasNotLink = myself.enterpriseDocument != null;
+        final hasNoLink = myself.enterpriseDocument == null;
 
-        if (hasNotLink) await Navigator.pushNamed(context, WalletViewController.route, arguments: myself.userDocument);
-        showEmptyLinkDialog();
+        if (hasNoLink) {
+          showEmptyLinkDialog();
+        } else {
+          await Navigator.pushNamed(
+            context,
+            WalletViewController.route,
+            arguments: myself.enterpriseDocument,
+          );
+        }
     }
   }
 

@@ -6,7 +6,6 @@ abstract class WalletProtocol extends WalletViewModelProtocol {}
 
 class WalletViewController<ViewModel extends WalletProtocol> extends StatefulWidget {
   final ViewModel viewModel;
-
   static const String route = '/wallet';
 
   const WalletViewController({Key key, @required this.viewModel}) : super(key: key);
