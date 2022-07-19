@@ -184,9 +184,9 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ServicoReview(
-          servico: service,
-        ),
+        builder: (context) {
+          return ServicoReview(servico: service, enableEdit: true);
+        },
       ),
     );
   }

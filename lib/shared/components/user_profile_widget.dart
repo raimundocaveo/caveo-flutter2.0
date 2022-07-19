@@ -125,17 +125,23 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               data.email,
               style: TextStyles.subtitleHero,
             ),
-            Text(
-              StringUtils.formatCnpj(data.enterprises.first.documentNumber),
-              style: TextStyles.subtitleHero,
-            ),
+            _enterpriseCNPJWidget(data),
             const Text(
-              'v1.0.18',
+              'v1.0.19',
               style: TextStyles.subtitle3,
             ),
           ],
         ),
       ],
+    );
+  }
+
+  Widget _enterpriseCNPJWidget(Myself myself) {
+    if (myself.enterprises?.isEmpty ?? true) return const SizedBox();
+
+    return Text(
+      StringUtils.formatCnpj(myself.enterprises.first.documentNumber),
+      style: TextStyles.subtitleHero,
     );
   }
 

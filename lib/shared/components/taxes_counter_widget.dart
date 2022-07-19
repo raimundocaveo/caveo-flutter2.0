@@ -14,16 +14,17 @@ class TaxesCounterWidget extends StatelessWidget {
 
   Widget _taxesCounterBuilder(BuildContext context) {
     return Consumer<HomeAppProvider>(builder: (context, contador, child) {
-      return FutureBuilder<String>(
-          future: contador.getCounter(context),
-          builder: (context, AsyncSnapshot<String> snapshot) {
+      final pendingTaxesCounter = contador.getCounter(context);
+      return FutureBuilder<int>(
+          future: pendingTaxesCounter,
+          builder: (context, AsyncSnapshot<int> snapshot) {
             if (snapshot.hasData) {
               final item = snapshot.data;
-              if (item != '0') {
-                return _buildIconCounter(item);
-              } else {
-                return Container();
-              }
+
+              if (item == null) return Container();
+              if (item == 0) return Container();
+
+              return _buildIconCounter(item);
             } else if (snapshot.hasError) {
               return Container();
             }
@@ -32,16 +33,16 @@ class TaxesCounterWidget extends StatelessWidget {
     });
   }
 
-  Widget _buildIconCounter(String item) {
+  Widget _buildIconCounter(int item) {
     return Stack(
       alignment: Alignment.center,
       children: [
-        Icon(
+        const Icon(
           Icons.circle,
           color: Colors.white,
           size: 27,
         ),
-        Icon(
+        const Icon(
           Icons.circle,
           color: Colors.red,
           size: 22,
@@ -49,7 +50,7 @@ class TaxesCounterWidget extends StatelessWidget {
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            item,
+            item.toString(),
             style: TextStyles.subtitleLight.copyWith(fontSize: 12),
           ),
         ),
