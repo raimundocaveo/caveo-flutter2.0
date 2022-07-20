@@ -19,7 +19,7 @@ class Login extends StatefulWidget {
 }
 
 class LoginState extends State<Login> {
-  String username;
+  String email;
   String password;
   bool loginProgress = false;
 
@@ -79,7 +79,7 @@ class LoginState extends State<Login> {
                               labelText: 'Email',
                               controller: emailFieldController,
                               onSaved: (String val) {
-                                username = val.trim();
+                                email = val.trim();
                               },
                               validator: (String val) {
                                 if (val.isEmpty) {
@@ -143,9 +143,9 @@ class LoginState extends State<Login> {
       final authService = Provider.of<AuthService>(context, listen: false);
 
       try {
-        await authService.login(username, password).then((res) {
+        await authService.login(email, password).then((res) {
           if (res.statusCode == 200) {
-            if (res.data['reset_pass'] == true) {
+            if (res.data['resetPassword'] == true) {
               Navigator.pushAndRemoveUntil(
                   context, MaterialPageRoute(builder: (context) => const ResetPassword()), (r) => false);
             } else {
@@ -155,7 +155,7 @@ class LoginState extends State<Login> {
           }
         });
       } on Exception catch (_) {
-        await authService.verifyEmail(username).then((res) {
+        await authService.verifyEmail(email).then((res) {
           if (res) {
             _showUserDontExist();
           } else {

@@ -1,11 +1,11 @@
-import 'package:caveo/shared/components/rounded_button.dart';
-import 'package:caveo/shared/models/tributo_model.dart';
-import 'package:caveo/shared/services/tributo_service.dart';
-import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../components/rounded_button.dart';
+import '../../models/tributo_model.dart';
 import '../../providers/home_app_provider.dart';
+import '../../services/tributo_service.dart';
+import '../../utils/alert_utils.dart';
 import '../../utils/app_text_styles.dart';
 
 class TributoPagamentoAction extends StatefulWidget {
@@ -22,10 +22,10 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 250,
       child: Padding(
-        padding: EdgeInsets.all(32),
+        padding: const EdgeInsets.all(32),
         child: isLoading
             ? _buildLoading()
             : Column(
@@ -42,7 +42,7 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
 
   Widget _buildLoading() {
     return const Center(
-      child: const CircularProgressIndicator(),
+      child: CircularProgressIndicator(),
     );
   }
 
@@ -50,18 +50,18 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(
+        const Text(
           'Total: ',
           style: TextStyles.labelTerms,
           textAlign: TextAlign.center,
         ),
-        Text('R\$ ${widget.tributo.valor}', style: TextStyles.labelDestaqueValor),
+        Text('R\$ ${widget.tributo.value}', style: TextStyles.labelDestaqueValor),
       ],
     );
   }
 
   Widget _buildMessage(BuildContext context) {
-    return Text(
+    return const Text(
       'Confirma que realizou o pagamento deste boleto?',
       style: TextStyles.labelTerms,
       textAlign: TextAlign.center,
@@ -80,7 +80,7 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
             },
           ),
         ),
-        SizedBox(
+        const SizedBox(
           width: 16,
         ),
         Expanded(
@@ -95,17 +95,17 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
     );
   }
 
-  void sendAction(BuildContext context) async {
+  Future<void> sendAction(BuildContext context) async {
     try {
       final service = Provider.of<TributoService>(context, listen: false);
-      Tributo tributo = widget.tributo;
+      final tributo = widget.tributo;
 
       setState(() {
         isLoading = true;
       });
 
-      await service.patch(tributo, body: {"situacao_pagamento_medico": true});
-      tributo.situacaoPagamentoMedico = true;
+      await service.patch(tributo, body: {'situacao_pagamento_medico': true});
+      tributo.isEnterprisePaymentVerified = true;
       service.commitUpdate(tributo);
 
       final tributosProvider = Provider.of<HomeAppProvider>(context, listen: false);

@@ -12,7 +12,7 @@ import '../../../services/subtipo_service.dart';
 import '../../../utils/tipo_icon_map.dart';
 
 class ServicoSubtipoForm extends StatefulWidget {
-  ServicoSubtipoForm({Key key, this.servico}) : super(key: key);
+  const ServicoSubtipoForm({Key key, this.servico}) : super(key: key);
   final Servico servico;
   final String title = 'Selecione o tipo de serviço';
 
@@ -37,34 +37,28 @@ class ServicoSubtipoFormState extends State<ServicoSubtipoForm> {
   void selected(Subtipo subtipo) {}
 
   Widget listBuilder(SubtipoService service) {
-    QueryParameters params =
-        QueryParameters(params: {'tipo': widget.servico.tipo.id});
+    final params = QueryParameters(params: {'type': widget.servico.tipo.id});
+
     return FutureBuilder<List<Subtipo>>(
         future: service.list(params: params),
         builder: (context, AsyncSnapshot<List<Subtipo>> snapshot) {
           if (snapshot.hasData) {
-            List<Subtipo> items = snapshot.data;
+            final items = snapshot.data;
             if (items.isNotEmpty) {
               return RefreshIndicator(
-                onRefresh: () async {
-                  await service.refresh(params: params);
-                },
                 child: _buildTipoButtonList(snapshot, service),
+                onRefresh: () async => service.refresh(params: params),
               );
             } else {
               return EmptyState(
-                message:
-                    'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
-                onRefresh: () async {
-                  await service.refresh(params: params);
-                },
+                onRefresh: () async => service.refresh(params: params),
+                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
               );
             }
           } else if (snapshot.hasError) {
             return ErrorState.generic(error: snapshot.error);
           } else {
             return Column(
-          
               mainAxisAlignment: MainAxisAlignment.center,
               children: const <Widget>[CircularProgressIndicator()],
             );
@@ -72,16 +66,15 @@ class ServicoSubtipoFormState extends State<ServicoSubtipoForm> {
         });
   }
 
-  Widget _buildTipoButtonList(
-      AsyncSnapshot<List<Subtipo>> snapshot, SubtipoService service) {
+  Widget _buildTipoButtonList(AsyncSnapshot<List<Subtipo>> snapshot, SubtipoService service) {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.builder(
         itemCount: snapshot.data.length,
         itemBuilder: (BuildContext context, int index) {
           return TipoButton(
-            icon: TipoIcons.icon[service.state[index].descricao] ?? TipoIcons.icon['Plantão'],
-            descricao: service.state[index].descricao,
+            icon: TipoIcons.icon[service.state[index].description] ?? TipoIcons.icon['Plantão'],
+            descricao: service.state[index].description,
             onPressed: () async {
               selected(service.state[index]);
             },

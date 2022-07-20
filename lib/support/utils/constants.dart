@@ -7,4 +7,7 @@ class Constants {
   static const String caveoIconPath = '$_imagesPath/caveo_icon.png';
 
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
+
+  static const String removeDriveHeaderScript =
+      'document.getElementsByClassName("a-s-tb-sc-Ja-Q a-s-tb-sc-Ja-Q-Nm a-s-tb-Pe-Q")[0].style.display = "none"';
 }

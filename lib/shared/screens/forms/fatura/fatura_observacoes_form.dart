@@ -1,10 +1,11 @@
-import 'package:caveo/shared/components/form_view.dart';
-import 'package:caveo/shared/components/rounded_button.dart';
-import 'package:caveo/shared/models/fatura_model.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_resumo_header.dart';
-import 'package:caveo/shared/screens/forms/fatura/fatura_review.dart';
-import 'package:caveo/shared/utils/input.dart';
 import 'package:flutter/material.dart';
+
+import '../../../components/form_view.dart';
+import '../../../components/rounded_button.dart';
+import '../../../models/fatura_model.dart';
+import '../../../utils/input.dart';
+import 'fatura_resumo_header.dart';
+import 'fatura_review.dart';
 
 class FaturaObservacoesForm extends StatefulWidget {
   final Fatura fatura;
@@ -16,28 +17,33 @@ class FaturaObservacoesForm extends StatefulWidget {
 }
 
 class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
-  String observacoes = "";
+  String observacoes = '';
   TextEditingController textEditingController;
   final _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
     super.initState();
-    textEditingController = new TextEditingController();
+    textEditingController = TextEditingController();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FormView(pageTitle: "Faturar", title: "Digite as observações sobre sua fatura", floatingActionButton: _buildSubmitButton(context), content: _buildPage(context));
+    return FormView(
+      pageTitle: 'Faturar',
+      title: 'Digite as observações sobre sua fatura',
+      floatingActionButton: _buildSubmitButton(context),
+      content: _buildPage(context),
+    );
   }
 
   Widget _buildPage(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       child: Column(
         children: [
           _buildHeader(context),
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
           _buildForm(context),
         ],
       ),
@@ -56,7 +62,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
         child: Column(
           children: [
             ClearableInput(
-              labelText: "Descrição",
+              labelText: 'Descrição',
               controller: textEditingController,
               onChange: () => _formKey.currentState.save(),
               onSaved: (String value) async {
@@ -70,24 +76,24 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   }
 
   Widget _buildSubmitButton(BuildContext context) {
-    final disabled = false;
+    const disabled = false;
 
     return Container(
-      padding: EdgeInsets.only(left: 32),
+      padding: const EdgeInsets.only(left: 32),
       child: RoundedButton(
-          disabled: disabled,
-          label: "Continuar",
-          onPressed: () {
-            _formKey.currentState.validate();
-            _formKey.currentState.save();
-            nextStep(context, observacoes);
-          }),
+        label: 'Continuar',
+        onPressed: () {
+          _formKey.currentState.validate();
+          _formKey.currentState.save();
+          nextStep(context, observacoes);
+        },
+      ),
     );
   }
 
   void nextStep(BuildContext context, String observacoes) {
-    Fatura fatura = widget.fatura;
-    fatura.observacoes = observacoes;
+    final fatura = widget.fatura;
+    fatura.observation = observacoes;
 
     Navigator.push(
       context,

@@ -9,16 +9,16 @@ class HomeAppProvider extends ChangeNotifier {
   String urlAvatarImage = '';
   String crmNumber = '';
 
-  void updateCounter()  {
+  void updateCounter() {
     counterTaxes--;
     notifyListeners();
   }
 
   Future<String> getCounter(context) async {
-    if(counterTaxes == -1){
+    if (counterTaxes == -1) {
       final authService = Provider.of<AuthService>(context, listen: false);
       final mySelf = await authService.myself();
-      counterTaxes = int.parse(mySelf.contadorTributosPendentes);
+      counterTaxes = mySelf.pendingTaxes;
     }
     return counterTaxes.toString();
   }
@@ -28,7 +28,7 @@ class HomeAppProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future updateCrmNumber(String crm){
+  void updateCrmNumber(String crm) {
     crmNumber = crm;
   }
 }

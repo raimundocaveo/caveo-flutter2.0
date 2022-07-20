@@ -134,7 +134,7 @@ class FaturaMainState extends State<FaturaMain> {
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataEmissaoFormatada,
-          subtitleText: item.cliente.nome,
+          subtitleText: item.client.name,
           onPressed: () {
             Navigator.push(
                 context, MaterialPageRoute(builder: (context) => FaturaReview(fatura: item, enableSubmit: false)));

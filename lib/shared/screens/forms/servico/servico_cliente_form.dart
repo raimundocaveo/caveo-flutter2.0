@@ -17,30 +17,24 @@ class ServicoClienteForm extends StatefulWidget {
 class ServicoClienteFormState extends State<ServicoClienteForm> {
   @override
   Widget build(BuildContext context) {
-    return  ClienteFormSelect(
+    return ClienteFormSelect(
       pageTitle: 'Serviços',
-      tipoPessoa: widget.servico.tipo.tipoPessoa ?? 'TODAS',
+      tipoPessoa: widget.servico.tipo.personKind ?? 'TODAS',
       onSelected: onClienteSelected,
     );
   }
 
   void onClienteSelected(Cliente cliente) {
-    Servico tempServico = widget.servico;
+    var tempServico = widget.servico;
     tempServico.cliente = cliente;
     _confirmCliente(tempServico);
   }
 
   _confirmCliente(Servico servico) {
-    if (servico.tipo.descricao == 'Plantão') {
-      Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (context) => ServicoPlantaoForm(servico: servico)));
+    if (servico.tipo.description == 'Plantão') {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPlantaoForm(servico: servico)));
     } else {
-      Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (context) => ServicoDescriptionForm(servico: servico)));
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoDescriptionForm(servico: servico)));
     }
   }
 }

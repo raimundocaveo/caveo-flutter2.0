@@ -1,6 +1,6 @@
-import 'package:caveo/shared/models/fatura_model.dart';
 import 'package:flutter/material.dart';
 
+import '../../models/fatura_model.dart';
 import '../../utils/app_text_styles.dart';
 
 class FaturaItemList extends StatelessWidget {
@@ -13,17 +13,17 @@ class FaturaItemList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 58.0,
-      margin: EdgeInsets.symmetric(vertical: 4.0, horizontal: 20),
+      margin: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 20),
       child: TextButton(
         style: TextButton.styleFrom(
-          backgroundColor:  Colors.white ,
+          backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8.0), side: const BorderSide(color: Colors.black12)),
           padding: EdgeInsets.zero,
         ),
         onPressed: onPressed,
         child: Padding(
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: 8.0,
             vertical: 8.0,
           ),
@@ -45,7 +45,10 @@ class FaturaItemList extends StatelessWidget {
     return Container(
         width: 40.0,
         height: 40.0,
-        decoration: BoxDecoration(color: fatura.style.color.withOpacity(0.15), borderRadius: BorderRadius.circular(8.0)),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8.0),
+          color: fatura.style.color.withOpacity(0.15),
+        ),
         child: Center(
             child: Icon(
           fatura.style.icon,
@@ -58,8 +61,8 @@ class FaturaItemList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel(fatura.cliente.nome, context),
-        Spacer(),
+        _buildLabel(fatura.client.name, context),
+        const Spacer(),
         _buildSubtitle(fatura.dataEmissaoFormatada, context),
       ],
     );
@@ -68,7 +71,11 @@ class FaturaItemList extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context, {TextStyle textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0),
-      child: Text(label, overflow: TextOverflow.ellipsis, style: textStyle ?? TextStyles.cardButtonLabelText.copyWith()),
+      child: Text(
+        label,
+        overflow: TextOverflow.ellipsis,
+        style: textStyle ?? TextStyles.cardButtonLabelText.copyWith(),
+      ),
     );
   }
 
@@ -84,7 +91,7 @@ class FaturaItemList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         _buildLabel(fatura.valorServicosFormatado, context, textStyle: TextStyle(color: fatura.style.color)),
-        Spacer(),
+        const Spacer(),
         _buildSubtitle(fatura.formattedCountServicos, context)
       ],
     );

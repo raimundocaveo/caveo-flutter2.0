@@ -99,7 +99,7 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case Menu.WALLETUSER:
         final myself = await authService.myself();
-        final hasNoLink = myself.userDocument == null;
+        final hasNoLink = myself.userDocument?.isEmpty ?? true;
 
         if (hasNoLink) {
           showEmptyLinkDialog();
@@ -113,7 +113,7 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case Menu.WALLETEENTERPRISE:
         final myself = await authService.myself();
-        final hasNoLink = myself.enterpriseDocument == null;
+        final hasNoLink = myself.enterprises.first.enterpriseDocument?.isEmpty ?? true;
 
         if (hasNoLink) {
           showEmptyLinkDialog();
@@ -121,7 +121,7 @@ class _ProfilePageState extends State<ProfilePage> {
           await Navigator.pushNamed(
             context,
             WalletViewController.route,
-            arguments: myself.enterpriseDocument,
+            arguments: myself.enterprises.first.enterpriseDocument,
           );
         }
     }

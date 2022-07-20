@@ -24,6 +24,7 @@ abstract class HttpEntityResponseBase<T extends Model> {
 
 class HttpEntityResponse<T extends Model> extends HttpEntityResponseBase {
   T entity;
+  @override
   Response originalReponse;
 
   HttpEntityResponse({@required this.originalReponse, @required this.entity});
@@ -31,6 +32,7 @@ class HttpEntityResponse<T extends Model> extends HttpEntityResponseBase {
 
 class HttpEntityListResponse<T extends Model> extends HttpEntityResponseBase {
   List<T> entities;
+  @override
   Response originalReponse;
 
   HttpEntityListResponse({@required this.originalReponse, @required this.entities});
@@ -61,7 +63,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   void refresh({QueryParameters params}) {
-     fetch(params);
+    fetch(params);
   }
 
   void printWrapped(String text) {
@@ -85,10 +87,8 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   }
 
   Future<List<T>> fetchData({QueryParameters params}) async {
-    final requestUrl = resource;
-    final request = await prepareRequest(requestUrl, params: params);
+    final request = await prepareRequest(resource, params: params);
     final response = await client.getAll(request);
-
     final List rawList = response['data'];
 
     state = rawList.map((item) => fromJson(item)).toList();

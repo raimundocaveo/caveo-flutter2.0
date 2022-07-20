@@ -14,19 +14,16 @@ class FaturaResumoHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     if (fatura == null) return Container();
 
-    List<Widget> sections = [];
+    final sections = <Widget>[];
 
-    if(child != null) {
+    if (child != null) {
       sections.add(child);
     }
-    if (fatura.cliente != null) {
+    if (fatura.client != null) {
       sections.add(_buildCliente(context));
     }
 
-
-
-
-    if (fatura.valorServicos != null && fatura.valorServicos > 0) {
+    if (fatura.total != null && fatura.total > 0) {
       sections.add(_buildValor(context));
     }
 
@@ -44,16 +41,14 @@ class FaturaResumoHeader extends StatelessWidget {
           color: textStyle.color,
           size: 18,
         ),
-        SizedBox(
-          width: 4,
-        ),
+        const SizedBox(width: 4),
         Text(
-          fatura.cliente.nome,
+          fatura.client.name,
           style: textStyle,
         ),
-        Spacer(),
+        const Spacer(),
         Text(
-          "Serviços ${fatura.servicosLength}",
+          'Serviços ${fatura.servicosLength}',
           style: textStyle,
         ),
       ],
@@ -61,7 +56,7 @@ class FaturaResumoHeader extends StatelessWidget {
   }
 
   Widget _buildCliente(BuildContext context) {
-    final textStyle = TextStyles.label;
+    const textStyle = TextStyles.label;
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(
@@ -71,11 +66,9 @@ class FaturaResumoHeader extends StatelessWidget {
             color: textStyle.color,
             size: 18,
           ),
-          SizedBox(
-            width: 4,
-          ),
+          const SizedBox(width: 4),
           Text(
-            fatura.cliente.nome,
+            fatura.client.name,
             style: textStyle,
           ),
         ],
@@ -94,9 +87,7 @@ class FaturaResumoHeader extends StatelessWidget {
             color: textStyle.color,
             size: 18,
           ),
-          SizedBox(
-            width: 4,
-          ),
+          const SizedBox(width: 4),
           Text(
             fatura.valorServicosFormatado,
             style: textStyle,

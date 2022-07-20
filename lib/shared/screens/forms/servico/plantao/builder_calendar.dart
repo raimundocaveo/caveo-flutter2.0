@@ -98,7 +98,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   }
 
   void _confirmTipoServico(DateTime datetime) {
-    widget.servico.data = datetime.toIso8601String();
+    widget.servico.data = datetime.toUtc().toIso8601String();
     Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: widget.servico)));
   }
 
@@ -164,7 +164,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                     onTap: () => _navigateDetailsServices(value[index]),
                     child: ListTileServiceCalendar(
                       priceService: value[index].valorServico,
-                      localServiceName: value[index].cliente.nome,
+                      localServiceName: value[index].cliente.name,
                       observationService: value[index].observacoes,
                       statusService: value[index].status,
                       color: value[index].cor,
@@ -186,7 +186,6 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
       MaterialPageRoute(
         builder: (context) => ServicoReview(
           servico: service,
-          enableSubmit: false,
         ),
       ),
     );
@@ -208,7 +207,7 @@ class ListTileServiceCalendar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Container(
+      child: SizedBox(
         height: 70,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -233,7 +232,7 @@ class ListTileServiceCalendar extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Container(
+                      child: SizedBox(
                         width: 230,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,

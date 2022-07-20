@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -11,7 +10,7 @@ class CheckFunctions {
   static Future<bool> checkHasCompany(context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
     final mySelf = await authService.myself();
-    return (mySelf?.empresa?.nome != null);
+    return (mySelf?.enterprises?.first?.name != null);
   }
 
   static Future<void> logoutUserIfNotAuthenticated(context) async {

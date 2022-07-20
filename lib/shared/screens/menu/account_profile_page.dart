@@ -49,7 +49,10 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
               );
           context.read<HomeAppProvider>().updateCrmNumber(_controllerInputCrm.text);
           Navigator.pushAndRemoveUntil(
-              context, MaterialPageRoute(builder: (context) => const MainView()), (route) => false,);
+            context,
+            MaterialPageRoute(builder: (context) => const MainView()),
+            (route) => false,
+          );
         },
       );
     }
@@ -81,7 +84,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                     ),
                     DetailRow(
                       title: 'Nome',
-                      body: snapshot.data.firstName,
+                      body: snapshot.data.name,
                       icon: Icons.person,
                     ),
                     DetailRow(
@@ -91,7 +94,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                     ),
                     DetailRow(
                       title: 'Telefone',
-                      body: _smartStringPhoneNumber(snapshot.data.phoneNumber),
+                      body: _smartStringPhoneNumber(snapshot.data.phone),
                       icon: Icons.phone_android_sharp,
                       trailing: IconButton(
                         onPressed: () {
@@ -104,7 +107,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                     ),
                     DetailRow(
                       title: 'CRM',
-                      body: _smartStringCrm(snapshot.data.profile.crm),
+                      body: _smartStringCrm(snapshot.data.crm),
                       icon: Icons.account_box_rounded,
                       trailing: IconButton(
                         onPressed: () {
@@ -126,12 +129,12 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                     ),
                     DetailRow(
                       title: 'Empresa',
-                      body: snapshot.data.empresa.nome,
+                      body: snapshot.data.enterprises.first.name,
                       icon: Icons.business,
                     ),
                     DetailRow(
                       title: 'CNPJ',
-                      body: StringUtils.formatCnpj(snapshot.data.empresa.numeroDocumento),
+                      body: StringUtils.formatCnpj(snapshot.data.enterprises.first.documentNumber),
                       icon: Icons.receipt,
                     ),
                   ],
@@ -193,7 +196,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                   return null;
                 },
                 onSaved: (value) {
-                  account.phoneNumber = value;
+                  account.phone = value;
                 },
               ),
               actions: <Widget>[

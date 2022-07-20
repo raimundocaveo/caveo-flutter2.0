@@ -24,10 +24,11 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
 
   @override
   void initState() {
-    filterParams['cliente'] = widget.fatura.cliente.id;
-    filterParams['data_after'] = _formatDateParam(DateTime.now());
-    filterParams['status_fatura'] = 'NAO_FATURADO';
-    filterParams['status_final'] = 'PREVISTO';
+    final status = ['PREVISTO', 'NAO_FATURADO'];
+
+    filterParams['status'] = status.join('&status=');
+    filterParams['clientId'] = widget.fatura.client.id;
+    filterParams['date'] = _formatDateParam(DateTime.now());
 
     super.initState();
   }
@@ -76,7 +77,7 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
   }
 
   void nextStep(BuildContext context, List<Servico> servicos) {
-    Fatura fatura = widget.fatura;
+    final fatura = widget.fatura;
     fatura.servicos = servicos;
 
     Navigator.push(

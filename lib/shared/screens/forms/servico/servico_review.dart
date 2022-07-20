@@ -11,6 +11,7 @@ import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../components/toast.dart';
 import '../../../models/servico_model.dart';
+import '../../../services/auth_service.dart';
 import '../../../services/servico_service.dart';
 import '../../../utils/alert_utils.dart';
 import '../../../utils/currency_format.dart';
@@ -157,23 +158,23 @@ class ServicoReviewState extends State<ServicoReview> {
                 editMode: editMode,
                 onPressed: () async {
                   final datetime = await showDatePicker(
-                    locale: Locale('pt'),
+                    locale: const Locale('pt'),
                     helpText: ('Confirme a data'),
                     context: context,
                     initialDate: DateTime.now(),
-                    firstDate: DateTime(2020, 1),
+                    firstDate: DateTime(2020),
                     lastDate: DateTime(2030),
                   );
                   if (datetime != null) {
                     setState(() {
-                      widget.servico.data = datetime.toString();
+                      widget.servico.data = datetime.toIso8601String();
                     });
                   }
                 }),
             ReviewItem(
                 title: 'Hospital',
                 editMode: editMode,
-                value: widget.servico.cliente.nome ?? '',
+                value: widget.servico.cliente.name ?? '',
                 onPressed: () async {
                   final result = await Navigator.push(
                     context,
@@ -208,7 +209,7 @@ class ServicoReviewState extends State<ServicoReview> {
             ReviewItem(
                 title: 'Tipo',
                 editMode: editMode,
-                value: widget.servico.tipo.descricao,
+                value: widget.servico.tipo.description,
                 onPressed: () async {
                   final result = await Navigator.push(
                     context,
@@ -315,9 +316,9 @@ class ServicoReviewState extends State<ServicoReview> {
     final service = Provider.of<ServicoService>(context, listen: false);
     try {
       await service.update(widget.servico);
-      await Navigator.pushAndRemoveUntil(
-          context, MaterialPageRoute(builder: (context) => ServicosMain()), (r) => r.isFirst);
       AlertUtils.notifySuccess(context: context, message: 'Serviço atualizado');
+      await Navigator.pushAndRemoveUntil(
+          context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
     } on Exception catch (_) {
       AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
     }
@@ -341,13 +342,13 @@ class ServicoReviewState extends State<ServicoReview> {
       await service.delete(widget.servico.id);
       AlertUtils.notifySuccess(context: context, message: 'Serviço excluído');
       await Navigator.pushAndRemoveUntil(
-          context, MaterialPageRoute(builder: (context) => ServicosMain()), (r) => r.isFirst);
+          context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
     } on Exception catch (_) {
       AlertUtils.notifyError(context: context, message: 'Erro ao excluir serviço');
     }
   }
 
-  void get _checkFutureServicePlan {
+  void _checkFutureServicePlan() {
     if (DateTime.now().isBefore(DateTime.parse(widget.servico.data))) {
       widget.servico.previsto = true;
     } else {
@@ -361,7 +362,11 @@ class ServicoReviewState extends State<ServicoReview> {
         submitProgress = true;
       });
       final service = Provider.of<ServicoService>(context, listen: false);
-      _checkFutureServicePlan;
+      final authService = Provider.of<AuthService>(context, listen: false);
+      final myself = await authService.myself();
+
+      _checkFutureServicePlan();
+      widget.servico.empresa = myself.enterprises.first;
 
       final servico = widget.servico;
       try {
@@ -371,10 +376,9 @@ class ServicoReviewState extends State<ServicoReview> {
             submitProgress = false;
           });
 
-          await Navigator.pushAndRemoveUntil(
-              context, MaterialPageRoute(builder: (context) => ServicosMain()), (r) => r.isFirst);
-
           ToastAlerts.successMessage(context: context, message: 'Serviço registrado com sucesso.');
+          await Navigator.pushAndRemoveUntil(
+              context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
         }
       } on Exception catch (_) {
         setState(() {

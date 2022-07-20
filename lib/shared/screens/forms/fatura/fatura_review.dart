@@ -91,7 +91,7 @@ class _FaturaReviewState extends State<FaturaReview> {
   }
 
   Widget _buildCancelButton(BuildContext context, Fatura fatura) {
-    final isExpired = DateFormatUtils.month(fatura.dataEmissao) != DateFormatUtils.month(DateTime.now().toString());
+    final isExpired = DateFormatUtils.month(fatura.issueDate) != DateFormatUtils.month(DateTime.now().toString());
 
     return RoundedButton(
         label: fatura.isSolicitado ? 'Cancelar Solicitação' : 'Cancelar Nota Fiscal',

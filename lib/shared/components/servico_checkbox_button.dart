@@ -1,7 +1,8 @@
-import 'package:caveo/shared/components/card_button.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/servico_model.dart';
 import 'package:flutter/material.dart';
+
+import '../icons/caveo_icons_icons.dart';
+import '../models/servico_model.dart';
+import 'card_button.dart';
 
 class ServicoCheckboxButton extends StatefulWidget {
   final Servico servico;
@@ -24,14 +25,14 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
 
   String _buildSubtitelString() {
     final subtitle = [
-      if (widget.servico.descricao != null) widget.servico.descricao,
-      if (widget.servico.observacoes != null) widget.servico.observacoes,
-      if (widget.servico.tipo.descricao != null) widget.servico.tipo.descricao,
+      if (widget.servico.descricao?.isNotEmpty ?? false) widget.servico.descricao,
+      if (widget.servico.observacoes?.isNotEmpty ?? false) widget.servico.observacoes,
+      if (widget.servico.tipo?.description?.isNotEmpty ?? false) widget.servico.tipo.description,
     ].where((element) => element != null).join(' - ');
     return subtitle.toString();
   }
 
-  void _verifyDateForSelect(){
+  void _verifyDateForSelect() {
     if (DateTime.now().isAfter(DateTime.parse(widget.servico.data))) {
       setState(() {
         isChecked = !isChecked;
@@ -48,14 +49,14 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
     return CardButton(
       borderless: true,
       trailing: Container(),
-      iconDecoration: BoxDecoration(),
+      iconDecoration: const BoxDecoration(),
       icon: Icon(
         isChecked ? CaveoIcons.checked : CaveoIcons.check_empty,
         color: Theme.of(context).colorScheme.secondary,
       ),
       labelText: widget.servico.dataFormatada,
       subtitleText: _buildSubtitelString(),
-      onPressed: () =>  _verifyDateForSelect(),
+      onPressed: () => _verifyDateForSelect(),
     );
   }
 }

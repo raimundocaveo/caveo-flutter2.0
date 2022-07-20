@@ -7,8 +7,8 @@ import '../../models/cliente_model.dart';
 import '../../services/cliente_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
-import 'cliente_detail.dart';
 import '../forms/cliente/cliente_form.dart';
+import 'cliente_detail.dart';
 
 class ClientesList extends StatefulWidget {
   final Map<String, dynamic> filterParams;
@@ -19,8 +19,7 @@ class ClientesList extends StatefulWidget {
   ClientesListState createState() => ClientesListState();
 }
 
-class ClientesListState extends State<ClientesList>
-    with TickerProviderStateMixin {
+class ClientesListState extends State<ClientesList> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,8 +29,7 @@ class ClientesListState extends State<ClientesList>
           child: const Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => ClienteForm()));
+            Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteForm()));
           },
         ),
       ),
@@ -52,7 +50,7 @@ class ClientesListState extends State<ClientesList>
                     future: service.fetchAllClient(),
                     builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
                       if (snapshot.hasData) {
-                        List<Cliente> items = snapshot.data;
+                        final items = snapshot.data;
                         if (items.isNotEmpty) {
                           return RefreshIndicator(
                             onRefresh: () async {
@@ -66,9 +64,8 @@ class ClientesListState extends State<ClientesList>
                                 itemBuilder: (BuildContext context, int index) {
                                   try {
                                     return ClienteButton(
-                                      nome: snapshot.data[index].nome,
-                                      descricao: snapshot
-                                          .data[index].tipoPessoaDescricao,
+                                      nome: snapshot.data[index].name,
+                                      descricao: snapshot.data[index].personKindDescription,
                                       onPressed: () {
                                         onClienteSelected(snapshot.data[index]);
                                       },

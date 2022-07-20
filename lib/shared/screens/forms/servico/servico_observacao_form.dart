@@ -22,10 +22,10 @@ class ServicoObservacaoFormState extends ServicoDescriptionFormState {
     final tempServico = widget.servico;
     tempServico.observacoes = fieldController.text;
 
-    if(widget.editMode){
+    if (widget.editMode) {
       Navigator.pop(context, fieldController.text);
-    }else{
-      if (widget.servico.tipo.descricao == 'Plantão') {
+    } else {
+      if (widget.servico.tipo.description == 'Plantão') {
         Navigator.push(
           context,
           MaterialPageRoute(

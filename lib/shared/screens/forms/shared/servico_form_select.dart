@@ -83,14 +83,14 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                     setState(() {
                       selected = [];
                     });
-                    await service.refresh();
+                    service.refresh();
                   },
                   child: buildServicoButtonList(snapshot, service));
             } else {
               return EmptyState(
                 message: 'Parece que você ainda não cadastrou nenhum serviço. Você pode criar uma fatura sem serviços.',
                 onRefresh: () async {
-                  await service.refresh();
+                  service.refresh();
                 },
               );
             }
@@ -141,13 +141,15 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
     return widget.floatingActionButton;
   }
 
-
   Widget _buildFixedActionButton() {
-    return Container(
+    return SizedBox(
       width: MediaQuery.of(context).size.width,
-      height:MediaQuery.of(context).size.height * 0.12 ,
+      height: MediaQuery.of(context).size.height * 0.12,
       child: Padding(
-        padding:  EdgeInsets.symmetric(horizontal: MediaQuery.of(context).size.width * 0.05, vertical: MediaQuery.of(context).size.width * 0.05),
+        padding: EdgeInsets.symmetric(
+          vertical: MediaQuery.of(context).size.width * 0.05,
+          horizontal: MediaQuery.of(context).size.width * 0.05,
+        ),
         child: RoundedButton(
           label: 'Continuar',
           onPressed: () {

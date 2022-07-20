@@ -1,11 +1,11 @@
-import 'package:caveo/shared/components/card_button.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/tributo_model.dart';
-import 'package:caveo/shared/screens/tributos/tributo_pagamento.dart';
-import 'package:caveo/shared/screens/tributos/tributo_review.dart';
 import 'package:flutter/material.dart';
 
+import '../../components/card_button.dart';
+import '../../icons/caveo_icons_icons.dart';
+import '../../models/tributo_model.dart';
 import '../../utils/app_text_styles.dart';
+import 'tributo_pagamento.dart';
+import 'tributo_review.dart';
 
 class TributoItemList extends StatelessWidget {
   final Tributo tributo;
@@ -21,8 +21,8 @@ class TributoItemList extends StatelessWidget {
         borderless: true,
         icon: _buildDate(),
         trailing: _buildActions(context),
-        labelText:'R\$ ${tributo.valor}',
-        subtitleText: tributo.emissor,
+        labelText: 'R\$ ${tributo.value}',
+        subtitleText: tributo.issuer,
         onPressed: () {
           goToDetails(context);
         },
@@ -35,8 +35,8 @@ class TributoItemList extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          Text(tributo?.mes, style: TextStyles.mesIcon),
-          Text(tributo?.ano.toString(), style: TextStyles.mesIcon)
+          Text(tributo?.month, style: TextStyles.mesIcon),
+          Text(tributo?.year, style: TextStyles.mesIcon),
         ],
       ),
     );
@@ -47,27 +47,26 @@ class TributoItemList extends StatelessWidget {
   }
 
   Widget _buildActions(BuildContext context) {
-    final iconColor = Color(0xFFBBC0C8);
-    final paidColor = Color(0xFF12C869);
+    const iconColor = Color(0xFFBBC0C8);
+    const paidColor = Color(0xFF12C869);
     return Row(
       children: [
         IconButton(
-          icon: Icon(CaveoIcons.archive_text, color: iconColor),
+          icon: const Icon(CaveoIcons.archive_text, color: iconColor),
           onPressed: () {
             goToDetails(context);
           },
         ),
         IconButton(
-          icon: Icon(tributo.situacaoPagamentoMedico ? CaveoIcons.checked : CaveoIcons.check_empty,
-              color: tributo.situacaoPagamentoMedico ? paidColor : iconColor),
+          icon: Icon(tributo.isEnterprisePaymentVerified ? CaveoIcons.checked : CaveoIcons.check_empty,
+              color: tributo.isEnterprisePaymentVerified ? paidColor : iconColor),
           onPressed: () {
-            if (!tributo.situacaoPagamentoMedico) {
+            if (!tributo.isEnterprisePaymentVerified) {
               showModalBottomSheet(
                   context: context,
                   elevation: 32,
                   builder: (BuildContext bc) {
                     return TributoPagamentoAction(tributo: tributo);
-
                   });
             }
           },

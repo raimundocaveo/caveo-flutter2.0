@@ -51,7 +51,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _iconProfileWidget(urlImage: data.profile.avatar),
+          _iconProfileWidget(urlImage: data.avatarUrl),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -61,18 +61,27 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   children: [
                     RichText(
                       overflow: TextOverflow.ellipsis,
-                      text: TextSpan(children: <TextSpan>[
-                        const TextSpan(text: 'Olá, ', style: TextStyles.titleWelcome),
-                        TextSpan(
-                            text: StringUtils.getTheFirstTwoWordsOfASentence(data.firstName, 2),
-                            style: TextStyles.titleName)
-                      ]),
+                      text: TextSpan(
+                        children: <TextSpan>[
+                          const TextSpan(
+                            text: 'Olá, ',
+                            style: TextStyles.titleWelcome,
+                          ),
+                          TextSpan(
+                            style: TextStyles.titleName,
+                            text: StringUtils.getTheFirstTwoWordsOfASentence(data.name, 2),
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(width: 5),
                     const Icon(Icons.keyboard_arrow_down, color: Colors.white70),
                   ],
                 ),
-                Text('CRM ${selectCrmNumber(data.profile.crm)}', style: TextStyles.titleCrm),
+                Text(
+                  'CRM ${selectCrmNumber(data.crm)}',
+                  style: TextStyles.titleCrm,
+                ),
               ],
             ),
           ),
@@ -84,7 +93,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget buildExpanded(BuildContext context, Myself data) {
     return Column(
       children: [
-        _iconPhotoToUserWidget(data.profile.avatar),
+        _iconPhotoToUserWidget(data.avatarUrl),
         const SizedBox(width: 16),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -96,7 +105,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   text: TextSpan(children: <TextSpan>[
                     TextSpan(
                       style: TextStyles.titleName,
-                      text: StringUtils.getTheFirstTwoWordsOfASentence(data.firstName, 2),
+                      text: StringUtils.getTheFirstTwoWordsOfASentence(data.name, 2),
                     )
                   ]),
                 ),
@@ -109,7 +118,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               ],
             ),
             Text(
-              'CRM ${selectCrmNumber(data.profile.crm)}',
+              'CRM ${selectCrmNumber(data.crm)}',
               style: TextStyles.subtitleHero,
             ),
             Text(
@@ -117,11 +126,11 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               style: TextStyles.subtitleHero,
             ),
             Text(
-              StringUtils.formatCnpj(data.empresa.numeroDocumento),
+              StringUtils.formatCnpj(data.enterprises.first.documentNumber),
               style: TextStyles.subtitleHero,
             ),
             const Text(
-              'v1.0.16',
+              'v1.0.18',
               style: TextStyles.subtitle3,
             ),
           ],
@@ -161,7 +170,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   TextButton(
                     onPressed: () async {
                       image = await _picker.pickImage(source: ImageSource.camera, maxHeight: 300, maxWidth: 300);
-                      _imageToBase64(image);
+                      if (image != null) await _imageToBase64(image);
                     },
                     child: Row(
                       children: const [
@@ -179,7 +188,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   TextButton(
                     onPressed: () async {
                       image = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 300, maxHeight: 300);
-                      _imageToBase64(image);
+                      if (image != null) await _imageToBase64(image);
                     },
                     child: Row(
                       children: const [

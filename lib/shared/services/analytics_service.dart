@@ -1,7 +1,6 @@
 import '../models/faturamento_analytics_model.dart';
 import '../repositories/apiclient.dart';
 import '../repositories/query_parameters.dart';
-import '../repositories/request.dart';
 import 'http_entity_service.dart';
 
 class AnalyticsService extends HttpEntityService<FaturamentoAnalytics> {
@@ -9,7 +8,7 @@ class AnalyticsService extends HttpEntityService<FaturamentoAnalytics> {
   FaturamentoAnalytics _cacheFaturamentoChart;
 
   Future<FaturamentoAnalytics> faturamentoPorMes({QueryParameters params, bool force = false}) async {
-    if (_cacheFaturamentoChart != null && !force) {
+    if (params.equals(lastUsedParameters) && _cacheFaturamentoChart != null) {
       return _cacheFaturamentoChart;
     }
     final request = await prepareRequest('fatura/por-mes', params: params);
