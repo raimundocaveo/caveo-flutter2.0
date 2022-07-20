@@ -208,8 +208,8 @@ class _ProfilePageState extends State<ProfilePage> {
       context: context,
       builder: (_) {
         return DialogConfirmMessage(
-          buttonEnable: true,
           textButtonConfirm: 'Voltar',
+          isCancelButtonDisabled: true,
           onPressed: () => Navigator.pop(context),
           title: 'Sessão de documentos indisponível',
           subtitle: 'Os documentos ainda não foram cadastrados',
