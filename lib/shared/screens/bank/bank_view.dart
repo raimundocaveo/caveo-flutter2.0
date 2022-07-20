@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/continue_button.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../components/form_view.dart';
 import '../../models/bank_data_model.dart';
 import '../../models/bank_model.dart';
@@ -42,6 +43,7 @@ class _BankViewState extends State<BankView> {
     serviceBankList = Provider.of<BankService>(context, listen: false);
     serviceBankData = Provider.of<BankDataService>(context, listen: false);
     firstBankAccount = serviceBankData.getFirstBankAccount();
+    EventTrigger.triggerEvent(event: Event.visualizou_dados_bancarios);
   }
 
   @override
@@ -161,7 +163,7 @@ class _BankViewState extends State<BankView> {
     _formKey.currentState.validate();
     _formKey.currentState.save();
 
-    if(_controllerBankNameInput.text == ''){
+    if (_controllerBankNameInput.text == '') {
       AlertUtils.notifyError(context: context, message: 'Informe todos os dados');
     }
 
@@ -191,7 +193,7 @@ class _BankViewState extends State<BankView> {
             context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst));
       }
       return await Future.delayed(const Duration(seconds: 1)).then((value) => Navigator.pushAndRemoveUntil(
-          context, MaterialPageRoute(builder: (context) => ProfilePage()), (r) => r.isFirst));
+          context, MaterialPageRoute(builder: (context) => const ProfilePage()), (r) => r.isFirst));
     }
   }
 }

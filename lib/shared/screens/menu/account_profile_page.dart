@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../../support/components/continue_button.dart';
 import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../components/detail_row.dart';
 import '../../models/myself_model.dart';
 import '../../providers/home_app_provider.dart';
@@ -29,6 +30,12 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
 
   final TextEditingController _controllerInputCrm = TextEditingController(text: '');
   final TextEditingController _controllerInputPhoneNumber = TextEditingController(text: '');
+
+  @override
+  void initState() {
+    EventTrigger.triggerEvent(event: Event.visualizou_minha_conta);
+    super.initState();
+  }
 
   @override
   void dispose() {
@@ -221,6 +228,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                         _formKey.currentState.save();
                       }
                     });
+                    EventTrigger.triggerEvent(event: Event.editou_telefone);
                   },
                 ),
               ],
@@ -278,6 +286,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                         Navigator.pop(context);
                       }
                     });
+                    EventTrigger.triggerEvent(event: Event.editou_CRM);
                   },
                 ),
               ],

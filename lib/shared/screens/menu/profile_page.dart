@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
@@ -35,6 +36,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     CheckFunctions.checkHasCompany(context);
+    EventTrigger.triggerEvent(event: Event.visualizou_perfil);
     super.initState();
   }
 
