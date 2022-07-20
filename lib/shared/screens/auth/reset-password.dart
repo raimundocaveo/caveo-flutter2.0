@@ -46,7 +46,7 @@ class LoginState extends State<ResetPassword> {
       body: Stack(
         children: [
           const Image(
-            image: const AssetImage('assets/security.png'),
+            image: AssetImage('assets/security.png'),
           ),
           _buildFormLayout(context),
         ],
@@ -60,7 +60,7 @@ class LoginState extends State<ResetPassword> {
       children: [
         Card(
           elevation: 30,
-          shape: RoundedRectangleBorder(
+          shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
           ),
           margin: EdgeInsets.zero,
@@ -73,7 +73,7 @@ class LoginState extends State<ResetPassword> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      const Text(
                         'Digite sua nova senha',
                         style: TextStyles.titleLogin,
                       ),
@@ -95,7 +95,7 @@ class LoginState extends State<ResetPassword> {
 
   Widget _buildLoginButton(BuildContext context) {
     return Padding(
-      padding:  EdgeInsets.only(bottom: 15.0),
+      padding: const EdgeInsets.only(bottom: 15.0),
       child: GradientButton(
         borderRadius: BorderRadius.circular(32.0),
         child: loginProgress
@@ -136,7 +136,7 @@ class LoginState extends State<ResetPassword> {
       final authService = Provider.of<AuthService>(context, listen: false);
 
       try {
-        Response response = await authService.changePassword(password);
+        final Response response = await authService.changePassword(password);
         if (response.statusCode == 200) {
           ScaffoldMessenger.of(context)
               .showSnackBar(ToastAlerts.successMessage(message: 'Senha alterada com sucesso.'));
@@ -144,7 +144,7 @@ class LoginState extends State<ResetPassword> {
               context, MaterialPageRoute(builder: (context) => const MainView()), (r) => false);
         }
       } catch (e) {
-        _showLoginErrorDialog(context);
+        await _showLoginErrorDialog(context);
       }
       setState(() {
         loginProgress = false;
@@ -152,7 +152,7 @@ class LoginState extends State<ResetPassword> {
     }
   }
 
-  _showLoginErrorDialog(BuildContext context) {
+  Future _showLoginErrorDialog(BuildContext context) {
     return showDialog(
         context: context,
         builder: (context) => AlertDialog(
