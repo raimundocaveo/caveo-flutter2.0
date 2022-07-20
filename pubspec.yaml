@@ -42,6 +42,7 @@ dependencies:
   provider: ^4.3.2
   # Push notification
   flutter_local_notifications: ^9.4.1
+  firebase_analytics: ^9.2.0
 
 dev_dependencies:
   flutter_test:
