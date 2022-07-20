@@ -118,25 +118,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                         icon: const Icon(Icons.edit),
                       ),
                     ),
-                    const Divider(),
-                    const Text(
-                      'Dados jurídicos',
-                      style: TextStyles.titleLogin,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    DetailRow(
-                      title: 'Empresa',
-                      body: snapshot.data.enterprises.first.name,
-                      icon: Icons.business,
-                    ),
-                    DetailRow(
-                      title: 'CNPJ',
-                      body: StringUtils.formatCnpj(snapshot.data.enterprises.first.documentNumber),
-                      icon: Icons.receipt,
-                    ),
+                    _enterpriseDetails(snapshot.data),
                   ],
                 ),
               );
@@ -148,6 +130,32 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
           }),
       floatingActionButton: _buttonWidget,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+    );
+  }
+
+  Widget _enterpriseDetails(Myself myself) {
+    if (myself.enterprises?.isEmpty ?? true) return const SizedBox();
+
+    return Column(
+      children: [
+        const Divider(),
+        const Text(
+          'Dados jurídicos',
+          style: TextStyles.titleLogin,
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 10),
+        DetailRow(
+          title: 'Empresa',
+          body: myself.enterprises.first.name,
+          icon: Icons.business,
+        ),
+        DetailRow(
+          title: 'CNPJ',
+          icon: Icons.receipt,
+          body: StringUtils.formatCnpj(myself.enterprises.first.documentNumber),
+        ),
+      ],
     );
   }
 

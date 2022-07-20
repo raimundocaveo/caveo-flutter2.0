@@ -14,13 +14,14 @@ class HomeAppProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<String> getCounter(context) async {
+  Future<int> getCounter(context) async {
     if (counterTaxes == -1) {
       final authService = Provider.of<AuthService>(context, listen: false);
       final mySelf = await authService.myself();
       counterTaxes = mySelf.pendingTaxes;
     }
-    return counterTaxes.toString();
+
+    return counterTaxes;
   }
 
   Future updateAvatar(String newUrl) async {
