@@ -329,8 +329,9 @@ class ServicoReviewState extends State<ServicoReview> {
     widget.servico.status = status;
     try {
       await service.update(widget.servico);
-      Navigator.pop(context);
       AlertUtils.notifySuccess(context: context, message: 'Serviço Atualizado');
+      await Navigator.pushAndRemoveUntil(
+          context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
     } on Exception catch (_) {
       AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
     }
