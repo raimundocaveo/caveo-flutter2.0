@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/utils/event_trigger.dart';
 import '../../components/cliente_button.dart';
 import '../../components/empty_state.dart';
 import '../../models/cliente_model.dart';
@@ -20,6 +21,12 @@ class ClientesList extends StatefulWidget {
 }
 
 class ClientesListState extends State<ClientesList> with TickerProviderStateMixin {
+  @override
+  void initState() {
+    EventTrigger.triggerEvent(event: Event.visualizou_clientes);
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
