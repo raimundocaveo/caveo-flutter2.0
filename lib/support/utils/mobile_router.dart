@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
 
 import '../../features/splash/splash_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
+import '../../shared/models/servico_model.dart';
+import '../../shared/screens/forms/servico/servico_review.dart';
 import '../../shared/screens/home/main_view.dart';
 import '../../shared/screens/menu/profile_page.dart';
 import '../../shared/screens/tributos/tributo_review.dart';
@@ -18,9 +22,14 @@ class MobileRouter {
       return WalletFactory.wallet(driveUrl);
     },
     // TODO(Tiburcio): Refactor legacy routes
-    '/menu': (_) => ProfilePage(),
+    '/menu': (_) => const ProfilePage(),
     '/home': (_) => const MainView(),
     '/tributo': (_) => TributoReview(),
-    '/servico': (_) => const MainView(),
+    '/servico': (context) {
+      final serviceJson = ModalRoute.of(context).settings.arguments as String;
+      final service = Servico.fromJson(jsonDecode(serviceJson));
+
+      return ServicoReview(servico: service, enableEdit: true, enableSubmit: true);
+    },
   };
 }
