@@ -8,6 +8,8 @@ import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
+import '../../providers/home_app_provider.dart';
+import '../../services/analytics_service.dart';
 import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
@@ -40,7 +42,12 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future<void> _doLogout(BuildContext context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
+    final analyticsService = Provider.of<AnalyticsService>(context, listen: false);
+    final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
+
     await authService.logout();
+    analyticsService.clearCache();
+    homeAppProvider.resetTaxesCounter();
     await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
   }
 

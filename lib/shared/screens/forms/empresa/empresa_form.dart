@@ -10,15 +10,14 @@ import '../../../mixins/form_progress_wizard.dart';
 import '../../../models/cep_info_model.dart';
 import '../../../models/cnpj_info_model.dart';
 import '../../../models/empresa_model.dart';
-import '../../../services/auth_service.dart';
 import '../../../services/empresa_service.dart';
 import '../../../services/ferramenta_service.dart';
 import '../../../utils/alert_utils.dart';
 import '../../../utils/app_text_styles.dart';
+import '../../../utils/check_function.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
-import '../../auth/login.dart';
 import '../../home/main_view.dart';
 import 'empresa_sucesso.dart';
 
@@ -73,18 +72,9 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
     inscricaoMunicipalController = TextEditingController();
   }
 
-  Future<void> _checkSession(BuildContext context) async {
-    final authService = Provider.of<AuthService>(context, listen: false);
-    final auth = await authService.isAuthenticated();
-    if (!auth) {
-      await authService.logout();
-      await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    _checkSession(context);
+    CheckFunctions.logoutUserIfNotAuthenticated(context);
     return buildFormWizardContainer(context);
   }
 

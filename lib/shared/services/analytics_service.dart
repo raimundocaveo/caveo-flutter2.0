@@ -22,6 +22,10 @@ class AnalyticsService extends HttpEntityService<FaturamentoAnalytics> {
     return FaturamentoAnalytics();
   }
 
+  void clearCache() {
+    _cacheFaturamentoChart = null;
+  }
+
   @override
   FaturamentoAnalytics fromJson(Map<String, dynamic> json) {
     throw UnimplementedError();
