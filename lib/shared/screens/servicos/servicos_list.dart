@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/utils/event_trigger.dart';
 import '../../components/empty_state.dart';
 import '../../components/error_state.dart';
 import '../../models/servico_model.dart';
@@ -69,6 +70,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
             bottom: TabBar(
               controller: _tabController,
               tabs: statusTabs.values.toList(),
+              onTap: ((value) => selectCurrentServiceTab(value)),
             ),
           ),
           body: TabBarView(
@@ -77,6 +79,11 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
                 return buildServiceList(context, status);
               }).toList()),
         ));
+  }
+
+  void selectCurrentServiceTab(int index) {
+    final tabName = statusTabs.keys.elementAt(index).name;
+    EventTrigger.triggerEvent(event: Event.visualizou_servicos, parameters: {'aba': tabName});
   }
 
   Widget buildServiceList(BuildContext context, ServicoStatus status) {

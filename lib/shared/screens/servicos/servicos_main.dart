@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/utils/event_trigger.dart';
 import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
 import '../../icons/caveo_icons_icons.dart';
@@ -25,6 +26,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
   @override
   void initState() {
     CheckFunctions.logoutUserIfNotAuthenticated(context);
+    EventTrigger.triggerEvent(event: Event.visualizou_servicos);
   }
 
   @override

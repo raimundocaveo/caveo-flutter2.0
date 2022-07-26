@@ -7,6 +7,7 @@ import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
 import '../../../../support/styles/colors/application_colors.dart';
+import '../../../../support/utils/event_trigger.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../components/toast.dart';
@@ -288,6 +289,7 @@ class ServicoReviewState extends State<ServicoReview> {
             onPressed: () {
               setState(() {
                 editMode = !editMode;
+                EventTrigger.triggerEvent(event: Event.editou_servico);
               });
             },
             icon: editMode ? const Icon(Icons.edit) : const Icon(Icons.edit_outlined)),
@@ -341,6 +343,7 @@ class ServicoReviewState extends State<ServicoReview> {
     try {
       await service.delete(widget.servico.id);
       AlertUtils.notifySuccess(context: context, message: 'Serviço excluído');
+      EventTrigger.triggerEvent(event: Event.excluiu_servico);
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
     } on Exception catch (_) {
@@ -374,6 +377,8 @@ class ServicoReviewState extends State<ServicoReview> {
         if (response.ok) {
           setState(() {
             submitProgress = false;
+            EventTrigger.triggerEvent(
+                event: Event.adicionou_servico, parameters: {'tipo_servico': servico.tipo.description});
           });
 
           ToastAlerts.successMessage(context: context, message: 'Serviço registrado com sucesso.');
