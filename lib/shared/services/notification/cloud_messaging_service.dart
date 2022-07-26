@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app_badger/flutter_app_badger.dart';
@@ -51,9 +53,9 @@ class CloudMessagingService {
         _notificationService.showLocalNotification(
           CustomNotificationModel(
             id: android.hashCode,
-            title: notification.title,
             body: notification.body,
-            payload: message.data['route'] ?? '',
+            title: notification.title,
+            payload: jsonEncode(message.data),
           ),
         );
       }

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_native_timezone/flutter_native_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
@@ -64,8 +66,10 @@ class NotificationService {
   }
 
   void _onSelectNotification(String payload) {
-    if (payload != null && payload.isNotEmpty) {
-      MobileRouter.navigatorKey?.currentState?.pushNamed(payload);
+    final Map<String, dynamic> data = jsonDecode(payload);
+
+    if (data['route'] != null && data['route'].isNotEmpty) {
+      MobileRouter.navigatorKey?.currentState?.pushNamed(data['route'], arguments: data['body']);
     }
   }
 

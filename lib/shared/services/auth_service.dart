@@ -147,8 +147,12 @@ class AuthService {
   Future registerDeviceTokenFirebase(String tokenFirebase) async {
     final token = await AuthService.accessToken();
     final accessToken = 'Bearer $token';
-    final request =
-        Request(resource: 'device', headers: {'Authorization': accessToken}, body: {'device_id': tokenFirebase});
+    final request = Request(
+      resource: 'device',
+      body: {'deviceId': tokenFirebase},
+      headers: {'Authorization': accessToken},
+    );
+
     return await client.post(request);
   }
 

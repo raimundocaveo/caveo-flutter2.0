@@ -38,8 +38,8 @@ class AppModule extends StatelessWidget {
             context.read<NotificationService>(),
           ),
         ),
-        ChangeNotifierProvider.value(value: AnalyticsFilterProvider()),
-        ChangeNotifierProvider.value(value: HomeAppProvider()),
+        ChangeNotifierProvider(create: (_) => AnalyticsFilterProvider()),
+        ChangeNotifierProvider(create: (_) => HomeAppProvider()),
         Provider<AuthService>(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return AuthService(client: client);

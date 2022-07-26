@@ -1,6 +1,6 @@
 name: caveo
 publish_to: 'none'
-version: 1.0.19+21
+version: 1.0.20+22
 description: A new Flutter project.
 
 environment:
