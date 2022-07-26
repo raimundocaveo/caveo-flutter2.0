@@ -289,7 +289,6 @@ class ServicoReviewState extends State<ServicoReview> {
             onPressed: () {
               setState(() {
                 editMode = !editMode;
-                EventTrigger.triggerEvent(event: Event.editou_servico);
               });
             },
             icon: editMode ? const Icon(Icons.edit) : const Icon(Icons.edit_outlined)),
@@ -316,8 +315,10 @@ class ServicoReviewState extends State<ServicoReview> {
 
   Future _updateService() async {
     final service = Provider.of<ServicoService>(context, listen: false);
+    final eventParameters = {'tipo_servico': widget.servico.tipo.description};
     try {
       await service.update(widget.servico);
+      EventTrigger.triggerEvent(event: Event.editou_servico, parameters: eventParameters);
       AlertUtils.notifySuccess(context: context, message: 'Serviço atualizado');
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
@@ -340,10 +341,11 @@ class ServicoReviewState extends State<ServicoReview> {
 
   Future _deleteService() async {
     final service = Provider.of<ServicoService>(context, listen: false);
+    final eventParameters = {'tipo_servico': widget.servico.tipo.description};
     try {
       await service.delete(widget.servico.id);
+      EventTrigger.triggerEvent(event: Event.excluiu_servico, parameters: eventParameters);
       AlertUtils.notifySuccess(context: context, message: 'Serviço excluído');
-      EventTrigger.triggerEvent(event: Event.excluiu_servico);
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
     } on Exception catch (_) {
