@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../../../support/utils/event_trigger.dart';
 import '../../components/dots_separator.dart';
 import '../../components/page_container.dart';
 import '../../components/rounded_button.dart';
@@ -21,6 +21,7 @@ class TributoReview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EventTrigger.triggerEvent(event: Event.visualizou_detalhe_imposto);
     _buildTributeArgs(context);
     return PageContainer(
       pageTitle: 'Dados do boleto',
@@ -133,6 +134,7 @@ class TributoReview extends StatelessWidget {
                   context: context,
                   message: 'Código de barras copiado.',
                 );
+                EventTrigger.triggerEvent(event: Event.copiar_codigo);
               } on Exception {
                 AlertUtils.notifySuccess(
                   context: context,
@@ -150,6 +152,7 @@ class TributoReview extends StatelessWidget {
         RoundedButton(
           label: 'Gerar boleto',
           onPressed: () async {
+            EventTrigger.triggerEvent(event: Event.gerou_boleto);
             await LaunchUrl.launchInBrowser(tributo.file);
           },
         ),

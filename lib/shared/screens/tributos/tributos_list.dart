@@ -1,14 +1,15 @@
-import 'package:caveo/shared/components/empty_state.dart';
-import 'package:caveo/shared/components/error_state.dart';
-import 'package:caveo/shared/models/tributo_model.dart';
-import 'package:caveo/shared/screens/tributos/tributo_item_list.dart';
-import 'package:caveo/shared/screens/tributos/tributo_review.dart';
-import 'package:caveo/shared/services/tributo_service.dart';
-import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/utils/event_trigger.dart';
+import '../../components/empty_state.dart';
+import '../../components/error_state.dart';
+import '../../models/tributo_model.dart';
+import '../../services/tributo_service.dart';
 import '../../utils/app_text_styles.dart';
+import '../../utils/gradients.dart';
+import 'tributo_item_list.dart';
+import 'tributo_review.dart';
 
 class TributosList extends StatefulWidget {
   @override
@@ -24,13 +25,19 @@ class _TributosListState extends State<TributosList> {
     );
   }
 
+  @override
+  void initState() {
+    EventTrigger.triggerEvent(event: Event.visualizou_impostos);
+    super.initState();
+  }
+
   Widget _appBar() {
     return AppBar(
       centerTitle: true,
       flexibleSpace: Container(
         decoration: CaveoGradients.baseGradient(context),
       ),
-      title: Text("Impostos", style: TextStyles.appbarText),
+      title: const Text('Impostos', style: TextStyles.appbarText),
     );
   }
 
@@ -44,17 +51,17 @@ class _TributosListState extends State<TributosList> {
         }
 
         if (!snapshot.hasData) {
-          return Center(
+          return const Center(
             child: CircularProgressIndicator(),
           );
         }
 
         final items = snapshot.data;
 
-        if (items.length > 0) {
+        if (items.isNotEmpty) {
           return RefreshIndicator(
             onRefresh: () async {
-              await service.refresh();
+              service.refresh();
             },
             child: _buildList(items, service),
           );
@@ -62,7 +69,7 @@ class _TributosListState extends State<TributosList> {
           return EmptyState(
             message: 'Não há nenhum tributo disponivel.',
             onRefresh: () async {
-              await service.refresh();
+              service.refresh();
             },
           );
         }
@@ -71,9 +78,9 @@ class _TributosListState extends State<TributosList> {
   }
 
   Widget _buildList(List<Tributo> items, TributoService service) {
-    List<Widget> values = [];
+    var values = <Widget>[];
 
-    items.forEach((item) {
+    for (var item in items) {
       values.add(
         TributoItemList(
             tributo: item,
@@ -81,8 +88,8 @@ class _TributosListState extends State<TributosList> {
               Navigator.push(context, MaterialPageRoute(builder: (context) => TributoReview(tributo: item)));
             }),
       );
-      values.add(Divider());
-    });
+      values.add(const Divider());
+    }
 
     return Padding(
       padding: const EdgeInsets.all(16),
