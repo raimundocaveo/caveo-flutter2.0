@@ -3,6 +3,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../components/gradient_button.dart';
 import '../../services/auth_service.dart';
 import '../../utils/app_text_styles.dart';
@@ -41,6 +42,12 @@ class LoginState extends State<Login> {
     } else {
       return const Text('Entrar', style: TextStyles.labelLightButton);
     }
+  }
+
+  @override
+  void initState() {
+    EventTrigger.triggerEvent(event: Event.login);
+    super.initState();
   }
 
   @override
@@ -103,10 +110,11 @@ class LoginState extends State<Login> {
                             Align(
                               alignment: Alignment.topRight,
                               child: TextButton(
-                                child: const Text('Esqueceu sua senha?', style: TextStyles.labelDestaque),
-                                onPressed: () {
-                                  _showPasswordRecoveryDialog();
-                                },
+                                onPressed: _showPasswordRecoveryDialog,
+                                child: const Text(
+                                  'Esqueceu sua senha?',
+                                  style: TextStyles.labelDestaque,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 10),
@@ -171,6 +179,7 @@ class LoginState extends State<Login> {
   }
 
   void _showPasswordRecoveryDialog() {
+    EventTrigger.triggerEvent(event: Event.visualizou_recuperar_senha);
     showDialog(
       context: context,
       builder: (BuildContext context) {

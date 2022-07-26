@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../support/utils/event_trigger.dart';
 import '../../../components/cnpj_detalhes.dart';
 import '../../../mixins/form_progress_wizard.dart';
 import '../../../models/cep_info_model.dart';
@@ -196,6 +197,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           loadingBar.dismiss();
         });
         service.refresh(params: params);
+        EventTrigger.triggerEvent(event: Event.cadastrou_cliente);
         await Future.delayed(const Duration(seconds: 1));
         Navigator.pop(context);
       }

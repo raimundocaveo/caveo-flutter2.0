@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../components/detail_row.dart';
 import '../../models/cliente_model.dart';
 import '../../repositories/query_parameters.dart';
@@ -93,7 +94,7 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
     final filterParams = <String, dynamic>{};
     final params = QueryParameters(params: filterParams);
     service.refresh(params: params);
-
+    EventTrigger.triggerEvent(event: Event.excluiu_cliente);
     await Future.delayed(const Duration(seconds: 1));
 
     await Navigator.pushAndRemoveUntil(

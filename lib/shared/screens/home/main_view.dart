@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
@@ -28,11 +29,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _initilizeFirebaseMessaging();
+    _initializeFirebaseMessaging();
     _checkNotifications();
+    EventTrigger.triggerEvent(event: Event.inicio);
   }
 
-  void _initilizeFirebaseMessaging() {
+  void _initializeFirebaseMessaging() {
     Provider.of<CloudMessagingService>(context, listen: false).initialize(context);
   }
 
@@ -90,7 +92,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                                 final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                                 if (checkHasCompanySet) {
                                   await Navigator.push(
-                                      context, MaterialPageRoute(builder: (context) => ServicosMain()));
+                                      context, MaterialPageRoute(builder: (context) => const ServicosMain()));
                                 } else {
                                   await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
                                 }
