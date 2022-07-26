@@ -225,10 +225,10 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                         labelButton = 'Salvar';
                         Navigator.pop(context);
                         submitProgress = true;
+                        EventTrigger.triggerEvent(event: Event.editou_telefone);
                         _formKey.currentState.save();
                       }
                     });
-                    EventTrigger.triggerEvent(event: Event.editou_telefone);
                   },
                 ),
               ],
@@ -283,10 +283,10 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                         labelButton = 'Salvar';
                         submitProgress = true;
                         _formKey.currentState.save();
+                        EventTrigger.triggerEvent(event: Event.editou_CRM);
                         Navigator.pop(context);
                       }
                     });
-                    EventTrigger.triggerEvent(event: Event.editou_CRM);
                   },
                 ),
               ],
