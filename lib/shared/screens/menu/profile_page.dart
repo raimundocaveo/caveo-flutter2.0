@@ -91,6 +91,7 @@ class _ProfilePageState extends State<ProfilePage> {
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const BankView()));
         break;
       case Menu.SUPORTE:
+        EventTrigger.triggerEvent(event: Event.visualizou_ajuda);
         await authService.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
         break;
       case Menu.CLIENTES:
