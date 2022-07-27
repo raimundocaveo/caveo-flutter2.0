@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
 import '../../components/rounded_button.dart';
@@ -33,6 +34,7 @@ class FaturaMainState extends State<FaturaMain> {
     CheckFunctions.bankInitialRegister(context);
     fetchPorMes = service.fetchPorMes();
     fetchRecentes = service.fetchRecentes();
+    EventTrigger.triggerEvent(event: Event.visualizou_notas_fiscais);
   }
 
   @override
@@ -96,7 +98,7 @@ class FaturaMainState extends State<FaturaMain> {
         future: fetchRecentes,
         builder: (context, AsyncSnapshot<List<Fatura>> snapshot) {
           if (snapshot.hasData) {
-            List<Fatura> items = snapshot.data;
+            final items = snapshot.data;
 
             if (items.isNotEmpty) {
               return _buildServicoRecentesList(items);
@@ -161,7 +163,7 @@ class FaturaMainState extends State<FaturaMain> {
             color: Colors.grey.withOpacity(0.5),
             spreadRadius: 5,
             blurRadius: 7,
-            offset: Offset(0, 3), // changes position of shadow
+            offset: const Offset(0, 3), // changes position of shadow
           ),
         ],
       ),

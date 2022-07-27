@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/utils/event_trigger.dart';
 import '../../components/empty_state.dart';
 import '../../components/error_state.dart';
 import '../../models/fatura_model.dart';
@@ -47,38 +48,46 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-        length: 5,
-        child: Scaffold(
-          floatingActionButton: Padding(
-            padding: const EdgeInsets.only(top: 12.0),
-            child: FloatingActionButton(
-              child: const Icon(Icons.add),
-              backgroundColor: Theme.of(context).primaryColor,
-              onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => FaturarForm()));
-              },
-            ),
+      length: 5,
+      child: Scaffold(
+        floatingActionButton: Padding(
+          padding: const EdgeInsets.only(top: 12.0),
+          child: FloatingActionButton(
+            child: const Icon(Icons.add),
+            backgroundColor: Theme.of(context).primaryColor,
+            onPressed: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => FaturarForm()));
+            },
           ),
-          appBar: AppBar(
-            centerTitle: true,
-            flexibleSpace: Container(
-              decoration: CaveoGradients.baseGradient(context),
-            ),
-            title: const Text(
-              'Faturar',
-              style: TextStyles.appbarText,
-            ),
-            bottom: TabBar(
-              controller: _tabController,
-              tabs: statusTabs.values.toList(),
-            ),
+        ),
+        appBar: AppBar(
+          centerTitle: true,
+          flexibleSpace: Container(
+            decoration: CaveoGradients.baseGradient(context),
           ),
-          body: TabBarView(
-              controller: _tabController,
-              children: statusTabs.keys.map((FaturaStatus status) {
-                return _buildFaturasList(context, status);
-              }).toList()),
-        ));
+          title: const Text(
+            'Faturar',
+            style: TextStyles.appbarText,
+          ),
+          bottom: TabBar(
+            controller: _tabController,
+            tabs: statusTabs.values.toList(),
+            onTap: _selectCurrentFaturaTab,
+          ),
+        ),
+        body: TabBarView(
+          controller: _tabController,
+          children: statusTabs.keys.map((FaturaStatus status) {
+            return _buildFaturasList(context, status);
+          }).toList(),
+        ),
+      ),
+    );
+  }
+
+  void _selectCurrentFaturaTab(int index) {
+    final tabName = statusTabs.keys.elementAt(index).name;
+    EventTrigger.triggerEvent(event: Event.visualizou_notas_fiscais, parameters: {'aba': tabName});
   }
 
   Widget _buildFaturasList(BuildContext context, FaturaStatus status) {
@@ -127,13 +136,13 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
         break;
     }
 
-    var params = _prepareQueryParams(paramsMap);
+    final params = _prepareQueryParams(paramsMap);
 
     return FutureBuilder<List<Fatura>>(
         future: service.fetchLessDataBody(params: params),
         builder: (context, AsyncSnapshot<List<Fatura>> snapshot) {
           if (snapshot.hasData) {
-            var items = snapshot.data;
+            final items = snapshot.data;
             if (items.isNotEmpty) {
               return RefreshIndicator(
                 onRefresh: () async {

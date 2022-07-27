@@ -7,6 +7,7 @@ import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
 import '../../../../support/styles/colors/application_colors.dart';
+import '../../../../support/utils/event_trigger.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../components/toast.dart';
@@ -314,8 +315,11 @@ class ServicoReviewState extends State<ServicoReview> {
 
   Future _updateService() async {
     final service = Provider.of<ServicoService>(context, listen: false);
+    final eventParameters = {'tipo_servico': widget.servico.tipo.description};
+
     try {
       await service.update(widget.servico);
+      EventTrigger.triggerEvent(event: Event.editou_servico, parameters: eventParameters);
       AlertUtils.notifySuccess(context: context, message: 'Serviço atualizado');
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
@@ -339,8 +343,11 @@ class ServicoReviewState extends State<ServicoReview> {
 
   Future _deleteService() async {
     final service = Provider.of<ServicoService>(context, listen: false);
+    final eventParameters = {'tipo_servico': widget.servico.tipo.description};
+
     try {
       await service.delete(widget.servico.id);
+      EventTrigger.triggerEvent(event: Event.excluiu_servico, parameters: eventParameters);
       AlertUtils.notifySuccess(context: context, message: 'Serviço excluído');
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
@@ -375,6 +382,8 @@ class ServicoReviewState extends State<ServicoReview> {
         if (response.ok) {
           setState(() {
             submitProgress = false;
+            EventTrigger.triggerEvent(
+                event: Event.adicionou_servico, parameters: {'tipo_servico': servico.tipo.description});
           });
 
           ToastAlerts.successMessage(context: context, message: 'Serviço registrado com sucesso.');
