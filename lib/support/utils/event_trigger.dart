@@ -1,5 +1,8 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
+import 'package:mixpanel_flutter/mixpanel_flutter.dart';
+
+import 'constants.dart';
 
 enum Event {
   //Gerais
@@ -35,7 +38,10 @@ enum Event {
 }
 
 class EventTrigger {
-  static void triggerEvent({@required Event event, Map<String, Object> parameters}) {
-    FirebaseAnalytics.instance.logEvent(name: event.name, parameters: parameters);
+  static Future<void> triggerEvent({@required Event event, Map<String, Object> parameters}) async {
+    final mixpanel = await Mixpanel.init(Constants.mixPanelToken, optOutTrackingDefault: false);
+
+    mixpanel.track(event.name, properties: parameters);
+    await FirebaseAnalytics.instance.logEvent(name: event.name, parameters: parameters);
   }
 }

@@ -6,6 +6,8 @@ class Constants {
 
   static const String caveoIconPath = '$_imagesPath/caveo_icon.png';
 
+  static const String mixPanelToken = '8079bfd283c5136ca13d57577811fb06';
+
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
 
   static const String removeDriveHeaderScript =
