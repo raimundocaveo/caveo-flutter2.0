@@ -235,6 +235,15 @@ class TextStyles {
     fontSize: 10,
   );
 
+  static TextStyle segoeSemiBoldWhite(double fontSize) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      color: Colors.white,
+      fontWeight: FontWeight.w600,
+    );
+  }
+
   static const TextStyle labelPricePlantao = TextStyle(
     fontFamily: 'Segoe',
     fontWeight: FontWeight.w600,
