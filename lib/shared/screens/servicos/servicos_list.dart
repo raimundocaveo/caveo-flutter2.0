@@ -70,7 +70,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
           bottom: TabBar(
             controller: _tabController,
             tabs: statusTabs.values.toList(),
-            onTap: selectCurrentServiceTab,
+            onTap: _selectCurrentServiceTab,
           ),
         ),
         body: TabBarView(
@@ -82,7 +82,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
     );
   }
 
-  void selectCurrentServiceTab(int index) {
+  void _selectCurrentServiceTab(int index) {
     final tabName = statusTabs.keys.elementAt(index).name;
     EventTrigger.triggerEvent(event: Event.visualizou_servicos, parameters: {'aba': tabName});
   }
