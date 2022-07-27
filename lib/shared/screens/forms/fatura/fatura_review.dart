@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../support/styles/colors/application_colors.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
+import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
 import '../../../utils/app_text_styles.dart';
@@ -21,6 +22,12 @@ class FaturaReview extends StatefulWidget {
 }
 
 class _FaturaReviewState extends State<FaturaReview> {
+  @override
+  void initState() {
+    EventTrigger.triggerEvent(event: Event.visualizou_detalhe_nota_fiscal);
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -72,19 +72,20 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
           bottom: TabBar(
             controller: _tabController,
             tabs: statusTabs.values.toList(),
-            onTap: ((value) => selectCurrentServiceTab(value)),
+            onTap: _selectCurrentFaturaTab,
           ),
         ),
         body: TabBarView(
-            controller: _tabController,
-            children: statusTabs.keys.map((FaturaStatus status) {
-              return _buildFaturasList(context, status);
-            }).toList()),
+          controller: _tabController,
+          children: statusTabs.keys.map((FaturaStatus status) {
+            return _buildFaturasList(context, status);
+          }).toList(),
+        ),
       ),
     );
   }
 
-  void selectCurrentServiceTab(int index) {
+  void _selectCurrentFaturaTab(int index) {
     final tabName = statusTabs.keys.elementAt(index).name;
     EventTrigger.triggerEvent(event: Event.visualizou_notas_fiscais, parameters: {'aba': tabName});
   }
@@ -177,7 +178,6 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
           return FaturaItemList(
               fatura: itens[index],
               onPressed: () {
-                EventTrigger.triggerEvent(event: Event.Visualizou_Detalhe_Nota_Fiscal);
                 Navigator.push(
                   context,
                   MaterialPageRoute(

@@ -46,39 +46,40 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-        length: 3,
-        child: Scaffold(
-          floatingActionButton: Padding(
-            padding: const EdgeInsets.only(top: 12.0),
-            child: FloatingActionButton(
-              child: const Icon(Icons.add),
-              backgroundColor: Theme.of(context).primaryColor,
-              onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
-              },
-            ),
+      length: 3,
+      child: Scaffold(
+        floatingActionButton: Padding(
+          padding: const EdgeInsets.only(top: 12.0),
+          child: FloatingActionButton(
+            child: const Icon(Icons.add),
+            backgroundColor: Theme.of(context).primaryColor,
+            onPressed: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
+            },
           ),
-          appBar: AppBar(
-            centerTitle: true,
-            flexibleSpace: Container(
-              decoration: CaveoGradients.baseGradient(context),
-            ),
-            title: const Text(
-              'Serviços',
-              style: TextStyles.appbarText,
-            ),
-            bottom: TabBar(
-              controller: _tabController,
-              tabs: statusTabs.values.toList(),
-              onTap: ((value) => selectCurrentServiceTab(value)),
-            ),
+        ),
+        appBar: AppBar(
+          centerTitle: true,
+          flexibleSpace: Container(
+            decoration: CaveoGradients.baseGradient(context),
           ),
-          body: TabBarView(
-              controller: _tabController,
-              children: statusTabs.keys.map((ServicoStatus status) {
-                return buildServiceList(context, status);
-              }).toList()),
-        ));
+          title: const Text(
+            'Serviços',
+            style: TextStyles.appbarText,
+          ),
+          bottom: TabBar(
+            controller: _tabController,
+            tabs: statusTabs.values.toList(),
+            onTap: selectCurrentServiceTab,
+          ),
+        ),
+        body: TabBarView(
+            controller: _tabController,
+            children: statusTabs.keys.map((ServicoStatus status) {
+              return buildServiceList(context, status);
+            }).toList()),
+      ),
+    );
   }
 
   void selectCurrentServiceTab(int index) {

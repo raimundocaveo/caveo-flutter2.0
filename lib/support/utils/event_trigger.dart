@@ -24,7 +24,7 @@ enum Event {
   visualizou_detalhe_imposto,
   //Notas Fiscais
   visualizou_notas_fiscais,
-  Visualizou_Detalhe_Nota_Fiscal,
+  visualizou_detalhe_nota_fiscal,
   cancelou_solicitacao_nota_fiscal,
   //Servico
   editou_servico,
