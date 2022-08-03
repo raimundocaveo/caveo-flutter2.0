@@ -119,6 +119,19 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
             rangeSelectionMode: _rangeSelectionMode,
             eventLoader: _getEventsForDay,
             startingDayOfWeek: StartingDayOfWeek.monday,
+            calendarBuilders: CalendarBuilders(
+              singleMarkerBuilder: (context, day, events) {
+                final date = DateTime.now();
+                if (day.month >= date.month && day.day > date.day) {
+                  return Container(
+                    decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber),
+                    width: 7.0,
+                    height: 7.0,
+                    margin: const EdgeInsets.symmetric(horizontal: 1.5),
+                  );
+                }
+              },
+            ),
             calendarStyle: const CalendarStyle(
               defaultTextStyle: TextStyles.defaultDaysCalendar,
               todayTextStyle: TextStyles.defaultDaysCalendar,
