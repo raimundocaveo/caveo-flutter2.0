@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
-import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/styles/application_colors.dart';
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/gradient_button.dart';
 import '../../services/auth_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/input.dart';
 import '../../utils/validators.dart';
 import '../home/main_view.dart';
@@ -40,7 +40,7 @@ class LoginState extends State<Login> {
         ),
       );
     } else {
-      return const Text('Entrar', style: TextStyles.labelLightButton);
+      return const Text('Entrar', style: ApplicationTypography.labelLightButton);
     }
   }
 
@@ -80,7 +80,7 @@ class LoginState extends State<Login> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('Acesse sua conta', style: TextStyles.titleLogin),
+                            const Text('Acesse sua conta', style: ApplicationTypography.titleLogin),
                             const SizedBox(height: 32),
                             ClearableInput(
                               labelText: 'Email',
@@ -113,7 +113,7 @@ class LoginState extends State<Login> {
                                 onPressed: _showPasswordRecoveryDialog,
                                 child: const Text(
                                   'Esqueceu sua senha?',
-                                  style: TextStyles.labelDestaque,
+                                  style: ApplicationTypography.labelDestaque,
                                 ),
                               ),
                             ),
@@ -186,11 +186,12 @@ class LoginState extends State<Login> {
         return Form(
           key: _recoveryFormKey,
           child: AlertDialog(
-            title: const Text('Recuperar senha', style: TextStyles.titleLogin),
+            title: const Text('Recuperar senha', style: ApplicationTypography.titleLogin),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('Um email será enviado com o link de recuperação de senha.', style: TextStyles.label6sp),
+                const Text('Um email será enviado com o link de recuperação de senha.',
+                    style: ApplicationTypography.label6sp),
                 const SizedBox(height: 16.0),
                 ClearableInput(
                   onCleared: () {
@@ -212,14 +213,14 @@ class LoginState extends State<Login> {
             actions: <Widget>[
               TextButton(
                 style: TextButton.styleFrom(primary: Colors.black),
-                child: const Text('CANCELAR', style: TextStyles.cardButtonLabelText),
+                child: const Text('CANCELAR', style: ApplicationTypography.cardButtonLabelText),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
                 style: TextButton.styleFrom(primary: Colors.black),
-                child: const Text('OK', style: TextStyles.labelTextinput),
+                child: const Text('OK', style: ApplicationTypography.labelTextinput),
                 onPressed: () async {
                   if (_recoveryFormKey.currentState.validate() == true) {
                     final authService = Provider.of<AuthService>(context, listen: false);
@@ -246,11 +247,11 @@ class LoginState extends State<Login> {
         return AlertDialog(
           title: const Text(
             'Dados de login incorretos',
-            style: TextStyles.titleLogin,
+            style: ApplicationTypography.titleLogin,
           ),
           content: const Text(
             'Verifique se o nome de usuário e senha estão corretos',
-            style: TextStyles.labelTextinput,
+            style: ApplicationTypography.labelTextinput,
           ),
           actions: [
             TextButton(
@@ -259,7 +260,7 @@ class LoginState extends State<Login> {
               ),
               child: const Text(
                 'OK',
-                style: TextStyles.labelDestaque,
+                style: ApplicationTypography.labelDestaque,
               ),
               onPressed: () {
                 Navigator.pop(context);
@@ -278,11 +279,11 @@ class LoginState extends State<Login> {
         return AlertDialog(
           title: const Text(
             'Atenção',
-            style: TextStyles.titleLogin,
+            style: ApplicationTypography.titleLogin,
           ),
           content: const Text(
             'Não foi possível encontrar sua conta da Caveo. Cadastre-se',
-            style: TextStyles.labelTextinput,
+            style: ApplicationTypography.labelTextinput,
           ),
           actions: [
             TextButton(
@@ -291,7 +292,7 @@ class LoginState extends State<Login> {
               ),
               child: const Text(
                 'OK',
-                style: TextStyles.labelDestaque,
+                style: ApplicationTypography.labelDestaque,
               ),
               onPressed: () {
                 Navigator.pop(context);

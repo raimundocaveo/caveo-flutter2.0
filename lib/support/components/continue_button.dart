@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/components/gradient_button.dart';
-import '../../shared/utils/app_text_styles.dart';
-import '../styles/colors/application_colors.dart';
+import '../styles/application_colors.dart';
+import '../styles/application_typography.dart';
 
 class ContinueButton extends StatelessWidget {
   final bool submitProgress;
@@ -13,9 +13,9 @@ class ContinueButton extends StatelessWidget {
 
   Widget get _labelButtonHelper {
     if (submitProgress) {
-      return Text(label ?? 'Registrar', style: TextStyles.labelButtonText);
+      return Text(label ?? 'Registrar', style: ApplicationTypography.labelButtonText);
     }
-    return const Text('Continuar', style: TextStyles.labelButtonText);
+    return const Text('Continuar', style: ApplicationTypography.labelButtonText);
   }
 
   @override

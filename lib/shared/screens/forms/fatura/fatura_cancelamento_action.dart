@@ -1,15 +1,14 @@
-import 'package:caveo/shared/components/rounded_button.dart';
-import 'package:caveo/shared/models/fatura_model.dart';
-import 'package:caveo/shared/services/fatura_service.dart';
-import 'package:caveo/shared/utils/alert_utils.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../support/styles/application_typography.dart';
+import '../../../components/rounded_button.dart';
+import '../../../models/fatura_model.dart';
 import '../../../services/auth_service.dart';
-import '../../../utils/app_text_styles.dart';
+import '../../../services/fatura_service.dart';
+import '../../../utils/alert_utils.dart';
 import '../../../utils/launch_url.dart';
-import '../../faturas/fatura_list.dart';
 
 class FaturaCancelamentoAction extends StatefulWidget {
   final Fatura fatura;
@@ -46,15 +45,15 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   _buildImage(context),
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
                   _buildTitle(context),
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
                   _buildMessage(context),
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
                   _buildActionButton(context),
@@ -65,24 +64,26 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
   }
 
   Widget _buildLoading() {
-    return Center(
+    return const Center(
       child: CircularProgressIndicator(),
     );
   }
 
   Widget _buildImage(BuildContext context) {
-    return Image(image: AssetImage("assets/cancelar.png"));
+    return const Image(image: AssetImage('assets/cancelar.png'));
   }
 
   Widget _buildTitle(BuildContext context) {
-    return widget.isExpired ? Text("Atenção", style: TextStyles.titleLogin) :  Text("Cancelar nota fiscal", style: TextStyles.titleLogin);
+    return widget.isExpired
+        ? const Text('Atenção', style: ApplicationTypography.titleLogin)
+        : const Text('Cancelar nota fiscal', style: ApplicationTypography.titleLogin);
   }
 
   Widget _buildMessage(BuildContext context) {
     if (widget.isExpired) {
-      return Text(
+      return const Text(
         'O cancelamento só pode ser solicitado até o último dia do mês da emissão da nota fiscal.',
-        style: TextStyles.labelReviews,
+        style: ApplicationTypography.labelReviews,
         textAlign: TextAlign.center,
       );
     } else {
@@ -90,19 +91,19 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
         textAlign: TextAlign.center,
         text: TextSpan(
             text: 'Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em ',
-            style: TextStyles.labelReviews,
+            style: ApplicationTypography.labelReviews,
             children: <TextSpan>[
               TextSpan(
                   text: ' contato ',
-                  style: TextStyles.labelDestaque,
+                  style: ApplicationTypography.labelDestaque,
                   recognizer: TapGestureRecognizer()
                     ..onTap = () async {
-                      AuthService suporte = Provider.of<AuthService>(context, listen: false);
+                      final suporte = Provider.of<AuthService>(context, listen: false);
                       await suporte.whatsAppNumber().then(
                             (res) => LaunchUrl.launchInBrowser(res),
                           );
                     }),
-              TextSpan(text: 'com nosso suporte.', style: TextStyles.labelReviews),
+              const TextSpan(text: 'com nosso suporte.', style: ApplicationTypography.labelReviews),
             ]),
       );
     }
@@ -114,7 +115,7 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
         children: [
           Expanded(
             child: RoundedButton(
-              label: "Ok",
+              label: 'Ok',
               onPressed: () => Navigator.pop(context),
             ),
           ),
@@ -125,22 +126,22 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
         children: [
           Expanded(
             child: RoundedButton(
-              label: "Sim, desejo",
+              label: 'Sim, desejo',
               flat: true,
-              flatColor: Color(0xFFDF5060),
-              flatBorderColor: Color(0xFFDF5060),
+              flatColor: const Color(0xFFDF5060),
+              flatBorderColor: const Color(0xFFDF5060),
               flatTextColor: Colors.white,
               onPressed: () {
                 sendAction(context);
               },
             ),
           ),
-          SizedBox(
+          const SizedBox(
             width: 16,
           ),
           Expanded(
             child: RoundedButton(
-              label: "Não",
+              label: 'Não',
               onPressed: () => Navigator.pop(context),
             ),
           ),
@@ -149,10 +150,10 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
     }
   }
 
-  void sendAction(BuildContext context) async {
+  Future<void> sendAction(BuildContext context) async {
     try {
       final service = Provider.of<FaturaService>(context, listen: false);
-      Fatura fatura = widget.fatura;
+      final fatura = widget.fatura;
 
       setState(() {
         isLoading = true;
@@ -163,13 +164,13 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
 
       AlertUtils.notifySuccess(
         context: context,
-        message: "Cancelamento solicitado",
+        message: 'Cancelamento solicitado',
       );
     } catch (e) {
       print(e);
       AlertUtils.notifyError(
         context: context,
-        message: "Erro ao solicitar o cancelamento.",
+        message: 'Erro ao solicitar o cancelamento.',
       );
     } finally {
       setState(() {

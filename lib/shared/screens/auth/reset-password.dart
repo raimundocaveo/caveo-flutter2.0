@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../components/gradient_button.dart';
 import '../../components/toast.dart';
 import '../../services/auth_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/input.dart';
 import '../home/main_view.dart';
 
@@ -75,7 +75,7 @@ class LoginState extends State<ResetPassword> {
                     children: [
                       const Text(
                         'Digite sua nova senha',
-                        style: TextStyles.titleLogin,
+                        style: ApplicationTypography.titleLogin,
                       ),
                       const SizedBox(height: 32.0),
                       _buildPasswordField(),

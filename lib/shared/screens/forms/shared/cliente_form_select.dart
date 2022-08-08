@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../support/styles/application_typography.dart';
 import '../../../components/cliente_button.dart';
 import '../../../components/empty_state.dart';
 import '../../../components/form_view.dart';
 import '../../../models/cliente_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/cliente_service.dart';
-import '../../../utils/app_text_styles.dart';
 import '../cliente/cliente_form.dart';
 
 class ClienteFormSelect extends StatefulWidget {
@@ -58,7 +58,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                     children: [
                       Flexible(
                         child: TextFormField(
-                          style: TextStyles.labelTextinput,
+                          style: ApplicationTypography.labelTextinput,
                           controller: _filterInputText,
                           textInputAction: TextInputAction.search,
                           onFieldSubmitted: (_) => _filterFunctionSetState,
@@ -109,7 +109,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                     padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
                       'Mais recentes',
-                      style: TextStyles.labelBody,
+                      style: ApplicationTypography.labelBody,
                     ),
                   ),
                   Expanded(child: buildClienteButtonList(snapshot, service)),
@@ -137,7 +137,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                     padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
                     child: Text(
                       'Clientes',
-                      style: TextStyles.labelBody,
+                      style: ApplicationTypography.labelBody,
                     ),
                   ),
                   Expanded(

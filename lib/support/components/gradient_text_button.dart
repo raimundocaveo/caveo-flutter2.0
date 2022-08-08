@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/components/taxes_counter_widget.dart';
-import '../../shared/utils/app_text_styles.dart';
-import '../styles/colors/application_colors.dart';
+import '../styles/application_colors.dart';
+import '../styles/application_typography.dart';
 
 class GradientTextButton extends StatelessWidget {
   final IconData icon;
@@ -65,7 +65,7 @@ class GradientTextButton extends StatelessWidget {
                 alignment: Alignment.bottomLeft,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-                  child: Text(description, style: TextStyles.subtitleLight),
+                  child: Text(description, style: ApplicationTypography.subtitleLight),
                 ),
               ),
             ],

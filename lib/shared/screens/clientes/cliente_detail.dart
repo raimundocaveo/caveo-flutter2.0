@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/dialog_confirmation_message.dart';
-import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/styles/application_colors.dart';
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/detail_row.dart';
 import '../../models/cliente_model.dart';
 import '../../repositories/query_parameters.dart';
 import '../../services/cliente_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/cnpj.dart';
 import '../../utils/gradients.dart';
 import 'clientes_list.dart';
@@ -32,7 +32,7 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text(widget.cliente.name, style: TextStyles.appbarText),
+        title: Text(widget.cliente.name, style: ApplicationTypography.appbarText),
         actions: <Widget>[
           IconButton(
             onPressed: () => _showModelMessageDialog(service),
@@ -94,7 +94,7 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
     final filterParams = <String, dynamic>{};
     final params = QueryParameters(params: filterParams);
     service.refresh(params: params);
-    EventTrigger.triggerEvent(event: Event.excluiu_cliente);
+    await EventTrigger.triggerEvent(event: Event.excluiu_cliente);
     await Future.delayed(const Duration(seconds: 1));
 
     await Navigator.pushAndRemoveUntil(

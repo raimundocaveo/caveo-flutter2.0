@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/colors/application_colors.dart';
+import '../../support/styles/application_colors.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../models/servico_model.dart';
 import '../models/tipo_model.dart';

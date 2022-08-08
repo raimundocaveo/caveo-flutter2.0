@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/cnpj_detalhes.dart';
 import '../../../mixins/form_progress_wizard.dart';
@@ -14,7 +15,6 @@ import '../../../repositories/query_parameters.dart';
 import '../../../services/cliente_service.dart';
 import '../../../services/ferramenta_service.dart';
 import '../../../utils/alert_utils.dart';
-import '../../../utils/app_text_styles.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
@@ -197,7 +197,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           loadingBar.dismiss();
         });
         service.refresh(params: params);
-        EventTrigger.triggerEvent(event: Event.cadastrou_cliente);
+        await EventTrigger.triggerEvent(event: Event.cadastrou_cliente);
         await Future.delayed(const Duration(seconds: 1));
         Navigator.pop(context);
       }
@@ -337,7 +337,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             padding: const EdgeInsets.symmetric(vertical: 12.0),
             child: Text(cepInfo.toReadableAddress()),
           ),
-          const Text('Digite o número', textAlign: TextAlign.left, style: TextStyles.titleLogin),
+          const Text('Digite o número', textAlign: TextAlign.left, style: ApplicationTypography.titleLogin),
           ClearableInput(
             labelText: '',
             onCleared: () {
@@ -352,7 +352,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             },
           ),
           const SizedBox(height: 24.0),
-          const Text('Digite o complemento', textAlign: TextAlign.left, style: TextStyles.titleLogin),
+          const Text('Digite o complemento', textAlign: TextAlign.left, style: ApplicationTypography.titleLogin),
           ClearableInput(
             onCleared: () {
               complementoController.clear();

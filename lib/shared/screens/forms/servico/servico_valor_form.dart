@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../support/styles/application_typography.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/servico_model.dart';
-import '../../../utils/app_text_styles.dart';
 import '../../../utils/currency _input_formatter.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
@@ -94,11 +94,11 @@ class ServicoValorFormState extends State<ServicoValorForm> {
           const SizedBox(height: 12.0),
           Row(
             children: [
-              Icon(CaveoIcons.clientes, size: 18),
-              SizedBox(width: 4),
+              const Icon(CaveoIcons.clientes, size: 18),
+              const SizedBox(width: 4),
               Text(
                 StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.name, 3),
-                style: TextStyles.subtitle2,
+                style: ApplicationTypography.subtitle2,
               ),
               const SizedBox(width: 12.0),
               Flexible(
@@ -135,7 +135,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
             ),
             const SizedBox(width: 8.0),
             Text(widget.servico.tipo.description,
-                style: TextStyles.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary)),
+                style: ApplicationTypography.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary)),
           ],
         ),
       ),
@@ -153,7 +153,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         const SizedBox(width: 8.0),
         Text(
           DateFormatUtils.dMMMY(widget.servico.data),
-          style: TextStyles.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary),
+          style: ApplicationTypography.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary),
         )
       ],
     );
@@ -167,7 +167,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         child: TextFormField(
           controller: fieldController,
           inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()],
-          style: TextStyles.labelTextinput,
+          style: ApplicationTypography.labelTextinput,
           cursorColor: Theme.of(context).primaryColor,
           decoration: InputDecoration(
             hintText: 'R\$ 0,00',

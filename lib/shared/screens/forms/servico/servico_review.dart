@@ -6,7 +6,8 @@ import 'package:provider/provider.dart';
 import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
-import '../../../../support/styles/colors/application_colors.dart';
+import '../../../../support/styles/application_colors.dart';
+import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
@@ -15,7 +16,6 @@ import '../../../models/servico_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/servico_service.dart';
 import '../../../utils/alert_utils.dart';
-import '../../../utils/app_text_styles.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../servicos/servicos_main.dart';
@@ -298,7 +298,7 @@ class ServicoReviewState extends State<ServicoReview> {
         padding: const EdgeInsets.all(5.0),
         child: Text(
           _serviceCompletionStatusMessage,
-          style: TextStyles.segoeSemiBoldWhite(16),
+          style: ApplicationTypography.segoeSemiBoldWhite(16),
         ),
       ),
     );
@@ -356,7 +356,7 @@ class ServicoReviewState extends State<ServicoReview> {
 
     try {
       await service.update(widget.servico);
-      EventTrigger.triggerEvent(event: Event.editou_servico, parameters: eventParameters);
+      await EventTrigger.triggerEvent(event: Event.editou_servico, parameters: eventParameters);
       AlertUtils.notifySuccess(context: context, message: 'Serviço atualizado');
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
@@ -384,7 +384,7 @@ class ServicoReviewState extends State<ServicoReview> {
 
     try {
       await service.delete(widget.servico.id);
-      EventTrigger.triggerEvent(event: Event.excluiu_servico, parameters: eventParameters);
+      await EventTrigger.triggerEvent(event: Event.excluiu_servico, parameters: eventParameters);
       AlertUtils.notifySuccess(context: context, message: 'Serviço excluído');
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);

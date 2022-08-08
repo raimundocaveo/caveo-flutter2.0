@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import '../support/styles/application_typography.dart';
 import '../support/utils/mobile_router.dart';
-import 'utils/app_text_styles.dart';
 
 class CaveoApp extends StatelessWidget {
   @override
@@ -23,7 +23,7 @@ class CaveoApp extends StatelessWidget {
       localizationsDelegates: const [GlobalMaterialLocalizations.delegate],
       theme: ThemeData(
         inputDecorationTheme: const InputDecorationTheme(
-          errorStyle: TextStyles.errorStyle,
+          errorStyle: ApplicationTypography.errorStyle,
         ),
         primarySwatch: Colors.blue,
         primaryColor: const Color(0xff003897),

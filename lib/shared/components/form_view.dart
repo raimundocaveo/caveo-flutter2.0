@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/application_typography.dart';
 import '../../support/styles/decorations/box_decorations.dart';
-import '../utils/app_text_styles.dart';
 
 class FormView extends StatefulWidget {
   final Widget content;
@@ -34,7 +34,7 @@ class FormViewState extends State<FormView> {
         padding: const EdgeInsets.only(top: 20.0, left: 24.0, right: 24.0),
         child: Text(
           widget.title ?? '',
-          style: TextStyles.titleLogin,
+          style: ApplicationTypography.titleLogin,
         ),
       );
     }
@@ -56,7 +56,7 @@ class FormViewState extends State<FormView> {
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
-        title: Text(widget.pageTitle, style: TextStyles.appbarText),
+        title: Text(widget.pageTitle, style: ApplicationTypography.appbarText),
       ),
       bottomNavigationBar: widget.bottonButton,
       body: Container(

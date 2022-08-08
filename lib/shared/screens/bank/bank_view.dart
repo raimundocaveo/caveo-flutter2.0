@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/continue_button.dart';
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/form_view.dart';
 import '../../models/bank_data_model.dart';
@@ -9,7 +10,6 @@ import '../../models/bank_model.dart';
 import '../../services/bank_data_service.dart';
 import '../../services/bank_service.dart';
 import '../../utils/alert_utils.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/input.dart';
 import '../faturas/fatura_main.dart';
 import '../menu/profile_page.dart';
@@ -72,7 +72,7 @@ class _BankViewState extends State<BankView> {
                   alignment: Alignment.center,
                   child: const Text(
                     'Vazio',
-                    style: TextStyles.labelTextinput,
+                    style: ApplicationTypography.labelTextinput,
                   ),
                 );
               }

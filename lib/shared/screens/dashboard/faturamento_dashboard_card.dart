@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../components/date_filter.dart';
 import '../../components/page_indicator.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/faturamento_analytics_model.dart';
 import '../../providers/analytics_filter_provider.dart';
 import '../../services/analytics_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
 import 'charts/faturamento_geral_widget.dart';
 import 'charts/faturamento_por_mes_widget.dart';
@@ -74,12 +74,12 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   Widget _buildTitle() {
     return const Text(
       'Faturamento',
-      style: TextStyles.label,
+      style: ApplicationTypography.label,
     );
   }
 
   Widget _buildFilterLabel(AnalyticsFilterProvider filter) {
-    final filterColor = const Color(0xFF003897);
+    const filterColor = const Color(0xFF003897);
     final range = DateFilterModel.from(filter.start, filter.end);
     return Row(
       children: [

@@ -1,14 +1,14 @@
 import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../support/styles/colors/application_colors.dart';
+import '../../../../support/styles/application_colors.dart';
+import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../components/dots_separator.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/fatura_model.dart';
 import '../../../models/forma_recebimento.dart';
 import '../../../models/meio_pagamento.dart';
-import '../../../utils/app_text_styles.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/launch_url.dart';
 
@@ -123,7 +123,7 @@ class _FaturaViewState extends State<FaturaView> {
           const SizedBox(
             height: 8,
           ),
-          Text(label, style: TextStyles.labelReviews),
+          Text(label, style: ApplicationTypography.labelReviews),
         ],
       ),
     );
@@ -164,12 +164,12 @@ class _FaturaViewState extends State<FaturaView> {
         children: [
           Text(
             widget.fatura.statusLabel,
-            style: TextStyles.labelReviews.copyWith(fontSize: 17),
+            style: ApplicationTypography.labelReviews.copyWith(fontSize: 17),
           ),
           const SizedBox(
             height: 8,
           ),
-          Text(_getFaturaSubtitleTextHelper(widget.fatura), style: TextStyles.labelReviews),
+          Text(_getFaturaSubtitleTextHelper(widget.fatura), style: ApplicationTypography.labelReviews),
         ],
       ),
     );
@@ -189,13 +189,13 @@ class _FaturaViewState extends State<FaturaView> {
               ),
               Text(
                 'Valor',
-                style: TextStyles.label6sp,
+                style: ApplicationTypography.label6sp,
               ),
             ],
           ),
           Text(
             CurrencyFormat.money(widget.fatura?.total),
-            style: TextStyles.labelDestaqueValor,
+            style: ApplicationTypography.labelDestaqueValor,
           ),
         ],
       ),
@@ -317,8 +317,8 @@ class _FaturaViewState extends State<FaturaView> {
       TextStyle valueStyle,
       Widget trailing,
       bool breakLine = false}) {
-    const textStyleValue = TextStyles.labelTerms;
-    const textStyleTitle = TextStyles.label6sp;
+    const textStyleValue = ApplicationTypography.labelTerms;
+    const textStyleTitle = ApplicationTypography.label6sp;
 
     final children = <Widget>[];
 
@@ -384,7 +384,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildContatoFinanceiroLine(BuildContext context, {IconData icon, String value}) {
-    const textStyleTitle = TextStyles.labelReviews;
+    const textStyleTitle = ApplicationTypography.labelReviews;
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Icon(icon, color: ApplicationColors.iconGreyColor),
       Text(
@@ -409,7 +409,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildServicosListItem(BuildContext context, {String description, String date}) {
-    const textStyleTitle = TextStyles.label6sp;
+    const textStyleTitle = ApplicationTypography.label6sp;
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Text(
         description ?? 'SEM DESCRIÇÃO',
@@ -420,8 +420,8 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildObservacoes(BuildContext context, String text) {
-    const textStyleValue = TextStyles.labelOptionDialog;
-    const textStyleTitle = TextStyles.label6sp;
+    const textStyleValue = ApplicationTypography.labelOptionDialog;
+    const textStyleTitle = ApplicationTypography.label6sp;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),

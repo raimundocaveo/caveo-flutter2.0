@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../components/gradient_button.dart';
 import '../../components/page_indicator.dart';
 import '../../components/skip_button.dart';
 import '../../services/storage_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../auth/login.dart';
 
 class Onboarding extends StatefulWidget {
@@ -92,7 +92,7 @@ class OnboardingState extends State<Onboarding> {
             buildIndicatorRow(),
             GradientButton(
               sizeButtonHeight: 70,
-              child: const Text('Continuar', style: TextStyles.labelButtonText),
+              child: const Text('Continuar', style: ApplicationTypography.labelButtonText),
               startColor: Theme.of(context).primaryColor,
               endColor: Theme.of(context).colorScheme.secondary,
               onPressed: () {
@@ -116,9 +116,9 @@ class OnboardingState extends State<Onboarding> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              Text(title, style: TextStyles.titleLogin.copyWith(fontSize: 20)),
+              Text(title, style: ApplicationTypography.titleLogin.copyWith(fontSize: 20)),
               const SizedBox(height: 16),
-              Text(body, textAlign: TextAlign.center, style: TextStyles.labelReviews)
+              Text(body, textAlign: TextAlign.center, style: ApplicationTypography.labelReviews)
             ],
           ),
         ),

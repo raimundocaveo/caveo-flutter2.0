@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/dots_separator.dart';
 import '../../components/page_container.dart';
@@ -9,7 +10,6 @@ import '../../components/rounded_button.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/tributo_model.dart';
 import '../../utils/alert_utils.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/clipboard_utils.dart';
 import '../../utils/date_format_utils.dart';
 import '../../utils/launch_url.dart';
@@ -52,13 +52,13 @@ class TributoReview extends StatelessWidget {
               ),
               Text(
                 'Valor',
-                style: TextStyles.labelReviews,
+                style: ApplicationTypography.labelReviews,
               ),
             ],
           ),
           Text(
             'R\$ ${tributo.value}',
-            style: TextStyles.labelDestaqueValor,
+            style: ApplicationTypography.labelDestaqueValor,
           ),
         ],
       ),
@@ -79,7 +79,7 @@ class TributoReview extends StatelessWidget {
               ),
               Text(
                 'Código do boleto',
-                style: TextStyles.labelReviews,
+                style: ApplicationTypography.labelReviews,
               ),
             ],
           ),
@@ -87,7 +87,7 @@ class TributoReview extends StatelessWidget {
             padding: const EdgeInsets.only(top: 8.0),
             child: Text(
               tributo.billCode,
-              style: TextStyles.labelReviewResult,
+              style: ApplicationTypography.labelReviewResult,
             ),
           ),
         ],
@@ -152,7 +152,7 @@ class TributoReview extends StatelessWidget {
         RoundedButton(
           label: 'Gerar boleto',
           onPressed: () async {
-            EventTrigger.triggerEvent(event: Event.gerou_boleto);
+            await EventTrigger.triggerEvent(event: Event.gerou_boleto);
             await LaunchUrl.launchInBrowser(tributo.file);
           },
         ),
@@ -185,11 +185,11 @@ class TributoReview extends StatelessWidget {
 
     final _titleWidget = Text(
       title,
-      style: TextStyles.labelReviews,
+      style: ApplicationTypography.labelReviews,
     );
     final _valueWidget = Text(
       value,
-      style: TextStyles.labelReviewResult,
+      style: ApplicationTypography.labelReviewResult,
       textAlign: TextAlign.end,
     );
 

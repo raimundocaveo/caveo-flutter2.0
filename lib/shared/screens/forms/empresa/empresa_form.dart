@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../support/styles/application_typography.dart';
 import '../../../components/cnpj_detalhes.dart';
 import '../../../components/skip_button.dart';
 import '../../../mixins/form_progress_wizard.dart';
@@ -13,7 +14,6 @@ import '../../../models/empresa_model.dart';
 import '../../../services/empresa_service.dart';
 import '../../../services/ferramenta_service.dart';
 import '../../../utils/alert_utils.dart';
-import '../../../utils/app_text_styles.dart';
 import '../../../utils/check_function.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
@@ -337,7 +337,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
           const Text(
             'Digite o número',
             textAlign: TextAlign.left,
-            style: TextStyles.titleLogin,
+            style: ApplicationTypography.titleLogin,
           ),
           ClearableInput(
             labelText: '',
@@ -356,7 +356,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
           const Text(
             'Digite o complemento',
             textAlign: TextAlign.left,
-            style: TextStyles.titleLogin,
+            style: ApplicationTypography.titleLogin,
           ),
           ClearableInput(
             onCleared: () {
@@ -478,7 +478,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
             style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
             child: const Text(
               'OK',
-              style: TextStyles.labelLightButton,
+              style: ApplicationTypography.labelLightButton,
             ),
             onPressed: () {
               Navigator.pop(context);

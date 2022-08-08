@@ -1,9 +1,9 @@
-import 'package:caveo/shared/providers/analytics_filter_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../utils/app_text_styles.dart';
+import '../../support/styles/application_typography.dart';
+import '../providers/analytics_filter_provider.dart';
 import '../utils/date_range_picker.dart' as date_range_picker;
 import '../utils/datetime_util.dart';
 
@@ -20,16 +20,16 @@ class DateFilterModel {
   DateTime get end => interval.end;
 
   String get title {
-    final DateFormat formatter = DateFormat('dd/MM/yyyy');
+    final formatter = DateFormat('dd/MM/yyyy');
     final dates = interval;
     if (_compareDatesIfSame(dates)) {
-      return '${formatter.format(dates.start)}';
+      return formatter.format(dates.start);
     }
     return '${formatter.format(dates.start)}\n${formatter.format(dates.end)}';
   }
 
   bool _compareDatesIfSame(DateRange dates) {
-    final int diffDays = dates.start.difference(dates.end).inDays;
+    final diffDays = dates.start.difference(dates.end).inDays;
     return diffDays == 0;
   }
 
@@ -46,13 +46,17 @@ class DateFilterModel {
   }
 
   DateFilterModel.ontem() {
-    interval = DateRange(start: DateTime.now().subtract(const Duration(days: 1)).toDate(), end: DateTime.now().subtract(const Duration(days: 1)).toDate());
+    interval = DateRange(
+        start: DateTime.now().subtract(const Duration(days: 1)).toDate(),
+        end: DateTime.now().subtract(const Duration(days: 1)).toDate());
   }
   DateFilterModel.semanaAtual() {
     interval = DateRange(start: DateTime.now().firstDayOfWeek(), end: DateTime.now().lastDayOfWeek());
   }
   DateFilterModel.semanaAnterior() {
-    interval = DateRange(start: DateTime.now().add(const Duration(days: -7)).firstDayOfWeek(), end: DateTime.now().add(const Duration(days: -7)).lastDayOfWeek());
+    interval = DateRange(
+        start: DateTime.now().add(const Duration(days: -7)).firstDayOfWeek(),
+        end: DateTime.now().add(const Duration(days: -7)).lastDayOfWeek());
   }
 
   DateFilterModel.mesAtual() {
@@ -60,7 +64,9 @@ class DateFilterModel {
   }
 
   DateFilterModel.mesAnterior() {
-    interval = DateRange(start: DateTime.now().subtractMonths(months: 1).firstDayOfMonth(), end: DateTime.now().subtractMonths(months: 1).lastDayOfMonth());
+    interval = DateRange(
+        start: DateTime.now().subtractMonths(months: 1).firstDayOfMonth(),
+        end: DateTime.now().subtractMonths(months: 1).lastDayOfMonth());
   }
 
   DateFilterModel.ultimosSeisMeses() {
@@ -109,9 +115,9 @@ class _DateFilterState extends State<DateFilter> {
         _DateFilterItem(
             title: 'Período',
             action: () async {
-              final DateRange dates = await _showDatePicker(context);
+              final dates = await _showDatePicker(context);
               if ((dates?.end?.difference(dates.start)?.inDays ?? 0) > 180) {
-                _showDialog();
+                await _showDialog();
               } else if (dates != null) {
                 _changeInterval(DateFilterModel(interval: dates));
               }
@@ -122,7 +128,7 @@ class _DateFilterState extends State<DateFilter> {
             ))
       ];
 
-  _showDatePicker(BuildContext context) async {
+  Future<DateRange> _showDatePicker(BuildContext context) async {
     final pickedDates = await date_range_picker.showDatePicker(
       initialFirstDate: DateTime.now(),
       initialLastDate: DateTime.now(),
@@ -131,9 +137,7 @@ class _DateFilterState extends State<DateFilter> {
       context: context,
     );
 
-    if (pickedDates == null) {
-      return;
-    }
+    if (pickedDates == null) return null;
 
     final startDate = pickedDates[0];
     final endDate = pickedDates.length > 1 ? pickedDates[1] : startDate;
@@ -173,24 +177,27 @@ class _DateFilterState extends State<DateFilter> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Align(
+                    const Align(
                         alignment: Alignment.topLeft,
                         child: Text(
                           'Data',
-                          style: TextStyles.numberDash,
+                          style: ApplicationTypography.numberDash,
                         )),
                     Container(
                         child: const Divider(
-                          height: 2,
-                        )),
-                    ListView(scrollDirection: Axis.vertical, physics: const AlwaysScrollableScrollPhysics(), shrinkWrap: true, children: getDateFilterItems(context))
+                      height: 2,
+                    )),
+                    ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        children: getDateFilterItems(context))
                   ],
                 )),
-            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.only(topRight: Radius.circular(10), topLeft: Radius.circular(10)))),
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.only(topRight: Radius.circular(10), topLeft: Radius.circular(10)))),
         child: widget.child ??
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
                 Icon(
                   Icons.calendar_today,
@@ -203,7 +210,7 @@ class _DateFilterState extends State<DateFilter> {
                 Center(
                     child: Text(
                   _currentValue?.title ?? '',
-                      style: TextStyles.titleLogin,
+                  style: ApplicationTypography.titleLogin,
                 ))
               ],
             ),
@@ -223,7 +230,10 @@ class _DateFilterItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       onTap: action,
-      title: Text(title,  style: TextStyles.labelTextinput,),
+      title: Text(
+        title,
+        style: ApplicationTypography.labelTextinput,
+      ),
       trailing: icon,
     );
   }
