@@ -3,9 +3,11 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/utils/biometry.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/gradient_button.dart';
 import '../../services/auth_service.dart';
+import '../../services/storage_service.dart';
 import '../../utils/app_text_styles.dart';
 import '../../utils/input.dart';
 import '../../utils/validators.dart';
@@ -47,7 +49,22 @@ class LoginState extends State<Login> {
   @override
   void initState() {
     EventTrigger.triggerEvent(event: Event.login);
+    _loginWithBiometry();
     super.initState();
+  }
+
+  Future<void> _loginWithBiometry() async {
+    final storageService = StorageService();
+
+    email = await storageService.getSecureValue(key: 'email');
+    password = await storageService.getSecureValue(key: 'password');
+
+    if (email != null && password != null) {
+      emailFieldController.text = email;
+      passwordFieldController.text = password;
+
+      if (await Biometry.init()) await _login(context);
+    }
   }
 
   @override
