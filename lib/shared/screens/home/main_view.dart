@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -114,14 +115,14 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             icon: CaveoIcons.tributos,
                             description: 'Impostos',
                             taxesCount: true,
-                            onPressed: () {
-                              Navigator.pushNamed(context, '/month_taxes');
-                              //  final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
-                              //  if (checkHasCompanySet) {
-                              //    await Navigator.push(context, MaterialPageRoute(builder: (context) => TributosList()));
-                              //  } else {
-                              //    await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
-                              //  }
+                            onPressed: () async {
+                              final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+
+                              if (checkHasCompanySet) {
+                                await Navigator.pushNamed(context, MonthTaxesViewController.route);
+                              } else {
+                                await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                              }
                             },
                           ),
                         ],

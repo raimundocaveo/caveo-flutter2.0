@@ -18,6 +18,12 @@ class MobileRouter {
   static final Map<String, WidgetBuilder> routes = {
     SplashViewController.route: (_) => SplashFactory.splash(),
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
+    YearTaxesViewController.route: (context) {
+      final year = ModalRoute.of(context).settings.arguments as DateTime;
+
+      return TaxesFactory.yearTaxes(year: year);
+    },
+
     WalletViewController.route: (context) {
       final driveUrl = ModalRoute.of(context).settings.arguments;
 
