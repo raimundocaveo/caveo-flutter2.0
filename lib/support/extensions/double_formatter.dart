@@ -9,7 +9,15 @@ extension DoubleFormatter on double {
     return toString();
   }
 
-  String toMoney() {
+  String toMoneyWithoutNameAndDecimals() {
     return NumberFormat.simpleCurrency(locale: 'pt_BR', name: '', decimalDigits: 0).format(this);
+  }
+
+  String toMoney() {
+    return NumberFormat.simpleCurrency(locale: 'pt_BR').format(this);
+  }
+
+  String toMoneyWithoutName() {
+    return NumberFormat.simpleCurrency(locale: 'pt_BR', name: '').format(this);
   }
 }
