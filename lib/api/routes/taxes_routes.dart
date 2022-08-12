@@ -1,0 +1,33 @@
+import 'package:flutter/foundation.dart';
+
+import '../setup/api_provider.dart';
+import '../setup/endpoint.dart';
+
+abstract class TaxesRoutesProtocol {
+  void getTaxesByYear({@required String year, Success success, Failure failure});
+  void getTaxesByMonth({@required String year, @required String month, Success success, Failure failure});
+}
+
+class TaxesRoutes extends TaxesRoutesProtocol {
+  final ApiProvider _provider = ApiProvider();
+
+  @override
+  void getTaxesByYear({@required String year, Success success, Failure failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      path: '/tributos/anual?year=$year',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getTaxesByMonth({@required String year, @required String month, Success success, Failure failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      path: '/tributos/mensal?year=$year&month=$month',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+}
