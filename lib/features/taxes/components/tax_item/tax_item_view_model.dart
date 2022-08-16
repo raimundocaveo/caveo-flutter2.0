@@ -1,15 +1,31 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
+
+import '../../../../models/tax.dart';
+import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/extensions/string_formatter.dart';
 import 'tax_item_view.dart';
 
 class TaxItemViewModel extends TaxItemViewModelProtocol {
-  @override
-  String get name => 'Nome do tributo';
+  final Tax _tax;
+
+  TaxItemViewModel({@required Tax tax}) : _tax = tax;
 
   @override
-  String get date => '01/01/2022';
+  Tax get tax => _tax;
 
   @override
-  String get value => 'R\$ 1.120,00';
+  String get name => _tax.issuer;
 
   @override
-  String get status => 'Pago';
+  String get date => _tax.deadline.fromDateFormatted();
+
+  @override
+  String get value => _tax.value.toMoney();
+
+  @override
+  String get status => _tax.statusName;
+
+  @override
+  Color get statusColor => _tax.statusColor;
 }

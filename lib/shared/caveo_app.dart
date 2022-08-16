@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../support/styles/application_typography.dart';
+import '../support/utils/localize.dart';
 import '../support/utils/mobile_router.dart';
 
 class CaveoApp extends StatelessWidget {
@@ -14,13 +15,14 @@ class CaveoApp extends StatelessWidget {
     );
 
     return MaterialApp(
-      title: 'Caveo',
       themeMode: ThemeMode.light,
       routes: MobileRouter.routes,
       debugShowCheckedModeBanner: false,
       initialRoute: MobileRouter.initialRoute,
       navigatorKey: MobileRouter.navigatorKey,
-      localizationsDelegates: const [GlobalMaterialLocalizations.delegate],
+      supportedLocales: Localization.supportedLocales,
+      localizationsDelegates: Localization.localizationsDelegates,
+      onGenerateTitle: (context) => Localize.instance.of(context).appTitle,
       theme: ThemeData(
         inputDecorationTheme: const InputDecorationTheme(
           errorStyle: ApplicationTypography.errorStyle,
