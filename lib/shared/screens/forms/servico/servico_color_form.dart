@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/application_typography.dart';
 import '../../../components/form_view.dart';
 import '../../../models/servico_model.dart';
-import '../../../utils/app_text_styles.dart';
 import 'servico_review.dart';
 
 class ServicoColorForm extends StatefulWidget {
@@ -49,7 +49,7 @@ class ServicoColorFormState extends State<ServicoColorForm> {
                 child: Card(
                   elevation: 0,
                   color: Color(int.parse(colorbank[index].values.first)),
-                  child: Container(
+                  child: SizedBox(
                     height: 50,
                     child: Row(
                       children: [
@@ -57,7 +57,7 @@ class ServicoColorFormState extends State<ServicoColorForm> {
                           padding: const EdgeInsets.all(8.0),
                           child: Text(
                             colorbank[index].keys.first,
-                            style: TextStyles.poppinsWhite15,
+                            style: ApplicationTypography.poppinsWhite15,
                           ),
                         ),
                       ],
@@ -79,7 +79,13 @@ class ServicoColorFormState extends State<ServicoColorForm> {
     if (widget.editMode) {
       Navigator.pop(context, color);
     } else {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoReview(servico: tempServico, enableSubmit: true,)));
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) => ServicoReview(
+                    servico: tempServico,
+                    enableSubmit: true,
+                  )));
     }
   }
 }

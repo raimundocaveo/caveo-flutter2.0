@@ -1,9 +1,9 @@
-import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import '../../support/styles/colors/application_colors.dart';
-import '../utils/app_text_styles.dart';
+import '../../support/styles/application_colors.dart';
+import '../../support/styles/application_typography.dart';
+import '../components/gradient_button.dart';
 
 mixin FormProgressWizard {
   int _currentStep = 0;
@@ -18,7 +18,7 @@ mixin FormProgressWizard {
   }
 
   int get totalSteps {
-    List pages = getFormWizardWidgets();
+    final List pages = getFormWizardWidgets();
     return pages?.length ?? 0;
   }
 
@@ -40,7 +40,7 @@ mixin FormProgressWizard {
         child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
       );
     }
-    return const Text("Continuar", style: TextStyles.labelButtonText);
+    return const Text('Continuar', style: ApplicationTypography.labelButtonText);
   }
 
   void _onPressBackButton(BuildContext context) {
@@ -88,7 +88,7 @@ mixin FormProgressWizard {
         backgroundColor: ApplicationColors.backgroundAppBarDefault,
         title: const Text(
           'Cadastro',
-          style: TextStyles.appbarTextDark,
+          style: ApplicationTypography.appbarTextDark,
         ),
         centerTitle: true,
         elevation: 0,
@@ -178,11 +178,11 @@ mixin FormProgressWizard {
     if (builder != null) {
       return builder(context);
     } else {
-      const Center(child: Text("Vazio"));
+      const Center(child: Text('Vazio'));
     }
   }
 
-  Future<void>  _onPressNextButton(BuildContext context) async {
+  Future<void> _onPressNextButton(BuildContext context) async {
     loading = true;
     _formKey.currentState.validate();
     _formKey.currentState.save();

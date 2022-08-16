@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/styles/application_colors.dart';
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
@@ -9,7 +10,6 @@ import '../../components/rounded_button.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/fatura_model.dart';
 import '../../services/fatura_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
 import '../forms/fatura/fatura_review.dart';
@@ -47,7 +47,7 @@ class FaturaMainState extends State<FaturaMain> {
         ),
         title: const Text(
           'Notas Fiscais',
-          style: TextStyles.appbarText,
+          style: ApplicationTypography.appbarText,
         ),
       ),
       body: Column(
@@ -76,7 +76,7 @@ class FaturaMainState extends State<FaturaMain> {
                     return const Center(
                       child: Text(
                         'Tente novamente mais tarde.',
-                        style: TextStyles.label6sp,
+                        style: ApplicationTypography.label6sp,
                       ),
                     );
                   } else {
@@ -120,7 +120,7 @@ class FaturaMainState extends State<FaturaMain> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            child: Text(title, style: TextStyles.labelBody),
+            child: Text(title, style: ApplicationTypography.labelBody),
             margin: const EdgeInsets.only(bottom: 4),
           ),
           expand ? Expanded(child: child) : child
@@ -192,7 +192,7 @@ class FaturaMainState extends State<FaturaMain> {
             return CardButton(
               icon: Text(
                 item.formattedMonthAbbr,
-                style: TextStyles.mesIcon,
+                style: ApplicationTypography.mesIcon,
               ),
               labelText: item.formattedMonth,
               trailing: Row(

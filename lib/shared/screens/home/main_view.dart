@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/gradient_text_button.dart';
-import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
@@ -16,7 +16,6 @@ import '../faturas/fatura_main.dart';
 import '../forms/empresa/empresa_form.dart';
 import '../menu/profile_page.dart';
 import '../servicos/servicos_main.dart';
-import '../tributos/tributos_list.dart';
 
 class MainView extends StatefulWidget {
   const MainView({Key key}) : super(key: key);
@@ -112,18 +111,19 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                               }),
                           const SizedBox(width: 16),
                           GradientTextButton(
-                              icon: CaveoIcons.tributos,
-                              description: 'Impostos',
-                              taxesCount: true,
-                              onPressed: () async {
-                                final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
-                                if (checkHasCompanySet) {
-                                  await Navigator.push(
-                                      context, MaterialPageRoute(builder: (context) => TributosList()));
-                                } else {
-                                  await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
-                                }
-                              }),
+                            icon: CaveoIcons.tributos,
+                            description: 'Impostos',
+                            taxesCount: true,
+                            onPressed: () {
+                              Navigator.pushNamed(context, '/month_taxes');
+                              //  final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                              //  if (checkHasCompanySet) {
+                              //    await Navigator.push(context, MaterialPageRoute(builder: (context) => TributosList()));
+                              //  } else {
+                              //    await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                              //  }
+                            },
+                          ),
                         ],
                       ),
                     )

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/components/rounded_button.dart';
-import '../../shared/utils/app_text_styles.dart';
+import '../styles/application_typography.dart';
 import '../styles/decorations/box_decorations.dart';
 
 class DialogConfirmMessage extends StatelessWidget {
@@ -45,11 +45,11 @@ class DialogConfirmMessage extends StatelessWidget {
             const SizedBox(
               height: 16,
             ),
-            Text(title, style: TextStyles.titleLogin),
+            Text(title, style: ApplicationTypography.titleLogin),
             const SizedBox(
               height: 5,
             ),
-            Text(subtitle ?? '', style: TextStyles.labelReviews, textAlign: TextAlign.center),
+            Text(subtitle ?? '', style: ApplicationTypography.labelReviews, textAlign: TextAlign.center),
             Column(
               children: [
                 RoundedButton(label: textButtonConfirm, onPressed: onPressed),

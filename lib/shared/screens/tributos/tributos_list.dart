@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/empty_state.dart';
 import '../../components/error_state.dart';
 import '../../models/tributo_model.dart';
 import '../../services/tributo_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
 import 'tributo_item_list.dart';
 import 'tributo_review.dart';
@@ -37,7 +37,7 @@ class _TributosListState extends State<TributosList> {
       flexibleSpace: Container(
         decoration: CaveoGradients.baseGradient(context),
       ),
-      title: const Text('Impostos', style: TextStyles.appbarText),
+      title: const Text('Impostos', style: ApplicationTypography.appbarText),
     );
   }
 
@@ -78,7 +78,7 @@ class _TributosListState extends State<TributosList> {
   }
 
   Widget _buildList(List<Tributo> items, TributoService service) {
-    var values = <Widget>[];
+    final values = <Widget>[];
 
     for (var item in items) {
       values.add(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../utils/app_text_styles.dart';
+import '../../support/styles/application_typography.dart';
 
 class GradientButton extends StatelessWidget {
   final bool flat;
@@ -26,23 +26,23 @@ class GradientButton extends StatelessWidget {
       this.flatBorderColor,
       this.flat = false,
       this.disabled = false,
-      this.shape, this.sizeButtonHeight})
+      this.shape,
+      this.sizeButtonHeight})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final disabledColor = Color(0xFFE9EEF6);
+    const disabledColor = const Color(0xFFE9EEF6);
 
-    return Container(
+    return SizedBox(
       height: sizeButtonHeight ?? 48,
       child: Column(
         children: [
           Expanded(
               child: TextButton(
-
             style: TextButton.styleFrom(
               primary: Colors.black,
-              textStyle: TextStyles.labelLightButton,
+              textStyle: ApplicationTypography.labelLightButton,
               shape: RoundedRectangleBorder(
                 borderRadius: borderRadius ?? BorderRadius.circular(0.0),
               ),
@@ -52,7 +52,6 @@ class GradientButton extends StatelessWidget {
             child: Ink(
               decoration: BoxDecoration(
                 color: disabled ? disabledColor : (flat ? flatColor : null),
-                shape: BoxShape.rectangle,
                 border: flat ? Border.all(width: 2.0, color: flatBorderColor ?? startColor) : null,
                 borderRadius: borderRadius ?? BorderRadius.circular(0.0),
                 gradient: (disabled || flat)
@@ -60,7 +59,7 @@ class GradientButton extends StatelessWidget {
                     : LinearGradient(
                         begin: Alignment.bottomLeft,
                         end: Alignment.topRight,
-                        stops: [0.5, 1],
+                        stops: const [0.5, 1],
                         colors: [
                           startColor,
                           endColor,

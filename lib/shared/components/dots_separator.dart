@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/colors/application_colors.dart';
+import '../../support/styles/application_colors.dart';
 
 class DotsSeparator extends StatelessWidget {
   final double height;

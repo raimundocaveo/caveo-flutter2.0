@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'application_colors.dart';
+
 // TODO : Identação e uso de applicationcolor
-class TextStyles {
+class ApplicationTypography {
   static const TextStyle titleWelcome = TextStyle(
     fontFamily: 'Poppins',
     fontWeight: FontWeight.w400,
@@ -235,12 +237,84 @@ class TextStyles {
     fontSize: 10,
   );
 
-  static TextStyle segoeSemiBoldWhite(double fontSize) {
+  static TextStyle segoeSemiBoldWhite([double fontSize]) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Segoe',
       color: Colors.white,
       fontWeight: FontWeight.w600,
+    );
+  }
+
+  static TextStyle segoeSemiBoldGray([double fontSize]) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w600,
+      color: ApplicationColors.gray,
+    );
+  }
+
+  static TextStyle segoeSemiBoldDarkGray([double fontSize]) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w600,
+      color: ApplicationColors.darkGray,
+    );
+  }
+
+  static TextStyle segoeSemiBoldLightRed([double fontSize]) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w600,
+      color: ApplicationColors.lightRed,
+    );
+  }
+
+  static TextStyle segoeSemiBold([double fontSize, Color color]) {
+    return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w600,
+    );
+  }
+
+  static TextStyle segoeRegularLightGray01([double fontSize]) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w400,
+      color: ApplicationColors.lightGray01,
+    );
+  }
+
+  static TextStyle segoeRegularWhite([double fontSize]) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      color: Colors.white,
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static TextStyle poppinsSemiBoldDarkGray([double fontSize]) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w600,
+      color: ApplicationColors.darkGray,
+    );
+  }
+
+  static TextStyle poppinsRegularDarkGray([double fontSize]) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+      color: ApplicationColors.darkGray,
     );
   }
 

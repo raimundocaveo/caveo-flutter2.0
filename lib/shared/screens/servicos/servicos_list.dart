@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/empty_state.dart';
 import '../../components/error_state.dart';
 import '../../models/servico_model.dart';
 import '../../repositories/query_parameters.dart';
 import '../../services/servico_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
 import '../forms/servico/servico_review.dart';
 import '../forms/servico/servico_tipo_form.dart';
@@ -65,7 +65,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
           ),
           title: const Text(
             'Serviços',
-            style: TextStyles.appbarText,
+            style: ApplicationTypography.appbarText,
           ),
           bottom: TabBar(
             controller: _tabController,

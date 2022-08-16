@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import '../utils/app_text_styles.dart';
+import '../../support/styles/application_typography.dart';
 import 'gradient_button.dart';
 
 class RoundedButton extends StatelessWidget {
@@ -37,7 +37,7 @@ class RoundedButton extends StatelessWidget {
 
   Widget buildContent(BuildContext context) {
     final textColor = flat ? (flatTextColor ?? Theme.of(context).primaryColor) : Colors.white;
-    final textWidget = Text(label, style: TextStyles.labelButtonText.copyWith(color: textColor));
+    final textWidget = Text(label, style: ApplicationTypography.labelButtonText.copyWith(color: textColor));
 
     final children = <Widget>[];
 

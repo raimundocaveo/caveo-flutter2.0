@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/colors/application_colors.dart';
+import '../../support/styles/application_colors.dart';
+import '../../support/styles/application_typography.dart';
 import '../icons/caveo_icons_icons.dart';
-import '../utils/app_text_styles.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {
   final bool setMain;
@@ -13,7 +13,7 @@ class BottomAppBarCaveo extends StatelessWidget {
     return BottomAppBar(
       elevation: 0,
       color: ApplicationColors.backgroundAppBarDefault,
-      child: Container(
+      child: SizedBox(
         height: 72.0,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -37,21 +37,21 @@ class BottomAppBarCaveo extends StatelessWidget {
                     Container(
                         padding: const EdgeInsets.only(top: 8.0),
                         width: 64.0,
-                        child: Text(
+                        child: const Text(
                           'Início',
                           textAlign: TextAlign.center,
-                          style: TextStyles.labelBottomBar,
+                          style: ApplicationTypography.labelBottomBar,
                         ))
                   ],
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12.0),
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12.0),
               child: Text(
                 'Cadastrar',
                 textAlign: TextAlign.center,
-                style: TextStyles.labelBottomBar,
+                style: ApplicationTypography.labelBottomBar,
               ),
             ),
             InkWell(
@@ -67,9 +67,9 @@ class BottomAppBarCaveo extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.only(top: 8.0),
                         width: 64.0,
-                        child: Text(
+                        child: const Text(
                           'Relatórios',
-                          style: TextStyles.labelBottomBarDisable,
+                          style: ApplicationTypography.labelBottomBarDisable,
                           textAlign: TextAlign.center,
                         ),
                       )
@@ -87,15 +87,15 @@ class BottomAppBarCaveo extends StatelessWidget {
   void _showToast(BuildContext context) {
     final scaffold = ScaffoldMessenger.of(context);
     scaffold.showSnackBar(
-      SnackBar(
+      const SnackBar(
         content: Text(
           'Esta funcionalidade está sendo desenvolvida.',
-          style: TextStyles.subtitleLight,
+          style: ApplicationTypography.subtitleLight,
           textAlign: TextAlign.center,
         ),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xef474a51),
-        duration: const Duration(seconds: 2),
+        backgroundColor: Color(0xef474a51),
+        duration: Duration(seconds: 2),
       ),
     );
   }

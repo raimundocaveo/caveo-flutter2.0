@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 
 class ApplicationColors {
+  static const Color gray = Color.fromRGBO(103, 108, 118, 1);
+  static const Color darkGray = Color.fromRGBO(57, 64, 74, 1);
+  static const Color lightGray01 = Color.fromRGBO(119, 134, 158, 1);
+
+  static const Color green = Color.fromRGBO(18, 200, 105, 1);
+
+  static const Color lightRed = Color.fromRGBO(223, 80, 96, 1);
+
   static const Color error = Color(0xffa01313);
   static const Color black66 = Color(0x42000000);
   static const Color lightGrey = Color(0xff999999);

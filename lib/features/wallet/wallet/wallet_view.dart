@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../../../shared/utils/app_text_styles.dart';
 import '../../../shared/utils/gradients.dart';
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 
 abstract class WalletViewModelProtocol {
@@ -23,7 +23,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
       appBar: AppBar(
         title: const Text(
           'Documentos',
-          style: TextStyles.appbarText,
+          style: ApplicationTypography.appbarText,
         ),
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),

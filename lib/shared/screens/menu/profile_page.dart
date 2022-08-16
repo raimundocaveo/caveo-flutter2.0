@@ -3,7 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
-import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/styles/application_colors.dart';
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
@@ -12,7 +13,6 @@ import '../../icons/caveo_icons_icons.dart';
 import '../../providers/home_app_provider.dart';
 import '../../services/analytics_service.dart';
 import '../../services/auth_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
 import '../../utils/launch_url.dart';
@@ -65,7 +65,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Widget buildListItem(BuildContext context, Menu menu,
       {IconData icon, String label, String description = '', Function callback}) {
-    const textStyle = TextStyles.labelProfilePage;
+    const textStyle = ApplicationTypography.labelProfilePage;
     final iconData = Icon(icon, color: Colors.white);
     final iconArrow = menu != Menu.SAIR ? const Icon(Icons.keyboard_arrow_right, color: Colors.white) : null;
     final titleText = Text(label, style: textStyle);
@@ -98,7 +98,7 @@ class _ProfilePageState extends State<ProfilePage> {
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const BankView()));
         break;
       case Menu.SUPORTE:
-        EventTrigger.triggerEvent(event: Event.visualizou_ajuda);
+        await EventTrigger.triggerEvent(event: Event.visualizou_ajuda);
         await authService.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
         break;
       case Menu.CLIENTES:
@@ -144,7 +144,7 @@ class _ProfilePageState extends State<ProfilePage> {
       builder: (context) => AlertDialog(
         title: const Text(
           'Deseja sair?',
-          style: TextStyles.labelOptionDialog,
+          style: ApplicationTypography.labelOptionDialog,
         ),
         actions: [
           Row(
@@ -156,7 +156,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 },
                 child: const Text(
                   'Não',
-                  style: TextStyles.labelDestaque,
+                  style: ApplicationTypography.labelDestaque,
                 ),
                 style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
               ),
@@ -169,7 +169,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
                 child: const Text(
                   'Sim',
-                  style: TextStyles.labelDestaque,
+                  style: ApplicationTypography.labelDestaque,
                 ),
               ),
             ],

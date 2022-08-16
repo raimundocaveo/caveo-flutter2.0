@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../shared/utils/app_text_styles.dart';
-import '../styles/colors/application_colors.dart';
+import '../styles/application_colors.dart';
+import '../styles/application_typography.dart';
 
 class ReviewItem extends StatelessWidget {
   final String value;
@@ -36,11 +36,11 @@ class ReviewItem extends StatelessWidget {
     return Text(value, style: _getTextStyles);
   }
 
-  TextStyle get _getTextStyles{
-    if(editMode){
-      return TextStyles.labelPricePlantao;
+  TextStyle get _getTextStyles {
+    if (editMode) {
+      return ApplicationTypography.labelPricePlantao;
     }
-    return TextStyles.labelPricePlantao.copyWith(color: ApplicationColors.iconGreyColor);
+    return ApplicationTypography.labelPricePlantao.copyWith(color: ApplicationColors.iconGreyColor);
   }
 
   @override
@@ -55,7 +55,7 @@ class ReviewItem extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text(title ?? '', style: TextStyles.labelReviews),
+                child: Text(title ?? '', style: ApplicationTypography.labelReviews),
               ),
               Row(
                 children: [
@@ -75,9 +75,9 @@ class ReviewItem extends StatelessWidget {
   }
 
   Function get _onPressed {
-    if(editMode){
+    if (editMode) {
       return onPressed;
     }
     return null;
-}
+  }
 }
