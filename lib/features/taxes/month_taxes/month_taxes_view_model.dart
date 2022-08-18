@@ -59,7 +59,12 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   MonthTaxTotalViewModelProtocol get totalTaxesUnpaidViewModel {
-    return MonthTaxTotalViewModel(total: _monthTaxes.totalPending);
+    return MonthTaxTotalViewModel(total: _monthTaxes.totalPending + _monthTaxes.totalOverdue);
+  }
+
+  @override
+  MonthTaxTotalViewModelProtocol get totalWaitingViewModel {
+    return MonthTaxTotalViewModel(total: _monthTaxes.totalWaiting);
   }
 
   @override

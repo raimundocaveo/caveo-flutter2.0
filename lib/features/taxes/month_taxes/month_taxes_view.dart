@@ -17,6 +17,7 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
   String get monthStatus;
   List<TaxItemViewModelProtocol> get taxesViewModels;
   MonthTaxTotalViewModelProtocol get totalTaxesViewModel;
+  MonthTaxTotalViewModelProtocol get totalWaitingViewModel;
   MonthTaxTotalViewModelProtocol get totalTaxesPaidViewModel;
   MonthTaxTotalViewModelProtocol get totalTaxesUnpaidViewModel;
 
@@ -90,33 +91,42 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
                 _monthStatusWidget,
                 const SizedBox(height: 16),
                 Container(
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: const BorderRadius.all(Radius.circular(6)),
-                    border: Border.all(color: ApplicationColors.lightGray01.withOpacity(0.18)),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      MonthTaxTotalView(
-                        label: l10n.paid,
-                        color: ApplicationColors.green,
-                        viewModel: viewModel.totalTaxesPaidViewModel,
-                      ),
-                      MonthTaxTotalView(
-                        label: l10n.pending,
-                        color: ApplicationColors.lightRed,
-                        viewModel: viewModel.totalTaxesUnpaidViewModel,
-                      ),
-                      MonthTaxTotalView(
-                        label: l10n.totalTaxes,
-                        color: ApplicationColors.darkGray,
-                        viewModel: viewModel.totalTaxesViewModel,
-                      ),
-                    ],
-                  ),
-                ),
+                    height: 114,
+                    padding: const EdgeInsets.only(bottom: 16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: const BorderRadius.all(Radius.circular(6)),
+                      border: Border.all(color: ApplicationColors.lightGray01.withOpacity(0.18)),
+                    ),
+                    child: Column(
+                      children: [
+                        MonthTaxTotalView(
+                          label: l10n.totalTaxes,
+                          color: ApplicationColors.darkGray,
+                          viewModel: viewModel.totalTaxesViewModel,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            MonthTaxTotalView(
+                              label: l10n.paid,
+                              color: ApplicationColors.green,
+                              viewModel: viewModel.totalTaxesPaidViewModel,
+                            ),
+                            MonthTaxTotalView(
+                              label: l10n.open,
+                              color: ApplicationColors.yellow,
+                              viewModel: viewModel.totalTaxesUnpaidViewModel,
+                            ),
+                            MonthTaxTotalView(
+                              label: l10n.waiting,
+                              color: ApplicationColors.baseBlue02,
+                              viewModel: viewModel.totalWaitingViewModel,
+                            ),
+                          ],
+                        ),
+                      ],
+                    )),
                 const SizedBox(height: 32),
                 Expanded(
                   child: ListView.separated(

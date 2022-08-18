@@ -5,10 +5,11 @@
 
   "taxes": "Tributos",
   "paid": "Pago",
-  "pending": "Pendente",
+  "open": "Em aberto",
   "totalTaxes": "Tributos totais",
   "partialPayment": "Pagamento parcial",
   "overdue": "Vencido",
+  "waiting": "Processando",
 
   "requestError": "Aconteceu um erro inesperado com os nossos servidores.",
   "timeoutError": "O tempo de requisição esgotou, tente novamente mais tarde.",

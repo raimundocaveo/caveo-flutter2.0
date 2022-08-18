@@ -24,7 +24,7 @@ class MonthTaxesSimple {
     switch (status) {
       case MonthTaxesStatus.paid:
         return ApplicationColors.green;
-      case MonthTaxesStatus.partial:
+      case MonthTaxesStatus.waiting:
         return ApplicationColors.darkGray;
       case MonthTaxesStatus.pending:
         return ApplicationColors.lightRed;
