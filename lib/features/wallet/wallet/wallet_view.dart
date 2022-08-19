@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../shared/utils/gradients.dart';
@@ -9,6 +10,7 @@ abstract class WalletViewModelProtocol {
   String get driveUrl;
   WebViewController get webViewController;
 
+  void shareLinkDrive(String text);
   void updateWebViewController(WebViewController controller);
 }
 
@@ -21,6 +23,21 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12.0),
+            child: InkWell(
+              child: const Icon(Icons.share),
+              onTap: () {
+                Clipboard.setData(
+                  ClipboardData(text: viewModel.driveUrl),
+                );
+                viewModel.shareLinkDrive('Pra onde você quer enviar o link?');
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Copiado!')));
+              },
+            ),
+          )
+        ],
         title: const Text(
           'Documentos',
           style: ApplicationTypography.appbarText,
