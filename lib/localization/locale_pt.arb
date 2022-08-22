@@ -10,7 +10,7 @@
   "partialPayment": "Pagamento parcial",
   "overdue": "Vencido",
   "files": "Documentos",
-  "copy": "Copiado!",
+  "copied": "Copiado!",
 
   "requestError": "Aconteceu um erro inesperado com os nossos servidores.",
   "timeoutError": "O tempo de requisição esgotou, tente novamente mais tarde.",

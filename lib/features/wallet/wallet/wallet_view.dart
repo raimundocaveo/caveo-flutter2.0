@@ -22,12 +22,13 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
+
     return Scaffold(
       appBar: AppBar(
         actions: [
           IconButton(
-            onPressed: () => viewModel.shareLinkDrive(),
             icon: const Icon(Icons.share),
+            onPressed: viewModel.shareLinkDrive,
           )
         ],
         title: Text(

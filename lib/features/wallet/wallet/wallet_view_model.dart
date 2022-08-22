@@ -26,9 +26,7 @@ class WalletViewModel extends WalletProtocol {
   void shareLinkDrive() {
     onTapShareDrive?.call();
 
-    Clipboard.setData(
-      ClipboardData(text: driveLink),
-    );
+    Clipboard.setData(ClipboardData(text: driveLink));
 
     Future.delayed(const Duration(seconds: 2), () => Share.share(driveLink));
   }

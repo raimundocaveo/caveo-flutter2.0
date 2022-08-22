@@ -30,8 +30,8 @@ class _WalletViewControllerState extends State<WalletViewController> {
   }
 
   _bind() {
-    widget.viewModel.onTapShareDrive = () {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(Localize.instance.l10n.copy)));
-    };
+    final snackbar = ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(Localize.instance.l10n.copy)));
+
+    widget.viewModel.onTapShareDrive = () => snackbar;
   }
 }
