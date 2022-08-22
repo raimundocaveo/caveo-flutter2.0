@@ -1,5 +1,6 @@
-import 'package:flutter/foundation.dart';
-import 'package:social_share/social_share.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:webview_flutter/src/webview.dart';
 
 import 'wallet_view_controller.dart';
@@ -22,7 +23,13 @@ class WalletViewModel extends WalletProtocol {
   }
 
   @override
-  void shareLinkDrive(String text) {
-    SocialShare.shareOptions(text);
+  void shareLinkDrive() {
+    onTapShareDrive?.call();
+
+    Clipboard.setData(
+      ClipboardData(text: driveLink),
+    );
+
+    Future.delayed(const Duration(seconds: 2), () => Share.share(driveLink));
   }
 }
