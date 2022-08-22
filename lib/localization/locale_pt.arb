@@ -10,6 +10,11 @@
   "partialPayment": "Pagamento parcial",
   "overdue": "Vencido",
   "waiting": "Processando",
+  "updatePaymentStatus": "Atualizar pagamento",
+  "saveChanges": "Salvar alterações",
+  "pending": "Pendente",
+  "cancel": "Cancelar",
+  "emptyTaxesListMessage": "Você não tem tributos listados para o ano selecionado",
 
   "requestError": "Aconteceu um erro inesperado com os nossos servidores.",
   "timeoutError": "O tempo de requisição esgotou, tente novamente mais tarde.",

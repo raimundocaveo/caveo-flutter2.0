@@ -1,7 +1,6 @@
 import 'package:flutter/painting.dart';
 
 import '../support/styles/application_colors.dart';
-import '../support/utils/localize.dart';
 import 'tax.dart';
 
 enum MonthTaxesStatus { paid, waiting, pending, expired }
@@ -23,21 +22,6 @@ class MonthTaxes {
         totalWaiting = map['processingPaymentTotal'].toDouble(),
         status = MonthTaxesStatus.values[map['status']],
         taxes = List<Tax>.from(map['taxes'].map((tax) => Tax.fromMap(tax)));
-
-  String get statusName {
-    final l10n = Localize.instance.l10n;
-
-    switch (status) {
-      case MonthTaxesStatus.paid:
-        return l10n.paid;
-      case MonthTaxesStatus.waiting:
-        return l10n.waiting;
-      case MonthTaxesStatus.expired:
-        return l10n.overdue;
-      case MonthTaxesStatus.pending:
-        return l10n.open;
-    }
-  }
 
   Color get statusColor {
     switch (status) {

@@ -6,11 +6,11 @@ import '../../features/splash/splash_factory.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
+import '../../models/tax.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
 import '../../shared/screens/home/main_view.dart';
 import '../../shared/screens/menu/profile_page.dart';
-import '../../shared/screens/tributos/tributo_review.dart';
 
 class MobileRouter {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -23,17 +23,20 @@ class MobileRouter {
 
       return TaxesFactory.yearTaxes(year: year);
     },
-
     WalletViewController.route: (context) {
-      final driveUrl = ModalRoute.of(context).settings.arguments;
+      final driveUrl = ModalRoute.of(context).settings.arguments as String;
 
       return WalletFactory.wallet(driveUrl);
+    },
+    TaxDetailsViewController.route: (context) {
+      final tax = ModalRoute.of(context).settings.arguments as Tax;
+
+      return TaxesFactory.taxDetails(tax);
     },
 
     // TODO(Tiburcio): Refactor legacy routes
     '/menu': (_) => const ProfilePage(),
     '/home': (_) => const MainView(),
-    '/tributo': (_) => TributoReview(),
     '/servico': (context) {
       final serviceJson = ModalRoute.of(context).settings.arguments as String;
       final service = Servico.fromJson(jsonDecode(serviceJson));

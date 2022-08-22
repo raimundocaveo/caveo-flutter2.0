@@ -1,21 +1,32 @@
 import 'package:flutter/widgets.dart';
 
 import '../../api/routes/taxes_routes.dart';
+import '../../models/tax.dart';
 import 'month_taxes/month_taxes_view_controller.dart';
 import 'month_taxes/month_taxes_view_model.dart';
+import 'tax_details/tax_details_view_controller.dart';
+import 'tax_details/tax_details_view_model.dart';
 import 'use_cases/get_taxes_by_month_use_case.dart';
 import 'use_cases/get_taxes_by_year_use_case.dart';
+import 'use_cases/reissue_tax_bill_ticket_use_case.dart';
+import 'use_cases/update_taxes_status_use_case.dart';
 import 'year_taxes/year_taxes_view_controller.dart';
 import 'year_taxes/year_taxes_view_model.dart';
 
 export 'month_taxes/month_taxes_view_controller.dart';
+export 'tax_details/tax_details_view_controller.dart';
 export 'year_taxes/year_taxes_view_controller.dart';
 
 class TaxesFactory {
   static StatefulWidget monthTaxes() {
     final routes = TaxesRoutes();
-    final useCase = GetTaxesByMonthUseCase(routes: routes);
-    final viewModel = MonthTaxesViewModel(getTaxesByMonthUseCase: useCase);
+    final getTaxesByMonthUseCase = GetTaxesByMonthUseCase(routes: routes);
+    final updateTaxesStatusUseCase = UpdateTaxesStatusUseCase(routes: routes);
+
+    final viewModel = MonthTaxesViewModel(
+      getTaxesByMonthUseCase: getTaxesByMonthUseCase,
+      updateTaxesStatusUseCase: updateTaxesStatusUseCase,
+    );
 
     return MonthTaxesViewController(viewModel: viewModel);
   }
@@ -26,5 +37,18 @@ class TaxesFactory {
     final viewModel = YearTaxesViewModel(year: year, getTaxesByYearUseCase: useCase);
 
     return YearTaxesViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget taxDetails(Tax tax) {
+    final routes = TaxesRoutes();
+    final updateTaxesStatusUseCase = UpdateTaxesStatusUseCase(routes: routes);
+    final reissueTaxBillTicketUseCase = ReissueTaxBillTicketUseCase(routes: routes);
+    final viewModel = TaxDetailsViewModel(
+      tax: tax,
+      updateTaxesStatusUseCase: updateTaxesStatusUseCase,
+      reissueTaxBillTicketUseCase: reissueTaxBillTicketUseCase,
+    );
+
+    return TaxDetailsViewController(viewModel: viewModel);
   }
 }

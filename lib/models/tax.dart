@@ -9,6 +9,7 @@ class Tax {
   int id;
   String year;
   String file;
+  bool reissue;
   String month;
   double value;
   String issuer;
@@ -30,6 +31,7 @@ class Tax {
         value = map['value'].toDouble(),
         enterpriseId = map['enterpriseId'],
         status = TaxStatus.values[map['status']],
+        reissue = map['reissue'] == 0 ? false : true,
         enterprisePaymentVerified = map['enterprisePaymentVerified'] == 0 ? false : true,
         accountantPaymentVerified = map['accountantPaymentVerified'] == 0 ? false : true;
 
@@ -38,7 +40,7 @@ class Tax {
 
     switch (status) {
       case TaxStatus.pending:
-        return l10n.open;
+        return l10n.pending;
       case TaxStatus.expired:
         return l10n.overdue;
       case TaxStatus.paid:

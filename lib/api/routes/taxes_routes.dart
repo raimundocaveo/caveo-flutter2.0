@@ -5,6 +5,8 @@ import '../setup/endpoint.dart';
 
 abstract class TaxesRoutesProtocol {
   void getTaxesByYear({@required String year, Success success, Failure failure});
+  void reissueTaxBillTicket({@required int taxId, Success success, Failure failure});
+  void updateTaxesStatus({@required List<int> taxesIds, Success success, Failure failure});
   void getTaxesByMonth({@required String year, @required String month, Success success, Failure failure});
 }
 
@@ -16,6 +18,27 @@ class TaxesRoutes extends TaxesRoutesProtocol {
     final endpoint = Endpoint(
       method: Method.get,
       path: '/tributos/anual?year=$year',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void reissueTaxBillTicket({int taxId, Success success, Failure failure}) {
+    final endpoint = Endpoint(
+      method: Method.post,
+      path: '/tributos/segunda-via/$taxId',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void updateTaxesStatus({@required List<int> taxesIds, Success success, Failure failure}) {
+    final endpoint = Endpoint(
+      method: Method.put,
+      data: {'taxesIds': taxesIds},
+      path: '/tributos/atualizar-status',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
