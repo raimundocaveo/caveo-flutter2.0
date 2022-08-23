@@ -3,8 +3,8 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/styles/colors/application_colors.dart';
-import '../../../support/utils/biometry.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../../support/utils/local_auth_manager.dart';
 import '../../components/gradient_button.dart';
 import '../../services/auth_service.dart';
 import '../../services/storage_service.dart';
@@ -49,7 +49,7 @@ class LoginState extends State<Login> {
   @override
   void initState() {
     EventTrigger.triggerEvent(event: Event.login);
-    _loginWithBiometry();
+
     super.initState();
   }
 
@@ -63,7 +63,7 @@ class LoginState extends State<Login> {
       emailFieldController.text = email;
       passwordFieldController.text = password;
 
-      if (await Biometry.init()) await _login(context);
+      await _login(context);
     }
   }
 
@@ -141,6 +141,7 @@ class LoginState extends State<Login> {
                               startColor: Theme.of(context).primaryColor,
                               endColor: Theme.of(context).colorScheme.secondary,
                               onPressed: () async {
+                                if (await LocalAuthManager.instance.authenticate()) await _loginWithBiometry();
                                 await _login(context);
                               },
                             ),

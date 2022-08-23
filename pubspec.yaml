@@ -1,6 +1,6 @@
 name: caveo
 publish_to: 'none'
-version: 1.0.20+22
+version: 1.0.23+25
 description: A new Flutter project.
 
 environment:
@@ -21,6 +21,7 @@ dependencies:
   dio: ^4.0.1
   pretty_dio_logger: ^1.1.1
   # Cache
+  local_auth: ^2.1.2
   shared_preferences: ^2.0.8
   flutter_secure_storage: ^4.2.1
   # Utils
@@ -43,7 +44,6 @@ dependencies:
   provider: ^4.3.2
   # Push notification
   flutter_local_notifications: ^9.4.1
-  local_auth: ^2.1.2
 
 dev_dependencies:
   flutter_test:
