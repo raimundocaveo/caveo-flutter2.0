@@ -297,7 +297,7 @@ class ServicoReviewState extends State<ServicoReview> {
       child: Padding(
         padding: const EdgeInsets.all(5.0),
         child: Text(
-          _serviceCompletionStatusMessage,
+          _serviceCompletionStatusMessage ?? '',
           style: ApplicationTypography.segoeSemiBoldWhite(16),
         ),
       ),
