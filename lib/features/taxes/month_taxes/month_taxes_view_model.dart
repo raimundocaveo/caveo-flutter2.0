@@ -171,4 +171,10 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   bool _selectableTaxPredicate(Tax tax) {
     return tax.status == TaxStatus.pending;
   }
+
+  @override
+  Future<void> onRefresh() async {
+    getMonthTaxes();
+    notifyListeners();
+  }
 }

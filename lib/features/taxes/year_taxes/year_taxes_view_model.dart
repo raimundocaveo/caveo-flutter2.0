@@ -72,4 +72,10 @@ class YearTaxesViewModel extends YearTaxesProtocol {
     _isLoading = !isLoading;
     notifyListeners();
   }
+
+  @override
+  Future<void> onRefresh() async {
+    getTaxesByYear();
+    notifyListeners();
+  }
 }
