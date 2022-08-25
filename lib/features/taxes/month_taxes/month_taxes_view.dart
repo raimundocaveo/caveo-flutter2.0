@@ -79,7 +79,6 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
-      backgroundColor: const Color.fromRGBO(248, 249, 249, 1),
       appBar: AppBar(
         centerTitle: true,
         title: Text(l10n.taxes),
@@ -122,7 +121,7 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
                     height: 114,
                     padding: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: ApplicationColors.white,
                       borderRadius: const BorderRadius.all(Radius.circular(6)),
                       border: Border.all(color: ApplicationColors.lightGray01.withOpacity(0.18)),
                     ),

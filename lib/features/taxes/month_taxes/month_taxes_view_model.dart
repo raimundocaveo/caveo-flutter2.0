@@ -178,6 +178,5 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   @override
   Future<void> onRefresh() async {
     getMonthTaxes();
-    notifyListeners();
   }
 }
