@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
-import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/colors/application_colors.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/local_auth_manager.dart';
