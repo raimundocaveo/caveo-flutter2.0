@@ -47,21 +47,19 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
   }
 
   String get _updateTaxActionLabel {
-    if (viewModel.isSelectable) {
-      if (viewModel.anyTaxHaveBeenSelected) return Localize.instance.l10n.cancel;
-      return Localize.instance.l10n.saveChanges;
-    }
+    if (!viewModel.isSelectable) return Localize.instance.l10n.updatePaymentStatus;
 
-    return Localize.instance.l10n.updatePaymentStatus;
+    if (viewModel.anyTaxHaveBeenSelected) return Localize.instance.l10n.cancel;
+
+    return Localize.instance.l10n.saveChanges;
   }
 
   void Function() get _updateTaxActionMethod {
-    if (viewModel.isSelectable) {
-      if (viewModel.anyTaxHaveBeenSelected) return viewModel.didTapCancel;
-      return viewModel.didTapSaveStatusUpdate;
-    }
+    if (!viewModel.isSelectable) return viewModel.didTapUpdateStatus;
 
-    return viewModel.didTapUpdateStatus;
+    if (viewModel.anyTaxHaveBeenSelected) return viewModel.didTapCancel;
+
+    return viewModel.didTapSaveStatusUpdate;
   }
 
   Widget get _taxesListWidget {

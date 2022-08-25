@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../styles/application_typography.dart';
-import '../utils/localize.dart';
+import '../utils/constants.dart';
 
 class EmptyPlaceholder extends StatelessWidget {
   final String message;
@@ -10,13 +10,11 @@ class EmptyPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = Localize.instance.l10n;
-
     return Scaffold(
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset('assets/servico-empty.png'),
+          Image.asset(Constants.imgEmpytListPath),
           const SizedBox(height: 24),
           Text(
             message,

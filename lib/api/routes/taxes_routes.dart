@@ -24,7 +24,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void reissueTaxBillTicket({int taxId, Success success, Failure failure}) {
+  void reissueTaxBillTicket({@required int taxId, Success success, Failure failure}) {
     final endpoint = Endpoint(
       method: Method.post,
       path: '/tributos/segunda-via/$taxId',

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../models/tax.dart';
-import '../../../shared/components/rounded_button.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
 import '../taxes_factory.dart';
 import 'month_taxes_view.dart';
 
@@ -13,6 +15,7 @@ abstract class MonthTaxesProtocol extends MonthTaxesViewModelProtocol {
   void Function() onTapSaveStatusUpdate;
   void Function(DateTime month) onTapMonthSelector;
   void Function(String error) onFailureGetMonthTaxes;
+  void Function(String error) onFailureUpdateTaxesStatus;
 
   void getMonthTaxes();
   void updateTaxesStatus();
@@ -30,6 +33,8 @@ class MonthTaxesViewController<ViewModel extends MonthTaxesProtocol> extends Sta
 }
 
 class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
+  bool _isLoading = false;
+
   @override
   void initState() {
     _bind();
@@ -39,6 +44,8 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
 
   @override
   Widget build(BuildContext context) {
+    if (_isLoading) return const LoadingPlaceholder();
+
     return MonthTaxesView(viewModel: widget.viewModel);
   }
 
@@ -56,70 +63,38 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
     };
 
     widget.viewModel.onFailureGetMonthTaxes = (error) {
-      // TODO(Tiburcio): Implement onFailureGetMonthTaxes
+      final l10n = Localize.instance.l10n;
+
+      if (mounted) setState(() => _isLoading = false);
+
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
+      );
+    };
+
+    widget.viewModel.onFailureUpdateTaxesStatus = (error) {
+      final l10n = Localize.instance.l10n;
+
+      if (mounted) setState(() => _isLoading = false);
+
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
+      );
     };
 
     widget.viewModel.onTapSaveStatusUpdate = () {
-      _showStatusUpdateConfirmationBottomSheet();
-    };
-  }
+      final l10n = Localize.instance.l10n;
 
-  void _showStatusUpdateConfirmationBottomSheet() {
-    showModalBottomSheet(
-      context: context,
-      enableDrag: false,
-      isDismissible: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(16),
-          topRight: Radius.circular(16),
-        ),
-      ),
-      builder: (_) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 24),
-              SvgPicture.asset('assets/images/svg/img_payment.svg'),
-              const SizedBox(height: 16),
-              Text(
-                'Confirmar pagamentos',
-                textAlign: TextAlign.center,
-                style: ApplicationTypography.poppinsMediumDarkGray(16),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Após marcar um pagamento, você não pode desfazer essa ação. Deseja confirmar?',
-                textAlign: TextAlign.center,
-                style: ApplicationTypography.poppinsMediumLightGray02(14),
-              ),
-              const SizedBox(height: 48),
-              RoundedButton(
-                label: 'Confirmar',
-                onPressed: _confirmStatusUpdate,
-              ),
-              const SizedBox(height: 16),
-              OutlinedButton(
-                onPressed: _cancelStatusUpdate,
-                child: const Text('Cancelar'),
-                style: OutlinedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                  primary: const Color.fromRGBO(0, 56, 151, 1),
-                  textStyle: ApplicationTypography.segoeSemiBold(17),
-                  backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
-                  side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
-                  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
-                ),
-              ),
-              const SizedBox(height: 24),
-            ],
-          ),
-        );
-      },
-    );
+      showDefaultBottomSheet(
+        iconPath: Constants.imgPaymentPath,
+        title: l10n.confirmPayments,
+        message: l10n.afterMarkingAPaymentYouCannotUndo,
+        onTapConfirmButton: _confirmStatusUpdate,
+        onTapCancelButton: _cancelStatusUpdate,
+      );
+    };
   }
 
   void _cancelStatusUpdate() {

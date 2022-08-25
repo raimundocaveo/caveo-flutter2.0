@@ -153,7 +153,10 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
         _isSelectable = false;
       },
       taxesIds: _selectedTaxesIds,
-      failure: (error) {},
+      failure: (error) {
+        onFailureUpdateTaxesStatus?.call(error.description);
+        _changeLoadingStatus(false);
+      },
     );
   }
 

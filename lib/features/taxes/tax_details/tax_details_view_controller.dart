@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../shared/components/page_container.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/alert_utils.dart';
+import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../../support/utils/localize.dart';
 import 'tax_details_view.dart';
 
 abstract class TaxDetailsProtocol extends TaxDetailsViewModelProtocol {
@@ -35,6 +36,7 @@ class TaxDetailsViewController<ViewModel extends TaxDetailsProtocol> extends Sta
 }
 
 class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
+  final l10n = Localize.instance.l10n;
   bool _isLoading = false;
 
   Widget get _bodyWidget {
@@ -53,24 +55,36 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
   Widget build(BuildContext context) {
     return PageContainer(
       child: _bodyWidget,
-      pageTitle: 'Dados do boleto',
+      pageTitle: l10n.ticketData,
     );
   }
 
   void _bind() {
     widget.viewModel.onTapPayTax = () {
-      _showPayTaxConfirmationBottomSheet();
+      showDefaultBottomSheet(
+        iconPath: Constants.imgPaymentPath,
+        title: l10n.confirmPayments,
+        message: l10n.afterMarkingAPaymentYouCannotUndo,
+        onTapConfirmButton: _confirmPayTax,
+        onTapCancelButton: _cancelPayTax,
+      );
     };
 
     widget.viewModel.onTapCopyBillCode = () {
       AlertUtils.notifySuccess(
         context: context,
-        message: 'Código de barras copiado.',
+        message: l10n.copiedBarcode,
       );
     };
 
     widget.viewModel.onTapReissueBillTicket = () {
-      _showReissueBillTicketConfirmationBottomSheet();
+      showDefaultBottomSheet(
+        iconPath: Constants.imgLatePaymentPath,
+        title: l10n.issueNewTicket,
+        message: l10n.youWillReceiveTheNewTicket,
+        onTapConfirmButton: _confirmReissueBillTicket,
+        onTapCancelButton: _cancelReissueBillTicker,
+      );
     };
 
     widget.viewModel.onStartUpdateTaxesStatus = () {
@@ -83,8 +97,12 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     };
 
     widget.viewModel.onFailureUpdateTaxesStatus = (error) {
-      setState(() => _isLoading = false);
-      // TODO(Tiburcio): Implement onFailureUpdateTaxesStatus
+      if (mounted) setState(() => _isLoading = false);
+
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
+      );
     };
 
     widget.viewModel.onStartReissueTaxBillTicket = () {
@@ -97,66 +115,13 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     };
 
     widget.viewModel.onFailureReissueTaxBillTicket = (error) {
-      setState(() => _isLoading = false);
-      // TODO(Tiburcio): Implement onFailureUpdateTaxesStatus
-    };
-  }
+      if (mounted) setState(() => _isLoading = false);
 
-  void _showPayTaxConfirmationBottomSheet() {
-    showModalBottomSheet(
-      context: context,
-      enableDrag: false,
-      isDismissible: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(16),
-          topRight: Radius.circular(16),
-        ),
-      ),
-      builder: (_) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 24),
-              SvgPicture.asset('assets/images/svg/img_payment.svg'),
-              const SizedBox(height: 16),
-              Text(
-                'Confirmar pagamentos',
-                textAlign: TextAlign.center,
-                style: ApplicationTypography.poppinsMediumDarkGray(16),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Após marcar um pagamento, você não pode desfazer essa ação. Deseja confirmar?',
-                textAlign: TextAlign.center,
-                style: ApplicationTypography.poppinsMediumLightGray02(14),
-              ),
-              const SizedBox(height: 48),
-              RoundedButton(
-                label: 'Confirmar',
-                onPressed: _confirmPayTax,
-              ),
-              const SizedBox(height: 16),
-              OutlinedButton(
-                onPressed: _cancelPayTax,
-                child: const Text('Cancelar'),
-                style: OutlinedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                  primary: const Color.fromRGBO(0, 56, 151, 1),
-                  backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
-                  side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
-                  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
-                ),
-              ),
-              const SizedBox(height: 24),
-            ],
-          ),
-        );
-      },
-    );
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
+      );
+    };
   }
 
   void _cancelPayTax() {
@@ -166,64 +131,6 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
   void _confirmPayTax() {
     Navigator.pop(context);
     widget.viewModel.didTapConfirmPayTax();
-  }
-
-  void _showReissueBillTicketConfirmationBottomSheet() {
-    showModalBottomSheet(
-      context: context,
-      enableDrag: false,
-      isDismissible: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(16),
-          topRight: Radius.circular(16),
-        ),
-      ),
-      builder: (_) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 24),
-              SvgPicture.asset('assets/images/svg/img_late_payment.svg'),
-              const SizedBox(height: 16),
-              Text(
-                'Emitir novo boleto',
-                textAlign: TextAlign.center,
-                style: ApplicationTypography.poppinsMediumDarkGray(16),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Você recebera o novo boleto em até 3 dias úteis, com uma multa no valor de 1% por dia de atraso.',
-                textAlign: TextAlign.center,
-                style: ApplicationTypography.poppinsMediumLightGray02(14),
-              ),
-              const SizedBox(height: 48),
-              RoundedButton(
-                label: 'Confirmar',
-                onPressed: _confirmReissueBillTicket,
-              ),
-              const SizedBox(height: 16),
-              OutlinedButton(
-                onPressed: _cancelReissueBillTicker,
-                child: const Text('Cancelar'),
-                style: OutlinedButton.styleFrom(
-                  fixedSize: const Size.fromHeight(50),
-                  primary: const Color.fromRGBO(0, 56, 151, 1),
-                  textStyle: ApplicationTypography.segoeSemiBold(17),
-                  backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
-                  side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
-                  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
-                ),
-              ),
-              const SizedBox(height: 24),
-            ],
-          ),
-        );
-      },
-    );
   }
 
   void _cancelReissueBillTicker() {

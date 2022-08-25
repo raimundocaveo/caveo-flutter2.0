@@ -6,7 +6,10 @@ import '../../../shared/components/rounded_button.dart';
 import '../../../shared/icons/caveo_icons_icons.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
 
 abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   Tax get tax;
@@ -27,6 +30,8 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
 }
 
 class _TaxDetailsViewState extends State<TaxDetailsView> {
+  final l10n = Localize.instance.l10n;
+
   Widget get _confirmPaymentWidget {
     if (widget.viewModel.tax.status != TaxStatus.pending) return Container();
 
@@ -34,7 +39,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
       padding: const EdgeInsets.only(left: 20, right: 20, bottom: 16),
       child: OutlinedButton(
         onPressed: widget.viewModel.didTapPayTax,
-        child: const Text('Confirmar pagamento'),
+        child: Text(l10n.confirmPayments),
         style: OutlinedButton.styleFrom(
           fixedSize: const Size.fromHeight(50),
           primary: const Color.fromRGBO(0, 56, 151, 1),
@@ -54,7 +59,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
       padding: const EdgeInsets.only(left: 20, right: 20, bottom: 16),
       child: OutlinedButton(
         onPressed: widget.viewModel.didTapGenerateBillTicket,
-        child: const Text('Gerar boleto'),
+        child: Text(l10n.generateTicket),
         style: OutlinedButton.styleFrom(
           fixedSize: const Size.fromHeight(50),
           primary: const Color.fromRGBO(0, 56, 151, 1),
@@ -74,7 +79,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: RoundedButton(
         leftIcon: const Icon(Icons.copy),
-        label: 'Copiar código de barras',
+        label: l10n.copyBarcode,
         onPressed: widget.viewModel.didTapCopyBillCode,
       ),
     );
@@ -86,7 +91,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: RoundedButton(
-        label: 'Solicitar novo boleto',
+        label: l10n.requestNewTicket,
         disabled: widget.viewModel.tax.reissue,
         onPressed: widget.viewModel.didTapReissueBillTicket,
       ),
@@ -111,20 +116,20 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
     );
   }
 
-  Widget _buildValorLine() {
+  Widget _buildValueLine() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
-            children: const [
-              Icon(CaveoIcons.money, size: 20, color: Color(0xFF93979E)),
-              SizedBox(
+            children: [
+              const Icon(CaveoIcons.money, size: 20, color: ApplicationColors.darkGray02),
+              const SizedBox(
                 width: 8,
               ),
               Text(
-                'Valor',
+                l10n.value,
                 style: ApplicationTypography.labelReviews,
               ),
             ],
@@ -138,26 +143,26 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
     );
   }
 
-  Widget _buildBoletoLine() {
+  Widget _buildBillTicketLine() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
-            children: const [
-              Icon(CaveoIcons.archive_text, size: 20, color: Color(0xFF93979E)),
-              SizedBox(
+            children: [
+              const Icon(CaveoIcons.archive_text, size: 20, color: ApplicationColors.darkGray02),
+              const SizedBox(
                 width: 8,
               ),
               Text(
-                'Código do boleto',
+                l10n.ticketCode,
                 style: ApplicationTypography.labelReviews,
               ),
             ],
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 8.0),
+            padding: const EdgeInsets.only(top: 8),
             child: Text(
               widget.viewModel.tax.billCode,
               style: ApplicationTypography.labelReviewResult,
@@ -173,10 +178,10 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
       child: Row(
         children: [
-          Image.asset('assets/images/png/ic_payment_status.png'),
+          Image.asset(Constants.imgStatusPaymentPath),
           const SizedBox(width: 8),
-          const Text(
-            'Pagamento',
+          Text(
+            l10n.partialPayment,
             style: ApplicationTypography.labelReviews,
           ),
           const Spacer(),
@@ -198,15 +203,15 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
 
   Widget _buildInformations(BuildContext context) {
     final deadline = DateFormatUtils.yMd(widget.viewModel.tax.deadline);
-    final rows = <Widget>[_buildValorLine(), _buildDotedLine(context)];
+    final rows = <Widget>[_buildValueLine(), _buildDotedLine(context)];
 
     if (widget.viewModel.tax?.issuer != null) {
       rows.add(_buildStatusLine());
-      rows.add(_buildLine(icon: CaveoIcons.bank, title: 'Emissor', value: widget.viewModel.tax.issuer));
-      rows.add(_buildLine(icon: CaveoIcons.calendar, title: 'Vencimento', value: deadline));
+      rows.add(_buildLine(icon: CaveoIcons.bank, title: l10n.issuer, value: widget.viewModel.tax.issuer));
+      rows.add(_buildLine(icon: CaveoIcons.calendar, title: l10n.dueDate, value: deadline));
     }
 
-    if (widget.viewModel.tax?.billCode != null) rows.add(_buildBoletoLine());
+    if (widget.viewModel.tax?.billCode != null) rows.add(_buildBillTicketLine());
 
     return Column(children: rows);
   }
@@ -216,7 +221,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
   }
 
   Widget _buildLine({IconData icon, String title, String value}) {
-    const grayColor = Color(0xFF93979E);
+    const grayColor = Color.fromARGB(255, 147, 151, 158);
 
     final children = <Widget>[];
 
