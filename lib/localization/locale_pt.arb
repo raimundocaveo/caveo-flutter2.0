@@ -11,6 +11,8 @@
   "totalTaxes": "Tributos totais",
   "partialPayment": "Pagamento parcial",
   "overdue": "Vencido",
+  "files": "Documentos",
+  "copied": "Copiado!",
   "dueDate": "Vencimento",
   "payment": "Pagamento",
   "waiting": "Processando",
