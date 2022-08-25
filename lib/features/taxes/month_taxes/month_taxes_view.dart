@@ -62,6 +62,15 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
     return viewModel.didTapSaveStatusUpdate;
   }
 
+  Widget get _buttonTaxAction {
+    if (viewModel.taxesViewModels.isEmpty) return Container();
+
+    return RoundedButton(
+      label: _updateTaxActionLabel,
+      onPressed: _updateTaxActionMethod,
+    );
+  }
+
   Widget get _taxesListWidget {
     final l10n = Localize.instance.l10n;
 
@@ -158,10 +167,7 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
                   const SizedBox(height: 16),
                   Expanded(child: _taxesListWidget),
                   const SizedBox(height: 16),
-                  RoundedButton(
-                    label: _updateTaxActionLabel,
-                    onPressed: _updateTaxActionMethod,
-                  ),
+                  _buttonTaxAction,
                   const SizedBox(height: 24),
                 ],
               ),
