@@ -128,7 +128,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
             _enterpriseCNPJWidget(data),
             const Text(
               'v1.0.21',
-              style: TextStyles.subtitle3,
+              style: ApplicationTypography.subtitle3,
             ),
           ],
         ),
