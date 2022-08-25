@@ -88,7 +88,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     };
 
     widget.viewModel.onStartUpdateTaxesStatus = () {
-      if (mounted) setState(() => _isLoading = false);
+      if (mounted) setState(() => _isLoading = true);
     };
 
     widget.viewModel.onSuccessUpdateTaxesStatus = () {
@@ -106,7 +106,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     };
 
     widget.viewModel.onStartReissueTaxBillTicket = () {
-      if (mounted) setState(() => _isLoading = false);
+      if (mounted) setState(() => _isLoading = true);
     };
 
     widget.viewModel.onSuccessReissueTaxBillTicket = () {
