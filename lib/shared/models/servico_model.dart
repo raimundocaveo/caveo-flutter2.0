@@ -70,7 +70,7 @@ class Servico extends Model {
     paciente = json['patientName'];
     cliente = json['client'] != null ? Cliente.fromJson(json['client']) : null;
     tipo = json['service_type'] != null ? Tipo.fromJson(json['service_type']) : null;
-    isFaturado = json['invoiceFinished'];
+    isFaturado = json['invoiceFinished'] == 0 ? false : true;
     valorServico = json['total'] != null ? double.parse(json['total'].toString()) : 0.0;
     empresa = json['enterprise'] != null ? Empresa.fromJson(json['enterprise']) : null;
     subtipo = json['service_subtype'] != null ? Subtipo.fromJson(json['service_subtype']) : null;

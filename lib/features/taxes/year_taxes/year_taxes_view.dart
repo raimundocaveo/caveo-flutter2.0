@@ -14,6 +14,7 @@ abstract class YearTaxesViewModelProtocol extends ChangeNotifier {
 
   void didTapForward();
   void didTapBackward();
+  Future<void> onRefresh();
   void didTapMonth(MonthTaxesSimple month);
 }
 
@@ -46,31 +47,34 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              children: [
-                const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    IconButton(
-                      onPressed: viewModel.didTapBackward,
-                      icon: const Icon(Icons.keyboard_arrow_left_rounded),
-                    ),
-                    Text(
-                      viewModel.year,
-                      style: ApplicationTypography.poppinsRegularDarkGray(20),
-                    ),
-                    IconButton(
-                      onPressed: viewModel.didTapForward,
-                      icon: const Icon(Icons.keyboard_arrow_right_rounded),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Expanded(child: _monthListWidget),
-              ],
+          return RefreshIndicator(
+            onRefresh: viewModel.onRefresh,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                children: [
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      IconButton(
+                        onPressed: viewModel.didTapBackward,
+                        icon: const Icon(Icons.keyboard_arrow_left_rounded),
+                      ),
+                      Text(
+                        viewModel.year,
+                        style: ApplicationTypography.poppinsRegularDarkGray(20),
+                      ),
+                      IconButton(
+                        onPressed: viewModel.didTapForward,
+                        icon: const Icon(Icons.keyboard_arrow_right_rounded),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Expanded(child: _monthListWidget),
+                ],
+              ),
             ),
           );
         },

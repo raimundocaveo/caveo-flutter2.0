@@ -318,6 +318,24 @@ class ApplicationTypography {
     );
   }
 
+  static TextStyle poppinsMediumDarkGray([double fontSize]) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+      color: ApplicationColors.darkGray,
+    );
+  }
+
+  static TextStyle poppinsMediumLightGray02([double fontSize]) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+      color: ApplicationColors.lightGray02,
+    );
+  }
+
   static const TextStyle labelPricePlantao = TextStyle(
     fontFamily: 'Segoe',
     fontWeight: FontWeight.w600,

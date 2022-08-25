@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 
 class GradientButton extends StatelessWidget {
@@ -32,7 +33,7 @@ class GradientButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const disabledColor = const Color(0xFFE9EEF6);
+    const disabledColor = ApplicationColors.lightGray02;
 
     return SizedBox(
       height: sizeButtonHeight ?? 48,

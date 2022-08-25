@@ -16,9 +16,9 @@ class Tipo extends Model {
 
   Tipo.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
-    isActive = json['isActive'];
-    description = json['description'];
     personKind = json['personKind'];
+    description = json['description'];
+    isActive = json['isActive'] == 0 ? false : true;
   }
 
   @override

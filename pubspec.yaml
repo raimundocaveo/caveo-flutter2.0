@@ -1,10 +1,10 @@
 name: caveo
-publish_to: 'none'
-version: 1.0.21+23
+publish_to: "none"
+version: 1.0.23+25
 description: A new Flutter project.
 
 environment:
-  sdk: '>=2.7.0 <3.0.0'
+  sdk: ">=2.7.0 <3.0.0"
 
 dependencies:
   flutter:
@@ -12,9 +12,10 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   # UI
-  fl_chart: ^0.12.1
+  fl_chart: ^0.20.1
   flushbar: ^1.10.4
   expandable: ^4.1.4
+  flutter_svg: ^0.21.0
   table_calendar: ^3.0.5
   flutter_spinkit: ^4.1.2+1
   # API
@@ -66,6 +67,8 @@ flutter:
   assets:
     - assets/
     - assets/images/
+    - assets/images/png/
+    - assets/images/svg/
   fonts:
     - family: CaveoIcons
       fonts:
