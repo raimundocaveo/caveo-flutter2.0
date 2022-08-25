@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../../support/styles/colors/application_colors.dart';
+import '../../../../support/styles/application_colors.dart';
+import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
-import '../../../utils/app_text_styles.dart';
 import '../../../utils/date_format_utils.dart';
 import 'fatura_cancelamento_action.dart';
 import 'fatura_submit_action.dart';
@@ -39,7 +39,7 @@ class _FaturaReviewState extends State<FaturaReview> {
         ),
         title: const Text(
           'Detalhes da Nota Fiscal',
-          style: TextStyles.appbarText,
+          style: ApplicationTypography.appbarText,
         ),
       ),
       body: Container(

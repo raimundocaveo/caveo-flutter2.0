@@ -1,7 +1,7 @@
-import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-import '../../support/styles/colors/application_colors.dart';
+import '../../support/styles/application_colors.dart';
+import '../../support/styles/application_typography.dart';
 
 class HideableText extends StatefulWidget {
   final String data;
@@ -29,10 +29,11 @@ class _HideableTextState extends State<HideableText> {
 
   Widget get _selectWidget {
     if (visible) {
-      return Text(widget.data, style: TextStyles.numberDash);
+      return Text(widget.data, style: ApplicationTypography.numberDash);
     }
     return Container(
-      decoration: BoxDecoration(color: ApplicationColors.backgroundAppBarDefault, borderRadius: BorderRadius.circular(50)),
+      decoration:
+          BoxDecoration(color: ApplicationColors.backgroundAppBarDefault, borderRadius: BorderRadius.circular(50)),
       child: const SizedBox(width: 95.0, height: 25),
     );
   }

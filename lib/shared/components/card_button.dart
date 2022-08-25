@@ -1,7 +1,7 @@
-import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-import '../../support/styles/colors/application_colors.dart';
+import '../../support/styles/application_colors.dart';
+import '../../support/styles/application_typography.dart';
 import '../utils/string_utils.dart';
 
 class CardButton extends StatelessWidget {
@@ -59,7 +59,7 @@ class CardButton extends StatelessWidget {
       return Text(
         subtitleText,
         overflow: TextOverflow.ellipsis,
-        style: TextStyles.cardButtonSubtitleText,
+        style: ApplicationTypography.cardButtonSubtitleText,
       );
     }
     return Container();
@@ -70,7 +70,7 @@ class CardButton extends StatelessWidget {
 
     return Text(
       StringUtils.getMonthInitials(labelText),
-      style: TextStyles.mesIcon,
+      style: ApplicationTypography.mesIcon,
     );
   }
 
@@ -97,8 +97,7 @@ class CardButton extends StatelessWidget {
                 width: 40.0,
                 height: 40.0,
                 decoration: BoxDecoration(
-                    color: ApplicationColors.backgroundAppBarDefault,
-                    borderRadius: BorderRadius.circular(8.0)),
+                    color: ApplicationColors.backgroundAppBarDefault, borderRadius: BorderRadius.circular(8.0)),
                 child: Center(child: _icon),
               ),
               Expanded(
@@ -108,7 +107,7 @@ class CardButton extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(labelText, style: TextStyles.cardButtonLabelText),
+                      Text(labelText, style: ApplicationTypography.cardButtonLabelText),
                       _buildSubtitle,
                     ],
                   ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/application_typography.dart';
 import '../../../models/faturamento_analytics_model.dart';
-import '../../../utils/app_text_styles.dart';
 import '../../../utils/text.dart';
 import 'faturamento_geral_chart.dart';
 
@@ -29,7 +29,7 @@ class _FaturamentoGeralWidgetState extends State<FaturamentoGeralWidget> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           //TODO : Trocar essa imagem
-          const Image(image: const AssetImage('assets/credit-card.png')),
+          const Image(image: AssetImage('assets/credit-card.png')),
           const SizedBox(
             height: 8,
           ),
@@ -40,9 +40,9 @@ class _FaturamentoGeralWidgetState extends State<FaturamentoGeralWidget> {
           const SizedBox(
             height: 8,
           ),
-          Text(
+          const Text(
             'faturados',
-            style: TextStyles.label,
+            style: ApplicationTypography.label,
           ),
         ],
       ),

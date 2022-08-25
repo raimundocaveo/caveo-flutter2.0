@@ -1,14 +1,14 @@
-import 'package:flushbar/flushbar.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
+
+import '../../../../support/styles/application_typography.dart';
 import '../../../components/terms_of_use_page.dart';
 import '../../../mixins/form_progress_wizard.dart';
 import '../../../models/usuario_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../utils/alert_utils.dart';
-import '../../../utils/app_text_styles.dart';
 import '../../../utils/crm.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
@@ -34,7 +34,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   String crm;
   String cpf;
 
-  final cpfFormatter = MaskTextInputFormatter(mask: '###.###.###-##', filter: {"#": RegExp(r'[0-9]')});
+  final cpfFormatter = MaskTextInputFormatter(mask: '###.###.###-##', filter: {'#': RegExp(r'[0-9]')});
   final checkChar = RegExp(r'[a-zA-Z]+');
   final checkNum = RegExp(r'[0-9]+');
 
@@ -69,37 +69,37 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   }
 
   @override
-  void onFormSubmit(BuildContext context) async {
-    Flushbar loadingBar = AlertUtils.notifyLoading(title: "Aguarde", message: "Criando conta");
+  Future<void> onFormSubmit(BuildContext context) async {
+    var loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Criando conta');
 
     final authService = Provider.of<AuthService>(context, listen: false);
     final data = Usuario.fromJson({
-      "first_name": nome,
-      "email": email,
-      "password": senha,
-      "profile": {"crm": crm.toUpperCase(), "numero_documento": cpf},
+      'first_name': nome,
+      'email': email,
+      'password': senha,
+      'profile': {'crm': crm.toUpperCase(), 'numero_documento': cpf},
     });
 
-    loadingBar..show(context);
+    loadingBar.show(context);
 
     try {
       await authService.register(data);
       await authService.login(email, senha);
-      Navigator.pushAndRemoveUntil(
+      await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => RegistroSucesso(nome: nome)), (r) => r.isFirst);
       notifySuccess(context);
-    } catch (e, s) {
+    } catch (e) {
       notifyFailure(context);
     } finally {
-      loadingBar.dismiss();
+      await loadingBar.dismiss();
     }
   }
 
   notifyFailure(BuildContext context) {
     AlertUtils.notify(
       context: context,
-      title: "Erro",
-      message: "Não foi possível realizar o seu cadastro.",
+      title: 'Erro',
+      message: 'Não foi possível realizar o seu cadastro.',
       color: Theme.of(context).errorColor,
       icon: Icons.error,
       iconColor: Theme.of(context).errorColor,
@@ -109,7 +109,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   notifySuccess(BuildContext context) {
     AlertUtils.notify(
       context: context,
-      message: "Conta criada.",
+      message: 'Conta criada.',
       color: Theme.of(context).primaryColor,
       icon: Icons.check,
       iconColor: Theme.of(context).primaryColor,
@@ -125,20 +125,20 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
 
   Widget _buildFieldName(BuildContext context) {
     return FieldSet(
-      label: "Qual é o seu nome completo?",
+      label: 'Qual é o seu nome completo?',
       child: ClearableInput(
-        labelText: "",
-        hint: "Seu nome",
+        labelText: '',
+        hint: 'Seu nome',
         controller: textEditingController,
         validator: (String val) {
           if (val.isEmpty) {
-            return "Digite o seu nome";
+            return 'Digite o seu nome';
           }
         },
         onSaved: (String value) async {
           setState(() {
             nome = value;
-            validResponse = value?.length > 0;
+            validResponse = value.isNotEmpty;
           });
         },
       ),
@@ -147,19 +147,19 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
 
   Widget _buildFieldCPF(BuildContext context) {
     return FieldSet(
-      label: "Digite seu CPF",
+      label: 'Digite seu CPF',
       child: ClearableInput(
-        labelText: "",
-        hint: "000.000.000-00",
+        labelText: '',
+        hint: '000.000.000-00',
         inputFormatters: [cpfFormatter],
         controller: textEditingController,
         validator: (String value) {
           if (value.isEmpty) {
-            return "Digite o seu CPF";
+            return 'Digite o seu CPF';
           }
 
           if (!Validator.isCPF(value)) {
-            return "CPF inválido";
+            return 'CPF inválido';
           }
         },
         onSaved: (String value) async {
@@ -174,41 +174,41 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
 
   Widget _buildFieldRG(BuildContext context) {
     return FieldSet(
-        label: "Digite seu RG",
+        label: 'Digite seu RG',
         child: Column(children: [
           ClearableInput(
-            labelText: "",
-            hint: "00.000.000-0",
+            labelText: '',
+            hint: '00.000.000-0',
             controller: textEditingController,
             validator: (String value) {
               if (value.isEmpty) {
-                return "Digite o seu RG";
+                return 'Digite o seu RG';
               }
             },
             onSaved: (String value) async {
               setState(() {
                 rg = value;
-                validResponse = value?.length > 0;
+                validResponse = value.isNotEmpty;
               });
             },
           ),
-          HelpBalloon(
-              title: "Por que preciso dizer meu RG?",
-              content: "Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF"),
+          const HelpBalloon(
+              title: 'Por que preciso dizer meu RG?',
+              content: 'Como somos um servico de contabilidade, precisamos confirmar o seu RG e CPF'),
         ]));
   }
 
   Widget _buildFieldCRM(BuildContext context) {
     return FieldSet(
-        label: "Digite seu CRM",
+        label: 'Digite seu CRM',
         child: Column(children: [
           ClearableInput(
-            labelText: "",
-            hint: "0000UF",
+            labelText: '',
+            hint: '0000UF',
             controller: textEditingController,
             validator: (String value) {
               if (value.isEmpty) {
-                return "Digite o seu CRM";
+                return 'Digite o seu CRM';
               }
               return Crm.messageValidator(value);
             },
@@ -219,15 +219,15 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
               });
             },
           ),
-          HelpBalloon(
-              title: "Por que preciso dizer meu CRM?",
-              content: "Como somos um servico de contabilidade, precisamos confirmar seu CRM"),
+          const HelpBalloon(
+              title: 'Por que preciso dizer meu CRM?',
+              content: 'Como somos um servico de contabilidade, precisamos confirmar seu CRM'),
         ]));
   }
 
   Widget _buildFieldEmail(BuildContext context) {
     return FieldSet(
-      label: "Digite seu e-mail",
+      label: 'Digite seu e-mail',
       child: TextFormField(
         onSaved: (String emailForm) async {
           if (validResponse) {
@@ -239,7 +239,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
         onChanged: (String emailForm) async {
           validResponse = false;
           if (Validator.isEmail(emailForm.trim())) {
-            Validator.isEmailExist(emailForm.trim(), context).then((value) {
+            await Validator.isEmailExist(emailForm.trim(), context).then((value) {
               validResponse = value;
               setState(() {
                 email = emailForm.trim();
@@ -249,24 +249,24 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
         },
         validator: (String value) {
           if (value.isEmpty) {
-            return "Digite o seu e-mail";
+            return 'Digite o seu e-mail';
           }
           if (!Validator.isEmail(value.trim())) {
-            return "E-mail inválido";
+            return 'E-mail inválido';
           }
           if (!validResponse) {
-            return "E-mail em uso";
+            return 'E-mail em uso';
           }
         },
         controller: textEditingController,
-        style: TextStyles.labelTextinput,
+        style: ApplicationTypography.labelTextinput,
         cursorColor: Theme.of(context).primaryColor,
         decoration: InputDecoration(
-          contentPadding: EdgeInsets.only(top: -5, bottom: 0),
+          contentPadding: const EdgeInsets.only(top: -5),
           focusedBorder: UnderlineInputBorder(
             borderSide: BorderSide(color: Theme.of(context).primaryColor),
           ),
-          border: UnderlineInputBorder(
+          border: const UnderlineInputBorder(
             borderSide: BorderSide(color: Color(0xff999999)),
           ),
           errorBorder: UnderlineInputBorder(
@@ -275,8 +275,8 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
           focusedErrorBorder: UnderlineInputBorder(
             borderSide: BorderSide(color: Theme.of(context).errorColor),
           ),
-          hintText: "seuemail@email.com",
-          labelText: "",
+          hintText: 'seuemail@email.com',
+          labelText: '',
         ),
       ),
     );
@@ -300,16 +300,16 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
                 RichText(
                   text: TextSpan(
                     children: [
-                      TextSpan(
-                        style: TextStyles.labelTerms,
+                      const TextSpan(
+                        style: ApplicationTypography.labelTerms,
                         text: 'Li e aceito os ',
                       ),
                       TextSpan(
-                          style: TextStyles.labelDestaque,
+                          style: ApplicationTypography.labelDestaque,
                           text: 'termos de uso',
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                              Navigator.push(context, MaterialPageRoute(builder: (context) => TermsOfUsePage()));
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const TermsOfUsePage()));
                             }),
                     ],
                   ),
@@ -323,18 +323,17 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
                 child: Text(
                   state.errorText ?? '',
                   textAlign: TextAlign.left,
-                  style: TextStyles.errorStyle,
-                  ),
+                  style: ApplicationTypography.errorStyle,
                 ),
               ),
-
+            ),
           ],
         );
       },
       validator: (_) {
         if (!checkedTerms) {
           return 'Obrigatório';
-        }else{
+        } else {
           return null;
         }
       },
@@ -348,17 +347,17 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
         Column(
           children: [
             FieldSet(
-              label: "Digite sua senha para este aplicativo",
+              label: 'Digite sua senha para este aplicativo',
               child: PasswordInput(
-                hint: "",
+                hint: '',
                 controller: passwordController,
                 validator: (String value) {
                   if (value.isEmpty) {
-                    return "Informe uma senha";
+                    return 'Informe uma senha';
                   }
 
                   if (value?.length < 6) {
-                    return "Informe uma senha com mais de 6 digitos";
+                    return 'Informe uma senha com mais de 6 digitos';
                   }
                 },
                 onChange: (String value) async {
@@ -370,19 +369,19 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
               ),
             ),
             FieldSet(
-              label: "Confirme a senha",
+              label: 'Confirme a senha',
               child: PasswordInput(
-                hint: "",
+                hint: '',
                 controller: passwordConfirmationController,
                 validator: (String value) {
                   if (value.isEmpty) {
-                    return "Informe uma senha";
+                    return 'Informe uma senha';
                   }
                   if (value?.length < 6) {
-                    return "Informe uma senha com mais de 6 digitos";
+                    return 'Informe uma senha com mais de 6 digitos';
                   }
                   if (value != senha) {
-                    return "As senhas não conferem";
+                    return 'As senhas não conferem';
                   }
                 },
                 onChange: (String value) async {
@@ -424,6 +423,6 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
 
   @override
   String getFormTitle() {
-    return "Cadastro";
+    return 'Cadastro';
   }
 }

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/styles/decorations/input_decoration_forms.dart';
 import '../../../components/error_state.dart';
 import '../../../models/bank_model.dart';
 import '../../../services/bank_service.dart';
-import '../../../utils/app_text_styles.dart';
 
 class SelectionInputWidget extends StatelessWidget {
   final BankService service;
@@ -36,7 +36,7 @@ class SelectionInputWidget extends StatelessWidget {
                     children: [
                       const Text(
                         'Selecione o banco que deseja cadastrar.',
-                        style: TextStyles.poppinsSemiBoldDark14,
+                        style: ApplicationTypography.poppinsSemiBoldDark14,
                       ),
                       const SizedBox(height: 10),
                       SizedBox(
@@ -45,7 +45,7 @@ class SelectionInputWidget extends StatelessWidget {
                           controller: _filterInputTextController,
                           decoration: InputDecorationForms.outlineInputDecoration.copyWith(
                             hintText: 'Pesquisar',
-                            hintStyle: TextStyles.labelTextinput,
+                            hintStyle: ApplicationTypography.labelTextinput,
                           ),
                         ),
                       ),
@@ -72,7 +72,7 @@ class SelectionInputWidget extends StatelessWidget {
                                             },
                                             child: Text(
                                               snapshot.data[index].name,
-                                              style: TextStyles.poppinsSemiBoldDark14,
+                                              style: ApplicationTypography.poppinsSemiBoldDark14,
                                             ),
                                           ),
                                         );
@@ -86,7 +86,7 @@ class SelectionInputWidget extends StatelessWidget {
                                   alignment: Alignment.center,
                                   child: const Text(
                                     'Vazio',
-                                    style: TextStyles.labelTextinput,
+                                    style: ApplicationTypography.labelTextinput,
                                   ),
                                 );
                               }
@@ -106,7 +106,7 @@ class SelectionInputWidget extends StatelessWidget {
               );
             });
       },
-      style: TextStyles.label6sp,
+      style: ApplicationTypography.label6sp,
       controller: inputTextController,
       decoration: const InputDecoration(
         hintText: 'Banco',

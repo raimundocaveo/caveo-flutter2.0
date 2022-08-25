@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../components/card_button.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/tributo_model.dart';
-import '../../utils/app_text_styles.dart';
 import 'tributo_pagamento.dart';
 import 'tributo_review.dart';
 
@@ -35,8 +35,8 @@ class TributoItemList extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          Text(tributo?.month, style: TextStyles.mesIcon),
-          Text(tributo?.year, style: TextStyles.mesIcon),
+          Text(tributo?.month, style: ApplicationTypography.mesIcon),
+          Text(tributo?.year, style: ApplicationTypography.mesIcon),
         ],
       ),
     );

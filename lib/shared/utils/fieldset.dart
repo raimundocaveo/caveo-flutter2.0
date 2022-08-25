@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'app_text_styles.dart';
+import '../../support/styles/application_typography.dart';
 
 class FieldSet extends StatelessWidget {
   final Widget child;
@@ -11,7 +11,7 @@ class FieldSet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: 16),
+      margin: const EdgeInsets.only(bottom: 16),
       child: Column(
         children: [
           Container(
@@ -20,11 +20,11 @@ class FieldSet extends StatelessWidget {
               child: Text(
                 label,
                 textAlign: TextAlign.left,
-                style: TextStyles.titleLogin,
+                style: ApplicationTypography.titleLogin,
               ),
             ),
           ),
-          SizedBox(height: 15),
+          const SizedBox(height: 15),
           child,
         ],
       ),

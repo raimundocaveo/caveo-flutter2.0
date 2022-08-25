@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../../../../support/styles/application_typography.dart';
 import '../../../../components/rounded_button.dart';
 import '../../../../models/servico_model.dart';
-import '../../../../utils/app_text_styles.dart';
 import '../../../../utils/currency_format.dart';
 import '../servico_cliente_form.dart';
 import '../servico_review.dart';
@@ -41,7 +41,11 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   }
 
   List<Servico> _getEventsForDay(DateTime day) {
-    return widget.data[day] ?? [];
+    final events = (widget.data[day] ?? []) as List;
+
+    events.sort(((a, b) => a.status == 'PREVISTO' ? -1 : 1));
+
+    return events.cast<Servico>();
   }
 
   List<Servico> _getEventsForRange(DateTime start, DateTime end) {
@@ -119,33 +123,21 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
             rangeSelectionMode: _rangeSelectionMode,
             eventLoader: _getEventsForDay,
             startingDayOfWeek: StartingDayOfWeek.monday,
-            calendarBuilders: CalendarBuilders(
-              singleMarkerBuilder: (context, day, events) {
-                final date = DateTime.now();
-                if (day.month >= date.month && day.day > date.day) {
-                  return Container(
-                    decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber),
-                    width: 7.0,
-                    height: 7.0,
-                    margin: const EdgeInsets.symmetric(horizontal: 1.5),
-                  );
-                }
-              },
-            ),
+            calendarBuilders: CalendarBuilders(singleMarkerBuilder: _calendarDayBuilder),
             calendarStyle: const CalendarStyle(
-              defaultTextStyle: TextStyles.defaultDaysCalendar,
-              todayTextStyle: TextStyles.defaultDaysCalendar,
-              weekendTextStyle: TextStyles.defaultDaysCalendar,
-              outsideTextStyle: TextStyles.disableDaysCalendar,
+              defaultTextStyle: ApplicationTypography.defaultDaysCalendar,
+              todayTextStyle: ApplicationTypography.defaultDaysCalendar,
+              weekendTextStyle: ApplicationTypography.defaultDaysCalendar,
+              outsideTextStyle: ApplicationTypography.disableDaysCalendar,
             ),
             onDaySelected: _onDaySelected,
             onRangeSelected: _onRangeSelected,
             daysOfWeekStyle: const DaysOfWeekStyle(
-              weekdayStyle: TextStyles.labelReviews,
-              weekendStyle: TextStyles.labelReviews,
+              weekdayStyle: ApplicationTypography.labelReviews,
+              weekendStyle: ApplicationTypography.labelReviews,
             ),
             headerStyle: const HeaderStyle(
-              titleTextStyle: TextStyles.appbarTextDark,
+              titleTextStyle: ApplicationTypography.appbarTextDark,
               titleCentered: true,
               formatButtonVisible: false,
             ),
@@ -163,7 +155,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                 return const Center(
                   child: Text(
                     'Sem Eventos',
-                    style: TextStyles.labelDestaque,
+                    style: ApplicationTypography.labelDestaque,
                   ),
                 );
               }
@@ -191,6 +183,17 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
         _buildContinueButton(context),
       ],
     );
+  }
+
+  Widget _calendarDayBuilder(BuildContext context, DateTime day, Servico service) {
+    if (day.isAfter(DateTime.now()) && service.status == 'PREVISTO') {
+      return Container(
+        decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber),
+        width: 7.0,
+        height: 7.0,
+        margin: const EdgeInsets.symmetric(horizontal: 1.5),
+      );
+    }
   }
 
   void _navigateDetailsServices(Servico service) {
@@ -254,13 +257,13 @@ class ListTileServiceCalendar extends StatelessWidget {
                             Text(
                               localServiceName ?? 'Serviço',
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyles.labelPricePlantao,
+                              style: ApplicationTypography.labelPricePlantao,
                             ),
                             Padding(
                               padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
                                 observationService,
-                                style: TextStyles.subtitle2,
+                                style: ApplicationTypography.subtitle2,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
@@ -305,7 +308,7 @@ class ListTileServiceCalendar extends StatelessWidget {
     } else {
       return Text(
         CurrencyFormat.money(value),
-        style: TextStyles.labelPricePlantao,
+        style: ApplicationTypography.labelPricePlantao,
       );
     }
   }
@@ -338,7 +341,7 @@ class ListTileServiceCalendar extends StatelessWidget {
         padding: const EdgeInsets.all(5.0),
         child: Text(
           status,
-          style: TextStyles.labelStatusPlantao,
+          style: ApplicationTypography.labelStatusPlantao,
         ),
       ),
     );

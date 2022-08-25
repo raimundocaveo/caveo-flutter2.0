@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/application_typography.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/fatura_model.dart';
-import '../../../utils/app_text_styles.dart';
 
 class FaturaResumoHeader extends StatelessWidget {
   final Fatura fatura;
@@ -56,7 +56,7 @@ class FaturaResumoHeader extends StatelessWidget {
   }
 
   Widget _buildCliente(BuildContext context) {
-    const textStyle = TextStyles.label;
+    const textStyle = ApplicationTypography.label;
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(

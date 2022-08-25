@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../support/components/continue_button.dart';
-import '../../../../support/styles/colors/application_colors.dart';
+import '../../../../support/styles/application_colors.dart';
+import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/input_decoration_forms.dart';
 import '../../../components/form_view.dart';
 import '../../../components/suggestion_tag_area_widget.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/servico_model.dart';
 import '../../../services/servico_service.dart';
-import '../../../utils/app_text_styles.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../../utils/string_utils.dart';
 import '../../../utils/tipo_icon_map.dart';
@@ -75,7 +75,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                           const SizedBox(width: 8.0),
                           Text(
                             DateFormatUtils.dMMMY(widget.servico.data) ?? '',
-                            style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
+                            style: ApplicationTypography.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
                           )
                         ],
                       ),
@@ -92,7 +92,8 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                               ),
                               const SizedBox(width: 8),
                               Text(widget.servico.tipo.description,
-                                  style: TextStyles.labelTerms.copyWith(color: ApplicationColors.baseBlue02)),
+                                  style:
+                                      ApplicationTypography.labelTerms.copyWith(color: ApplicationColors.baseBlue02)),
                             ],
                           ),
                         ),
@@ -106,14 +107,14 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                       const SizedBox(width: 4),
                       Text(
                         StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.name, 2),
-                        style: TextStyles.subtitle2,
+                        style: ApplicationTypography.subtitle2,
                       ),
                       const SizedBox(width: 12),
                       Flexible(
                         child: Text(
                           widget.servico.descricao ?? '',
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyles.label,
+                          style: ApplicationTypography.label,
                         ),
                       ),
                     ],
@@ -127,7 +128,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                 padding: const EdgeInsets.symmetric(horizontal: 14.0),
                 child: TextFormField(
                   controller: fieldController,
-                  style: TextStyles.labelTextinput,
+                  style: ApplicationTypography.labelTextinput,
                   cursorColor: ApplicationColors.baseBlue01,
                   decoration: InputDecorationForms.inputDecorationUnderline,
                   textInputAction: TextInputAction.done,

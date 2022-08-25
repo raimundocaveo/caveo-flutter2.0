@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../utils/app_text_styles.dart';
+import '../../support/styles/application_typography.dart';
 
 class DetailRow extends StatelessWidget {
   final IconData icon;
@@ -12,7 +12,7 @@ class DetailRow extends StatelessWidget {
   Widget get _subtitleWidget {
     if (body == null) return Container();
 
-    return Text(body, style: TextStyles.label6sp);
+    return Text(body, style: ApplicationTypography.label6sp);
   }
 
   @override
@@ -24,7 +24,7 @@ class DetailRow extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: TextStyles.poppinsSemiBoldDark14,
+        style: ApplicationTypography.poppinsSemiBoldDark14,
       ),
       subtitle: _subtitleWidget,
       trailing: trailing,

@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../../../shared/utils/app_text_styles.dart';
 import '../../../shared/utils/gradients.dart';
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
 
 abstract class WalletViewModelProtocol {
   String get driveUrl;
   WebViewController get webViewController;
 
+  void shareLinkDrive();
   void updateWebViewController(WebViewController controller);
 }
 
@@ -19,11 +21,19 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Documentos',
-          style: TextStyles.appbarText,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share),
+            onPressed: viewModel.shareLinkDrive,
+          )
+        ],
+        title: Text(
+          l10n.files,
+          style: ApplicationTypography.appbarText,
         ),
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),

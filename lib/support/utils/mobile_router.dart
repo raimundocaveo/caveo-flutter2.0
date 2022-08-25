@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/widgets.dart';
 
 import '../../features/splash/splash_factory.dart';
+import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
 import '../../shared/models/servico_model.dart';
@@ -16,11 +17,19 @@ class MobileRouter {
   static const String initialRoute = SplashViewController.route;
   static final Map<String, WidgetBuilder> routes = {
     SplashViewController.route: (_) => SplashFactory.splash(),
+    MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
+    YearTaxesViewController.route: (context) {
+      final year = ModalRoute.of(context).settings.arguments as DateTime;
+
+      return TaxesFactory.yearTaxes(year: year);
+    },
+
     WalletViewController.route: (context) {
       final driveUrl = ModalRoute.of(context).settings.arguments;
 
       return WalletFactory.wallet(driveUrl);
     },
+
     // TODO(Tiburcio): Refactor legacy routes
     '/menu': (_) => const ProfilePage(),
     '/home': (_) => const MainView(),

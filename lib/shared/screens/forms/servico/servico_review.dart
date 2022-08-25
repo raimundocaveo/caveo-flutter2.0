@@ -6,7 +6,8 @@ import 'package:provider/provider.dart';
 import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
-import '../../../../support/styles/colors/application_colors.dart';
+import '../../../../support/styles/application_colors.dart';
+import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
@@ -151,7 +152,7 @@ class ServicoReviewState extends State<ServicoReview> {
       content: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ReviewItem(
                 title: 'Data',
@@ -274,12 +275,48 @@ class ServicoReviewState extends State<ServicoReview> {
               title: 'Status',
               value: widget.servico.status,
             ),
+            _serviceCompletionStatusTagWidget,
             const SizedBox(height: 80),
           ],
         ),
       ),
       actions: _buttonTools,
     );
+  }
+
+  Widget get _serviceCompletionStatusTagWidget {
+    final status = widget.servico.status;
+
+    if (status == 'PREVISTO' || status == null) return const SizedBox();
+
+    return Container(
+      decoration: BoxDecoration(
+        color: _serviceCompletionStatusColor,
+        borderRadius: const BorderRadius.all(Radius.circular(5)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(5.0),
+        child: Text(
+          _serviceCompletionStatusMessage,
+          style: ApplicationTypography.segoeSemiBoldWhite(16),
+        ),
+      ),
+    );
+  }
+
+  Color get _serviceCompletionStatusColor {
+    final status = widget.servico.status;
+
+    if (status == 'NAO_PRESTADO') return const Color(0xFFDF5060);
+    if (status == 'NAO_FATURADO' || status == 'FATURADO') return const Color(0xff0090FF);
+  }
+
+  String get _serviceCompletionStatusMessage {
+    final status = widget.servico.status;
+
+    if (status == 'PREVISTO') return 'Pendente';
+    if (status == 'NAO_PRESTADO') return 'Serviço não realizado';
+    if (status == 'NAO_FATURADO' || status == 'FATURADO') return 'Serviço realizado';
   }
 
   List<Widget> get _buttonTools {
@@ -319,7 +356,7 @@ class ServicoReviewState extends State<ServicoReview> {
 
     try {
       await service.update(widget.servico);
-      EventTrigger.triggerEvent(event: Event.editou_servico, parameters: eventParameters);
+      await EventTrigger.triggerEvent(event: Event.editou_servico, parameters: eventParameters);
       AlertUtils.notifySuccess(context: context, message: 'Serviço atualizado');
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
@@ -347,7 +384,7 @@ class ServicoReviewState extends State<ServicoReview> {
 
     try {
       await service.delete(widget.servico.id);
-      EventTrigger.triggerEvent(event: Event.excluiu_servico, parameters: eventParameters);
+      await EventTrigger.triggerEvent(event: Event.excluiu_servico, parameters: eventParameters);
       AlertUtils.notifySuccess(context: context, message: 'Serviço excluído');
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);

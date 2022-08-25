@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/empty_state.dart';
 import '../../components/error_state.dart';
 import '../../models/fatura_model.dart';
 import '../../repositories/query_parameters.dart';
 import '../../services/fatura_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
 import '../forms/fatura/fatura_review.dart';
 import '../forms/fatura/faturar_form.dart';
@@ -67,7 +67,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
           ),
           title: const Text(
             'Faturar',
-            style: TextStyles.appbarText,
+            style: ApplicationTypography.appbarText,
           ),
           bottom: TabBar(
             controller: _tabController,

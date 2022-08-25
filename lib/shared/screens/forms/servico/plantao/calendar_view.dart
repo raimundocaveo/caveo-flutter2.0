@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../../../support/styles/application_typography.dart';
 import '../../../../../support/styles/decorations/box_decorations.dart';
-import 'builder_calendar.dart';
-import 'calendar_controller.dart';
 import '../../../../models/servico_model.dart';
 import '../../../../services/servico_service.dart';
-import '../../../../utils/app_text_styles.dart';
 import '../../../../utils/gradients.dart';
+import 'builder_calendar.dart';
+import 'calendar_controller.dart';
 
 class CalendarView extends StatefulWidget {
   final Servico servico;
 
-  CalendarView({Key key, this.servico}) : super(key: key);
+  const CalendarView({Key key, this.servico}) : super(key: key);
 
   @override
   CalendarViewState createState() => CalendarViewState();
@@ -37,7 +38,7 @@ class CalendarViewState extends State<CalendarView> {
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: const Text('Planejamento', style: TextStyles.appbarText),
+        title: const Text('Planejamento', style: ApplicationTypography.appbarText),
       ),
       body: Stack(
         alignment: Alignment.topCenter,

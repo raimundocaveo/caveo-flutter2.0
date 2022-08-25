@@ -1,12 +1,13 @@
 import 'dart:math';
 
-import 'package:caveo/shared/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../support/styles/application_typography.dart';
+
 //TODO : Refatorar - Bagunça
 class ClearableInput extends StatefulWidget {
-  ClearableInput(
+  const ClearableInput(
       {@required this.controller,
       @required this.labelText,
       this.hint,
@@ -40,11 +41,11 @@ class _ClearableInputState extends State<ClearableInput> {
     return null;
   }
 
-  clearContent() {
+  IconButton clearContent() {
     return showCancel
         ? IconButton(
-            icon: Icon(Icons.cancel, color: Colors.grey, size: 20),
-            color: Color(0xff12b362),
+            icon: const Icon(Icons.cancel, color: Colors.grey, size: 20),
+            color: const Color(0xff12b362),
             onPressed: () {
               if (widget.onCleared != null) {
                 widget.onCleared();
@@ -56,6 +57,7 @@ class _ClearableInputState extends State<ClearableInput> {
         : null;
   }
 
+  @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -74,15 +76,15 @@ class _ClearableInputState extends State<ClearableInput> {
           },
           validator: widget.validator ?? _validator,
           controller: widget.controller,
-          style: TextStyles.labelTextinput,
+          style: ApplicationTypography.labelTextinput,
           cursorColor: Theme.of(context).primaryColor,
           keyboardType: widget.keyboardType,
           decoration: InputDecoration(
-            contentPadding: EdgeInsets.only(top: -5, bottom: 0),
+            contentPadding: const EdgeInsets.only(top: -5),
             focusedBorder: UnderlineInputBorder(
               borderSide: BorderSide(color: Theme.of(context).primaryColor),
             ),
-            border: UnderlineInputBorder(
+            border: const UnderlineInputBorder(
               borderSide: BorderSide(color: Color(0xff999999)),
             ),
             errorBorder: UnderlineInputBorder(
@@ -102,7 +104,8 @@ class _ClearableInputState extends State<ClearableInput> {
 }
 
 class PasswordInput extends StatefulWidget {
-  PasswordInput({@required this.hint, @required this.controller, this.keyboardType, this.validator, this.onChange});
+  const PasswordInput(
+      {@required this.hint, @required this.controller, this.keyboardType, this.validator, this.onChange});
 
   final onChange;
   final validator;
@@ -124,18 +127,19 @@ class _PasswordInputState extends State<PasswordInput> {
     return null;
   }
 
-  handleShowPass() {
+  IconButton handleShowPass() {
     return IconButton(
       icon: cachePassword
-          ? Icon(Icons.visibility_off, color: Colors.grey, size: 20)
-          : Icon(Icons.remove_red_eye, color: Color(0xff12b362), size: 20),
-      color: Color(0xff12b362),
+          ? const Icon(Icons.visibility_off, color: Colors.grey, size: 20)
+          : const Icon(Icons.remove_red_eye, color: Color(0xff12b362), size: 20),
+      color: const Color(0xff12b362),
       onPressed: () {
         setState(() => cachePassword = !cachePassword);
       },
     );
   }
 
+  @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,14 +149,14 @@ class _PasswordInputState extends State<PasswordInput> {
           onSaved: widget.onChange ?? (String string) => {},
           validator: widget.validator ?? _validator,
           controller: widget.controller,
-          style: TextStyles.labelTextinput,
-          cursorColor: Color(0xff18a865),
+          style: ApplicationTypography.labelTextinput,
+          cursorColor: const Color(0xff18a865),
           obscureText: cachePassword,
           keyboardType: widget.keyboardType ?? TextInputType.text,
           decoration: InputDecoration(
             suffixIcon: handleShowPass(),
-            contentPadding: EdgeInsets.only(top: 5, bottom: 0),
-            focusedBorder: UnderlineInputBorder(
+            contentPadding: const EdgeInsets.only(top: 5),
+            focusedBorder: const UnderlineInputBorder(
               borderSide: BorderSide(color: Color(0xff333333)),
             ),
             hintText: widget.hint,
@@ -173,7 +177,7 @@ class HelpBalloonShapeBorder extends ShapeBorder {
   final double radius;
   final HelpBalloonPosition position;
 
-  HelpBalloonShapeBorder(
+  const HelpBalloonShapeBorder(
       {this.radius = 16.0,
       this.arrowWidth = 20.0,
       this.arrowHeight = 10.0,
@@ -188,9 +192,9 @@ class HelpBalloonShapeBorder extends ShapeBorder {
   Path getInnerPath(Rect rect, {TextDirection textDirection}) => null;
 
   Point arrowPositionOffset(Rect rect) {
-    double x = arrowWidth;
+    final x = arrowWidth;
 
-    switch (this.position) {
+    switch (position) {
       case HelpBalloonPosition.BOTTOM_CENTER:
         return Point(rect.bottomCenter.dx + x / 2, rect.bottomCenter.dy);
       case HelpBalloonPosition.BOTTOM_LEFT:
@@ -211,7 +215,7 @@ class HelpBalloonShapeBorder extends ShapeBorder {
   Path getOuterPath(Rect rect, {TextDirection textDirection}) {
     rect = Rect.fromPoints(rect.topLeft, rect.bottomRight - Offset(0, arrowHeight));
     double x = arrowWidth, y = arrowHeight, r = 1 - arrowArc;
-    Point arrowOffset = arrowPositionOffset(rect);
+    final arrowOffset = arrowPositionOffset(rect);
 
     print(arrowOffset);
 
@@ -251,17 +255,16 @@ class _HelpBalloonState extends State<HelpBalloon> {
 
   Widget _buildHeader(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 8),
+      margin: const EdgeInsets.symmetric(vertical: 8),
       child: GestureDetector(
         onTap: toggleVisibility,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Icon(
+            const Icon(
               Icons.info,
               color: Color(0xFF0090FF),
             ),
-            SizedBox(
+            const SizedBox(
               width: 8,
             ),
             Text(widget.title, style: Theme.of(context).textTheme.caption)
@@ -273,11 +276,11 @@ class _HelpBalloonState extends State<HelpBalloon> {
 
   Widget _buildContent(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 8),
-      padding: EdgeInsets.all(16),
-      decoration: ShapeDecoration(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.all(16),
+      decoration: const ShapeDecoration(
         color: Color(0xFF495460),
-        shape: HelpBalloonShapeBorder(arrowArc: 0, position: HelpBalloonPosition.TOP_CENTER),
+        shape: HelpBalloonShapeBorder(position: HelpBalloonPosition.TOP_CENTER),
         shadows: [BoxShadow(color: Colors.black26, blurRadius: 4.0, offset: Offset(2, 2))],
       ),
       child: GestureDetector(
@@ -294,7 +297,7 @@ class _HelpBalloonState extends State<HelpBalloon> {
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> children = [
+    final children = <Widget>[
       _buildHeader(context),
     ];
 

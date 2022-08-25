@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
-import '../../support/styles/colors/application_colors.dart';
+import '../../support/styles/application_colors.dart';
+import '../../support/styles/application_typography.dart';
 import '../models/myself_model.dart';
 import '../providers/home_app_provider.dart';
 import '../screens/home/main_view.dart';
 import '../services/auth_service.dart';
-import '../utils/app_text_styles.dart';
 import '../utils/string_utils.dart';
 import 'toast.dart';
 
@@ -65,10 +65,10 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                         children: <TextSpan>[
                           const TextSpan(
                             text: 'Olá, ',
-                            style: TextStyles.titleWelcome,
+                            style: ApplicationTypography.titleWelcome,
                           ),
                           TextSpan(
-                            style: TextStyles.titleName,
+                            style: ApplicationTypography.titleName,
                             text: StringUtils.getTheFirstTwoWordsOfASentence(data.name, 2),
                           ),
                         ],
@@ -80,7 +80,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                 ),
                 Text(
                   'CRM ${selectCrmNumber(data.crm)}',
-                  style: TextStyles.titleCrm,
+                  style: ApplicationTypography.titleCrm,
                 ),
               ],
             ),
@@ -104,7 +104,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                 RichText(
                   text: TextSpan(children: <TextSpan>[
                     TextSpan(
-                      style: TextStyles.titleName,
+                      style: ApplicationTypography.titleName,
                       text: StringUtils.getTheFirstTwoWordsOfASentence(data.name, 2),
                     )
                   ]),
@@ -119,11 +119,11 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
             ),
             Text(
               'CRM ${selectCrmNumber(data.crm)}',
-              style: TextStyles.subtitleHero,
+              style: ApplicationTypography.subtitleHero,
             ),
             Text(
               data.email,
-              style: TextStyles.subtitleHero,
+              style: ApplicationTypography.subtitleHero,
             ),
             _enterpriseCNPJWidget(data),
             const Text(
@@ -141,7 +141,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
     return Text(
       StringUtils.formatCnpj(myself.enterprises.first.documentNumber),
-      style: TextStyles.subtitleHero,
+      style: ApplicationTypography.subtitleHero,
     );
   }
 
@@ -171,7 +171,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
             context: context,
             builder: (BuildContext context) {
               return AlertDialog(
-                title: const Text('Escolha uma opção', style: TextStyles.titleLogin),
+                title: const Text('Escolha uma opção', style: ApplicationTypography.titleLogin),
                 content: Column(mainAxisSize: MainAxisSize.min, children: [
                   TextButton(
                     onPressed: () async {
@@ -186,7 +186,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                         ),
                         Text(
                           'Camêra',
-                          style: TextStyles.titleLogin,
+                          style: ApplicationTypography.titleLogin,
                         ),
                       ],
                     ),
@@ -204,7 +204,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                         ),
                         Text(
                           'Galeria',
-                          style: TextStyles.titleLogin,
+                          style: ApplicationTypography.titleLogin,
                         ),
                       ],
                     ),
@@ -236,7 +236,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
             return widget.expanded ? buildExpanded(context, snapshot.data) : buildCollapsed(context, snapshot.data);
           }
           if (snapshot.hasError) {
-            return const Center(child: Text('Tente novamente mais tarde', style: TextStyles.titleName));
+            return const Center(child: Text('Tente novamente mais tarde', style: ApplicationTypography.titleName));
           }
           return const SizedBox();
         });

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/styles/colors/application_colors.dart';
+import '../application_colors.dart';
 
 class InputDecorationForms {
   static final InputDecoration outlineInputDecoration = InputDecoration(

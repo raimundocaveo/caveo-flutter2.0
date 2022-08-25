@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/servico_model.dart';
 import '../../services/servico_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
 import '../../utils/string_utils.dart';
@@ -49,7 +49,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         ),
         title: const Text(
           'Serviços',
-          style: TextStyles.appbarText,
+          style: ApplicationTypography.appbarText,
         ),
       ),
       body: Consumer<ServicoService>(builder: (_, service, child) {
@@ -89,7 +89,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             return const Center(
               child: Text(
                 'Tente novamente mais tarde.',
-                style: TextStyles.label6sp,
+                style: ApplicationTypography.label6sp,
               ),
             );
           } else {
@@ -122,7 +122,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            child: Text(title, style: TextStyles.labelBody),
+            child: Text(title, style: ApplicationTypography.labelBody),
             margin: const EdgeInsets.only(bottom: 4),
           ),
           expand ? Expanded(child: child) : child
@@ -172,7 +172,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           return CardButton(
             icon: Text(
               item.formattedMonthAbbr,
-              style: TextStyles.mesIcon,
+              style: ApplicationTypography.mesIcon,
             ),
             labelText: item.formattedMonth,
             subtitleText: item.formattedTotal,

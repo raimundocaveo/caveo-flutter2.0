@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../components/rounded_button.dart';
 import '../../models/tributo_model.dart';
 import '../../providers/home_app_provider.dart';
 import '../../services/tributo_service.dart';
 import '../../utils/alert_utils.dart';
-import '../../utils/app_text_styles.dart';
 
 class TributoPagamentoAction extends StatefulWidget {
   final Tributo tributo;
@@ -52,10 +52,10 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
       children: [
         const Text(
           'Total: ',
-          style: TextStyles.labelTerms,
+          style: ApplicationTypography.labelTerms,
           textAlign: TextAlign.center,
         ),
-        Text('R\$ ${widget.tributo.value}', style: TextStyles.labelDestaqueValor),
+        Text('R\$ ${widget.tributo.value}', style: ApplicationTypography.labelDestaqueValor),
       ],
     );
   }
@@ -63,7 +63,7 @@ class _TributoPagamentoActionState extends State<TributoPagamentoAction> {
   Widget _buildMessage(BuildContext context) {
     return const Text(
       'Confirma que realizou o pagamento deste boleto?',
-      style: TextStyles.labelTerms,
+      style: ApplicationTypography.labelTerms,
       textAlign: TextAlign.center,
     );
   }

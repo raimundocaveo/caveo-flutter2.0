@@ -1,3 +1,5 @@
+import '../../models/tax.dart';
+import '../../support/extensions/double_formatter.dart';
 import 'model.dart';
 
 class Tributo extends Model {
@@ -20,6 +22,18 @@ class Tributo extends Model {
     deadline = json['deadline'];
     billCode = json['billCode'];
     isEnterprisePaymentVerified = json['enterprisePaymentVerified'];
+  }
+
+  Tributo.fromTax(Tax tax) {
+    file = tax.file;
+    year = tax.year;
+    month = tax.month;
+    issuer = tax.issuer;
+    id = tax.id.toString();
+    deadline = tax.deadline;
+    billCode = tax.billCode;
+    value = tax.value.toMoneyWithoutName();
+    isEnterprisePaymentVerified = tax.enterprisePaymentVerified;
   }
 
   @override

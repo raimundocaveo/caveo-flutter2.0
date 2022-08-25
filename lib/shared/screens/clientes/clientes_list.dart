@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/cliente_button.dart';
 import '../../components/empty_state.dart';
 import '../../models/cliente_model.dart';
 import '../../services/cliente_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
 import '../forms/cliente/cliente_form.dart';
 import 'cliente_detail.dart';
@@ -45,7 +45,7 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: const Text('Clientes', style: TextStyles.appbarText),
+        title: const Text('Clientes', style: ApplicationTypography.appbarText),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

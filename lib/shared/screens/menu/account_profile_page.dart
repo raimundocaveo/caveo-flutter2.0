@@ -3,13 +3,13 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/continue_button.dart';
-import '../../../support/styles/colors/application_colors.dart';
+import '../../../support/styles/application_colors.dart';
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/detail_row.dart';
 import '../../models/myself_model.dart';
 import '../../providers/home_app_provider.dart';
 import '../../services/auth_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
 import '../../utils/string_utils.dart';
 import '../../utils/validators.dart';
@@ -74,7 +74,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: const Text('Minha Conta', style: TextStyles.appbarText),
+        title: const Text('Minha Conta', style: ApplicationTypography.appbarText),
       ),
       body: FutureBuilder<Myself>(
           future: context.read<AuthService>().myself(force: true),
@@ -86,7 +86,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                   children: [
                     const Text(
                       'Dados pessoais',
-                      style: TextStyles.titleLogin,
+                      style: ApplicationTypography.titleLogin,
                       textAlign: TextAlign.center,
                     ),
                     DetailRow(
@@ -131,7 +131,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
               );
             }
             if (snapshot.hasError) {
-              return const Center(child: Text('Tente novamente mais tarde', style: TextStyles.titleName));
+              return const Center(child: Text('Tente novamente mais tarde', style: ApplicationTypography.titleName));
             }
             return const SizedBox();
           }),
@@ -148,7 +148,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
         const Divider(),
         const Text(
           'Dados jurídicos',
-          style: TextStyles.titleLogin,
+          style: ApplicationTypography.titleLogin,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 10),
@@ -194,7 +194,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
             child: AlertDialog(
               title: const Text(
                 'Novo telefone',
-                style: TextStyles.titleLogin,
+                style: ApplicationTypography.titleLogin,
               ),
               content: TextFormField(
                 keyboardType: TextInputType.phone,
@@ -255,7 +255,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
             child: AlertDialog(
               title: const Text(
                 'Novo CRM',
-                style: TextStyles.titleLogin,
+                style: ApplicationTypography.titleLogin,
               ),
               content: TextFormField(
                 controller: _controllerInputCrm,

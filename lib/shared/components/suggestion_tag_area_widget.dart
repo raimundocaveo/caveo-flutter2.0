@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/application_typography.dart';
 import '../models/servicos/sugestao_servico_model.dart';
 import '../services/servico_service.dart';
-import '../utils/app_text_styles.dart';
 
 class SuggestionTagAreaWidget extends StatelessWidget {
   final String textInput;
@@ -21,15 +21,15 @@ class SuggestionTagAreaWidget extends StatelessWidget {
   Widget _suggestionBuilder(BuildContext context) {
     return Column(
       children: [
-        Align(
-            alignment: Alignment.bottomLeft,
-            child: Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: Text(
-                'Favoritos:',
-                style: TextStyles.labelTextinput,
-              ),
+        const Align(
+          alignment: Alignment.bottomLeft,
+          child: Padding(
+            padding: EdgeInsets.all(15.0),
+            child: Text(
+              'Favoritos:',
+              style: ApplicationTypography.labelTextinput,
             ),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 5.0),
@@ -46,22 +46,22 @@ class SuggestionTagAreaWidget extends StatelessWidget {
                       child: _buildSuggestionTagList(items),
                     );
                   } else {
-                    return Padding(
-                      padding: const EdgeInsets.all(15),
+                    return const Padding(
+                      padding: EdgeInsets.all(15),
                       child: Text(
                         'Vazio',
-                        style: TextStyles.labelDestaque,
+                        style: ApplicationTypography.labelDestaque,
                       ),
                     );
                   }
                 } else if (snapshot.hasError) {
-                  return Text('Tente novamente mais tarde.');
+                  return const Text('Tente novamente mais tarde.');
                 } else {
-                  return Padding(
-                    padding: const EdgeInsets.all(15.0),
+                  return const Padding(
+                    padding: EdgeInsets.all(15.0),
                     child: Text(
                       'Carregando Favoritos..',
-                      style: TextStyles.labelDestaque,
+                      style: ApplicationTypography.labelDestaque,
                     ),
                   );
                 }
@@ -97,22 +97,22 @@ class SuggestionTagAreaWidget extends StatelessWidget {
                 onTap: () => textFieldFunction(name),
                 child: Text(
                   name,
-                  style: TextStyles.subtitleLight,
+                  style: ApplicationTypography.subtitleLight,
                 ),
               ),
               IconButton(
-                  padding: const EdgeInsets.only(left: 10),
-                  constraints: const BoxConstraints(),
-                  onPressed: () {
-                    service.deleteSuggestionTag(id).then((value) {
-                      removeCheck();
-                    });
-                  },
-                  icon: const Icon(
-                    Icons.close_rounded,
-                    color: Colors.white,
-                    size: 20,
-                  ),
+                padding: const EdgeInsets.only(left: 10),
+                constraints: const BoxConstraints(),
+                onPressed: () {
+                  service.deleteSuggestionTag(id).then((value) {
+                    removeCheck();
+                  });
+                },
+                icon: const Icon(
+                  Icons.close_rounded,
+                  color: Colors.white,
+                  size: 20,
+                ),
               ),
             ],
           ),
