@@ -83,6 +83,16 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
     );
   }
 
+  Widget get _iconButtonWidget {
+    if (viewModel.isSelectable) return const SizedBox(width: 48);
+
+    return IconButton(
+      color: ApplicationColors.lightGray01,
+      onPressed: viewModel.didTapMonthSelector,
+      icon: const Icon(Icons.keyboard_arrow_down_rounded),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
@@ -93,87 +103,91 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
         title: Text(l10n.taxes),
         flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
       ),
-      body: AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          if (viewModel.isLoading) return const LoadingPlaceholder();
+      body: RefreshIndicator(
+        onRefresh: viewModel.onRefresh,
+        child: Stack(
+          children: [
+            ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+            ),
+            AnimatedBuilder(
+              animation: viewModel,
+              builder: (_, __) {
+                if (viewModel.isLoading) return const LoadingPlaceholder();
 
-          return RefreshIndicator(
-            onRefresh: viewModel.onRefresh,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                children: [
-                  const SizedBox(height: 24),
-                  Row(
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const SizedBox(width: 48),
-                      Text(
-                        viewModel.monthName,
-                        style: ApplicationTypography.poppinsSemiBoldDarkGray(20),
+                      const SizedBox(height: 24),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const SizedBox(width: 48),
+                          Text(
+                            viewModel.monthName,
+                            style: ApplicationTypography.poppinsSemiBoldDarkGray(20),
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            viewModel.year,
+                            style: ApplicationTypography.poppinsRegularDarkGray(20),
+                          ),
+                          _iconButtonWidget,
+                        ],
                       ),
-                      const SizedBox(width: 4),
-                      Text(
-                        viewModel.year,
-                        style: ApplicationTypography.poppinsRegularDarkGray(20),
-                      ),
-                      IconButton(
-                        color: ApplicationColors.lightGray01,
-                        onPressed: viewModel.didTapMonthSelector,
-                        icon: const Icon(Icons.keyboard_arrow_down_rounded),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Container(
-                    height: 114,
-                    padding: const EdgeInsets.only(bottom: 16),
-                    decoration: BoxDecoration(
-                      color: ApplicationColors.white,
-                      borderRadius: const BorderRadius.all(Radius.circular(6)),
-                      border: Border.all(color: ApplicationColors.lightGray01.withOpacity(0.18)),
-                    ),
-                    child: Column(
-                      children: [
-                        MonthTaxTotalView(
-                          label: l10n.totalTaxes,
-                          color: ApplicationColors.darkGray,
-                          viewModel: viewModel.totalTaxesViewModel,
+                      const SizedBox(height: 16),
+                      Container(
+                        height: 114,
+                        padding: const EdgeInsets.only(bottom: 16),
+                        decoration: BoxDecoration(
+                          color: ApplicationColors.white,
+                          borderRadius: const BorderRadius.all(Radius.circular(6)),
+                          border: Border.all(color: ApplicationColors.lightGray01.withOpacity(0.18)),
                         ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        child: Column(
                           children: [
                             MonthTaxTotalView(
-                              label: l10n.paid,
-                              color: ApplicationColors.green,
-                              viewModel: viewModel.totalTaxesPaidViewModel,
+                              label: l10n.totalTaxes,
+                              color: ApplicationColors.darkGray,
+                              viewModel: viewModel.totalTaxesViewModel,
                             ),
-                            MonthTaxTotalView(
-                              label: l10n.open,
-                              color: ApplicationColors.yellow,
-                              viewModel: viewModel.totalTaxesUnpaidViewModel,
-                            ),
-                            MonthTaxTotalView(
-                              label: l10n.waiting,
-                              color: ApplicationColors.baseBlue02,
-                              viewModel: viewModel.totalWaitingViewModel,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                MonthTaxTotalView(
+                                  label: l10n.paid,
+                                  color: ApplicationColors.green,
+                                  viewModel: viewModel.totalTaxesPaidViewModel,
+                                ),
+                                MonthTaxTotalView(
+                                  label: l10n.open,
+                                  color: ApplicationColors.yellow,
+                                  viewModel: viewModel.totalTaxesUnpaidViewModel,
+                                ),
+                                MonthTaxTotalView(
+                                  label: l10n.waiting,
+                                  color: ApplicationColors.baseBlue02,
+                                  viewModel: viewModel.totalWaitingViewModel,
+                                ),
+                              ],
                             ),
                           ],
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 16),
+                      Expanded(child: _taxesListWidget),
+                      const SizedBox(height: 16),
+                      _buttonTaxAction,
+                      const SizedBox(height: 24),
+                    ],
                   ),
-                  const SizedBox(height: 16),
-                  Expanded(child: _taxesListWidget),
-                  const SizedBox(height: 16),
-                  _buttonTaxAction,
-                  const SizedBox(height: 24),
-                ],
-              ),
+                );
+              },
             ),
-          );
-        },
+          ],
+        ),
       ),
     );
   }

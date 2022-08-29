@@ -181,7 +181,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
           Image.asset(Constants.imgStatusPaymentPath),
           const SizedBox(width: 8),
           Text(
-            l10n.partialPayment,
+            l10n.payment,
             style: ApplicationTypography.labelReviews,
           ),
           const Spacer(),

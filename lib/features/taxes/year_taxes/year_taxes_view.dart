@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../models/month_taxes_simple.dart';
 import '../../../shared/utils/gradients.dart';
+import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
@@ -24,7 +25,11 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
   const YearTaxesView({Key key, @required this.viewModel}) : super(key: key);
 
   Widget get _monthListWidget {
+    final l10n = Localize.instance.l10n;
+
     if (viewModel.isLoading) return const LoadingPlaceholder();
+
+    if (viewModel.monthsViewModels.isEmpty) return EmptyPlaceholder(message: l10n.emptyTaxesListMessage);
 
     return ListView.separated(
       itemBuilder: _monthItemBuilder,
@@ -44,40 +49,47 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
         title: Text(l10n.taxes),
         flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
       ),
-      body: AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          return RefreshIndicator(
-            onRefresh: viewModel.onRefresh,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                children: [
-                  const SizedBox(height: 24),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+      body: RefreshIndicator(
+        onRefresh: viewModel.onRefresh,
+        child: Stack(
+          children: [
+            ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+            ),
+            AnimatedBuilder(
+              animation: viewModel,
+              builder: (_, __) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
                     children: [
-                      IconButton(
-                        onPressed: viewModel.didTapBackward,
-                        icon: const Icon(Icons.keyboard_arrow_left_rounded),
+                      const SizedBox(height: 24),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          IconButton(
+                            onPressed: viewModel.didTapBackward,
+                            icon: const Icon(Icons.keyboard_arrow_left_rounded),
+                          ),
+                          Text(
+                            viewModel.year,
+                            style: ApplicationTypography.poppinsRegularDarkGray(20),
+                          ),
+                          IconButton(
+                            onPressed: viewModel.didTapForward,
+                            icon: const Icon(Icons.keyboard_arrow_right_rounded),
+                          ),
+                        ],
                       ),
-                      Text(
-                        viewModel.year,
-                        style: ApplicationTypography.poppinsRegularDarkGray(20),
-                      ),
-                      IconButton(
-                        onPressed: viewModel.didTapForward,
-                        icon: const Icon(Icons.keyboard_arrow_right_rounded),
-                      ),
+                      const SizedBox(height: 16),
+                      Expanded(child: _monthListWidget),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  Expanded(child: _monthListWidget),
-                ],
-              ),
+                );
+              },
             ),
-          );
-        },
+          ],
+        ),
       ),
     );
   }

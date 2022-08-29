@@ -19,6 +19,7 @@ import '../../utils/launch_url.dart';
 import '../auth/login.dart';
 import '../bank/bank_view.dart';
 import '../clientes/clientes_list.dart';
+import '../forms/empresa/empresa_form.dart';
 import 'account_profile_page.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -102,7 +103,12 @@ class _ProfilePageState extends State<ProfilePage> {
         await authService.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
         break;
       case Menu.CLIENTES:
-        await Navigator.push(context, MaterialPageRoute(builder: (context) => const ClientesList()));
+        final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+        if (checkHasCompanySet) {
+          await Navigator.push(context, MaterialPageRoute(builder: (_) => const ClientesList()));
+        } else {
+          await Navigator.push(context, MaterialPageRoute(builder: (_) => EmpresaForm()));
+        }
         break;
       case Menu.SAIR:
         await _showExitDialog(context);
@@ -216,13 +222,14 @@ class _ProfilePageState extends State<ProfilePage> {
   void showEmptyLinkDialog() {
     showModalBottomSheet(
       context: context,
+      backgroundColor: Colors.transparent,
       builder: (_) {
         return DialogConfirmMessage(
           textButtonConfirm: 'Voltar',
           isCancelButtonDisabled: true,
           onPressed: () => Navigator.pop(context),
-          title: 'Sessão de documentos indisponível',
-          subtitle: 'Os documentos ainda não foram cadastrados',
+          title: 'Os documentos ainda não foram cadastrados',
+          subtitle: 'Sessão de documentos indisponível',
         );
       },
     );
