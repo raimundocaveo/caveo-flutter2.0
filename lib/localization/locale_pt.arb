@@ -11,6 +11,9 @@
   "overdue": "Vencido",
   "files": "Documentos",
   "copied": "Copiado!",
+  "quickAccess": "Acesso rápido",
+  "login": "Entrar",
+  "cancel": "Cancelar",
 
   "requestError": "Aconteceu um erro inesperado com os nossos servidores.",
   "timeoutError": "O tempo de requisição esgotou, tente novamente mais tarde.",

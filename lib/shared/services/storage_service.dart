@@ -1,17 +1,17 @@
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class StorageService {
-  final secureStorage = FlutterSecureStorage();
+  final secureStorage = const FlutterSecureStorage();
   final Future<SharedPreferences> preferences = SharedPreferences.getInstance();
 
   Future<dynamic> getValue({String key}) async {
-    SharedPreferences preferences = await SharedPreferences.getInstance();
+    final preferences = await SharedPreferences.getInstance();
     return preferences.get(key);
   }
 
   Future<bool> setValue({String key, dynamic value}) async {
-    SharedPreferences preferences = await SharedPreferences.getInstance();
+    final preferences = await SharedPreferences.getInstance();
 
     if (value is String) return preferences.setString(key, value);
     if (value is bool) return preferences.setBool(key, value);
