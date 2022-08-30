@@ -23,14 +23,14 @@
   "confirm": "Confirmar",
   "ticketData": "Dados do boleto",
   "issueNewTicket": "Emitir novo boleto",
-  "youWillReceiveTheNewTicket": "Você recebera o novo boleto em até 3 dias úteis, com uma multa no valor de 1% por dia de atraso.",
+  "youWillReceiveTheNewTicket": "Você recebera o novo boleto em até 3 dias úteis, com acréscimos de multa e juros diário.",
   "copiedBarcode": "Código de barras copiado.",
   "confirmPayments": "Confirmar pagamentos",
   "generateTicket": "Gerar boleto",
   "copyBarcode": "Copiar código de barras",
   "requestNewTicket": "Solicitar novo boleto",
+  "secondTicketSolicited": "Segunda via solicitada",
   "ticketCode": "Código do boleto",
-
   "afterMarkingAPaymentYouCannotUndo": "Após marcar um pagamento, você não pode desfazer essa ação. Confirmar?",
 
 

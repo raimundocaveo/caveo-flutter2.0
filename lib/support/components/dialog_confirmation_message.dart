@@ -45,7 +45,11 @@ class DialogConfirmMessage extends StatelessWidget {
             const SizedBox(
               height: 16,
             ),
-            Text(title, style: ApplicationTypography.titleLogin),
+            Text(
+              title,
+              style: ApplicationTypography.titleLogin,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(
               height: 5,
             ),
