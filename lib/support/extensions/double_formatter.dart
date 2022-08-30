@@ -2,11 +2,11 @@ import 'package:intl/intl.dart';
 
 extension DoubleFormatter on double {
   String moneyCents() {
-    final decimalPart = (this - truncate()).toInt() * 100;
+    final decimalPart = int.parse(toString().split('.')[1]);
 
     if (decimalPart < 10) return '0$decimalPart';
 
-    return toString();
+    return decimalPart.toString();
   }
 
   String toMoneyWithoutNameAndDecimals() {
