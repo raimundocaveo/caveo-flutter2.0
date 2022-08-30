@@ -91,11 +91,17 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: RoundedButton(
-        label: l10n.requestNewTicket,
+        label: _labelRoundedButton,
         disabled: widget.viewModel.tax.reissue,
         onPressed: widget.viewModel.didTapReissueBillTicket,
       ),
     );
+  }
+
+  String get _labelRoundedButton {
+    if (widget.viewModel.tax.reissue) return l10n.secondTicketSolicited;
+
+    return l10n.requestNewTicket;
   }
 
   @override

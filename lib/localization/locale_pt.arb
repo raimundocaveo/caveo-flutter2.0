@@ -29,8 +29,8 @@
   "generateTicket": "Gerar boleto",
   "copyBarcode": "Copiar código de barras",
   "requestNewTicket": "Solicitar novo boleto",
+  "secondTicketSolicited": "Segunda via solicitada",
   "ticketCode": "Código do boleto",
-
   "afterMarkingAPaymentYouCannotUndo": "Após marcar um pagamento, você não pode desfazer essa ação. Confirmar?",
 
 
