@@ -17,7 +17,8 @@ class LocalAuthManager {
   Future<bool> authenticate() async {
     if (await _isBiometricAvailable()) {
       return await _localAuthentication.authenticate(
-          localizedReason: 'Por favor, faça a autenticação para ir a tela principal ');
+        localizedReason: 'Por favor, faça a autenticação para ir a tela principal ',
+      );
     }
 
     return false;

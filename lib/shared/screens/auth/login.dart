@@ -49,8 +49,9 @@ class LoginState extends State<Login> {
   @override
   void initState() {
     EventTrigger.triggerEvent(event: Event.login);
-
     super.initState();
+
+    Future.delayed(const Duration(seconds: 2), () => _showDialogBiometry(context));
   }
 
   Future<void> _loginWithBiometry() async {
@@ -60,11 +61,27 @@ class LoginState extends State<Login> {
     password = await storageService.getSecureValue(key: 'password');
 
     if (email != null && password != null) {
-      emailFieldController.text = email;
-      passwordFieldController.text = password;
-
-      await _login(context);
+      if (await LocalAuthManager.instance.authenticate()) {
+        emailFieldController.text = email;
+        passwordFieldController.text = password;
+        await _login(context);
+      }
     }
+  }
+
+  void _showDialogBiometry(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (_) {
+        return AlertDialog(
+          content: const Text('Acesso rápido'),
+          actions: [
+            TextButton(onPressed: _loginWithBiometry, child: const Text('Entrar')),
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar'))
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -141,7 +158,6 @@ class LoginState extends State<Login> {
                               startColor: Theme.of(context).primaryColor,
                               endColor: Theme.of(context).colorScheme.secondary,
                               onPressed: () async {
-                                if (await LocalAuthManager.instance.authenticate()) await _loginWithBiometry();
                                 await _login(context);
                               },
                             ),
