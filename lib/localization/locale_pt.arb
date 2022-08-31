@@ -23,7 +23,7 @@
   "confirm": "Confirmar",
   "ticketData": "Dados do boleto",
   "issueNewTicket": "Emitir novo boleto",
-  "youWillReceiveTheNewTicket": "Você recebera o novo boleto em até 3 dias úteis, com acréscimos de multa e juros diário.",
+  "youWillReceiveTheNewTicket": "Você receberá o novo boleto em até 3 dias úteis, com acréscimo de multa e juros diários",
   "copiedBarcode": "Código de barras copiado.",
   "confirmPayments": "Confirmar pagamentos",
   "generateTicket": "Gerar boleto",
