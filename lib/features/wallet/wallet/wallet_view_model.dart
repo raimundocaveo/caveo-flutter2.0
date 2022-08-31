@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:webview_flutter/src/webview.dart';
 
+import '../../../support/utils/event_trigger.dart';
 import 'wallet_view_controller.dart';
 
 class WalletViewModel extends WalletProtocol {
@@ -25,8 +26,8 @@ class WalletViewModel extends WalletProtocol {
   @override
   void shareLinkDrive() {
     onTapShareDrive?.call();
-
     Clipboard.setData(ClipboardData(text: driveLink));
+    EventTrigger.triggerEvent(event: Event.compartilhou_wallet);
 
     Future.delayed(const Duration(seconds: 2), () => Share.share(driveLink));
   }
