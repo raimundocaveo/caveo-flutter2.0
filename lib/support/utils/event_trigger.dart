@@ -9,6 +9,7 @@ enum Event {
   login,
   inicio,
   visualizou_recuperar_senha,
+  compartilhou_wallet,
   //Clientes
   excluiu_cliente,
   cadastrou_cliente,
