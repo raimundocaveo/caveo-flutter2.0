@@ -52,7 +52,7 @@ class LoginState extends State<Login> {
     EventTrigger.triggerEvent(event: Event.login);
     super.initState();
 
-    _verifyCredentialsSaved();
+    Future.delayed(const Duration(seconds: 1), () => _verifyCredentialsSaved());
   }
 
   Future<void> _loginWithBiometry() async {
@@ -71,7 +71,7 @@ class LoginState extends State<Login> {
     password = await storageService.getSecureValue(key: 'password');
 
     if (email != null && password != null) {
-      Future.delayed(const Duration(seconds: 2), () => _showDialogBiometry(context));
+      _showDialogBiometry(context);
     }
   }
 
@@ -79,6 +79,7 @@ class LoginState extends State<Login> {
     final l10n = Localize.instance.l10n;
 
     showDialog(
+      barrierDismissible: false,
       context: context,
       builder: (_) {
         return AlertDialog(
