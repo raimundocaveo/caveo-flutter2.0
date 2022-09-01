@@ -10,7 +10,7 @@ extension DoubleFormatter on double {
   }
 
   String toMoneyWithoutNameAndDecimals() {
-    return NumberFormat.currency(
+    return NumberFormat.simpleCurrency(
       locale: 'pt_BR',
       name: '',
     ).format(this).split(',')[0];
