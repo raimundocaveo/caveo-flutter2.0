@@ -24,10 +24,12 @@ class MonthTaxesSimple {
     switch (status) {
       case MonthTaxesStatus.paid:
         return ApplicationColors.green;
-      case MonthTaxesStatus.partial:
-        return ApplicationColors.darkGray;
-      case MonthTaxesStatus.pending:
+      case MonthTaxesStatus.waiting:
+        return ApplicationColors.baseBlue02;
+      case MonthTaxesStatus.expired:
         return ApplicationColors.lightRed;
+      case MonthTaxesStatus.pending:
+        return ApplicationColors.yellow;
     }
   }
 }
