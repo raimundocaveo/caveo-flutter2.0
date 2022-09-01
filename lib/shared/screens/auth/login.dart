@@ -5,8 +5,11 @@ import 'package:provider/provider.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../../support/utils/local_auth_manager.dart';
+import '../../../support/utils/localize.dart';
 import '../../components/gradient_button.dart';
 import '../../services/auth_service.dart';
+import '../../services/storage_service.dart';
 import '../../utils/input.dart';
 import '../../utils/validators.dart';
 import '../home/main_view.dart';
@@ -48,6 +51,61 @@ class LoginState extends State<Login> {
   void initState() {
     EventTrigger.triggerEvent(event: Event.login);
     super.initState();
+
+    Future.delayed(const Duration(seconds: 1), () => _verifyCredentialsSaved());
+  }
+
+  Future<void> _loginWithBiometry() async {
+    if (await LocalAuthManager.instance.authenticate()) {
+      emailFieldController.text = email;
+      passwordFieldController.text = password;
+
+      await _login(context);
+    }
+  }
+
+  Future<void> _verifyCredentialsSaved() async {
+    final storageService = StorageService();
+
+    email = await storageService.getSecureValue(key: 'email');
+    password = await storageService.getSecureValue(key: 'password');
+
+    if (email != null && password != null) {
+      _showDialogBiometry(context);
+    }
+  }
+
+  void _showDialogBiometry(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
+    showDialog(
+      barrierDismissible: false,
+      context: context,
+      builder: (_) {
+        return AlertDialog(
+          content: Text(
+            l10n.quickAccess,
+            style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(
+                l10n.cancel,
+                style: ApplicationTypography.poppinsRegularDarkGray(13),
+              ),
+            ),
+            TextButton(
+              onPressed: _loginWithBiometry,
+              child: Text(
+                l10n.login,
+                style: ApplicationTypography.poppinsRegularDarkGray(16),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override

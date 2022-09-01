@@ -28,6 +28,7 @@ class AuthService {
     if (response.statusCode == 200) {
       final String token = response.data['token'];
       await saveTokens(token);
+      await saveCredentials(email, password);
     }
 
     return response;
@@ -167,5 +168,10 @@ class AuthService {
 
   Future<void> clearTokens() async {
     await storageService.deleteSecureValue(key: 'access_token');
+  }
+
+  Future<void> saveCredentials(String email, String password) async {
+    await storageService.setSecureValue(key: 'email', value: email);
+    await storageService.setSecureValue(key: 'password', value: password);
   }
 }
