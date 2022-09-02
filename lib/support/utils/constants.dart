@@ -11,6 +11,8 @@ class Constants {
   static const String mixPanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
 
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
+  static const String pdfTest =
+      'https://github.com/ScerIO/packages.flutter/raw/fd0c92ac83ee355255acb306251b1adfeb2f2fd6/packages/native_pdf_renderer/example/assets/sample.pdf';
 
   static const String removeDriveHeaderScript =
       'document.getElementsByClassName("a-s-tb-sc-Ja-Q a-s-tb-sc-Ja-Q-Nm a-s-tb-Pe-Q")[0].style.display = "none"';
