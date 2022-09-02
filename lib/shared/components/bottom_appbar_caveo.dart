@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../features/billing/billing/billing_view_controller.dart';
 import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
+import '../../support/utils/constants.dart';
 import '../icons/caveo_icons_icons.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {
@@ -54,27 +56,26 @@ class BottomAppBarCaveo extends StatelessWidget {
                 style: ApplicationTypography.labelBottomBar,
               ),
             ),
-            InkWell(
-              onTap: () => _showToast(context),
-              child: MaterialButton(
-                disabledTextColor: Colors.black12,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 12.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      const Icon(CaveoIcons.charts),
-                      Container(
-                        padding: const EdgeInsets.only(top: 8.0),
-                        width: 64.0,
-                        child: const Text(
-                          'Relatórios',
-                          style: ApplicationTypography.labelBottomBarDisable,
-                          textAlign: TextAlign.center,
-                        ),
-                      )
-                    ],
-                  ),
+            MaterialButton(
+              onPressed: () =>
+                  Navigator.pushNamed(context, BillingMonthViewController.route, arguments: Constants.pdfTest),
+              disabledTextColor: Colors.black12,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 12.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    const Icon(CaveoIcons.charts, color: Color(0xff78839C)),
+                    Container(
+                      padding: const EdgeInsets.only(top: 8.0),
+                      width: 64.0,
+                      child: const Text(
+                        'Relatórios',
+                        style: ApplicationTypography.labelBottomBar,
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  ],
                 ),
               ),
             ),

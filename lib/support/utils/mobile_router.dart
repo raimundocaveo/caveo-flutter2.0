@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
 
+import '../../features/billing/billing/billing_view_controller.dart';
+import '../../features/billing/blling_factory.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
@@ -32,6 +34,12 @@ class MobileRouter {
       final tax = ModalRoute.of(context).settings.arguments as Tax;
 
       return TaxesFactory.taxDetails(tax);
+    },
+
+    BillingMonthViewController.route: (context) {
+      final pdf = ModalRoute.of(context).settings.arguments as String;
+
+      return BillingFactory.billing(pdf);
     },
 
     // TODO(Tiburcio): Refactor legacy routes
