@@ -5,7 +5,6 @@ import 'package:pdfx/pdfx.dart';
 import 'billing_view_controller.dart';
 
 class BillingMonthViewModel extends BillingMonthProtocol {
-  @override
   final String pdf;
 
   BillingMonthViewModel({@required this.pdf});
@@ -18,5 +17,10 @@ class BillingMonthViewModel extends BillingMonthProtocol {
   @override
   void exit(BuildContext context) {
     Navigator.pop(context);
+  }
+
+  @override
+  void onTapDownload() {
+    onTapDownloadFile?.call();
   }
 }

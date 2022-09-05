@@ -10,6 +10,7 @@ import 'billing_view_controller.dart';
 abstract class BillingMonthViewModelProtocol extends ChangeNotifier {
   PdfController pdfController();
   void exit(BuildContext context);
+  void onTapDownload();
 }
 
 class BillingMonthView<ViewModel extends BillingMonthProtocol> extends StatelessWidget {
@@ -47,7 +48,7 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
         child: FloatingActionButton(
           child: const Icon(Icons.download),
           backgroundColor: Theme.of(context).primaryColor,
-          onPressed: null,
+          onPressed: viewModel.onTapDownloadFile,
         ),
       ),
     );

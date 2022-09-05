@@ -44,5 +44,6 @@
   "mappingFailureError": "Ocorreu um erro na requisição. Estamos trabalhando nisso!",
   "multipleAccountsLoggedError": "Parece que esta conta está sendo utilizada em outro dispositivo. Faça login novamente.",
   "monthBilling": "Faturamento do mês",
-  "emptyList": "Lista vazia"
+  "emptyList": "Lista vazia",
+  "functionalityUnderDevelopment": "Funcionalidade em desenvolvimento!"
 }
