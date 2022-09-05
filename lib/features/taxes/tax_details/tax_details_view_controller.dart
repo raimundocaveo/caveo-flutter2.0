@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/components/page_container.dart';
 import '../../../shared/utils/alert_utils.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -39,11 +38,6 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
   final l10n = Localize.instance.l10n;
   bool _isLoading = false;
 
-  Widget get _bodyWidget {
-    if (_isLoading) return const LoadingPlaceholder();
-    return TaxDetailsView(viewModel: widget.viewModel);
-  }
-
   @override
   void initState() {
     _bind();
@@ -53,10 +47,8 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
   @override
   Widget build(BuildContext context) {
-    return PageContainer(
-      child: _bodyWidget,
-      pageTitle: l10n.ticketData,
-    );
+    if (_isLoading) return const LoadingPlaceholder();
+    return TaxDetailsView(viewModel: widget.viewModel);
   }
 
   void _bind() {

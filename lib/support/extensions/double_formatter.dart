@@ -2,9 +2,9 @@ import 'package:intl/intl.dart';
 
 extension DoubleFormatter on double {
   String moneyCents() {
-    final decimalPart = int.parse(toString().split('.')[1]);
+    final decimalPart = toString().split('.')[1];
 
-    if (decimalPart < 10) return '0$decimalPart';
+    if (decimalPart.length == 1) return '$decimalPart' '0';
 
     return decimalPart.toString();
   }

@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 
 class DefaultScrollView extends StatelessWidget {
   final Widget child;
-  final EdgeInsetsGeometry padding;
 
   const DefaultScrollView({
     Key key,
-    this.padding = const EdgeInsets.symmetric(horizontal: 24),
     @required this.child,
   }) : super(key: key);
 
@@ -15,11 +13,7 @@ class DefaultScrollView extends StatelessWidget {
     return CustomScrollView(
       slivers: [
         SliverFillRemaining(
-          hasScrollBody: false,
-          child: Padding(
-            padding: padding,
-            child: child,
-          ),
+          child: child,
         )
       ],
     );
