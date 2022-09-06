@@ -31,7 +31,7 @@ class ProfilePage extends StatefulWidget {
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu { MEUSDADOS, DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE, WALLETEENTERPRISE, WALLETUSER }
+enum Menu { MEUSDADOS, DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE, WALLETEENTERPRISE, WALLETUSER, registrationSteps }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
@@ -57,6 +57,7 @@ class _ProfilePageState extends State<ProfilePage> {
   final List<dynamic> menuItens = [
     {'label': 'Minha conta', 'icon': Icons.person_sharp, 'menu': Menu.MEUSDADOS},
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
+    {'label': 'Situação cadastral', 'icon': Icons.security_update_good, 'menu': Menu.registrationSteps},
     {'label': 'Dados bancários', 'icon': Icons.attach_money, 'menu': Menu.DADOSBANCARIOS},
     {'label': 'Meus Documentos', 'icon': Icons.folder, 'menu': Menu.WALLETUSER},
     {'label': 'Documentos da empresa', 'icon': Icons.folder, 'menu': Menu.WALLETEENTERPRISE},
@@ -141,6 +142,10 @@ class _ProfilePageState extends State<ProfilePage> {
             arguments: myself.enterprises.first.enterpriseDocument,
           );
         }
+        break;
+      case Menu.registrationSteps:
+        // TODO: Handle this case.
+        break;
     }
   }
 
