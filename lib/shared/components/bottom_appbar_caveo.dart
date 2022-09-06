@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 import '../icons/caveo_icons_icons.dart';
+import '../services/auth_service.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {
   final bool setMain;
@@ -54,27 +57,31 @@ class BottomAppBarCaveo extends StatelessWidget {
                 style: ApplicationTypography.labelBottomBar,
               ),
             ),
-            InkWell(
-              onTap: () => _showToast(context),
-              child: MaterialButton(
-                disabledTextColor: Colors.black12,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 12.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      const Icon(CaveoIcons.charts),
-                      Container(
-                        padding: const EdgeInsets.only(top: 8.0),
-                        width: 64.0,
-                        child: const Text(
-                          'Relatórios',
-                          style: ApplicationTypography.labelBottomBarDisable,
-                          textAlign: TextAlign.center,
-                        ),
-                      )
-                    ],
-                  ),
+            MaterialButton(
+              onPressed: () async {
+                final authService = Provider.of<AuthService>(context, listen: false);
+                final mySelf = await authService.myself();
+
+                await Navigator.pushNamed(context, BillingMonthViewController.route,
+                    arguments: mySelf.balanceOfTheMonthPdf);
+              },
+              disabledTextColor: Colors.black12,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 12.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    const Icon(CaveoIcons.charts, color: Color(0xff78839C)),
+                    Container(
+                      padding: const EdgeInsets.only(top: 8.0),
+                      width: 64.0,
+                      child: const Text(
+                        'Relatórios',
+                        style: ApplicationTypography.labelBottomBar,
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  ],
                 ),
               ),
             ),
