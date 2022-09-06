@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
 import '../../support/styles/application_colors.dart';
@@ -25,7 +26,16 @@ class UserProfileWidget extends StatefulWidget {
 
 class _UserProfileWidgetState extends State<UserProfileWidget> {
   final ImagePicker _picker = ImagePicker();
+  String _versionNumber = '';
   XFile image;
+
+  @override
+  void initState() {
+    if (widget.expanded) {
+      getVersionNumber();
+    }
+    super.initState();
+  }
 
   Widget _iconProfileWidget({String urlImage}) {
     return CircleAvatar(radius: 25, backgroundImage: Image.network(selectUrlAvatar(urlImage)).image);
@@ -126,14 +136,22 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               style: ApplicationTypography.subtitleHero,
             ),
             _enterpriseCNPJWidget(data),
-            const Text(
-              'v1.0.21',
+            Text(
+              'v. $_versionNumber ',
               style: ApplicationTypography.subtitle3,
             ),
           ],
         ),
       ],
     );
+  }
+
+  void getVersionNumber() {
+    PackageInfo.fromPlatform().then((info) {
+      if (mounted) {
+        setState(() => _versionNumber = info.version);
+      }
+    });
   }
 
   Widget _enterpriseCNPJWidget(Myself myself) {
@@ -230,15 +248,16 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget build(BuildContext context) {
     final authService = Provider.of<AuthService>(context, listen: false);
     return FutureBuilder<Myself>(
-        future: authService.myself(),
-        builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
-          if (snapshot.hasData) {
-            return widget.expanded ? buildExpanded(context, snapshot.data) : buildCollapsed(context, snapshot.data);
-          }
-          if (snapshot.hasError) {
-            return const Center(child: Text('Tente novamente mais tarde', style: ApplicationTypography.titleName));
-          }
-          return const SizedBox();
-        });
+      future: authService.myself(),
+      builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
+        if (snapshot.hasData) {
+          return widget.expanded ? buildExpanded(context, snapshot.data) : buildCollapsed(context, snapshot.data);
+        }
+        if (snapshot.hasError) {
+          return const Center(child: Text('Tente novamente mais tarde', style: ApplicationTypography.titleName));
+        }
+        return const SizedBox();
+      },
+    );
   }
 }
