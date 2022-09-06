@@ -24,7 +24,7 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text(l10n.monthBilling, style: ApplicationTypography.poppinsMediumWhite(18)),
+        title: Text(l10n.report, style: ApplicationTypography.poppinsMediumWhite(18)),
         flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
       ),
       body: PdfView(
@@ -33,7 +33,7 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
           options: const DefaultBuilderOptions(),
           documentLoaderBuilder: (_) => const LoadingPlaceholder(),
           errorBuilder: (_, __) => EmptyPlaceholder(
-            message: l10n.billingMonthingEmpty,
+            message: l10n.youDontHaveReportYet,
           ),
         ),
       ),
