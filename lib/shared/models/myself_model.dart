@@ -38,7 +38,6 @@ class Myself extends Model {
       'avatarUrl': avatarUrl,
       'pendingTaxes': pendingTaxes,
       'userDocument': userDocument,
-      'balanceOfTheMonthPdf': balanceOfTheMonthPdf,
       'enterprises': List<Map<String, dynamic>>.from(enterprises.map((enterprise) => enterprise.toJson())),
     };
   }

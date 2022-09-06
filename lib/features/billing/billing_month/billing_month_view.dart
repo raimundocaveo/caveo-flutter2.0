@@ -31,9 +31,9 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
         builders: PdfViewBuilders<DefaultBuilderOptions>(
           options: const DefaultBuilderOptions(),
           documentLoaderBuilder: (_) => const LoadingPlaceholder(),
-          errorBuilder: ((_, __) => EmptyPlaceholder(
-                message: l10n.billingMonthingEmpty,
-              )),
+          errorBuilder: (_, __) => EmptyPlaceholder(
+            message: l10n.billingMonthingEmpty,
+          ),
         ),
       ),
     );
