@@ -6,7 +6,6 @@ import '../../features/splash/splash_factory.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
-import '../../models/tax.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
 import '../../shared/screens/home/main_view.dart';
@@ -29,9 +28,9 @@ class MobileRouter {
       return WalletFactory.wallet(driveUrl);
     },
     TaxDetailsViewController.route: (context) {
-      final tax = ModalRoute.of(context).settings.arguments as Tax;
+      final id = ModalRoute.of(context).settings.arguments as int;
 
-      return TaxesFactory.taxDetails(tax);
+      return TaxesFactory.taxDetails(id);
     },
 
     // TODO(Tiburcio): Refactor legacy routes

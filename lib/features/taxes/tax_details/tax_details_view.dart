@@ -4,9 +4,9 @@ import '../../../models/tax.dart';
 import '../../../shared/components/dots_separator.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/icons/caveo_icons_icons.dart';
-import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
@@ -15,6 +15,7 @@ import '../../../support/utils/localize.dart';
 
 abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   Tax get tax;
+  bool get isLoading;
 
   void didTapPayTax();
   void didTapCopyBillCode();
@@ -132,39 +133,46 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
               color: ApplicationColors.white,
             ),
           ),
-          SafeArea(
-            child: DefaultScrollView(
-              child: Container(
-                decoration: BoxDecorationApp.containerTopRounded,
-                child: Column(
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: _buildInformations(context),
+          AnimatedBuilder(
+            animation: widget.viewModel,
+            builder: (_, __) {
+              if (widget.viewModel.isLoading) return const LoadingPlaceholder();
+
+              return SafeArea(
+                child: DefaultScrollView(
+                  child: Container(
+                    decoration: BoxDecorationApp.containerTopRounded,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: _buildInformations(context),
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              const Spacer(flex: 4),
+                              _confirmPaymentWidget,
+                              const SizedBox(height: 4),
+                              const Spacer(),
+                              _generateBillTicketWidget,
+                              const SizedBox(height: 4),
+                              const Spacer(),
+                              _copyBillCodeWidget,
+                              const SizedBox(height: 4),
+                              const Spacer(),
+                              _reissueBillTicketWidget,
+                              const SizedBox(height: 4),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const Spacer(flex: 4),
-                          _confirmPaymentWidget,
-                          const SizedBox(height: 4),
-                          const Spacer(),
-                          _generateBillTicketWidget,
-                          const SizedBox(height: 4),
-                          const Spacer(),
-                          _copyBillCodeWidget,
-                          const SizedBox(height: 4),
-                          const Spacer(),
-                          _reissueBillTicketWidget,
-                          const SizedBox(height: 4),
-                        ],
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ],
       ),
@@ -258,7 +266,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
   }
 
   Widget _buildInformations(BuildContext context) {
-    final deadline = DateFormatUtils.yMd(widget.viewModel.tax.deadline);
+    const deadline = 'null';
     final rows = <Widget>[_buildValueLine(), _buildDotedLine(context)];
 
     if (widget.viewModel.tax?.issuer != null) {
