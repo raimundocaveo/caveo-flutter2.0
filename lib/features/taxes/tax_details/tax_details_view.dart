@@ -5,9 +5,11 @@ import '../../../shared/components/dots_separator.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/icons/caveo_icons_icons.dart';
 import '../../../shared/utils/date_format_utils.dart';
+import '../../../support/components/default_scroll_view.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
@@ -36,13 +38,13 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
     if (widget.viewModel.tax.status != TaxStatus.pending) return Container();
 
     return Padding(
-      padding: const EdgeInsets.only(left: 20, right: 20, bottom: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
         onPressed: widget.viewModel.didTapPayTax,
         child: Text(l10n.confirmPayments),
         style: OutlinedButton.styleFrom(
+          foregroundColor: const Color.fromRGBO(0, 56, 151, 1),
           fixedSize: const Size.fromHeight(50),
-          primary: const Color.fromRGBO(0, 56, 151, 1),
           textStyle: ApplicationTypography.segoeSemiBold(17),
           backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
           side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
@@ -56,13 +58,13 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
     if (widget.viewModel.tax.status != TaxStatus.pending) return Container();
 
     return Padding(
-      padding: const EdgeInsets.only(left: 20, right: 20, bottom: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
         onPressed: widget.viewModel.didTapGenerateBillTicket,
         child: Text(l10n.generateTicket),
         style: OutlinedButton.styleFrom(
+          foregroundColor: const Color.fromRGBO(0, 56, 151, 1),
           fixedSize: const Size.fromHeight(50),
-          primary: const Color.fromRGBO(0, 56, 151, 1),
           textStyle: ApplicationTypography.segoeSemiBold(17),
           backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
           side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
@@ -106,17 +108,64 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Scaffold(
+      appBar: AppBar(
+        elevation: 0,
+        centerTitle: true,
+        flexibleSpace: Container(
+          decoration: BoxDecorationApp.baseGradientBackground,
+        ),
+        title: Text(
+          l10n.ticketCode,
+          style: ApplicationTypography.appbarText,
+        ),
+      ),
+      body: Stack(
         children: [
-          _buildInformations(context),
-          const Spacer(),
-          _confirmPaymentWidget,
-          _generateBillTicketWidget,
-          _copyBillCodeWidget,
-          _reissueBillTicketWidget,
+          Container(
+            decoration: BoxDecorationApp.baseGradientBackground,
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              height: 300,
+              color: ApplicationColors.white,
+            ),
+          ),
+          SafeArea(
+            child: DefaultScrollView(
+              child: Container(
+                decoration: BoxDecorationApp.containerTopRounded,
+                child: Column(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: _buildInformations(context),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const Spacer(flex: 4),
+                          _confirmPaymentWidget,
+                          const SizedBox(height: 4),
+                          const Spacer(),
+                          _generateBillTicketWidget,
+                          const SizedBox(height: 4),
+                          const Spacer(),
+                          _copyBillCodeWidget,
+                          const SizedBox(height: 4),
+                          const Spacer(),
+                          _reissueBillTicketWidget,
+                          const SizedBox(height: 4),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -157,7 +206,11 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
         children: [
           Row(
             children: [
-              const Icon(CaveoIcons.archive_text, size: 20, color: ApplicationColors.darkGray02),
+              const Icon(
+                CaveoIcons.archive_text,
+                size: 20,
+                color: ApplicationColors.darkGray02,
+              ),
               const SizedBox(
                 width: 8,
               ),
@@ -167,12 +220,9 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
               ),
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(
-              widget.viewModel.tax.billCode,
-              style: ApplicationTypography.labelReviewResult,
-            ),
+          Text(
+            widget.viewModel.tax.billCode,
+            style: ApplicationTypography.labelReviewResult,
           ),
         ],
       ),
@@ -232,20 +282,15 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
     final children = <Widget>[];
 
     children.add(
-      Padding(
-        padding: const EdgeInsets.only(),
-        child: Icon(
-          icon ?? Icons.home,
-          color: grayColor,
-          size: 20,
-        ),
+      Icon(
+        icon ?? Icons.home,
+        color: grayColor,
+        size: 20,
       ),
     );
 
-    final _titleWidget = Text(
-      title,
-      style: ApplicationTypography.labelReviews,
-    );
+    final _titleWidget = Text(title, style: ApplicationTypography.labelReviews);
+
     final _valueWidget = Text(
       value,
       style: ApplicationTypography.labelReviewResult,
@@ -266,10 +311,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
       ),
     );
     children.add(
-      Expanded(
-        flex: 2,
-        child: _valueWidget,
-      ),
+      _valueWidget,
     );
 
     return Container(
