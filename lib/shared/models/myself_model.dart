@@ -10,6 +10,7 @@ class Myself extends Model {
   int pendingTaxes;
   List<Empresa> enterprises;
   String userDocument;
+  String urlPdfCadastralStatus;
 
   Myself({this.name, this.email, this.enterprises});
 
@@ -23,6 +24,7 @@ class Myself extends Model {
     avatarUrl = json['avatar'];
     pendingTaxes = json['pendingTaxes'];
     userDocument = json['userDocument'];
+    urlPdfCadastralStatus = json['enterpriseOpeningProcessPdf'];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
   }
 

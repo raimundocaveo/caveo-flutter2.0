@@ -145,7 +145,13 @@ class _ProfilePageState extends State<ProfilePage> {
         }
         break;
       case Menu.registrationSteps:
-        await Navigator.pushNamed(context, RegistrationStepsViewController.route);
+        final myself = await authService.myself();
+
+        await Navigator.pushNamed(
+          context,
+          RegistrationStepsViewController.route,
+          arguments: myself.urlPdfCadastralStatus,
+        );
         break;
     }
   }

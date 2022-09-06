@@ -37,7 +37,9 @@ class MobileRouter {
     },
 
     RegistrationStepsViewController.route: (context) {
-      return MenuFactory.registrationSteps();
+      final pdfUrl = ModalRoute.of(context).settings.arguments as String;
+
+      return MenuFactory.registrationSteps(url: pdfUrl);
     },
 
     // TODO(Tiburcio): Refactor legacy routes
