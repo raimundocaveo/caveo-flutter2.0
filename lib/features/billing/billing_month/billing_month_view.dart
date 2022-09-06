@@ -4,6 +4,7 @@ import 'package:pdfx/pdfx.dart';
 import '../../../shared/utils/gradients.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import 'billing_month_view_controller.dart';
 
@@ -23,7 +24,7 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text(l10n.monthBilling),
+        title: Text(l10n.monthBilling, style: ApplicationTypography.poppinsMediumWhite(18)),
         flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
       ),
       body: PdfView(
