@@ -164,14 +164,14 @@ class _ProfilePageState extends State<ProfilePage> {
                   'Não',
                   style: ApplicationTypography.labelDestaque,
                 ),
-                style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
+                style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
               ),
               TextButton(
                 onPressed: () {
                   _doLogout(context);
                 },
                 style: TextButton.styleFrom(
-                  primary: Theme.of(context).primaryColor,
+                  foregroundColor: Theme.of(context).primaryColor,
                 ),
                 child: const Text(
                   'Sim',
@@ -189,33 +189,47 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: const FloatingButtonCaveo(),
-      backgroundColor: ApplicationColors.backgroundAppBarDefault,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: const BottomAppBarCaveo(setMain: false),
       body: Container(
-        padding: const EdgeInsets.only(top: 40),
-        decoration: CaveoGradients.baseGradientDiagonal(context),
-        child: Column(
-          children: [
-            const UserProfileWidget(expanded: true),
-            ListView.separated(
-              shrinkWrap: true,
-              itemCount: menuItens.length,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              itemBuilder: (BuildContext context, int index) {
-                final item = menuItens[index];
-                final Menu menu = item['menu'];
-                final String label = item['label'];
-                final IconData icon = item['icon'];
-                final String description = item['description'];
+        decoration: CaveoGradients.gradientBlue,
+        child: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              const SliverAppBar(
+                elevation: 0,
+                expandedHeight: 180,
+                automaticallyImplyLeading: false,
+                backgroundColor: ApplicationColors.transparent,
+                flexibleSpace: FlexibleSpaceBar(
+                  background: UserProfileWidget(expanded: true),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  child: ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: menuItens.length,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    itemBuilder: (BuildContext context, int index) {
+                      final item = menuItens[index];
+                      final Menu menu = item['menu'];
+                      final String label = item['label'];
+                      final IconData icon = item['icon'];
+                      final String description = item['description'];
 
-                return buildListItem(context, menu, icon: icon, label: label, description: description);
-              },
-              separatorBuilder: (BuildContext context, int index) => const Divider(),
-            )
-          ],
+                      return buildListItem(context, menu, icon: icon, label: label, description: description);
+                    },
+                    separatorBuilder: (BuildContext context, int index) => const Divider(),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
-      bottomNavigationBar: const BottomAppBarCaveo(setMain: false),
     );
   }
 
