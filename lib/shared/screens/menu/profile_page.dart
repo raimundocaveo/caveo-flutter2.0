@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/styles/application_colors.dart';
@@ -144,7 +145,7 @@ class _ProfilePageState extends State<ProfilePage> {
         }
         break;
       case Menu.registrationSteps:
-        // TODO: Handle this case.
+        await Navigator.pushNamed(context, RegistrationStepsViewController.route);
         break;
     }
   }

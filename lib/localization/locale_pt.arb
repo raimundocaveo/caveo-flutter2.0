@@ -35,7 +35,8 @@
   "secondTicketSolicited": "Segunda via solicitada",
   "ticketCode": "Código do boleto",
   "afterMarkingAPaymentYouCannotUndo": "Após marcar um pagamento, você não pode desfazer essa ação. Confirmar?",
-
+  "cadastralStatus" : "Situação cadastral",
+  "youDoNotYetHaveRegistrationStatus" : "Você ainda não possui situação cadastral",
 
   "tryAgainLater": "Tente novamente mais tarde!",
   "emptyTaxesListMessage": "Você não tem tributos listados para o ano selecionado",
