@@ -45,5 +45,6 @@
   "multipleAccountsLoggedError": "Parece que esta conta está sendo utilizada em outro dispositivo. Faça login novamente.",
   "monthBilling": "Faturamento do mês",
   "emptyList": "Lista vazia",
-  "functionalityUnderDevelopment": "Funcionalidade em desenvolvimento!"
+  "functionalityUnderDevelopment": "Funcionalidade em desenvolvimento!",
+  "billingMonthingEmpty": "Você ainda não possui faturamento mensal"
 }

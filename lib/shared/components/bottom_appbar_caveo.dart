@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../../features/billing_month/billing/billing_view_controller.dart';
+import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
-import '../../support/utils/constants.dart';
 import '../icons/caveo_icons_icons.dart';
+import '../services/auth_service.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {
   final bool setMain;
@@ -57,8 +58,13 @@ class BottomAppBarCaveo extends StatelessWidget {
               ),
             ),
             MaterialButton(
-              onPressed: () =>
-                  Navigator.pushNamed(context, BillingMonthViewController.route, arguments: Constants.pdfTest),
+              onPressed: () async {
+                final authService = Provider.of<AuthService>(context, listen: false);
+                final mySelf = await authService.myself();
+
+                await Navigator.pushNamed(context, BillingMonthViewController.route,
+                    arguments: mySelf.balanceOfTheMonthPdf);
+              },
               disabledTextColor: Colors.black12,
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 12.0),
