@@ -32,7 +32,7 @@ class SplashViewModel extends SplashProtocol {
         success: (minimumVersion) {
           final currentVersion = info.version;
           final isRequired = minimumVersion.isRequired;
-          final needToUpdate = isRequired && currentVersion != minimumVersion.versionNumber;
+          final needToUpdate = isRequired && _parseInt(currentVersion) < _parseInt(minimumVersion.versionNumber);
 
           if (needToUpdate) {
             onSuccessVerifyAppState?.call(AppState.needToUpdate);
@@ -45,6 +45,10 @@ class SplashViewModel extends SplashProtocol {
         },
       );
     });
+  }
+
+  int _parseInt(String version) {
+    return int.parse(version.replaceAll('.', ''));
   }
 
   void _verifyIfIsFirstAccess(BuildContext context) {
