@@ -39,7 +39,7 @@ class TaxesFactory {
     return YearTaxesViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget taxDetails(int id) {
+  static StatefulWidget taxDetails(String id) {
     final routes = TaxesRoutes();
     final useCase = GetTaxesByIdUseCase(routes: routes);
     final updateTaxesStatusUseCase = UpdateTaxesStatusUseCase(routes: routes);

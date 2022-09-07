@@ -30,7 +30,7 @@ class MobileRouter {
       return WalletFactory.wallet(driveUrl);
     },
     TaxDetailsViewController.route: (context) {
-      final id = ModalRoute.of(context).settings.arguments as int;
+      final id = ModalRoute.of(context).settings.arguments as String;
 
       return TaxesFactory.taxDetails(id);
     },

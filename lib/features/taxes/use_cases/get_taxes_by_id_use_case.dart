@@ -8,7 +8,7 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function(Tax tax);
 
 abstract class GetTaxesByIdUseCaseProtocol {
-  void execute({@required int id, Success success, Failure failure});
+  void execute({@required String id, Success success, Failure failure});
 }
 
 class GetTaxesByIdUseCase extends GetTaxesByIdUseCaseProtocol {
@@ -17,7 +17,7 @@ class GetTaxesByIdUseCase extends GetTaxesByIdUseCaseProtocol {
   GetTaxesByIdUseCase({@required this.routes});
 
   @override
-  void execute({@required int id, Success success, Failure failure}) {
+  void execute({@required String id, Success success, Failure failure}) {
     routes.getTaxesById(
       id: id,
       success: (result) {

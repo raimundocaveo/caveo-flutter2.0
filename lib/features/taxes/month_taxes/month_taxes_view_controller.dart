@@ -10,7 +10,7 @@ import 'month_taxes_view.dart';
 
 abstract class MonthTaxesProtocol extends MonthTaxesViewModelProtocol {
   DateTime get month;
-  void Function(int id) onTapTax;
+  void Function(String id) onTapTax;
   void Function() onTapSaveStatusUpdate;
   void Function(DateTime month) onTapMonthSelector;
   void Function(String error) onFailureGetMonthTaxes;

@@ -13,7 +13,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   Tax _tax;
   bool _isLoading;
 
-  final int idTax;
+  final String idTax;
   final GetTaxesByIdUseCaseProtocol getTaxesByIdUseCase;
   final UpdateTaxesStatusUseCaseProtocol updateTaxesStatusUseCase;
   final ReissueTaxBillTicketUseCaseProtocol reissueTaxBillTicketUseCase;

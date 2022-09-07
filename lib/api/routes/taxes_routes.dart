@@ -8,7 +8,7 @@ abstract class TaxesRoutesProtocol {
   void reissueTaxBillTicket({@required int taxId, Success success, Failure failure});
   void updateTaxesStatus({@required List<int> taxesIds, Success success, Failure failure});
   void getTaxesByMonth({@required String year, @required String month, Success success, Failure failure});
-  void getTaxesById({@required int id, Success success, Failure failure});
+  void getTaxesById({@required String id, Success success, Failure failure});
 }
 
 class TaxesRoutes extends TaxesRoutesProtocol {
@@ -56,7 +56,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void getTaxesById({@required int id, Success success, Failure failure}) {
+  void getTaxesById({@required String id, Success success, Failure failure}) {
     final endpoint = Endpoint(
       method: Method.get,
       path: '/tributos/$id',

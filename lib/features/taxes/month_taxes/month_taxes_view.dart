@@ -27,7 +27,7 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
 
   Future<void> onRefresh();
   void didTapCancel();
-  void didTapTax(int id);
+  void didTapTax(String id);
   void didTapUpdateStatus();
   void didTapMonthSelector();
   void didSelectTax(int taxId);

@@ -14,14 +14,14 @@ abstract class TaxItemViewModelProtocol {
 
 class TaxItemView<ViewModel extends TaxItemViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
-  final void Function(int id) onPressed;
+  final void Function(String id) onPressed;
 
   const TaxItemView({Key key, @required this.viewModel, @required this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => onPressed(viewModel.tax.id),
+      onTap: () => onPressed(viewModel.tax.id.toString()),
       child: IntrinsicHeight(
         child: Row(
           children: [
