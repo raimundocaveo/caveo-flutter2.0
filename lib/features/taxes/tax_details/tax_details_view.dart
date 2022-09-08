@@ -4,6 +4,7 @@ import '../../../models/tax.dart';
 import '../../../shared/components/dots_separator.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/icons/caveo_icons_icons.dart';
+import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -266,7 +267,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
   }
 
   Widget _buildInformations(BuildContext context) {
-    const deadline = 'null';
+    final deadline = DateFormatUtils.yMd(widget.viewModel.tax.deadline);
     final rows = <Widget>[_buildValueLine(), _buildDotedLine(context)];
 
     if (widget.viewModel.tax?.issuer != null) {
