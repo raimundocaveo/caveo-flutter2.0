@@ -96,8 +96,8 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   }
 
   @override
-  void didTapTax(Tax tax) {
-    onTapTax?.call(tax);
+  void didTapTax(String id) {
+    onTapTax?.call(id);
   }
 
   @override

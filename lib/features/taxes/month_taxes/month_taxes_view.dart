@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../models/tax.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/gradients.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
@@ -28,7 +27,7 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
 
   Future<void> onRefresh();
   void didTapCancel();
-  void didTapTax(Tax tax);
+  void didTapTax(String id);
   void didTapUpdateStatus();
   void didTapMonthSelector();
   void didSelectTax(int taxId);

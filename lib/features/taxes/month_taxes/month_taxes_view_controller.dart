@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../models/tax.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -11,7 +10,7 @@ import 'month_taxes_view.dart';
 
 abstract class MonthTaxesProtocol extends MonthTaxesViewModelProtocol {
   DateTime get month;
-  void Function(Tax tax) onTapTax;
+  void Function(String id) onTapTax;
   void Function() onTapSaveStatusUpdate;
   void Function(DateTime month) onTapMonthSelector;
   void Function(String error) onFailureGetMonthTaxes;
@@ -50,8 +49,8 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
   }
 
   void _bind() {
-    widget.viewModel.onTapTax = (tax) {
-      Navigator.pushNamed(context, TaxDetailsViewController.route, arguments: tax).then((haveChanged) {
+    widget.viewModel.onTapTax = (id) {
+      Navigator.pushNamed(context, TaxDetailsViewController.route, arguments: id).then((haveChanged) {
         if (haveChanged) widget.viewModel.getMonthTaxes();
       });
     };

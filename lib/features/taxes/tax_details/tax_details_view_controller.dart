@@ -17,10 +17,13 @@ abstract class TaxDetailsProtocol extends TaxDetailsViewModelProtocol {
   void Function() onSuccessUpdateTaxesStatus;
   void Function() onStartReissueTaxBillTicket;
   void Function() onSuccessReissueTaxBillTicket;
+  void Function(String error) onFailureGetTax;
   void Function(String error) onFailureUpdateTaxesStatus;
   void Function(String error) onFailureReissueTaxBillTicket;
 
   void didTapConfirmPayTax();
+  void getTaxesById();
+
   void didTapConfirmReissueTaxBillTicket();
 }
 
@@ -41,6 +44,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
   @override
   void initState() {
     _bind();
+    widget.viewModel.getTaxesById();
     EventTrigger.triggerEvent(event: Event.visualizou_detalhe_imposto);
     super.initState();
   }
@@ -59,6 +63,17 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
         message: l10n.afterMarkingAPaymentYouCannotUndo,
         onTapConfirmButton: _confirmPayTax,
         onTapCancelButton: _cancelPayTax,
+      );
+    };
+
+    widget.viewModel.onFailureGetTax = (error) {
+      final l10n = Localize.instance.l10n;
+
+      if (mounted) setState(() => _isLoading = false);
+
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
       );
     };
 
