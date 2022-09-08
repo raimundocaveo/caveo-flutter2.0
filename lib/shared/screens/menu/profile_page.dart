@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/styles/application_colors.dart';
@@ -31,7 +32,7 @@ class ProfilePage extends StatefulWidget {
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu { MEUSDADOS, DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE, WALLETEENTERPRISE, WALLETUSER }
+enum Menu { MEUSDADOS, DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE, WALLETEENTERPRISE, WALLETUSER, registrationSteps }
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
@@ -57,6 +58,7 @@ class _ProfilePageState extends State<ProfilePage> {
   final List<dynamic> menuItens = [
     {'label': 'Minha conta', 'icon': Icons.person_sharp, 'menu': Menu.MEUSDADOS},
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
+    {'label': 'Situação cadastral', 'icon': Icons.security_update_good, 'menu': Menu.registrationSteps},
     {'label': 'Dados bancários', 'icon': Icons.attach_money, 'menu': Menu.DADOSBANCARIOS},
     {'label': 'Meus Documentos', 'icon': Icons.folder, 'menu': Menu.WALLETUSER},
     {'label': 'Documentos da empresa', 'icon': Icons.folder, 'menu': Menu.WALLETEENTERPRISE},
@@ -141,6 +143,16 @@ class _ProfilePageState extends State<ProfilePage> {
             arguments: myself.enterprises.first.enterpriseDocument,
           );
         }
+        break;
+      case Menu.registrationSteps:
+        final myself = await authService.myself();
+
+        await Navigator.pushNamed(
+          context,
+          RegistrationStepsViewController.route,
+          arguments: myself.urlPdfCadastralStatus,
+        );
+        break;
     }
   }
 
@@ -164,14 +176,14 @@ class _ProfilePageState extends State<ProfilePage> {
                   'Não',
                   style: ApplicationTypography.labelDestaque,
                 ),
-                style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
+                style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
               ),
               TextButton(
                 onPressed: () {
                   _doLogout(context);
                 },
                 style: TextButton.styleFrom(
-                  primary: Theme.of(context).primaryColor,
+                  foregroundColor: Theme.of(context).primaryColor,
                 ),
                 child: const Text(
                   'Sim',
@@ -189,33 +201,50 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: const FloatingButtonCaveo(),
-      backgroundColor: ApplicationColors.backgroundAppBarDefault,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: const BottomAppBarCaveo(setMain: false),
       body: Container(
-        padding: const EdgeInsets.only(top: 40),
-        decoration: CaveoGradients.baseGradientDiagonal(context),
-        child: Column(
-          children: [
-            const UserProfileWidget(expanded: true),
-            ListView.separated(
-              shrinkWrap: true,
-              itemCount: menuItens.length,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              itemBuilder: (BuildContext context, int index) {
-                final item = menuItens[index];
-                final Menu menu = item['menu'];
-                final String label = item['label'];
-                final IconData icon = item['icon'];
-                final String description = item['description'];
+        decoration: CaveoGradients.gradientBlue,
+        child: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              const SliverAppBar(
+                elevation: 0,
+                expandedHeight: 200,
+                automaticallyImplyLeading: false,
+                backgroundColor: ApplicationColors.transparent,
+                flexibleSpace: FlexibleSpaceBar(
+                  background: Padding(
+                    padding: EdgeInsets.only(top: 12),
+                    child: UserProfileWidget(expanded: true),
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  child: ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: menuItens.length,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    itemBuilder: (BuildContext context, int index) {
+                      final item = menuItens[index];
+                      final Menu menu = item['menu'];
+                      final String label = item['label'];
+                      final IconData icon = item['icon'];
+                      final String description = item['description'];
 
-                return buildListItem(context, menu, icon: icon, label: label, description: description);
-              },
-              separatorBuilder: (BuildContext context, int index) => const Divider(),
-            )
-          ],
+                      return buildListItem(context, menu, icon: icon, label: label, description: description);
+                    },
+                    separatorBuilder: (BuildContext context, int index) => const Divider(),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
-      bottomNavigationBar: const BottomAppBarCaveo(setMain: false),
     );
   }
 

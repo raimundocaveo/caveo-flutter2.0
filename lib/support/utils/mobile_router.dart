@@ -4,6 +4,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
+import '../../features/menu/menu_factory.dart';
+import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
@@ -34,6 +36,12 @@ class MobileRouter {
       final tax = ModalRoute.of(context).settings.arguments as Tax;
 
       return TaxesFactory.taxDetails(tax);
+    },
+
+    RegistrationStepsViewController.route: (context) {
+      final pdfUrl = ModalRoute.of(context).settings.arguments as String;
+
+      return MenuFactory.registrationSteps(url: pdfUrl);
     },
 
     BillingMonthViewController.route: (context) {
