@@ -8,11 +8,9 @@ import 'registration_steps/registration_steps_view_model.dart';
 class MenuFactory {
   static StatefulWidget registrationSteps({String url}) {
     final controller = PdfController(
-      document: PdfDocument.openData(
-        InternetFile.get(url),
-      ),
+      document: PdfDocument.openData(InternetFile.get(url)),
     );
-    final viewModel = RegistrationStepsViewModel(controller: controller);
+    final viewModel = RegistrationStepsViewModel(pdfController: controller);
 
     return RegistrationStepsViewController(viewModel: viewModel);
   }

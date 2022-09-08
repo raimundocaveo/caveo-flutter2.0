@@ -8,7 +8,7 @@ import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
-  PdfController get pdfController;
+  PdfController get controller;
 }
 
 class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol> extends StatelessWidget {
@@ -30,7 +30,7 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
         flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
       ),
       body: PdfView(
-        controller: viewModel.pdfController,
+        controller: viewModel.controller,
         builders: PdfViewBuilders<DefaultBuilderOptions>(
           options: const DefaultBuilderOptions(),
           documentLoaderBuilder: (_) => const LoadingPlaceholder(),
