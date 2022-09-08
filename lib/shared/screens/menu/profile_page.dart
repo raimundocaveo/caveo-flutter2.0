@@ -210,11 +210,14 @@ class _ProfilePageState extends State<ProfilePage> {
             slivers: [
               const SliverAppBar(
                 elevation: 0,
-                expandedHeight: 180,
+                expandedHeight: 200,
                 automaticallyImplyLeading: false,
                 backgroundColor: ApplicationColors.transparent,
                 flexibleSpace: FlexibleSpaceBar(
-                  background: UserProfileWidget(expanded: true),
+                  background: Padding(
+                    padding: EdgeInsets.only(top: 12),
+                    child: UserProfileWidget(expanded: true),
+                  ),
                 ),
               ),
               SliverToBoxAdapter(
