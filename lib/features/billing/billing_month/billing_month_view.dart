@@ -4,6 +4,7 @@ import 'package:pdfx/pdfx.dart';
 import '../../../shared/utils/gradients.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import 'billing_month_view_controller.dart';
@@ -22,12 +23,14 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
+      backgroundColor: ApplicationColors.lightGray03,
       appBar: AppBar(
         centerTitle: true,
         title: Text(l10n.report, style: ApplicationTypography.poppinsMediumWhite(18)),
         flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
       ),
       body: PdfView(
+        scrollDirection: Axis.vertical,
         controller: viewModel.pdfController,
         builders: PdfViewBuilders<DefaultBuilderOptions>(
           options: const DefaultBuilderOptions(),
@@ -37,6 +40,17 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
           ),
         ),
       ),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(top: 12.0),
+        child: FloatingActionButton.extended(
+          icon: const Icon(Icons.arrow_drop_down),
+          label: Text(l10n.swipeDown, style: ApplicationTypography.poppinsMediumWhite(13)),
+          backgroundColor: Theme.of(context).primaryColor,
+          onPressed: (() =>
+              viewModel.pdfController.animateToPage(2, duration: const Duration(seconds: 1), curve: Curves.bounceOut)),
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }
