@@ -47,5 +47,6 @@
   "report": "Relatórios",
   "emptyList": "Lista vazia",
   "functionalityUnderDevelopment": "Funcionalidade em desenvolvimento!",
-  "youDontHaveReportYet": "Você ainda não possui relatórios"
+  "youDontHaveReportYet": "Você ainda não possui relatórios",
+  "swipeDown": "Deslize para baixo"
 }
