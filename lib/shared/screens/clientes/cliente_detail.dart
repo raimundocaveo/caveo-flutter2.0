@@ -10,6 +10,7 @@ import '../../models/cliente_model.dart';
 import '../../repositories/query_parameters.dart';
 import '../../services/cliente_service.dart';
 import '../../utils/cnpj.dart';
+import '../../utils/cpf.dart';
 import '../../utils/gradients.dart';
 import 'clientes_list.dart';
 
@@ -60,14 +61,23 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
               icon: Icons.email,
             ),
             DetailRow(
-              title: 'JURIDICA',
-              body: CNPJ.format(widget.cliente.documentNumber),
+              title: 'Documento',
+              body: _formatDocumentNumbers,
               icon: Icons.receipt,
             )
           ],
         ),
       ),
     );
+  }
+
+  String get _formatDocumentNumbers {
+    final document = widget.cliente.documentNumber;
+    final isJuridicalPerson = widget.cliente.personKind == 'JURIDICA';
+
+    if (isJuridicalPerson) return CNPJ.format(document);
+
+    return CPF.format(document);
   }
 
   void _showModelMessageDialog(ClienteService service) {
