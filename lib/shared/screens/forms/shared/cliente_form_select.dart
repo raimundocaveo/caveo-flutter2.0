@@ -5,6 +5,8 @@ import '../../../../support/styles/application_typography.dart';
 import '../../../components/cliente_button.dart';
 import '../../../components/empty_state.dart';
 import '../../../components/form_view.dart';
+import '../../../components/tipo_button.dart';
+import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/cliente_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/cliente_service.dart';
@@ -41,6 +43,37 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
     super.dispose();
   }
 
+  void _navigationClientForm(bool type) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => ClienteForm(isJuridicalPerson: type)));
+  }
+
+  Future get _showDialogTypePerson {
+    return showDialog(
+      context: context,
+      builder: (_) {
+        return AlertDialog(
+          contentPadding: const EdgeInsets.symmetric(vertical: 12),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TipoButton(
+                descricao: 'Pessoa Jurídica',
+                icon: CaveoIcons.clientes,
+                onPressed: () => _navigationClientForm(true),
+              ),
+              const SizedBox(height: 12),
+              TipoButton(
+                descricao: 'Pessoa Física',
+                icon: CaveoIcons.conta,
+                onPressed: () => _navigationClientForm(false),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final customerType = widget.tipoPessoa == 'JURIDICA' ? 'hospital' : 'cliente';
@@ -69,9 +102,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
                               icon: const Icon(Icons.search),
                             ),
                             suffixIcon: IconButton(
-                              onPressed: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteForm()));
-                              },
+                              onPressed: () => _showDialogTypePerson,
                               icon: const Icon(Icons.add),
                             ),
                           ),

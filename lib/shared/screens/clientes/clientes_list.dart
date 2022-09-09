@@ -33,7 +33,7 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
     Navigator.push(context, MaterialPageRoute(builder: (_) => ClienteForm(isJuridicalPerson: type)));
   }
 
-  Future get _showFormErrorDialog {
+  Future get _showDialogTypePerson {
     return showDialog(
       context: context,
       builder: (_) {
@@ -68,7 +68,7 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
         child: FloatingActionButton(
           child: const Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
-          onPressed: () => _showFormErrorDialog,
+          onPressed: () => _showDialogTypePerson,
         ),
       ),
       appBar: AppBar(
