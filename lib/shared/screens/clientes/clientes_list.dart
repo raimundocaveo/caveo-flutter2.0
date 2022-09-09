@@ -43,13 +43,13 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
             mainAxisSize: MainAxisSize.min,
             children: [
               TipoButton(
-                descricao: 'Pessoa jurídica',
+                descricao: 'Pessoa Jurídica',
                 icon: CaveoIcons.clientes,
                 onPressed: () => _navigationClientForm(true),
               ),
               const SizedBox(height: 12),
               TipoButton(
-                descricao: 'Pessoa fisíca',
+                descricao: 'Pessoa Física',
                 icon: CaveoIcons.conta,
                 onPressed: () => _navigationClientForm(false),
               ),

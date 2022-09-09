@@ -420,9 +420,15 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     );
   }
 
+  String get _labelEmailField {
+    if (widget.isJuridicalPerson) return 'Qual o email do contato financeiro?';
+
+    return 'Qual email do cliente?';
+  }
+
   Widget get _buildEmailField {
     return FieldSet(
-      label: 'Qual o email do contato financeiro?',
+      label: _labelEmailField,
       child: ClearableInput(
         labelText: '',
         hint: 'nome@email.com',
@@ -447,9 +453,15 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     );
   }
 
+  String get _labelPhoneNumberField {
+    if (widget.isJuridicalPerson) return 'Qual o telefone do contato financeiro?';
+
+    return 'Qual telefone do cliente?';
+  }
+
   Widget get _buildTelefoneField {
     return FieldSet(
-      label: 'Qual o telefone do contato financeiro?',
+      label: _labelPhoneNumberField,
       child: ClearableInput(
         labelText: '',
         hint: Constants.phoneNumberMask,
@@ -475,9 +487,15 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     );
   }
 
+  String get _labelNameField {
+    if (widget.isJuridicalPerson) return 'Qual o nome do contato financeiro?';
+
+    return 'Qual o nome do cliente?';
+  }
+
   Widget get _buildNomeField {
     return FieldSet(
-      label: 'Qual o nome do contato financeiro?',
+      label: _labelNameField,
       child: ClearableInput(
         labelText: '',
         hint: 'nome completo',
@@ -504,15 +522,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         labelText: '',
         keyboardType: TextInputType.number,
         controller: inscricaoMunicipalController,
-        validator: (String value) {
-          if (value.isEmpty) {
-            return 'Digite o número da inscrição municipal';
-          }
-        },
         onSaved: (String value) {
           setState(() {
             inscricaoMunicipal = value;
-            validResponse = inscricaoMunicipal.isNotEmpty;
+            validResponse = true;
           });
         },
       ),
