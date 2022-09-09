@@ -294,8 +294,8 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     return FieldSet(
       label: 'Cadastre seu cliente pessoa física',
       child: ClearableInput(
-        hint: 'CPF',
-        labelText: '',
+        labelText: 'CPF',
+        hint: Constants.cpfMask,
         onCleared: cpfFormatter.clear,
         inputFormatters: [cpfFormatter],
         controller: documentoController,
@@ -322,8 +322,8 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     return FieldSet(
       label: 'Cadastre seu cliente pessoa jurídica',
       child: ClearableInput(
-        labelText: '',
-        hint: 'CNPJ',
+        labelText: 'CNPJ',
+        hint: Constants.cnpjMask,
         inputFormatters: [cnpjFormatter],
         keyboardType: TextInputType.number,
         onCleared: cnpjFormatter.clear,
