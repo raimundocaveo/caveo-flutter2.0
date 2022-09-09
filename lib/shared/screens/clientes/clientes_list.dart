@@ -5,6 +5,8 @@ import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/cliente_button.dart';
 import '../../components/empty_state.dart';
+import '../../components/tipo_button.dart';
+import '../../icons/caveo_icons_icons.dart';
 import '../../models/cliente_model.dart';
 import '../../services/cliente_service.dart';
 import '../../utils/gradients.dart';
@@ -27,6 +29,37 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
     super.initState();
   }
 
+  void _navigationClientForm(bool type) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => ClienteForm(isJuridicalPerson: type)));
+  }
+
+  Future get _showFormErrorDialog {
+    return showDialog(
+      context: context,
+      builder: (_) {
+        return AlertDialog(
+          contentPadding: const EdgeInsets.symmetric(vertical: 12),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TipoButton(
+                descricao: 'Pessoa jurídica',
+                icon: CaveoIcons.clientes,
+                onPressed: () => _navigationClientForm(true),
+              ),
+              const SizedBox(height: 12),
+              TipoButton(
+                descricao: 'Pessoa fisíca',
+                icon: CaveoIcons.conta,
+                onPressed: () => _navigationClientForm(false),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,9 +68,7 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
         child: FloatingActionButton(
           child: const Icon(Icons.add),
           backgroundColor: Theme.of(context).primaryColor,
-          onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => ClienteForm()));
-          },
+          onPressed: () => _showFormErrorDialog,
         ),
       ),
       appBar: AppBar(
@@ -54,56 +85,53 @@ class ClientesListState extends State<ClientesList> with TickerProviderStateMixi
             builder: (_, service, child) {
               return Expanded(
                 child: FutureBuilder<List<Cliente>>(
-                    future: service.fetchAllClient(),
-                    builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
-                      if (snapshot.hasData) {
-                        final items = snapshot.data;
-                        if (items.isNotEmpty) {
-                          return RefreshIndicator(
-                            onRefresh: () async {
-                              await service.fetchAllClient();
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.only(top: 12.0),
-                              child: ListView.separated(
-                                separatorBuilder: (_, __) => const Divider(),
-                                itemCount: snapshot.data.length,
-                                itemBuilder: (BuildContext context, int index) {
-                                  try {
-                                    return ClienteButton(
-                                      nome: snapshot.data[index].name,
-                                      descricao: snapshot.data[index].personKindDescription,
-                                      onPressed: () {
-                                        onClienteSelected(snapshot.data[index]);
-                                      },
-                                    );
-                                  } catch (e) {
-                                    return Container();
-                                  }
-                                },
-                              ),
+                  future: service.fetchAllClient(),
+                  builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
+                    if (snapshot.hasData) {
+                      final items = snapshot.data;
+                      if (items.isNotEmpty) {
+                        return RefreshIndicator(
+                          onRefresh: () async {
+                            await service.fetchAllClient();
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 12.0),
+                            child: ListView.separated(
+                              separatorBuilder: (_, __) => const Divider(),
+                              itemCount: snapshot.data.length,
+                              itemBuilder: (BuildContext context, int index) {
+                                return ClienteButton(
+                                  nome: snapshot.data[index].name,
+                                  descricao: snapshot.data[index].personKindDescription,
+                                  onPressed: () {
+                                    onClienteSelected(snapshot.data[index]);
+                                  },
+                                );
+                              },
                             ),
-                          );
-                        } else {
-                          return EmptyState(
-                            message:
-                                'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
-                            onRefresh: () async {
-                              await service.fetchAllClient();
-                            },
-                          );
-                        }
-                      } else if (snapshot.hasError) {
-                        return const Center(
-                          child: Text('FALHA'),
+                          ),
                         );
                       } else {
-                        return Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: const <Widget>[CircularProgressIndicator()],
+                        return EmptyState(
+                          message:
+                              'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
+                          onRefresh: () async {
+                            await service.fetchAllClient();
+                          },
                         );
                       }
-                    }),
+                    } else if (snapshot.hasError) {
+                      return const Center(
+                        child: Text('FALHA'),
+                      );
+                    } else {
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: const <Widget>[CircularProgressIndicator()],
+                      );
+                    }
+                  },
+                ),
               );
             },
           ),

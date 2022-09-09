@@ -345,6 +345,15 @@ class ApplicationTypography {
     );
   }
 
+  static TextStyle poppinsMediumWaterGray03([double fontSize]) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+      color: ApplicationColors.waterGray03,
+    );
+  }
+
   static const TextStyle labelPricePlantao = TextStyle(
     fontFamily: 'Segoe',
     fontWeight: FontWeight.w600,
