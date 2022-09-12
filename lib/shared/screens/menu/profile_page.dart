@@ -145,6 +145,7 @@ class _ProfilePageState extends State<ProfilePage> {
         }
         break;
       case Menu.registrationSteps:
+        await EventTrigger.triggerEvent(event: Event.visualizou_progresso_situacao_cadastro);
         final myself = await authService.myself();
 
         await Navigator.pushNamed(

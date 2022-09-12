@@ -10,6 +10,8 @@ enum Event {
   inicio,
   visualizou_recuperar_senha,
   compartilhou_wallet,
+  visualizou_balanco_mensal,
+  visualizou_progresso_situacao_cadastro,
   //Clientes
   excluiu_cliente,
   cadastrou_cliente,
