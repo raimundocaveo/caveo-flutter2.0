@@ -4,12 +4,15 @@ import 'package:flutter/widgets.dart';
 
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
+import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
+import '../../features/invoice/invoice_factory.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
+import '../../shared/models/fatura_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
 import '../../shared/screens/home/main_view.dart';
@@ -47,6 +50,12 @@ class MobileRouter {
       final url = ModalRoute.of(context).settings.arguments as String;
 
       return BillingMonthFactory.billing(url: url);
+    },
+
+    InvoiceDateViewController.route: (context) {
+      final fatura = ModalRoute.of(context).settings.arguments as Fatura;
+
+      return InvoiceFactory.invoice(fatura: fatura);
     },
 
     // TODO(Tiburcio): Refactor legacy routes

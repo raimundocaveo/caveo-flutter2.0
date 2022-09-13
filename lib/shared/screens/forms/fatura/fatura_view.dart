@@ -75,9 +75,9 @@ class _FaturaViewState extends State<FaturaView> {
     if (!widget.fatura.isFaturado) return Container();
 
     final actions = <Widget>[];
-    final Function(String) doDownload = (String url) async {
+    doDownload(String url) async {
       await LaunchUrl.launchInBrowser(url);
-    };
+    }
 
     if (widget.fatura.status == 'FATURADO') {
       if (widget.fatura.pdfFile != null) {
@@ -238,6 +238,12 @@ class _FaturaViewState extends State<FaturaView> {
     if (widget.fatura?.issueDate != null) {
       lines.add(_buildLine(context,
           icon: CaveoIcons.calendar, title: 'Data de emissão', value: widget.fatura?.dataEmissaoFormatada));
+      lines.add(const Divider());
+    }
+
+    if (widget.fatura?.issueDate != null) {
+      lines.add(_buildLine(context,
+          icon: CaveoIcons.calendar, title: 'Data de Faturamento', value: widget.fatura?.invoiceDay));
       lines.add(const Divider());
     }
 

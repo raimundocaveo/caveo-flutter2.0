@@ -55,6 +55,7 @@ class Fatura extends Model {
   List<Servico> servicos;
   String xmlFile;
   String pdfFile;
+  String invoiceDay;
 
   Fatura();
 
@@ -189,6 +190,7 @@ class Fatura extends Model {
     clientId = json['clientId'].toString();
     enterpriseId = json['enterpriseId'].toString();
     cancellationReason = json['cancellationReason'];
+    invoiceDay = json['invoiceDay'];
 
     // TODO(Tiburcio): Remover apos confirmação de que não será realmente utilizado
     servicosCount = json['servicos_count'];
@@ -222,6 +224,7 @@ class Fatura extends Model {
     data['cancellationReason'] = cancellationReason;
     data['pdfFile'] = pdfFile;
     data['xmlFile'] = xmlFile;
+    data['invoice'] = invoiceDay;
     if (servicos != null) data['servicesIds'] = servicos.map((v) => v.id).toList();
 
     if (enterprise != null) {
