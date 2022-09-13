@@ -103,7 +103,6 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
     final fatura = widget.fatura;
     fatura.total = valor;
 
-    //  Navigator.push(context, MaterialPageRoute(builder: (context) => InvoiceView(fatura: widget.fatura)));
     Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: widget.fatura);
   }
 

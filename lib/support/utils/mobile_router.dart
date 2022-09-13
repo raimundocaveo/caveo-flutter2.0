@@ -53,9 +53,9 @@ class MobileRouter {
     },
 
     InvoiceDateViewController.route: (context) {
-      final fatura = ModalRoute.of(context).settings.arguments as Fatura;
+      final invoice = ModalRoute.of(context).settings.arguments as Fatura;
 
-      return InvoiceFactory.invoice(fatura: fatura);
+      return InvoiceFactory.invoice(invoice: invoice);
     },
 
     // TODO(Tiburcio): Refactor legacy routes

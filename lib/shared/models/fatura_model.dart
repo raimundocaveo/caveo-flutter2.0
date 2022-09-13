@@ -224,7 +224,7 @@ class Fatura extends Model {
     data['cancellationReason'] = cancellationReason;
     data['pdfFile'] = pdfFile;
     data['xmlFile'] = xmlFile;
-    data['invoice'] = invoiceDay;
+    data['invoiceDay'] = invoiceDay;
     if (servicos != null) data['servicesIds'] = servicos.map((v) => v.id).toList();
 
     if (enterprise != null) {

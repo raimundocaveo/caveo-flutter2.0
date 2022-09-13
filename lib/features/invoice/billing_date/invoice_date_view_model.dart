@@ -1,20 +1,18 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 
 import '../../../shared/models/fatura_model.dart';
-import '../../../shared/utils/date_format_utils.dart';
 import 'invoice_date_view_controller.dart';
 
 enum DateMode { now, future }
 
 class InvoiceDateViewModel extends InvoiceDateProtocol {
-  @override
-  final Fatura fatura;
+  final Fatura invoice;
   DateMode dateMode = DateMode.now;
 
-  InvoiceDateViewModel({@required this.fatura});
+  InvoiceDateViewModel({@required this.invoice});
 
   @override
-  Fatura get faturaResume => fatura;
+  Fatura get invoiceResume => invoice;
 
   @override
   void changeStatus(DateMode mode) {
@@ -25,9 +23,14 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
 
   @override
   void changeDateBilling(DateTime date) {
-    fatura.invoiceDay = DateFormatUtils.dMMMY(date.toIso8601String());
+    invoice.invoiceDay = date.toIso8601String();
   }
 
   @override
   DateMode get radioState => dateMode;
+
+  @override
+  void didTapNextStep() {
+    onTapNextStep?.call(invoice);
+  }
 }

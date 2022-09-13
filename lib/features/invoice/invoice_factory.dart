@@ -5,8 +5,8 @@ import 'billing_date/invoice_date_view_controller.dart';
 import 'billing_date/invoice_date_view_model.dart';
 
 class InvoiceFactory {
-  static StatefulWidget invoice({Fatura fatura}) {
-    final viewModel = InvoiceDateViewModel(fatura: fatura);
+  static StatefulWidget invoice({Fatura invoice}) {
+    final viewModel = InvoiceDateViewModel(invoice: invoice);
 
     return InvoiceDateViewController(viewModel: viewModel);
   }
