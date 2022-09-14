@@ -12,10 +12,9 @@ abstract class InvoiceDateViewModelProtocol extends ChangeNotifier {
   Fatura get invoiceResume;
   DateMode get radioState;
 
+  void didTapNextStep();
   void changeStatus(DateMode mode);
   void changeDateBilling(DateTime date);
-
-  void didTapNextStep();
 }
 
 class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends StatelessWidget {
@@ -26,18 +25,16 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
-    var data = DateTime.now();
+    var _date = DateTime.now();
 
     return FormView(
-      pageTitle: l10n.invoice,
+      pageTitle: l10n.invoiceLabel,
       title: l10n.chooseTheDateYouWantToBill,
       content: Container(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            FaturaResumoHeader(
-              fatura: viewModel.invoiceResume,
-            ),
+            FaturaResumoHeader(fatura: viewModel.invoiceResume),
             const SizedBox(height: 30),
             AnimatedBuilder(
               animation: viewModel,
@@ -48,7 +45,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          l10n.billNow,
+                          l10n.billNowLabel,
                           style: ApplicationTypography.segoeRegularLightGray01(16),
                         ),
                         Radio<DateMode>(
@@ -56,7 +53,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                           groupValue: viewModel.radioState,
                           onChanged: (date) {
                             viewModel.changeStatus(date);
-                            data = DateTime.now();
+                            _date = DateTime.now();
                           },
                         )
                       ],
@@ -64,14 +61,14 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(l10n.chooseADate, style: ApplicationTypography.segoeRegularLightGray01(16)),
+                        Text(l10n.chooseADateLabel, style: ApplicationTypography.segoeRegularLightGray01(16)),
                         Radio<DateMode>(
                           value: DateMode.future,
                           groupValue: viewModel.radioState,
                           onChanged: (date) async {
                             viewModel.changeStatus(date);
-                            data = await _showPicker(context);
-                            viewModel.changeDateBilling(data);
+                            _date = await _showPicker(context);
+                            viewModel.changeDateBilling(_date);
                           },
                         )
                       ],
@@ -86,9 +83,9 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
       floatingActionButton: Container(
         padding: const EdgeInsets.only(left: 32),
         child: RoundedButton(
-          label: l10n.continuee,
+          label: l10n.continueLabel,
           onPressed: () {
-            viewModel.changeDateBilling(data);
+            viewModel.changeDateBilling(_date);
             viewModel.didTapNextStep();
           },
         ),

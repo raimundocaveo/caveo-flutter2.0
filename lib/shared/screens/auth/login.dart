@@ -270,14 +270,14 @@ class LoginState extends State<Login> {
             ),
             actions: <Widget>[
               TextButton(
-                style: TextButton.styleFrom(primary: Colors.black),
+                style: TextButton.styleFrom(foregroundColor: Colors.black),
                 child: const Text('CANCELAR', style: ApplicationTypography.cardButtonLabelText),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
-                style: TextButton.styleFrom(primary: Colors.black),
+                style: TextButton.styleFrom(foregroundColor: Colors.black),
                 child: const Text('OK', style: ApplicationTypography.labelTextinput),
                 onPressed: () async {
                   if (_recoveryFormKey.currentState.validate() == true) {
@@ -314,7 +314,7 @@ class LoginState extends State<Login> {
           actions: [
             TextButton(
               style: TextButton.styleFrom(
-                primary: Theme.of(context).primaryColor,
+                foregroundColor: Theme.of(context).primaryColor,
               ),
               child: const Text(
                 'OK',
@@ -346,7 +346,7 @@ class LoginState extends State<Login> {
           actions: [
             TextButton(
               style: TextButton.styleFrom(
-                primary: Theme.of(context).errorColor,
+                foregroundColor: Theme.of(context).errorColor,
               ),
               child: const Text(
                 'OK',
