@@ -242,11 +242,11 @@ class _FaturaViewState extends State<FaturaView> {
       lines.add(const Divider());
     }
 
-    if (widget.fatura?.invoiceDay != null) {
+    if (widget.fatura?.expectedDate != null) {
       lines.add(_buildLine(context,
           icon: CaveoIcons.calendar,
           title: 'Data de Faturamento',
-          value: DateFormatUtils.dMMMY(widget.fatura?.invoiceDay)));
+          value: DateFormatUtils.dMMMY(widget.fatura?.expectedDate)));
       lines.add(const Divider());
     }
 

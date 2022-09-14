@@ -28,7 +28,7 @@ class FaturaResumoHeader extends StatelessWidget {
       sections.add(_buildValor(context));
     }
 
-    if (fatura.invoiceDay != null) {
+    if (fatura.expectedDate != null) {
       sections.add(_buildInvoiceDate(context));
     }
 
@@ -94,7 +94,7 @@ class FaturaResumoHeader extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           Text(
-            'Data de faturamento:' + DateFormatUtils.dMMMY(fatura.invoiceDay),
+            'Data de faturamento:' + DateFormatUtils.dMMMY(fatura.expectedDate),
             style: textStyle,
           ),
         ],

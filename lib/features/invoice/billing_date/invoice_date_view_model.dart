@@ -23,7 +23,7 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
 
   @override
   void changeDateBilling(DateTime date) {
-    invoice.invoiceDay = date.toIso8601String();
+    invoice.expectedDate = date.toIso8601String();
   }
 
   @override
