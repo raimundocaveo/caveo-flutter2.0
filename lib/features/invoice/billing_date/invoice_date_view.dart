@@ -32,7 +32,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
       pageTitle: l10n.invoice,
       title: l10n.chooseTheDateYouWantToBill,
       content: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             FaturaResumoHeader(
@@ -61,23 +61,21 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                         )
                       ],
                     ),
-                    InkWell(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(l10n.chooseADate, style: ApplicationTypography.segoeRegularLightGray01(16)),
-                          Radio<DateMode>(
-                            value: DateMode.future,
-                            groupValue: viewModel.radioState,
-                            onChanged: (date) async {
-                              viewModel.changeStatus(date);
-                              data = await showPicker(context);
-                              viewModel.changeDateBilling(data);
-                            },
-                          )
-                        ],
-                      ),
-                    )
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(l10n.chooseADate, style: ApplicationTypography.segoeRegularLightGray01(16)),
+                        Radio<DateMode>(
+                          value: DateMode.future,
+                          groupValue: viewModel.radioState,
+                          onChanged: (date) async {
+                            viewModel.changeStatus(date);
+                            data = await _showPicker(context);
+                            viewModel.changeDateBilling(data);
+                          },
+                        )
+                      ],
+                    ),
                   ],
                 );
               },
@@ -98,7 +96,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
     );
   }
 
-  Future<DateTime> showPicker(BuildContext context) async {
+  Future<DateTime> _showPicker(BuildContext context) async {
     final date = await showDatePicker(
       locale: const Locale('pt'),
       context: context,
