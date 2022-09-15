@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
 import '../../../utils/currency _input_formatter.dart';
 import '../../../utils/input.dart';
-import 'fatura_observacoes_form.dart';
 import 'fatura_resumo_header.dart';
 
 class FaturaValorForm extends StatefulWidget {
@@ -100,10 +100,10 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
   }
 
   void nextStep(BuildContext context, double valor) {
-    var fatura = widget.fatura;
+    final fatura = widget.fatura;
     fatura.total = valor;
 
-    Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaObservacoesForm(fatura: fatura)));
+    Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: widget.fatura);
   }
 
   double _removeCurrencyPattern(String value) {

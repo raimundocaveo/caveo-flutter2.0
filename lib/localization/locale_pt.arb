@@ -48,5 +48,10 @@
   "emptyList": "Lista vazia",
   "functionalityUnderDevelopment": "Funcionalidade em desenvolvimento!",
   "youDontHaveReportYet": "Você ainda não possui relatórios",
-  "swipeDown": "Deslize para baixo"
+  "swipeDown": "Deslize para baixo",
+  "invoiceLabel": "Faturar",
+  "continueLabel": "Continuar",
+  "billNowLabel": "Faturar agora",
+  "chooseADateLabel": "Escolha uma data",
+  "chooseTheDateYouWantToBill": "Escolha uma data que deseja faturar"
 }

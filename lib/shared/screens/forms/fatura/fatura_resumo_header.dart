@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/fatura_model.dart';
+import '../../../utils/date_format_utils.dart';
 
 class FaturaResumoHeader extends StatelessWidget {
   final Fatura fatura;
@@ -25,6 +26,10 @@ class FaturaResumoHeader extends StatelessWidget {
 
     if (fatura.total != null && fatura.total > 0) {
       sections.add(_buildValor(context));
+    }
+
+    if (fatura.expectedDate != null) {
+      sections.add(_buildInvoiceDate(context));
     }
 
     return Column(
@@ -69,6 +74,27 @@ class FaturaResumoHeader extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             fatura.client.name,
+            style: textStyle,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInvoiceDate(BuildContext context) {
+    final textStyle = Theme.of(context).textTheme.caption;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          Icon(
+            CaveoIcons.calendar,
+            color: textStyle.color,
+            size: 18,
+          ),
+          const SizedBox(width: 4),
+          Text(
+            'Data de faturamento:' + DateFormatUtils.dMMMY(fatura.expectedDate),
             style: textStyle,
           ),
         ],

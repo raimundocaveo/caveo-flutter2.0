@@ -10,6 +10,7 @@ import '../../../models/fatura_model.dart';
 import '../../../models/forma_recebimento.dart';
 import '../../../models/meio_pagamento.dart';
 import '../../../utils/currency_format.dart';
+import '../../../utils/date_format_utils.dart';
 import '../../../utils/launch_url.dart';
 
 class FaturaView extends StatefulWidget {
@@ -75,9 +76,9 @@ class _FaturaViewState extends State<FaturaView> {
     if (!widget.fatura.isFaturado) return Container();
 
     final actions = <Widget>[];
-    final Function(String) doDownload = (String url) async {
+    doDownload(String url) async {
       await LaunchUrl.launchInBrowser(url);
-    };
+    }
 
     if (widget.fatura.status == 'FATURADO') {
       if (widget.fatura.pdfFile != null) {
@@ -238,6 +239,14 @@ class _FaturaViewState extends State<FaturaView> {
     if (widget.fatura?.issueDate != null) {
       lines.add(_buildLine(context,
           icon: CaveoIcons.calendar, title: 'Data de emissão', value: widget.fatura?.dataEmissaoFormatada));
+      lines.add(const Divider());
+    }
+
+    if (widget.fatura?.expectedDate != null) {
+      lines.add(_buildLine(context,
+          icon: CaveoIcons.calendar,
+          title: 'Data de Faturamento',
+          value: DateFormatUtils.dMMMY(widget.fatura?.expectedDate)));
       lines.add(const Divider());
     }
 
