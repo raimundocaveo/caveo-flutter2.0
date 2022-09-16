@@ -84,7 +84,8 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
         padding: const EdgeInsets.only(left: 32),
         child: RoundedButton(
           label: l10n.continueLabel,
-          onPressed: () {
+          onPressed: () async {
+            _date ??= await _showPicker(context);
             viewModel.changeDateBilling(_date);
             viewModel.didTapNextStep();
           },
