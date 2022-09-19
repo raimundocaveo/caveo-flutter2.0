@@ -11,6 +11,9 @@ import 'invoice_date_view_model.dart';
 abstract class InvoiceDateViewModelProtocol extends ChangeNotifier {
   Fatura get invoiceResume;
   DateMode get radioState;
+  DateTime get date;
+
+  void verifyNullDatePicker(DateTime date);
 
   void didTapNextStep();
   void changeStatus(DateMode mode);
@@ -25,7 +28,6 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
-    var _date = DateTime.now();
 
     return FormView(
       pageTitle: l10n.invoiceLabel,
@@ -51,9 +53,9 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                         Radio<DateMode>(
                           value: DateMode.now,
                           groupValue: viewModel.radioState,
-                          onChanged: (date) {
-                            viewModel.changeStatus(date);
-                            _date = DateTime.now();
+                          onChanged: (dateMode) {
+                            viewModel.changeStatus(dateMode);
+                            viewModel.changeDateBilling(DateTime.now());
                           },
                         )
                       ],
@@ -65,10 +67,9 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                         Radio<DateMode>(
                           value: DateMode.future,
                           groupValue: viewModel.radioState,
-                          onChanged: (date) async {
-                            viewModel.changeStatus(date);
-                            _date = await _showPicker(context);
-                            viewModel.changeDateBilling(_date);
+                          onChanged: (dateMode) async {
+                            viewModel.changeStatus(dateMode);
+                            await _showPicker(context).then((date) => viewModel.verifyNullDatePicker(date));
                           },
                         )
                       ],
@@ -85,8 +86,6 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
         child: RoundedButton(
           label: l10n.continueLabel,
           onPressed: () async {
-            _date ??= await _showPicker(context);
-            viewModel.changeDateBilling(_date);
             viewModel.didTapNextStep();
           },
         ),
