@@ -9,6 +9,8 @@ import '../../features/invoice/invoice_factory.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/splash/splash_factory.dart';
+import '../../features/subscription/subscription_factory.dart';
+import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
@@ -56,6 +58,10 @@ class MobileRouter {
       final invoice = ModalRoute.of(context).settings.arguments as Fatura;
 
       return InvoiceFactory.invoice(invoice: invoice);
+    },
+
+    SubscriptionViewController.route: (context) {
+      return SubscriptionFactory.subscription();
     },
 
     // TODO(Tiburcio): Refactor legacy routes

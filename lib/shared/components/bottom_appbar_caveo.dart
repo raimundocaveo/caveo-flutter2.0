@@ -5,6 +5,7 @@ import '../../features/billing/billing_month/billing_month_view_controller.dart'
 import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 import '../../support/utils/event_trigger.dart';
+import '../../support/utils/subscription_manage.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../services/auth_service.dart';
 
@@ -61,6 +62,7 @@ class BottomAppBarCaveo extends StatelessWidget {
             MaterialButton(
               onPressed: () async {
                 await EventTrigger.triggerEvent(event: Event.visualizou_balanco_mensal);
+                SubscriptionManage.stepPage(context);
                 final authService = Provider.of<AuthService>(context, listen: false);
                 final mySelf = await authService.myself();
 

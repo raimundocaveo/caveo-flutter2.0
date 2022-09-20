@@ -138,6 +138,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
         _changeLoadingStatus(false);
       },
       failure: (error) {
+        verifySubscription?.call(error);
         onFailureGetMonthTaxes?.call(error.description);
         _changeLoadingStatus(false);
       },

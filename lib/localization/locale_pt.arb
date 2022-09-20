@@ -53,5 +53,8 @@
   "continueLabel": "Continuar",
   "billNowLabel": "Faturar agora",
   "chooseADateLabel": "Escolha uma data",
-  "chooseTheDateYouWantToBill": "Escolha uma data que deseja faturar"
+  "chooseTheDateYouWantToBill": "Escolha uma data que deseja faturar",
+  "canceledSubscription": "Sua assinatura esta vencida, renove agora mesmo e tenha acesso completo ao aplicativo!",
+  "signature": "Assinatura",
+  "comeBack": "Voltar"
 }
