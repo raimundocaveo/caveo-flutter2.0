@@ -10,6 +10,6 @@ class SubscriptionViewModel extends SubscriptionProtocol {
 
   @override
   void didTapPage() {
-    signOut?.call();
+    onTapSignOut?.call();
   }
 }

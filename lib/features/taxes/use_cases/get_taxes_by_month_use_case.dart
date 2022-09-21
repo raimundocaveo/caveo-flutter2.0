@@ -31,7 +31,7 @@ class GetTaxesByMonthUseCase extends GetTaxesByMonthUseCaseProtocol {
         }
       },
       failure: (error) {
-        failure?.call(error.response.data['isSubscriptionActive']);
+        failure?.call(error.asServerError());
       },
     );
   }

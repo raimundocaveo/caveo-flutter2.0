@@ -226,7 +226,7 @@ class LoginState extends State<Login> {
         final isSubscriptionActive = error.response.data['isSubscriptionActive'];
 
         if (isSubscriptionActive == false) {
-          await Navigator.pushNamed(context, SubscriptionViewController.route, arguments: 0);
+          await Navigator.pushNamedAndRemoveUntil(context, SubscriptionViewController.route, ModalRoute.withName('/'));
           setState(() {
             loginProgress = false;
           });

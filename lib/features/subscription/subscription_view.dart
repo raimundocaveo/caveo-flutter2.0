@@ -23,18 +23,13 @@ class SubscriptionView extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         automaticallyImplyLeading: false,
-        title: Text(l10n.signature, style: ApplicationTypography.poppinsMediumWhite(18)),
+        title: Text(l10n.signatureTitle, style: ApplicationTypography.poppinsMediumWhite(18)),
         flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
       ),
-      body: EmptyPlaceholder(message: l10n.canceledSubscription),
+      body: EmptyPlaceholder(message: l10n.canceledSubscriptionMessage, subscription: true),
       floatingActionButton: Container(
         padding: const EdgeInsets.only(left: 32),
-        child: RoundedButton(
-          label: l10n.comeBack,
-          onPressed: () {
-            viewModel.didTapPage();
-          },
-        ),
+        child: RoundedButton(label: l10n.comeBackLabel, onPressed: viewModel.didTapPage),
       ),
     );
   }

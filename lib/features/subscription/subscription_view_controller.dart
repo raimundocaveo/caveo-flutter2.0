@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 import '../../shared/screens/auth/login.dart';
 import 'subscription_view.dart';
 
-enum SubscriptMode { active, cancelled }
-
 abstract class SubscriptionProtocol extends SubscriptionViewModelProtocol {
-  void Function() signOut;
+  void Function() onTapSignOut;
 }
 
 class SubscriptionViewController extends StatefulWidget {
@@ -32,8 +30,9 @@ class _SubscriptionViewControllerState extends State<SubscriptionViewController>
   }
 
   void _bind() {
-    widget.viewModel.signOut = () {
-      Navigator.push(context, MaterialPageRoute(builder: (_) => const Login()));
+    widget.viewModel.onTapSignOut = () {
+      Navigator.pushAndRemoveUntil(
+          context, MaterialPageRoute(builder: (context) => const Login()), ModalRoute.withName('/'));
     };
   }
 }

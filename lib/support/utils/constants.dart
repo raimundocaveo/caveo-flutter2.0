@@ -24,4 +24,5 @@ class Constants {
   static const String imgLatePaymentPath = '$_svgImagesPath/img_late_payment.svg';
   static const String imgStatusPaymentPath = '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmpytListPath = 'assets/servico-empty.png';
+  static const String subscriptionPath = '$_svgImagesPath/subscription.svg';
 }
