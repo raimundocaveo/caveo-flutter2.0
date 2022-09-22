@@ -63,7 +63,7 @@ class _RipplesState extends State<Ripples> with TickerProviderStateMixin {
         child: DecoratedBox(
           decoration: BoxDecoration(
             gradient: RadialGradient(
-              colors: <Color>[widget.color, Colors.amber],
+              colors: <Color>[widget.color, Colors.green],
             ),
           ),
           child: ScaleTransition(

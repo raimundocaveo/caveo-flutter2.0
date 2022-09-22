@@ -151,7 +151,7 @@ class _ProfilePageState extends State<ProfilePage> {
         await Navigator.pushNamed(
           context,
           RegistrationStepsViewController.route,
-          arguments: myself.urlPdfCadastralStatus,
+          arguments: myself.cadastralStatus,
         );
         break;
     }

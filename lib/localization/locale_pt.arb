@@ -35,7 +35,7 @@
   "secondTicketSolicited": "Segunda via solicitada",
   "ticketCode": "Código do boleto",
   "afterMarkingAPaymentYouCannotUndo": "Após marcar um pagamento, você não pode desfazer essa ação. Confirmar?",
-  "cadastralStatus" : "Situação cadastral",
+  "cadastralStatus" : "Abertura de empresa",
   "youDoNotYetHaveRegistrationStatus" : "Você ainda não possui situação cadastral",
 
   "tryAgainLater": "Tente novamente mais tarde!",

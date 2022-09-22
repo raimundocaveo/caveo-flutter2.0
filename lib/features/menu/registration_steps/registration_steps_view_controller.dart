@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'registration_steps_view.dart';
 
-abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProtocol {}
+abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProtocol {
+  void buildTimeline();
+}
 
 class RegistrationStepsViewController<ViewModel extends RegistrationStepsProtocol> extends StatefulWidget {
   final ViewModel viewModel;
@@ -16,7 +18,16 @@ class RegistrationStepsViewController<ViewModel extends RegistrationStepsProtoco
 
 class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewController> {
   @override
+  void initState() {
+    _bind();
+    widget.viewModel.buildTimeline();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return RegistrationStepsView(viewModel: widget.viewModel);
   }
+
+  void _bind() {}
 }

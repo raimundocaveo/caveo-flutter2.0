@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:pdfx/pdfx.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../../../shared/utils/gradients.dart';
+import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
@@ -10,7 +11,8 @@ import 'components/ripple.dart';
 import 'registration_steps_view_model.dart';
 
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
-  PdfController get controller;
+  bool get isEmpty;
+
   List<StageRegistration> get steps;
   int get stageNumber;
 }
@@ -27,11 +29,18 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
       return Step(
         label: e.title,
         state: e.state,
+        icPath: e.iconName,
         isFinal: count == 7 ? true : false,
       );
     }).toList();
 
     return widget;
+  }
+
+  Widget get _selectBackgroundCurve {
+    if (viewModel.isEmpty) return null;
+
+    return CustomPaint(painter: CurveBackground());
   }
 
   @override
@@ -54,41 +63,42 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
           Container(
             decoration: BoxDecorationApp.baseGradientBackground,
           ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Container(
-              height: 300,
-              color: ApplicationColors.white,
-            ),
-          ),
           Container(
-            decoration: BoxDecorationApp.containerTopRounded,
             height: double.maxFinite,
             width: double.maxFinite,
-            child: CustomPaint(painter: CurveBackground()),
+            decoration: BoxDecorationApp.containerTopRounded,
+            child: _selectBackgroundCurve,
           ),
-          SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(height: 20),
-                  Text(
-                    'Processo de abertura de empresa',
-                    style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
-                    textAlign: TextAlign.left,
-                  ),
-                  Stack(
-                    alignment: Alignment.center,
+          AnimatedBuilder(
+            animation: viewModel,
+            builder: (_, __) {
+              if (viewModel.isEmpty) {
+                return EmptyPlaceholder(message: l10n.youDoNotYetHaveRegistrationStatus);
+              }
+
+              return SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(children: _steps),
+                      Container(height: 20),
+                      Text(
+                        'Processo de abertura de empresa',
+                        style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
+                        textAlign: TextAlign.left,
+                      ),
+                      Container(height: 20),
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [Column(children: _steps)],
+                      )
                     ],
-                  )
-                ],
-              ),
-            ),
+                  ),
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -101,6 +111,7 @@ class Step extends StatelessWidget {
   final bool isDisable;
   final StageState state;
   final String label;
+  final String icPath;
 
   const Step({
     Key key,
@@ -108,6 +119,7 @@ class Step extends StatelessWidget {
     this.isFinal = false,
     this.isDisable = true,
     this.state,
+    this.icPath,
   }) : super(key: key);
 
   Color _selectColor(Color color) {
@@ -130,13 +142,14 @@ class Step extends StatelessWidget {
           Container(
             width: 20,
           ),
-          Icon(
-            Icons.text_snippet_outlined,
-            size: 50,
-            color: _selectColor(
-              ApplicationColors.baseBlue01,
-            ),
-          ),
+          SvgPicture.asset(icPath, color: _selectColor(ApplicationColors.baseBlue01)),
+          // Icon(
+          //   Icons.text_snippet_outlined,
+          //   size: 50,
+          //   color: _selectColor(
+          //     ApplicationColors.baseBlue01,
+          //   ),
+          // ),
           Flexible(
             child: Container(
               constraints: const BoxConstraints(minHeight: 40),

@@ -1,50 +1,41 @@
-import 'package:pdfx/pdfx.dart';
-
 import '../../../support/utils/constants.dart';
 import 'components/ripple.dart';
 import 'registration_steps_view_controller.dart';
 
-final List<Map> data = [
-  {'title': 'Saldo Livre', 'icPath': Constants.caveoIconPath, 'state': 0},
-  {'title': 'Convênio', 'icPath': Constants.caveoIconPath, 'state': 0},
-  {'title': 'Educação', 'icPath': Constants.caveoIconPath, 'state': 1},
-  {'title': 'Alimentação', 'icPath': Constants.caveoIconPath, 'state': 2},
-];
-
 final List<StageRegistration> mock = [
   StageRegistration(
     title: 'Coleta de documentos e emissão de certificado PF',
-    iconName: 'icon',
+    iconName: Constants.icPersonRounded,
     state: StageState.concluded,
   ),
   StageRegistration(
     title: 'CNPJ aberto',
-    iconName: 'icon',
+    iconName: Constants.icPages,
     state: StageState.concluded,
   ),
   StageRegistration(
     title: 'Inicio do processo de regularização do CNPJ',
-    iconName: 'icon',
+    iconName: Constants.icMagnifier,
     state: StageState.working,
   ),
   StageRegistration(
-    title: 'Emissão de certificado PJ',
-    iconName: 'icon',
+    title: 'Protocolo do cadastro da empresa no CRM',
+    iconName: Constants.icMoneyHand,
     state: StageState.notCompleted,
   ),
   StageRegistration(
     title: 'Cadastro da empresa do CRM',
-    iconName: 'icon',
+    iconName: Constants.icDoctor,
     state: StageState.notCompleted,
   ),
   StageRegistration(
     title: 'Cadastro da empresa no hospital',
-    iconName: 'icon',
+    iconName: Constants.icPages,
     state: StageState.notCompleted,
   ),
   StageRegistration(
-    title: 'Inicio do processo de regularização do CNPJ',
-    iconName: 'icon',
+    title: 'Empresa regularizada',
+    iconName: Constants.icPersonRounded,
     state: StageState.notCompleted,
   ),
 ];
@@ -58,18 +49,67 @@ class StageRegistration {
 }
 
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
-  final PdfController pdfController;
+  final int stepNumber;
+  bool _isEmpty;
+  List<StageRegistration> stepsObj = [];
 
-  RegistrationStepsViewModel({this.pdfController});
+  RegistrationStepsViewModel({this.stepNumber});
 
   @override
-  PdfController get controller {
-    return pdfController;
+  int get stageNumber => stepNumber;
+
+  @override
+  bool get isEmpty => _isEmpty ?? false;
+
+  @override
+  List<StageRegistration> get steps => stepsObj;
+
+  @override
+  void buildTimeline() {
+    if (stageNumber == 0) {
+      _changePlaceholder(true);
+      return;
+    }
+    var count = 0;
+
+    for (var element in mock) {
+      count++;
+
+      if (count < stepNumber) {
+        stepsObj.add(StageRegistration(
+          title: element.title,
+          iconName: element.iconName,
+          state: StageState.concluded,
+        ));
+      } else if (count > stepNumber) {
+        stepsObj.add(StageRegistration(
+          title: element.title,
+          iconName: element.iconName,
+          state: StageState.notCompleted,
+        ));
+      } else {
+        if (count == 7) {
+          stepsObj.add(StageRegistration(
+            title: element.title,
+            iconName: element.iconName,
+            state: StageState.concluded,
+          ));
+        } else {
+          stepsObj.add(StageRegistration(
+            title: element.title,
+            iconName: element.iconName,
+            state: StageState.working,
+          ));
+        }
+      }
+    }
+    _changePlaceholder(false);
+
+    stageNumber;
   }
 
-  @override
-  int get stageNumber => 2;
-
-  @override
-  List<StageRegistration> get steps => mock;
+  void _changePlaceholder(bool isEmpty) {
+    _isEmpty = isEmpty;
+    notifyListeners();
+  }
 }

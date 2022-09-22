@@ -10,19 +10,17 @@ class EmptyPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Image.asset(Constants.imgEmpytListPath),
-          const SizedBox(height: 24),
-          Text(
-            message,
-            textAlign: TextAlign.center,
-            style: ApplicationTypography.label6sp,
-          ),
-        ],
-      ),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Image.asset(Constants.imgEmpytListPath),
+        const SizedBox(height: 24),
+        Text(
+          message,
+          textAlign: TextAlign.center,
+          style: ApplicationTypography.label6sp,
+        ),
+      ],
     );
   }
 }

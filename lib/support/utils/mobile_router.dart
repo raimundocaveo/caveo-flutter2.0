@@ -21,7 +21,7 @@ import '../../shared/screens/menu/profile_page.dart';
 class MobileRouter {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-  static const String initialRoute = RegistrationStepsViewController.route;
+  static const String initialRoute = SplashViewController.route;
 
   static final Map<String, WidgetBuilder> routes = {
     SplashViewController.route: (_) => SplashFactory.splash(),
@@ -43,9 +43,9 @@ class MobileRouter {
     },
 
     RegistrationStepsViewController.route: (context) {
-      final pdfUrl = ModalRoute.of(context).settings.arguments as String;
+      final stepNumber = ModalRoute.of(context).settings.arguments as int;
 
-      return MenuFactory.registrationSteps(url: pdfUrl);
+      return MenuFactory.registrationSteps(stepNumber: stepNumber);
     },
 
     BillingMonthViewController.route: (context) {
