@@ -130,7 +130,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     _changeLoadingStatus(true);
     getStepUseCase.execute(
       success: (step) {
-        _stepNumber = 3;
+        _stepNumber = step.step;
         buildTimeline();
       },
       failure: (error) {
