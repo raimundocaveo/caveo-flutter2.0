@@ -36,7 +36,7 @@
   "ticketCode": "Código da guia",
   "afterMarkingAPaymentYouCannotUndo": "Após marcar um pagamento, você não pode desfazer essa ação. Confirmar?",
   "cadastralStatus" : "Abertura de empresa",
-  "youDoNotYetHaveRegistrationStatus" : "Você ainda não possui situação cadastral",
+  "youDoNotYetHaveRegistrationStatus" : "O processo de abertura da sua empresa ainda não foi atualizado.",
 
   "tryAgainLater": "Tente novamente mais tarde!",
   "emptyTaxesListMessage": "Você não tem tributos listados para o ano selecionado",

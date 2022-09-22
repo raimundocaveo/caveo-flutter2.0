@@ -15,6 +15,7 @@ abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   bool get isEmpty;
   bool get isLoading;
   List<StageRegistration> get steps;
+  Future<void> onRefresh();
 }
 
 class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol> extends StatelessWidget {
@@ -79,20 +80,26 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
                 return EmptyPlaceholder(message: l10n.youDoNotYetHaveRegistrationStatus);
               }
 
-              return SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 32),
-                child: Column(
-                  children: [
-                    Container(height: 20),
-                    Text(
-                      'Processo de abertura de empresa',
-                      style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
-                    ),
-                    Container(height: 20),
-                    const Divider(),
-                    Container(height: 20),
-                    Column(children: _steps),
-                  ],
+              return RefreshIndicator(
+                onRefresh: viewModel.onRefresh,
+                child: AnimatedBuilder(
+                  animation: viewModel,
+                  builder: (_, __) {
+                    return ListView(
+                      padding: const EdgeInsets.symmetric(horizontal: 32),
+                      children: [
+                        Container(height: 20),
+                        Text(
+                          'Processo de abertura de empresa',
+                          style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
+                        ),
+                        Container(height: 20),
+                        const Divider(),
+                        Container(height: 20),
+                        Column(children: _steps),
+                      ],
+                    );
+                  },
                 ),
               );
             },

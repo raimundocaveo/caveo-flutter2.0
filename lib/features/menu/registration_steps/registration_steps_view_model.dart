@@ -139,4 +139,10 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
       },
     );
   }
+
+  @override
+  Future<void> onRefresh() async {
+    stepsObj.clear();
+    getStepRegistration();
+  }
 }
