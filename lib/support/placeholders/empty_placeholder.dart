@@ -8,7 +8,7 @@ class EmptyPlaceholder extends StatelessWidget {
   final String message;
   final bool isSubscription;
 
-  const EmptyPlaceholder({Key key, @required this.message, this.isSubscription}) : super(key: key);
+  const EmptyPlaceholder({Key key, @required this.message, this.isSubscription = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class EmptyPlaceholder extends StatelessWidget {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          isSubscription ? SvgPicture.asset(Constants.subscriptionPath) : Image.asset(Constants.imgEmpytListPath),
+          isSubscription ? SvgPicture.asset(Constants.subscriptionPath) : Image.asset(Constants.imgEmptyListPath),
           const SizedBox(height: 24),
           Text(
             message,
