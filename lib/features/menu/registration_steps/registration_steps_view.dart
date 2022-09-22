@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 
 import '../../../shared/utils/gradients.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
+import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
@@ -12,9 +13,8 @@ import 'registration_steps_view_model.dart';
 
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   bool get isEmpty;
-
+  bool get isLoading;
   List<StageRegistration> get steps;
-  int get stageNumber;
 }
 
 class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol> extends StatelessWidget {
@@ -58,7 +58,6 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
         flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
       ),
       body: Stack(
-        alignment: Alignment.center,
         children: [
           Container(
             decoration: BoxDecorationApp.baseGradientBackground,
@@ -72,30 +71,28 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
           AnimatedBuilder(
             animation: viewModel,
             builder: (_, __) {
+              if (viewModel.isLoading) {
+                return const LoadingPlaceholder();
+              }
+
               if (viewModel.isEmpty) {
                 return EmptyPlaceholder(message: l10n.youDoNotYetHaveRegistrationStatus);
               }
 
               return SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 32),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(height: 20),
-                      Text(
-                        'Processo de abertura de empresa',
-                        style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
-                        textAlign: TextAlign.left,
-                      ),
-                      Container(height: 20),
-                      Stack(
-                        alignment: Alignment.center,
-                        children: [Column(children: _steps)],
-                      )
-                    ],
-                  ),
+                padding: const EdgeInsets.symmetric(horizontal: 32),
+                child: Column(
+                  children: [
+                    Container(height: 20),
+                    Text(
+                      'Processo de abertura de empresa',
+                      style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
+                    ),
+                    Container(height: 20),
+                    const Divider(),
+                    Container(height: 20),
+                    Column(children: _steps),
+                  ],
                 ),
               );
             },
@@ -127,6 +124,13 @@ class Step extends StatelessWidget {
     return color;
   }
 
+  TextStyle _selectTextStyle(TextStyle style) {
+    if (state == StageState.notCompleted) {
+      return style.copyWith(color: ApplicationColors.darkGray.withOpacity(0.2));
+    }
+    return style;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -140,16 +144,13 @@ class Step extends StatelessWidget {
             ],
           ),
           Container(
-            width: 20,
+            width: 10,
           ),
-          SvgPicture.asset(icPath, color: _selectColor(ApplicationColors.baseBlue01)),
-          // Icon(
-          //   Icons.text_snippet_outlined,
-          //   size: 50,
-          //   color: _selectColor(
-          //     ApplicationColors.baseBlue01,
-          //   ),
-          // ),
+          SvgPicture.asset(
+            icPath,
+            height: 35,
+            color: _selectColor(ApplicationColors.baseBlue01),
+          ),
           Flexible(
             child: Container(
               constraints: const BoxConstraints(minHeight: 40),
@@ -159,7 +160,7 @@ class Step extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   child: Text(
                     label,
-                    style: ApplicationTypography.poppinsMediumDarkGray(14),
+                    style: _selectTextStyle(ApplicationTypography.poppinsMediumDarkGray(14)),
                     textAlign: TextAlign.left,
                   ),
                 ),

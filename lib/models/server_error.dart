@@ -22,7 +22,7 @@ class ServerError {
 extension DioErrorExtension on DioError {
   ServerError asServerError() {
     try {
-      final serverError = ServerError.fromMap(response?.data);
+      final serverError = ServerError.fromMap({'error': response.data});
       return serverError;
     } on TypeError catch (error) {
       return error.asInternalError();

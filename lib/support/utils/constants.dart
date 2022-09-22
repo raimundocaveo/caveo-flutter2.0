@@ -25,10 +25,12 @@ class Constants {
   static const String imgStatusPaymentPath = '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmpytListPath = 'assets/servico-empty.png';
 
-  static const String icPersonRounded = '$_svgImagesPath/person_rounded.svg';
+  static const String icCheckPage = '$_svgImagesPath/ic_check_page.svg';
   static const String icTodo = '$_svgImagesPath/ic_todo.svg';
   static const String icDoctor = '$_svgImagesPath/ic_doctor.svg';
-  static const String icMoneyHand = '$_svgImagesPath/ic_money_hand.svg';
   static const String icMagnifier = '$_svgImagesPath/ic_magnifier.svg';
   static const String icPages = '$_svgImagesPath/ic_pages.svg';
+  static const String icCertificate = '$_svgImagesPath/ic_certificate.svg';
+  static const String icLicensePerson = '$_svgImagesPath/ic_license_person.svg';
+  static const String icDocumentsSafe = '$_svgImagesPath/ic_documents_safe.svg';
 }

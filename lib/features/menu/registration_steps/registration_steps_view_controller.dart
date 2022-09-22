@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/utils/localize.dart';
 import 'registration_steps_view.dart';
 
 abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProtocol {
+  void Function(String error) onFailureGetStepRegistration;
+
+  void getStepRegistration();
   void buildTimeline();
 }
 
@@ -20,7 +25,7 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
   @override
   void initState() {
     _bind();
-    widget.viewModel.buildTimeline();
+    widget.viewModel.getStepRegistration();
     super.initState();
   }
 
@@ -29,5 +34,14 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
     return RegistrationStepsView(viewModel: widget.viewModel);
   }
 
-  void _bind() {}
+  void _bind() {
+    widget.viewModel.onFailureGetStepRegistration = (error) {
+      final l10n = Localize.instance.l10n;
+
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
+      );
+    };
+  }
 }

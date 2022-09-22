@@ -1,16 +1,17 @@
 import '../../../support/utils/constants.dart';
+import '../use_cases/get_step_use_case.dart';
 import 'components/ripple.dart';
 import 'registration_steps_view_controller.dart';
 
 final List<StageRegistration> mock = [
   StageRegistration(
     title: 'Coleta de documentos e emissão de certificado PF',
-    iconName: Constants.icPersonRounded,
+    iconName: Constants.icPages,
     state: StageState.concluded,
   ),
   StageRegistration(
     title: 'CNPJ aberto',
-    iconName: Constants.icPages,
+    iconName: Constants.icCertificate,
     state: StageState.concluded,
   ),
   StageRegistration(
@@ -20,11 +21,11 @@ final List<StageRegistration> mock = [
   ),
   StageRegistration(
     title: 'Protocolo do cadastro da empresa no CRM',
-    iconName: Constants.icMoneyHand,
+    iconName: Constants.icCheckPage,
     state: StageState.notCompleted,
   ),
   StageRegistration(
-    title: 'Cadastro da empresa do CRM',
+    title: 'Cadastro da empresa no CRM',
     iconName: Constants.icDoctor,
     state: StageState.notCompleted,
   ),
@@ -35,7 +36,7 @@ final List<StageRegistration> mock = [
   ),
   StageRegistration(
     title: 'Empresa regularizada',
-    iconName: Constants.icPersonRounded,
+    iconName: Constants.icTodo,
     state: StageState.notCompleted,
   ),
 ];
@@ -49,25 +50,33 @@ class StageRegistration {
 }
 
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
-  final int stepNumber;
+  int _stepNumber = 0;
   bool _isEmpty;
+  bool _isLoading;
+
   List<StageRegistration> stepsObj = [];
 
-  RegistrationStepsViewModel({this.stepNumber});
+  final GetStepUseCaseProtocol getStepUseCase;
 
-  @override
-  int get stageNumber => stepNumber;
+  RegistrationStepsViewModel({
+    this.getStepUseCase,
+  });
 
   @override
   bool get isEmpty => _isEmpty ?? false;
+
+  @override
+  bool get isLoading => _isLoading ?? false;
 
   @override
   List<StageRegistration> get steps => stepsObj;
 
   @override
   void buildTimeline() {
-    if (stageNumber == 0) {
-      _changePlaceholder(true);
+    if (_stepNumber == 0) {
+      _changeEmptyState(true);
+      _changeLoadingStatus(false);
+
       return;
     }
     var count = 0;
@@ -75,13 +84,13 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     for (var element in mock) {
       count++;
 
-      if (count < stepNumber) {
+      if (count < _stepNumber) {
         stepsObj.add(StageRegistration(
           title: element.title,
           iconName: element.iconName,
           state: StageState.concluded,
         ));
-      } else if (count > stepNumber) {
+      } else if (count > _stepNumber) {
         stepsObj.add(StageRegistration(
           title: element.title,
           iconName: element.iconName,
@@ -103,13 +112,31 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         }
       }
     }
-    _changePlaceholder(false);
-
-    stageNumber;
+    _changeLoadingStatus(false);
   }
 
-  void _changePlaceholder(bool isEmpty) {
+  void _changeLoadingStatus(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void _changeEmptyState(bool isEmpty) {
     _isEmpty = isEmpty;
     notifyListeners();
+  }
+
+  @override
+  void getStepRegistration() {
+    _changeLoadingStatus(true);
+    getStepUseCase.execute(
+      success: (step) {
+        _stepNumber = 3;
+        buildTimeline();
+      },
+      failure: (error) {
+        onFailureGetStepRegistration?.call(error.description);
+        _changeLoadingStatus(false);
+      },
+    );
   }
 }
