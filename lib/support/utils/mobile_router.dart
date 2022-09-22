@@ -42,11 +42,7 @@ class MobileRouter {
       return TaxesFactory.taxDetails(id);
     },
 
-    RegistrationStepsViewController.route: (context) {
-      final stepNumber = ModalRoute.of(context).settings.arguments as int;
-
-      return MenuFactory.registrationSteps(stepNumber: stepNumber);
-    },
+    RegistrationStepsViewController.route: (context) => MenuFactory.registrationSteps(),
 
     BillingMonthViewController.route: (context) {
       final url = ModalRoute.of(context).settings.arguments as String;
