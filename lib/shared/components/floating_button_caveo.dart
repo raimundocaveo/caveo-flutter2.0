@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../support/styles/application_colors.dart';
+import '../../support/utils/subscription_manage.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../models/servico_model.dart';
 import '../models/tipo_model.dart';
@@ -44,6 +45,7 @@ class FloatingButtonCaveo extends StatelessWidget {
                         label: 'Calendário',
                         icon: Icons.calendar_today_outlined,
                         callback: () async {
+                          SubscriptionManage.stepPage(context);
                           final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                           if (checkHasEmpresaSet) {
                             await Navigator.pushReplacement(
@@ -65,6 +67,7 @@ class FloatingButtonCaveo extends StatelessWidget {
                         label: 'Registrar serviço',
                         icon: CaveoIcons.clientes,
                         callback: () async {
+                          SubscriptionManage.stepPage(context);
                           final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                           if (checkHasEmpresaSet) {
                             await Navigator.pushReplacement(
@@ -78,6 +81,7 @@ class FloatingButtonCaveo extends StatelessWidget {
                         label: 'Emitir nota fiscal',
                         icon: CaveoIcons.money,
                         callback: () async {
+                          SubscriptionManage.stepPage(context);
                           final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                           if (checkHasEmpresaSet) {
                             await Navigator.pushReplacement(

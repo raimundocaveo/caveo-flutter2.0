@@ -1,7 +1,9 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/subscription/subscription_view_controller.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -220,7 +222,16 @@ class LoginState extends State<Login> {
             }
           }
         });
-      } on Exception catch (_) {
+      } on DioError catch (error) {
+        final isSubscriptionActive = error.response.data['isSubscriptionActive'];
+
+        if (isSubscriptionActive == false) {
+          await Navigator.pushNamedAndRemoveUntil(context, SubscriptionViewController.route, ModalRoute.withName('/'));
+          setState(() {
+            loginProgress = false;
+          });
+          return;
+        }
         await authService.verifyEmail(email).then((res) {
           if (res) {
             _showUserDontExist();
