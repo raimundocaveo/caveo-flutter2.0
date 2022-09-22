@@ -6,9 +6,9 @@ import '../utils/constants.dart';
 
 class EmptyPlaceholder extends StatelessWidget {
   final String message;
-  final bool subscription;
+  final bool isSubscription;
 
-  const EmptyPlaceholder({Key key, @required this.message, this.subscription}) : super(key: key);
+  const EmptyPlaceholder({Key key, @required this.message, this.isSubscription}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class EmptyPlaceholder extends StatelessWidget {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          subscription == true ? SvgPicture.asset(Constants.subscriptionPath) : Image.asset(Constants.imgEmpytListPath),
+          isSubscription ? SvgPicture.asset(Constants.subscriptionPath) : Image.asset(Constants.imgEmpytListPath),
           const SizedBox(height: 24),
           Text(
             message,
