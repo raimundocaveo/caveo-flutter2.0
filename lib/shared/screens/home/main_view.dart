@@ -5,6 +5,7 @@ import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../../support/utils/subscription_manage.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
@@ -73,6 +74,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     InkWell(
                       child: const UserProfileWidget(expanded: false),
                       onTap: () {
+                        SubscriptionManage.stepPage(context);
                         Navigator.pushNamed(context, ProfilePage.route);
                         CheckFunctions.logoutUserIfNotAuthenticated(context);
                       },
@@ -89,6 +91,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                               icon: CaveoIcons.servicos,
                               description: 'Serviços',
                               onPressed: () async {
+                                SubscriptionManage.stepPage(context);
                                 final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                                 if (checkHasCompanySet) {
                                   await Navigator.push(
@@ -102,6 +105,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                               icon: CaveoIcons.faturar,
                               description: 'Notas Fiscais',
                               onPressed: () async {
+                                SubscriptionManage.stepPage(context);
                                 final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                                 if (checkHasCompanySet) {
                                   await Navigator.push(
@@ -116,6 +120,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             description: 'Impostos',
                             taxesCount: true,
                             onPressed: () async {
+                              SubscriptionManage.stepPage(context);
                               final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
 
                               if (checkHasCompanySet) {

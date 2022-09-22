@@ -4,18 +4,25 @@ import '../support/utils/localize.dart';
 
 class ServerError {
   final String _error;
+  final bool _isSubscriptionActive;
   final List<String> _errors;
 
-  ServerError({String error, List<String> errors})
+  ServerError({String error, List<String> errors, bool isSubscriptionActive})
       : _error = error,
-        _errors = errors;
+        _errors = errors,
+        _isSubscriptionActive = isSubscriptionActive;
 
   ServerError.fromMap(Map<String, dynamic> map)
       : _error = map['error'],
+        _isSubscriptionActive = map['isSubscriptionActive'],
         _errors = List<String>.from(map['errors']?.map((error) => error as String) ?? []);
 
   String get description {
     return _error ?? _errors?.join(', ') ?? Localize.instance.l10n.requestError;
+  }
+
+  bool get isSubscriptionActive {
+    return _isSubscriptionActive;
   }
 }
 
