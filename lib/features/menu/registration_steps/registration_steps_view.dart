@@ -6,15 +6,33 @@ import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
+import 'components/ripple.dart';
+import 'registration_steps_view_model.dart';
 
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   PdfController get controller;
+  List<StageRegistration> get steps;
+  int get stageNumber;
 }
 
 class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
   const RegistrationStepsView({Key key, this.viewModel}) : super(key: key);
+
+  List<Widget> get _steps {
+    var count = 0;
+    final widget = viewModel.steps.map((e) {
+      count++;
+      return Step(
+        label: e.title,
+        state: e.state,
+        isFinal: count == 7 ? true : false,
+      );
+    }).toList();
+
+    return widget;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +65,7 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
             decoration: BoxDecorationApp.containerTopRounded,
             height: double.maxFinite,
             width: double.maxFinite,
-            child: CustomPaint(painter: CurvePainter()),
+            child: CustomPaint(painter: CurveBackground()),
           ),
           SingleChildScrollView(
             child: Padding(
@@ -65,21 +83,7 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
                   Stack(
                     alignment: Alignment.center,
                     children: [
-                      CustomPaint(
-                        painter: DrawDottedhorizontalline(),
-                        size: const Size(558, 508),
-                      ),
-                      Column(
-                        children: const [
-                          Step(label: 'Coleta de documentos e emissão de certificado PF'),
-                          Step(label: 'CNPJ aberto'),
-                          Step(label: 'Inicio do processo de regularização do CNPJ'),
-                          Step(label: 'Emissão de certificado PJ'),
-                          Step(label: 'Cadastro da empresa do CRM'),
-                          Step(label: 'Cadastro da empresa no hospital'),
-                          Step(label: 'Inicio do processo de regularização do CNPJ'),
-                        ],
-                      ),
+                      Column(children: _steps),
                     ],
                   )
                 ],
@@ -93,12 +97,23 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
 }
 
 class Step extends StatelessWidget {
+  final bool isFinal;
+  final bool isDisable;
+  final StageState state;
   final String label;
 
   const Step({
     Key key,
     this.label,
+    this.isFinal = false,
+    this.isDisable = true,
+    this.state,
   }) : super(key: key);
+
+  Color _selectColor(Color color) {
+    if (state == StageState.notCompleted) return color.withOpacity(0.2);
+    return color;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -106,14 +121,21 @@ class Step extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 16),
       child: Row(
         children: [
-          CustomPaint(painter: CirclePainter()),
+          Column(
+            children: [
+              Ripples(state: state),
+              CustomPaint(painter: DrawDottedhorizontalline(isFinal: isFinal)),
+            ],
+          ),
           Container(
             width: 20,
           ),
-          const Icon(
-            Icons.star_border,
+          Icon(
+            Icons.text_snippet_outlined,
             size: 50,
-            color: ApplicationColors.baseBlue01,
+            color: _selectColor(
+              ApplicationColors.baseBlue01,
+            ),
           ),
           Flexible(
             child: Container(
@@ -137,7 +159,7 @@ class Step extends StatelessWidget {
   }
 }
 
-class CurvePainter extends CustomPainter {
+class CurveBackground extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
@@ -148,7 +170,6 @@ class CurvePainter extends CustomPainter {
 
     path.moveTo(0, size.height * 0.4);
     path.quadraticBezierTo(size.width * 0.25, size.height * 0.77, size.width * 1, size.height * 0.6);
-    //path.quadraticBezierTo(size.width * 0.75, size.height * 0.9, size.width * 1, size.height * 0.55);
 
     path.lineTo(size.width, size.height);
     path.lineTo(0, size.height);
@@ -162,36 +183,20 @@ class CurvePainter extends CustomPainter {
   }
 }
 
-class CirclePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = Colors.lightGreen;
-
-    canvas.drawCircle(Offset.zero, 8, paint);
-  }
-
-  @override
-  bool shouldRepaint(CustomPainter oldDelegate) {
-    return true;
-  }
-}
-
 class DrawDottedhorizontalline extends CustomPainter {
-  Paint _paint;
-  DrawDottedhorizontalline() {
-    _paint = Paint();
-    _paint.color = Colors.black26; //dots color
-    _paint.strokeWidth = 4; //dots thickness
-    _paint.strokeCap = StrokeCap.round; //dots corner edges
-  }
+  final bool isFinal;
+  final Icon icon;
+  DrawDottedhorizontalline({this.icon, this.isFinal = false});
 
   @override
   void paint(Canvas canvas, Size size) {
-    for (var i = -0.0; i < size.height; i += 12) {
-      // 15 is space between dots
-      if (i % 2 == 0) {
-        canvas.drawCircle(Offset(0.0, i), 3, _paint);
-        // canvas.drawLine(Offset(0.0, i), Offset(0.0, i + 8), _paint);
+    final paint = Paint()
+      ..color = Colors.black26
+      ..strokeWidth = 15;
+
+    if (!isFinal) {
+      for (var i = 0.0; i < 40; i += 15) {
+        canvas.drawCircle(Offset(0.0, i + 12), 3, paint);
       }
     }
   }
