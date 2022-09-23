@@ -12,17 +12,20 @@ class EmptyPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        isSubscription ? SvgPicture.asset(Constants.subscriptionPath) : Image.asset(Constants.imgEmptyListPath),
-        const SizedBox(height: 24),
-        Text(
-          message,
-          textAlign: TextAlign.center,
-          style: ApplicationTypography.label6sp,
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 32),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          isSubscription ? SvgPicture.asset(Constants.subscriptionPath) : Image.asset(Constants.imgEmptyListPath),
+          const SizedBox(height: 24),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: ApplicationTypography.label6sp,
+          ),
+        ],
+      ),
     );
   }
 }

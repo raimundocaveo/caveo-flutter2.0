@@ -58,9 +58,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   final GetStepUseCaseProtocol getStepUseCase;
 
-  RegistrationStepsViewModel({
-    this.getStepUseCase,
-  });
+  RegistrationStepsViewModel({this.getStepUseCase});
 
   @override
   bool get isEmpty => _isEmpty ?? false;
@@ -71,7 +69,6 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   @override
   List<StageRegistration> get steps => stepsObj;
 
-  @override
   void buildTimeline() {
     if (_stepNumber == 0) {
       _changeEmptyState(true);
@@ -97,7 +94,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
           state: StageState.notCompleted,
         ));
       } else {
-        if (count == 7) {
+        if (count == mock.length) {
           stepsObj.add(StageRegistration(
             title: element.title,
             iconName: element.iconName,

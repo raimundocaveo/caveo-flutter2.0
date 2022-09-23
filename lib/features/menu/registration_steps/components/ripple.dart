@@ -5,19 +5,16 @@ import 'package:flutter/material.dart';
 enum StageState { concluded, working, notCompleted }
 
 class Ripples extends StatefulWidget {
+  final double size;
+  final Color color;
+  final StageState state;
+
   const Ripples({
     Key key,
-    this.size = 25.0,
+    this.size,
     this.color = Colors.green,
-    this.onPressed,
     this.state = StageState.notCompleted,
   }) : super(key: key);
-
-  final double size;
-  final StageState state;
-  final Color color;
-
-  final VoidCallback onPressed;
 
   @override
   _RipplesState createState() => _RipplesState();

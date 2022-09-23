@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../shared/utils/gradients.dart';
+import '../../../support/components/custom_painter/background_paint.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
-import 'components/ripple.dart';
+import 'components/step_timeline.dart';
 import 'registration_steps_view_model.dart';
 
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   bool get isEmpty;
   bool get isLoading;
   List<StageRegistration> get steps;
+
   Future<void> onRefresh();
 }
 
@@ -22,27 +22,6 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
   final ViewModel viewModel;
 
   const RegistrationStepsView({Key key, this.viewModel}) : super(key: key);
-
-  List<Widget> get _steps {
-    var count = 0;
-    final widget = viewModel.steps.map((e) {
-      count++;
-      return Step(
-        label: e.title,
-        state: e.state,
-        icPath: e.iconName,
-        isFinal: count == 7 ? true : false,
-      );
-    }).toList();
-
-    return widget;
-  }
-
-  Widget get _selectBackgroundCurve {
-    if (viewModel.isEmpty) return null;
-
-    return CustomPaint(painter: CurveBackground());
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,14 +39,12 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
       ),
       body: Stack(
         children: [
+          Container(decoration: BoxDecorationApp.baseGradientBackground),
           Container(
-            decoration: BoxDecorationApp.baseGradientBackground,
-          ),
-          Container(
-            height: double.maxFinite,
             width: double.maxFinite,
+            height: double.maxFinite,
             decoration: BoxDecorationApp.containerTopRounded,
-            child: _selectBackgroundCurve,
+            child: CustomPaint(painter: BackgroundPaint()),
           ),
           AnimatedBuilder(
             animation: viewModel,
@@ -88,15 +65,28 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
                     return ListView(
                       padding: const EdgeInsets.symmetric(horizontal: 32),
                       children: [
-                        Container(height: 20),
-                        Text(
-                          'Processo de abertura de empresa',
-                          style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
+                        const SizedBox(height: 20),
+                        Align(
+                          child: Text(
+                            'Processo de abertura de empresa',
+                            style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
+                          ),
                         ),
-                        Container(height: 20),
+                        // const SizedBox(height: 10),
                         const Divider(),
-                        Container(height: 20),
-                        Column(children: _steps),
+                        ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: viewModel.steps.length,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (_, index) {
+                            return StepTimeline(
+                              isFinal: index == viewModel.steps.length - 1 ? true : false,
+                              label: viewModel.steps.elementAt(index).title,
+                              state: viewModel.steps.elementAt(index).state,
+                              icPath: viewModel.steps.elementAt(index).iconName,
+                            );
+                          },
+                        )
                       ],
                     );
                   },
@@ -107,123 +97,5 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
         ],
       ),
     );
-  }
-}
-
-class Step extends StatelessWidget {
-  final bool isFinal;
-  final bool isDisable;
-  final StageState state;
-  final String label;
-  final String icPath;
-
-  const Step({
-    Key key,
-    this.label,
-    this.isFinal = false,
-    this.isDisable = true,
-    this.state,
-    this.icPath,
-  }) : super(key: key);
-
-  Color _selectColor(Color color) {
-    if (state == StageState.notCompleted) return color.withOpacity(0.2);
-    return color;
-  }
-
-  TextStyle _selectTextStyle(TextStyle style) {
-    if (state == StageState.notCompleted) {
-      return style.copyWith(color: ApplicationColors.darkGray.withOpacity(0.2));
-    }
-    return style;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Row(
-        children: [
-          Column(
-            children: [
-              Ripples(state: state),
-              CustomPaint(painter: DrawDottedhorizontalline(isFinal: isFinal)),
-            ],
-          ),
-          Container(
-            width: 10,
-          ),
-          SvgPicture.asset(
-            icPath,
-            height: 35,
-            color: _selectColor(ApplicationColors.baseBlue01),
-          ),
-          Flexible(
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 40),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    label,
-                    style: _selectTextStyle(ApplicationTypography.poppinsMediumDarkGray(14)),
-                    textAlign: TextAlign.left,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class CurveBackground extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = const Color(0xffeef1f9)
-      ..strokeWidth = 15;
-
-    final path = Path();
-
-    path.moveTo(0, size.height * 0.4);
-    path.quadraticBezierTo(size.width * 0.25, size.height * 0.77, size.width * 1, size.height * 0.6);
-
-    path.lineTo(size.width, size.height);
-    path.lineTo(0, size.height);
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(CustomPainter oldDelegate) {
-    return true;
-  }
-}
-
-class DrawDottedhorizontalline extends CustomPainter {
-  final bool isFinal;
-  final Icon icon;
-  DrawDottedhorizontalline({this.icon, this.isFinal = false});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.black26
-      ..strokeWidth = 15;
-
-    if (!isFinal) {
-      for (var i = 0.0; i < 40; i += 15) {
-        canvas.drawCircle(Offset(0.0, i + 12), 3, paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(CustomPainter oldDelegate) {
-    return false;
   }
 }

@@ -6,9 +6,7 @@ import 'registration_steps_view.dart';
 
 abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProtocol {
   void Function(String error) onFailureGetStepRegistration;
-
   void getStepRegistration();
-  void buildTimeline();
 }
 
 class RegistrationStepsViewController<ViewModel extends RegistrationStepsProtocol> extends StatefulWidget {
