@@ -1,45 +1,6 @@
-import '../../../support/utils/constants.dart';
 import '../use_cases/get_step_use_case.dart';
-import 'components/ripple.dart';
+import 'mock/timeline_data.dart';
 import 'registration_steps_view_controller.dart';
-
-final List<StageRegistration> mock = [
-  StageRegistration(
-    title: 'Coleta de documentos e emissão de certificado PF',
-    iconName: Constants.icPages,
-    state: StageState.concluded,
-  ),
-  StageRegistration(
-    title: 'CNPJ aberto',
-    iconName: Constants.icCertificate,
-    state: StageState.concluded,
-  ),
-  StageRegistration(
-    title: 'Inicio do processo de regularização do CNPJ',
-    iconName: Constants.icMagnifier,
-    state: StageState.working,
-  ),
-  StageRegistration(
-    title: 'Protocolo do cadastro da empresa no CRM',
-    iconName: Constants.icCheckPage,
-    state: StageState.notCompleted,
-  ),
-  StageRegistration(
-    title: 'Cadastro da empresa no CRM',
-    iconName: Constants.icDoctor,
-    state: StageState.notCompleted,
-  ),
-  StageRegistration(
-    title: 'Cadastro da empresa no hospital',
-    iconName: Constants.icPages,
-    state: StageState.notCompleted,
-  ),
-  StageRegistration(
-    title: 'Empresa regularizada',
-    iconName: Constants.icTodo,
-    state: StageState.notCompleted,
-  ),
-];
 
 class StageRegistration {
   String title;
@@ -48,6 +9,8 @@ class StageRegistration {
 
   StageRegistration({this.title, this.iconName, this.state});
 }
+
+enum StageState { concluded, working, notCompleted }
 
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   int _stepNumber = 0;
@@ -78,32 +41,32 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     }
     var count = 0;
 
-    for (var element in mock) {
+    for (var element in TimelineData.data) {
       count++;
 
       if (count < _stepNumber) {
         stepsObj.add(StageRegistration(
-          title: element.title,
-          iconName: element.iconName,
+          title: element['title'],
+          iconName: element['iconName'],
           state: StageState.concluded,
         ));
       } else if (count > _stepNumber) {
         stepsObj.add(StageRegistration(
-          title: element.title,
-          iconName: element.iconName,
+          title: element['title'],
+          iconName: element['iconName'],
           state: StageState.notCompleted,
         ));
       } else {
-        if (count == mock.length) {
+        if (count == TimelineData.data.length) {
           stepsObj.add(StageRegistration(
-            title: element.title,
-            iconName: element.iconName,
+            title: element['title'],
+            iconName: element['iconName'],
             state: StageState.concluded,
           ));
         } else {
           stepsObj.add(StageRegistration(
-            title: element.title,
-            iconName: element.iconName,
+            title: element['title'],
+            iconName: element['iconName'],
             state: StageState.working,
           ));
         }

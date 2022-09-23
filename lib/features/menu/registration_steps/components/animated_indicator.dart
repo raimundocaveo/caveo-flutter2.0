@@ -2,14 +2,14 @@ import 'dart:math' as math show sin, pi, sqrt;
 
 import 'package:flutter/material.dart';
 
-enum StageState { concluded, working, notCompleted }
+import '../registration_steps_view_model.dart';
 
-class Ripples extends StatefulWidget {
+class AnimatedIndicator extends StatefulWidget {
   final double size;
   final Color color;
   final StageState state;
 
-  const Ripples({
+  const AnimatedIndicator({
     Key key,
     this.size,
     this.color = Colors.green,
@@ -17,10 +17,10 @@ class Ripples extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _RipplesState createState() => _RipplesState();
+  _AnimatedIndicatorState createState() => _AnimatedIndicatorState();
 }
 
-class _RipplesState extends State<Ripples> with TickerProviderStateMixin {
+class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProviderStateMixin {
   AnimationController _controller;
 
   @override
@@ -42,38 +42,13 @@ class _RipplesState extends State<Ripples> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  Widget get _checkWidget {
-    if (widget.state == StageState.concluded) {
-      return const Icon(
-        Icons.check,
-        color: Colors.white,
-        size: 12,
-      );
-    }
-    return null;
-  }
+  Widget get _icon {
+    if (widget.state != StageState.concluded) return null;
 
-  Widget _icon() {
-    return Center(
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(widget.size),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              colors: <Color>[widget.color, Colors.green],
-            ),
-          ),
-          child: ScaleTransition(
-            scale: Tween(begin: 0.95, end: 1.0).animate(
-              CurvedAnimation(
-                parent: _controller,
-                curve: const _PulsateCurve(),
-              ),
-            ),
-            child: _checkWidget,
-          ),
-        ),
-      ),
+    return const Icon(
+      Icons.check,
+      size: 12,
+      color: Colors.white,
     );
   }
 
@@ -88,21 +63,9 @@ class _RipplesState extends State<Ripples> with TickerProviderStateMixin {
       child: SizedBox(
         width: widget.size,
         height: widget.size,
-        child: _icon(),
+        child: Center(child: _icon),
       ),
     );
-  }
-}
-
-class _PulsateCurve extends Curve {
-  const _PulsateCurve();
-
-  @override
-  double transform(double t) {
-    if (t == 0 || t == 1) {
-      return 0.01;
-    }
-    return math.sin(t * math.pi);
   }
 }
 
@@ -152,18 +115,4 @@ class _CirclePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CirclePainter oldDelegate) => true;
-}
-
-class CirclePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = Colors.lightGreen;
-
-    canvas.drawCircle(Offset.zero, 10, paint);
-  }
-
-  @override
-  bool shouldRepaint(CustomPainter oldDelegate) {
-    return true;
-  }
 }

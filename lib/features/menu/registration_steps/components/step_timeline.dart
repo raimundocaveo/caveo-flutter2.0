@@ -4,7 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../support/components/custom_painter/vertical_dotted_line.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
-import 'ripple.dart';
+import '../registration_steps_view_model.dart';
+import 'animated_indicator.dart';
 
 class StepTimeline extends StatelessWidget {
   final bool isFinal;
@@ -33,7 +34,7 @@ class StepTimeline extends StatelessWidget {
         children: [
           Column(
             children: [
-              Ripples(
+              AnimatedIndicator(
                 size: 25,
                 state: state,
               ),
