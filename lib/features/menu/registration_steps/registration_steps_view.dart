@@ -68,7 +68,7 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
                         const SizedBox(height: 20),
                         Align(
                           child: Text(
-                            'Processo de abertura de empresa',
+                            l10n.companyOpeningProcessTitle,
                             style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
                           ),
                         ),
