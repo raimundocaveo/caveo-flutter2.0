@@ -4,6 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../support/components/custom_painter/vertical_dotted_line.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
+// ignore: unused_import
+import '../../../../support/utils/constants.dart';
 import '../models/stage_registration.dart';
 import 'animated_indicator.dart';
 
