@@ -1,8 +1,8 @@
-import 'dart:math' as math show sin, pi, sqrt;
+import 'dart:math' as math show sqrt;
 
 import 'package:flutter/material.dart';
 
-import '../registration_steps_view_model.dart';
+import '../models/stage_registration.dart';
 
 class AnimatedIndicator extends StatefulWidget {
   final double size;

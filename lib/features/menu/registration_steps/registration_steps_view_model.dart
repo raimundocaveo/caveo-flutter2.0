@@ -1,16 +1,7 @@
 import '../use_cases/get_step_use_case.dart';
 import 'mock/timeline.dart';
+import 'models/stage_registration.dart';
 import 'registration_steps_view_controller.dart';
-
-class StageRegistration {
-  String title;
-  String iconName;
-  StageState state;
-
-  StageRegistration({this.title, this.iconName, this.state});
-}
-
-enum StageState { concluded, working, notCompleted }
 
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   int _stepNumber = 0;

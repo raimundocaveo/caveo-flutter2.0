@@ -1,5 +1,5 @@
 class StepRegistration {
   int position;
 
-  StepRegistration.fromJson(Map<String, dynamic> map) : position = map['enterpriseOpeningProcess'];
+  StepRegistration.fromMap(Map<String, dynamic> map) : position = map['enterpriseOpeningProcess'];
 }

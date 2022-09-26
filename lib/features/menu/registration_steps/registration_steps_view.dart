@@ -8,7 +8,7 @@ import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
 import 'components/step_timeline.dart';
-import 'registration_steps_view_model.dart';
+import 'models/stage_registration.dart';
 
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   bool get isEmpty;

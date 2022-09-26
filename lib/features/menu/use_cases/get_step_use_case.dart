@@ -21,7 +21,7 @@ class GetStepUseCase extends GetStepUseCaseProtocol {
     routes.getStep(
       success: (result) {
         try {
-          final step = StepRegistration.fromJson(result);
+          final step = StepRegistration.fromMap(result);
 
           success?.call(step);
         } on Error catch (error) {
