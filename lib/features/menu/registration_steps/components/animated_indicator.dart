@@ -2,6 +2,7 @@ import 'dart:math' as math show sqrt;
 
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/application_colors.dart';
 import '../models/stage_registration.dart';
 
 class AnimatedIndicator extends StatefulWidget {
@@ -12,7 +13,7 @@ class AnimatedIndicator extends StatefulWidget {
   const AnimatedIndicator({
     Key key,
     this.size,
-    this.color = Colors.green,
+    this.color = ApplicationColors.green,
     this.state = StageState.notCompleted,
   }) : super(key: key);
 
@@ -48,7 +49,7 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
     return const Icon(
       Icons.check,
       size: 12,
-      color: Colors.white,
+      color: ApplicationColors.white,
     );
   }
 
