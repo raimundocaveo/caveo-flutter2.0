@@ -13,8 +13,8 @@ import 'registration_steps_view_model.dart';
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   bool get isEmpty;
   bool get isLoading;
-  List<StageRegistration> get steps;
-
+  List<StageRegistration> get timelineStages;
+  bool checkFinalPosition(int index);
   Future<void> onRefresh();
 }
 
@@ -72,18 +72,17 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
                             style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
                           ),
                         ),
-                        // const SizedBox(height: 10),
                         const Divider(),
                         ListView.builder(
                           shrinkWrap: true,
-                          itemCount: viewModel.steps.length,
+                          itemCount: viewModel.timelineStages.length,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (_, index) {
                             return StepTimeline(
-                              isFinal: index == viewModel.steps.length - 1 ? true : false,
-                              label: viewModel.steps.elementAt(index).title,
-                              state: viewModel.steps.elementAt(index).state,
-                              icPath: viewModel.steps.elementAt(index).iconName,
+                              isFinal: viewModel.checkFinalPosition(index),
+                              label: viewModel.timelineStages.elementAt(index).title,
+                              state: viewModel.timelineStages.elementAt(index).state,
+                              icPath: viewModel.timelineStages.elementAt(index).iconName,
                             );
                           },
                         )

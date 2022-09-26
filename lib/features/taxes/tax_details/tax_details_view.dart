@@ -139,37 +139,38 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
               child: Container(
                 decoration: BoxDecorationApp.containerTopRounded,
                 child: AnimatedBuilder(
-                    animation: widget.viewModel,
-                    builder: (_, __) {
-                      if (widget.viewModel.isLoading) return const LoadingPlaceholder();
-                      return Column(
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: _buildInformations(context),
+                  animation: widget.viewModel,
+                  builder: (_, __) {
+                    if (widget.viewModel.isLoading) return const LoadingPlaceholder();
+                    return Column(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: _buildInformations(context),
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              const Spacer(flex: 4),
+                              _confirmPaymentWidget,
+                              const SizedBox(height: 4),
+                              const Spacer(),
+                              _generateBillTicketWidget,
+                              const SizedBox(height: 4),
+                              const Spacer(),
+                              _copyBillCodeWidget,
+                              const SizedBox(height: 4),
+                              const Spacer(),
+                              _reissueBillTicketWidget,
+                              const SizedBox(height: 4),
+                            ],
                           ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                const Spacer(flex: 4),
-                                _confirmPaymentWidget,
-                                const SizedBox(height: 4),
-                                const Spacer(),
-                                _generateBillTicketWidget,
-                                const SizedBox(height: 4),
-                                const Spacer(),
-                                _copyBillCodeWidget,
-                                const SizedBox(height: 4),
-                                const Spacer(),
-                                _reissueBillTicketWidget,
-                                const SizedBox(height: 4),
-                              ],
-                            ),
-                          ),
-                        ],
-                      );
-                    }),
+                        ),
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
           ),

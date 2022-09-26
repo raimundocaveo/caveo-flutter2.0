@@ -1,4 +1,4 @@
-class TimelineData {
+class Timeline {
   static const List<Map> data = [
     {
       'title': 'Coleta de documentos e emissão de certificado PF',

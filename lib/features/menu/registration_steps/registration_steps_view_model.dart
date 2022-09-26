@@ -1,5 +1,5 @@
 import '../use_cases/get_step_use_case.dart';
-import 'mock/timeline_data.dart';
+import 'mock/timeline.dart';
 import 'registration_steps_view_controller.dart';
 
 class StageRegistration {
@@ -16,8 +16,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   int _stepNumber = 0;
   bool _isEmpty;
   bool _isLoading;
-
-  List<StageRegistration> stepsObj = [];
+  List<StageRegistration> stages = [];
 
   final GetStepUseCaseProtocol getStepUseCase;
 
@@ -30,59 +29,48 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   bool get isLoading => _isLoading ?? false;
 
   @override
-  List<StageRegistration> get steps => stepsObj;
+  List<StageRegistration> get timelineStages => stages;
 
-  void buildTimeline() {
+  void _buildTimeline() {
+    var count = 0;
+
     if (_stepNumber == 0) {
       _changeEmptyState(true);
       _changeLoadingStatus(false);
 
       return;
     }
-    var count = 0;
 
-    for (var element in TimelineData.data) {
+    for (var element in Timeline.data) {
       count++;
 
       if (count < _stepNumber) {
-        stepsObj.add(StageRegistration(
+        stages.add(StageRegistration(
           title: element['title'],
           iconName: element['iconName'],
           state: StageState.concluded,
         ));
       } else if (count > _stepNumber) {
-        stepsObj.add(StageRegistration(
+        stages.add(StageRegistration(
           title: element['title'],
           iconName: element['iconName'],
           state: StageState.notCompleted,
         ));
+      } else if (count == Timeline.data.length) {
+        stages.add(StageRegistration(
+          title: element['title'],
+          iconName: element['iconName'],
+          state: StageState.concluded,
+        ));
       } else {
-        if (count == TimelineData.data.length) {
-          stepsObj.add(StageRegistration(
-            title: element['title'],
-            iconName: element['iconName'],
-            state: StageState.concluded,
-          ));
-        } else {
-          stepsObj.add(StageRegistration(
-            title: element['title'],
-            iconName: element['iconName'],
-            state: StageState.working,
-          ));
-        }
+        stages.add(StageRegistration(
+          title: element['title'],
+          iconName: element['iconName'],
+          state: StageState.working,
+        ));
       }
     }
     _changeLoadingStatus(false);
-  }
-
-  void _changeLoadingStatus(bool isLoading) {
-    _isLoading = isLoading;
-    notifyListeners();
-  }
-
-  void _changeEmptyState(bool isEmpty) {
-    _isEmpty = isEmpty;
-    notifyListeners();
   }
 
   @override
@@ -90,8 +78,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     _changeLoadingStatus(true);
     getStepUseCase.execute(
       success: (step) {
-        _stepNumber = step.step;
-        buildTimeline();
+        _stepNumber = step.position;
+        _buildTimeline();
       },
       failure: (error) {
         onFailureGetStepRegistration?.call(error.description);
@@ -102,7 +90,22 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   Future<void> onRefresh() async {
-    stepsObj.clear();
+    stages.clear();
     getStepRegistration();
+  }
+
+  @override
+  bool checkFinalPosition(int index) {
+    return stages.length - 1 == index;
+  }
+
+  void _changeLoadingStatus(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void _changeEmptyState(bool isEmpty) {
+    _isEmpty = isEmpty;
+    notifyListeners();
   }
 }
