@@ -12,8 +12,9 @@ class EmptyPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 32),
+      child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           isSubscription ? SvgPicture.asset(Constants.subscriptionPath) : Image.asset(Constants.imgEmptyListPath),

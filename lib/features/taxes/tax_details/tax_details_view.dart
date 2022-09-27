@@ -134,16 +134,15 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
               color: ApplicationColors.white,
             ),
           ),
-          AnimatedBuilder(
-            animation: widget.viewModel,
-            builder: (_, __) {
-              if (widget.viewModel.isLoading) return const LoadingPlaceholder();
-
-              return SafeArea(
-                child: DefaultScrollView(
-                  child: Container(
-                    decoration: BoxDecorationApp.containerTopRounded,
-                    child: Column(
+          SafeArea(
+            child: DefaultScrollView(
+              child: Container(
+                decoration: BoxDecorationApp.containerTopRounded,
+                child: AnimatedBuilder(
+                  animation: widget.viewModel,
+                  builder: (_, __) {
+                    if (widget.viewModel.isLoading) return const LoadingPlaceholder();
+                    return Column(
                       children: [
                         Expanded(
                           flex: 2,
@@ -169,11 +168,11 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
                           ),
                         ),
                       ],
-                    ),
-                  ),
+                    );
+                  },
                 ),
-              );
-            },
+              ),
+            ),
           ),
         ],
       ),

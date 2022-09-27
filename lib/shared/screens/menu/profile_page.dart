@@ -58,7 +58,7 @@ class _ProfilePageState extends State<ProfilePage> {
   final List<dynamic> menuItens = [
     {'label': 'Minha conta', 'icon': Icons.person_sharp, 'menu': Menu.MEUSDADOS},
     {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
-    {'label': 'Situação cadastral', 'icon': Icons.security_update_good, 'menu': Menu.registrationSteps},
+    {'label': 'Abertura de empresa', 'icon': Icons.security_update_good, 'menu': Menu.registrationSteps},
     {'label': 'Dados bancários', 'icon': Icons.attach_money, 'menu': Menu.DADOSBANCARIOS},
     {'label': 'Meus Documentos', 'icon': Icons.folder, 'menu': Menu.WALLETUSER},
     {'label': 'Documentos da empresa', 'icon': Icons.folder, 'menu': Menu.WALLETEENTERPRISE},
@@ -151,7 +151,7 @@ class _ProfilePageState extends State<ProfilePage> {
         await Navigator.pushNamed(
           context,
           RegistrationStepsViewController.route,
-          arguments: myself.urlPdfCadastralStatus,
+          arguments: myself.cadastralStatus,
         );
         break;
     }

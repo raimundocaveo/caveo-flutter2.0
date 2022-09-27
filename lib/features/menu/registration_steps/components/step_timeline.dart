@@ -1,0 +1,84 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/svg.dart';
+
+import '../../../../support/components/custom_painter/vertical_dotted_line.dart';
+import '../../../../support/styles/application_colors.dart';
+import '../../../../support/styles/application_typography.dart';
+// ignore: unused_import
+import '../../../../support/utils/constants.dart';
+import '../models/stage_registration.dart';
+import 'animated_indicator.dart';
+
+class StepTimeline extends StatelessWidget {
+  final bool isFinal;
+  final String label;
+  final String icPath;
+  final StageState state;
+
+  const StepTimeline({
+    Key key,
+    this.label,
+    this.state,
+    this.icPath,
+    this.isFinal = false,
+  }) : super(key: key);
+
+  Widget get _drawVerticalLine {
+    if (isFinal) return Container();
+    return CustomPaint(painter: VerticalDottedLine());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Row(
+        children: [
+          Column(
+            children: [
+              AnimatedIndicator(
+                size: 25,
+                state: state,
+              ),
+              _drawVerticalLine,
+            ],
+          ),
+          const SizedBox(width: 10),
+          SvgPicture.asset(
+            icPath,
+            height: 35,
+            color: _selectColor(ApplicationColors.baseBlue01),
+          ),
+          Flexible(
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 55),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.left,
+                    style: _selectTextStyle(ApplicationTypography.poppinsMediumDarkGray(14)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Color _selectColor(Color color) {
+    if (state == StageState.notCompleted) return color.withOpacity(0.2);
+    return color;
+  }
+
+  TextStyle _selectTextStyle(TextStyle style) {
+    if (state == StageState.notCompleted) {
+      return style.copyWith(color: ApplicationColors.darkGray.withOpacity(0.2));
+    }
+    return style;
+  }
+}
