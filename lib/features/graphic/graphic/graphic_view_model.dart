@@ -41,7 +41,7 @@ class GraphicViewModel extends GraphicProtocol {
   }
 
   @override
-  String dateCurrentt() {
+  String dateCurrent() {
     return DateFormatUtils.yM(_month.toIso8601String());
   }
 

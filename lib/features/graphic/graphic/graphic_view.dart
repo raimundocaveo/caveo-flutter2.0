@@ -10,7 +10,7 @@ abstract class GraphicViewModeProtocol extends ChangeNotifier {
   void didTap();
   bool get isLoading;
   double getAmount(int index);
-  String dateCurrentt();
+  String dateCurrent();
 }
 
 class GraphicView extends StatelessWidget {
@@ -50,7 +50,7 @@ class GraphicView extends StatelessWidget {
                             onTap: viewModel.didTap,
                           ),
                           const SizedBox(width: 8),
-                          Text(viewModel.dateCurrentt(), style: ApplicationTypography.labelGraphicDate),
+                          Text(viewModel.dateCurrent(), style: ApplicationTypography.labelGraphicDate),
                         ],
                       )
                     ],
