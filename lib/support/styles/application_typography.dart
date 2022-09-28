@@ -388,4 +388,11 @@ class ApplicationTypography {
     color: Color(0xffffffff),
     fontSize: 14,
   );
+
+  static const TextStyle labelGraphicDate = TextStyle(
+    fontFamily: 'Segoe',
+    fontWeight: FontWeight.w600,
+    color: Color(0xFF003897),
+    fontSize: 14,
+  );
 }

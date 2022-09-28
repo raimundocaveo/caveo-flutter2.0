@@ -79,11 +79,11 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
   }
 
   Widget _buildFilterLabel(AnalyticsFilterProvider filter) {
-    const filterColor = const Color(0xFF003897);
+    const filterColor = Color(0xFF003897);
     final range = DateFilterModel.from(filter.start, filter.end);
     return Row(
       children: [
-        Icon(
+        const Icon(
           CaveoIcons.calendar,
           size: 16,
           color: filterColor,
@@ -98,7 +98,7 @@ class _FaturamentoDashboardCardState extends State<FaturamentoDashboardCard> {
         const SizedBox(
           width: 2,
         ),
-        Icon(
+        const Icon(
           Icons.arrow_drop_down,
           size: 16,
           color: filterColor,
