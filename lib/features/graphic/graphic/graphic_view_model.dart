@@ -6,6 +6,7 @@ import '../uses_case/graphic_use_case.dart';
 import 'graphic_view_controller.dart';
 
 class GraphicViewModel extends GraphicProtocol {
+  bool _isLoading = true;
   final GraphicUseCaseProtocol useCase;
 
   final DateTime _month = DateTime.now();
@@ -15,15 +16,20 @@ class GraphicViewModel extends GraphicProtocol {
 
   @override
   void getInvoicing() {
+    _changeLoadingStatus(true);
     onGetStartGraphicMonth?.call();
     useCase.execute(
       year: _month.year.toString(),
       month: _month.month.toString(),
       success: (graphicMonth) {
         _graphicMonth = graphicMonth;
+        _changeLoadingStatus(false);
+
         onSuccessGraphicMonth?.call();
       },
       failure: (error) {
+        _changeLoadingStatus(false);
+
         onFailureGraphicMonth?.call(error.description);
       },
     );
@@ -42,5 +48,13 @@ class GraphicViewModel extends GraphicProtocol {
   @override
   void didTap() {
     getInvoicing();
+  }
+
+  @override
+  bool get isLoading => _isLoading;
+
+  void _changeLoadingStatus(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
   }
 }
