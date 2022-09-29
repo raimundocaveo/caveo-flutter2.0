@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../features/BillingChart/billing_chart_factory.dart';
+import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/styles/application_colors.dart';

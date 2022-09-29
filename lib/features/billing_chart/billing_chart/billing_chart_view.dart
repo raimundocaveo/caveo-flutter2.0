@@ -68,9 +68,15 @@ class BillingChartView extends StatelessWidget {
                       children: [
                         const Image(image: AssetImage(Constants.imCardPath)),
                         const SizedBox(height: 20),
-                        Text(viewModel.getAmount(1), style: ApplicationTypography.segoeSemiBoldDarkGray(22)),
+                        Text(
+                          viewModel.getAmount(1),
+                          style: ApplicationTypography.segoeSemiBoldDarkGray(22),
+                        ),
                         const SizedBox(height: 20),
-                        Text(l10n.billedLabel, style: ApplicationTypography.segoeSemiBoldGray(16)),
+                        Text(
+                          l10n.billedLabel,
+                          style: ApplicationTypography.segoeSemiBoldGray(16),
+                        ),
                       ],
                     ),
                     PieChart(

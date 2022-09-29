@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../api/routes/graphic_routes.dart';
+import '../../../api/routes/billing_chart_routes.dart';
 import '../../../models/graphic.dart';
 import '../../../models/server_error.dart';
 

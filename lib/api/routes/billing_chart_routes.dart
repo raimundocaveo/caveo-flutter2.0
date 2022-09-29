@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
@@ -9,7 +11,7 @@ class BillingChartRoutes extends BillingChartRoutesProtocol {
   final ApiProvider _provider = ApiProvider();
 
   @override
-  void getInvoicing({String month, String year, Success success, Failure failure}) {
+  void getInvoicing({@required String month, @required String year, Success success, Failure failure}) {
     final endpoint = Endpoint(
       method: Method.get,
       path: '/fatura/grafico-mensal?month=$month&year=$year',
