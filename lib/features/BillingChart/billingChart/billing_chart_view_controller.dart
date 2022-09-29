@@ -1,31 +1,33 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import 'graphic_view.dart';
+import '../../../support/utils/localize.dart';
+import 'billing_chart_view.dart';
 
-abstract class GraphicProtocol extends GraphicViewModeProtocol {
+abstract class BillingChartProtocol extends BillingChartViewModeProtocol {
   void getInvoicing();
   void Function() onGetStartGraphicMonth;
   void Function() onSuccessGraphicMonth;
   void Function(String error) onFailureGraphicMonth;
 }
 
-class GraphicViewController extends StatefulWidget {
-  final GraphicProtocol viewModel;
+class BillingChartViewController extends StatefulWidget {
+  final BillingChartProtocol viewModel;
 
-  const GraphicViewController({Key key, @required this.viewModel}) : super(key: key);
+  const BillingChartViewController({Key key, @required this.viewModel}) : super(key: key);
 
   @override
-  State<GraphicViewController> createState() => _GraphicViewControllerState();
+  State<BillingChartViewController> createState() => _BillingChartViewControllerState();
 }
 
-class _GraphicViewControllerState extends State<GraphicViewController> {
+class _BillingChartViewControllerState extends State<BillingChartViewController> {
   bool _isLoading = true;
 
   @override
   void initState() {
-    widget.viewModel.getInvoicing();
     _bind();
+    widget.viewModel.getInvoicing();
     super.initState();
   }
 
@@ -43,7 +45,7 @@ class _GraphicViewControllerState extends State<GraphicViewController> {
       );
     }
 
-    return GraphicView(viewModel: widget.viewModel);
+    return BillingChartView(viewModel: widget.viewModel);
   }
 
   void _bind() {
@@ -55,6 +57,12 @@ class _GraphicViewControllerState extends State<GraphicViewController> {
       if (mounted) setState(() => _isLoading = false);
     };
 
-    widget.viewModel.onFailureGraphicMonth = (error) {};
+    widget.viewModel.onFailureGraphicMonth = (error) {
+      final l10n = Localize.instance.l10n;
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
+      );
+    };
   }
 }

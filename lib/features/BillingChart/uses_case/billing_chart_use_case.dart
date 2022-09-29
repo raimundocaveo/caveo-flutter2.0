@@ -5,16 +5,16 @@ import '../../../models/graphic.dart';
 import '../../../models/server_error.dart';
 
 typedef Failure = void Function(ServerError error);
-typedef Success = void Function(List<Graphic> graphic);
+typedef Success = void Function(List<BillingChart> graphic);
 
-abstract class GraphicUseCaseProtocol {
+abstract class BillingChartUseCaseProtocol {
   void execute({String month, String year, Success success, Failure failure});
 }
 
-class GraphicUseCase extends GraphicUseCaseProtocol {
-  GraphicRoutesProtocol routes;
+class BillingChartUseCase extends BillingChartUseCaseProtocol {
+  BillingChartRoutesProtocol routes;
 
-  GraphicUseCase({@required this.routes});
+  BillingChartUseCase({@required this.routes});
 
   @override
   void execute({String month, String year, Success success, Failure failure}) {
@@ -23,7 +23,7 @@ class GraphicUseCase extends GraphicUseCaseProtocol {
       year: year,
       success: (result) {
         try {
-          final list = List<Graphic>.from(result.map((month) => Graphic.fromMap(month)));
+          final list = List<BillingChart>.from(result.map((month) => BillingChart.fromMap(month)));
 
           success?.call(list);
         } on Error catch (error) {

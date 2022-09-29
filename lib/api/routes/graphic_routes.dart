@@ -1,11 +1,11 @@
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
-abstract class GraphicRoutesProtocol {
+abstract class BillingChartRoutesProtocol {
   void getInvoicing({String month, String year, Success success, Failure failure});
 }
 
-class GraphicRoutes extends GraphicRoutesProtocol {
+class BillingChartRoutes extends BillingChartRoutesProtocol {
   final ApiProvider _provider = ApiProvider();
 
   @override

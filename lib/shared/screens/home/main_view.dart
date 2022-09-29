@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../features/graphic/graphic_factory.dart';
+import '../../../features/BillingChart/billing_chart_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/styles/application_colors.dart';
@@ -27,11 +27,14 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
+  StatefulWidget graphic;
   @override
   void initState() {
     super.initState();
     _initializeFirebaseMessaging();
+    graphic = BillingChartFactory.billingChart();
     _checkNotifications();
+
     EventTrigger.triggerEvent(event: Event.inicio);
   }
 
@@ -80,7 +83,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       },
                     ),
                     const SizedBox(height: 5.0),
-                    GraphicFactory.graphic(),
+                    graphic,
                     //Expanded(flex: 7, child: FaturamentoDashboardCard()),
                     const SizedBox(height: 20.0),
                     Expanded(
