@@ -388,4 +388,11 @@ class ApplicationTypography {
     color: Color(0xffffffff),
     fontSize: 14,
   );
+
+  static const TextStyle segoeSemiBoldBlue14 = TextStyle(
+    fontSize: 14,
+    fontFamily: 'Segoe',
+    fontWeight: FontWeight.w600,
+    color: ApplicationColors.baseBlue01,
+  );
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/styles/application_colors.dart';
@@ -13,7 +14,6 @@ import '../../icons/caveo_icons_icons.dart';
 import '../../services/notification/cloud_messaging_service.dart';
 import '../../services/notification/notification_service.dart';
 import '../../utils/check_function.dart';
-import '../dashboard/faturamento_dashboard_card.dart';
 import '../faturas/fatura_main.dart';
 import '../forms/empresa/empresa_form.dart';
 import '../menu/profile_page.dart';
@@ -27,11 +27,14 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
+  StatefulWidget billingChartWidget;
   @override
   void initState() {
     super.initState();
     _initializeFirebaseMessaging();
+    billingChartWidget = BillingChartFactory.billingChart();
     _checkNotifications();
+
     EventTrigger.triggerEvent(event: Event.inicio);
   }
 
@@ -80,7 +83,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       },
                     ),
                     const SizedBox(height: 5.0),
-                    Expanded(flex: 7, child: FaturamentoDashboardCard()),
+                    billingChartWidget,
                     const SizedBox(height: 20.0),
                     Expanded(
                       flex: 2,
