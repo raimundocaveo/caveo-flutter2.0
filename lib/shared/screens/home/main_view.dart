@@ -27,12 +27,12 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
-  StatefulWidget graphic;
+  StatefulWidget billingChartWidget;
   @override
   void initState() {
     super.initState();
     _initializeFirebaseMessaging();
-    graphic = BillingChartFactory.billingChart();
+    billingChartWidget = BillingChartFactory.billingChart();
     _checkNotifications();
 
     EventTrigger.triggerEvent(event: Event.inicio);
@@ -83,8 +83,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       },
                     ),
                     const SizedBox(height: 5.0),
-                    graphic,
-                    //Expanded(flex: 7, child: FaturamentoDashboardCard()),
+                    billingChartWidget,
                     const SizedBox(height: 20.0),
                     Expanded(
                       flex: 2,

@@ -37,6 +37,7 @@ class BillingChartView extends StatelessWidget {
           animation: viewModel,
           builder: (_, __) {
             if (viewModel.isLoading()) return const LoadingPlaceholder();
+
             return Column(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
@@ -45,7 +46,7 @@ class BillingChartView extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Text(l10n.invoicing, style: ApplicationTypography.label),
+                      Text(l10n.invoicingTitle, style: ApplicationTypography.label),
                       const SizedBox(width: 6),
                       Row(
                         children: [
@@ -54,7 +55,7 @@ class BillingChartView extends StatelessWidget {
                             onTap: viewModel.refresh,
                           ),
                           const SizedBox(width: 8),
-                          Text(viewModel.currentDate(), style: ApplicationTypography.labelGraphicDate),
+                          Text(viewModel.currentDate(), style: ApplicationTypography.segoeSemiBoldBlue14),
                         ],
                       )
                     ],
@@ -69,7 +70,7 @@ class BillingChartView extends StatelessWidget {
                         const SizedBox(height: 20),
                         Text(viewModel.getAmount(1), style: ApplicationTypography.segoeSemiBoldDarkGray(22)),
                         const SizedBox(height: 20),
-                        Text(l10n.billed, style: ApplicationTypography.segoeSemiBoldGray(16)),
+                        Text(l10n.billedLabel, style: ApplicationTypography.segoeSemiBoldGray(16)),
                       ],
                     ),
                     PieChart(
@@ -82,9 +83,15 @@ class BillingChartView extends StatelessWidget {
                       colorList: viewModel.listColors(),
                       animationDuration: const Duration(seconds: 2),
                       emptyColor: ApplicationColors.waterGray02,
-                      legendOptions: const LegendOptions(showLegends: false, showLegendsInRow: true),
+                      legendOptions: const LegendOptions(
+                        showLegends: false,
+                        showLegendsInRow: true,
+                      ),
                       chartValuesOptions: const ChartValuesOptions(
-                          decimalPlaces: 2, chartValueBackgroundColor: Colors.white, showChartValues: false),
+                        decimalPlaces: 2,
+                        showChartValues: false,
+                        chartValueBackgroundColor: Colors.white,
+                      ),
                     ),
                   ],
                 ),
@@ -95,11 +102,11 @@ class BillingChartView extends StatelessWidget {
                     children: [
                       const Legend(color: ApplicationColors.green),
                       const SizedBox(width: 8),
-                      Text(l10n.billed),
+                      Text(l10n.billedLabel),
                       const SizedBox(width: 8),
                       const Legend(color: ApplicationColors.yellow),
                       const SizedBox(width: 8),
-                      Text(l10n.notBilled)
+                      Text(l10n.notBilledLabel)
                     ],
                   ),
                 ),

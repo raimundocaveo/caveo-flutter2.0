@@ -59,7 +59,7 @@
   "companyOpeningProcessTitle" : "Processo de abertura de empresa",
   "comeBackLabel": "Voltar",
   "unsuccessfulRequest":"Aconteceu um erro na requisição, tente novamente mais tarde!",
-  "invoicing": "Faturamento",
-  "notBilled": "Não Faturados",
-  "billed": "Faturados"
+  "invoicingTitle": "Faturamento",
+  "notBilledLabel": "Não Faturados",
+  "billedLabel": "Faturados"
 }

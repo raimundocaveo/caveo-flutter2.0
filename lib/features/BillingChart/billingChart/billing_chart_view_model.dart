@@ -4,6 +4,7 @@ import '../../../models/graphic.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/styles/application_colors.dart';
+import '../../../support/utils/localize.dart';
 import '../uses_case/billing_chart_use_case.dart';
 import 'billing_chart_view_controller.dart';
 
@@ -18,7 +19,6 @@ class BillingChartViewModel extends BillingChartProtocol {
   @override
   void getInvoicing() {
     _changeLoadingStatus(true);
-    onGetStartGraphicMonth?.call();
     useCase.execute(
       year: _month.year.toString(),
       month: _month.month.toString(),
@@ -30,7 +30,6 @@ class BillingChartViewModel extends BillingChartProtocol {
       },
       failure: (error) {
         _changeLoadingStatus(false);
-        print('AQUI');
         onFailureGraphicMonth?.call(error.description);
       },
     );
@@ -63,7 +62,8 @@ class BillingChartViewModel extends BillingChartProtocol {
 
   @override
   Map dataMap() {
-    return <String, double>{'Faturado': _graphicMonth[1].amount, 'Não Faturados': _graphicMonth[0].amount};
+    final l10n = Localize.instance.l10n;
+    return <String, double>{l10n.billedLabel: _graphicMonth[1].amount, l10n.notBilledLabel: _graphicMonth[0].amount};
   }
 
   @override

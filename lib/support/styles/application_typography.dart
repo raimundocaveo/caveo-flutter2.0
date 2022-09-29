@@ -389,10 +389,10 @@ class ApplicationTypography {
     fontSize: 14,
   );
 
-  static const TextStyle labelGraphicDate = TextStyle(
+  static const TextStyle segoeSemiBoldBlue14 = TextStyle(
+    fontSize: 14,
     fontFamily: 'Segoe',
     fontWeight: FontWeight.w600,
-    color: Color(0xFF003897),
-    fontSize: 14,
+    color: ApplicationColors.baseBlue01,
   );
 }

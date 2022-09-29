@@ -7,7 +7,6 @@ import 'billing_chart_view.dart';
 
 abstract class BillingChartProtocol extends BillingChartViewModeProtocol {
   void getInvoicing();
-  void Function() onGetStartGraphicMonth;
   void Function() onSuccessGraphicMonth;
   void Function(String error) onFailureGraphicMonth;
 }
@@ -49,10 +48,6 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
   }
 
   void _bind() {
-    widget.viewModel.onGetStartGraphicMonth = () {
-      if (mounted) setState(() => _isLoading = false);
-    };
-
     widget.viewModel.onSuccessGraphicMonth = () {
       if (mounted) setState(() => _isLoading = false);
     };
