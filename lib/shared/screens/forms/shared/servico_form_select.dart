@@ -36,14 +36,6 @@ class ServicoFormSelect extends StatefulWidget {
 
 class _ServicoFormSelectState extends State<ServicoFormSelect> {
   List<Servico> selected = [];
-  Future listServices;
-
-  @override
-  void initState() {
-    super.initState();
-    final service = Provider.of<ServicoPorStatusService>(context, listen: false);
-    listServices = service.list(params: widget.queryParams ?? QueryParameters());
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,34 +64,34 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
 
   Widget listBuilder(ServicoPorStatusService service) {
     return FutureBuilder<List<Servico>>(
-        future: listServices,
-        builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
-          if (snapshot.hasData) {
-            final items = snapshot.data;
-            if (items.isNotEmpty) {
-              populateSelected(items);
-              return RefreshIndicator(
-                  onRefresh: () async {
-                    setState(() {
-                      selected = [];
-                    });
-                    service.refresh();
-                  },
-                  child: buildServicoButtonList(snapshot, service));
-            } else {
-              return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhum serviço. Você pode criar uma fatura sem serviços.',
-                onRefresh: () async {
-                  service.refresh();
-                },
-              );
-            }
-          } else {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          }
-        });
+      future: service.list(params: widget.queryParams ?? QueryParameters()),
+      builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
+        if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+
+        final items = snapshot.data;
+
+        if (items.isEmpty) {
+          return EmptyState(
+            message: 'Parece que você ainda não cadastrou nenhum serviço. Você pode criar uma fatura sem serviços.',
+            onRefresh: () async {
+              service.refresh();
+            },
+          );
+        }
+
+        populateSelected(items);
+
+        return RefreshIndicator(
+          onRefresh: () async {
+            await service.fetch(widget.queryParams);
+            setState(() {
+              selected = [];
+            });
+          },
+          child: buildServicoButtonList(snapshot, service),
+        );
+      },
+    );
   }
 
   void populateSelected(List<Servico> items) {
@@ -116,22 +108,24 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
         itemBuilder: (BuildContext context, int index) {
           final servico = items[index];
           return ServicoCheckboxButton(
-              checked: servico.selected ?? false,
-              servico: servico,
-              onPressed: (checked, value) {
-                if (DateTime.now().isAfter(DateTime.parse(servico.data))) {
-                  setState(() {
-                    servico.selected = checked;
-                    populateSelected(items);
-                  });
-                  if (widget.onSelected != null) {
-                    widget.onSelected(value);
-                  }
-                } else {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                      ToastAlerts().alertMessage(message: 'Não é possível selecionar serviços ainda não prestados.'));
+            checked: servico.selected ?? false,
+            servico: servico,
+            onPressed: (checked, value) {
+              if (DateTime.now().isAfter(DateTime.parse(servico.data))) {
+                setState(() {
+                  servico.selected = checked;
+                  populateSelected(items);
+                });
+                if (widget.onSelected != null) {
+                  widget.onSelected(value);
                 }
-              });
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  ToastAlerts().alertMessage(message: 'Não é possível selecionar serviços ainda não prestados.'),
+                );
+              }
+            },
+          );
         },
       ),
     );

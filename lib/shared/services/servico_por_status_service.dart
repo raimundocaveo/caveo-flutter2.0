@@ -9,7 +9,7 @@ class ServicoPorStatusService extends HttpEntityService<Servico> {
   @override
   Future fetch(QueryParameters params) async {
     state = await fetchLessDataBody(params: params);
-    if (state.isNotEmpty) notifyListeners();
+    notifyListeners();
   }
 
   @override

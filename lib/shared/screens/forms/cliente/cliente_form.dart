@@ -507,7 +507,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         },
         onSaved: (String value) async {
           setState(() {
-            nomeResponsavel = value;
+            nomeResponsavel = value.trim();
             validResponse = nomeResponsavel.isNotEmpty;
           });
         },
