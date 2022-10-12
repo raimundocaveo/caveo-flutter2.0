@@ -4,24 +4,24 @@ import '../../support/styles/application_typography.dart';
 import '../../support/styles/decorations/box_decorations.dart';
 
 class FormView extends StatefulWidget {
-  final Widget content;
-  final Widget bottonButton;
-  final Widget floatingActionButton;
-  final FloatingActionButtonLocation floatingActionButtonLocation;
-  final String title;
-  final String pageTitle;
-  final List<Widget> actions;
+  final Widget? content;
+  final Widget? bottonButton;
+  final Widget? floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final String? title;
+  final String? pageTitle;
+  final List<Widget>? actions;
 
-  const FormView(
-      {Key key,
-      @required this.pageTitle,
-      this.content,
-      this.title,
-      this.floatingActionButton,
-      this.floatingActionButtonLocation,
-      this.bottonButton,
-      this.actions})
-      : super(key: key);
+  const FormView({
+    super.key,
+    required this.pageTitle,
+    this.content,
+    this.title,
+    this.floatingActionButton,
+    this.floatingActionButtonLocation,
+    this.bottonButton,
+    this.actions,
+  });
 
   @override
   FormViewState createState() => FormViewState();
@@ -29,16 +29,13 @@ class FormView extends StatefulWidget {
 
 class FormViewState extends State<FormView> {
   Widget _buildTitleHeader(BuildContext context) {
-    if (widget.title != null) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 20.0, left: 24.0, right: 24.0),
-        child: Text(
-          widget.title ?? '',
-          style: ApplicationTypography.titleLogin,
-        ),
-      );
-    }
-    return Container();
+    return Padding(
+      padding: const EdgeInsets.only(top: 20.0, left: 24.0, right: 24.0),
+      child: Text(
+        widget.title ?? '',
+        style: ApplicationTypography.titleLogin,
+      ),
+    );
   }
 
   @override
@@ -56,7 +53,7 @@ class FormViewState extends State<FormView> {
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
-        title: Text(widget.pageTitle, style: ApplicationTypography.appbarText),
+        title: Text(widget.pageTitle!, style: ApplicationTypography.appbarText),
       ),
       bottomNavigationBar: widget.bottonButton,
       body: Container(
@@ -67,7 +64,7 @@ class FormViewState extends State<FormView> {
             height: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top - kToolbarHeight,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [_buildTitleHeader(context), widget.content],
+              children: [_buildTitleHeader(context), widget.content!],
             ),
           ),
         ),

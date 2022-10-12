@@ -11,9 +11,10 @@ import '../../../services/subtipo_service.dart';
 import 'servico_observacao_form.dart';
 
 class ServicoConvenioForm extends StatefulWidget {
-  const ServicoConvenioForm({Key key, this.servico}) : super(key: key);
-  final Servico servico;
+  final Servico? servico;
   final String title = 'Qual o plano de saúde?';
+
+  const ServicoConvenioForm({super.key, this.servico});
 
   @override
   ServicoConvenioFormState createState() => ServicoConvenioFormState();
@@ -35,12 +36,12 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
 
   void selected(Subtipo subtipo) {
     final tempServico = widget.servico;
-    tempServico.subtipo = subtipo;
+    tempServico!.subtipo = subtipo;
     Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
   }
 
   Widget listBuilder(SubtipoService service) {
-    final params = QueryParameters(params: {'type': widget.servico.tipo.id});
+    final params = QueryParameters(params: {'type': widget.servico!.tipo!.id});
 
     return FutureBuilder<List<Subtipo>>(
         future: service.list(params: params),
@@ -78,10 +79,10 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.separated(
         separatorBuilder: (_, __) => const Divider(),
-        itemCount: snapshot.data.length,
+        itemCount: snapshot.data!.length,
         itemBuilder: (BuildContext context, int index) {
           return ClienteButton(
-            nome: service.state[index].description,
+            nome: service.state[index].description!,
             onPressed: () {
               selected(service.state[index]);
             },

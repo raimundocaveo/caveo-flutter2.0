@@ -5,7 +5,7 @@ import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class ServicoService extends HttpEntityService<Servico> {
-  ServicoService({ApiClient client}) : super(client: client, resource: '/servico');
+  ServicoService({required ApiClient client}) : super(client: client, resource: '/servico');
 
   @override
   Servico fromJson(Map<String, dynamic> json) {
@@ -28,8 +28,8 @@ class ServicoService extends HttpEntityService<Servico> {
   }
 
   @override
-  Future<List<Servico>> list({QueryParameters params}) async {
-    if (state.isEmpty || (params != null && lastUsedParameters != null && !params.equals(lastUsedParameters))) {
+  Future<List<Servico>> list({QueryParameters? params}) async {
+    if (state.isEmpty || (params != null && !params.equals(lastUsedParameters!))) {
       final request = await prepareRequest('servico/filtros', params: params);
       final dynamic response = await client.getSimple(request);
       final List<dynamic> rawList = response.data['services'];
@@ -46,7 +46,7 @@ class ServicoService extends HttpEntityService<Servico> {
     return state;
   }
 
-  Future<List<ServicosPorMes>> fetchPorMes({QueryParameters params}) async {
+  Future<List<ServicosPorMes>> fetchPorMes({QueryParameters? params}) async {
     final request = await prepareRequest('servico/por-mes');
     final dynamic response = await client.getSimple(request);
     final List<dynamic> rawList = response.data ?? [];
@@ -55,7 +55,7 @@ class ServicoService extends HttpEntityService<Servico> {
     return rows;
   }
 
-  Future<List<Servico>> fetchRecentes({QueryParameters params}) async {
+  Future<List<Servico>> fetchRecentes({QueryParameters? params}) async {
     final request = await prepareRequest('servico/servicos-recentes');
     final dynamic response = await client.getSimple(request);
     final List<dynamic> rawList = response.data['services'];
@@ -83,7 +83,7 @@ class ServicoService extends HttpEntityService<Servico> {
     final request = await prepareRequest('servico/sugestoes');
     final response = await client.getSimple(request);
     final List<dynamic> rawList = response.data;
-    return (rawList.map((item) => SugestaoServico.fromJson(item)).toList());
+    return (rawList.map((item) => SugestaoServico.fromMap(item)).toList());
   }
 
   Future<bool> deleteSuggestionTag(int id) async {
@@ -102,7 +102,7 @@ class ServicoService extends HttpEntityService<Servico> {
     final listSuggestion = allSuggestions.map((e) => e.name);
 
     final tagNotExists = listSuggestion.fold<bool>(true, ((previousValue, element) {
-      if (element.contains(name)) return false;
+      if (element!.contains(name)) return false;
       return previousValue;
     }));
 
@@ -116,6 +116,6 @@ class ServicoService extends HttpEntityService<Servico> {
 
   Future<List<Servico>> searchServiceByClientName(String clientName) async {
     return fetchAllServices().then((value) =>
-        value.where((element) => element.cliente.name.toLowerCase().contains(clientName.toLowerCase())).toList());
+        value.where((element) => element.cliente!.name!.toLowerCase().contains(clientName.toLowerCase())).toList());
   }
 }

@@ -8,7 +8,7 @@ import 'month_item_view.dart';
 class MonthItemViewModel extends MonthItemViewModelProtocol {
   final MonthTaxesSimple monthTaxes;
 
-  MonthItemViewModel({@required this.monthTaxes});
+  MonthItemViewModel({required this.monthTaxes});
 
   @override
   String get year => monthTaxes.year.toString();

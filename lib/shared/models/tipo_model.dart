@@ -2,10 +2,10 @@ import 'model.dart';
 
 class Tipo extends Model {
   @override
-  String id;
-  String description;
-  String personKind;
-  bool isActive;
+  String? id;
+  String? description;
+  String? personKind;
+  bool? isActive;
 
   Tipo({
     this.id,

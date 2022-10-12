@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../../support/utils/subscription_manage.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
@@ -12,26 +14,28 @@ import '../../icons/caveo_icons_icons.dart';
 import '../../services/notification/cloud_messaging_service.dart';
 import '../../services/notification/notification_service.dart';
 import '../../utils/check_function.dart';
-import '../dashboard/faturamento_dashboard_card.dart';
 import '../faturas/fatura_main.dart';
 import '../forms/empresa/empresa_form.dart';
 import '../menu/profile_page.dart';
 import '../servicos/servicos_main.dart';
 
 class MainView extends StatefulWidget {
-  const MainView({Key key}) : super(key: key);
+  const MainView({super.key});
 
   @override
   MainViewState createState() => MainViewState();
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
+  StatefulWidget? billingChartWidget;
+
   @override
   void initState() {
-    super.initState();
     _initializeFirebaseMessaging();
+    billingChartWidget = BillingChartFactory.billingChart();
     _checkNotifications();
     EventTrigger.triggerEvent(event: Event.inicio);
+    super.initState();
   }
 
   void _initializeFirebaseMessaging() {
@@ -78,7 +82,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       },
                     ),
                     const SizedBox(height: 5.0),
-                    Expanded(flex: 7, child: FaturamentoDashboardCard()),
+                    billingChartWidget!,
                     const SizedBox(height: 20.0),
                     Expanded(
                       flex: 2,
@@ -86,28 +90,31 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           GradientTextButton(
-                              icon: CaveoIcons.servicos,
-                              description: 'Serviços',
-                              onPressed: () async {
-                                final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
-                                if (checkHasCompanySet) {
-                                  await Navigator.push(
-                                      context, MaterialPageRoute(builder: (context) => const ServicosMain()));
-                                } else {
-                                  await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
-                                }
-                              }),
+                            icon: CaveoIcons.servicos,
+                            description: 'Serviços',
+                            onPressed: () async {
+                              SubscriptionManage.stepPage(context);
+                              final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                              if (checkHasCompanySet) {
+                                await Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicosMain()));
+                              } else {
+                                await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
+                              }
+                            },
+                          ),
                           const SizedBox(width: 16),
                           GradientTextButton(
                               icon: CaveoIcons.faturar,
                               description: 'Notas Fiscais',
                               onPressed: () async {
+                                SubscriptionManage.stepPage(context);
                                 final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                                 if (checkHasCompanySet) {
                                   await Navigator.push(
                                       context, MaterialPageRoute(builder: (context) => const FaturaMain()));
                                 } else {
-                                  await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                                  await Navigator.push(
+                                      context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
                                 }
                               }),
                           const SizedBox(width: 16),
@@ -116,12 +123,14 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                             description: 'Impostos',
                             taxesCount: true,
                             onPressed: () async {
+                              SubscriptionManage.stepPage(context);
                               final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
 
                               if (checkHasCompanySet) {
                                 await Navigator.pushNamed(context, MonthTaxesViewController.route);
                               } else {
-                                await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                                await Navigator.push(
+                                    context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
                               }
                             },
                           ),

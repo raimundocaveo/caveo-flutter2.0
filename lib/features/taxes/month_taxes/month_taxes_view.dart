@@ -37,7 +37,7 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
 class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
-  const MonthTaxesView({Key key, @required this.viewModel}) : super(key: key);
+  const MonthTaxesView({super.key, required this.viewModel});
 
   int get _taxItemCount {
     if (viewModel.isSelectable) return viewModel.selectableTaxesViewModels.length;

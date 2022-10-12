@@ -23,51 +23,57 @@ enum FaturaStatus {
 }
 
 class FaturaStyle {
-  final String statusLabel;
-  final String statusStage;
+  final String? statusLabel;
+  final String? statusStage;
   final IconData icon;
   final Color color;
 
-  FaturaStyle({this.icon, this.color, this.statusLabel, this.statusStage});
+  FaturaStyle({
+    this.statusLabel,
+    this.statusStage,
+    required this.icon,
+    required this.color,
+  });
 }
 
 class Fatura extends Model {
-  String createdAt;
-  String updatedAt;
-  Empresa enterprise;
-  Cliente client;
-  String status;
-  String description;
-  double total;
-  String cnaeCode;
-  FormaRecebimento formaRecebimento;
-  MeioPagamento meioPagamento;
-  String issueDate;
-  String payday;
-  String observation;
-  String cancellationReason;
-  bool efetiva;
-  int servicosCount;
-  String formaRecebimentoId;
-  String enterpriseId;
-  String clientId;
-  String meioPagamentoId;
-  List<Servico> servicos;
-  String xmlFile;
-  String pdfFile;
+  String? status;
+  double? total;
+  Cliente? client;
+  String? cnaeCode;
+  String? createdAt;
+  String? updatedAt;
+  Empresa? enterprise;
+  String? description;
+  FormaRecebimento? formaRecebimento;
+  MeioPagamento? meioPagamento;
+  String? issueDate;
+  String? payday;
+  String? observation;
+  String? cancellationReason;
+  bool? efetiva;
+  int? servicosCount;
+  String? formaRecebimentoId;
+  String? enterpriseId;
+  String? clientId;
+  String? meioPagamentoId;
+  List<Servico>? servicos;
+  String? xmlFile;
+  String? pdfFile;
+  String? expectedDate;
 
   Fatura();
 
   String get dataEmissaoFormatada {
-    return DateFormatUtils.yMMMMd(issueDate);
+    return DateFormatUtils.yMMMMd(issueDate!)!;
   }
 
   String get valorServicosFormatado {
-    return CurrencyFormat.money(total);
+    return CurrencyFormat.money(total)!;
   }
 
   String get formattedCountServicos {
-    return '${servicos?.length ?? 0} serviços';
+    return '${servicos!.length} serviços';
   }
 
   bool get isFaturado {
@@ -83,7 +89,7 @@ class Fatura extends Model {
   }
 
   int get servicosLength {
-    return servicosCount ?? (servicos != null ? servicos.length : 0);
+    return servicosCount ?? (servicos != null ? servicos!.length : 0);
   }
 
   bool get isPendente {
@@ -101,7 +107,7 @@ class Fatura extends Model {
   }
 
   String get mensagemError {
-    return isError ? cancellationReason : null;
+    return 'mensagemError';
   }
 
   FaturaStatus get statusEnum {
@@ -179,7 +185,7 @@ class Fatura extends Model {
     client = json['client'] != null ? Cliente.fromJson(json['client']) : null;
     status = json['status'];
     description = json['description'];
-    total = double.tryParse(json['total'].toString());
+    total = double.tryParse(json['total'].toString())!;
     cnaeCode = json['cnaeCode'];
     xmlFile = json['xmlFile'];
     pdfFile = json['pdfFile'];
@@ -189,19 +195,20 @@ class Fatura extends Model {
     clientId = json['clientId'].toString();
     enterpriseId = json['enterpriseId'].toString();
     cancellationReason = json['cancellationReason'];
+    expectedDate = json['expectedDate'];
 
     // TODO(Tiburcio): Remover apos confirmação de que não será realmente utilizado
-    servicosCount = json['servicos_count'];
-    meioPagamentoId = json['id_meio_pagamento'].toString();
-    formaRecebimentoId = json['id_forma_recebimento'].toString();
-    meioPagamento = json['meio_pagamento'] != null ? MeioPagamento.fromJson(json['meio_pagamento']) : null;
-    formaRecebimento = json['forma_recebimento'] != null ? FormaRecebimento.fromJson(json['forma_recebimento']) : null;
+    // servicosCount = json['servicos_count'];
+    // meioPagamentoId = json['id_meio_pagamento'].toString();
+    // formaRecebimentoId = json['id_forma_recebimento'].toString();
+    // meioPagamento = json['meio_pagamento'] != null ? MeioPagamento.fromJson(json['meio_pagamento']) : null;
+    // formaRecebimento = json['forma_recebimento'] != null ? FormaRecebimento.fromJson(json['forma_recebimento'])
 
     if (json['services'] != null) {
       servicos = <Servico>[];
       json['services'].forEach((v) {
         v.addAll({'client': json['client'], 'enterprise': json['enterprise']});
-        servicos.add(Servico.fromJson(v));
+        servicos!.add(Servico.fromJson(v));
       });
     }
   }
@@ -222,16 +229,17 @@ class Fatura extends Model {
     data['cancellationReason'] = cancellationReason;
     data['pdfFile'] = pdfFile;
     data['xmlFile'] = xmlFile;
-    if (servicos != null) data['servicesIds'] = servicos.map((v) => v.id).toList();
+    data['expectedDate'] = expectedDate;
+    data['servicesIds'] = servicos!.map((v) => v.id).toList();
 
     if (enterprise != null) {
-      data['enterpriseId'] = enterprise.id;
+      data['enterpriseId'] = enterprise!.id;
     } else {
       data['enterpriseId'] = enterpriseId;
     }
 
     if (client != null) {
-      data['clientId'] = client.id;
+      data['clientId'] = client!.id;
     } else {
       data['clientId'] = clientId;
     }
@@ -241,12 +249,12 @@ class Fatura extends Model {
 }
 
 class FaturasPorMes extends Model {
-  String mes;
-  String ano;
-  int total;
-  double valor;
-  int qtdeServicoFaturado;
-  int qtdeServicoNaoFaturado;
+  String? mes;
+  String? ano;
+  int? total;
+  double? valor;
+  int? qtdeServicoFaturado;
+  int? qtdeServicoNaoFaturado;
 
   static double checkDouble(dynamic value) {
     if (value is String) {
@@ -256,7 +264,14 @@ class FaturasPorMes extends Model {
     }
   }
 
-  FaturasPorMes({this.mes, this.total, this.valor});
+  FaturasPorMes({
+    this.mes,
+    this.ano,
+    this.total,
+    this.valor,
+    required this.qtdeServicoFaturado,
+    required this.qtdeServicoNaoFaturado,
+  });
 
   FaturasPorMes.fromJson(Map<String, dynamic> json) {
     mes = json['mes'].toString().padLeft(2, '0');
@@ -295,11 +310,11 @@ class FaturasPorMes extends Model {
   }
 
   String get formattedMonth {
-    return DateFormatUtils.yMMMM('$ano-$mes-01');
+    return DateFormatUtils.yMMMM('$ano-$mes-01')!;
   }
 
   String get formattedMonthAbbr {
-    return DateFormatUtils.monthAbbr('$ano-$mes-01');
+    return DateFormatUtils.monthAbbr('$ano-$mes-01')!;
   }
 
   String get formattedTotal {
@@ -307,7 +322,7 @@ class FaturasPorMes extends Model {
   }
 
   String get formattedValor {
-    return CurrencyFormat.money(valor);
+    return CurrencyFormat.money(valor)!;
   }
 
   @override

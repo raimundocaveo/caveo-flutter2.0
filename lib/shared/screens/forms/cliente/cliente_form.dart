@@ -17,43 +17,42 @@ import '../../../models/cnpj_info_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/cliente_service.dart';
 import '../../../services/ferramenta_service.dart';
-import '../../../utils/alert_utils.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
 
 class ClienteForm extends StatefulWidget {
-  final bool isJuridicalPerson;
+  final bool? isJuridicalPerson;
 
-  const ClienteForm({Key key, @required this.isJuridicalPerson}) : super(key: key);
+  const ClienteForm({super.key, @required this.isJuridicalPerson});
 
   @override
   _ClienteFormState createState() => _ClienteFormState();
 }
 
 class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin, FormProgressWizard {
-  TextEditingController documentoController;
-  TextEditingController nomeResponsavelController;
-  TextEditingController telefoneController;
-  TextEditingController emailController;
-  TextEditingController cepController;
-  TextEditingController numeroController;
-  TextEditingController complementoController;
-  TextEditingController inscricaoMunicipalController;
+  late TextEditingController documentoController;
+  late TextEditingController nomeResponsavelController;
+  late TextEditingController telefoneController;
+  late TextEditingController emailController;
+  late TextEditingController cepController;
+  late TextEditingController numeroController;
+  late TextEditingController complementoController;
+  late TextEditingController inscricaoMunicipalController;
 
-  String documento;
-  String nomeResponsavel;
-  String telefone;
-  String email;
-  String cep;
-  String numero;
-  String complemento;
-  String inscricaoMunicipal;
+  String documento = '';
+  String? nomeResponsavel;
+  String? telefone;
+  String? email;
+  String? cep;
+  String? numero;
+  String? complemento;
+  String? inscricaoMunicipal;
 
   bool cepRequired = false;
 
-  CNPJInfo cnpjInfo;
-  CEPInfo cepInfo;
+  late CNPJInfo cnpjInfo;
+  late CEPInfo cepInfo;
 
   final l10n = Localize.instance.l10n;
 
@@ -80,7 +79,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     return buildFormWizardContainer(context);
   }
 
-  List<Function(BuildContext context)> getDefaultWidgets() {
+  List<Function(BuildContext context)>? getDefaultWidgets() {
     final widgets = <Function(BuildContext context)>[
       (_) => _personTypeSelection,
       (_) => _buildComplementoField,
@@ -89,7 +88,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
       (_) => _buildTelefoneField,
     ];
 
-    if (documento != null && documento.length == 11) {
+    if (documento.length == 11) {
       return widgets;
     } else {
       widgets.insert(1, (_) => _buildCNPJDetalhes);
@@ -101,7 +100,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   List<Function(BuildContext context)> getCEPMissingWidgets() {
     final defaultPages = getDefaultWidgets();
 
-    defaultPages.insert(
+    defaultPages!.insert(
       documento.length == 11 ? 1 : 2,
       (_) => _buildCEPField,
     );
@@ -110,7 +109,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   @override
-  List<Function(BuildContext context)> getFormWizardWidgets() {
+  List<Function(BuildContext context)>? getFormWizardWidgets() {
     if (cepRequired) {
       return getCEPMissingWidgets();
     } else {
@@ -119,13 +118,13 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   @override
-  Future<bool> isValidForm({int index}) async {
+  Future<bool> isValidForm({int? index}) async {
     Future<bool> validateCEP() async {
       try {
-        if (cep.isEmpty) return false;
+        if (cep!.isEmpty) return false;
 
         final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
-        final responseCep = await ferramentaService.consultarCEP(cep);
+        final responseCep = await ferramentaService.consultarCEP(cep!);
         setState(() {
           cepInfo = responseCep;
         });
@@ -177,7 +176,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   Future<void> onFormSubmit(BuildContext context) async {
     final cliente = Cliente();
     final service = Provider.of<ClienteService>(context, listen: false);
-    final loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Cadastrando cliente');
+    // final loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Cadastrando cliente');
 
     if (documento.length == 14) {
       cliente.importCNPJResult(cnpjInfo);
@@ -198,14 +197,14 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     cliente.complement = complemento;
     cliente.municipalRegistration = inscricaoMunicipal;
 
-    unawaited(loadingBar.show(context));
+    //  unawaited(loadingBar.show(context));
     try {
       final response = await service.create(cliente, autoCommit: true);
       final filterParams = <String, dynamic>{};
       final params = QueryParameters(params: filterParams);
       if (response.ok) {
         setState(() {
-          loadingBar.dismiss();
+          // loadingBar.dismiss();
         });
         service.refresh(params: params);
         await EventTrigger.triggerEvent(event: Event.cadastrou_cliente);
@@ -213,41 +212,41 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         Navigator.pop(context);
       }
     } on Exception catch (_) {
-      await loadingBar.dismiss();
-      notifyFailure(context, 'Não foi possível cadastrar o cliente');
+      //   await loadingBar.dismiss();
+      // notifyFailure(context, 'Não foi possível cadastrar o cliente');
     }
   }
 
-  void notifyFailure(BuildContext context, String message) {
-    AlertUtils.notify(
-      context: context,
-      title: 'Erro',
-      message: message,
-      color: Theme.of(context).errorColor,
-      icon: Icons.error,
-      iconColor: Theme.of(context).errorColor,
-    );
-  }
+  // void notifyFailure(BuildContext context, String message) {
+  //   AlertUtils.notify(
+  //     context: context,
+  //     title: 'Erro',
+  //     message: message,
+  //     color: Theme.of(context).errorColor,
+  //     icon: Icons.error,
+  //     iconColor: Theme.of(context).errorColor,
+  //   );
+  // }
 
-  void notifySuccess(BuildContext context) {
-    AlertUtils.notify(
-      context: context,
-      message: 'Cliente cadastrado.',
-      color: Theme.of(context).primaryColor,
-      icon: Icons.check,
-      iconColor: Theme.of(context).primaryColor,
-    );
-  }
+  // void notifySuccess(BuildContext context) {
+  //   AlertUtils.notify(
+  //     context: context,
+  //     message: 'Cliente cadastrado.',
+  //     color: Theme.of(context).primaryColor,
+  //     icon: Icons.check,
+  //     iconColor: Theme.of(context).primaryColor,
+  //   );
+  // }
 
   @override
-  Future<void> onStepSubmit(BuildContext context, {int index}) async {
+  Future<void> onStepSubmit(BuildContext context, {int? index}) async {
     final toolService = Provider.of<FerramentaService>(context, listen: false);
 
     if (index == 0) {
       if (documento.length == 14) {
         try {
-          if (cnpjInfo.cep != null && cnpjInfo.cep.isNotEmpty) {
-            final responseCep = await toolService.consultarCEP(cnpjInfo.cep);
+          if (cnpjInfo.cep!.isNotEmpty) {
+            final responseCep = await toolService.consultarCEP(cnpjInfo.cep!);
             setState(() {
               cepInfo = responseCep;
             });
@@ -285,7 +284,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   Widget get _personTypeSelection {
-    if (widget.isJuridicalPerson) return _cnpjInputField;
+    if (widget.isJuridicalPerson!) return _cnpjInputField;
 
     return _cpfInputField;
   }
@@ -300,17 +299,17 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         inputFormatters: [cpfFormatter],
         controller: documentoController,
         keyboardType: TextInputType.number,
-        validator: (String value) {
-          if (value.isEmpty || value.length < 11) {
+        validator: (String? value) {
+          if (value!.isEmpty || value.length < 11) {
             return 'Digite um CPF válido';
           }
           if (value.length != 11 && !Validator.isCPF(value)) {
             return 'CPF inválido';
           }
         },
-        onSaved: (String value) {
+        onSaved: (String? value) {
           setState(() {
-            documento = cpfFormatter.unmaskText(value);
+            documento = cpfFormatter.unmaskText(value!);
             validResponse = Validator.isCPF(value);
           });
         },
@@ -328,17 +327,17 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         keyboardType: TextInputType.number,
         onCleared: cnpjFormatter.clear,
         controller: documentoController,
-        validator: (String value) {
-          if (value.isEmpty) {
+        validator: (String? value) {
+          if (value!.isEmpty) {
             return 'Digite CNPJ válido';
           }
           if (value.length != 14 && !Validator.isCNPJ(value)) {
             return 'CNPJ inválido';
           }
         },
-        onSaved: (String value) {
+        onSaved: (String? value) {
           setState(() {
-            documento = cnpjFormatter.unmaskText(value);
+            documento = cnpjFormatter.unmaskText(value!);
             validResponse = Validator.isCNPJ(value);
           });
         },
@@ -358,15 +357,15 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           cepFormatter.clear();
         },
         controller: cepController,
-        validator: (String value) {
-          if (value.isEmpty || value.length < 8) {
+        validator: (String? value) {
+          if (value!.isEmpty || value.length < 8) {
             return 'Digite um CEP válido';
           }
         },
-        onSaved: (String value) async {
+        onSaved: (String? value) async {
           setState(() {
             cep = value;
-            validResponse = cep.isNotEmpty;
+            validResponse = cep!.isNotEmpty;
           });
         },
       ),
@@ -392,10 +391,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             labelText: '',
             onCleared: numeroController.clear,
             controller: numeroController,
-            onSaved: (String value) {
+            onSaved: (String? value) {
               setState(() {
                 numero = value;
-                validResponse = numero.isNotEmpty;
+                validResponse = numero!.isNotEmpty;
               });
             },
           ),
@@ -409,9 +408,9 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             onCleared: complementoController.clear,
             labelText: '',
             controller: complementoController,
-            onSaved: (String value) async {
+            onSaved: (String? value) async {
               setState(() {
-                complemento = value;
+                complemento = value!;
               });
             },
           ),
@@ -421,7 +420,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   String get _labelEmailField {
-    if (widget.isJuridicalPerson) return 'Qual o email do contato financeiro?';
+    if (widget.isJuridicalPerson!) return 'Qual o email do contato financeiro?';
 
     return 'Qual email do cliente?';
   }
@@ -434,8 +433,8 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         hint: 'nome@email.com',
         keyboardType: TextInputType.emailAddress,
         controller: emailController,
-        validator: (String value) {
-          if (value.isEmpty) {
+        validator: (String? value) {
+          if (value!.isEmpty) {
             return 'Digite o email';
           }
 
@@ -443,10 +442,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             return 'Email inválido';
           }
         },
-        onSaved: (String value) async {
+        onSaved: (String? value) async {
           setState(() {
-            email = value.trim();
-            validResponse = Validator.isEmail(email);
+            email = value!.trim();
+            validResponse = Validator.isEmail(email!);
           });
         },
       ),
@@ -454,7 +453,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   String get _labelPhoneNumberField {
-    if (widget.isJuridicalPerson) return 'Qual o telefone do contato financeiro?';
+    if (widget.isJuridicalPerson!) return 'Qual o telefone do contato financeiro?';
 
     return 'Qual telefone do cliente?';
   }
@@ -469,18 +468,18 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         inputFormatters: [phoneFormatter],
         controller: telefoneController,
         keyboardType: TextInputType.phone,
-        validator: (String value) {
-          if (value.isEmpty) {
+        validator: (String? value) {
+          if (value!.isEmpty) {
             return 'Digite o telefone';
           }
           if (!Validator.isPhoneNumber(phoneFormatter.unmaskText(value))) {
             return 'Telefone inválido';
           }
         },
-        onSaved: (String value) async {
+        onSaved: (String? value) async {
           setState(() {
-            telefone = phoneFormatter.unmaskText(value);
-            validResponse = Validator.isPhoneNumber(telefone);
+            telefone = phoneFormatter.unmaskText(value!);
+            validResponse = Validator.isPhoneNumber(telefone!);
           });
         },
       ),
@@ -488,7 +487,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   String get _labelNameField {
-    if (widget.isJuridicalPerson) return 'Qual o nome do contato financeiro?';
+    if (widget.isJuridicalPerson!) return 'Qual o nome do contato financeiro?';
 
     return 'Qual o nome do cliente?';
   }
@@ -500,15 +499,15 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         labelText: '',
         hint: 'nome completo',
         controller: nomeResponsavelController,
-        validator: (String value) {
-          if (value.isEmpty) {
+        validator: (String? value) {
+          if (value!.isEmpty) {
             return 'Digite o nome do contato financeiro';
           }
         },
-        onSaved: (String value) async {
+        onSaved: (String? value) async {
           setState(() {
             nomeResponsavel = value;
-            validResponse = nomeResponsavel.isNotEmpty;
+            validResponse = nomeResponsavel!.isNotEmpty;
           });
         },
       ),
@@ -522,7 +521,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         labelText: '',
         keyboardType: TextInputType.number,
         controller: inscricaoMunicipalController,
-        onSaved: (String value) {
+        onSaved: (String? value) {
           setState(() {
             inscricaoMunicipal = value;
             validResponse = true;
@@ -533,7 +532,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   @override
-  void initializeForm(BuildContext context, {int index}) {}
+  void initializeForm(BuildContext context, {int? index}) {}
 
   @override
   void resetForm(BuildContext context) {

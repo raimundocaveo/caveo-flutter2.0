@@ -4,11 +4,11 @@ import '../components/default_bottom_sheet.dart';
 
 extension StateBottomSheetExtension on State {
   void showDefaultBottomSheet({
-    @required String iconPath,
-    @required String title,
-    @required String message,
-    @required void Function() onTapConfirmButton,
-    @required void Function() onTapCancelButton,
+    required String iconPath,
+    required String title,
+    required String message,
+    required void Function() onTapConfirmButton,
+    required void Function() onTapCancelButton,
   }) {
     showModalBottomSheet(
       context: context,

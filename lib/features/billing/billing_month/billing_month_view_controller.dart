@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'billing_month_view.dart';
 
 abstract class BillingMonthProtocol extends BillingMonthViewModelProtocol {
-  void Function() onTapDownloadFile;
+  void Function()? onTapDownloadFile;
 }
 
 class BillingMonthViewController<ViewModel extends BillingMonthProtocol> extends StatefulWidget {
   final ViewModel viewModel;
   static const String route = '/billing';
 
-  const BillingMonthViewController({Key key, this.viewModel}) : super(key: key);
+  const BillingMonthViewController({super.key, required this.viewModel});
 
   @override
   State<BillingMonthViewController> createState() => _BillingMonthViewControllerState();

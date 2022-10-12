@@ -5,16 +5,16 @@ import 'package:table_calendar/table_calendar.dart';
 import '../../../../models/servico_model.dart';
 
 class CalendarController {
-  LinkedHashMap convertListOfServices({List<Servico> listServices}) {
-    final _kEventSource = {
-      for (var item in listServices)
-        DateTime.parse(item.data): listServices.where((element) => element.data == item.data).toList()
+  LinkedHashMap convertListOfServices({List<Servico>? listServices}) {
+    final kEventSource = {
+      for (var item in listServices!)
+        DateTime.parse(item.data!): listServices.where((element) => element.data == item.data).toList()
     };
 
     return LinkedHashMap<DateTime, List<Servico>>(
       equals: isSameDay,
       hashCode: getHashCode,
-    )..addAll(_kEventSource);
+    )..addAll(kEventSource);
   }
 
   static int getHashCode(DateTime key) {

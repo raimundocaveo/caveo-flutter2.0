@@ -4,7 +4,7 @@ import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 
 class ToastAlerts {
-  static Widget successMessage({BuildContext context, String message}) {
+  static Widget successMessage({required String message}) {
     return SnackBar(
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))),
       content: SizedBox(
@@ -27,7 +27,7 @@ class ToastAlerts {
               width: 9,
             ),
             Text(
-              message ?? 'Sucesso',
+              message,
               style: ApplicationTypography.labelSnackBar,
               textAlign: TextAlign.center,
             )
@@ -40,7 +40,7 @@ class ToastAlerts {
     );
   }
 
-  Widget alertMessage({BuildContext context, String message, bool showIcon}) {
+  Widget alertMessage({required String message, bool? showIcon}) {
     return SnackBar(
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
       content: SizedBox(
@@ -51,12 +51,12 @@ class ToastAlerts {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _getIcon(showIcon),
+              _getIcon(showIcon!),
               const SizedBox(
                 width: 9,
               ),
               Text(
-                message ?? 'Alerta',
+                message,
                 style: ApplicationTypography.labelLightButton,
                 textAlign: TextAlign.center,
               )

@@ -4,7 +4,7 @@ import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class SubtipoService extends HttpEntityService<Subtipo> {
-  SubtipoService({ApiClient client}) : super(client: client, resource: '/servico/subtipos-servico');
+  SubtipoService({required ApiClient client}) : super(client: client, resource: '/servico/subtipos-servico');
 
   @override
   Subtipo fromJson(Map<String, dynamic> json) {
@@ -18,8 +18,8 @@ class SubtipoService extends HttpEntityService<Subtipo> {
   }
 
   @override
-  Future<List<Subtipo>> list({QueryParameters params}) async {
-    if (state.isEmpty || (params != null && lastUsedParameters != null && !params.equals(lastUsedParameters))) {
+  Future<List<Subtipo>> list({QueryParameters? params}) async {
+    if (state.isEmpty || (!params!.equals(lastUsedParameters!))) {
       final request = await prepareRequest(resource, params: params);
       final response = await client.getAll(request);
       final List rawList = response;
@@ -32,7 +32,7 @@ class SubtipoService extends HttpEntityService<Subtipo> {
   }
 
   void removeAll() {
-    state = null;
+    state = [];
     notifyListeners();
   }
 }

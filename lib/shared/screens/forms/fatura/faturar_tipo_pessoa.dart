@@ -1,39 +1,42 @@
-import 'package:caveo/shared/components/form_view.dart';
-import 'package:caveo/shared/components/tipo_button.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/screens/forms/fatura/faturar_cliente_form.dart';
 import 'package:flutter/material.dart';
 
+import '../../../components/form_view.dart';
+import '../../../components/tipo_button.dart';
+import '../../../icons/caveo_icons_icons.dart';
+import 'faturar_cliente_form.dart';
+
 class FaturarTipoPessoa extends StatelessWidget {
+  const FaturarTipoPessoa({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: FormView(
-        pageTitle: "Faturar",
+        pageTitle: 'Faturar',
         content: Expanded(child: listBuilder(context)),
-        title: "Para quem essa nota será emitida?",
+        title: 'Para quem essa nota será emitida?',
       ),
     );
   }
 
   Widget listBuilder(BuildContext context) {
-    final nextAction = (String tipoPessoa) {
+    void nextAction(String tipoPessoa) {
       Navigator.push(context, MaterialPageRoute(builder: (context) => FaturaClienteForm(tipoPessoa: tipoPessoa)));
-    };
+    }
 
-    List<Widget> buttons = [
+    final buttons = <Widget>[
       TipoButton(
         icon: CaveoIcons.conta,
-        descricao: "Pessoa fisica",
+        descricao: 'Pessoa Física',
         onPressed: () {
-          nextAction("FISICA");
+          nextAction('FISICA');
         },
       ),
       TipoButton(
         icon: CaveoIcons.clientes,
-        descricao: "Pessoa juridica",
+        descricao: 'Pessoa Juridica',
         onPressed: () async {
-          nextAction("JURIDICA");
+          nextAction('JURIDICA');
         },
       )
     ];

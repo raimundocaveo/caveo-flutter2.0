@@ -10,50 +10,48 @@ import 'tipo_model.dart';
 enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO, PREVISTO, NAO_PRESTADO }
 
 class Servico extends Model {
-  @override
-  String id;
-  String createdAt;
-  String updatedAt;
-  String descricao;
-  String observacoes;
-  String data;
-  bool isFaturado;
-  bool selected = false;
-  Empresa empresa;
-  Cliente cliente;
-  Tipo tipo;
-  Subtipo subtipo;
-  String paciente;
-  String empresaId;
-  String clienteId;
-  String tipoId;
-  String subtipoId;
-  String cor;
-  double valorServico;
-  String status;
-  String nomeCliente;
-  bool previsto;
+  String? createdAt;
+  String? updatedAt;
+  String? descricao;
+  String? observacoes;
+  String? data;
+  bool? isFaturado;
+  bool? selected = false;
+  Empresa? empresa;
+  Cliente? cliente;
+  Tipo? tipo;
+  Subtipo? subtipo;
+  String? paciente;
+  String? empresaId;
+  String? clienteId;
+  String? tipoId;
+  String? subtipoId;
+  String? cor;
+  double? valorServico;
+  String? status;
+  String? nomeCliente;
+  bool? previsto;
 
-  Servico(
-      {this.id,
-      this.status,
-      this.createdAt,
-      this.updatedAt,
-      this.descricao,
-      this.observacoes,
-      this.data,
-      this.isFaturado,
-      this.empresa,
-      this.cliente,
-      this.tipo,
-      this.subtipo,
-      this.paciente,
-      this.cor,
-      this.valorServico,
-      this.selected});
+  Servico({
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.descricao,
+    this.observacoes,
+    this.data,
+    this.isFaturado,
+    this.empresa,
+    this.cliente,
+    this.tipo,
+    this.subtipo,
+    this.paciente,
+    this.cor,
+    this.valorServico,
+    this.selected,
+  });
 
   String get dataFormatada {
-    return DateFormatUtils.yMMMMd(data);
+    return DateFormatUtils.yMMMMd(data!)!;
   }
 
   Servico.fromJson(Map<String, dynamic> json) {
@@ -94,10 +92,10 @@ class Servico extends Model {
     data['total'] = valorServico;
     data['patientName'] = paciente;
 
-    if (tipo != null) data['serviceTypeId'] = tipo.id;
-    if (cliente != null) data['clientId'] = cliente.id;
-    if (empresa != null) data['enterpriseId'] = empresa.id;
-    if (subtipo != null) data['serviceSubtypeId'] = subtipo.id;
+    data['serviceTypeId'] = tipo!.id;
+    data['clientId'] = cliente!.id;
+    data['enterpriseId'] = empresa!.id;
+    data['serviceSubtypeId'] = subtipo!.id ?? '';
 
     data.removeWhere((key, value) => value == null);
     return data;
@@ -105,9 +103,9 @@ class Servico extends Model {
 }
 
 class ServicosPorMes {
-  String year;
-  String month;
-  int total;
+  String? year;
+  String? month;
+  int? total;
 
   ServicosPorMes({this.month, this.total});
 
@@ -142,11 +140,11 @@ class ServicosPorMes {
   }
 
   String get formattedMonth {
-    return DateFormatUtils.yMMMM('$year-$month-01');
+    return DateFormatUtils.yMMMM('$year-$month-01')!;
   }
 
   String get formattedMonthAbbr {
-    return DateFormatUtils.monthAbbr('$year-$month-01');
+    return DateFormatUtils.monthAbbr('$year-$month-01')!;
   }
 
   String get formattedTotal {

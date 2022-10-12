@@ -15,7 +15,6 @@ import '../../../components/toast.dart';
 import '../../../models/servico_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/servico_service.dart';
-import '../../../utils/alert_utils.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../servicos/servicos_main.dart';
@@ -32,8 +31,12 @@ class ServicoReview extends StatefulWidget {
   final bool enableEdit;
   final bool enableSubmit;
 
-  ServicoReview({Key key, this.servico, this.enableSubmit = false, this.enableEdit = false}) : super(key: key);
-
+  ServicoReview({
+    super.key,
+    required this.servico,
+    this.enableSubmit = false,
+    this.enableEdit = false,
+  });
   @override
   ServicoReviewState createState() => ServicoReviewState();
 }
@@ -118,25 +121,26 @@ class ServicoReviewState extends State<ServicoReview> {
     return Container();
   }
 
-  Widget _buildPriceReviewItem({String title}) {
+  Widget _buildPriceReviewItem({required String title}) {
     if (widget.servico.valorServico != 0.0) {
       return ReviewItem(
-          title: 'Valor',
-          editMode: editMode,
-          value: CurrencyFormat.money(widget.servico.valorServico),
-          onPressed: () async {
-            final result = await Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => ServicoValorForm(servico: widget.servico, editMode: true),
-              ),
-            );
-            if (result != null) {
-              setState(() {
-                widget.servico.valorServico = result;
-              });
-            }
-          });
+        title: 'Valor',
+        editMode: editMode,
+        value: CurrencyFormat.money(widget.servico.valorServico),
+        onPressed: () async {
+          final result = await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ServicoValorForm(servico: widget.servico, editMode: true),
+            ),
+          );
+          if (result != null) {
+            setState(() {
+              widget.servico.valorServico = result;
+            });
+          }
+        },
+      );
     }
     return Container();
   }
@@ -155,122 +159,134 @@ class ServicoReviewState extends State<ServicoReview> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ReviewItem(
-                title: 'Data',
-                value: DateFormatUtils.dMMMY(widget.servico.data),
-                editMode: editMode,
-                onPressed: () async {
-                  final datetime = await showDatePicker(
-                    locale: const Locale('pt'),
-                    helpText: ('Confirme a data'),
-                    context: context,
-                    initialDate: DateTime.now(),
-                    firstDate: DateTime(2020),
-                    lastDate: DateTime(2030),
-                  );
-                  if (datetime != null) {
-                    setState(() {
-                      widget.servico.data = datetime.toIso8601String();
-                    });
-                  }
-                }),
+              title: 'Data',
+              value: DateFormatUtils.dMMMY(widget.servico.data!),
+              editMode: editMode,
+              onPressed: () async {
+                final datetime = await showDatePicker(
+                  locale: const Locale('pt'),
+                  helpText: ('Confirme a data'),
+                  context: context,
+                  initialDate: DateTime.now(),
+                  firstDate: DateTime(2020),
+                  lastDate: DateTime(2030),
+                );
+                if (datetime != null) {
+                  setState(() {
+                    widget.servico.data = datetime.toIso8601String();
+                  });
+                }
+              },
+            ),
             ReviewItem(
-                title: 'Hospital',
-                editMode: editMode,
-                value: widget.servico.cliente.name ?? '',
-                onPressed: () async {
-                  final result = await Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ClienteFormSelect(
-                        editMode: true,
-                      ),
-                    ),
-                  );
-                  if (result != null) {
-                    setState(() {
-                      widget.servico.cliente = result;
-                    });
-                  }
-                }),
+              title: 'Hospital',
+              editMode: editMode,
+              value: widget.servico.cliente!.name,
+              onPressed: () async {
+                final result = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ClienteFormSelect(editMode: true),
+                  ),
+                );
+                if (result != null) {
+                  setState(() {
+                    widget.servico.cliente = result;
+                  });
+                }
+              },
+            ),
             ReviewItem(
-                title: 'Serviço',
-                editMode: editMode,
-                value: widget.servico.descricao,
-                onPressed: () async {
-                  final result = await Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => ServicoDescriptionForm(servico: widget.servico, editMode: true)),
-                  );
-                  if (result != null) {
-                    setState(() {
-                      widget.servico.descricao = result;
-                    });
-                  }
-                }),
+              title: 'Serviço',
+              editMode: editMode,
+              value: widget.servico.descricao,
+              onPressed: () async {
+                final result = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ServicoDescriptionForm(servico: widget.servico, editMode: true),
+                  ),
+                );
+                if (result != null) {
+                  setState(() {
+                    widget.servico.descricao = result;
+                  });
+                }
+              },
+            ),
             ReviewItem(
-                title: 'Tipo',
-                editMode: editMode,
-                value: widget.servico.tipo.description,
-                onPressed: () async {
-                  final result = await Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => ServicoTipoForm(servico: widget.servico, editMode: true)),
-                  );
-                  if (result != null) {
-                    setState(() {
-                      widget.servico.tipo = result;
-                    });
-                  }
-                }),
+              title: 'Tipo',
+              editMode: editMode,
+              value: widget.servico.tipo!.description,
+              onPressed: () async {
+                final result = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ServicoTipoForm(servico: widget.servico, editMode: true),
+                  ),
+                );
+                if (result != null) {
+                  setState(() {
+                    widget.servico.tipo = result;
+                  });
+                }
+              },
+            ),
             ReviewItem(
-                title: 'Paciente',
-                editMode: editMode,
-                value: widget.servico.paciente,
-                onPressed: () async {
-                  final result = await Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => ServicoPacienteForm(servico: widget.servico, editMode: true)),
-                  );
-                  if (result != null) {
-                    setState(() {
-                      widget.servico.paciente = result;
-                    });
-                  }
-                }),
+              title: 'Paciente',
+              editMode: editMode,
+              value: widget.servico.paciente,
+              onPressed: () async {
+                final result = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ServicoPacienteForm(servico: widget.servico, editMode: true),
+                  ),
+                );
+                if (result != null) {
+                  setState(() {
+                    widget.servico.paciente = result;
+                  });
+                }
+              },
+            ),
             ReviewItem(
-                title: 'Observações',
-                editMode: editMode,
-                value: widget.servico.observacoes,
-                onPressed: () async {
-                  final result = await Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => ServicoObservacaoForm(servico: widget.servico, editMode: true)),
-                  );
-                  if (result != null) {
-                    setState(() {
-                      widget.servico.observacoes = result;
-                    });
-                  }
-                }),
+              title: 'Observações',
+              editMode: editMode,
+              value: widget.servico.observacoes,
+              onPressed: () async {
+                final result = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ServicoObservacaoForm(servico: widget.servico, editMode: true),
+                  ),
+                );
+                if (result != null) {
+                  setState(() {
+                    widget.servico.observacoes = result;
+                  });
+                }
+              },
+            ),
             _buildPriceReviewItem(title: 'Valor'),
             ReviewItem(
-                title: 'Cor',
-                editMode: editMode,
-                value: widget.servico.cor,
-                onPressed: () async {
-                  final result = await Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => ServicoColorForm(servico: widget.servico, editMode: true)),
-                  );
-                  if (result != null) {
-                    setState(() {
-                      widget.servico.cor = result;
-                    });
-                  }
-                }),
+              title: 'Cor',
+              editMode: editMode,
+              value: widget.servico.cor,
+              onPressed: () async {
+                final result = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ServicoColorForm(servico: widget.servico, editMode: true),
+                  ),
+                );
+                if (result != null) {
+                  setState(() {
+                    widget.servico.cor = result;
+                  });
+                }
+              },
+            ),
             ReviewItem(
               title: 'Status',
               value: widget.servico.status,
@@ -287,7 +303,7 @@ class ServicoReviewState extends State<ServicoReview> {
   Widget get _serviceCompletionStatusTagWidget {
     final status = widget.servico.status;
 
-    if (status == 'PREVISTO' || status == null) return const SizedBox();
+    if (status == 'PREVISTO') return const SizedBox();
 
     return Container(
       decoration: BoxDecoration(
@@ -297,14 +313,14 @@ class ServicoReviewState extends State<ServicoReview> {
       child: Padding(
         padding: const EdgeInsets.all(5.0),
         child: Text(
-          _serviceCompletionStatusMessage ?? '',
+          _serviceCompletionStatusMessage,
           style: ApplicationTypography.segoeSemiBoldWhite(16),
         ),
       ),
     );
   }
 
-  Color get _serviceCompletionStatusColor {
+  Color? get _serviceCompletionStatusColor {
     final status = widget.servico.status;
 
     if (status == 'NAO_PRESTADO') return const Color(0xFFDF5060);
@@ -317,84 +333,89 @@ class ServicoReviewState extends State<ServicoReview> {
     if (status == 'PREVISTO') return 'Pendente';
     if (status == 'NAO_PRESTADO') return 'Serviço não realizado';
     if (status == 'NAO_FATURADO' || status == 'FATURADO') return 'Serviço realizado';
+
+    return '';
   }
 
   List<Widget> get _buttonTools {
     if (widget.enableEdit && widget.servico.status != 'FATURADO') {
       return [
         IconButton(
-            onPressed: () {
-              setState(() {
-                editMode = !editMode;
-              });
-            },
-            icon: editMode ? const Icon(Icons.edit) : const Icon(Icons.edit_outlined)),
+          onPressed: () {
+            setState(() {
+              editMode = !editMode;
+            });
+          },
+          icon: editMode ? const Icon(Icons.edit) : const Icon(Icons.edit_outlined),
+        ),
         IconButton(
-            onPressed: () {
-              showModalBottomSheet(
-                context: context,
-                backgroundColor: ApplicationColors.transparent,
-                builder: (_) => DialogConfirmMessage(
-                  title: 'Realmente deseja excluir?',
-                  image: 'assets/faturar.png',
-                  textButtonCancel: 'Cancelar',
-                  textButtonConfirm: 'Confirmar',
-                  onPressed: () async {
-                    await _deleteService();
-                  },
-                ),
-              );
-            },
-            icon: const Icon(Icons.delete_outline))
+          onPressed: () {
+            showModalBottomSheet(
+              context: context,
+              backgroundColor: ApplicationColors.transparent,
+              builder: (_) => DialogConfirmMessage(
+                title: 'Realmente deseja excluir?',
+                image: 'assets/faturar.png',
+                textButtonCancel: 'Cancelar',
+                textButtonConfirm: 'Confirmar',
+                onPressed: () async {
+                  await _deleteService();
+                },
+              ),
+            );
+          },
+          icon: const Icon(Icons.delete_outline),
+        )
       ];
     }
+    return [];
   }
 
   Future _updateService() async {
     final service = Provider.of<ServicoService>(context, listen: false);
-    final eventParameters = {'tipo_servico': widget.servico.tipo.description};
+    final eventParameters = {'tipo_servico': widget.servico.tipo!.description};
 
     try {
       await service.update(widget.servico);
       await EventTrigger.triggerEvent(event: Event.editou_servico, parameters: eventParameters);
-      AlertUtils.notifySuccess(context: context, message: 'Serviço atualizado');
+      //  AlertUtils.notifySuccess(context: context, message: 'Serviço atualizado');
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
     } on Exception catch (_) {
-      AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
+      // AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
     }
   }
 
-  Future _updateStatusService({String status}) async {
+  Future _updateStatusService({String? status}) async {
     final service = Provider.of<ServicoService>(context, listen: false);
-    widget.servico.status = status;
+    widget.servico.status = status!;
     try {
       await service.update(widget.servico);
-      AlertUtils.notifySuccess(context: context, message: 'Serviço Atualizado');
+      //  AlertUtils.notifySuccess(context: context, message: 'Serviço Atualizado');
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
     } on Exception catch (_) {
-      AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
+      //    AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
     }
   }
 
   Future _deleteService() async {
     final service = Provider.of<ServicoService>(context, listen: false);
-    final eventParameters = {'tipo_servico': widget.servico.tipo.description};
+    final eventParameters = {'tipo_servico': widget.servico.tipo!.description};
 
     try {
-      await service.delete(widget.servico.id);
+      await service.delete(widget.servico.id!);
       await EventTrigger.triggerEvent(event: Event.excluiu_servico, parameters: eventParameters);
-      AlertUtils.notifySuccess(context: context, message: 'Serviço excluído');
+      //AlertUtils.notifySuccess(context: context, message: 'Serviço excluído');
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
     } on Exception catch (_) {
-      AlertUtils.notifyError(context: context, message: 'Erro ao excluir serviço');
+      // AlertUtils.notifyError(message: 'Erro ao excluir serviço');
     }
   }
 
   void _checkFutureServicePlan() {
-    if (DateTime.now().isBefore(DateTime.parse(widget.servico.data))) {
+    if (DateTime.now().isBefore(DateTime.parse(widget.servico.data!))) {
       widget.servico.previsto = true;
     } else {
       widget.servico.previsto = false;
@@ -411,7 +432,7 @@ class ServicoReviewState extends State<ServicoReview> {
       final myself = await authService.myself();
 
       _checkFutureServicePlan();
-      widget.servico.empresa = myself.enterprises.first;
+      widget.servico.empresa = myself.enterprises!.first;
 
       final servico = widget.servico;
       try {
@@ -420,10 +441,11 @@ class ServicoReviewState extends State<ServicoReview> {
           setState(() {
             submitProgress = false;
             EventTrigger.triggerEvent(
-                event: Event.adicionou_servico, parameters: {'tipo_servico': servico.tipo.description});
+                event: Event.adicionou_servico, parameters: {'tipo_servico': servico.tipo!.description!});
           });
 
-          ToastAlerts.successMessage(context: context, message: 'Serviço registrado com sucesso.');
+          ToastAlerts.successMessage(message: 'Serviço registrado com sucesso.');
+
           await Navigator.pushAndRemoveUntil(
               context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
         }
@@ -431,14 +453,14 @@ class ServicoReviewState extends State<ServicoReview> {
         setState(() {
           submitProgress = false;
         });
-        ToastAlerts().alertMessage(context: context, message: 'Cadastro de serviço falhou.');
+        ToastAlerts().alertMessage(message: 'Cadastro de serviço falhou.');
       }
     }
   }
 
   void _loadServiceArgs(BuildContext context) {
     if (widget.servico == null) {
-      final x = ModalRoute.of(context).settings.arguments as String;
+      final x = ModalRoute.of(context)!.settings.arguments as String;
       final Map<String, dynamic> serviceMap = jsonDecode(x);
       widget.servico = Servico.fromJson(serviceMap);
     }

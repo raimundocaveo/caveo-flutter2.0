@@ -3,14 +3,20 @@ import 'package:flutter/material.dart';
 import '../../support/styles/application_typography.dart';
 
 class TipoButton extends StatelessWidget {
-  final String descricao;
+  final String? descricao;
   final IconData icon;
-  final Function onPressed;
-  const TipoButton({this.descricao, this.icon, this.onPressed});
+  final Function()? onPressed;
+
+  const TipoButton({
+    super.key,
+    this.descricao,
+    required this.icon,
+    this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return _buildTipoButton(descricao, icon, context);
+    return _buildTipoButton(descricao!, icon, context);
   }
 
   Container _buildTipoButton(String descricao, IconData icon, BuildContext context) {
@@ -20,11 +26,13 @@ class TipoButton extends StatelessWidget {
       child: TextButton(
         style: TextButton.styleFrom(
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0), side: const BorderSide(color: Colors.black12)),
+            borderRadius: BorderRadius.circular(8.0),
+            side: const BorderSide(color: Colors.black12),
+          ),
           padding: EdgeInsets.zero,
         ),
         onPressed: () {
-          onPressed();
+          onPressed!();
         },
         child: Padding(
           padding: const EdgeInsets.symmetric(

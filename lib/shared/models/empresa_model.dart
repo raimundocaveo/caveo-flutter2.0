@@ -3,7 +3,7 @@ import 'cnpj_info_model.dart';
 import 'pessoa_model.dart';
 
 class Empresa extends Pessoa {
-  String enterpriseDocument;
+  String? enterpriseDocument;
 
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();

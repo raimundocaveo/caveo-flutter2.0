@@ -6,22 +6,22 @@ import '../utils/string_utils.dart';
 
 class ClienteButton extends StatelessWidget {
   final String nome;
-  final String descricao;
-  final Function onPressed;
+  final String? descricao;
+  final Function()? onPressed;
 
-  const ClienteButton({this.nome = '', this.descricao, this.onPressed});
+  const ClienteButton({super.key, this.nome = '', this.descricao, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     return _buildClienteButton(context, nome, descricao: descricao);
   }
 
-  Widget _buildClienteButton(BuildContext context, String nome, {String descricao}) {
+  Widget _buildClienteButton(BuildContext context, String nome, {String? descricao}) {
     return SizedBox(
       height: 45.0,
       child: TextButton(
         style: TextButton.styleFrom(
-          primary: Colors.black,
+          foregroundColor: Colors.black,
           padding: EdgeInsets.zero,
         ),
         onPressed: onPressed,
@@ -45,18 +45,18 @@ class ClienteButton extends StatelessWidget {
     );
   }
 
-  Widget _buildContent(BuildContext context, {String nome, String descricao}) {
+  Widget _buildContent(BuildContext context, {String? nome, String? descricao}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel(nome, context),
+        _buildLabel(nome!, context),
         if (descricao != null) const Spacer(),
         if (descricao != null) _buildSubtitle(descricao, context),
       ],
     );
   }
 
-  Padding _buildLabel(String label, BuildContext context, {TextStyle textStyle}) {
+  Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(
@@ -67,7 +67,7 @@ class ClienteButton extends StatelessWidget {
     );
   }
 
-  Padding _buildSubtitle(String subtitle, BuildContext context, {TextStyle textStyle}) {
+  Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(subtitle, style: ApplicationTypography.cardButtonSubtitleText),
@@ -78,13 +78,13 @@ class ClienteButton extends StatelessWidget {
     return Container(
       width: 40.0,
       height: 40.0,
+      decoration: BoxDecoration(color: ApplicationColors.backgroundColor, borderRadius: BorderRadius.circular(8.0)),
       child: Center(
         child: Text(
           StringUtils.getInitials(nome),
           style: ApplicationTypography.mesIcon,
         ),
       ),
-      decoration: BoxDecoration(color: ApplicationColors.backgroundColor, borderRadius: BorderRadius.circular(8.0)),
     );
   }
 }

@@ -4,11 +4,11 @@ import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 
 class HideableText extends StatefulWidget {
-  final String data;
-  final TextStyle style;
-  final TextAlign textAlign;
+  final String? data;
+  final TextStyle? style;
+  final TextAlign? textAlign;
 
-  const HideableText(this.data, {Key key, this.style, this.textAlign}) : super(key: key);
+  const HideableText({super.key, this.data, this.style, this.textAlign});
 
   @override
   _HideableTextState createState() => _HideableTextState();
@@ -29,7 +29,7 @@ class _HideableTextState extends State<HideableText> {
 
   Widget get _selectWidget {
     if (visible) {
-      return Text(widget.data, style: ApplicationTypography.numberDash);
+      return Text(widget.data ?? 'data', style: ApplicationTypography.numberDash);
     }
     return Container(
       decoration:

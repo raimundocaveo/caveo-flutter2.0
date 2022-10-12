@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 import '../../../models/month_taxes_simple.dart';
 import '../components/month_item/month_item_view.dart';
 import '../components/month_item/month_item_view_model.dart';
@@ -8,14 +6,14 @@ import 'year_taxes_view_controller.dart';
 
 class YearTaxesViewModel extends YearTaxesProtocol {
   int _year;
-  bool _isLoading;
-  List<MonthTaxesSimple> _months;
+  bool? _isLoading;
+  List<MonthTaxesSimple>? _months;
 
   final GetTaxesByYearUseCaseProtocol getTaxesByYearUseCase;
 
   YearTaxesViewModel({
-    DateTime year,
-    @required this.getTaxesByYearUseCase,
+    required DateTime year,
+    required this.getTaxesByYearUseCase,
   }) : _year = year.year ?? DateTime.now().year;
 
   @override
@@ -26,9 +24,9 @@ class YearTaxesViewModel extends YearTaxesProtocol {
 
   @override
   List<MonthItemViewModelProtocol> get monthsViewModels {
-    final viewModels = _months?.map((month) {
+    final viewModels = _months!.map((month) {
       return MonthItemViewModel(monthTaxes: month);
-    })?.toList();
+    }).toList();
 
     return viewModels ?? [];
   }

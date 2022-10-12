@@ -18,12 +18,12 @@ mixin FormProgressWizard {
   }
 
   int get totalSteps {
-    final List pages = getFormWizardWidgets();
+    final List? pages = getFormWizardWidgets();
     return pages?.length ?? 0;
   }
 
   double get progress {
-    return (currentStep + 1) / (totalSteps ?? 1);
+    return (currentStep + 1) / (totalSteps);
   }
 
   bool get isFirstStep {
@@ -58,17 +58,17 @@ mixin FormProgressWizard {
     return 0;
   }
 
-  void validateStep({int index}) {}
+  void validateStep({int? index}) {}
 
-  bool preventNextPage({int index, bool isFirst, bool isFinal}) {
+  bool preventNextPage({int? index, bool? isFirst, bool? isFinal}) {
     return false;
   }
 
-  Future<bool> isValidForm({int index}) async {
+  Future<bool> isValidForm({int? index}) async {
     return validResponse;
   }
 
-  List<Function(BuildContext context)> getFormWizardWidgets();
+  List<Function(BuildContext context)>? getFormWizardWidgets();
 
   void onFormSubmit(BuildContext context);
 
@@ -173,19 +173,20 @@ mixin FormProgressWizard {
   }
 
   Widget _buildFormCurrentView(BuildContext context, int step) {
-    final List widgets = getFormWizardWidgets();
-    final builder = widgets[step];
+    final List? widgets = getFormWizardWidgets();
+    final builder = widgets?[step];
     if (builder != null) {
       return builder(context);
     } else {
       const Center(child: Text('Vazio'));
     }
+    return Container();
   }
 
   Future<void> _onPressNextButton(BuildContext context) async {
     loading = true;
-    _formKey.currentState.validate();
-    _formKey.currentState.save();
+    _formKey.currentState!.validate();
+    _formKey.currentState!.save();
 
     validateStep(index: currentStep);
 

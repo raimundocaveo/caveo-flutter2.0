@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 import '../../../api/routes/force_update_routes.dart';
 import '../../../models/minimum_version.dart';
 
@@ -13,10 +11,10 @@ abstract class ForceUpdateUseCaseProtocol {
 class ForceUpdateUseCase extends ForceUpdateUseCaseProtocol {
   ForceUpdateRoutesProtocol routes;
 
-  ForceUpdateUseCase({@required this.routes});
+  ForceUpdateUseCase({required this.routes});
 
   @override
-  void execute({Success success, Failure failure}) {
+  void execute({Success? success, Failure? failure}) {
     routes.getMinimumVersion(
       success: (result) {
         final forceUpdate = MinimumVersion.fromMap(result);

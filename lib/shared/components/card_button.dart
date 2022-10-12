@@ -5,17 +5,17 @@ import '../../support/styles/application_typography.dart';
 import '../utils/string_utils.dart';
 
 class CardButton extends StatelessWidget {
-  final Widget icon;
+  final Widget? icon;
   final bool isTaxes;
   final bool borderless;
-  final Widget trailing;
-  final String labelText;
-  final Function onPressed;
-  final String subtitleText;
-  final Decoration iconDecoration;
+  final Widget? trailing;
+  final String? labelText;
+  final Function()? onPressed;
+  final String? subtitleText;
+  final Decoration? iconDecoration;
 
   const CardButton({
-    Key key,
+    super.key,
     this.icon,
     this.trailing,
     this.labelText,
@@ -24,7 +24,7 @@ class CardButton extends StatelessWidget {
     this.iconDecoration,
     this.isTaxes = false,
     this.borderless = false,
-  }) : super(key: key);
+  });
 
   Color get _backgroundColor {
     if (isTaxes == true) {
@@ -33,7 +33,7 @@ class CardButton extends StatelessWidget {
     return ApplicationColors.backgroundColor;
   }
 
-  RoundedRectangleBorder get _getborderless {
+  RoundedRectangleBorder? get _getborderless {
     if (borderless == true) {
       return null;
     }
@@ -51,13 +51,13 @@ class CardButton extends StatelessWidget {
         color: ApplicationColors.black66,
       );
     }
-    return trailing;
+    return trailing!;
   }
 
   Widget get _buildSubtitle {
     if (subtitleText != null) {
       return Text(
-        subtitleText,
+        subtitleText!,
         overflow: TextOverflow.ellipsis,
         style: ApplicationTypography.cardButtonSubtitleText,
       );
@@ -66,10 +66,10 @@ class CardButton extends StatelessWidget {
   }
 
   Widget get _icon {
-    if (icon != null) return icon;
+    if (icon != null) return icon!;
 
     return Text(
-      StringUtils.getMonthInitials(labelText),
+      StringUtils.getMonthInitials(labelText!),
       style: ApplicationTypography.mesIcon,
     );
   }
@@ -85,7 +85,7 @@ class CardButton extends StatelessWidget {
           padding: EdgeInsets.zero,
           backgroundColor: _backgroundColor,
         ),
-        onPressed: onPressed,
+        onPressed: onPressed!,
         child: Padding(
           padding: const EdgeInsets.symmetric(
             vertical: 8.0,
@@ -107,7 +107,7 @@ class CardButton extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(labelText, style: ApplicationTypography.cardButtonLabelText),
+                      Text(labelText!, style: ApplicationTypography.cardButtonLabelText),
                       _buildSubtitle,
                     ],
                   ),

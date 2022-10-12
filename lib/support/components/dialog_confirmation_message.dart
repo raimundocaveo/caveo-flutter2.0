@@ -5,16 +5,16 @@ import '../styles/application_typography.dart';
 import '../styles/decorations/box_decorations.dart';
 
 class DialogConfirmMessage extends StatelessWidget {
-  final String image;
-  final String title;
-  final String subtitle;
-  final String textButtonCancel;
-  final String textButtonConfirm;
-  final void Function() onPressed;
-  final bool isCancelButtonDisabled;
+  final String? image;
+  final String? title;
+  final String? subtitle;
+  final String? textButtonCancel;
+  final String? textButtonConfirm;
+  final void Function()? onPressed;
+  final bool? isCancelButtonDisabled;
 
   const DialogConfirmMessage({
-    Key key,
+    super.key,
     this.image,
     this.title,
     this.subtitle,
@@ -22,13 +22,13 @@ class DialogConfirmMessage extends StatelessWidget {
     this.textButtonCancel,
     this.textButtonConfirm,
     this.isCancelButtonDisabled,
-  }) : super(key: key);
+  });
 
   Image get _imageIconConfirmWidget {
     if (image == null) {
       return Image.asset('assets/faturar.png');
     }
-    return Image.asset(image);
+    return Image.asset(image!);
   }
 
   @override
@@ -46,7 +46,7 @@ class DialogConfirmMessage extends StatelessWidget {
               height: 16,
             ),
             Text(
-              title,
+              title ?? '',
               style: ApplicationTypography.titleLogin,
               textAlign: TextAlign.center,
             ),
@@ -56,7 +56,7 @@ class DialogConfirmMessage extends StatelessWidget {
             Text(subtitle ?? '', style: ApplicationTypography.labelReviews, textAlign: TextAlign.center),
             Column(
               children: [
-                RoundedButton(label: textButtonConfirm, onPressed: onPressed),
+                RoundedButton(label: textButtonConfirm ?? '', onPressed: onPressed),
                 const SizedBox(height: 16),
                 _cancelButtonWidget(context)
               ],
@@ -72,7 +72,7 @@ class DialogConfirmMessage extends StatelessWidget {
 
     return RoundedButton(
       flat: true,
-      label: textButtonCancel,
+      label: textButtonCancel ?? 'textButtonCancel',
       onPressed: () => Navigator.pop(context),
     );
   }

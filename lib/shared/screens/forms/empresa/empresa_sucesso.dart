@@ -7,10 +7,12 @@ import '../../../services/auth_service.dart';
 import '../../home/main_view.dart';
 
 class EmpresaSucesso extends StatelessWidget {
+  const EmpresaSucesso({super.key});
+
   @override
   Widget build(BuildContext context) {
-    var imagePath = 'assets/cadastro_sucesso.png';
-    var message = 'Sua empresa foi cadastrada com sucesso!';
+    const imagePath = 'assets/cadastro_sucesso.png';
+    const message = 'Sua empresa foi cadastrada com sucesso!';
     final authService = Provider.of<AuthService>(context, listen: false);
 
     authService.myself(force: true);
@@ -23,9 +25,9 @@ class EmpresaSucesso extends StatelessWidget {
               padding: const EdgeInsets.all(32),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+                children: const [
                   Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: EdgeInsets.all(16),
                     child: AspectRatio(
                       aspectRatio: 0.8,
                       child: Image(image: AssetImage(imagePath)),
@@ -40,13 +42,18 @@ class EmpresaSucesso extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 25, left: 15, right: 15),
             child: GradientButton(
               borderRadius: BorderRadius.circular(32.0),
-              child: Text('Continuar',
-                  style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white, fontSize: 16.0)),
               startColor: Theme.of(context).primaryColor,
               endColor: Theme.of(context).colorScheme.secondary,
               onPressed: () {
                 Navigator.push(context, MaterialPageRoute(builder: (context) => const MainView()));
               },
+              child: Text(
+                'Continuar',
+                style: Theme.of(context).textTheme.bodyText2!.copyWith(
+                      color: Colors.white,
+                      fontSize: 16.0,
+                    ),
+              ),
             ),
           ),
         ],

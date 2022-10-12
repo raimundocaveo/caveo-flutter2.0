@@ -9,15 +9,15 @@ class RoundedButton extends StatelessWidget {
   final bool disabled;
   final bool flat;
   final String label;
-  final Function onPressed;
+  final Function()? onPressed;
   final Color flatColor;
-  final Color flatTextColor;
-  final Color flatBorderColor;
-  final Icon leftIcon;
+  final Color? flatTextColor;
+  final Color? flatBorderColor;
+  final Icon? leftIcon;
 
   const RoundedButton({
-    Key key,
-    @required this.label,
+    super.key,
+    required this.label,
     this.onPressed,
     this.leftIcon,
     this.loading = false,
@@ -26,7 +26,7 @@ class RoundedButton extends StatelessWidget {
     this.flatColor = const Color(0xFFE9EEF6),
     this.flatBorderColor,
     this.flatTextColor,
-  }) : super(key: key);
+  });
 
   Widget buildLoading() {
     final color = flat ? flatColor : Colors.white;
@@ -43,9 +43,9 @@ class RoundedButton extends StatelessWidget {
 
     if (leftIcon != null) {
       children.add(Icon(
-        leftIcon.icon,
+        leftIcon!.icon,
         color: textColor,
-        size: leftIcon.size,
+        size: leftIcon!.size,
       ));
       children.add(
         const SizedBox(
@@ -65,14 +65,15 @@ class RoundedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GradientButton(
-        disabled: disabled,
-        flat: flat,
-        flatColor: flatColor,
-        flatBorderColor: flatBorderColor,
-        borderRadius: BorderRadius.circular(32.0),
-        child: loading ? buildLoading() : buildContent(context),
-        startColor: Theme.of(context).primaryColor,
-        endColor: Theme.of(context).colorScheme.secondary,
-        onPressed: onPressed);
+      disabled: disabled,
+      flat: flat,
+      flatColor: flatColor,
+      flatBorderColor: flatBorderColor ?? Colors.red,
+      borderRadius: BorderRadius.circular(32.0),
+      startColor: Theme.of(context).primaryColor,
+      endColor: Theme.of(context).colorScheme.secondary,
+      onPressed: onPressed!,
+      child: loading ? buildLoading() : buildContent(context),
+    );
   }
 }

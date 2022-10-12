@@ -4,12 +4,17 @@ import 'package:flutter/widgets.dart';
 
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
+import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
+import '../../features/invoice/invoice_factory.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/splash/splash_factory.dart';
+import '../../features/subscription/subscription_factory.dart';
+import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
+import '../../shared/models/fatura_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
 import '../../shared/screens/home/main_view.dart';
@@ -17,43 +22,51 @@ import '../../shared/screens/menu/profile_page.dart';
 
 class MobileRouter {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
   static const String initialRoute = SplashViewController.route;
+
   static final Map<String, WidgetBuilder> routes = {
     SplashViewController.route: (_) => SplashFactory.splash(),
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
     YearTaxesViewController.route: (context) {
-      final year = ModalRoute.of(context).settings.arguments as DateTime;
+      final year = ModalRoute.of(context)!.settings.arguments as DateTime;
 
       return TaxesFactory.yearTaxes(year: year);
     },
     WalletViewController.route: (context) {
-      final driveUrl = ModalRoute.of(context).settings.arguments as String;
+      final driveUrl = ModalRoute.of(context)!.settings.arguments as String;
 
       return WalletFactory.wallet(driveUrl);
     },
     TaxDetailsViewController.route: (context) {
-      final id = ModalRoute.of(context).settings.arguments as String;
+      final id = ModalRoute.of(context)!.settings.arguments as String;
 
       return TaxesFactory.taxDetails(id);
     },
 
-    RegistrationStepsViewController.route: (context) {
-      final pdfUrl = ModalRoute.of(context).settings.arguments as String;
-
-      return MenuFactory.registrationSteps(url: pdfUrl);
-    },
+    RegistrationStepsViewController.route: (context) => MenuFactory.registrationSteps(),
 
     BillingMonthViewController.route: (context) {
-      final url = ModalRoute.of(context).settings.arguments as String;
+      final url = ModalRoute.of(context)!.settings.arguments as String;
 
       return BillingMonthFactory.billing(url: url);
+    },
+
+    InvoiceDateViewController.route: (context) {
+      final invoice = ModalRoute.of(context)!.settings.arguments as Fatura;
+
+      return InvoiceFactory.invoice(invoice: invoice);
+    },
+
+    SubscriptionViewController.route: (context) {
+      return SubscriptionFactory.subscription();
     },
 
     // TODO(Tiburcio): Refactor legacy routes
     '/menu': (_) => const ProfilePage(),
     '/home': (_) => const MainView(),
     '/servico': (context) {
-      final serviceJson = ModalRoute.of(context).settings.arguments as String;
+      final serviceJson = ModalRoute.of(context)!.settings.arguments as String;
       final service = Servico.fromJson(jsonDecode(serviceJson));
 
       return ServicoReview(servico: service, enableEdit: true, enableSubmit: true);

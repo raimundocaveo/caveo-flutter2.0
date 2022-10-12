@@ -3,11 +3,11 @@ import '../repositories/apiclient.dart';
 import 'http_entity_service.dart';
 
 class ConvenioService extends HttpEntityService<Servico> {
-  ConvenioService({ApiClient client})
-      : super(client: client, resource: '/convenio');
+  ConvenioService({required ApiClient client}) : super(client: client, resource: '/convenio');
 
   @override
   Servico fromJson(Map<String, dynamic> json) {
-
+    // TODO: implement fromJson
+    throw UnimplementedError();
   }
 }

@@ -6,12 +6,14 @@ import '../support/utils/localize.dart';
 import '../support/utils/mobile_router.dart';
 
 class CaveoApp extends StatelessWidget {
+  const CaveoApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme.copyWith(
-      headline5: theme.textTheme.headline5.copyWith(fontWeight: FontWeight.bold),
-      subtitle2: theme.textTheme.bodyText1.copyWith(fontSize: 18.0, fontWeight: FontWeight.w300),
+      headline5: theme.textTheme.headline5?.copyWith(fontWeight: FontWeight.bold),
+      subtitle2: theme.textTheme.bodyText1?.copyWith(fontSize: 18.0, fontWeight: FontWeight.w300),
     );
 
     return MaterialApp(

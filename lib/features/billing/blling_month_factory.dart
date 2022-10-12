@@ -6,7 +6,7 @@ import 'billing_month/billing_month_view_controller.dart';
 import 'billing_month/billing_month_view_model.dart';
 
 class BillingMonthFactory {
-  static StatefulWidget billing({String url}) {
+  static StatefulWidget billing({required String url}) {
     final controller = PdfController(
       document: PdfDocument.openData(InternetFile.get(url)),
     );

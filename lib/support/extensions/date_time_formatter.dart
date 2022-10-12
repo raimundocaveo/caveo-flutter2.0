@@ -5,6 +5,4 @@ extension DateTimeFormatter on DateTime {
     final formatter = DateFormat(DateFormat.MONTH, 'pt_BR');
     return formatter.format(this);
   }
-
-  String formatted() {}
 }

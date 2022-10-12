@@ -1,29 +1,26 @@
 import 'model.dart';
 
 class Pessoa extends Model {
-  @override
-  String id;
-  String createdAt;
-  String updatedAt;
-  String personKind;
-  String name;
-  String commercialName;
-  String documentNumber;
-  String municipalRegistration;
-  String stateRegistration;
-  String email;
-  String phone;
-  String cep;
-  String uf;
-  String street;
-  String number;
-  String neighborhood;
-  String complement;
-  String city;
-  String municipalIbgeCode;
+  String? createdAt;
+  String? updatedAt;
+  String? personKind;
+  String? name;
+  String? commercialName;
+  String? documentNumber;
+  String? municipalRegistration;
+  String? stateRegistration;
+  String? email;
+  String? phone;
+  String? cep;
+  String? uf;
+  String? street;
+  String? number;
+  String? neighborhood;
+  String? complement;
+  String? city;
+  String? municipalIbgeCode;
 
   Pessoa({
-    this.id,
     this.createdAt,
     this.updatedAt,
     this.personKind,
@@ -62,7 +59,6 @@ class Pessoa extends Model {
     complement = json['complement'];
     city = json['city'];
     municipalIbgeCode = json['municipalIbgeCode'];
-
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
   }

@@ -4,7 +4,7 @@ import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class ServicoPorStatusService extends HttpEntityService<Servico> {
-  ServicoPorStatusService({ApiClient client}) : super(client: client, resource: '/servico/por-status');
+  ServicoPorStatusService({required ApiClient client}) : super(client: client, resource: '/servico/por-status');
 
   @override
   Future fetch(QueryParameters params) async {

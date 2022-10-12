@@ -9,21 +9,21 @@ import 'storage_service.dart';
 enum AuthenticationStatus { connected, never_connected, not_authorized, unknown }
 
 class AuthService {
-  ApiClient client;
+  ApiClient? client;
+  Myself? _myselfCache;
   final storageService = StorageService();
-  Myself _myselfCache;
 
   AuthService({this.client});
 
   Future<dynamic> register(Usuario usuario) async {
     final request = Request(resource: 'auth/register', body: usuario.toJson());
-    final Response response = await client.post(request);
+    final Response response = await client!.post(request);
     return response;
   }
 
   Future<dynamic> login(String email, String password) async {
     final request = Request(resource: 'auth/login', body: {'email': email, 'password': password});
-    final Response response = await client.post(request);
+    final Response response = await client!.post(request);
 
     if (response.statusCode == 200) {
       final String token = response.data['token'];
@@ -41,7 +41,7 @@ class AuthService {
       resource: 'auth/change-password',
       headers: {'Authorization': accessToken},
     );
-    final Response response = await client.post(request);
+    final Response response = await client!.post(request);
 
     return response;
   }
@@ -50,7 +50,7 @@ class AuthService {
     final token = await AuthService.accessToken();
     final accessToken = 'Bearer $token';
     final request = Request(resource: 'app-informacoes', headers: {'Authorization': accessToken});
-    final response = await client.getSimple(request);
+    final response = await client!.getSimple(request);
 
     return response.data['informacoes']['numero_whatsapp'];
   }
@@ -58,7 +58,7 @@ class AuthService {
   Future<bool> verifyEmail(String email) async {
     try {
       final request = Request(resource: 'auth/verify-email', body: {'email': email});
-      final Response response = await client.post(request);
+      final Response response = await client!.post(request);
       return response.statusCode == 200;
     } catch (e) {
       return false;
@@ -66,21 +66,21 @@ class AuthService {
   }
 
   Future<Myself> myself({bool force = false}) async {
-    if (_myselfCache != null && !force) return _myselfCache;
+    if (_myselfCache != null && !force) return _myselfCache!;
     final token = await AuthService.accessToken();
     final accessToken = 'Bearer $token';
     final request = Request(resource: 'auth/myself', headers: {'Authorization': accessToken});
-    final response = await client.getSimple(request);
+    final response = await client!.getSimple(request);
 
     if (response.statusCode == 200) {
       final myself = Myself.fromJson(response.data);
       _myselfCache = myself;
-      return _myselfCache;
+      return _myselfCache!;
     } else {
-      _myselfCache = null;
+      _myselfCache = Myself();
     }
 
-    // return Myself();
+    return Myself();
   }
 
   Future<String> photoUploud(String id, String imageBase64) async {
@@ -92,19 +92,20 @@ class AuthService {
       headers: {'Authorization': accessToken},
       body: {'avatar': imageBase64},
     );
-    final response = await client.patch(request, id);
+    final response = await client!.patch(request, id);
 
     if (response.statusCode == 200) {
       return response.data['avatar'];
     }
+    return 'error';
   }
 
   Future<dynamic> logout() async {
-    _myselfCache = null;
+    _myselfCache = Myself();
     await clearTokens();
   }
 
-  Future<String> updateAccount({String phoneNumber, String crm}) async {
+  Future<String> updateAccount({required String phoneNumber, required String crm}) async {
     final token = await AuthService.accessToken();
     final accessToken = 'Bearer $token';
     final request = Request(
@@ -112,7 +113,7 @@ class AuthService {
       headers: {'Authorization': accessToken},
       body: {'crm': crm, 'phone': phoneNumber},
     );
-    final response = await client.put(request, '');
+    final response = await client!.put(request, '');
 
     return response.data['message'];
   }
@@ -120,17 +121,17 @@ class AuthService {
   Future<bool> passwordReset(String email) async {
     try {
       final request = Request(resource: 'auth/password-reset', body: {'email': email});
-      final Response response = await client.post(request);
+      final Response response = await client!.post(request);
       return response.statusCode == 200;
     } catch (e) {
       return false;
     }
   }
 
-  Future<dynamic> verify({String token}) async {
-    final _token = token ?? await accessToken();
-    final request = Request(resource: 'auth/verify', body: {'token': _token});
-    return client.post(request);
+  Future<dynamic> verify({String? token}) async {
+    final newToken = token ?? await accessToken();
+    final request = Request(resource: 'auth/verify', body: {'token': newToken});
+    return client!.post(request);
   }
 
   Future<bool> isAuthenticated() async {
@@ -140,7 +141,6 @@ class AuthService {
       final Response response = await verify(token: token);
       return response.statusCode == 200;
     } catch (e) {
-      print(e);
       return false;
     }
   }
@@ -154,10 +154,10 @@ class AuthService {
       headers: {'Authorization': accessToken},
     );
 
-    return await client.post(request);
+    return await client!.post(request);
   }
 
-  static Future<String> accessToken() async {
+  static Future<String?> accessToken() async {
     final storage = StorageService();
     return storage.getSecureValue(key: 'access_token');
   }

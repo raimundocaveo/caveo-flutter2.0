@@ -16,7 +16,7 @@ enum AppState { authenticated, isFirstAccess, needToSignIn, needToUpdate }
 class SplashViewModel extends SplashProtocol {
   ForceUpdateUseCaseProtocol forceUpdateUseCase;
 
-  SplashViewModel({@required this.forceUpdateUseCase});
+  SplashViewModel({required this.forceUpdateUseCase});
 
   @override
   void updateToNewerVersion() {
@@ -67,7 +67,7 @@ class SplashViewModel extends SplashProtocol {
     final authService = context.read<AuthService>();
 
     authService.isAuthenticated().then((isAuthenticated) {
-      if (isAuthenticated ?? false) {
+      if (isAuthenticated) {
         onSuccessVerifyAppState?.call(AppState.authenticated);
       } else {
         _verifyIfIsFirstAccess(context);

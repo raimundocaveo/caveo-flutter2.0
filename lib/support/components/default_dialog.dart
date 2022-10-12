@@ -8,13 +8,13 @@ class DefaultDialog extends StatelessWidget {
   final String headTitle;
 
   const DefaultDialog({
-    Key key,
-    @required this.content,
-    @required this.headTitle,
-  }) : super(key: key);
+    super.key,
+    required this.content,
+    required this.headTitle,
+  });
 
   Widget get _contentDialog {
-    if (content == null) return Container();
+    if (content.isEmpty) return Container();
 
     return Text(
       content,

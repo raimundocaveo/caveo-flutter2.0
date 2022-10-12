@@ -7,28 +7,30 @@ import '../../support/styles/application_typography.dart';
 
 //TODO : Refatorar - Bagunça
 class ClearableInput extends StatefulWidget {
-  const ClearableInput(
-      {@required this.controller,
-      @required this.labelText,
-      this.hint,
-      this.keyboardType,
-      this.validator,
-      this.enabled,
-      this.inputFormatters,
-      this.onSaved,
-      this.onChange,
-      this.onCleared});
-
-  final VoidCallback onChange;
+  final VoidCallback? onChange;
   final validator;
   final hint;
   final labelText;
   final keyboardType;
   final controller;
   final onSaved;
-  final bool enabled;
-  final List<TextInputFormatter> inputFormatters;
-  final Function onCleared;
+  final bool? enabled;
+  final List<TextInputFormatter>? inputFormatters;
+  final Function? onCleared;
+
+  const ClearableInput({
+    super.key,
+    required this.controller,
+    required this.labelText,
+    this.hint,
+    this.keyboardType,
+    this.validator,
+    this.enabled,
+    this.inputFormatters,
+    this.onSaved,
+    this.onChange,
+    this.onCleared,
+  });
 
   @override
   _ClearableInputState createState() => _ClearableInputState();
@@ -37,19 +39,13 @@ class ClearableInput extends StatefulWidget {
 class _ClearableInputState extends State<ClearableInput> {
   bool showCancel = false;
 
-  String _validator(value) {
-    return null;
-  }
-
-  IconButton clearContent() {
+  IconButton? clearContent() {
     return showCancel
         ? IconButton(
             icon: const Icon(Icons.cancel, color: Colors.grey, size: 20),
             color: const Color(0xff12b362),
             onPressed: () {
-              if (widget.onCleared != null) {
-                widget.onCleared();
-              }
+              widget.onCleared!();
               setState(() => {widget.controller.clear()});
               showCancel = false;
             },
@@ -68,13 +64,12 @@ class _ClearableInputState extends State<ClearableInput> {
           onSaved: widget.onSaved,
           inputFormatters: widget.inputFormatters,
           onChanged: (text) {
-            // ignore: unnecessary_statements
-            widget.onChange == null ? () => {} : widget.onChange();
+            widget.onChange == null ? () => {} : widget.onChange!();
             setState(() {
               showCancel = true;
             });
           },
-          validator: widget.validator ?? _validator,
+          validator: widget.validator,
           controller: widget.controller,
           style: ApplicationTypography.labelTextinput,
           cursorColor: Theme.of(context).primaryColor,
@@ -104,14 +99,20 @@ class _ClearableInputState extends State<ClearableInput> {
 }
 
 class PasswordInput extends StatefulWidget {
-  const PasswordInput(
-      {@required this.hint, @required this.controller, this.keyboardType, this.validator, this.onChange});
-
   final onChange;
   final validator;
   final hint;
   final keyboardType;
   final controller;
+
+  const PasswordInput({
+    super.key,
+    required this.hint,
+    required this.controller,
+    this.keyboardType,
+    this.validator,
+    this.onChange,
+  });
 
   @override
   _PasswordInputState createState() => _PasswordInputState();
@@ -120,7 +121,7 @@ class PasswordInput extends StatefulWidget {
 class _PasswordInputState extends State<PasswordInput> {
   bool cachePassword = true;
 
-  String _validator(value) {
+  String? _validator(value) {
     if (value == null || value.isEmpty) {
       return 'campo vazio';
     }
@@ -189,7 +190,9 @@ class HelpBalloonShapeBorder extends ShapeBorder {
   EdgeInsetsGeometry get dimensions => EdgeInsets.only(bottom: arrowHeight);
 
   @override
-  Path getInnerPath(Rect rect, {TextDirection textDirection}) => null;
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) {
+    return Path();
+  }
 
   Point arrowPositionOffset(Rect rect) {
     final x = arrowWidth;
@@ -212,7 +215,7 @@ class HelpBalloonShapeBorder extends ShapeBorder {
   }
 
   @override
-  Path getOuterPath(Rect rect, {TextDirection textDirection}) {
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
     rect = Rect.fromPoints(rect.topLeft, rect.bottomRight - Offset(0, arrowHeight));
     double x = arrowWidth, y = arrowHeight, r = 1 - arrowArc;
     final arrowOffset = arrowPositionOffset(rect);
@@ -221,24 +224,24 @@ class HelpBalloonShapeBorder extends ShapeBorder {
 
     return Path()
       ..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius)))
-      ..moveTo(arrowOffset.x, arrowOffset.y)
+      ..moveTo(arrowOffset.x.toDouble(), arrowOffset.y.toDouble())
       ..relativeLineTo(-x / 2 * r, y * r)
       ..relativeQuadraticBezierTo(-x / 2 * (1 - r), y * (1 - r), -x * (1 - r), 0)
       ..relativeLineTo(-x / 2 * r, -y * r);
   }
 
   @override
-  void paint(Canvas canvas, Rect rect, {TextDirection textDirection}) {}
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {}
 
   @override
   ShapeBorder scale(double t) => this;
 }
 
 class HelpBalloon extends StatefulWidget {
-  final String title;
-  final String content;
+  final String? title;
+  final String? content;
 
-  const HelpBalloon({Key key, this.title, this.content}) : super(key: key);
+  const HelpBalloon({super.key, this.title, this.content});
 
   @override
   _HelpBalloonState createState() => _HelpBalloonState();
@@ -267,7 +270,7 @@ class _HelpBalloonState extends State<HelpBalloon> {
             const SizedBox(
               width: 8,
             ),
-            Text(widget.title, style: Theme.of(context).textTheme.caption)
+            Text(widget.title ?? 'tittle', style: Theme.of(context).textTheme.caption)
           ],
         ),
       ),
@@ -288,7 +291,11 @@ class _HelpBalloonState extends State<HelpBalloon> {
         child: Row(
           children: [
             Expanded(
-                child: Text(widget.content, style: Theme.of(context).textTheme.caption.copyWith(color: Colors.white)))
+              child: Text(
+                widget.content ?? 'content',
+                style: Theme.of(context).textTheme.caption!.copyWith(color: Colors.white),
+              ),
+            ),
           ],
         ),
       ),

@@ -13,7 +13,6 @@ import '../../../models/cnpj_info_model.dart';
 import '../../../models/empresa_model.dart';
 import '../../../services/empresa_service.dart';
 import '../../../services/ferramenta_service.dart';
-import '../../../utils/alert_utils.dart';
 import '../../../utils/check_function.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
@@ -22,33 +21,35 @@ import '../../home/main_view.dart';
 import 'empresa_sucesso.dart';
 
 class EmpresaForm extends StatefulWidget {
+  const EmpresaForm({super.key});
+
   @override
   _EmpresaFormState createState() => _EmpresaFormState();
 }
 
 class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin, FormProgressWizard {
-  TextEditingController documentoController;
-  TextEditingController nomeResponsavelController;
-  TextEditingController telefoneController;
-  TextEditingController emailController;
-  TextEditingController cepController;
-  TextEditingController numeroController;
-  TextEditingController complementoController;
-  TextEditingController inscricaoMunicipalController;
+  late TextEditingController documentoController;
+  late TextEditingController nomeResponsavelController;
+  late TextEditingController telefoneController;
+  late TextEditingController emailController;
+  late TextEditingController cepController;
+  late TextEditingController numeroController;
+  late TextEditingController complementoController;
+  late TextEditingController inscricaoMunicipalController;
 
-  String documento;
-  String nomeResponsavel;
-  String telefone;
-  String email;
-  String cep;
-  String numero;
-  String complemento;
-  String inscricaoMunicipal;
+  late String documento;
+  late String nomeResponsavel;
+  late String telefone;
+  late String email;
+  late String cep;
+  late String numero;
+  late String complemento;
+  late String inscricaoMunicipal;
 
   bool cepRequired = true;
 
-  CNPJInfo cnpjInfo;
-  CEPInfo cepInfo;
+  late CNPJInfo cnpjInfo;
+  late CEPInfo cepInfo;
 
   final cnpjFormatter = MaskTextInputFormatter(mask: '##.###.###/####-##', filter: {'#': RegExp(r'[0-9]')});
 
@@ -102,7 +103,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
   List<Function(BuildContext context)> getCEPMissingWidgets() {
     final defaultPages = getDefaultWidgets();
     defaultPages.insert(
-      documento?.length == 11 ? 1 : 2,
+      documento.length == 11 ? 1 : 2,
       (context) => _buildCEPField(context),
     );
     return defaultPages;
@@ -118,8 +119,8 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
   }
 
   @override
-  Future<bool> isValidForm({int index}) async {
-    final Function validateCEP = () async {
+  Future<bool> isValidForm({int? index}) async {
+    Future<bool> validateCEP() async {
       try {
         final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
         final responseCep = await ferramentaService.consultarCEP(cep);
@@ -131,7 +132,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
         _showFormErrorDialog(context, 'Erro ao validar CEP', 'Digite um CEP válido');
         return false;
       }
-    };
+    }
 
     switch (index) {
       case 0:
@@ -141,10 +142,8 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
           setState(() {
             cnpjInfo = responseCNPJ;
 
-            if (responseCNPJ.cep != null) {
-              cep = responseCNPJ.cep;
-              cepController.text = cep;
-            }
+            cep = responseCNPJ.cep!;
+            cepController.text = cep;
           });
         }
         return true;
@@ -173,11 +172,11 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
 
   @override
   Future<void> onFormSubmit(BuildContext context) async {
-    final loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Cadastrando empresa');
+    //final loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Cadastrando empresa');
 
     final empresa = Empresa.fromJson({});
 
-    empresa.phone = telefone ?? '';
+    empresa.phone = telefone;
     empresa.personKind = 'JURIDICA';
     empresa.importCNPJResult(cnpjInfo);
     empresa.importCEPResult(cepInfo);
@@ -190,40 +189,29 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
 
     final service = Provider.of<EmpresaService>(context, listen: false);
 
-    unawaited(loadingBar.show(context));
+    //unawaited(loadingBar.show(context));
     try {
       final response = await service.create(empresa, autoCommit: true);
       if (response.ok) {
         setState(() {
-          loadingBar.dismiss();
+          //   loadingBar.dismiss();
         });
-        await Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => EmpresaSucesso()));
+        await Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const EmpresaSucesso()));
       }
     } catch (e) {
-      await loadingBar.dismiss();
-      notifyFailure(context, 'Não foi possível cadastrar a empresa');
+//await loadingBar.dismiss();
+      // notifyFailure(context, 'Não foi possível cadastrar a empresa');
     }
   }
 
-  notifyFailure(BuildContext context, String message) {
-    AlertUtils.notify(
-      context: context,
-      title: 'Erro',
-      message: message,
-      color: Theme.of(context).errorColor,
-      icon: Icons.error,
-      iconColor: Theme.of(context).errorColor,
-    );
-  }
-
   @override
-  Future<void> onStepSubmit(BuildContext context, {int index}) async {
+  Future<void> onStepSubmit(BuildContext context, {int? index}) async {
     final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
     if (index == 0) {
       if (documento.length == 14) {
         try {
-          if (cnpjInfo.cep != null && cnpjInfo.cep.isNotEmpty) {
-            final responseCep = await ferramentaService.consultarCEP(cnpjInfo.cep);
+          if (cnpjInfo.cep!.isNotEmpty) {
+            final responseCep = await ferramentaService.consultarCEP(cnpjInfo.cep!);
             setState(() {
               cepInfo = responseCep;
             });
@@ -246,7 +234,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
             padding: const EdgeInsets.only(bottom: 16),
             child: Text(
               'Confirme seus dados',
-              style: Theme.of(context).textTheme.headline6.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headline6!.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           CNPJDetalhes(
@@ -324,84 +312,6 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
     );
   }
 
-  Widget _buildComplementoField(BuildContext context) {
-    return FieldSet(
-      label: 'Complete os dados do endereço',
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12.0),
-            child: Text(cepInfo?.toReadableAddress() ?? '...'),
-          ),
-          const Text(
-            'Digite o número',
-            textAlign: TextAlign.left,
-            style: ApplicationTypography.titleLogin,
-          ),
-          ClearableInput(
-            labelText: '',
-            onCleared: () {
-              numeroController.clear();
-            },
-            controller: numeroController,
-            onSaved: (String value) async {
-              setState(() {
-                numero = value;
-                validResponse = numero.isNotEmpty;
-              });
-            },
-          ),
-          const SizedBox(height: 24.0),
-          const Text(
-            'Digite o complemento',
-            textAlign: TextAlign.left,
-            style: ApplicationTypography.titleLogin,
-          ),
-          ClearableInput(
-            onCleared: () {
-              complementoController.clear();
-            },
-            labelText: '',
-            controller: complementoController,
-            onSaved: (String value) async {
-              setState(() {
-                complemento = value;
-              });
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmailField(BuildContext context) {
-    return FieldSet(
-      label: 'Qual o e-mail de contato?',
-      child: ClearableInput(
-        labelText: '',
-        hint: 'nome@email.com',
-        keyboardType: TextInputType.emailAddress,
-        controller: emailController,
-        validator: (String value) {
-          if (value.isEmpty) {
-            return 'Digite o email';
-          }
-
-          if (!Validator.isEmail(value)) {
-            return 'Email inválido';
-          }
-        },
-        onSaved: (String value) async {
-          setState(() {
-            email = value;
-            validResponse = Validator.isEmail(value);
-          });
-        },
-      ),
-    );
-  }
-
   Widget _buildTelefoneField(BuildContext context) {
     return FieldSet(
       label: 'Qual o telefone do contato?',
@@ -455,7 +365,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
   }
 
   @override
-  void initializeForm(BuildContext context, {int index}) {}
+  void initializeForm(BuildContext context, {int? index}) {}
 
   @override
   void resetForm(BuildContext context) {
@@ -475,7 +385,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
         content: Text(content),
         actions: [
           TextButton(
-            style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
+            style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
             child: const Text(
               'OK',
               style: ApplicationTypography.labelLightButton,

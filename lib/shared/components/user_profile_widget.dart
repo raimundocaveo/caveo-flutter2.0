@@ -13,12 +13,11 @@ import '../providers/home_app_provider.dart';
 import '../screens/home/main_view.dart';
 import '../services/auth_service.dart';
 import '../utils/string_utils.dart';
-import 'toast.dart';
 
 class UserProfileWidget extends StatefulWidget {
   final bool expanded;
 
-  const UserProfileWidget({Key key, this.expanded}) : super(key: key);
+  const UserProfileWidget({super.key, required this.expanded});
 
   @override
   _UserProfileWidgetState createState() => _UserProfileWidgetState();
@@ -27,7 +26,7 @@ class UserProfileWidget extends StatefulWidget {
 class _UserProfileWidgetState extends State<UserProfileWidget> {
   final ImagePicker _picker = ImagePicker();
   String _versionNumber = '';
-  XFile image;
+  XFile? image;
 
   @override
   void initState() {
@@ -37,7 +36,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     super.initState();
   }
 
-  Widget _iconProfileWidget({String urlImage}) {
+  Widget _iconProfileWidget({required String urlImage}) {
     return CircleAvatar(radius: 25, backgroundImage: Image.network(selectUrlAvatar(urlImage)).image);
   }
 
@@ -61,7 +60,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _iconProfileWidget(urlImage: data.avatarUrl),
+          _iconProfileWidget(urlImage: data.avatarUrl ?? ''),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -79,7 +78,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                           ),
                           TextSpan(
                             style: ApplicationTypography.titleName,
-                            text: StringUtils.getTheFirstTwoWordsOfASentence(data.name, 2),
+                            text: StringUtils.getTheFirstTwoWordsOfASentence(data.name ?? '', 2),
                           ),
                         ],
                       ),
@@ -89,7 +88,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   ],
                 ),
                 Text(
-                  'CRM ${selectCrmNumber(data.crm)}',
+                  'CRM ${selectCrmNumber(data.crm ?? '')}',
                   style: ApplicationTypography.titleCrm,
                 ),
               ],
@@ -103,7 +102,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget _buildExpanded(Myself data) {
     return Column(
       children: [
-        _iconPhotoToUserWidget(data.avatarUrl),
+        _iconPhotoToUserWidget(data.avatarUrl!),
         const SizedBox(width: 16),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -115,7 +114,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   text: TextSpan(children: <TextSpan>[
                     TextSpan(
                       style: ApplicationTypography.titleName,
-                      text: StringUtils.getTheFirstTwoWordsOfASentence(data.name, 2),
+                      text: StringUtils.getTheFirstTwoWordsOfASentence(data.name!, 2),
                     )
                   ]),
                 ),
@@ -128,11 +127,11 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               ],
             ),
             Text(
-              'CRM ${selectCrmNumber(data.crm)}',
+              'CRM ${selectCrmNumber(data.crm!)}',
               style: ApplicationTypography.subtitleHero,
             ),
             Text(
-              data.email,
+              data.email!,
               style: ApplicationTypography.subtitleHero,
             ),
             _enterpriseCNPJWidget(data),
@@ -155,10 +154,10 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   }
 
   Widget _enterpriseCNPJWidget(Myself myself) {
-    if (myself.enterprises?.isEmpty ?? true) return const SizedBox();
+    if (myself.enterprises!.isEmpty) return const SizedBox();
 
     return Text(
-      StringUtils.formatCnpj(myself.enterprises.first.documentNumber),
+      StringUtils.formatCnpj(myself.enterprises!.first.documentNumber!),
       style: ApplicationTypography.subtitleHero,
     );
   }
@@ -172,9 +171,9 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
     Navigator.pop(context);
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      ToastAlerts().alertMessage(message: 'Atualizando foto de perfil...', showIcon: false),
-    );
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   ToastAlerts().alertMessage(message: 'Atualizando foto de perfil...', showIcon: false),
+    // );
 
     final newUrl = await context.read<AuthService>().photoUploud('', struct);
 
@@ -200,7 +199,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   TextButton(
                     onPressed: () async {
                       image = await _picker.pickImage(source: ImageSource.camera, maxHeight: 300, maxWidth: 300);
-                      if (image != null) await _imageToBase64(image);
+                      await _imageToBase64(image!);
                     },
                     child: Row(
                       children: const [
@@ -213,7 +212,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   TextButton(
                     onPressed: () async {
                       image = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 300, maxHeight: 300);
-                      if (image != null) await _imageToBase64(image);
+                      await _imageToBase64(image!);
                     },
                     child: Row(
                       children: const [
@@ -255,7 +254,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
       future: authService.myself(),
       builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
         if (snapshot.hasData) {
-          return _headerWidget(snapshot.data);
+          return _headerWidget(snapshot.data!);
         }
         if (snapshot.hasError) {
           return const Center(

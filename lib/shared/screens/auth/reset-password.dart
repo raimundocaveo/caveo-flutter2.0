@@ -5,13 +5,12 @@ import 'package:provider/provider.dart';
 
 import '../../../support/styles/application_typography.dart';
 import '../../components/gradient_button.dart';
-import '../../components/toast.dart';
 import '../../services/auth_service.dart';
 import '../../utils/input.dart';
 import '../home/main_view.dart';
 
 class ResetPassword extends StatefulWidget {
-  const ResetPassword({Key key}) : super(key: key);
+  const ResetPassword({super.key});
 
   @override
   LoginState createState() => LoginState();
@@ -27,7 +26,7 @@ class LoginState extends State<ResetPassword> {
   bool loginProgress = false;
   TextEditingController passwordFieldController = TextEditingController();
 
-  String password;
+  String? password;
 
   @override
   void dispose() {
@@ -41,7 +40,7 @@ class LoginState extends State<ResetPassword> {
       appBar: AppBar(
         backgroundColor: const Color(0xffF9F9FA),
         elevation: 0,
-        iconTheme: IconThemeData(color: Theme.of(context).textTheme.bodyText1.color),
+        iconTheme: IconThemeData(color: Theme.of(context).textTheme.bodyText1!.color),
       ),
       body: Stack(
         children: [
@@ -66,27 +65,30 @@ class LoginState extends State<ResetPassword> {
           margin: EdgeInsets.zero,
           child: Padding(
             padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 16.0),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              SingleChildScrollView(
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Digite sua nova senha',
-                        style: ApplicationTypography.titleLogin,
-                      ),
-                      const SizedBox(height: 32.0),
-                      _buildPasswordField(),
-                      const SizedBox(height: 40.0),
-                      // _buildPasswordField(),
-                      _buildLoginButton(context),
-                    ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SingleChildScrollView(
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Digite sua nova senha',
+                          style: ApplicationTypography.titleLogin,
+                        ),
+                        const SizedBox(height: 32.0),
+                        _buildPasswordField(),
+                        const SizedBox(height: 40.0),
+                        // _buildPasswordField(),
+                        _buildLoginButton(context),
+                      ],
+                    ),
                   ),
-                ),
-              )
-            ]),
+                )
+              ],
+            ),
           ),
         ),
       ],
@@ -98,16 +100,16 @@ class LoginState extends State<ResetPassword> {
       padding: const EdgeInsets.only(bottom: 15.0),
       child: GradientButton(
         borderRadius: BorderRadius.circular(32.0),
-        child: loginProgress
-            ? FittedBox(
-                child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
-              )
-            : Text('Entrar', style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white)),
         startColor: Theme.of(context).primaryColor,
         endColor: Theme.of(context).colorScheme.secondary,
         onPressed: () async {
           await _login(context);
         },
+        child: loginProgress
+            ? FittedBox(
+                child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
+              )
+            : Text('Entrar', style: Theme.of(context).textTheme.bodyText2!.copyWith(color: Colors.white)),
       ),
     );
   }
@@ -116,11 +118,11 @@ class LoginState extends State<ResetPassword> {
     return PasswordInput(
       hint: 'Nova Senha',
       controller: passwordFieldController,
-      onChange: (String val) {
-        password = val.trim();
+      onChange: (String? val) {
+        password = val!.trim();
       },
-      validator: (String val) {
-        if (val.isEmpty) {
+      validator: (String? val) {
+        if (val!.isEmpty) {
           return 'Digite a nova senha';
         }
       },
@@ -128,18 +130,19 @@ class LoginState extends State<ResetPassword> {
   }
 
   Future _login(BuildContext context) async {
-    if (!loginProgress && _formKey.currentState.validate()) {
+    if (!loginProgress && _formKey.currentState!.validate()) {
       setState(() {
         loginProgress = true;
       });
-      _formKey.currentState.save();
+      _formKey.currentState!.save();
       final authService = Provider.of<AuthService>(context, listen: false);
 
       try {
-        final Response response = await authService.changePassword(password);
+        final Response response = await authService.changePassword(password!);
         if (response.statusCode == 200) {
-          ScaffoldMessenger.of(context)
-              .showSnackBar(ToastAlerts.successMessage(message: 'Senha alterada com sucesso.'));
+          // ScaffoldMessenger.of(context).showSnackBar(
+          //   ToastAlerts.successMessage(message: 'Senha alterada com sucesso.'),
+          // );
           await Navigator.pushAndRemoveUntil(
               context, MaterialPageRoute(builder: (context) => const MainView()), (r) => false);
         }
@@ -154,21 +157,22 @@ class LoginState extends State<ResetPassword> {
 
   Future _showLoginErrorDialog(BuildContext context) {
     return showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-              title: const Text('Dados de login incorretos'),
-              content: const Text('Tente novamente.'),
-              actions: [
-                TextButton(
-                  style: TextButton.styleFrom(
-                    primary: Theme.of(context).primaryColor,
-                  ),
-                  child: const Text('OK'),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                )
-              ],
-            ));
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Dados de login incorretos'),
+        content: const Text('Tente novamente.'),
+        actions: [
+          TextButton(
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).primaryColor,
+            ),
+            child: const Text('OK'),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          )
+        ],
+      ),
+    );
   }
 }

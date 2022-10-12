@@ -1,3 +1,5 @@
+import 'dart:collection';
+
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -7,36 +9,42 @@ import '../../../../models/servico_model.dart';
 import '../../../../utils/currency_format.dart';
 import '../servico_cliente_form.dart';
 import '../servico_review.dart';
+import 'calendar_controller.dart';
 
 class BuilderCalendar extends StatefulWidget {
-  final controller;
-  final data;
-  final servico;
+  CalendarController controller = CalendarController();
+  final LinkedHashMap data;
+  final Servico? servico;
 
-  const BuilderCalendar({Key key, this.controller, this.data, this.servico}) : super(key: key);
+  BuilderCalendar({
+    super.key,
+    this.servico,
+    required this.controller,
+    required this.data,
+  });
 
   @override
   State<BuilderCalendar> createState() => _BuilderCalendarState();
 }
 
 class _BuilderCalendarState extends State<BuilderCalendar> {
-  ValueNotifier<List<Servico>> _selectedEvents;
+  late ValueNotifier<List<Servico>> _selectedEvents;
   RangeSelectionMode _rangeSelectionMode = RangeSelectionMode.toggledOff;
   DateTime _focusedDay = DateTime.now();
-  DateTime _selectedDay;
-  DateTime _rangeStart;
-  DateTime _rangeEnd;
+  DateTime? _selectedDay;
+  DateTime? _rangeStart;
+  DateTime? _rangeEnd;
 
   @override
   void initState() {
     super.initState();
     _selectedDay = _focusedDay;
-    _selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay));
+    _selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay!));
   }
 
   @override
   void dispose() {
-    _selectedEvents.dispose();
+    //_selectedEvent.dispose();
     super.dispose();
   }
 
@@ -60,8 +68,6 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
       setState(() {
         _selectedDay = selectedDay;
         _focusedDay = focusedDay;
-        _rangeStart = null;
-        _rangeEnd = null;
         _rangeSelectionMode = RangeSelectionMode.toggledOff;
       });
 
@@ -69,20 +75,21 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
     }
   }
 
+  // TODO Marcio : Verificar documentação do package
+
   void _onRangeSelected(DateTime start, DateTime end, DateTime focusedDay) {
     setState(() {
-      _selectedDay = null;
       _focusedDay = focusedDay;
       _rangeStart = start;
       _rangeEnd = end;
       _rangeSelectionMode = RangeSelectionMode.toggledOn;
     });
 
-    if (start != null && end != null) {
+    if (end != null) {
       _selectedEvents.value = _getEventsForRange(start, end);
     } else if (start != null) {
       _selectedEvents.value = _getEventsForDay(start);
-    } else if (end != null) {
+    } else {
       _selectedEvents.value = _getEventsForDay(end);
     }
   }
@@ -93,16 +100,14 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
       child: RoundedButton(
         label: 'Cadastrar Plantão',
         onPressed: () {
-          if (_selectedDay != null) {
-            _confirmTipoServico(_selectedDay);
-          }
+          _confirmTipoServico(_selectedDay!);
         },
       ),
     );
   }
 
   void _confirmTipoServico(DateTime datetime) {
-    widget.servico.data = datetime.toUtc().toIso8601String();
+    widget.servico!.data = datetime.toUtc().toIso8601String();
     Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: widget.servico)));
   }
 
@@ -131,7 +136,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
               outsideTextStyle: ApplicationTypography.disableDaysCalendar,
             ),
             onDaySelected: _onDaySelected,
-            onRangeSelected: _onRangeSelected,
+            // onRangeSelected: _onRangeSelected(),
             daysOfWeekStyle: const DaysOfWeekStyle(
               weekdayStyle: ApplicationTypography.labelReviews,
               weekendStyle: ApplicationTypography.labelReviews,
@@ -169,7 +174,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                     onTap: () => _navigateDetailsServices(value[index]),
                     child: ListTileServiceCalendar(
                       priceService: value[index].valorServico,
-                      localServiceName: value[index].cliente.name,
+                      localServiceName: value[index].cliente!.name,
                       observationService: value[index].observacoes,
                       statusService: value[index].status,
                       color: value[index].cor,
@@ -185,7 +190,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
     );
   }
 
-  Widget _calendarDayBuilder(BuildContext context, DateTime day, Servico service) {
+  Widget? _calendarDayBuilder(BuildContext context, DateTime day, Servico service) {
     if (day.isAfter(DateTime.now()) && service.status == 'PREVISTO') {
       return Container(
         decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber),
@@ -209,15 +214,20 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
 }
 
 class ListTileServiceCalendar extends StatelessWidget {
-  final String localServiceName;
-  final double priceService;
-  final String observationService;
-  final String statusService;
-  final String color;
+  final String? localServiceName;
+  final double? priceService;
+  final String? observationService;
+  final String? statusService;
+  final String? color;
 
-  const ListTileServiceCalendar(
-      {Key key, this.localServiceName, this.priceService, this.observationService, this.statusService, this.color})
-      : super(key: key);
+  const ListTileServiceCalendar({
+    super.key,
+    this.localServiceName,
+    this.priceService,
+    this.observationService,
+    this.statusService,
+    this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -231,7 +241,7 @@ class ListTileServiceCalendar extends StatelessWidget {
           children: [
             Container(
               decoration: BoxDecoration(
-                color: _delegateColor(color),
+                color: _delegateColor(color!),
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(12),
                   bottomLeft: Radius.circular(12),
@@ -262,7 +272,7 @@ class ListTileServiceCalendar extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
-                                observationService,
+                                observationService!,
                                 style: ApplicationTypography.subtitle2,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -277,8 +287,8 @@ class ListTileServiceCalendar extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          _getPriceServiceTextWiget(priceService),
-                          _delegateStatus(statusService),
+                          _getPriceServiceTextWiget(priceService!),
+                          _delegateStatus(statusService!),
                         ],
                       ),
                     ),
@@ -307,7 +317,7 @@ class ListTileServiceCalendar extends StatelessWidget {
       return const SizedBox();
     } else {
       return Text(
-        CurrencyFormat.money(value),
+        CurrencyFormat.money(value)!,
         style: ApplicationTypography.labelPricePlantao,
       );
     }

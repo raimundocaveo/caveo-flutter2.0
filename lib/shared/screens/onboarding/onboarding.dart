@@ -9,14 +9,14 @@ import '../../services/storage_service.dart';
 import '../auth/login.dart';
 
 class Onboarding extends StatefulWidget {
-  const Onboarding({Key key}) : super(key: key);
+  const Onboarding({super.key});
 
   @override
   OnboardingState createState() => OnboardingState();
 }
 
 class OnboardingState extends State<Onboarding> {
-  PageController _pageController;
+  late PageController _pageController;
   int currentIndex = 0;
 
   @override
@@ -31,7 +31,7 @@ class OnboardingState extends State<Onboarding> {
     super.dispose();
   }
 
-  onChangedFunction(int index) {
+  void onChangedFunction(int index) {
     setState(() {
       currentIndex = index;
     });
@@ -92,12 +92,12 @@ class OnboardingState extends State<Onboarding> {
             buildIndicatorRow(),
             GradientButton(
               sizeButtonHeight: 70,
-              child: const Text('Continuar', style: ApplicationTypography.labelButtonText),
               startColor: Theme.of(context).primaryColor,
               endColor: Theme.of(context).colorScheme.secondary,
               onPressed: () {
                 nextPage(context);
               },
+              child: const Text('Continuar', style: ApplicationTypography.labelButtonText),
             )
           ],
         ),

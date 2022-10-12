@@ -12,10 +12,10 @@ import 'fatura_submit_action.dart';
 import 'fatura_view.dart';
 
 class FaturaReview extends StatefulWidget {
-  final Fatura fatura;
-  final bool enableSubmit;
+  final Fatura? fatura;
+  final bool? enableSubmit;
 
-  const FaturaReview({Key key, @required this.fatura, this.enableSubmit}) : super(key: key);
+  const FaturaReview({super.key, @required this.fatura, this.enableSubmit});
 
   @override
   _FaturaReviewState createState() => _FaturaReviewState();
@@ -57,7 +57,7 @@ class _FaturaReviewState extends State<FaturaReview> {
               child: Padding(
                 padding: const EdgeInsets.only(top: 10.0),
                 child: FaturaView(
-                  fatura: widget.fatura,
+                  fatura: widget.fatura!,
                 ),
               ),
             ),
@@ -71,13 +71,14 @@ class _FaturaReviewState extends State<FaturaReview> {
 
   Widget _buildFloatingActionButton(BuildContext context) {
     final fatura = widget.fatura;
-    final showCancelButton = fatura.isFaturado || fatura.isSolicitado;
-    final buttonVisible = widget.enableSubmit || showCancelButton;
+    final showCancelButton = fatura!.isFaturado || fatura.isSolicitado;
+    final buttonVisible = widget.enableSubmit! || showCancelButton;
 
     if (buttonVisible) {
       return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 25),
-          child: widget.enableSubmit ? _buildSubmitButton(context, fatura) : _buildCancelButton(context, fatura));
+        padding: const EdgeInsets.symmetric(horizontal: 25),
+        child: widget.enableSubmit! ? _buildSubmitButton(context, fatura) : _buildCancelButton(context, fatura),
+      );
     }
 
     return Container();
@@ -85,38 +86,42 @@ class _FaturaReviewState extends State<FaturaReview> {
 
   Widget _buildSubmitButton(BuildContext context, Fatura fatura) {
     return RoundedButton(
-        label: 'Faturar',
-        onPressed: () {
-          showModalBottomSheet(
-              context: context,
-              backgroundColor: Colors.transparent,
-              elevation: 32,
-              builder: (_) {
-                return FaturaSubmitAction(fatura: fatura);
-              });
-        });
+      label: 'Faturar',
+      onPressed: () {
+        showModalBottomSheet(
+          context: context,
+          backgroundColor: Colors.transparent,
+          elevation: 32,
+          builder: (_) {
+            return FaturaSubmitAction(fatura: fatura);
+          },
+        );
+      },
+    );
   }
 
   Widget _buildCancelButton(BuildContext context, Fatura fatura) {
-    final isExpired = DateFormatUtils.month(fatura.issueDate) != DateFormatUtils.month(DateTime.now().toString());
+    final isExpired = DateFormatUtils.month(fatura.issueDate!) != DateFormatUtils.month(DateTime.now().toString());
 
     return RoundedButton(
-        label: fatura.isSolicitado ? 'Cancelar Solicitação' : 'Cancelar Nota Fiscal',
-        onPressed: () {
-          if (!fatura.isCancelado) {
-            showModalBottomSheet(
-                backgroundColor: Colors.transparent,
-                context: context,
-                elevation: 32,
-                builder: (_) {
-                  return FaturaCancelamentoAction(fatura: fatura, isExpired: isExpired);
-                });
-          }
-        },
-        flat: true,
-        flatColor: _colorRoundedButtonHelper(isExpired),
-        flatBorderColor: _colorRoundedButtonHelper(isExpired),
-        flatTextColor: Colors.white);
+      label: fatura.isSolicitado ? 'Cancelar Solicitação' : 'Cancelar Nota Fiscal',
+      onPressed: () {
+        if (!fatura.isCancelado) {
+          showModalBottomSheet(
+            backgroundColor: Colors.transparent,
+            context: context,
+            elevation: 32,
+            builder: (_) {
+              return FaturaCancelamentoAction(fatura: fatura, isExpired: isExpired);
+            },
+          );
+        }
+      },
+      flat: true,
+      flatTextColor: Colors.white,
+      flatColor: _colorRoundedButtonHelper(isExpired),
+      flatBorderColor: _colorRoundedButtonHelper(isExpired),
+    );
   }
 
   Color _colorRoundedButtonHelper(bool isExpired) {

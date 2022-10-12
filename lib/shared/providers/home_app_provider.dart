@@ -18,7 +18,7 @@ class HomeAppProvider extends ChangeNotifier {
     if (_counterTaxes == 0) {
       final authService = Provider.of<AuthService>(context, listen: false);
       final mySelf = await authService.myself();
-      _counterTaxes = mySelf.pendingTaxes;
+      _counterTaxes = mySelf.pendingTaxes ?? 1;
     }
 
     return _counterTaxes;

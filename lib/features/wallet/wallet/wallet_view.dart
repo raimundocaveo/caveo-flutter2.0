@@ -17,7 +17,7 @@ abstract class WalletViewModelProtocol {
 class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
-  const WalletView({Key key, @required this.viewModel}) : super(key: key);
+  const WalletView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {

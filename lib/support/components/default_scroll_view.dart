@@ -4,9 +4,9 @@ class DefaultScrollView extends StatelessWidget {
   final Widget child;
 
   const DefaultScrollView({
-    Key key,
-    @required this.child,
-  }) : super(key: key);
+    super.key,
+    required this.child,
+  });
 
   @override
   Widget build(BuildContext context) {

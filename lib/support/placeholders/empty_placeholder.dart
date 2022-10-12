@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../styles/application_typography.dart';
 import '../utils/constants.dart';
 
 class EmptyPlaceholder extends StatelessWidget {
   final String message;
+  final bool isSubscription;
 
-  const EmptyPlaceholder({Key key, @required this.message}) : super(key: key);
+  const EmptyPlaceholder({super.key, required this.message, this.isSubscription = false});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 32),
+      child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(Constants.imgEmpytListPath),
+          isSubscription ? SvgPicture.asset(Constants.subscriptionPath) : Image.asset(Constants.imgEmptyListPath),
           const SizedBox(height: 24),
           Text(
             message,

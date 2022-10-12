@@ -1,5 +1,3 @@
-import 'package:dio/dio.dart';
-
 import '../models/cep_info_model.dart';
 import '../models/cnpj_info_model.dart';
 import '../repositories/apiclient.dart';
@@ -8,7 +6,7 @@ import '../repositories/request.dart';
 class FerramentaService {
   final ApiClient client;
 
-  FerramentaService({this.client});
+  FerramentaService({required this.client});
 
   Future<CNPJInfo> consultarCNPJ(String cnpj) async {
     final request = Request(resource: 'ferramentas/consultar-cnpj/$cnpj');
@@ -22,7 +20,7 @@ class FerramentaService {
       final request = Request(resource: 'ferramentas/consultar-cep/$value');
       final response = await client.getSimple(request);
       return CEPInfo.fromJson(response.data);
-    } on Exception catch (e) {
+    } on Exception {
       return CEPInfo(nome: 'Ausente', cep: 'xxxxx-xxx');
     }
   }

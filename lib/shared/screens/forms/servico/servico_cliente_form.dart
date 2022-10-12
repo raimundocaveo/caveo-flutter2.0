@@ -7,8 +7,9 @@ import 'servico_description_form.dart';
 import 'servico_plantao_form.dart';
 
 class ServicoClienteForm extends StatefulWidget {
-  const ServicoClienteForm({Key key, this.servico}) : super(key: key);
-  final Servico servico;
+  final Servico? servico;
+
+  const ServicoClienteForm({super.key, this.servico});
 
   @override
   ServicoClienteFormState createState() => ServicoClienteFormState();
@@ -19,19 +20,19 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
   Widget build(BuildContext context) {
     return ClienteFormSelect(
       pageTitle: 'Serviços',
-      tipoPessoa: widget.servico.tipo.personKind ?? 'TODAS',
+      tipoPessoa: widget.servico!.tipo!.personKind,
       onSelected: onClienteSelected,
     );
   }
 
   void onClienteSelected(Cliente cliente) {
-    var tempServico = widget.servico;
-    tempServico.cliente = cliente;
+    final tempServico = widget.servico;
+    tempServico!.cliente = cliente;
     _confirmCliente(tempServico);
   }
 
-  _confirmCliente(Servico servico) {
-    if (servico.tipo.description == 'Plantão') {
+  void _confirmCliente(Servico servico) {
+    if (servico.tipo!.description == 'Plantão') {
       Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPlantaoForm(servico: servico)));
     } else {
       Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoDescriptionForm(servico: servico)));

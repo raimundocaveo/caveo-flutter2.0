@@ -8,13 +8,12 @@ import '../../../models/fatura_model.dart';
 import '../../../providers/analytics_filter_provider.dart';
 import '../../../services/fatura_service.dart';
 import '../../../services/servico_por_status_service.dart';
-import '../../../utils/alert_utils.dart';
 import '../../faturas/fatura_main.dart';
 
 class FaturaSubmitAction extends StatefulWidget {
-  final Fatura fatura;
+  final Fatura? fatura;
 
-  const FaturaSubmitAction({Key key, this.fatura}) : super(key: key);
+  const FaturaSubmitAction({super.key, this.fatura});
 
   @override
   _FaturaSubmitActionState createState() => _FaturaSubmitActionState();
@@ -96,30 +95,33 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
       servicoService.state = [];
       await chartsService.refresh();
 
-      final response = await service.create(fatura);
+      final response = await service.create(fatura!);
 
-      await Navigator.pushAndRemoveUntil(
-          context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst);
+      // await Navigator.pushAndRemoveUntil(
+      //     context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst);
+
       if (response.ok) {
         await Navigator.pushAndRemoveUntil(
             context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst);
 
-        AlertUtils.notifySuccess(
-          context: context,
-          message: 'Faturamento solicitado',
-        );
+        // AlertUtils.notifySuccess(
+        //   context: context,
+        //   message: 'Faturamento solicitado',
+        // );
       } else {
         throw Exception('Erro na criação do faturamento');
       }
     } on Exception catch (_) {
-      AlertUtils.notifyError(
-        context: context,
-        message: 'Erro ao solicitar o faturamento.',
-      );
+      // AlertUtils.notifyError(
+      //   context: context,
+      //   message: 'Erro ao solicitar o faturamento.',
+      // );
     } finally {
-      setState(() {
-        isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
     }
   }
 }

@@ -1,28 +1,29 @@
-import 'package:caveo/shared/models/model.dart';
+import 'model.dart';
 
 class CEPInfo extends Model {
-  String cep;
-  String tipo;
-  String nome;
-  String uf;
-  String nomeLocalidade;
-  String codigoIbge;
-  String tipoLogradouro;
-  String nomeLogradouro;
-  String bairro;
-  String descricao;
+  String? cep;
+  String? tipo;
+  String? nome;
+  String? uf;
+  String? nomeLocalidade;
+  String? codigoIbge;
+  String? tipoLogradouro;
+  String? nomeLogradouro;
+  String? bairro;
+  String? descricao;
 
-  CEPInfo(
-      {this.cep,
-      this.tipo,
-      this.nome,
-      this.uf,
-      this.nomeLocalidade,
-      this.codigoIbge,
-      this.tipoLogradouro,
-      this.nomeLogradouro,
-      this.bairro,
-      this.descricao});
+  CEPInfo({
+    this.cep,
+    this.tipo,
+    this.nome,
+    this.uf,
+    this.nomeLocalidade,
+    this.codigoIbge,
+    this.tipoLogradouro,
+    this.nomeLogradouro,
+    this.bairro,
+    this.descricao,
+  });
 
   CEPInfo.fromJson(Map<String, dynamic> json) {
     cep = json['cep'];
@@ -37,18 +38,19 @@ class CEPInfo extends Model {
     descricao = json['descricao'];
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['cep'] = this.cep;
-    data['tipo'] = this.tipo;
-    data['nome'] = this.nome;
-    data['uf'] = this.uf;
-    data['nome_localidade'] = this.nomeLocalidade;
-    data['codigo_ibge'] = this.codigoIbge;
-    data['tipo_logradouro'] = this.tipoLogradouro;
-    data['nome_logradouro'] = this.nomeLogradouro;
-    data['bairro'] = this.bairro;
-    data['descricao'] = this.descricao;
+    final data = <String, dynamic>{};
+    data['cep'] = cep;
+    data['tipo'] = tipo;
+    data['nome'] = nome;
+    data['uf'] = uf;
+    data['nome_localidade'] = nomeLocalidade;
+    data['codigo_ibge'] = codigoIbge;
+    data['tipo_logradouro'] = tipoLogradouro;
+    data['nome_logradouro'] = nomeLogradouro;
+    data['bairro'] = bairro;
+    data['descricao'] = descricao;
     return data;
   }
 
@@ -58,6 +60,6 @@ class CEPInfo extends Model {
       bairro ?? 'Ausente',
       nomeLocalidade ?? 'Ausente',
       uf ?? 'Ausente',
-    ].join(", ")}" ?? 'Ausente';
+    ].join(", ")}";
   }
 }

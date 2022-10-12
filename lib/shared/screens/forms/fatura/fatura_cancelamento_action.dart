@@ -7,14 +7,13 @@ import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/fatura_service.dart';
-import '../../../utils/alert_utils.dart';
 import '../../../utils/launch_url.dart';
 
 class FaturaCancelamentoAction extends StatefulWidget {
-  final Fatura fatura;
-  final bool isExpired;
+  final Fatura? fatura;
+  final bool? isExpired;
 
-  const FaturaCancelamentoAction({Key key, this.fatura, this.isExpired}) : super(key: key);
+  const FaturaCancelamentoAction({super.key, this.fatura, this.isExpired});
 
   @override
   _FaturaCancelamentoActionState createState() => _FaturaCancelamentoActionState();
@@ -25,11 +24,12 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
 
   BoxDecoration _buildViewContainerDecoration(BuildContext context) {
     return BoxDecoration(
-        color: Theme.of(context).backgroundColor,
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(15.0),
-          topRight: Radius.circular(15.0),
-        ));
+      color: Theme.of(context).backgroundColor,
+      borderRadius: const BorderRadius.only(
+        topLeft: Radius.circular(15.0),
+        topRight: Radius.circular(15.0),
+      ),
+    );
   }
 
   @override
@@ -74,13 +74,13 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
   }
 
   Widget _buildTitle(BuildContext context) {
-    return widget.isExpired
+    return widget.isExpired!
         ? const Text('Atenção', style: ApplicationTypography.titleLogin)
         : const Text('Cancelar nota fiscal', style: ApplicationTypography.titleLogin);
   }
 
   Widget _buildMessage(BuildContext context) {
-    if (widget.isExpired) {
+    if (widget.isExpired!) {
       return const Text(
         'O cancelamento só pode ser solicitado até o último dia do mês da emissão da nota fiscal.',
         style: ApplicationTypography.labelReviews,
@@ -90,27 +90,27 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
       return RichText(
         textAlign: TextAlign.center,
         text: TextSpan(
-            text: 'Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em ',
-            style: ApplicationTypography.labelReviews,
-            children: <TextSpan>[
-              TextSpan(
-                  text: ' contato ',
-                  style: ApplicationTypography.labelDestaque,
-                  recognizer: TapGestureRecognizer()
-                    ..onTap = () async {
-                      final suporte = Provider.of<AuthService>(context, listen: false);
-                      await suporte.whatsAppNumber().then(
-                            (res) => LaunchUrl.launchInBrowser(res),
-                          );
-                    }),
-              const TextSpan(text: 'com nosso suporte.', style: ApplicationTypography.labelReviews),
-            ]),
+          text: 'Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em ',
+          style: ApplicationTypography.labelReviews,
+          children: <TextSpan>[
+            TextSpan(
+              text: ' contato ',
+              style: ApplicationTypography.labelDestaque,
+              recognizer: TapGestureRecognizer()
+                ..onTap = () async {
+                  final suporte = Provider.of<AuthService>(context, listen: false);
+                  await suporte.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
+                },
+            ),
+            const TextSpan(text: 'com nosso suporte.', style: ApplicationTypography.labelReviews),
+          ],
+        ),
       );
     }
   }
 
   Widget _buildActionButton(BuildContext context) {
-    if (widget.isExpired) {
+    if (widget.isExpired!) {
       return Row(
         children: [
           Expanded(
@@ -136,9 +136,7 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
               },
             ),
           ),
-          const SizedBox(
-            width: 16,
-          ),
+          const SizedBox(width: 16),
           Expanded(
             child: RoundedButton(
               label: 'Não',
@@ -159,19 +157,18 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
         isLoading = true;
       });
 
-      await service.solicitarCancelamento(fatura);
+      await service.solicitarCancelamento(fatura!);
       Navigator.pop(context);
 
-      AlertUtils.notifySuccess(
-        context: context,
-        message: 'Cancelamento solicitado',
-      );
+      // AlertUtils.notifySuccess(
+      //   context: context,
+      //   message: 'Cancelamento solicitado',
+      // );
     } catch (e) {
-      print(e);
-      AlertUtils.notifyError(
-        context: context,
-        message: 'Erro ao solicitar o cancelamento.',
-      );
+      // AlertUtils.notifyError(
+      //   context: context,
+      //   message: 'Erro ao solicitar o cancelamento.',
+      // );
     } finally {
       setState(() {
         isLoading = false;

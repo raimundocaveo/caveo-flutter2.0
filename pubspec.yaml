@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 1.0.25+27
+version: 1.0.27+29
 description: A new Flutter project.
 
 environment:
@@ -12,8 +12,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   # UI
-  fl_chart: ^0.55.1
-  flushbar: ^1.10.4
+  pie_chart: ^5.3.2
   expandable: ^5.0.1
   flutter_svg: ^1.1.5
   table_calendar: ^3.0.7
@@ -34,7 +33,7 @@ dependencies:
   internet_file: ^1.2.0
   image_picker: ^0.8.5+3
   webview_flutter: ^3.0.4
-  mixpanel_flutter: ^2.0.0
+  mixpanel_flutter: ^1.6.0
   package_info_plus: ^1.4.3+1
   flutter_app_badger: ^1.4.0
   mask_text_input_formatter: ^2.4.0

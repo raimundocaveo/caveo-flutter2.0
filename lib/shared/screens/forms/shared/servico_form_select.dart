@@ -5,30 +5,29 @@ import '../../../components/empty_state.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../components/servico_checkbox_button.dart';
-import '../../../components/toast.dart';
 import '../../../models/servico_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/servico_por_status_service.dart';
 
 class ServicoFormSelect extends StatefulWidget {
-  final String pageTitle;
-  final Widget floatingActionButton;
-  final FloatingActionButtonLocation floatingActionButtonLocation;
+  final String? pageTitle;
+  final Widget? floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
   final Function(Servico) onSelected;
-  final Function(List<Servico>) onSubmit;
-  final QueryParameters queryParams;
-  final Widget child;
+  final Function(List<Servico>)? onSubmit;
+  final QueryParameters? queryParams;
+  final Widget? child;
 
-  const ServicoFormSelect(
-      {Key key,
-      this.child,
-      this.queryParams,
-      this.pageTitle,
-      this.floatingActionButton,
-      this.floatingActionButtonLocation,
-      this.onSelected,
-      this.onSubmit})
-      : super(key: key);
+  const ServicoFormSelect({
+    super.key,
+    this.child,
+    this.queryParams,
+    this.pageTitle,
+    this.floatingActionButton,
+    this.floatingActionButtonLocation,
+    required this.onSelected,
+    this.onSubmit,
+  });
 
   @override
   _ServicoFormSelectState createState() => _ServicoFormSelectState();
@@ -36,7 +35,7 @@ class ServicoFormSelect extends StatefulWidget {
 
 class _ServicoFormSelectState extends State<ServicoFormSelect> {
   List<Servico> selected = [];
-  Future listServices;
+  Future<List<Servico>>? listServices;
 
   @override
   void initState() {
@@ -49,9 +48,9 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   Widget build(BuildContext context) {
     final childWidget = widget.child ?? Container();
     return FormView(
-      pageTitle: widget.pageTitle,
+      pageTitle: widget.pageTitle!,
       floatingActionButton: _buildFloatingActionButton(context),
-      floatingActionButtonLocation: widget.floatingActionButtonLocation,
+      floatingActionButtonLocation: widget.floatingActionButtonLocation ?? FloatingActionButtonLocation.centerFloat,
       content: Consumer<ServicoPorStatusService>(
         builder: (_, service, child) {
           return Expanded(
@@ -72,38 +71,39 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
 
   Widget listBuilder(ServicoPorStatusService service) {
     return FutureBuilder<List<Servico>>(
-        future: listServices,
-        builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
-          if (snapshot.hasData) {
-            final items = snapshot.data;
-            if (items.isNotEmpty) {
-              populateSelected(items);
-              return RefreshIndicator(
-                  onRefresh: () async {
-                    setState(() {
-                      selected = [];
-                    });
-                    service.refresh();
-                  },
-                  child: buildServicoButtonList(snapshot, service));
-            } else {
-              return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhum serviço. Você pode criar uma fatura sem serviços.',
+      future: listServices,
+      builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
+        if (snapshot.hasData) {
+          final items = snapshot.data;
+          if (items!.isNotEmpty) {
+            populateSelected(items);
+            return RefreshIndicator(
                 onRefresh: () async {
+                  setState(() {
+                    selected = [];
+                  });
                   service.refresh();
                 },
-              );
-            }
+                child: buildServicoButtonList(snapshot, service));
           } else {
-            return const Center(
-              child: CircularProgressIndicator(),
+            return EmptyState(
+              message: 'Parece que você ainda não cadastrou nenhum serviço. Você pode criar uma fatura sem serviços.',
+              onRefresh: () async {
+                service.refresh();
+              },
             );
           }
-        });
+        } else {
+          return const Center(
+            child: CircularProgressIndicator(),
+          );
+        }
+      },
+    );
   }
 
   void populateSelected(List<Servico> items) {
-    selected = items.where((element) => element.selected).toList();
+    selected = items.where((element) => element.selected!).toList();
   }
 
   Widget buildServicoButtonList(AsyncSnapshot<List<Servico>> snapshot, ServicoPorStatusService service) {
@@ -112,32 +112,31 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
       padding: const EdgeInsets.only(top: 2.0),
       child: ListView.separated(
         separatorBuilder: (_, __) => const Divider(),
-        itemCount: items.length,
+        itemCount: items!.length,
         itemBuilder: (BuildContext context, int index) {
           final servico = items[index];
           return ServicoCheckboxButton(
-              checked: servico.selected ?? false,
-              servico: servico,
-              onPressed: (checked, value) {
-                if (DateTime.now().isAfter(DateTime.parse(servico.data))) {
-                  setState(() {
-                    servico.selected = checked;
-                    populateSelected(items);
-                  });
-                  if (widget.onSelected != null) {
-                    widget.onSelected(value);
-                  }
-                } else {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                      ToastAlerts().alertMessage(message: 'Não é possível selecionar serviços ainda não prestados.'));
-                }
-              });
+            checked: servico.selected!,
+            servico: servico,
+            onPressed: (checked, value) {
+              if (DateTime.now().isAfter(DateTime.parse(servico.data!))) {
+                setState(() {
+                  servico.selected = checked;
+                  populateSelected(items);
+                });
+                widget.onSelected(value);
+              } else {
+                // ScaffoldMessenger.of(context).showSnackBar(
+                //     ToastAlerts().alertMessage(message: 'Não é possível selecionar serviços ainda não prestados.'));
+              }
+            },
+          );
         },
       ),
     );
   }
 
-  Widget _buildFloatingActionButton(BuildContext context) {
+  Widget? _buildFloatingActionButton(BuildContext context) {
     return widget.floatingActionButton;
   }
 
@@ -153,7 +152,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
         child: RoundedButton(
           label: 'Continuar',
           onPressed: () {
-            widget.onSubmit(selected);
+            widget.onSubmit!(selected);
           },
         ),
       ),

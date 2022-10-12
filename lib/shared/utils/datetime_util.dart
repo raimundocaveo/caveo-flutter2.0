@@ -32,7 +32,7 @@ extension DateTimeUtil on DateTime {
   }
 
   DateTime firstDayOfMonth() {
-    return DateTime(year, month, 1);
+    return DateTime(year, month);
   }
 
   DateTime lastDayOfMonth() {
@@ -40,21 +40,22 @@ extension DateTimeUtil on DateTime {
     return DateTime(year, month, day);
   }
 
-  DateTime subtractMonths({int months}) {
+  DateTime subtractMonths({required int months}) {
     final date = DateTime(year, month - months, day);
     return date;
   }
 
   ///Subtract year until moonLanding year 1969
-  DateTime subtractYears({int years}) {
-    if ((years - year) < 1969)
+  DateTime subtractYears({required int years}) {
+    if ((years - year) < 1969) {
       throw Exception('Can\'t subtract year to less than 1969.');
+    }
     final date = DateTime(year - years, month, day);
     return date;
   }
 
   DateTime fistDayOfYear() {
-    return DateTime(year, 1, 1);
+    return DateTime(year);
   }
 
   DateTime lastDayOfYear() {
@@ -74,19 +75,19 @@ extension DateTimeUtil on DateTime {
   }
 
   String toIsoDateString() {
-    final String m = _twoDigits(month);
-    final String d = _twoDigits(day);
+    final m = _twoDigits(month);
+    final d = _twoDigits(day);
     return '$year-$m-$d';
   }
 
   String toIsoMonthString() {
-    final String m = _twoDigits(month);
+    final m = _twoDigits(month);
     return '$year-$m';
   }
 
   String toHourString() {
-    final String hh = _twoDigits(hour);
-    final String mm = _twoDigits(minute);
+    final hh = _twoDigits(hour);
+    final mm = _twoDigits(minute);
     return '$hh:$mm';
   }
 }

@@ -1,5 +1,4 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:flutter/foundation.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 
 import 'constants.dart';
@@ -10,6 +9,8 @@ enum Event {
   inicio,
   visualizou_recuperar_senha,
   compartilhou_wallet,
+  visualizou_balanco_mensal,
+  visualizou_progresso_situacao_cadastro,
   //Clientes
   excluiu_cliente,
   cadastrou_cliente,
@@ -39,8 +40,8 @@ enum Event {
 }
 
 class EventTrigger {
-  static Future<void> triggerEvent({@required Event event, Map<String, Object> parameters}) async {
-    final mixpanel = await Mixpanel.init(Constants.mixPanelToken, optOutTrackingDefault: false);
+  static Future<void> triggerEvent({required Event event, Map<String, Object?>? parameters}) async {
+    final mixpanel = await Mixpanel.init(Constants.mixPanelToken);
 
     mixpanel.track(event.name, properties: parameters);
     await FirebaseAnalytics.instance.logEvent(name: event.name, parameters: parameters);

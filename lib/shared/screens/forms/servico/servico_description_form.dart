@@ -18,10 +18,10 @@ import 'servico_paciente_form.dart';
 
 class ServicoDescriptionForm extends StatefulWidget {
   final bool editMode;
-  final Servico servico;
+  final Servico? servico;
   final title = 'Qual o serviço?';
 
-  const ServicoDescriptionForm({Key key, this.servico, this.editMode = false}) : super(key: key);
+  const ServicoDescriptionForm({super.key, this.servico, this.editMode = false});
 
   @override
   ServicoDescriptionFormState createState() => ServicoDescriptionFormState();
@@ -74,26 +74,30 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                           const Icon(Icons.circle, size: 16.0, color: ApplicationColors.baseBlue02),
                           const SizedBox(width: 8.0),
                           Text(
-                            DateFormatUtils.dMMMY(widget.servico.data) ?? '',
+                            DateFormatUtils.dMMMY(widget.servico!.data!) ?? '',
                             style: ApplicationTypography.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
                           )
                         ],
                       ),
                       Container(
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: Colors.grey.shade300),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          color: Colors.grey.shade300,
+                        ),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           child: Row(
                             children: [
                               Icon(
-                                TipoIcons.icon[widget.servico.tipo.description],
+                                TipoIcons.icon[widget.servico!.tipo!.description],
                                 size: 16,
                                 color: ApplicationColors.baseBlue02,
                               ),
                               const SizedBox(width: 8),
-                              Text(widget.servico.tipo.description,
-                                  style:
-                                      ApplicationTypography.labelTerms.copyWith(color: ApplicationColors.baseBlue02)),
+                              Text(
+                                widget.servico!.tipo!.description!,
+                                style: ApplicationTypography.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
+                              ),
                             ],
                           ),
                         ),
@@ -106,13 +110,13 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                       const Icon(CaveoIcons.clientes, size: 18),
                       const SizedBox(width: 4),
                       Text(
-                        StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.name, 2),
+                        StringUtils.getTheFirstTwoWordsOfASentence(widget.servico!.cliente!.name!, 2),
                         style: ApplicationTypography.subtitle2,
                       ),
                       const SizedBox(width: 12),
                       Flexible(
                         child: Text(
-                          widget.servico.descricao ?? '',
+                          widget.servico!.descricao ?? '',
                           overflow: TextOverflow.ellipsis,
                           style: ApplicationTypography.label,
                         ),
@@ -152,14 +156,14 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
 
   void submit() {
     final tempServico = widget.servico;
-    tempServico.descricao = fieldController.text;
+    tempServico!.descricao = fieldController.text;
     final service = Provider.of<ServicoService>(context, listen: false);
     service.insertSuggestionTag(fieldController.text);
 
     if (widget.editMode) {
       Navigator.pop(context, fieldController.text);
     } else {
-      switch (widget.servico.tipo.description) {
+      switch (widget.servico!.tipo!.description) {
         case 'Convênio':
           Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: tempServico)));
           break;

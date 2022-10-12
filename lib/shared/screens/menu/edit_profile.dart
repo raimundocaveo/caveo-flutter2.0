@@ -1,15 +1,15 @@
-import 'package:caveo/shared/utils/gradients.dart';
 import 'package:flutter/material.dart';
 
+import '../../utils/gradients.dart';
+
 class EditProfile extends StatefulWidget {
-  EditProfile({Key key}) : super(key: key);
+  const EditProfile({super.key});
 
   @override
   EditProfileState createState() => EditProfileState();
 }
 
-class EditProfileState extends State<EditProfile>
-    with TickerProviderStateMixin {
+class EditProfileState extends State<EditProfile> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

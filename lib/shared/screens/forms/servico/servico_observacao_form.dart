@@ -1,16 +1,19 @@
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_description_form.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_review.dart';
 import 'package:flutter/material.dart';
 
+import '../../../models/servico_model.dart';
+import 'servico_description_form.dart';
+import 'servico_review.dart';
 import 'servico_valor_form.dart';
 
 class ServicoObservacaoForm extends ServicoDescriptionForm {
+  @override
   final bool editMode;
-  final Servico servico;
-  final String title = "Alguma observação?";
+  @override
+  final Servico? servico;
+  @override
+  final String title = 'Alguma observação?';
 
-  ServicoObservacaoForm({Key key, this.servico, this.editMode = false}) : super(key: key);
+  const ServicoObservacaoForm({super.key, this.servico, this.editMode = false});
 
   @override
   ServicoObservacaoFormState createState() => ServicoObservacaoFormState();
@@ -20,12 +23,12 @@ class ServicoObservacaoFormState extends ServicoDescriptionFormState {
   @override
   void submit() {
     final tempServico = widget.servico;
-    tempServico.observacoes = fieldController.text;
+    tempServico!.observacoes = fieldController.text;
 
     if (widget.editMode) {
       Navigator.pop(context, fieldController.text);
     } else {
-      if (widget.servico.tipo.description == 'Plantão') {
+      if (widget.servico!.tipo!.description == 'Plantão') {
         Navigator.push(
           context,
           MaterialPageRoute(

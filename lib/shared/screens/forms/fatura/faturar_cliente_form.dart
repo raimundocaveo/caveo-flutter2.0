@@ -8,9 +8,14 @@ import '../shared/cliente_form_select.dart';
 import 'faturar_servicos_form.dart';
 
 class FaturaClienteForm extends StatefulWidget {
-  const FaturaClienteForm({Key key, this.fatura, this.tipoPessoa}) : super(key: key);
-  final Fatura fatura;
-  final String tipoPessoa;
+  final Fatura? fatura;
+  final String? tipoPessoa;
+
+  const FaturaClienteForm({
+    super.key,
+    this.fatura,
+    this.tipoPessoa,
+  });
 
   @override
   FaturaClienteFormState createState() => FaturaClienteFormState();
@@ -31,7 +36,7 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
     final myself = await authService.myself();
 
     final fatura = widget.fatura ?? Fatura();
-    fatura.enterprise = myself.enterprises.first;
+    fatura.enterprise = myself.enterprises!.first;
     fatura.client = cliente;
     fatura.efetiva = true;
     fatura.status = 'NAO_FATURADO';

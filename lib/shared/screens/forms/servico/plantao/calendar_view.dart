@@ -10,9 +10,9 @@ import 'builder_calendar.dart';
 import 'calendar_controller.dart';
 
 class CalendarView extends StatefulWidget {
-  final Servico servico;
+  final Servico? servico;
 
-  const CalendarView({Key key, this.servico}) : super(key: key);
+  const CalendarView({super.key, this.servico});
 
   @override
   CalendarViewState createState() => CalendarViewState();
@@ -20,7 +20,7 @@ class CalendarView extends StatefulWidget {
 
 class CalendarViewState extends State<CalendarView> {
   CalendarController controller = CalendarController();
-  Future<List<Servico>> fetchServicesForCalendar;
+  Future<List<Servico>>? fetchServicesForCalendar;
 
   @override
   void initState() {
@@ -62,7 +62,7 @@ class CalendarViewState extends State<CalendarView> {
                     return BuilderCalendar(
                       servico: widget.servico,
                       controller: controller,
-                      data: controller.convertListOfServices(listServices: snapshot.data),
+                      data: controller.convertListOfServices(listServices: snapshot.data!),
                     );
                   }
                   return const Center(child: Text('Sem Dados'));

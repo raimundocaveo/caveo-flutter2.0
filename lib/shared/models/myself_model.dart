@@ -1,19 +1,31 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'empresa_model.dart';
 import 'model.dart';
 
 class Myself extends Model {
-  String crm;
-  String name;
-  String email;
-  String phone;
-  String avatarUrl;
-  int pendingTaxes;
-  List<Empresa> enterprises;
-  String balanceOfTheMonthPdf;
-  String userDocument;
-  String urlPdfCadastralStatus;
+  String? name;
+  String? email;
+  String? crm;
+  String? phone;
+  String? avatarUrl;
+  int? pendingTaxes;
+  List<Empresa>? enterprises;
+  String? balanceOfTheMonthPdf;
+  String? userDocument;
+  String? urlPdfCadastralStatus;
 
-  Myself({this.name, this.email, this.enterprises});
+  Myself({
+    this.name,
+    this.email,
+    this.crm,
+    this.phone,
+    this.avatarUrl,
+    this.pendingTaxes,
+    this.enterprises,
+    this.balanceOfTheMonthPdf,
+    this.userDocument,
+    this.urlPdfCadastralStatus,
+  });
 
   Myself.fromJson(Map<String, dynamic> json) {
     json['enterprises'] ??= [];
@@ -40,7 +52,7 @@ class Myself extends Model {
       'avatarUrl': avatarUrl,
       'pendingTaxes': pendingTaxes,
       'userDocument': userDocument,
-      'enterprises': List<Map<String, dynamic>>.from(enterprises.map((enterprise) => enterprise.toJson())),
+      'enterprises': List<Map<String, dynamic>>.from(enterprises!.map((enterprise) => enterprise.toJson())),
     };
   }
 }

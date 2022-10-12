@@ -4,10 +4,10 @@ import '../../../support/styles/application_typography.dart';
 import '../../models/fatura_model.dart';
 
 class FaturaItemList extends StatelessWidget {
-  final Fatura fatura;
-  final Function onPressed;
+  final Fatura? fatura;
+  final Function()? onPressed;
 
-  const FaturaItemList({Key key, this.fatura, this.onPressed}) : super(key: key);
+  const FaturaItemList({super.key, this.fatura, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,9 @@ class FaturaItemList extends StatelessWidget {
         style: TextButton.styleFrom(
           backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0), side: const BorderSide(color: Colors.black12)),
+            borderRadius: BorderRadius.circular(8.0),
+            side: const BorderSide(color: Colors.black12),
+          ),
           padding: EdgeInsets.zero,
         ),
         onPressed: onPressed,
@@ -43,32 +45,34 @@ class FaturaItemList extends StatelessWidget {
 
   Widget _buildIcon(BuildContext context) {
     return Container(
-        width: 40.0,
-        height: 40.0,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8.0),
-          color: fatura.style.color.withOpacity(0.15),
-        ),
-        child: Center(
-            child: Icon(
-          fatura.style.icon,
+      width: 40.0,
+      height: 40.0,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8.0),
+        color: fatura!.style.color.withOpacity(0.15),
+      ),
+      child: Center(
+        child: Icon(
+          fatura!.style.icon,
           size: 24.0,
-          color: fatura.style.color,
-        )));
+          color: fatura!.style.color,
+        ),
+      ),
+    );
   }
 
   Widget _buildContent(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel(fatura.client.name, context),
+        _buildLabel(fatura!.client!.name!, context),
         const Spacer(),
-        _buildSubtitle(fatura.dataEmissaoFormatada, context),
+        _buildSubtitle(fatura!.dataEmissaoFormatada, context),
       ],
     );
   }
 
-  Padding _buildLabel(String label, BuildContext context, {TextStyle textStyle}) {
+  Padding _buildLabel(String label, BuildContext context, {TextStyle? textStyle}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0),
       child: Text(
@@ -79,7 +83,7 @@ class FaturaItemList extends StatelessWidget {
     );
   }
 
-  Padding _buildSubtitle(String subtitle, BuildContext context, {TextStyle textStyle}) {
+  Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0),
       child: Text(subtitle, style: ApplicationTypography.cardButtonSubtitleText),
@@ -90,9 +94,9 @@ class FaturaItemList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        _buildLabel(fatura.valorServicosFormatado, context, textStyle: TextStyle(color: fatura.style.color)),
+        _buildLabel(fatura!.valorServicosFormatado, context, textStyle: TextStyle(color: fatura!.style.color)),
         const Spacer(),
-        _buildSubtitle(fatura.formattedCountServicos, context)
+        _buildSubtitle(fatura!.formattedCountServicos, context)
       ],
     );
   }

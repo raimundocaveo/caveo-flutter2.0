@@ -10,11 +10,11 @@ import 'month_taxes_view.dart';
 
 abstract class MonthTaxesProtocol extends MonthTaxesViewModelProtocol {
   DateTime get month;
-  void Function(String id) onTapTax;
-  void Function() onTapSaveStatusUpdate;
-  void Function(DateTime month) onTapMonthSelector;
-  void Function(String error) onFailureGetMonthTaxes;
-  void Function(String error) onFailureUpdateTaxesStatus;
+  void Function(String id)? onTapTax;
+  void Function()? onTapSaveStatusUpdate;
+  void Function(DateTime month)? onTapMonthSelector;
+  void Function(String error)? onFailureGetMonthTaxes;
+  void Function(String error)? onFailureUpdateTaxesStatus;
 
   void getMonthTaxes();
   void updateTaxesStatus();
@@ -25,7 +25,7 @@ class MonthTaxesViewController<ViewModel extends MonthTaxesProtocol> extends Sta
   final ViewModel viewModel;
   static const String route = '/month_taxes';
 
-  const MonthTaxesViewController({Key key, @required this.viewModel}) : super(key: key);
+  const MonthTaxesViewController({super.key, required this.viewModel});
 
   @override
   State<MonthTaxesViewController> createState() => _MonthTaxesViewControllerState();
@@ -51,13 +51,14 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
   void _bind() {
     widget.viewModel.onTapTax = (id) {
       Navigator.pushNamed(context, TaxDetailsViewController.route, arguments: id).then((haveChanged) {
-        if (haveChanged) widget.viewModel.getMonthTaxes();
+        // if (haveChanged) widget.viewModel.getMonthTaxes();
+        widget.viewModel.getMonthTaxes();
       });
     };
 
     widget.viewModel.onTapMonthSelector = (month) {
       Navigator.pushNamed(context, YearTaxesViewController.route, arguments: month).then((month) {
-        if (month != null) widget.viewModel.updateMonth(month);
+        if (month != null) widget.viewModel.updateMonth(month as DateTime);
       });
     };
 
