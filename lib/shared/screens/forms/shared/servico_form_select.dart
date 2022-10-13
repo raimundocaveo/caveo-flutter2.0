@@ -5,6 +5,7 @@ import '../../../components/empty_state.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../components/servico_checkbox_button.dart';
+import '../../../components/toast.dart';
 import '../../../models/servico_model.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/servico_por_status_service.dart';
@@ -117,8 +118,8 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
                 });
                 widget.onSelected(value);
               } else {
-                // ScaffoldMessenger.of(context).showSnackBar(
-                //     ToastAlerts().alertMessage(message: 'Não é possível selecionar serviços ainda não prestados.'));
+                ScaffoldMessenger.of(context).showSnackBar(
+                    ToastAlerts().alertMessage(message: 'Não é possível selecionar serviços ainda não prestados.'));
               }
             },
           );

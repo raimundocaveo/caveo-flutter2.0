@@ -20,11 +20,15 @@ class FaturaResumoHeader extends StatelessWidget {
     }
     sections.add(_buildCliente(context));
 
-    if (fatura.total! > 0) {
-      sections.add(_buildValor(context));
+    if (fatura.total != null) {
+      if (fatura.total! > 0) {
+        sections.add(_buildValor(context));
+      }
     }
 
-    sections.add(_buildInvoiceDate(context));
+    if (fatura.expectedDate != null) {
+      sections.add(_buildInvoiceDate(context));
+    }
 
     return Column(
       children: sections,

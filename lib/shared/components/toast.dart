@@ -4,7 +4,7 @@ import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 
 class ToastAlerts {
-  static Widget successMessage({required String message}) {
+  static SnackBar successMessage({required String message}) {
     return SnackBar(
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))),
       content: SizedBox(
@@ -40,7 +40,7 @@ class ToastAlerts {
     );
   }
 
-  Widget alertMessage({required String message, bool? showIcon}) {
+  SnackBar alertMessage({required String message, bool? showIcon}) {
     return SnackBar(
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
       content: SizedBox(

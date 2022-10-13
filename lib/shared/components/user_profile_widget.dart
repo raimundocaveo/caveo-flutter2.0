@@ -251,7 +251,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget build(BuildContext context) {
     final authService = Provider.of<AuthService>(context, listen: false);
     return FutureBuilder<Myself>(
-      future: authService.myself(),
+      future: authService.myself(force: true),
       builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
         if (snapshot.hasData) {
           return _headerWidget(snapshot.data!);
