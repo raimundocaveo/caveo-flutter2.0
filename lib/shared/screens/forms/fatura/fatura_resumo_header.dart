@@ -43,7 +43,7 @@ class FaturaResumoHeader extends StatelessWidget {
         ),
         const SizedBox(width: 4),
         Text(
-          fatura.client.name!,
+          fatura.client!.name!,
           style: textStyle,
         ),
         const Spacer(),
@@ -68,7 +68,7 @@ class FaturaResumoHeader extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           Text(
-            fatura.client.name!,
+            fatura.client!.name!,
             style: textStyle,
           ),
         ],
@@ -89,28 +89,7 @@ class FaturaResumoHeader extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           Text(
-            'Data de faturamento: ${DateFormatUtils.yMd(fatura.expectedDate)!}',
-            style: textStyle,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInvoiceDate(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.caption;
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Row(
-        children: [
-          Icon(
-            CaveoIcons.calendar,
-            color: textStyle.color,
-            size: 18,
-          ),
-          const SizedBox(width: 4),
-          Text(
-            'Data de faturamento:${DateFormatUtils.dMMMY(fatura.expectedDate)}',
+            'Data de faturamento: ${DateFormatUtils.yMd(fatura.expectedDate!)!}',
             style: textStyle,
           ),
         ],
