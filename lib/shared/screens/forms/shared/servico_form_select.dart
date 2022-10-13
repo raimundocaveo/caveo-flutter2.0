@@ -35,14 +35,6 @@ class ServicoFormSelect extends StatefulWidget {
 
 class _ServicoFormSelectState extends State<ServicoFormSelect> {
   List<Servico> selected = [];
-  Future<List<Servico>>? listServices;
-
-  @override
-  void initState() {
-    super.initState();
-    final service = Provider.of<ServicoPorStatusService>(context, listen: false);
-    listServices = service.list(params: widget.queryParams ?? QueryParameters());
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,33 +63,32 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
 
   Widget listBuilder(ServicoPorStatusService service) {
     return FutureBuilder<List<Servico>>(
-      future: listServices,
+      future: service.list(params: widget.queryParams ?? QueryParameters()),
       builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
-        if (snapshot.hasData) {
-          final items = snapshot.data;
-          if (items!.isNotEmpty) {
-            populateSelected(items);
-            return RefreshIndicator(
-                onRefresh: () async {
-                  setState(() {
-                    selected = [];
-                  });
-                  service.refresh();
-                },
-                child: buildServicoButtonList(snapshot, service));
-          } else {
-            return EmptyState(
-              message: 'Parece que você ainda não cadastrou nenhum serviço. Você pode criar uma fatura sem serviços.',
-              onRefresh: () async {
-                service.refresh();
-              },
-            );
-          }
-        } else {
-          return const Center(
-            child: CircularProgressIndicator(),
+        if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+
+        final items = snapshot.data;
+
+        if (items!.isEmpty) {
+          return EmptyState(
+            message: 'Parece que você ainda não cadastrou nenhum serviço. Você pode criar uma fatura sem serviços.',
+            onRefresh: () async {
+              service.refresh();
+            },
           );
         }
+
+        populateSelected(items);
+
+        return RefreshIndicator(
+          onRefresh: () async {
+            await service.fetch(widget.queryParams!);
+            setState(() {
+              selected = [];
+            });
+          },
+          child: buildServicoButtonList(snapshot, service),
+        );
       },
     );
   }

@@ -5,6 +5,7 @@ import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../../subscription/subscription_view_controller.dart';
 import '../taxes_factory.dart';
 import 'month_taxes_view.dart';
 
@@ -15,7 +16,7 @@ abstract class MonthTaxesProtocol extends MonthTaxesViewModelProtocol {
   void Function(DateTime month)? onTapMonthSelector;
   void Function(String error)? onFailureGetMonthTaxes;
   void Function(String error)? onFailureUpdateTaxesStatus;
-
+  void Function(bool isSubscriptionActive)? verifySubscription;
   void getMonthTaxes();
   void updateTaxesStatus();
   void updateMonth(DateTime month);
@@ -94,6 +95,11 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
         onTapConfirmButton: _confirmStatusUpdate,
         onTapCancelButton: _cancelStatusUpdate,
       );
+    };
+
+    widget.viewModel.verifySubscription = (isSubscriptionActive) {
+      final predicate = ModalRoute.withName('/');
+      Navigator.pushNamedAndRemoveUntil(context, SubscriptionViewController.route, predicate);
     };
   }
 

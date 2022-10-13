@@ -202,42 +202,6 @@ class LoginState extends State<Login> {
     );
   }
 
-  Future _logini(BuildContext context) async {
-    if (!loginProgress && _formKey.currentState!.validate()) {
-      setState(() {
-        loginProgress = true;
-      });
-      _formKey.currentState!.save();
-      final authService = Provider.of<AuthService>(context, listen: false);
-
-      try {
-        await authService.login(email!, password!).then((res) {
-          if (res.statusCode == 200) {
-            if (res.data['resetPassword'] == true) {
-              Navigator.pushAndRemoveUntil(
-                  context, MaterialPageRoute(builder: (context) => const ResetPassword()), (r) => false);
-            } else {
-              Navigator.pushAndRemoveUntil(
-                  context, MaterialPageRoute(builder: (context) => const MainView()), (r) => false);
-            }
-          }
-        });
-      } on Exception catch (_) {
-        await authService.verifyEmail(email!).then((res) {
-          if (res) {
-            _showUserDontExist();
-          } else {
-            _showLoginErrorDialog();
-          }
-        });
-      }
-
-      setState(() {
-        loginProgress = false;
-      });
-    }
-  }
-
   Future _login(BuildContext context) async {
     if (!loginProgress && _formKey.currentState!.validate()) {
       setState(() {

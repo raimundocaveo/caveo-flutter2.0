@@ -34,6 +34,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     _initializeFirebaseMessaging();
     billingChartWidget = BillingChartFactory.billingChart();
     _checkNotifications();
+
     EventTrigger.triggerEvent(event: Event.inicio);
     super.initState();
   }
@@ -77,6 +78,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     InkWell(
                       child: const UserProfileWidget(expanded: false),
                       onTap: () {
+                        SubscriptionManage.stepPage(context);
                         Navigator.pushNamed(context, ProfilePage.route);
                         CheckFunctions.logoutUserIfNotAuthenticated(context);
                       },

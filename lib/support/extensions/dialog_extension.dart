@@ -37,3 +37,21 @@ extension StaticDialog on SubscriptionManage {
     );
   }
 }
+
+extension StaticDialog on SubscriptionManage {
+  static void show({
+    String headTitle,
+    String content,
+    BuildContext context,
+  }) {
+    showDialog(
+      context: context,
+      builder: (_) {
+        return DefaultDialog(
+          headTitle: headTitle,
+          content: content,
+        );
+      },
+    );
+  }
+}
