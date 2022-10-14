@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
+import '../../../components/toast.dart';
 import '../../../models/fatura_model.dart';
+import '../../../services/fatura_service.dart';
 import '../../../utils/date_format_utils.dart';
+import '../../faturas/fatura_main.dart';
 import 'fatura_cancelamento_action.dart';
 import 'fatura_submit_action.dart';
 import 'fatura_view.dart';
@@ -114,7 +118,20 @@ class _FaturaReviewState extends State<FaturaReview> {
             builder: (_) {
               return FaturaCancelamentoAction(fatura: fatura, isExpired: isExpired);
             },
-          );
+          ).then((value) {
+            if (value) {
+              sendAction().whenComplete(() {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => const FaturaMain()),
+                  ModalRoute.withName('/'),
+                );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  ToastAlerts.successMessage(message: 'Cancelamento solicitado'),
+                );
+              });
+            }
+          });
         }
       },
       flat: true,
@@ -126,5 +143,16 @@ class _FaturaReviewState extends State<FaturaReview> {
 
   Color _colorRoundedButtonHelper(bool isExpired) {
     return isExpired ? ApplicationColors.disabledCancelButtonColor : ApplicationColors.activeCancelButtonColor;
+  }
+
+  Future<void> sendAction() async {
+    try {
+      final service = Provider.of<FaturaService>(context, listen: false);
+      final fatura = widget.fatura;
+
+      await service.solicitarCancelamento(fatura!);
+    } on Error {
+      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts().alertMessage(message: 'Erro ao solicitar cancelamento'));
+    }
   }
 }

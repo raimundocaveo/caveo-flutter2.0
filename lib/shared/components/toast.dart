@@ -6,7 +6,6 @@ import '../../support/styles/application_typography.dart';
 class ToastAlerts {
   static SnackBar successMessage({required String message}) {
     return SnackBar(
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))),
       content: SizedBox(
         height: 30,
         child: Row(
@@ -34,15 +33,14 @@ class ToastAlerts {
           ],
         ),
       ),
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: const Color(0xff39404A),
+      behavior: SnackBarBehavior.fixed,
+      backgroundColor: ApplicationColors.darkGray,
       duration: const Duration(seconds: 3),
     );
   }
 
   SnackBar alertMessage({required String message, bool? showIcon}) {
     return SnackBar(
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
       content: SizedBox(
         height: 30,
         child: FittedBox(
@@ -64,9 +62,9 @@ class ToastAlerts {
           ),
         ),
       ),
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: ApplicationColors.baseBlue01,
-      duration: const Duration(seconds: 2),
+      behavior: SnackBarBehavior.fixed,
+      backgroundColor: ApplicationColors.darkGray,
+      duration: const Duration(seconds: 3),
     );
   }
 
