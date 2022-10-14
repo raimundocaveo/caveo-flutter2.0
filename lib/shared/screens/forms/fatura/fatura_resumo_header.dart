@@ -71,9 +71,12 @@ class FaturaResumoHeader extends StatelessWidget {
             size: 18,
           ),
           const SizedBox(width: 4),
-          Text(
-            fatura.client!.name!,
-            style: textStyle,
+          Flexible(
+            child: Text(
+              fatura.client!.name!,
+              overflow: TextOverflow.ellipsis,
+              style: textStyle,
+            ),
           ),
         ],
       ),

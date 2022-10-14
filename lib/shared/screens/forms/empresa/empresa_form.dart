@@ -37,15 +37,14 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
   late TextEditingController complementoController;
   late TextEditingController inscricaoMunicipalController;
 
-  late String documento;
-  late String nomeResponsavel;
-  late String telefone;
-  late String email;
-  late String cep;
-  late String numero;
-  late String complemento;
-  late String inscricaoMunicipal;
-
+  String? documento = '';
+  String? nomeResponsavel;
+  String? telefone;
+  String? email;
+  String? cep;
+  String? numero;
+  String? complemento;
+  String? inscricaoMunicipal;
   bool cepRequired = true;
 
   late CNPJInfo cnpjInfo;
@@ -103,7 +102,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
   List<Function(BuildContext context)> getCEPMissingWidgets() {
     final defaultPages = getDefaultWidgets();
     defaultPages.insert(
-      documento.length == 11 ? 1 : 2,
+      documento!.length == 11 ? 1 : 2,
       (context) => _buildCEPField(context),
     );
     return defaultPages;
@@ -123,7 +122,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
     Future<bool> validateCEP() async {
       try {
         final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
-        final responseCep = await ferramentaService.consultarCEP(cep);
+        final responseCep = await ferramentaService.consultarCEP(cep!);
         setState(() {
           cepInfo = responseCep;
         });
@@ -136,24 +135,24 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
 
     switch (index) {
       case 0:
-        if (documento.length == 14) {
+        if (documento!.length == 14) {
           final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
-          final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
+          final responseCNPJ = await ferramentaService.consultarCNPJ(documento!);
           setState(() {
             cnpjInfo = responseCNPJ;
 
             cep = responseCNPJ.cep!;
-            cepController.text = cep;
+            cepController.text = cep!;
           });
         }
         return true;
       case 1:
-        if (documento.length == 11 && cepRequired) {
+        if (documento!.length == 11 && cepRequired) {
           return await validateCEP();
         }
         break;
       case 2:
-        if (documento.length == 14 && cepRequired) {
+        if (documento!.length == 14 && cepRequired) {
           return await validateCEP();
         }
         break;
@@ -208,7 +207,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
   Future<void> onStepSubmit(BuildContext context, {int? index}) async {
     final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
     if (index == 0) {
-      if (documento.length == 14) {
+      if (documento!.length == 14) {
         try {
           if (cnpjInfo.cep!.isNotEmpty) {
             final responseCep = await ferramentaService.consultarCEP(cnpjInfo.cep!);
@@ -259,17 +258,17 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
               cnpjFormatter.clear();
             },
             controller: documentoController,
-            validator: (String value) {
-              if (value.isEmpty || value.length < 11) {
+            validator: (String? value) {
+              if (value!.isEmpty || value.length < 11) {
                 return 'Digite um CNPJ valido';
               }
               if (value.length != 14 && !Validator.isCNPJ(value)) {
                 return 'CNPJ inválido';
               }
             },
-            onSaved: (String value) async {
+            onSaved: (String? value) async {
               setState(() {
-                documento = cnpjFormatter.unmaskText(value);
+                documento = cnpjFormatter.unmaskText(value!);
                 validResponse = Validator.isCNPJ(value);
               });
             },
@@ -297,12 +296,12 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
           cepFormatter.clear();
         },
         controller: cepController,
-        validator: (String value) {
-          if (value.isEmpty || value.length < 8) {
+        validator: (String? value) {
+          if (value!.isEmpty || value.length < 8) {
             return 'Digite um CEP válido';
           }
         },
-        onSaved: (String value) async {
+        onSaved: (String? value) async {
           setState(() {
             cep = value;
             validResponse = false;
@@ -324,8 +323,8 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
         },
         inputFormatters: [phoneFormatter],
         controller: telefoneController,
-        validator: (String value) {
-          if (value.isEmpty) {
+        validator: (String? value) {
+          if (value!.isEmpty) {
             return 'Digite o telefone';
           }
 
@@ -333,9 +332,9 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
             return 'Telefone inválido';
           }
         },
-        onSaved: (String value) async {
+        onSaved: (String? value) async {
           setState(() {
-            telefone = phoneFormatter.unmaskText(value);
+            telefone = phoneFormatter.unmaskText(value!);
             validResponse = Validator.isPhoneNumber(value);
           });
         },
@@ -350,12 +349,12 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
         labelText: '',
         keyboardType: TextInputType.number,
         controller: inscricaoMunicipalController,
-        validator: (String value) {
-          if (value.isEmpty) {
+        validator: (String? value) {
+          if (value!.isEmpty) {
             return 'Digite o número da inscrição municipal';
           }
         },
-        onSaved: (String value) async {
+        onSaved: (String? value) async {
           setState(() {
             inscricaoMunicipal = value;
           });
