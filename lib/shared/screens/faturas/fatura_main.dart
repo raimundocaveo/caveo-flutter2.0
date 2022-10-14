@@ -172,7 +172,9 @@ class FaturaMainState extends State<FaturaMain> {
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(
-            horizontal: MediaQuery.of(context).size.width * 0.05, vertical: MediaQuery.of(context).size.width * 0.05),
+          horizontal: MediaQuery.of(context).size.width * 0.05,
+          vertical: MediaQuery.of(context).size.width * 0.05,
+        ),
         child: RoundedButton(
           label: 'Faturar',
           onPressed: () {

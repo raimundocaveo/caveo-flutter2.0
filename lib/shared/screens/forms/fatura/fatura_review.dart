@@ -99,7 +99,11 @@ class _FaturaReviewState extends State<FaturaReview> {
           builder: (_) {
             return FaturaSubmitAction(fatura: fatura);
           },
-        );
+        ).then((value) {
+          if (value) {
+            _billInvoiceAction();
+          }
+        });
       },
     );
   }
@@ -120,16 +124,9 @@ class _FaturaReviewState extends State<FaturaReview> {
             },
           ).then((value) {
             if (value) {
-              sendAction().whenComplete(() {
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (context) => const FaturaMain()),
-                  ModalRoute.withName('/'),
-                );
-                ScaffoldMessenger.of(context).showSnackBar(
-                  ToastAlerts.successMessage(message: 'Cancelamento solicitado'),
-                );
-              });
+              _cancelInvoiceAction().whenComplete(
+                () => Navigator.pop(context),
+              );
             }
           });
         }
@@ -145,7 +142,7 @@ class _FaturaReviewState extends State<FaturaReview> {
     return isExpired ? ApplicationColors.disabledCancelButtonColor : ApplicationColors.activeCancelButtonColor;
   }
 
-  Future<void> sendAction() async {
+  Future<void> _cancelInvoiceAction() async {
     try {
       final service = Provider.of<FaturaService>(context, listen: false);
       final fatura = widget.fatura;
@@ -153,6 +150,28 @@ class _FaturaReviewState extends State<FaturaReview> {
       await service.solicitarCancelamento(fatura!);
     } on Error {
       ScaffoldMessenger.of(context).showSnackBar(ToastAlerts().alertMessage(message: 'Erro ao solicitar cancelamento'));
+    }
+  }
+
+  Future<void> _billInvoiceAction() async {
+    try {
+      final service = Provider.of<FaturaService>(context, listen: false);
+      final fatura = widget.fatura;
+
+      final response = await service.create(fatura!);
+
+      if (response.ok) {
+        await Navigator.pushAndRemoveUntil(
+            context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          ToastAlerts().alertMessage(message: 'Erro na criação da fatura'),
+        );
+      }
+    } on Exception catch (_) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts().alertMessage(message: 'Erro ao solicitar o faturamento.'),
+      );
     }
   }
 }

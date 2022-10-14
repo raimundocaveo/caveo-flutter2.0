@@ -146,7 +146,8 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
           if (items!.isNotEmpty) {
             return RefreshIndicator(
               onRefresh: () async {
-                service.refresh(params: params);
+                await service.fetchLessDataBody(params: params);
+                setState(() {});
               },
               child: _buildServicoButtonList(snapshot, items),
             );
@@ -187,7 +188,9 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
                     enableSubmit: false,
                   ),
                 ),
-              );
+              ).whenComplete(() {
+                setState(() {});
+              });
             },
           );
         },
