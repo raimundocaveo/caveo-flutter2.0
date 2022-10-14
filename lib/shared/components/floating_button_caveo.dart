@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../support/styles/application_colors.dart';
+import '../../support/utils/event_trigger.dart';
 import '../../support/utils/subscription_manage.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../models/servico_model.dart';
@@ -41,6 +42,7 @@ class FloatingButtonCaveo extends StatelessWidget {
                     label: 'Calendário',
                     icon: Icons.calendar_today_outlined,
                     callback: () async {
+                      await EventTrigger.triggerEvent(event: Event.visualizou_calendario);
                       final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                       if (checkHasEmpresaSet) {
                         SubscriptionManage.stepPage(context);

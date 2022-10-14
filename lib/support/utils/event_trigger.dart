@@ -28,7 +28,9 @@ enum Event {
   visualizou_impostos,
   visualizou_detalhe_imposto,
   //Notas Fiscais
+  solicitou_nota_fiscal,
   visualizou_notas_fiscais,
+  tentou_cancelar_nota_fiscal,
   visualizou_detalhe_nota_fiscal,
   cancelou_solicitacao_nota_fiscal,
   //Servico
@@ -37,6 +39,8 @@ enum Event {
   adicionou_servico,
   visualizou_servicos,
   visualizou_detalhe_servico,
+  //Calendário
+  visualizou_calendario
 }
 
 class EventTrigger {
