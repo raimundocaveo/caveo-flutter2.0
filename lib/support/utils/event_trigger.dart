@@ -40,8 +40,18 @@ enum Event {
 }
 
 class EventTrigger {
-  static Future<void> triggerEvent({required Event event, Map<String, Object?>? parameters}) async {
+  static Future<void> triggerEvent(
+      {required Event event, Map<String, Object?>? parameters, String? name, String? email, String? company}) async {
     final mixpanel = await Mixpanel.init(Constants.mixPanelToken);
+
+    if (name != null && email != null) {
+      final distinctId = await mixpanel.getDistinctId();
+      mixpanel.identify(distinctId);
+
+      mixpanel.getPeople().set('name', name);
+      mixpanel.getPeople().set('\$email', email);
+      mixpanel.getPeople().set('\$company', company);
+    }
 
     mixpanel.track(event.name, properties: parameters);
     await FirebaseAnalytics.instance.logEvent(name: event.name, parameters: parameters);
