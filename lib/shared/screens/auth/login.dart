@@ -51,7 +51,6 @@ class LoginState extends State<Login> {
 
   @override
   void initState() {
-    EventTrigger.triggerEvent(event: Event.login);
     super.initState();
 
     Future.delayed(const Duration(seconds: 1), () => _verifyCredentialsSaved());
@@ -64,6 +63,18 @@ class LoginState extends State<Login> {
 
       await _login(context);
     }
+  }
+
+  Future<void> sendPropertiesUserMixpanel() async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    final dataUser = await authService.myself();
+    String? company;
+
+    if (dataUser.enterprises!.isNotEmpty) {
+      company = dataUser.enterprises![0].name!;
+    }
+
+    await EventTrigger.triggerEvent(event: Event.login, name: dataUser.name, email: dataUser.email, company: company);
   }
 
   Future<void> _verifyCredentialsSaved() async {
@@ -217,6 +228,7 @@ class LoginState extends State<Login> {
               Navigator.pushAndRemoveUntil(
                   context, MaterialPageRoute(builder: (context) => const ResetPassword()), (r) => false);
             } else {
+              sendPropertiesUserMixpanel();
               Navigator.pushAndRemoveUntil(
                   context, MaterialPageRoute(builder: (context) => const MainView()), (r) => false);
             }

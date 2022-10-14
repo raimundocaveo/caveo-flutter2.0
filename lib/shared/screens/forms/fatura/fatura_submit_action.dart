@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
+import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
 
@@ -59,10 +60,12 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
                 height: 16,
               ),
               RoundedButton(
-                label: 'Cancelar Faturamento',
-                flat: true,
-                onPressed: () => Navigator.pop(context, false),
-              ),
+                  label: 'Cancelar Faturamento',
+                  flat: true,
+                  onPressed: () {
+                    Navigator.pop(context, false);
+                    EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
+                  }),
             ],
           ),
         ],

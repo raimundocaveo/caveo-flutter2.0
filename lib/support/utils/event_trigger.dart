@@ -28,7 +28,9 @@ enum Event {
   visualizou_impostos,
   visualizou_detalhe_imposto,
   //Notas Fiscais
+  solicitou_nota_fiscal,
   visualizou_notas_fiscais,
+  tentou_cancelar_nota_fiscal,
   visualizou_detalhe_nota_fiscal,
   cancelou_solicitacao_nota_fiscal,
   //Servico
@@ -37,11 +39,23 @@ enum Event {
   adicionou_servico,
   visualizou_servicos,
   visualizou_detalhe_servico,
+  //Calendário
+  visualizou_calendario
 }
 
 class EventTrigger {
-  static Future<void> triggerEvent({required Event event, Map<String, Object?>? parameters}) async {
+  static Future<void> triggerEvent(
+      {required Event event, Map<String, Object?>? parameters, String? name, String? email, String? company}) async {
     final mixpanel = await Mixpanel.init(Constants.mixPanelToken);
+
+    if (name != null && email != null) {
+      final distinctId = await mixpanel.getDistinctId();
+      mixpanel.identify(distinctId);
+
+      mixpanel.getPeople().set('name', name);
+      mixpanel.getPeople().set('\$email', email);
+      mixpanel.getPeople().set('\$company', company);
+    }
 
     mixpanel.track(event.name, properties: parameters);
     await FirebaseAnalytics.instance.logEvent(name: event.name, parameters: parameters);
