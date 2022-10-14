@@ -51,7 +51,7 @@ class ToastAlerts {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _getIcon(showIcon!),
+              if (showIcon != null) _getIcon(showIcon),
               const SizedBox(
                 width: 9,
               ),
