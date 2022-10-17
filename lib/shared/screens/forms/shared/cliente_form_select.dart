@@ -60,16 +60,20 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
             mainAxisSize: MainAxisSize.min,
             children: [
               TipoButton(
-                descricao: 'Pessoa Jurídica',
-                icon: CaveoIcons.clientes,
-                onPressed: () => _navigationClientForm(true),
-              ),
+                  descricao: 'Pessoa Jurídica',
+                  icon: CaveoIcons.clientes,
+                  onPressed: () {
+                    Navigator.pop(context);
+                    _navigationClientForm(true);
+                  }),
               const SizedBox(height: 12),
               TipoButton(
-                descricao: 'Pessoa Física',
-                icon: CaveoIcons.conta,
-                onPressed: () => _navigationClientForm(false),
-              ),
+                  descricao: 'Pessoa Física',
+                  icon: CaveoIcons.conta,
+                  onPressed: () {
+                    Navigator.pop(context);
+                    _navigationClientForm(false);
+                  }),
             ],
           ),
         );
