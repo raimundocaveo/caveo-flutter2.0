@@ -13,7 +13,7 @@ abstract class SubscriptionViewModelProtocol {
 class SubscriptionView extends StatelessWidget {
   final SubscriptionViewModelProtocol viewModel;
 
-  const SubscriptionView({Key key, this.viewModel}) : super(key: key);
+  const SubscriptionView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {

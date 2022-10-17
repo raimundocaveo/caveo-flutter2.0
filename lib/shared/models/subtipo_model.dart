@@ -2,13 +2,15 @@ import 'model.dart';
 import 'tipo_model.dart';
 
 class Subtipo extends Model {
-  @override
-  String id;
-  String description;
-  bool isActive;
-  Tipo type;
+  String? description;
+  bool? isActive;
+  Tipo? type;
 
-  Subtipo({this.id, this.description, this.isActive, this.type});
+  Subtipo({
+    this.description,
+    this.isActive,
+    this.type,
+  });
 
   Subtipo.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();

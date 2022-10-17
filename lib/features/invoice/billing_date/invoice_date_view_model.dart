@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import '../../../shared/models/fatura_model.dart';
 import 'invoice_date_view_controller.dart';
 
@@ -10,7 +8,7 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
   DateTime _date = DateTime.now();
   DateMode dateMode = DateMode.now;
 
-  InvoiceDateViewModel({@required this.invoice});
+  InvoiceDateViewModel({required this.invoice});
 
   @override
   Fatura get invoiceResume => invoice;
@@ -41,11 +39,11 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
   }
 
   @override
-  void verifyNullDatePicker(DateTime date) {
+  void verifyNullDatePicker(DateTime? date) {
     if (date == null) {
       changeStatus(DateMode.now);
       changeDateBilling(DateTime.now());
     }
-    changeDateBilling(date);
+    changeDateBilling(date!);
   }
 }

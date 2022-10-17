@@ -8,7 +8,7 @@ class EmptyPlaceholder extends StatelessWidget {
   final String message;
   final bool isSubscription;
 
-  const EmptyPlaceholder({Key key, @required this.message, this.isSubscription = false}) : super(key: key);
+  const EmptyPlaceholder({super.key, required this.message, this.isSubscription = false});
 
   @override
   Widget build(BuildContext context) {

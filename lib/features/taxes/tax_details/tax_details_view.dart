@@ -27,7 +27,7 @@ abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
 class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends StatefulWidget {
   final ViewModel viewModel;
 
-  const TaxDetailsView({Key key, @required this.viewModel}) : super(key: key);
+  const TaxDetailsView({super.key, required this.viewModel});
 
   @override
   State<TaxDetailsView> createState() => _TaxDetailsViewState();
@@ -43,15 +43,15 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
         onPressed: widget.viewModel.didTapPayTax,
-        child: Text(l10n.confirmPayments),
         style: OutlinedButton.styleFrom(
           foregroundColor: const Color.fromRGBO(0, 56, 151, 1),
           fixedSize: const Size.fromHeight(50),
-          textStyle: ApplicationTypography.segoeSemiBold(17),
+          textStyle: ApplicationTypography.segoeSemiBold(17, Colors.black),
           backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
           side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
         ),
+        child: Text(l10n.confirmPayments),
       ),
     );
   }
@@ -63,15 +63,15 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
         onPressed: widget.viewModel.didTapGenerateBillTicket,
-        child: Text(l10n.generateTicket),
         style: OutlinedButton.styleFrom(
           foregroundColor: const Color.fromRGBO(0, 56, 151, 1),
           fixedSize: const Size.fromHeight(50),
-          textStyle: ApplicationTypography.segoeSemiBold(17),
+          textStyle: ApplicationTypography.segoeSemiBold(17, Colors.black),
           backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
           side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
         ),
+        child: Text(l10n.generateTicket),
       ),
     );
   }
@@ -215,7 +215,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
           Row(
             children: [
               const Icon(
-                CaveoIcons.archive_text,
+                CaveoIcons.archiveText,
                 size: 20,
                 color: ApplicationColors.darkGray02,
               ),
@@ -251,13 +251,13 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
           const Spacer(),
           Container(
             padding: const EdgeInsets.only(left: 20, right: 20, bottom: 4),
-            child: Text(
-              widget.viewModel.tax.statusName,
-              style: ApplicationTypography.segoeRegularWhite(13),
-            ),
             decoration: BoxDecoration(
               color: widget.viewModel.tax.statusColor,
               borderRadius: const BorderRadius.all(Radius.circular(12)),
+            ),
+            child: Text(
+              widget.viewModel.tax.statusName,
+              style: ApplicationTypography.segoeRegularWhite(13),
             ),
           )
         ],
@@ -269,13 +269,11 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
     final deadline = DateFormatUtils.yMd(widget.viewModel.tax.deadline);
     final rows = <Widget>[_buildValueLine(), _buildDotedLine(context)];
 
-    if (widget.viewModel.tax?.issuer != null) {
-      rows.add(_buildStatusLine());
-      rows.add(_buildLine(icon: CaveoIcons.bank, title: l10n.issuer, value: widget.viewModel.tax.issuer));
-      rows.add(_buildLine(icon: CaveoIcons.calendar, title: l10n.dueDate, value: deadline));
-    }
+    rows.add(_buildStatusLine());
+    rows.add(_buildLine(icon: CaveoIcons.bank, title: l10n.issuer, value: widget.viewModel.tax.issuer));
+    rows.add(_buildLine(icon: CaveoIcons.calendar, title: l10n.dueDate, value: deadline!));
 
-    if (widget.viewModel.tax?.billCode != null) rows.add(_buildBillTicketLine());
+    rows.add(_buildBillTicketLine());
 
     return Column(children: rows);
   }
@@ -284,7 +282,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
     return const DotsSeparator(height: 1);
   }
 
-  Widget _buildLine({IconData icon, String title, String value}) {
+  Widget _buildLine({IconData? icon, String? title, String? value}) {
     const grayColor = Color.fromARGB(255, 147, 151, 158);
 
     final children = <Widget>[];
@@ -297,10 +295,10 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
       ),
     );
 
-    final _titleWidget = Text(title, style: ApplicationTypography.labelReviews);
+    final titleWidget = Text(title ?? '', style: ApplicationTypography.labelReviews);
 
-    final _valueWidget = Text(
-      value,
+    final valueWidget = Text(
+      value ?? '',
       style: ApplicationTypography.labelReviewResult,
       textAlign: TextAlign.end,
     );
@@ -309,7 +307,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
       Expanded(
         child: Padding(
           padding: const EdgeInsets.only(left: 8.0),
-          child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: _titleWidget)),
+          child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: titleWidget)),
         ),
       ),
     );
@@ -319,7 +317,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
       ),
     );
     children.add(
-      _valueWidget,
+      valueWidget,
     );
 
     return Container(

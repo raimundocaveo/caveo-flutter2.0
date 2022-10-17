@@ -3,29 +3,39 @@ import 'forma_recebimento.dart';
 import 'model.dart';
 
 class MeioPagamento extends Model {
-  String id;
-  String createdAt;
-  String updatedAt;
-  String deletedAt;
-  String nome;
-  String agencia;
-  String conta;
-  String observacoes;
-  Empresa empresa;
-  String empresaId;
-  FormaRecebimento formaRecebimento;
-  String formaRecebimentoId;
+  String? createdAt;
+  String? updatedAt;
+  String? deletedAt;
+  String? nome;
+  String? agencia;
+  String? conta;
+  String? observacoes;
+  Empresa? empresa;
+  String? empresaId;
+  FormaRecebimento? formaRecebimento;
+  String? formaRecebimentoId;
 
-  MeioPagamento(
-      {this.id, this.createdAt, this.updatedAt, this.deletedAt, this.nome, this.agencia, this.conta, this.observacoes, this.empresa, this.empresaId, this.formaRecebimento, this.formaRecebimentoId});
+  MeioPagamento({
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.nome,
+    this.agencia,
+    this.conta,
+    this.observacoes,
+    this.empresa,
+    this.empresaId,
+    this.formaRecebimento,
+    this.formaRecebimentoId,
+  });
 
   String get dadosBancarios {
-    List<String> values = [];
+    final values = <String>[];
 
-    if (agencia != null) values.add(agencia);
-    if (conta != null) values.add(conta);
+    values.add(agencia!);
+    values.add(conta!);
 
-    return values.join(" / ");
+    return values.join(' / ');
   }
 
   MeioPagamento.fromJson(Map<String, dynamic> json) {
@@ -37,35 +47,36 @@ class MeioPagamento extends Model {
     agencia = json['agencia'];
     conta = json['conta'];
     observacoes = json['observacoes'];
-    empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
+    empresa = json['empresa'] != null ? Empresa.fromJson(json['empresa']) : null;
     empresaId = json['empresa_id'];
-    formaRecebimento = json['forma_recebimento'] != null ? new FormaRecebimento.fromJson(json['forma_recebimento']) : null;
+    formaRecebimento = json['forma_recebimento'] != null ? FormaRecebimento.fromJson(json['forma_recebimento']) : null;
     formaRecebimentoId = json['id_forma_recebimento'].toString();
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.id != null) data['id'] = this.id;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['deleted_at'] = this.deletedAt;
-    data['nome'] = this.nome;
-    data['agencia'] = this.agencia;
-    data['conta'] = this.conta;
-    data['observacoes'] = this.observacoes;
+    final data = <String, dynamic>{};
+    data['id'] = id;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['deleted_at'] = deletedAt;
+    data['nome'] = nome;
+    data['agencia'] = agencia;
+    data['conta'] = conta;
+    data['observacoes'] = observacoes;
 
-    if (this.empresa != null) {
-      data['empresa'] = this.empresa.toJson();
-      data['empresa_id'] = this.empresa.id;
+    if (empresa != null) {
+      data['empresa'] = empresa!.toJson();
+      data['empresa_id'] = empresa!.id;
     } else {
-      data['empresa_id'] = this.empresaId;
+      data['empresa_id'] = empresaId;
     }
 
-    if (this.formaRecebimento != null) {
-      data['forma_recebimento'] = this.formaRecebimento.toJson();
-      data['forma_recebimento_id'] = this.formaRecebimento.id;
+    if (formaRecebimento != null) {
+      data['forma_recebimento'] = formaRecebimento!.toJson();
+      data['forma_recebimento_id'] = formaRecebimento!.id;
     } else {
-      data['forma_recebimento_id'] = this.formaRecebimentoId;
+      data['forma_recebimento_id'] = formaRecebimentoId;
     }
 
     return data;

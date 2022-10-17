@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'year_taxes_view.dart';
 
 abstract class YearTaxesProtocol extends YearTaxesViewModelProtocol {
-  void Function(DateTime) onTapMonth;
-  void Function(String error) onFailureGetTaxesByYear;
+  void Function(DateTime)? onTapMonth;
+  void Function(String error)? onFailureGetTaxesByYear;
 
   void getTaxesByYear();
 }
@@ -13,7 +13,7 @@ class YearTaxesViewController<ViewModel extends YearTaxesProtocol> extends State
   final ViewModel viewModel;
   static const String route = '/year_taxes';
 
-  const YearTaxesViewController({Key key, @required this.viewModel}) : super(key: key);
+  const YearTaxesViewController({super.key, required this.viewModel});
 
   @override
   State<YearTaxesViewController> createState() => _YearTaxesViewControllerState();

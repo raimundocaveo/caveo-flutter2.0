@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 import '../../../api/routes/taxes_routes.dart';
 import '../../../models/server_error.dart';
 import '../../../models/tax.dart';
@@ -8,16 +6,16 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function(Tax tax);
 
 abstract class GetTaxesByIdUseCaseProtocol {
-  void execute({@required String id, Success success, Failure failure});
+  void execute({required String id, Success success, Failure failure});
 }
 
 class GetTaxesByIdUseCase extends GetTaxesByIdUseCaseProtocol {
   final TaxesRoutesProtocol routes;
 
-  GetTaxesByIdUseCase({@required this.routes});
+  GetTaxesByIdUseCase({required this.routes});
 
   @override
-  void execute({@required String id, Success success, Failure failure}) {
+  void execute({required String id, Success? success, Failure? failure}) {
     routes.getTaxesById(
       id: id,
       success: (result) {

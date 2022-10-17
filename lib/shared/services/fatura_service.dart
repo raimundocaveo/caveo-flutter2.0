@@ -4,9 +4,9 @@ import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class FaturaService extends HttpEntityService<Fatura> {
-  FaturaService({ApiClient client}) : super(client: client, resource: '/fatura');
+  late QueryParameters params;
 
-  QueryParameters params;
+  FaturaService({required ApiClient client}) : super(client: client, resource: '/fatura');
 
   @override
   Fatura fromJson(Map<String, dynamic> json) {
@@ -15,11 +15,11 @@ class FaturaService extends HttpEntityService<Fatura> {
 
   Future<bool> solicitarCancelamento(Fatura fatura) async {
     final request = await prepareRequest('/fatura/cancelar');
-    await client.patch(request, fatura.id);
+    await client.patch(request, fatura.id!);
     return true;
   }
 
-  Future<List<FaturasPorMes>> fetchPorMes({QueryParameters params}) async {
+  Future<List<FaturasPorMes>> fetchPorMes({QueryParameters? params}) async {
     final request = await prepareRequest('fatura/por-mes');
     final dynamic response = await client.getSimple(request);
     final List<dynamic> rawList = response.data['faturado'] ?? [];
@@ -28,7 +28,7 @@ class FaturaService extends HttpEntityService<Fatura> {
     return rows;
   }
 
-  Future<List<Fatura>> fetchRecentes({QueryParameters params}) async {
+  Future<List<Fatura>> fetchRecentes({QueryParameters? params}) async {
     final request = await prepareRequest('fatura/faturas-recentes');
     final dynamic response = await client.getSimple(request);
     final List<dynamic> rawList = response.data['invoices'];
@@ -37,10 +37,5 @@ class FaturaService extends HttpEntityService<Fatura> {
       item.addAll({'enterprise': response.data['enterprise']});
       return fromJson(item);
     }).toList());
-  }
-
-  void removeAll() {
-    state = null;
-    notifyListeners();
   }
 }

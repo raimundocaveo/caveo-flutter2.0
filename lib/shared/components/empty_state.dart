@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import '../../support/styles/application_typography.dart';
 
 class EmptyState extends StatelessWidget {
-  final String imagePath;
-  final String message;
-  final Function onRefresh;
+  final String? imagePath;
+  final String? message;
+  final Function()? onRefresh;
 
-  const EmptyState({Key key, @required this.message, this.imagePath, this.onRefresh}) : super(key: key);
+  const EmptyState({super.key, @required this.message, this.imagePath, this.onRefresh});
 
   String get emptyStateImage {
     return imagePath ?? 'assets/servico-empty.png';
@@ -44,17 +44,16 @@ class EmptyState extends StatelessWidget {
 
   RefreshIndicator buildRefreshIndicator() {
     return RefreshIndicator(
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(),
-            ),
-          ],
-        ),
-        onRefresh: () async {
-          if (onRefresh != null) {
-            onRefresh();
-          }
-        });
+      child: Column(
+        children: [
+          Expanded(
+            child: ListView(),
+          ),
+        ],
+      ),
+      onRefresh: () async {
+        onRefresh!();
+      },
+    );
   }
 }

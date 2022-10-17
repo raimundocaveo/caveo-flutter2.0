@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import '../../../api/routes/subscription_verify.dart';
 import '../../../models/subscription.dart';
 
@@ -13,10 +11,10 @@ abstract class SubscriptionVerifyUseCaseProtocol {
 class SubscriptionVerifyUseCase extends SubscriptionVerifyUseCaseProtocol {
   SubscriptionVerifyRoutesProtocol routes;
 
-  SubscriptionVerifyUseCase({@required this.routes});
+  SubscriptionVerifyUseCase({required this.routes});
 
   @override
-  void execute({Success success, Failure failure}) {
+  void execute({Success? success, Failure? failure}) {
     routes.getSubscription(
       success: (result) {
         final subscription = Subscription.fromMap(result);

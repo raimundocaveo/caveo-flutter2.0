@@ -22,7 +22,7 @@ abstract class YearTaxesViewModelProtocol extends ChangeNotifier {
 class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
-  const YearTaxesView({Key key, @required this.viewModel}) : super(key: key);
+  const YearTaxesView({super.key, required this.viewModel});
 
   Widget get _monthListWidget {
     final l10n = Localize.instance.l10n;

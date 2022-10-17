@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../support/styles/application_colors.dart';
+import '../../support/utils/event_trigger.dart';
 import '../../support/utils/subscription_manage.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../models/servico_model.dart';
@@ -13,7 +14,7 @@ import '../utils/check_function.dart';
 import 'main_actions.dart';
 
 class FloatingButtonCaveo extends StatelessWidget {
-  const FloatingButtonCaveo({Key key}) : super(key: key);
+  const FloatingButtonCaveo({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,75 +27,80 @@ class FloatingButtonCaveo extends StatelessWidget {
             color: ApplicationColors.backgroundAppBarDefault,
           ),
         ),
-        child: const Icon(
-          CaveoIcons.logo,
-          color: ApplicationColors.greenMainButton02,
-        ),
         elevation: 0,
         backgroundColor: Theme.of(context).primaryColor,
         onPressed: () {
           showModalBottomSheet(
-              context: context,
-              backgroundColor: ApplicationColors.transparent,
-              elevation: 32,
-              builder: (BuildContext bc) {
-                CheckFunctions.logoutUserIfNotAuthenticated(context);
-                return MainActions(
-                  itens: [
-                    ActionMenu(
-                        label: 'Calendário',
-                        icon: Icons.calendar_today_outlined,
-                        callback: () async {
-                          SubscriptionManage.stepPage(context);
-                          final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
-                          if (checkHasEmpresaSet) {
-                            await Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => CalendarView(
-                                  servico: Servico(
-                                    tipo: Tipo(description: 'Plantão', id: '3'),
-                                  ),
-                                ),
+            context: context,
+            backgroundColor: ApplicationColors.transparent,
+            elevation: 32,
+            builder: (BuildContext bc) {
+              CheckFunctions.logoutUserIfNotAuthenticated(context);
+              return MainActions(
+                itens: [
+                  ActionMenu(
+                    label: 'Calendário',
+                    icon: Icons.calendar_today_outlined,
+                    callback: () async {
+                      await EventTrigger.triggerEvent(event: Event.visualizou_calendario);
+                      final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
+                      if (checkHasEmpresaSet) {
+                        SubscriptionManage.stepPage(context);
+                        await Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => CalendarView(
+                              servico: Servico(
+                                tipo: Tipo(description: 'Plantão', id: '3'),
                               ),
-                            );
-                          } else {
-                            await Navigator.pushReplacement(
-                                context, MaterialPageRoute(builder: (context) => EmpresaForm()));
-                          }
-                        }),
-                    ActionMenu(
-                        label: 'Registrar serviço',
-                        icon: CaveoIcons.clientes,
-                        callback: () async {
-                          SubscriptionManage.stepPage(context);
-                          final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
-                          if (checkHasEmpresaSet) {
-                            await Navigator.pushReplacement(
-                                context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
-                          } else {
-                            await Navigator.pushReplacement(
-                                context, MaterialPageRoute(builder: (context) => EmpresaForm()));
-                          }
-                        }),
-                    ActionMenu(
-                        label: 'Emitir nota fiscal',
-                        icon: CaveoIcons.money,
-                        callback: () async {
-                          SubscriptionManage.stepPage(context);
-                          final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
-                          if (checkHasEmpresaSet) {
-                            await Navigator.pushReplacement(
-                                context, MaterialPageRoute(builder: (context) => FaturarForm()));
-                          } else {
-                            await Navigator.pushReplacement(
-                                context, MaterialPageRoute(builder: (context) => EmpresaForm()));
-                          }
-                        })
-                  ],
-                );
-              });
+                            ),
+                          ),
+                        );
+                      } else {
+                        await Navigator.pushReplacement(
+                            context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
+                      }
+                    },
+                  ),
+                  ActionMenu(
+                    label: 'Registrar serviço',
+                    icon: CaveoIcons.clientes,
+                    callback: () async {
+                      SubscriptionManage.stepPage(context);
+                      final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
+                      if (checkHasEmpresaSet) {
+                        await Navigator.pushReplacement(
+                            context, MaterialPageRoute(builder: (context) => ServicoTipoForm(servico: Servico())));
+                      } else {
+                        await Navigator.pushReplacement(
+                            context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
+                      }
+                    },
+                  ),
+                  ActionMenu(
+                    label: 'Emitir nota fiscal',
+                    icon: CaveoIcons.money,
+                    callback: () async {
+                      SubscriptionManage.stepPage(context);
+                      final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
+                      if (checkHasEmpresaSet) {
+                        await Navigator.pushReplacement(
+                            context, MaterialPageRoute(builder: (context) => const FaturarForm()));
+                      } else {
+                        await Navigator.pushReplacement(
+                            context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
+                      }
+                    },
+                  )
+                ],
+              );
+            },
+          );
         },
+        child: const Icon(
+          CaveoIcons.logo,
+          color: ApplicationColors.greenMainButton02,
+        ),
       ),
     );
   }

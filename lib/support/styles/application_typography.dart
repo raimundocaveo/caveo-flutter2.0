@@ -237,7 +237,7 @@ class ApplicationTypography {
     fontSize: 10,
   );
 
-  static TextStyle segoeSemiBoldWhite([double fontSize]) {
+  static TextStyle segoeSemiBoldWhite(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Segoe',
@@ -246,7 +246,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle segoeSemiBoldGray([double fontSize]) {
+  static TextStyle segoeSemiBoldGray(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Segoe',
@@ -255,7 +255,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle segoeSemiBoldDarkGray([double fontSize]) {
+  static TextStyle segoeSemiBoldDarkGray(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Segoe',
@@ -264,7 +264,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle segoeSemiBoldLightRed([double fontSize]) {
+  static TextStyle segoeSemiBoldLightRed(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Segoe',
@@ -273,7 +273,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle segoeSemiBold([double fontSize, Color color]) {
+  static TextStyle segoeSemiBold(double fontSize, Color color) {
     return TextStyle(
       color: color,
       fontSize: fontSize,
@@ -282,7 +282,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle segoeRegularLightGray01([double fontSize]) {
+  static TextStyle segoeRegularLightGray01(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Segoe',
@@ -291,7 +291,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle segoeRegularWhite([double fontSize]) {
+  static TextStyle segoeRegularWhite(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Segoe',
@@ -300,7 +300,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle poppinsSemiBoldDarkGray([double fontSize]) {
+  static TextStyle poppinsSemiBoldDarkGray(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Poppins',
@@ -309,7 +309,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle poppinsRegularDarkGray([double fontSize]) {
+  static TextStyle poppinsRegularDarkGray(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Poppins',
@@ -318,7 +318,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle poppinsMediumDarkGray([double fontSize]) {
+  static TextStyle poppinsMediumDarkGray(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Poppins',
@@ -327,7 +327,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle poppinsMediumWhite([double fontSize]) {
+  static TextStyle poppinsMediumWhite(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Poppins',
@@ -336,7 +336,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle poppinsMediumLightGray02([double fontSize]) {
+  static TextStyle poppinsMediumLightGray02(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Poppins',
@@ -345,7 +345,7 @@ class ApplicationTypography {
     );
   }
 
-  static TextStyle poppinsMediumWaterGray03([double fontSize]) {
+  static TextStyle poppinsMediumWaterGray03(double fontSize) {
     return TextStyle(
       fontSize: fontSize,
       fontFamily: 'Poppins',

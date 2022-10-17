@@ -4,7 +4,7 @@ import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class TipoService extends HttpEntityService<Tipo> {
-  TipoService({ApiClient client}) : super(client: client, resource: '/servico/tipos-servico');
+  TipoService({required ApiClient client}) : super(client: client, resource: '/servico/tipos-servico');
 
   @override
   Tipo fromJson(Map<String, dynamic> json) {
@@ -18,21 +18,23 @@ class TipoService extends HttpEntityService<Tipo> {
   }
 
   @override
-  Future<List<Tipo>> list({QueryParameters params}) async {
-    if (state.isEmpty || (params != null && lastUsedParameters != null && !params.equals(lastUsedParameters))) {
-      final request = await prepareRequest(resource, params: params);
-      final response = await client.getAll(request);
-      final List rawList = response;
+  Future<List<Tipo>> list({QueryParameters? params}) async {
+    if (params != null) {
+      if (state.isEmpty) {
+        final request = await prepareRequest(resource, params: params);
+        final response = await client.getAll(request);
+        final List rawList = response;
 
-      state = rawList.map((item) => fromJson(item)).toList();
-      if (state.isNotEmpty) notifyListeners();
+        state = rawList.map((item) => fromJson(item)).toList();
+        if (state.isNotEmpty) notifyListeners();
+      }
     }
 
     return state;
   }
 
   void removeAll() {
-    state = null;
+    state = [];
     notifyListeners();
   }
 }

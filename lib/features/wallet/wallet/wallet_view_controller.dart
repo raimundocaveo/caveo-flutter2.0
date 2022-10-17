@@ -4,14 +4,14 @@ import '../../../support/utils/localize.dart';
 import 'wallet_view.dart';
 
 abstract class WalletProtocol extends WalletViewModelProtocol {
-  void Function() onTapShareDrive;
+  void Function()? onTapShareDrive;
 }
 
 class WalletViewController<ViewModel extends WalletProtocol> extends StatefulWidget {
   final ViewModel viewModel;
   static const String route = '/wallet';
 
-  const WalletViewController({Key key, @required this.viewModel}) : super(key: key);
+  const WalletViewController({super.key, required this.viewModel});
 
   @override
   State<WalletViewController> createState() => _WalletViewControllerState();

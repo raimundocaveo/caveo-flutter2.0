@@ -5,7 +5,7 @@ import '../../support/styles/application_typography.dart';
 import '../providers/home_app_provider.dart';
 
 class TaxesCounterWidget extends StatelessWidget {
-  const TaxesCounterWidget({Key key}) : super(key: key);
+  const TaxesCounterWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,15 +13,17 @@ class TaxesCounterWidget extends StatelessWidget {
   }
 
   Widget _taxesCounterBuilder(BuildContext context) {
-    return Consumer<HomeAppProvider>(builder: (context, contador, child) {
-      final pendingTaxesCounter = contador.getCounter(context);
-      return FutureBuilder<int>(
+    return Consumer<HomeAppProvider>(
+      builder: (context, contador, child) {
+        final pendingTaxesCounter = contador.getCounter(context);
+        return FutureBuilder<int>(
           future: pendingTaxesCounter,
           builder: (context, AsyncSnapshot<int> snapshot) {
             if (snapshot.hasData) {
               final item = snapshot.data;
 
               if (item == null) return Container();
+
               if (item == 0) return Container();
 
               return _buildIconCounter(item);
@@ -29,8 +31,10 @@ class TaxesCounterWidget extends StatelessWidget {
               return Container();
             }
             return Container();
-          });
-    });
+          },
+        );
+      },
+    );
   }
 
   Widget _buildIconCounter(int item) {

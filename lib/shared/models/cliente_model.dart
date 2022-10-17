@@ -3,15 +3,15 @@ import 'cnpj_info_model.dart';
 import 'pessoa_model.dart';
 
 class Cliente extends Pessoa {
-  String financialName;
-  String financialEmail;
-  String financialPhone;
-
-  Cliente();
+  String? financialName;
+  String? financialEmail;
+  String? financialPhone;
 
   String get personKindDescription {
     return personKind == 'JURIDICA' ? 'Pessoa Júridica' : 'Pessoa Física';
   }
+
+  Cliente();
 
   Cliente.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();

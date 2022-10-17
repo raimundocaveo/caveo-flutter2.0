@@ -9,13 +9,12 @@ import '../../../support/utils/localize.dart';
 import 'invoice_date_view_model.dart';
 
 abstract class InvoiceDateViewModelProtocol extends ChangeNotifier {
-  Fatura get invoiceResume;
-  DateMode get radioState;
   DateTime get date;
-
-  void verifyNullDatePicker(DateTime date);
+  DateMode get radioState;
+  Fatura get invoiceResume;
 
   void didTapNextStep();
+  void verifyNullDatePicker(DateTime? date);
   void changeStatus(DateMode mode);
   void changeDateBilling(DateTime date);
 }
@@ -23,7 +22,7 @@ abstract class InvoiceDateViewModelProtocol extends ChangeNotifier {
 class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
-  const InvoiceDateView({Key key, this.viewModel}) : super(key: key);
+  const InvoiceDateView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +53,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                           value: DateMode.now,
                           groupValue: viewModel.radioState,
                           onChanged: (dateMode) {
-                            viewModel.changeStatus(dateMode);
+                            viewModel.changeStatus(dateMode!);
                             viewModel.changeDateBilling(DateTime.now());
                           },
                         )
@@ -68,7 +67,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                           value: DateMode.future,
                           groupValue: viewModel.radioState,
                           onChanged: (dateMode) async {
-                            viewModel.changeStatus(dateMode);
+                            viewModel.changeStatus(dateMode!);
                             await _showPicker(context).then((date) => viewModel.verifyNullDatePicker(date));
                           },
                         )
@@ -101,6 +100,6 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
       firstDate: DateTime.now(),
       initialDate: DateTime.now(),
     );
-    return date;
+    return date!;
   }
 }

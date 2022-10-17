@@ -6,23 +6,23 @@ import '../../../../support/styles/application_colors.dart';
 import '../models/stage_registration.dart';
 
 class AnimatedIndicator extends StatefulWidget {
-  final double size;
+  final double? size;
   final Color color;
   final StageState state;
 
   const AnimatedIndicator({
-    Key key,
+    super.key,
     this.size,
     this.color = ApplicationColors.green,
     this.state = StageState.notCompleted,
-  }) : super(key: key);
+  });
 
   @override
   _AnimatedIndicatorState createState() => _AnimatedIndicatorState();
 }
 
 class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProviderStateMixin {
-  AnimationController _controller;
+  late AnimationController _controller;
 
   @override
   void initState() {
@@ -43,7 +43,7 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
     super.dispose();
   }
 
-  Widget get _icon {
+  Widget? get _icon {
     if (widget.state != StageState.concluded) return null;
 
     return const Icon(
@@ -77,27 +77,27 @@ class _CirclePainter extends CustomPainter {
 
   _CirclePainter(
     this._animation, {
-    @required this.state,
-    @required this.color,
+    required this.state,
+    required this.color,
   }) : super(repaint: _animation);
 
   void circle(Canvas canvas, Rect rect, double value) {
     final opacity = (1.0 - (value / 4.0));
-    var _color = color.withOpacity(0.2);
+    var colorIcon = color.withOpacity(0.2);
 
     if (state == StageState.concluded) {
-      _color = color;
+      colorIcon = color;
     }
 
     if (state == StageState.working) {
-      _color = color.withOpacity(opacity);
+      colorIcon = color.withOpacity(opacity);
     }
 
     final size = rect.width / 1.5;
     final area = size * size;
     final radius = math.sqrt(area * value / 4);
 
-    final paint = Paint()..color = _color;
+    final paint = Paint()..color = colorIcon;
     canvas.drawCircle(rect.center, radius, paint);
   }
 

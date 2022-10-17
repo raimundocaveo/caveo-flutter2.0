@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class UpdateDialog extends StatelessWidget {
   final void Function() action;
 
-  const UpdateDialog({Key key, @required this.action}) : super(key: key);
+  const UpdateDialog({super.key, required this.action});
 
   Widget get _materialDialogWidget {
     return AlertDialog(

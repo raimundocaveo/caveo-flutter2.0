@@ -18,7 +18,7 @@ class ServicoValorForm extends StatefulWidget {
   final Servico servico;
   final title = 'Qual o valor?';
 
-  const ServicoValorForm({Key key, this.servico, this.editMode = false}) : super(key: key);
+  const ServicoValorForm({super.key, required this.servico, this.editMode = false});
 
   @override
   ServicoValorFormState createState() => ServicoValorFormState();
@@ -97,7 +97,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
               const Icon(CaveoIcons.clientes, size: 18),
               const SizedBox(width: 4),
               Text(
-                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.name, 3),
+                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente!.name!, 3),
                 style: ApplicationTypography.subtitle2,
               ),
               const SizedBox(width: 12.0),
@@ -105,10 +105,9 @@ class ServicoValorFormState extends State<ServicoValorForm> {
                 child: Text(
                   widget.servico.descricao ?? '',
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyText2
-                      .copyWith(color: Theme.of(context).textTheme.headline3.color),
+                  style: Theme.of(context).textTheme.bodyText2!.copyWith(
+                        color: Theme.of(context).textTheme.headline3!.color,
+                      ),
                 ),
               ),
             ],
@@ -129,13 +128,15 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         child: Row(
           children: [
             Icon(
-              TipoIcons.icon[widget.servico.tipo.description],
+              TipoIcons.icon[widget.servico.tipo!.description],
               size: 16.0,
               color: Theme.of(context).colorScheme.secondary,
             ),
             const SizedBox(width: 8.0),
-            Text(widget.servico.tipo.description,
-                style: ApplicationTypography.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary)),
+            Text(
+              widget.servico.tipo!.description!,
+              style: ApplicationTypography.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary),
+            ),
           ],
         ),
       ),
@@ -152,7 +153,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         ),
         const SizedBox(width: 8.0),
         Text(
-          DateFormatUtils.dMMMY(widget.servico.data),
+          DateFormatUtils.dMMMY(widget.servico.data!)!,
           style: ApplicationTypography.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary),
         )
       ],

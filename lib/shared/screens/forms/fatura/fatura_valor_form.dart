@@ -10,9 +10,9 @@ import '../../../utils/input.dart';
 import 'fatura_resumo_header.dart';
 
 class FaturaValorForm extends StatefulWidget {
-  final Fatura fatura;
+  final Fatura? fatura;
 
-  const FaturaValorForm({Key key, this.fatura}) : super(key: key);
+  const FaturaValorForm({super.key, this.fatura});
 
   @override
   _FaturaValorFormState createState() => _FaturaValorFormState();
@@ -20,7 +20,7 @@ class FaturaValorForm extends StatefulWidget {
 
 class _FaturaValorFormState extends State<FaturaValorForm> {
   double valorFatura = 0;
-  TextEditingController textEditingController;
+  late TextEditingController textEditingController;
   final _formKey = GlobalKey<FormState>();
 
   @override
@@ -53,34 +53,35 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
 
   Widget _buildHeader(BuildContext context) {
     return FaturaResumoHeader(
-      fatura: widget.fatura,
+      fatura: widget.fatura!,
     );
   }
 
   Widget _buildForm(BuildContext context) {
     return Form(
-        key: _formKey,
-        child: Column(
-          children: [
-            ClearableInput(
-              labelText: 'Valor',
-              inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()],
-              controller: textEditingController,
-              keyboardType: TextInputType.number,
-              validator: (String val) {
-                if (val.isEmpty) {
-                  return 'Digite o valor';
-                }
-              },
-              onChange: () => _formKey.currentState.save(),
-              onSaved: (String value) async {
-                setState(() {
-                  valorFatura = _removeCurrencyPattern(value);
-                });
-              },
-            )
-          ],
-        ));
+      key: _formKey,
+      child: Column(
+        children: [
+          ClearableInput(
+            labelText: 'Valor',
+            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()],
+            controller: textEditingController,
+            keyboardType: TextInputType.number,
+            validator: (String? val) {
+              if (val!.isEmpty) {
+                return 'Digite o valor';
+              }
+            },
+            onChange: () => _formKey.currentState!.save(),
+            onSaved: (String? value) async {
+              setState(() {
+                valorFatura = _removeCurrencyPattern(value!);
+              });
+            },
+          )
+        ],
+      ),
+    );
   }
 
   Widget _buildSubmitButton(BuildContext context) {
@@ -89,19 +90,20 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
     return Container(
       padding: const EdgeInsets.only(left: 32),
       child: RoundedButton(
-          disabled: disabled,
-          label: 'Continuar',
-          onPressed: () {
-            _formKey.currentState.validate();
-            _formKey.currentState.save();
-            if (valorFatura > 0) nextStep(context, valorFatura);
-          }),
+        disabled: disabled,
+        label: 'Continuar',
+        onPressed: () {
+          _formKey.currentState!.validate();
+          _formKey.currentState!.save();
+          if (valorFatura > 0) nextStep(context, valorFatura);
+        },
+      ),
     );
   }
 
   void nextStep(BuildContext context, double valor) {
     final fatura = widget.fatura;
-    fatura.total = valor;
+    fatura!.total = valor;
 
     Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: widget.fatura);
   }

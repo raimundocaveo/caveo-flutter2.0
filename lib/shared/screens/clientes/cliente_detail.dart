@@ -17,7 +17,7 @@ import 'clientes_list.dart';
 class ClienteDetail extends StatefulWidget {
   final Cliente cliente;
 
-  const ClienteDetail({Key key, @required this.cliente}) : super(key: key);
+  const ClienteDetail({super.key, required this.cliente});
 
   @override
   ClienteDetailState createState() => ClienteDetailState();
@@ -33,7 +33,7 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: Text(widget.cliente.name, style: ApplicationTypography.appbarText),
+        title: Text(widget.cliente.name!, style: ApplicationTypography.appbarText),
         actions: <Widget>[
           IconButton(
             onPressed: () => _showModelMessageDialog(service),
@@ -47,7 +47,7 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
           children: [
             DetailRow(
               title: 'Nome',
-              body: widget.cliente.name,
+              body: widget.cliente.name!,
               icon: Icons.person,
             ),
             DetailRow(
@@ -57,7 +57,7 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
             ),
             DetailRow(
               title: 'Email',
-              body: widget.cliente.financialEmail,
+              body: widget.cliente.financialEmail!,
               icon: Icons.email,
             ),
             DetailRow(
@@ -75,9 +75,9 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
     final document = widget.cliente.documentNumber;
     final isJuridicalPerson = widget.cliente.personKind == 'JURIDICA';
 
-    if (isJuridicalPerson) return CNPJ.format(document);
+    if (isJuridicalPerson) return CNPJ.format(document!)!;
 
-    return CPF.format(document);
+    return CPF.format(document!)!;
   }
 
   void _showModelMessageDialog(ClienteService service) {
@@ -99,7 +99,7 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
   }
 
   Future<void> _deleteCliente(ClienteService service) async {
-    await service.delete(widget.cliente.id);
+    await service.delete(widget.cliente.id!);
 
     final filterParams = <String, dynamic>{};
     final params = QueryParameters(params: filterParams);
@@ -108,6 +108,9 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
     await Future.delayed(const Duration(seconds: 1));
 
     await Navigator.pushAndRemoveUntil(
-        context, MaterialPageRoute(builder: (context) => const ClientesList()), (r) => r.isFirst);
+      context,
+      MaterialPageRoute(builder: (context) => ClientesList()),
+      (r) => r.isFirst,
+    );
   }
 }

@@ -1,21 +1,19 @@
-import 'package:flutter/foundation.dart';
-
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
 abstract class TaxesRoutesProtocol {
-  void getTaxesByYear({@required String year, Success success, Failure failure});
-  void reissueTaxBillTicket({@required int taxId, Success success, Failure failure});
-  void updateTaxesStatus({@required List<int> taxesIds, Success success, Failure failure});
-  void getTaxesByMonth({@required String year, @required String month, Success success, Failure failure});
-  void getTaxesById({@required String id, Success success, Failure failure});
+  void getTaxesByYear({required String year, Success? success, Failure? failure});
+  void reissueTaxBillTicket({required int taxId, Success? success, Failure? failure});
+  void updateTaxesStatus({required List<int> taxesIds, Success? success, Failure? failure});
+  void getTaxesByMonth({required String year, required String month, Success? success, Failure? failure});
+  void getTaxesById({required String id, Success? success, Failure? failure});
 }
 
 class TaxesRoutes extends TaxesRoutesProtocol {
   final ApiProvider _provider = ApiProvider();
 
   @override
-  void getTaxesByYear({@required String year, Success success, Failure failure}) {
+  void getTaxesByYear({required String year, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
       path: '/tributos/anual?year=$year',
@@ -25,7 +23,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void reissueTaxBillTicket({@required int taxId, Success success, Failure failure}) {
+  void reissueTaxBillTicket({required int taxId, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
       path: '/tributos/segunda-via/$taxId',
@@ -35,7 +33,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void updateTaxesStatus({@required List<int> taxesIds, Success success, Failure failure}) {
+  void updateTaxesStatus({required List<int> taxesIds, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.put,
       data: {'taxesIds': taxesIds},
@@ -46,7 +44,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void getTaxesByMonth({@required String year, @required String month, Success success, Failure failure}) {
+  void getTaxesByMonth({required String year, required String month, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
       path: '/tributos/mensal?year=$year&month=$month',
@@ -56,7 +54,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void getTaxesById({@required String id, Success success, Failure failure}) {
+  void getTaxesById({required String id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
       path: '/tributos/$id',

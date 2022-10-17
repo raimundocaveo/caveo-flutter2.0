@@ -5,13 +5,18 @@ import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
 
 class GradientTextButton extends StatelessWidget {
-  final IconData icon;
-  final bool taxesCount;
-  final String description;
+  final IconData? icon;
+  final bool? taxesCount;
+  final String? description;
   final Function() onPressed;
 
-  const GradientTextButton({Key key, this.icon, this.taxesCount = false, this.description, @required this.onPressed})
-      : super(key: key);
+  const GradientTextButton({
+    super.key,
+    this.icon,
+    this.taxesCount = false,
+    this.description,
+    required this.onPressed,
+  });
 
   Widget get _taxesCount {
     if (taxesCount == true) {
@@ -65,7 +70,7 @@ class GradientTextButton extends StatelessWidget {
                 alignment: Alignment.bottomLeft,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-                  child: Text(description, style: ApplicationTypography.subtitleLight),
+                  child: Text(description ?? '', style: ApplicationTypography.subtitleLight),
                 ),
               ),
             ],

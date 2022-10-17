@@ -17,7 +17,7 @@ class ServicoTipoForm extends StatefulWidget {
   final bool editMode;
   Servico servico;
 
-  ServicoTipoForm({Key key, this.servico, this.editMode = false}) : super(key: key);
+  ServicoTipoForm({super.key, required this.servico, this.editMode = false});
 
   @override
   ServicoTipoFormState createState() => ServicoTipoFormState();
@@ -39,48 +39,48 @@ class ServicoTipoFormState extends State<ServicoTipoForm> {
 
   Widget listBuilder(TipoService service) {
     return FutureBuilder<List<Tipo>>(
-        future: service.list(params: QueryParameters()),
-        builder: (context, AsyncSnapshot<List<Tipo>> snapshot) {
-          if (snapshot.hasData) {
-            final items = service.state;
-            if (items.isNotEmpty) {
-              return RefreshIndicator(
-                onRefresh: () async => service.refresh(),
-                child: _buildTipoButtonList(snapshot, service),
-              );
-            } else {
-              return EmptyState(
-                onRefresh: () async => service.refresh(),
-                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
-              );
-            }
-          } else if (snapshot.hasError) {
-            return ErrorState.generic(error: snapshot.error);
+      future: service.list(params: QueryParameters()),
+      builder: (context, AsyncSnapshot<List<Tipo>> snapshot) {
+        if (snapshot.hasData) {
+          final items = service.state;
+          if (items.isNotEmpty) {
+            return RefreshIndicator(
+              onRefresh: () async => service.refresh(),
+              child: _buildTipoButtonList(snapshot, service),
+            );
           } else {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: const <Widget>[CircularProgressIndicator()],
+            return EmptyState(
+              onRefresh: () async => service.refresh(),
+              message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
             );
           }
-        });
+        } else if (snapshot.hasError) {
+          return ErrorState.generic(error: snapshot.error!);
+        } else {
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const <Widget>[CircularProgressIndicator()],
+          );
+        }
+      },
+    );
   }
 
   Widget _buildTipoButtonList(AsyncSnapshot<List<Tipo>> snapshot, TipoService service) {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.builder(
-        itemCount: snapshot.data.length,
+        itemCount: snapshot.data!.length,
         itemBuilder: (BuildContext context, int index) {
           return TipoButton(
-            icon: TipoIcons.icon[service.state[index].description],
-            descricao: service.state[index].description,
+            icon: TipoIcons.icon[service.state[index].description]!,
+            descricao: service.state[index].description!,
             onPressed: () async {
               if (widget.editMode) {
                 Navigator.pop(context, service.state[index]);
               } else {
-                widget.servico ??= Servico();
                 widget.servico.tipo = service.state[index];
-                await _servicoDelegate(service.state[index].description);
+                await _servicoDelegate(service.state[index].description!);
               }
             },
           );

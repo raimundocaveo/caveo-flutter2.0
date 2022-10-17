@@ -18,15 +18,15 @@ import '../home/main_view.dart';
 import 'reset-password.dart';
 
 class Login extends StatefulWidget {
-  const Login({Key key}) : super(key: key);
+  const Login({super.key});
 
   @override
   LoginState createState() => LoginState();
 }
 
 class LoginState extends State<Login> {
-  String email;
-  String password;
+  String? email;
+  String? password;
   bool loginProgress = false;
 
   final _formKey = GlobalKey<FormState>();
@@ -51,7 +51,6 @@ class LoginState extends State<Login> {
 
   @override
   void initState() {
-    EventTrigger.triggerEvent(event: Event.login);
     super.initState();
 
     Future.delayed(const Duration(seconds: 1), () => _verifyCredentialsSaved());
@@ -59,11 +58,23 @@ class LoginState extends State<Login> {
 
   Future<void> _loginWithBiometry() async {
     if (await LocalAuthManager.instance.authenticate()) {
-      emailFieldController.text = email;
-      passwordFieldController.text = password;
+      emailFieldController.text = email!;
+      passwordFieldController.text = password!;
 
       await _login(context);
     }
+  }
+
+  Future<void> sendPropertiesUserMixpanel() async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    final dataUser = await authService.myself();
+    String? company;
+
+    if (dataUser.enterprises!.isNotEmpty) {
+      company = dataUser.enterprises![0].name!;
+    }
+
+    await EventTrigger.triggerEvent(event: Event.login, name: dataUser.name, email: dataUser.email, company: company);
   }
 
   Future<void> _verifyCredentialsSaved() async {
@@ -72,7 +83,7 @@ class LoginState extends State<Login> {
     email = await storageService.getSecureValue(key: 'email');
     password = await storageService.getSecureValue(key: 'password');
 
-    if (email != null && password != null) {
+    if (password != null) {
       _showDialogBiometry(context);
     }
   }
@@ -145,11 +156,11 @@ class LoginState extends State<Login> {
                             ClearableInput(
                               labelText: 'Email',
                               controller: emailFieldController,
-                              onSaved: (String val) {
-                                email = val.trim();
+                              onSaved: (String? val) {
+                                email = val!.trim();
                               },
-                              validator: (String val) {
-                                if (val.isEmpty) {
+                              validator: (String? val) {
+                                if (val!.isEmpty) {
                                   return 'Digite o email';
                                 }
                               },
@@ -158,11 +169,11 @@ class LoginState extends State<Login> {
                             PasswordInput(
                               hint: 'Senha',
                               controller: passwordFieldController,
-                              onChange: (String val) {
-                                password = val.trim();
+                              onChange: (String? val) {
+                                password = val!.trim();
                               },
-                              validator: (String val) {
-                                if (val.isEmpty) {
+                              validator: (String? val) {
+                                if (val!.isEmpty) {
                                   return 'Digite a senha';
                                 }
                               },
@@ -180,12 +191,12 @@ class LoginState extends State<Login> {
                             const SizedBox(height: 10),
                             GradientButton(
                               borderRadius: BorderRadius.circular(32),
-                              child: _selectButtonLabel,
                               startColor: Theme.of(context).primaryColor,
                               endColor: Theme.of(context).colorScheme.secondary,
                               onPressed: () async {
                                 await _login(context);
                               },
+                              child: _selectButtonLabel,
                             ),
                             const SizedBox(height: 24),
                           ],
@@ -203,27 +214,28 @@ class LoginState extends State<Login> {
   }
 
   Future _login(BuildContext context) async {
-    if (!loginProgress && _formKey.currentState.validate()) {
+    if (!loginProgress && _formKey.currentState!.validate()) {
       setState(() {
         loginProgress = true;
       });
-      _formKey.currentState.save();
+      _formKey.currentState!.save();
       final authService = Provider.of<AuthService>(context, listen: false);
 
       try {
-        await authService.login(email, password).then((res) {
+        await authService.login(email!, password!).then((res) {
           if (res.statusCode == 200) {
             if (res.data['resetPassword'] == true) {
               Navigator.pushAndRemoveUntil(
                   context, MaterialPageRoute(builder: (context) => const ResetPassword()), (r) => false);
             } else {
+              sendPropertiesUserMixpanel();
               Navigator.pushAndRemoveUntil(
                   context, MaterialPageRoute(builder: (context) => const MainView()), (r) => false);
             }
           }
         });
       } on DioError catch (error) {
-        final isSubscriptionActive = error.response.data['isSubscriptionActive'];
+        final isSubscriptionActive = error.response!.data['isSubscriptionActive'];
 
         if (isSubscriptionActive == false) {
           await Navigator.pushNamedAndRemoveUntil(context, SubscriptionViewController.route, ModalRoute.withName('/'));
@@ -232,7 +244,7 @@ class LoginState extends State<Login> {
           });
           return;
         }
-        await authService.verifyEmail(email).then((res) {
+        await authService.verifyEmail(email!).then((res) {
           if (res) {
             _showUserDontExist();
           } else {
@@ -268,8 +280,8 @@ class LoginState extends State<Login> {
                   },
                   labelText: 'Digite seu email',
                   controller: recoveryController,
-                  validator: (String value) {
-                    if (value.isEmpty) {
+                  validator: (String? value) {
+                    if (value!.isEmpty) {
                       return 'Digite o email';
                     }
                     if (!Validator.isEmail(value.trim())) {
@@ -291,13 +303,11 @@ class LoginState extends State<Login> {
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
                 child: const Text('OK', style: ApplicationTypography.labelTextinput),
                 onPressed: () async {
-                  if (_recoveryFormKey.currentState.validate() == true) {
+                  if (_recoveryFormKey.currentState!.validate() == true) {
                     final authService = Provider.of<AuthService>(context, listen: false);
-                    _recoveryFormKey.currentState.save();
+                    _recoveryFormKey.currentState!.save();
                     await authService.passwordReset(recoveryController.text.trim()).then((value) {
-                      if (value != null) {
-                        Navigator.of(context).pop();
-                      }
+                      Navigator.of(context).pop();
                     });
                   }
                 },

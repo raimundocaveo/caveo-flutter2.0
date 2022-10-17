@@ -1,9 +1,9 @@
 enum StageState { concluded, working, notCompleted }
 
 class StageRegistration {
-  String title;
-  String iconName;
-  StageState state;
+  final String title;
+  final String iconName;
+  final StageState state;
 
-  StageRegistration({this.title, this.iconName, this.state});
+  StageRegistration({required this.title, required this.iconName, required this.state});
 }

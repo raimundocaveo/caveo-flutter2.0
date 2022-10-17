@@ -7,14 +7,14 @@ import 'billing_chart_view.dart';
 
 abstract class BillingChartProtocol extends BillingChartViewModeProtocol {
   void getInvoicing();
-  void Function() onSuccessGraphicMonth;
-  void Function(String error) onFailureGraphicMonth;
+  void Function()? onSuccessGraphicMonth;
+  void Function(String error)? onFailureGraphicMonth;
 }
 
 class BillingChartViewController extends StatefulWidget {
   final BillingChartProtocol viewModel;
 
-  const BillingChartViewController({Key key, @required this.viewModel}) : super(key: key);
+  const BillingChartViewController({super.key, required this.viewModel});
 
   @override
   State<BillingChartViewController> createState() => _BillingChartViewControllerState();

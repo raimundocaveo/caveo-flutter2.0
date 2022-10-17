@@ -8,14 +8,20 @@ class ServicoCheckboxButton extends StatefulWidget {
   final Servico servico;
   final bool checked;
   final Function(bool, Servico) onPressed;
-  const ServicoCheckboxButton({this.servico, this.checked = false, this.onPressed});
+
+  const ServicoCheckboxButton({
+    super.key,
+    required this.servico,
+    this.checked = false,
+    required this.onPressed,
+  });
 
   @override
   _ServicoCheckboxButtonState createState() => _ServicoCheckboxButtonState();
 }
 
 class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
-  bool isChecked;
+  bool isChecked = true;
 
   @override
   void initState() {
@@ -27,21 +33,19 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
     final subtitle = [
       if (widget.servico.descricao?.isNotEmpty ?? false) widget.servico.descricao,
       if (widget.servico.observacoes?.isNotEmpty ?? false) widget.servico.observacoes,
-      if (widget.servico.tipo?.description?.isNotEmpty ?? false) widget.servico.tipo.description,
+      if (widget.servico.tipo?.description?.isNotEmpty ?? false) widget.servico.tipo!.description,
     ].where((element) => element != null).join(' - ');
     return subtitle.toString();
   }
 
   void _verifyDateForSelect() {
-    if (DateTime.now().isAfter(DateTime.parse(widget.servico.data))) {
+    if (DateTime.now().isAfter(DateTime.parse(widget.servico.data!))) {
       setState(() {
         isChecked = !isChecked;
       });
     }
 
-    if (widget.onPressed != null) {
-      widget.onPressed(isChecked, widget.servico);
-    }
+    widget.onPressed(isChecked, widget.servico);
   }
 
   @override
@@ -51,7 +55,7 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
       trailing: Container(),
       iconDecoration: const BoxDecoration(),
       icon: Icon(
-        isChecked ? CaveoIcons.checked : CaveoIcons.check_empty,
+        isChecked ? CaveoIcons.checked : CaveoIcons.checkEmpty,
         color: Theme.of(context).colorScheme.secondary,
       ),
       labelText: widget.servico.dataFormatada,

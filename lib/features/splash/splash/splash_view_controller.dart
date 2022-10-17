@@ -8,7 +8,7 @@ import 'splash_view.dart';
 import 'splash_view_model.dart';
 
 abstract class SplashProtocol extends SplashViewModelProtocol {
-  void Function(AppState state) onSuccessVerifyAppState;
+  void Function(AppState state)? onSuccessVerifyAppState;
 
   void updateToNewerVersion();
   void verifyAppState(BuildContext context);
@@ -18,7 +18,7 @@ class SplashViewController<ViewModel extends SplashProtocol> extends StatefulWid
   final ViewModel viewModel;
   static const String route = '/splash';
 
-  const SplashViewController({Key key, @required this.viewModel}) : super(key: key);
+  const SplashViewController({super.key, required this.viewModel});
 
   @override
   State<SplashViewController> createState() => _SplashViewControllerState();

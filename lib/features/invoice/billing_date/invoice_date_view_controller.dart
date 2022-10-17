@@ -5,14 +5,14 @@ import '../../../shared/screens/forms/fatura/fatura_observacoes_form.dart';
 import 'invoice_date_view.dart';
 
 abstract class InvoiceDateProtocol extends InvoiceDateViewModelProtocol {
-  void Function(Fatura invoice) onTapNextStep;
+  void Function(Fatura invoice)? onTapNextStep;
 }
 
 class InvoiceDateViewController<ViewModel extends InvoiceDateProtocol> extends StatefulWidget {
   final ViewModel viewModel;
   static const String route = '/invoice_date';
 
-  const InvoiceDateViewController({Key key, this.viewModel}) : super(key: key);
+  const InvoiceDateViewController({super.key, required this.viewModel});
 
   @override
   State<InvoiceDateViewController> createState() => _InvoiceDateViewControllerState();

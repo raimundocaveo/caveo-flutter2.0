@@ -1,10 +1,10 @@
-import 'package:caveo/shared/models/model.dart';
+import 'model.dart';
 
 class UsuarioPerfil extends Model {
-  String avatar;
-  String crm;
-  String rg;
-  String numeroDocumento;
+  String? avatar;
+  String? crm;
+  String? rg;
+  String? numeroDocumento;
 
   UsuarioPerfil({this.avatar, this.crm, this.rg, this.numeroDocumento});
 
@@ -15,8 +15,9 @@ class UsuarioPerfil extends Model {
     numeroDocumento = json['numero_documento'];
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['avatar'] = avatar;
     data['crm'] = crm;
     data['rg'] = rg;
@@ -26,24 +27,25 @@ class UsuarioPerfil extends Model {
 }
 
 class Usuario {
-  String firstName;
-  String lastName;
-  String password;
-  String url;
-  String username;
-  String email;
-  bool isStaff;
-  UsuarioPerfil profile;
+  String? firstName;
+  String? lastName;
+  String? password;
+  String? url;
+  String? username;
+  String? email;
+  bool? isStaff;
+  UsuarioPerfil? profile;
 
-  Usuario(
-      {this.firstName,
-      this.lastName,
-      this.password,
-      this.url,
-      this.username,
-      this.email,
-      this.isStaff,
-      this.profile});
+  Usuario({
+    this.firstName,
+    this.lastName,
+    this.password,
+    this.url,
+    this.username,
+    this.email,
+    this.isStaff,
+    this.profile,
+  });
 
   Usuario.fromJson(Map<String, dynamic> json) {
     firstName = json['first_name'];
@@ -53,13 +55,11 @@ class Usuario {
     username = json['username'];
     email = json['email'];
     isStaff = json['is_staff'];
-    profile = json['profile'] != null
-        ? new UsuarioPerfil.fromJson(json['profile'])
-        : null;
+    profile = json['profile'] != null ? UsuarioPerfil.fromJson(json['profile']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final data = <String, dynamic>{};
     data['first_name'] = firstName;
     data['last_name'] = lastName;
     data['password'] = password;
@@ -67,9 +67,7 @@ class Usuario {
     data['username'] = username;
     data['email'] = email;
     data['is_staff'] = isStaff;
-    if (profile != null) {
-      data['profile'] = profile.toJson();
-    }
+    data['profile'] = profile!.toJson();
     return data;
   }
 }

@@ -6,13 +6,13 @@ abstract class LocalizeProtocol {
 }
 
 class Localize extends LocalizeProtocol {
-  Localization _l10n;
+  Localization? _l10n;
   static Localize instance = Localize._();
 
   Localize._();
 
   @override
-  Localization get l10n => _l10n;
+  Localization get l10n => _l10n!;
 
   Localization of(BuildContext context) {
     _l10n ??= Localization.of(context);

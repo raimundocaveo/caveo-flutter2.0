@@ -33,7 +33,7 @@ class StringUtils {
 
   static String strip(String cnpj) {
     final regex = RegExp(r'[^\d]');
-    cnpj = cnpj ?? '';
+    cnpj = cnpj;
 
     return cnpj.replaceAll(regex, '');
   }

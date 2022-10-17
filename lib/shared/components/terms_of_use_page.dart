@@ -4,14 +4,14 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../../support/styles/application_typography.dart';
 
 class TermsOfUsePage extends StatefulWidget {
-  const TermsOfUsePage({Key key}) : super(key: key);
+  const TermsOfUsePage({super.key});
 
   @override
   State<TermsOfUsePage> createState() => _TermsOfUsePageState();
 }
 
 class _TermsOfUsePageState extends State<TermsOfUsePage> {
-  WebViewController controller;
+  late WebViewController controller;
 
   @override
   Widget build(BuildContext context) {

@@ -14,12 +14,17 @@ import '../cliente/cliente_form.dart';
 
 class ClienteFormSelect extends StatefulWidget {
   final bool editMode;
-  final String pageTitle;
-  final String tipoPessoa;
-  final Function(Cliente) onSelected;
+  final String? pageTitle;
+  final String? tipoPessoa;
+  final Function(Cliente)? onSelected;
 
-  const ClienteFormSelect({Key key, this.pageTitle, this.tipoPessoa, this.onSelected, this.editMode = false})
-      : super(key: key);
+  const ClienteFormSelect({
+    super.key,
+    this.pageTitle,
+    this.tipoPessoa,
+    this.onSelected,
+    this.editMode = false,
+  });
 
   @override
   _ClienteFormSelectState createState() => _ClienteFormSelectState();
@@ -31,9 +36,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
 
   @override
   void initState() {
-    if (widget.tipoPessoa != null) {
-      filterParams['tipo_pessoa'] = 'TODAS';
-    }
+    filterParams['tipo_pessoa'] = 'TODAS';
     super.initState();
   }
 
@@ -78,7 +81,7 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
   Widget build(BuildContext context) {
     final customerType = widget.tipoPessoa == 'JURIDICA' ? 'hospital' : 'cliente';
     return FormView(
-      pageTitle: widget.pageTitle ?? 'Cliente',
+      pageTitle: widget.pageTitle ?? '',
       content: Consumer<ClienteService>(
         builder: (_, service, child) {
           return Expanded(
@@ -127,87 +130,87 @@ class _ClienteFormSelectState extends State<ClienteFormSelect> {
 
   Widget listRecentsBuilder(ClienteService service) {
     return FutureBuilder<List<Cliente>>(
-        future: service.fetchRecentes(),
-        builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
-          if (snapshot.hasData) {
-            final items = snapshot.data;
-            if (items.isNotEmpty) {
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Padding(
-                    padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
-                    child: Text(
-                      'Mais recentes',
-                      style: ApplicationTypography.labelBody,
-                    ),
+      future: service.fetchRecentes(),
+      builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
+        if (snapshot.hasData) {
+          final items = snapshot.data;
+          if (items!.isNotEmpty) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
+                  child: Text(
+                    'Mais recentes',
+                    style: ApplicationTypography.labelBody,
                   ),
-                  Expanded(child: buildClienteButtonList(snapshot, service)),
-                ],
-              );
-            }
+                ),
+                Expanded(child: buildClienteButtonList(snapshot, service)),
+              ],
+            );
           }
-          return Container();
-        });
+        }
+        return Container();
+      },
+    );
   }
 
   Widget listClientsBuilder(ClienteService service) {
     final params = QueryParameters(params: filterParams);
     return FutureBuilder<List<Cliente>>(
-        future: service.searchClientName(_filterInputText.text),
-        builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
-          if (snapshot.hasData) {
-            final items = snapshot.data;
-            if (items.isNotEmpty) {
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Padding(
-                    padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
-                    child: Text(
-                      'Clientes',
-                      style: ApplicationTypography.labelBody,
-                    ),
+      future: service.searchClientName(_filterInputText.text),
+      builder: (context, AsyncSnapshot<List<Cliente>> snapshot) {
+        if (snapshot.hasData) {
+          final items = snapshot.data;
+          if (items!.isNotEmpty) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(25, 20, 25, 0),
+                  child: Text(
+                    'Clientes',
+                    style: ApplicationTypography.labelBody,
                   ),
-                  Expanded(
-                    child: RefreshIndicator(
-                      child: buildClienteButtonList(snapshot, service),
-                      onRefresh: () async => service.refresh(params: params),
-                    ),
+                ),
+                Expanded(
+                  child: RefreshIndicator(
+                    child: buildClienteButtonList(snapshot, service),
+                    onRefresh: () async => service.refresh(params: params),
                   ),
-                ],
-              );
-            } else {
-              return EmptyState(
-                onRefresh: () async => service.refresh(params: params),
-                message: 'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
-              );
-            }
+                ),
+              ],
+            );
           } else {
-            return const Center(
-              child: CircularProgressIndicator(),
+            return EmptyState(
+              onRefresh: () async => service.refresh(params: params),
+              message: 'Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.',
             );
           }
-        });
+        } else {
+          return const Center(
+            child: CircularProgressIndicator(),
+          );
+        }
+      },
+    );
   }
 
   Widget buildClienteButtonList(AsyncSnapshot<List<Cliente>> snapshot, ClienteService service) {
     return ListView.separated(
       separatorBuilder: (_, __) => const Divider(thickness: 1),
-      itemCount: snapshot.data.length,
+      itemCount: snapshot.data!.length,
       itemBuilder: (BuildContext context, int index) {
         return Padding(
           padding: const EdgeInsets.all(8),
           child: ClienteButton(
-            nome: snapshot.data[index].name,
-            descricao: snapshot.data[index].personKindDescription,
+            nome: snapshot.data![index].name!,
+            descricao: snapshot.data![index].personKindDescription,
             onPressed: () {
-              if (widget.onSelected != null) {
-                widget.onSelected(snapshot.data[index]);
-              }
-              if (widget.editMode) Navigator.pop(context, snapshot.data[index]);
+              widget.onSelected!(snapshot.data![index]);
+              if (widget.editMode) Navigator.pop(context, snapshot.data![index]);
             },
           ),
         );

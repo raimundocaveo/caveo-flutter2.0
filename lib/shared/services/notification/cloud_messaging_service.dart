@@ -19,13 +19,7 @@ class CloudMessagingService {
     final messaging = FirebaseMessaging.instance;
     await messaging.setForegroundNotificationPresentationOptions(badge: true, sound: true, alert: true);
     await messaging.requestPermission(
-      alert: true,
       announcement: false,
-      badge: true,
-      carPlay: false,
-      criticalAlert: false,
-      provisional: false,
-      sound: true,
     );
 
     final token = await getDeviceFirebaseToken();
@@ -41,20 +35,20 @@ class CloudMessagingService {
 
   Future<String> getDeviceFirebaseToken() async {
     final tokenFirebase = await FirebaseMessaging.instance.getToken();
-    return tokenFirebase;
+    return tokenFirebase!;
   }
 
   void _onMessageListen() {
     FirebaseMessaging.onMessage.listen((message) {
       final notification = message.notification;
-      final android = message.notification.android;
+      final android = message.notification!.android;
       FlutterAppBadger.updateBadgeCount(1);
       if (notification != null && android != null) {
         _notificationService.showLocalNotification(
           CustomNotificationModel(
             id: android.hashCode,
-            body: notification.body,
-            title: notification.title,
+            body: notification.body ?? '',
+            title: notification.title ?? '',
             payload: jsonEncode(message.data),
           ),
         );
@@ -71,7 +65,7 @@ class CloudMessagingService {
     final String route = message.data['route'] ?? '';
     final String body = message.data['body'] ?? '';
     if (route.isNotEmpty && body.isNotEmpty) {
-      MobileRouter.navigatorKey?.currentState?.pushNamed(route, arguments: body);
+      MobileRouter.navigatorKey.currentState?.pushNamed(route, arguments: body);
     }
   }
 }

@@ -6,25 +6,25 @@ import 'servico_observacao_form.dart';
 import 'servico_subtipo_form.dart';
 
 class ServicoPlantaoForm extends ServicoSubtipoForm {
-  ServicoPlantaoForm({Key key, this.servico}) : super(key: key);
+  @override
   final Servico servico;
-
+  @override
   final String title = 'Selecione o tipo de plantão';
+
+  const ServicoPlantaoForm({
+    super.key,
+    required this.servico,
+  }) : super(servico: servico);
 
   @override
   ServicoPlantaoFormState createState() => ServicoPlantaoFormState();
 }
 
 class ServicoPlantaoFormState extends ServicoSubtipoFormState {
-
-
   @override
   void selected(Subtipo subtipo) {
-    Servico tempServico = widget.servico;
+    final tempServico = widget.servico;
     tempServico.subtipo = subtipo;
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => ServicoObservacaoForm(servico: tempServico)));
+    Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
   }
 }

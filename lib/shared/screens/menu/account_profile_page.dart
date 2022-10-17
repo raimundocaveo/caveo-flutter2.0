@@ -16,14 +16,14 @@ import '../../utils/validators.dart';
 import '../home/main_view.dart';
 
 class AccountProfilePage extends StatefulWidget {
-  const AccountProfilePage({Key key}) : super(key: key);
+  const AccountProfilePage({super.key});
 
   @override
   AccountProfilePagelState createState() => AccountProfilePagelState();
 }
 
 class AccountProfilePagelState extends State<AccountProfilePage> {
-  String labelButton;
+  late String labelButton;
   bool submitProgress = false;
   Myself account = Myself();
   final _formKey = GlobalKey<FormState>();
@@ -44,7 +44,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
     super.dispose();
   }
 
-  Widget get _buttonWidget {
+  Widget? get _buttonWidget {
     if (submitProgress) {
       return ContinueButton(
         label: labelButton,
@@ -91,17 +91,17 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                     ),
                     DetailRow(
                       title: 'Nome',
-                      body: snapshot.data.name,
+                      body: snapshot.data!.name!,
                       icon: Icons.person,
                     ),
                     DetailRow(
                       title: 'E-mail',
-                      body: snapshot.data.email,
+                      body: snapshot.data!.email!,
                       icon: Icons.email,
                     ),
                     DetailRow(
                       title: 'Telefone',
-                      body: _smartStringPhoneNumber(snapshot.data.phone),
+                      body: _smartStringPhoneNumber(snapshot.data!.phone!),
                       icon: Icons.phone_android_sharp,
                       trailing: IconButton(
                         onPressed: () {
@@ -114,7 +114,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                     ),
                     DetailRow(
                       title: 'CRM',
-                      body: _smartStringCrm(snapshot.data.crm),
+                      body: _smartStringCrm(snapshot.data!.crm!),
                       icon: Icons.account_box_rounded,
                       trailing: IconButton(
                         onPressed: () {
@@ -125,7 +125,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                         icon: const Icon(Icons.edit),
                       ),
                     ),
-                    _enterpriseDetails(snapshot.data),
+                    _enterpriseDetails(snapshot.data!),
                   ],
                 ),
               );
@@ -141,7 +141,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
   }
 
   Widget _enterpriseDetails(Myself myself) {
-    if (myself.enterprises?.isEmpty ?? true) return const SizedBox();
+    if (myself.enterprises!.isEmpty) return const SizedBox();
 
     return Column(
       children: [
@@ -154,13 +154,13 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
         const SizedBox(height: 10),
         DetailRow(
           title: 'Empresa',
-          body: myself.enterprises.first.name,
+          body: myself.enterprises!.first.name!,
           icon: Icons.business,
         ),
         DetailRow(
           title: 'CNPJ',
           icon: Icons.receipt,
-          body: StringUtils.formatCnpj(myself.enterprises.first.documentNumber),
+          body: StringUtils.formatCnpj(myself.enterprises!.first.documentNumber!),
         ),
       ],
     );
@@ -202,7 +202,7 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                 controller: _controllerInputPhoneNumber,
                 decoration: const InputDecoration(hintText: '(00) 00000-0000'),
                 validator: (value) {
-                  if (value.isEmpty) {
+                  if (value!.isEmpty) {
                     return 'Informe um telefone';
                   }
                   if (!Validator.isPhoneNumber(value)) {
@@ -211,12 +211,12 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                   return null;
                 },
                 onSaved: (value) {
-                  account.phone = value;
+                  account.phone = value!;
                 },
               ),
               actions: <Widget>[
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(primary: ApplicationColors.error),
+                  style: ElevatedButton.styleFrom(backgroundColor: ApplicationColors.error),
                   child: const Text('Cancelar'),
                   onPressed: () {
                     setState(() {
@@ -229,12 +229,12 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
                   child: const Text('Inserir'),
                   onPressed: () {
                     setState(() {
-                      if (_formKey.currentState.validate()) {
+                      if (_formKey.currentState!.validate()) {
                         labelButton = 'Salvar';
                         Navigator.pop(context);
                         submitProgress = true;
                         EventTrigger.triggerEvent(event: Event.editou_telefone);
-                        _formKey.currentState.save();
+                        _formKey.currentState!.save();
                       }
                     });
                   },
@@ -247,59 +247,62 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
 
   Future _newCrmNumber() {
     return showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (context) {
-          return Form(
-            key: _formKey,
-            child: AlertDialog(
-              title: const Text(
-                'Novo CRM',
-                style: ApplicationTypography.titleLogin,
-              ),
-              content: TextFormField(
-                controller: _controllerInputCrm,
-                validator: (value) {
-                  if (value.isEmpty) {
-                    return 'Informe um CRM';
-                  }
-                  if (!Validator.isCRM(value)) {
-                    return 'Informe um CRM válido';
-                  }
-                  return null;
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return Form(
+          key: _formKey,
+          child: AlertDialog(
+            title: const Text(
+              'Novo CRM',
+              style: ApplicationTypography.titleLogin,
+            ),
+            content: TextFormField(
+              controller: _controllerInputCrm,
+              validator: (value) {
+                if (value!.isEmpty) {
+                  return 'Informe um CRM';
+                }
+                if (!Validator.isCRM(value)) {
+                  return 'Informe um CRM válido';
+                }
+                return null;
+              },
+              onSaved: (value) {
+                Validator.isCRM(value!);
+              },
+            ),
+            actions: <Widget>[
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: ApplicationColors.error),
+                onPressed: () {
+                  setState(() {
+                    _controllerInputCrm.text = '';
+                    Navigator.pop(context);
+                  });
                 },
-                onSaved: (value) {
-                  Validator.isCRM(value);
-                },
+                child: const Text('Cancelar'),
               ),
-              actions: <Widget>[
-                ElevatedButton(
-                  child: const Text('Cancelar'),
-                  style: ElevatedButton.styleFrom(primary: ApplicationColors.error),
-                  onPressed: () {
-                    setState(() {
-                      _controllerInputCrm.text = '';
-                      Navigator.pop(context);
-                    });
-                  },
-                ),
-                ElevatedButton(
-                  child: const Text('Inserir'),
-                  onPressed: () {
-                    setState(() {
-                      if (_formKey.currentState.validate()) {
+              ElevatedButton(
+                child: const Text('Inserir'),
+                onPressed: () {
+                  setState(
+                    () {
+                      if (_formKey.currentState!.validate()) {
                         labelButton = 'Salvar';
                         submitProgress = true;
-                        _formKey.currentState.save();
+                        _formKey.currentState!.save();
                         EventTrigger.triggerEvent(event: Event.editou_CRM);
                         Navigator.pop(context);
                       }
-                    });
-                  },
-                ),
-              ],
-            ),
-          );
-        });
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }

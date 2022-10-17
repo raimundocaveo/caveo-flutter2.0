@@ -9,11 +9,16 @@ import 'fatura_resumo_header.dart';
 import 'fatura_valor_form.dart';
 
 class FaturarServicosForm extends StatefulWidget {
-  final Fatura fatura;
-  final DateTime startDate;
-  final DateTime endDate;
+  final Fatura? fatura;
+  final DateTime? startDate;
+  final DateTime? endDate;
 
-  const FaturarServicosForm({Key key, this.fatura, this.startDate, this.endDate}) : super(key: key);
+  const FaturarServicosForm({
+    super.key,
+    this.fatura,
+    this.startDate,
+    this.endDate,
+  });
 
   @override
   _FaturarServicosFormState createState() => _FaturarServicosFormState();
@@ -27,7 +32,7 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
     final status = ['PREVISTO', 'NAO_FATURADO'];
 
     filterParams['status'] = status.join('&status=');
-    filterParams['clientId'] = widget.fatura.client.id;
+    filterParams['clientId'] = widget.fatura!.client!.id;
     filterParams['date'] = _formatDateParam(DateTime.now());
 
     super.initState();
@@ -36,22 +41,23 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
   @override
   Widget build(BuildContext context) {
     return ServicoFormSelect(
+      onSelected: (_) {},
       pageTitle: 'Faturar',
-      child: _buildHeader(context),
       queryParams: QueryParameters(params: filterParams),
       onSubmit: (servicos) => nextStep(context, servicos),
+      child: _buildHeader(context),
     );
   }
 
   Widget _buildDateRangeText(BuildContext context) {
     if (widget.startDate != null && widget.endDate != null) {
-      final startDate = _formatDateLabel(widget.startDate);
-      final endDate = _formatDateLabel(widget.endDate);
+      final startDate = _formatDateLabel(widget.startDate!);
+      final endDate = _formatDateLabel(widget.endDate!);
       final textStyle = Theme.of(context).textTheme.caption;
 
       return Text(
         '$startDate - $endDate',
-        style: textStyle.copyWith(fontSize: 14),
+        style: textStyle!.copyWith(fontSize: 14),
       );
     }
 
@@ -62,8 +68,8 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       child: FaturaResumoHeader(
+        fatura: widget.fatura!,
         child: _buildDateRangeText(context),
-        fatura: widget.fatura,
       ),
     );
   }
@@ -78,7 +84,7 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
 
   void nextStep(BuildContext context, List<Servico> servicos) {
     final fatura = widget.fatura;
-    fatura.servicos = servicos;
+    fatura!.servicos = servicos;
 
     Navigator.push(
       context,

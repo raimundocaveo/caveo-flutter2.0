@@ -2,13 +2,19 @@ import 'model.dart';
 
 class BankDataModel extends Model {
   @override
-  String id;
-  String bankName;
-  String agency;
-  String account;
-  String bankCode;
+  String? id;
+  String? bankName;
+  String? agency;
+  String? account;
+  String? bankCode;
 
-  BankDataModel({this.id, this.bankName, this.agency, this.account, this.bankCode});
+  BankDataModel({
+    this.id,
+    this.bankName,
+    this.agency,
+    this.account,
+    this.bankCode,
+  });
 
   @override
   BankDataModel.fromJson(Map<String, dynamic> json) {

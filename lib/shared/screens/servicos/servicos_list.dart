@@ -14,16 +14,16 @@ import '../forms/servico/servico_tipo_form.dart';
 import 'servico_item_list.dart';
 
 class ServicosList extends StatefulWidget {
-  final Map<String, dynamic> filterParams;
+  late Map<String, dynamic>? filterParams;
 
-  const ServicosList({Key key, this.filterParams}) : super(key: key);
+  ServicosList({super.key, this.filterParams});
 
   @override
   ServicosListState createState() => ServicosListState();
 }
 
 class ServicosListState extends State<ServicosList> with TickerProviderStateMixin {
-  TabController _tabController;
+  late TabController _tabController;
 
   final Map<ServicoStatus, Tab> statusTabs = {
     ServicoStatus.TODOS: const Tab(text: 'Todos'),
@@ -51,11 +51,18 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
         floatingActionButton: Padding(
           padding: const EdgeInsets.only(top: 12.0),
           child: FloatingActionButton(
-            child: const Icon(Icons.add),
             backgroundColor: Theme.of(context).primaryColor,
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ServicoTipoForm(
+                    servico: Servico(),
+                  ),
+                ),
+              );
             },
+            child: const Icon(Icons.add),
           ),
         ),
         appBar: AppBar(
@@ -101,7 +108,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
   }
 
   QueryParameters _prepareQueryParams(Map<String, dynamic> params) {
-    params.addAll(widget.filterParams);
+    params.addAll(widget.filterParams!);
     return QueryParameters(params: params);
   }
 
@@ -118,41 +125,48 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
       case ServicoStatus.NAO_FATURADO:
         paramsMap = {'invoiceFinished': 0};
         break;
+      case ServicoStatus.PREVISTO:
+        paramsMap = {'invoiceFinished': -1};
+        break;
+      case ServicoStatus.NAO_PRESTADO:
+        paramsMap = {'invoiceFinished': -1};
+        break;
     }
 
     final params = _prepareQueryParams(paramsMap);
 
     return FutureBuilder<List<Servico>>(
-        future: service.list(params: params),
-        builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
-          if (snapshot.hasData) {
-            final items = service.state;
-            if (items.isNotEmpty) {
-              return RefreshIndicator(
-                child: _buildServicoButtonList(snapshot, service),
-                onRefresh: () async => service.refresh(params: params),
-              );
-            } else {
-              return EmptyState(
-                onRefresh: () async => service.refresh(params: params),
-                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
-              );
-            }
-          } else if (snapshot.hasError) {
-            return ErrorState.generic(error: snapshot.error);
+      future: service.list(params: params),
+      builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
+        if (snapshot.hasData) {
+          final items = service.state;
+          if (items.isNotEmpty) {
+            return RefreshIndicator(
+              child: _buildServicoButtonList(snapshot, service),
+              onRefresh: () async => service.refresh(params: params),
+            );
           } else {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: const <Widget>[CircularProgressIndicator()],
+            return EmptyState(
+              onRefresh: () async => service.refresh(params: params),
+              message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
             );
           }
-        });
+        } else if (snapshot.hasError) {
+          return ErrorState.generic(error: snapshot.error!);
+        } else {
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const <Widget>[CircularProgressIndicator()],
+          );
+        }
+      },
+    );
   }
 
   Widget _buildServicoButtonList(AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
     final values = <Widget>[];
 
-    for (var item in snapshot.data) {
+    for (var item in snapshot.data!) {
       values.add(
         ServicoItemList(
           servico: item,

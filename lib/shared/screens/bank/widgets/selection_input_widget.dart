@@ -8,13 +8,13 @@ import '../../../models/bank_model.dart';
 import '../../../services/bank_service.dart';
 
 class SelectionInputWidget extends StatelessWidget {
-  final BankService service;
-  final Function textFieldFunction;
-  final TextEditingController inputTextController;
+  final BankService? service;
+  final Function? textFieldFunction;
+  final TextEditingController? inputTextController;
 
   final TextEditingController _filterInputTextController = TextEditingController(text: '');
 
-  SelectionInputWidget({Key key, this.service, this.textFieldFunction, this.inputTextController}) : super(key: key);
+  SelectionInputWidget({super.key, this.service, this.textFieldFunction, this.inputTextController});
 
   @override
   Widget build(BuildContext context) {
@@ -22,89 +22,91 @@ class SelectionInputWidget extends StatelessWidget {
       readOnly: true,
       onTap: () {
         showModalBottomSheet(
-            context: context,
-            backgroundColor: Colors.transparent,
-            elevation: 32,
-            builder: (_) {
-              return Container(
-                height: 520,
-                decoration: BoxDecorationApp.containerTopRounded,
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const Text(
-                        'Selecione o banco que deseja cadastrar.',
-                        style: ApplicationTypography.poppinsSemiBoldDark14,
-                      ),
-                      const SizedBox(height: 10),
-                      SizedBox(
-                        height: 40,
-                        child: TextField(
-                          controller: _filterInputTextController,
-                          decoration: InputDecorationForms.outlineInputDecoration.copyWith(
-                            hintText: 'Pesquisar',
-                            hintStyle: ApplicationTypography.labelTextinput,
-                          ),
+          context: context,
+          backgroundColor: Colors.transparent,
+          elevation: 32,
+          builder: (_) {
+            return Container(
+              height: 520,
+              decoration: BoxDecorationApp.containerTopRounded,
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text(
+                      'Selecione o banco que deseja cadastrar.',
+                      style: ApplicationTypography.poppinsSemiBoldDark14,
+                    ),
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      height: 40,
+                      child: TextField(
+                        controller: _filterInputTextController,
+                        decoration: InputDecorationForms.outlineInputDecoration.copyWith(
+                          hintText: 'Pesquisar',
+                          hintStyle: ApplicationTypography.labelTextinput,
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      FutureBuilder<List<BankModel>>(
-                          future: service.searchBankName(_filterInputTextController.text),
-                          builder: (context, AsyncSnapshot<List<BankModel>> snapshot) {
-                            if (snapshot.hasData) {
-                              if (snapshot.data.isNotEmpty) {
-                                return Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(top: 12),
-                                    child: ListView.builder(
-                                      shrinkWrap: true,
-                                      itemCount: snapshot.data.length,
-                                      itemBuilder: (BuildContext context, int index) {
-                                        return Padding(
-                                          padding: const EdgeInsets.all(6),
-                                          child: InkWell(
-                                            onTap: () {
-                                              inputTextController.text = snapshot.data[index].name;
-                                              textFieldFunction(snapshot.data[index]);
-                                              Navigator.pop(context);
-                                            },
-                                            child: Text(
-                                              snapshot.data[index].name,
-                                              style: ApplicationTypography.poppinsSemiBoldDark14,
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                  ),
-                                );
-                              } else {
-                                return Container(
-                                  padding: const EdgeInsets.only(top: 18),
-                                  alignment: Alignment.center,
-                                  child: const Text(
-                                    'Vazio',
-                                    style: ApplicationTypography.labelTextinput,
-                                  ),
-                                );
-                              }
-                            } else if (snapshot.hasError) {
-                              return ErrorState.generic(error: snapshot.error);
-                            } else {
-                              return const Expanded(
-                                child: Center(
-                                  child: CircularProgressIndicator(),
+                    ),
+                    const SizedBox(height: 10),
+                    FutureBuilder<List<BankModel>>(
+                      future: service!.searchBankName(_filterInputTextController.text),
+                      builder: (context, AsyncSnapshot<List<BankModel>> snapshot) {
+                        if (snapshot.hasData) {
+                          if (snapshot.data!.isNotEmpty) {
+                            return Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 12),
+                                child: ListView.builder(
+                                  shrinkWrap: true,
+                                  itemCount: snapshot.data!.length,
+                                  itemBuilder: (BuildContext context, int index) {
+                                    return Padding(
+                                      padding: const EdgeInsets.all(6),
+                                      child: InkWell(
+                                        onTap: () {
+                                          inputTextController!.text = snapshot.data![index].name!;
+                                          textFieldFunction!(snapshot.data![index]);
+                                          Navigator.pop(context);
+                                        },
+                                        child: Text(
+                                          snapshot.data![index].name!,
+                                          style: ApplicationTypography.poppinsSemiBoldDark14,
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 ),
-                              );
-                            }
-                          }),
-                    ],
-                  ),
+                              ),
+                            );
+                          } else {
+                            return Container(
+                              padding: const EdgeInsets.only(top: 18),
+                              alignment: Alignment.center,
+                              child: const Text(
+                                'Vazio',
+                                style: ApplicationTypography.labelTextinput,
+                              ),
+                            );
+                          }
+                        } else if (snapshot.hasError) {
+                          return ErrorState.generic(error: snapshot.error!);
+                        } else {
+                          return const Expanded(
+                            child: Center(
+                              child: CircularProgressIndicator(),
+                            ),
+                          );
+                        }
+                      },
+                    ),
+                  ],
                 ),
-              );
-            });
+              ),
+            );
+          },
+        );
       },
       style: ApplicationTypography.label6sp,
       controller: inputTextController,

@@ -21,7 +21,7 @@ abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
 class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
-  const RegistrationStepsView({Key key, this.viewModel}) : super(key: key);
+  const RegistrationStepsView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {

@@ -7,25 +7,23 @@ import '../../../utils/date_format_utils.dart';
 
 class FaturaResumoHeader extends StatelessWidget {
   final Fatura fatura;
-  final Widget child;
+  final Widget? child;
 
-  const FaturaResumoHeader({Key key, this.fatura, this.child}) : super(key: key);
+  const FaturaResumoHeader({super.key, required this.fatura, this.child});
 
   @override
   Widget build(BuildContext context) {
-    if (fatura == null) return Container();
-
     final sections = <Widget>[];
 
     if (child != null) {
-      sections.add(child);
+      sections.add(child!);
     }
-    if (fatura.client != null) {
-      sections.add(_buildCliente(context));
-    }
+    sections.add(_buildCliente(context));
 
-    if (fatura.total != null && fatura.total > 0) {
-      sections.add(_buildValor(context));
+    if (fatura.total != null) {
+      if (fatura.total! > 0) {
+        sections.add(_buildValor(context));
+      }
     }
 
     if (fatura.expectedDate != null) {
@@ -39,16 +37,17 @@ class FaturaResumoHeader extends StatelessWidget {
 
   Widget _buildTitle(BuildContext context) {
     final textStyle = Theme.of(context).textTheme.caption;
+
     return Row(
       children: [
         Icon(
           CaveoIcons.clientes,
-          color: textStyle.color,
+          color: textStyle!.color,
           size: 18,
         ),
         const SizedBox(width: 4),
         Text(
-          fatura.client.name,
+          fatura.client!.name!,
           style: textStyle,
         ),
         const Spacer(),
@@ -72,9 +71,12 @@ class FaturaResumoHeader extends StatelessWidget {
             size: 18,
           ),
           const SizedBox(width: 4),
-          Text(
-            fatura.client.name,
-            style: textStyle,
+          Flexible(
+            child: Text(
+              fatura.client!.name!,
+              overflow: TextOverflow.ellipsis,
+              style: textStyle,
+            ),
           ),
         ],
       ),
@@ -89,12 +91,12 @@ class FaturaResumoHeader extends StatelessWidget {
         children: [
           Icon(
             CaveoIcons.calendar,
-            color: textStyle.color,
+            color: textStyle!.color,
             size: 18,
           ),
           const SizedBox(width: 4),
           Text(
-            'Data de faturamento:' + DateFormatUtils.dMMMY(fatura.expectedDate),
+            'Data de faturamento: ${DateFormatUtils.yMd(fatura.expectedDate!)!}',
             style: textStyle,
           ),
         ],
@@ -110,7 +112,7 @@ class FaturaResumoHeader extends StatelessWidget {
         children: [
           Icon(
             CaveoIcons.money,
-            color: textStyle.color,
+            color: textStyle!.color,
             size: 18,
           ),
           const SizedBox(width: 4),

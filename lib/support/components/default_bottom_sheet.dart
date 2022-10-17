@@ -15,13 +15,13 @@ class DefaultBottomSheet extends StatelessWidget {
   final void Function() onTapCancelButton;
 
   const DefaultBottomSheet({
-    Key key,
-    @required this.iconPath,
-    @required this.title,
-    @required this.message,
-    @required this.onTapConfirmButton,
-    @required this.onTapCancelButton,
-  }) : super(key: key);
+    super.key,
+    required this.iconPath,
+    required this.title,
+    required this.message,
+    required this.onTapConfirmButton,
+    required this.onTapCancelButton,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -56,15 +56,15 @@ class DefaultBottomSheet extends StatelessWidget {
             const SizedBox(height: 16),
             OutlinedButton(
               onPressed: onTapCancelButton,
-              child: Text(l10n.cancel),
               style: OutlinedButton.styleFrom(
                 foregroundColor: ApplicationColors.baseBlue01,
                 fixedSize: const Size.fromHeight(50),
-                textStyle: ApplicationTypography.segoeSemiBold(17),
+                textStyle: ApplicationTypography.segoeSemiBoldDarkGray(17),
                 backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
                 side: const BorderSide(color: ApplicationColors.baseBlue01),
                 shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
               ),
+              child: Text(l10n.cancel),
             ),
             const SizedBox(height: 24),
           ],

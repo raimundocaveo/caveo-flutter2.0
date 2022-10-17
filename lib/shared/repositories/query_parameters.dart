@@ -1,28 +1,26 @@
 class QueryParameters {
-  Map<String, dynamic> params = {};
+  Map<String, dynamic>? params = {};
 
   QueryParameters({this.params});
 
-  void operator [](String s) => params[s];
+  void operator [](String s) => params![s];
   void operator []=(String key, String value) {
-    params[key] = value;
+    params![key] = value;
   }
 
   bool equals(QueryParameters other) {
     if (other == null) return params == null;
-    return params.entries.toString() == other.params.entries.toString();
+    return params!.entries.toString() == other.params!.entries.toString();
   }
 
   String formatted() {
-    if (params.entries != null) {
-      return params.entries.map((e) => '${e.key}=${e.value}').toList().join('&');
-    }
+    return params!.entries.map((e) => '${e.key}=${e.value}').toList().join('&');
     return '';
   }
 
   int length() {
-    if (params != null && params.keys.isNotEmpty) {
-      return params.keys.length;
+    if (params != null) if (params!.keys.isNotEmpty) {
+      return params!.keys.length;
     }
     return 0;
   }

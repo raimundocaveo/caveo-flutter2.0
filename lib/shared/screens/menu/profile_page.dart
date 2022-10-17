@@ -12,7 +12,6 @@ import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../providers/home_app_provider.dart';
-import '../../services/analytics_service.dart';
 import '../../services/auth_service.dart';
 import '../../utils/check_function.dart';
 import '../../utils/gradients.dart';
@@ -26,7 +25,7 @@ import 'account_profile_page.dart';
 class ProfilePage extends StatefulWidget {
   static const String route = '/menu';
 
-  const ProfilePage({Key key}) : super(key: key);
+  const ProfilePage({super.key});
 
   @override
   _ProfilePageState createState() => _ProfilePageState();
@@ -46,11 +45,11 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future<void> _doLogout(BuildContext context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
-    final analyticsService = Provider.of<AnalyticsService>(context, listen: false);
+    //  final analyticsService = Provider.of<AnalyticsService>(context, listen: false);
     final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
 
     await authService.logout();
-    analyticsService.clearCache();
+    // analyticsService.clearCache();
     homeAppProvider.resetTaxesCounter();
     await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
   }
@@ -67,15 +66,15 @@ class _ProfilePageState extends State<ProfilePage> {
   ];
 
   Widget buildListItem(BuildContext context, Menu menu,
-      {IconData icon, String label, String description = '', Function callback}) {
+      {IconData? icon, String? label, String description = '', Function? callback}) {
     const textStyle = ApplicationTypography.labelProfilePage;
     final iconData = Icon(icon, color: Colors.white);
     final iconArrow = menu != Menu.SAIR ? const Icon(Icons.keyboard_arrow_right, color: Colors.white) : null;
-    final titleText = Text(label, style: textStyle);
+    final titleText = Text(label ?? '', style: textStyle);
 
-    Text subtitleText;
+    var subtitleText = const Text('');
 
-    if (description != null && description.isNotEmpty) {
+    if (description.isNotEmpty) {
       subtitleText = Text(description, style: textStyle);
     }
 
@@ -107,9 +106,9 @@ class _ProfilePageState extends State<ProfilePage> {
       case Menu.CLIENTES:
         final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
         if (checkHasCompanySet) {
-          await Navigator.push(context, MaterialPageRoute(builder: (_) => const ClientesList()));
+          await Navigator.push(context, MaterialPageRoute(builder: (_) => ClientesList()));
         } else {
-          await Navigator.push(context, MaterialPageRoute(builder: (_) => EmpresaForm()));
+          await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
         }
         break;
       case Menu.SAIR:
@@ -117,7 +116,7 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case Menu.WALLETUSER:
         final myself = await authService.myself();
-        final hasNoLink = myself.userDocument?.isEmpty ?? true;
+        final hasNoLink = myself.userDocument!.isEmpty;
 
         if (hasNoLink) {
           showEmptyLinkDialog();
@@ -131,8 +130,8 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case Menu.WALLETEENTERPRISE:
         final myself = await authService.myself();
-        final hasEnterprise = myself.enterprises?.isNotEmpty ?? false;
-        final hasNoLink = hasEnterprise ? myself.enterprises.first.enterpriseDocument?.isEmpty ?? true : true;
+        final hasEnterprise = myself.enterprises!.isNotEmpty;
+        final hasNoLink = hasEnterprise ? myself.enterprises!.first.enterpriseDocument!.isEmpty ?? true : true;
 
         if (hasNoLink) {
           showEmptyLinkDialog();
@@ -140,7 +139,7 @@ class _ProfilePageState extends State<ProfilePage> {
           await Navigator.pushNamed(
             context,
             WalletViewController.route,
-            arguments: myself.enterprises.first.enterpriseDocument,
+            arguments: myself.enterprises!.first.enterpriseDocument,
           );
         }
         break;
@@ -173,11 +172,11 @@ class _ProfilePageState extends State<ProfilePage> {
                 onPressed: () {
                   Navigator.pop(context);
                 },
+                style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
                 child: const Text(
                   'Não',
                   style: ApplicationTypography.labelDestaque,
                 ),
-                style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
               ),
               TextButton(
                 onPressed: () {
@@ -234,7 +233,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       final Menu menu = item['menu'];
                       final String label = item['label'];
                       final IconData icon = item['icon'];
-                      final String description = item['description'];
+                      final String description = item['description'] ?? '';
 
                       return buildListItem(context, menu, icon: icon, label: label, description: description);
                     },

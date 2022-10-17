@@ -23,7 +23,7 @@ class SubscriptionManage {
         authService.logout();
       },
       failure: (error) {
-        StaticDialog.show(content: error, headTitle: l10n.unsuccessfulRequest);
+        StaticDialog.show(content: error, headTitle: l10n.unsuccessfulRequest, context: context);
       },
     );
   }

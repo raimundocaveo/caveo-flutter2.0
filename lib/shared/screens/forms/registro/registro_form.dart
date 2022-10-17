@@ -8,7 +8,6 @@ import '../../../components/terms_of_use_page.dart';
 import '../../../mixins/form_progress_wizard.dart';
 import '../../../models/usuario_model.dart';
 import '../../../services/auth_service.dart';
-import '../../../utils/alert_utils.dart';
 import '../../../utils/crm.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
@@ -21,18 +20,18 @@ class RegistroForm extends StatefulWidget {
 }
 
 class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMixin, FormProgressWizard {
-  TextEditingController textEditingController;
-  TextEditingController passwordController;
-  TextEditingController passwordConfirmationController;
+  TextEditingController? textEditingController;
+  TextEditingController? passwordController;
+  TextEditingController? passwordConfirmationController;
   bool checkedTerms = false;
 
-  String nome;
-  String email;
-  String senha;
-  String confirmaSenha;
-  String rg;
-  String crm;
-  String cpf;
+  late String nome;
+  late String email;
+  late String senha;
+  late String confirmaSenha;
+  late String rg;
+  late String crm;
+  late String cpf;
 
   final cpfFormatter = MaskTextInputFormatter(mask: '###.###.###-##', filter: {'#': RegExp(r'[0-9]')});
   final checkChar = RegExp(r'[a-zA-Z]+');
@@ -70,7 +69,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
 
   @override
   Future<void> onFormSubmit(BuildContext context) async {
-    var loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Criando conta');
+    // final loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Criando conta');
 
     final authService = Provider.of<AuthService>(context, listen: false);
     final data = Usuario.fromJson({
@@ -80,44 +79,23 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
       'profile': {'crm': crm.toUpperCase(), 'numero_documento': cpf},
     });
 
-    loadingBar.show(context);
+    //  await loadingBar.show(context);
 
     try {
       await authService.register(data);
       await authService.login(email, senha);
       await Navigator.pushAndRemoveUntil(
           context, MaterialPageRoute(builder: (context) => RegistroSucesso(nome: nome)), (r) => r.isFirst);
-      notifySuccess(context);
+      // notifySuccess(context);
     } catch (e) {
-      notifyFailure(context);
+      //  notifyFailure(context);
     } finally {
-      await loadingBar.dismiss();
+      // await loadingBar.dismiss();
     }
   }
 
-  notifyFailure(BuildContext context) {
-    AlertUtils.notify(
-      context: context,
-      title: 'Erro',
-      message: 'Não foi possível realizar o seu cadastro.',
-      color: Theme.of(context).errorColor,
-      icon: Icons.error,
-      iconColor: Theme.of(context).errorColor,
-    );
-  }
-
-  notifySuccess(BuildContext context) {
-    AlertUtils.notify(
-      context: context,
-      message: 'Conta criada.',
-      color: Theme.of(context).primaryColor,
-      icon: Icons.check,
-      iconColor: Theme.of(context).primaryColor,
-    );
-  }
-
   @override
-  void onStepSubmit(BuildContext context, {int index}) {
+  void onStepSubmit(BuildContext context, {int? index}) {
     setState(() {
       validResponse = false;
     });
@@ -229,10 +207,10 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
     return FieldSet(
       label: 'Digite seu e-mail',
       child: TextFormField(
-        onSaved: (String emailForm) async {
+        onSaved: (String? emailForm) async {
           if (validResponse) {
             setState(() {
-              email = emailForm.trim();
+              email = emailForm!.trim();
             });
           }
         },
@@ -247,8 +225,8 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
             });
           }
         },
-        validator: (String value) {
-          if (value.isEmpty) {
+        validator: (String? value) {
+          if (value!.isEmpty) {
             return 'Digite o seu e-mail';
           }
           if (!Validator.isEmail(value.trim())) {
@@ -294,7 +272,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
                     value: checkedTerms,
                     onChanged: (value) {
                       setState(() {
-                        checkedTerms = value;
+                        checkedTerms = value!;
                       });
                     }),
                 RichText(
@@ -356,14 +334,14 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
                     return 'Informe uma senha';
                   }
 
-                  if (value?.length < 6) {
+                  if (value.length < 6) {
                     return 'Informe uma senha com mais de 6 digitos';
                   }
                 },
                 onChange: (String value) async {
                   setState(() {
                     senha = value;
-                    validResponse = value?.length >= 6 && checkedTerms;
+                    validResponse = value.length >= 6 && checkedTerms;
                   });
                 },
               ),
@@ -377,7 +355,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
                   if (value.isEmpty) {
                     return 'Informe uma senha';
                   }
-                  if (value?.length < 6) {
+                  if (value.length < 6) {
                     return 'Informe uma senha com mais de 6 digitos';
                   }
                   if (value != senha) {
@@ -387,7 +365,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
                 onChange: (String value) async {
                   setState(() {
                     confirmaSenha = value;
-                    validResponse = value?.length >= 6 && (senha == confirmaSenha) && checkedTerms;
+                    validResponse = value.length >= 6 && (senha == confirmaSenha) && checkedTerms;
                   });
                 },
               ),
@@ -400,24 +378,24 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
   }
 
   @override
-  void initializeForm(BuildContext context, {int index}) {
+  void initializeForm(BuildContext context, {int? index}) {
     switch (index) {
       case 0:
-        textEditingController.text = nome;
+        textEditingController!.text = nome;
         break;
       case 2:
-        textEditingController.text = crm;
+        textEditingController!.text = crm;
         break;
       case 4:
-        passwordController.text = senha;
-        passwordConfirmationController.text = confirmaSenha;
+        passwordController!.text = senha;
+        passwordConfirmationController!.text = confirmaSenha;
         break;
     }
   }
 
   @override
   void resetForm(BuildContext context) {
-    textEditingController.clear();
+    textEditingController!.clear();
     FocusScope.of(context).requestFocus(FocusNode());
   }
 

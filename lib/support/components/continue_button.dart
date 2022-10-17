@@ -6,10 +6,10 @@ import '../styles/application_typography.dart';
 
 class ContinueButton extends StatelessWidget {
   final bool submitProgress;
-  final String label;
+  final String? label;
   final Function() onPressed;
 
-  const ContinueButton({Key key, this.submitProgress = false, @required this.onPressed, this.label}) : super(key: key);
+  const ContinueButton({super.key, this.submitProgress = false, required this.onPressed, this.label});
 
   Widget get _labelButtonHelper {
     if (submitProgress) {
@@ -24,10 +24,10 @@ class ContinueButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
       child: GradientButton(
         onPressed: onPressed,
-        child: _labelButtonHelper,
         endColor: ApplicationColors.baseBlue02,
         borderRadius: BorderRadius.circular(32.0),
         startColor: ApplicationColors.baseBlue01,
+        child: _labelButtonHelper,
       ),
     );
   }

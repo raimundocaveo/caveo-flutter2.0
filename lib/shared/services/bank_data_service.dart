@@ -4,10 +4,9 @@ import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class BankDataService extends HttpEntityService<BankDataModel> {
-  BankDataService({ApiClient client})
-      : super(client: client, resource: "/dados-bancarios");
+  late QueryParameters params;
 
-  QueryParameters params;
+  BankDataService({required ApiClient client}) : super(client: client, resource: '/dados-bancarios');
 
   @override
   BankDataModel fromJson(Map<String, dynamic> json) {
@@ -23,11 +22,11 @@ class BankDataService extends HttpEntityService<BankDataModel> {
 
   Future<BankDataModel> getFirstBankAccount() async {
     final result = await fetchAllBanksAccounts();
-    return  result.first;
+    return result.first;
   }
 
   void removeAll() {
-    state = null;
+    state = [];
     notifyListeners();
   }
 }

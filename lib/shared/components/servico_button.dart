@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import '../utils/string_utils.dart';
 
 class ServicoButton extends StatelessWidget {
-  final String descricao;
-  final Function onPressed;
-  const ServicoButton({Key key, this.descricao, this.onPressed}) : super(key: key);
+  final String? descricao;
+  final Function()? onPressed;
+  const ServicoButton({super.key, this.descricao, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
-    return _buildServicoButton(descricao, context);
+    return _buildServicoButton(descricao!, context);
   }
 
   Container _buildServicoButton(String descricao, BuildContext context) {
@@ -20,11 +20,13 @@ class ServicoButton extends StatelessWidget {
         style: TextButton.styleFrom(
           foregroundColor: Colors.black,
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0), side: const BorderSide(color: Colors.black12)),
+            borderRadius: BorderRadius.circular(8.0),
+            side: const BorderSide(color: Colors.black12),
+          ),
           padding: EdgeInsets.zero,
         ),
         onPressed: () {
-          onPressed();
+          onPressed!();
         },
         child: Padding(
           padding: const EdgeInsets.symmetric(
@@ -51,7 +53,7 @@ class ServicoButton extends StatelessWidget {
   Padding _buildDescription(String descricao, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(descricao, style: Theme.of(context).textTheme.bodyText1.copyWith(fontSize: 16.0)),
+      child: Text(descricao, style: Theme.of(context).textTheme.bodyText1!.copyWith(fontSize: 16.0)),
     );
   }
 
@@ -65,7 +67,7 @@ class ServicoButton extends StatelessWidget {
           StringUtils.getInitials(nome),
           style: Theme.of(context)
               .textTheme
-              .bodyText1
+              .bodyText1!
               .copyWith(color: Theme.of(context).colorScheme.secondary, fontSize: 16.0),
         ),
       ),

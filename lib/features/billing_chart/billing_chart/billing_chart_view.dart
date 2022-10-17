@@ -10,18 +10,18 @@ import '../../../support/utils/localize.dart';
 import 'billing_chart_view_controller.dart';
 
 abstract class BillingChartViewModeProtocol with ChangeNotifier {
-  Map dataMap();
   void refresh();
   bool isLoading();
-  List listColors();
   String currentDate();
   String getAmount(int index);
+  List<Color> get listColors;
+  Map<String, double> get dataMap;
 }
 
 class BillingChartView extends StatelessWidget {
   final BillingChartProtocol viewModel;
 
-  const BillingChartView({Key key, @required this.viewModel}) : super(key: key);
+  const BillingChartView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -51,8 +51,8 @@ class BillingChartView extends StatelessWidget {
                       Row(
                         children: [
                           InkWell(
-                            child: const Icon(Icons.refresh, color: ApplicationColors.baseBlue01, size: 16),
                             onTap: viewModel.refresh,
+                            child: const Icon(Icons.refresh, color: ApplicationColors.baseBlue01, size: 16),
                           ),
                           const SizedBox(width: 8),
                           Text(viewModel.currentDate(), style: ApplicationTypography.segoeSemiBoldBlue14),
@@ -85,8 +85,8 @@ class BillingChartView extends StatelessWidget {
                       chartLegendSpacing: 20,
                       initialAngleInDegree: 90,
                       chartType: ChartType.ring,
-                      dataMap: viewModel.dataMap(),
-                      colorList: viewModel.listColors(),
+                      dataMap: viewModel.dataMap,
+                      colorList: viewModel.listColors,
                       animationDuration: const Duration(seconds: 2),
                       emptyColor: ApplicationColors.waterGray02,
                       legendOptions: const LegendOptions(

@@ -31,7 +31,7 @@ class TaxesFactory {
     return MonthTaxesViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget yearTaxes({@required DateTime year}) {
+  static StatefulWidget yearTaxes({required DateTime year}) {
     final routes = TaxesRoutes();
     final useCase = GetTaxesByYearUseCase(routes: routes);
     final viewModel = YearTaxesViewModel(year: year, getTaxesByYearUseCase: useCase);

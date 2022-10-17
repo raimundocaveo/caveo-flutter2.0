@@ -5,13 +5,13 @@ import 'registration_steps_view_controller.dart';
 
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   int _stepNumber = 0;
-  bool _isEmpty;
-  bool _isLoading;
+  bool? _isEmpty;
+  bool? _isLoading;
   List<StageRegistration> stages = [];
 
   final GetStepUseCaseProtocol getStepUseCase;
 
-  RegistrationStepsViewModel({this.getStepUseCase});
+  RegistrationStepsViewModel({required this.getStepUseCase});
 
   @override
   bool get isEmpty => _isEmpty ?? false;

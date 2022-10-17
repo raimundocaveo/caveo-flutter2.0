@@ -16,7 +16,7 @@ class TaxItemView<ViewModel extends TaxItemViewModelProtocol> extends StatelessW
   final ViewModel viewModel;
   final void Function(String id) onPressed;
 
-  const TaxItemView({Key key, @required this.viewModel, @required this.onPressed}) : super(key: key);
+  const TaxItemView({super.key, required this.viewModel, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {

@@ -29,17 +29,17 @@ class MobileRouter {
     SplashViewController.route: (_) => SplashFactory.splash(),
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
     YearTaxesViewController.route: (context) {
-      final year = ModalRoute.of(context).settings.arguments as DateTime;
+      final year = ModalRoute.of(context)!.settings.arguments as DateTime;
 
       return TaxesFactory.yearTaxes(year: year);
     },
     WalletViewController.route: (context) {
-      final driveUrl = ModalRoute.of(context).settings.arguments as String;
+      final driveUrl = ModalRoute.of(context)!.settings.arguments as String;
 
       return WalletFactory.wallet(driveUrl);
     },
     TaxDetailsViewController.route: (context) {
-      final id = ModalRoute.of(context).settings.arguments as String;
+      final id = ModalRoute.of(context)!.settings.arguments as String;
 
       return TaxesFactory.taxDetails(id);
     },
@@ -47,13 +47,13 @@ class MobileRouter {
     RegistrationStepsViewController.route: (context) => MenuFactory.registrationSteps(),
 
     BillingMonthViewController.route: (context) {
-      final url = ModalRoute.of(context).settings.arguments as String;
+      final url = ModalRoute.of(context)!.settings.arguments as String;
 
       return BillingMonthFactory.billing(url: url);
     },
 
     InvoiceDateViewController.route: (context) {
-      final invoice = ModalRoute.of(context).settings.arguments as Fatura;
+      final invoice = ModalRoute.of(context)!.settings.arguments as Fatura;
 
       return InvoiceFactory.invoice(invoice: invoice);
     },
@@ -66,7 +66,7 @@ class MobileRouter {
     '/menu': (_) => const ProfilePage(),
     '/home': (_) => const MainView(),
     '/servico': (context) {
-      final serviceJson = ModalRoute.of(context).settings.arguments as String;
+      final serviceJson = ModalRoute.of(context)!.settings.arguments as String;
       final service = Servico.fromJson(jsonDecode(serviceJson));
 
       return ServicoReview(servico: service, enableEdit: true, enableSubmit: true);

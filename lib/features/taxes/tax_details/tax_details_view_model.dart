@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import '../../../models/tax.dart';
 import '../../../shared/utils/clipboard_utils.dart';
 import '../../../shared/utils/launch_url.dart';
@@ -10,8 +8,8 @@ import '../use_cases/update_taxes_status_use_case.dart';
 import 'tax_details_view_controller.dart';
 
 class TaxDetailsViewModel extends TaxDetailsProtocol {
-  Tax _tax;
-  bool _isLoading;
+  late Tax _tax;
+  late bool? _isLoading;
 
   final String idTax;
   final GetTaxesByIdUseCaseProtocol getTaxesByIdUseCase;
@@ -19,10 +17,10 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   final ReissueTaxBillTicketUseCaseProtocol reissueTaxBillTicketUseCase;
 
   TaxDetailsViewModel({
-    @required this.idTax,
-    @required this.getTaxesByIdUseCase,
-    @required this.updateTaxesStatusUseCase,
-    @required this.reissueTaxBillTicketUseCase,
+    required this.idTax,
+    required this.getTaxesByIdUseCase,
+    required this.updateTaxesStatusUseCase,
+    required this.reissueTaxBillTicketUseCase,
   });
 
   @override

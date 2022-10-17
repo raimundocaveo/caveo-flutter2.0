@@ -9,9 +9,9 @@ import '../../../support/utils/mobile_router.dart';
 import '../../models/notification/custom_notification_model.dart';
 
 class NotificationService {
-  FlutterLocalNotificationsPlugin localNotificationsPlugin;
-  AndroidNotificationDetails androidDetails;
-  IOSNotificationDetails iosDetails;
+  late FlutterLocalNotificationsPlugin localNotificationsPlugin;
+  late AndroidNotificationDetails androidDetails;
+  late IOSNotificationDetails iosDetails;
 
   NotificationService() {
     localNotificationsPlugin = FlutterLocalNotificationsPlugin();
@@ -65,11 +65,11 @@ class NotificationService {
     );
   }
 
-  void _onSelectNotification(String payload) {
-    final Map<String, dynamic> data = jsonDecode(payload);
+  void _onSelectNotification(String? payload) {
+    final Map<String, dynamic> data = jsonDecode(payload!);
 
     if (data['route'] != null && data['route'].isNotEmpty) {
-      MobileRouter.navigatorKey?.currentState?.pushNamed(data['route'], arguments: data['body']);
+      MobileRouter.navigatorKey.currentState?.pushNamed(data['route'], arguments: data['body']);
     }
   }
 
@@ -77,7 +77,7 @@ class NotificationService {
     final date = DateTime.now().add(duration);
 
     localNotificationsPlugin.zonedSchedule(
-      notification.id,
+      notification.id!,
       notification.title,
       notification.body,
       tz.TZDateTime.from(date, tz.local),
@@ -93,7 +93,7 @@ class NotificationService {
 
   void showLocalNotification(CustomNotificationModel notification) {
     localNotificationsPlugin.show(
-      notification.id,
+      notification.id!,
       notification.title,
       notification.body,
       NotificationDetails(

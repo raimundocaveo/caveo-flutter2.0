@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 import '../../../../models/tax.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/string_formatter.dart';
@@ -8,9 +6,9 @@ import 'selectable_tax_item_view.dart';
 
 class SelectableTaxItemViewModel extends SelectableTaxItemViewModelProtocol {
   final Tax _tax;
-  bool _isSelected;
+  bool? _isSelected;
 
-  SelectableTaxItemViewModel({@required Tax tax, bool isSelected})
+  SelectableTaxItemViewModel({required Tax tax, bool? isSelected})
       : _tax = tax,
         _isSelected = isSelected;
 
@@ -36,7 +34,7 @@ class SelectableTaxItemViewModel extends SelectableTaxItemViewModelProtocol {
   bool get isSelected => _isSelected ?? false;
 
   @override
-  void didUpdateSelection(bool isSelected) {
+  void didUpdateSelection(bool? isSelected) {
     _isSelected = isSelected;
     notifyListeners();
   }

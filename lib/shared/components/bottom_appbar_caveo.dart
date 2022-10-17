@@ -11,7 +11,8 @@ import '../services/auth_service.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {
   final bool setMain;
-  const BottomAppBarCaveo({Key key, this.setMain}) : super(key: key);
+
+  const BottomAppBarCaveo({super.key, required this.setMain});
 
   @override
   Widget build(BuildContext context) {
@@ -66,8 +67,11 @@ class BottomAppBarCaveo extends StatelessWidget {
                 final authService = Provider.of<AuthService>(context, listen: false);
                 final mySelf = await authService.myself();
 
-                await Navigator.pushNamed(context, BillingMonthViewController.route,
-                    arguments: mySelf.balanceOfTheMonthPdf);
+                await Navigator.pushNamed(
+                  context,
+                  BillingMonthViewController.route,
+                  arguments: mySelf.balanceOfTheMonthPdf,
+                );
               },
               disabledTextColor: Colors.black12,
               child: Padding(

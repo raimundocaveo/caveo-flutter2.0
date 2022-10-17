@@ -4,9 +4,9 @@ import '../../support/styles/application_typography.dart';
 
 class FieldSet extends StatelessWidget {
   final Widget child;
-  final String label;
+  final String? label;
 
-  const FieldSet({Key key, this.label, this.child}) : super(key: key);
+  const FieldSet({super.key, this.label, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -14,14 +14,12 @@ class FieldSet extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       child: Column(
         children: [
-          Container(
-            child: Align(
-              alignment: Alignment.topLeft,
-              child: Text(
-                label,
-                textAlign: TextAlign.left,
-                style: ApplicationTypography.titleLogin,
-              ),
+          Align(
+            alignment: Alignment.topLeft,
+            child: Text(
+              label ?? 'label',
+              textAlign: TextAlign.left,
+              style: ApplicationTypography.titleLogin,
             ),
           ),
           const SizedBox(height: 15),

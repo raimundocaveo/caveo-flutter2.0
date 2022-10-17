@@ -20,22 +20,23 @@ import '../menu/profile_page.dart';
 import '../servicos/servicos_main.dart';
 
 class MainView extends StatefulWidget {
-  const MainView({Key key}) : super(key: key);
+  const MainView({super.key});
 
   @override
   MainViewState createState() => MainViewState();
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
-  StatefulWidget billingChartWidget;
+  StatefulWidget? billingChartWidget;
+
   @override
   void initState() {
-    super.initState();
     _initializeFirebaseMessaging();
     billingChartWidget = BillingChartFactory.billingChart();
     _checkNotifications();
 
     EventTrigger.triggerEvent(event: Event.inicio);
+    super.initState();
   }
 
   void _initializeFirebaseMessaging() {
@@ -83,7 +84,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       },
                     ),
                     const SizedBox(height: 5.0),
-                    billingChartWidget,
+                    billingChartWidget!,
                     const SizedBox(height: 20.0),
                     Expanded(
                       flex: 2,
@@ -91,18 +92,18 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           GradientTextButton(
-                              icon: CaveoIcons.servicos,
-                              description: 'Serviços',
-                              onPressed: () async {
-                                SubscriptionManage.stepPage(context);
-                                final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
-                                if (checkHasCompanySet) {
-                                  await Navigator.push(
-                                      context, MaterialPageRoute(builder: (context) => const ServicosMain()));
-                                } else {
-                                  await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
-                                }
-                              }),
+                            icon: CaveoIcons.servicos,
+                            description: 'Serviços',
+                            onPressed: () async {
+                              SubscriptionManage.stepPage(context);
+                              final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                              if (checkHasCompanySet) {
+                                await Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicosMain()));
+                              } else {
+                                await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
+                              }
+                            },
+                          ),
                           const SizedBox(width: 16),
                           GradientTextButton(
                               icon: CaveoIcons.faturar,
@@ -114,7 +115,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                                   await Navigator.push(
                                       context, MaterialPageRoute(builder: (context) => const FaturaMain()));
                                 } else {
-                                  await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                                  await Navigator.push(
+                                      context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
                                 }
                               }),
                           const SizedBox(width: 16),
@@ -129,7 +131,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                               if (checkHasCompanySet) {
                                 await Navigator.pushNamed(context, MonthTaxesViewController.route);
                               } else {
-                                await Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                                await Navigator.push(
+                                    context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
                               }
                             },
                           ),

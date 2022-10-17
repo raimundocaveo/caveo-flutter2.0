@@ -11,14 +11,14 @@ abstract class SelectableTaxItemViewModelProtocol with ChangeNotifier {
   String get status;
   bool get isSelected;
 
-  void didUpdateSelection(bool isSelected);
+  void didUpdateSelection(bool? isSelected);
 }
 
 class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
   final void Function(int id) onPressed;
 
-  const SelectableTaxItemView({Key key, @required this.viewModel, @required this.onPressed}) : super(key: key);
+  const SelectableTaxItemView({super.key, required this.viewModel, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +80,7 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
     );
   }
 
-  void _didUpdateSelection(bool isSelected) {
+  void _didUpdateSelection(bool? isSelected) {
     onPressed(viewModel.taxId);
     viewModel.didUpdateSelection(isSelected);
   }

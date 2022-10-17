@@ -3,11 +3,11 @@ import 'package:dio/dio.dart';
 import '../support/utils/localize.dart';
 
 class ServerError {
-  final String _error;
-  final bool _isSubscriptionActive;
-  final List<String> _errors;
+  final String? _error;
+  final bool? _isSubscriptionActive;
+  final List<String>? _errors;
 
-  ServerError({String error, List<String> errors, bool isSubscriptionActive})
+  ServerError({String? error, List<String>? errors, bool? isSubscriptionActive})
       : _error = error,
         _errors = errors,
         _isSubscriptionActive = isSubscriptionActive;
@@ -22,14 +22,14 @@ class ServerError {
   }
 
   bool get isSubscriptionActive {
-    return _isSubscriptionActive;
+    return _isSubscriptionActive!;
   }
 }
 
 extension DioErrorExtension on DioError {
   ServerError asServerError() {
     try {
-      final serverError = ServerError.fromMap({'error': response.data});
+      final serverError = ServerError.fromMap({'error': response!.data});
       return serverError;
     } on TypeError catch (error) {
       return error.asInternalError();

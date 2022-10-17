@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 import '../../../api/routes/billing_chart_routes.dart';
 import '../../../models/graphic.dart';
 import '../../../models/server_error.dart';
@@ -8,16 +6,16 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function(List<BillingChart> graphic);
 
 abstract class BillingChartUseCaseProtocol {
-  void execute({String month, String year, Success success, Failure failure});
+  void execute({required String month, required String year, Success? success, Failure? failure});
 }
 
 class BillingChartUseCase extends BillingChartUseCaseProtocol {
   BillingChartRoutesProtocol routes;
 
-  BillingChartUseCase({@required this.routes});
+  BillingChartUseCase({required this.routes});
 
   @override
-  void execute({String month, String year, Success success, Failure failure}) {
+  void execute({required String month, required String year, Success? success, Failure? failure}) {
     routes.getInvoicing(
       month: month,
       year: year,

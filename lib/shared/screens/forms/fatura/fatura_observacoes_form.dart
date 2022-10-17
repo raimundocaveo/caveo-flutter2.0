@@ -8,9 +8,9 @@ import 'fatura_resumo_header.dart';
 import 'fatura_review.dart';
 
 class FaturaObservacoesForm extends StatefulWidget {
-  final Fatura fatura;
+  final Fatura? fatura;
 
-  const FaturaObservacoesForm({Key key, this.fatura}) : super(key: key);
+  const FaturaObservacoesForm({super.key, this.fatura});
 
   @override
   _FaturaObservacoesFormState createState() => _FaturaObservacoesFormState();
@@ -18,7 +18,7 @@ class FaturaObservacoesForm extends StatefulWidget {
 
 class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   String observacoes = '';
-  TextEditingController textEditingController;
+  late TextEditingController textEditingController;
   final _formKey = GlobalKey<FormState>();
 
   @override
@@ -52,39 +52,38 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
 
   Widget _buildHeader(BuildContext context) {
     return FaturaResumoHeader(
-      fatura: widget.fatura,
+      fatura: widget.fatura!,
     );
   }
 
   Widget _buildForm(BuildContext context) {
     return Form(
-        key: _formKey,
-        child: Column(
-          children: [
-            ClearableInput(
-              labelText: 'Descrição',
-              controller: textEditingController,
-              onChange: () => _formKey.currentState.save(),
-              onSaved: (String value) async {
-                setState(() {
-                  observacoes = value;
-                });
-              },
-            )
-          ],
-        ));
+      key: _formKey,
+      child: Column(
+        children: [
+          ClearableInput(
+            labelText: 'Descrição',
+            controller: textEditingController,
+            onChange: () => _formKey.currentState!.save(),
+            onSaved: (String? value) async {
+              setState(() {
+                observacoes = value!;
+              });
+            },
+          )
+        ],
+      ),
+    );
   }
 
   Widget _buildSubmitButton(BuildContext context) {
-    const disabled = false;
-
     return Container(
       padding: const EdgeInsets.only(left: 32),
       child: RoundedButton(
         label: 'Continuar',
         onPressed: () {
-          _formKey.currentState.validate();
-          _formKey.currentState.save();
+          _formKey.currentState!.validate();
+          _formKey.currentState!.save();
           nextStep(context, observacoes);
         },
       ),
@@ -93,7 +92,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
 
   void nextStep(BuildContext context, String observacoes) {
     final fatura = widget.fatura;
-    fatura.observation = observacoes;
+    fatura!.observation = observacoes;
 
     Navigator.push(
       context,

@@ -16,10 +16,10 @@ class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends Statel
   final void Function(MonthTaxesSimple month) onPressed;
 
   const MonthItemView({
-    Key key,
-    @required this.viewModel,
-    @required this.onPressed,
-  }) : super(key: key);
+    super.key,
+    required this.viewModel,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {

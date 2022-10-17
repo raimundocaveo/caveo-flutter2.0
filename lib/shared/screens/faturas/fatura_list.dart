@@ -14,16 +14,16 @@ import '../forms/fatura/faturar_form.dart';
 import 'fatura_item_list.dart';
 
 class FaturaList extends StatefulWidget {
-  final Map<String, dynamic> filterParams;
+  final Map<String, dynamic>? filterParams;
 
-  const FaturaList({Key key, this.filterParams}) : super(key: key);
+  const FaturaList({super.key, this.filterParams});
 
   @override
   FaturaListState createState() => FaturaListState();
 }
 
 class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
-  TabController _tabController;
+  late TabController _tabController;
 
   final Map<FaturaStatus, Tab> statusTabs = {
     FaturaStatus.TODOS: const Tab(text: 'Todas'),
@@ -53,11 +53,11 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
         floatingActionButton: Padding(
           padding: const EdgeInsets.only(top: 12.0),
           child: FloatingActionButton(
-            child: const Icon(Icons.add),
             backgroundColor: Theme.of(context).primaryColor,
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => FaturarForm()));
+              Navigator.push(context, MaterialPageRoute(builder: (context) => const FaturarForm()));
             },
+            child: const Icon(Icons.add),
           ),
         ),
         appBar: AppBar(
@@ -100,7 +100,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
   }
 
   QueryParameters _prepareQueryParams(Map<String, dynamic> params) {
-    params.addAll(widget.filterParams);
+    params.addAll(widget.filterParams!);
     return QueryParameters(params: params);
   }
 
@@ -139,55 +139,60 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
     final params = _prepareQueryParams(paramsMap);
 
     return FutureBuilder<List<Fatura>>(
-        future: service.fetchLessDataBody(params: params),
-        builder: (context, AsyncSnapshot<List<Fatura>> snapshot) {
-          if (snapshot.hasData) {
-            final items = snapshot.data;
-            if (items.isNotEmpty) {
-              return RefreshIndicator(
-                onRefresh: () async {
-                  service.refresh(params: params);
-                },
-                child: _buildServicoButtonList(snapshot, items),
-              );
-            } else {
-              return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhuma fatura. Cadastre algum fatura para começar.',
-                onRefresh: () async {
-                  service.refresh(params: params);
-                },
-              );
-            }
-          } else if (snapshot.hasError) {
-            return ErrorState.generic(error: snapshot.error);
+      future: service.fetchLessDataBody(params: params),
+      builder: (context, AsyncSnapshot<List<Fatura>> snapshot) {
+        if (snapshot.hasData) {
+          final items = snapshot.data;
+          if (items!.isNotEmpty) {
+            return RefreshIndicator(
+              onRefresh: () async {
+                await service.fetchLessDataBody(params: params);
+                setState(() {});
+              },
+              child: _buildServicoButtonList(snapshot, items),
+            );
           } else {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: const <Widget>[CircularProgressIndicator()],
+            return EmptyState(
+              message: 'Parece que você ainda não cadastrou nenhuma fatura. Cadastre algum fatura para começar.',
+              onRefresh: () async {
+                service.refresh(params: params);
+              },
             );
           }
-        });
+        } else if (snapshot.hasError) {
+          return ErrorState.generic(error: snapshot.error!);
+        } else {
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const <Widget>[CircularProgressIndicator()],
+          );
+        }
+      },
+    );
   }
 
   Widget _buildServicoButtonList(AsyncSnapshot<List<Fatura>> snapshot, List<Fatura> itens) {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.builder(
-        itemCount: snapshot.data.length,
+        itemCount: snapshot.data!.length,
         itemBuilder: (BuildContext context, int index) {
           return FaturaItemList(
-              fatura: itens[index],
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => FaturaReview(
-                      fatura: itens[index],
-                      enableSubmit: false,
-                    ),
+            fatura: itens[index],
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => FaturaReview(
+                    fatura: itens[index],
+                    enableSubmit: false,
                   ),
-                );
+                ),
+              ).whenComplete(() {
+                setState(() {});
               });
+            },
+          );
         },
       ),
     );

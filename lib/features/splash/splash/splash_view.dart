@@ -7,13 +7,12 @@ abstract class SplashViewModelProtocol {}
 class SplashView<ViewModel extends SplashViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
-  const SplashView({Key key, @required this.viewModel}) : super(key: key);
+  const SplashView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        child: Center(child: Image.asset(Constants.caveoIconPath)),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             end: Alignment.topRight,
@@ -24,6 +23,7 @@ class SplashView<ViewModel extends SplashViewModelProtocol> extends StatelessWid
             ],
           ),
         ),
+        child: Center(child: Image.asset(Constants.caveoIconPath)),
       ),
     );
   }

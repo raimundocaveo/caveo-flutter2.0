@@ -3,7 +3,7 @@ import '../repositories/apiclient.dart';
 import 'http_entity_service.dart';
 
 class FaturaPorMesService extends HttpEntityService<FaturasPorMes> {
-  FaturaPorMesService({ApiClient client}) : super(client: client, resource: '/fatura/por-mes');
+  FaturaPorMesService({required ApiClient client}) : super(client: client, resource: '/fatura/por-mes');
 
   @override
   FaturasPorMes fromJson(Map<String, dynamic> json) {

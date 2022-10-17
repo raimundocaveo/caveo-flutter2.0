@@ -1,16 +1,16 @@
 class CNPJ {
   // Formatar número de CNPJ
-  static String format(String cnpj) {
+  static String? format(String cnpj) {
     if (cnpj == null) return null;
 
     // Obter somente os números do CNPJ
-    var numeros = cnpj.replaceAll(RegExp(r'[^0-9]'), '');
+    final numeros = cnpj.replaceAll(RegExp(r'[^0-9]'), '');
 
     // Testar se o CNPJ possui 14 dígitos
     if (numeros.length != 14) return cnpj;
 
     // Retornar CPF formatado
-    return "${numeros.substring(0, 2)}.${numeros.substring(2, 5)}.${numeros.substring(5, 8)}/${numeros.substring(8, 12)}-${numeros.substring(12)}";
+    return '${numeros.substring(0, 2)}.${numeros.substring(2, 5)}.${numeros.substring(5, 8)}/${numeros.substring(8, 12)}-${numeros.substring(12)}';
   }
 
   // Validar número de CNPJ
@@ -18,7 +18,7 @@ class CNPJ {
     if (cnpj == null) return false;
 
     // Obter somente os números do CNPJ
-    var numeros = cnpj.replaceAll(RegExp(r'[^0-9]'), '');
+    final numeros = cnpj.replaceAll(RegExp(r'[^0-9]'), '');
 
     // Testar se o CNPJ possui 14 dígitos
     if (numeros.length != 14) return false;
@@ -27,8 +27,7 @@ class CNPJ {
     if (RegExp(r'^(\d)\1*$').hasMatch(numeros)) return false;
 
     // Dividir dígitos
-    List<int> digitos =
-        numeros.split('').map((String d) => int.parse(d)).toList();
+    var digitos = numeros.split('').map((String d) => int.parse(d)).toList();
 
     // Calcular o primeiro dígito verificador
     var calcDv1 = 0;
@@ -37,7 +36,7 @@ class CNPJ {
       calcDv1 += digitos[j++] * i;
     }
     calcDv1 %= 11;
-    var dv1 = calcDv1 < 2 ? 0 : 11 - calcDv1;
+    final dv1 = calcDv1 < 2 ? 0 : 11 - calcDv1;
 
     // Testar o primeiro dígito verificado
     if (digitos[12] != dv1) return false;
@@ -49,7 +48,7 @@ class CNPJ {
       calcDv2 += digitos[j++] * i;
     }
     calcDv2 %= 11;
-    var dv2 = calcDv2 < 2 ? 0 : 11 - calcDv2;
+    final dv2 = calcDv2 < 2 ? 0 : 11 - calcDv2;
 
     // Testar o segundo dígito verificador
     if (digitos[13] != dv2) return false;

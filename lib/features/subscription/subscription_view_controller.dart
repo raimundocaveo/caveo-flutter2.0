@@ -4,14 +4,14 @@ import '../../shared/screens/auth/login.dart';
 import 'subscription_view.dart';
 
 abstract class SubscriptionProtocol extends SubscriptionViewModelProtocol {
-  void Function() onTapSignOut;
+  void Function()? onTapSignOut;
 }
 
 class SubscriptionViewController extends StatefulWidget {
   final SubscriptionProtocol viewModel;
   static const String route = '/subscription';
 
-  const SubscriptionViewController({Key key, this.viewModel}) : super(key: key);
+  const SubscriptionViewController({super.key, required this.viewModel});
 
   @override
   State<SubscriptionViewController> createState() => _SubscriptionViewControllerState();

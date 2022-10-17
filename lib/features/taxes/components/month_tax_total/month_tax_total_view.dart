@@ -14,11 +14,11 @@ class MonthTaxTotalView<ViewModel extends MonthTaxTotalViewModelProtocol> extend
   final ViewModel viewModel;
 
   const MonthTaxTotalView({
-    Key key,
-    this.color,
-    this.label,
-    @required this.viewModel,
-  }) : super(key: key);
+    super.key,
+    required this.color,
+    required this.label,
+    required this.viewModel,
+  });
 
   @override
   Widget build(BuildContext context) {

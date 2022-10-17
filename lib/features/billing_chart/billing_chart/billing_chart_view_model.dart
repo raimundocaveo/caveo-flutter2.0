@@ -10,11 +10,11 @@ import 'billing_chart_view_controller.dart';
 
 class BillingChartViewModel extends BillingChartProtocol {
   bool _isLoading = false;
-  List<BillingChart> _graphicMonth;
+  List<BillingChart>? _graphicMonth;
   final DateTime _month = DateTime.now();
   final BillingChartUseCaseProtocol useCase;
 
-  BillingChartViewModel({@required this.useCase});
+  BillingChartViewModel({required this.useCase});
 
   @override
   void getInvoicing() {
@@ -37,12 +37,12 @@ class BillingChartViewModel extends BillingChartProtocol {
 
   @override
   String getAmount(int index) {
-    return _graphicMonth[index].amount.toMoney();
+    return _graphicMonth![index].amount.toMoney();
   }
 
   @override
   String currentDate() {
-    return DateFormatUtils.yM(_month.toIso8601String());
+    return DateFormatUtils.yM(_month.toIso8601String())!;
   }
 
   @override
@@ -61,13 +61,13 @@ class BillingChartViewModel extends BillingChartProtocol {
   }
 
   @override
-  Map dataMap() {
+  Map<String, double> get dataMap {
     final l10n = Localize.instance.l10n;
-    return <String, double>{l10n.billedLabel: _graphicMonth[1].amount, l10n.notBilledLabel: _graphicMonth[0].amount};
+    return {l10n.billedLabel: _graphicMonth![1].amount, l10n.notBilledLabel: _graphicMonth![0].amount};
   }
 
   @override
-  List listColors() {
-    return <Color>[ApplicationColors.green, ApplicationColors.yellow];
+  List<Color> get listColors {
+    return [ApplicationColors.green, ApplicationColors.yellow];
   }
 }

@@ -16,7 +16,7 @@ abstract class BillingMonthViewModelProtocol extends ChangeNotifier {
 class BillingMonthView<ViewModel extends BillingMonthProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
-  const BillingMonthView({Key key, @required this.viewModel}) : super(key: key);
+  const BillingMonthView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +46,11 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
           icon: const Icon(Icons.arrow_drop_down),
           label: Text(l10n.swipeDown, style: ApplicationTypography.poppinsMediumWhite(13)),
           backgroundColor: Theme.of(context).primaryColor,
-          onPressed: (() =>
-              viewModel.pdfController.animateToPage(2, duration: const Duration(seconds: 1), curve: Curves.bounceOut)),
+          onPressed: () => viewModel.pdfController.animateToPage(
+            2,
+            duration: const Duration(seconds: 1),
+            curve: Curves.bounceOut,
+          ),
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,

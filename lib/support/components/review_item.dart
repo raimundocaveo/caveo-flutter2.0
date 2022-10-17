@@ -4,14 +4,20 @@ import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
 
 class ReviewItem extends StatelessWidget {
-  final String value;
-  final String title;
-  final bool editMode;
-  final IconData icon;
-  final Function() onPressed;
+  final String? value;
+  final String? title;
+  final bool? editMode;
+  final IconData? icon;
+  final Function()? onPressed;
 
-  const ReviewItem({Key key, this.title, this.value, this.icon, this.onPressed, this.editMode = false})
-      : super(key: key);
+  const ReviewItem({
+    super.key,
+    this.title,
+    this.value,
+    this.icon,
+    this.onPressed,
+    this.editMode = false,
+  });
 
   Widget get _buildRowIcon {
     if (icon != null) {
@@ -26,18 +32,18 @@ class ReviewItem extends StatelessWidget {
         width: 80,
         height: 30,
         decoration: BoxDecoration(
-          color: Color(int.parse(value)),
+          color: Color(int.parse(value!)),
           borderRadius: const BorderRadius.all(
             Radius.circular(10),
           ),
         ),
       );
     }
-    return Text(value, style: _getTextStyles);
+    return Text(value!, style: _getTextStyles);
   }
 
   TextStyle get _getTextStyles {
-    if (editMode) {
+    if (editMode!) {
       return ApplicationTypography.labelPricePlantao;
     }
     return ApplicationTypography.labelPricePlantao.copyWith(color: ApplicationColors.iconGreyColor);
@@ -45,11 +51,11 @@ class ReviewItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (value != null && value.isNotEmpty) {
+    if (value != null && value!.isNotEmpty) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         child: InkWell(
-          onTap: _onPressed,
+          onTap: onPressed,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -74,8 +80,8 @@ class ReviewItem extends StatelessWidget {
     return Container();
   }
 
-  Function get _onPressed {
-    if (editMode) {
+  Function? get _onPressed {
+    if (editMode!) {
       return onPressed;
     }
     return null;

@@ -5,7 +5,7 @@ import '../../../support/utils/localize.dart';
 import 'registration_steps_view.dart';
 
 abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProtocol {
-  void Function(String error) onFailureGetStepRegistration;
+  void Function(String error)? onFailureGetStepRegistration;
   void getStepRegistration();
 }
 
@@ -13,7 +13,7 @@ class RegistrationStepsViewController<ViewModel extends RegistrationStepsProtoco
   final ViewModel viewModel;
   static const String route = '/registration_steps';
 
-  const RegistrationStepsViewController({Key key, this.viewModel}) : super(key: key);
+  const RegistrationStepsViewController({super.key, required this.viewModel});
 
   @override
   State<RegistrationStepsViewController> createState() => _RegistrationStepsViewControllerState();

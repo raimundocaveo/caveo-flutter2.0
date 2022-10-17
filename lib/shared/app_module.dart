@@ -5,7 +5,6 @@ import 'caveo_app.dart';
 import 'providers/analytics_filter_provider.dart';
 import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
-import 'services/analytics_service.dart';
 import 'services/auth_service.dart';
 import 'services/bank_data_service.dart';
 import 'services/bank_service.dart';
@@ -24,7 +23,8 @@ import 'services/subtipo_service.dart';
 import 'services/tipo_service.dart';
 
 class AppModule extends StatelessWidget {
-  const AppModule({Key key}) : super(key: key);
+  const AppModule({super.key});
+
   @override
   Widget build(context) {
     return MultiProvider(
@@ -91,12 +91,12 @@ class AppModule extends StatelessWidget {
           final client = Provider.of<ApiClient>(context, listen: false);
           return FaturaService(client: client);
         }),
-        ChangeNotifierProvider(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
-          return AnalyticsService(client: client);
-        }),
+        // ChangeNotifierProvider(create: (context) {
+        //   final client = Provider.of<ApiClient>(context, listen: false);
+        //   return AnalyticsService(client: client);
+        // }),
       ],
-      child: CaveoApp(),
+      child: const CaveoApp(),
     );
   }
 }

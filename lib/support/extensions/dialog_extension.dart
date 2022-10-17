@@ -5,8 +5,8 @@ import '../utils/subscription_manage.dart';
 
 extension StateDialogExtension on State {
   void showDefaultDialog({
-    String content,
-    @required String headTitle,
+    required String content,
+    required String headTitle,
   }) {
     showDialog(
       context: context,
@@ -22,9 +22,9 @@ extension StateDialogExtension on State {
 
 extension StaticDialog on SubscriptionManage {
   static void show({
-    String headTitle,
-    String content,
-    BuildContext context,
+    required String headTitle,
+    required String content,
+    required BuildContext context,
   }) {
     showDialog(
       context: context,

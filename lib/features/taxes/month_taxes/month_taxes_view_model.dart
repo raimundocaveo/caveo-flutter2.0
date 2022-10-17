@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import '../../../models/month_taxes.dart';
@@ -16,9 +15,9 @@ import '../use_cases/update_taxes_status_use_case.dart';
 import 'month_taxes_view_controller.dart';
 
 class MonthTaxesViewModel extends MonthTaxesProtocol {
-  bool _isLoading;
-  bool _isSelectable;
-  MonthTaxes _monthTaxes;
+  bool? _isLoading;
+  bool? _isSelectable;
+  MonthTaxes? _monthTaxes;
   DateTime _month = DateTime.now();
   final List<int> _selectedTaxesIds = [];
 
@@ -26,8 +25,8 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   final UpdateTaxesStatusUseCaseProtocol updateTaxesStatusUseCase;
 
   MonthTaxesViewModel({
-    @required this.getTaxesByMonthUseCase,
-    @required this.updateTaxesStatusUseCase,
+    required this.getTaxesByMonthUseCase,
+    required this.updateTaxesStatusUseCase,
   });
 
   @override
@@ -43,7 +42,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   bool get isSelectable => _isSelectable ?? false;
 
   @override
-  Color get statusColor => _monthTaxes.statusColor;
+  Color get statusColor => _monthTaxes!.statusColor;
 
   @override
   bool get anyTaxHaveBeenSelected => _selectedTaxesIds.isEmpty;
@@ -53,38 +52,38 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   List<TaxItemViewModelProtocol> get taxesViewModels {
-    final viewModels = _monthTaxes?.taxes?.map((tax) {
+    final viewModels = _monthTaxes!.taxes.map((tax) {
       return TaxItemViewModel(tax: tax);
-    })?.toList();
+    }).toList();
 
     return viewModels ?? [];
   }
 
   @override
   MonthTaxTotalViewModelProtocol get totalTaxesViewModel {
-    return MonthTaxTotalViewModel(total: _monthTaxes.total);
+    return MonthTaxTotalViewModel(total: _monthTaxes!.total);
   }
 
   @override
   MonthTaxTotalViewModelProtocol get totalTaxesPaidViewModel {
-    return MonthTaxTotalViewModel(total: _monthTaxes.totalPaid);
+    return MonthTaxTotalViewModel(total: _monthTaxes!.totalPaid);
   }
 
   @override
   MonthTaxTotalViewModelProtocol get totalTaxesUnpaidViewModel {
-    return MonthTaxTotalViewModel(total: _monthTaxes.totalPending + _monthTaxes.totalOverdue);
+    return MonthTaxTotalViewModel(total: _monthTaxes!.totalPending + _monthTaxes!.totalOverdue);
   }
 
   @override
   MonthTaxTotalViewModelProtocol get totalWaitingViewModel {
-    return MonthTaxTotalViewModel(total: _monthTaxes.totalWaiting);
+    return MonthTaxTotalViewModel(total: _monthTaxes!.totalWaiting);
   }
 
   @override
   List<SelectableTaxItemViewModelProtocol> get selectableTaxesViewModels {
-    final viewModels = _monthTaxes?.taxes?.where(_selectableTaxPredicate)?.map((tax) {
+    final viewModels = _monthTaxes!.taxes.where(_selectableTaxPredicate).map((tax) {
       return SelectableTaxItemViewModel(tax: tax, isSelected: _selectedTaxesIds.contains(tax.id));
-    })?.toList();
+    }).toList();
 
     return viewModels ?? [];
   }

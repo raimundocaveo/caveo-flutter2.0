@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class Legend extends StatelessWidget {
   final Color color;
-  const Legend({Key key, this.color}) : super(key: key);
+  const Legend({super.key, required this.color});
 
   @override
   Widget build(BuildContext context) {
