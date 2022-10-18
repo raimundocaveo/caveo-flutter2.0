@@ -60,6 +60,7 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
               RoundedButton(
                 label: 'Faturar Agora',
                 onPressed: () {
+                  EventTrigger.triggerEvent(event: Event.solicitou_nota_fiscal);
                   _sendAction(context);
                 },
               ),
