@@ -13,6 +13,7 @@ import '../providers/home_app_provider.dart';
 import '../screens/home/main_view.dart';
 import '../services/auth_service.dart';
 import '../utils/string_utils.dart';
+import 'toast.dart';
 
 class UserProfileWidget extends StatefulWidget {
   final bool expanded;
@@ -171,9 +172,9 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
     Navigator.pop(context);
 
-    // ScaffoldMessenger.of(context).showSnackBar(
-    //   ToastAlerts().alertMessage(message: 'Atualizando foto de perfil...', showIcon: false),
-    // );
+    ScaffoldMessenger.of(context).showSnackBar(
+      ToastAlerts().alertMessage(message: 'Atualizando foto de perfil...', showIcon: false),
+    );
 
     final newUrl = await context.read<AuthService>().photoUploud('', struct);
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 import '../../support/styles/decorations/box_decorations.dart';
 
@@ -56,18 +57,28 @@ class FormViewState extends State<FormView> {
         title: Text(widget.pageTitle!, style: ApplicationTypography.appbarText),
       ),
       bottomNavigationBar: widget.bottonButton,
-      body: Container(
-        decoration: BoxDecorationApp.baseGradientBackground,
-        child: SingleChildScrollView(
-          child: Container(
-            decoration: BoxDecorationApp.containerTopRounded,
-            height: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top - kToolbarHeight,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [_buildTitleHeader(context), widget.content!],
+      body: Stack(
+        children: [
+          Container(
+            decoration: BoxDecorationApp.baseGradientBackground,
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              height: 300,
+              color: ApplicationColors.white,
             ),
           ),
-        ),
+          SingleChildScrollView(
+            child: Container(
+              decoration: BoxDecorationApp.containerTopRounded,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [_buildTitleHeader(context), widget.content!],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

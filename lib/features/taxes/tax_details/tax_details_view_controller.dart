@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/components/toast.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -50,7 +51,9 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
   @override
   Widget build(BuildContext context) {
-    if (_isLoading) return const LoadingPlaceholder();
+    if (_isLoading) {
+      return const LoadingPlaceholder(isWithScaffold: true);
+    }
     return TaxDetailsView(viewModel: widget.viewModel);
   }
 
@@ -77,10 +80,9 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     };
 
     widget.viewModel.onTapCopyBillCode = () {
-      // AlertUtils.notifySuccess(
-      //   context: context,
-      //   message: l10n.copiedBarcode,
-      // );
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts.successMessage(message: l10n.copiedBarcode),
+      );
     };
 
     widget.viewModel.onTapReissueBillTicket = () {

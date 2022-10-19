@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
-import '../../../providers/analytics_filter_provider.dart';
-import '../../../services/fatura_service.dart';
-import '../../../services/servico_por_status_service.dart';
-import '../../faturas/fatura_main.dart';
 
 class FaturaSubmitAction extends StatefulWidget {
   final Fatura? fatura;
@@ -61,7 +56,7 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
                 label: 'Faturar Agora',
                 onPressed: () {
                   EventTrigger.triggerEvent(event: Event.solicitou_nota_fiscal);
-                  _sendAction(context);
+                  Navigator.pop(context, true);
                 },
               ),
               const SizedBox(
@@ -71,8 +66,7 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
                   label: 'Cancelar Faturamento',
                   flat: true,
                   onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                        context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst);
+                    Navigator.pop(context, false);
                     EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
                   }),
             ],
@@ -83,49 +77,5 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
     return const Center(
       child: CircularProgressIndicator(),
     );
-  }
-
-  Future<void> _sendAction(BuildContext context) async {
-    try {
-      final service = Provider.of<FaturaService>(context, listen: false);
-      final servicoService = Provider.of<ServicoPorStatusService>(context, listen: false);
-      final chartsService = Provider.of<AnalyticsFilterProvider>(context, listen: false);
-
-      final fatura = widget.fatura;
-      setState(() {
-        isLoading = true;
-      });
-
-      servicoService.state = [];
-      await chartsService.refresh();
-
-      final response = await service.create(fatura!);
-
-      // await Navigator.pushAndRemoveUntil(
-      //     context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst);
-
-      if (response.ok) {
-        await Navigator.pushAndRemoveUntil(
-            context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst);
-
-        // AlertUtils.notifySuccess(
-        //   context: context,
-        //   message: 'Faturamento solicitado',
-        // );
-      } else {
-        throw Exception('Erro na criação do faturamento');
-      }
-    } on Exception catch (_) {
-      // AlertUtils.notifyError(
-      //   context: context,
-      //   message: 'Erro ao solicitar o faturamento.',
-      // );
-    } finally {
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
-    }
   }
 }

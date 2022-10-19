@@ -58,7 +58,9 @@ class _ClearableInputState extends State<ClearableInput> {
             icon: const Icon(Icons.cancel, color: Colors.grey, size: 20),
             color: const Color(0xff12b362),
             onPressed: () {
-              widget.onCleared!();
+              if (widget.onChange != null) {
+                widget.onCleared!();
+              }
               setState(() => {widget.controller.clear()});
               showCancel = false;
             },

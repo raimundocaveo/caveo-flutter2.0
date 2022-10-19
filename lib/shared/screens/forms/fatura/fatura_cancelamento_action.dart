@@ -7,7 +7,6 @@ import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
 import '../../../services/auth_service.dart';
-import '../../../services/fatura_service.dart';
 import '../../../utils/launch_url.dart';
 
 class FaturaCancelamentoAction extends StatefulWidget {
@@ -134,7 +133,7 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
               flatTextColor: Colors.white,
               onPressed: () {
                 EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
-                sendAction(context);
+                Navigator.pop(context, true);
               },
             ),
           ),
@@ -142,39 +141,11 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
           Expanded(
             child: RoundedButton(
               label: 'Não',
-              onPressed: () => Navigator.pop(context),
+              onPressed: () => Navigator.pop(context, false),
             ),
           ),
         ],
       );
-    }
-  }
-
-  Future<void> sendAction(BuildContext context) async {
-    try {
-      final service = Provider.of<FaturaService>(context, listen: false);
-      final fatura = widget.fatura;
-
-      setState(() {
-        isLoading = true;
-      });
-
-      await service.solicitarCancelamento(fatura!);
-      Navigator.pop(context);
-
-      // AlertUtils.notifySuccess(
-      //   context: context,
-      //   message: 'Cancelamento solicitado',
-      // );
-    } catch (e) {
-      // AlertUtils.notifyError(
-      //   context: context,
-      //   message: 'Erro ao solicitar o cancelamento.',
-      // );
-    } finally {
-      setState(() {
-        isLoading = false;
-      });
     }
   }
 }
