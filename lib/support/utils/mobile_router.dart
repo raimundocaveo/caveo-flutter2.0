@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
+import '../../features/client_forms/client_forms_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
 import '../../features/menu/menu_factory.dart';
@@ -23,7 +24,7 @@ import '../../shared/screens/menu/profile_page.dart';
 class MobileRouter {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-  static const String initialRoute = SplashViewController.route;
+  static const String initialRoute = ClientListViewController.route;
 
   static final Map<String, WidgetBuilder> routes = {
     SplashViewController.route: (_) => SplashFactory.splash(),
@@ -60,6 +61,10 @@ class MobileRouter {
 
     SubscriptionViewController.route: (context) {
       return SubscriptionFactory.subscription();
+    },
+
+    ClientListViewController.route: (context) {
+      return ClientFormsFactory.clientList();
     },
 
     // TODO(Tiburcio): Refactor legacy routes
