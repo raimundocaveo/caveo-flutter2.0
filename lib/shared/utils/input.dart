@@ -53,19 +53,23 @@ class _ClearableInputState extends State<ClearableInput> {
   }
 
   IconButton? clearContent() {
-    return showCancel
-        ? IconButton(
-            icon: const Icon(Icons.cancel, color: Colors.grey, size: 20),
-            color: const Color(0xff12b362),
-            onPressed: () {
-              if (widget.onChange != null) {
-                widget.onCleared!();
-              }
-              setState(() => {widget.controller.clear()});
-              showCancel = false;
-            },
-          )
-        : null;
+    if (!showCancel) return null;
+
+    return IconButton(
+      icon: const Icon(
+        size: 20,
+        Icons.cancel,
+        color: ApplicationColors.lightGrey,
+      ),
+      color: ApplicationColors.green,
+      onPressed: () {
+        if (widget.onChange != null) {
+          widget.onCleared!();
+        }
+        setState(() => {widget.controller.clear()});
+        showCancel = false;
+      },
+    );
   }
 
   @override

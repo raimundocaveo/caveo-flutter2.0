@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../support/styles/application_colors.dart';
+import '../../../../support/utils/constants.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
@@ -71,7 +72,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
         children: [
           ClearableInput(
             showMaxLimit: true,
-            length: 1000,
+            length: Constants.maxCharacterTextField,
             borderSide: _borderSide,
             labelText: 'Descrição',
             controller: textEditingController,

@@ -2,6 +2,8 @@ class Constants {
   static const String playStore = 'market://details?id=br.com.caveo.app';
   static const String appStore = 'itms-apps://apps.apple.com/us/app/caveo/id1581351235';
 
+  static const int maxCharacterTextField = 1000;
+
   static const String cpfMask = '000.000.000-00';
   static const String cepMask = '00000-000';
   static const String cnpjMask = '00.000.000/0000-00';
@@ -11,15 +13,15 @@ class Constants {
   static const String _pngImagesPath = 'assets/images/png';
   static const String _svgImagesPath = 'assets/images/svg';
 
-  static const String caveoIconPath = '$_imagesPath/caveo_icon.png';
-
+  //utils
   static const String mixPanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
-
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
 
+  //scripts
   static const String removeDriveHeaderScript =
       'document.getElementsByClassName("a-s-tb-sc-Ja-Q a-s-tb-sc-Ja-Q-Nm a-s-tb-Pe-Q")[0].style.display = "none"';
 
+  //images
   static const String imgPaymentPath = '$_svgImagesPath/img_payment.svg';
   static const String imgLatePaymentPath = '$_svgImagesPath/img_late_payment.svg';
   static const String imgStatusPaymentPath = '$_pngImagesPath/ic_payment_status.png';
@@ -29,6 +31,7 @@ class Constants {
   static const String icTodoPath = '$_svgImagesPath/ic_todo.svg';
   static const String icDoctorPath = '$_svgImagesPath/ic_doctor.svg';
   static const String icMagnifierPath = '$_svgImagesPath/ic_magnifier.svg';
+  static const String caveoIconPath = '$_imagesPath/caveo_icon.png';
   static const String icPagesPath = '$_svgImagesPath/ic_pages.svg';
   static const String icCertificatePath = '$_svgImagesPath/ic_certificate.svg';
   static const String icLicensePersonPath = '$_svgImagesPath/ic_license_person.svg';
