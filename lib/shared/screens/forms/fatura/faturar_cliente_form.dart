@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../features/client_flow/client_flow_factory.dart';
 import '../../../models/cliente_model.dart';
 import '../../../models/fatura_model.dart';
 import '../../../services/auth_service.dart';
-import '../shared/cliente_form_select.dart';
 import 'faturar_servicos_form.dart';
 
 class FaturaClienteForm extends StatefulWidget {
@@ -24,9 +24,8 @@ class FaturaClienteForm extends StatefulWidget {
 class FaturaClienteFormState extends State<FaturaClienteForm> {
   @override
   Widget build(BuildContext context) {
-    return ClienteFormSelect(
+    return ClientFlowFactory.selectClient(
       pageTitle: 'Faturar',
-      tipoPessoa: widget.tipoPessoa,
       onSelected: (Cliente cliente) async => onClienteSelected(context, cliente),
     );
   }
@@ -42,10 +41,6 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
     fatura.status = 'NAO_FATURADO';
     fatura.issueDate = DateTime.now().toIso8601String();
 
-    _confirmCliente(fatura);
-  }
-
-  void _confirmCliente(Fatura fatura) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => FaturarServicosForm(fatura: fatura)));
+    await Navigator.push(context, MaterialPageRoute(builder: (context) => FaturarServicosForm(fatura: fatura)));
   }
 }

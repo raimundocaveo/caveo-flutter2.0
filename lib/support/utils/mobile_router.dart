@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
-import '../../features/client_forms/client_forms_factory.dart';
+import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
 import '../../features/menu/menu_factory.dart';
@@ -16,6 +16,7 @@ import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
 import '../../shared/models/fatura_model.dart';
+import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
 import '../../shared/screens/home/main_view.dart';
@@ -24,7 +25,7 @@ import '../../shared/screens/menu/profile_page.dart';
 class MobileRouter {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-  static const String initialRoute = ClientListViewController.route;
+  static const String initialRoute = SplashViewController.route;
 
   static final Map<String, WidgetBuilder> routes = {
     SplashViewController.route: (_) => SplashFactory.splash(),
@@ -56,7 +57,7 @@ class MobileRouter {
     InvoiceDateViewController.route: (context) {
       final invoice = ModalRoute.of(context)!.settings.arguments as Fatura;
 
-      return InvoiceFactory.invoice(invoice: invoice);
+      return InvoiceFactory.selectBillingDate(invoice: invoice);
     },
 
     SubscriptionViewController.route: (context) {
@@ -64,11 +65,19 @@ class MobileRouter {
     },
 
     ClientListViewController.route: (context) {
-      return ClientFormsFactory.clientList();
+      return ClientFlowFactory.clientList();
+    },
+
+    SelectClientViewController.route: (context) {
+      return ClientFlowFactory.selectClient();
     },
 
     // TODO(Tiburcio): Refactor legacy routes
-    '/menu': (_) => const ProfilePage(),
+    '/menu': (context) {
+      final data = ModalRoute.of(context)!.settings.arguments as Future<Myself>;
+
+      return ProfilePage(data: data);
+    },
     '/home': (_) => const MainView(),
     '/servico': (context) {
       final serviceJson = ModalRoute.of(context)!.settings.arguments as String;

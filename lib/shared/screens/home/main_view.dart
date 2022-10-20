@@ -11,6 +11,8 @@ import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
+import '../../models/myself_model.dart';
+import '../../services/auth_service.dart';
 import '../../services/notification/cloud_messaging_service.dart';
 import '../../services/notification/notification_service.dart';
 import '../../utils/check_function.dart';
@@ -28,10 +30,12 @@ class MainView extends StatefulWidget {
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
   StatefulWidget? billingChartWidget;
+  late Future<Myself> data;
 
   @override
   void initState() {
     _initializeFirebaseMessaging();
+    data = Provider.of<AuthService>(context, listen: false).myself(force: true);
     billingChartWidget = BillingChartFactory.billingChart();
     _checkNotifications();
 
@@ -76,10 +80,13 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                 child: Column(
                   children: [
                     InkWell(
-                      child: const UserProfileWidget(expanded: false),
+                      child: UserProfileWidget(
+                        expanded: false,
+                        data: data,
+                      ),
                       onTap: () {
                         SubscriptionManage.stepPage(context);
-                        Navigator.pushNamed(context, ProfilePage.route);
+                        Navigator.pushNamed(context, ProfilePage.route, arguments: data);
                         CheckFunctions.logoutUserIfNotAuthenticated(context);
                       },
                     ),

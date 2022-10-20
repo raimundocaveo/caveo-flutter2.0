@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../features/client_flow/client_flow_factory.dart';
 import '../../../models/cliente_model.dart';
 import '../../../models/servico_model.dart';
-import '../shared/cliente_form_select.dart';
 import 'servico_description_form.dart';
 import 'servico_plantao_form.dart';
 
@@ -18,9 +18,8 @@ class ServicoClienteForm extends StatefulWidget {
 class ServicoClienteFormState extends State<ServicoClienteForm> {
   @override
   Widget build(BuildContext context) {
-    return ClienteFormSelect(
+    return ClientFlowFactory.selectClient(
       pageTitle: 'Serviços',
-      tipoPessoa: widget.servico!.tipo!.personKind,
       onSelected: onClienteSelected,
     );
   }

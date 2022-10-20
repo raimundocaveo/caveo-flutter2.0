@@ -17,8 +17,9 @@ import 'toast.dart';
 
 class UserProfileWidget extends StatefulWidget {
   final bool expanded;
+  final Future<Myself> data;
 
-  const UserProfileWidget({super.key, required this.expanded});
+  const UserProfileWidget({super.key, required this.expanded, required this.data});
 
   @override
   _UserProfileWidgetState createState() => _UserProfileWidgetState();
@@ -250,9 +251,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final authService = Provider.of<AuthService>(context, listen: false);
     return FutureBuilder<Myself>(
-      future: authService.myself(force: true),
+      future: widget.data,
       builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
         if (snapshot.hasData) {
           return _headerWidget(snapshot.data!);

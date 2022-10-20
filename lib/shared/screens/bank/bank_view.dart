@@ -11,7 +11,6 @@ import '../../services/bank_data_service.dart';
 import '../../services/bank_service.dart';
 import '../../utils/input.dart';
 import '../faturas/fatura_main.dart';
-import '../menu/profile_page.dart';
 import 'widgets/selection_input_widget.dart';
 
 class BankView extends StatefulWidget {
@@ -192,8 +191,8 @@ class _BankViewState extends State<BankView> {
         return await Future.delayed(const Duration(seconds: 1)).then((value) => Navigator.pushAndRemoveUntil(
             context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst));
       }
-      return await Future.delayed(const Duration(seconds: 1)).then((value) => Navigator.pushAndRemoveUntil(
-          context, MaterialPageRoute(builder: (context) => const ProfilePage()), (r) => r.isFirst));
+      // return await Future.delayed(const Duration(seconds: 1)).then((value) => Navigator.pushAndRemoveUntil(
+      //     context, MaterialPageRoute(builder: (context) => const ProfilePage()), (r) => r.isFirst));
     }
   }
 }
