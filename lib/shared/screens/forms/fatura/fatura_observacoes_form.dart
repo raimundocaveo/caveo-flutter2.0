@@ -71,6 +71,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
       child: Column(
         children: [
           ClearableInput(
+            showLabel: false,
             showMaxLimit: true,
             length: Constants.maxCharacterTextField,
             borderSide: _borderSide,

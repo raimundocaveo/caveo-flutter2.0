@@ -12,7 +12,9 @@ class ClearableInput extends StatefulWidget {
   final hint;
   final length;
   final onSaved;
+  final maxLines;
   final validator;
+  final showLabel;
   final labelText;
   final controller;
   final keyboardType;
@@ -30,6 +32,8 @@ class ClearableInput extends StatefulWidget {
     this.onSaved,
     this.onChange,
     this.showMaxLimit = false,
+    this.showLabel = true,
+    this.maxLines = 1,
     this.validator,
     this.onCleared,
     this.borderSide,
@@ -79,6 +83,7 @@ class _ClearableInputState extends State<ClearableInput> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextFormField(
+          maxLines: widget.maxLines,
           maxLength: widget.showMaxLimit ? widget.length : null,
           enabled: widget.enabled,
           onSaved: widget.onSaved,
@@ -108,7 +113,7 @@ class _ClearableInputState extends State<ClearableInput> {
             ),
             hintText: widget.hint,
             suffixIcon: clearContent(),
-            labelText: widget.labelText,
+            labelText: widget.showLabel ? widget.labelText : null,
           ),
         ),
       ],
