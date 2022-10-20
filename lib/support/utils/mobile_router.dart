@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
 import '../../features/client_flow/client_flow_factory.dart';
+import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
 import '../../features/menu/menu_factory.dart';
@@ -62,10 +63,6 @@ class MobileRouter {
 
     SubscriptionViewController.route: (context) {
       return SubscriptionFactory.subscription();
-    },
-
-    ClientListViewController.route: (context) {
-      return ClientFlowFactory.clientList();
     },
 
     SelectClientViewController.route: (context) {

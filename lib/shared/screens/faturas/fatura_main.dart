@@ -156,18 +156,16 @@ class FaturaMainState extends State<FaturaMain> {
   }
 
   Widget _buildFixedActionButton() {
-    return SafeArea(
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20),
-        child: RoundedButton(
-          label: 'Faturar',
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const FaturarForm()),
-            );
-          },
-        ),
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      child: RoundedButton(
+        label: 'Faturar',
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const FaturarForm()),
+          );
+        },
       ),
     );
   }

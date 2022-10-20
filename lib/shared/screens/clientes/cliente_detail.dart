@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../features/client_flow/client_list/client_list_view_controller.dart';
+import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
@@ -107,10 +107,20 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
     await EventTrigger.triggerEvent(event: Event.excluiu_cliente);
     await Future.delayed(const Duration(seconds: 1));
 
-    await Navigator.pushNamedAndRemoveUntil(
+    await Navigator.pushAndRemoveUntil(
       context,
-      ClientListViewController.route,
+      MaterialPageRoute(
+        builder: (context) => ClientFlowFactory.selectClient(
+          pageTitle: 'Clientes',
+        ),
+      ),
       (r) => r.isFirst,
     );
+
+    // await Navigator.pushNamedAndRemoveUntil(
+    //   context,
+    //   ClientListViewController.route,
+    //   (r) => r.isFirst,
+    // );
   }
 }

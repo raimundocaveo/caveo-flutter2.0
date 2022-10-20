@@ -136,7 +136,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   Widget _buildFixedActionButton() {
     return SafeArea(
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20),
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: RoundedButton(
           label: 'Continuar',
           onPressed: () {

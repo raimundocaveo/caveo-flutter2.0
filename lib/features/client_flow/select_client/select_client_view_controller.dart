@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/cliente_model.dart';
-import '../../../shared/screens/clientes/cliente_detail.dart';
 import '../../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import 'select_client_view.dart';
 
@@ -11,10 +11,8 @@ abstract class SelectClientProtocol extends SelectClientViewModelProtocol {
   void getAllClients();
   void updateTabIndex(int index);
   void Function(bool)? onTapAddClient;
-  void Function(Cliente client)? onTapClient;
+  void Function(Cliente client)? onPopNavigation;
   void Function(Cliente client)? onClienteSelected;
-  void Function(Cliente client)? onPop;
-
   void Function(String error)? onFailureGetAllClients;
 }
 
@@ -46,6 +44,7 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
     _bind();
     _tabController();
     widget.viewModel.getAllClients();
+    EventTrigger.triggerEvent(event: Event.visualizou_clientes);
     super.initState();
   }
 
@@ -68,20 +67,11 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
   }
 
   void _bind() {
-    widget.viewModel.onTapClient = (client) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => ClienteDetail(cliente: client),
-        ),
-      );
-    };
-
     widget.viewModel.onClienteSelected = (client) {
       widget.onSelected!(client);
     };
 
-    widget.viewModel.onPop = (client) {
+    widget.viewModel.onPopNavigation = (client) {
       Navigator.pop(context, client);
     };
 

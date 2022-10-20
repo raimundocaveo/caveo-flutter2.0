@@ -39,7 +39,7 @@ class SelectClientViewModel extends SelectClientProtocol {
   @override
   void didTapClient(Cliente client) {
     if (!isEditMode) return onClienteSelected?.call(client);
-    return onPop?.call(client);
+    return onPopNavigation?.call(client);
   }
 
   @override

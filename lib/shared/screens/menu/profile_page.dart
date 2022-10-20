@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../features/client_flow/client_list/client_list_view_controller.dart';
+import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
@@ -12,6 +12,7 @@ import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
+import '../../models/cliente_model.dart';
 import '../../models/myself_model.dart';
 import '../../providers/home_app_provider.dart';
 import '../../services/auth_service.dart';
@@ -20,6 +21,7 @@ import '../../utils/gradients.dart';
 import '../../utils/launch_url.dart';
 import '../auth/login.dart';
 import '../bank/bank_view.dart';
+import '../clientes/cliente_detail.dart';
 import '../forms/empresa/empresa_form.dart';
 import 'account_profile_page.dart';
 
@@ -108,7 +110,16 @@ class _ProfilePageState extends State<ProfilePage> {
       case Menu.CLIENTES:
         final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
         if (checkHasCompanySet) {
-          await Navigator.pushNamed(context, ClientListViewController.route);
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ClientFlowFactory.selectClient(
+                pageTitle: 'Clientes',
+                onSelected: _navigationClientDetail,
+              ),
+            ),
+          );
+          // await Navigator.pushNamed(context, ClientListViewController.route);
         } else {
           await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
         }
@@ -195,6 +206,15 @@ class _ProfilePageState extends State<ProfilePage> {
             ],
           )
         ],
+      ),
+    );
+  }
+
+  void _navigationClientDetail(Cliente client) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ClienteDetail(cliente: client),
       ),
     );
   }
