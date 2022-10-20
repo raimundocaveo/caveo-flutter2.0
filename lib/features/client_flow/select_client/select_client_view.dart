@@ -45,13 +45,10 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
           tabs: viewModel.personTypes,
         ),
       ),
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(top: 12.0),
-        child: FloatingActionButton(
-          backgroundColor: ApplicationColors.baseBlue01,
-          onPressed: viewModel.didTapAddClient,
-          child: const Icon(FontAwesomeIcons.fileCirclePlus),
-        ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: ApplicationColors.baseBlue01,
+        onPressed: viewModel.didTapAddClient,
+        child: const Icon(FontAwesomeIcons.fileCirclePlus),
       ),
       body: AnimatedBuilder(
         animation: viewModel,

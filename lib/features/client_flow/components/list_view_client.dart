@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/components/cliente_button.dart';
 import '../../../shared/models/cliente_model.dart';
+import '../../../shared/utils/cnpj.dart';
+import '../../../shared/utils/cpf.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/utils/localize.dart';
 
@@ -10,6 +12,12 @@ class ListViewClient extends StatelessWidget {
   final Function(Cliente) onClientSelected;
 
   const ListViewClient({super.key, required this.clientList, required this.onClientSelected});
+
+//TODO use viewModel
+  String _formatDocument(String document) {
+    if (document.length == 11) return CPF.format(document)!;
+    return CNPJ.format(document)!;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +35,7 @@ class ListViewClient extends StatelessWidget {
         itemBuilder: (_, int index) {
           return ClienteButton(
             nome: clientList[index].name!,
-            descricao: clientList[index].documentNumber,
+            descricao: _formatDocument(clientList[index].documentNumber!),
             onPressed: () => onClientSelected(clientList[index]),
           );
         },
