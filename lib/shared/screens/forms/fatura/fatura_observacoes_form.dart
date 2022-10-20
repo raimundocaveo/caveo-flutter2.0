@@ -73,6 +73,8 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
           ClearableInput(
             showLabel: false,
             showMaxLimit: true,
+            maxLines: 6,
+            hint: 'Descricão',
             length: Constants.maxCharacterTextField,
             borderSide: _borderSide,
             labelText: 'Descrição',
