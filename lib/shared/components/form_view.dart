@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../support/extensions/container_extension.dart';
 import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 import '../../support/styles/decorations/box_decorations.dart';
@@ -12,6 +13,7 @@ class FormView extends StatefulWidget {
   final String? title;
   final String? pageTitle;
   final List<Widget>? actions;
+  final bool isScrollable;
 
   const FormView({
     super.key,
@@ -22,6 +24,7 @@ class FormView extends StatefulWidget {
     this.floatingActionButtonLocation,
     this.bottonButton,
     this.actions,
+    this.isScrollable = false,
   });
 
   @override
@@ -69,15 +72,13 @@ class FormViewState extends State<FormView> {
               color: ApplicationColors.white,
             ),
           ),
-          SingleChildScrollView(
-            child: Container(
-              decoration: BoxDecorationApp.containerTopRounded,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [_buildTitleHeader(context), widget.content!],
-              ),
+          Container(
+            decoration: BoxDecorationApp.containerTopRounded,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [_buildTitleHeader(context), widget.content!],
             ),
-          ),
+          ).scrollable(isScrollable: widget.isScrollable),
         ],
       ),
     );

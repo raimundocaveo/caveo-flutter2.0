@@ -151,6 +151,7 @@ class ServicoReviewState extends State<ServicoReview> {
     return FormView(
       title: 'Resumo',
       pageTitle: 'Serviços',
+      isScrollable: true,
       floatingActionButton: _buttonTypeHelper,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       content: Padding(
