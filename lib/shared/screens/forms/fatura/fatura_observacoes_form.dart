@@ -31,7 +31,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   }
 
   BorderSide get _borderSide {
-    if (inputCount == 1000) return const BorderSide(color: ApplicationColors.lightRed);
+    if (inputCount == Constants.maxCharacterTextField) return const BorderSide(color: ApplicationColors.lightRed);
 
     return const BorderSide(color: ApplicationColors.baseBlue01);
   }
