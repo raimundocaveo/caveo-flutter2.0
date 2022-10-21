@@ -54,7 +54,10 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
             children: [
               RoundedButton(
                 label: 'Faturar Agora',
-                onPressed: () => Navigator.pop(context, true),
+                onPressed: () {
+                  EventTrigger.triggerEvent(event: Event.solicitou_nota_fiscal);
+                  Navigator.pop(context, true);
+                },
               ),
               const SizedBox(
                 height: 16,

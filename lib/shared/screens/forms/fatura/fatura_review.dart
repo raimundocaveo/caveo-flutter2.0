@@ -114,6 +114,7 @@ class _FaturaReviewState extends State<FaturaReview> {
     return RoundedButton(
       label: fatura.isSolicitado ? 'Cancelar Solicitação' : 'Cancelar Nota Fiscal',
       onPressed: () {
+        EventTrigger.triggerEvent(event: Event.tentou_cancelar_nota_fiscal);
         if (!fatura.isCancelado) {
           showModalBottomSheet(
             backgroundColor: Colors.transparent,

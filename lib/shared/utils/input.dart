@@ -3,33 +3,44 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 
 //TODO : Refatorar - Bagunça
 class ClearableInput extends StatefulWidget {
   final VoidCallback? onChange;
-  final validator;
   final hint;
-  final labelText;
-  final keyboardType;
-  final controller;
+  final length;
   final onSaved;
+  final maxLines;
+  final validator;
+  final showLabel;
+  final labelText;
+  final controller;
+  final keyboardType;
+  final bool showMaxLimit;
   final bool? enabled;
-  final List<TextInputFormatter>? inputFormatters;
   final Function? onCleared;
+  final BorderSide? borderSide;
+  final List<TextInputFormatter>? inputFormatters;
 
   const ClearableInput({
     super.key,
-    required this.controller,
-    required this.labelText,
     this.hint,
-    this.keyboardType,
-    this.validator,
+    this.length = 15,
     this.enabled,
-    this.inputFormatters,
     this.onSaved,
     this.onChange,
+    this.showMaxLimit = false,
+    this.showLabel = true,
+    this.maxLines = 1,
+    this.validator,
     this.onCleared,
+    this.borderSide,
+    this.keyboardType,
+    this.inputFormatters,
+    required this.labelText,
+    required this.controller,
   });
 
   @override
@@ -39,20 +50,30 @@ class ClearableInput extends StatefulWidget {
 class _ClearableInputState extends State<ClearableInput> {
   bool showCancel = false;
 
+  BorderSide get _exceededLimit {
+    if (widget.borderSide != null) return widget.borderSide!;
+
+    return const BorderSide(color: ApplicationColors.baseBlue01);
+  }
+
   IconButton? clearContent() {
-    return showCancel
-        ? IconButton(
-            icon: const Icon(Icons.cancel, color: Colors.grey, size: 20),
-            color: const Color(0xff12b362),
-            onPressed: () {
-              if (widget.onChange != null) {
-                widget.onCleared!();
-              }
-              setState(() => {widget.controller.clear()});
-              showCancel = false;
-            },
-          )
-        : null;
+    if (!showCancel) return null;
+
+    return IconButton(
+      icon: const Icon(
+        size: 20,
+        Icons.cancel,
+        color: ApplicationColors.lightGrey,
+      ),
+      color: ApplicationColors.green,
+      onPressed: () {
+        if (widget.onChange != null) {
+          widget.onCleared!();
+        }
+        setState(() => {widget.controller.clear()});
+        showCancel = false;
+      },
+    );
   }
 
   @override
@@ -62,6 +83,8 @@ class _ClearableInputState extends State<ClearableInput> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextFormField(
+          maxLines: widget.maxLines,
+          maxLength: widget.showMaxLimit ? widget.length : null,
           enabled: widget.enabled,
           onSaved: widget.onSaved,
           inputFormatters: widget.inputFormatters,
@@ -78,9 +101,7 @@ class _ClearableInputState extends State<ClearableInput> {
           keyboardType: widget.keyboardType,
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.only(top: -5),
-            focusedBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).primaryColor),
-            ),
+            focusedBorder: UnderlineInputBorder(borderSide: _exceededLimit),
             border: const UnderlineInputBorder(
               borderSide: BorderSide(color: Color(0xff999999)),
             ),
@@ -92,7 +113,7 @@ class _ClearableInputState extends State<ClearableInput> {
             ),
             hintText: widget.hint,
             suffixIcon: clearContent(),
-            labelText: widget.labelText,
+            labelText: widget.showLabel ? widget.labelText : null,
           ),
         ),
       ],
