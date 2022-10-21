@@ -45,7 +45,7 @@
   "timeoutError": "O tempo de requisição esgotou, tente novamente mais tarde.",
   "mappingFailureError": "Ocorreu um erro na requisição. Estamos trabalhando nisso!",
   "multipleAccountsLoggedError": "Parece que esta conta está sendo utilizada em outro dispositivo. Faça login novamente.",
-  "looksLikeYouHaventRegisteredAnyClientYetMessage" : "Parece que você ainda não cadastrou nenhum cliente. Cadastre algum cliente para começar.",
+  "looksLikeYouHaventRegisteredAnyClientYetMessage" : "Lista de clientes vazia",
   "report": "Relatórios",
   "emptyList": "Lista vazia",
   "functionalityUnderDevelopment": "Funcionalidade em desenvolvimento!",

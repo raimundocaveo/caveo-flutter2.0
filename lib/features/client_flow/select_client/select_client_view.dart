@@ -66,7 +66,7 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
               Padding(
                 padding: const EdgeInsets.only(left: 12),
                 child: Text(
-                  l10n.secondTicketSolicited,
+                  l10n.selectOrSearchClientMessage,
                   style: ApplicationTypography.poppinsSemiBoldDarkGray(16),
                 ),
               ),
@@ -78,6 +78,7 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
               const SizedBox(height: 16),
               Expanded(
                 child: TabBarView(
+                  physics: const NeverScrollableScrollPhysics(),
                   controller: tabController,
                   children: [
                     ClientListView(

@@ -6,7 +6,9 @@ import '../../../../support/placeholders/empty_placeholder.dart';
 import '../../../../support/utils/localize.dart';
 
 abstract class ClientListViewModelProtocol {
-  List<Cliente> get clientList;
+  int get length;
+  bool get isEmptyList;
+  Cliente client(int index);
   String nameClient(int index);
   String formattedDocument(int index);
 }
@@ -21,7 +23,7 @@ class ClientListView<ViewModel extends ClientListViewModelProtocol> extends Stat
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    if (viewModel.clientList.isEmpty) {
+    if (viewModel.isEmptyList) {
       return EmptyPlaceholder(message: l10n.looksLikeYouHaventRegisteredAnyClientYetMessage);
     }
 
@@ -29,12 +31,12 @@ class ClientListView<ViewModel extends ClientListViewModelProtocol> extends Stat
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.separated(
         separatorBuilder: (_, __) => const Divider(),
-        itemCount: viewModel.clientList.length,
+        itemCount: viewModel.length,
         itemBuilder: (_, int index) {
           return ClienteButton(
             nome: viewModel.nameClient(index),
             descricao: viewModel.formattedDocument(index),
-            onPressed: () => onClientSelected(viewModel.clientList[index]),
+            onPressed: () => onClientSelected(viewModel.client(index)),
           );
         },
       ),

@@ -4,10 +4,25 @@ import '../../../../shared/utils/cpf.dart';
 import 'client_list_view.dart';
 
 class ClientListViewModel extends ClientListViewModelProtocol {
-  @override
   final List<Cliente> clientList;
 
   ClientListViewModel({required this.clientList});
+
+  @override
+  int get length => clientList.length;
+
+  @override
+  String nameClient(int index) {
+    return clientList[index].name!;
+  }
+
+  @override
+  Cliente client(int index) {
+    return clientList[index];
+  }
+
+  @override
+  bool get isEmptyList => clientList.isEmpty;
 
   @override
   String formattedDocument(int index) {
@@ -15,10 +30,5 @@ class ClientListViewModel extends ClientListViewModelProtocol {
 
     if (documentNumber.length == 11) return CPF.format(documentNumber)!;
     return CNPJ.format(documentNumber)!;
-  }
-
-  @override
-  String nameClient(int index) {
-    return clientList[index].name!;
   }
 }
