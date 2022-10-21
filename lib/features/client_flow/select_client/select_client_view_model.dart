@@ -77,12 +77,10 @@ class SelectClientViewModel extends SelectClientProtocol {
     _selectedIndex = index;
   }
 
-  @override
   List<Cliente> get filteredByNameLegalPerson {
     return _legalPerson!.where((element) => element.name!.toLowerCase().contains(_filterWord.toLowerCase())).toList();
   }
 
-  @override
   List<Cliente> get filteredByNameNaturalPerson {
     return _naturalPerson!.where((element) => element.name!.toLowerCase().contains(_filterWord.toLowerCase())).toList();
   }

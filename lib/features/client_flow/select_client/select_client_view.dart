@@ -16,8 +16,6 @@ abstract class SelectClientViewModelProtocol extends ChangeNotifier {
   String get filterWord;
   String get appBarTitle;
   List<String> get personTypes;
-  List<Cliente> get filteredByNameLegalPerson;
-  List<Cliente> get filteredByNameNaturalPerson;
   ClientListViewModelProtocol get legalPersonListViewModel;
   ClientListViewModelProtocol get naturalPersonListViewModel;
 
