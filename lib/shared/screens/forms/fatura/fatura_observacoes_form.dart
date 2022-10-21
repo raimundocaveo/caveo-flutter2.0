@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/application_colors.dart';
+import '../../../../support/utils/constants.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
@@ -17,6 +19,7 @@ class FaturaObservacoesForm extends StatefulWidget {
 }
 
 class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
+  int inputCount = 0;
   String observacoes = '';
   late TextEditingController textEditingController;
   final _formKey = GlobalKey<FormState>();
@@ -25,6 +28,12 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   void initState() {
     super.initState();
     textEditingController = TextEditingController();
+  }
+
+  BorderSide get _borderSide {
+    if (inputCount == Constants.maxCharacterTextField) return const BorderSide(color: ApplicationColors.lightRed);
+
+    return const BorderSide(color: ApplicationColors.baseBlue01);
   }
 
   @override
@@ -62,15 +71,26 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
       child: Column(
         children: [
           ClearableInput(
+            showLabel: false,
+            showMaxLimit: true,
+            maxLines: 6,
+            hint: 'Descricão',
+            length: Constants.maxCharacterTextField,
+            borderSide: _borderSide,
             labelText: 'Descrição',
             controller: textEditingController,
-            onChange: () => _formKey.currentState!.save(),
+            onChange: () {
+              setState(() {
+                inputCount = textEditingController.text.length;
+              });
+              _formKey.currentState!.save();
+            },
             onSaved: (String? value) async {
               setState(() {
                 observacoes = value!;
               });
             },
-          )
+          ),
         ],
       ),
     );

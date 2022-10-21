@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../support/styles/application_typography.dart';
+import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
 import '../../../services/auth_service.dart';
@@ -130,7 +131,10 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
               flatColor: const Color(0xFFDF5060),
               flatBorderColor: const Color(0xFFDF5060),
               flatTextColor: Colors.white,
-              onPressed: () => Navigator.pop(context, true),
+              onPressed: () {
+                EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
+                Navigator.pop(context, true);
+              },
             ),
           ),
           const SizedBox(width: 16),

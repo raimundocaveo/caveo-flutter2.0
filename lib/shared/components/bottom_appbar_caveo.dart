@@ -98,20 +98,4 @@ class BottomAppBarCaveo extends StatelessWidget {
       ),
     );
   }
-
-  void _showToast(BuildContext context) {
-    final scaffold = ScaffoldMessenger.of(context);
-    scaffold.showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Esta funcionalidade está sendo desenvolvida.',
-          style: ApplicationTypography.subtitleLight,
-          textAlign: TextAlign.center,
-        ),
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: Color(0xef474a51),
-        duration: Duration(seconds: 2),
-      ),
-    );
-  }
 }

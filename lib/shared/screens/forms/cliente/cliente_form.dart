@@ -92,7 +92,6 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
       return widgets;
     } else {
       widgets.insert(1, (_) => _buildCNPJDetalhes);
-      widgets.insert(3, (_) => _buildIMField);
       return widgets;
     }
   }
@@ -508,23 +507,6 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           setState(() {
             nomeResponsavel = value!.trim();
             validResponse = nomeResponsavel!.isNotEmpty;
-          });
-        },
-      ),
-    );
-  }
-
-  Widget get _buildIMField {
-    return FieldSet(
-      label: 'Qual a Inscrição Municipal?',
-      child: ClearableInput(
-        labelText: '',
-        keyboardType: TextInputType.number,
-        controller: inscricaoMunicipalController,
-        onSaved: (String? value) {
-          setState(() {
-            inscricaoMunicipal = value;
-            validResponse = true;
           });
         },
       ),
