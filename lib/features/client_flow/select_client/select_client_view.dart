@@ -3,12 +3,13 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../shared/models/cliente_model.dart';
 import '../../../support/components/default_tab_bar.dart';
+import '../../../support/components/search_text_input.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
-import '../components/list_view_client.dart';
+import '../components/client_list/client_list_view.dart';
 
 abstract class SelectClientViewModelProtocol extends ChangeNotifier {
   bool get isLoading;
@@ -17,9 +18,11 @@ abstract class SelectClientViewModelProtocol extends ChangeNotifier {
   List<String> get personTypes;
   List<Cliente> get filteredByNameLegalPerson;
   List<Cliente> get filteredByNameNaturalPerson;
+  ClientListViewModelProtocol get legalPersonListViewModel;
+  ClientListViewModelProtocol get naturalPersonListViewModel;
 
-  void filter(String name);
   void didTapAddClient();
+  void filter(String name);
   void didTapClient(Cliente client);
 }
 
@@ -39,7 +42,10 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
-        title: Text(viewModel.appBarTitle, style: ApplicationTypography.appbarText),
+        title: Text(
+          viewModel.appBarTitle,
+          style: ApplicationTypography.appbarText,
+        ),
         bottom: DefaultTabBar(
           controller: tabController,
           tabs: viewModel.personTypes,
@@ -52,7 +58,7 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
       ),
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (context, snapshot) {
+        builder: (_, __) {
           if (viewModel.isLoading) return const LoadingPlaceholder();
 
           return Column(
@@ -62,54 +68,26 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
               Padding(
                 padding: const EdgeInsets.only(left: 12),
                 child: Text(
-                  'Selecione ou busque o cliente',
+                  l10n.secondTicketSolicited,
                   style: ApplicationTypography.poppinsSemiBoldDarkGray(16),
                 ),
               ),
               const SizedBox(height: 16),
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: ApplicationColors.white,
-                      borderRadius: BorderRadius.circular(32),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: ApplicationColors.gray03,
-                          blurRadius: 4,
-                          offset: Offset(0, 2), // changes position of shadow
-                        ),
-                      ],
-                    ),
-                    child: TextField(
-                      style: ApplicationTypography.segoeSemiBold(16, Colors.black),
-                      textInputAction: TextInputAction.search,
-                      onChanged: viewModel.filter,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: 'busque por nome',
-                        prefixIcon: IconButton(
-                          onPressed: () {},
-                          icon: const Icon(Icons.search),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+              SearchTextInput(
+                onChanged: viewModel.filter,
+                hintText: l10n.searchByNameInputHint,
               ),
               const SizedBox(height: 16),
               Expanded(
                 child: TabBarView(
                   controller: tabController,
                   children: [
-                    ListViewClient(
-                      clientList: viewModel.filteredByNameLegalPerson,
+                    ClientListView(
+                      viewModel: viewModel.legalPersonListViewModel,
                       onClientSelected: viewModel.didTapClient,
                     ),
-                    ListViewClient(
-                      clientList: viewModel.filteredByNameNaturalPerson,
+                    ClientListView(
+                      viewModel: viewModel.naturalPersonListViewModel,
                       onClientSelected: viewModel.didTapClient,
                     ),
                   ],

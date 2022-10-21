@@ -62,6 +62,8 @@
   "comeBackLabel": "Voltar",
   "unsuccessfulRequest":"Aconteceu um erro na requisição, tente novamente mais tarde!",
   "invoicingTitle": "Faturamento",
+  "selectOrSearchClientMessage": "Selecione ou busque o cliente",
+  "searchByNameInputHint" : "busque por nome",
   "notBilledLabel": "Não Faturados",
   "legalPerson" : "Pessoa Jurídica",
   "naturalPerson" : "Pessoa Física",

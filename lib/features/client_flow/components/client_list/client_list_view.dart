@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+
+import '../../../../shared/components/cliente_button.dart';
+import '../../../../shared/models/cliente_model.dart';
+import '../../../../support/placeholders/empty_placeholder.dart';
+import '../../../../support/utils/localize.dart';
+
+abstract class ClientListViewModelProtocol {
+  List<Cliente> get clientList;
+  String nameClient(int index);
+  String formattedDocument(int index);
+}
+
+class ClientListView<ViewModel extends ClientListViewModelProtocol> extends StatelessWidget {
+  final ViewModel viewModel;
+  final Function(Cliente) onClientSelected;
+
+  const ClientListView({super.key, required this.onClientSelected, required this.viewModel});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
+    if (viewModel.clientList.isEmpty) {
+      return EmptyPlaceholder(message: l10n.looksLikeYouHaventRegisteredAnyClientYetMessage);
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 12.0),
+      child: ListView.separated(
+        separatorBuilder: (_, __) => const Divider(),
+        itemCount: viewModel.clientList.length,
+        itemBuilder: (_, int index) {
+          return ClienteButton(
+            nome: viewModel.nameClient(index),
+            descricao: viewModel.formattedDocument(index),
+            onPressed: () => onClientSelected(viewModel.clientList[index]),
+          );
+        },
+      ),
+    );
+  }
+}

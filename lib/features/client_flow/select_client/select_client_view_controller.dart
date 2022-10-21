@@ -28,8 +28,8 @@ class SelectClientViewController<ViewModel extends SelectClientProtocol> extends
 }
 
 class _SelectClientViewControllerState extends State<SelectClientViewController> with SingleTickerProviderStateMixin {
-  final l10n = Localize.instance.l10n;
   late TabController _controller;
+  final l10n = Localize.instance.l10n;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +71,7 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
       widget.onSelected!(client);
     };
 
+    //TODO (Marcio): Adjust navigation when the entire registration flow is ready.
     widget.viewModel.onPopNavigation = (client) {
       Navigator.pop(context, client);
     };

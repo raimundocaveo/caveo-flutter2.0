@@ -1,6 +1,8 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/models/cliente_model.dart';
+import '../components/client_list/client_list_view.dart';
+import '../components/client_list/client_list_view_model.dart';
 import '../use_cases/get_all_clients_use_case.dart';
 import 'select_client_view_controller.dart';
 
@@ -26,6 +28,9 @@ class SelectClientViewModel extends SelectClientProtocol {
 
   @override
   bool get isLoading => _isLoading ?? false;
+
+  @override
+  String get appBarTitle => pageTitle;
 
   @override
   void didTapAddClient() {
@@ -94,5 +99,12 @@ class SelectClientViewModel extends SelectClientProtocol {
   }
 
   @override
-  String get appBarTitle => pageTitle;
+  ClientListViewModelProtocol get legalPersonListViewModel {
+    return ClientListViewModel(clientList: filteredByNameLegalPerson);
+  }
+
+  @override
+  ClientListViewModelProtocol get naturalPersonListViewModel {
+    return ClientListViewModel(clientList: filteredByNameNaturalPerson);
+  }
 }
