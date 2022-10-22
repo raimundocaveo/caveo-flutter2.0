@@ -12,17 +12,13 @@ class ClientListViewModel extends ClientListViewModelProtocol {
   int get length => clientList.length;
 
   @override
-  String nameClient(int index) {
-    return clientList[index].name!;
-  }
-
-  @override
-  Cliente client(int index) {
-    return clientList[index];
-  }
-
-  @override
   bool get isEmptyList => clientList.isEmpty;
+
+  @override
+  Cliente client(int index) => clientList[index];
+
+  @override
+  String nameClient(int index) => clientList[index].name!;
 
   @override
   String formattedDocument(int index) {
