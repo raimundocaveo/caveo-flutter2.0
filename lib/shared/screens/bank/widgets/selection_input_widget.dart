@@ -70,9 +70,24 @@ class SelectionInputWidget extends StatelessWidget {
                                           textFieldFunction!(snapshot.data![index]);
                                           Navigator.pop(context);
                                         },
-                                        child: Text(
-                                          snapshot.data![index].name!,
-                                          style: ApplicationTypography.poppinsSemiBoldDark14,
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                snapshot.data![index].code!,
+                                                style: ApplicationTypography.poppinsSemiBoldDark14,
+                                                textAlign: TextAlign.left,
+                                              ),
+                                            ),
+                                            Expanded(
+                                              flex: 5,
+                                              child: Text(
+                                                snapshot.data![index].name!,
+                                                style: ApplicationTypography.poppinsSemiBoldDark14,
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ),
                                     );
