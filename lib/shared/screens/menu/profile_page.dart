@@ -91,6 +91,7 @@ class _ProfilePageState extends State<ProfilePage> {
       leading: iconData,
       title: titleText,
       trailing: iconArrow,
+      visualDensity: const VisualDensity(vertical: -4),
       onTap: () {
         _onTapMenuItem(context, menu);
       },

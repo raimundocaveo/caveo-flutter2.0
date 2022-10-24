@@ -132,10 +132,6 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               'CRM ${selectCrmNumber(data.crm!)}',
               style: ApplicationTypography.subtitleHero,
             ),
-            Text(
-              data.email!,
-              style: ApplicationTypography.subtitleHero,
-            ),
             _enterpriseCNPJWidget(data),
             Text(
               'v. $_versionNumber ',
