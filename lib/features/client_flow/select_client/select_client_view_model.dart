@@ -34,17 +34,12 @@ class SelectClientViewModel extends SelectClientProtocol {
 
   @override
   void didTapAddClient() {
-    if (_selectedIndex == 0) {
-      onTapAddClient?.call(true);
-    } else {
-      onTapAddClient?.call(false);
-    }
+    onTapAddClient?.call(_selectedIndex == 0);
   }
 
   @override
   void didTapClient(Cliente client) {
-    if (!isEditMode) return onClienteSelected?.call(client);
-    return onPopNavigation?.call(client);
+    isEditMode ? onPopNavigation?.call(client) : onClienteSelected?.call(client);
   }
 
   @override
@@ -69,7 +64,7 @@ class SelectClientViewModel extends SelectClientProtocol {
 
   @override
   List<String> get personTypes {
-    return [l10n.legalPerson, l10n.naturalPerson];
+    return [l10n.legalPersonLabel, l10n.naturalPersonLabel];
   }
 
   @override

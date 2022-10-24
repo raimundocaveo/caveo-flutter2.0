@@ -65,7 +65,7 @@
   "selectOrSearchClientMessage": "Selecione ou busque o cliente",
   "searchByNameInputHint" : "busque por nome",
   "notBilledLabel": "Não Faturados",
-  "legalPerson" : "Pessoa Jurídica",
-  "naturalPerson" : "Pessoa Física",
+  "legalPersonLabel" : "Pessoa Jurídica",
+  "naturalPersonLabel" : "Pessoa Física",
   "billedLabel": "Faturados"
 }

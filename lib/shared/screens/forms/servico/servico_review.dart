@@ -190,7 +190,11 @@ class ServicoReviewState extends State<ServicoReview> {
                 final result = await Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => ClientFlowFactory.selectClient(isEditMode: true, pageTitle: 'Serviços'),
+                    builder: (context) => ClientFlowFactory.selectClient(
+                      isEditMode: true,
+                      pageTitle: 'Serviços',
+                      onSelected: (_) {},
+                    ),
                   ),
                 );
                 if (result != null) {

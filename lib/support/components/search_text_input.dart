@@ -34,10 +34,7 @@ class SearchTextInput extends StatelessWidget {
             decoration: InputDecoration(
               border: InputBorder.none,
               hintText: hintText,
-              prefixIcon: IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.search),
-              ),
+              prefixIcon: const Icon(Icons.search),
             ),
           ),
         ),

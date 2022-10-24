@@ -21,7 +21,7 @@ class ClientFlowFactory {
 
     return SelectClientViewController(
       viewModel: viewModel,
-      onSelected: onSelected,
+      onSelected: onSelected!,
     );
   }
 }

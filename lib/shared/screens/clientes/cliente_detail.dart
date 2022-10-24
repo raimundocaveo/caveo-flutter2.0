@@ -116,11 +116,5 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
       ),
       (r) => r.isFirst,
     );
-
-    // await Navigator.pushNamedAndRemoveUntil(
-    //   context,
-    //   ClientListViewController.route,
-    //   (r) => r.isFirst,
-    // );
   }
 }

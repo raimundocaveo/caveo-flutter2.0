@@ -5,6 +5,7 @@ import '../../../support/components/continue_button.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/form_view.dart';
+import '../../components/toast.dart';
 import '../../models/bank_data_model.dart';
 import '../../models/bank_model.dart';
 import '../../services/bank_data_service.dart';
@@ -163,7 +164,9 @@ class _BankViewState extends State<BankView> {
     _formKey.currentState!.save();
 
     if (_controllerBankNameInput.text == '') {
-      //AlertUtils.notifyError(context: context, message: 'Informe todos os dados');
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts().alertMessage(message: 'Informe todos os dados'),
+      );
     }
 
     if (_formKey.currentState!.validate() && _controllerBankNameInput.text != '') {
@@ -178,11 +181,15 @@ class _BankViewState extends State<BankView> {
         if (idBank == null) {
           final response = await serviceBankData!.create(dataBank);
           if (response.ok) {
-            // AlertUtils.notifySuccess(context: context, message: 'Conta bancária registrada.');
+            ScaffoldMessenger.of(context).showSnackBar(
+              ToastAlerts.successMessage(message: 'Conta bancária registrada.'),
+            );
           }
         } else {
           await serviceBankData!.update(dataBank);
-          //  AlertUtils.notifySuccess(context: context, message: 'Conta bancária atualizada.');
+          ScaffoldMessenger.of(context).showSnackBar(
+            ToastAlerts.successMessage(message: 'Conta bancária atualizada.'),
+          );
         }
       } on Exception catch (_) {
         // AlertUtils.notifyError(context: context);
@@ -191,8 +198,6 @@ class _BankViewState extends State<BankView> {
         return await Future.delayed(const Duration(seconds: 1)).then((value) => Navigator.pushAndRemoveUntil(
             context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst));
       }
-      // return await Future.delayed(const Duration(seconds: 1)).then((value) => Navigator.pushAndRemoveUntil(
-      //     context, MaterialPageRoute(builder: (context) => const ProfilePage()), (r) => r.isFirst));
     }
   }
 }

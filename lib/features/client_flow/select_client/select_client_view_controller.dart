@@ -18,10 +18,10 @@ abstract class SelectClientProtocol extends SelectClientViewModelProtocol {
 
 class SelectClientViewController<ViewModel extends SelectClientProtocol> extends StatefulWidget {
   final ViewModel viewModel;
-  final Function(Cliente)? onSelected;
+  final Function(Cliente) onSelected;
   static const String route = '/select_client';
 
-  const SelectClientViewController({super.key, required this.viewModel, this.onSelected});
+  const SelectClientViewController({super.key, required this.viewModel, required this.onSelected});
 
   @override
   State<SelectClientViewController> createState() => _SelectClientViewControllerState();
@@ -68,7 +68,7 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
 
   void _bind() {
     widget.viewModel.onClienteSelected = (client) {
-      widget.onSelected!(client);
+      widget.onSelected(client);
     };
 
     //TODO (Marcio): Adjust navigation when the entire registration flow is ready.

@@ -17,13 +17,11 @@ class CheckFunctions {
 
   static Future<void> logoutUserIfNotAuthenticated(context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
-    // final analyticsService = Provider.of<AnalyticsService>(context, listen: false);
     final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
 
     final auth = await authService.isAuthenticated();
     if (!auth) {
       await authService.logout();
-      // analyticsService.clearCache();
       homeAppProvider.resetTaxesCounter();
       await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
     }
