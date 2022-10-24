@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
@@ -12,7 +13,6 @@ import '../../services/cliente_service.dart';
 import '../../utils/cnpj.dart';
 import '../../utils/cpf.dart';
 import '../../utils/gradients.dart';
-import 'clientes_list.dart';
 
 class ClienteDetail extends StatefulWidget {
   final Cliente cliente;
@@ -109,7 +109,11 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
 
     await Navigator.pushAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (context) => ClientesList()),
+      MaterialPageRoute(
+        builder: (context) => ClientFlowFactory.selectClient(
+          pageTitle: 'Clientes',
+        ),
+      ),
       (r) => r.isFirst,
     );
   }

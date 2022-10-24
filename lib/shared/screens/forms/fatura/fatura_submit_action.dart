@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/event_trigger.dart';
@@ -51,6 +52,7 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
             height: 5,
           ),
           Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               RoundedButton(
                 label: 'Faturar Agora',
@@ -62,13 +64,22 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
               const SizedBox(
                 height: 16,
               ),
-              RoundedButton(
-                  label: 'Cancelar Faturamento',
-                  flat: true,
-                  onPressed: () {
-                    Navigator.pop(context, false);
-                    EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
-                  }),
+              OutlinedButton(
+                onPressed: () {
+                  Navigator.pop(context, false);
+                  EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
+                },
+                //TODO : Componentizar
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: ApplicationColors.baseBlue01,
+                  fixedSize: const Size.fromHeight(50),
+                  textStyle: ApplicationTypography.segoeSemiBoldDarkGray(17),
+                  backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
+                  side: const BorderSide(color: ApplicationColors.baseBlue01),
+                  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
+                ),
+                child: const Text('Cancelar Faturamento'),
+              ),
             ],
           ),
         ],

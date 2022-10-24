@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
@@ -10,7 +12,8 @@ import '../../../support/utils/event_trigger.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
-import '../../icons/caveo_icons_icons.dart';
+import '../../models/cliente_model.dart';
+import '../../models/myself_model.dart';
 import '../../providers/home_app_provider.dart';
 import '../../services/auth_service.dart';
 import '../../utils/check_function.dart';
@@ -18,14 +21,15 @@ import '../../utils/gradients.dart';
 import '../../utils/launch_url.dart';
 import '../auth/login.dart';
 import '../bank/bank_view.dart';
-import '../clientes/clientes_list.dart';
+import '../clientes/cliente_detail.dart';
 import '../forms/empresa/empresa_form.dart';
 import 'account_profile_page.dart';
 
 class ProfilePage extends StatefulWidget {
   static const String route = '/menu';
+  final Future<Myself> data;
 
-  const ProfilePage({super.key});
+  const ProfilePage({super.key, required this.data});
 
   @override
   _ProfilePageState createState() => _ProfilePageState();
@@ -40,48 +44,52 @@ class _ProfilePageState extends State<ProfilePage> {
   void initState() {
     CheckFunctions.checkHasCompany(context);
     EventTrigger.triggerEvent(event: Event.visualizou_perfil);
+
     super.initState();
   }
 
   Future<void> _doLogout(BuildContext context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
-    //  final analyticsService = Provider.of<AnalyticsService>(context, listen: false);
     final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
 
     await authService.logout();
-    // analyticsService.clearCache();
     homeAppProvider.resetTaxesCounter();
+
     await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
   }
 
   final List<dynamic> menuItens = [
-    {'label': 'Minha conta', 'icon': Icons.person_sharp, 'menu': Menu.MEUSDADOS},
-    {'label': 'Clientes', 'icon': CaveoIcons.clientes, 'menu': Menu.CLIENTES},
-    {'label': 'Abertura de empresa', 'icon': Icons.security_update_good, 'menu': Menu.registrationSteps},
-    {'label': 'Dados bancários', 'icon': Icons.attach_money, 'menu': Menu.DADOSBANCARIOS},
-    {'label': 'Meus Documentos', 'icon': Icons.folder, 'menu': Menu.WALLETUSER},
-    {'label': 'Documentos da empresa', 'icon': Icons.folder, 'menu': Menu.WALLETEENTERPRISE},
-    {'label': 'Me ajuda', 'icon': Icons.help_outline, 'menu': Menu.SUPORTE},
-    {'label': 'Encerrar sessão', 'icon': CaveoIcons.sair, 'menu': Menu.SAIR},
+    {'label': 'Minha conta', 'icon': FontAwesomeIcons.userDoctor, 'menu': Menu.MEUSDADOS},
+    {'label': 'Clientes', 'icon': FontAwesomeIcons.hospital, 'menu': Menu.CLIENTES},
+    {'label': 'Abertura de empresa', 'icon': FontAwesomeIcons.envelopeOpenText, 'menu': Menu.registrationSteps},
+    {'label': 'Dados bancários', 'icon': FontAwesomeIcons.buildingColumns, 'menu': Menu.DADOSBANCARIOS},
+    {'label': 'Meus documentos', 'icon': FontAwesomeIcons.file, 'menu': Menu.WALLETUSER},
+    {'label': 'Documentos da empresa', 'icon': FontAwesomeIcons.building, 'menu': Menu.WALLETEENTERPRISE},
+    {'label': 'Me ajuda', 'icon': FontAwesomeIcons.circleInfo, 'menu': Menu.SUPORTE},
+    {'label': 'Encerrar sessão', 'icon': FontAwesomeIcons.arrowRightFromBracket, 'menu': Menu.SAIR},
   ];
 
-  Widget buildListItem(BuildContext context, Menu menu,
-      {IconData? icon, String? label, String description = '', Function? callback}) {
+  Widget buildListItem(
+    BuildContext context,
+    Menu menu, {
+    IconData? icon,
+    String? label,
+    String description = '',
+    Function? callback,
+  }) {
     const textStyle = ApplicationTypography.labelProfilePage;
-    final iconData = Icon(icon, color: Colors.white);
+    final iconData = Icon(
+      icon,
+      color: Colors.white,
+      size: 20,
+    );
     final iconArrow = menu != Menu.SAIR ? const Icon(Icons.keyboard_arrow_right, color: Colors.white) : null;
     final titleText = Text(label ?? '', style: textStyle);
 
-    var subtitleText = const Text('');
-
-    if (description.isNotEmpty) {
-      subtitleText = Text(description, style: textStyle);
-    }
-
     return ListTile(
+      minLeadingWidth: 40,
       leading: iconData,
       title: titleText,
-      subtitle: subtitleText,
       trailing: iconArrow,
       onTap: () {
         _onTapMenuItem(context, menu);
@@ -106,7 +114,16 @@ class _ProfilePageState extends State<ProfilePage> {
       case Menu.CLIENTES:
         final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
         if (checkHasCompanySet) {
-          await Navigator.push(context, MaterialPageRoute(builder: (_) => ClientesList()));
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ClientFlowFactory.selectClient(
+                pageTitle: 'Clientes',
+                onSelected: _navigationClientDetail,
+              ),
+            ),
+          );
+          // await Navigator.pushNamed(context, ClientListViewController.route);
         } else {
           await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
         }
@@ -197,6 +214,15 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
+  void _navigationClientDetail(Cliente client) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ClienteDetail(cliente: client),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -208,37 +234,34 @@ class _ProfilePageState extends State<ProfilePage> {
         child: SafeArea(
           child: CustomScrollView(
             slivers: [
-              const SliverAppBar(
+              SliverAppBar(
                 elevation: 0,
-                expandedHeight: 200,
+                expandedHeight: 180,
                 automaticallyImplyLeading: false,
                 backgroundColor: ApplicationColors.transparent,
                 flexibleSpace: FlexibleSpaceBar(
-                  background: Padding(
-                    padding: EdgeInsets.only(top: 12),
-                    child: UserProfileWidget(expanded: true),
+                  background: UserProfileWidget(
+                    expanded: true,
+                    data: widget.data,
                   ),
                 ),
               ),
               SliverToBoxAdapter(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                  child: ListView.separated(
-                    shrinkWrap: true,
-                    itemCount: menuItens.length,
-                    physics: const NeverScrollableScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    itemBuilder: (BuildContext context, int index) {
-                      final item = menuItens[index];
-                      final Menu menu = item['menu'];
-                      final String label = item['label'];
-                      final IconData icon = item['icon'];
-                      final String description = item['description'] ?? '';
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: menuItens.length,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  itemBuilder: (BuildContext context, int index) {
+                    final item = menuItens[index];
+                    final Menu menu = item['menu'];
+                    final String label = item['label'];
+                    final IconData icon = item['icon'];
+                    final String description = item['description'] ?? '';
 
-                      return buildListItem(context, menu, icon: icon, label: label, description: description);
-                    },
-                    separatorBuilder: (BuildContext context, int index) => const Divider(),
-                  ),
+                    return buildListItem(context, menu, icon: icon, label: label, description: description);
+                  },
+                  separatorBuilder: (BuildContext context, int index) => const Divider(),
                 ),
               ),
             ],

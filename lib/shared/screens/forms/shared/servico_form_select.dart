@@ -134,14 +134,9 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   }
 
   Widget _buildFixedActionButton() {
-    return SizedBox(
-      width: MediaQuery.of(context).size.width,
-      height: MediaQuery.of(context).size.height * 0.12,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: MediaQuery.of(context).size.width * 0.05,
-          horizontal: MediaQuery.of(context).size.width * 0.05,
-        ),
+    return SafeArea(
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: RoundedButton(
           label: 'Continuar',
           onPressed: () {
