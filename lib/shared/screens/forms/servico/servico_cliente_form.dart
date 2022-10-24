@@ -21,6 +21,7 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
     return ClientFlowFactory.selectClient(
       pageTitle: 'Serviços',
       onSelected: onClienteSelected,
+      navigation: NavClientFlow.clientSelect,
     );
   }
 

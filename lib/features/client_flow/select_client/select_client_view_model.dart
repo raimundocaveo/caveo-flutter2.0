@@ -1,6 +1,7 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/models/cliente_model.dart';
+import '../client_flow_factory.dart';
 import '../components/client_list/client_list_view.dart';
 import '../components/client_list/client_list_view_model.dart';
 import '../use_cases/get_all_clients_use_case.dart';
@@ -18,8 +19,10 @@ class SelectClientViewModel extends SelectClientProtocol {
   final bool isEditMode;
 
   final GetAllClientsUseCaseProtocol getAllClientUseCase;
+  final NavClientFlow nav;
 
   SelectClientViewModel({
+    required this.nav,
     required this.isEditMode,
     required this.pageTitle,
     required this.l10n,
@@ -39,7 +42,13 @@ class SelectClientViewModel extends SelectClientProtocol {
 
   @override
   void didTapClient(Cliente client) {
-    isEditMode ? onPopNavigation?.call(client) : onClienteSelected?.call(client);
+    if (nav == NavClientFlow.clientDetail) {
+      onDetailsSelected?.call(client);
+    } else if (isEditMode) {
+      onPopNavigation?.call(client);
+    } else {
+      onClientSelected?.call(client);
+    }
   }
 
   @override

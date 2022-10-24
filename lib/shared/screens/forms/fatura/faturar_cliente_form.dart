@@ -26,6 +26,7 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
   Widget build(BuildContext context) {
     return ClientFlowFactory.selectClient(
       pageTitle: 'Faturar',
+      navigation: NavClientFlow.clientSelect,
       onSelected: (Cliente cliente) async => onClienteSelected(context, cliente),
     );
   }

@@ -23,9 +23,9 @@ class RoundedButton extends StatelessWidget {
     this.loading = false,
     this.flat = false,
     this.disabled = false,
-    this.flatColor = const Color(0xFFE9EEF6),
     this.flatBorderColor,
     this.flatTextColor,
+    this.flatColor = const Color(0xFFE9EEF6),
   });
 
   Widget buildLoading() {

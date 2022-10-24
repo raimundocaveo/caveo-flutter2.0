@@ -192,8 +192,9 @@ class ServicoReviewState extends State<ServicoReview> {
                   MaterialPageRoute(
                     builder: (context) => ClientFlowFactory.selectClient(
                       isEditMode: true,
-                      pageTitle: 'Serviços',
                       onSelected: (_) {},
+                      pageTitle: 'Serviços',
+                      navigation: NavClientFlow.clientSelect,
                     ),
                   ),
                 );

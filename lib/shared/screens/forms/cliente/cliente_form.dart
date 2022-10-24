@@ -10,11 +10,11 @@ import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../../support/utils/localize.dart';
 import '../../../components/cnpj_detalhes.dart';
+import '../../../components/toast.dart';
 import '../../../mixins/form_progress_wizard.dart';
 import '../../../models/cep_info_model.dart';
 import '../../../models/cliente_model.dart';
 import '../../../models/cnpj_info_model.dart';
-import '../../../repositories/query_parameters.dart';
 import '../../../services/cliente_service.dart';
 import '../../../services/ferramenta_service.dart';
 import '../../../utils/fieldset.dart';
@@ -175,7 +175,6 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   Future<void> onFormSubmit(BuildContext context) async {
     final cliente = Cliente();
     final service = Provider.of<ClienteService>(context, listen: false);
-    // final loadingBar = AlertUtils.notifyLoading(title: 'Aguarde', message: 'Cadastrando cliente');
 
     if (documento.length == 14) {
       cliente.importCNPJResult(cnpjInfo);
@@ -196,46 +195,23 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     cliente.complement = complemento;
     cliente.municipalRegistration = inscricaoMunicipal;
 
-    //  unawaited(loadingBar.show(context));
     try {
       final response = await service.create(cliente, autoCommit: true);
-      final filterParams = <String, dynamic>{};
-      final params = QueryParameters(params: filterParams);
+
       if (response.ok) {
-        setState(() {
-          // loadingBar.dismiss();
-        });
-        service.refresh(params: params);
         await EventTrigger.triggerEvent(event: Event.cadastrou_cliente);
-        await Future.delayed(const Duration(seconds: 1));
-        Navigator.pop(context);
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          ToastAlerts.successMessage(message: 'Cliente registrado com sucesso'),
+        );
+        Navigator.pop(context, true);
       }
     } on Exception catch (_) {
-      //   await loadingBar.dismiss();
-      // notifyFailure(context, 'Não foi possível cadastrar o cliente');
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts.failureMessage(message: 'Não foi possível cadastrar o cliente'),
+      );
     }
   }
-
-  // void notifyFailure(BuildContext context, String message) {
-  //   AlertUtils.notify(
-  //     context: context,
-  //     title: 'Erro',
-  //     message: message,
-  //     color: Theme.of(context).errorColor,
-  //     icon: Icons.error,
-  //     iconColor: Theme.of(context).errorColor,
-  //   );
-  // }
-
-  // void notifySuccess(BuildContext context) {
-  //   AlertUtils.notify(
-  //     context: context,
-  //     message: 'Cliente cadastrado.',
-  //     color: Theme.of(context).primaryColor,
-  //     icon: Icons.check,
-  //     iconColor: Theme.of(context).primaryColor,
-  //   );
-  // }
 
   @override
   Future<void> onStepSubmit(BuildContext context, {int? index}) async {

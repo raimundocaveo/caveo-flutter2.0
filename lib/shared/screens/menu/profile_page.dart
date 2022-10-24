@@ -12,7 +12,6 @@ import '../../../support/utils/event_trigger.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
-import '../../models/cliente_model.dart';
 import '../../models/myself_model.dart';
 import '../../providers/home_app_provider.dart';
 import '../../services/auth_service.dart';
@@ -21,7 +20,6 @@ import '../../utils/gradients.dart';
 import '../../utils/launch_url.dart';
 import '../auth/login.dart';
 import '../bank/bank_view.dart';
-import '../clientes/cliente_detail.dart';
 import '../forms/empresa/empresa_form.dart';
 import 'account_profile_page.dart';
 
@@ -119,8 +117,9 @@ class _ProfilePageState extends State<ProfilePage> {
             context,
             MaterialPageRoute(
               builder: (context) => ClientFlowFactory.selectClient(
+                navigation: NavClientFlow.clientDetail,
                 pageTitle: 'Clientes',
-                onSelected: _navigationClientDetail,
+                onSelected: (_) {},
               ),
             ),
           );
@@ -211,15 +210,6 @@ class _ProfilePageState extends State<ProfilePage> {
             ],
           )
         ],
-      ),
-    );
-  }
-
-  void _navigationClientDetail(Cliente client) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ClienteDetail(cliente: client),
       ),
     );
   }

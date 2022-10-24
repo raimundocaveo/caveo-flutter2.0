@@ -78,7 +78,6 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
               const SizedBox(height: 16),
               Expanded(
                 child: TabBarView(
-                  physics: const NeverScrollableScrollPhysics(),
                   controller: tabController,
                   children: [
                     ClientListView(

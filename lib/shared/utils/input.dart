@@ -67,9 +67,6 @@ class _ClearableInputState extends State<ClearableInput> {
       ),
       color: ApplicationColors.green,
       onPressed: () {
-        if (widget.onChange != null) {
-          widget.onCleared!();
-        }
         setState(() => {widget.controller.clear()});
         showCancel = false;
       },
