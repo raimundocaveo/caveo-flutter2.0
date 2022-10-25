@@ -34,7 +34,7 @@ class FaturaMainState extends State<FaturaMain> {
     CheckFunctions.bankInitialRegister(context);
     fetchPorMes = service.fetchPorMes();
     fetchRecentes = service.fetchRecentes();
-    EventTrigger.triggerEvent(event: Event.visualizou_notas_fiscais);
+    EventTrigger.triggerEvent(event: Event.visualizou_notas_fiscais_listagem);
     super.initState();
   }
 
