@@ -28,7 +28,7 @@ class TaxesFactory {
       updateTaxesStatusUseCase: updateTaxesStatusUseCase,
     );
 
-    return MonthTaxesViewController(viewModel: viewModel);
+    return MonthTaxesViewController(key: ValueKey(viewModel), viewModel: viewModel);
   }
 
   static StatefulWidget yearTaxes({required DateTime year}) {
@@ -51,6 +51,6 @@ class TaxesFactory {
       reissueTaxBillTicketUseCase: reissueTaxBillTicketUseCase,
     );
 
-    return TaxDetailsViewController(viewModel: viewModel);
+    return TaxDetailsViewController(key: ValueKey(viewModel), viewModel: viewModel);
   }
 }

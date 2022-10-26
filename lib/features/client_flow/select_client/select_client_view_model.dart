@@ -79,6 +79,7 @@ class SelectClientViewModel extends SelectClientProtocol {
   @override
   void updateTabIndex(int index) {
     _selectedIndex = index;
+    notifyListeners();
   }
 
   List<Cliente> get filteredByNameLegalPerson {
@@ -109,4 +110,7 @@ class SelectClientViewModel extends SelectClientProtocol {
   ClientListViewModelProtocol get naturalPersonListViewModel {
     return ClientListViewModel(clientList: filteredByNameNaturalPerson);
   }
+
+  @override
+  bool get isButton => _selectedIndex == 0;
 }

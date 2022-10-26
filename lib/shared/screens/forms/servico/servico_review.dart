@@ -158,7 +158,7 @@ class ServicoReviewState extends State<ServicoReview> {
       floatingActionButton: _buttonTypeHelper,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       content: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

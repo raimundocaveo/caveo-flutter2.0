@@ -179,7 +179,7 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
                       Expanded(child: _taxesListWidget),
                       const SizedBox(height: 16),
                       _buttonTaxAction,
-                      const SizedBox(height: 24),
+                      // const SizedBox(height: 24),
                     ],
                   ),
                 );

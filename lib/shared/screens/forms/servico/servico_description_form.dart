@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../support/components/continue_button.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/input_decoration_forms.dart';
 import '../../../components/form_view.dart';
+import '../../../components/rounded_button.dart';
 import '../../../components/suggestion_tag_area_widget.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/servico_model.dart';
@@ -149,7 +149,13 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           ],
         ),
       ),
-      floatingActionButton: ContinueButton(onPressed: submit),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: RoundedButton(
+          label: 'Continuar',
+          onPressed: submit,
+        ),
+      ),
       title: widget.title,
     );
   }
