@@ -8,6 +8,7 @@ import 'signature_view_controller.dart';
 class SignatureViewModel extends SignatureProtocol {
   String? _link;
   bool? _isLoading;
+  bool? _isSecondLoading;
 
   late WebViewController _webViewController;
 
@@ -33,6 +34,7 @@ class SignatureViewModel extends SignatureProtocol {
       success: (response) {
         _link = response.link;
         _changeLoadingStatus(false);
+        _isSecondLoading = true;
       },
       failure: (error) {
         onFailureGetLink?.call(error.description);
@@ -49,5 +51,18 @@ class SignatureViewModel extends SignatureProtocol {
   @override
   void runJavascript() {
     _webViewController.runJavascript(Constants.removeStripeHeaderScript);
+  }
+
+  @override
+  bool get isSecondLoading => _isSecondLoading ?? false;
+
+  @override
+  void changeSecondaryLoading() {
+    _webViewController.runJavascript(Constants.removeStripeHeaderScript).whenComplete(() {
+      _isSecondLoading = false;
+      Future.delayed(const Duration(milliseconds: 500), () {
+        notifyListeners();
+      });
+    });
   }
 }
