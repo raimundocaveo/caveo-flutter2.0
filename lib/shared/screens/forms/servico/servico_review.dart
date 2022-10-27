@@ -7,6 +7,7 @@ import '../../../../features/client_flow/client_flow_factory.dart';
 import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
+import '../../../../support/enums/nav_client_flow.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/event_trigger.dart';
@@ -191,10 +192,9 @@ class ServicoReviewState extends State<ServicoReview> {
                   context,
                   MaterialPageRoute(
                     builder: (context) => ClientFlowFactory.selectClient(
-                      isEditMode: true,
                       onSelected: (_) {},
                       pageTitle: 'Serviços',
-                      navigation: NavClientFlow.clientSelect,
+                      navigation: NavClientFlow.clientEdit,
                     ),
                   ),
                 );
