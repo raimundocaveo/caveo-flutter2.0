@@ -33,7 +33,7 @@ class BillingChartView extends StatelessWidget {
     if (viewModel.hasNotAmount) {
       return [
         PieChartSectionData(
-          radius: 15,
+          radius: 13,
           showTitle: false,
           color: ApplicationColors.lightGrey80,
         )
@@ -43,10 +43,10 @@ class BillingChartView extends StatelessWidget {
     if (viewModel.dataBilling.isNotEmpty) {
       return viewModel.dataBilling.map((value) {
         return PieChartSectionData(
-          radius: 15,
+          radius: 13,
           showTitle: false,
           value: value.amount,
-          color: _colorSection(value.status),
+          color: _colorSection(status: value.status, currentStatus: viewModel.currentInfo.status),
         );
       }).toList();
     }
@@ -133,9 +133,17 @@ class BillingChartView extends StatelessWidget {
     );
   }
 
-  Color _colorSection(BillingStatus status) {
-    if (status == BillingStatus.billed) return ApplicationColors.green;
+  Color _colorSection({BillingStatus? status, BillingStatus? currentStatus}) {
+    var color = ApplicationColors.green;
 
-    return ApplicationColors.yellow;
+    if (status != BillingStatus.billed) {
+      color = ApplicationColors.yellow;
+    }
+
+    if (currentStatus != status) {
+      color = color.withOpacity(0.5);
+    }
+
+    return color;
   }
 }
