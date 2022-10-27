@@ -21,7 +21,7 @@ class ClientFlowFactory {
       l10n: l10n,
       pageTitle: pageTitle ?? '',
       getAllClientUseCase: useCase,
-      nav: navigation ?? NavClientFlow.clientSelect,
+      navClientFlow: navigation ?? NavClientFlow.clientSelect,
     );
 
     return SelectClientViewController(

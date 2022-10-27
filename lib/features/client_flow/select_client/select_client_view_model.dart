@@ -18,10 +18,10 @@ class SelectClientViewModel extends SelectClientProtocol {
   final String pageTitle;
 
   final GetAllClientsUseCaseProtocol getAllClientUseCase;
-  final NavClientFlow nav;
+  final NavClientFlow navClientFlow;
 
   SelectClientViewModel({
-    required this.nav,
+    required this.navClientFlow,
     required this.pageTitle,
     required this.l10n,
     required this.getAllClientUseCase,
@@ -40,9 +40,9 @@ class SelectClientViewModel extends SelectClientProtocol {
 
   @override
   void didTapClient(Cliente client) {
-    if (nav == NavClientFlow.clientDetail) {
+    if (navClientFlow == NavClientFlow.clientDetail) {
       onDetailsSelected?.call(client);
-    } else if (nav == NavClientFlow.clientEdit) {
+    } else if (navClientFlow == NavClientFlow.clientEdit) {
       onPopNavigation?.call(client);
     } else {
       onClientSelected?.call(client);
