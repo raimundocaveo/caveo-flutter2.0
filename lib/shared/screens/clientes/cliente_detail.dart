@@ -107,7 +107,6 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
         ToastAlerts.successMessage(message: 'Cliente removido com sucesso'),
       );
       Navigator.pop(context, true);
-      setState(() {});
     } on Exception catch (_) {
       ScaffoldMessenger.of(context).showSnackBar(
         ToastAlerts.failureMessage(message: 'Falha ao remover cliente'),

@@ -6,6 +6,7 @@ import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
+import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -119,7 +120,6 @@ class _ProfilePageState extends State<ProfilePage> {
               builder: (context) => ClientFlowFactory.selectClient(
                 navigation: NavClientFlow.clientDetail,
                 pageTitle: 'Clientes',
-                onSelected: (_) {},
               ),
             ),
           );
