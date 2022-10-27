@@ -1,20 +1,49 @@
-import 'package:flutter/material.dart';
-
 import '../../../models/graphic.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/double_formatter.dart';
-import '../../../support/styles/application_colors.dart';
-import '../../../support/utils/localize.dart';
 import '../uses_case/billing_chart_use_case.dart';
 import 'billing_chart_view_controller.dart';
 
 class BillingChartViewModel extends BillingChartProtocol {
   bool _isLoading = false;
+  bool _isVisible = true;
+  BillingChart? _currentData;
+  int _currentIndexSection = 1;
   List<BillingChart>? _graphicMonth;
   final DateTime _month = DateTime.now();
   final BillingChartUseCaseProtocol useCase;
 
   BillingChartViewModel({required this.useCase});
+
+  @override
+  List<BillingChart> get dataBilling => _graphicMonth!;
+
+  @override
+  BillingChart get currentInfo => _currentData ?? _graphicMonth![1];
+
+  @override
+  bool get isVisible => _isVisible;
+
+  @override
+  String get getAmount {
+    return _currentData?.amount.toMoney() ?? _graphicMonth![1].amount.toMoney();
+  }
+
+  @override
+  String get currentDate => DateFormatUtils.yM(_month.toIso8601String())!;
+
+  @override
+  void refresh() {
+    getInvoicing();
+  }
+
+  @override
+  bool isLoading() {
+    return _isLoading;
+  }
+
+  @override
+  bool get hasNotAmount => _graphicMonth![1].amount == 0 && _graphicMonth![1].amount == 0;
 
   @override
   void getInvoicing() {
@@ -35,39 +64,26 @@ class BillingChartViewModel extends BillingChartProtocol {
     );
   }
 
-  @override
-  String getAmount(int index) {
-    return _graphicMonth![index].amount.toMoney();
-  }
-
-  @override
-  String currentDate() {
-    return DateFormatUtils.yM(_month.toIso8601String())!;
-  }
-
-  @override
-  void refresh() {
-    getInvoicing();
-  }
-
-  @override
-  bool isLoading() {
-    return _isLoading;
-  }
-
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
   }
 
   @override
-  Map<String, double> get dataMap {
-    final l10n = Localize.instance.l10n;
-    return {l10n.billedLabel: _graphicMonth![1].amount, l10n.notBilledLabel: _graphicMonth![0].amount};
+  void didTapSectionChart(int index) {
+    _currentData = _graphicMonth![index];
+    _animationDescriptionWithDelay(index);
+    _currentIndexSection = index;
   }
 
-  @override
-  List<Color> get listColors {
-    return [ApplicationColors.green, ApplicationColors.yellow];
+  void _animationDescriptionWithDelay(int index) {
+    if (_currentIndexSection != index) {
+      _isVisible = false;
+      notifyListeners();
+      Future.delayed(const Duration(milliseconds: 200)).then((value) {
+        _isVisible = true;
+        notifyListeners();
+      });
+    }
   }
 }

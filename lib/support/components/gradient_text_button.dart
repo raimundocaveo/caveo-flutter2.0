@@ -27,9 +27,10 @@ class GradientTextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
+    return Flexible(
       child: TextButton(
         style: TextButton.styleFrom(
+          elevation: 1,
           padding: const EdgeInsets.all(0.0),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
         ),
@@ -47,33 +48,36 @@ class GradientTextButton extends StatelessWidget {
             ),
             borderRadius: BorderRadius.all(Radius.circular(8.0)),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Stack(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: Icon(
-                        icon,
-                        size: 48.0,
-                        color: ApplicationColors.backgroundColor,
+          child: SizedBox(
+            height: 130,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Stack(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Icon(
+                          icon,
+                          size: 48.0,
+                          color: ApplicationColors.backgroundColor,
+                        ),
                       ),
                     ),
-                  ),
-                  _taxesCount,
-                ],
-              ),
-              Align(
-                alignment: Alignment.bottomLeft,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-                  child: Text(description ?? '', style: ApplicationTypography.subtitleLight),
+                    _taxesCount,
+                  ],
                 ),
-              ),
-            ],
+                Align(
+                  alignment: Alignment.bottomLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                    child: Text(description ?? '', style: ApplicationTypography.subtitleLight),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
