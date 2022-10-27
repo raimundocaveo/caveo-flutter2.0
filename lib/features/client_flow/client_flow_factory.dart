@@ -33,7 +33,7 @@ class ClientFlowFactory {
     return SelectClientViewController(
       key: ValueKey(viewModel),
       viewModel: viewModel,
-      onSelected: onSelected!,
+      onSelected: onSelected ?? (_) {},
     );
   }
 }

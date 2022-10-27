@@ -78,11 +78,11 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => ClienteDetail(cliente: client),
+          builder: (_) => ClienteDetail(cliente: client),
         ),
       ).then(
-        (value) {
-          if (value) widget.viewModel.getAllClients();
+        (hasNewData) {
+          if (hasNewData) widget.viewModel.getAllClients();
         },
       );
     };
@@ -108,8 +108,8 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
           builder: (_) => ClienteForm(isJuridicalPerson: isLegalPerson),
         ),
       ).then(
-        (value) {
-          if (value) widget.viewModel.getAllClients();
+        (hasNewData) {
+          if (hasNewData) widget.viewModel.getAllClients();
         },
       );
     };

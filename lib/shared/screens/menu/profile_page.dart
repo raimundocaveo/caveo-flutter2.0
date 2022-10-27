@@ -119,7 +119,6 @@ class _ProfilePageState extends State<ProfilePage> {
               builder: (context) => ClientFlowFactory.selectClient(
                 navigation: NavClientFlow.clientDetail,
                 pageTitle: 'Clientes',
-                onSelected: (_) {},
               ),
             ),
           );
