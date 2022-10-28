@@ -42,8 +42,12 @@ class BillingChartViewModel extends BillingChartProtocol {
     return _isLoading;
   }
 
+  double get requestedBillingAmount => _graphicMonth![0].amount;
+
+  double get billedBillingAmount => _graphicMonth![1].amount;
+
   @override
-  bool get hasNotAmount => _graphicMonth![1].amount == 0 && _graphicMonth![1].amount == 0;
+  bool get hasNotAmount => requestedBillingAmount == 0 && billedBillingAmount == 0;
 
   @override
   void getInvoicing() {

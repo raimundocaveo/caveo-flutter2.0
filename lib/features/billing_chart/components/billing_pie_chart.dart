@@ -16,17 +16,7 @@ class BillingPieChart extends StatelessWidget {
         child: PieChart(
           PieChartData(
             pieTouchData: PieTouchData(
-              touchCallback: (__, response) {
-                var touchedIndex = 0;
-                if (response?.touchedSection == null) {
-                  touchedIndex = 0;
-                  return;
-                }
-                touchedIndex = response!.touchedSection!.touchedSectionIndex;
-                if (touchedIndex >= 0) {
-                  onTap(touchedIndex);
-                }
-              },
+              touchCallback: _touchCallback,
             ),
             sectionsSpace: 8,
             sections: sections,
@@ -34,5 +24,17 @@ class BillingPieChart extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void _touchCallback(FlTouchEvent event, PieTouchResponse? response) {
+    var touchedIndex = 0;
+    if (response?.touchedSection == null) {
+      touchedIndex = 0;
+      return;
+    }
+    touchedIndex = response!.touchedSection!.touchedSectionIndex;
+    if (touchedIndex >= 0) {
+      onTap(touchedIndex);
+    }
   }
 }
