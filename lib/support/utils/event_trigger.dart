@@ -7,9 +7,11 @@ enum Event {
   //Gerais
   login,
   inicio,
-  visualizou_recuperar_senha,
+  atualizou_grafico,
   compartilhou_wallet,
+  visualizou_documentos,
   visualizou_balanco_mensal,
+  visualizou_recuperar_senha,
   visualizou_progresso_situacao_cadastro,
   //Clientes
   excluiu_cliente,
@@ -33,12 +35,14 @@ enum Event {
   tentou_cancelar_nota_fiscal,
   visualizou_detalhe_nota_fiscal,
   cancelou_solicitacao_nota_fiscal,
+  visualizou_notas_fiscais_listagem,
   //Servico
   editou_servico,
   excluiu_servico,
   adicionou_servico,
   visualizou_servicos,
   visualizou_detalhe_servico,
+  visualizou_servicos_listagem,
   //Calendário
   visualizou_calendario
 }

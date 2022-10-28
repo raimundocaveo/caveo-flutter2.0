@@ -26,7 +26,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
   @override
   void initState() {
     CheckFunctions.logoutUserIfNotAuthenticated(context);
-    EventTrigger.triggerEvent(event: Event.visualizou_servicos);
+    EventTrigger.triggerEvent(event: Event.visualizou_servicos_listagem);
     super.initState();
   }
 
