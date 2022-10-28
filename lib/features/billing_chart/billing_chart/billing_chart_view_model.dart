@@ -4,6 +4,7 @@ import '../../../models/graphic.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/styles/application_colors.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../uses_case/billing_chart_use_case.dart';
 import 'billing_chart_view_controller.dart';
@@ -48,6 +49,7 @@ class BillingChartViewModel extends BillingChartProtocol {
   @override
   void refresh() {
     getInvoicing();
+    EventTrigger.triggerEvent(event: Event.atualizou_grafico);
   }
 
   @override
