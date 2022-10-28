@@ -42,6 +42,7 @@ class GradientButton extends StatelessWidget {
           Expanded(
             child: TextButton(
               style: TextButton.styleFrom(
+                elevation: 5,
                 foregroundColor: Colors.black,
                 textStyle: ApplicationTypography.labelLightButton,
                 shape: RoundedRectangleBorder(

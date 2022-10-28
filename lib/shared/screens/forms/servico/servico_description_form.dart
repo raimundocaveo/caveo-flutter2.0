@@ -56,7 +56,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
   @override
   Widget build(BuildContext context) {
     return FormView(
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       pageTitle: 'Serviços',
       content: Expanded(
         child: Column(

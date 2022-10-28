@@ -51,7 +51,7 @@ class Servico extends Model {
   });
 
   String get dataFormatada {
-    return DateFormatUtils.yMMMMd(data!)!;
+    return DateFormatUtils.yMMMMd(data ?? '') ?? '';
   }
 
   Servico.fromJson(Map<String, dynamic> json) {

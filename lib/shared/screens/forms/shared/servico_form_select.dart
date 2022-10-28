@@ -42,7 +42,7 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
     final childWidget = widget.child ?? Container();
     return FormView(
       pageTitle: widget.pageTitle!,
-      floatingActionButton: _buildFloatingActionButton(context),
+      floatingActionButton: _buildFixedActionButton(),
       floatingActionButtonLocation: widget.floatingActionButtonLocation ?? FloatingActionButtonLocation.centerFloat,
       content: Consumer<ServicoPorStatusService>(
         builder: (_, service, child) {
@@ -52,7 +52,6 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
               children: [
                 childWidget,
                 Expanded(child: listBuilder(service)),
-                _buildFixedActionButton(),
               ],
             ),
           );
@@ -104,9 +103,14 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
       padding: const EdgeInsets.only(top: 2.0),
       child: ListView.separated(
         separatorBuilder: (_, __) => const Divider(),
-        itemCount: items!.length,
+        itemCount: items!.length + 1,
         itemBuilder: (BuildContext context, int index) {
+          if (index == items.length) {
+            return const SizedBox(height: 80);
+          }
+
           final servico = items[index];
+
           return ServicoCheckboxButton(
             checked: servico.selected!,
             servico: servico,

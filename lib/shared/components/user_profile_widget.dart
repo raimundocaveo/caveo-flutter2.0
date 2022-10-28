@@ -247,19 +247,21 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<Myself>(
-      future: widget.data,
-      builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
-        if (snapshot.hasData) {
-          return _headerWidget(snapshot.data!);
-        }
-        if (snapshot.hasError) {
-          return const Center(
-            child: Text('Tente novamente mais tarde', style: ApplicationTypography.titleName),
-          );
-        }
-        return const SizedBox();
-      },
+    return SafeArea(
+      child: FutureBuilder<Myself>(
+        future: widget.data,
+        builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
+          if (snapshot.hasData) {
+            return _headerWidget(snapshot.data!);
+          }
+          if (snapshot.hasError) {
+            return const Center(
+              child: Text('Tente novamente mais tarde', style: ApplicationTypography.titleName),
+            );
+          }
+          return const SizedBox();
+        },
+      ),
     );
   }
 }
