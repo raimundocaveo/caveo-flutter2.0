@@ -46,6 +46,12 @@ class ServicoReviewState extends State<ServicoReview> {
   bool editMode = false;
   bool submitProgress = false;
 
+  @override
+  void initState() {
+    EventTrigger.triggerEvent(event: Event.visualizou_detalhe_servico);
+    super.initState();
+  }
+
   Widget get _buttonTypeHelper {
     if (editMode) {
       return ContinueButton(

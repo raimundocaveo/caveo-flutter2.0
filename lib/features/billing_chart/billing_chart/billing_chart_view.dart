@@ -118,7 +118,7 @@ class BillingChartView extends StatelessWidget {
                         color: ApplicationColors.green,
                       ),
                       Legend(
-                        label: 'Solicitados',
+                        label: l10n.requestedLabel,
                         onTap: () => viewModel.didTapSectionChart(0),
                         color: ApplicationColors.yellow,
                       ),

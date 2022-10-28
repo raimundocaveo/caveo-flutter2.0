@@ -1,6 +1,7 @@
 import '../../../models/graphic.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../uses_case/billing_chart_use_case.dart';
 import 'billing_chart_view_controller.dart';
 
@@ -34,6 +35,7 @@ class BillingChartViewModel extends BillingChartProtocol {
 
   @override
   void refresh() {
+    EventTrigger.triggerEvent(event: Event.atualizou_grafico);
     getInvoicing();
   }
 
@@ -42,8 +44,12 @@ class BillingChartViewModel extends BillingChartProtocol {
     return _isLoading;
   }
 
+  double get requestedBillingAmount => _graphicMonth![0].amount;
+
+  double get billedBillingAmount => _graphicMonth![1].amount;
+
   @override
-  bool get hasNotAmount => _graphicMonth![1].amount == 0 && _graphicMonth![1].amount == 0;
+  bool get hasNotAmount => requestedBillingAmount == 0 && billedBillingAmount == 0;
 
   @override
   void getInvoicing() {
