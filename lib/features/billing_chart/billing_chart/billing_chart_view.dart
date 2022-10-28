@@ -1,21 +1,27 @@
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:pie_chart/pie_chart.dart';
 
+import '../../../models/graphic.dart';
 import '../../../support/components/legend.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../components/billing_description_animated.dart';
+import '../components/billing_pie_chart.dart';
 import 'billing_chart_view_controller.dart';
 
 abstract class BillingChartViewModeProtocol with ChangeNotifier {
   void refresh();
   bool isLoading();
-  String currentDate();
-  String getAmount(int index);
-  List<Color> get listColors;
-  Map<String, double> get dataMap;
+  bool get isVisible;
+  String get getAmount;
+  bool get hasNotAmount;
+  String get currentDate;
+  BillingChart get currentInfo;
+  void didTapSectionChart(int index);
+  List<BillingChart> get dataBilling;
 }
 
 class BillingChartView extends StatelessWidget {
@@ -23,16 +29,36 @@ class BillingChartView extends StatelessWidget {
 
   const BillingChartView({super.key, required this.viewModel});
 
+  List<PieChartSectionData>? get _sectionsChart {
+    if (viewModel.hasNotAmount) {
+      return [
+        PieChartSectionData(
+          radius: 13,
+          showTitle: false,
+          color: ApplicationColors.lightGrey80,
+        )
+      ];
+    }
+
+    if (viewModel.dataBilling.isNotEmpty) {
+      return viewModel.dataBilling.map((value) {
+        return PieChartSectionData(
+          radius: 13,
+          showTitle: false,
+          value: value.amount,
+          color: _colorSection(status: value.status, currentStatus: viewModel.currentInfo.status),
+        );
+      }).toList();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
     return Expanded(
-      flex: 7,
       child: Card(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
         child: AnimatedBuilder(
           animation: viewModel,
           builder: (_, __) {
@@ -55,7 +81,7 @@ class BillingChartView extends StatelessWidget {
                             child: const Icon(Icons.refresh, color: ApplicationColors.baseBlue01, size: 16),
                           ),
                           const SizedBox(width: 8),
-                          Text(viewModel.currentDate(), style: ApplicationTypography.segoeSemiBoldBlue14),
+                          Text(viewModel.currentDate, style: ApplicationTypography.segoeSemiBoldBlue14),
                         ],
                       )
                     ],
@@ -64,55 +90,38 @@ class BillingChartView extends StatelessWidget {
                 Stack(
                   alignment: Alignment.center,
                   children: [
+                    BillingPieChart(
+                      onTap: viewModel.didTapSectionChart,
+                      sections: _sectionsChart,
+                    ),
                     Column(
                       children: [
                         const Image(image: AssetImage(Constants.imCardPath)),
                         const SizedBox(height: 20),
-                        Text(
-                          viewModel.getAmount(1),
-                          style: ApplicationTypography.segoeSemiBoldDarkGray(22),
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          l10n.billedLabel,
-                          style: ApplicationTypography.segoeSemiBoldGray(16),
+                        BillingDescriptionAnimated(
+                          amount: viewModel.getAmount,
+                          isVisible: viewModel.isVisible,
+                          status: viewModel.currentInfo.status,
                         ),
                       ],
-                    ),
-                    PieChart(
-                      chartRadius: 250,
-                      ringStrokeWidth: 15,
-                      chartLegendSpacing: 20,
-                      initialAngleInDegree: 90,
-                      chartType: ChartType.ring,
-                      dataMap: viewModel.dataMap,
-                      colorList: viewModel.listColors,
-                      animationDuration: const Duration(seconds: 2),
-                      emptyColor: ApplicationColors.waterGray02,
-                      legendOptions: const LegendOptions(
-                        showLegends: false,
-                        showLegendsInRow: true,
-                      ),
-                      chartValuesOptions: const ChartValuesOptions(
-                        decimalPlaces: 2,
-                        showChartValues: false,
-                        chartValueBackgroundColor: Colors.white,
-                      ),
                     ),
                   ],
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(5.0),
+                  padding: const EdgeInsets.all(12),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      const Legend(color: ApplicationColors.green),
-                      const SizedBox(width: 8),
-                      Text(l10n.billedLabel),
-                      const SizedBox(width: 8),
-                      const Legend(color: ApplicationColors.yellow),
-                      const SizedBox(width: 8),
-                      Text(l10n.notBilledLabel)
+                      Legend(
+                        label: l10n.billedLabel,
+                        onTap: () => viewModel.didTapSectionChart(1),
+                        color: ApplicationColors.green,
+                      ),
+                      Legend(
+                        label: l10n.requestedLabel,
+                        onTap: () => viewModel.didTapSectionChart(0),
+                        color: ApplicationColors.yellow,
+                      ),
                     ],
                   ),
                 ),
@@ -122,5 +131,19 @@ class BillingChartView extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Color _colorSection({BillingStatus? status, BillingStatus? currentStatus}) {
+    var color = ApplicationColors.green;
+
+    if (status != BillingStatus.billed) {
+      color = ApplicationColors.yellow;
+    }
+
+    if (currentStatus != status) {
+      color = color.withOpacity(0.5);
+    }
+
+    return color;
   }
 }

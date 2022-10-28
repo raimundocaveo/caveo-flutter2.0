@@ -72,85 +72,71 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               ),
             ),
           ),
-          Column(children: [
-            Expanded(
-              child: Container(
-                padding:
-                    EdgeInsets.only(left: 24.0, right: 24.0, top: MediaQuery.of(context).padding.top + 5, bottom: 30),
-                child: Column(
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+            child: Column(
+              children: [
+                InkWell(
+                  child: UserProfileWidget(expanded: false, data: data),
+                  onTap: () {
+                    SubscriptionManage.stepPage(context);
+                    Navigator.pushNamed(context, ProfilePage.route, arguments: data);
+                    CheckFunctions.logoutUserIfNotAuthenticated(context);
+                  },
+                ),
+                const SizedBox(height: 20.0),
+                billingChartWidget!,
+                const SizedBox(height: 20.0),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    InkWell(
-                      child: UserProfileWidget(
-                        expanded: false,
-                        data: data,
-                      ),
-                      onTap: () {
+                    GradientTextButton(
+                      icon: CaveoIcons.servicos,
+                      description: 'Serviços',
+                      onPressed: () async {
                         SubscriptionManage.stepPage(context);
-                        Navigator.pushNamed(context, ProfilePage.route, arguments: data);
-                        CheckFunctions.logoutUserIfNotAuthenticated(context);
+                        final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                        if (checkHasCompanySet) {
+                          await Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicosMain()));
+                        } else {
+                          await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
+                        }
                       },
                     ),
-                    const SizedBox(height: 5.0),
-                    billingChartWidget!,
-                    const SizedBox(height: 20.0),
-                    Expanded(
-                      flex: 2,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          GradientTextButton(
-                            icon: CaveoIcons.servicos,
-                            description: 'Serviços',
-                            onPressed: () async {
-                              SubscriptionManage.stepPage(context);
-                              final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
-                              if (checkHasCompanySet) {
-                                await Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicosMain()));
-                              } else {
-                                await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
-                              }
-                            },
-                          ),
-                          const SizedBox(width: 16),
-                          GradientTextButton(
-                              icon: CaveoIcons.faturar,
-                              description: 'Notas Fiscais',
-                              onPressed: () async {
-                                SubscriptionManage.stepPage(context);
-                                final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
-                                if (checkHasCompanySet) {
-                                  await Navigator.push(
-                                      context, MaterialPageRoute(builder: (context) => const FaturaMain()));
-                                } else {
-                                  await Navigator.push(
-                                      context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
-                                }
-                              }),
-                          const SizedBox(width: 16),
-                          GradientTextButton(
-                            icon: CaveoIcons.tributos,
-                            description: 'Impostos',
-                            taxesCount: true,
-                            onPressed: () async {
-                              SubscriptionManage.stepPage(context);
-                              final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                    const SizedBox(width: 16),
+                    GradientTextButton(
+                        icon: CaveoIcons.faturar,
+                        description: 'Notas Fiscais',
+                        onPressed: () async {
+                          SubscriptionManage.stepPage(context);
+                          final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                          if (checkHasCompanySet) {
+                            await Navigator.push(context, MaterialPageRoute(builder: (context) => const FaturaMain()));
+                          } else {
+                            await Navigator.push(context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
+                          }
+                        }),
+                    const SizedBox(width: 16),
+                    GradientTextButton(
+                      icon: CaveoIcons.tributos,
+                      description: 'Impostos',
+                      taxesCount: true,
+                      onPressed: () async {
+                        SubscriptionManage.stepPage(context);
+                        final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
 
-                              if (checkHasCompanySet) {
-                                await Navigator.pushNamed(context, MonthTaxesViewController.route);
-                              } else {
-                                await Navigator.push(
-                                    context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
-                              }
-                            },
-                          ),
-                        ],
-                      ),
-                    )
+                        if (checkHasCompanySet) {
+                          await Navigator.pushNamed(context, MonthTaxesViewController.route);
+                        } else {
+                          await Navigator.push(context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
+                        }
+                      },
+                    ),
                   ],
                 ),
-              ),
+              ],
             ),
-          ]),
+          ),
         ],
       ),
     );

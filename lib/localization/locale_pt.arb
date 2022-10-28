@@ -67,5 +67,7 @@
   "notBilledLabel": "Não Faturados",
   "legalPersonLabel" : "Pessoa Jurídica",
   "naturalPersonLabel" : "Pessoa Física",
-  "billedLabel": "Faturados"
+  "billedLabel": "Faturados",
+  "requestedLabel": "Solicidados"
+
 }
