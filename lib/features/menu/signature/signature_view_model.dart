@@ -11,7 +11,6 @@ class SignatureViewModel extends SignatureProtocol {
   bool? _isSecondLoading;
 
   late WebViewController _webViewController;
-
   final GetLinkSignatureUseCaseProtocol getLinkSignatureUseCase;
 
   SignatureViewModel({required this.getLinkSignatureUseCase});
@@ -23,6 +22,9 @@ class SignatureViewModel extends SignatureProtocol {
   bool get isLoading => _isLoading ?? false;
 
   @override
+  bool get isSecondLoading => _isSecondLoading ?? false;
+
+  @override
   void updateWebViewController(WebViewController controller) {
     _webViewController = controller;
   }
@@ -31,8 +33,8 @@ class SignatureViewModel extends SignatureProtocol {
   void getLinkWebView() {
     _changeLoadingStatus(true);
     getLinkSignatureUseCase.execute(
-      success: (response) {
-        _link = response.link;
+      success: (message) {
+        _link = message.link;
         _changeLoadingStatus(false);
         _isSecondLoading = true;
       },
@@ -52,9 +54,6 @@ class SignatureViewModel extends SignatureProtocol {
   void runJavascript() {
     _webViewController.runJavascript(Constants.removeStripeHeaderScript);
   }
-
-  @override
-  bool get isSecondLoading => _isSecondLoading ?? false;
 
   @override
   void changeSecondaryLoading() {

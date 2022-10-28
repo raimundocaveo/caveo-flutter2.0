@@ -8,11 +8,11 @@ import '../../../support/utils/localize.dart';
 
 abstract class SignatureViewModelProtocol extends ChangeNotifier {
   bool get isLoading;
+  String get linkStripe;
   bool get isSecondLoading;
 
-  String get linkStripe;
-  void changeSecondaryLoading();
   void runJavascript();
+  void changeSecondaryLoading();
   void updateWebViewController(WebViewController controller);
 }
 
