@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
+import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 import 'gradient_button.dart';
 
@@ -23,9 +24,9 @@ class RoundedButton extends StatelessWidget {
     this.loading = false,
     this.flat = false,
     this.disabled = false,
-    this.flatColor = const Color(0xFFE9EEF6),
     this.flatBorderColor,
     this.flatTextColor,
+    this.flatColor = const Color(0xFFE9EEF6),
   });
 
   Widget buildLoading() {
@@ -64,16 +65,19 @@ class RoundedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GradientButton(
-      disabled: disabled,
-      flat: flat,
-      flatColor: flatColor,
-      flatBorderColor: flatBorderColor ?? Colors.red,
-      borderRadius: BorderRadius.circular(32.0),
-      startColor: Theme.of(context).primaryColor,
-      endColor: Theme.of(context).colorScheme.secondary,
-      onPressed: onPressed!,
-      child: loading ? buildLoading() : buildContent(context),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: GradientButton(
+        disabled: disabled,
+        flat: flat,
+        flatColor: flatColor,
+        flatBorderColor: flatBorderColor ?? ApplicationColors.baseBlue01,
+        borderRadius: BorderRadius.circular(32.0),
+        startColor: Theme.of(context).primaryColor,
+        endColor: Theme.of(context).colorScheme.secondary,
+        onPressed: onPressed!,
+        child: loading ? buildLoading() : buildContent(context),
+      ),
     );
   }
 }

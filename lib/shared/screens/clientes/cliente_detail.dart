@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/detail_row.dart';
+import '../../components/toast.dart';
 import '../../models/cliente_model.dart';
-import '../../repositories/query_parameters.dart';
 import '../../services/cliente_service.dart';
 import '../../utils/cnpj.dart';
 import '../../utils/cpf.dart';
@@ -90,6 +89,7 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
           textButtonConfirm: 'Deletar',
           subtitle: 'Deseja realmente deletar cliente ?',
           onPressed: () async {
+            Navigator.pop(context, true);
             await _deleteCliente(service);
           },
         );
@@ -99,22 +99,18 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
   }
 
   Future<void> _deleteCliente(ClienteService service) async {
-    await service.delete(widget.cliente.id!);
+    try {
+      await service.delete(widget.cliente.id!);
+      await EventTrigger.triggerEvent(event: Event.excluiu_cliente);
 
-    final filterParams = <String, dynamic>{};
-    final params = QueryParameters(params: filterParams);
-    service.refresh(params: params);
-    await EventTrigger.triggerEvent(event: Event.excluiu_cliente);
-    await Future.delayed(const Duration(seconds: 1));
-
-    await Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ClientFlowFactory.selectClient(
-          pageTitle: 'Clientes',
-        ),
-      ),
-      (r) => r.isFirst,
-    );
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts.successMessage(message: 'Cliente removido com sucesso'),
+      );
+      Navigator.pop(context, true);
+    } on Exception catch (_) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts.failureMessage(message: 'Falha ao remover cliente'),
+      );
+    }
   }
 }

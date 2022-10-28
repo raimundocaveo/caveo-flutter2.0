@@ -157,7 +157,7 @@ class FaturaMainState extends State<FaturaMain> {
 
   Widget _buildFixedActionButton() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      margin: const EdgeInsets.symmetric(horizontal: 20),
       child: RoundedButton(
         label: 'Faturar',
         onPressed: () {

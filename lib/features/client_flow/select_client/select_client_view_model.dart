@@ -1,6 +1,7 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/models/cliente_model.dart';
+import '../../../support/enums/nav_client_flow.dart';
 import '../components/client_list/client_list_view.dart';
 import '../components/client_list/client_list_view_model.dart';
 import '../use_cases/get_all_clients_use_case.dart';
@@ -15,12 +16,12 @@ class SelectClientViewModel extends SelectClientProtocol {
 
   final Localization l10n;
   final String pageTitle;
-  final bool isEditMode;
 
   final GetAllClientsUseCaseProtocol getAllClientUseCase;
+  final NavClientFlow navClientFlow;
 
   SelectClientViewModel({
-    required this.isEditMode,
+    required this.navClientFlow,
     required this.pageTitle,
     required this.l10n,
     required this.getAllClientUseCase,
@@ -39,7 +40,13 @@ class SelectClientViewModel extends SelectClientProtocol {
 
   @override
   void didTapClient(Cliente client) {
-    isEditMode ? onPopNavigation?.call(client) : onClienteSelected?.call(client);
+    if (navClientFlow == NavClientFlow.clientDetail) {
+      onDetailsSelected?.call(client);
+    } else if (navClientFlow == NavClientFlow.clientEdit) {
+      onPopNavigation?.call(client);
+    } else {
+      onClientSelected?.call(client);
+    }
   }
 
   @override
@@ -70,6 +77,7 @@ class SelectClientViewModel extends SelectClientProtocol {
   @override
   void updateTabIndex(int index) {
     _selectedIndex = index;
+    notifyListeners();
   }
 
   List<Cliente> get filteredByNameLegalPerson {
@@ -100,4 +108,7 @@ class SelectClientViewModel extends SelectClientProtocol {
   ClientListViewModelProtocol get naturalPersonListViewModel {
     return ClientListViewModel(clientList: filteredByNameNaturalPerson);
   }
+
+  @override
+  bool get isButton => _selectedIndex == 0;
 }

@@ -96,7 +96,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
 
   Widget _buildContinueButton(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(left: 25, right: 25, bottom: 25, top: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: RoundedButton(
         label: 'Cadastrar Plantão',
         onPressed: () {

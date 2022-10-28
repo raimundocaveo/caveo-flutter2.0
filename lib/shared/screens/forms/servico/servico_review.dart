@@ -7,6 +7,7 @@ import '../../../../features/client_flow/client_flow_factory.dart';
 import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
+import '../../../../support/enums/nav_client_flow.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/event_trigger.dart';
@@ -164,7 +165,7 @@ class ServicoReviewState extends State<ServicoReview> {
       floatingActionButton: _buttonTypeHelper,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       content: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -197,9 +198,9 @@ class ServicoReviewState extends State<ServicoReview> {
                   context,
                   MaterialPageRoute(
                     builder: (context) => ClientFlowFactory.selectClient(
-                      isEditMode: true,
-                      pageTitle: 'Serviços',
                       onSelected: (_) {},
+                      pageTitle: 'Serviços',
+                      navigation: NavClientFlow.clientEdit,
                     ),
                   ),
                 );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/components/default_scroll_view.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../components/gradient_button.dart';
 import '../../components/page_indicator.dart';
@@ -106,23 +107,30 @@ class OnboardingState extends State<Onboarding> {
   }
 
   Widget buildOnboardingPage(BuildContext context, String imagePath, String title, String body) {
-    return Column(
-      children: <Widget>[
-        AspectRatio(
-          aspectRatio: 0.82,
-          child: Image(image: AssetImage(imagePath)),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Text(title, style: ApplicationTypography.titleLogin.copyWith(fontSize: 20)),
-              const SizedBox(height: 16),
-              Text(body, textAlign: TextAlign.center, style: ApplicationTypography.labelReviews)
-            ],
+    return DefaultScrollView(
+      child: Column(
+        children: [
+          AspectRatio(
+            aspectRatio: 1.1,
+            child: Image(image: AssetImage(imagePath)),
           ),
-        ),
-      ],
+          const Spacer(),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Text(
+                  title,
+                  style: ApplicationTypography.titleLogin.copyWith(fontSize: 20),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                Text(body, textAlign: TextAlign.center, style: ApplicationTypography.labelReviews)
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 

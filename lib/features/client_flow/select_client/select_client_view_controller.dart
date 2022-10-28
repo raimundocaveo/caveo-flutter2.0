@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/cliente_model.dart';
+import '../../../shared/screens/clientes/cliente_detail.dart';
 import '../../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -12,7 +13,9 @@ abstract class SelectClientProtocol extends SelectClientViewModelProtocol {
   void updateTabIndex(int index);
   void Function(bool)? onTapAddClient;
   void Function(Cliente client)? onPopNavigation;
-  void Function(Cliente client)? onClienteSelected;
+  void Function(Cliente client)? onClientSelected;
+  void Function(Cliente client)? onDetailsSelected;
+
   void Function(String error)? onFailureGetAllClients;
 }
 
@@ -67,8 +70,21 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
   }
 
   void _bind() {
-    widget.viewModel.onClienteSelected = (client) {
+    widget.viewModel.onClientSelected = (client) {
       widget.onSelected(client);
+    };
+
+    widget.viewModel.onDetailsSelected = (client) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ClienteDetail(cliente: client),
+        ),
+      ).then(
+        (hasNewData) {
+          if (hasNewData) widget.viewModel.getAllClients();
+        },
+      );
     };
 
     //TODO (Marcio): Adjust navigation when the entire registration flow is ready.
@@ -86,7 +102,16 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
     };
 
     widget.viewModel.onTapAddClient = (isLegalPerson) {
-      Navigator.push(context, MaterialPageRoute(builder: (_) => ClienteForm(isJuridicalPerson: isLegalPerson)));
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ClienteForm(isJuridicalPerson: isLegalPerson),
+        ),
+      ).then(
+        (hasNewData) {
+          if (hasNewData) widget.viewModel.getAllClients();
+        },
+      );
     };
   }
 }

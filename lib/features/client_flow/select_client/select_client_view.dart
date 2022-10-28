@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../shared/models/cliente_model.dart';
@@ -8,6 +9,7 @@ import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/client_list/client_list_view.dart';
 
@@ -15,6 +17,7 @@ abstract class SelectClientViewModelProtocol extends ChangeNotifier {
   bool get isLoading;
   String get filterWord;
   String get appBarTitle;
+  bool get isButton;
   List<String> get personTypes;
   ClientListViewModelProtocol get legalPersonListViewModel;
   ClientListViewModelProtocol get naturalPersonListViewModel;
@@ -29,6 +32,16 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
   final TabController tabController;
 
   const SelectClientView({super.key, required this.viewModel, required this.tabController});
+
+  Widget get _icon {
+    if (viewModel.isButton) {
+      return SvgPicture.asset(
+        Constants.icAddHospitalPath,
+        color: Colors.white,
+      );
+    }
+    return const Icon(FontAwesomeIcons.personCirclePlus);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,10 +62,15 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
           tabs: viewModel.personTypes,
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: ApplicationColors.baseBlue01,
-        onPressed: viewModel.didTapAddClient,
-        child: const Icon(FontAwesomeIcons.fileCirclePlus),
+      floatingActionButton: AnimatedBuilder(
+        animation: viewModel,
+        builder: (_, __) {
+          return FloatingActionButton(
+            backgroundColor: ApplicationColors.baseBlue01,
+            onPressed: viewModel.didTapAddClient,
+            child: _icon,
+          );
+        },
       ),
       body: AnimatedBuilder(
         animation: viewModel,
@@ -78,7 +96,6 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
               const SizedBox(height: 16),
               Expanded(
                 child: TabBarView(
-                  physics: const NeverScrollableScrollPhysics(),
                   controller: tabController,
                   children: [
                     ClientListView(
