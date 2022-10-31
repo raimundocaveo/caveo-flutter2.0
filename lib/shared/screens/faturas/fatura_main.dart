@@ -91,7 +91,8 @@ class FaturaMainState extends State<FaturaMain> {
           ),
         ],
       ),
-      bottomNavigationBar: _buildFixedActionButton(),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: _buildFixedActionButton(),
     );
   }
 

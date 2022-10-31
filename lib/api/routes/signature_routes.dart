@@ -1,0 +1,20 @@
+import '../setup/api_provider.dart';
+import '../setup/endpoint.dart';
+
+abstract class SignatureRoutesProtocol {
+  void getStripeLink({Success? success, Failure? failure});
+}
+
+class SignatureRoutes extends SignatureRoutesProtocol {
+  final ApiProvider _provider = ApiProvider();
+
+  @override
+  void getStripeLink({Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      path: '/assinatura/gerenciar',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+}

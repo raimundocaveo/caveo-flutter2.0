@@ -162,7 +162,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
                             const SizedBox(height: 4),
                             const Spacer(),
                             _reissueBillTicketWidget,
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 20),
                           ],
                         ),
                       ),

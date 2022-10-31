@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../features/menu/registration_steps/registration_steps_view_controller.dart';
+import '../../../features/menu/signature/signature_view_controller.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/enums/nav_client_flow.dart';
@@ -34,7 +35,17 @@ class ProfilePage extends StatefulWidget {
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu { MEUSDADOS, DADOSBANCARIOS, CLIENTES, SAIR, SUPORTE, WALLETEENTERPRISE, WALLETUSER, registrationSteps }
+enum Menu {
+  MEUSDADOS,
+  DADOSBANCARIOS,
+  CLIENTES,
+  SAIR,
+  SUPORTE,
+  WALLETEENTERPRISE,
+  WALLETUSER,
+  registrationSteps,
+  signature,
+}
 
 class _ProfilePageState extends State<ProfilePage> {
   bool notifiationsEnabled = false;
@@ -60,6 +71,7 @@ class _ProfilePageState extends State<ProfilePage> {
   final List<dynamic> menuItens = [
     {'label': 'Minha conta', 'icon': FontAwesomeIcons.userDoctor, 'menu': Menu.MEUSDADOS},
     {'label': 'Clientes', 'icon': FontAwesomeIcons.hospital, 'menu': Menu.CLIENTES},
+    {'label': 'Assinatura', 'icon': FontAwesomeIcons.moneyCheckDollar, 'menu': Menu.signature},
     {'label': 'Abertura de empresa', 'icon': FontAwesomeIcons.envelopeOpenText, 'menu': Menu.registrationSteps},
     {'label': 'Dados bancários', 'icon': FontAwesomeIcons.buildingColumns, 'menu': Menu.DADOSBANCARIOS},
     {'label': 'Meus documentos', 'icon': FontAwesomeIcons.file, 'menu': Menu.WALLETUSER},
@@ -170,6 +182,11 @@ class _ProfilePageState extends State<ProfilePage> {
           RegistrationStepsViewController.route,
           arguments: myself.cadastralStatus,
         );
+        break;
+      case Menu.signature:
+        //   await EventTrigger.triggerEvent(event: Event.visualizou_progresso_situacao_cadastro);
+
+        await Navigator.pushNamed(context, SignatureViewController.route);
         break;
     }
   }

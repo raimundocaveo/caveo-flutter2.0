@@ -20,6 +20,8 @@ class Constants {
   //scripts
   static const String removeDriveHeaderScript =
       'document.getElementsByClassName("a-s-tb-sc-Ja-Q a-s-tb-sc-Ja-Q-Nm a-s-tb-Pe-Q")[0].style.display = "none"';
+  static const String removeStripeHeaderScript =
+      'document.getElementsByClassName("Box-root Padding-horizontal--20 Padding-vertical--16 Flex-flex Flex-alignItems--center")[0].style.display = "none"';
 
   //images
   static const String imgPaymentPath = '$_svgImagesPath/img_payment.svg';

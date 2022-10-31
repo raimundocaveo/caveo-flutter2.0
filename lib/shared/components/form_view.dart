@@ -45,10 +45,7 @@ class FormViewState extends State<FormView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: Padding(
-        padding: EdgeInsets.zero,
-        child: widget.floatingActionButton,
-      ),
+      floatingActionButton: widget.floatingActionButton,
       floatingActionButtonLocation: widget.floatingActionButtonLocation,
       appBar: AppBar(
         centerTitle: true,

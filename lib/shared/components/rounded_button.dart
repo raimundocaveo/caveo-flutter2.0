@@ -65,19 +65,16 @@ class RoundedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: GradientButton(
-        disabled: disabled,
-        flat: flat,
-        flatColor: flatColor,
-        flatBorderColor: flatBorderColor ?? ApplicationColors.baseBlue01,
-        borderRadius: BorderRadius.circular(32.0),
-        startColor: Theme.of(context).primaryColor,
-        endColor: Theme.of(context).colorScheme.secondary,
-        onPressed: onPressed!,
-        child: loading ? buildLoading() : buildContent(context),
-      ),
+    return GradientButton(
+      disabled: disabled,
+      flat: flat,
+      flatColor: flatColor,
+      flatBorderColor: flatBorderColor ?? ApplicationColors.baseBlue01,
+      borderRadius: BorderRadius.circular(32.0),
+      startColor: Theme.of(context).primaryColor,
+      endColor: Theme.of(context).colorScheme.secondary,
+      onPressed: onPressed!,
+      child: loading ? buildLoading() : buildContent(context),
     );
   }
 }

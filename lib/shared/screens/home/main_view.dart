@@ -73,7 +73,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
             child: Column(
               children: [
                 InkWell(
@@ -134,6 +134,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     ),
                   ],
                 ),
+                const SizedBox(height: 20),
               ],
             ),
           ),

@@ -40,6 +40,9 @@ mixin FormProgressWizard {
         child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
       );
     }
+    if (isFinalStep) {
+      return const Text('Finalizar', style: ApplicationTypography.labelButtonText);
+    }
     return const Text('Continuar', style: ApplicationTypography.labelButtonText);
   }
 
@@ -106,6 +109,30 @@ mixin FormProgressWizard {
           ),
         ],
       ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: Align(
+        alignment: Alignment.bottomCenter,
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          child: ButtonTheme(
+            height: 50,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 15.0),
+              child: GradientButton(
+                startColor: Theme.of(context).primaryColor,
+                endColor: Theme.of(context).colorScheme.secondary,
+                borderRadius: BorderRadius.circular(32.0),
+                child: labelButton,
+                onPressed: () {
+                  if (!loading) {
+                    _onPressNextButton(context);
+                  }
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
       body: Form(
         key: _formKey,
         child: Column(
@@ -143,29 +170,6 @@ mixin FormProgressWizard {
                 ),
               ),
             ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-                child: ButtonTheme(
-                  height: 50,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 15.0),
-                    child: GradientButton(
-                      startColor: Theme.of(context).primaryColor,
-                      endColor: Theme.of(context).colorScheme.secondary,
-                      borderRadius: BorderRadius.circular(32.0),
-                      child: labelButton,
-                      onPressed: () {
-                        if (!loading) {
-                          _onPressNextButton(context);
-                        }
-                      },
-                    ),
-                  ),
-                ),
-              ),
-            )
           ],
         ),
       ),
