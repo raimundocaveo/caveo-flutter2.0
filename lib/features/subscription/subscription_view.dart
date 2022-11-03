@@ -24,7 +24,8 @@ class SubscriptionView extends StatelessWidget {
   const SubscriptionView({super.key, required this.viewModel});
 
   Widget _selectPreviousButton(String label) {
-    if (viewModel.hasWhatsAppNumber) return Container();
+    final message = viewModel.message ?? '';
+    if (viewModel.hasWhatsAppNumber && message.isNotEmpty) return Container();
 
     return RoundedButton(label: label, onPressed: viewModel.didTapPage);
   }
