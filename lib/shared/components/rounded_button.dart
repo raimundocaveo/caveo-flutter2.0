@@ -69,7 +69,7 @@ class RoundedButton extends StatelessWidget {
       disabled: disabled,
       flat: flat,
       flatColor: flatColor,
-      flatBorderColor: flatBorderColor ?? ApplicationColors.baseBlue01,
+      flatBorderColor: flatBorderColor ?? ApplicationColors.transparent,
       borderRadius: BorderRadius.circular(32.0),
       startColor: Theme.of(context).primaryColor,
       endColor: Theme.of(context).colorScheme.secondary,
