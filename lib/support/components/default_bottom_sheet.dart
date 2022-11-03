@@ -10,6 +10,7 @@ class DefaultBottomSheet extends StatelessWidget {
   final String iconPath;
   final String title;
   final String message;
+  final bool hasDeleteButton;
 
   final void Function() onTapConfirmButton;
   final void Function() onTapCancelButton;
@@ -21,7 +22,25 @@ class DefaultBottomSheet extends StatelessWidget {
     required this.message,
     required this.onTapConfirmButton,
     required this.onTapCancelButton,
+    required this.hasDeleteButton,
   });
+
+  Widget _mainButton(String label) {
+    if (hasDeleteButton) {
+      return RoundedButton(
+        label: 'Excluir',
+        flat: true,
+        flatTextColor: Colors.white,
+        flatBorderColor: const Color(0xffdf5060),
+        flatColor: const Color(0xffdf5060),
+        onPressed: onTapConfirmButton,
+      );
+    }
+    return RoundedButton(
+      label: label,
+      onPressed: onTapConfirmButton,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,10 +68,7 @@ class DefaultBottomSheet extends StatelessWidget {
               style: ApplicationTypography.poppinsMediumLightGray02(14),
             ),
             const SizedBox(height: 12),
-            RoundedButton(
-              label: l10n.confirm,
-              onPressed: onTapConfirmButton,
-            ),
+            _mainButton(l10n.confirm),
             const SizedBox(height: 16),
             OutlinedButton(
               onPressed: onTapCancelButton,

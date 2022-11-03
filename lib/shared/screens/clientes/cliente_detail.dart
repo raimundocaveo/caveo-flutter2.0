@@ -25,6 +25,7 @@ class ClienteDetail extends StatefulWidget {
 class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
+    print(widget.cliente.toJson());
     final service = Provider.of<ClienteService>(context);
     return Scaffold(
       appBar: AppBar(
@@ -34,9 +35,29 @@ class ClienteDetailState extends State<ClienteDetail> with TickerProviderStateMi
         ),
         title: Text(widget.cliente.name!, style: ApplicationTypography.appbarText),
         actions: <Widget>[
-          IconButton(
-            onPressed: () => _showModelMessageDialog(service),
-            icon: const Icon(Icons.delete, color: ApplicationColors.backgroundColor),
+          PopupMenuButton(
+            elevation: 5,
+            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+            child: const SizedBox(
+              width: 60,
+              child: Icon(Icons.more_vert_sharp),
+            ),
+            itemBuilder: (context) {
+              return [
+                PopupMenuItem(
+                  child: Text(
+                    'Editar',
+                    style: ApplicationTypography.poppinsRegularDarkGray(14),
+                  ),
+                ),
+                PopupMenuItem(
+                  child: Text(
+                    'Excluir',
+                    style: ApplicationTypography.poppinsRegularDarkGray(14).copyWith(color: Colors.red),
+                  ),
+                ),
+              ];
+            },
           ),
         ],
       ),

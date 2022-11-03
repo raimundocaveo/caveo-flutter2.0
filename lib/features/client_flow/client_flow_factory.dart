@@ -4,9 +4,15 @@ import '../../api/routes/client_routes.dart';
 import '../../shared/models/cliente_model.dart';
 import '../../support/enums/nav_client_flow.dart';
 import '../../support/utils/localize.dart';
+import 'client_details/client_details_view_controller.dart';
+import 'client_details/client_details_view_model.dart';
+import 'edit_client/edit_client_view_controller.dart';
+import 'edit_client/edit_client_view_model.dart';
 import 'select_client/select_client_view_controller.dart';
 import 'select_client/select_client_view_model.dart';
+import 'use_cases/delete_client_use_case.dart';
 import 'use_cases/get_all_clients_use_case.dart';
+import 'use_cases/update_client_use_case.dart';
 
 class ClientFlowFactory {
   static StatefulWidget selectClient({
@@ -29,5 +35,21 @@ class ClientFlowFactory {
       viewModel: viewModel,
       onSelected: onSelected ?? (_) {},
     );
+  }
+
+  static StatefulWidget clientDetails({required Cliente client}) {
+    final routes = ClientRoutes();
+    final useCase = DeleteClientUseCase(routes: routes);
+    final viewModel = ClientDetailsViewModel(client, useCase);
+
+    return ClientDetailsViewController(key: ValueKey(viewModel), viewModel: viewModel);
+  }
+
+  static StatefulWidget editClient({required Cliente client}) {
+    final routes = ClientRoutes();
+    final useCase = UpdateClientUseCase(routes: routes);
+    final viewModel = EditClientViewModel(client, useCase);
+
+    return EditClientViewController(key: ValueKey(viewModel), viewModel: viewModel);
   }
 }
