@@ -6,7 +6,7 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function(SupportInfo info);
 
 abstract class SupportInfoUseCaseProtocol {
-  void execute({Success success, Failure failure});
+  void execute({Success? success, Failure? failure});
 }
 
 class SupportInfoUseCase extends SupportInfoUseCaseProtocol {
