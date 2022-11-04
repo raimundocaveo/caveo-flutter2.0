@@ -39,7 +39,12 @@ class SignatureViewModel extends SignatureProtocol {
         _isSecondLoading = true;
       },
       failure: (error) {
-        onFailureGetLink?.call(error.description);
+        if (error.statusCode == 422) {
+          onFailureGetLink?.call(error.description);
+        } else {
+          onFailure?.call(error.description);
+        }
+
         _changeLoadingStatus(true);
       },
     );

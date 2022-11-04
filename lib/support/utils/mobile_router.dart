@@ -63,7 +63,9 @@ class MobileRouter {
     },
 
     SubscriptionViewController.route: (context) {
-      return SubscriptionFactory.subscription();
+      final message = ModalRoute.of(context)!.settings.arguments as String?;
+
+      return SubscriptionFactory.subscription(message: message);
     },
 
     SelectClientViewController.route: (context) {

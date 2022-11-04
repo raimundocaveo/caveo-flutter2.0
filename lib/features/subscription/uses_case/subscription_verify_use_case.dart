@@ -5,7 +5,7 @@ typedef Failure = void Function(String error);
 typedef Success = void Function(Subscription subscription);
 
 abstract class SubscriptionVerifyUseCaseProtocol {
-  void execute({Success success, Failure failure});
+  void execute({Success? success, Failure? failure});
 }
 
 class SubscriptionVerifyUseCase extends SubscriptionVerifyUseCaseProtocol {

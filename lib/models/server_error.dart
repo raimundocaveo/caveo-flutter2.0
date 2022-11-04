@@ -4,21 +4,28 @@ import '../support/utils/localize.dart';
 
 class ServerError {
   final String? _error;
+  final int? _statusCode;
   final bool? _isSubscriptionActive;
   final List<String>? _errors;
 
-  ServerError({String? error, List<String>? errors, bool? isSubscriptionActive})
+  ServerError({String? error, int? statusCode, List<String>? errors, bool? isSubscriptionActive})
       : _error = error,
         _errors = errors,
+        _statusCode = statusCode,
         _isSubscriptionActive = isSubscriptionActive;
 
   ServerError.fromMap(Map<String, dynamic> map)
       : _error = map['error'],
+        _statusCode = map['statusCode'],
         _isSubscriptionActive = map['isSubscriptionActive'],
         _errors = List<String>.from(map['errors']?.map((error) => error as String) ?? []);
 
   String get description {
     return _error ?? _errors?.join(', ') ?? Localize.instance.l10n.requestError;
+  }
+
+  int get statusCode {
+    return _statusCode ?? 0;
   }
 
   bool get isSubscriptionActive {
@@ -29,7 +36,10 @@ class ServerError {
 extension DioErrorExtension on DioError {
   ServerError asServerError() {
     try {
-      final serverError = ServerError.fromMap({'error': response!.data['message']});
+      final serverError = ServerError.fromMap({
+        'error': response!.data['message'],
+        'statusCode': response!.statusCode,
+      });
       return serverError;
     } on TypeError catch (error) {
       return error.asInternalError();
