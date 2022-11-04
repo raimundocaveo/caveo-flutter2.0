@@ -104,19 +104,29 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
           'Detalhes do cliente',
           style: ApplicationTypography.appbarText,
         ),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop<bool>(context, false);
+          },
+          icon: const Icon(Icons.arrow_back_ios_new),
+        ),
         actions: <Widget>[
           PopupMenuButton(
-            elevation: 5,
+            elevation: 1,
+            position: PopupMenuPosition.under,
             onCanceled: () {
-              // Navigator.pop(context);
+              Navigator.pop<bool>(context, false);
             },
             onSelected: (value) {
               if (value == 1) {
+                Navigator.pop<bool>(context, false);
+
                 viewModel.didTapEditClient();
               } else {
+                Navigator.pop<bool>(context, false);
+
                 viewModel.didTapDeleteClient();
               }
-              print(value);
             },
             shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
             child: const SizedBox(
@@ -124,25 +134,24 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
               child: Icon(Icons.more_vert_sharp),
             ),
             itemBuilder: (_) {
+              showDialog(
+                  context: context,
+                  builder: (context) {
+                    return Container();
+                  });
               return [
                 PopupMenuItem(
                   value: 1,
-                  child: InkWell(
-                    // onTap: () => viewModel.didTapEditClient(),
-                    child: Text(
-                      'Editar',
-                      style: ApplicationTypography.poppinsRegularDarkGray(14),
-                    ),
+                  child: Text(
+                    'Editar',
+                    style: ApplicationTypography.poppinsRegularDarkGray(14),
                   ),
                 ),
                 PopupMenuItem(
                   value: 2,
-                  child: InkWell(
-                    // onTap: () => viewModel.didTapDeleteClient(),
-                    child: Text(
-                      'Excluir',
-                      style: ApplicationTypography.poppinsRegularDarkGray(14).copyWith(color: Colors.red),
-                    ),
+                  child: Text(
+                    'Excluir',
+                    style: ApplicationTypography.poppinsRegularDarkGray(14).copyWith(color: Colors.red),
                   ),
                 ),
               ];

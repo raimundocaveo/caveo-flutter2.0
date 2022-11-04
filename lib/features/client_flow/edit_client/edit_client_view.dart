@@ -4,7 +4,6 @@ import '../../../shared/components/rounded_button.dart';
 import '../../../shared/models/cliente_model.dart';
 import '../../../shared/utils/cnpj.dart';
 import '../../../shared/utils/cpf.dart';
-import '../../../support/components/default_scroll_view.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
@@ -63,6 +62,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
           icon: Icons.phone_outlined,
           onChange: viewModel.updatePhone,
         ),
+        const SizedBox(height: 40),
       ];
     }
     return [
@@ -110,6 +110,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
         icon: Icons.phone_outlined,
         onChange: viewModel.updatePhone,
       ),
+      const SizedBox(height: 40),
     ];
   }
 
@@ -122,17 +123,21 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop<bool>(context, false);
+          },
+          icon: const Icon(Icons.arrow_back_ios_new),
+        ),
         title: const Text(
           'Editar cliente',
           style: ApplicationTypography.appbarText,
         ),
       ),
-      body: DefaultScrollView(
+      body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
-          child: Column(
-            children: _legalInfo,
-          ),
+          child: Column(children: _legalInfo),
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -166,6 +171,10 @@ class ItemClient extends StatelessWidget {
   Widget get _field {
     if (isChanged) {
       return TextFormField(
+        decoration: InputDecoration(
+          labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
+          label: Text(title),
+        ),
         style: ApplicationTypography.poppinsRegularDarkGray(16),
         initialValue: subtile,
         onChanged: onChange,
@@ -174,20 +183,27 @@ class ItemClient extends StatelessWidget {
     return Text(subtile ?? '-', style: ApplicationTypography.poppinsRegularDarkGray(16).copyWith(color: Colors.grey));
   }
 
+  Widget get _title {
+    if (isChanged) {
+      return Container();
+    }
+
+    return Row(
+      children: [
+        Icon(icon, color: ApplicationColors.lightGrey),
+        const SizedBox(width: 8),
+        Text(title, style: ApplicationTypography.poppinsMediumLightGray02(14))
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Icon(icon, color: ApplicationColors.lightGrey),
-            const SizedBox(width: 8),
-            Text(title, style: ApplicationTypography.poppinsMediumLightGray02(14))
-          ],
-        ),
-        const SizedBox(height: 4),
-        _field
+        _title,
+        _field,
       ],
     );
   }

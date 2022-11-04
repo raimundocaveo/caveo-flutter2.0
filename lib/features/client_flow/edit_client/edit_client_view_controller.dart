@@ -31,7 +31,7 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
 
   void _bind() {
     widget.viewModel.onSucessUpdate = () {
-      Navigator.pop(context);
+      Navigator.pop<bool>(context, true);
 
       ScaffoldMessenger.of(context).showSnackBar(
         ToastAlerts.successMessage(message: 'Cliente atualizado'),

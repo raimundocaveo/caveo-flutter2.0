@@ -61,12 +61,9 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
     };
 
     widget.viewModel.onTapEditClient = (client) {
-      Navigator.pop(context);
-
       Navigator.pushNamed(context, EditClientViewController.route, arguments: client).then((value) {
-        setState(() {});
+        Navigator.pop<bool>(context, value as bool);
       });
-      // print('cliecou para editar');
     };
   }
 

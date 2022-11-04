@@ -79,12 +79,11 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
         context,
         ClientDetailsViewController.route,
         arguments: client,
-      );
-      // .then(
-      //   (hasNewData) {
-      //     if (hasNewData) widget.viewModel.getAllClients();
-      //   },
-      // );
+      ).then((value) {
+        if (value as bool) {
+          widget.viewModel.getAllClients();
+        }
+      });
     };
 
     //TODO (Marcio): Adjust navigation when the entire registration flow is ready.

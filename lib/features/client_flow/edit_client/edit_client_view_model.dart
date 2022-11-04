@@ -5,9 +5,9 @@ import 'edit_client_view_controller.dart';
 class EditClientViewModel extends EditClientProtocol {
   final Cliente _client;
 
-  String _name1 = '';
-  final String _end = '';
-  String? _email = '';
+  String? _name1;
+  String? _end;
+  String? _email;
   String? _phone;
 
   final UpdateClientUseCaseProtocol updateClienteUseCase;
