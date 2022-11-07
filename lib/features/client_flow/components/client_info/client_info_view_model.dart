@@ -6,7 +6,13 @@ import 'client_info_view.dart';
 class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   final Cliente _client;
 
-  ClientInfoViewModel({required Cliente client}) : _client = client;
+  ClientInfoViewModel({
+    this.isEditable = false,
+    required Cliente client,
+  }) : _client = client;
+
+  @override
+  final bool isEditable;
 
   @override
   String get name => _client.name ?? '';

@@ -26,7 +26,7 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: ApplicationColors.white,
       appBar: AppBar(
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
@@ -48,12 +48,6 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
               child: Icon(Icons.more_vert_sharp),
             ),
             itemBuilder: (_) {
-              showDialog(
-                context: context,
-                builder: (_) {
-                  return Container();
-                },
-              );
               return [
                 PopupMenuItem(
                   value: 1,
@@ -74,32 +68,6 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
           child: ClientInfoView(viewModel: viewModel.clientInfoViewModel),
         ),
       ),
-    );
-  }
-}
-
-class ItemClient extends StatelessWidget {
-  final String title;
-  final String? content;
-  final IconData icon;
-
-  const ItemClient({super.key, required this.title, required this.content, required this.icon});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(icon, color: ApplicationColors.lightGrey),
-            const SizedBox(width: 8),
-            Text(title, style: ApplicationTypography.poppinsMediumLightGray02(14))
-          ],
-        ),
-        const SizedBox(height: 4),
-        Text(content ?? '-', style: ApplicationTypography.poppinsRegularDarkGray(16)),
-      ],
     );
   }
 }

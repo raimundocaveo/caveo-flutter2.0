@@ -65,7 +65,6 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
       );
     };
     widget.viewModel.onTapDeleteClient = () {
-      Navigator.pop<bool>(context, false);
       showDefaultBottomSheet(
         hasDeleteButton: true,
         iconPath: Constants.icDeleteCustomerPath,
@@ -77,8 +76,6 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
     };
 
     widget.viewModel.onTapEditClient = (client) {
-      Navigator.pop<bool>(context, false);
-
       Navigator.pushNamed(context, EditClientViewController.route, arguments: client).then((value) {
         if (mounted) {
           setState(() {});

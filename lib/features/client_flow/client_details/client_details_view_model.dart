@@ -25,14 +25,15 @@ class ClientDetailsViewModel extends ClientDetailsProtocol {
 
   @override
   void didTapDeleteCliente() {
+    final id = int.parse(_client.id ?? '');
+
     deleteClienteUseCase.execute(
-      id: int.parse(_client.id ?? ''),
+      id: id,
       success: (clients) {
         onSuccessDelete?.call();
-        // print('removido');
       },
       failure: (error) {
-        //  onFailureDeleteClient?.call(error.description);
+        onFailureDeleteClient?.call(error.description);
       },
     );
   }

@@ -72,6 +72,7 @@
   "requestedLabel": "Solicidados",
 
   "editLabel" : "Editar",
+  "editClientLabel" : "Editar cliente",
   "deleteLabel" : "Excluir",
   "clientDetailsLabel" : "Detalhes do cliente"
 

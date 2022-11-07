@@ -60,7 +60,8 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
   }
 
   void _confirm() {
-    Navigator.pop(context);
-    Navigator.pop(context);
+    Navigator.of(context)
+      ..pop()
+      ..pop();
   }
 }

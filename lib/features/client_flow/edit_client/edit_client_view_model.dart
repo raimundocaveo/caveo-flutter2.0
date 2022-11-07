@@ -2,6 +2,8 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/models/cliente_model.dart';
 import '../../../support/extensions/string_validations.dart';
+import '../components/client_info/client_info_view.dart';
+import '../components/client_info/client_info_view_model.dart';
 import '../use_cases/update_client_use_case.dart';
 import 'edit_client_view_controller.dart';
 
@@ -9,14 +11,15 @@ class EditClientViewModel extends EditClientProtocol {
   String? _name = '';
   String? _email = '';
   String? _phoneNumber = '';
-  String? _emailErrorText;
+
   String? _nameErrorText;
+  String? _emailErrorText;
   String? _phoneNumberErrorText;
+
   bool _hasModifiedData = false;
 
   final Cliente _client;
   final Localization l10n;
-
   final UpdateClientUseCaseProtocol updateClienteUseCase;
 
   EditClientViewModel({required this.l10n, required Cliente client, required this.updateClienteUseCase})
@@ -32,6 +35,15 @@ class EditClientViewModel extends EditClientProtocol {
   bool get hasModifiedData => _hasModifiedData;
 
   @override
+  String? get emailErrorText => _emailErrorText;
+
+  @override
+  String? get nameErrorText => _nameErrorText;
+
+  @override
+  String? get phoneNumberErrorText => _phoneNumberErrorText;
+
+  @override
   void didTapUpdate() {
     if (_isNotAValidForm) return;
 
@@ -44,6 +56,10 @@ class EditClientViewModel extends EditClientProtocol {
       _client.financialPhone = _phoneNumber;
     }
 
+    updateClient();
+  }
+
+  void updateClient() {
     updateClienteUseCase.execute(
       request: _client,
       id: int.parse(_client.id ?? ' '),
@@ -66,33 +82,24 @@ class EditClientViewModel extends EditClientProtocol {
   @override
   void updateName(String name) {
     _name = name;
-    modifyData(true);
+    modifyData();
   }
 
   @override
   void updateEmail(String email) {
     _email = email;
-    modifyData(true);
+    modifyData();
   }
 
   @override
   void updatePhone(String phone) {
     _phoneNumber = phone.replaceAll(RegExp('[-() ]*'), '');
-    modifyData(true);
+    modifyData();
   }
 
-  void modifyData(bool value) {
+  void modifyData() {
     _hasModifiedData = true;
   }
-
-  @override
-  String? get emailErrorText => _emailErrorText;
-
-  @override
-  String? get nameErrorText => _nameErrorText;
-
-  @override
-  String? get phoneNumberErrorText => _phoneNumberErrorText;
 
   bool get _isNotAValidForm {
     _validateForm();
@@ -126,5 +133,13 @@ class EditClientViewModel extends EditClientProtocol {
     _emailErrorText = _validateEmail();
     _phoneNumberErrorText = _validatePhoneNumber();
     notifyListeners();
+  }
+
+  @override
+  ClientInfoViewModelProtocol get clientInfoViewModel {
+    return ClientInfoViewModel(
+      client: _client,
+      isEditable: true,
+    );
   }
 }

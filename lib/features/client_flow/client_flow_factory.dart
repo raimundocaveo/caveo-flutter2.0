@@ -42,20 +42,26 @@ class ClientFlowFactory {
     final useCase = DeleteClientUseCase(routes: routes);
     final viewModel = ClientDetailsViewModel(client, useCase);
 
-    return ClientDetailsViewController(key: ValueKey(viewModel), viewModel: viewModel);
+    return ClientDetailsViewController(
+      key: ValueKey(viewModel),
+      viewModel: viewModel,
+    );
   }
 
   static StatefulWidget editClient({required Cliente client}) {
     final routes = ClientRoutes();
     final l10n = Localize.instance.l10n;
-
     final useCase = UpdateClientUseCase(routes: routes);
+
     final viewModel = EditClientViewModel(
       l10n: l10n,
       client: client,
       updateClienteUseCase: useCase,
     );
 
-    return EditClientViewController(key: ValueKey(viewModel), viewModel: viewModel);
+    return EditClientViewController(
+      key: ValueKey(viewModel),
+      viewModel: viewModel,
+    );
   }
 }

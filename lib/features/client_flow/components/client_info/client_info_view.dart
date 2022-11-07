@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
-import '../../client_details/client_details_view.dart';
+import '../../../../support/components/details_text_field.dart';
+import '../../../../support/utils/constants.dart';
 
-abstract class ClientInfoViewModelProtocol {
+abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   String get name;
   String get email;
   String get address;
@@ -11,6 +13,7 @@ abstract class ClientInfoViewModelProtocol {
   String get phoneNumber;
   String get fantasyName;
   bool get isLegalPerson;
+  bool get isEditable;
   String get documentType;
   String? get documentNumber;
 }
@@ -18,14 +21,32 @@ abstract class ClientInfoViewModelProtocol {
 class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
-  const ClientInfoView({super.key, required this.viewModel});
+  final String? emailErrorText;
+  final String? nameErrorText;
+  final String? phoneNumberErrorText;
+  final Function(String name)? updateName;
+  final Function(String email)? updateEmail;
+  final Function(String phone)? updatePhone;
+
+  const ClientInfoView({
+    super.key,
+    this.updateName,
+    this.updateEmail,
+    this.updatePhone,
+    this.nameErrorText,
+    this.emailErrorText,
+    required this.viewModel,
+    this.phoneNumberErrorText,
+  });
 
   Widget get _nameLegalPerson {
     if (!viewModel.isLegalPerson) return const SizedBox();
 
-    return ItemClient(
+    return DetailsTextField(
       title: 'Nome fantasia',
-      content: viewModel.fantasyName,
+      isEditable: viewModel.isLegalPerson ? false : viewModel.isEditable,
+      isDisabled: viewModel.isEditable,
+      subtile: viewModel.fantasyName,
       icon: Icons.person_outline,
     );
   }
@@ -34,36 +55,53 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
   Widget build(BuildContext context) {
     return Column(
       children: [
-        ItemClient(
+        DetailsTextField(
           title: 'Nome',
-          content: viewModel.name,
+          isEditable: viewModel.isLegalPerson ? false : viewModel.isEditable,
+          isDisabled: viewModel.isEditable,
+          subtile: viewModel.name,
+          errorText: nameErrorText,
+          onChange: updateName,
           icon: Icons.person_outline,
         ),
-        const SizedBox(height: 24),
         _nameLegalPerson,
-        const SizedBox(height: 24),
-        ItemClient(
+        DetailsTextField(
           title: viewModel.documentType,
-          content: viewModel.documentNumber,
-          icon: Icons.wallet,
+          isEditable: false,
+          isDisabled: viewModel.isEditable ? true : false,
+          subtile: viewModel.documentNumber,
+          icon: Icons.person_outline,
         ),
-        const SizedBox(height: 24),
-        ItemClient(
+        DetailsTextField(
           title: 'Endereço',
-          content: viewModel.address,
+          isEditable: false,
+          isDisabled: viewModel.isEditable ? true : false,
+          subtile: viewModel.address,
           icon: Icons.place_outlined,
         ),
-        const SizedBox(height: 24),
-        ItemClient(
+        DetailsTextField(
           title: viewModel.emailType,
-          content: viewModel.email,
+          isEditable: viewModel.isEditable,
+          errorText: emailErrorText,
+          isDisabled: false,
+          subtile: viewModel.email,
+          onChange: updateEmail,
           icon: Icons.email_outlined,
         ),
-        const SizedBox(height: 24),
-        ItemClient(
+        DetailsTextField(
           title: viewModel.phoneType,
-          content: viewModel.phoneNumber,
+          errorText: phoneNumberErrorText,
+          onChange: updatePhone,
+          isEditable: viewModel.isEditable,
+          isDisabled: false,
+          subtile: viewModel.phoneNumber,
           icon: Icons.phone_outlined,
+          inputFormatters: [
+            MaskTextInputFormatter(
+              mask: Constants.phoneNumberMask,
+              filter: {'0': RegExp(r'[0-9]')},
+            )
+          ],
         ),
       ],
     );
