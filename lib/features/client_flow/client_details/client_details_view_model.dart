@@ -1,4 +1,6 @@
 import '../../../shared/models/cliente_model.dart';
+import '../components/client_info/client_info_view.dart';
+import '../components/client_info/client_info_view_model.dart';
 import '../use_cases/delete_client_use_case.dart';
 import 'client_details_view_controller.dart';
 
@@ -34,4 +36,21 @@ class ClientDetailsViewModel extends ClientDetailsProtocol {
       },
     );
   }
+
+  @override
+  void onSelectedPopupMenu(int value) {
+    if (value == 1) {
+      didTapEditClient();
+    } else {
+      didTapDeleteClient();
+    }
+  }
+
+  @override
+  void didTapPreviousStep() {
+    onTapPreviousStep?.call();
+  }
+
+  @override
+  ClientInfoViewModelProtocol get clientInfoViewModel => ClientInfoViewModel(client: _client);
 }

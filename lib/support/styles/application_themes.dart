@@ -15,6 +15,10 @@ class ApplicationThemes {
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
       ),
     ),
+    popupMenuTheme: const PopupMenuThemeData(
+      elevation: 1,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+    ),
     inputDecorationTheme: const InputDecorationTheme(
       errorStyle: ApplicationTypography.errorStyle,
     ),

@@ -14,6 +14,7 @@ abstract class ClientDetailsProtocol extends ClientDetailsViewModelProtocol {
   void Function(Cliente client)? onTapEditClient;
   void Function(String error)? onFailureDeleteClient;
   void Function()? onSuccessDelete;
+  void Function()? onTapPreviousStep;
 
   void didTapDeleteCliente();
 }
@@ -43,6 +44,10 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
   }
 
   void _bind() {
+    widget.viewModel.onTapPreviousStep = () {
+      Navigator.pop<bool>(context, false);
+    };
+
     widget.viewModel.onFailureDeleteClient = (error) {
       if (mounted) {
         showDefaultDialog(
@@ -60,6 +65,7 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
       );
     };
     widget.viewModel.onTapDeleteClient = () {
+      Navigator.pop<bool>(context, false);
       showDefaultBottomSheet(
         hasDeleteButton: true,
         iconPath: Constants.icDeleteCustomerPath,
@@ -71,6 +77,8 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
     };
 
     widget.viewModel.onTapEditClient = (client) {
+      Navigator.pop<bool>(context, false);
+
       Navigator.pushNamed(context, EditClientViewController.route, arguments: client).then((value) {
         if (mounted) {
           setState(() {});

@@ -29,6 +29,9 @@ class EditClientViewModel extends EditClientProtocol {
   Cliente get client => _client;
 
   @override
+  bool get hasModifiedData => _hasModifiedData;
+
+  @override
   void didTapUpdate() {
     if (_isNotAValidForm) return;
 
@@ -52,10 +55,18 @@ class EditClientViewModel extends EditClientProtocol {
   }
 
   @override
-  void updateName(String name) {
-    modifyData(true);
+  void didTapPreviousStep() {
+    if (_hasModifiedData) {
+      onConfirmAction?.call();
+    } else {
+      onTapPreviousStep?.call();
+    }
+  }
 
+  @override
+  void updateName(String name) {
     _name = name;
+    modifyData(true);
   }
 
   @override
@@ -68,6 +79,10 @@ class EditClientViewModel extends EditClientProtocol {
   void updatePhone(String phone) {
     _phoneNumber = phone.replaceAll(RegExp('[-() ]*'), '');
     modifyData(true);
+  }
+
+  void modifyData(bool value) {
+    _hasModifiedData = true;
   }
 
   @override
@@ -84,10 +99,6 @@ class EditClientViewModel extends EditClientProtocol {
     final validates = [_emailErrorText ?? '', _nameErrorText ?? '', _phoneNumberErrorText ?? ''];
 
     return validates.join().isNotEmpty;
-  }
-
-  void modifyData(bool value) {
-    _hasModifiedData = true;
   }
 
   String? _validateEmail() {
@@ -115,17 +126,5 @@ class EditClientViewModel extends EditClientProtocol {
     _emailErrorText = _validateEmail();
     _phoneNumberErrorText = _validatePhoneNumber();
     notifyListeners();
-  }
-
-  @override
-  bool get hasModifiedData => _hasModifiedData;
-
-  @override
-  void didTapPreviousStep() {
-    if (_hasModifiedData) {
-      onConfirmAction?.call();
-    } else {
-      onTapPreviousStep?.call();
-    }
   }
 }

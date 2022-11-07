@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/cliente_model.dart';
-import '../../../shared/utils/cnpj.dart';
-import '../../../shared/utils/cpf.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
+import '../../../support/utils/localize.dart';
+import '../components/client_info/client_info_view.dart';
 
 abstract class ClientDetailsViewModelProtocol extends ChangeNotifier {
   Cliente get client;
-  void didTapDeleteClient();
   void didTapEditClient();
+  void didTapPreviousStep();
+  void didTapDeleteClient();
+  void onSelectedPopupMenu(int value);
+  ClientInfoViewModelProtocol get clientInfoViewModel;
 }
 
 class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extends StatelessWidget {
@@ -18,141 +21,47 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
 
   const ClientDetailsView({super.key, required this.viewModel});
 
-  List<Widget> get _legalInfo {
-    if (viewModel.client.personKind == 'FISICA') {
-      return [
-        ItemClient(
-          title: 'Nome',
-          subtile: viewModel.client.name,
-          icon: Icons.person_outline,
-        ),
-        const SizedBox(height: 24),
-        ItemClient(
-          title: 'CPF',
-          subtile: CPF.format(viewModel.client.documentNumber ?? ''),
-          icon: Icons.wallet,
-        ),
-        const SizedBox(height: 24),
-        ItemClient(
-          title: 'Endereço',
-          subtile: viewModel.client.address(),
-          icon: Icons.place_outlined,
-        ),
-        const SizedBox(height: 24),
-        ItemClient(
-          title: 'Email',
-          subtile: viewModel.client.financialEmail,
-          icon: Icons.email_outlined,
-        ),
-        const SizedBox(height: 24),
-        ItemClient(
-          title: 'Telefone',
-          subtile: viewModel.client.financialPhone,
-          icon: Icons.phone_outlined,
-        ),
-      ];
-    }
-    return [
-      ItemClient(
-        title: 'Nome ',
-        subtile: viewModel.client.name,
-        icon: Icons.person_outline,
-      ),
-      const SizedBox(height: 24),
-      ItemClient(
-        title: 'Nome Fantasia',
-        subtile: viewModel.client.commercialName,
-        icon: Icons.person_outline,
-      ),
-      const SizedBox(height: 24),
-      ItemClient(
-        title: 'CNPJ',
-        subtile: CNPJ.format(viewModel.client.documentNumber ?? ''),
-        icon: Icons.wallet_outlined,
-      ),
-      const SizedBox(height: 24),
-      ItemClient(
-        title: 'Endereço',
-        subtile: viewModel.client.address(),
-        icon: Icons.place_outlined,
-      ),
-      const SizedBox(height: 24),
-      ItemClient(
-        title: 'Email do contato comercial',
-        subtile: viewModel.client.financialEmail,
-        icon: Icons.email_outlined,
-      ),
-      const SizedBox(height: 24),
-      ItemClient(
-        title: 'Telefone do contato comercial',
-        subtile: viewModel.client.financialPhone,
-        icon: Icons.phone_outlined,
-      ),
-    ];
-  }
-
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        centerTitle: true,
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
-        title: const Text(
-          'Detalhes do cliente',
+        title: Text(
+          l10n.clientDetailsLabel,
           style: ApplicationTypography.appbarText,
         ),
         leading: IconButton(
-          onPressed: () {
-            Navigator.pop<bool>(context, false);
-          },
+          onPressed: viewModel.didTapPreviousStep,
           icon: const Icon(Icons.arrow_back_ios_new),
         ),
-        actions: <Widget>[
+        actions: [
           PopupMenuButton(
-            elevation: 1,
             position: PopupMenuPosition.under,
-            onCanceled: () {
-              Navigator.pop<bool>(context, false);
-            },
-            onSelected: (value) {
-              if (value == 1) {
-                Navigator.pop<bool>(context, false);
-
-                viewModel.didTapEditClient();
-              } else {
-                Navigator.pop<bool>(context, false);
-
-                viewModel.didTapDeleteClient();
-              }
-            },
-            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+            onSelected: viewModel.onSelectedPopupMenu,
             child: const SizedBox(
               width: 60,
               child: Icon(Icons.more_vert_sharp),
             ),
             itemBuilder: (_) {
               showDialog(
-                  context: context,
-                  builder: (context) {
-                    return Container();
-                  });
+                context: context,
+                builder: (_) {
+                  return Container();
+                },
+              );
               return [
                 PopupMenuItem(
                   value: 1,
-                  child: Text(
-                    'Editar',
-                    style: ApplicationTypography.poppinsRegularDarkGray(14),
-                  ),
+                  child: Text(l10n.editLabel, style: ApplicationTypography.poppinsRegularDarkGray(14)),
                 ),
                 PopupMenuItem(
                   value: 2,
-                  child: Text(
-                    'Excluir',
-                    style: ApplicationTypography.poppinsRegularDarkGray(14).copyWith(color: Colors.red),
-                  ),
+                  child: Text(l10n.deleteLabel, style: ApplicationTypography.poppinsRegularRed(14)),
                 ),
               ];
             },
@@ -162,9 +71,7 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
         child: SingleChildScrollView(
-          child: Column(
-            children: _legalInfo,
-          ),
+          child: ClientInfoView(viewModel: viewModel.clientInfoViewModel),
         ),
       ),
     );
@@ -173,10 +80,10 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
 
 class ItemClient extends StatelessWidget {
   final String title;
-  final String? subtile;
+  final String? content;
   final IconData icon;
 
-  const ItemClient({super.key, required this.title, required this.subtile, required this.icon});
+  const ItemClient({super.key, required this.title, required this.content, required this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -191,7 +98,7 @@ class ItemClient extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        Text(subtile ?? '-', style: ApplicationTypography.poppinsRegularDarkGray(16)),
+        Text(content ?? '-', style: ApplicationTypography.poppinsRegularDarkGray(16)),
       ],
     );
   }

@@ -69,6 +69,10 @@
   "naturalPersonLabel" : "Pessoa Física",
   "billedLabel": "Faturados",
   "whatsAppLabel": "WhatsApp",
-  "requestedLabel": "Solicidados"
+  "requestedLabel": "Solicidados",
+
+  "editLabel" : "Editar",
+  "deleteLabel" : "Excluir",
+  "clientDetailsLabel" : "Detalhes do cliente"
 
 }
