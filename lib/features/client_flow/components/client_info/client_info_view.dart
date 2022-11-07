@@ -3,6 +3,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../../../support/components/details_text_field.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/localize.dart';
 
 abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   String get name;
@@ -39,61 +40,63 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
     this.phoneNumberErrorText,
   });
 
-  Widget get _nameLegalPerson {
+  Widget _nameLegalPerson(String title) {
     if (!viewModel.isLegalPerson) return const SizedBox();
 
     return DetailsTextField(
-      title: 'Nome fantasia',
-      isEditable: viewModel.isLegalPerson ? false : viewModel.isEditable,
-      isDisabled: viewModel.isEditable,
-      subtile: viewModel.fantasyName,
+      title: title,
       icon: Icons.person_outline,
+      subtile: viewModel.fantasyName,
+      isDisabled: viewModel.isEditable,
+      isEditable: viewModel.isLegalPerson ? false : viewModel.isEditable,
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Column(
       children: [
         DetailsTextField(
-          title: 'Nome',
-          isEditable: viewModel.isLegalPerson ? false : viewModel.isEditable,
-          isDisabled: viewModel.isEditable,
+          onChange: updateName,
+          title: l10n.nameLabel,
           subtile: viewModel.name,
           errorText: nameErrorText,
-          onChange: updateName,
           icon: Icons.person_outline,
+          isDisabled: viewModel.isEditable,
+          isEditable: viewModel.isLegalPerson ? false : viewModel.isEditable,
         ),
-        _nameLegalPerson,
+        _nameLegalPerson(l10n.fantasyNameLabel),
         DetailsTextField(
+          isEditable: false,
           title: viewModel.documentType,
-          isEditable: false,
-          isDisabled: viewModel.isEditable ? true : false,
-          subtile: viewModel.documentNumber,
           icon: Icons.person_outline,
+          subtile: viewModel.documentNumber,
+          isDisabled: viewModel.isEditable ? true : false,
         ),
         DetailsTextField(
-          title: 'Endereço',
           isEditable: false,
-          isDisabled: viewModel.isEditable ? true : false,
+          title: l10n.addressLabel,
           subtile: viewModel.address,
           icon: Icons.place_outlined,
+          isDisabled: viewModel.isEditable ? true : false,
         ),
         DetailsTextField(
-          title: viewModel.emailType,
-          isEditable: viewModel.isEditable,
-          errorText: emailErrorText,
           isDisabled: false,
-          subtile: viewModel.email,
           onChange: updateEmail,
+          subtile: viewModel.email,
+          errorText: emailErrorText,
+          title: viewModel.emailType,
           icon: Icons.email_outlined,
+          isEditable: viewModel.isEditable,
         ),
         DetailsTextField(
+          isDisabled: false,
+          onChange: updatePhone,
           title: viewModel.phoneType,
           errorText: phoneNumberErrorText,
-          onChange: updatePhone,
           isEditable: viewModel.isEditable,
-          isDisabled: false,
           subtile: viewModel.phoneNumber,
           icon: Icons.phone_outlined,
           inputFormatters: [

@@ -61,25 +61,23 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
       Navigator.pop<bool>(context, true);
 
       ScaffoldMessenger.of(context).showSnackBar(
-        ToastAlerts.successMessage(message: 'Cliente removido'),
+        ToastAlerts.successMessage(message: l10n.clientRemovedMessage),
       );
     };
     widget.viewModel.onTapDeleteClient = () {
       showDefaultBottomSheet(
         hasDeleteButton: true,
         iconPath: Constants.icDeleteCustomerPath,
-        title: 'Tem certeza que deseja excluir esse cliente?',
-        message: 'Essa ação removerá permanentemente esse cliente da sua lista.',
+        title: l10n.clientToRemoveMessage,
+        message: l10n.changeBeLostMessage,
         onTapConfirmButton: _confirmDeleteClient,
         onTapCancelButton: _cancelDeleteClient,
       );
     };
 
     widget.viewModel.onTapEditClient = (client) {
-      Navigator.pushNamed(context, EditClientViewController.route, arguments: client).then((value) {
-        if (mounted) {
-          setState(() {});
-        }
+      Navigator.pushNamed(context, EditClientViewController.route, arguments: client).whenComplete(() {
+        if (mounted) setState(() {});
       });
     };
   }

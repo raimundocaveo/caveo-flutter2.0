@@ -47,14 +47,9 @@ class EditClientViewModel extends EditClientProtocol {
   void didTapUpdate() {
     if (_isNotAValidForm) return;
 
-    if (_client.personKind == 'FISICA') {
-      _client.name = _name;
-      _client.financialEmail = _email;
-      _client.financialPhone = _phoneNumber;
-    } else {
-      _client.financialEmail = _email;
-      _client.financialPhone = _phoneNumber;
-    }
+    _client.name = _name;
+    _client.financialEmail = _email;
+    _client.financialPhone = _phoneNumber;
 
     updateClient();
   }
@@ -66,7 +61,9 @@ class EditClientViewModel extends EditClientProtocol {
       success: (allClients) {
         onSucessUpdate?.call();
       },
-      failure: (error) {},
+      failure: (error) {
+        onFailureUpdate?.call(error.description);
+      },
     );
   }
 
@@ -111,21 +108,21 @@ class EditClientViewModel extends EditClientProtocol {
   String? _validateEmail() {
     final email = _email ?? '';
 
-    if (email.isEmpty) return 'Informe um e-mail.';
-    if (!email.isEmail) return 'E-mail inválido';
+    if (email.isEmpty) return l10n.informEmailMessage;
+    if (!email.isEmail) return l10n.invalidEmailMessage;
   }
 
   String? _validateUserName() {
     final name = _name ?? '';
 
-    if (name.isEmpty) return 'Informe um nome';
+    if (name.isEmpty) return l10n.informNameMessage;
   }
 
   String? _validatePhoneNumber() {
     final phoneNumber = _phoneNumber ?? '';
 
-    if (phoneNumber.isEmpty) return 'Informe um número';
-    if (phoneNumber.length < 11) return 'Informe um número válido';
+    if (phoneNumber.isEmpty) return l10n.informNumberMessage;
+    if (phoneNumber.length < 11) return l10n.informValidNumberMessage;
   }
 
   void _validateForm() {
@@ -138,6 +135,7 @@ class EditClientViewModel extends EditClientProtocol {
   @override
   ClientInfoViewModelProtocol get clientInfoViewModel {
     return ClientInfoViewModel(
+      l10n: l10n,
       client: _client,
       isEditable: true,
     );

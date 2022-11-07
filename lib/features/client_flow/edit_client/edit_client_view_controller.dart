@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/toast.dart';
+import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/localize.dart';
 import 'edit_client_view.dart';
 
 abstract class EditClientProtocol extends EditClientViewModelProtocol {
   void Function()? onSucessUpdate;
   void Function()? onConfirmAction;
   void Function()? onTapPreviousStep;
+  void Function(String error)? onFailureUpdate;
 }
 
 class EditClientViewController<ViewModel extends EditClientProtocol> extends StatefulWidget {
@@ -21,6 +24,8 @@ class EditClientViewController<ViewModel extends EditClientProtocol> extends Sta
 }
 
 class _EditClientViewControllerState extends State<EditClientViewController> {
+  final l10n = Localize.instance.l10n;
+
   @override
   void initState() {
     _bind();
@@ -33,16 +38,25 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
   }
 
   void _bind() {
+    widget.viewModel.onFailureUpdate = (error) {
+      if (mounted) {
+        showDefaultDialog(
+          content: error,
+          headTitle: l10n.tryAgainLater,
+        );
+      }
+    };
+
     widget.viewModel.onTapPreviousStep = () {
       Navigator.pop<bool>(context, false);
     };
 
     widget.viewModel.onConfirmAction = () {
       showDefaultBottomSheet(
-        title: 'Você tem certeza?',
-        message: 'Suas alterações ainda não foram salvas',
-        onTapConfirmButton: _confirm,
-        onTapCancelButton: _cancel,
+        title: l10n.areYouSureMessage,
+        onTapConfirmButton: _confirmOnConfirmAction,
+        onTapCancelButton: _cancelOnConfirmAction,
+        message: l10n.yourChangesHaveNotBeenSavedMessage,
       );
     };
 
@@ -50,16 +64,16 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
       if (mounted) Navigator.pop<bool>(context, true);
 
       ScaffoldMessenger.of(context).showSnackBar(
-        ToastAlerts.successMessage(message: 'Cliente atualizado'),
+        ToastAlerts.successMessage(message: l10n.updatedClientMessage),
       );
     };
   }
 
-  void _cancel() {
+  void _cancelOnConfirmAction() {
     Navigator.pop(context);
   }
 
-  void _confirm() {
+  void _confirmOnConfirmAction() {
     Navigator.of(context)
       ..pop()
       ..pop();

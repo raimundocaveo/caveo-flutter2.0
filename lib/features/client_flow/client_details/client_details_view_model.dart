@@ -1,3 +1,5 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import '../../../shared/models/cliente_model.dart';
 import '../components/client_info/client_info_view.dart';
 import '../components/client_info/client_info_view_model.dart';
@@ -6,12 +8,21 @@ import 'client_details_view_controller.dart';
 
 class ClientDetailsViewModel extends ClientDetailsProtocol {
   final Cliente _client;
+  final Localization l10n;
+
   final DeleteClientUseCaseProtocol deleteClienteUseCase;
 
-  ClientDetailsViewModel(this._client, this.deleteClienteUseCase);
+  ClientDetailsViewModel({
+    required Cliente client,
+    required this.deleteClienteUseCase,
+    required this.l10n,
+  }) : _client = client;
 
   @override
   Cliente get client => _client;
+
+  @override
+  ClientInfoViewModelProtocol get clientInfoViewModel => ClientInfoViewModel(client: _client, l10n: l10n);
 
   @override
   void didTapDeleteClient() {
@@ -51,7 +62,4 @@ class ClientDetailsViewModel extends ClientDetailsProtocol {
   void didTapPreviousStep() {
     onTapPreviousStep?.call();
   }
-
-  @override
-  ClientInfoViewModelProtocol get clientInfoViewModel => ClientInfoViewModel(client: _client);
 }

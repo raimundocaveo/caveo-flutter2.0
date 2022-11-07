@@ -1,3 +1,5 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import '../../../../shared/models/cliente_model.dart';
 import '../../../../shared/utils/cnpj.dart';
 import '../../../../shared/utils/cpf.dart';
@@ -5,8 +7,10 @@ import 'client_info_view.dart';
 
 class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   final Cliente _client;
+  final Localization l10n;
 
   ClientInfoViewModel({
+    required this.l10n,
     this.isEditable = false,
     required Cliente client,
   }) : _client = client;
@@ -25,6 +29,7 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
     final doc = _client.documentNumber ?? '';
 
     if (isLegalPerson) return CNPJ.format(doc);
+
     return CPF.format(doc);
   }
 
@@ -38,13 +43,13 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   String get email => _client.financialEmail ?? '';
 
   @override
-  String get emailType => isLegalPerson ? 'Email do contato comercial' : 'Email';
+  String get emailType => isLegalPerson ? l10n.businessEmailMessage : l10n.emailLabel;
 
   @override
   String get phoneNumber => _client.financialPhone ?? '-';
 
   @override
-  String get phoneType => isLegalPerson ? 'Telefone do contato comercial' : 'Telefone';
+  String get phoneType => isLegalPerson ? l10n.businessPhoneMessage : l10n.phoneLabel;
 
   @override
   String get fantasyName => _client.commercialName ?? '';

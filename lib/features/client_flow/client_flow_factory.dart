@@ -39,8 +39,13 @@ class ClientFlowFactory {
 
   static StatefulWidget clientDetails({required Cliente client}) {
     final routes = ClientRoutes();
+    final l10n = Localize.instance.l10n;
     final useCase = DeleteClientUseCase(routes: routes);
-    final viewModel = ClientDetailsViewModel(client, useCase);
+    final viewModel = ClientDetailsViewModel(
+      l10n: l10n,
+      client: client,
+      deleteClienteUseCase: useCase,
+    );
 
     return ClientDetailsViewController(
       key: ValueKey(viewModel),

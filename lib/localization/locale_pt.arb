@@ -71,9 +71,27 @@
   "whatsAppLabel": "WhatsApp",
   "requestedLabel": "Solicidados",
 
+  "nameLabel" : "Nome",
+  "emailLabel" : "Email",
   "editLabel" : "Editar",
-  "editClientLabel" : "Editar cliente",
   "deleteLabel" : "Excluir",
-  "clientDetailsLabel" : "Detalhes do cliente"
+  "phoneLabel" : "Telefone",
+  "addressLabel" : "Endereço",
+  "fantasyNameLabel" : "Nome fantasia",
+  "editClientLabel" : "Editar cliente",
+  "clientDetailsLabel" : "Detalhes do cliente",
 
+  "informEmailMessage" : "Informe um e-mail",
+  "areYouSureMessage" : "Você tem certeza?",
+  "informNameMessage" : "Informe um nome", 
+  "informNumberMessage" : "Informe um número",
+  "invalidEmailMessage" : "E-mail inválido",
+  "clientRemovedMessage" : "Cliente removido",
+  "updatedClientMessage" : "Cliente atualizado",
+  "businessEmailMessage" : "Email do contato comercial",
+  "businessPhoneMessage" : "Telefone do contato comercial",
+  "informValidNumberMessage" : "Informe um número válido",
+  "clientToRemoveMessage" : "Tem certeza que deseja excluir esse cliente?",
+  "yourChangesHaveNotBeenSavedMessage" : "Suas alterações ainda não foram salvas",
+  "changeBeLostMessage" : "Essa ação removerá permanentemente esse cliente da sua lista."
 }
