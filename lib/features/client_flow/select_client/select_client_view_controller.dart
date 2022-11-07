@@ -82,6 +82,8 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
       ).then((value) {
         if (value as bool) {
           widget.viewModel.getAllClients();
+        } else {
+          if (mounted) setState(() {});
         }
       });
     };

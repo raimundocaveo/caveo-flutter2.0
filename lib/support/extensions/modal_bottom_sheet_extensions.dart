@@ -5,7 +5,7 @@ import '../components/default_bottom_sheet.dart';
 extension StateBottomSheetExtension on State {
   void showDefaultBottomSheet({
     bool hasDeleteButton = false,
-    required String iconPath,
+    String? iconPath,
     required String title,
     required String message,
     required void Function() onTapConfirmButton,

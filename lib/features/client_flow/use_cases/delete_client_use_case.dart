@@ -20,7 +20,7 @@ class DeleteClientUseCase extends DeleteClientUseCaseProtocol {
       success: (result) {
         final clients = result;
 
-        success?.call(clients);
+        success?.call(clients.toString());
       },
       failure: (error) {
         failure?.call(error.asServerError());

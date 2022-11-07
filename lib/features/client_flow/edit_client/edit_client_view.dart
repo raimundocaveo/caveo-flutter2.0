@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/models/cliente_model.dart';
@@ -7,15 +9,21 @@ import '../../../shared/utils/cpf.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
+import '../../../support/utils/constants.dart';
 
 abstract class EditClientViewModelProtocol extends ChangeNotifier {
   Cliente get client;
+  bool get hasModifiedData;
+  String? get emailErrorText;
+  String? get nameErrorText;
+  String? get phoneNumberErrorText;
 
   void updateName(String name);
   void updateEmail(String email);
   void updatePhone(String phone);
 
   void didTapUpdate();
+  void didTapPreviousStep();
 }
 
 class EditClientView<ViewModel extends EditClientViewModelProtocol> extends StatelessWidget {
@@ -31,6 +39,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
           subtile: viewModel.client.name,
           icon: Icons.person_outline,
           onChange: viewModel.updateName,
+          errorText: viewModel.nameErrorText,
         ),
         const SizedBox(height: 24),
         ItemClient(
@@ -53,6 +62,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
           subtile: viewModel.client.financialEmail,
           icon: Icons.email_outlined,
           onChange: viewModel.updateEmail,
+          errorText: viewModel.emailErrorText,
         ),
         const SizedBox(height: 24),
         ItemClient(
@@ -61,6 +71,13 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
           subtile: viewModel.client.financialPhone,
           icon: Icons.phone_outlined,
           onChange: viewModel.updatePhone,
+          errorText: viewModel.phoneNumberErrorText,
+          inputFormatters: [
+            MaskTextInputFormatter(
+              mask: Constants.phoneNumberMask,
+              filter: {'0': RegExp(r'[0-9]')},
+            )
+          ],
         ),
         const SizedBox(height: 40),
       ];
@@ -100,6 +117,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
         title: 'Email do contato comercial',
         subtile: viewModel.client.financialEmail,
         icon: Icons.email_outlined,
+        errorText: viewModel.emailErrorText,
         onChange: viewModel.updateEmail,
       ),
       const SizedBox(height: 24),
@@ -109,6 +127,13 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
         subtile: viewModel.client.financialPhone,
         icon: Icons.phone_outlined,
         onChange: viewModel.updatePhone,
+        errorText: viewModel.phoneNumberErrorText,
+        inputFormatters: [
+          MaskTextInputFormatter(
+            mask: Constants.phoneNumberMask,
+            filter: {'0': RegExp(r'[0-9]')},
+          )
+        ],
       ),
       const SizedBox(height: 40),
     ];
@@ -124,9 +149,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
         leading: IconButton(
-          onPressed: () {
-            Navigator.pop<bool>(context, false);
-          },
+          onPressed: viewModel.didTapPreviousStep,
           icon: const Icon(Icons.arrow_back_ios_new),
         ),
         title: const Text(
@@ -134,11 +157,16 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
           style: ApplicationTypography.appbarText,
         ),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
-          child: Column(children: _legalInfo),
-        ),
+      body: AnimatedBuilder(
+        animation: viewModel,
+        builder: (_, __) {
+          return SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
+              child: Column(children: _legalInfo),
+            ),
+          );
+        },
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: Container(
@@ -157,7 +185,10 @@ class ItemClient extends StatelessWidget {
   final String? subtile;
   final IconData icon;
   final bool isChanged;
+  final String? hintText;
+  final String? errorText;
   final Function(String)? onChange;
+  final List<TextInputFormatter>? inputFormatters;
 
   const ItemClient({
     super.key,
@@ -166,18 +197,23 @@ class ItemClient extends StatelessWidget {
     required this.icon,
     required this.isChanged,
     this.onChange,
+    this.hintText,
+    this.errorText,
+    this.inputFormatters,
   });
 
   Widget get _field {
     if (isChanged) {
       return TextFormField(
         decoration: InputDecoration(
-          labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
           label: Text(title),
+          errorText: errorText,
+          labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
         ),
-        style: ApplicationTypography.poppinsRegularDarkGray(16),
-        initialValue: subtile,
+        inputFormatters: inputFormatters,
         onChanged: onChange,
+        initialValue: subtile,
+        style: ApplicationTypography.poppinsRegularDarkGray(16),
       );
     }
     return Text(subtile ?? '-', style: ApplicationTypography.poppinsRegularDarkGray(16).copyWith(color: Colors.grey));

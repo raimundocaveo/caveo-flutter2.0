@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/components/toast.dart';
 import '../../../shared/models/cliente_model.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -12,6 +13,7 @@ abstract class ClientDetailsProtocol extends ClientDetailsViewModelProtocol {
   void Function()? onTapDeleteClient;
   void Function(Cliente client)? onTapEditClient;
   void Function(String error)? onFailureDeleteClient;
+  void Function()? onSuccessDelete;
 
   void didTapDeleteCliente();
 }
@@ -49,20 +51,30 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
         );
       }
     };
+
+    widget.viewModel.onSuccessDelete = () {
+      Navigator.pop<bool>(context, true);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts.successMessage(message: 'Cliente removido'),
+      );
+    };
     widget.viewModel.onTapDeleteClient = () {
       showDefaultBottomSheet(
         hasDeleteButton: true,
         iconPath: Constants.icDeleteCustomerPath,
         title: 'Tem certeza que deseja excluir esse cliente?',
         message: 'Essa ação removerá permanentemente esse cliente da sua lista.',
-        onTapConfirmButton: _confirmDeleteCliente,
+        onTapConfirmButton: _confirmDeleteClient,
         onTapCancelButton: _cancelDeleteClient,
       );
     };
 
     widget.viewModel.onTapEditClient = (client) {
       Navigator.pushNamed(context, EditClientViewController.route, arguments: client).then((value) {
-        Navigator.pop<bool>(context, value as bool);
+        if (mounted) {
+          setState(() {});
+        }
       });
     };
   }
@@ -71,10 +83,8 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
     Navigator.pop(context);
   }
 
-  void _confirmDeleteCliente() {
-    widget.viewModel.didTapDeleteCliente();
+  void _confirmDeleteClient() {
     Navigator.pop(context);
-
-    // widget.viewModel.didTapConfirmReissueTaxBillTicket();
+    widget.viewModel.didTapDeleteCliente();
   }
 }

@@ -7,7 +7,7 @@ import '../styles/application_typography.dart';
 import '../utils/localize.dart';
 
 class DefaultBottomSheet extends StatelessWidget {
-  final String iconPath;
+  final String? iconPath;
   final String title;
   final String message;
   final bool hasDeleteButton;
@@ -17,7 +17,7 @@ class DefaultBottomSheet extends StatelessWidget {
 
   const DefaultBottomSheet({
     super.key,
-    required this.iconPath,
+    this.iconPath,
     required this.title,
     required this.message,
     required this.onTapConfirmButton,
@@ -42,6 +42,11 @@ class DefaultBottomSheet extends StatelessWidget {
     );
   }
 
+  Widget get _selectIcon {
+    if (iconPath == null) return Container();
+    return SvgPicture.asset(iconPath!);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
@@ -54,7 +59,7 @@ class DefaultBottomSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 12),
-            SvgPicture.asset(iconPath),
+            _selectIcon,
             const SizedBox(height: 16),
             Text(
               title,

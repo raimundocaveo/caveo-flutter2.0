@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/toast.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import 'edit_client_view.dart';
 
 abstract class EditClientProtocol extends EditClientViewModelProtocol {
   void Function()? onSucessUpdate;
+  void Function()? onConfirmAction;
+  void Function()? onTapPreviousStep;
 }
 
 class EditClientViewController<ViewModel extends EditClientProtocol> extends StatefulWidget {
@@ -30,6 +33,19 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
   }
 
   void _bind() {
+    widget.viewModel.onTapPreviousStep = () {
+      Navigator.pop<bool>(context, false);
+    };
+
+    widget.viewModel.onConfirmAction = () {
+      showDefaultBottomSheet(
+        title: 'Você tem certeza?',
+        message: 'Suas alterações ainda não foram salvas',
+        onTapConfirmButton: _confirm,
+        onTapCancelButton: _cancel,
+      );
+    };
+
     widget.viewModel.onSucessUpdate = () {
       Navigator.pop<bool>(context, true);
 
@@ -37,5 +53,14 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
         ToastAlerts.successMessage(message: 'Cliente atualizado'),
       );
     };
+  }
+
+  void _cancel() {
+    Navigator.pop(context);
+  }
+
+  void _confirm() {
+    Navigator.pop(context);
+    Navigator.pop(context);
   }
 }
