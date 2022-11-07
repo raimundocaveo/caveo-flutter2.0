@@ -17,31 +17,32 @@ class DetailsTextField extends StatelessWidget {
 
   const DetailsTextField({
     super.key,
-    required this.title,
     this.subtile,
-    required this.icon,
-    required this.isEditable,
     this.hintText,
     this.errorText,
     this.onChange,
     this.inputFormatters,
+    required this.title,
+    required this.icon,
+    required this.isEditable,
     required this.isDisabled,
   });
 
-  Widget get _field {
+  Widget get _contentDetailField {
     if (isEditable) {
       return TextFormField(
+        onChanged: onChange,
+        initialValue: subtile,
+        inputFormatters: inputFormatters,
+        style: ApplicationTypography.poppinsRegularDarkGray(16),
         decoration: InputDecoration(
           label: Text(title),
           errorText: errorText,
           labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
         ),
-        inputFormatters: inputFormatters,
-        onChanged: onChange,
-        initialValue: subtile,
-        style: ApplicationTypography.poppinsRegularDarkGray(16),
       );
     }
+
     if (isDisabled) {
       return Text(
         subtile ?? '-',
@@ -55,10 +56,8 @@ class DetailsTextField extends StatelessWidget {
     );
   }
 
-  Widget get _title {
-    if (isEditable) {
-      return Container();
-    }
+  Widget get _titleDetailsWidget {
+    if (isEditable) return Container();
 
     return Row(
       children: [
@@ -73,11 +72,7 @@ class DetailsTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _title,
-        _field,
-        const SizedBox(height: 24),
-      ],
+      children: [_titleDetailsWidget, _contentDetailField, const SizedBox(height: 24)],
     );
   }
 }
