@@ -56,10 +56,10 @@ class CloudMessagingService {
   }
 
   void _onMessageOpen() {
-    FirebaseMessaging.onMessageOpenedApp.listen(_goToPageAfterMessage);
+    FirebaseMessaging.onMessageOpenedApp.listen(goToPageAfterMessage);
   }
 
-  void _goToPageAfterMessage(message) {
+  static void goToPageAfterMessage(RemoteMessage message) {
     FlutterAppBadger.removeBadge();
     final String route = message.data['route'] ?? '';
     final String linkExternal = message.data['link'] ?? '';
