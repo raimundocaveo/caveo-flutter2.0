@@ -45,7 +45,7 @@ class DefaultBottomSheet extends StatelessWidget {
 
   Widget get _selectIcon {
     if (iconPath == null) return Container();
-    return SvgPicture.asset(iconPath!);
+    return SvgPicture.asset(iconPath ?? '');
   }
 
   @override
