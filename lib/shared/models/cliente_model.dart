@@ -83,7 +83,7 @@ class Cliente extends Pessoa {
       street ?? 'Ausente',
       number ?? 'Ausente',
       neighborhood ?? 'Ausente',
-      city ?? 'Ausente',
+      '$city-$uf',
     ];
 
     return linhas.join(', ');

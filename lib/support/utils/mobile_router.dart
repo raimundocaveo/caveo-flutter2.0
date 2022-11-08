@@ -4,7 +4,9 @@ import 'package:flutter/widgets.dart';
 
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
+import '../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../features/client_flow/client_flow_factory.dart';
+import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
@@ -17,6 +19,7 @@ import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
+import '../../shared/models/cliente_model.dart';
 import '../../shared/models/fatura_model.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
@@ -73,6 +76,18 @@ class MobileRouter {
     },
 
     SignatureViewController.route: (_) => MenuFactory.signature(),
+
+    ClientDetailsViewController.route: (context) {
+      final client = ModalRoute.of(context)!.settings.arguments as Cliente;
+
+      return ClientFlowFactory.clientDetails(client: client);
+    },
+
+    EditClientViewController.route: (context) {
+      final client = ModalRoute.of(context)!.settings.arguments as Cliente;
+
+      return ClientFlowFactory.editClient(client: client);
+    },
 
     // TODO(Tiburcio): Refactor legacy routes
     '/menu': (context) {

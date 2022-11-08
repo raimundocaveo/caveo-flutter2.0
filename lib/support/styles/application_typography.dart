@@ -318,6 +318,15 @@ class ApplicationTypography {
     );
   }
 
+  static TextStyle poppinsRegularRed(double fontSize) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+      color: ApplicationColors.lightRed,
+    );
+  }
+
   static TextStyle poppinsMediumDarkGray(double fontSize) {
     return TextStyle(
       fontSize: fontSize,

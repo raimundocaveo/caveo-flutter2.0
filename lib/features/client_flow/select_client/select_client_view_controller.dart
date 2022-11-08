@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/cliente_model.dart';
-import '../../../shared/screens/clientes/cliente_detail.dart';
 import '../../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../client_details/client_details_view_controller.dart';
 import 'select_client_view.dart';
 
 abstract class SelectClientProtocol extends SelectClientViewModelProtocol {
@@ -75,16 +75,17 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
     };
 
     widget.viewModel.onDetailsSelected = (client) {
-      Navigator.push(
+      Navigator.pushNamed(
         context,
-        MaterialPageRoute(
-          builder: (_) => ClienteDetail(cliente: client),
-        ),
-      ).then(
-        (hasNewData) {
-          if (hasNewData) widget.viewModel.getAllClients();
-        },
-      );
+        ClientDetailsViewController.route,
+        arguments: client,
+      ).then((value) {
+        if (value as bool) {
+          widget.viewModel.getAllClients();
+        } else {
+          if (mounted) setState(() {});
+        }
+      });
     };
 
     //TODO (Marcio): Adjust navigation when the entire registration flow is ready.
