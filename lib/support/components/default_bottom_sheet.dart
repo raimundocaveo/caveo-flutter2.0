@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../shared/components/rounded_button.dart';
@@ -25,19 +26,19 @@ class DefaultBottomSheet extends StatelessWidget {
     required this.hasDeleteButton,
   });
 
-  Widget _mainButton(String label) {
+  Widget _mainButton(Localization l10n) {
     if (hasDeleteButton) {
       return RoundedButton(
-        label: 'Excluir',
         flat: true,
-        flatTextColor: Colors.white,
-        flatBorderColor: const Color(0xffdf5060),
-        flatColor: const Color(0xffdf5060),
+        label: l10n.deleteLabel,
         onPressed: onTapConfirmButton,
+        flatTextColor: ApplicationColors.white,
+        flatBorderColor: ApplicationColors.activeCancelButtonColor,
+        flatColor: ApplicationColors.activeCancelButtonColor,
       );
     }
     return RoundedButton(
-      label: label,
+      label: l10n.confirm,
       onPressed: onTapConfirmButton,
     );
   }
@@ -73,7 +74,7 @@ class DefaultBottomSheet extends StatelessWidget {
               style: ApplicationTypography.poppinsMediumLightGray02(14),
             ),
             const SizedBox(height: 12),
-            _mainButton(l10n.confirm),
+            _mainButton(l10n),
             const SizedBox(height: 16),
             OutlinedButton(
               onPressed: onTapCancelButton,

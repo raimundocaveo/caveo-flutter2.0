@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/models/cliente_model.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
@@ -14,14 +13,13 @@ abstract class EditClientViewModelProtocol extends ChangeNotifier {
   String? get emailErrorText;
   String? get nameErrorText;
   String? get phoneNumberErrorText;
+  ClientInfoViewModelProtocol get clientInfoViewModel;
 
   void didTapUpdate();
   void didTapPreviousStep();
   void updateName(String name);
   void updateEmail(String email);
   void updatePhone(String phone);
-
-  ClientInfoViewModelProtocol get clientInfoViewModel;
 }
 
 class EditClientView<ViewModel extends EditClientViewModelProtocol> extends StatelessWidget {
@@ -34,7 +32,6 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
-      backgroundColor: ApplicationColors.white,
       appBar: AppBar(
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,

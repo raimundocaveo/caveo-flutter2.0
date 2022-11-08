@@ -36,8 +36,8 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
     this.updatePhone,
     this.nameErrorText,
     this.emailErrorText,
-    required this.viewModel,
     this.phoneNumberErrorText,
+    required this.viewModel,
   });
 
   Widget _nameLegalPerson(String title) {
@@ -48,7 +48,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
       icon: Icons.person_outline,
       subtile: viewModel.fantasyName,
       isDisabled: viewModel.isEditable,
-      isEditable: viewModel.isLegalPerson ? false : viewModel.isEditable,
+      isEditable: false,
     );
   }
 
@@ -60,27 +60,27 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
       children: [
         DetailsTextField(
           onChange: updateName,
-          title: l10n.nameLabel,
+          title: l10n.nameInputTitle,
           subtile: viewModel.name,
           errorText: nameErrorText,
           icon: Icons.person_outline,
           isDisabled: viewModel.isEditable,
           isEditable: viewModel.isLegalPerson ? false : viewModel.isEditable,
         ),
-        _nameLegalPerson(l10n.fantasyNameLabel),
+        _nameLegalPerson(l10n.fantasyNameInputTitle),
         DetailsTextField(
           isEditable: false,
           title: viewModel.documentType,
           icon: Icons.person_outline,
           subtile: viewModel.documentNumber,
-          isDisabled: viewModel.isEditable ? true : false,
+          isDisabled: viewModel.isEditable,
         ),
         DetailsTextField(
           isEditable: false,
-          title: l10n.addressLabel,
+          title: l10n.addressInputTitle,
           subtile: viewModel.address,
           icon: Icons.place_outlined,
-          isDisabled: viewModel.isEditable ? true : false,
+          isDisabled: viewModel.isEditable,
         ),
         DetailsTextField(
           isDisabled: false,

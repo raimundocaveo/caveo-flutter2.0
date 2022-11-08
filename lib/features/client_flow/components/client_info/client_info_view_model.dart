@@ -43,13 +43,13 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   String get email => _client.financialEmail ?? '';
 
   @override
-  String get emailType => isLegalPerson ? l10n.businessEmailMessage : l10n.emailLabel;
+  String get emailType => isLegalPerson ? l10n.businessEmailInputTitle : l10n.emailInputTitle;
 
   @override
   String get phoneNumber => _client.financialPhone ?? '-';
 
   @override
-  String get phoneType => isLegalPerson ? l10n.businessPhoneMessage : l10n.phoneLabel;
+  String get phoneType => isLegalPerson ? l10n.businessPhoneInputTitle : l10n.phoneInputTitle;
 
   @override
   String get fantasyName => _client.commercialName ?? '';

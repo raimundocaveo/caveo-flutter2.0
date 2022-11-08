@@ -15,7 +15,7 @@ abstract class EditClientProtocol extends EditClientViewModelProtocol {
 
 class EditClientViewController<ViewModel extends EditClientProtocol> extends StatefulWidget {
   final ViewModel viewModel;
-  static const String route = 'edit_client';
+  static const String route = '/edit_client';
 
   const EditClientViewController({super.key, required this.viewModel});
 

@@ -4,6 +4,9 @@ class Constants {
 
   static const int maxCharacterTextField = 1000;
 
+  static const int firstItem = 1;
+  static const int secondItem = 2;
+
   static const String cpfMask = '000.000.000-00';
   static const String cepMask = '00000-000';
   static const String cnpjMask = '00.000.000/0000-00';

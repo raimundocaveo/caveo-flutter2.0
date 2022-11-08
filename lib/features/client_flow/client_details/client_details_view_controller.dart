@@ -21,7 +21,7 @@ abstract class ClientDetailsProtocol extends ClientDetailsViewModelProtocol {
 
 class ClientDetailsViewController<ViewModel extends ClientDetailsProtocol> extends StatefulWidget {
   final ViewModel viewModel;
-  static const String route = 'client_details';
+  static const String route = '/client_details';
 
   const ClientDetailsViewController({super.key, required this.viewModel});
 
@@ -64,6 +64,7 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
         ToastAlerts.successMessage(message: l10n.clientRemovedMessage),
       );
     };
+
     widget.viewModel.onTapDeleteClient = () {
       showDefaultBottomSheet(
         hasDeleteButton: true,

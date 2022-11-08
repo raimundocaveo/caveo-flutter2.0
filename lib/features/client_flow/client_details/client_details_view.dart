@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/cliente_model.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/client_info/client_info_view.dart';
 
 abstract class ClientDetailsViewModelProtocol extends ChangeNotifier {
   Cliente get client;
+  ClientInfoViewModelProtocol get clientInfoViewModel;
   void didTapEditClient();
   void didTapPreviousStep();
   void didTapDeleteClient();
   void onSelectedPopupMenu(int value);
-  ClientInfoViewModelProtocol get clientInfoViewModel;
 }
 
 class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extends StatelessWidget {
@@ -26,7 +26,6 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
-      backgroundColor: ApplicationColors.white,
       appBar: AppBar(
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
@@ -50,11 +49,11 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
             itemBuilder: (_) {
               return [
                 PopupMenuItem(
-                  value: 1,
-                  child: Text(l10n.editLabel, style: ApplicationTypography.poppinsRegularDarkGray(14)),
+                  value: Constants.firstItem,
+                  child: Text(l10n.editInputTitle, style: ApplicationTypography.poppinsRegularDarkGray(14)),
                 ),
                 PopupMenuItem(
-                  value: 2,
+                  value: Constants.secondItem,
                   child: Text(l10n.deleteLabel, style: ApplicationTypography.poppinsRegularRed(14)),
                 ),
               ];

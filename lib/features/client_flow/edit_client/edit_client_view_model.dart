@@ -18,18 +18,16 @@ class EditClientViewModel extends EditClientProtocol {
 
   bool _hasModifiedData = false;
 
-  final Cliente _client;
   final Localization l10n;
   final UpdateClientUseCaseProtocol updateClienteUseCase;
 
-  EditClientViewModel({required this.l10n, required Cliente client, required this.updateClienteUseCase})
-      : _client = client,
-        _name = client.name,
+  EditClientViewModel({required this.l10n, required this.client, required this.updateClienteUseCase})
+      : _name = client.name,
         _email = client.financialEmail,
         _phoneNumber = client.financialPhone;
 
   @override
-  Cliente get client => _client;
+  final Cliente client;
 
   @override
   bool get hasModifiedData => _hasModifiedData;
@@ -47,17 +45,19 @@ class EditClientViewModel extends EditClientProtocol {
   void didTapUpdate() {
     if (_isNotAValidForm) return;
 
-    _client.name = _name;
-    _client.financialEmail = _email;
-    _client.financialPhone = _phoneNumber;
+    client.name = _name;
+    client.financialEmail = _email;
+    client.financialPhone = _phoneNumber;
 
     updateClient();
   }
 
   void updateClient() {
+    final id = int.parse(client.id ?? '');
+
     updateClienteUseCase.execute(
-      request: _client,
-      id: int.parse(_client.id ?? ' '),
+      request: client,
+      id: id,
       success: (allClients) {
         onSucessUpdate?.call();
       },
@@ -109,20 +109,20 @@ class EditClientViewModel extends EditClientProtocol {
     final email = _email ?? '';
 
     if (email.isEmpty) return l10n.informEmailMessage;
-    if (!email.isEmail) return l10n.invalidEmailMessage;
+    if (!email.isEmail) return l10n.invalidEmailInputError;
   }
 
   String? _validateUserName() {
     final name = _name ?? '';
 
-    if (name.isEmpty) return l10n.informNameMessage;
+    if (name.isEmpty) return l10n.informNameInputError;
   }
 
   String? _validatePhoneNumber() {
     final phoneNumber = _phoneNumber ?? '';
 
-    if (phoneNumber.isEmpty) return l10n.informNumberMessage;
-    if (phoneNumber.length < 11) return l10n.informValidNumberMessage;
+    if (phoneNumber.isEmpty) return l10n.informNumberInputError;
+    if (phoneNumber.length < 11) return l10n.informValidNumberInputError;
   }
 
   void _validateForm() {
@@ -136,7 +136,7 @@ class EditClientViewModel extends EditClientProtocol {
   ClientInfoViewModelProtocol get clientInfoViewModel {
     return ClientInfoViewModel(
       l10n: l10n,
-      client: _client,
+      client: client,
       isEditable: true,
     );
   }
