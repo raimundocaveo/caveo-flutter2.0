@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../../../support/utils/mobile_router.dart';
 import '../../models/notification/custom_notification_model.dart';
+import '../../utils/launch_url.dart';
 import '../auth_service.dart';
 import 'notification_service.dart';
 
@@ -18,9 +19,7 @@ class CloudMessagingService {
   Future<void> initialize(context) async {
     final messaging = FirebaseMessaging.instance;
     await messaging.setForegroundNotificationPresentationOptions(badge: true, sound: true, alert: true);
-    await messaging.requestPermission(
-      announcement: false,
-    );
+    await messaging.requestPermission();
 
     final token = await getDeviceFirebaseToken();
     await _saveTokentoDataBase(context, token);
@@ -63,8 +62,14 @@ class CloudMessagingService {
   void _goToPageAfterMessage(message) {
     FlutterAppBadger.removeBadge();
     final String route = message.data['route'] ?? '';
+    final String linkExternal = message.data['link'] ?? '';
+
     final String body = message.data['body'] ?? '';
-    if (route.isNotEmpty && body.isNotEmpty) {
+
+    if (linkExternal.isNotEmpty) {
+      LaunchUrl.launchInBrowser(linkExternal);
+    }
+    if (route.isNotEmpty && body.isNotEmpty && linkExternal.isEmpty) {
       MobileRouter.navigatorKey.currentState?.pushNamed(route, arguments: body);
     }
   }
