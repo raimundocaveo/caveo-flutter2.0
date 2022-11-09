@@ -1,5 +1,6 @@
 import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
@@ -14,9 +15,10 @@ import '../../../utils/date_format_utils.dart';
 import '../../../utils/launch_url.dart';
 
 class FaturaView extends StatefulWidget {
+  final bool duplicateMode;
   final Fatura fatura;
 
-  const FaturaView({super.key, required this.fatura});
+  const FaturaView({super.key, required this.fatura, this.duplicateMode = false});
   @override
   _FaturaViewState createState() => _FaturaViewState();
 }
@@ -51,9 +53,7 @@ class _FaturaViewState extends State<FaturaView> {
                   children: [
                     _buildHeaderStatus(context),
                     _buildInformations(context),
-                    const SizedBox(
-                      height: 100,
-                    ),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),
@@ -147,9 +147,9 @@ class _FaturaViewState extends State<FaturaView> {
               size: 62,
             ),
             Icon(
-              widget.fatura.style.icon,
-              color: widget.fatura.style.color,
-              size: 55,
+              widget.duplicateMode ? FontAwesomeIcons.clone : widget.fatura.style.icon,
+              color: widget.duplicateMode ? Colors.blue : widget.fatura.style.color,
+              size: widget.duplicateMode ? 30 : 50,
             ),
           ],
         ),
@@ -163,7 +163,7 @@ class _FaturaViewState extends State<FaturaView> {
       child: Column(
         children: [
           Text(
-            widget.fatura.statusLabel,
+            widget.duplicateMode ? 'Copiar faturamento' : widget.fatura.statusLabel,
             style: ApplicationTypography.labelReviews.copyWith(fontSize: 17),
           ),
           const SizedBox(
@@ -211,50 +211,67 @@ class _FaturaViewState extends State<FaturaView> {
     }
 
     if (true) {
-      lines.add(_buildExpandableLine(context,
-          icon: CaveoIcons.conta,
-          title: 'Contato Financeiro',
-          value: '',
-          expanded: _buildContatoFinanceiro(context),
-          controller: contatoExpansionController));
+      lines.add(_buildExpandableLine(
+        context,
+        icon: CaveoIcons.conta,
+        title: 'Contato Financeiro',
+        value: '',
+        expanded: _buildContatoFinanceiro(context),
+        controller: contatoExpansionController,
+      ));
       lines.add(const Divider());
     }
 
     if (widget.fatura.servicos != null && widget.fatura.servicosLength > 0) {
-      lines.add(_buildExpandableLine(context,
-          icon: CaveoIcons.plantao,
-          title: 'Serviços selecionados',
-          value: widget.fatura.servicosLength.toString(),
-          expanded: _buildServicosList(context),
-          controller: servicosExpansionController));
+      lines.add(_buildExpandableLine(
+        context,
+        icon: CaveoIcons.plantao,
+        title: 'Serviços selecionados',
+        value: widget.fatura.servicosLength.toString(),
+        expanded: _buildServicosList(context),
+        controller: servicosExpansionController,
+      ));
       lines.add(const Divider());
     }
 
     if (widget.fatura.total != null) {
       lines.add(_buildValorLine());
-      lines.add(const Divider());
+      lines.add(
+        const Divider(),
+      );
     }
 
     if (widget.fatura.issueDate != null) {
-      lines.add(_buildLine(context,
-          icon: CaveoIcons.calendar, title: 'Data de emissão', value: widget.fatura.dataEmissaoFormatada));
+      lines.add(_buildLine(
+        context,
+        icon: CaveoIcons.calendar,
+        title: 'Data de emissão',
+        value: widget.fatura.dataEmissaoFormatada,
+      ));
       lines.add(const Divider());
     }
 
     if (widget.fatura.expectedDate != null) {
-      lines.add(_buildLine(context,
-          icon: CaveoIcons.calendar,
-          title: 'Data de Faturamento',
-          value: DateFormatUtils.dMMMY(widget.fatura.expectedDate!)!));
+      lines.add(_buildLine(
+        context,
+        icon: CaveoIcons.calendar,
+        title: 'Data de Faturamento',
+        value: DateFormatUtils.dMMMY(widget.fatura.expectedDate!)!,
+      ));
       lines.add(const Divider());
     }
 
     if (widget.fatura.formaRecebimento != null) {
-      lines.add(_buildLine(context,
-          icon: CaveoIcons.cartao,
-          title: 'Recebimento',
-          valueWidget: _buildRecebimento(context,
-              formaRecebimento: widget.fatura.formaRecebimento!, meioPagamento: widget.fatura.meioPagamento!)));
+      lines.add(_buildLine(
+        context,
+        icon: CaveoIcons.cartao,
+        title: 'Recebimento',
+        valueWidget: _buildRecebimento(
+          context,
+          formaRecebimento: widget.fatura.formaRecebimento!,
+          meioPagamento: widget.fatura.meioPagamento!,
+        ),
+      ));
       lines.add(const Divider());
     }
 
