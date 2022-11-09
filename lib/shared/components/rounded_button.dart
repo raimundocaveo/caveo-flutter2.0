@@ -38,7 +38,7 @@ class RoundedButton extends StatelessWidget {
 
   Widget buildContent(BuildContext context) {
     final textColor = flat ? (flatTextColor ?? Theme.of(context).primaryColor) : Colors.white;
-    final textWidget = Text(label, style: ApplicationTypography.labelButtonText.copyWith(color: textColor));
+    final textWidget = Text(label, style: ApplicationTypography.segoeRegularWhite(17).copyWith(color: textColor));
 
     final children = <Widget>[];
 

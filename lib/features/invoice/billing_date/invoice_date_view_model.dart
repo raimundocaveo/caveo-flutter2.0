@@ -1,17 +1,18 @@
 import '../../../shared/models/fatura_model.dart';
+import '../models/args_invoice_date.dart';
 import 'invoice_date_view_controller.dart';
 
 enum DateMode { now, future }
 
 class InvoiceDateViewModel extends InvoiceDateProtocol {
-  final Fatura invoice;
+  final ArgsInvoiceDate args;
   DateTime _date = DateTime.now();
   DateMode dateMode = DateMode.now;
 
-  InvoiceDateViewModel({required this.invoice});
+  InvoiceDateViewModel({required this.args});
 
   @override
-  Fatura get invoiceResume => invoice;
+  Fatura get invoiceResume => args.invoice;
 
   @override
   DateTime get date => _date;
@@ -29,13 +30,18 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
   void changeDateBilling(DateTime date) {
     _date = date;
 
-    invoice.expectedDate = _date.toIso8601String();
+    args.invoice.expectedDate = _date.toIso8601String();
   }
 
   @override
   void didTapNextStep() {
-    invoice.expectedDate ??= _date.toIso8601String();
-    onTapNextStep?.call(invoice);
+    args.invoice.expectedDate ??= _date.toIso8601String();
+
+    if (args.isEditable) {
+      onPopEditView?.call(args.invoice.expectedDate ?? '');
+    } else {
+      onTapNextStep?.call(args.invoice);
+    }
   }
 
   @override

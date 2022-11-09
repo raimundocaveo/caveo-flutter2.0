@@ -63,23 +63,13 @@ class _FaturaReviewState extends State<FaturaReview> {
             SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.only(top: 10.0),
-                child: FaturaView(
-                  duplicateMode: duplicateMode,
-                  fatura: widget.fatura!,
-                ),
+                child: FaturaView(duplicateMode: duplicateMode, fatura: widget.fatura!),
               ),
             ),
           ],
         ),
       ),
-
-      bottomNavigationBar: Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 6.0, offset: Offset(-4, 0))],
-          ),
-          child: _buildFloatingActionButton(context)),
-      //  floatingActionButton: _buildFloatingActionButton(context),
+      bottomNavigationBar: _buildFloatingActionButton(context),
     );
   }
 
@@ -106,13 +96,9 @@ class _FaturaReviewState extends State<FaturaReview> {
               context: context,
               backgroundColor: Colors.transparent,
               elevation: 32,
-              builder: (_) {
-                return FaturaSubmitAction(fatura: fatura);
-              },
+              builder: (_) => FaturaSubmitAction(fatura: fatura),
             ).then((value) {
-              if (value) {
-                _billInvoiceAction();
-              }
+              if (value) _billInvoiceAction();
             });
           },
         ),
@@ -123,57 +109,68 @@ class _FaturaReviewState extends State<FaturaReview> {
   Widget _buildCancelButton(BuildContext context, Fatura fatura) {
     final isExpired = DateFormatUtils.month(fatura.issueDate!) != DateFormatUtils.month(DateTime.now().toString());
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            const SizedBox(height: 16),
-            RoundedButton(
-              label: 'Duplicar boleto',
-              onPressed: () {
-                //EventTrigger.triggerEvent(event: Event.tentou_cancelar_nota_fiscal);
-                widget.enableSubmit = true;
-                duplicateMode = true;
-                setState(() {});
-              },
-              leftIcon: const Icon(FontAwesomeIcons.clone),
-              flat: true,
-              flatTextColor: ApplicationColors.baseBlue01,
-              flatBorderColor: ApplicationColors.baseBlue01,
-            ),
-            const SizedBox(height: 12),
-            RoundedButton(
-              label: fatura.isSolicitado ? 'Cancelar Solicitação' : 'Cancelar Nota Fiscal',
-              onPressed: () {
-                EventTrigger.triggerEvent(event: Event.tentou_cancelar_nota_fiscal);
-                if (!fatura.isCancelado) {
-                  showModalBottomSheet(
-                    backgroundColor: Colors.transparent,
-                    context: context,
-                    elevation: 32,
-                    builder: (_) {
-                      return FaturaCancelamentoAction(fatura: fatura, isExpired: isExpired);
-                    },
-                  ).then((value) {
-                    if (value) {
-                      _cancelInvoiceAction().whenComplete(
-                        () => Navigator.pop(context),
-                      );
-                    }
-                  });
-                }
-              },
-              flat: true,
-              flatTextColor: Colors.white,
-              flatColor: _colorRoundedButtonHelper(isExpired),
-              flatBorderColor: _colorRoundedButtonHelper(isExpired),
-            ),
-            const SizedBox(height: 12),
-          ],
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 6.0, offset: Offset(-4, 0))],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              const SizedBox(height: 16),
+              RoundedButton(
+                label: 'Duplicar fatura',
+                flat: true,
+                leftIcon: const Icon(FontAwesomeIcons.clone, size: 16),
+                flatTextColor: ApplicationColors.baseBlue01,
+                flatBorderColor: ApplicationColors.baseBlue01,
+                onPressed: () {
+                  fatura.id = null;
+                  fatura.expectedDate = DateTime.now().toIso8601String();
+                  fatura.issueDate = DateTime.now().toIso8601String();
+                  widget.enableSubmit = true;
+                  widget.fatura!.servicos = [];
+                  widget.fatura!.createdAt = null;
+                  widget.fatura!.updatedAt = null;
+                  duplicateMode = true;
+                  setState(() {});
+                },
+              ),
+              const SizedBox(height: 12),
+              RoundedButton(
+                label: fatura.isSolicitado ? 'Cancelar Solicitação' : 'Cancelar Nota Fiscal',
+                flat: true,
+                flatTextColor: Colors.white,
+                flatColor: _colorRoundedButtonHelper(isExpired),
+                flatBorderColor: _colorRoundedButtonHelper(isExpired),
+                onPressed: () {
+                  EventTrigger.triggerEvent(event: Event.tentou_cancelar_nota_fiscal);
+                  if (!fatura.isCancelado) {
+                    showModalBottomSheet(
+                      backgroundColor: Colors.transparent,
+                      context: context,
+                      elevation: 32,
+                      builder: (_) {
+                        return FaturaCancelamentoAction(fatura: fatura, isExpired: isExpired);
+                      },
+                    ).then((value) {
+                      if (value) {
+                        _cancelInvoiceAction().whenComplete(
+                          () => Navigator.pop(context),
+                        );
+                      }
+                    });
+                  }
+                },
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
         ),
       ),
     );
@@ -202,6 +199,8 @@ class _FaturaReviewState extends State<FaturaReview> {
       final response = await service.create(fatura!);
 
       if (response.ok) {
+        if (duplicateMode) await EventTrigger.triggerEvent(event: Event.duplicou_fatura);
+
         await Navigator.pushAndRemoveUntil(
             context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst);
       } else {

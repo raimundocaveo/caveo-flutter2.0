@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../features/invoice/billing_date/invoice_date_view_controller.dart';
+import '../../../../features/invoice/models/args_invoice_date.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
@@ -11,8 +12,9 @@ import 'fatura_resumo_header.dart';
 
 class FaturaValorForm extends StatefulWidget {
   final Fatura? fatura;
+  final bool isEditMode;
 
-  const FaturaValorForm({super.key, this.fatura});
+  const FaturaValorForm({super.key, this.fatura, this.isEditMode = false});
 
   @override
   _FaturaValorFormState createState() => _FaturaValorFormState();
@@ -102,10 +104,15 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
   }
 
   void nextStep(BuildContext context, double valor) {
-    final fatura = widget.fatura;
-    fatura!.total = valor;
+    final invoice = widget.fatura;
+    invoice!.total = valor;
+    final arguments = ArgsInvoiceDate(invoice: invoice, isEditable: false);
 
-    Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: widget.fatura);
+    if (widget.isEditMode) {
+      Navigator.pop(context, valor);
+    } else {
+      Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: arguments);
+    }
   }
 
   double _removeCurrencyPattern(String value) {

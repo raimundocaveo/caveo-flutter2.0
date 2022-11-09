@@ -10,6 +10,7 @@ import '../../features/client_flow/edit_client/edit_client_view_controller.dart'
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
+import '../../features/invoice/models/args_invoice_date.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
@@ -20,7 +21,6 @@ import '../../features/taxes/taxes_factory.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
 import '../../shared/models/cliente_model.dart';
-import '../../shared/models/fatura_model.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
@@ -60,9 +60,9 @@ class MobileRouter {
     },
 
     InvoiceDateViewController.route: (context) {
-      final invoice = ModalRoute.of(context)!.settings.arguments as Fatura;
+      final args = ModalRoute.of(context)!.settings.arguments as ArgsInvoiceDate;
 
-      return InvoiceFactory.selectBillingDate(invoice: invoice);
+      return InvoiceFactory.selectBillingDate(args: args);
     },
 
     SubscriptionViewController.route: (context) {

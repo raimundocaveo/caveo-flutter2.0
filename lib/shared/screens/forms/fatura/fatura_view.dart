@@ -1,10 +1,14 @@
 import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../../features/invoice/billing_date/invoice_date_view_controller.dart';
+import '../../../../features/invoice/models/args_invoice_date.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
+import '../../../../support/utils/constants.dart';
 import '../../../components/dots_separator.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/fatura_model.dart';
@@ -13,6 +17,7 @@ import '../../../models/meio_pagamento.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../../utils/launch_url.dart';
+import 'fatura_valor_form.dart';
 
 class FaturaView extends StatefulWidget {
   final bool duplicateMode;
@@ -117,12 +122,13 @@ class _FaturaViewState extends State<FaturaView> {
           Container(
             width: 48.0,
             height: 48.0,
-            decoration: BoxDecoration(color: const Color(0xFFE9EEF6), borderRadius: BorderRadius.circular(50.0)),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE9EEF6),
+              borderRadius: BorderRadius.circular(50.0),
+            ),
             child: iconWidget,
           ),
-          const SizedBox(
-            height: 8,
-          ),
+          const SizedBox(height: 8),
           Text(label ?? '', style: ApplicationTypography.labelReviews),
         ],
       ),
@@ -135,24 +141,26 @@ class _FaturaViewState extends State<FaturaView> {
     return '';
   }
 
+  Widget _iconHeaderWidget() {
+    if (widget.duplicateMode) return SvgPicture.asset(Constants.icClonePath);
+
+    return Icon(
+      widget.fatura.style.icon,
+      color: widget.fatura.style.color,
+      size: 50,
+    );
+  }
+
   Widget _buildHeaderStatusIcon(BuildContext context) {
-    return Column(
+    return Stack(
+      alignment: Alignment.center,
       children: [
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            const Icon(
-              Icons.circle,
-              color: Colors.white,
-              size: 62,
-            ),
-            Icon(
-              widget.duplicateMode ? FontAwesomeIcons.clone : widget.fatura.style.icon,
-              color: widget.duplicateMode ? Colors.blue : widget.fatura.style.color,
-              size: widget.duplicateMode ? 30 : 50,
-            ),
-          ],
+        const Icon(
+          Icons.circle,
+          size: 62,
+          color: ApplicationColors.white,
         ),
+        _iconHeaderWidget()
       ],
     );
   }
@@ -164,40 +172,73 @@ class _FaturaViewState extends State<FaturaView> {
         children: [
           Text(
             widget.duplicateMode ? 'Copiar faturamento' : widget.fatura.statusLabel,
-            style: ApplicationTypography.labelReviews.copyWith(fontSize: 17),
+            style: ApplicationTypography.poppinsRegularGrey(17),
           ),
-          const SizedBox(
-            height: 8,
-          ),
+          const SizedBox(height: 8),
           Text(_getFaturaSubtitleTextHelper(widget.fatura), style: ApplicationTypography.labelReviews),
         ],
       ),
     );
   }
 
+  Future<void> _onTapValorLine() async {
+    if (!widget.duplicateMode) return;
+
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => FaturaValorForm(
+          isEditMode: true,
+          fatura: widget.fatura,
+        ),
+      ),
+    );
+    if (result != null) {
+      setState(() {
+        widget.fatura.total = result;
+      });
+    }
+  }
+
   Widget _buildValorLine() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: const [
-              Icon(CaveoIcons.money, size: 20, color: Color(0xFF93979E)),
-              SizedBox(
-                width: 8,
-              ),
-              Text(
-                'Valor',
-                style: ApplicationTypography.label6sp,
-              ),
-            ],
-          ),
-          Text(
-            CurrencyFormat.money(widget.fatura.total)!,
-            style: ApplicationTypography.labelDestaqueValor,
-          ),
-        ],
+      padding: const EdgeInsets.all(20),
+      child: InkWell(
+        onTap: () => _onTapValorLine(),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: const [
+                Icon(CaveoIcons.money, size: 20, color: ApplicationColors.gray),
+                SizedBox(width: 8),
+                Text('Valor', style: ApplicationTypography.label6sp),
+              ],
+            ),
+            Row(
+              children: [
+                Text(
+                  CurrencyFormat.money(widget.fatura.total) ?? '',
+                  style: ApplicationTypography.labelDestaqueValor,
+                ),
+                _arrowRightWidget(),
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _arrowRightWidget() {
+    if (widget.duplicateMode) Container();
+
+    return const Padding(
+      padding: EdgeInsets.only(left: 12),
+      child: Icon(
+        size: 15,
+        FontAwesomeIcons.angleRight,
+        color: ApplicationColors.gray,
       ),
     );
   }
@@ -206,23 +247,35 @@ class _FaturaViewState extends State<FaturaView> {
     final lines = [_buildHeader(context), _buildDotedLine(context)];
 
     if (widget.fatura.client != null) {
-      lines.add(_buildLine(context, icon: CaveoIcons.clientes, title: 'Hospital', value: widget.fatura.client?.name));
+      lines.add(
+        Opacity(
+          opacity: widget.duplicateMode ? 0.4 : 1,
+          child: _buildLine(
+            icon: CaveoIcons.clientes,
+            title: 'Hospital',
+            value: widget.fatura.client?.name,
+          ),
+        ),
+      );
       lines.add(const Divider());
     }
 
     if (true) {
-      lines.add(_buildExpandableLine(
-        context,
-        icon: CaveoIcons.conta,
-        title: 'Contato Financeiro',
-        value: '',
-        expanded: _buildContatoFinanceiro(context),
-        controller: contatoExpansionController,
+      lines.add(Opacity(
+        opacity: widget.duplicateMode ? 0.4 : 1,
+        child: _buildExpandableLine(
+          context,
+          icon: CaveoIcons.conta,
+          title: 'Contato Financeiro',
+          value: '',
+          expanded: _buildContatoFinanceiro(context),
+          controller: contatoExpansionController,
+        ),
       ));
       lines.add(const Divider());
     }
 
-    if (widget.fatura.servicos != null && widget.fatura.servicosLength > 0) {
+    if (widget.fatura.servicos != null && widget.fatura.servicosLength > 0 && !widget.duplicateMode) {
       lines.add(_buildExpandableLine(
         context,
         icon: CaveoIcons.plantao,
@@ -242,36 +295,57 @@ class _FaturaViewState extends State<FaturaView> {
     }
 
     if (widget.fatura.issueDate != null) {
-      lines.add(_buildLine(
-        context,
-        icon: CaveoIcons.calendar,
-        title: 'Data de emissão',
-        value: widget.fatura.dataEmissaoFormatada,
-      ));
+      lines.add(
+        Opacity(
+          opacity: widget.duplicateMode ? 0.4 : 1,
+          child: _buildLine(
+            icon: CaveoIcons.calendar,
+            title: 'Data de emissão',
+            value: widget.duplicateMode
+                ? DateFormatUtils.yMd(DateTime.now().toIso8601String())
+                : DateFormatUtils.yMd(widget.fatura.issueDate ?? '-'),
+          ),
+        ),
+      );
       lines.add(const Divider());
     }
 
     if (widget.fatura.expectedDate != null) {
       lines.add(_buildLine(
-        context,
         icon: CaveoIcons.calendar,
-        title: 'Data de Faturamento',
-        value: DateFormatUtils.dMMMY(widget.fatura.expectedDate!)!,
+        onTap: widget.duplicateMode
+            ? () async {
+                //
+                final result = await Navigator.pushNamed(
+                  context,
+                  InvoiceDateViewController.route,
+                  arguments: ArgsInvoiceDate(invoice: widget.fatura, isEditable: true),
+                );
+                if (result != null) {
+                  setState(() {
+                    widget.fatura.expectedDate = result as String;
+                  });
+                }
+              }
+            : null,
+        title: 'Data de faturamento',
+        value: DateFormatUtils.yMd(widget.fatura.expectedDate ?? '')!,
       ));
       lines.add(const Divider());
     }
 
     if (widget.fatura.formaRecebimento != null) {
-      lines.add(_buildLine(
-        context,
-        icon: CaveoIcons.cartao,
-        title: 'Recebimento',
-        valueWidget: _buildRecebimento(
-          context,
-          formaRecebimento: widget.fatura.formaRecebimento!,
-          meioPagamento: widget.fatura.meioPagamento!,
+      lines.add(
+        _buildLine(
+          icon: CaveoIcons.cartao,
+          title: 'Recebimento',
+          valueWidget: _buildRecebimento(
+            context,
+            formaRecebimento: widget.fatura.formaRecebimento!,
+            meioPagamento: widget.fatura.meioPagamento!,
+          ),
         ),
-      ));
+      );
       lines.add(const Divider());
     }
 
@@ -285,9 +359,7 @@ class _FaturaViewState extends State<FaturaView> {
   Widget _buildDotedLine(BuildContext context) {
     return const Padding(
       padding: EdgeInsets.symmetric(vertical: 5),
-      child: DotsSeparator(
-        height: 1,
-      ),
+      child: DotsSeparator(height: 1),
     );
   }
 
@@ -308,7 +380,6 @@ class _FaturaViewState extends State<FaturaView> {
             });
           },
           child: _buildLine(
-            context,
             icon: icon!,
             title: title ?? '',
             value: value ?? '',
@@ -334,8 +405,8 @@ class _FaturaViewState extends State<FaturaView> {
     return const Icon(Icons.expand_more, color: ApplicationColors.iconGreyColor);
   }
 
-  Widget _buildLine(
-    BuildContext context, {
+  Widget _buildLine({
+    Function()? onTap,
     IconData? icon,
     String? title,
     String? value,
@@ -360,21 +431,34 @@ class _FaturaViewState extends State<FaturaView> {
       title ?? 'title_x',
       style: textStyleTitle,
     );
-    final valueWidget = Text(value ?? '', style: textStyleValue, textAlign: TextAlign.end);
+    final valueWidget = InkWell(
+      onTap: onTap,
+      child: Text(
+        value ?? '',
+        style: textStyleValue,
+        textAlign: TextAlign.end,
+      ),
+    );
 
     if (breakLine) {
-      children.add(Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [titleWidget, valueWidget],
-      ));
+      children.add(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [titleWidget, valueWidget],
+        ),
+      );
     } else {
       children.add(Expanded(child: titleWidget));
-      children.add(const SizedBox(
-        width: 26.0,
-      ));
-      children.add(Expanded(
-        child: valueWidget,
-      ));
+      children.add(
+        const SizedBox(width: 26.0),
+      );
+      children.add(
+        Expanded(child: valueWidget),
+      );
+    }
+
+    if (onTap != null) {
+      children.add(_arrowRightWidget());
     }
 
     if (trailing != null) {
@@ -383,9 +467,7 @@ class _FaturaViewState extends State<FaturaView> {
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-      child: Row(
-        children: children,
-      ),
+      child: Row(children: children),
     );
   }
 
@@ -451,33 +533,36 @@ class _FaturaViewState extends State<FaturaView> {
   Widget _buildObservacoes(BuildContext context, String text) {
     const textStyleTitle = ApplicationTypography.label6sp;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-      child: Column(
-        children: [
-          Row(
-            children: const [
-              Icon(
-                Icons.description_outlined,
-                color: ApplicationColors.iconGreyColor,
-              ),
-              SizedBox(width: 8),
-              Text(
-                'Descrição',
-                style: textStyleTitle,
-              )
-            ],
-          ),
-          const SizedBox(
-            height: 8,
-          ),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: const Color(0xFFE9EEF6), borderRadius: BorderRadius.circular(8.0)),
-            child: Text(text ?? 'text_x'),
-          )
-        ],
+    return Opacity(
+      opacity: widget.duplicateMode ? 0.4 : 1,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        child: Column(
+          children: [
+            Row(
+              children: const [
+                Icon(
+                  Icons.description_outlined,
+                  color: ApplicationColors.iconGreyColor,
+                ),
+                SizedBox(width: 8),
+                Text(
+                  'Descrição',
+                  style: textStyleTitle,
+                )
+              ],
+            ),
+            const SizedBox(
+              height: 8,
+            ),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: const Color(0xFFE9EEF6), borderRadius: BorderRadius.circular(8.0)),
+              child: Text(text),
+            )
+          ],
+        ),
       ),
     );
   }

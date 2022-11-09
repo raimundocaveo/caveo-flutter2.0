@@ -197,13 +197,6 @@ class Fatura extends Model {
     cancellationReason = json['cancellationReason'];
     expectedDate = json['expectedDate'];
 
-    // TODO(Tiburcio): Remover apos confirmação de que não será realmente utilizado
-    // servicosCount = json['servicos_count'];
-    // meioPagamentoId = json['id_meio_pagamento'].toString();
-    // formaRecebimentoId = json['id_forma_recebimento'].toString();
-    // meioPagamento = json['meio_pagamento'] != null ? MeioPagamento.fromJson(json['meio_pagamento']) : null;
-    // formaRecebimento = json['forma_recebimento'] != null ? FormaRecebimento.fromJson(json['forma_recebimento'])
-
     if (json['services'] != null) {
       servicos = <Servico>[];
       json['services'].forEach((v) {
