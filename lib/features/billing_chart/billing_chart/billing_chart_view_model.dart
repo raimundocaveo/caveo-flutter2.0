@@ -12,7 +12,8 @@ class BillingChartViewModel extends BillingChartProtocol {
   BillingChart? _currentData;
   int _currentIndexSection = 1;
   List<BillingChart>? _graphicMonth;
-  final DateTime _startDate = DateTime.now();
+  DateTime _startDate = DateTime.now();
+  DateTime _endDate = DateTime.now();
   final BillingChartUseCaseProtocol useCase;
 
   BillingChartViewModel({required this.useCase});
@@ -56,6 +57,7 @@ class BillingChartViewModel extends BillingChartProtocol {
   void getInvoicing({DateTime? start, DateTime? end}) {
     final startDateFormat = start?.yyyyMMdd();
     final endDateFormat = end?.yyyyMMdd();
+    if (start != null && end != null) newDate(start, end);
 
     _changeLoadingStatus(true);
     useCase.execute(
@@ -104,7 +106,13 @@ class BillingChartViewModel extends BillingChartProtocol {
 
   @override
   String showDateRange() {
-    return DateFormatUtils.yM(_startDate.toIso8601String()) ?? '';
+    return '${DateFormatUtils.yMd(_startDate.toIso8601String())} - ${DateFormatUtils.yMd(_endDate.toIso8601String())}' ??
+        '';
+  }
+
+  void newDate(DateTime start, DateTime end) {
+    _startDate = start;
+    _endDate = end;
   }
 
   @override
