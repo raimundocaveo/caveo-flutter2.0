@@ -15,12 +15,16 @@ import 'billing_chart_view_controller.dart';
 abstract class BillingChartViewModeProtocol with ChangeNotifier {
   void refresh();
   bool isLoading();
+  void showSheet();
+  void range(int index);
+  String showDateRange();
+  void didTapSectionChart(int index);
+
   bool get isVisible;
   String get getAmount;
   bool get hasNotAmount;
   String get currentDate;
   BillingChart get currentInfo;
-  void didTapSectionChart(int index);
   List<BillingChart> get dataBilling;
 }
 
@@ -81,7 +85,16 @@ class BillingChartView extends StatelessWidget {
                             child: const Icon(Icons.refresh, color: ApplicationColors.baseBlue01, size: 16),
                           ),
                           const SizedBox(width: 8),
-                          Text(viewModel.currentDate, style: ApplicationTypography.segoeSemiBoldBlue14),
+                          InkWell(
+                            child: Text(viewModel.showDateRange(), style: ApplicationTypography.segoeSemiBoldBlue14),
+                            onTap: () => viewModel.showSheet(),
+                          ),
+                          const SizedBox(width: 8),
+                          const Icon(
+                            Icons.calendar_month,
+                            size: 16,
+                            color: ApplicationColors.baseBlue01,
+                          )
                         ],
                       )
                     ],

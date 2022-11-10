@@ -1,5 +1,6 @@
 import '../../../models/graphic.dart';
 import '../../../shared/utils/date_format_utils.dart';
+import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../uses_case/billing_chart_use_case.dart';
@@ -11,7 +12,7 @@ class BillingChartViewModel extends BillingChartProtocol {
   BillingChart? _currentData;
   int _currentIndexSection = 1;
   List<BillingChart>? _graphicMonth;
-  final DateTime _month = DateTime.now();
+  final DateTime _startDate = DateTime.now();
   final BillingChartUseCaseProtocol useCase;
 
   BillingChartViewModel({required this.useCase});
@@ -31,7 +32,7 @@ class BillingChartViewModel extends BillingChartProtocol {
   }
 
   @override
-  String get currentDate => DateFormatUtils.yM(_month.toIso8601String())!;
+  String get currentDate => DateFormatUtils.yM(_startDate.toIso8601String())!;
 
   @override
   void refresh() {
@@ -52,11 +53,14 @@ class BillingChartViewModel extends BillingChartProtocol {
   bool get hasNotAmount => requestedBillingAmount == 0 && billedBillingAmount == 0;
 
   @override
-  void getInvoicing() {
+  void getInvoicing({DateTime? start, DateTime? end}) {
+    final startDateFormat = start?.yyyyMMdd();
+    final endDateFormat = end?.yyyyMMdd();
+
     _changeLoadingStatus(true);
     useCase.execute(
-      year: _month.year.toString(),
-      month: _month.month.toString(),
+      endDate: endDateFormat ?? '',
+      startDate: startDateFormat ?? '',
       success: (graphicMonth) {
         _graphicMonth = graphicMonth;
         _changeLoadingStatus(false);
@@ -91,5 +95,36 @@ class BillingChartViewModel extends BillingChartProtocol {
         notifyListeners();
       });
     }
+  }
+
+  @override
+  void showSheet() {
+    onTapShowSheet?.call();
+  }
+
+  @override
+  String showDateRange() {
+    return DateFormatUtils.yM(_startDate.toIso8601String()) ?? '';
+  }
+
+  @override
+  void range(int index) {
+    switch (index) {
+      case 0:
+        showPickerDate?.call(0);
+        break;
+      case 1:
+        showPickerDate?.call(1);
+        break;
+      case 2:
+        showPickerDate?.call(2);
+        break;
+    }
+  }
+
+  @override
+  void updateDate(DateTime start, DateTime end) {
+    getInvoicing(start: start, end: end);
+    closeOption?.call();
   }
 }
