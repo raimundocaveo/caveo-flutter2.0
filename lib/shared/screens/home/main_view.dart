@@ -98,15 +98,15 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       /// [PageView.scrollDirection] defaults to [Axis.horizontal].
                       /// Use [Axis.vertical] to scroll vertically.
                       controller: controller,
+                      onPageChanged: (value) {
+                        print(value);
+                      },
                       children: <Widget>[
                         Center(
                           child: billingChartWidget!,
                         ),
                         const Center(
                           child: BarChartSample2(),
-                        ),
-                        const Center(
-                          child: Text('Third Page'),
                         ),
                       ],
                     ),

@@ -34,14 +34,15 @@ class ChartFilter extends StatelessWidget {
           children: [
             Align(
               alignment: Alignment.topLeft,
-              child: Text(
-                l10n.chooseADateLabel,
-                style: ApplicationTypography.segoeSemiBoldDarkGray(24),
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  l10n.chooseADateLabel,
+                  style: ApplicationTypography.segoeSemiBoldDarkGray(20),
+                ),
               ),
             ),
-            const Divider(
-              height: 2,
-            ),
+            const Divider(height: 2),
             ListView.builder(
               shrinkWrap: true,
               itemCount: 3,

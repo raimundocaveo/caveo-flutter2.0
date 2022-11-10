@@ -28,14 +28,4 @@ class BillingChartRoutes extends BillingChartRoutesProtocol {
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
-
-  @override
-  void getDuty({required String starDate, required String endDate, Success? success, Failure? failure}) {
-    final endpoint = Endpoint(
-      method: Method.get,
-      path: '/fatura/grafico-faturamento?startDate=$starDate&endDate=$endDate',
-    );
-
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
-  }
 }

@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 import '../../../api/routes/billing_chart_routes.dart';
+import '../../../support/components/legend.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
@@ -53,16 +54,11 @@ class BarChartSample2State extends State<BarChartSample2> {
 
             for (var element in listDutyBilling) {
               if (element.month == amount.month) {
-                print('achou');
                 value = element.amount;
               } else {
-                print('não achou');
-
                 value = 0;
               }
             }
-
-            //print(value);
 
             return makeGroupData(
               amount.month - 1,
@@ -71,9 +67,7 @@ class BarChartSample2State extends State<BarChartSample2> {
             );
           },
         ).toList();
-        // return
-        //setState(() {});
-        // print(listTotalBilling[0].amount);
+
         setState(() {
           _isLoading = false;
           showingBarGroups = testGroup;
@@ -211,6 +205,21 @@ class BarChartSample2State extends State<BarChartSample2> {
                 ),
               ),
             ),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Legend(
+                label: 'Plantão',
+                onTap: () => {},
+                color: ApplicationColors.yellow,
+              ),
+              Legend(
+                label: 'Total',
+                onTap: () {},
+                color: ApplicationColors.green,
+              ),
+            ],
           ),
         ],
       ),
