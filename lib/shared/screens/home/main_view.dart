@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/billing_chart/bar_chart/test_bar_chart.dart';
 import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
@@ -30,6 +31,7 @@ class MainView extends StatefulWidget {
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
   StatefulWidget? billingChartWidget;
+  PageController controller = PageController();
   late Future<Myself> data;
 
   @override
@@ -85,7 +87,31 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   },
                 ),
                 const SizedBox(height: 20.0),
-                billingChartWidget!,
+                Expanded(
+                  flex: 7,
+                  child: Card(
+                    clipBehavior: Clip.hardEdge,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: PageView(
+                      /// [PageView.scrollDirection] defaults to [Axis.horizontal].
+                      /// Use [Axis.vertical] to scroll vertically.
+                      controller: controller,
+                      children: <Widget>[
+                        Center(
+                          child: billingChartWidget!,
+                        ),
+                        const Center(
+                          child: BarChartSample2(),
+                        ),
+                        const Center(
+                          child: Text('Third Page'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 20.0),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

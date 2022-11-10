@@ -33,14 +33,9 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return Expanded(
+      return const Expanded(
         flex: 7,
-        child: Card(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
-          ),
-          child: const LoadingPlaceholder(),
-        ),
+        child: LoadingPlaceholder(),
       );
     }
 

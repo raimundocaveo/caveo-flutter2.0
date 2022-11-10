@@ -57,78 +57,75 @@ class BillingChartView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return Expanded(
-      child: Card(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        child: AnimatedBuilder(
-          animation: viewModel,
-          builder: (_, __) {
-            if (viewModel.isLoading()) return const LoadingPlaceholder();
+      child: AnimatedBuilder(
+        animation: viewModel,
+        builder: (_, __) {
+          if (viewModel.isLoading()) return const LoadingPlaceholder();
 
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(5.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(5.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Text(l10n.invoicingTitle, style: ApplicationTypography.label),
+                    const SizedBox(width: 6),
+                    Row(
+                      children: [
+                        InkWell(
+                          onTap: viewModel.refresh,
+                          child: const Icon(Icons.refresh, color: ApplicationColors.baseBlue01, size: 16),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(viewModel.currentDate, style: ApplicationTypography.segoeSemiBoldBlue14),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  BillingPieChart(
+                    onTap: viewModel.didTapSectionChart,
+                    sections: _sectionsChart,
+                  ),
+                  Column(
                     children: [
-                      Text(l10n.invoicingTitle, style: ApplicationTypography.label),
-                      const SizedBox(width: 6),
-                      Row(
-                        children: [
-                          InkWell(
-                            onTap: viewModel.refresh,
-                            child: const Icon(Icons.refresh, color: ApplicationColors.baseBlue01, size: 16),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(viewModel.currentDate, style: ApplicationTypography.segoeSemiBoldBlue14),
-                        ],
-                      )
+                      const Image(image: AssetImage(Constants.imCardPath)),
+                      const SizedBox(height: 20),
+                      BillingDescriptionAnimated(
+                        amount: viewModel.getAmount,
+                        isVisible: viewModel.isVisible,
+                        status: viewModel.currentInfo.status,
+                      ),
                     ],
                   ),
-                ),
-                Stack(
-                  alignment: Alignment.center,
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    BillingPieChart(
-                      onTap: viewModel.didTapSectionChart,
-                      sections: _sectionsChart,
+                    Legend(
+                      label: l10n.billedLabel,
+                      onTap: () => viewModel.didTapSectionChart(1),
+                      color: ApplicationColors.green,
                     ),
-                    Column(
-                      children: [
-                        const Image(image: AssetImage(Constants.imCardPath)),
-                        const SizedBox(height: 20),
-                        BillingDescriptionAnimated(
-                          amount: viewModel.getAmount,
-                          isVisible: viewModel.isVisible,
-                          status: viewModel.currentInfo.status,
-                        ),
-                      ],
+                    Legend(
+                      label: l10n.requestedLabel,
+                      onTap: () => viewModel.didTapSectionChart(0),
+                      color: ApplicationColors.yellow,
                     ),
                   ],
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Legend(
-                        label: l10n.billedLabel,
-                        onTap: () => viewModel.didTapSectionChart(1),
-                        color: ApplicationColors.green,
-                      ),
-                      Legend(
-                        label: l10n.requestedLabel,
-                        onTap: () => viewModel.didTapSectionChart(0),
-                        color: ApplicationColors.yellow,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

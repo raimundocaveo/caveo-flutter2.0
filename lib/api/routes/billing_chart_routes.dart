@@ -3,6 +3,7 @@ import '../setup/endpoint.dart';
 
 abstract class BillingChartRoutesProtocol {
   void getInvoicing({required String month, required String year, Success? success, Failure? failure});
+  void getDuty({required String starDate, required String endDate, Success? success, Failure? failure});
 }
 
 class BillingChartRoutes extends BillingChartRoutesProtocol {
@@ -13,6 +14,16 @@ class BillingChartRoutes extends BillingChartRoutesProtocol {
     final endpoint = Endpoint(
       method: Method.get,
       path: '/fatura/grafico-mensal?month=$month&year=$year',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getDuty({required String starDate, required String endDate, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      path: '/fatura/grafico-faturamento?startDate=$starDate&endDate=$endDate',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
