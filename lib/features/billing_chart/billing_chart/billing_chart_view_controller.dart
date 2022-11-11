@@ -32,10 +32,7 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
   @override
   void initState() {
     _bind();
-    widget.viewModel.getInvoicing(
-      start: DateTime(DateTime.now().year, DateTime.now().month),
-      end: DateTime(DateTime.now().year, DateTime.now().month + 1, 0),
-    );
+    widget.viewModel.getInvoicing();
     super.initState();
   }
 
@@ -78,7 +75,7 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
         initialDatePickerMode: index == 2 ? DatePickerMode.year : DatePickerMode.day,
       ).then((date) {
         if (date != null && index == 0) {
-          widget.viewModel.updateDate(date.subtract(Duration(days: date.weekday - 1)), date);
+          widget.viewModel.updateDate(date.subtract(Duration(days: date.weekday)), date);
         }
 
         if (date != null && index == 1) {

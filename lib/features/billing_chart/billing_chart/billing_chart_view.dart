@@ -18,7 +18,7 @@ abstract class BillingChartViewModeProtocol with ChangeNotifier {
   void showSheet();
   void range(int index);
   String showDateRange();
-  void didTapSectionChart(int index);
+  void updateLabelSectionChart(int index);
 
   bool get isVisible;
   String get getAmount;
@@ -104,7 +104,7 @@ class BillingChartView extends StatelessWidget {
                   alignment: Alignment.center,
                   children: [
                     BillingPieChart(
-                      onTap: viewModel.didTapSectionChart,
+                      onTap: viewModel.updateLabelSectionChart,
                       sections: _sectionsChart,
                     ),
                     Column(
@@ -127,12 +127,12 @@ class BillingChartView extends StatelessWidget {
                     children: [
                       Legend(
                         label: l10n.billedLabel,
-                        onTap: () => viewModel.didTapSectionChart(1),
+                        onTap: () => viewModel.updateLabelSectionChart(1),
                         color: ApplicationColors.green,
                       ),
                       Legend(
                         label: l10n.requestedLabel,
-                        onTap: () => viewModel.didTapSectionChart(0),
+                        onTap: () => viewModel.updateLabelSectionChart(0),
                         color: ApplicationColors.yellow,
                       ),
                     ],
