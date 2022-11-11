@@ -41,12 +41,7 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
 
   @override
   Widget build(BuildContext context) {
-    if (_isLoading) {
-      return const Expanded(
-        flex: 7,
-        child: LoadingPlaceholder(),
-      );
-    }
+    if (_isLoading) return const LoadingPlaceholder();
 
     return BillingChartView(viewModel: widget.viewModel);
   }

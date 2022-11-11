@@ -35,67 +35,67 @@ class MobileRouter {
   static final Map<String, WidgetBuilder> routes = {
     SplashViewController.route: (_) => SplashFactory.splash(),
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
+    SignatureViewController.route: (_) => MenuFactory.signature(),
+    SelectClientViewController.route: (_) => ClientFlowFactory.selectClient(),
+    RegistrationStepsViewController.route: (context) => MenuFactory.registrationSteps(),
+
     YearTaxesViewController.route: (context) {
-      final year = ModalRoute.of(context)!.settings.arguments as DateTime;
+      final year = ModalRoute.of(context)?.settings.arguments as DateTime;
 
       return TaxesFactory.yearTaxes(year: year);
     },
+
     WalletViewController.route: (context) {
-      final driveUrl = ModalRoute.of(context)!.settings.arguments as String;
+      final driveUrl = ModalRoute.of(context)?.settings.arguments as String;
 
       return WalletFactory.wallet(driveUrl);
     },
+
     TaxDetailsViewController.route: (context) {
-      final id = ModalRoute.of(context)!.settings.arguments as String;
+      final id = ModalRoute.of(context)?.settings.arguments as String;
 
       return TaxesFactory.taxDetails(id);
     },
 
-    RegistrationStepsViewController.route: (context) => MenuFactory.registrationSteps(),
-
     BillingMonthViewController.route: (context) {
-      final url = ModalRoute.of(context)!.settings.arguments as String;
+      final url = ModalRoute.of(context)?.settings.arguments as String;
 
       return BillingMonthFactory.billing(url: url);
     },
 
     InvoiceDateViewController.route: (context) {
-      final args = ModalRoute.of(context)!.settings.arguments as ArgsInvoiceDate;
+      final args = ModalRoute.of(context)?.settings.arguments as ArgumentsInvoiceDate;
 
-      return InvoiceFactory.selectBillingDate(args: args);
+      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: args);
     },
 
     SubscriptionViewController.route: (context) {
-      final message = ModalRoute.of(context)!.settings.arguments as String?;
+      final message = ModalRoute.of(context)?.settings.arguments as String?;
 
       return SubscriptionFactory.subscription(message: message);
     },
 
-    SelectClientViewController.route: (context) {
-      return ClientFlowFactory.selectClient();
-    },
-
-    SignatureViewController.route: (_) => MenuFactory.signature(),
-
     ClientDetailsViewController.route: (context) {
-      final client = ModalRoute.of(context)!.settings.arguments as Cliente;
+      final client = ModalRoute.of(context)?.settings.arguments as Cliente;
 
       return ClientFlowFactory.clientDetails(client: client);
     },
 
     EditClientViewController.route: (context) {
-      final client = ModalRoute.of(context)!.settings.arguments as Cliente;
+      final client = ModalRoute.of(context)?.settings.arguments as Cliente;
 
       return ClientFlowFactory.editClient(client: client);
     },
 
     // TODO(Tiburcio): Refactor legacy routes
     '/menu': (context) {
-      final data = ModalRoute.of(context)!.settings.arguments as Future<Myself>;
+      final data = ModalRoute.of(context)?.settings.arguments as Future<Myself>;
 
       return ProfilePage(data: data);
     },
+
     '/home': (_) => const MainView(),
+
     '/servico': (context) {
       final serviceJson = ModalRoute.of(context)!.settings.arguments as String;
       final service = Servico.fromJson(jsonDecode(serviceJson));

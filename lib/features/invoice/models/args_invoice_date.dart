@@ -1,10 +1,10 @@
 import '../../../shared/models/fatura_model.dart';
 
-class ArgsInvoiceDate {
+class ArgumentsInvoiceDate {
   Fatura invoice;
   bool isEditable;
 
-  ArgsInvoiceDate({
+  ArgumentsInvoiceDate({
     required this.invoice,
     required this.isEditable,
   });

@@ -31,8 +31,8 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
-  StatefulWidget? billingChartWidget;
   PageController controller = PageController();
+  late StatefulWidget billingChartWidget;
   late Future<Myself> data;
   int currentIndex = 0;
 
@@ -105,8 +105,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+          SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
               children: [
                 InkWell(
@@ -118,8 +118,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   },
                 ),
                 const SizedBox(height: 20.0),
-                Expanded(
-                  flex: 7,
+                SizedBox(
+                  height: 390,
                   child: Card(
                     clipBehavior: Clip.hardEdge,
                     shape: RoundedRectangleBorder(
@@ -132,18 +132,18 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       onPageChanged: onChangedFunction,
                       children: <Widget>[
                         Center(
-                          child: billingChartWidget!,
+                          child: billingChartWidget,
                         ),
                         const Center(
                           child: BarChartSample2(),
                         ),
                       ],
-                    ),
+                    ),,
                   ),
                 ),
-                const SizedBox(height: 4),
+                 const SizedBox(height: 4),
                 _buildPaginator(),
-                const SizedBox(height: 20.0),
+                const SizedBox(height: 30),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
