@@ -109,6 +109,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
               children: [
+                const SizedBox(height: 12),
                 InkWell(
                   child: UserProfileWidget(expanded: false, data: data),
                   onTap: () {
@@ -138,10 +139,10 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           child: BarChartSample2(),
                         ),
                       ],
-                    ),,
+                    ),
                   ),
                 ),
-                 const SizedBox(height: 4),
+                const SizedBox(height: 4),
                 _buildPaginator(),
                 const SizedBox(height: 30),
                 Row(

@@ -1,5 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../api/routes/billing_chart_routes.dart';
 import '../../../support/components/legend.dart';
@@ -18,7 +19,7 @@ class BarChartSample2 extends StatefulWidget {
 }
 
 class BarChartSample2State extends State<BarChartSample2> {
-  final Color leftBarColor = ApplicationColors.yellow;
+  final Color leftBarColor = ApplicationColors.baseBlue02;
   final Color rightBarColor = ApplicationColors.green;
   final double width = 10;
   final double width2 = 14;
@@ -40,6 +41,8 @@ class BarChartSample2State extends State<BarChartSample2> {
 
     return value.amount;
   }
+
+  bool _hasError = false;
 
   void buildChart() {
     BarChartUseCase(routes: BillingChartRoutes()).execute(
@@ -75,7 +78,11 @@ class BarChartSample2State extends State<BarChartSample2> {
 
         print(testGroup);
       },
-      failure: (error) {},
+      failure: (error) {
+        if (mounted) setState(() => _isLoading = false);
+
+        if (mounted) setState(() => _hasError = true);
+      },
     );
   }
 
@@ -121,6 +128,27 @@ class BarChartSample2State extends State<BarChartSample2> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) return const LoadingPlaceholder();
+
+    if (_hasError) {
+      return Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(
+            FontAwesomeIcons.chartSimple,
+            size: 90,
+            color: Colors.black12,
+          ),
+          const SizedBox(
+            height: 12,
+          ),
+          Text(
+            'Tente novamente mais tarde',
+            style: ApplicationTypography.poppinsRegularDarkGray(18),
+          ),
+        ],
+      );
+    }
+
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -212,7 +240,7 @@ class BarChartSample2State extends State<BarChartSample2> {
               Legend(
                 label: 'Plantão',
                 onTap: () => {},
-                color: ApplicationColors.yellow,
+                color: ApplicationColors.baseBlue02,
               ),
               Legend(
                 label: 'Total',

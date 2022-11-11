@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import 'billing_chart_view.dart';
 
@@ -28,6 +29,7 @@ class BillingChartViewController extends StatefulWidget {
 
 class _BillingChartViewControllerState extends State<BillingChartViewController> {
   bool _isLoading = true;
+  bool _hasError = false;
 
   @override
   void initState() {
@@ -39,6 +41,25 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
   @override
   Widget build(BuildContext context) {
     if (_isLoading) return const LoadingPlaceholder();
+    if (_hasError) {
+      return Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(
+            FontAwesomeIcons.chartSimple,
+            size: 90,
+            color: Colors.black12,
+          ),
+          const SizedBox(
+            height: 12,
+          ),
+          Text(
+            'Tente novamente mais tarde',
+            style: ApplicationTypography.poppinsRegularDarkGray(18),
+          ),
+        ],
+      );
+    }
 
     return BillingChartView(viewModel: widget.viewModel);
   }
@@ -50,10 +71,9 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
 
     widget.viewModel.onFailureGraphicMonth = (error) {
       final l10n = Localize.instance.l10n;
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.tryAgainLater,
-      );
+      if (mounted) setState(() => _isLoading = false);
+
+      if (mounted) setState(() => _hasError = true);
     };
 
     widget.viewModel.showPickerDate = (index) {

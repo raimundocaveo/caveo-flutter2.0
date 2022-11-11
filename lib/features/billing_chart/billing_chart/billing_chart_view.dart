@@ -84,7 +84,7 @@ class BillingChartView extends StatelessWidget {
                       const SizedBox(width: 8),
                       InkWell(
                         child: Text(viewModel.showDateRange(), style: ApplicationTypography.segoeSemiBoldBlue(12)),
-                        onTap: () => viewModel.showSheet(),
+                        //   onTap: () => viewModel.showSheet(),
                       ),
                       const SizedBox(width: 4),
                       const Icon(
