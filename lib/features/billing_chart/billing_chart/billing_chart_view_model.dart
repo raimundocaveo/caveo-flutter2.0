@@ -55,16 +55,19 @@ class BillingChartViewModel extends BillingChartProtocol {
 
   @override
   void getInvoicing({DateTime? start, DateTime? end}) {
-    final startDateFormat = start?.yyyyMMdd();
-    final endDateFormat = end?.yyyyMMdd();
-    if (start != null && end != null) newDate(start, end);
+    start ??= DateTime(DateTime.now().year, DateTime.now().month);
+    end ??= DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
+
+    _endDate = end;
+    _startDate = start;
 
     _changeLoadingStatus(true);
     useCase.execute(
-      endDate: endDateFormat ?? '',
-      startDate: startDateFormat ?? '',
+      endDate: end.yyyyMMdd(),
+      startDate: start.yyyyMMdd(),
       success: (graphicMonth) {
         _graphicMonth = graphicMonth;
+        updateLabelSectionChart(1);
         _changeLoadingStatus(false);
 
         onSuccessGraphicMonth?.call();
@@ -82,7 +85,7 @@ class BillingChartViewModel extends BillingChartProtocol {
   }
 
   @override
-  void didTapSectionChart(int index) {
+  void updateLabelSectionChart(int index) {
     _currentData = _graphicMonth![index];
     _animationDescriptionWithDelay(index);
     _currentIndexSection = index;
@@ -106,8 +109,7 @@ class BillingChartViewModel extends BillingChartProtocol {
 
   @override
   String showDateRange() {
-    return '${DateFormatUtils.yMd(_startDate.toIso8601String())} - ${DateFormatUtils.yMd(_endDate.toIso8601String())}' ??
-        '';
+    return '${DateFormatUtils.yMd(_startDate.toIso8601String())} - ${DateFormatUtils.yMd(_endDate.toIso8601String())}';
   }
 
   void newDate(DateTime start, DateTime end) {
