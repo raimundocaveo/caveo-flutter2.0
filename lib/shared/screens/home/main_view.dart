@@ -10,6 +10,7 @@ import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/subscription_manage.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
+import '../../components/page_indicator.dart';
 import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/myself_model.dart';
@@ -33,6 +34,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   StatefulWidget? billingChartWidget;
   PageController controller = PageController();
   late Future<Myself> data;
+  int currentIndex = 0;
 
   @override
   void initState() {
@@ -51,6 +53,35 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
 
   void _checkNotifications() {
     Provider.of<NotificationService>(context, listen: false).checkForNotifications();
+  }
+
+  Widget buildIndicatorRow() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        PageIndicator(
+          positionIndex: 0,
+          currentIndex: currentIndex,
+        ),
+        const SizedBox(
+          width: 8.0,
+        ),
+        PageIndicator(
+          positionIndex: 1,
+          currentIndex: currentIndex,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPaginator() {
+    return buildIndicatorRow();
+  }
+
+  void onChangedFunction(int index) {
+    setState(() {
+      currentIndex = index;
+    });
   }
 
   @override
@@ -98,9 +129,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       /// [PageView.scrollDirection] defaults to [Axis.horizontal].
                       /// Use [Axis.vertical] to scroll vertically.
                       controller: controller,
-                      onPageChanged: (value) {
-                        print(value);
-                      },
+                      onPageChanged: onChangedFunction,
                       children: <Widget>[
                         Center(
                           child: billingChartWidget!,
@@ -112,6 +141,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     ),
                   ),
                 ),
+                const SizedBox(height: 4),
+                _buildPaginator(),
                 const SizedBox(height: 20.0),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
