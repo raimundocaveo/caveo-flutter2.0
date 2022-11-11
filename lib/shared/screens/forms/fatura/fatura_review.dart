@@ -6,6 +6,7 @@ import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/event_trigger.dart';
+import '../../../../support/utils/localize.dart';
 import '../../../components/rounded_button.dart';
 import '../../../components/toast.dart';
 import '../../../models/fatura_model.dart';
@@ -17,8 +18,8 @@ import 'fatura_submit_action.dart';
 import 'fatura_view.dart';
 
 class FaturaReview extends StatefulWidget {
-  final Fatura? fatura;
-  bool? enableSubmit;
+  final Fatura fatura;
+  bool enableSubmit;
 
   FaturaReview({super.key, required this.fatura, this.enableSubmit = true});
 
@@ -27,6 +28,7 @@ class FaturaReview extends StatefulWidget {
 }
 
 class _FaturaReviewState extends State<FaturaReview> {
+  final l10n = Localize.instance.l10n;
   bool duplicateMode = false;
 
   @override
@@ -37,15 +39,15 @@ class _FaturaReviewState extends State<FaturaReview> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Scaffold(
       appBar: AppBar(
-        centerTitle: true,
-        elevation: 0,
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
-        title: const Text(
-          'Detalhes da Nota Fiscal',
+        title: Text(
+          l10n.invoiceDetailsTitle,
           style: ApplicationTypography.appbarText,
         ),
       ),
@@ -56,46 +58,48 @@ class _FaturaReviewState extends State<FaturaReview> {
             Align(
               alignment: Alignment.bottomCenter,
               child: Container(
-                color: Colors.white,
+                color: ApplicationColors.white,
                 height: 300,
               ),
             ),
             SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.only(top: 10.0),
-                child: FaturaView(duplicateMode: duplicateMode, fatura: widget.fatura!),
+                child: FaturaView(duplicateMode: duplicateMode, fatura: widget.fatura),
               ),
             ),
           ],
         ),
       ),
-      bottomNavigationBar: _buildFloatingActionButton(context),
+      bottomNavigationBar: _bottomButtonWidget(),
     );
   }
 
-  Widget? _buildFloatingActionButton(BuildContext context) {
+  Widget? _bottomButtonWidget() {
     final fatura = widget.fatura;
-    final showCancelButton = fatura!.isFaturado || fatura.isSolicitado;
-    final buttonVisible = widget.enableSubmit! || showCancelButton;
+    final showCancelButton = fatura.isFaturado || fatura.isSolicitado;
+    final buttonVisible = widget.enableSubmit || showCancelButton;
 
     if (buttonVisible) {
-      return widget.enableSubmit! ? _buildSubmitButton(context, fatura) : _buildCancelButton(context, fatura);
+      if (widget.enableSubmit) return _buildSubmitButton(fatura);
+
+      return _buildCancelButton(fatura);
     }
 
     return null;
   }
 
-  Widget _buildSubmitButton(BuildContext context, Fatura fatura) {
+  Widget _buildSubmitButton(Fatura fatura) {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: RoundedButton(
-          label: 'Faturar',
+          label: l10n.invoiceLabel,
           onPressed: () {
             showModalBottomSheet(
               context: context,
-              backgroundColor: Colors.transparent,
               elevation: 32,
+              backgroundColor: Colors.transparent,
               builder: (_) => FaturaSubmitAction(fatura: fatura),
             ).then((value) {
               if (value) _billInvoiceAction();
@@ -106,7 +110,7 @@ class _FaturaReviewState extends State<FaturaReview> {
     );
   }
 
-  Widget _buildCancelButton(BuildContext context, Fatura fatura) {
+  Widget _buildCancelButton(Fatura fatura) {
     final isExpired = DateFormatUtils.month(fatura.issueDate!) != DateFormatUtils.month(DateTime.now().toString());
 
     return Container(
@@ -124,26 +128,27 @@ class _FaturaReviewState extends State<FaturaReview> {
             children: [
               const SizedBox(height: 16),
               RoundedButton(
-                label: 'Duplicar fatura',
+                label: l10n.duplicateInvoiceLabel,
                 flat: true,
                 leftIcon: const Icon(FontAwesomeIcons.clone, size: 16),
                 flatTextColor: ApplicationColors.baseBlue01,
                 flatBorderColor: ApplicationColors.baseBlue01,
                 onPressed: () {
+                  EventTrigger.triggerEvent(event: Event.tentou_duplicar_fatura);
                   fatura.id = null;
                   fatura.expectedDate = DateTime.now().toIso8601String();
                   fatura.issueDate = DateTime.now().toIso8601String();
                   widget.enableSubmit = true;
-                  widget.fatura!.servicos = [];
-                  widget.fatura!.createdAt = null;
-                  widget.fatura!.updatedAt = null;
+                  widget.fatura.servicos = [];
+                  widget.fatura.createdAt = null;
+                  widget.fatura.updatedAt = null;
                   duplicateMode = true;
                   setState(() {});
                 },
               ),
               const SizedBox(height: 12),
               RoundedButton(
-                label: fatura.isSolicitado ? 'Cancelar Solicitação' : 'Cancelar Nota Fiscal',
+                label: fatura.isSolicitado ? l10n.cancelRequestLabel : l10n.cancelInvoiceLabel,
                 flat: true,
                 flatTextColor: Colors.white,
                 flatColor: _colorRoundedButtonHelper(isExpired),
@@ -185,9 +190,9 @@ class _FaturaReviewState extends State<FaturaReview> {
       final service = Provider.of<FaturaService>(context, listen: false);
       final fatura = widget.fatura;
 
-      await service.solicitarCancelamento(fatura!);
+      await service.solicitarCancelamento(fatura);
     } on Error {
-      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts().alertMessage(message: 'Erro ao solicitar cancelamento'));
+      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts().alertMessage(message: l10n.tryAgainLater));
     }
   }
 
@@ -196,7 +201,7 @@ class _FaturaReviewState extends State<FaturaReview> {
       final service = Provider.of<FaturaService>(context, listen: false);
       final fatura = widget.fatura;
 
-      final response = await service.create(fatura!);
+      final response = await service.create(fatura);
 
       if (response.ok) {
         if (duplicateMode) await EventTrigger.triggerEvent(event: Event.duplicou_fatura);
@@ -205,12 +210,12 @@ class _FaturaReviewState extends State<FaturaReview> {
             context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          ToastAlerts().alertMessage(message: 'Erro na criação da fatura'),
+          ToastAlerts().alertMessage(message: l10n.invoiceErrorCreationMessage),
         );
       }
     } on Exception catch (_) {
       ScaffoldMessenger.of(context).showSnackBar(
-        ToastAlerts().alertMessage(message: 'Erro ao solicitar o faturamento.'),
+        ToastAlerts().alertMessage(message: l10n.invoiceErrorSolicitionMessage),
       );
     }
   }

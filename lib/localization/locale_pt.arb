@@ -69,7 +69,7 @@
   "naturalPersonLabel" : "Pessoa Física",
   "billedLabel": "Faturados",
   "whatsAppLabel": "WhatsApp",
-  "requestedLabel": "Solicidados",
+  "requestedLabel": "Solicitados",
 
   "nameInputTitle" : "Nome",
   "emailInputTitle" : "Email",
@@ -80,6 +80,15 @@
   "fantasyNameInputTitle" : "Nome fantasia",
   "editClientLabel" : "Editar cliente",
   "clientDetailsLabel" : "Detalhes do cliente",
+
+  "invoiceDetailsTitle" : "Detalhes da Nota Fiscal",
+  "invoiceErrorCreationMessage" : "Erro na criação da fatura",
+  "invoiceErrorSolicitionMessage" : "Erro ao solicitar o faturamento.",
+  "invoiceInputTitle" : "Faturar",
+  "duplicateInvoiceLabel" : "Duplicar fatura", 
+  "cancelRequestLabel" : "Cancelar Solicitação", 
+  "cancelInvoiceLabel" : "Cancelar fatura",
+
 
   "informEmailMessage" : "Informe um e-mail",
   "areYouSureMessage" : "Você tem certeza?",

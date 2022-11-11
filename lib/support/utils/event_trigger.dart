@@ -46,7 +46,8 @@ enum Event {
   //Calendário
   visualizou_calendario,
   //Fatura
-  duplicou_fatura
+  duplicou_fatura,
+  tentou_duplicar_fatura
 }
 
 class EventTrigger {

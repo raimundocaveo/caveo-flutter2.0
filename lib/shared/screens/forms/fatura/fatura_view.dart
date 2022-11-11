@@ -319,7 +319,7 @@ class _FaturaViewState extends State<FaturaView> {
                 final result = await Navigator.pushNamed(
                   context,
                   InvoiceDateViewController.route,
-                  arguments: ArgsInvoiceDate(invoice: widget.fatura, isEditable: true),
+                  arguments: ArgumentsInvoiceDate(invoice: widget.fatura, isEditable: true),
                 );
                 if (result != null) {
                   setState(() {
