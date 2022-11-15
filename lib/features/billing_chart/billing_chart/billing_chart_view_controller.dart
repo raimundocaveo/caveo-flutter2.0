@@ -4,6 +4,7 @@ import '../../../support/components/date_month_picker.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/localize.dart';
 import 'billing_chart_view.dart';
 
@@ -70,15 +71,28 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
     };
 
     widget.viewModel.showWeekPickerDate = () {
-      showDatePicker(
+      showDateRangePicker(
         context: context,
         lastDate: DateTime(2028),
         firstDate: DateTime(2020),
-        initialDate: DateTime.now(),
+        initialEntryMode: DatePickerEntryMode.calendarOnly,
+        builder: ((context, child) {
+          return Theme(
+            data: ThemeData(
+              backgroundColor: ApplicationColors.baseBlue02,
+            ),
+            child: child!,
+          );
+        }),
       ).then(
         (date) {
-          if (date != null) {
-            widget.viewModel.updateDate(date.subtract(Duration(days: date.weekday)), date);
+          if (date!.end.day - date.start.day <= 6) {
+            widget.viewModel.updateDate(date.start, date.end);
+          } else {
+            showDefaultDialog(
+              content: 'Selecione uma data menor ou igual a uma semana',
+              headTitle: 'Erro no intervalo de data',
+            );
           }
         },
       );
@@ -113,7 +127,6 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
                     DateTime(date.year),
                     DateTime(date.year, 12, 31),
                   );
-                  widget.viewModel.closeOption?.call();
                 },
               ),
             ),
