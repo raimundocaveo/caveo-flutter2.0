@@ -61,6 +61,7 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
     };
 
     widget.viewModel.showWeekPickerDate = () {
+      final l10n = Localize.instance.l10n;
       showDateRangePicker(
         context: context,
         lastDate: DateTime(2028),
@@ -71,17 +72,17 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
             data: ThemeData(
               backgroundColor: ApplicationColors.baseBlue02,
             ),
-            child: child!,
+            child: child ?? Container(),
           );
         }),
       ).then(
         (date) {
-          if (date!.end.day - date.start.day <= 6) {
+          if (date != null && date.end.day - date.start.day <= 6) {
             widget.viewModel.updateDate(date.start, date.end);
           } else {
             showDefaultDialog(
-              content: 'Selecione uma data menor ou igual a uma semana',
-              headTitle: 'Erro no intervalo de data',
+              headTitle: l10n.errorDateWeekTitle,
+              content: l10n.invalidDateWeekMessage,
             );
           }
         },

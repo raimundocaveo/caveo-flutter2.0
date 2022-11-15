@@ -102,5 +102,7 @@
   "informValidNumberInputError" : "Informe um número válido",
   "clientToRemoveMessage" : "Tem certeza que deseja excluir esse cliente?",
   "yourChangesHaveNotBeenSavedMessage" : "Suas alterações ainda não foram salvas",
-  "changeBeLostMessage" : "Essa ação removerá permanentemente esse cliente da sua lista."
+  "changeBeLostMessage" : "Essa ação removerá permanentemente esse cliente da sua lista.",
+  "invalidDateWeekMessage" : "Selecione uma data menor ou igual a uma semana",
+  "errorDateWeekTitle": "Erro no intervalo de data"
 }
