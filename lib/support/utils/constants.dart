@@ -41,6 +41,7 @@ class Constants {
   static const String icCertificatePath = '$_svgImagesPath/ic_certificate.svg';
   static const String icLicensePersonPath = '$_svgImagesPath/ic_license_person.svg';
   static const String icDeleteCustomerPath = '$_svgImagesPath/ic_delete_customer.svg';
+  static const String icClonePath = '$_svgImagesPath/ic_clone.svg';
 
   static const String icDocumentsSafePath = '$_svgImagesPath/ic_documents_safe.svg';
   static const String imCardPath = '$_pngImagesPath/ic_credit_card.png';

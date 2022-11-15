@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="51" height="51" viewBox="0 0 51 51">
+  <g id="ic_clone" transform="translate(-39 -153)">
+    <circle id="Elipse_87" data-name="Elipse 87" cx="25.5" cy="25.5" r="25.5" transform="translate(39 153)" fill="#fff"/>
+    <circle id="Elipse_35" data-name="Elipse 35" cx="22.5" cy="22.5" r="22.5" transform="translate(42 156)" fill="#2969ff"/>
+    <g id="ic-copy" transform="translate(52 167)">
+      <g id="copy_vector" data-name="copy vector" transform="translate(3 3)">
+        <path id="Subtração_10" data-name="Subtração 10" d="M-2802.5-8052.5h-1.749a2.754,2.754,0,0,1-2.751-2.751v-8a2.754,2.754,0,0,1,2.751-2.751h8a2.753,2.753,0,0,1,2.749,2.751v1.749h-1.5v-1.749a1.251,1.251,0,0,0-1.249-1.251h-8a1.252,1.252,0,0,0-1.251,1.251v8a1.252,1.252,0,0,0,1.251,1.251h1.749v1.5Z" transform="translate(2806.25 8065.25)" fill="#f8f9fc"/>
+        <path id="Retângulo_18" data-name="Retângulo 18" d="M2-.75h8A2.753,2.753,0,0,1,12.75,2v8A2.753,2.753,0,0,1,10,12.75H2A2.753,2.753,0,0,1-.75,10V2A2.753,2.753,0,0,1,2-.75Zm8,12A1.251,1.251,0,0,0,11.25,10V2A1.251,1.251,0,0,0,10,.75H2A1.251,1.251,0,0,0,.75,2v8A1.251,1.251,0,0,0,2,11.25Z" transform="translate(6 6)" fill="#f8f9fc"/>
+      </g>
+      <rect id="Retângulo_218" data-name="Retângulo 218" width="24" height="24" fill="none"/>
+    </g>
+  </g>
+</svg>
