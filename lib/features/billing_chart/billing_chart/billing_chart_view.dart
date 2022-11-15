@@ -65,83 +65,78 @@ class BillingChartView extends StatelessWidget {
       builder: (_, __) {
         if (viewModel.isLoading()) return const LoadingPlaceholder();
 
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(5.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Text(l10n.invoicingTitle, style: ApplicationTypography.label),
+                  const SizedBox(width: 6),
+                  Row(
                     children: [
-                      Text(l10n.invoicingTitle, style: ApplicationTypography.label),
-                      const SizedBox(width: 6),
-                      Row(
-                        children: [
-                          InkWell(
-                            onTap: viewModel.refresh,
-                            child: const Icon(Icons.refresh, color: ApplicationColors.baseBlue01, size: 16),
-                          ),
-                          const SizedBox(width: 8),
-                          InkWell(
-                            child: Text(
-                              viewModel.showDateRange(),
-                              style: ApplicationTypography.segoeSemiBoldBlue(12),
-                            ),
-                            onTap: () => viewModel.showSheet(),
-                          ),
-                          const SizedBox(width: 4),
-                          const Icon(
-                            Icons.calendar_month,
-                            size: 16,
-                            color: ApplicationColors.baseBlue01,
-                          )
-                        ],
-                      )
-                    ],
-                  ),
-                ),
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    BillingPieChart(
-                      onTap: viewModel.updateLabelSectionChart,
-                      sections: _sectionsChart,
-                    ),
-                    Column(
-                      children: [
-                        const Image(image: AssetImage(Constants.imCardPath)),
-                        const SizedBox(height: 20),
-                        BillingDescriptionAnimated(
-                          amount: viewModel.getAmount,
-                          isVisible: viewModel.isVisible,
-                          status: viewModel.currentInfo.status,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Legend(
-                        label: l10n.billedLabel,
-                        onTap: () => viewModel.updateLabelSectionChart(1),
-                        color: ApplicationColors.green,
+                      InkWell(
+                        onTap: viewModel.refresh,
+                        child: const Icon(Icons.refresh, color: ApplicationColors.baseBlue01, size: 16),
                       ),
-                      Legend(
-                        label: l10n.requestedLabel,
-                        onTap: () => viewModel.updateLabelSectionChart(0),
-                        color: ApplicationColors.yellow,
+                      const SizedBox(width: 8),
+                      InkWell(
+                        child: Text(viewModel.showDateRange(), style: ApplicationTypography.segoeSemiBoldBlue(12)),
+                        onTap: () => viewModel.showSheet(),
+                      ),
+                      const SizedBox(width: 4),
+                      const Icon(
+                        Icons.calendar_month,
+                        size: 16,
+                        color: ApplicationColors.baseBlue01,
                       ),
                     ],
                   ),
                 ],
               ),
             ),
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                BillingPieChart(
+                  onTap: viewModel.updateLabelSectionChart,
+                  sections: _sectionsChart,
+                ),
+                Column(
+                  children: [
+                    const Image(image: AssetImage(Constants.imCardPath)),
+                    const SizedBox(height: 20),
+                    BillingDescriptionAnimated(
+                      amount: viewModel.getAmount,
+                      isVisible: viewModel.isVisible,
+                      status: viewModel.currentInfo.status,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Legend(
+                    label: l10n.billedLabel,
+                    onTap: () => viewModel.updateLabelSectionChart(1),
+                    color: ApplicationColors.green,
+                  ),
+                  Legend(
+                    label: l10n.requestedLabel,
+                    onTap: () => viewModel.updateLabelSectionChart(0),
+                    color: ApplicationColors.yellow,
+                  ),
+                ],
+              ),
+            ),
           ],
-        )
+        );
       },
     );
   }
