@@ -16,7 +16,7 @@ abstract class BillingChartViewModeProtocol with ChangeNotifier {
   void refresh();
   bool isLoading();
   void showSheet();
-  void range(int index);
+  void chooseFilter(int index);
   String showDateRange();
   void updateLabelSectionChart(int index);
 
@@ -86,7 +86,10 @@ class BillingChartView extends StatelessWidget {
                           ),
                           const SizedBox(width: 8),
                           InkWell(
-                            child: Text(viewModel.showDateRange(), style: ApplicationTypography.segoeSemiBoldBlue(12)),
+                            child: Text(
+                              viewModel.showDateRange(),
+                              style: ApplicationTypography.segoeSemiBoldBlue(12),
+                            ),
                             onTap: () => viewModel.showSheet(),
                           ),
                           const SizedBox(width: 4),

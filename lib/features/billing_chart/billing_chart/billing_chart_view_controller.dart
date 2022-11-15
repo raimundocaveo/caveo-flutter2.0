@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/components/date_month_picker.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -7,14 +8,16 @@ import '../../../support/utils/localize.dart';
 import 'billing_chart_view.dart';
 
 abstract class BillingChartProtocol extends BillingChartViewModeProtocol {
-  void getInvoicing({DateTime start, DateTime end});
   void Function()? closeOption;
   void Function()? onTapShowSheet;
-  DateTime? Function()? showMonthPicker;
+  void Function()? showMonthPicker;
+  DateTime? Function()? showYearPicker;
   void Function()? onSuccessGraphicMonth;
-  DateTime? Function(int index)? showPickerDate;
+  DateTime? Function()? showWeekPickerDate;
   void Function(String error)? onFailureGraphicMonth;
+
   void updateDate(DateTime start, DateTime end);
+  void getInvoicing({DateTime startDateInvoice, DateTime endDateInvoice});
 }
 
 class BillingChartViewController extends StatefulWidget {
@@ -66,35 +69,25 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
       );
     };
 
-    widget.viewModel.showPickerDate = (index) {
+    widget.viewModel.showWeekPickerDate = () {
       showDatePicker(
         context: context,
-        initialDate: DateTime.now(),
-        firstDate: DateTime.now(),
         lastDate: DateTime(2028),
-        initialDatePickerMode: index == 2 ? DatePickerMode.year : DatePickerMode.day,
-      ).then((date) {
-        if (date != null && index == 0) {
-          widget.viewModel.updateDate(date.subtract(Duration(days: date.weekday)), date);
-        }
-
-        if (date != null && index == 1) {
-          widget.viewModel.updateDate(DateTime(date.year, date.month), DateTime(date.year, date.month + 1, 0));
-        }
-
-        if (date != null && index == 2) {
-          widget.viewModel.updateDate(
-            DateTime(date.year),
-            DateTime(date.year, 12, 31),
-          );
-        }
-      });
+        firstDate: DateTime(2020),
+        initialDate: DateTime.now(),
+      ).then(
+        (date) {
+          if (date != null) {
+            widget.viewModel.updateDate(date.subtract(Duration(days: date.weekday)), date);
+          }
+        },
+      );
     };
 
     widget.viewModel.onTapShowSheet = () {
       showFilterBottomSheet(
         onTap: (index) {
-          widget.viewModel.range(index);
+          widget.viewModel.chooseFilter(index);
         },
       );
     };
@@ -103,14 +96,43 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
       Navigator.pop(context);
     };
 
+    widget.viewModel.showYearPicker = () {
+      showDialog(
+        context: context,
+        builder: (_) {
+          return Dialog(
+            child: SizedBox(
+              height: 250,
+              child: YearPicker(
+                lastDate: DateTime(2028),
+                firstDate: DateTime(2020),
+                initialDate: DateTime.now(),
+                selectedDate: DateTime(2022),
+                onChanged: (date) {
+                  widget.viewModel.updateDate(
+                    DateTime(date.year),
+                    DateTime(date.year, 12, 31),
+                  );
+                  widget.viewModel.closeOption?.call();
+                },
+              ),
+            ),
+          );
+        },
+      );
+    };
     widget.viewModel.showMonthPicker = () {
-      YearPicker(
-        initialDate: DateTime(2021),
-        selectedDate: DateTime(2028),
-        firstDate: DateTime(2021),
-        lastDate: DateTime(2020),
-        onChanged: (date) {
-          widget.viewModel.updateDate(date, date);
+      showDialog(
+        context: context,
+        builder: (_) {
+          return Dialog(
+            child: DateMonthPicker(
+              onTap: (date) {
+                widget.viewModel.updateDate(date, DateTime(date.year, date.month + 1, 0));
+                widget.viewModel.closeOption?.call();
+              },
+            ),
+          );
         },
       );
     };

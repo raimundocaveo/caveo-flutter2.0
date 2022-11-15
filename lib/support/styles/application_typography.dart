@@ -397,4 +397,13 @@ class ApplicationTypography {
       color: ApplicationColors.baseBlue01,
     );
   }
+
+  static TextStyle poppinsRegular(double fontSize, Color color) {
+    return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+    );
+  }
 }
