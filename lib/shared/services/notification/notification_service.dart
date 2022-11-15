@@ -7,6 +7,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../../../support/utils/mobile_router.dart';
 import '../../models/notification/custom_notification_model.dart';
+import '../../utils/launch_url.dart';
 
 class NotificationService {
   late FlutterLocalNotificationsPlugin localNotificationsPlugin;
@@ -67,6 +68,12 @@ class NotificationService {
 
   void _onSelectNotification(String? payload) {
     final Map<String, dynamic> data = jsonDecode(payload!);
+
+    final String linkExternal = data['link'] ?? '';
+
+    if (linkExternal.isNotEmpty) {
+      LaunchUrl.launchInBrowser(linkExternal);
+    }
 
     if (data['route'] != null && data['route'].isNotEmpty) {
       MobileRouter.navigatorKey.currentState?.pushNamed(data['route'], arguments: data['body']);

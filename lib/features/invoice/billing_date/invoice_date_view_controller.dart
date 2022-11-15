@@ -6,6 +6,7 @@ import 'invoice_date_view.dart';
 
 abstract class InvoiceDateProtocol extends InvoiceDateViewModelProtocol {
   void Function(Fatura invoice)? onTapNextStep;
+  void Function(String date)? oTapEditView;
 }
 
 class InvoiceDateViewController<ViewModel extends InvoiceDateProtocol> extends StatefulWidget {
@@ -31,6 +32,10 @@ class _InvoiceDateViewControllerState extends State<InvoiceDateViewController> {
   }
 
   void _bind() {
+    widget.viewModel.oTapEditView = (date) {
+      Navigator.pop(context, date);
+    };
+
     widget.viewModel.onTapNextStep = (invoice) {
       Navigator.push(
         context,

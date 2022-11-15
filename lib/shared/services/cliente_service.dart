@@ -6,7 +6,7 @@ import 'http_entity_service.dart';
 class ClienteService extends HttpEntityService<Cliente> {
   late QueryParameters params;
 
-  ClienteService({required ApiClient client}) : super(client: client, resource: '/servico/clientes');
+  ClienteService({required ApiClient client}) : super(client: client, resource: 'cliente');
 
   @override
   Cliente fromJson(Map<String, dynamic> json) {
@@ -20,7 +20,7 @@ class ClienteService extends HttpEntityService<Cliente> {
   }
 
   Future<List<Cliente>> fetchRecentes({QueryParameters? params}) async {
-    final request = await prepareRequest('servico/clientes-recentes');
+    final request = await prepareRequest('cliente/ecentes');
     final dynamic response = await client.getSimple(request);
 
     final List<dynamic> rawList = response.data['data'];
@@ -28,7 +28,7 @@ class ClienteService extends HttpEntityService<Cliente> {
   }
 
   Future<List<Cliente>> fetchAllClient() async {
-    final request = await prepareRequest('servico/clientes');
+    final request = await prepareRequest('cliente');
     final dynamic response = await client.getSimple(request);
     final List<dynamic> rawList = response.data;
 

@@ -1,4 +1,5 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 
 import 'constants.dart';
@@ -44,7 +45,10 @@ enum Event {
   visualizou_detalhe_servico,
   visualizou_servicos_listagem,
   //Calendário
-  visualizou_calendario
+  visualizou_calendario,
+  //Fatura
+  duplicou_fatura,
+  tentou_duplicar_fatura
 }
 
 class EventTrigger {
@@ -61,7 +65,9 @@ class EventTrigger {
       mixpanel.getPeople().set('\$company', company);
     }
 
-    mixpanel.track(event.name, properties: parameters);
-    await FirebaseAnalytics.instance.logEvent(name: event.name, parameters: parameters);
+    if (!kDebugMode) {
+      mixpanel.track(event.name, properties: parameters);
+      await FirebaseAnalytics.instance.logEvent(name: event.name, parameters: parameters);
+    }
   }
 }

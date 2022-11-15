@@ -60,13 +60,10 @@ class BillingChartView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Expanded(
-      child: Card(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        child: AnimatedBuilder(
-          animation: viewModel,
-          builder: (_, __) {
-            if (viewModel.isLoading()) return const LoadingPlaceholder();
+    return AnimatedBuilder(
+      animation: viewModel,
+      builder: (_, __) {
+        if (viewModel.isLoading()) return const LoadingPlaceholder();
 
             return Column(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -140,12 +137,12 @@ class BillingChartView extends StatelessWidget {
                       ),
                     ],
                   ),
-                ),
-              ],
-            );
-          },
-        ),
-      ),
+                ],
+              ),
+            ),
+          ],
+        )
+      },
     );
   }
 

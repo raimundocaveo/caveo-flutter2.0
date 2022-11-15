@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../features/invoice/billing_date/invoice_date_view_controller.dart';
+import '../../../../features/invoice/models/args_invoice_date.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
@@ -10,9 +11,10 @@ import '../../../utils/input.dart';
 import 'fatura_resumo_header.dart';
 
 class FaturaValorForm extends StatefulWidget {
-  final Fatura? fatura;
+  final Fatura fatura;
+  final bool isEditMode;
 
-  const FaturaValorForm({super.key, this.fatura});
+  const FaturaValorForm({super.key, required this.fatura, this.isEditMode = false});
 
   @override
   _FaturaValorFormState createState() => _FaturaValorFormState();
@@ -52,9 +54,7 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
   }
 
   Widget _buildHeader(BuildContext context) {
-    return FaturaResumoHeader(
-      fatura: widget.fatura!,
-    );
+    return FaturaResumoHeader(fatura: widget.fatura);
   }
 
   Widget _buildForm(BuildContext context) {
@@ -95,17 +95,22 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
         onPressed: () {
           _formKey.currentState!.validate();
           _formKey.currentState!.save();
-          if (valorFatura > 0) nextStep(context, valorFatura);
+          if (valorFatura > 0) nextStep(valorFatura);
         },
       ),
     );
   }
 
-  void nextStep(BuildContext context, double valor) {
-    final fatura = widget.fatura;
-    fatura!.total = valor;
+  void nextStep(double valor) {
+    final invoice = widget.fatura;
+    invoice.total = valor;
+    final arguments = ArgumentsInvoiceDate(invoice: invoice, isEditable: false);
 
-    Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: widget.fatura);
+    if (widget.isEditMode) {
+      Navigator.pop(context, valor);
+    } else {
+      Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: arguments);
+    }
   }
 
   double _removeCurrencyPattern(String value) {

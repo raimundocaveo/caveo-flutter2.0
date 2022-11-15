@@ -5,7 +5,8 @@ import '../components/default_bottom_sheet.dart';
 
 extension StateBottomSheetExtension on State {
   void showDefaultBottomSheet({
-    required String iconPath,
+    bool hasDeleteButton = false,
+    String? iconPath,
     required String title,
     required String message,
     required void Function() onTapConfirmButton,
@@ -14,7 +15,7 @@ extension StateBottomSheetExtension on State {
     showModalBottomSheet(
       context: context,
       enableDrag: false,
-      isDismissible: false,
+      isDismissible: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(16),
@@ -23,6 +24,7 @@ extension StateBottomSheetExtension on State {
       ),
       builder: (_) {
         return DefaultBottomSheet(
+          hasDeleteButton: hasDeleteButton,
           iconPath: iconPath,
           message: message,
           onTapCancelButton: onTapCancelButton,

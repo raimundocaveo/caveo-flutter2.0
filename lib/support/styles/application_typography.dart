@@ -242,7 +242,7 @@ class ApplicationTypography {
       fontSize: fontSize,
       fontFamily: 'Segoe',
       color: Colors.white,
-      fontWeight: FontWeight.w600,
+      fontWeight: FontWeight.w500,
     );
   }
 
@@ -315,6 +315,24 @@ class ApplicationTypography {
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w400,
       color: ApplicationColors.darkGray,
+    );
+  }
+
+  static TextStyle poppinsRegularGrey(double fontSize) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+      color: ApplicationColors.gray,
+    );
+  }
+
+  static TextStyle poppinsRegularRed(double fontSize) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+      color: ApplicationColors.lightRed,
     );
   }
 

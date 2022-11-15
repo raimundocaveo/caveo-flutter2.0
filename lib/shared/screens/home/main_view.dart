@@ -29,7 +29,7 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
-  StatefulWidget? billingChartWidget;
+  late StatefulWidget billingChartWidget;
   late Future<Myself> data;
 
   @override
@@ -72,8 +72,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+          SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
               children: [
                 InkWell(
@@ -85,8 +85,17 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   },
                 ),
                 const SizedBox(height: 20.0),
-                billingChartWidget!,
-                const SizedBox(height: 20.0),
+                SizedBox(
+                  height: 390,
+                  child: Card(
+                    clipBehavior: Clip.hardEdge,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: billingChartWidget,
+                  ),
+                ),
+                const SizedBox(height: 30),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [

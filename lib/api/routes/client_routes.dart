@@ -1,8 +1,11 @@
+import '../../shared/models/cliente_model.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
 abstract class ClientRoutesProtocol {
   void getAllClients({Success? success, Failure? failure});
+  void deleteClient({required int id, Success? success, Failure? failure});
+  void updateClient({required Cliente request, required int id, Success? success, Failure? failure});
 }
 
 class ClientRoutes extends ClientRoutesProtocol {
@@ -12,7 +15,28 @@ class ClientRoutes extends ClientRoutesProtocol {
   void getAllClients({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/servico/clientes',
+      path: '/cliente',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void deleteClient({required int id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.delete,
+      path: '/cliente/$id',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void updateClient({required Cliente request, required int id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.put,
+      data: request.toJson(),
+      path: '/cliente/$id',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

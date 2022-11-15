@@ -95,13 +95,15 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   }
 
   Widget _buildContinueButton(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: RoundedButton(
-        label: 'Cadastrar Plantão',
-        onPressed: () {
-          _confirmTipoServico(_selectedDay!);
-        },
+    return SafeArea(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        child: RoundedButton(
+          label: 'Cadastrar Plantão',
+          onPressed: () {
+            _confirmTipoServico(_selectedDay!);
+          },
+        ),
       ),
     );
   }
@@ -113,77 +115,84 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Stack(
+      alignment: Alignment.bottomCenter,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: TableCalendar<Servico>(
-            firstDay: widget.controller.kFirstDay,
-            lastDay: widget.controller.kLastDay,
-            focusedDay: _focusedDay,
-            selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-            rangeStartDay: _rangeStart,
-            locale: 'pt_BR',
-            rangeEndDay: _rangeEnd,
-            rangeSelectionMode: _rangeSelectionMode,
-            eventLoader: _getEventsForDay,
-            startingDayOfWeek: StartingDayOfWeek.monday,
-            calendarBuilders: CalendarBuilders(singleMarkerBuilder: _calendarDayBuilder),
-            calendarStyle: const CalendarStyle(
-              defaultTextStyle: ApplicationTypography.defaultDaysCalendar,
-              todayTextStyle: ApplicationTypography.defaultDaysCalendar,
-              weekendTextStyle: ApplicationTypography.defaultDaysCalendar,
-              outsideTextStyle: ApplicationTypography.disableDaysCalendar,
+        Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: TableCalendar<Servico>(
+                firstDay: widget.controller.kFirstDay,
+                lastDay: widget.controller.kLastDay,
+                focusedDay: _focusedDay,
+                selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+                rangeStartDay: _rangeStart,
+                locale: 'pt_BR',
+                rangeEndDay: _rangeEnd,
+                rangeSelectionMode: _rangeSelectionMode,
+                eventLoader: _getEventsForDay,
+                startingDayOfWeek: StartingDayOfWeek.monday,
+                calendarBuilders: CalendarBuilders(singleMarkerBuilder: _calendarDayBuilder),
+                calendarStyle: const CalendarStyle(
+                  defaultTextStyle: ApplicationTypography.defaultDaysCalendar,
+                  todayTextStyle: ApplicationTypography.defaultDaysCalendar,
+                  weekendTextStyle: ApplicationTypography.defaultDaysCalendar,
+                  outsideTextStyle: ApplicationTypography.disableDaysCalendar,
+                ),
+                onDaySelected: _onDaySelected,
+                // onRangeSelected: _onRangeSelected(),
+                daysOfWeekStyle: const DaysOfWeekStyle(
+                  weekdayStyle: ApplicationTypography.labelReviews,
+                  weekendStyle: ApplicationTypography.labelReviews,
+                ),
+                headerStyle: const HeaderStyle(
+                  titleTextStyle: ApplicationTypography.appbarTextDark,
+                  titleCentered: true,
+                  formatButtonVisible: false,
+                ),
+                onPageChanged: (focusedDay) {
+                  _focusedDay = focusedDay;
+                },
+              ),
             ),
-            onDaySelected: _onDaySelected,
-            // onRangeSelected: _onRangeSelected(),
-            daysOfWeekStyle: const DaysOfWeekStyle(
-              weekdayStyle: ApplicationTypography.labelReviews,
-              weekendStyle: ApplicationTypography.labelReviews,
-            ),
-            headerStyle: const HeaderStyle(
-              titleTextStyle: ApplicationTypography.appbarTextDark,
-              titleCentered: true,
-              formatButtonVisible: false,
-            ),
-            onPageChanged: (focusedDay) {
-              _focusedDay = focusedDay;
-            },
-          ),
-        ),
-        const SizedBox(height: 8.0),
-        Expanded(
-          child: ValueListenableBuilder<List<Servico>>(
-            valueListenable: _selectedEvents,
-            builder: (context, value, _) {
-              if (value.isEmpty) {
-                return const Center(
-                  child: Text(
-                    'Sem Eventos',
-                    style: ApplicationTypography.labelDestaque,
-                  ),
-                );
-              }
-              return ListView.builder(
-                itemCount: value.length,
-                itemBuilder: (context, index) {
-                  if (index == value.length) {
-                    return const SizedBox();
+            const SizedBox(height: 8.0),
+            Expanded(
+              child: ValueListenableBuilder<List<Servico>>(
+                valueListenable: _selectedEvents,
+                builder: (context, value, _) {
+                  if (value.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        'Sem Eventos',
+                        style: ApplicationTypography.labelDestaque,
+                      ),
+                    );
                   }
-                  return InkWell(
-                    onTap: () => _navigateDetailsServices(value[index]),
-                    child: ListTileServiceCalendar(
-                      priceService: value[index].valorServico,
-                      localServiceName: value[index].cliente!.name,
-                      observationService: value[index].observacoes,
-                      statusService: value[index].status,
-                      color: value[index].cor,
-                    ),
+                  return ListView.builder(
+                    itemCount: value.length + 1,
+                    itemBuilder: (context, index) {
+                      if (index == value.length) {
+                        return const SizedBox(
+                          height: 70,
+                        );
+                      }
+                      return InkWell(
+                        onTap: () => _navigateDetailsServices(value[index]),
+                        child: ListTileServiceCalendar(
+                          priceService: value[index].valorServico,
+                          localServiceName: value[index].cliente!.name,
+                          observationService: value[index].observacoes,
+                          statusService: value[index].status,
+                          color: value[index].cor,
+                        ),
+                      );
+                    },
                   );
                 },
-              );
-            },
-          ),
+              ),
+            ),
+          ],
         ),
         _buildContinueButton(context),
       ],

@@ -54,7 +54,7 @@ class GradientButton extends StatelessWidget {
               child: Ink(
                 decoration: BoxDecoration(
                   color: disabled ? disabledColor : (flat ? flatColor : null),
-                  border: flat ? Border.all(width: 2.0, color: flatBorderColor ?? startColor) : null,
+                  border: flat ? Border.all(color: flatBorderColor ?? startColor) : null,
                   borderRadius: borderRadius ?? BorderRadius.circular(0.0),
                   gradient: (disabled || flat)
                       ? null
