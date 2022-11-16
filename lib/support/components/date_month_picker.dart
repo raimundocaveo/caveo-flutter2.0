@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../extensions/date_time_formatter.dart';
+import '../extensions/string_formatter.dart';
 import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
 
@@ -80,7 +81,7 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
     final months = <Widget>[];
 
     for (var i = 1; i <= 12; i++) {
-      months.add(cardMonth(getMonth(i).toUpperCase(), i));
+      months.add(cardMonth(getMonth(i).capitalized(), i));
     }
     return months;
   }

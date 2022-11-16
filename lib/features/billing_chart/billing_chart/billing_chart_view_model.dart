@@ -121,13 +121,13 @@ class BillingChartViewModel extends BillingChartProtocol {
   void chooseFilter(int index) {
     switch (index) {
       case 0:
-        showWeekPickerDate?.call();
-        break;
-      case 1:
         showMonthPicker?.call();
         break;
-      case 2:
+      case 1:
         showYearPicker?.call();
+        break;
+      case 2:
+        showWeekPickerDate?.call();
         break;
     }
   }
