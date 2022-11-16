@@ -19,7 +19,6 @@ import '../../services/notification/notification_service.dart';
 import '../../utils/check_function.dart';
 import '../faturas/fatura_main.dart';
 import '../forms/empresa/empresa_form.dart';
-import '../menu/profile_page.dart';
 import '../servicos/servicos_main.dart';
 
 class MainView extends StatefulWidget {
@@ -116,7 +115,9 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   child: UserProfileWidget(expanded: false, data: data),
                   onTap: () {
                     SubscriptionManage.stepPage(context);
-                    Navigator.pushNamed(context, ProfilePage.route, arguments: data);
+                    //  Navigator.pushNamed(context, ProfilePage.route, arguments: data);
+                    Navigator.pushNamed(context, '/onboarding');
+
                     CheckFunctions.logoutUserIfNotAuthenticated(context);
                   },
                 ),
