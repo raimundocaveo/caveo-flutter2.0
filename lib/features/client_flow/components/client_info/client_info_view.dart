@@ -13,6 +13,7 @@ abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   String get emailType;
   String get phoneNumber;
   String get fantasyName;
+  String get descriptionField;
   bool get isLegalPerson;
   bool get isEditable;
   String get documentType;
@@ -28,6 +29,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
   final Function(String name)? updateName;
   final Function(String email)? updateEmail;
   final Function(String phone)? updatePhone;
+  final Function(String description)? updateDescription;
 
   const ClientInfoView({
     super.key,
@@ -36,6 +38,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
     this.updatePhone,
     this.nameErrorText,
     this.emailErrorText,
+    this.updateDescription,
     this.phoneNumberErrorText,
     required this.viewModel,
   });
@@ -106,6 +109,15 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
             )
           ],
         ),
+        DetailsTextField(
+          isEditable: viewModel.isEditable,
+          title: 'Campo de observação padrão',
+          onChange: updateDescription,
+          subtile: viewModel.descriptionField,
+          icon: Icons.description,
+          isDisabled: false,
+        ),
+        const SizedBox(height: 40),
       ],
     );
   }

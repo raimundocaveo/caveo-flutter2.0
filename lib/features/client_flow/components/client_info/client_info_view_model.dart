@@ -53,4 +53,7 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
 
   @override
   String get fantasyName => _client.commercialName ?? '';
+
+  @override
+  String get descriptionField => _client.description ?? '';
 }

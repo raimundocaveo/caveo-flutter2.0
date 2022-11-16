@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../../../support/styles/application_colors.dart';
+import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
@@ -10,9 +13,9 @@ import 'fatura_resumo_header.dart';
 import 'fatura_review.dart';
 
 class FaturaObservacoesForm extends StatefulWidget {
-  final Fatura? fatura;
+  final Fatura fatura;
 
-  const FaturaObservacoesForm({super.key, this.fatura});
+  const FaturaObservacoesForm({super.key, required this.fatura});
 
   @override
   _FaturaObservacoesFormState createState() => _FaturaObservacoesFormState();
@@ -20,6 +23,7 @@ class FaturaObservacoesForm extends StatefulWidget {
 
 class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   int inputCount = 0;
+  bool isEnable = false;
   String observacoes = '';
   late TextEditingController textEditingController;
   final _formKey = GlobalKey<FormState>();
@@ -28,6 +32,10 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   void initState() {
     super.initState();
     textEditingController = TextEditingController();
+    if (widget.fatura.client?.description == null) {
+      isEnable = true;
+    }
+    textEditingController.text = widget.fatura.client?.description ?? '';
   }
 
   BorderSide get _borderSide {
@@ -40,6 +48,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   Widget build(BuildContext context) {
     return FormView(
       pageTitle: 'Faturar',
+      isScrollable: true,
       title: 'Digite as observações sobre sua fatura',
       floatingActionButton: _buildSubmitButton(context),
       content: _buildPage(context),
@@ -54,6 +63,67 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
           _buildHeader(context),
           const SizedBox(height: 20),
           _buildForm(context),
+          OutlinedButton(
+            onPressed: () {
+              setState(() {
+                isEnable = !isEnable;
+              });
+            },
+            style: OutlinedButton.styleFrom(
+              fixedSize: const Size.fromHeight(30),
+              foregroundColor: ApplicationColors.baseBlue01,
+              textStyle: ApplicationTypography.segoeSemiBoldDarkGray(17),
+              backgroundColor: ApplicationColors.waterGray02,
+              side: BorderSide(color: isEnable ? ApplicationColors.baseBlue01 : ApplicationColors.lightGrey80),
+              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  FontAwesomeIcons.pen,
+                  color: ApplicationColors.gray,
+                  size: 15,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  isEnable ? 'Bloquear edição' : 'Habilitar edição',
+                  style: ApplicationTypography.segoeSemiBoldDarkGray(14),
+                ),
+              ],
+            ),
+          ),
+          OutlinedButton(
+            onPressed: () {
+              Navigator.pushNamed(
+                context,
+                ClientDetailsViewController.route,
+                arguments: widget.fatura.client,
+              );
+            },
+            style: OutlinedButton.styleFrom(
+              fixedSize: const Size.fromHeight(30),
+              foregroundColor: ApplicationColors.baseBlue01,
+              textStyle: ApplicationTypography.segoeSemiBoldDarkGray(17),
+              backgroundColor: ApplicationColors.waterGray02,
+              side: const BorderSide(color: ApplicationColors.lightGrey80),
+              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  FontAwesomeIcons.pen,
+                  color: ApplicationColors.gray,
+                  size: 15,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  'Editar observação padrão',
+                  style: ApplicationTypography.segoeSemiBoldDarkGray(14),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 50),
         ],
       ),
     );
@@ -61,7 +131,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
 
   Widget _buildHeader(BuildContext context) {
     return FaturaResumoHeader(
-      fatura: widget.fatura!,
+      fatura: widget.fatura,
     );
   }
 
@@ -71,6 +141,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
       child: Column(
         children: [
           ClearableInput(
+            enabled: isEnable,
             showLabel: false,
             showMaxLimit: true,
             maxLines: 6,
@@ -112,14 +183,13 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
 
   void nextStep(BuildContext context, String observacoes) {
     final fatura = widget.fatura;
-    fatura!.observation = observacoes;
+    fatura.observation = observacoes;
 
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => FaturaReview(
           fatura: fatura,
-          enableSubmit: true,
         ),
       ),
     );

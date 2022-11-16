@@ -86,7 +86,7 @@ class _ClearableInputState extends State<ClearableInput> {
           onSaved: widget.onSaved,
           inputFormatters: widget.inputFormatters,
           onChanged: (text) {
-            widget.onChange == null ? () => {} : widget.onChange!();
+            widget.onChange!();
             setState(() {
               showCancel = true;
             });
