@@ -6,6 +6,11 @@ extension DateTimeFormatter on DateTime {
     return formatter.format(this);
   }
 
+  String get shortMonthName {
+    final formatter = DateFormat.MMM('pt_BR');
+    return formatter.format(this);
+  }
+
   String yyyyMMdd() {
     final formatter = DateFormat('yyyy-MM-dd');
     return formatter.format(this);

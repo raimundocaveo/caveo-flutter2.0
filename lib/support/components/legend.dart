@@ -5,13 +5,13 @@ import '../styles/application_typography.dart';
 class Legend extends StatelessWidget {
   final Color color;
   final String label;
-  final Function() onTap;
+  final Function()? onTap;
 
   const Legend({
     super.key,
     required this.color,
     required this.label,
-    required this.onTap,
+    this.onTap,
   });
 
   @override

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../features/billing_chart/bar_chart/test_bar_chart.dart';
 import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
@@ -33,6 +32,8 @@ class MainView extends StatefulWidget {
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
   PageController controller = PageController();
   late StatefulWidget billingChartWidget;
+  late StatefulWidget barChartWidget;
+
   late Future<Myself> data;
   int currentIndex = 0;
 
@@ -41,6 +42,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     _initializeFirebaseMessaging();
     data = Provider.of<AuthService>(context, listen: false).myself(force: true);
     billingChartWidget = BillingChartFactory.billingChart();
+    barChartWidget = BillingChartFactory.barChart();
     _checkNotifications();
 
     EventTrigger.triggerEvent(event: Event.inicio);
@@ -127,17 +129,11 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: PageView(
-                      /// [PageView.scrollDirection] defaults to [Axis.horizontal].
-                      /// Use [Axis.vertical] to scroll vertically.
                       controller: controller,
                       onPageChanged: onChangedFunction,
-                      children: <Widget>[
-                        Center(
-                          child: billingChartWidget,
-                        ),
-                        const Center(
-                          child: BarChartSample2(),
-                        ),
+                      children: [
+                        billingChartWidget,
+                        barChartWidget,
                       ],
                     ),
                   ),

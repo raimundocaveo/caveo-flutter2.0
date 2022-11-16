@@ -24,9 +24,6 @@ class BarChartUseCase extends BarCharttUseCaseProtocol {
           final listTotalBilling = List<BillingDetails>.from(result[0].map((month) => BillingDetails.fromMap(month)));
           final listDutyBilling = List<BillingDetails>.from(result[1].map((month) => BillingDetails.fromMap(month)));
 
-          // print('Fatura total${result[0]}');
-          // print('Plantao Mensal${result[1]}');
-
           success?.call(listTotalBilling, listDutyBilling);
         } on Error catch (error) {
           failure?.call(error.asInternalError());

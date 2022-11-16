@@ -88,6 +88,11 @@
   "duplicateInvoiceLabel" : "Duplicar fatura", 
   "cancelRequestLabel" : "Cancelar Solicitação", 
   "cancelInvoiceLabel" : "Cancelar fatura",
+  "totalBillingTitle" : "Faturamento total",
+  "totalBillingLabel" : "Total faturado",
+  "dutyLabel" : "Plantão",
+
+
 
 
   "informEmailMessage" : "Informe um e-mail",

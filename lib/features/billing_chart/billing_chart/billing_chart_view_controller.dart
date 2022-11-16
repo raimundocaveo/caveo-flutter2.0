@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/placeholders/chart_error_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import 'billing_chart_view.dart';
 
@@ -41,25 +40,8 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
   @override
   Widget build(BuildContext context) {
     if (_isLoading) return const LoadingPlaceholder();
-    if (_hasError) {
-      return Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(
-            FontAwesomeIcons.chartSimple,
-            size: 90,
-            color: Colors.black12,
-          ),
-          const SizedBox(
-            height: 12,
-          ),
-          Text(
-            'Tente novamente mais tarde',
-            style: ApplicationTypography.poppinsRegularDarkGray(18),
-          ),
-        ],
-      );
-    }
+
+    if (_hasError) return const ChartErrorPlaceholder();
 
     return BillingChartView(viewModel: widget.viewModel);
   }
