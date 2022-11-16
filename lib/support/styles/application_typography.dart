@@ -407,10 +407,21 @@ class ApplicationTypography {
     fontSize: 14,
   );
 
-  static const TextStyle segoeSemiBoldBlue14 = TextStyle(
-    fontSize: 14,
-    fontFamily: 'Segoe',
-    fontWeight: FontWeight.w600,
-    color: ApplicationColors.baseBlue01,
-  );
+  static TextStyle segoeSemiBoldBlue(double fontSize) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w600,
+      color: ApplicationColors.baseBlue01,
+    );
+  }
+
+  static TextStyle poppinsRegular(double fontSize, Color color) {
+    return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+    );
+  }
 }

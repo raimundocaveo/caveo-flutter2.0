@@ -6,7 +6,7 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function(List<BillingChart> graphic);
 
 abstract class BillingChartUseCaseProtocol {
-  void execute({required String month, required String year, Success? success, Failure? failure});
+  void execute({required String startDate, required String endDate, Success? success, Failure? failure});
 }
 
 class BillingChartUseCase extends BillingChartUseCaseProtocol {
@@ -15,10 +15,10 @@ class BillingChartUseCase extends BillingChartUseCaseProtocol {
   BillingChartUseCase({required this.routes});
 
   @override
-  void execute({required String month, required String year, Success? success, Failure? failure}) {
+  void execute({required String startDate, required String endDate, Success? success, Failure? failure}) {
     routes.getInvoicing(
-      month: month,
-      year: year,
+      endDate: endDate,
+      startDate: startDate,
       success: (result) {
         try {
           final list = List<BillingChart>.from(result.map((month) => BillingChart.fromMap(month)));

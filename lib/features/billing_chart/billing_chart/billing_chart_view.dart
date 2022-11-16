@@ -15,12 +15,16 @@ import 'billing_chart_view_controller.dart';
 abstract class BillingChartViewModeProtocol with ChangeNotifier {
   void refresh();
   bool isLoading();
+  void showSheet();
+  void chooseFilter(int index);
+  String showDateRange();
+  void updateLabelSectionChart(int index);
+
   bool get isVisible;
   String get getAmount;
   bool get hasNotAmount;
   String get currentDate;
   BillingChart get currentInfo;
-  void didTapSectionChart(int index);
   List<BillingChart> get dataBilling;
 }
 
@@ -78,9 +82,18 @@ class BillingChartView extends StatelessWidget {
                         child: const Icon(Icons.refresh, color: ApplicationColors.baseBlue01, size: 16),
                       ),
                       const SizedBox(width: 8),
-                      Text(viewModel.currentDate, style: ApplicationTypography.segoeSemiBoldBlue14),
+                      InkWell(
+                        child: Text(viewModel.showDateRange(), style: ApplicationTypography.segoeSemiBoldBlue(12)),
+                        onTap: () => viewModel.showSheet(),
+                      ),
+                      const SizedBox(width: 4),
+                      const Icon(
+                        Icons.calendar_month,
+                        size: 16,
+                        color: ApplicationColors.baseBlue01,
+                      ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
@@ -88,7 +101,7 @@ class BillingChartView extends StatelessWidget {
               alignment: Alignment.center,
               children: [
                 BillingPieChart(
-                  onTap: viewModel.didTapSectionChart,
+                  onTap: viewModel.updateLabelSectionChart,
                   sections: _sectionsChart,
                 ),
                 Column(
@@ -111,12 +124,12 @@ class BillingChartView extends StatelessWidget {
                 children: [
                   Legend(
                     label: l10n.billedLabel,
-                    onTap: () => viewModel.didTapSectionChart(1),
+                    onTap: () => viewModel.updateLabelSectionChart(1),
                     color: ApplicationColors.green,
                   ),
                   Legend(
                     label: l10n.requestedLabel,
-                    onTap: () => viewModel.didTapSectionChart(0),
+                    onTap: () => viewModel.updateLabelSectionChart(0),
                     color: ApplicationColors.yellow,
                   ),
                 ],

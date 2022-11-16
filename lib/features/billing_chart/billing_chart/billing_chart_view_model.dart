@@ -1,5 +1,6 @@
 import '../../../models/graphic.dart';
 import '../../../shared/utils/date_format_utils.dart';
+import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../uses_case/billing_chart_use_case.dart';
@@ -11,7 +12,8 @@ class BillingChartViewModel extends BillingChartProtocol {
   BillingChart? _currentData;
   int _currentIndexSection = 1;
   List<BillingChart>? _graphicMonth;
-  final DateTime _month = DateTime.now();
+  DateTime _startDate = DateTime.now();
+  DateTime _endDate = DateTime.now();
   final BillingChartUseCaseProtocol useCase;
 
   BillingChartViewModel({required this.useCase});
@@ -31,7 +33,7 @@ class BillingChartViewModel extends BillingChartProtocol {
   }
 
   @override
-  String get currentDate => DateFormatUtils.yM(_month.toIso8601String())!;
+  String get currentDate => DateFormatUtils.yM(_startDate.toIso8601String())!;
 
   @override
   void refresh() {
@@ -52,13 +54,20 @@ class BillingChartViewModel extends BillingChartProtocol {
   bool get hasNotAmount => requestedBillingAmount == 0 && billedBillingAmount == 0;
 
   @override
-  void getInvoicing() {
+  void getInvoicing({DateTime? startDateInvoice, DateTime? endDateInvoice}) {
+    startDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month);
+    endDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
+
+    _endDate = endDateInvoice;
+    _startDate = startDateInvoice;
+
     _changeLoadingStatus(true);
     useCase.execute(
-      year: _month.year.toString(),
-      month: _month.month.toString(),
+      endDate: endDateInvoice.yyyyMMdd(),
+      startDate: startDateInvoice.yyyyMMdd(),
       success: (graphicMonth) {
         _graphicMonth = graphicMonth;
+        updateLabelSectionChart(1);
         _changeLoadingStatus(false);
 
         onSuccessGraphicMonth?.call();
@@ -76,7 +85,7 @@ class BillingChartViewModel extends BillingChartProtocol {
   }
 
   @override
-  void didTapSectionChart(int index) {
+  void updateLabelSectionChart(int index) {
     _currentData = _graphicMonth![index];
     _animationDescriptionWithDelay(index);
     _currentIndexSection = index;
@@ -91,5 +100,41 @@ class BillingChartViewModel extends BillingChartProtocol {
         notifyListeners();
       });
     }
+  }
+
+  @override
+  void showSheet() {
+    onTapShowSheet?.call();
+  }
+
+  @override
+  String showDateRange() {
+    return '${_startDate.yMd()} - ${_endDate.yMd()}';
+  }
+
+  void newDate(DateTime start, DateTime end) {
+    _startDate = start;
+    _endDate = end;
+  }
+
+  @override
+  void chooseFilter(int index) {
+    switch (index) {
+      case 0:
+        showWeekPickerDate?.call();
+        break;
+      case 1:
+        showMonthPicker?.call();
+        break;
+      case 2:
+        showYearPicker?.call();
+        break;
+    }
+  }
+
+  @override
+  void updateDate(DateTime start, DateTime end) {
+    getInvoicing(startDateInvoice: start, endDateInvoice: end);
+    closeOption?.call();
   }
 }
