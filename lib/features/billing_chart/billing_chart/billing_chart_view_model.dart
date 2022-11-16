@@ -54,17 +54,17 @@ class BillingChartViewModel extends BillingChartProtocol {
   bool get hasNotAmount => requestedBillingAmount == 0 && billedBillingAmount == 0;
 
   @override
-  void getInvoicing({DateTime? start, DateTime? end}) {
-    start ??= DateTime(DateTime.now().year, DateTime.now().month);
-    end ??= DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
+  void getInvoicing({DateTime? startDateInvoice, DateTime? endDateInvoice}) {
+    startDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month);
+    endDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
 
-    _endDate = end;
-    _startDate = start;
+    _endDate = endDateInvoice;
+    _startDate = startDateInvoice;
 
     _changeLoadingStatus(true);
     useCase.execute(
-      endDate: end.yyyyMMdd(),
-      startDate: start.yyyyMMdd(),
+      endDate: endDateInvoice.yyyyMMdd(),
+      startDate: startDateInvoice.yyyyMMdd(),
       success: (graphicMonth) {
         _graphicMonth = graphicMonth;
         updateLabelSectionChart(1);
@@ -109,7 +109,7 @@ class BillingChartViewModel extends BillingChartProtocol {
 
   @override
   String showDateRange() {
-    return '${DateFormatUtils.yMd(_startDate.toIso8601String())} - ${DateFormatUtils.yMd(_endDate.toIso8601String())}';
+    return '${_startDate.yMd()} - ${_endDate.yMd()}';
   }
 
   void newDate(DateTime start, DateTime end) {
@@ -118,23 +118,23 @@ class BillingChartViewModel extends BillingChartProtocol {
   }
 
   @override
-  void range(int index) {
+  void chooseFilter(int index) {
     switch (index) {
       case 0:
-        showPickerDate?.call(0);
+        showWeekPickerDate?.call();
         break;
       case 1:
-        showPickerDate?.call(1);
+        showMonthPicker?.call();
         break;
       case 2:
-        showPickerDate?.call(2);
+        showYearPicker?.call();
         break;
     }
   }
 
   @override
   void updateDate(DateTime start, DateTime end) {
-    getInvoicing(start: start, end: end);
+    getInvoicing(startDateInvoice: start, endDateInvoice: end);
     closeOption?.call();
   }
 }
