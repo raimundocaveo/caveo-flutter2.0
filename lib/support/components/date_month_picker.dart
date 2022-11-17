@@ -38,7 +38,7 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
         child: ListView(
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 InkWell(
                   onTap: () {
@@ -72,36 +72,32 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
     );
   }
 
-  String getMonth(int month) {
-    final newDate = DateTime(date.year, month, date.day);
-    return newDate.monthName();
-  }
-
-  List<Widget> getMonthWidgets() {
-    final months = <Widget>[];
-
-    for (var i = 1; i <= 12; i++) {
-      months.add(cardMonth(getMonth(i).capitalized(), i));
-    }
-    return months;
-  }
-
-  Widget cardMonth(String name, int index) {
+  Widget buttonMonth(String name, int indexMonth) {
     return TextButton(
       style: TextButton.styleFrom(
-        backgroundColor: _selectButtonColor(index),
+        backgroundColor: _selectButtonColor(indexMonth),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
       ),
       onPressed: () {
-        date = DateTime(date.year, index);
+        date = DateTime(date.year, indexMonth);
         widget.onTap!(date);
       },
       child: Text(
         name,
-        style: ApplicationTypography.poppinsRegular(12, _selectMonthColor(index)),
+        style: ApplicationTypography.poppinsRegular(
+          12,
+          _selectMonthColor(indexMonth),
+        ),
       ),
     );
+  }
+
+  List<Widget> getMonthWidgets() {
+    return List.generate(
+      12,
+      (indexMonth) => buttonMonth(DateTime(date.year, indexMonth + 1).monthName().capitalized(), indexMonth + 1),
+    ).toList();
   }
 }
