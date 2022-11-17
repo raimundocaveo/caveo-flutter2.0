@@ -6,9 +6,9 @@ import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
 
 class DateMonthPicker extends StatefulWidget {
-  final void Function(DateTime date)? onTap;
+  final void Function(DateTime date) onTap;
 
-  const DateMonthPicker({super.key, this.onTap});
+  const DateMonthPicker({super.key, required this.onTap});
 
   @override
   State<DateMonthPicker> createState() => _DateMonthPickerState();
@@ -82,7 +82,7 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
       ),
       onPressed: () {
         date = DateTime(date.year, indexMonth);
-        widget.onTap!(date);
+        widget.onTap.call(date);
       },
       child: Text(
         name,
@@ -97,7 +97,11 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
   List<Widget> getMonthWidgets() {
     return List.generate(
       12,
-      (indexMonth) => buttonMonth(DateTime(date.year, indexMonth + 1).monthName().capitalized(), indexMonth + 1),
+      (indexMonth) {
+        indexMonth++;
+        final monthName = DateTime(date.year, indexMonth).monthName().capitalized();
+        return buttonMonth(monthName, indexMonth);
+      },
     ).toList();
   }
 }
