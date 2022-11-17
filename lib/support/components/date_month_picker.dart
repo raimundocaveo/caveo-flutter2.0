@@ -98,8 +98,7 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
     return List.generate(
       12,
       (indexMonth) {
-        indexMonth++;
-        final monthName = DateTime(date.year, indexMonth).monthName().capitalized();
+        final monthName = DateTime(date.year, ++indexMonth).monthName().capitalized();
         return buttonMonth(monthName, indexMonth);
       },
     ).toList();
