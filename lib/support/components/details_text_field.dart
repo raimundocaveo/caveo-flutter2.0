@@ -7,6 +7,7 @@ import '../styles/application_typography.dart';
 class DetailsTextField extends StatelessWidget {
   final String title;
   final String? subtile;
+  final int? maxLine;
   final IconData icon;
   final bool isDisabled;
   final bool isEditable;
@@ -22,6 +23,7 @@ class DetailsTextField extends StatelessWidget {
     this.errorText,
     this.onChange,
     this.inputFormatters,
+    this.maxLine = 1,
     required this.title,
     required this.icon,
     required this.isEditable,
@@ -33,6 +35,7 @@ class DetailsTextField extends StatelessWidget {
       return TextFormField(
         onChanged: onChange,
         initialValue: subtile,
+        maxLines: maxLine,
         inputFormatters: inputFormatters,
         style: ApplicationTypography.poppinsRegularDarkGray(16),
         decoration: InputDecoration(
