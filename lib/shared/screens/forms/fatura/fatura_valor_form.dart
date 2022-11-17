@@ -72,7 +72,7 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
                 return 'Digite o valor';
               }
             },
-            onChange: () => _formKey.currentState!.save(),
+            onChange: (_) => _formKey.currentState!.save(),
             onSaved: (String? value) async {
               setState(() {
                 valorFatura = _removeCurrencyPattern(value!);
