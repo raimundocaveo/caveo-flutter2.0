@@ -8,7 +8,6 @@ import '../../support/styles/application_typography.dart';
 
 //TODO : Refatorar - Bagunça
 class ClearableInput extends StatefulWidget {
-  final VoidCallback? onChange;
   final hint;
   final length;
   final onSaved;
@@ -22,6 +21,8 @@ class ClearableInput extends StatefulWidget {
   final bool? enabled;
   final Function? onCleared;
   final BorderSide? borderSide;
+  final String? initialValue;
+  final Function(String value)? onChange;
   final List<TextInputFormatter>? inputFormatters;
 
   const ClearableInput({
@@ -30,7 +31,6 @@ class ClearableInput extends StatefulWidget {
     this.length = 15,
     this.enabled,
     this.onSaved,
-    this.onChange,
     this.showMaxLimit = false,
     this.showLabel = true,
     this.maxLines = 1,
@@ -40,7 +40,9 @@ class ClearableInput extends StatefulWidget {
     this.keyboardType,
     this.inputFormatters,
     required this.labelText,
-    required this.controller,
+    this.controller,
+    this.onChange,
+    this.initialValue,
   });
 
   @override
@@ -80,17 +82,13 @@ class _ClearableInputState extends State<ClearableInput> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextFormField(
+          initialValue: widget.initialValue,
           maxLines: widget.maxLines,
           maxLength: widget.showMaxLimit ? widget.length : null,
           enabled: widget.enabled,
           onSaved: widget.onSaved,
           inputFormatters: widget.inputFormatters,
-          onChanged: (text) {
-            widget.onChange?.call();
-            setState(() {
-              showCancel = true;
-            });
-          },
+          onChanged: widget.onChange,
           validator: widget.validator,
           controller: widget.controller,
           style: ApplicationTypography.labelTextinput,
@@ -110,6 +108,7 @@ class _ClearableInputState extends State<ClearableInput> {
             ),
             hintText: widget.hint,
             suffixIcon: clearContent(),
+            labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
             labelText: widget.showLabel ? widget.labelText : null,
           ),
         ),
