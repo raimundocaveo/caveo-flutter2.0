@@ -12,11 +12,11 @@ class ChartFilter extends StatelessWidget {
   String option(int index) {
     switch (index) {
       case 0:
-        return 'Semanal';
-      case 1:
         return 'Mensal';
-      case 2:
+      case 1:
         return 'Anual';
+      case 2:
+        return 'Selecione um período';
       default:
         return '';
     }
@@ -46,15 +46,15 @@ class ChartFilter extends StatelessWidget {
             ListView.builder(
               shrinkWrap: true,
               itemCount: 3,
-              itemBuilder: ((_, index) {
+              itemBuilder: (_, index) {
                 return ListTile(
                   title: Text(option(index)),
                   onTap: () {
                     onTapList(index);
                   },
                 );
-              }),
-            )
+              },
+            ),
           ],
         ),
       ),

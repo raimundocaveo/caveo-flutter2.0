@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../support/components/date_month_picker.dart';
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/chart_error_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/utils/localize.dart';
 import 'billing_chart_view.dart';
 
 abstract class BillingChartProtocol extends BillingChartViewModeProtocol {
@@ -57,36 +55,29 @@ class _BillingChartViewControllerState extends State<BillingChartViewController>
     };
 
     widget.viewModel.onFailureGraphicMonth = (error) {
-      final l10n = Localize.instance.l10n;
       if (mounted) setState(() => _isLoading = false);
 
       if (mounted) setState(() => _hasError = true);
     };
 
     widget.viewModel.showWeekPickerDate = () {
-      final l10n = Localize.instance.l10n;
       showDateRangePicker(
         context: context,
         lastDate: DateTime(2028),
         firstDate: DateTime(2020),
         initialEntryMode: DatePickerEntryMode.calendarOnly,
-        builder: ((context, child) {
+        builder: (context, child) {
           return Theme(
             data: ThemeData(
               backgroundColor: ApplicationColors.baseBlue02,
             ),
             child: child ?? Container(),
           );
-        }),
+        },
       ).then(
         (date) {
-          if (date != null && date.end.day - date.start.day <= 6) {
+          if (date != null) {
             widget.viewModel.updateDate(date.start, date.end);
-          } else {
-            showDefaultDialog(
-              headTitle: l10n.errorDateWeekTitle,
-              content: l10n.invalidDateWeekMessage,
-            );
           }
         },
       );
