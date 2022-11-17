@@ -74,16 +74,6 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
               });
             },
           ),
-          // HelperButton(
-          //   label: l10n.clientFlowEditObservationFieldLabel,
-          //   onTap: () {
-          //     Navigator.pushNamed(
-          //       context,
-          //       ClientDetailsViewController.route,
-          //       arguments: widget.fatura.client,
-          //     );
-          //   },
-          // ),
           const SizedBox(height: 50),
         ],
       ),
