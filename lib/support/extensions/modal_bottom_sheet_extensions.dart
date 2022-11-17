@@ -7,9 +7,9 @@ extension StateBottomSheetExtension on State {
   void showDefaultBottomSheet({
     bool hasDeleteButton = false,
     String? iconPath,
+    void Function()? onTapConfirmButton,
     required String title,
     required String message,
-    required void Function() onTapConfirmButton,
     required void Function() onTapCancelButton,
   }) {
     showModalBottomSheet(
