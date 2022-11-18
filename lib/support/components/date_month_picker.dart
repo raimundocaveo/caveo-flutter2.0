@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../extensions/date_time_formatter.dart';
+import '../extensions/string_formatter.dart';
 import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
 
 class DateMonthPicker extends StatefulWidget {
-  final void Function(DateTime date)? onTap;
+  final void Function(DateTime date) onTap;
 
-  const DateMonthPicker({super.key, this.onTap});
+  const DateMonthPicker({super.key, required this.onTap});
 
   @override
   State<DateMonthPicker> createState() => _DateMonthPickerState();
@@ -37,7 +38,7 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
         child: ListView(
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 InkWell(
                   onTap: () {
@@ -71,36 +72,35 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
     );
   }
 
-  String getMonth(int month) {
-    final newDate = DateTime(date.year, month, date.day);
-    return newDate.monthName();
-  }
-
-  List<Widget> getMonthWidgets() {
-    final months = <Widget>[];
-
-    for (var i = 1; i <= 12; i++) {
-      months.add(cardMonth(getMonth(i).toUpperCase(), i));
-    }
-    return months;
-  }
-
-  Widget cardMonth(String name, int index) {
+  Widget buttonMonth(String name, int indexMonth) {
     return TextButton(
       style: TextButton.styleFrom(
-        backgroundColor: _selectButtonColor(index),
+        backgroundColor: _selectButtonColor(indexMonth),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
       ),
       onPressed: () {
-        date = DateTime(date.year, index);
-        widget.onTap!(date);
+        date = DateTime(date.year, indexMonth);
+        widget.onTap.call(date);
       },
       child: Text(
         name,
-        style: ApplicationTypography.poppinsRegular(12, _selectMonthColor(index)),
+        style: ApplicationTypography.poppinsRegular(
+          12,
+          _selectMonthColor(indexMonth),
+        ),
       ),
     );
+  }
+
+  List<Widget> getMonthWidgets() {
+    return List.generate(
+      12,
+      (indexMonth) {
+        final monthName = DateTime(date.year, ++indexMonth).monthName().capitalized();
+        return buttonMonth(monthName, indexMonth);
+      },
+    ).toList();
   }
 }

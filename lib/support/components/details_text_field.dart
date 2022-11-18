@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../shared/utils/input.dart';
 import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
+import '../utils/constants.dart';
+import '../utils/localize.dart';
 
 class DetailsTextField extends StatelessWidget {
   final String title;
   final String? subtile;
+  final int? maxLine;
   final IconData icon;
   final bool isDisabled;
+  final bool hasDescription;
+
   final bool isEditable;
   final String? hintText;
   final String? errorText;
@@ -22,6 +28,8 @@ class DetailsTextField extends StatelessWidget {
     this.errorText,
     this.onChange,
     this.inputFormatters,
+    this.maxLine = 1,
+    this.hasDescription = false,
     required this.title,
     required this.icon,
     required this.isEditable,
@@ -29,10 +37,24 @@ class DetailsTextField extends StatelessWidget {
   });
 
   Widget get _contentDetailField {
+    final l10n = Localize.instance.l10n;
+
     if (isEditable) {
+      if (hasDescription) {
+        return ClearableInput(
+          initialValue: subtile,
+          showMaxLimit: true,
+          maxLines: maxLine,
+          hint: l10n.descriptionLabel,
+          length: Constants.maxCharacterTextField,
+          labelText: title,
+          onChange: onChange,
+        );
+      }
       return TextFormField(
         onChanged: onChange,
         initialValue: subtile,
+        maxLines: maxLine,
         inputFormatters: inputFormatters,
         style: ApplicationTypography.poppinsRegularDarkGray(16),
         decoration: InputDecoration(

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../../api/routes/client_routes.dart';
+import '../../../../features/client_flow/use_cases/update_client_use_case.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/localize.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
@@ -10,9 +13,9 @@ import 'fatura_resumo_header.dart';
 import 'fatura_review.dart';
 
 class FaturaObservacoesForm extends StatefulWidget {
-  final Fatura? fatura;
+  final Fatura fatura;
 
-  const FaturaObservacoesForm({super.key, this.fatura});
+  const FaturaObservacoesForm({super.key, required this.fatura});
 
   @override
   _FaturaObservacoesFormState createState() => _FaturaObservacoesFormState();
@@ -20,14 +23,17 @@ class FaturaObservacoesForm extends StatefulWidget {
 
 class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   int inputCount = 0;
+  bool isEnable = true;
   String observacoes = '';
   late TextEditingController textEditingController;
   final _formKey = GlobalKey<FormState>();
+  final l10n = Localize.instance.l10n;
 
   @override
   void initState() {
     super.initState();
     textEditingController = TextEditingController();
+    textEditingController.text = widget.fatura.client?.description ?? '';
   }
 
   BorderSide get _borderSide {
@@ -39,8 +45,8 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   @override
   Widget build(BuildContext context) {
     return FormView(
-      pageTitle: 'Faturar',
-      title: 'Digite as observações sobre sua fatura',
+      pageTitle: l10n.invoiceInputTitle,
+      title: l10n.invoiceObservationInputHelper,
       floatingActionButton: _buildSubmitButton(context),
       content: _buildPage(context),
     );
@@ -54,6 +60,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
           _buildHeader(context),
           const SizedBox(height: 20),
           _buildForm(context),
+          const SizedBox(height: 50),
         ],
       ),
     );
@@ -61,7 +68,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
 
   Widget _buildHeader(BuildContext context) {
     return FaturaResumoHeader(
-      fatura: widget.fatura!,
+      fatura: widget.fatura,
     );
   }
 
@@ -71,19 +78,18 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
       child: Column(
         children: [
           ClearableInput(
-            showLabel: false,
+            enabled: isEnable,
             showMaxLimit: true,
             maxLines: 6,
-            hint: 'Descricão',
             length: Constants.maxCharacterTextField,
             borderSide: _borderSide,
-            labelText: 'Descrição',
+            labelText: l10n.descriptionLabel,
             controller: textEditingController,
-            onChange: () {
+            onChange: (_) {
               setState(() {
                 inputCount = textEditingController.text.length;
               });
-              _formKey.currentState!.save();
+              _formKey.currentState?.save();
             },
             onSaved: (String? value) async {
               setState(() {
@@ -96,12 +102,33 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
     );
   }
 
+  void updateClient() {
+    final routes = ClientRoutes();
+    final useCase = UpdateClientUseCase(routes: routes);
+
+    widget.fatura.client?.description = textEditingController.text;
+
+    final id = int.parse(widget.fatura.client!.id ?? '');
+
+    useCase.execute(
+      request: widget.fatura.client!,
+      id: id,
+      success: (allClients) {
+        //  TODO : Proxima sprint
+      },
+      failure: (error) {
+        //  TODO : Proxima sprint
+      },
+    );
+  }
+
   Widget _buildSubmitButton(BuildContext context) {
     return Container(
       padding: const EdgeInsets.only(left: 32),
       child: RoundedButton(
-        label: 'Continuar',
+        label: l10n.continueLabel,
         onPressed: () {
+          updateClient();
           _formKey.currentState!.validate();
           _formKey.currentState!.save();
           nextStep(context, observacoes);
@@ -112,14 +139,13 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
 
   void nextStep(BuildContext context, String observacoes) {
     final fatura = widget.fatura;
-    fatura!.observation = observacoes;
+    fatura.observation = observacoes;
 
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => FaturaReview(
           fatura: fatura,
-          enableSubmit: true,
         ),
       ),
     );

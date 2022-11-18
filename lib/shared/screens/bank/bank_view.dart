@@ -119,7 +119,7 @@ class _BankViewState extends State<BankView> {
                       return 'Informe a agência';
                     }
                   },
-                  onChange: () => _formKey.currentState!.save(),
+                  onChange: (_) => _formKey.currentState!.save(),
                 ),
                 const SizedBox(height: 20),
                 ClearableInput(
@@ -131,7 +131,7 @@ class _BankViewState extends State<BankView> {
                       return 'Informe a conta';
                     }
                   },
-                  onChange: () => _formKey.currentState!.save(),
+                  onChange: (_) => _formKey.currentState!.save(),
                 )
               ],
             ),

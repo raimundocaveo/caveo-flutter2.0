@@ -11,6 +11,7 @@ class EditClientViewModel extends EditClientProtocol {
   String? _name = '';
   String? _email = '';
   String? _phoneNumber = '';
+  String? _descriptionField = '';
 
   String? _nameErrorText;
   String? _emailErrorText;
@@ -24,7 +25,8 @@ class EditClientViewModel extends EditClientProtocol {
   EditClientViewModel({required this.l10n, required this.client, required this.updateClienteUseCase})
       : _name = client.name,
         _email = client.financialEmail,
-        _phoneNumber = client.financialPhone;
+        _phoneNumber = client.financialPhone,
+        _descriptionField = client.description;
 
   @override
   final Cliente client;
@@ -48,6 +50,7 @@ class EditClientViewModel extends EditClientProtocol {
     client.name = _name;
     client.financialEmail = _email;
     client.financialPhone = _phoneNumber;
+    client.description = _descriptionField;
 
     updateClient();
   }
@@ -92,6 +95,11 @@ class EditClientViewModel extends EditClientProtocol {
   void updatePhone(String phone) {
     _phoneNumber = phone.replaceAll(RegExp('[-() ]*'), '');
     modifyData();
+  }
+
+  @override
+  void updateDescriptionField(String description) {
+    _descriptionField = description;
   }
 
   void modifyData() {
