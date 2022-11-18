@@ -46,7 +46,6 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   Widget build(BuildContext context) {
     return FormView(
       pageTitle: l10n.invoiceInputTitle,
-      isScrollable: true,
       title: l10n.invoiceObservationInputHelper,
       floatingActionButton: _buildSubmitButton(context),
       content: _buildPage(context),
