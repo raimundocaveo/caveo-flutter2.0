@@ -112,6 +112,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
         DetailsTextField(
           maxLine: 5,
           isDisabled: false,
+          hasDescription: true,
           title: l10n.clientFlowDefaultObservationFieldLabel,
           isEditable: viewModel.isEditable,
           onChange: updateDescription,

@@ -132,7 +132,9 @@ class _FaturaViewState extends State<FaturaView> {
                 },
                 onTapConfirmButton: () {
                   final service = Provider.of<FaturaService>(context, listen: false);
-                  service.resendData(widget.fatura);
+                  service.resendData(widget.fatura).whenComplete(() {
+                    Navigator.pop(context);
+                  });
                 },
               );
             }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../support/components/helper_button.dart';
+import '../../../../api/routes/client_routes.dart';
+import '../../../../features/client_flow/use_cases/update_client_use_case.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/localize.dart';
@@ -22,7 +23,7 @@ class FaturaObservacoesForm extends StatefulWidget {
 
 class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   int inputCount = 0;
-  bool isEnable = false;
+  bool isEnable = true;
   String observacoes = '';
   late TextEditingController textEditingController;
   final _formKey = GlobalKey<FormState>();
@@ -32,7 +33,6 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   void initState() {
     super.initState();
     textEditingController = TextEditingController();
-    isEnable = widget.fatura.client?.description == null;
     textEditingController.text = widget.fatura.client?.description ?? '';
   }
 
@@ -42,16 +42,10 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
     return const BorderSide(color: ApplicationColors.baseBlue01);
   }
 
-  String get _buttonLabel {
-    if (isEnable) return l10n.invoiceBlockEditingLabel;
-    return l10n.invoiceEnableEditingLabel;
-  }
-
   @override
   Widget build(BuildContext context) {
     return FormView(
       pageTitle: l10n.invoiceInputTitle,
-      isScrollable: true,
       title: l10n.invoiceObservationInputHelper,
       floatingActionButton: _buildSubmitButton(context),
       content: _buildPage(context),
@@ -66,14 +60,6 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
           _buildHeader(context),
           const SizedBox(height: 20),
           _buildForm(context),
-          HelperButton(
-            label: _buttonLabel,
-            onTap: () {
-              setState(() {
-                isEnable = !isEnable;
-              });
-            },
-          ),
           const SizedBox(height: 50),
         ],
       ),
@@ -93,15 +79,13 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
         children: [
           ClearableInput(
             enabled: isEnable,
-            showLabel: false,
             showMaxLimit: true,
             maxLines: 6,
-            hint: l10n.descriptionLabel,
             length: Constants.maxCharacterTextField,
             borderSide: _borderSide,
             labelText: l10n.descriptionLabel,
             controller: textEditingController,
-            onChange: () {
+            onChange: (_) {
               setState(() {
                 inputCount = textEditingController.text.length;
               });
@@ -118,12 +102,33 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
     );
   }
 
+  void updateClient() {
+    final routes = ClientRoutes();
+    final useCase = UpdateClientUseCase(routes: routes);
+
+    widget.fatura.client?.description = textEditingController.text;
+
+    final id = int.parse(widget.fatura.client!.id ?? '');
+
+    useCase.execute(
+      request: widget.fatura.client!,
+      id: id,
+      success: (allClients) {
+        //  TODO : Proxima sprint
+      },
+      failure: (error) {
+        //  TODO : Proxima sprint
+      },
+    );
+  }
+
   Widget _buildSubmitButton(BuildContext context) {
     return Container(
       padding: const EdgeInsets.only(left: 32),
       child: RoundedButton(
         label: l10n.continueLabel,
         onPressed: () {
+          updateClient();
           _formKey.currentState!.validate();
           _formKey.currentState!.save();
           nextStep(context, observacoes);

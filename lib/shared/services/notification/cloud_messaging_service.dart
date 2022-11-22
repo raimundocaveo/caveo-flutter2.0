@@ -26,6 +26,12 @@ class CloudMessagingService {
     messaging.onTokenRefresh.listen((newToken) => _saveTokentoDataBase(context, token));
     _onMessageListen();
     _onMessageOpen();
+
+    await messaging.getInitialMessage().then((value) {
+      if (value != null) {
+        goToPageAfterMessage(value);
+      }
+    });
   }
 
   Future<void> _saveTokentoDataBase(BuildContext context, String token) async {
