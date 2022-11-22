@@ -26,6 +26,28 @@ class CloudMessagingService {
     messaging.onTokenRefresh.listen((newToken) => _saveTokentoDataBase(context, token));
     _onMessageListen();
     _onMessageOpen();
+
+    await messaging.getInitialMessage().then((value) {
+      if (value != null) {
+        final payload = json.encode(value.data);
+
+        _onSelectNotification(payload);
+      }
+    });
+  }
+
+  void _onSelectNotification(String? payload) {
+    final Map<String, dynamic> data = jsonDecode(payload!);
+
+    final String linkExternal = data['link'] ?? '';
+
+    if (linkExternal.isNotEmpty) {
+      LaunchUrl.launchInBrowser(linkExternal);
+    }
+
+    if (data['route'] != null && data['route'].isNotEmpty && data['body'].isNotEmpty) {
+      MobileRouter.navigatorKey.currentState?.pushNamed(data['route'], arguments: data['body']);
+    }
   }
 
   Future<void> _saveTokentoDataBase(BuildContext context, String token) async {
