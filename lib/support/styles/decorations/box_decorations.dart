@@ -18,4 +18,26 @@ class BoxDecorationApp {
       colors: [ApplicationColors.baseBlue01, ApplicationColors.baseBlue02],
     ),
   );
+
+  static const BoxDecoration decorationCircular = BoxDecoration(
+    borderRadius: BorderRadius.only(
+      bottomLeft: Radius.circular(16),
+      bottomRight: Radius.circular(16),
+    ),
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.topRight,
+      colors: [ApplicationColors.baseBlue01, ApplicationColors.baseBlue02],
+    ),
+  );
+
+  static const BoxDecoration decorationCard = BoxDecoration(
+    borderRadius: BorderRadius.all(Radius.circular(6)),
+    color: ApplicationColors.whiteDown,
+  );
+
+  static const BoxDecoration decorationCardD = BoxDecoration(
+    borderRadius: BorderRadius.all(Radius.circular(6)),
+    color: ApplicationColors.redDown,
+  );
 }
