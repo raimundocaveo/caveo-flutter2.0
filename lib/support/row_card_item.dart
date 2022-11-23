@@ -31,7 +31,7 @@ class RowCardItem extends StatelessWidget {
           children: [
             SvgPicture.asset(iconPath),
             Text(title, style: ApplicationTypography.segoeBold(12, ApplicationColors.darkGray)),
-            Text('R\$ $value', style: ApplicationTypography.segoeSemiBold(24, colorValue)),
+            Text(value, style: ApplicationTypography.segoeSemiBold(24, colorValue)),
           ],
         ),
       ),

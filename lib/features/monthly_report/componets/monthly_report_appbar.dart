@@ -47,7 +47,7 @@ class MonthlyReportAppBar extends StatelessWidget {
             'Faturamento Líquido',
             style: ApplicationTypography.segoeBold(22, ApplicationColors.white),
           ),
-          Text('R\$ 15.237,89', style: ApplicationTypography.segoeBold(36, ApplicationColors.green)),
+          Text('R\$ $netRevenue', style: ApplicationTypography.segoeBold(36, ApplicationColors.green)),
           const SizedBox(height: 20),
           const Divider(thickness: 0.15, color: ApplicationColors.white),
           const SizedBox(height: 10),

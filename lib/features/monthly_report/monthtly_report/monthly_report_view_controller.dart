@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'monthly_report_view.dart';
 
-abstract class MonthlyReportProtocol extends MonthlyReportViewModelProtocol {}
+abstract class MonthlyReportProtocol extends MonthlyReportViewModelProtocol {
+  void getMonthlyReport();
+}
 
 class MonthlyReportViewController extends StatefulWidget {
   final MonthlyReportProtocol viewModel;
@@ -15,6 +17,12 @@ class MonthlyReportViewController extends StatefulWidget {
 }
 
 class _MonthlyReportViewControllerState extends State<MonthlyReportViewController> {
+  @override
+  void initState() {
+    widget.viewModel.getMonthlyReport();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return MonthlyReportView(viewModel: widget.viewModel);
