@@ -11,6 +11,6 @@ class MonthlyReportFactory {
     final monthlyReportUseCase = MonthlyReportUseCase(routes: routes);
     final viewModel = MonthlyReportViewModel(monthlyReportUseCase: monthlyReportUseCase);
 
-    return MonthlyReportViewController(viewModel: viewModel);
+    return MonthlyReportViewController(key: ValueKey(viewModel), viewModel: viewModel);
   }
 }
