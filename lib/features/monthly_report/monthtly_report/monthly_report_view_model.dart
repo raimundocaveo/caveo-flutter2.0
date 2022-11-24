@@ -168,4 +168,9 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
     _date = date;
     getMonthlyReport();
   }
+
+  @override
+  String getYear() {
+    return _monthlyReport.year;
+  }
 }

@@ -1,14 +1,14 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
-import '../../../support/components/date_month_picker.dart';
+import '../../../support/components/month_view_item_widget.dart';
 import 'monthly_report_view.dart';
 
 abstract class MonthlyReportProtocol extends MonthlyReportViewModelProtocol {
   void getMonthlyReport();
   void selectDate(DateTime date);
   String Function()? onTapSelectMonth;
+
+  String getYear();
 }
 
 class MonthlyReportViewController extends StatefulWidget {
@@ -36,21 +36,20 @@ class _MonthlyReportViewControllerState extends State<MonthlyReportViewControlle
 
   void _bind() {
     widget.viewModel.onTapSelectMonth = () {
-      showDialog(
-        context: context,
-        builder: (_) {
-          return BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-            child: Dialog(
-              child: DateMonthPicker(
-                onTap: (date) {
-                  widget.viewModel.selectDate(date);
-                  Navigator.pop(context);
-                },
-              ),
-            ),
-          );
-        },
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: ((context) {
+            return MonthViewItemWidget(
+              year: widget.viewModel.getYear(),
+              monthName: 'Set',
+              onTap: (date) {
+                widget.viewModel.selectDate(date);
+                Navigator.pop(context);
+              },
+            );
+          }),
+        ),
       );
       return '';
     };
