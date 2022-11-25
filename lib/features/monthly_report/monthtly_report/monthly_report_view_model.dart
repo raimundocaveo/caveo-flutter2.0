@@ -10,7 +10,7 @@ import 'monthly_report_view_controller.dart';
 
 class MonthlyReportViewModel extends MonthlyReportProtocol {
   final MonthlyReportUseCaseProtocol monthlyReportUseCase;
-  late MonthlyReport _monthlyReport;
+  MonthlyReport _monthlyReport = MonthlyReport.mock();
   bool _isLoading = true;
   String _historyLabel = 'Histórico de receita';
   int _listViewLenght = 0;
@@ -55,7 +55,7 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   }
 
   @override
-  String get totalLiquid => _monthlyReport.totalLiquid.toMoney();
+  String get totalLiquid => _monthlyReport.revenue.total.toMoney();
 
   @override
   bool get isLoading => _isLoading;

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../support/components/list_view_item.dart';
 import '../../../support/components/row_bottom.dart';
-import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
@@ -44,7 +43,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (context, snapshot) {
-          if (viewModel.isLoading) return const LoadingPlaceholder();
+          //   if (viewModel.isLoading) return const LoadingPlaceholder();
 
           return CustomScrollView(
             slivers: [
@@ -55,11 +54,13 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                 title: const Text('Relatorio Mensal'),
                 flexibleSpace: FlexibleSpaceBar(
                   background: MonthlyReportAppBar(
+                    isLoading: viewModel.isLoading,
                     onTap: viewModel.didTapSelectMonth,
                     year: viewModel.year,
                     month: viewModel.month,
                     netRevenue: viewModel.totalInvoice,
                     bottomDescription: RowBottom(
+                      isLoading: viewModel.isLoading,
                       trailing: 'Lucro',
                       valueTrailing: viewModel.dividends,
                       leading: 'Salário',
@@ -78,6 +79,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                       Row(
                         children: [
                           RowCardItem(
+                            isLoading: viewModel.isLoading,
                             accentColor: viewModel.accentColor,
                             onTap: viewModel.didTapRevenue,
                             iconPath: Constants.icSheetPaymentPath,
@@ -86,6 +88,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                             colorValue: ApplicationColors.green,
                           ),
                           RowCardItem(
+                            isLoading: viewModel.isLoading,
                             accentColor: viewModel.accentColor,
                             onTap: viewModel.didTapTax,
                             title: 'Tributos totais',
@@ -94,6 +97,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                             colorValue: ApplicationColors.baseBlue02,
                           ),
                           RowCardItem(
+                            isLoading: viewModel.isLoading,
                             accentColor: viewModel.accentColor,
                             onTap: viewModel.didTapExpenses,
                             title: 'Despesas',
@@ -105,28 +109,53 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                       ),
                       const Divider(),
                       const SizedBox(height: 10),
-                      Text(
-                        viewModel.historyLabel,
-                        style: ApplicationTypography.segoeSemiBold(16, ApplicationColors.darkGray),
-                      ),
+                      viewModel.isLoading
+                          ? Container(
+                              decoration: const BoxDecoration(
+                                borderRadius: BorderRadius.all(Radius.circular(4)),
+                                gradient: LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.topRight,
+                                  colors: [ApplicationColors.lightGray03, ApplicationColors.lightGrey80],
+                                ),
+                              ),
+                              height: 22,
+                              width: 100,
+                            )
+                          : Text(
+                              viewModel.historyLabel,
+                              style: ApplicationTypography.segoeSemiBold(16, ApplicationColors.darkGray),
+                            ),
                       const SizedBox(height: 16),
-                      ListView.separated(
-                        shrinkWrap: true,
-                        padding: const EdgeInsets.all(0),
-                        itemCount: viewModel.listViewLength,
-                        physics: const NeverScrollableScrollPhysics(),
-                        separatorBuilder: (_, __) {
-                          return const Divider();
-                        },
-                        itemBuilder: (_, index) {
-                          return ListViewItem(
-                            accentColor: viewModel.accentColor,
-                            title: viewModel.titleItemListViewt(index),
-                            subTitle: viewModel.percentItemListViewt(index),
-                            value: viewModel.valueItemListView(index),
-                          );
-                        },
-                      ),
+                      viewModel.isLoading
+                          ? Container(
+                              decoration: const BoxDecoration(
+                                borderRadius: BorderRadius.all(Radius.circular(4)),
+                                gradient: LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.topRight,
+                                  colors: [ApplicationColors.lightGray03, ApplicationColors.lightGrey80],
+                                ),
+                              ),
+                              height: 200,
+                            )
+                          : ListView.separated(
+                              shrinkWrap: true,
+                              padding: const EdgeInsets.all(0),
+                              itemCount: viewModel.listViewLength,
+                              physics: const NeverScrollableScrollPhysics(),
+                              separatorBuilder: (_, __) {
+                                return const Divider();
+                              },
+                              itemBuilder: (_, index) {
+                                return ListViewItem(
+                                  accentColor: viewModel.accentColor,
+                                  title: viewModel.titleItemListViewt(index),
+                                  subTitle: viewModel.percentItemListViewt(index),
+                                  value: viewModel.valueItemListView(index),
+                                );
+                              },
+                            ),
                       const SizedBox(height: 20),
                     ],
                   ),
