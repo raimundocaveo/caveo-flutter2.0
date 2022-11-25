@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:webview_flutter/webview_flutter.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 import '../../shared/utils/gradients.dart';
 import '../../support/styles/application_typography.dart';
@@ -12,7 +12,16 @@ class Onboarding extends StatefulWidget {
 }
 
 class _OnboardingState extends State<Onboarding> {
-  late WebViewController _controller;
+  // late WebViewController _controller;
+  late InAppWebViewController _webViewController;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    // if (Platform.isAndroid) WebView.platform = AndroidWebView();
+
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,30 +39,24 @@ class _OnboardingState extends State<Onboarding> {
       ),
       body: Stack(
         children: [
-          WebView(
-            onWebViewCreated: (controller) {
-              _controller = controller;
-            },
-            navigationDelegate: ((request) {
-              if (request.url.contains('https://www.typeform.com/')) {
-                print('Trying to open Gmail');
-                Navigator.pop(context); // Close current window
-                return NavigationDecision.prevent; // P
-              }
-              return NavigationDecision.navigate;
-            }),
-            initialUrl: 'https://form.typeform.com/to/b2XmyPxA?typeform-source=trello.com',
-            javascriptMode: JavascriptMode.unrestricted,
-            //   onWebViewCreated: viewModel.updateWebViewController,
-            //   onPageFinished: (_) => viewModel.changeSecondaryLoading(),
-            onPageFinished: (_) {
-              // print('tentou fechar');
-              // _controller.runJavascriptReturningResult('''window.open("", "_blank", "");''').then((value) {
-              //   print('LOGGGG');
-              //   print(value);
-              // });
-            },
-          ),
+          InAppWebView(
+              initialUrlRequest: URLRequest(
+                url: Uri.https('vqgoa3u5t30.typeform.com', 'to/T09GMA5A', {'typeform-source': 'trello.com'}),
+              ),
+              shouldOverrideUrlLoading: (controller, navigationAction) async {},
+              initialOptions: InAppWebViewGroupOptions(
+                crossPlatform: InAppWebViewOptions(
+                  mediaPlaybackRequiresUserGesture: false,
+                  //debuggingEnabled: true,
+                ),
+              ),
+              onWebViewCreated: (InAppWebViewController controller) {
+                _webViewController = controller;
+              },
+              androidOnPermissionRequest:
+                  (InAppWebViewController controller, String origin, List<String> resources) async {
+                return PermissionRequestResponse(resources: resources, action: PermissionRequestResponseAction.GRANT);
+              })
         ],
       ),
     );
