@@ -182,6 +182,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
       cliente.financialEmail = email;
       cliente.financialPhone = telefone;
       cliente.municipalRegistration = inscricaoMunicipal;
+      cliente.opening = cnpjInfo.abertura;
     } else {
       cliente.name = nomeResponsavel;
       cliente.email = email;

@@ -13,10 +13,9 @@ class FaturaService extends HttpEntityService<Fatura> {
     return Fatura.fromJson(json);
   }
 
-  Future<bool> resendData(Fatura fatura) async {
+  Future<dynamic> resendData(Fatura fatura) async {
     final request = await prepareRequest('fatura/reenviar');
-    await client.postParams(request, fatura.id!);
-    return true;
+    return await client.postParams(request, fatura.id!);
   }
 
   Future<bool> solicitarCancelamento(Fatura fatura) async {

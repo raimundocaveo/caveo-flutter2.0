@@ -12,6 +12,7 @@ import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../components/dots_separator.dart';
+import '../../../components/toast.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/fatura_model.dart';
 import '../../../models/forma_recebimento.dart';
@@ -109,37 +110,50 @@ class _FaturaViewState extends State<FaturaView> {
       //actions.add(const VerticalDivider());
 
       if (widget.fatura.xmlFile != null) {
-        actions.add(_buildHeaderActionItem(
-          context,
-          label: 'Reenviar',
-          imagePath: 'assets/resend.png',
-          onPressed: () {
-            // TODO : Colocar l10n
-            if (widget.fatura.client!.financialEmail == '') {
-              showDefaultBottomSheet(
-                title: 'Atenção',
-                message: 'Esta fatura não possui contato financeiro vinculado.',
-                onTapCancelButton: () {
-                  Navigator.pop(context);
-                },
-              );
-            } else {
-              showDefaultBottomSheet(
-                title: 'Atenção',
-                message: 'Os anexos dessa fatura seram reenviados para o contato financeiro.',
-                onTapCancelButton: () {
-                  Navigator.pop(context);
-                },
-                onTapConfirmButton: () {
-                  final service = Provider.of<FaturaService>(context, listen: false);
-                  service.resendData(widget.fatura).whenComplete(() {
+        actions.add(
+          _buildHeaderActionItem(
+            context,
+            label: 'Reenviar',
+            imagePath: 'assets/resend.png',
+            onPressed: () {
+              // TODO : Colocar l10n
+              if (widget.fatura.client!.financialEmail == '') {
+                showDefaultBottomSheet(
+                  title: 'Atenção',
+                  message: 'Esta fatura não possui contato financeiro vinculado.',
+                  onTapCancelButton: () {
                     Navigator.pop(context);
-                  });
-                },
-              );
-            }
-          },
-        ));
+                  },
+                );
+              } else {
+                showDefaultBottomSheet(
+                  title: 'Atenção',
+                  message: 'Os anexos dessa fatura seram reenviados para o contato financeiro.',
+                  onTapCancelButton: () {
+                    Navigator.pop(context);
+                  },
+                  onTapConfirmButton: () {
+                    final service = Provider.of<FaturaService>(context, listen: false);
+                    service.resendData(widget.fatura).then(
+                      (value) {
+                        Navigator.pop(context);
+                        if (value.statusCode == 200) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            ToastAlerts.successMessage(message: 'Anexos reenviados!'),
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            ToastAlerts.failureMessage(message: 'Falha ao reenviar anexos'),
+                          );
+                        }
+                      },
+                    );
+                  },
+                );
+              }
+            },
+          ),
+        );
       }
     }
 
