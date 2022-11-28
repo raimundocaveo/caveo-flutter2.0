@@ -7,6 +7,7 @@ class Cliente extends Pessoa {
   String? financialEmail;
   String? financialPhone;
   String? description;
+  String? opening;
 
   String get personKindDescription {
     return personKind == 'JURIDICA' ? 'Pessoa Júridica' : 'Pessoa Física';
@@ -37,6 +38,7 @@ class Cliente extends Pessoa {
     financialEmail = json['financialEmail'];
     financialPhone = json['financialPhone'];
     description = json['description'];
+    opening = json['opening'];
   }
 
   @override
@@ -64,6 +66,7 @@ class Cliente extends Pessoa {
       'financialEmail': financialEmail,
       'financialPhone': financialPhone,
       'description': description,
+      'opening': opening,
     };
   }
 

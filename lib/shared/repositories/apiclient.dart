@@ -85,6 +85,12 @@ class ApiClient {
     return response;
   }
 
+  Future<dynamic> postParams(Request request, String id) async {
+    final response = await httpClient.post('/${request.resource}/$id',
+        options: Options(headers: request.headers), data: request.body);
+    return response;
+  }
+
   Future<dynamic> delete(Request request, String id) async {
     final response = await httpClient.delete('/${request.resource}/$id', options: Options(headers: request.headers));
     return response;
