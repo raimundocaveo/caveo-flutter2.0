@@ -3,9 +3,11 @@ import 'package:flutter/services.dart';
 
 import '../../../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../../../features/invoice/models/args_invoice_date.dart';
+import '../../../../support/extensions/double_formatter.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
+import '../../../models/servico_model.dart';
 import '../../../utils/currency _input_formatter.dart';
 import '../../../utils/input.dart';
 import 'fatura_resumo_header.dart';
@@ -29,6 +31,7 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
   void initState() {
     super.initState();
     textEditingController = TextEditingController();
+    _addInvoiceAmount(widget.fatura.servicos ?? []);
   }
 
   @override
@@ -115,5 +118,15 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
 
   double _removeCurrencyPattern(String value) {
     return double.tryParse(value.replaceRange(0, 3, '').replaceAll('.', '').replaceAll(',', '.')) ?? 0;
+  }
+
+  void _addInvoiceAmount(List<Servico> service) {
+    for (final value in service) {
+      valorFatura += value.valorServico as double;
+    }
+
+    setState(() {
+      textEditingController.text = valorFatura.toMoney();
+    });
   }
 }
