@@ -2,18 +2,22 @@ import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../../../features/invoice/models/args_invoice_date.dart';
+import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../components/dots_separator.dart';
+import '../../../components/toast.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/fatura_model.dart';
 import '../../../models/forma_recebimento.dart';
 import '../../../models/meio_pagamento.dart';
+import '../../../services/fatura_service.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../../utils/launch_url.dart';
@@ -89,7 +93,7 @@ class _FaturaViewState extends State<FaturaView> {
         actions.add(_buildHeaderActionItem(
           context,
           label: 'PDF',
-          imagePath: 'assets/pdf.png',
+          imagePath: Constants.icPdfPath,
           onPressed: () => doDownload(widget.fatura.pdfFile!),
         ));
       }
@@ -98,23 +102,70 @@ class _FaturaViewState extends State<FaturaView> {
         actions.add(_buildHeaderActionItem(
           context,
           label: 'XML',
-          imagePath: 'assets/xml.png',
+          imagePath: Constants.icXmlPath,
           onPressed: () => doDownload(widget.fatura.xmlFile!),
         ));
       }
+
+      //actions.add(const VerticalDivider());
+
+      if (widget.fatura.xmlFile != null) {
+        actions.add(
+          _buildHeaderActionItem(
+            context,
+            label: 'Reenviar',
+            imagePath: 'assets/resend.png',
+            onPressed: () {
+              // TODO : Colocar l10n
+              if (widget.fatura.client!.financialEmail == '') {
+                showDefaultBottomSheet(
+                  title: 'Atenção',
+                  message: 'Esta fatura não possui contato financeiro vinculado.',
+                  onTapCancelButton: () {
+                    Navigator.pop(context);
+                  },
+                );
+              } else {
+                showDefaultBottomSheet(
+                  title: 'Atenção',
+                  message: 'Os anexos dessa fatura seram reenviados para o contato financeiro.',
+                  onTapCancelButton: () {
+                    Navigator.pop(context);
+                  },
+                  onTapConfirmButton: () {
+                    final service = Provider.of<FaturaService>(context, listen: false);
+                    service.resendData(widget.fatura).then(
+                      (value) {
+                        Navigator.pop(context);
+                        if (value.statusCode == 200) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            ToastAlerts.successMessage(message: 'Anexos reenviados!'),
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            ToastAlerts.failureMessage(message: 'Falha ao reenviar anexos'),
+                          );
+                        }
+                      },
+                    );
+                  },
+                );
+              }
+            },
+          ),
+        );
+      }
     }
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: actions,
+    return IntrinsicHeight(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: actions,
+      ),
     );
   }
 
   Widget _buildHeaderActionItem(BuildContext context, {String? label, String? imagePath, Function()? onPressed}) {
-    Widget iconWidget;
-
-    iconWidget = Image(image: AssetImage(imagePath!));
-
     return GestureDetector(
       onTap: onPressed!,
       child: Column(
@@ -126,7 +177,10 @@ class _FaturaViewState extends State<FaturaView> {
               color: const Color(0xFFE9EEF6),
               borderRadius: BorderRadius.circular(50.0),
             ),
-            child: iconWidget,
+            child: Image(
+              fit: BoxFit.scaleDown,
+              image: AssetImage(imagePath!),
+            ),
           ),
           const SizedBox(height: 8),
           Text(label ?? '', style: ApplicationTypography.labelReviews),
@@ -476,7 +530,7 @@ class _FaturaViewState extends State<FaturaView> {
     final infos = <Widget>[];
 
     if (cliente?.phone != null) {
-      infos.add(_buildContatoFinanceiroLine(context, icon: Icons.phone, value: cliente!.phone!));
+      infos.add(_buildContatoFinanceiroLine(context, icon: Icons.phone, value: cliente!.financialPhone!));
     }
 
     if (cliente?.financialEmail != null) {
