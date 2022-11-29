@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../support/extensions/double_formatter.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../models/servico_model.dart';
 import 'card_button.dart';
@@ -52,7 +53,7 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
   Widget build(BuildContext context) {
     return CardButton(
       borderless: true,
-      trailing: Container(),
+      trailing: Text(widget.servico.valorServico?.toMoney() ?? ''),
       iconDecoration: const BoxDecoration(),
       icon: Icon(
         isChecked ? CaveoIcons.checked : CaveoIcons.checkEmpty,

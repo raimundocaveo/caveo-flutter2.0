@@ -120,13 +120,11 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
     return double.tryParse(value.replaceRange(0, 3, '').replaceAll('.', '').replaceAll(',', '.')) ?? 0;
   }
 
-  void _addInvoiceAmount(List<Servico> service) {
-    for (final value in service) {
+  void _addInvoiceAmount(List<Servico> services) {
+    for (final value in services) {
       valorFatura += value.valorServico as double;
     }
 
-    setState(() {
-      textEditingController.text = valorFatura.toMoney();
-    });
+    textEditingController.text = valorFatura.toMoney();
   }
 }
