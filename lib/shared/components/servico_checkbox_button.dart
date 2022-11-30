@@ -66,10 +66,10 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
   }
 
   Widget get _hasServiceValue {
-    final condition = widget.servico.valorServico;
+    final serviceAmount = widget.servico.valorServico;
 
-    if (condition != 0) return Text(widget.servico.valorServico?.toMoney() ?? '');
+    if (serviceAmount == 0) return Container();
 
-    return Container();
+    return Text(serviceAmount?.toMoney() ?? '');
   }
 }
