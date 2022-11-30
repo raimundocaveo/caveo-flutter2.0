@@ -85,15 +85,29 @@
   "invoiceErrorCreationMessage" : "Erro na criação da fatura",
   "invoiceErrorSolicitionMessage" : "Erro ao solicitar o faturamento.",
   "invoiceInputTitle" : "Faturar",
+  "invoiceEnableEditingLabel" : "Habilitar edição",
+  "invoiceBlockEditingLabel" : "Bloquear edição",
+  "invoiceObservationInputHelper" : "Digite as observações sobre sua fatura",
+
   "duplicateInvoiceLabel" : "Duplicar fatura", 
   "cancelRequestLabel" : "Cancelar Solicitação", 
   "cancelInvoiceLabel" : "Cancelar fatura",
   "totalBillingTitle" : "Faturamento total",
   "totalBillingLabel" : "Total faturado",
   "dutyLabel" : "Plantão",
+  "descriptionLabel" : "Descrição",
+  "clientFlowDefaultObservationFieldLabel" : "Campo de observação padrão",
+  "clientFlowEditObservationFieldLabel" : "Editar observação padrão",
 
-
-
+  "avenueLabel" : "Receitas",
+  "expensesLabel" : "Despesas",
+  "profitLabel" : "Lucro",
+  "salaryLabel" : "Salário",
+  "monthlyReportTitle" : "Relatório Mensal",
+  "monthlyReportHistoryAvenueTitle" : "Histórico de receitas",
+  "monthlyReportHistoryTaxesTitle" : "Histórico de tributos",
+  "monthlyReportHistoryExpensesTitle" : "Histórico de despesas",
+  "monthlyReportTotalMessage" : "Esse mês você receberá...",
 
   "informEmailMessage" : "Informe um e-mail",
   "areYouSureMessage" : "Você tem certeza?",
@@ -107,5 +121,7 @@
   "informValidNumberInputError" : "Informe um número válido",
   "clientToRemoveMessage" : "Tem certeza que deseja excluir esse cliente?",
   "yourChangesHaveNotBeenSavedMessage" : "Suas alterações ainda não foram salvas",
-  "changeBeLostMessage" : "Essa ação removerá permanentemente esse cliente da sua lista."
+  "changeBeLostMessage" : "Essa ação removerá permanentemente esse cliente da sua lista.",
+  "invalidDateWeekMessage" : "Selecione uma data menor ou igual a uma semana",
+  "errorDateWeekTitle": "Erro no intervalo de data"
 }

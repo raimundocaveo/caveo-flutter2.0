@@ -4,6 +4,7 @@ import 'pessoa_model.dart';
 
 class Empresa extends Pessoa {
   String? enterpriseDocument;
+  String? opening;
 
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
@@ -26,6 +27,7 @@ class Empresa extends Pessoa {
     city = json['city'];
     municipalIbgeCode = json['municipalIbgeCode'];
     enterpriseDocument = json['enterpriseDocument'];
+    opening = json['opening'];
   }
 
   @override
@@ -52,6 +54,7 @@ class Empresa extends Pessoa {
       'municipalIbgeCode': municipalIbgeCode,
       'natureza_operacao': 1,
       'enterpriseDocument': enterpriseDocument,
+      'opening': opening,
     };
   }
 

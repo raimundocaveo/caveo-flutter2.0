@@ -20,6 +20,7 @@ abstract class EditClientViewModelProtocol extends ChangeNotifier {
   void updateName(String name);
   void updateEmail(String email);
   void updatePhone(String phone);
+  void updateDescriptionField(String description);
 }
 
 class EditClientView<ViewModel extends EditClientViewModelProtocol> extends StatelessWidget {
@@ -59,6 +60,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
                 updateName: viewModel.updateName,
                 updatePhone: viewModel.updatePhone,
                 updateEmail: viewModel.updateEmail,
+                updateDescription: viewModel.updateDescriptionField,
               ),
             ),
           );

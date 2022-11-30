@@ -15,4 +15,9 @@ extension DateTimeFormatter on DateTime {
     final formatter = DateFormat('yyyy-MM-dd');
     return formatter.format(this);
   }
+
+  String yMd() {
+    final formatter = DateFormat.yMd('pt-BR');
+    return formatter.format(this);
+  }
 }

@@ -13,7 +13,7 @@ class DefaultBottomSheet extends StatelessWidget {
   final String message;
   final bool hasDeleteButton;
 
-  final void Function() onTapConfirmButton;
+  final void Function()? onTapConfirmButton;
   final void Function() onTapCancelButton;
 
   const DefaultBottomSheet({
@@ -21,7 +21,7 @@ class DefaultBottomSheet extends StatelessWidget {
     this.iconPath,
     required this.title,
     required this.message,
-    required this.onTapConfirmButton,
+    this.onTapConfirmButton,
     required this.onTapCancelButton,
     required this.hasDeleteButton,
   });
@@ -37,6 +37,8 @@ class DefaultBottomSheet extends StatelessWidget {
         flatColor: ApplicationColors.activeCancelButtonColor,
       );
     }
+    if (onTapConfirmButton == null) return Container();
+
     return RoundedButton(
       label: l10n.confirm,
       onPressed: onTapConfirmButton,
@@ -78,14 +80,6 @@ class DefaultBottomSheet extends StatelessWidget {
             const SizedBox(height: 16),
             OutlinedButton(
               onPressed: onTapCancelButton,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: ApplicationColors.baseBlue01,
-                fixedSize: const Size.fromHeight(50),
-                textStyle: ApplicationTypography.segoeSemiBoldDarkGray(17),
-                backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
-                side: const BorderSide(color: ApplicationColors.baseBlue01),
-                shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
-              ),
               child: Text(l10n.cancel),
             ),
             const SizedBox(height: 24),

@@ -415,4 +415,31 @@ class ApplicationTypography {
       color: ApplicationColors.baseBlue01,
     );
   }
+
+  static TextStyle poppinsRegular(double fontSize, Color color) {
+    return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static TextStyle poppinsSemiBold(double fontSize, Color color) {
+    return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w600,
+    );
+  }
+
+  static TextStyle segoeBold(double fontSize, Color color) {
+    return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w700,
+    );
+  }
 }
