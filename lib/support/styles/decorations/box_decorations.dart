@@ -35,9 +35,4 @@ class BoxDecorationApp {
     borderRadius: BorderRadius.all(Radius.circular(6)),
     color: ApplicationColors.whiteDown,
   );
-
-  static const BoxDecoration decorationCardD = BoxDecoration(
-    borderRadius: BorderRadius.all(Radius.circular(6)),
-    color: ApplicationColors.redDown,
-  );
 }

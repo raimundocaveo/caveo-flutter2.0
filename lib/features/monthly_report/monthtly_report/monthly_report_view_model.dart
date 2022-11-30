@@ -1,6 +1,8 @@
 import 'dart:ui';
 
-import '../../../support/extensions/date_time_formatter.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
+import '../../../support/enums/state_report.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/styles/application_colors.dart';
@@ -9,23 +11,28 @@ import '../uses_case/monthly_report_use_case.dart';
 import 'monthly_report_view_controller.dart';
 
 class MonthlyReportViewModel extends MonthlyReportProtocol {
-  final MonthlyReportUseCaseProtocol monthlyReportUseCase;
-  MonthlyReport _monthlyReport = MonthlyReport.mock();
-  bool _isLoading = true;
-  String _historyLabel = 'Histórico de receita';
-  int _listViewLenght = 0;
-  int flag = 1;
-  int colorFlag = 0;
-
+  /// Private Properties
+  bool? _isLoading;
   DateTime _date = DateTime.now();
+  MonthlyReport _monthlyReport = MonthlyReport.mock();
+  StateReport _reportDescriptionType = StateReport.revenue;
 
-  MonthlyReportViewModel({required this.monthlyReportUseCase});
+  /// Public Properties
+  final Localization l10n;
+  final MonthlyReportUseCaseProtocol monthlyReportUseCase;
+
+  /// Init
+  MonthlyReportViewModel({required this.l10n, required this.monthlyReportUseCase});
+
+  /// MonthlyReportViewModelProtocol - Getters
+  @override
+  bool get isLoading => _isLoading ?? true;
 
   @override
   String get year => _monthlyReport.year;
 
   @override
-  String get month => _date.monthName().capitalized();
+  String get month => _monthlyReport.month.capitalized();
 
   @override
   String get dividends => _monthlyReport.dividends.toMoney();
@@ -40,122 +47,132 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   String get totalInvoice => _monthlyReport.totalLiquid.toMoney();
 
   @override
-  void getMonthlyReport() {
-    _changeLoadingStatus(true);
-    monthlyReportUseCase.execute(
-      month: _date.month.toString(),
-      year: _date.year.toString(),
-      success: (report) {
-        _monthlyReport = report;
-        _changeLoadingStatus(false);
-        _listViewLenght = _monthlyReport.revenue.clients.length;
-      },
-      failure: (error) {},
-    );
-  }
-
-  @override
   String get totalLiquid => _monthlyReport.revenue.total.toMoney();
-
-  @override
-  bool get isLoading => _isLoading;
-
-  void _changeLoadingStatus(bool isLoading) {
-    _isLoading = isLoading;
-    notifyListeners();
-  }
-
-  @override
-  String get historyLabel => _historyLabel;
-
-  @override
-  void didTapExpenses() {
-    flag = 3;
-    colorFlag = 2;
-    _historyLabel = 'Histórico de despesas';
-    _listViewLenght = 1;
-
-    notifyListeners();
-  }
-
-  @override
-  void didTapRevenue() {
-    flag = 1;
-    colorFlag = 0;
-    _historyLabel = 'Histórico de receita';
-    _listViewLenght = _monthlyReport.revenue.clients.length;
-
-    notifyListeners();
-  }
-
-  @override
-  void didTapTax() {
-    flag = 2;
-    colorFlag = 1;
-    _historyLabel = 'Histórico de tributos';
-    _listViewLenght = _monthlyReport.taxes.types.length;
-    notifyListeners();
-  }
-
-  @override
-  String percentItemListViewt(int index) {
-    if (flag == 1) {
-      final valueClient = _monthlyReport.revenue.clients[index].value;
-      final total = _monthlyReport.revenue.total;
-      final result = ((valueClient / total) * 100);
-      return '${result.toStringAsFixed(2)}% ';
-    }
-    if (flag == 2) {
-      final valueClient = _monthlyReport.taxes.types[index].value;
-      final total = _monthlyReport.taxes.total;
-      final result = ((valueClient / total) * 100);
-      return '${result.toStringAsFixed(2)}% ';
-    }
-    return '100%';
-  }
-
-  @override
-  String titleItemListViewt(int index) {
-    if (flag == 1) {
-      return _monthlyReport.revenue.clients[index].name;
-    }
-    if (flag == 2) {
-      return _monthlyReport.taxes.types[index].name;
-    }
-
-    return 'Assinatura';
-  }
-
-  @override
-  String valueItemListView(int index) {
-    if (flag == 1) {
-      return _monthlyReport.revenue.clients[index].value.toMoney();
-    }
-    if (flag == 2) {
-      return _monthlyReport.taxes.types[index].value.toMoney();
-    }
-
-    return _monthlyReport.totalExpenses.toMoney();
-  }
-
-  @override
-  int get listViewLength => _listViewLenght;
 
   @override
   String get totalTaxes => _monthlyReport.taxes.total.toMoney();
 
   @override
-  Color get accentColor {
-    if (colorFlag == 0) return ApplicationColors.green;
+  String get previousMonth {
+    return DateTime(_date.year, _date.month - 1, _date.day).month.toString();
+  }
 
-    if (colorFlag == 1) return ApplicationColors.baseBlue02;
+  @override
+  int get listViewLength {
+    if (_reportDescriptionType == StateReport.revenue) {
+      return _monthlyReport.revenue.clients.length;
+    }
+
+    if (_reportDescriptionType == StateReport.taxes) {
+      return _monthlyReport.taxes.types.length;
+    }
+
+    return 1;
+  }
+
+  @override
+  Color get accentColor {
+    if (_reportDescriptionType == StateReport.revenue) {
+      return ApplicationColors.green;
+    }
+
+    if (_reportDescriptionType == StateReport.taxes) {
+      return ApplicationColors.baseBlue02;
+    }
 
     return ApplicationColors.lightRed;
   }
 
   @override
-  int get accentColorInt {
-    return colorFlag;
+  String get historyLabel {
+    if (_reportDescriptionType == StateReport.revenue) {
+      return l10n.monthlyReportHistoryAvenueTitle;
+    }
+
+    if (_reportDescriptionType == StateReport.taxes) {
+      return l10n.monthlyReportHistoryTaxesTitle;
+    }
+
+    return l10n.monthlyReportHistoryExpensesTitle;
+  }
+
+  /// MonthlyReportViewModelProtocol - Functions
+  @override
+  void getMonthlyReport() {
+    _changeLoadingStatus(true);
+    monthlyReportUseCase.execute(
+      month: previousMonth,
+      year: _date.year.toString(),
+      success: (report) {
+        _monthlyReport = report;
+        _changeLoadingStatus(false);
+      },
+      failure: (error) {
+        onFailureGetReport?.call(error.description);
+      },
+    );
+  }
+
+  @override
+  void didTapRevenue() {
+    _reportDescriptionType = StateReport.revenue;
+    notifyListeners();
+  }
+
+  @override
+  void didTapTax() {
+    _reportDescriptionType = StateReport.taxes;
+    notifyListeners();
+  }
+
+  @override
+  void didTapExpenses() {
+    _reportDescriptionType = StateReport.expenses;
+    notifyListeners();
+  }
+
+  @override
+  String percentItemListView(int index) {
+    var amount = 1.0;
+    var partial = 1.0;
+    var percent = 100.0;
+
+    if (_reportDescriptionType == StateReport.revenue) {
+      partial = _monthlyReport.revenue.clients[index].value;
+      amount = _monthlyReport.revenue.total;
+    }
+    if (_reportDescriptionType == StateReport.taxes) {
+      partial = _monthlyReport.taxes.types[index].value;
+      amount = _monthlyReport.taxes.total;
+    }
+
+    percent = (partial / amount) * 100;
+
+    return '${percent.toStringAsFixed(2)}% ';
+  }
+
+  @override
+  String titleItemListViewt(int index) {
+    if (_reportDescriptionType == StateReport.revenue) {
+      return _monthlyReport.revenue.clients[index].name;
+    }
+    if (_reportDescriptionType == StateReport.taxes) {
+      return _monthlyReport.taxes.types[index].name;
+    }
+
+    return l10n.signatureTitle;
+  }
+
+  @override
+  String amountItemListView(int index) {
+    if (_reportDescriptionType == StateReport.revenue) {
+      return _monthlyReport.revenue.clients[index].value.toMoney();
+    }
+    if (_reportDescriptionType == StateReport.taxes) {
+      return _monthlyReport.taxes.types[index].value.toMoney();
+    }
+
+    return _monthlyReport.totalExpenses.toMoney();
   }
 
   @override
@@ -167,10 +184,12 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   void selectDate(DateTime date) {
     _date = date;
     getMonthlyReport();
+    _date = DateTime.now();
   }
 
-  @override
-  String getYear() {
-    return _monthlyReport.year;
+  /// Private function
+  void _changeLoadingStatus(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
   }
 }

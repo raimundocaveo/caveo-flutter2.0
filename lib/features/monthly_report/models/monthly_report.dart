@@ -11,12 +11,13 @@ class MonthlyReport {
   double totalLiquid;
   double totalExpenses;
 
+  //TODO : Remove when we have a client criterion
   MonthlyReport.mock()
       : year = '2022',
         month = '11',
-        dividends = 0.0,
-        proLabore = 0.0,
-        totalLiquid = 0.0,
+        dividends = 1000.0,
+        proLabore = 1000.0,
+        totalLiquid = 400.0,
         totalExpenses = 0.0,
         revenue = Revenue(0.0, []),
         taxes = TaxesReport(0.0, []);

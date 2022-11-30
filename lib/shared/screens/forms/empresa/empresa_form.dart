@@ -185,6 +185,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
     empresa.municipalRegistration = inscricaoMunicipal;
     empresa.email = email;
     empresa.phone = telefone;
+    empresa.opening = cnpjInfo.abertura;
 
     final service = Provider.of<EmpresaService>(context, listen: false);
 

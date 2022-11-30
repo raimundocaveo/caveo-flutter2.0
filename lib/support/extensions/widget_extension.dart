@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+
+import '../styles/application_colors.dart';
+
+extension WidgetExtension on Widget {
+  Widget placeholder({required bool isLoading, double? height}) {
+    if (!isLoading) return this;
+
+    return Container(
+      height: height,
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(4)),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.topRight,
+          colors: [
+            ApplicationColors.lightGrey80.withOpacity(0.5),
+            ApplicationColors.lightGrey80.withOpacity(0.6),
+          ],
+        ),
+      ),
+      child: ShaderMask(
+        blendMode: BlendMode.srcOut,
+        shaderCallback: (_) {
+          return const LinearGradient(
+            colors: [
+              ApplicationColors.transparent,
+              ApplicationColors.transparent,
+            ],
+          ).createShader(_);
+        },
+        child: this,
+      ),
+    );
+  }
+}

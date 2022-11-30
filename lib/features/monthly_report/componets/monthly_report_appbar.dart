@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
+import '../../../support/utils/localize.dart';
 
 class MonthlyReportAppBar extends StatelessWidget {
-  final String netRevenue;
   final String month;
   final String year;
-  final Function() onTap;
-  final Widget bottomDescription;
   final bool isLoading;
+  final void Function() onTap;
+  final String netRevenue;
+  final Widget bottomDescription;
 
   const MonthlyReportAppBar({
     super.key,
@@ -24,76 +26,42 @@ class MonthlyReportAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 36),
       decoration: BoxDecorationApp.decorationCircular,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          isLoading
-              ? Container(
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.topRight,
-                      colors: [const Color(0xffF8F8F8).withOpacity(0.4), const Color(0xffF8F8F8).withOpacity(0.7)],
-                    ),
-                  ),
-                  height: 22,
-                  width: 130,
-                )
-              : InkWell(
-                  onTap: onTap,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        month,
-                        style: ApplicationTypography.poppinsSemiBold(20, ApplicationColors.white),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        year,
-                        style: ApplicationTypography.poppinsRegular(20, ApplicationColors.white),
-                      ),
-                      const Icon(Icons.arrow_drop_down, color: ApplicationColors.white),
-                    ],
-                  ),
+          GestureDetector(
+            onTap: onTap,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  month,
+                  style: ApplicationTypography.poppinsSemiBold(20, ApplicationColors.white),
                 ),
-          const SizedBox(height: 20),
-          isLoading
-              ? Container(
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.topRight,
-                      colors: [const Color(0xffF8F8F8).withOpacity(0.4), const Color(0xffF8F8F8).withOpacity(0.7)],
-                    ),
-                  ),
-                  height: 22,
-                  width: 200,
-                )
-              : Text(
-                  'Esse mês você vai receber...',
-                  style: ApplicationTypography.segoeBold(20, ApplicationColors.white),
+                const SizedBox(width: 4),
+                Text(
+                  year,
+                  style: ApplicationTypography.poppinsRegular(20, ApplicationColors.white),
                 ),
+                const Icon(Icons.arrow_drop_down, color: ApplicationColors.white),
+              ],
+            ),
+          ).placeholder(isLoading: isLoading),
           const SizedBox(height: 20),
-          isLoading
-              ? Container(
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.topRight,
-                      colors: [const Color(0xffF8F8F8).withOpacity(0.4), const Color(0xffF8F8F8).withOpacity(0.7)],
-                    ),
-                  ),
-                  height: 22,
-                  width: 130,
-                )
-              : Text(netRevenue, style: ApplicationTypography.segoeBold(36, ApplicationColors.green)),
+          Text(
+            l10n.monthlyReportTotalMessage,
+            style: ApplicationTypography.segoeBold(22, ApplicationColors.white),
+          ).placeholder(isLoading: isLoading),
+          const SizedBox(height: 15),
+          Text(
+            netRevenue,
+            style: ApplicationTypography.segoeBold(36, ApplicationColors.green),
+          ).placeholder(isLoading: isLoading),
           const SizedBox(height: 15),
           const Divider(thickness: 0.15, color: ApplicationColors.white),
           const SizedBox(height: 10),

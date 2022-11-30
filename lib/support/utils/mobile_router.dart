@@ -103,8 +103,8 @@ class MobileRouter {
     '/home': (_) => const MainView(),
 
     '/servico': (context) {
-      final serviceJson = ModalRoute.of(context)!.settings.arguments as String;
-      final service = Servico.fromJson(jsonDecode(serviceJson));
+      final serviceJson = ModalRoute.of(context)?.settings.arguments as String;
+      final service = Servico.fromJson(jsonDecode(serviceJson!));
 
       return ServicoReview(servico: service, enableEdit: true, enableSubmit: true);
     },

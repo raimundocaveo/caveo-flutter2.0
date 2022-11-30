@@ -99,6 +99,16 @@
   "clientFlowDefaultObservationFieldLabel" : "Campo de observação padrão",
   "clientFlowEditObservationFieldLabel" : "Editar observação padrão",
 
+  "avenueLabel" : "Receitas",
+  "expensesLabel" : "Despesas",
+  "profitLabel" : "Lucro",
+  "salaryLabel" : "Salário",
+  "monthlyReportTitle" : "Relatório Mensal",
+  "monthlyReportHistoryAvenueTitle" : "Histórico de receitas",
+  "monthlyReportHistoryTaxesTitle" : "Histórico de tributos",
+  "monthlyReportHistoryExpensesTitle" : "Histórico de despesas",
+  "monthlyReportTotalMessage" : "Esse mês você receberá...",
+
   "informEmailMessage" : "Informe um e-mail",
   "areYouSureMessage" : "Você tem certeza?",
   "informNameInputError" : "Informe um nome", 

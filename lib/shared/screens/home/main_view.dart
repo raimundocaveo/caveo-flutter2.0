@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
+import '../../../support/components/default_scroll_view.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -107,89 +108,92 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               ),
             ),
           ),
-          SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              children: [
-                const SizedBox(height: 12),
-                InkWell(
-                  child: UserProfileWidget(expanded: false, data: data),
-                  onTap: () {
-                    SubscriptionManage.stepPage(context);
-                    Navigator.pushNamed(context, ProfilePage.route, arguments: data);
-                    CheckFunctions.logoutUserIfNotAuthenticated(context);
-                  },
-                ),
-                const SizedBox(height: 20.0),
-                SizedBox(
-                  height: 390,
-                  child: Card(
-                    clipBehavior: Clip.hardEdge,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: PageView(
-                      controller: controller,
-                      onPageChanged: onChangedFunction,
-                      children: [
-                        billingChartWidget,
-                        barChartWidget,
-                      ],
+          DefaultScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                children: [
+                  const SizedBox(height: 12),
+                  InkWell(
+                    child: UserProfileWidget(expanded: false, data: data),
+                    onTap: () {
+                      SubscriptionManage.stepPage(context);
+                      Navigator.pushNamed(context, ProfilePage.route, arguments: data);
+                      CheckFunctions.logoutUserIfNotAuthenticated(context);
+                    },
+                  ),
+                  const SizedBox(height: 20.0),
+                  Expanded(
+                    child: Card(
+                      clipBehavior: Clip.hardEdge,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: PageView(
+                        controller: controller,
+                        onPageChanged: onChangedFunction,
+                        children: [
+                          billingChartWidget,
+                          barChartWidget,
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                _buildPaginator(),
-                const SizedBox(height: 30),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    GradientTextButton(
-                      icon: CaveoIcons.servicos,
-                      description: 'Serviços',
-                      onPressed: () async {
-                        SubscriptionManage.stepPage(context);
-                        final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
-                        if (checkHasCompanySet) {
-                          await Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicosMain()));
-                        } else {
-                          await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
-                        }
-                      },
-                    ),
-                    const SizedBox(width: 16),
-                    GradientTextButton(
-                        icon: CaveoIcons.faturar,
-                        description: 'Notas Fiscais',
+                  const SizedBox(height: 4),
+                  _buildPaginator(),
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GradientTextButton(
+                        icon: CaveoIcons.servicos,
+                        description: 'Serviços',
                         onPressed: () async {
                           SubscriptionManage.stepPage(context);
                           final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                           if (checkHasCompanySet) {
-                            await Navigator.push(context, MaterialPageRoute(builder: (context) => const FaturaMain()));
+                            await Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicosMain()));
+                          } else {
+                            await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
+                          }
+                        },
+                      ),
+                      const SizedBox(width: 16),
+                      GradientTextButton(
+                          icon: CaveoIcons.faturar,
+                          description: 'Notas Fiscais',
+                          onPressed: () async {
+                            SubscriptionManage.stepPage(context);
+                            final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                            if (checkHasCompanySet) {
+                              await Navigator.push(
+                                  context, MaterialPageRoute(builder: (context) => const FaturaMain()));
+                            } else {
+                              await Navigator.push(
+                                  context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
+                            }
+                          }),
+                      const SizedBox(width: 16),
+                      GradientTextButton(
+                        icon: CaveoIcons.tributos,
+                        description: 'Impostos',
+                        taxesCount: true,
+                        onPressed: () async {
+                          SubscriptionManage.stepPage(context);
+                          final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+
+                          if (checkHasCompanySet) {
+                            await Navigator.pushNamed(context, MonthTaxesViewController.route);
                           } else {
                             await Navigator.push(context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
                           }
-                        }),
-                    const SizedBox(width: 16),
-                    GradientTextButton(
-                      icon: CaveoIcons.tributos,
-                      description: 'Impostos',
-                      taxesCount: true,
-                      onPressed: () async {
-                        SubscriptionManage.stepPage(context);
-                        final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
-
-                        if (checkHasCompanySet) {
-                          await Navigator.pushNamed(context, MonthTaxesViewController.route);
-                        } else {
-                          await Navigator.push(context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
-                        }
-                      },
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-              ],
+                        },
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                ],
+              ),
             ),
           ),
         ],
