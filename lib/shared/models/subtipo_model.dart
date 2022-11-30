@@ -14,7 +14,7 @@ class Subtipo extends Model {
 
   Subtipo.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
-    isActive = json['isActive'];
+    isActive = json['isActive'] == 0 ? false : true;
     description = json['description'];
     type = json['type'] != null ? Tipo.fromJson(json['type']) : null;
   }

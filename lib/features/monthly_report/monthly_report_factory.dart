@@ -7,6 +7,8 @@ import 'monthtly_report/monthly_report_view_model.dart';
 import 'uses_case/monthly_report_use_case.dart';
 
 class MonthlyReportFactory {
+  static const String route = '/monthly_report';
+
   static StatefulWidget monthlyReport() {
     final routes = ReportRoutes();
     final l10n = Localize.instance.l10n;
@@ -16,6 +18,6 @@ class MonthlyReportFactory {
       monthlyReportUseCase: monthlyReportUseCase,
     );
 
-    return MonthlyReportViewController(key: ValueKey(viewModel), viewModel: viewModel);
+    return MonthlyReportViewController(viewModel: viewModel);
   }
 }

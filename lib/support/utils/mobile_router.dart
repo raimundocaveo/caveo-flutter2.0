@@ -15,7 +15,6 @@ import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
 import '../../features/monthly_report/monthly_report_factory.dart';
-import '../../features/monthly_report/monthtly_report/monthly_report_view_controller.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
@@ -54,9 +53,9 @@ class MobileRouter {
     },
 
     TaxDetailsViewController.route: (context) {
-      final id = ModalRoute.of(context)?.settings.arguments as String;
+      final id = ModalRoute.of(context)!.settings.arguments as String?;
 
-      return TaxesFactory.taxDetails(id);
+      return TaxesFactory.taxDetails(id ?? '171');
     },
 
     BillingMonthViewController.route: (context) {
@@ -89,7 +88,7 @@ class MobileRouter {
       return ClientFlowFactory.editClient(client: client);
     },
 
-    MonthlyReportViewController.route: (context) {
+    MonthlyReportFactory.route: (context) {
       return MonthlyReportFactory.monthlyReport();
     },
 
@@ -103,8 +102,8 @@ class MobileRouter {
     '/home': (_) => const MainView(),
 
     '/servico': (context) {
-      final serviceJson = ModalRoute.of(context)?.settings.arguments as String;
-      final service = Servico.fromJson(jsonDecode(serviceJson!));
+      final serviceJson = ModalRoute.of(context)?.settings.arguments as String?;
+      final service = Servico.fromJson(jsonDecode(serviceJson ?? ''));
 
       return ServicoReview(servico: service, enableEdit: true, enableSubmit: true);
     },

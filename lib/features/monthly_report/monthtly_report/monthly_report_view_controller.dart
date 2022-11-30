@@ -15,7 +15,6 @@ abstract class MonthlyReportProtocol extends MonthlyReportViewModelProtocol {
 
 class MonthlyReportViewController extends StatefulWidget {
   final MonthlyReportProtocol viewModel;
-  static const String route = '/monthly_report';
 
   const MonthlyReportViewController({super.key, required this.viewModel});
 

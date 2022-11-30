@@ -20,8 +20,6 @@ extension DoubleFormatter on double {
     return NumberFormat.simpleCurrency(locale: 'pt_BR').format(this);
   }
 
-  // String shortMoney() {}
-
   String toMoneyWithoutName() {
     return NumberFormat.simpleCurrency(locale: 'pt_BR', name: '').format(this);
   }

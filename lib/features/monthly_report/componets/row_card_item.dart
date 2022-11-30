@@ -8,7 +8,7 @@ import '../../../support/styles/decorations/box_decorations.dart';
 
 class RowCardItem extends StatelessWidget {
   final String title;
-  final String? value;
+  final String value;
   final String iconPath;
   final Color colorValue;
   final Color accentColor;
@@ -50,7 +50,7 @@ class RowCardItem extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: Text(
-                    value ?? '-',
+                    value,
                     style: ApplicationTypography.segoeSemiBold(24, colorValue),
                   ),
                 ),

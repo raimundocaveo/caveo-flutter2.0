@@ -38,7 +38,7 @@ class MonthViewItemWidget extends StatelessWidget {
           itemCount: int.parse(month),
           itemBuilder: (_, index) {
             return GestureDetector(
-              onTap: () => onTap(DateTime(2022, index + 2)),
+              onTap: () => onTap(DateTime(int.parse(year), index + 2)),
               child: Row(
                 children: [
                   Container(
@@ -64,7 +64,6 @@ class MonthViewItemWidget extends StatelessWidget {
                       ],
                     ),
                   ),
-                  //  const Spacer(),
                 ],
               ),
             );
@@ -75,6 +74,6 @@ class MonthViewItemWidget extends StatelessWidget {
   }
 
   String _buildMonthName(int monthNumber) {
-    return DateTime(2022, monthNumber + 1).monthName().capitalized();
+    return DateTime(int.parse(year), monthNumber + 1).monthName().capitalized();
   }
 }

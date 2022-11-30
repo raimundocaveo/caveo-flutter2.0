@@ -59,15 +59,17 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
 
   @override
   int get listViewLength {
+    var listLenght = 1;
+
     if (_reportDescriptionType == StateReport.revenue) {
-      return _monthlyReport.revenue.clients.length;
+      listLenght = _monthlyReport.revenue.clients.length;
     }
 
     if (_reportDescriptionType == StateReport.taxes) {
-      return _monthlyReport.taxes.types.length;
+      listLenght = _monthlyReport.taxes.types.length;
     }
 
-    return 1;
+    return listLenght;
   }
 
   @override

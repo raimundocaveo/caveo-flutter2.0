@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../features/monthly_report/monthtly_report/monthly_report_view_controller.dart';
+import '../../features/monthly_report/monthly_report_factory.dart';
 import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 import '../../support/utils/event_trigger.dart';
@@ -69,7 +69,7 @@ class BottomAppBarCaveo extends StatelessWidget {
 
                 await Navigator.pushNamed(
                   context,
-                  MonthlyReportViewController.route,
+                  MonthlyReportFactory.route,
                   arguments: mySelf.balanceOfTheMonthPdf,
                 );
               },

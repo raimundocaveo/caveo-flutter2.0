@@ -10,9 +10,11 @@ class ReportRoutes extends ReportRoutesProtocol {
 
   @override
   void getMonthlyReport({required String month, required String year, Success? success, Failure? failure}) {
+    final queryParameters = {'month': month, 'year': year};
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/relatorio/mensal?year=$year&month=$month',
+      path: '/relatorio/mensal',
+      queryParameters: queryParameters,
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
