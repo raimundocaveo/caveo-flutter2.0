@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:provider/provider.dart';
 
+import '../../shared/services/storage_service.dart';
 import '../../shared/utils/gradients.dart';
 import '../../support/styles/application_typography.dart';
 
@@ -24,7 +26,7 @@ class _OnboardingState extends State<Onboarding> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Primeiros passos',
+          'Coleta de documentos',
           style: ApplicationTypography.appbarText,
         ),
         centerTitle: true,
@@ -40,7 +42,13 @@ class _OnboardingState extends State<Onboarding> {
           initialUrlRequest: URLRequest(
             url: Uri.https('vqgoa3u5t30.typeform.com', 'to/T09GMA5A', {'typeform-source': 'trello.com'}),
           ),
-          shouldOverrideUrlLoading: (controller, navigationAction) async {},
+          onPageCommitVisible: (con, uri) {
+            if (uri.toString().contains('https://www.caveo.com.br/')) {
+              final storage = Provider.of<StorageService>(context, listen: false);
+              storage.setValue(key: 'document_collected', value: false);
+              Navigator.pop(context);
+            }
+          },
           initialOptions: InAppWebViewGroupOptions(
             crossPlatform: InAppWebViewOptions(
               mediaPlaybackRequiresUserGesture: false,

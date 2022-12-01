@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
+import '../../../features/onboarding/onboarding.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/subscription_manage.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
@@ -17,6 +17,7 @@ import '../../models/myself_model.dart';
 import '../../services/auth_service.dart';
 import '../../services/notification/cloud_messaging_service.dart';
 import '../../services/notification/notification_service.dart';
+import '../../services/storage_service.dart';
 import '../../utils/check_function.dart';
 import '../faturas/fatura_main.dart';
 import '../forms/empresa/empresa_form.dart';
@@ -45,9 +46,21 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     billingChartWidget = BillingChartFactory.billingChart();
     barChartWidget = BillingChartFactory.barChart();
     _checkNotifications();
-
-    EventTrigger.triggerEvent(event: Event.inicio);
+    _verifyIfIsFirstAccess();
     super.initState();
+  }
+
+  Future<void> _verifyIfIsFirstAccess() async {
+    final storage = context.read<StorageService>();
+    final hasCompany = await CheckFunctions.checkHasCompany(context);
+
+    await storage.getValue(key: 'document_collected').then((value) {
+      final hasCollected = value ?? false;
+
+      if (hasCollected || !hasCompany) {
+        Navigator.push(context, MaterialPageRoute(builder: (context) => const Onboarding()));
+      }
+    });
   }
 
   void _initializeFirebaseMessaging() {

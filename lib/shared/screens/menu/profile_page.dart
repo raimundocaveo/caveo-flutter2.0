@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../features/menu/signature/signature_view_controller.dart';
+import '../../../features/onboarding/onboarding.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/enums/nav_client_flow.dart';
@@ -45,6 +46,7 @@ enum Menu {
   WALLETUSER,
   registrationSteps,
   signature,
+  documentCollection
 }
 
 class _ProfilePageState extends State<ProfilePage> {
@@ -72,6 +74,7 @@ class _ProfilePageState extends State<ProfilePage> {
     {'label': 'Minha conta', 'icon': FontAwesomeIcons.userDoctor, 'menu': Menu.MEUSDADOS},
     {'label': 'Clientes', 'icon': FontAwesomeIcons.hospital, 'menu': Menu.CLIENTES},
     {'label': 'Assinatura', 'icon': FontAwesomeIcons.moneyCheckDollar, 'menu': Menu.signature},
+    {'label': 'Coleta de documentos', 'icon': FontAwesomeIcons.fileCirclePlus, 'menu': Menu.documentCollection},
     {'label': 'Abertura de empresa', 'icon': FontAwesomeIcons.envelopeOpenText, 'menu': Menu.registrationSteps},
     {'label': 'Dados bancários', 'icon': FontAwesomeIcons.buildingColumns, 'menu': Menu.DADOSBANCARIOS},
     {'label': 'Meus documentos', 'icon': FontAwesomeIcons.file, 'menu': Menu.WALLETUSER},
@@ -184,9 +187,14 @@ class _ProfilePageState extends State<ProfilePage> {
         );
         break;
       case Menu.signature:
-        //   await EventTrigger.triggerEvent(event: Event.visualizou_progresso_situacao_cadastro);
+        await EventTrigger.triggerEvent(event: Event.visualizou_assinatura);
 
         await Navigator.pushNamed(context, SignatureViewController.route);
+        break;
+      case Menu.documentCollection:
+        await EventTrigger.triggerEvent(event: Event.visualizou_coleta_documentos);
+
+        await Navigator.push(context, MaterialPageRoute(builder: (context) => const Onboarding()));
         break;
     }
   }
