@@ -150,7 +150,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
           if (!responseCNPJ.isAtivo) {
             showDefaultDialog(
-              content: 'Esta empresa não esta ativa!',
+              content: 'Esta empresa não está ativa!',
               headTitle: l10n.tryAgainLater,
             );
             return false;
