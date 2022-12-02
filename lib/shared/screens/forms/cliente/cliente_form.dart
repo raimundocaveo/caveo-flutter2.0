@@ -145,9 +145,14 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
               content: responseCNPJ.nome ?? '',
               headTitle: l10n.tryAgainLater,
             );
+            return false;
           }
 
           if (!responseCNPJ.isAtivo) {
+            showDefaultDialog(
+              content: 'Esta empresa não esta ativa!',
+              headTitle: l10n.tryAgainLater,
+            );
             return false;
           }
           setState(() {
