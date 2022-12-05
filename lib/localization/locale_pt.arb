@@ -109,6 +109,8 @@
   "monthlyReportHistoryExpensesTitle" : "Histórico de despesas",
   "monthlyReportTotalMessage" : "Esse mês você receberá...",
 
+  "documentCollectionTitle" : "Coleta de documentos",
+
   "informEmailMessage" : "Informe um e-mail",
   "areYouSureMessage" : "Você tem certeza?",
   "informNameInputError" : "Informe um nome", 

@@ -34,6 +34,7 @@ class ApplicationThemes {
         elevation: 0,
         centerTitle: true,
         backgroundColor: ApplicationColors.white,
+        titleTextStyle: ApplicationTypography.appbarText,
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(elevation: 5));
 }
