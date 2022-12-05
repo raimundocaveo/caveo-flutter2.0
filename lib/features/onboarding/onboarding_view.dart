@@ -4,32 +4,19 @@ import 'package:provider/provider.dart';
 
 import '../../shared/services/storage_service.dart';
 import '../../shared/utils/gradients.dart';
-import '../../support/styles/application_typography.dart';
+import '../../support/utils/localize.dart';
 
-class Onboarding extends StatefulWidget {
-  const Onboarding({super.key});
-
-  @override
-  State<Onboarding> createState() => _OnboardingState();
-}
-
-class _OnboardingState extends State<Onboarding> {
-  late InAppWebViewController _webViewController;
-
-  @override
-  void initState() {
-    super.initState();
-  }
+// POC Production
+class OnboardingView extends StatelessWidget {
+  const OnboardingView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Coleta de documentos',
-          style: ApplicationTypography.appbarText,
-        ),
-        centerTitle: true,
+        title: Text(l10n.documentCollectionTitle),
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
@@ -40,12 +27,12 @@ class _OnboardingState extends State<Onboarding> {
         },
         child: InAppWebView(
           initialUrlRequest: URLRequest(
-            url: Uri.https('vqgoa3u5t30.typeform.com', 'to/T09GMA5A', {'typeform-source': 'trello.com'}),
+            url: Uri.https('vqgoa3u5t30.typeform.com', 'entregadocs'),
           ),
           onPageCommitVisible: (con, uri) {
             if (uri.toString().contains('https://www.caveo.com.br/')) {
               final storage = Provider.of<StorageService>(context, listen: false);
-              storage.setValue(key: 'document_collected', value: false);
+              storage.setValue(key: 'document_collected', value: true);
               Navigator.pop(context);
             }
           },
@@ -54,9 +41,6 @@ class _OnboardingState extends State<Onboarding> {
               mediaPlaybackRequiresUserGesture: false,
             ),
           ),
-          onWebViewCreated: (InAppWebViewController controller) {
-            _webViewController = controller;
-          },
           androidOnPermissionRequest: (
             InAppWebViewController controller,
             String origin,

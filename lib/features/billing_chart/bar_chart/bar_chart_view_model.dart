@@ -39,8 +39,6 @@ class BarChartViewModel extends BarChartProtocol {
             for (var element in listDutyBilling) {
               if (element.month == amount.month) {
                 dutyAmount = element.amount;
-              } else {
-                dutyAmount = 0;
               }
             }
 

@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../features/menu/signature/signature_view_controller.dart';
-import '../../../features/onboarding/onboarding.dart';
+import '../../../features/onboarding/onboarding_view.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/enums/nav_client_flow.dart';
@@ -138,7 +138,6 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ),
           );
-          // await Navigator.pushNamed(context, ClientListViewController.route);
         } else {
           await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
         }
@@ -194,7 +193,7 @@ class _ProfilePageState extends State<ProfilePage> {
       case Menu.documentCollection:
         await EventTrigger.triggerEvent(event: Event.visualizou_coleta_documentos);
 
-        await Navigator.push(context, MaterialPageRoute(builder: (context) => const Onboarding()));
+        await Navigator.push(context, MaterialPageRoute(builder: (context) => const OnboardingView()));
         break;
     }
   }
@@ -269,6 +268,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   itemCount: menuItens.length,
                   physics: const NeverScrollableScrollPhysics(),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
+                  separatorBuilder: (_, __) => const Divider(),
                   itemBuilder: (BuildContext context, int index) {
                     final item = menuItens[index];
                     final Menu menu = item['menu'];
@@ -278,7 +278,6 @@ class _ProfilePageState extends State<ProfilePage> {
 
                     return buildListItem(context, menu, icon: icon, label: label, description: description);
                   },
-                  separatorBuilder: (BuildContext context, int index) => const Divider(),
                 ),
               ),
             ],

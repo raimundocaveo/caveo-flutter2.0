@@ -140,8 +140,7 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
     var percent = 100.0;
 
     if (_reportDescriptionType == StateReport.revenue) {
-      partial = _monthlyReport.revenue.clients[index].value;
-      amount = _monthlyReport.revenue.total;
+      return '';
     }
     if (_reportDescriptionType == StateReport.taxes) {
       partial = _monthlyReport.taxes.types[index].value;
