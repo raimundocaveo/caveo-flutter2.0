@@ -69,18 +69,6 @@ class BillingChartView extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Image(image: AssetImage(Constants.imCardPath)),
-                const SizedBox(height: 20),
-                BillingDescriptionAnimated(
-                  amount: viewModel.getAmount,
-                  isVisible: viewModel.isVisible,
-                  status: viewModel.currentInfo.status,
-                ),
-              ],
-            ),
-            Column(
               children: [
                 Padding(
                   padding: const EdgeInsets.all(5.0),
@@ -132,6 +120,18 @@ class BillingChartView extends StatelessWidget {
                       ),
                     ],
                   ),
+                ),
+              ],
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Image(image: AssetImage(Constants.imCardPath)),
+                const SizedBox(height: 20),
+                BillingDescriptionAnimated(
+                  amount: viewModel.getAmount,
+                  isVisible: viewModel.isVisible,
+                  status: viewModel.currentInfo.status,
                 ),
               ],
             ),

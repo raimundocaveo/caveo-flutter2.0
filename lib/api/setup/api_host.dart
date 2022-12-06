@@ -7,7 +7,7 @@ class ApiHost {
 
   static String get baseURL {
     if (kDebugMode) {
-      return 'https://staging.caveo.jera.com.br/api';
+      return 'https://api.caveo.jera.com.br/api';
     } else {
       return 'https://api.caveo.jera.com.br/api';
     }

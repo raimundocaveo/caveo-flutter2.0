@@ -11,8 +11,9 @@ class CheckFunctions {
   static Future<bool> checkHasCompany(context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
     final mySelf = await authService.myself();
+    final enterprise = mySelf.enterprises ?? [];
 
-    return mySelf.enterprises!.isNotEmpty;
+    return enterprise.isNotEmpty;
   }
 
   static Future<void> logoutUserIfNotAuthenticated(context) async {

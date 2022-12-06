@@ -6,35 +6,46 @@ import '../styles/application_typography.dart';
 
 class HelperButton extends StatelessWidget {
   final String label;
-  final Function()? onTap;
+  final void Function()? onTap;
 
   const HelperButton({super.key, this.onTap, required this.label});
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: onTap,
-      style: OutlinedButton.styleFrom(
-        fixedSize: const Size.fromHeight(30),
-        foregroundColor: ApplicationColors.baseBlue01,
-        textStyle: ApplicationTypography.segoeSemiBoldDarkGray(17),
-        backgroundColor: ApplicationColors.waterGray02,
-        side: const BorderSide(color: ApplicationColors.lightGrey80),
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
-      ),
-      child: Row(
-        children: [
-          const Icon(
-            FontAwesomeIcons.circleInfo,
-            color: ApplicationColors.gray,
-            size: 15,
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 20),
+        height: 56,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            stops: [0.5, 1.0],
+            end: Alignment.topRight,
+            begin: Alignment.bottomLeft,
+            colors: [
+              ApplicationColors.greenMainButton01,
+              ApplicationColors.greenMainButton02,
+            ],
           ),
-          const SizedBox(width: 12),
-          Text(
-            label,
-            style: ApplicationTypography.segoeSemiBoldDarkGray(14),
-          ),
-        ],
+          borderRadius: BorderRadius.all(Radius.circular(8)),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            const Icon(
+              FontAwesomeIcons.fileCirclePlus,
+              color: Colors.white,
+            ),
+            Text(
+              label,
+              style: ApplicationTypography.poppinsRegular(16, ApplicationColors.white),
+            ),
+            const Icon(
+              FontAwesomeIcons.arrowRight,
+              color: Colors.white,
+            )
+          ],
+        ),
       ),
     );
   }

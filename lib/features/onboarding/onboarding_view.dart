@@ -23,6 +23,7 @@ class OnboardingView extends StatelessWidget {
       ),
       body: WillPopScope(
         onWillPop: () async {
+          Navigator.pop<bool>(context, false);
           return true;
         },
         child: InAppWebView(
@@ -33,7 +34,7 @@ class OnboardingView extends StatelessWidget {
             if (uri.toString().contains('https://www.caveo.com.br/')) {
               final storage = Provider.of<StorageService>(context, listen: false);
               storage.setValue(key: 'document_collected', value: true);
-              Navigator.pop(context);
+              Navigator.pop<bool>(context, true);
             }
           },
           initialOptions: InAppWebViewGroupOptions(
