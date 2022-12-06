@@ -48,7 +48,12 @@ enum Event {
   visualizou_calendario,
   //Fatura
   duplicou_fatura,
-  tentou_duplicar_fatura
+  tentou_duplicar_fatura,
+  //Assinatura
+  visualizou_assinatura,
+  //Coleta de documentos
+  finalizou_coleta_documentos,
+  visualizou_coleta_documentos,
 }
 
 class EventTrigger {

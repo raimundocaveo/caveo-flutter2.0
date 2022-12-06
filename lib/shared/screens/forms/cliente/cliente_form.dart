@@ -139,7 +139,20 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         if (documento.length == 14) {
           final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
           final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
+
+          if (responseCNPJ.cnpj == null) {
+            showDefaultDialog(
+              content: responseCNPJ.nome ?? '',
+              headTitle: l10n.tryAgainLater,
+            );
+            return false;
+          }
+
           if (!responseCNPJ.isAtivo) {
+            showDefaultDialog(
+              content: 'Esta empresa não está ativa!',
+              headTitle: l10n.tryAgainLater,
+            );
             return false;
           }
           setState(() {
