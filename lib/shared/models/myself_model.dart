@@ -11,7 +11,7 @@ class Myself extends Model {
   int? pendingTaxes;
   int? cadastralStatus;
   String? userDocument;
-  bool? hasAcceptedTermsOfUse;
+  bool? acceptedTermsOfUse;
   List<Empresa>? enterprises;
   String? balanceOfTheMonthPdf;
   String? urlPdfCadastralStatus;
@@ -22,7 +22,7 @@ class Myself extends Model {
     this.crm,
     this.phone,
     this.avatarUrl,
-    this.hasAcceptedTermsOfUse,
+    this.acceptedTermsOfUse,
     this.pendingTaxes,
     this.enterprises,
     this.balanceOfTheMonthPdf,
@@ -42,8 +42,8 @@ class Myself extends Model {
     userDocument = json['userDocument'];
     cadastralStatus = json['enterpriseOpeningProcess'];
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
-    //hasAcceptedTermsOfUse = json['hasAcceptedTermsOfUse'] == 0 ? false : true;
-    hasAcceptedTermsOfUse = false;
+    //acceptedTermsOfUse = json['acceptedTermsOfUse'] == 0 ? false : true;
+    acceptedTermsOfUse = false;
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
   }
 
@@ -57,6 +57,7 @@ class Myself extends Model {
       'avatarUrl': avatarUrl,
       'pendingTaxes': pendingTaxes,
       'userDocument': userDocument,
+      'acceptedTermsOfUse': acceptedTermsOfUse,
       'enterprises': List<Map<String, dynamic>>.from(enterprises!.map((enterprise) => enterprise.toJson())),
     };
   }
