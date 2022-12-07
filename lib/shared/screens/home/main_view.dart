@@ -3,9 +3,11 @@ import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/onboarding/onboarding_view.dart';
+import '../../../features/privacy_policy/privacy_policy/privacy_policy_view_model.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/components/helper_button.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/subscription_manage.dart';
@@ -51,7 +53,18 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     barChartWidget = BillingChartFactory.barChart();
     _checkNotifications();
     _verifyDocument(data);
+    Future.delayed(const Duration(seconds: 2), (() => _verifyTermsOfUse(data)));
     super.initState();
+  }
+
+  void _verifyTermsOfUse(Future<Myself> user) {
+    final viewModel = PrivacyPolicyViewModel();
+
+    user.then((value) {
+      if (value.hasAcceptedTermsOfUse == false) {
+        showTermsOfUse(viewModel: viewModel);
+      }
+    });
   }
 
   Widget get _documentButtonWidget {

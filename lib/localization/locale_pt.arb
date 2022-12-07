@@ -111,6 +111,8 @@
 
   "documentCollectionTitle" : "Coleta de documentos",
   "completeRegistrationMessage" : "Complete seu cadastro",
+  "termsOfUsePrivacyPolicyTitle" : "Termos de uso e política de privacidade",
+  "acceptedTermsOfUsePrivacyPolicyMessage" : "Li e estou de acordo com os termos de uso e política de privacidade",
 
   "informEmailMessage" : "Informe um e-mail",
   "areYouSureMessage" : "Você tem certeza?",

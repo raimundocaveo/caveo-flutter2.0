@@ -18,6 +18,7 @@ class Constants {
 
   //utils
   static const String mixPanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
+  static const String urlTermsOfUse = 'https://admin.caveo.com.br/termos-de-uso';
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
 
   //scripts

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/utils/launch_url.dart';
+import '../../../support/utils/constants.dart';
 import 'privacy_policy_view.dart';
 
 class PrivacyPolicyViewModel extends PrivacyPolicyViewModelProtocol {
@@ -20,7 +21,7 @@ class PrivacyPolicyViewModel extends PrivacyPolicyViewModelProtocol {
 
   @override
   void openTermOfUser() {
-    LaunchUrl.launchInBrowser('https://flutter.io');
+    LaunchUrl.launchInBrowser(Constants.urlTermsOfUse);
   }
 
   @override
@@ -29,5 +30,5 @@ class PrivacyPolicyViewModel extends PrivacyPolicyViewModelProtocol {
   }
 
   @override
-  String get url => 'wwww.goggle.com';
+  String get url => Constants.urlTermsOfUse;
 }

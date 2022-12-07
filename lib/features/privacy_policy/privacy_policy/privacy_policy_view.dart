@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
+import '../../../support/utils/localize.dart';
 
 abstract class PrivacyPolicyViewModelProtocol extends ChangeNotifier {
   String get url;
@@ -17,7 +18,6 @@ class PrivacyPolicyView extends StatelessWidget {
   bool check;
   final String title;
   final IconData icon;
-  final String subtitle;
   final PrivacyPolicyViewModelProtocol viewModel;
 
   PrivacyPolicyView({
@@ -25,12 +25,13 @@ class PrivacyPolicyView extends StatelessWidget {
     this.check = false,
     required this.title,
     required this.icon,
-    required this.subtitle,
     required this.viewModel,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return SizedBox(
       height: 380,
       child: Padding(
@@ -75,7 +76,7 @@ class PrivacyPolicyView extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    'Li e estou de acordo com os Termos de uso e política de privacidade!',
+                    l10n.acceptedTermsOfUsePrivacyPolicyMessage,
                     style: ApplicationTypography.poppinsMediumLightGray02(14),
                     softWrap: true,
                   ),
@@ -83,11 +84,15 @@ class PrivacyPolicyView extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 18),
-            RoundedButton(
-              disabled: viewModel.validateCheckBox(check),
-              label: 'Aceitar',
-              onPressed: () => viewModel.didTapAcceptTermOfUser(context),
-            ),
+            AnimatedBuilder(
+                animation: viewModel,
+                builder: (context, __) {
+                  return RoundedButton(
+                    disabled: viewModel.validateCheckBox(check),
+                    label: 'Aceitar',
+                    onPressed: () => viewModel.didTapAcceptTermOfUser(context),
+                  );
+                }),
             const SizedBox(height: 8)
           ],
         ),
