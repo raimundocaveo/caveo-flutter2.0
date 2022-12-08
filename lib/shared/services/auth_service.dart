@@ -174,4 +174,19 @@ class AuthService {
     await storageService.setSecureValue(key: 'email', value: email);
     await storageService.setSecureValue(key: 'password', value: password);
   }
+
+  Future<void> saveAcceptedTermsOfUse() async {
+    final token = await AuthService.accessToken();
+    final accessToken = 'Bearer $token';
+
+    final request = Request(
+      resource: 'auth/aceitar-termos-de-uso',
+      headers: {'Authorization': accessToken},
+    );
+    final response = await client!.patch(request, '');
+
+    if (response.statusCode == 200) {
+      print(response.data);
+    }
+  }
 }

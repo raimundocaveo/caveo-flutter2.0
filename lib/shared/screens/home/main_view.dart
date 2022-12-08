@@ -267,7 +267,10 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     ),
                   );
                 },
-              ).then((value) => print(value));
+              ).then((value) {
+                print(value);
+                Provider.of<AuthService>(context, listen: false).saveAcceptedTermsOfUse();
+              });
             }),
           );
         }
