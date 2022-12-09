@@ -18,8 +18,11 @@ class Constants {
 
   //utils
   static const String mixPanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
-  static const String urlTermsOfUse =
+  static const String TermsOfUse =
       'https://staging.caveo.jera.com.br/termsOfUseAndPrivacyPolicies/Termos_de_Uso_CAVEO_Versao3_nov2022.pdf';
+  static const String privacyPolicy =
+      'https://staging.caveo.jera.com.br/termsOfUseAndPrivacyPolicies/Politica_de_Privacidade_CAVEO_Versao3_nov2022.pdf';
+
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
 
   //scripts

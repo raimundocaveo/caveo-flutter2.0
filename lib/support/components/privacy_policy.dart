@@ -54,22 +54,30 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                   },
                 ),
                 Expanded(
-                  child: InkWell(
-                    enableFeedback: false,
-                    onTap: openTermOfUser,
-                    child: RichText(
-                      text: TextSpan(
-                        children: [
-                          TextSpan(
-                            text: l10n.acceptedTermsOfUsePrivacyPolicyMessage,
-                            style: ApplicationTypography.poppinsMediumLightGray02(14),
-                          ),
-                          TextSpan(
-                            text: l10n.termsOfUsePrivacyPolicyTitle,
-                            style: ApplicationTypography.poppinsSemiBold(14, ApplicationColors.baseBlue02),
-                          ),
-                        ],
-                      ),
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        WidgetSpan(
+                          child: InkWell(
+                              child: Text(l10n.acceptedTermsOfUsePrivacyPolicyMessage,
+                                  style: ApplicationTypography.poppinsMediumLightGray02(14))),
+                        ),
+                        WidgetSpan(
+                          child: InkWell(
+                              onTap: () => openTermOfUser(Constants.TermsOfUse),
+                              child: Text(l10n.termsOfUseMessage,
+                                  style: ApplicationTypography.poppinsSemiBold(14, ApplicationColors.baseBlue02))),
+                        ),
+                        WidgetSpan(
+                          child: Text(' e ', style: ApplicationTypography.poppinsMediumLightGray02(14)),
+                        ),
+                        WidgetSpan(
+                          child: InkWell(
+                              onTap: () => openTermOfUser(Constants.privacyPolicy),
+                              child: Text(l10n.privacyPolicy,
+                                  style: ApplicationTypography.poppinsSemiBold(14, ApplicationColors.baseBlue02))),
+                        )
+                      ],
                     ),
                   ),
                 ),
@@ -93,7 +101,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
     return true;
   }
 
-  void openTermOfUser() {
-    LaunchUrl.launchInBrowser(Constants.urlTermsOfUse);
+  void openTermOfUser(String url) {
+    LaunchUrl.launchInBrowser(url);
   }
 }
