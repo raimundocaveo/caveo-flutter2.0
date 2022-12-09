@@ -13,25 +13,26 @@ extension StateBottomSheetExtension on State {
     required void Function() onTapCancelButton,
   }) {
     showModalBottomSheet(
-        context: context,
-        enableDrag: false,
-        isDismissible: true,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(16),
-            topRight: Radius.circular(16),
-          ),
+      context: context,
+      enableDrag: false,
+      isDismissible: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
         ),
-        builder: (_) {
-          return DefaultBottomSheet(
-            hasDeleteButton: hasDeleteButton,
-            iconPath: iconPath,
-            message: message,
-            onTapCancelButton: onTapCancelButton,
-            onTapConfirmButton: onTapConfirmButton,
-            title: title,
-          );
-        });
+      ),
+      builder: (_) {
+        return DefaultBottomSheet(
+          hasDeleteButton: hasDeleteButton,
+          iconPath: iconPath,
+          message: message,
+          onTapCancelButton: onTapCancelButton,
+          onTapConfirmButton: onTapConfirmButton,
+          title: title,
+        );
+      },
+    );
   }
 
   void showFilterBottomSheet({

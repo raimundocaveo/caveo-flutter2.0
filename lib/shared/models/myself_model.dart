@@ -43,7 +43,6 @@ class Myself extends Model {
     cadastralStatus = json['enterpriseOpeningProcess'];
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     acceptedTermsOfUse = json['acceptedTermsOfUse'];
-    //acceptedTermsOfUse = false;
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
   }
 

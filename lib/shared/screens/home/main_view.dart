@@ -242,39 +242,34 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   void _verifyTermsOfUse(Future<Myself> user) {
-    user.then(
-      (value) {
-        if (value.acceptedTermsOfUse == false) {
-          Future.delayed(
-            const Duration(seconds: 2),
-            (() {
-              showModalBottomSheet(
-                context: context,
-                enableDrag: false,
-                isDismissible: true,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(16),
-                    topRight: Radius.circular(16),
-                  ),
+    user.then((value) {
+      final accepted = value.acceptedTermsOfUse ?? false;
+
+      if (!accepted) {
+        Future.delayed(const Duration(seconds: 2), () {
+          showModalBottomSheet(
+              context: context,
+              enableDrag: false,
+              isDismissible: true,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(16),
+                  topRight: Radius.circular(16),
                 ),
-                builder: (_) {
-                  return WillPopScope(
-                    onWillPop: () async => false,
-                    child: PrivacyPolicy(
-                      icon: Icons.verified_user,
-                      title: Localize.instance.l10n.termsOfUsePrivacyPolicyTitle,
-                    ),
-                  );
-                },
-              ).then((value) {
-                print(value);
-                Provider.of<AuthService>(context, listen: false).saveAcceptedTermsOfUse();
-              });
-            }),
-          );
-        }
-      },
-    );
+              ),
+              builder: (_) {
+                return WillPopScope(
+                  onWillPop: () async => false,
+                  child: PrivacyPolicy(
+                    icon: Icons.verified_user,
+                    title: Localize.instance.l10n.termsOfUsePrivacyPolicyTitle,
+                  ),
+                );
+              }).whenComplete(() {
+            Provider.of<AuthService>(context, listen: false).saveAcceptedTermsOfUse();
+          });
+        });
+      }
+    });
   }
 }

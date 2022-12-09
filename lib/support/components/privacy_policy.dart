@@ -49,9 +49,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
               children: [
                 Checkbox(
                   value: widget.checkbox,
-                  onChanged: (value) {
-                    setState(() => widget.checkbox = value ?? false);
-                  },
+                  onChanged: (value) => _setStateCheckBox(value ?? false),
                 ),
                 Expanded(
                   child: Text.rich(
@@ -59,23 +57,35 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                       children: [
                         WidgetSpan(
                           child: InkWell(
-                              child: Text(l10n.acceptedTermsOfUsePrivacyPolicyMessage,
-                                  style: ApplicationTypography.poppinsMediumLightGray02(14))),
+                            child: Text(
+                              l10n.acceptedTermsOfUsePrivacyPolicyMessage,
+                              style: ApplicationTypography.poppinsMediumLightGray02(14),
+                            ),
+                          ),
                         ),
                         WidgetSpan(
                           child: InkWell(
-                              onTap: () => openTermOfUser(Constants.TermsOfUse),
-                              child: Text(l10n.termsOfUseMessage,
-                                  style: ApplicationTypography.poppinsSemiBold(14, ApplicationColors.baseBlue02))),
+                            onTap: () => _openTermOfUser(Constants.termsOfUse),
+                            child: Text(
+                              l10n.termsOfUseMessage,
+                              style: ApplicationTypography.poppinsSemiBold(14, ApplicationColors.baseBlue02),
+                            ),
+                          ),
                         ),
                         WidgetSpan(
-                          child: Text(' e ', style: ApplicationTypography.poppinsMediumLightGray02(14)),
+                          child: Text(
+                            l10n.and,
+                            style: ApplicationTypography.poppinsMediumLightGray02(14),
+                          ),
                         ),
                         WidgetSpan(
                           child: InkWell(
-                              onTap: () => openTermOfUser(Constants.privacyPolicy),
-                              child: Text(l10n.privacyPolicy,
-                                  style: ApplicationTypography.poppinsSemiBold(14, ApplicationColors.baseBlue02))),
+                            onTap: () => _openTermOfUser(Constants.privacyPolicy),
+                            child: Text(
+                              l10n.privacyPolicy,
+                              style: ApplicationTypography.poppinsSemiBold(14, ApplicationColors.baseBlue02),
+                            ),
+                          ),
                         )
                       ],
                     ),
@@ -86,7 +96,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
             const SizedBox(height: 18),
             RoundedButton(
               label: l10n.toAcceptLabel,
-              disabled: validateCheckBox(widget.checkbox),
+              disabled: _validateCheckBox(widget.checkbox),
               onPressed: () => Navigator.pop(context, true),
             ),
             const SizedBox(height: 8)
@@ -96,12 +106,16 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
     );
   }
 
-  bool validateCheckBox(bool check) {
+  bool _validateCheckBox(bool check) {
     if (check) return false;
     return true;
   }
 
-  void openTermOfUser(String url) {
+  void _openTermOfUser(String url) {
     LaunchUrl.launchInBrowser(url);
+  }
+
+  void _setStateCheckBox(bool value) {
+    setState(() => widget.checkbox = value);
   }
 }

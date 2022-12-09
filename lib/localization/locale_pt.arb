@@ -117,6 +117,7 @@
   "termsOfUsePrivacyPolicyTitle" : "Termos de uso e política de privacidade",
   "acceptedTermsOfUsePrivacyPolicyMessage" : "Li e estou de acordo com os ",
 
+  "and" : " e ",
   "informEmailMessage" : "Informe um e-mail",
   "areYouSureMessage" : "Você tem certeza?",
   "informNameInputError" : "Informe um nome", 
