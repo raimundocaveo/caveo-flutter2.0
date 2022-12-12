@@ -74,7 +74,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                         ),
                         WidgetSpan(
                           child: Text(
-                            l10n.and,
+                            l10n.andConnective,
                             style: ApplicationTypography.poppinsMediumLightGray02(14),
                           ),
                         ),
