@@ -15,7 +15,7 @@ import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
 import '../../features/monthly_report/monthly_report_factory.dart';
-import '../../features/onboarding/onboarding_view.dart';
+import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
@@ -100,7 +100,7 @@ class MobileRouter {
       return ProfilePage(data: data);
     },
 
-    '/onboarding': (context) => const OnboardingView(),
+    OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
 
     '/home': (_) => const MainView(),
 

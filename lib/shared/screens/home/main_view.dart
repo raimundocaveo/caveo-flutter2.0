@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
-import '../../../features/onboarding/onboarding_view.dart';
+import '../../../features/onboarding/onboarding_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
+import '../../../support/components/helper_button.dart';
 import '../../../support/styles/application_colors.dart';
+import '../../../support/utils/localize.dart';
 import '../../../support/utils/subscription_manage.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
@@ -31,12 +33,15 @@ class MainView extends StatefulWidget {
 }
 
 class MainViewState extends State<MainView> with TickerProviderStateMixin {
-  PageController controller = PageController();
-  late StatefulWidget billingChartWidget;
-  late StatefulWidget barChartWidget;
-
   late Future<Myself> data;
-  int currentIndex = 0;
+  late StatefulWidget barChartWidget;
+  late StatefulWidget billingChartWidget;
+
+  final controller = PageController();
+  final _l10n = Localize.instance.l10n;
+
+  int _currentIndex = 0;
+  bool _hasDocuments = false;
 
   @override
   void initState() {
@@ -45,60 +50,36 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     billingChartWidget = BillingChartFactory.billingChart();
     barChartWidget = BillingChartFactory.barChart();
     _checkNotifications();
-    _verifyDocument();
+    _verifyDocument(data);
     super.initState();
   }
 
-  Future<void> _verifyDocument() async {
-    final storage = context.read<StorageService>();
-    final hasCompany = await CheckFunctions.checkHasCompany(context);
+  Widget get _documentButtonWidget {
+    if (!_hasDocuments) return Container();
 
-    await storage.getValue(key: 'document_collected').then((value) {
-      final hasCollected = value ?? false;
-
-      if (!hasCompany) {
-        if (!hasCollected) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const OnboardingView()));
-        }
-      }
-    });
+    return HelperButton(
+      label: _l10n.completeRegistrationMessage,
+      onTap: _goToOnboarding,
+    );
   }
 
-  void _initializeFirebaseMessaging() {
-    Provider.of<CloudMessagingService>(context, listen: false).initialize(context);
-  }
-
-  void _checkNotifications() {
-    Provider.of<NotificationService>(context, listen: false).checkForNotifications();
-  }
-
-  Widget buildIndicatorRow() {
+  Widget get _indicatorChartWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: <Widget>[
         PageIndicator(
           positionIndex: 0,
-          currentIndex: currentIndex,
+          currentIndex: _currentIndex,
         ),
         const SizedBox(
           width: 8.0,
         ),
         PageIndicator(
           positionIndex: 1,
-          currentIndex: currentIndex,
+          currentIndex: _currentIndex,
         ),
       ],
     );
-  }
-
-  Widget _buildPaginator() {
-    return buildIndicatorRow();
-  }
-
-  void onChangedFunction(int index) {
-    setState(() {
-      currentIndex = index;
-    });
   }
 
   @override
@@ -136,7 +117,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     CheckFunctions.logoutUserIfNotAuthenticated(context);
                   },
                 ),
-                const SizedBox(height: 20.0),
+                const SizedBox(height: 20),
+                _documentButtonWidget,
                 Expanded(
                   child: Card(
                     clipBehavior: Clip.hardEdge,
@@ -145,7 +127,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     ),
                     child: PageView(
                       controller: controller,
-                      onPageChanged: onChangedFunction,
+                      onPageChanged: _onChangedFunction,
                       children: [
                         billingChartWidget,
                         barChartWidget,
@@ -154,7 +136,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   ),
                 ),
                 const SizedBox(height: 4),
-                _buildPaginator(),
+                _indicatorChartWidget,
                 const SizedBox(height: 30),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -210,5 +192,50 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         ],
       ),
     );
+  }
+
+  Future<void> _verifyDocument(Future<Myself> user) async {
+    await user.then((value) async {
+      final enterprise = value.enterprises ?? [];
+      if (enterprise.isEmpty) {
+        final storage = context.read<StorageService>();
+
+        await storage.getValue(key: 'document_collected').then((value) {
+          final hasCollected = value ?? false;
+
+          if (!hasCollected) {
+            setState(() {
+              _hasDocuments = true;
+            });
+
+            _goToOnboarding();
+          }
+        });
+      }
+    });
+  }
+
+  void _onChangedFunction(int index) {
+    setState(() {
+      _currentIndex = index;
+    });
+  }
+
+  void _goToOnboarding() {
+    Navigator.pushNamed(context, OnboardingFactory.onboardingRoute).then((value) {
+      if (value as bool) {
+        setState(() {
+          _hasDocuments = false;
+        });
+      }
+    });
+  }
+
+  void _initializeFirebaseMessaging() {
+    Provider.of<CloudMessagingService>(context, listen: false).initialize(context);
+  }
+
+  void _checkNotifications() {
+    Provider.of<NotificationService>(context, listen: false).checkForNotifications();
   }
 }

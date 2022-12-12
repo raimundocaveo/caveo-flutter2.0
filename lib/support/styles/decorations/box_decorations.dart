@@ -35,4 +35,19 @@ class BoxDecorationApp {
     borderRadius: BorderRadius.all(Radius.circular(6)),
     color: ApplicationColors.whiteDown,
   );
+
+  static BoxDecoration topBottomGradient() {
+    return const BoxDecoration(
+      gradient: LinearGradient(
+        stops: [0.5, 1.0],
+        end: Alignment.topRight,
+        begin: Alignment.bottomLeft,
+        colors: [
+          ApplicationColors.greenMainButton01,
+          ApplicationColors.greenMainButton02,
+        ],
+      ),
+      borderRadius: BorderRadius.all(Radius.circular(8)),
+    );
+  }
 }
