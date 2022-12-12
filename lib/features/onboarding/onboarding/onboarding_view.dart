@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:provider/provider.dart';
 
-import '../../shared/services/storage_service.dart';
-import '../../shared/utils/gradients.dart';
-import '../../support/utils/localize.dart';
+import '../../../shared/utils/gradients.dart';
+import '../../../support/utils/localize.dart';
+
+abstract class OnboardingViewModelProtocol {
+  Future<bool> didTapPreviousStep();
+  void checkUrl(InAppWebViewController controller, Uri? uri);
+}
 
 // POC Production
-class OnboardingView extends StatelessWidget {
-  const OnboardingView({super.key});
+class OnboardingView<ViewModel extends OnboardingViewModelProtocol> extends StatelessWidget {
+  final ViewModel viewModel;
+
+  const OnboardingView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -22,21 +27,12 @@ class OnboardingView extends StatelessWidget {
         ),
       ),
       body: WillPopScope(
-        onWillPop: () async {
-          Navigator.pop<bool>(context, false);
-          return true;
-        },
+        onWillPop: viewModel.didTapPreviousStep,
         child: InAppWebView(
           initialUrlRequest: URLRequest(
             url: Uri.https('vqgoa3u5t30.typeform.com', 'entregadocs'),
           ),
-          onPageCommitVisible: (con, uri) {
-            if (uri.toString().contains('https://www.caveo.com.br/')) {
-              final storage = Provider.of<StorageService>(context, listen: false);
-              storage.setValue(key: 'document_collected', value: true);
-              Navigator.pop<bool>(context, true);
-            }
-          },
+          onPageCommitVisible: viewModel.checkUrl,
           initialOptions: InAppWebViewGroupOptions(
             crossPlatform: InAppWebViewOptions(
               mediaPlaybackRequiresUserGesture: false,

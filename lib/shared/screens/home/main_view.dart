@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
-import '../../../features/onboarding/onboarding_view.dart';
+import '../../../features/onboarding/onboarding_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/components/helper_button.dart';
@@ -222,8 +222,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   void _goToOnboarding() {
-    Navigator.push(context, MaterialPageRoute(builder: (_) => const OnboardingView())).then((value) {
-      if (value) {
+    Navigator.pushNamed(context, OnboardingFactory.onboardingRoute).then((value) {
+      if (value as bool) {
         setState(() {
           _hasDocuments = false;
         });

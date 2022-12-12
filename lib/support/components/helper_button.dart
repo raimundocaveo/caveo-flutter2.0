@@ -3,6 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
+import '../styles/decorations/box_decorations.dart';
 
 class HelperButton extends StatelessWidget {
   final String label;
@@ -17,18 +18,7 @@ class HelperButton extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 20),
         height: 56,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            stops: [0.5, 1.0],
-            end: Alignment.topRight,
-            begin: Alignment.bottomLeft,
-            colors: [
-              ApplicationColors.greenMainButton01,
-              ApplicationColors.greenMainButton02,
-            ],
-          ),
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-        ),
+        decoration: BoxDecorationApp.topBottomGradient(),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [

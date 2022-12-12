@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../features/menu/signature/signature_view_controller.dart';
-import '../../../features/onboarding/onboarding_view.dart';
+import '../../../features/onboarding/onboarding_factory.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/enums/nav_client_flow.dart';
@@ -193,7 +193,7 @@ class _ProfilePageState extends State<ProfilePage> {
       case Menu.documentCollection:
         await EventTrigger.triggerEvent(event: Event.visualizou_coleta_documentos);
 
-        await Navigator.push(context, MaterialPageRoute(builder: (context) => const OnboardingView()));
+        await Navigator.pushNamed(context, OnboardingFactory.onboardingRoute);
         break;
     }
   }

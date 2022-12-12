@@ -126,7 +126,7 @@ class BillingChartView extends StatelessWidget {
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Image(image: AssetImage(Constants.imCardPath)),
+                Image.asset(Constants.imCardPath),
                 const SizedBox(height: 20),
                 BillingDescriptionAnimated(
                   amount: viewModel.getAmount,

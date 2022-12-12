@@ -1,5 +1,6 @@
 class Constants {
   static const String playStore = 'market://details?id=br.com.caveo.app';
+  static const String caveoUrl = 'https://www.caveo.com.br/';
   static const String appStore = 'itms-apps://apps.apple.com/us/app/caveo/id1581351235';
 
   static const int maxCharacterTextField = 1000;
