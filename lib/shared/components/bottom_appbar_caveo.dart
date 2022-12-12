@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../features/monthly_report/monthly_report_factory.dart';
 import '../../support/styles/application_colors.dart';
@@ -7,7 +6,8 @@ import '../../support/styles/application_typography.dart';
 import '../../support/utils/event_trigger.dart';
 import '../../support/utils/subscription_manage.dart';
 import '../icons/caveo_icons_icons.dart';
-import '../services/auth_service.dart';
+import '../screens/forms/empresa/empresa_form.dart';
+import '../utils/check_function.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {
   final bool setMain;
@@ -64,14 +64,13 @@ class BottomAppBarCaveo extends StatelessWidget {
               onPressed: () async {
                 await EventTrigger.triggerEvent(event: Event.visualizou_balanco_mensal);
                 SubscriptionManage.stepPage(context);
-                final authService = Provider.of<AuthService>(context, listen: false);
-                final mySelf = await authService.myself();
+                final checkHasCompany = await CheckFunctions.checkHasCompany(context);
 
-                await Navigator.pushNamed(
-                  context,
-                  MonthlyReportFactory.route,
-                  arguments: mySelf.balanceOfTheMonthPdf,
-                );
+                if (!checkHasCompany) {
+                  await Navigator.push(context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
+                } else {
+                  await Navigator.pushNamed(context, MonthlyReportFactory.route);
+                }
               },
               disabledTextColor: Colors.black12,
               child: Padding(
