@@ -9,11 +9,12 @@ class Myself extends Model {
   String? phone;
   String? avatarUrl;
   int? pendingTaxes;
+  int? cadastralStatus;
+  String? userDocument;
+  bool? acceptedTermsOfUse;
   List<Empresa>? enterprises;
   String? balanceOfTheMonthPdf;
-  String? userDocument;
   String? urlPdfCadastralStatus;
-  int? cadastralStatus;
 
   Myself({
     this.name,
@@ -21,6 +22,7 @@ class Myself extends Model {
     this.crm,
     this.phone,
     this.avatarUrl,
+    this.acceptedTermsOfUse,
     this.pendingTaxes,
     this.enterprises,
     this.balanceOfTheMonthPdf,
@@ -38,8 +40,9 @@ class Myself extends Model {
     avatarUrl = json['avatar'];
     pendingTaxes = json['pendingTaxes'];
     userDocument = json['userDocument'];
-    balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     cadastralStatus = json['enterpriseOpeningProcess'];
+    balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
+    acceptedTermsOfUse = json['acceptedTermsOfUse'];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
   }
 
@@ -53,6 +56,7 @@ class Myself extends Model {
       'avatarUrl': avatarUrl,
       'pendingTaxes': pendingTaxes,
       'userDocument': userDocument,
+      'acceptedTermsOfUse': acceptedTermsOfUse,
       'enterprises': List<Map<String, dynamic>>.from(enterprises!.map((enterprise) => enterprise.toJson())),
     };
   }

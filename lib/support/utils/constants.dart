@@ -18,7 +18,11 @@ class Constants {
   static const String _svgImagesPath = 'assets/images/svg';
 
   //utils
+  static const String pathStaging = 'https://staging.caveo.jera.com.br';
   static const String mixPanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
+  static const String termsOfUse = '$linkPdf/Termos_de_Uso_CAVEO_Versao3_nov2022.pdf';
+  static const String linkPdf = 'https://staging.caveo.jera.com.br/termsOfUseAndPrivacyPolicies';
+  static const String privacyPolicy = '$linkPdf/Politica_de_Privacidade_CAVEO_Versao3_nov2022.pdf';
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
 
   //scripts

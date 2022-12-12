@@ -6,6 +6,7 @@ import '../../../features/onboarding/onboarding_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
 import '../../../support/components/helper_button.dart';
+import '../../../support/components/privacy_policy.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/subscription_manage.dart';
@@ -51,6 +52,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     barChartWidget = BillingChartFactory.barChart();
     _checkNotifications();
     _verifyDocument(data);
+    _verifyTermsOfUse(data);
     super.initState();
   }
 
@@ -237,5 +239,37 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
 
   void _checkNotifications() {
     Provider.of<NotificationService>(context, listen: false).checkForNotifications();
+  }
+
+  void _verifyTermsOfUse(Future<Myself> user) {
+    user.then((value) {
+      final accepted = value.acceptedTermsOfUse ?? false;
+
+      if (!accepted) {
+        Future.delayed(const Duration(seconds: 2), () {
+          showModalBottomSheet(
+              context: context,
+              enableDrag: false,
+              isDismissible: true,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(16),
+                  topRight: Radius.circular(16),
+                ),
+              ),
+              builder: (_) {
+                return WillPopScope(
+                  onWillPop: () async => false,
+                  child: PrivacyPolicy(
+                    icon: Icons.verified_user,
+                    title: Localize.instance.l10n.termsOfUsePrivacyPolicyTitle,
+                  ),
+                );
+              }).whenComplete(() {
+            Provider.of<AuthService>(context, listen: false).saveAcceptedTermsOfUse();
+          });
+        });
+      }
+    });
   }
 }
