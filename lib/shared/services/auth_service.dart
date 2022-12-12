@@ -184,9 +184,5 @@ class AuthService {
       headers: {'Authorization': accessToken},
     );
     final response = await client!.patch(request, '');
-
-    if (response.statusCode == 200) {
-      print(response.data);
-    }
   }
 }
