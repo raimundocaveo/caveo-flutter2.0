@@ -66,10 +66,10 @@ class BottomAppBarCaveo extends StatelessWidget {
                 SubscriptionManage.stepPage(context);
                 final checkHasCompany = await CheckFunctions.checkHasCompany(context);
 
-                if (!checkHasCompany) {
-                  await Navigator.push(context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
-                } else {
+                if (checkHasCompany) {
                   await Navigator.pushNamed(context, MonthlyReportFactory.route);
+                } else {
+                  await Navigator.push(context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
                 }
               },
               disabledTextColor: Colors.black12,
