@@ -203,7 +203,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       children: const [
                         Icon(Icons.camera_alt),
                         SizedBox(width: 10),
-                        Text('Camêra', style: ApplicationTypography.titleLogin),
+                        Text('Câmera', style: ApplicationTypography.titleLogin),
                       ],
                     ),
                   ),
