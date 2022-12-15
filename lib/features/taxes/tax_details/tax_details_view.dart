@@ -1,7 +1,10 @@
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/components/dots_separator.dart';
+import '../../../shared/components/gradient_button.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/icons/caveo_icons_icons.dart';
 import '../../../shared/utils/date_format_utils.dart';
@@ -17,8 +20,12 @@ import '../../../support/utils/localize.dart';
 abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   Tax get tax;
   bool get isLoading;
+  bool get isLoadingButton;
+
+  bool get hasOmieCash;
 
   void didTapPayTax();
+  void didTapLetsbank();
   void didTapCopyBillCode();
   void didTapReissueBillTicket();
   void didTapGenerateBillTicket();
@@ -51,12 +58,38 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
           side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
         ),
-        child: Text(l10n.confirmPayments),
+        child: const Text('Confirmar pagamento'),
       ),
     );
   }
 
-  Widget get _generateBillTicketWidget {
+  Widget get _letsbankButtonWidget {
+    final hasNotOmieCash = !widget.viewModel.hasOmieCash;
+    if (widget.viewModel.tax.status != TaxStatus.pending || hasNotOmieCash) return Container();
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: GradientButton(
+        startColor: Theme.of(context).primaryColor,
+        endColor: Theme.of(context).colorScheme.secondary,
+        borderRadius: BorderRadius.circular(32.0),
+        onPressed: widget.viewModel.didTapLetsbank,
+        child: labelButton,
+      ),
+    );
+  }
+
+  Widget get labelButton {
+    if (widget.viewModel.isLoadingButton) {
+      return FittedBox(
+        child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
+      );
+    }
+
+    return Text('Pagar com LetsBank', style: ApplicationTypography.segoeRegularWhite(17));
+  }
+
+  Widget get _ticketDownload {
     if (widget.viewModel.tax.status != TaxStatus.pending) return Container();
 
     return Padding(
@@ -71,20 +104,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
           side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
         ),
-        child: Text(l10n.generateTicket),
-      ),
-    );
-  }
-
-  Widget get _copyBillCodeWidget {
-    if (widget.viewModel.tax.status != TaxStatus.pending) return Container();
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: RoundedButton(
-        leftIcon: const Icon(Icons.copy),
-        label: l10n.copyBarcode,
-        onPressed: widget.viewModel.didTapCopyBillCode,
+        child: const Text('Download do boleto'),
       ),
     );
   }
@@ -112,8 +132,6 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        elevation: 0,
-        centerTitle: true,
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
@@ -145,21 +163,23 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
                     children: [
                       Expanded(
                         flex: 2,
-                        child: _buildInformations(context),
+                        child: SingleChildScrollView(
+                          child: _buildInformations(context),
+                        ),
                       ),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             const Spacer(flex: 4),
+                            _letsbankButtonWidget,
+                            const SizedBox(height: 8),
+                            const Spacer(),
                             _confirmPaymentWidget,
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 8),
                             const Spacer(),
-                            _generateBillTicketWidget,
-                            const SizedBox(height: 4),
-                            const Spacer(),
-                            _copyBillCodeWidget,
-                            const SizedBox(height: 4),
+                            _ticketDownload,
+                            const SizedBox(height: 8),
                             const Spacer(),
                             _reissueBillTicketWidget,
                             const SizedBox(height: 20),
@@ -205,6 +225,13 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
   }
 
   Widget _buildBillTicketLine() {
+    return Text(
+      widget.viewModel.tax.billCode,
+      style: ApplicationTypography.labelReviewResult,
+    );
+  }
+
+  Widget _buildCopyBillTicketLine() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       child: Column(
@@ -226,9 +253,52 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
               ),
             ],
           ),
-          Text(
-            widget.viewModel.tax.billCode,
-            style: ApplicationTypography.labelReviewResult,
+          const SizedBox(height: 16),
+          DottedBorder(
+            color: ApplicationColors.baseBlue01,
+            dashPattern: const [8, 4],
+            borderType: BorderType.RRect,
+            radius: const Radius.circular(18),
+            child: ClipRRect(
+              borderRadius: const BorderRadius.all(Radius.circular(18)),
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: Color(0xffE5EAF2),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Text(
+                              widget.viewModel.tax.billCode,
+                              style: ApplicationTypography.poppinsSemiBold(14, ApplicationColors.baseBlue01),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              '*Copie aqui e pague no seu banco.',
+                              style: ApplicationTypography.poppinsSemiBold(10, ApplicationColors.baseBlue01),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: widget.viewModel.didTapCopyBillCode,
+                        icon: const Icon(
+                          Icons.copy,
+                          color: ApplicationColors.baseBlue01,
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -271,7 +341,13 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
     rows.add(_buildLine(icon: CaveoIcons.bank, title: l10n.issuer, value: widget.viewModel.tax.issuer));
     rows.add(_buildLine(icon: CaveoIcons.calendar, title: l10n.dueDate, value: deadline!));
 
-    rows.add(_buildBillTicketLine());
+    if (widget.viewModel.tax.billCode.isNotEmpty) {
+      if (widget.viewModel.tax.status != TaxStatus.pending) {
+        rows.add(_buildBillTicketLine());
+      } else {
+        rows.add(_buildCopyBillTicketLine());
+      }
+    }
 
     return Column(children: rows);
   }

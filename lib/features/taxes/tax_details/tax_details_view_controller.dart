@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/toast.dart';
+import '../../../support/components/finished.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../taxes_factory.dart';
 import 'tax_details_view.dart';
 
 abstract class TaxDetailsProtocol extends TaxDetailsViewModelProtocol {
   void Function()? onTapPayTax;
+  void Function(String idTax)? onTapLetsbank;
   void Function()? onTapCopyBillCode;
   void Function()? onTapReissueBillTicket;
   void Function()? onStartUpdateTaxesStatus;
+  void Function()? onSuccessLetsbank;
+  void Function(String error)? onFailureLetsbank;
   void Function()? onSuccessUpdateTaxesStatus;
   void Function()? onStartReissueTaxBillTicket;
   void Function()? onSuccessReissueTaxBillTicket;
@@ -58,6 +63,10 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
   }
 
   void _bind() {
+    widget.viewModel.onTapLetsbank = (idTax) {
+      Navigator.pushNamed(context, TaxesFactory.verificationRoute, arguments: idTax);
+    };
+
     widget.viewModel.onTapPayTax = () {
       showDefaultBottomSheet(
         iconPath: Constants.imgPaymentPath,
@@ -129,6 +138,48 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
         content: error,
         headTitle: l10n.tryAgainLater,
       );
+    };
+
+    widget.viewModel.onSuccessLetsbank = () {
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => Finished(
+              title: l10n.confirmPayments,
+              iconPath: Constants.imgPaymentPath,
+              message: 'Muito bem! Seu pagamento foi confirmado em nossa plataforma.',
+              labelButton: 'Ok ;)',
+              onTapButton: () {
+                final predicate = ModalRoute.withName(MonthTaxesViewController.route);
+
+                Navigator.of(context).popUntil(predicate);
+              },
+            ),
+          ),
+        );
+      }
+    };
+
+    widget.viewModel.onFailureLetsbank = (error) {
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => Finished(
+              title: 'Erro no pagamento',
+              iconPath: Constants.icRedClosePath,
+              message: error,
+              labelButton: 'Tentar novamente',
+              onTapButton: () {
+                final predicate = ModalRoute.withName(MonthTaxesViewController.route);
+
+                Navigator.of(context).popUntil(predicate);
+              },
+            ),
+          ),
+        );
+      }
     };
   }
 
