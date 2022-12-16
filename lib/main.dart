@@ -8,13 +8,14 @@ import 'package:flutter_uxcam/flutter_uxcam.dart';
 
 import 'firebase_options.dart';
 import 'shared/app_module.dart';
+import 'support/utils/constants.dart';
 
 void main() async {
   await runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
     await Firebase.initializeApp(name: 'caveo', options: DefaultFirebaseOptions.currentPlatform);
     await FlutterUxcam.optIntoSchematicRecordings();
-    await FlutterUxcam.startWithKey('77o5vgty6eq9mst');
+    await FlutterUxcam.startWithKey(Constants.uxCamKey);
 
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
     if (kDebugMode) await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false);

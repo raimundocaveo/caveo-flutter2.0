@@ -62,5 +62,7 @@
 	<string>Para atualizar sua foto de perfil, conceda o acesso a sua câmera.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Post videos to profile</string>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>Need location when in use</string>
 </dict>
 </plist>

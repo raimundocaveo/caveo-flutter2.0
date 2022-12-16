@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:location/location.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
@@ -38,6 +39,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   late StatefulWidget barChartWidget;
   late StatefulWidget billingChartWidget;
 
+  final location = Location();
   final controller = PageController();
   final _l10n = Localize.instance.l10n;
 
@@ -53,7 +55,26 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     _checkNotifications();
     _verifyDocument(data);
     _verifyTermsOfUse(data);
+    _initLocationService();
     super.initState();
+  }
+
+  Future<void> _initLocationService() async {
+    final location = Location();
+    var permission = await location.hasPermission();
+
+    if (!await location.serviceEnabled()) {
+      if (!await location.requestService()) {
+        return;
+      }
+    }
+
+    if (permission == PermissionStatus.denied) {
+      permission = await location.requestPermission();
+      if (permission != PermissionStatus.granted) {
+        return;
+      }
+    }
   }
 
   Widget get _documentButtonWidget {
