@@ -39,7 +39,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   late StatefulWidget barChartWidget;
   late StatefulWidget billingChartWidget;
 
-  final location = Location();
   final controller = PageController();
   final _l10n = Localize.instance.l10n;
 
