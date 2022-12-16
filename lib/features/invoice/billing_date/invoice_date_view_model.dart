@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import '../../../shared/models/fatura_model.dart';
 import '../models/args_invoice_date.dart';
 import 'invoice_date_view_controller.dart';
@@ -31,6 +33,8 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
     _date = date;
 
     argumentsInvoiceDate.invoice.expectedDate = _date.toIso8601String();
+
+    ChangeNotifier();
   }
 
   @override
@@ -49,7 +53,9 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
     if (date == null) {
       changeStatus(DateMode.now);
       changeDateBilling(DateTime.now());
+    } else {
+      changeDateBilling(date);
+      changeStatus(DateMode.future);
     }
-    changeDateBilling(date!);
   }
 }

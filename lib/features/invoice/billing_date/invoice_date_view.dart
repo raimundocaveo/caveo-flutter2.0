@@ -67,7 +67,6 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                           value: DateMode.future,
                           groupValue: viewModel.radioState,
                           onChanged: (dateMode) async {
-                            viewModel.changeStatus(dateMode!);
                             await _showPicker(context).then((date) => viewModel.verifyNullDatePicker(date));
                           },
                         )
