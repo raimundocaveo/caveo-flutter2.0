@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:location/location.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
@@ -53,7 +54,17 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     _checkNotifications();
     _verifyDocument(data);
     _verifyTermsOfUse(data);
+    _initLocationService();
     super.initState();
+  }
+
+  Future<void> _initLocationService() async {
+    final location = Location();
+    var permission = await location.hasPermission();
+
+    if (permission == PermissionStatus.denied) {
+      permission = await location.requestPermission();
+    }
   }
 
   Widget get _documentButtonWidget {

@@ -108,8 +108,8 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
     );
   }
 
-  void _confirmTipoServico(DateTime datetime) {
-    widget.servico!.data = datetime.toUtc().toIso8601String();
+  void _confirmTipoServico(DateTime date) {
+    widget.servico?.data = DateTime(date.year, date.month, date.day).toIso8601String();
     Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoClienteForm(servico: widget.servico)));
   }
 
