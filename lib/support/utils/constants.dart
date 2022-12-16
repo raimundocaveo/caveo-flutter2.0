@@ -19,8 +19,8 @@ class Constants {
 
   //utils
   static const String pathStaging = 'https://staging.caveo.jera.com.br';
-  static const String mixPanelToken = '77o5vgty6eq9mst';
-  static const String uxCamKey = '7c7168e6bc1b88aefbe3af5f7ceb2622';
+  static const String mixPanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
+  static const String uxCamKey = '77o5vgty6eq9mst';
 
   static const String termsOfUse = '$linkPdf/Termos_de_Uso_CAVEO_Versao3_nov2022.pdf';
   static const String linkPdf = 'https://staging.caveo.jera.com.br/termsOfUseAndPrivacyPolicies';

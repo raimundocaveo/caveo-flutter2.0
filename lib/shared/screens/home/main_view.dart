@@ -63,12 +63,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     final location = Location();
     var permission = await location.hasPermission();
 
-    if (!await location.serviceEnabled()) {
-      if (!await location.requestService()) {
-        return;
-      }
-    }
-
     if (permission == PermissionStatus.denied) {
       permission = await location.requestPermission();
       if (permission != PermissionStatus.granted) {
