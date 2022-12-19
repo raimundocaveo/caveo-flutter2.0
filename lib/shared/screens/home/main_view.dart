@@ -248,7 +248,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   void _initializeFirebaseMessaging() {
-    Provider.of<PushNotification>(context, listen: false).init(context);
+    Provider.of<PushNotification>(context, listen: false).init();
+    Provider.of<PushNotification>(context, listen: false).saveToken(context);
   }
 
   void _verifyTermsOfUse(Future<Myself> user) {

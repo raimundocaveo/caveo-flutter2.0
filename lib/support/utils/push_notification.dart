@@ -14,8 +14,7 @@ import 'mobile_router.dart';
 class PushNotification {
   final messaging = FirebaseMessaging.instance;
 
-  Future<void> init(BuildContext context) async {
-    await _saveToken(context);
+  Future<void> init() async {
     await _configureTerminated();
     await _configureForeground();
     await _configureBackground();
@@ -26,7 +25,7 @@ class PushNotification {
     return settings.authorizationStatus == AuthorizationStatus.authorized;
   }
 
-  Future<void> _saveToken(BuildContext context) async {
+  Future<void> saveToken(BuildContext context) async {
     if (await _isAuthorized) {
       await messaging.getToken().then((token) {
         Provider.of<AuthService>(context, listen: false).registerDeviceTokenFirebase(token ?? '');
