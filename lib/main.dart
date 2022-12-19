@@ -14,8 +14,11 @@ void main() async {
   await runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
     await Firebase.initializeApp(name: 'caveo', options: DefaultFirebaseOptions.currentPlatform);
-    await FlutterUxcam.optIntoSchematicRecordings();
-    await FlutterUxcam.startWithKey(Constants.uxCamKey);
+
+    if (!kDebugMode) {
+      await FlutterUxcam.optIntoSchematicRecordings();
+      await FlutterUxcam.startWithKey(Constants.uxCamKey);
+    }
 
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
     if (kDebugMode) await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false);

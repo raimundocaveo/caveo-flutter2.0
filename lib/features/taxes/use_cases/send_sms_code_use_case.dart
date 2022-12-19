@@ -1,8 +1,8 @@
 import '../../../api/routes/taxes_routes.dart';
 import '../../../models/server_error.dart';
 
+typedef Success = void Function();
 typedef Failure = void Function(ServerError error);
-typedef Success = void Function(String test);
 
 abstract class SendSmsCodeUseCaseProtocol {
   void execute({required String id, required String code, Success success, Failure failure});
@@ -18,11 +18,9 @@ class SendSmsCodeUseCase extends SendSmsCodeUseCaseProtocol {
     routes.codeVerification(
       id: id,
       code: code,
-      success: (result) {
+      success: (_) {
         try {
-          const monthTaxes = 'test-Use-Case';
-
-          success?.call(monthTaxes);
+          success?.call();
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }

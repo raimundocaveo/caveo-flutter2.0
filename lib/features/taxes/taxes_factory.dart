@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../api/routes/taxes_routes.dart';
+import '../../support/utils/localize.dart';
 import 'letsbank_verification/letsbank_verification_view_controller.dart';
 import 'letsbank_verification/letsbank_verification_view_model.dart';
 import 'month_taxes/month_taxes_view_controller.dart';
@@ -64,9 +65,11 @@ class TaxesFactory {
 
   static StatefulWidget letsbankVerification(String id) {
     final routes = TaxesRoutes();
+    final l10n = Localize.instance.l10n;
     final sendSmsCodeUseCase = SendSmsCodeUseCase(routes: routes);
     final viewModel = LetsbankVerificationViewModel(
       idTax: id,
+      l10n: l10n,
       sendSmsCodeUseCase: sendSmsCodeUseCase,
     );
 

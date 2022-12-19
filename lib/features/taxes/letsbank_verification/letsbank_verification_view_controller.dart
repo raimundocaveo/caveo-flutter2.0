@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import 'letsbank_verification_view.dart';
 
 abstract class LetsbankVerificationProtocol extends LetsbankVerificationViewModelProtocol {
-  void Function()? onTapConfirm;
-  void Function()? onSuccessPayment;
+  void Function(String error)? onFailurePatch;
 }
 
 class LetsbankVerificationViewController<ViewModel extends LetsbankVerificationProtocol> extends StatefulWidget {
@@ -19,30 +19,28 @@ class LetsbankVerificationViewController<ViewModel extends LetsbankVerificationP
 }
 
 class _LetsbankVerificationViewControllerState extends State<LetsbankVerificationViewController> {
-  final bool _isLoading = false;
-
-  final l10n = Localize.instance.l10n;
+  final _l10n = Localize.instance.l10n;
 
   @override
   void initState() {
-    super.initState();
     _bind();
+    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_isLoading) {
-      return const LoadingPlaceholder(isWithScaffold: true);
-    }
-
     return LetsbankVerificationView(viewModel: widget.viewModel);
   }
 
   void _bind() {
-    widget.viewModel.onTapConfirm = () {
-      // if (mounted) setState(() => _isLoading = true);
+    widget.viewModel.onFailurePatch = (error) {
+      showDefaultBottomSheet(
+        message: error,
+        iconPath: Constants.icRedClosePath,
+        title: _l10n.failureToSendCodeMessage,
+        onTapConfirmButton: () {},
+        onTapCancelButton: () {},
+      );
     };
-
-    widget.viewModel.onSuccessPayment = () {};
   }
 }

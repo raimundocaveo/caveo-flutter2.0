@@ -94,7 +94,7 @@ class MobileRouter {
     },
 
     TaxesFactory.verificationRoute: (context) {
-      final id = ModalRoute.of(context)!.settings.arguments as String;
+      final id = ModalRoute.of(context)?.settings.arguments as String;
 
       return TaxesFactory.letsbankVerification(id);
     },

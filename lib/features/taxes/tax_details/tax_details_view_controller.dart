@@ -13,12 +13,12 @@ import 'tax_details_view.dart';
 
 abstract class TaxDetailsProtocol extends TaxDetailsViewModelProtocol {
   void Function()? onTapPayTax;
-  void Function(String idTax)? onTapLetsbank;
   void Function()? onTapCopyBillCode;
   void Function()? onTapReissueBillTicket;
   void Function()? onStartUpdateTaxesStatus;
-  void Function()? onSuccessLetsbank;
+  void Function(String idTax)? onTapLetsbank;
   void Function(String error)? onFailureLetsbank;
+  void Function(String message)? onSuccessLetsbank;
   void Function()? onSuccessUpdateTaxesStatus;
   void Function()? onStartReissueTaxBillTicket;
   void Function()? onSuccessReissueTaxBillTicket;
@@ -26,9 +26,8 @@ abstract class TaxDetailsProtocol extends TaxDetailsViewModelProtocol {
   void Function(String error)? onFailureUpdateTaxesStatus;
   void Function(String error)? onFailureReissueTaxBillTicket;
 
-  void didTapConfirmPayTax();
   void getTaxesById();
-
+  void didTapConfirmPayTax();
   void didTapConfirmReissueTaxBillTicket();
 }
 
@@ -43,8 +42,8 @@ class TaxDetailsViewController<ViewModel extends TaxDetailsProtocol> extends Sta
 }
 
 class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
-  final l10n = Localize.instance.l10n;
   bool _isLoading = false;
+  final _l10n = Localize.instance.l10n;
 
   @override
   void initState() {
@@ -70,8 +69,8 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     widget.viewModel.onTapPayTax = () {
       showDefaultBottomSheet(
         iconPath: Constants.imgPaymentPath,
-        title: l10n.confirmPayments,
-        message: l10n.afterMarkingAPaymentYouCannotUndo,
+        title: _l10n.confirmPayments,
+        message: _l10n.afterMarkingAPaymentYouCannotUndo,
         onTapConfirmButton: _confirmPayTax,
         onTapCancelButton: _cancelPayTax,
       );
@@ -90,17 +89,17 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
     widget.viewModel.onTapCopyBillCode = () {
       ScaffoldMessenger.of(context).showSnackBar(
-        ToastAlerts.successMessage(message: l10n.copiedBarcode),
+        ToastAlerts.successMessage(message: _l10n.copiedBarcode),
       );
     };
 
     widget.viewModel.onTapReissueBillTicket = () {
       showDefaultBottomSheet(
         iconPath: Constants.imgLatePaymentPath,
-        title: l10n.issueNewTicket,
-        message: l10n.youWillReceiveTheNewTicket,
+        title: _l10n.issueNewTicket,
+        message: _l10n.youWillReceiveTheNewTicket,
         onTapConfirmButton: _confirmReissueBillTicket,
-        onTapCancelButton: _cancelReissueBillTicker,
+        onTapCancelButton: _cancelPayTax,
       );
     };
 
@@ -118,7 +117,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: _l10n.tryAgainLater,
       );
     };
 
@@ -136,25 +135,21 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: _l10n.tryAgainLater,
       );
     };
 
-    widget.viewModel.onSuccessLetsbank = () {
+    widget.viewModel.onSuccessLetsbank = (message) {
       if (mounted) {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => Finished(
-              title: l10n.confirmPayments,
-              iconPath: Constants.imgPaymentPath,
-              message: 'Muito bem! Seu pagamento foi confirmado em nossa plataforma.',
+            builder: (_) => Finished(
+              message: message,
               labelButton: 'Ok ;)',
-              onTapButton: () {
-                final predicate = ModalRoute.withName(MonthTaxesViewController.route);
-
-                Navigator.of(context).popUntil(predicate);
-              },
+              onTapButton: _popUntil,
+              title: _l10n.confirmPayments,
+              iconPath: Constants.imgPaymentPath,
             ),
           ),
         );
@@ -166,21 +161,22 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => Finished(
-              title: 'Erro no pagamento',
-              iconPath: Constants.icRedClosePath,
+            builder: (_) => Finished(
               message: error,
-              labelButton: 'Tentar novamente',
-              onTapButton: () {
-                final predicate = ModalRoute.withName(MonthTaxesViewController.route);
-
-                Navigator.of(context).popUntil(predicate);
-              },
+              onTapButton: _popUntil,
+              title: _l10n.paymentErrorTitle,
+              labelButton: _l10n.tryAgainLabel,
+              iconPath: Constants.icRedClosePath,
             ),
           ),
         );
       }
     };
+  }
+
+  void _popUntil() {
+    final predicate = ModalRoute.withName(MonthTaxesViewController.route);
+    Navigator.of(context).popUntil(predicate);
   }
 
   void _cancelPayTax() {
@@ -190,10 +186,6 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
   void _confirmPayTax() {
     Navigator.pop(context);
     widget.viewModel.didTapConfirmPayTax();
-  }
-
-  void _cancelReissueBillTicker() {
-    Navigator.pop(context);
   }
 
   void _confirmReissueBillTicket() {

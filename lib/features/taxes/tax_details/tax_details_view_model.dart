@@ -10,12 +10,12 @@ import 'tax_details_view_controller.dart';
 
 class TaxDetailsViewModel extends TaxDetailsProtocol {
   late Tax _tax;
-  late bool? _isLoading;
+  bool? _isLoading;
   bool? _isLoadingButton;
+  int _triedToPay = 0;
 
   final String idTax;
   final PayWithLetsbankUseCase payWithLetsbankUseCase;
-
   final GetTaxesByIdUseCaseProtocol getTaxesByIdUseCase;
   final UpdateTaxesStatusUseCaseProtocol updateTaxesStatusUseCase;
   final ReissueTaxBillTicketUseCaseProtocol reissueTaxBillTicketUseCase;
@@ -80,16 +80,6 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
     );
   }
 
-  void _changeLoadingStatus(bool isLoading) {
-    _isLoading = isLoading;
-    notifyListeners();
-  }
-
-  void _setLoadingButton(bool isLoading) {
-    _isLoadingButton = isLoading;
-    notifyListeners();
-  }
-
   @override
   void didTapConfirmPayTax() {
     onStartUpdateTaxesStatus?.call();
@@ -121,18 +111,34 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   @override
   void didTapLetsbank() {
     _setLoadingButton(true);
-    Future.delayed(const Duration(seconds: 1), () {
+    _triedToPay += 1;
+
+    Future.delayed(const Duration(seconds: 4), () {
       onTapLetsbank?.call(_tax.id.toString());
+      _setLoadingButton(false);
     });
 
-    payWithLetsbankUseCase.execute(
-      id: _tax.id.toString(),
-      failure: (error) {
-        onFailureLetsbank?.call(error.description);
-      },
-      success: (_) {
-        onSuccessLetsbank?.call();
-      },
-    );
+    if (_triedToPay == 1) {
+      payWithLetsbankUseCase.execute(
+        id: _tax.id.toString(),
+        success: (message) {
+          onSuccessLetsbank?.call(message);
+        },
+        failure: (error) {
+          _setLoadingButton(false);
+          onFailureLetsbank?.call(error.description);
+        },
+      );
+    }
+  }
+
+  void _changeLoadingStatus(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void _setLoadingButton(bool isLoading) {
+    _isLoadingButton = isLoading;
+    notifyListeners();
   }
 }

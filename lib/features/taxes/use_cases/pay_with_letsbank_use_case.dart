@@ -1,8 +1,8 @@
 import '../../../api/routes/taxes_routes.dart';
 import '../../../models/server_error.dart';
 
+typedef Success = void Function(String message);
 typedef Failure = void Function(ServerError error);
-typedef Success = void Function(String test);
 
 abstract class PayWithLetsbankUseCaseProtocol {
   void execute({required String id, Success success, Failure failure});
@@ -19,9 +19,7 @@ class PayWithLetsbankUseCase extends PayWithLetsbankUseCaseProtocol {
       id: id,
       success: (result) {
         try {
-          const monthTaxes = 'test-Use-Case';
-
-          success?.call(monthTaxes);
+          success?.call(result.response.data['message']);
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }

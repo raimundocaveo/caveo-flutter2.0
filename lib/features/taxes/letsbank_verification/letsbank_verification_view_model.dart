@@ -1,3 +1,5 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import '../use_cases/send_sms_code_use_case.dart';
 import 'letsbank_verification_view_controller.dart';
 
@@ -7,26 +9,40 @@ class LetsbankVerificationViewModel extends LetsbankVerificationProtocol {
   bool? _isLoading;
 
   final String idTax;
+  final Localization l10n;
   final SendSmsCodeUseCaseProtocol sendSmsCodeUseCase;
 
-  LetsbankVerificationViewModel({required this.idTax, required this.sendSmsCodeUseCase});
+  LetsbankVerificationViewModel({
+    required this.l10n,
+    required this.idTax,
+    required this.sendSmsCodeUseCase,
+  });
 
   @override
   bool get isLoading => _isLoading ?? false;
 
   @override
+  String? get errorTextCode => _errorTextCode;
+
+  @override
   void didTapConfirm() {
-    if (_isNotAValidForm) return;
+    if (_isNotAValidForm()) return;
 
     sendSmsCodeUseCase.execute(
       id: idTax,
       code: _code,
-      success: (_) {
+      success: () {
         _changeLoadingStatus(true);
-        onTapConfirm?.call();
       },
-      failure: (_) {},
+      failure: (error) {
+        onFailurePatch?.call(error.description);
+      },
     );
+  }
+
+  @override
+  void finishedCounterdown() {
+    //TODO : Add finishedCounterdown action
   }
 
   @override
@@ -34,37 +50,31 @@ class LetsbankVerificationViewModel extends LetsbankVerificationProtocol {
     _code = code;
   }
 
-  @override
-  String? get errorTextCode => _errorTextCode;
-
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
   }
 
-  void _validateForm() {
-    _errorTextCode = _validateCode;
-
-    notifyListeners();
-  }
-
-  String? get _validateCode {
+  String? _validateCode() {
     if (_code.isEmpty) {
-      return 'Insira o código';
+      return l10n.taxLetsbankCodeInputTitle;
     }
 
     if (_code.length != 8) {
-      return 'Seu código deve possuir 8 caracteres';
+      return l10n.taxSizeCodeInputHelper;
     }
   }
 
-  bool get _isNotAValidForm {
+  bool _isNotAValidForm() {
     _validateForm();
 
-    final validates = [
-      _errorTextCode ?? '',
-    ];
+    final validate = _errorTextCode ?? '';
 
-    return validates.join().isNotEmpty;
+    return validate.isNotEmpty;
+  }
+
+  void _validateForm() {
+    _errorTextCode = _validateCode();
+    notifyListeners();
   }
 }

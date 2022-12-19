@@ -1,22 +1,25 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:async';
 
-import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../shared/components/rounded_button.dart';
+import '../../../support/components/counterdown.dart';
 import '../../../support/components/default_scroll_view.dart';
+import '../../../support/placeholders/text_animation_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
 
 abstract class LetsbankVerificationViewModelProtocol with ChangeNotifier {
-  String? get errorTextCode;
-  void updateCode(String code);
-  void didTapConfirm();
   bool get isLoading;
+  String? get errorTextCode;
+
+  void didTapConfirm();
+  void finishedCounterdown();
+  void updateCode(String code);
 }
 
 class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelProtocol> extends StatelessWidget {
@@ -26,194 +29,96 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
-        title: const Text('Tributos'),
+        title: Text(l10n.taxes),
       ),
       body: AnimatedBuilder(
-          animation: viewModel,
-          builder: (context, snapshot) {
-            if (viewModel.isLoading) {
-              return Column(
+        animation: viewModel,
+        builder: (_, __) {
+          if (viewModel.isLoading) return const TextAnimationPlaceholder();
+
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: DefaultScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const SizedBox(
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        color: ApplicationColors.baseBlue01,
-                      ),
+                  const Spacer(),
+                  Align(child: SvgPicture.asset(Constants.icLockerPath)),
+                  const SizedBox(height: 40),
+                  Text(
+                    l10n.taxVerificationSmsMessage,
+                    textAlign: TextAlign.center,
+                    style: ApplicationTypography.poppinsSemiBold(
+                      18,
+                      ApplicationColors.darkGray,
                     ),
                   ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    height: 90,
-                    child: DefaultTextStyle(
-                      style: ApplicationTypography.poppinsSemiBold(22, ApplicationColors.baseBlue01),
-                      child: AnimatedTextKit(
-                        repeatForever: true,
-                        animatedTexts: [
-                          FadeAnimatedText('Quase lá...'),
-                          FadeAnimatedText('Estamos verificando...'),
-                          FadeAnimatedText('Aguarde...'),
-                          FadeAnimatedText('Pode levar alguns minutos...'),
-                        ],
+                  const SizedBox(height: 40),
+                  TextField(
+                    onChanged: viewModel.updateCode,
+                    decoration: InputDecoration(
+                      hintText: l10n.taxLetsbankCodeInputTitle,
+                      errorText: viewModel.errorTextCode,
+                      errorStyle: ApplicationTypography.poppinsRegular(
+                        14,
+                        ApplicationColors.lightRed,
                       ),
+                    ),
+                    style: ApplicationTypography.poppinsRegular(
+                      18,
+                      ApplicationColors.lightGray02,
                     ),
                   ),
-                ],
-              );
-            }
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: DefaultScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Spacer(),
-                    Align(
-                      child: SvgPicture.asset(Constants.icLockerPath),
-                    ),
-                    const SizedBox(height: 40),
-                    Text(
-                      'Digite o código enviado por SMS para aprovar sua movimentação',
-                      textAlign: TextAlign.center,
-                      style: ApplicationTypography.poppinsSemiBold(
-                        18,
-                        ApplicationColors.darkGray,
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-                    AnimatedBuilder(
-                      animation: viewModel,
-                      builder: (_, __) {
-                        return TextField(
-                          onChanged: viewModel.updateCode,
-                          decoration: InputDecoration(
-                            hintText: 'Insira o código aqui',
-                            errorStyle: ApplicationTypography.poppinsRegular(
+                  const SizedBox(height: 24),
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        WidgetSpan(
+                          child: Text(
+                            l10n.taxCodeExpirationMessage,
+                            style: ApplicationTypography.poppinsRegular(
                               14,
-                              ApplicationColors.lightRed,
+                              ApplicationColors.baseBlue01,
                             ),
-                            errorText: viewModel.errorTextCode,
                           ),
-                          style: ApplicationTypography.poppinsRegular(
-                            18,
-                            ApplicationColors.lightGray02,
+                        ),
+                        WidgetSpan(
+                          child: Counterdown(onFinishedTimer: viewModel.finishedCounterdown),
+                        ),
+                        WidgetSpan(
+                          child: Text(
+                            l10n.minutesLabel,
+                            style: ApplicationTypography.poppinsRegular(
+                              14,
+                              ApplicationColors.baseBlue01,
+                            ),
                           ),
-                        );
-                      },
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 24),
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          WidgetSpan(
-                            child: Text(
-                              '*Código expira em ',
-                              style: ApplicationTypography.poppinsRegular(
-                                14,
-                                ApplicationColors.baseBlue01,
-                              ),
-                            ),
-                          ),
-                          WidgetSpan(
-                            child: CounterDown(
-                              onTap: () {},
-                            ),
-                          ),
-                          WidgetSpan(
-                            child: Text(
-                              ' minutos',
-                              style: ApplicationTypography.poppinsRegular(
-                                14,
-                                ApplicationColors.baseBlue01,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Spacer(),
+                  SafeArea(
+                    child: RoundedButton(
+                      label: l10n.taxConfirmPaymentLabel,
+                      onPressed: viewModel.didTapConfirm,
                     ),
-                    const SizedBox(height: 12),
-                    const Spacer(),
-                    SafeArea(
-                      child: RoundedButton(
-                        label: 'Confirmar pagamento',
-                        onPressed: viewModel.didTapConfirm,
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 24),
+                ],
               ),
-            );
-          }),
-    );
-  }
-}
-
-class CounterDown extends StatefulWidget {
-  final VoidCallback onTap;
-
-  const CounterDown({
-    Key? key,
-    required this.onTap,
-  }) : super(key: key);
-
-  @override
-  State<CounterDown> createState() => _CounterDownState();
-}
-
-class _CounterDownState extends State<CounterDown> {
-  late Timer time;
-  var segundos = 59;
-  var count = 0;
-  var minutos = 4;
-
-  @override
-  void initState() {
-    counter();
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-
-    time.cancel();
-  }
-
-  void counter() {
-    time = Timer.periodic(const Duration(milliseconds: 1000), (timer) {
-      count += 1;
-      segundos = 60 - count;
-
-      setState(
-        () {
-          if (segundos == 0) {
-            minutos -= 1;
-            segundos = 0;
-            count = 0;
-          }
-          if (minutos == 0 && segundos == 0) {
-            count = 0;
-            dispose();
-          }
+            ),
+          );
         },
-      );
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      '$minutos:${segundos.toString().padLeft(2, '0')}',
-      style: ApplicationTypography.poppinsRegular(
-        14,
-        ApplicationColors.baseBlue01,
       ),
     );
   }
