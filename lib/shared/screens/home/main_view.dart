@@ -1,5 +1,6 @@
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/material.dart';
-import 'package:location/location.dart';
+import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
@@ -9,7 +10,9 @@ import '../../../support/components/gradient_text_button.dart';
 import '../../../support/components/helper_button.dart';
 import '../../../support/components/privacy_policy.dart';
 import '../../../support/styles/application_colors.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../../../support/utils/push_notification.dart';
 import '../../../support/utils/subscription_manage.dart';
 import '../../components/bottom_appbar_caveo.dart';
 import '../../components/floating_button_caveo.dart';
@@ -18,8 +21,6 @@ import '../../components/user_profile_widget.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/myself_model.dart';
 import '../../services/auth_service.dart';
-import '../../services/notification/cloud_messaging_service.dart';
-import '../../services/notification/notification_service.dart';
 import '../../services/storage_service.dart';
 import '../../utils/check_function.dart';
 import '../faturas/fatura_main.dart';
@@ -51,20 +52,10 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     data = Provider.of<AuthService>(context, listen: false).myself(force: true);
     billingChartWidget = BillingChartFactory.billingChart();
     barChartWidget = BillingChartFactory.barChart();
-    _checkNotifications();
     _verifyDocument(data);
     _verifyTermsOfUse(data);
-    _initLocationService();
+    _initUXCam();
     super.initState();
-  }
-
-  Future<void> _initLocationService() async {
-    final location = Location();
-    var permission = await location.hasPermission();
-
-    if (permission == PermissionStatus.denied) {
-      permission = await location.requestPermission();
-    }
   }
 
   Widget get _documentButtonWidget {
@@ -228,6 +219,18 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     });
   }
 
+  Future<void> _initUXCam() async {
+    final status = await AppTrackingTransparency.trackingAuthorizationStatus;
+
+    if (status == TrackingStatus.notDetermined) {
+      await AppTrackingTransparency.requestTrackingAuthorization();
+    }
+    if (status == TrackingStatus.authorized) {
+      await FlutterUxcam.optIntoSchematicRecordings();
+      await FlutterUxcam.startWithKey(Constants.uxCamKey);
+    }
+  }
+
   void _onChangedFunction(int index) {
     setState(() {
       _currentIndex = index;
@@ -245,11 +248,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   void _initializeFirebaseMessaging() {
-    Provider.of<CloudMessagingService>(context, listen: false).initialize(context);
-  }
-
-  void _checkNotifications() {
-    Provider.of<NotificationService>(context, listen: false).checkForNotifications();
+    Provider.of<PushNotification>(context, listen: false).init(context);
   }
 
   void _verifyTermsOfUse(Future<Myself> user) {
