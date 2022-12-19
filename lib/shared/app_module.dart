@@ -30,7 +30,7 @@ class AppModule extends StatelessWidget {
       providers: [
         Provider<ApiClient>(create: (_) => ApiClient()),
         Provider<StorageService>(create: (_) => StorageService()),
-        Provider<PushNotification>(create: (context) => PushNotification()),
+        Provider<PushNotification>(create: (_) => PushNotification()),
         ChangeNotifierProvider(create: (_) => AnalyticsFilterProvider()),
         ChangeNotifierProvider(create: (_) => HomeAppProvider()),
         Provider<AuthService>(create: (context) {

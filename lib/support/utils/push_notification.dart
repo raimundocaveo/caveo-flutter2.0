@@ -41,8 +41,7 @@ class PushNotification {
     if (await _isAuthorized) {
       FirebaseMessaging.onMessage.listen((message) {
         final notification = message.notification;
-        final android = message.notification!.android;
-        FlutterAppBadger.updateBadgeCount(1);
+        final android = message.notification?.android;
         if (notification != null && android != null) {
           LocalNotification().showLocalNotification(
             CustomNotificationModel(

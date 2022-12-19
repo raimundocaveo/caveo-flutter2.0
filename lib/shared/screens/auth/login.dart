@@ -306,11 +306,11 @@ class LoginState extends State<Login> {
                 onPressed: () async {
                   if (_recoveryFormKey.currentState!.validate() == true) {
                     final authService = Provider.of<AuthService>(context, listen: false);
-                    _recoveryFormKey.currentState!.save();
-                    await authService.passwordReset(recoveryController.text.trim()).then((value) {
+                    _recoveryFormKey.currentState?.save();
+                    await authService.passwordReset(recoveryController.text.trim()).then((hasEmail) {
                       Navigator.of(context).pop();
 
-                      if (value) {
+                      if (hasEmail) {
                         showDefaultDialog(
                           headTitle: l10n.almostThereTitle,
                           content: l10n.successPasswordRecoveryMessage,

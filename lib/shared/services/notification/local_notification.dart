@@ -15,7 +15,7 @@ class LocalNotification {
 
   void showLocalNotification(CustomNotificationModel notification) {
     localNotificationsPlugin.show(
-      notification.id!,
+      notification.id ?? 0,
       notification.title,
       notification.body,
       NotificationDetails(
