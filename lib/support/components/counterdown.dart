@@ -50,7 +50,7 @@ class _CounterdownState extends State<Counterdown> {
   void _initCounter() {
     var count = 0;
 
-    timer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
+    timer = Timer.periodic(const Duration(milliseconds: 1000), (timer) {
       count += 1;
       seconds = 60 - count;
 
