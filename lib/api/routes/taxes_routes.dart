@@ -7,6 +7,8 @@ abstract class TaxesRoutesProtocol {
   void updateTaxesStatus({required List<int> taxesIds, Success? success, Failure? failure});
   void getTaxesByMonth({required String year, required String month, Success? success, Failure? failure});
   void getTaxesById({required String id, Success? success, Failure? failure});
+  void putLetsBank({required String id, Success? success, Failure? failure});
+  void codeVerification({required String id, required String code, Success? success, Failure? failure});
 }
 
 class TaxesRoutes extends TaxesRoutesProtocol {
@@ -58,6 +60,27 @@ class TaxesRoutes extends TaxesRoutesProtocol {
     final endpoint = Endpoint(
       method: Method.get,
       path: '/tributos/$id',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void putLetsBank({required String id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.put,
+      path: '/tributos/pagar-letsbank/$id',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void codeVerification({required String id, required String code, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.patch,
+      data: {'omieSmsCode': code},
+      path: '/tributos/omie-sms-code/$id',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

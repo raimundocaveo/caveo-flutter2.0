@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/components/dots_separator.dart';
+import '../../../shared/components/gradient_button.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/icons/caveo_icons_icons.dart';
 import '../../../shared/utils/date_format_utils.dart';
+import '../../../support/components/copy_code_area.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -17,93 +20,92 @@ import '../../../support/utils/localize.dart';
 abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   Tax get tax;
   bool get isLoading;
+  bool get hasOmieCash;
+  bool get isLoadingButton;
 
   void didTapPayTax();
+  void didTapLetsbank();
   void didTapCopyBillCode();
   void didTapReissueBillTicket();
   void didTapGenerateBillTicket();
 }
 
-class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends StatefulWidget {
+class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
-  const TaxDetailsView({super.key, required this.viewModel});
+  TaxDetailsView({super.key, required this.viewModel});
 
-  @override
-  State<TaxDetailsView> createState() => _TaxDetailsViewState();
-}
-
-class _TaxDetailsViewState extends State<TaxDetailsView> {
   final l10n = Localize.instance.l10n;
 
   Widget get _confirmPaymentWidget {
-    if (widget.viewModel.tax.status != TaxStatus.pending) return Container();
+    if (viewModel.tax.status != TaxStatus.pending) return Container();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
-        onPressed: widget.viewModel.didTapPayTax,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: const Color.fromRGBO(0, 56, 151, 1),
-          fixedSize: const Size.fromHeight(50),
-          textStyle: ApplicationTypography.segoeSemiBold(17, Colors.black),
-          backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
-          side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
-          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
-        ),
-        child: Text(l10n.confirmPayments),
+        onPressed: viewModel.didTapPayTax,
+        child: Text(l10n.taxConfirmPaymentLabel),
       ),
     );
   }
 
-  Widget get _generateBillTicketWidget {
-    if (widget.viewModel.tax.status != TaxStatus.pending) return Container();
+  Widget get _letsbankButtonWidget {
+    final hasNotOmieCash = !viewModel.hasOmieCash;
+
+    if (viewModel.tax.status != TaxStatus.pending || hasNotOmieCash) return Container();
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: GradientButton(
+        startColor: ApplicationColors.baseBlue01,
+        endColor: ApplicationColors.baseBlue02,
+        borderRadius: BorderRadius.circular(32.0),
+        onPressed: viewModel.didTapLetsbank,
+        child: _labelButton,
+      ),
+    );
+  }
+
+  Widget get _labelButton {
+    if (viewModel.isLoadingButton) {
+      return FittedBox(
+        child: SpinKitThreeBounce(
+          size: 30,
+          color: Colors.white.withAlpha(100),
+        ),
+      );
+    }
+
+    return Text(l10n.taxPayLetsbankLabel, style: ApplicationTypography.segoeRegularWhite(17));
+  }
+
+  Widget get _ticketDownload {
+    if (viewModel.tax.status != TaxStatus.pending) return Container();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
-        onPressed: widget.viewModel.didTapGenerateBillTicket,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: const Color.fromRGBO(0, 56, 151, 1),
-          fixedSize: const Size.fromHeight(50),
-          textStyle: ApplicationTypography.segoeSemiBold(17, Colors.black),
-          backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
-          side: const BorderSide(color: Color.fromRGBO(0, 56, 151, 1)),
-          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
-        ),
-        child: Text(l10n.generateTicket),
-      ),
-    );
-  }
-
-  Widget get _copyBillCodeWidget {
-    if (widget.viewModel.tax.status != TaxStatus.pending) return Container();
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: RoundedButton(
-        leftIcon: const Icon(Icons.copy),
-        label: l10n.copyBarcode,
-        onPressed: widget.viewModel.didTapCopyBillCode,
+        onPressed: viewModel.didTapGenerateBillTicket,
+        child: Text(l10n.taxDownloadLabel),
       ),
     );
   }
 
   Widget get _reissueBillTicketWidget {
-    if (widget.viewModel.tax.status != TaxStatus.expired) return Container();
+    if (viewModel.tax.status != TaxStatus.expired) return Container();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: RoundedButton(
         label: _labelRoundedButton,
-        disabled: widget.viewModel.tax.reissue,
-        onPressed: widget.viewModel.didTapReissueBillTicket,
+        disabled: viewModel.tax.reissue,
+        onPressed: viewModel.didTapReissueBillTicket,
       ),
     );
   }
 
   String get _labelRoundedButton {
-    if (widget.viewModel.tax.reissue) return l10n.secondTicketSolicited;
+    if (viewModel.tax.reissue) return l10n.secondTicketSolicited;
 
     return l10n.requestNewTicket;
   }
@@ -112,8 +114,6 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        elevation: 0,
-        centerTitle: true,
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
@@ -138,28 +138,31 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
             child: Container(
               decoration: BoxDecorationApp.containerTopRounded,
               child: AnimatedBuilder(
-                animation: widget.viewModel,
+                animation: viewModel,
                 builder: (_, __) {
-                  if (widget.viewModel.isLoading) return const LoadingPlaceholder();
+                  if (viewModel.isLoading) return const LoadingPlaceholder();
+
                   return Column(
                     children: [
                       Expanded(
                         flex: 2,
-                        child: _buildInformations(context),
+                        child: SingleChildScrollView(
+                          child: _buildInformations(context),
+                        ),
                       ),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             const Spacer(flex: 4),
+                            _letsbankButtonWidget,
+                            const SizedBox(height: 8),
+                            const Spacer(),
                             _confirmPaymentWidget,
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 8),
                             const Spacer(),
-                            _generateBillTicketWidget,
-                            const SizedBox(height: 4),
-                            const Spacer(),
-                            _copyBillCodeWidget,
-                            const SizedBox(height: 4),
+                            _ticketDownload,
+                            const SizedBox(height: 8),
                             const Spacer(),
                             _reissueBillTicketWidget,
                             const SizedBox(height: 20),
@@ -196,7 +199,7 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
             ],
           ),
           Text(
-            widget.viewModel.tax.value.toMoney(),
+            viewModel.tax.value.toMoney(),
             style: ApplicationTypography.labelDestaqueValor,
           ),
         ],
@@ -205,6 +208,13 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
   }
 
   Widget _buildBillTicketLine() {
+    return Text(
+      viewModel.tax.billCode,
+      style: ApplicationTypography.labelReviewResult,
+    );
+  }
+
+  Widget _buildCopyBillTicketLine() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       child: Column(
@@ -217,19 +227,18 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
                 size: 20,
                 color: ApplicationColors.darkGray02,
               ),
-              const SizedBox(
-                width: 8,
-              ),
+              const SizedBox(width: 8),
               Text(
                 l10n.ticketCode,
                 style: ApplicationTypography.labelReviews,
               ),
             ],
           ),
-          Text(
-            widget.viewModel.tax.billCode,
-            style: ApplicationTypography.labelReviewResult,
-          ),
+          const SizedBox(height: 16),
+          CopyBarcodeArea(
+            billCode: viewModel.tax.billCode,
+            didTapCopyBillCode: viewModel.didTapCopyBillCode,
+          )
         ],
       ),
     );
@@ -250,11 +259,11 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
           Container(
             padding: const EdgeInsets.only(left: 20, right: 20, bottom: 4),
             decoration: BoxDecoration(
-              color: widget.viewModel.tax.statusColor,
+              color: viewModel.tax.statusColor,
               borderRadius: const BorderRadius.all(Radius.circular(12)),
             ),
             child: Text(
-              widget.viewModel.tax.statusName,
+              viewModel.tax.statusName,
               style: ApplicationTypography.segoeRegularWhite(13),
             ),
           )
@@ -264,20 +273,22 @@ class _TaxDetailsViewState extends State<TaxDetailsView> {
   }
 
   Widget _buildInformations(BuildContext context) {
-    final deadline = DateFormatUtils.yMd(widget.viewModel.tax.deadline);
-    final rows = <Widget>[_buildValueLine(), _buildDotedLine(context)];
+    final deadline = DateFormatUtils.yMd(viewModel.tax.deadline);
+    final rows = <Widget>[_buildValueLine(), const DotsSeparator(height: 1)];
 
     rows.add(_buildStatusLine());
-    rows.add(_buildLine(icon: CaveoIcons.bank, title: l10n.issuer, value: widget.viewModel.tax.issuer));
+    rows.add(_buildLine(icon: CaveoIcons.bank, title: l10n.issuer, value: viewModel.tax.issuer));
     rows.add(_buildLine(icon: CaveoIcons.calendar, title: l10n.dueDate, value: deadline!));
 
-    rows.add(_buildBillTicketLine());
+    if (viewModel.tax.billCode.isNotEmpty) {
+      if (viewModel.tax.status != TaxStatus.pending) {
+        rows.add(_buildBillTicketLine());
+      } else {
+        rows.add(_buildCopyBillTicketLine());
+      }
+    }
 
     return Column(children: rows);
-  }
-
-  Widget _buildDotedLine(BuildContext context) {
-    return const DotsSeparator(height: 1);
   }
 
   Widget _buildLine({IconData? icon, String? title, String? value}) {
