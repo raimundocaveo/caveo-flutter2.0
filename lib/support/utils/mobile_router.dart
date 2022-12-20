@@ -93,6 +93,12 @@ class MobileRouter {
       return MonthlyReportFactory.monthlyReport();
     },
 
+    TaxesFactory.verificationRoute: (context) {
+      final id = ModalRoute.of(context)?.settings.arguments as String;
+
+      return TaxesFactory.letsbankVerification(id);
+    },
+
     // TODO(Tiburcio): Refactor legacy routes
     '/menu': (context) {
       final data = ModalRoute.of(context)?.settings.arguments as Future<Myself>;

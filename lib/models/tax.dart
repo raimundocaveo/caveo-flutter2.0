@@ -1,5 +1,6 @@
 import 'package:flutter/painting.dart';
 
+import '../shared/models/empresa_model.dart';
 import '../support/styles/application_colors.dart';
 import '../support/utils/localize.dart';
 
@@ -19,6 +20,7 @@ class Tax {
   int enterpriseId;
   bool enterprisePaymentVerified;
   bool accountantPaymentVerified;
+  Empresa? enterprise;
 
   Tax.fromMap(Map<String, dynamic> map)
       : id = map['id'],
@@ -31,6 +33,7 @@ class Tax {
         value = map['value'].toDouble(),
         enterpriseId = map['enterpriseId'],
         status = TaxStatus.values[map['status']],
+        enterprise = map['enterprise'] == null ? map['enterprise'] : Empresa.fromJson(map['enterprise']),
         reissue = map['reissue'] == 0 ? false : true,
         enterprisePaymentVerified = map['enterprisePaymentVerified'] == 0 ? false : true,
         accountantPaymentVerified = map['accountantPaymentVerified'] == 0 ? false : true;

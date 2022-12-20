@@ -13,7 +13,9 @@ class LoadingPlaceholder extends StatelessWidget {
       return const Scaffold(
         backgroundColor: ApplicationColors.white,
         body: Center(
-          child: CircularProgressIndicator(),
+          child: CircularProgressIndicator(
+            color: ApplicationColors.baseBlue01,
+          ),
         ),
       );
     }

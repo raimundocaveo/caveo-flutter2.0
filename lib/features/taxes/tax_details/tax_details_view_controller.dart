@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/toast.dart';
+import '../../../support/components/finished.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../taxes_factory.dart';
 import 'tax_details_view.dart';
 
 abstract class TaxDetailsProtocol extends TaxDetailsViewModelProtocol {
@@ -14,6 +16,9 @@ abstract class TaxDetailsProtocol extends TaxDetailsViewModelProtocol {
   void Function()? onTapCopyBillCode;
   void Function()? onTapReissueBillTicket;
   void Function()? onStartUpdateTaxesStatus;
+  void Function(String idTax)? onTapLetsbank;
+  void Function(String error)? onFailureLetsbank;
+  void Function(String message)? onSuccessLetsbank;
   void Function()? onSuccessUpdateTaxesStatus;
   void Function()? onStartReissueTaxBillTicket;
   void Function()? onSuccessReissueTaxBillTicket;
@@ -21,9 +26,8 @@ abstract class TaxDetailsProtocol extends TaxDetailsViewModelProtocol {
   void Function(String error)? onFailureUpdateTaxesStatus;
   void Function(String error)? onFailureReissueTaxBillTicket;
 
-  void didTapConfirmPayTax();
   void getTaxesById();
-
+  void didTapConfirmPayTax();
   void didTapConfirmReissueTaxBillTicket();
 }
 
@@ -38,8 +42,8 @@ class TaxDetailsViewController<ViewModel extends TaxDetailsProtocol> extends Sta
 }
 
 class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
-  final l10n = Localize.instance.l10n;
   bool _isLoading = false;
+  final _l10n = Localize.instance.l10n;
 
   @override
   void initState() {
@@ -58,11 +62,15 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
   }
 
   void _bind() {
+    widget.viewModel.onTapLetsbank = (idTax) {
+      Navigator.pushNamed(context, TaxesFactory.verificationRoute, arguments: idTax);
+    };
+
     widget.viewModel.onTapPayTax = () {
       showDefaultBottomSheet(
         iconPath: Constants.imgPaymentPath,
-        title: l10n.confirmPayments,
-        message: l10n.afterMarkingAPaymentYouCannotUndo,
+        title: _l10n.confirmPayments,
+        message: _l10n.afterMarkingAPaymentYouCannotUndo,
         onTapConfirmButton: _confirmPayTax,
         onTapCancelButton: _cancelPayTax,
       );
@@ -81,17 +89,17 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
     widget.viewModel.onTapCopyBillCode = () {
       ScaffoldMessenger.of(context).showSnackBar(
-        ToastAlerts.successMessage(message: l10n.copiedBarcode),
+        ToastAlerts.successMessage(message: _l10n.copiedBarcode),
       );
     };
 
     widget.viewModel.onTapReissueBillTicket = () {
       showDefaultBottomSheet(
         iconPath: Constants.imgLatePaymentPath,
-        title: l10n.issueNewTicket,
-        message: l10n.youWillReceiveTheNewTicket,
+        title: _l10n.issueNewTicket,
+        message: _l10n.youWillReceiveTheNewTicket,
         onTapConfirmButton: _confirmReissueBillTicket,
-        onTapCancelButton: _cancelReissueBillTicker,
+        onTapCancelButton: _cancelPayTax,
       );
     };
 
@@ -109,7 +117,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: _l10n.tryAgainLater,
       );
     };
 
@@ -127,9 +135,48 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: _l10n.tryAgainLater,
       );
     };
+
+    widget.viewModel.onSuccessLetsbank = (message) {
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => Finished(
+              message: message,
+              labelButton: _l10n.confirmationSmileLabel,
+              onTapButton: _popUntil,
+              title: _l10n.confirmPayments,
+              iconPath: Constants.imgPaymentPath,
+            ),
+          ),
+        );
+      }
+    };
+
+    widget.viewModel.onFailureLetsbank = (error) {
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => Finished(
+              message: error,
+              onTapButton: _popUntil,
+              title: _l10n.paymentErrorTitle,
+              labelButton: _l10n.tryAgainLabel,
+              iconPath: Constants.icRedClosePath,
+            ),
+          ),
+        );
+      }
+    };
+  }
+
+  void _popUntil() {
+    final predicate = ModalRoute.withName(MonthTaxesViewController.route);
+    Navigator.of(context).popUntil(predicate);
   }
 
   void _cancelPayTax() {
@@ -139,10 +186,6 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
   void _confirmPayTax() {
     Navigator.pop(context);
     widget.viewModel.didTapConfirmPayTax();
-  }
-
-  void _cancelReissueBillTicker() {
-    Navigator.pop(context);
   }
 
   void _confirmReissueBillTicket() {
