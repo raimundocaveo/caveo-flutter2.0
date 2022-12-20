@@ -303,11 +303,11 @@ class LoginState extends State<Login> {
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
                 child: const Text('OK', style: ApplicationTypography.labelTextinput),
-                onPressed: () async {
-                  if (_recoveryFormKey.currentState!.validate() == true) {
+                onPressed: () {
+                  if (_recoveryFormKey.currentState?.validate() == true) {
                     final authService = Provider.of<AuthService>(context, listen: false);
                     _recoveryFormKey.currentState?.save();
-                    await authService.passwordReset(recoveryController.text.trim()).then((hasEmail) {
+                    authService.passwordReset(recoveryController.text.trim()).then((hasEmail) {
                       Navigator.of(context).pop();
 
                       if (hasEmail) {
