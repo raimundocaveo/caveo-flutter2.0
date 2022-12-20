@@ -151,5 +151,12 @@
   "yourChangesHaveNotBeenSavedMessage" : "Suas alterações ainda não foram salvas",
   "changeBeLostMessage" : "Essa ação removerá permanentemente esse cliente da sua lista.",
   "invalidDateWeekMessage" : "Selecione uma data menor ou igual a uma semana",
-  "errorDateWeekTitle": "Erro no intervalo de data"
+  "errorDateWeekTitle": "Erro no intervalo de data",
+
+  "almostThereTitle" : "Quase lá...",
+  "thereWasSomeMistakeTitle" : "Houve algum engano...",
+  "successPasswordRecoveryMessage" : "Enviamos um email para você com sua senha temporária.",
+  "failurePasswordRecoveryMessage" : "Não identificamos esse email em nossa base de dados."
+
+
 }

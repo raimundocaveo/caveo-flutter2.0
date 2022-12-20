@@ -4,6 +4,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/subscription/subscription_view_controller.dart';
+import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -260,6 +261,8 @@ class LoginState extends State<Login> {
   }
 
   void _showPasswordRecoveryDialog() {
+    final l10n = Localize.instance.l10n;
+
     EventTrigger.triggerEvent(event: Event.visualizou_recuperar_senha);
     showDialog(
       context: context,
@@ -271,8 +274,6 @@ class LoginState extends State<Login> {
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('Um email será enviado com o link de recuperação de senha.',
-                    style: ApplicationTypography.label6sp),
                 const SizedBox(height: 16.0),
                 ClearableInput(
                   onCleared: () {
@@ -302,12 +303,24 @@ class LoginState extends State<Login> {
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
                 child: const Text('OK', style: ApplicationTypography.labelTextinput),
-                onPressed: () async {
-                  if (_recoveryFormKey.currentState!.validate() == true) {
+                onPressed: () {
+                  if (_recoveryFormKey.currentState?.validate() == true) {
                     final authService = Provider.of<AuthService>(context, listen: false);
-                    _recoveryFormKey.currentState!.save();
-                    await authService.passwordReset(recoveryController.text.trim()).then((value) {
+                    _recoveryFormKey.currentState?.save();
+                    authService.passwordReset(recoveryController.text.trim()).then((hasEmail) {
                       Navigator.of(context).pop();
+
+                      if (hasEmail) {
+                        showDefaultDialog(
+                          headTitle: l10n.almostThereTitle,
+                          content: l10n.successPasswordRecoveryMessage,
+                        );
+                      } else {
+                        showDefaultDialog(
+                          headTitle: l10n.thereWasSomeMistakeTitle,
+                          content: l10n.failurePasswordRecoveryMessage,
+                        );
+                      }
                     });
                   }
                 },

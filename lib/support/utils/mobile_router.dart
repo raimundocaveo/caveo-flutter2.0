@@ -54,9 +54,9 @@ class MobileRouter {
     },
 
     TaxDetailsViewController.route: (context) {
-      final id = ModalRoute.of(context)!.settings.arguments as String?;
+      final id = ModalRoute.of(context)?.settings.arguments as String;
 
-      return TaxesFactory.taxDetails(id ?? '171');
+      return TaxesFactory.taxDetails(id);
     },
 
     BillingMonthViewController.route: (context) {
