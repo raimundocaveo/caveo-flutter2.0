@@ -130,6 +130,7 @@
   "failureToSendCodeMessage": "Falha ao enviar código",
   "taxVerificationSmsMessage" : "Digite o código enviado por SMS para aprovar sua movimentação",
 
+  "confirmationSmileLabel": "Ok ;)",
   "textAnimationLoading1Title" : "Quase lá...",
   "textAnimationLoading2Title" : "Estamos verificando...",
   "textAnimationLoading3Title" : "Aguarde...",

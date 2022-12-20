@@ -19,11 +19,7 @@ class SendSmsCodeUseCase extends SendSmsCodeUseCaseProtocol {
       id: id,
       code: code,
       success: (_) {
-        try {
-          success?.call();
-        } on Error catch (error) {
-          failure?.call(error.asInternalError());
-        }
+        success?.call();
       },
       failure: (error) {
         failure?.call(error.asServerError());

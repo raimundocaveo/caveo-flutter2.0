@@ -33,6 +33,7 @@ class _LetsbankVerificationViewControllerState extends State<LetsbankVerificatio
   }
 
   void _bind() {
+    //TODO (Marcio) : Implement onTap Buttons
     widget.viewModel.onFailurePatch = (error) {
       showDefaultBottomSheet(
         message: error,

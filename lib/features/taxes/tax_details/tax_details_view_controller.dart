@@ -146,7 +146,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
           MaterialPageRoute(
             builder: (_) => Finished(
               message: message,
-              labelButton: 'Ok ;)',
+              labelButton: _l10n.confirmationSmileLabel,
               onTapButton: _popUntil,
               title: _l10n.confirmPayments,
               iconPath: Constants.imgPaymentPath,
