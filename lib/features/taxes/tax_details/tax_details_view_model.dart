@@ -14,7 +14,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   bool? _isLoadingButton;
   int _triedToPay = 0;
 
-  final String idTax;
+  final String? idTax;
   final PayWithLetsbankUseCase payWithLetsbankUseCase;
   final GetTaxesByIdUseCaseProtocol getTaxesByIdUseCase;
   final UpdateTaxesStatusUseCaseProtocol updateTaxesStatusUseCase;
@@ -22,7 +22,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
 
   TaxDetailsViewModel({
     required this.payWithLetsbankUseCase,
-    required this.idTax,
+    this.idTax,
     required this.getTaxesByIdUseCase,
     required this.updateTaxesStatusUseCase,
     required this.reissueTaxBillTicketUseCase,
@@ -66,18 +66,19 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   @override
   void getTaxesById() {
     _changeLoadingStatus(true);
-    getTaxesByIdUseCase.execute(
-      id: idTax,
-      success: (tax) {
-        _tax = tax;
-
-        _changeLoadingStatus(false);
-      },
-      failure: (error) {
-        onFailureGetTax?.call(error.description);
-        _changeLoadingStatus(false);
-      },
-    );
+    if (idTax != null) {
+      getTaxesByIdUseCase.execute(
+        id: idTax ?? '',
+        success: (tax) {
+          _tax = tax;
+          _changeLoadingStatus(false);
+        },
+        failure: (error) {
+          onFailureGetTax?.call(error.description);
+          _changeLoadingStatus(false);
+        },
+      );
+    }
   }
 
   @override
