@@ -63,9 +63,9 @@ class MonthClosureViewModel extends MonthClosureProtocol {
     if (_selectedItem.contains(1) && _selectedItem.contains(2)) {
       return 'Pagar e Receber';
     }
-    if (_selectedItem.contains(1)) return 'Pagar';
+    if (_selectedItem.contains(1)) return 'Pagar agora';
 
-    if (_selectedItem.contains(2)) return 'Receber';
+    if (_selectedItem.contains(2)) return 'Receber agora';
 
     return 'Selecione';
   }
@@ -81,12 +81,14 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   void getMonthClosure() {
     _changeLoadingStatus(true);
     getMonthClosureUseCase.execute(
-      id: enterpriseId ?? '-1',
+      id: enterpriseId ?? '',
       success: (monthClosure) {
         _monthClosure = monthClosure;
         _changeLoadingStatus(false);
       },
-      failure: (error) {},
+      failure: (error) {
+        //TODO Implement failure next MR
+      },
     );
   }
 

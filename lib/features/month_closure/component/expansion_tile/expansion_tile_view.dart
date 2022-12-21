@@ -10,6 +10,7 @@ abstract class ExpansionTileViewModelProtocol with ChangeNotifier {
   bool get isSelected;
   bool get isExpanded;
   List<ExpansionItem> get items;
+  Color get amountColor;
 
   int didUpdateSelection(bool? isSelected);
   void onExpansionChanged(bool? isExpanded);
@@ -67,7 +68,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
 
     return Text(
       amount,
-      style: ApplicationTypography.poppinsSemiBold(16, ApplicationColors.lightRed),
+      style: ApplicationTypography.poppinsSemiBold(16, viewModel.amountColor),
     );
   }
 

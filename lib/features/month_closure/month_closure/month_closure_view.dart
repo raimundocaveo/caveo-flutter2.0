@@ -64,11 +64,13 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                 viewModel: viewModel.expansionExpensesViewModel,
               ),
               const Divider(thickness: 1),
-              ExpansionTileView(
-                onTap: viewModel.didSelectOptions,
-                title: 'Contas a receber',
-                amount: viewModel.totalRevenue,
-                viewModel: viewModel.expansionRevenueViewModel,
+              Visibility(
+                child: ExpansionTileView(
+                  onTap: viewModel.didSelectOptions,
+                  title: 'Contas a receber',
+                  amount: viewModel.totalRevenue,
+                  viewModel: viewModel.expansionRevenueViewModel,
+                ),
               ),
             ],
           );

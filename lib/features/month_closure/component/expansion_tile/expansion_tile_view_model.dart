@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import '../../../../models/tax.dart';
+import '../../../../support/styles/application_colors.dart';
 import '../../models/expansion_item.dart';
 import 'expansion_tile_view.dart';
 
@@ -40,10 +43,9 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
 
   @override
   int didUpdateSelection(bool? isSelected) {
-    final typeTile = dividends == null ? 1 : 2;
     _isSelected = isSelected;
 
-    return typeTile;
+    return _isNotExpense ? 2 : 1;
   }
 
   @override
@@ -55,4 +57,7 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
   bool get _isNotExpense {
     return dividends == null ? false : true;
   }
+
+  @override
+  Color get amountColor => _isNotExpense ? ApplicationColors.baseBlue01 : ApplicationColors.lightRed;
 }
