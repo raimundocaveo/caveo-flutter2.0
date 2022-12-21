@@ -38,7 +38,7 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
 
     if (_isNotExpense) {
       items.add(
-        ExpansionItem(type: l10n.profit, value: dividends ?? 0),
+        ExpansionItem(type: l10n.profitLabel, value: dividends ?? 0),
       );
     }
 
