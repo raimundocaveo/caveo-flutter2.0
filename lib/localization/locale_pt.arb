@@ -118,6 +118,7 @@
   "acceptedTermsOfUsePrivacyPolicyMessage" : "Li e estou de acordo com os ",
 
   "taxPayLetsbankLabel" : "Pagar com LetsBank",
+  "taxPayNowLabel" : "Pagar agora",
   "taxDownloadLabel" : "Download de boleto",
   "taxConfirmPaymentLabel" : "Confirmar pagamento",
   "taxLetsbankCodeInputTitle":"Insira o código aqui",

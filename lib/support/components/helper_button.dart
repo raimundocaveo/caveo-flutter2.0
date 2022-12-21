@@ -16,14 +16,14 @@ class HelperButton extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 20),
+        margin: const EdgeInsets.only(bottom: 16),
         height: 56,
         decoration: BoxDecorationApp.topBottomGradient(),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             const Icon(
-              FontAwesomeIcons.fileCirclePlus,
+              FontAwesomeIcons.file,
               color: Colors.white,
             ),
             Text(
@@ -31,8 +31,9 @@ class HelperButton extends StatelessWidget {
               style: ApplicationTypography.poppinsRegular(16, ApplicationColors.white),
             ),
             const Icon(
-              FontAwesomeIcons.arrowRight,
+              FontAwesomeIcons.chevronRight,
               color: Colors.white,
+              size: 15,
             )
           ],
         ),

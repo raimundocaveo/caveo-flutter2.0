@@ -4,6 +4,7 @@ import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
+import '../../../features/month_closure/month_closure_factory.dart';
 import '../../../features/onboarding/onboarding_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
@@ -43,8 +44,9 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   final controller = PageController();
   final _l10n = Localize.instance.l10n;
 
-  int _currentIndex = 0;
   bool _hasDocuments = false;
+  int _currentIndex = 0;
+  bool _hasOmieCash = false;
 
   @override
   void initState() {
@@ -53,6 +55,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     billingChartWidget = BillingChartFactory.billingChart();
     barChartWidget = BillingChartFactory.barChart();
     _verifyDocument(data);
+    _verifyOmieCash(data);
     _verifyTermsOfUse(data);
     _initUXCam();
     super.initState();
@@ -64,6 +67,22 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     return HelperButton(
       label: _l10n.completeRegistrationMessage,
       onTap: _goToOnboarding,
+    );
+  }
+
+  Widget get _monthClosureButtonWidget {
+    if (!_hasOmieCash) return Container();
+
+    return HelperButton(
+      label: 'Fechamento do mês',
+      onTap: () {
+        data.then((value) {
+          Navigator.of(context).pushNamed(
+            MonthClosureFactory.route,
+            arguments: value.enterprises?[0].id,
+          );
+        });
+      },
     );
   }
 
@@ -141,7 +160,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                 ),
                 const SizedBox(height: 4),
                 _indicatorChartWidget,
-                const SizedBox(height: 30),
+                const SizedBox(height: 16),
+                _monthClosureButtonWidget,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -214,6 +234,18 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
 
             _goToOnboarding();
           }
+        });
+      }
+    });
+  }
+
+  Future<void> _verifyOmieCash(Future<Myself> user) async {
+    await user.then((value) async {
+      final hasOmieCash = value.enterprises?[0].omieCash ?? false;
+
+      if (hasOmieCash) {
+        setState(() {
+          _hasOmieCash = true;
         });
       }
     });

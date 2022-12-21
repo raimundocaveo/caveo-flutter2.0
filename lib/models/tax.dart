@@ -21,6 +21,7 @@ class Tax {
   bool enterprisePaymentVerified;
   bool accountantPaymentVerified;
   Empresa? enterprise;
+  String type;
 
   Tax.fromMap(Map<String, dynamic> map)
       : id = map['id'],
@@ -32,6 +33,7 @@ class Tax {
         deadline = map['deadline'],
         value = map['value'].toDouble(),
         enterpriseId = map['enterpriseId'],
+        type = map['documentType'],
         status = TaxStatus.values[map['status']],
         enterprise = map['enterprise'] == null ? map['enterprise'] : Empresa.fromJson(map['enterprise']),
         reissue = map['reissue'] == 0 ? false : true,
