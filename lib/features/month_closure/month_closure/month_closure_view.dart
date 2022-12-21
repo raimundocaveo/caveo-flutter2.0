@@ -59,7 +59,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
               const SizedBox(height: 16),
               ExpansionTileView(
                 onTap: viewModel.didSelectOptions,
-                title: l10n.payNow,
+                title: l10n.payNowLabel,
                 amount: viewModel.totalExpenses,
                 viewModel: viewModel.expansionExpensesViewModel,
               ),
@@ -67,7 +67,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
               Visibility(
                 child: ExpansionTileView(
                   onTap: viewModel.didSelectOptions,
-                  title: l10n.receiveNow,
+                  title: l10n.receiveNowLabel,
                   amount: viewModel.totalRevenue,
                   viewModel: viewModel.expansionRevenueViewModel,
                 ),

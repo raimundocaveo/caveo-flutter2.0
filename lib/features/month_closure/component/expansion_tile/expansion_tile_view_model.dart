@@ -13,12 +13,12 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
 
   final List<Tax> listOfItems;
   final double? dividends;
-  Localization? l10n;
+  final Localization l10n;
 
   ExpansionTileViewModel({
     this.dividends,
     bool? isSelected,
-    this.l10n,
+    required this.l10n,
     required this.listOfItems,
   }) : _isSelected = isSelected;
 
@@ -38,7 +38,7 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
 
     if (_isNotExpense) {
       items.add(
-        ExpansionItem(type: l10n?.profit ?? '', value: dividends ?? 0),
+        ExpansionItem(type: l10n.profit, value: dividends ?? 0),
       );
     }
 

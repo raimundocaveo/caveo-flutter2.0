@@ -63,13 +63,13 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   @override
   String get labelButton {
     if (_selectedItem.contains(1) && _selectedItem.contains(2)) {
-      return l10n.payAndReceive;
+      return l10n.payAndReceiveLabel;
     }
-    if (_selectedItem.contains(1)) return l10n.payNow;
+    if (_selectedItem.contains(1)) return l10n.payNowLabel;
 
-    if (_selectedItem.contains(2)) return l10n.receiveNow;
+    if (_selectedItem.contains(2)) return l10n.receiveNowLabel;
 
-    return l10n.select;
+    return l10n.selectLabel;
   }
 
   /// MonthlyReportViewModelProtocol - Functions
