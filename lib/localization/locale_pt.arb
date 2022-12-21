@@ -153,6 +153,17 @@
   "changeBeLostMessage" : "Essa ação removerá permanentemente esse cliente da sua lista.",
   "invalidDateWeekMessage" : "Selecione uma data menor ou igual a uma semana",
   "errorDateWeekTitle": "Erro no intervalo de data",
+  
+  "profit": "Pró-Labore",
+  "select" : "Selecione",
+  "payNow": "Pagar agora",
+  "receiveNow" : "Receber agora",
+  "billsToPayLabel": "Contas a pagar",
+  "payAndReceive" : "Pagar e Receber",
+  "monthClosure" : "Fechamento do mês",
+  "billsToReceiveLabel" : "Contas a receber",
+  "reviewPaymentTitle" : "Revisar pagamentos",
+  "balanceAvailableLabel" : "Saldo disponível",
 
   "almostThereTitle" : "Quase lá...",
   "thereWasSomeMistakeTitle" : "Houve algum engano...",

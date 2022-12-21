@@ -9,13 +9,13 @@ import 'month_closure_view_controller.dart';
 
 class MonthClosureViewModel extends MonthClosureProtocol {
   /// Private Properties
-  MonthClosure? _monthClosure;
   bool? _isLoading;
+  MonthClosure? _monthClosure;
   final List<int> _selectedItem = [];
 
   /// Public Properties
-  final String? enterpriseId;
   final Localization l10n;
+  final String? enterpriseId;
   final GetMonthClosureUseCaseProtocol getMonthClosureUseCase;
 
   /// Init
@@ -44,6 +44,7 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   @override
   ExpansionTileViewModelProtocol get expansionExpensesViewModel {
     return ExpansionTileViewModel(
+      l10n: l10n,
       listOfItems: _monthClosure?.debit.list ?? [],
       isSelected: _selectedItem.contains(1),
     );
@@ -52,6 +53,7 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   @override
   ExpansionTileViewModelProtocol get expansionRevenueViewModel {
     return ExpansionTileViewModel(
+      l10n: l10n,
       listOfItems: _monthClosure?.credit.list ?? [],
       dividends: _monthClosure?.credit.dividends,
       isSelected: _selectedItem.contains(2),
@@ -61,13 +63,13 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   @override
   String get labelButton {
     if (_selectedItem.contains(1) && _selectedItem.contains(2)) {
-      return 'Pagar e Receber';
+      return l10n.payAndReceive;
     }
-    if (_selectedItem.contains(1)) return 'Pagar agora';
+    if (_selectedItem.contains(1)) return l10n.payNow;
 
-    if (_selectedItem.contains(2)) return 'Receber agora';
+    if (_selectedItem.contains(2)) return l10n.receiveNow;
 
-    return 'Selecione';
+    return l10n.select;
   }
 
   /// MonthlyReportViewModelProtocol - Functions

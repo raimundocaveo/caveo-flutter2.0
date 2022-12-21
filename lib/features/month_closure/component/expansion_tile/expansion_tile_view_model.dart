@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import '../../../../models/tax.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../models/expansion_item.dart';
@@ -11,10 +13,12 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
 
   final List<Tax> listOfItems;
   final double? dividends;
+  Localization? l10n;
 
   ExpansionTileViewModel({
     this.dividends,
     bool? isSelected,
+    this.l10n,
     required this.listOfItems,
   }) : _isSelected = isSelected;
 
@@ -34,7 +38,7 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
 
     if (_isNotExpense) {
       items.add(
-        ExpansionItem(type: 'Pró-Labore', value: dividends ?? 0),
+        ExpansionItem(type: l10n?.profit ?? '', value: dividends ?? 0),
       );
     }
 

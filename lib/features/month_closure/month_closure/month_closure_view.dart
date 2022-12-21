@@ -33,7 +33,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
     final l10n = Localize.instance.l10n;
 
     return DefaultScaffold(
-      title: 'Revisar pagamentos',
+      title: l10n.reviewPaymentTitle,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -44,7 +44,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
             children: [
               const SizedBox(height: 24),
               Text(
-                'Saldo disponível',
+                l10n.balanceAvailableLabel,
                 textAlign: TextAlign.center,
                 style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGray),
               ),
@@ -59,7 +59,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
               const SizedBox(height: 16),
               ExpansionTileView(
                 onTap: viewModel.didSelectOptions,
-                title: 'Contas a pagar',
+                title: l10n.payNow,
                 amount: viewModel.totalExpenses,
                 viewModel: viewModel.expansionExpensesViewModel,
               ),
@@ -67,7 +67,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
               Visibility(
                 child: ExpansionTileView(
                   onTap: viewModel.didSelectOptions,
-                  title: 'Contas a receber',
+                  title: l10n.receiveNow,
                   amount: viewModel.totalRevenue,
                   viewModel: viewModel.expansionRevenueViewModel,
                 ),

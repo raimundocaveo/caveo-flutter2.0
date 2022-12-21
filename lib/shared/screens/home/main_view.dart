@@ -74,7 +74,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     if (!_hasOmieCash) return Container();
 
     return HelperButton(
-      label: 'Fechamento do mês',
+      label: _l10n.monthClosure,
       onTap: () {
         data.then((value) {
           Navigator.of(context).pushNamed(
