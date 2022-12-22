@@ -101,7 +101,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   @override
   void payAllTaxes({required String id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      method: Method.get,
+      method: Method.post,
       data: {'enterpriseId': id},
       path: '/tributos/fechamento-mes/pagar',
     );

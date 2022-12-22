@@ -4,6 +4,7 @@ import '../../../support/components/finished.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../taxes/taxes_factory.dart';
+import '../month_closure_factory.dart';
 import 'month_closure_view.dart';
 
 abstract class MonthClosureProtocol extends MonthClosureViewModelProtocol {
@@ -28,9 +29,9 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
 
   @override
   void initState() {
-    super.initState();
     _bind();
     widget.viewModel.getMonthClosure();
+    super.initState();
   }
 
   @override
@@ -66,7 +67,7 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
 
     widget.viewModel.onSuccessPayTaxes = (message) {
       if (mounted) {
-        Navigator.push(
+        Navigator.pushReplacement(
           context,
           MaterialPageRoute(
             builder: (_) => Finished(
@@ -83,9 +84,7 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
   }
 
   void _popUntil() {
-    // final predicate = ModalRoute.withName('/home');
-    // Navigator.of(context).popUntil(predicate);
-
-    Navigator.pop(context);
+    final predicate = ModalRoute.withName(MonthClosureFactory.route);
+    Navigator.of(context).popUntil(predicate);
   }
 }

@@ -75,14 +75,14 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                 const DotsSeparator(height: 1),
                 const SizedBox(height: 16),
                 ExpansionTileView(
-                  title: l10n.payNowLabel,
+                  title: l10n.billsToPayLabel,
                   amount: viewModel.totalExpenses,
                   viewModel: viewModel.expansionExpensesViewModel,
                 ),
                 const Divider(thickness: 1),
                 Visibility(
                   child: ExpansionTileView(
-                    title: l10n.receiveNowLabel,
+                    title: l10n.billsToReceiveLabel,
                     amount: viewModel.totalRevenue,
                     viewModel: viewModel.expansionRevenueViewModel,
                   ),

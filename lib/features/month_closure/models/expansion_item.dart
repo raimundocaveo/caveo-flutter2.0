@@ -15,4 +15,13 @@ class ExpansionItem {
     }
     return Constants.icSheetPercentPath;
   }
+
+  String get typeDecription {
+    if (type == 'DAS') return 'Pagamento da DAS';
+    if (type == 'DRF') return 'Pagamento do INSS';
+    if (type == 'GA') return 'Pagamento do IRPF';
+    if (type == 'PROL') return 'Salário';
+
+    return 'Outros';
+  }
 }

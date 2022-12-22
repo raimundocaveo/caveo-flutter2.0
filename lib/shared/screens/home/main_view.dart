@@ -74,6 +74,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     if (!_hasOmieCash) return Container();
 
     return HelperButton(
+      icon: CaveoIcons.faturar,
       label: _l10n.monthClosureLabel,
       onTap: () {
         data.then((value) {

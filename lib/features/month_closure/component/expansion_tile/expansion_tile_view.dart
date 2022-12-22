@@ -11,7 +11,6 @@ abstract class ExpansionTileViewModelProtocol with ChangeNotifier {
   bool get isExpanded;
   Color get amountColor;
   List<ExpansionItem> get items;
-
   void onExpansionChanged(bool? isExpanded);
 }
 
@@ -71,7 +70,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
         return ListTile(
           leading: SvgPicture.asset(item.iconPath),
           title: Text(
-            item.type,
+            item.typeDecription,
             style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGray),
           ),
           trailing: Text(

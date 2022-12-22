@@ -7,9 +7,10 @@ import '../styles/decorations/box_decorations.dart';
 
 class HelperButton extends StatelessWidget {
   final String label;
+  final IconData? icon;
   final void Function()? onTap;
 
-  const HelperButton({super.key, this.onTap, required this.label});
+  const HelperButton({super.key, this.onTap, required this.label, this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +23,8 @@ class HelperButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            const Icon(
-              FontAwesomeIcons.solidMoneyBill1,
+            Icon(
+              icon ?? FontAwesomeIcons.paperclip,
               color: Colors.white,
             ),
             Text(
