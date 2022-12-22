@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../support/extensions/double_formatter.dart';
@@ -68,7 +69,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
     return viewModel.items.map(
       (item) {
         return ListTile(
-          leading: const Icon(FontAwesomeIcons.paypal),
+          leading: SvgPicture.asset(item.iconPath),
           title: Text(
             item.type,
             style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGray),
