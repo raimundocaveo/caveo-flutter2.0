@@ -5,23 +5,27 @@ import '../component/expansion_tile/expansion_tile_view.dart';
 import '../component/expansion_tile/expansion_tile_view_model.dart';
 import '../models/month_closure.dart';
 import '../use_cases/get_month_closure_use_case.dart';
+import '../use_cases/pay_taxes_use_case.dart';
 import 'month_closure_view_controller.dart';
 
 class MonthClosureViewModel extends MonthClosureProtocol {
   /// Private Properties
   bool? _isLoading;
+  int _triedToPay = 0;
+  bool? _isLoadingButton;
   MonthClosure? _monthClosure;
-  final List<int> _selectedItem = [];
 
   /// Public Properties
   final Localization l10n;
   final String? enterpriseId;
+  final PayTaxesUseCaseProtocol payTaxesUseCase;
   final GetMonthClosureUseCaseProtocol getMonthClosureUseCase;
 
   /// Init
   MonthClosureViewModel({
     this.enterpriseId,
     required this.l10n,
+    required this.payTaxesUseCase,
     required this.getMonthClosureUseCase,
   });
 
@@ -30,7 +34,7 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   bool get isLoading => _isLoading ?? false;
 
   @override
-  bool get isDisableButton => _selectedItem.isEmpty;
+  bool get isLoadingButton => _isLoadingButton ?? false;
 
   @override
   String get totalExpenses => _monthClosure?.debit.total.toMoney() ?? ' ';
@@ -46,7 +50,6 @@ class MonthClosureViewModel extends MonthClosureProtocol {
     return ExpansionTileViewModel(
       l10n: l10n,
       listOfItems: _monthClosure?.debit.list ?? [],
-      isSelected: _selectedItem.contains(1),
     );
   }
 
@@ -56,27 +59,32 @@ class MonthClosureViewModel extends MonthClosureProtocol {
       l10n: l10n,
       listOfItems: _monthClosure?.credit.list ?? [],
       dividends: _monthClosure?.credit.dividends,
-      isSelected: _selectedItem.contains(2),
     );
-  }
-
-  @override
-  String get labelButton {
-    if (_selectedItem.contains(1) && _selectedItem.contains(2)) {
-      return l10n.payAndReceiveLabel;
-    }
-    if (_selectedItem.contains(1)) return l10n.payNowLabel;
-
-    if (_selectedItem.contains(2)) return l10n.receiveNowLabel;
-
-    return l10n.selectLabel;
   }
 
   /// MonthlyReportViewModelProtocol - Functions
   @override
   void didTapPayNow() {
-    _selectedItem.join();
-    //TODO Marcio implement didTapPayNow next feature
+    _setLoadingButton(true);
+    _triedToPay += 1;
+
+    Future.delayed(const Duration(), () {
+      onTapPayNow?.call(enterpriseId ?? '');
+      _setLoadingButton(false);
+    });
+
+    if (_triedToPay == 1) {
+      payTaxesUseCase.execute(
+        id: enterpriseId ?? '',
+        success: (message) {
+          onSuccessPayTaxes?.call(message);
+        },
+        failure: (error) {
+          _setLoadingButton(false);
+          onFailurePayTaxes?.call(error.description);
+        },
+      );
+    }
   }
 
   @override
@@ -94,20 +102,14 @@ class MonthClosureViewModel extends MonthClosureProtocol {
     );
   }
 
-  @override
-  void didSelectOptions(int mode) {
-    if (_selectedItem.contains(mode)) {
-      _selectedItem.remove(mode);
-    } else {
-      _selectedItem.add(mode);
-    }
-
-    notifyListeners();
-  }
-
   /// Private function
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void _setLoadingButton(bool isLoading) {
+    _isLoadingButton = isLoading;
     notifyListeners();
   }
 }

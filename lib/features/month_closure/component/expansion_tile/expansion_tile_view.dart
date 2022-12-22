@@ -7,12 +7,10 @@ import '../../../../support/styles/application_typography.dart';
 import '../../models/expansion_item.dart';
 
 abstract class ExpansionTileViewModelProtocol with ChangeNotifier {
-  bool get isSelected;
   bool get isExpanded;
-  List<ExpansionItem> get items;
   Color get amountColor;
+  List<ExpansionItem> get items;
 
-  int didUpdateSelection(bool? isSelected);
   void onExpansionChanged(bool? isExpanded);
 }
 
@@ -20,11 +18,9 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
   final String title;
   final String amount;
   final ViewModel viewModel;
-  final void Function(int id) onTap;
 
   const ExpansionTileView({
     super.key,
-    required this.onTap,
     required this.title,
     required this.amount,
     required this.viewModel,
@@ -42,11 +38,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
             childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
             title: Row(
               children: [
-                Checkbox(
-                  activeColor: ApplicationColors.baseBlue01,
-                  value: viewModel.isSelected,
-                  onChanged: _didUpdateSelection,
-                ),
+                const SizedBox(width: 8),
                 Text(
                   title,
                   style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGray),
@@ -88,10 +80,6 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
         );
       },
     ).toList();
-  }
-
-  void _didUpdateSelection(bool? isSelected) {
-    onTap(viewModel.didUpdateSelection(isSelected));
   }
 
   Widget _iconExpansionTileWidget() {

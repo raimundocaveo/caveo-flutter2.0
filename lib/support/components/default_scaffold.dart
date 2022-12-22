@@ -24,6 +24,7 @@ class DefaultScaffold extends StatelessWidget {
             decoration: BoxDecorationApp.baseGradientBackground,
           ),
           Container(
+            height: MediaQuery.of(context).size.height - kToolbarHeight,
             decoration: BoxDecorationApp.containerTopRounded,
             child: body,
           ),

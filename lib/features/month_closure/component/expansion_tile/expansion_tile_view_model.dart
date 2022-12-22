@@ -8,7 +8,6 @@ import '../../models/expansion_item.dart';
 import 'expansion_tile_view.dart';
 
 class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
-  bool? _isSelected;
   bool? _isExpanded;
 
   final List<Tax> listOfItems;
@@ -20,13 +19,14 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
     bool? isSelected,
     required this.l10n,
     required this.listOfItems,
-  }) : _isSelected = isSelected;
-
-  @override
-  bool get isSelected => _isSelected ?? false;
+  });
 
   @override
   bool get isExpanded => _isExpanded ?? false;
+
+  bool get _isNotExpense {
+    return dividends == null ? false : true;
+  }
 
   @override
   List<ExpansionItem> get items {
@@ -46,20 +46,9 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
   }
 
   @override
-  int didUpdateSelection(bool? isSelected) {
-    _isSelected = isSelected;
-
-    return _isNotExpense ? 2 : 1;
-  }
-
-  @override
   void onExpansionChanged(bool? isExpanded) {
     _isExpanded = isExpanded;
     notifyListeners();
-  }
-
-  bool get _isNotExpense {
-    return dividends == null ? false : true;
   }
 
   @override

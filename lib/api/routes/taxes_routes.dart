@@ -10,6 +10,7 @@ abstract class TaxesRoutesProtocol {
   void putLetsBank({required String id, Success? success, Failure? failure});
   void codeVerification({required String id, required String code, Success? success, Failure? failure});
   void getMonthClosure({required String id, Success? success, Failure? failure});
+  void payAllTaxes({required String id, Success? success, Failure? failure});
 }
 
 class TaxesRoutes extends TaxesRoutesProtocol {
@@ -92,6 +93,17 @@ class TaxesRoutes extends TaxesRoutesProtocol {
     final endpoint = Endpoint(
       method: Method.get,
       path: '/tributos/fechamento-mes/$id',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void payAllTaxes({required String id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      data: {'enterpriseId': id},
+      path: '/tributos/fechamento-mes/pagar',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

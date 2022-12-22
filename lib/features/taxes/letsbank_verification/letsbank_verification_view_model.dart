@@ -8,13 +8,13 @@ class LetsbankVerificationViewModel extends LetsbankVerificationProtocol {
   String? _errorTextCode;
   bool? _isLoading;
 
-  final String idTax;
+  final String enterpriseId;
   final Localization l10n;
   final SendSmsCodeUseCaseProtocol sendSmsCodeUseCase;
 
   LetsbankVerificationViewModel({
     required this.l10n,
-    required this.idTax,
+    required this.enterpriseId,
     required this.sendSmsCodeUseCase,
   });
 
@@ -29,7 +29,7 @@ class LetsbankVerificationViewModel extends LetsbankVerificationProtocol {
     if (_isNotAValidForm()) return;
 
     sendSmsCodeUseCase.execute(
-      id: idTax,
+      id: enterpriseId,
       code: _code,
       success: () {
         _changeLoadingStatus(true);

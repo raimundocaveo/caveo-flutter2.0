@@ -11,7 +11,7 @@ class Empresa extends Pessoa {
 
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
-    omieCash = json['omieCash'] == 0 ? false : true;
+    omieCash = json['omieCash'].toString().isNotEmpty;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     personKind = json['personKind'];

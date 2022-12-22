@@ -114,7 +114,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
     _triedToPay += 1;
 
     Future.delayed(const Duration(seconds: 15), () {
-      onTapLetsbank?.call(_tax.id.toString());
+      onTapLetsbank?.call(_tax.enterpriseId.toString());
       _setLoadingButton(false);
     });
 

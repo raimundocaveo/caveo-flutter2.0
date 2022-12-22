@@ -23,7 +23,7 @@ class HelperButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             const Icon(
-              FontAwesomeIcons.file,
+              FontAwesomeIcons.solidMoneyBill1,
               color: Colors.white,
             ),
             Text(

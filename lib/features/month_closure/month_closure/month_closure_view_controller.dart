@@ -1,8 +1,16 @@
-import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter/material.dart';
 
+import '../../../support/components/finished.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
+import '../../taxes/taxes_factory.dart';
 import 'month_closure_view.dart';
 
 abstract class MonthClosureProtocol extends MonthClosureViewModelProtocol {
+  void Function(String enterpriseId)? onTapPayNow;
+  void Function(String error)? onFailurePayTaxes;
+  void Function(String message)? onSuccessPayTaxes;
+
   void getMonthClosure();
 }
 
@@ -16,9 +24,12 @@ class MonthClosureViewController<ViewModel extends MonthClosureProtocol> extends
 }
 
 class _MonthClosureViewControllerState extends State<MonthClosureViewController> {
+  final _l10n = Localize.instance.l10n;
+
   @override
   void initState() {
     super.initState();
+    _bind();
     widget.viewModel.getMonthClosure();
   }
 
@@ -28,6 +39,53 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
   }
 
   void _bind() {
-    // TODO Implement next feature
+    widget.viewModel.onTapPayNow = (enterpriseID) {
+      Navigator.pushNamed(
+        context,
+        TaxesFactory.verificationRoute,
+        arguments: enterpriseID,
+      );
+    };
+
+    widget.viewModel.onFailurePayTaxes = (error) {
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => Finished(
+              message: error,
+              onTapButton: _popUntil,
+              title: _l10n.paymentErrorTitle,
+              labelButton: _l10n.tryAgainLabel,
+              iconPath: Constants.icRedClosePath,
+            ),
+          ),
+        );
+      }
+    };
+
+    widget.viewModel.onSuccessPayTaxes = (message) {
+      if (mounted) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => Finished(
+              message: message,
+              labelButton: _l10n.confirmationSmileLabel,
+              onTapButton: _popUntil,
+              title: _l10n.confirmPayments,
+              iconPath: Constants.imgPaymentPath,
+            ),
+          ),
+        );
+      }
+    };
+  }
+
+  void _popUntil() {
+    // final predicate = ModalRoute.withName('/home');
+    // Navigator.of(context).popUntil(predicate);
+
+    Navigator.pop(context);
   }
 }
