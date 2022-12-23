@@ -68,7 +68,7 @@ class MonthClosureViewModel extends MonthClosureProtocol {
     _setLoadingButton(true);
     _triedToPay += 1;
 
-    Future.delayed(const Duration(), () {
+    Future.delayed(const Duration(seconds: 15), () {
       onTapPayNow?.call(enterpriseId ?? '');
       _setLoadingButton(false);
     });
