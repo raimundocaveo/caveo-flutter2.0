@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
+import '../../../../support/utils/localize.dart';
 import '../../models/expansion_item.dart';
 
 abstract class ExpansionTileViewModelProtocol with ChangeNotifier {
@@ -36,17 +37,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
           return ExpansionTile(
             onExpansionChanged: viewModel.onExpansionChanged,
             childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
-            title: Row(
-              children: [
-                const SizedBox(width: 8),
-                Text(
-                  title,
-                  style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGray),
-                ),
-                const SizedBox(width: 8),
-                _iconExpansionTileWidget(),
-              ],
-            ),
+            title: _titleExpansionWidget(),
             trailing: _trailingExpansionTileWidget(),
             children: _extractReview(),
           );
@@ -55,9 +46,21 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
     );
   }
 
-  Widget _trailingExpansionTileWidget() {
-    if (viewModel.isExpanded) return const SizedBox.shrink();
+  Widget _titleExpansionWidget() {
+    return Row(
+      children: [
+        const SizedBox(width: 8),
+        Text(
+          title,
+          style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGray),
+        ),
+        const SizedBox(width: 8),
+        _iconExpansionTileWidget(),
+      ],
+    );
+  }
 
+  Widget _trailingExpansionTileWidget() {
     return Text(
       amount,
       style: ApplicationTypography.poppinsSemiBold(16, viewModel.amountColor),
@@ -70,7 +73,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
         return ListTile(
           leading: SvgPicture.asset(item.iconPath),
           title: Text(
-            item.typeDecription,
+            item.typeDecription(Localize.instance.l10n),
             style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGray),
           ),
           trailing: Text(

@@ -153,7 +153,8 @@
   "changeBeLostMessage" : "Essa ação removerá permanentemente esse cliente da sua lista.",
   "invalidDateWeekMessage" : "Selecione uma data menor ou igual a uma semana",
   "errorDateWeekTitle": "Erro no intervalo de data",
-  
+
+  "otherLabel" : "Outros",
   "profitLabel": "Lucro",
   "selectLabel" : "Selecione",
   "payNowLabel": "Pagar agora",
@@ -164,6 +165,9 @@
   "billsToReceiveLabel" : "Contas a receber",
   "reviewPaymentTitle" : "Revisar pagamentos",
   "balanceAvailableLabel" : "Saldo disponível",
+  "typeDASDescriptionLabel":"Pagamento da DAS",
+  "typeDRFDescriptionLabel":"Pagamento do INSS",
+  "typeIRPFDescriptionLabel":"Pagamento do IRPF",
 
   "almostThereTitle" : "Quase lá...",
   "thereWasSomeMistakeTitle" : "Houve algum engano...",

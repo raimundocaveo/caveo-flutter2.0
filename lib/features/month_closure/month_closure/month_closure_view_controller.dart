@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/components/finished.dart';
+import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/navigation_extension.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../taxes/taxes_factory.dart';
@@ -11,6 +12,7 @@ abstract class MonthClosureProtocol extends MonthClosureViewModelProtocol {
   void Function(String enterpriseId)? onTapPayNow;
   void Function(String error)? onFailurePayTaxes;
   void Function(String message)? onSuccessPayTaxes;
+  void Function(String error)? onFailureGetMonthClosure;
 
   void getMonthClosure();
 }
@@ -40,6 +42,13 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
   }
 
   void _bind() {
+    widget.viewModel.onFailureGetMonthClosure = (error) {
+      showDefaultDialog(
+        content: error,
+        headTitle: _l10n.tryAgainLater,
+      );
+    };
+
     widget.viewModel.onTapPayNow = (enterpriseID) {
       Navigator.pushNamed(
         context,
@@ -50,34 +59,24 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
 
     widget.viewModel.onFailurePayTaxes = (error) {
       if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (_) => Finished(
-              message: error,
-              onTapButton: _popUntil,
-              title: _l10n.paymentErrorTitle,
-              labelButton: _l10n.tryAgainLabel,
-              iconPath: Constants.icRedClosePath,
-            ),
-          ),
+        goToFinishedPage(
+          message: error,
+          title: _l10n.paymentErrorTitle,
+          onTapButton: _popUntil,
+          iconPath: Constants.icRedClosePath,
+          labelButton: _l10n.tryAgainLabel,
         );
       }
     };
 
     widget.viewModel.onSuccessPayTaxes = (message) {
       if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (_) => Finished(
-              message: message,
-              labelButton: _l10n.confirmationSmileLabel,
-              onTapButton: _popUntil,
-              title: _l10n.confirmPayments,
-              iconPath: Constants.imgPaymentPath,
-            ),
-          ),
+        goToFinishedPage(
+          message: message,
+          title: _l10n.confirmPayments,
+          onTapButton: _popUntil,
+          iconPath: Constants.imgPaymentPath,
+          labelButton: _l10n.confirmationSmileLabel,
         );
       }
     };

@@ -37,7 +37,7 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   bool get isLoadingButton => _isLoadingButton ?? false;
 
   @override
-  String get totalExpenses => _monthClosure?.debit.total.toMoney() ?? ' ';
+  String get totalExpenses => '-${_monthClosure?.debit.total.toMoney()}';
 
   @override
   String get totalLiquid => _monthClosure?.availableBalance.toMoney() ?? '_';
@@ -90,6 +90,7 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   @override
   void getMonthClosure() {
     _changeLoadingStatus(true);
+
     getMonthClosureUseCase.execute(
       id: enterpriseId ?? '',
       success: (monthClosure) {
@@ -97,7 +98,7 @@ class MonthClosureViewModel extends MonthClosureProtocol {
         _changeLoadingStatus(false);
       },
       failure: (error) {
-        //TODO Implement failure next MR
+        onFailureGetMonthClosure?.call(error.description);
       },
     );
   }

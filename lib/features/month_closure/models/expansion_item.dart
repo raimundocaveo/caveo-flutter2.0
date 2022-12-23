@@ -1,3 +1,5 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import '../../../support/utils/constants.dart';
 
 class ExpansionItem {
@@ -16,12 +18,13 @@ class ExpansionItem {
     return Constants.icSheetPercentPath;
   }
 
-  String get typeDecription {
-    if (type == 'DAS') return 'Pagamento da DAS';
-    if (type == 'DRF') return 'Pagamento do INSS';
-    if (type == 'GA') return 'Pagamento do IRPF';
-    if (type == 'PROL') return 'Salário';
+  String typeDecription(Localization l10n) {
+    if (type == 'DAS') return l10n.typeDASDescriptionLabel;
+    if (type == 'DRF') return l10n.typeDRFDescriptionLabel;
+    if (type == 'GA') return l10n.typeIRPFDescriptionLabel;
+    if (type == 'LU') return l10n.profitLabel;
+    if (type == 'PROL') return l10n.salaryLabel;
 
-    return 'Outros';
+    return l10n.otherLabel;
   }
 }

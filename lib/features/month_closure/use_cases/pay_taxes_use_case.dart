@@ -18,7 +18,7 @@ class PayTaxesUseCase extends PayTaxesUseCaseProtocol {
     routes.payAllTaxes(
       id: id,
       success: (result) {
-        success?.call(result);
+        success?.call(result.response.data['message']);
       },
       failure: (error) {
         failure?.call(error.asServerError());
