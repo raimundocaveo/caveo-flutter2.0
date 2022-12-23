@@ -86,7 +86,7 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
     if (viewModel.isSelectable) return const SizedBox(width: 48);
 
     return IconButton(
-      color: ApplicationColors.lightGray01,
+      color: ApplicationColors.lightGrey01,
       onPressed: viewModel.didTapMonthSelector,
       icon: const Icon(Icons.keyboard_arrow_down_rounded),
     );
@@ -143,13 +143,13 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
                         decoration: BoxDecoration(
                           color: ApplicationColors.white,
                           borderRadius: const BorderRadius.all(Radius.circular(6)),
-                          border: Border.all(color: ApplicationColors.lightGray01.withOpacity(0.18)),
+                          border: Border.all(color: ApplicationColors.lightGrey01.withOpacity(0.18)),
                         ),
                         child: Column(
                           children: [
                             MonthTaxTotalView(
                               label: l10n.totalTaxes,
-                              color: ApplicationColors.darkGray,
+                              color: ApplicationColors.darkGrey,
                               viewModel: viewModel.totalTaxesViewModel,
                             ),
                             Row(

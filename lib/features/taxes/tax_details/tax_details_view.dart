@@ -9,7 +9,6 @@ import '../../../shared/icons/caveo_icons_icons.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/components/copy_code_area.dart';
 import '../../../support/components/default_scroll_view.dart';
-import '../../../support/extensions/double_formatter.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
@@ -18,9 +17,15 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
 abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
-  Tax get tax;
+  bool get reissue;
+  String get price;
+  String get issuer;
   bool get isLoading;
+  String get billCode;
+  String get deadline;
   bool get hasOmieCash;
+  String get statusName;
+  Color get statusColor;
   bool get isLoadingButton;
 
   void didTapPayTax();
@@ -28,6 +33,7 @@ abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   void didTapCopyBillCode();
   void didTapReissueBillTicket();
   void didTapGenerateBillTicket();
+  bool taxStatus(TaxStatus status);
 }
 
 class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends StatelessWidget {
@@ -38,7 +44,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
   final l10n = Localize.instance.l10n;
 
   Widget get _confirmPaymentWidget {
-    if (viewModel.tax.status != TaxStatus.pending) return Container();
+    if (viewModel.taxStatus(TaxStatus.pending)) return Container();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -50,17 +56,17 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
   }
 
   Widget get _letsbankButtonWidget {
-    final hasNotOmieCash = !viewModel.hasOmieCash;
+    final verifyPayment = viewModel.taxStatus(TaxStatus.pending) || !viewModel.hasOmieCash;
 
-    if (viewModel.tax.status != TaxStatus.pending || hasNotOmieCash) return Container();
+    if (verifyPayment) return Container();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: GradientButton(
-        startColor: ApplicationColors.baseBlue01,
+        onPressed: viewModel.didTapLetsbank,
         endColor: ApplicationColors.baseBlue02,
         borderRadius: BorderRadius.circular(32.0),
-        onPressed: viewModel.didTapLetsbank,
+        startColor: ApplicationColors.baseBlue01,
         child: _labelButton,
       ),
     );
@@ -80,7 +86,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
   }
 
   Widget get _ticketDownload {
-    if (viewModel.tax.status != TaxStatus.pending) return Container();
+    if (viewModel.taxStatus(TaxStatus.pending)) return Container();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -92,20 +98,20 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
   }
 
   Widget get _reissueBillTicketWidget {
-    if (viewModel.tax.status != TaxStatus.expired) return Container();
+    if (viewModel.taxStatus(TaxStatus.expired)) return Container();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: RoundedButton(
         label: _labelRoundedButton,
-        disabled: viewModel.tax.reissue,
+        disabled: viewModel.reissue,
         onPressed: viewModel.didTapReissueBillTicket,
       ),
     );
   }
 
   String get _labelRoundedButton {
-    if (viewModel.tax.reissue) return l10n.secondTicketSolicited;
+    if (viewModel.reissue) return l10n.secondTicketSolicited;
 
     return l10n.requestNewTicket;
   }
@@ -188,7 +194,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
         children: [
           Row(
             children: [
-              const Icon(CaveoIcons.money, size: 20, color: ApplicationColors.darkGray02),
+              const Icon(CaveoIcons.money, size: 20, color: ApplicationColors.darkGrey02),
               const SizedBox(
                 width: 8,
               ),
@@ -199,7 +205,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
             ],
           ),
           Text(
-            viewModel.tax.value.toMoney(),
+            viewModel.price,
             style: ApplicationTypography.labelDestaqueValor,
           ),
         ],
@@ -209,7 +215,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
 
   Widget _buildBillTicketLine() {
     return Text(
-      viewModel.tax.billCode,
+      viewModel.billCode,
       style: ApplicationTypography.labelReviewResult,
     );
   }
@@ -225,7 +231,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
               const Icon(
                 CaveoIcons.archiveText,
                 size: 20,
-                color: ApplicationColors.darkGray02,
+                color: ApplicationColors.darkGrey02,
               ),
               const SizedBox(width: 8),
               Text(
@@ -236,7 +242,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
           ),
           const SizedBox(height: 16),
           CopyBarcodeArea(
-            billCode: viewModel.tax.billCode,
+            billCode: viewModel.billCode,
             didTapCopyBillCode: viewModel.didTapCopyBillCode,
           )
         ],
@@ -259,11 +265,11 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
           Container(
             padding: const EdgeInsets.only(left: 20, right: 20, bottom: 4),
             decoration: BoxDecoration(
-              color: viewModel.tax.statusColor,
+              color: viewModel.statusColor,
               borderRadius: const BorderRadius.all(Radius.circular(12)),
             ),
             child: Text(
-              viewModel.tax.statusName,
+              viewModel.statusName,
               style: ApplicationTypography.segoeRegularWhite(13),
             ),
           )
@@ -273,15 +279,15 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
   }
 
   Widget _buildInformations(BuildContext context) {
-    final deadline = DateFormatUtils.yMd(viewModel.tax.deadline);
+    final deadline = DateFormatUtils.yMd(viewModel.deadline);
     final rows = <Widget>[_buildValueLine(), const DotsSeparator(height: 1)];
 
     rows.add(_buildStatusLine());
-    rows.add(_buildLine(icon: CaveoIcons.bank, title: l10n.issuer, value: viewModel.tax.issuer));
-    rows.add(_buildLine(icon: CaveoIcons.calendar, title: l10n.dueDate, value: deadline!));
+    rows.add(_buildLine(icon: CaveoIcons.bank, title: l10n.issuer, value: viewModel.issuer));
+    rows.add(_buildLine(icon: CaveoIcons.calendar, title: l10n.dueDate, value: deadline ?? ''));
 
-    if (viewModel.tax.billCode.isNotEmpty) {
-      if (viewModel.tax.status != TaxStatus.pending) {
+    if (viewModel.billCode.isNotEmpty) {
+      if (viewModel.taxStatus(TaxStatus.pending)) {
         rows.add(_buildBillTicketLine());
       } else {
         rows.add(_buildCopyBillTicketLine());
@@ -292,15 +298,13 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
   }
 
   Widget _buildLine({IconData? icon, String? title, String? value}) {
-    const grayColor = Color.fromARGB(255, 147, 151, 158);
-
     final children = <Widget>[];
 
     children.add(
       Icon(
-        icon ?? Icons.home,
-        color: grayColor,
         size: 20,
+        icon ?? Icons.home,
+        color: ApplicationColors.greyDown,
       ),
     );
 
@@ -308,15 +312,21 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
 
     final valueWidget = Text(
       value ?? '',
-      style: ApplicationTypography.labelReviewResult,
       textAlign: TextAlign.end,
+      style: ApplicationTypography.labelReviewResult,
     );
 
     children.add(
       Expanded(
         child: Padding(
           padding: const EdgeInsets.only(left: 8.0),
-          child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: titleWidget)),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: titleWidget,
+            ),
+          ),
         ),
       ),
     );

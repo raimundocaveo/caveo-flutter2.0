@@ -124,7 +124,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                       const SizedBox(height: 12),
                       Text(
                         viewModel.historyLabel,
-                        style: ApplicationTypography.segoeSemiBold(16, ApplicationColors.darkGray),
+                        style: ApplicationTypography.segoeSemiBold(16, ApplicationColors.darkGrey),
                       ).placeholder(isLoading: viewModel.isLoading),
                       const SizedBox(height: 16),
                       ListView.separated(
