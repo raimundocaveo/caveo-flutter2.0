@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
-import '../../../../support/utils/localize.dart';
 import '../../models/expansion_item.dart';
+import '../extract_review.dart';
 
 abstract class ExpansionTileViewModelProtocol with ChangeNotifier {
   bool get isExpanded;
@@ -37,52 +35,26 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
           return ExpansionTile(
             onExpansionChanged: viewModel.onExpansionChanged,
             childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
-            title: _titleExpansionWidget(),
-            trailing: _trailingExpansionTileWidget(),
-            children: _extractReview(),
+            trailing: Text(
+              amount,
+              style: ApplicationTypography.poppinsSemiBold(16, viewModel.amountColor),
+            ),
+            title: Row(
+              children: [
+                const SizedBox(width: 8),
+                Text(
+                  title,
+                  style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGray),
+                ),
+                const SizedBox(width: 8),
+                _iconExpansionTileWidget(),
+              ],
+            ),
+            children: [ExtractReview(items: viewModel.items)],
           );
         },
       ),
     );
-  }
-
-  Widget _titleExpansionWidget() {
-    return Row(
-      children: [
-        const SizedBox(width: 8),
-        Text(
-          title,
-          style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGray),
-        ),
-        const SizedBox(width: 8),
-        _iconExpansionTileWidget(),
-      ],
-    );
-  }
-
-  Widget _trailingExpansionTileWidget() {
-    return Text(
-      amount,
-      style: ApplicationTypography.poppinsSemiBold(16, viewModel.amountColor),
-    );
-  }
-
-  List<ListTile> _extractReview() {
-    return viewModel.items.map(
-      (item) {
-        return ListTile(
-          leading: SvgPicture.asset(item.iconPath),
-          title: Text(
-            item.typeDecription(Localize.instance.l10n),
-            style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGray),
-          ),
-          trailing: Text(
-            item.value.toMoney(),
-            style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGray),
-          ),
-        );
-      },
-    ).toList();
   }
 
   Widget _iconExpansionTileWidget() {

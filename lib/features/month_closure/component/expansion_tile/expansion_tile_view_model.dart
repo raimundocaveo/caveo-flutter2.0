@@ -23,7 +23,7 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
   @override
   bool get isExpanded => _isExpanded ?? false;
 
-  bool get _isNotExpense => dividends == null ? false : true;
+  bool get _isNotExpense => dividends != null;
 
   @override
   Color get amountColor => _isNotExpense ? ApplicationColors.baseBlue01 : ApplicationColors.lightRed;
@@ -32,9 +32,7 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
   List<ExpansionItem> get items {
     final items = listOfItems.map((tax) => ExpansionItem(type: tax.type, value: tax.value)).toList();
 
-    if (_isNotExpense) {
-      items.add(ExpansionItem(type: 'LU', value: dividends ?? 0));
-    }
+    if (_isNotExpense) items.add(ExpansionItem(type: 'LU', value: dividends ?? 0));
 
     return items;
   }
