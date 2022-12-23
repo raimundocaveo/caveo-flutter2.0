@@ -46,7 +46,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
 
   bool _hasDocuments = false;
   int _currentIndex = 0;
-  bool _hasOmieCash = false;
+  bool _hasDigitalBank = false;
 
   @override
   void initState() {
@@ -55,7 +55,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     billingChartWidget = BillingChartFactory.billingChart();
     barChartWidget = BillingChartFactory.barChart();
     _verifyDocument(data);
-    _verifyOmieCash(data);
+    _verifyDigitalBank(data);
     _verifyTermsOfUse(data);
     _initUXCam();
     super.initState();
@@ -71,7 +71,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   Widget get _monthClosureButtonWidget {
-    if (!_hasOmieCash) return Container();
+    if (!_hasDigitalBank) return Container();
 
     return HelperButton(
       icon: CaveoIcons.faturar,
@@ -109,7 +109,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ApplicationColors.backgroundAppBarDefault,
       floatingActionButton: const FloatingButtonCaveo(),
       bottomNavigationBar: const BottomAppBarCaveo(setMain: true),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -240,13 +239,13 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     });
   }
 
-  Future<void> _verifyOmieCash(Future<Myself> user) async {
+  Future<void> _verifyDigitalBank(Future<Myself> user) async {
     await user.then((value) async {
-      final hasOmieCash = value.enterprises?[0].omieCash ?? false;
+      final hasAccount = value.enterprises?[0].hasBank ?? false;
 
-      if (hasOmieCash) {
+      if (hasAccount) {
         setState(() {
-          _hasOmieCash = true;
+          _hasDigitalBank = true;
         });
       }
     });

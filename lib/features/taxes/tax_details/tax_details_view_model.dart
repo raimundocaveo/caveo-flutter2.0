@@ -38,7 +38,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   bool get isLoadingButton => _isLoadingButton ?? false;
 
   @override
-  bool get hasOmieCash => _tax.enterprise?.omieCash ?? false;
+  bool get hasOmieCash => _tax.enterprise?.hasBank ?? false;
 
   @override
   void didTapPayTax() {

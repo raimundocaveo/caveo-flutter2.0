@@ -5,13 +5,11 @@ import 'pessoa_model.dart';
 class Empresa extends Pessoa {
   String? enterpriseDocument;
   String? opening;
-  bool? omieCash;
-
-  Empresa(this.omieCash);
+  bool? hasBank;
 
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
-    omieCash = json['omieCash'].toString().isNotEmpty;
+    hasBank = json['omieCash'].toString().isNotEmpty;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     personKind = json['personKind'];
