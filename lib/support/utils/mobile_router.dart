@@ -8,6 +8,7 @@ import '../../features/client_flow/client_details/client_details_view_controller
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
+import '../../features/extract/extract_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
 import '../../features/invoice/models/args_invoice_date.dart';
@@ -32,7 +33,7 @@ import '../../shared/screens/menu/profile_page.dart';
 class MobileRouter {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-  static const String initialRoute = SplashViewController.route;
+  static const String initialRoute = ExtractFactory.route;
 
   static final Map<String, WidgetBuilder> routes = {
     SplashViewController.route: (_) => SplashFactory.splash(),
@@ -97,6 +98,10 @@ class MobileRouter {
       final id = ModalRoute.of(context)?.settings.arguments as String;
 
       return TaxesFactory.letsbankVerification(id);
+    },
+
+    ExtractFactory.route: (_) {
+      return ExtractFactory.extract();
     },
 
     // TODO(Tiburcio): Refactor legacy routes
