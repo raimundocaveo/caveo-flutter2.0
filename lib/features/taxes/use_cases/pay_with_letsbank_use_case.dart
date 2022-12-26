@@ -19,7 +19,7 @@ class PayWithLetsbankUseCase extends PayWithLetsbankUseCaseProtocol {
       id: id,
       success: (result) {
         try {
-          success?.call(result.response.data['message']);
+          success?.call(result['message']);
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }
