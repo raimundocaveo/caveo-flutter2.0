@@ -3,6 +3,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/continue_button.dart';
+import '../../../support/components/default_scaffold.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -10,7 +11,6 @@ import '../../components/detail_row.dart';
 import '../../models/myself_model.dart';
 import '../../providers/home_app_provider.dart';
 import '../../services/auth_service.dart';
-import '../../utils/gradients.dart';
 import '../../utils/string_utils.dart';
 import '../../utils/validators.dart';
 import '../home/main_view.dart';
@@ -68,75 +68,69 @@ class AccountProfilePagelState extends State<AccountProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        flexibleSpace: Container(
-          decoration: CaveoGradients.baseGradient(context),
-        ),
-        title: const Text('Minha Conta', style: ApplicationTypography.appbarText),
-      ),
+    return DefaultScaffold(
+      title: 'Minha Conta',
       body: FutureBuilder<Myself>(
-          future: context.read<AuthService>().myself(force: true),
-          builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
-            if (snapshot.hasData) {
-              return Padding(
-                padding: const EdgeInsets.only(top: 16.0, left: 8.0, right: 8.0),
-                child: ListView(
-                  children: [
-                    const Text(
-                      'Dados pessoais',
-                      style: ApplicationTypography.titleLogin,
-                      textAlign: TextAlign.center,
+        future: context.read<AuthService>().myself(force: true),
+        builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
+          if (snapshot.hasData) {
+            return Padding(
+              padding: const EdgeInsets.only(top: 16.0, left: 8.0, right: 8.0),
+              child: ListView(
+                children: [
+                  const Text(
+                    'Dados pessoais',
+                    style: ApplicationTypography.titleLogin,
+                    textAlign: TextAlign.center,
+                  ),
+                  DetailRow(
+                    title: 'Nome',
+                    body: snapshot.data!.name!,
+                    icon: Icons.person,
+                  ),
+                  DetailRow(
+                    title: 'E-mail',
+                    body: snapshot.data!.email!,
+                    icon: Icons.email,
+                  ),
+                  DetailRow(
+                    title: 'Telefone',
+                    body: _smartStringPhoneNumber(snapshot.data!.phone!),
+                    icon: Icons.phone_android_sharp,
+                    trailing: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          _newPhoneNumber();
+                        });
+                      },
+                      icon: const Icon(Icons.edit),
                     ),
-                    DetailRow(
-                      title: 'Nome',
-                      body: snapshot.data!.name!,
-                      icon: Icons.person,
+                  ),
+                  DetailRow(
+                    title: 'CRM',
+                    body: _smartStringCrm(snapshot.data!.crm!),
+                    icon: Icons.account_box_rounded,
+                    trailing: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          _newCrmNumber();
+                        });
+                      },
+                      icon: const Icon(Icons.edit),
                     ),
-                    DetailRow(
-                      title: 'E-mail',
-                      body: snapshot.data!.email!,
-                      icon: Icons.email,
-                    ),
-                    DetailRow(
-                      title: 'Telefone',
-                      body: _smartStringPhoneNumber(snapshot.data!.phone!),
-                      icon: Icons.phone_android_sharp,
-                      trailing: IconButton(
-                        onPressed: () {
-                          setState(() {
-                            _newPhoneNumber();
-                          });
-                        },
-                        icon: const Icon(Icons.edit),
-                      ),
-                    ),
-                    DetailRow(
-                      title: 'CRM',
-                      body: _smartStringCrm(snapshot.data!.crm!),
-                      icon: Icons.account_box_rounded,
-                      trailing: IconButton(
-                        onPressed: () {
-                          setState(() {
-                            _newCrmNumber();
-                          });
-                        },
-                        icon: const Icon(Icons.edit),
-                      ),
-                    ),
-                    _enterpriseDetails(snapshot.data!),
-                  ],
-                ),
-              );
-            }
-            if (snapshot.hasError) {
-              return const Center(child: Text('Tente novamente mais tarde', style: ApplicationTypography.titleName));
-            }
-            return const SizedBox();
-          }),
+                  ),
+                  _enterpriseDetails(snapshot.data!),
+                ],
+              ),
+            );
+          }
+          if (snapshot.hasError) {
+            return const Center(child: Text('Tente novamente mais tarde', style: ApplicationTypography.titleName));
+          }
+          return const SizedBox();
+        },
+      ),
       floatingActionButton: _buttonWidget,
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 

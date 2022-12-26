@@ -6,17 +6,24 @@ class DefaultScaffold extends StatelessWidget {
   final String title;
   final Widget body;
   final Widget? floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
 
-  const DefaultScaffold({super.key, required this.title, required this.body, this.floatingActionButton});
+  const DefaultScaffold({
+    super.key,
+    required this.title,
+    required this.body,
+    this.floatingActionButton,
+    this.floatingActionButtonLocation,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        title: Text(title),
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
-        title: Text(title),
       ),
       body: Stack(
         children: [
@@ -34,7 +41,7 @@ class DefaultScaffold extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: floatingActionButton,
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButtonLocation: floatingActionButtonLocation ?? FloatingActionButtonLocation.centerFloat,
     );
   }
 }
