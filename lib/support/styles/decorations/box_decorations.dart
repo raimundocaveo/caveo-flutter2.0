@@ -43,6 +43,21 @@ class BoxDecorationApp {
         end: Alignment.topRight,
         begin: Alignment.bottomLeft,
         colors: [
+          ApplicationColors.baseBlue02,
+          ApplicationColors.baseBlue02,
+        ],
+      ),
+      borderRadius: BorderRadius.all(Radius.circular(8)),
+    );
+  }
+
+  static BoxDecoration topBottomBlueGradient() {
+    return const BoxDecoration(
+      gradient: LinearGradient(
+        stops: [0.5, 1.0],
+        end: Alignment.topRight,
+        begin: Alignment.bottomLeft,
+        colors: [
           ApplicationColors.greenMainButton01,
           ApplicationColors.greenMainButton02,
         ],
