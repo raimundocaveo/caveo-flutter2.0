@@ -14,6 +14,7 @@ import '../../features/invoice/models/args_invoice_date.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
+import '../../features/month_closure/month_closure_factory.dart';
 import '../../features/monthly_report/monthly_report_factory.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/splash/splash_factory.dart';
@@ -62,6 +63,11 @@ class MobileRouter {
       final id = ModalRoute.of(context)?.settings.arguments as String;
 
       return TaxesFactory.letsbankVerification(id);
+    },
+    MonthClosureFactory.route: (context) {
+      final id = ModalRoute.of(context)?.settings.arguments as String?;
+
+      return MonthClosureFactory.monthClosure(id);
     },
 
     //CLIENT

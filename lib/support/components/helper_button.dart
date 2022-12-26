@@ -7,23 +7,24 @@ import '../styles/decorations/box_decorations.dart';
 
 class HelperButton extends StatelessWidget {
   final String label;
+  final IconData? icon;
   final void Function()? onTap;
 
-  const HelperButton({super.key, this.onTap, required this.label});
+  const HelperButton({super.key, this.onTap, required this.label, this.icon});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 20),
+        margin: const EdgeInsets.only(bottom: 16),
         height: 56,
         decoration: BoxDecorationApp.topBottomGradient(),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            const Icon(
-              FontAwesomeIcons.fileCirclePlus,
+            Icon(
+              icon ?? FontAwesomeIcons.paperclip,
               color: Colors.white,
             ),
             Text(
@@ -31,8 +32,9 @@ class HelperButton extends StatelessWidget {
               style: ApplicationTypography.poppinsRegular(16, ApplicationColors.white),
             ),
             const Icon(
-              FontAwesomeIcons.arrowRight,
+              FontAwesomeIcons.chevronRight,
               color: Colors.white,
+              size: 16,
             )
           ],
         ),

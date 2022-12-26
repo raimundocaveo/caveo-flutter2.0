@@ -38,7 +38,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   bool get isLoadingButton => _isLoadingButton ?? false;
 
   @override
-  bool get hasOmieCash => _tax.enterprise?.omieCash ?? false;
+  bool get hasOmieCash => _tax.enterprise?.hasBank ?? false;
 
   @override
   void didTapPayTax() {
@@ -115,7 +115,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
     _triedToPay += 1;
 
     Future.delayed(const Duration(seconds: 15), () {
-      onTapLetsbank?.call(_tax.id.toString());
+      onTapLetsbank?.call(_tax.enterpriseId.toString());
       _setLoadingButton(false);
     });
 

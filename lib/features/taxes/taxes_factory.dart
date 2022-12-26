@@ -68,8 +68,8 @@ class TaxesFactory {
     final l10n = Localize.instance.l10n;
     final sendSmsCodeUseCase = SendSmsCodeUseCase(routes: routes);
     final viewModel = LetsbankVerificationViewModel(
-      idTax: id,
       l10n: l10n,
+      enterpriseId: id,
       sendSmsCodeUseCase: sendSmsCodeUseCase,
     );
 
