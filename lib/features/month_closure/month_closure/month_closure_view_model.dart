@@ -11,8 +11,8 @@ import 'month_closure_view_controller.dart';
 class MonthClosureViewModel extends MonthClosureProtocol {
   /// Private Properties
   bool? _isLoading;
-  int _triedToPay = 0;
   bool? _isLoadingButton;
+  int _paymentAttempts = 0;
   MonthClosure? _monthClosure;
 
   /// Public Properties
@@ -66,14 +66,14 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   @override
   void didTapPayNow() {
     _setLoadingButton(true);
-    _triedToPay += 1;
+    _paymentAttempts += 1;
 
     Future.delayed(const Duration(seconds: 15), () {
       onTapPayNow?.call(enterpriseId ?? '');
       _setLoadingButton(false);
     });
 
-    if (_triedToPay == 1) {
+    if (_paymentAttempts == 1) {
       payTaxesUseCase.execute(
         id: enterpriseId ?? '',
         success: (message) {

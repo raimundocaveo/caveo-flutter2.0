@@ -240,7 +240,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   Future<void> _verifyDigitalBank(Future<Myself> user) async {
-    await user.then((value) async {
+    await user.then((value) {
       final hasAccount = value.enterprises?[0].hasBank ?? false;
 
       if (hasAccount) {

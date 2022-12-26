@@ -8,7 +8,7 @@ import '../extract_review.dart';
 
 abstract class ExpansionTileViewModelProtocol with ChangeNotifier {
   bool get isExpanded;
-  Color get amountColor;
+  bool get isNotExpense;
   List<ExpansionItem> get items;
   void onExpansionChanged(bool? isExpanded);
 }
@@ -25,6 +25,10 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
     required this.viewModel,
   });
 
+  Color get _colorTrailing {
+    return viewModel.isNotExpense ? ApplicationColors.baseBlue01 : ApplicationColors.lightRed;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Theme(
@@ -37,7 +41,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
             childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
             trailing: Text(
               amount,
-              style: ApplicationTypography.poppinsSemiBold(16, viewModel.amountColor),
+              style: ApplicationTypography.poppinsSemiBold(16, _colorTrailing),
             ),
             title: Row(
               children: [

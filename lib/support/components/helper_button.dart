@@ -34,7 +34,7 @@ class HelperButton extends StatelessWidget {
             const Icon(
               FontAwesomeIcons.chevronRight,
               color: Colors.white,
-              size: 15,
+              size: 16,
             )
           ],
         ),

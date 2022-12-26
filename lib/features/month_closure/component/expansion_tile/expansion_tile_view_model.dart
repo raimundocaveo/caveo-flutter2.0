@@ -1,9 +1,7 @@
-import 'dart:ui';
-
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../../models/tax.dart';
-import '../../../../support/styles/application_colors.dart';
+import '../../../../support/utils/constants.dart';
 import '../../models/expansion_item.dart';
 import 'expansion_tile_view.dart';
 
@@ -23,16 +21,16 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
   @override
   bool get isExpanded => _isExpanded ?? false;
 
-  bool get _isNotExpense => dividends != null;
-
   @override
-  Color get amountColor => _isNotExpense ? ApplicationColors.baseBlue01 : ApplicationColors.lightRed;
+  bool get isNotExpense => dividends != null;
 
   @override
   List<ExpansionItem> get items {
     final items = listOfItems.map((tax) => ExpansionItem(type: tax.type, value: tax.value)).toList();
 
-    if (_isNotExpense) items.add(ExpansionItem(type: 'LU', value: dividends ?? 0));
+    if (isNotExpense) {
+      items.add(ExpansionItem(type: Constants.profitLabel, value: dividends ?? 0));
+    }
 
     return items;
   }
