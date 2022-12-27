@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/components/default_scaffold.dart';
+import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/card_button.dart';
@@ -9,7 +11,6 @@ import '../../icons/caveo_icons_icons.dart';
 import '../../models/servico_model.dart';
 import '../../services/servico_service.dart';
 import '../../utils/check_function.dart';
-import '../../utils/gradients.dart';
 import '../../utils/string_utils.dart';
 import '../forms/servico/servico_review.dart';
 import '../forms/servico/servico_tipo_form.dart';
@@ -32,34 +33,8 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(top: 12.0),
-        child: FloatingActionButton(
-          backgroundColor: Theme.of(context).primaryColor,
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => ServicoTipoForm(
-                  servico: Servico(),
-                ),
-              ),
-            );
-          },
-          child: const Icon(Icons.add),
-        ),
-      ),
-      appBar: AppBar(
-        centerTitle: true,
-        flexibleSpace: Container(
-          decoration: CaveoGradients.baseGradient(context),
-        ),
-        title: const Text(
-          'Serviços',
-          style: ApplicationTypography.appbarText,
-        ),
-      ),
+    return DefaultScaffold(
+      title: 'Serviços',
       body: Consumer<ServicoService>(builder: (_, service, child) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -69,6 +44,19 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           ],
         );
       }),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: ApplicationColors.baseBlue01,
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => ServicoTipoForm(servico: Servico()),
+            ),
+          );
+        },
+        child: const Icon(Icons.add),
+      ),
     );
   }
 

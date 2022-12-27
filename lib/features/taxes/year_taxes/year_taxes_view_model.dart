@@ -14,7 +14,7 @@ class YearTaxesViewModel extends YearTaxesProtocol {
   YearTaxesViewModel({
     required DateTime year,
     required this.getTaxesByYearUseCase,
-  }) : _year = year.year ?? DateTime.now().year;
+  }) : _year = year.year;
 
   @override
   String get year => _year.toString();
@@ -28,7 +28,7 @@ class YearTaxesViewModel extends YearTaxesProtocol {
       return MonthItemViewModel(monthTaxes: month);
     }).toList();
 
-    return viewModels ?? [];
+    return viewModels;
   }
 
   @override
