@@ -1,29 +1,28 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/utils/date_format_utils.dart';
-import '../../../support/components/row_bottom.dart';
 import '../../../support/extensions/widget_extension.dart';
-import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
-import '../models/extract_review.dart';
+import '../componets/data_bank.dart';
+import '../componets/header_balance.dart';
+import '../componets/row_item.dart';
 
 abstract class ExtractViewModelProtocol extends ChangeNotifier {
   String get bank;
-  bool get visible;
   String get agency;
-  String get balance;
-  bool get isLoading;
+  bool get isVisible;
   String get account;
-  Color get colorTransaction;
-
-  List<ExtractReview> get extracts;
+  String get balance;
+  int get lengthList;
+  bool get isLoading;
 
   void setVisible();
-  IconData onTapHide(bool visible);
-  List<ListTile> generateItems({String? title, String? subtitle, String? trailing});
+  String price(int index);
+  bool isExpenses(int index);
+  String description(int index);
+  String formateDate(int index);
 }
 
 class ExtractView extends StatelessWidget {
@@ -39,8 +38,6 @@ class ExtractView extends StatelessWidget {
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
-          if (viewModel.isLoading) return const LoadingPlaceholder();
-
           return CustomScrollView(
             slivers: [
               SliverAppBar(
@@ -59,122 +56,52 @@ class ExtractView extends StatelessWidget {
                       expandedTitleScale: 1,
                       titlePadding: const EdgeInsets.symmetric(horizontal: 36),
                       title: SafeArea(
-                        child: Column(
-                          children: [
-                            const SizedBox(height: 60),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  l10n.balanceAvailableTitle,
-                                  style: ApplicationTypography.poppinsSemiBold(28, ApplicationColors.white),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 15),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  viewModel.balance,
-                                  style: ApplicationTypography.segoeBold(36, ApplicationColors.green),
-                                ).placeholder(isLoading: viewModel.isLoading),
-                                const SizedBox(width: 12),
-                                InkWell(
-                                  onTap: () => viewModel.setVisible(),
-                                  child: Icon(viewModel.onTapHide(viewModel.visible), color: ApplicationColors.white),
-                                ),
-                              ],
-                            ),
-                          ],
+                        child: HeaderBalance(
+                          balance: viewModel.balance,
+                          onTap: viewModel.setVisible,
+                          isVisible: viewModel.isVisible,
+                          isLoading: viewModel.isLoading,
+                          title: l10n.balanceAvailableTitle,
                         ),
                       ),
-                      background: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        decoration: BoxDecorationApp.decorationCircular,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            const Divider(thickness: 0.10, color: ApplicationColors.white),
-                            const SizedBox(height: 20),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
-                                Expanded(
-                                  child: ResumeReportItem(
-                                    title: l10n.bankLabel,
-                                    subtitle: viewModel.bank,
-                                    isLoading: viewModel.isLoading,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: ResumeReportItem(
-                                    title: l10n.accountLabel,
-                                    subtitle: viewModel.account,
-                                    isLoading: viewModel.isLoading,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: ResumeReportItem(
-                                    title: l10n.agencyLabel,
-                                    subtitle: viewModel.agency,
-                                    isLoading: viewModel.isLoading,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 16),
-                          ],
-                        ),
+                      background: DataBank(
+                        bank: viewModel.bank,
+                        agency: viewModel.agency,
+                        account: viewModel.account,
+                        isLoading: viewModel.isLoading,
                       ),
                     ),
                   ),
                 ),
               ),
               SliverToBoxAdapter(
-                child: Column(
-                  children: [
-                    const SizedBox(height: 20),
-                    Text(
-                      l10n.lastTransactionsTitle.toUpperCase(),
-                      style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.blackColor),
-                    ),
-                    ListView.builder(
-                      shrinkWrap: true,
-                      padding: EdgeInsets.zero,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: viewModel.extracts.length,
-                      itemBuilder: (_, index) {
-                        return ListTile(
-                          minLeadingWidth: 5,
-                          horizontalTitleGap: 8,
-                          title: Text(
-                            viewModel.extracts[index].title,
-                            style: ApplicationTypography.poppinsMedium(
-                              14,
-                              ApplicationColors.darkGray,
-                            ),
-                          ),
-                          trailing: Text(
-                            viewModel.extracts[index].leading,
-                            style: ApplicationTypography.poppinsMedium(
-                              14,
-                              ApplicationColors.darkGray,
-                            ),
-                          ),
-                          subtitle: Text(
-                            DateFormatUtils.dMMMY(viewModel.extracts[index].subtitle.replaceAll('/', '-')) ?? '-',
-                            style: ApplicationTypography.poppinsMedium(
-                              12,
-                              ApplicationColors.lightGrey,
-                            ),
-                          ),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                          leading: const Icon(Icons.straight, size: 30, color: ApplicationColors.green),
-                        );
-                      },
-                    )
-                  ],
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 20),
+                      Text(
+                        l10n.lastTransactionsTitle.toUpperCase(),
+                        style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.blackColor),
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      const SizedBox(height: 20),
+                      ListView.builder(
+                        shrinkWrap: true,
+                        padding: EdgeInsets.zero,
+                        itemCount: viewModel.lengthList,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (_, index) {
+                          return RowItem(
+                            index: index,
+                            date: viewModel.formateDate(index),
+                            price: viewModel.price(index),
+                            title: viewModel.description(index),
+                            isExpenses: viewModel.isExpenses(index),
+                          );
+                        },
+                      ).placeholder(isLoading: viewModel.isLoading, height: 300)
+                    ],
+                  ),
                 ),
               )
             ],

@@ -1,29 +1,21 @@
-import 'package:flutter/material.dart';
-
+import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/double_formatter.dart';
-import '../../../support/styles/application_colors.dart';
 import '../models/extract.dart';
-import '../models/extract_review.dart';
 import '../uses_case/extract_use_case.dart';
 import 'extract_view_controller.dart';
 
 class ExtractViewModel extends ExtractProtocol {
-  bool _isVisible = true;
+  bool _isVisible = false;
   bool _isLoading = true;
-  Extract? _extract;
+  String expenses = 'expenses';
+  Extract _extract = Extract.initialValue();
 
   final BankDataUseCaseProtocol useCase;
 
   ExtractViewModel({required this.useCase});
 
   @override
-  IconData onTapHide(bool visible) {
-    if (visible) return Icons.remove_red_eye_sharp;
-    return Icons.visibility_off_rounded;
-  }
-
-  @override
-  bool get visible => _isVisible;
+  bool get isVisible => _isVisible;
 
   @override
   void setVisible() {
@@ -32,42 +24,40 @@ class ExtractViewModel extends ExtractProtocol {
   }
 
   @override
-  String get bank => _extract?.codeBank ?? '';
-
-  @override
-  String get account => _extract?.account ?? '';
-
-  @override
-  String get agency => _extract?.agency ?? '';
-
-  @override
-  String get price => '+ R\$ 6.000,00';
-
-  @override
-  String get balance => _extract?.availableBalance.toMoney() ?? '';
-
-  @override
-  String get description => 'Hospital Isaac Newton';
-
-  @override
-  Color get colorTransaction => throw UnimplementedError();
-
-  @override
   bool get isLoading => _isLoading;
 
   @override
-  List<ListTile> generateItems({String? title, String? subtitle, String? trailing}) {
-    return List.generate(10, (index) {
-      return ListTile(
-        minLeadingWidth: 5,
-        horizontalTitleGap: 8,
-        title: Text(title ?? ''),
-        trailing: Text('+ $trailing'),
-        subtitle: Text(subtitle ?? ''),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-        leading: const Icon(Icons.straight, size: 30, color: ApplicationColors.green),
-      );
-    }).toList();
+  String get bank => _extract.codeBank;
+
+  @override
+  String get account => _extract.account;
+
+  @override
+  String get agency => _extract.agency;
+
+  @override
+  int get lengthList => _extract.transactions.length;
+
+  @override
+  String get balance => _extract.availableBalance.toMoney();
+
+  @override
+  bool isExpenses(int index) {
+    if (_extract.transactions[index].type == expenses) return true;
+    return false;
+  }
+
+  @override
+  String description(int index) => _extract.transactions[index].title;
+
+  @override
+  String price(int index) {
+    final value = _extract.transactions[index].value.toMoney();
+
+    if (_extract.transactions[index].type != expenses) {
+      return '+$value';
+    }
+    return value;
   }
 
   @override
@@ -79,29 +69,25 @@ class ExtractViewModel extends ExtractProtocol {
         _changeLoadingStatus(false);
       },
       failure: (error) {
-        print(error);
+        onFailureGetExtract?.call(error.description);
       },
     );
+  }
+
+  @override
+  String formateDate(int index) {
+    final dateFormat = _extract.transactions[index].date.split('/');
+
+    final day = dateFormat[0];
+    final year = dateFormat[2];
+    final month = dateFormat[1];
+
+    return DateFormatUtils.dMMMY('$year-$month-$day') ?? '';
   }
 
   /// Private function
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
-  }
-
-  @override
-  List<ExtractReview> get extracts {
-    return _extract?.transactions.map(
-          (item) {
-            return ExtractReview(
-              title: item.title,
-              subtitle: item.date,
-              iconPath: '',
-              leading: item.value.toMoney(),
-            );
-          },
-        ).toList() ??
-        [];
   }
 }

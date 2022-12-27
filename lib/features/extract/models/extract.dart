@@ -17,6 +17,14 @@ class Extract {
     required this.transactions,
   });
 
+  Extract.initialValue()
+      : type = '000',
+        agency = '00000',
+        codeBank = '0000',
+        account = '00000',
+        transactions = [],
+        availableBalance = 1000;
+
   Extract.fromMap(Map<String, dynamic> map)
       : account = map['account'],
         agency = map['agency'],
