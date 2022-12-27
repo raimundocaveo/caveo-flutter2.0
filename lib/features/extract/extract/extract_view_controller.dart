@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'extract_view.dart';
 
-abstract class ExtractProtocol extends ExtractViewModelProtocol {}
+abstract class ExtractProtocol extends ExtractViewModelProtocol {
+  void getBankExtract();
+}
 
 class ExtractViewController extends StatefulWidget {
   final ExtractProtocol viewModel;
@@ -14,6 +16,12 @@ class ExtractViewController extends StatefulWidget {
 }
 
 class _ExtractViewControllerState extends State<ExtractViewController> {
+  @override
+  void initState() {
+    super.initState();
+    widget.viewModel.getBankExtract();
+  }
+
   @override
   Widget build(BuildContext context) {
     return ExtractView(viewModel: widget.viewModel);

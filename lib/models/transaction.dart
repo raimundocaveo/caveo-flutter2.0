@@ -1,10 +1,12 @@
 class Transaction {
-  String label;
-  String value;
-
-  Transaction({required this.label, required this.value});
+  final String type;
+  final double value;
+  final String date;
+  final String title;
 
   Transaction.fromMap(Map<String, dynamic> map)
-      : label = map['label'],
-        value = map['value'];
+      : type = map['type'],
+        date = map['date'],
+        title = map['title'],
+        value = map['value'].toDouble();
 }

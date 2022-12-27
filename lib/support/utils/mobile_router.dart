@@ -33,7 +33,7 @@ import '../../shared/screens/menu/profile_page.dart';
 class MobileRouter {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-  static const String initialRoute = ExtractFactory.route;
+  static const String initialRoute = SplashViewController.route;
 
   static final Map<String, WidgetBuilder> routes = {
     SplashViewController.route: (_) => SplashFactory.splash(),

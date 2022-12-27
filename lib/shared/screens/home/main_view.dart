@@ -4,6 +4,7 @@ import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
+import '../../../features/extract/extract_factory.dart';
 import '../../../features/onboarding/onboarding_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
@@ -145,6 +146,20 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    GradientTextButton(
+                      icon: CaveoIcons.servicos,
+                      description: 'Extrato',
+                      onPressed: () async {
+                        SubscriptionManage.stepPage(context);
+                        final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+                        if (checkHasCompanySet) {
+                          await Navigator.pushNamed(context, ExtractFactory.route);
+                        } else {
+                          await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
+                        }
+                      },
+                    ),
+                    const SizedBox(width: 16),
                     GradientTextButton(
                       icon: CaveoIcons.servicos,
                       description: 'Serviços',

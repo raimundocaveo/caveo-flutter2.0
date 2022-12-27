@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/extensions/double_formatter.dart';
 import '../../../support/styles/application_colors.dart';
+import '../models/extract.dart';
+import '../models/extract_review.dart';
 import '../uses_case/extract_use_case.dart';
 import 'extract_view_controller.dart';
 
 class ExtractViewModel extends ExtractProtocol {
-  final BankDataUseCaseProtocol useCase;
-
   bool _isVisible = true;
   bool _isLoading = true;
+  Extract? _extract;
+
+  final BankDataUseCaseProtocol useCase;
 
   ExtractViewModel({required this.useCase});
 
@@ -28,31 +32,28 @@ class ExtractViewModel extends ExtractProtocol {
   }
 
   @override
-  String get bank => '001';
+  String get bank => _extract?.codeBank ?? '';
 
   @override
-  String get account => '001';
+  String get account => _extract?.account ?? '';
 
   @override
-  String get agency => '1181-9';
-
-  @override
-  bool get isLoading => _isLoading;
-
-  @override
-  String get date => '02 de MAR 22';
+  String get agency => _extract?.agency ?? '';
 
   @override
   String get price => '+ R\$ 6.000,00';
 
   @override
-  String get balance => 'R\$ 15.235,89';
+  String get balance => _extract?.availableBalance.toMoney() ?? '';
 
   @override
   String get description => 'Hospital Isaac Newton';
 
   @override
   Color get colorTransaction => throw UnimplementedError();
+
+  @override
+  bool get isLoading => _isLoading;
 
   @override
   List<ListTile> generateItems({String? title, String? subtitle, String? trailing}) {
@@ -70,10 +71,37 @@ class ExtractViewModel extends ExtractProtocol {
   }
 
   @override
-  void loading() {
-    Future.delayed(const Duration(seconds: 2), () {}).then((value) {
-      _isLoading = false;
-      notifyListeners();
-    });
+  void getBankExtract() {
+    _changeLoadingStatus(true);
+    useCase.execute(
+      success: (extract) {
+        _extract = extract;
+        _changeLoadingStatus(false);
+      },
+      failure: (error) {
+        print(error);
+      },
+    );
+  }
+
+  /// Private function
+  void _changeLoadingStatus(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  @override
+  List<ExtractReview> get extracts {
+    return _extract?.transactions.map(
+          (item) {
+            return ExtractReview(
+              title: item.title,
+              subtitle: item.date,
+              iconPath: '',
+              leading: item.value.toMoney(),
+            );
+          },
+        ).toList() ??
+        [];
   }
 }

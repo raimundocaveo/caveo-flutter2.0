@@ -434,6 +434,15 @@ class ApplicationTypography {
     );
   }
 
+  static TextStyle poppinsMedium(double fontSize, Color color) {
+    return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: 'Poppins',
+      fontWeight: FontWeight.w500,
+    );
+  }
+
   static TextStyle segoeBold(double fontSize, Color color) {
     return TextStyle(
       color: color,

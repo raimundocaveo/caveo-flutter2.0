@@ -25,10 +25,12 @@ class ResumeReportItem extends StatelessWidget {
           style: ApplicationTypography.segoeBold(14, ApplicationColors.white),
         ).placeholder(isLoading: isLoading),
         const SizedBox(height: 4),
-        Text(
-          subtitle,
-          style: ApplicationTypography.segoeBold(20, ApplicationColors.green),
-        ).placeholder(isLoading: isLoading),
+        FittedBox(
+          child: Text(
+            subtitle,
+            style: ApplicationTypography.segoeBold(20, ApplicationColors.green),
+          ).placeholder(isLoading: isLoading),
+        ),
       ],
     );
   }
