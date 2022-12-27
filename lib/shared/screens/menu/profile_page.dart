@@ -162,7 +162,7 @@ class _ProfilePageState extends State<ProfilePage> {
       case Menu.WALLETEENTERPRISE:
         final myself = await authService.myself();
         final hasEnterprise = myself.enterprises!.isNotEmpty;
-        final hasNoLink = hasEnterprise ? myself.enterprises!.first.enterpriseDocument!.isEmpty : true;
+        final hasNoLink = hasEnterprise ? myself.enterprises?.first.enterpriseDocument?.isEmpty ?? false : true;
         await EventTrigger.triggerEvent(event: Event.visualizou_documentos);
 
         if (hasNoLink) {
