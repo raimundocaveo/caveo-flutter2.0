@@ -40,6 +40,7 @@ extension WidgetExtension on Widget {
     return SliverToBoxAdapter(
       child: Container(
         height: height,
+        margin: const EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(4)),
           gradient: LinearGradient(

@@ -35,23 +35,33 @@ class ExtractView extends StatelessWidget {
   Widget get _taxesListTransaction {
     final l10n = Localize.instance.l10n;
 
-    if (!viewModel.isListEmpty) return EmptyPlaceholder(message: l10n.noTransactionMessage);
+    if (viewModel.isLoading) {
+      return Container().sliverPlaceholder(isLoading: true, height: 350);
+    }
 
-    return ListView.builder(
-      shrinkWrap: true,
-      padding: EdgeInsets.zero,
-      itemCount: viewModel.lengthList,
-      physics: const NeverScrollableScrollPhysics(),
-      itemBuilder: (_, index) {
-        return RowItem(
-          index: index,
-          date: viewModel.formateDate(index),
-          price: viewModel.price(index),
-          title: viewModel.description(index),
-          isExpenses: viewModel.isExpenses(index),
-        );
-      },
-    ).placeholder(isLoading: viewModel.isLoading, height: 350);
+    if (viewModel.isListEmpty) {
+      return SliverToBoxAdapter(
+        child: EmptyPlaceholder(message: l10n.noTransactionMessage),
+      );
+    }
+
+    return SliverList(
+      delegate: SliverChildBuilderDelegate(
+        (context, index) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: RowItem(
+              index: index,
+              price: viewModel.price(index),
+              date: viewModel.formateDate(index),
+              title: viewModel.description(index),
+              isExpenses: viewModel.isExpenses(index),
+            ),
+          );
+        },
+        childCount: viewModel.lengthList,
+      ),
+    );
   }
 
   @override
@@ -115,23 +125,7 @@ class ExtractView extends StatelessWidget {
                   ),
                 ),
               ),
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: RowItem(
-                        index: index,
-                        price: viewModel.price(index),
-                        date: viewModel.formateDate(index),
-                        title: viewModel.description(index),
-                        isExpenses: viewModel.isExpenses(index),
-                      ),
-                    );
-                  },
-                  childCount: viewModel.lengthList,
-                ),
-              )
+              _taxesListTransaction,
             ],
           );
         },
