@@ -62,9 +62,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   Widget get _documentButtonWidget {
     if (!_hasDocuments) return Container();
 
-    return HelperButton(
-      label: _l10n.completeRegistrationMessage,
-      onTap: _goToOnboarding,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: HelperButton(
+        label: _l10n.completeRegistrationMessage,
+        onTap: _goToOnboarding,
+      ),
     );
   }
 
@@ -108,13 +111,13 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 12),
-                InkWell(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: InkWell(
                   child: UserProfileWidget(expanded: false, data: data),
                   onTap: () {
                     SubscriptionManage.stepPage(context);
@@ -122,9 +125,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     CheckFunctions.logoutUserIfNotAuthenticated(context);
                   },
                 ),
-                const SizedBox(height: 20),
-                _documentButtonWidget,
-                Expanded(
+              ),
+              const SizedBox(height: 20),
+              _documentButtonWidget,
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Card(
                     clipBehavior: Clip.hardEdge,
                     shape: RoundedRectangleBorder(
@@ -140,14 +146,18 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     ),
                   ),
                 ),
-                const SizedBox(height: 4),
-                _indicatorChartWidget,
-                const SizedBox(height: 30),
-                Row(
+              ),
+              const SizedBox(height: 4),
+              _indicatorChartWidget,
+              const SizedBox(height: 30),
+              SingleChildScrollView(
+                padding: const EdgeInsets.only(left: 28),
+                scrollDirection: Axis.horizontal,
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     GradientTextButton(
-                      icon: CaveoIcons.servicos,
+                      iconPath: Constants.icOutlinedSheetPath,
                       description: 'Extrato',
                       onPressed: () async {
                         SubscriptionManage.stepPage(context);
@@ -202,11 +212,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                         }
                       },
                     ),
+                    const SizedBox(width: 16),
                   ],
                 ),
-                const SizedBox(height: 20),
-              ],
-            ),
+              ),
+              const SizedBox(height: 20),
+            ],
           ),
         ],
       ),

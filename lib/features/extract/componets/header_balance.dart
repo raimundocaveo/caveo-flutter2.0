@@ -50,15 +50,15 @@ class HeaderBalance extends StatelessWidget {
           children: [
             Text(
               _balance,
-              style: ApplicationTypography.segoeBold(36, ApplicationColors.green),
-            ).placeholder(isLoading: isLoading),
+              style: ApplicationTypography.segoeBold(36, ApplicationColors.lightGreen),
+            ),
             const SizedBox(width: 12),
             InkWell(
               onTap: onTap,
               child: Icon(_selectIconBalance, color: ApplicationColors.white).placeholder(isLoading: isLoading),
             ),
           ],
-        ),
+        ).placeholder(isLoading: isLoading),
       ],
     );
   }

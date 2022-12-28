@@ -44,6 +44,7 @@ class ExtractViewModel extends ExtractProtocol {
   @override
   bool isExpenses(int index) {
     if (_extract.transactions[index].type == expenses) return true;
+
     return false;
   }
 
@@ -82,7 +83,7 @@ class ExtractViewModel extends ExtractProtocol {
     final year = dateFormat[2];
     final month = dateFormat[1];
 
-    return DateFormatUtils.dMMMY('$year-$month-$day') ?? '';
+    return DateFormatUtils.dMMMY('$year-$month-$day')?.toUpperCase() ?? '';
   }
 
   /// Private function

@@ -28,7 +28,7 @@ class ResumeReportItem extends StatelessWidget {
         FittedBox(
           child: Text(
             subtitle,
-            style: ApplicationTypography.segoeBold(20, ApplicationColors.green),
+            style: ApplicationTypography.segoeBold(20, ApplicationColors.lightGreen),
           ).placeholder(isLoading: isLoading),
         ),
       ],

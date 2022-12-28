@@ -99,7 +99,7 @@ class ExtractView extends StatelessWidget {
                             isExpenses: viewModel.isExpenses(index),
                           );
                         },
-                      ).placeholder(isLoading: viewModel.isLoading, height: 300)
+                      ).placeholder(isLoading: viewModel.isLoading, height: 350)
                     ],
                   ),
                 ),
