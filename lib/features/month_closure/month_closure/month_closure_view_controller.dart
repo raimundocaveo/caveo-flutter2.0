@@ -54,7 +54,9 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
         context,
         TaxesFactory.verificationRoute,
         arguments: enterpriseID,
-      );
+      ).whenComplete(() {
+        widget.viewModel.getMonthClosure();
+      });
     };
 
     widget.viewModel.onFailurePayTaxes = (error) {

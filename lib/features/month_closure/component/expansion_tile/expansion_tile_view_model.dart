@@ -8,12 +8,14 @@ import 'expansion_tile_view.dart';
 class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
   bool? _isExpanded;
 
+  final double rate;
   final double? dividends;
   final Localization l10n;
   final List<Tax> listOfItems;
 
   ExpansionTileViewModel({
     this.dividends,
+    this.rate = 0.0,
     required this.l10n,
     required this.listOfItems,
   });
@@ -30,6 +32,7 @@ class ExpansionTileViewModel extends ExpansionTileViewModelProtocol {
 
     if (isNotExpense) {
       items.add(ExpansionItem(type: Constants.profitLabel, value: dividends ?? 0));
+      items.add(ExpansionItem(type: Constants.taxLabel, value: (-1 * rate)));
     }
 
     return items;

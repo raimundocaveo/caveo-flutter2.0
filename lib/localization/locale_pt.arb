@@ -119,6 +119,7 @@
 
   "taxPayLetsbankLabel" : "Pagar com LetsBank",
   "taxPayNowLabel" : "Pagar agora",
+  "taxOperationLabel" : "Taxa de operação",
   "taxDownloadLabel" : "Download de boleto",
   "taxConfirmPaymentLabel" : "Confirmar pagamento",
   "taxLetsbankCodeInputTitle":"Insira o código aqui",

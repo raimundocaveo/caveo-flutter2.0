@@ -12,12 +12,14 @@ class MonthClosure {
 }
 
 class Item {
+  double rate;
   double total;
   List<Tax> list;
-  double? dividends;
+  double dividends;
 
   Item.fromMap(Map<String, dynamic> map)
       : total = map['total'].toDouble(),
-        dividends = map['profit'],
+        rate = (map['rate'] ?? 0).toDouble(),
+        dividends = (map['profit'] ?? 0).toDouble(),
         list = List<Tax>.from(map['list'].map((tax) => Tax.fromMap(tax)));
 }

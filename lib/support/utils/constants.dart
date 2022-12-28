@@ -8,6 +8,7 @@ class Constants {
   static const int firstItem = 1;
   static const int secondItem = 2;
   static const String profitLabel = 'LU';
+  static const String taxLabel = 'TX';
 
   static const String cpfMask = '000.000.000-00';
   static const String cepMask = '00000-000';

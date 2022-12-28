@@ -58,6 +58,7 @@ class MonthClosureViewModel extends MonthClosureProtocol {
     return ExpansionTileViewModel(
       l10n: l10n,
       listOfItems: _monthClosure?.credit.list ?? [],
+      rate: _monthClosure?.credit.rate ?? 0,
       dividends: _monthClosure?.credit.dividends,
     );
   }
@@ -65,13 +66,9 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   /// MonthlyReportViewModelProtocol - Functions
   @override
   void didTapPayNow() {
-    _setLoadingButton(true);
     _paymentAttempts += 1;
 
-    Future.delayed(const Duration(seconds: 15), () {
-      onTapPayNow?.call(enterpriseId ?? '');
-      _setLoadingButton(false);
-    });
+    onTapPayNow?.call(enterpriseId ?? '');
 
     if (_paymentAttempts == 1) {
       payTaxesUseCase.execute(
@@ -80,7 +77,7 @@ class MonthClosureViewModel extends MonthClosureProtocol {
           onSuccessPayTaxes?.call(message);
         },
         failure: (error) {
-          _setLoadingButton(false);
+          _paymentAttempts = 0;
           onFailurePayTaxes?.call(error.description);
         },
       );
