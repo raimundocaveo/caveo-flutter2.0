@@ -45,7 +45,7 @@ class GradientTextButton extends StatelessWidget {
     return TextButton(
       style: TextButton.styleFrom(
         elevation: 1,
-        padding: const EdgeInsets.all(0.0),
+        padding: EdgeInsets.zero,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
       ),
       onPressed: onPressed,

@@ -83,12 +83,14 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         icon: CaveoIcons.faturar,
         label: _l10n.monthClosureLabel,
         onTap: () {
-          data.then((value) {
-            Navigator.of(context).pushNamed(
-              MonthClosureFactory.route,
-              arguments: value.enterprises?[0].id,
-            );
-          });
+          data.then(
+            (value) {
+              Navigator.of(context).pushNamed(
+                MonthClosureFactory.route,
+                arguments: value.enterprises?[0].id,
+              );
+            },
+          );
         },
       ),
     );

@@ -14,9 +14,6 @@ class ExtractFactory {
 
     final viewModel = ExtractViewModel(useCase: useCase);
 
-    return ExtractViewController(
-      viewModel: viewModel,
-      key: ValueKey(viewModel),
-    );
+    return ExtractViewController(viewModel: viewModel);
   }
 }
