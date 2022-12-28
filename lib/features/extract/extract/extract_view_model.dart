@@ -45,11 +45,7 @@ class ExtractViewModel extends ExtractProtocol {
   String get balance => _extract.availableBalance.toMoney();
 
   @override
-  bool isExpenses(int index) {
-    if (_extract.transactions[index].type == expenses) return true;
-
-    return false;
-  }
+  bool isExpenses(int index) => _extract.transactions[index].type == expenses;
 
   @override
   String description(int index) => _extract.transactions[index].title;

@@ -26,7 +26,7 @@ class RowItem extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       minLeadingWidth: 5,
       horizontalTitleGap: 8,
-      leading: _selectIcon(index),
+      leading: _selectIcon(),
       title: Text(
         title,
         style: ApplicationTypography.poppinsMedium(
@@ -51,7 +51,7 @@ class RowItem extends StatelessWidget {
     );
   }
 
-  Widget _selectIcon(int index) {
+  Widget _selectIcon() {
     if (isExpenses) {
       return const Icon(FontAwesomeIcons.arrowDownLong, size: 25, color: ApplicationColors.lightRed);
     }

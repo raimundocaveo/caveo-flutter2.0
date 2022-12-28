@@ -29,15 +29,9 @@ class GradientTextButton extends StatelessWidget {
   }
 
   Widget get _selectIcon {
-    if (iconPath == null) {
-      return Icon(
-        icon,
-        size: 48.0,
-        color: ApplicationColors.backgroundColor,
-      );
-    }
+    if (iconPath != null) return SvgPicture.asset(iconPath ?? '');
 
-    return SvgPicture.asset(iconPath ?? '');
+    return Icon(icon, size: 48.0, color: ApplicationColors.backgroundColor);
   }
 
   @override

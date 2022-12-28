@@ -21,13 +21,11 @@ class HeaderBalance extends StatelessWidget {
   });
 
   IconData get _selectIconBalance {
-    if (isVisible) return Icons.remove_red_eye_sharp;
-    return Icons.visibility_off_rounded;
+    return isVisible ? Icons.remove_red_eye_sharp : Icons.visibility_off_rounded;
   }
 
   String get _balance {
-    if (isVisible) return balance;
-    return '*******';
+    return isVisible ? balance : '*******';
   }
 
   @override
