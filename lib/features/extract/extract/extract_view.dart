@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../support/extensions/widget_extension.dart';
+import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
@@ -17,6 +18,7 @@ abstract class ExtractViewModelProtocol extends ChangeNotifier {
   String get balance;
   int get lengthList;
   bool get isLoading;
+  bool get isListEmpty;
 
   void setVisible();
   String price(int index);
@@ -29,6 +31,28 @@ class ExtractView extends StatelessWidget {
   final ExtractViewModelProtocol viewModel;
 
   const ExtractView({super.key, required this.viewModel});
+
+  Widget get _taxesListTransaction {
+    final l10n = Localize.instance.l10n;
+
+    if (!viewModel.isListEmpty) return EmptyPlaceholder(message: l10n.noTransactionMessage);
+
+    return ListView.builder(
+      shrinkWrap: true,
+      padding: EdgeInsets.zero,
+      itemCount: viewModel.lengthList,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (_, index) {
+        return RowItem(
+          index: index,
+          date: viewModel.formateDate(index),
+          price: viewModel.price(index),
+          title: viewModel.description(index),
+          isExpenses: viewModel.isExpenses(index),
+        );
+      },
+    ).placeholder(isLoading: viewModel.isLoading, height: 350);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -74,34 +98,38 @@ class ExtractView extends StatelessWidget {
                   ),
                 ),
               ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    children: [
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate(
+                    [
                       const SizedBox(height: 20),
-                      Text(
-                        l10n.lastTransactionsTitle.toUpperCase(),
-                        style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.blackColor),
-                      ).placeholder(isLoading: viewModel.isLoading),
+                      Center(
+                        child: Text(
+                          l10n.lastTransactionsTitle.toUpperCase(),
+                          style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.blackColor),
+                        ).placeholder(isLoading: viewModel.isLoading),
+                      ),
                       const SizedBox(height: 20),
-                      ListView.builder(
-                        shrinkWrap: true,
-                        padding: EdgeInsets.zero,
-                        itemCount: viewModel.lengthList,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemBuilder: (_, index) {
-                          return RowItem(
-                            index: index,
-                            date: viewModel.formateDate(index),
-                            price: viewModel.price(index),
-                            title: viewModel.description(index),
-                            isExpenses: viewModel.isExpenses(index),
-                          );
-                        },
-                      ).placeholder(isLoading: viewModel.isLoading, height: 350)
                     ],
                   ),
+                ),
+              ),
+              SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: RowItem(
+                        index: index,
+                        price: viewModel.price(index),
+                        date: viewModel.formateDate(index),
+                        title: viewModel.description(index),
+                        isExpenses: viewModel.isExpenses(index),
+                      ),
+                    );
+                  },
+                  childCount: viewModel.lengthList,
                 ),
               )
             ],

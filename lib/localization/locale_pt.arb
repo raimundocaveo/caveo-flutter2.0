@@ -143,6 +143,7 @@
   "extractsTitle" : "Extratos",
   "balanceAvailableTitle": "Saldo disponível",
   "lastTransactionsTitle": "Últimas Transações",
+  "noTransactionMessage" : "Você ainda não possui movimentações!",
 
   "andConnective" : " e ",
   "informEmailMessage" : "Informe um e-mail",

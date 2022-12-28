@@ -36,6 +36,9 @@ class ExtractViewModel extends ExtractProtocol {
   String get agency => _extract.agency;
 
   @override
+  bool get isListEmpty => _extract.transactions.isEmpty;
+
+  @override
   int get lengthList => _extract.transactions.length;
 
   @override

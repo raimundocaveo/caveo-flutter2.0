@@ -95,13 +95,15 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   Widget get _extractButtonWidget {
+    final l10n = Localize.instance.l10n;
+
     if (!_hasDigitalBank) return Container();
 
     return Row(
       children: [
         GradientTextButton(
           iconPath: Constants.icOutlinedSheetPath,
-          description: 'Extrato',
+          description: l10n.extractsTitle,
           onPressed: () async {
             SubscriptionManage.stepPage(context);
             final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);

@@ -33,4 +33,26 @@ extension WidgetExtension on Widget {
       ),
     );
   }
+
+  Widget sliverPlaceholder({required bool isLoading, double? height}) {
+    if (!isLoading) return this;
+
+    return SliverToBoxAdapter(
+      child: Container(
+        height: height,
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(4)),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.topRight,
+            colors: [
+              ApplicationColors.lightGrey80.withOpacity(0.5),
+              ApplicationColors.lightGrey80.withOpacity(0.6),
+            ],
+          ),
+        ),
+        child: this,
+      ),
+    );
+  }
 }
