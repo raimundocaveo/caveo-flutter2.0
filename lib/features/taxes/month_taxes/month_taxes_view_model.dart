@@ -56,7 +56,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
       return TaxItemViewModel(tax: tax);
     }).toList();
 
-    return viewModels ?? [];
+    return viewModels;
   }
 
   @override
@@ -85,7 +85,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
       return SelectableTaxItemViewModel(tax: tax, isSelected: _selectedTaxesIds.contains(tax.id));
     }).toList();
 
-    return viewModels ?? [];
+    return viewModels;
   }
 
   @override

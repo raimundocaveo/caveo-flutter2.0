@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/extract/extract_factory.dart';
+import '../../../features/month_closure/month_closure_factory.dart';
 import '../../../features/onboarding/onboarding_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../../support/components/gradient_text_button.dart';
@@ -44,8 +45,9 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   final controller = PageController();
   final _l10n = Localize.instance.l10n;
 
-  int _currentIndex = 0;
   bool _hasDocuments = false;
+  int _currentIndex = 0;
+  bool _hasDigitalBank = false;
 
   @override
   void initState() {
@@ -54,6 +56,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     billingChartWidget = BillingChartFactory.billingChart();
     barChartWidget = BillingChartFactory.barChart();
     _verifyDocument(data);
+    _verifyDigitalBank(data);
     _verifyTermsOfUse(data);
     _initUXCam();
     super.initState();
@@ -68,6 +71,49 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
         label: _l10n.completeRegistrationMessage,
         onTap: _goToOnboarding,
       ),
+    );
+  }
+
+  Widget get _monthClosureButtonWidget {
+    if (!_hasDigitalBank) return Container();
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: HelperButton(
+        icon: CaveoIcons.faturar,
+        label: _l10n.monthClosureLabel,
+        onTap: () {
+          data.then((value) {
+            Navigator.of(context).pushNamed(
+              MonthClosureFactory.route,
+              arguments: value.enterprises?[0].id,
+            );
+          });
+        },
+      ),
+    );
+  }
+
+  Widget get _extractButtonWidget {
+    if (!_hasDigitalBank) return Container();
+
+    return Row(
+      children: [
+        GradientTextButton(
+          iconPath: Constants.icOutlinedSheetPath,
+          description: 'Extrato',
+          onPressed: () async {
+            SubscriptionManage.stepPage(context);
+            final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+            if (checkHasCompanySet) {
+              await Navigator.pushNamed(context, ExtractFactory.route);
+            } else {
+              await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
+            }
+          },
+        ),
+        const SizedBox(width: 16),
+      ],
     );
   }
 
@@ -93,7 +139,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ApplicationColors.backgroundAppBarDefault,
       floatingActionButton: const FloatingButtonCaveo(),
       bottomNavigationBar: const BottomAppBarCaveo(setMain: true),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -149,27 +194,15 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               ),
               const SizedBox(height: 4),
               _indicatorChartWidget,
-              const SizedBox(height: 30),
+              const SizedBox(height: 16),
+              _monthClosureButtonWidget,
               SingleChildScrollView(
                 padding: const EdgeInsets.only(left: 28),
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    GradientTextButton(
-                      iconPath: Constants.icOutlinedSheetPath,
-                      description: 'Extrato',
-                      onPressed: () async {
-                        SubscriptionManage.stepPage(context);
-                        final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
-                        if (checkHasCompanySet) {
-                          await Navigator.pushNamed(context, ExtractFactory.route);
-                        } else {
-                          await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
-                        }
-                      },
-                    ),
-                    const SizedBox(width: 16),
+                    _extractButtonWidget,
                     GradientTextButton(
                       icon: CaveoIcons.servicos,
                       description: 'Serviços',
@@ -240,6 +273,18 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
 
             _goToOnboarding();
           }
+        });
+      }
+    });
+  }
+
+  Future<void> _verifyDigitalBank(Future<Myself> user) async {
+    await user.then((value) {
+      final hasAccount = value.enterprises?[0].hasBank ?? false;
+
+      if (hasAccount) {
+        setState(() {
+          _hasDigitalBank = true;
         });
       }
     });

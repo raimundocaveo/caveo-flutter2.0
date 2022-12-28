@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../support/components/default_scaffold.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -11,7 +12,6 @@ import '../../icons/caveo_icons_icons.dart';
 import '../../models/fatura_model.dart';
 import '../../services/fatura_service.dart';
 import '../../utils/check_function.dart';
-import '../../utils/gradients.dart';
 import '../forms/fatura/fatura_review.dart';
 import '../forms/fatura/faturar_form.dart';
 import 'fatura_list.dart';
@@ -40,17 +40,9 @@ class FaturaMainState extends State<FaturaMain> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        flexibleSpace: Container(
-          decoration: CaveoGradients.baseGradient(context),
-        ),
-        title: const Text(
-          'Notas Fiscais',
-          style: ApplicationTypography.appbarText,
-        ),
-      ),
+    return DefaultScaffold(
+      title: 'Notas Fiscais',
+      floatingActionButton: _buildFixedActionButton(),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -91,8 +83,6 @@ class FaturaMainState extends State<FaturaMain> {
           ),
         ],
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: _buildFixedActionButton(),
     );
   }
 
@@ -157,17 +147,14 @@ class FaturaMainState extends State<FaturaMain> {
   }
 
   Widget _buildFixedActionButton() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      child: RoundedButton(
-        label: 'Faturar',
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const FaturarForm()),
-          );
-        },
-      ),
+    return RoundedButton(
+      label: 'Faturar',
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const FaturarForm()),
+        );
+      },
     );
   }
 

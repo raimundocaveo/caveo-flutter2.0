@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <g id="Grupo_1441" data-name="Grupo 1441" transform="translate(-48 -225)">
+    <g id="_29-Tax" data-name="29-Tax" transform="translate(46 224.22)">
+      <path id="Caminho_15680" data-name="Caminho 15680" d="M22.023,6.063,18.147,2.187A.646.646,0,0,0,17.689,2H9.938A1.938,1.938,0,0,0,8,3.938V7.813a.646.646,0,0,0,1.292,0V3.938a.646.646,0,0,1,.646-.646h7.105V5.23a1.938,1.938,0,0,0,1.938,1.938h1.938V18.148a.646.646,0,0,1-.646.646H15.105a.646.646,0,0,0,0,1.292h5.167a1.938,1.938,0,0,0,1.938-1.938V6.521A.646.646,0,0,0,22.023,6.063ZM18.335,5.23V4.2l1.673,1.673H18.981A.646.646,0,0,1,18.335,5.23Z" transform="translate(-2.124 0)" fill="#667180"/>
+      <path id="Caminho_15681" data-name="Caminho 15681" d="M7.167,14a5.167,5.167,0,1,0,5.167,5.167A5.167,5.167,0,0,0,7.167,14Zm0,9.043a3.876,3.876,0,1,1,3.876-3.876A3.876,3.876,0,0,1,7.167,23.043Z" transform="translate(0 -4.249)" fill="#667180"/>
+      <path id="Caminho_15682" data-name="Caminho 15682" d="M9.769,19.186,7.185,21.77a.649.649,0,1,0,.917.917L10.686,20.1a.649.649,0,1,0-.917-.917Z" transform="translate(-1.768 -6.018)" fill="#667180"/>
+      <circle id="Elipse_37" data-name="Elipse 37" cx="0.623" cy="0.623" r="0.623" transform="translate(4.817 13.533)" fill="#667180"/>
+      <circle id="Elipse_38" data-name="Elipse 38" cx="0.623" cy="0.623" r="0.623" transform="translate(7.308 16.023)" fill="#667180"/>
+      <path id="Caminho_15683" data-name="Caminho 15683" d="M16.521,8H12.646a.646.646,0,1,0,0,1.292h3.876a.646.646,0,1,0,0-1.292Z" transform="translate(-3.541 -2.124)" fill="#667180"/>
+      <path id="Caminho_15684" data-name="Caminho 15684" d="M22.521,13H18.646a.646.646,0,0,0,0,1.292h3.876a.646.646,0,1,0,0-1.292Z" transform="translate(-5.665 -3.895)" fill="#667180"/>
+      <path id="Caminho_15685" data-name="Caminho 15685" d="M23.23,18H20.646a.646.646,0,0,0,0,1.292H23.23a.646.646,0,1,0,0-1.292Z" transform="translate(-6.373 -5.665)" fill="#667180"/>
+      <path id="Caminho_15686" data-name="Caminho 15686" d="M23.23,23H20.646a.646.646,0,0,0,0,1.292H23.23a.646.646,0,1,0,0-1.292Z" transform="translate(-6.373 -7.436)" fill="#667180"/>
+    </g>
+    <rect id="Retângulo_614" data-name="Retângulo 614" width="20" height="20" transform="translate(48 225)" fill="none"/>
+  </g>
+</svg>
