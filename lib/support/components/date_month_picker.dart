@@ -20,12 +20,12 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
 
   Color _selectMonthColor(int month) {
     if (month == monthIndexCurrent) return Colors.white;
-    return ApplicationColors.darkGray;
+    return ApplicationColors.darkGrey;
   }
 
   Color _selectButtonColor(int month) {
     if (month == monthIndexCurrent) return Colors.blue;
-    return ApplicationColors.waterGray;
+    return ApplicationColors.waterGrey;
   }
 
   @override

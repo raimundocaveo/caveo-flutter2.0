@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 
 class ApplicationColors {
-  static const Color gray = Color.fromRGBO(103, 108, 118, 1);
-  static const Color gray03 = Color.fromRGBO(103, 108, 118, 0.3);
+  static const Color grey = Color.fromRGBO(103, 108, 118, 1);
+  static const Color grey03 = Color.fromRGBO(103, 108, 118, 0.3);
   static const Color white = Color.fromRGBO(255, 255, 255, 1);
-  static const Color darkGray = Color.fromRGBO(57, 64, 74, 1);
-  static const Color darkGray02 = Color.fromRGBO(147, 151, 158, 1);
-  static const Color lightGray01 = Color.fromRGBO(119, 134, 158, 1);
-  static const Color lightGray02 = Color.fromRGBO(145, 148, 153, 1);
-  static const Color lightGray03 = Color.fromRGBO(243, 243, 243, 1);
-  static const Color waterGray = Color.fromRGBO(248, 249, 249, 1);
-  static const Color waterGray02 = Color.fromRGBO(233, 238, 246, 1);
-  static const Color waterGray03 = Color.fromRGBO(103, 108, 118, 1);
+  static const Color darkGrey = Color.fromRGBO(57, 64, 74, 1);
+  static const Color darkGrey02 = Color.fromRGBO(147, 151, 158, 1);
+  static const Color lightGrey01 = Color.fromRGBO(119, 134, 158, 1);
+  static const Color lightGrey02 = Color.fromRGBO(145, 148, 153, 1);
+  static const Color lightGrey03 = Color.fromRGBO(243, 243, 243, 1);
+  static const Color waterGrey = Color.fromRGBO(248, 249, 249, 1);
+  static const Color waterGrey02 = Color.fromRGBO(233, 238, 246, 1);
+  static const Color waterGrey03 = Color.fromRGBO(103, 108, 118, 1);
   static const Color whiteDown = Color.fromRGBO(248, 248, 248, 1);
   static const Color redDown = Color.fromRGBO(249, 232, 234, 1);
   static const Color greyMiddle = Color.fromRGBO(102, 113, 128, 1);
   static const Color lightBlue = Color.fromRGBO(229, 234, 242, 1);
+  static const Color greyDown = Color.fromARGB(255, 147, 151, 158);
 
   static const Color yellow = Color.fromRGBO(255, 153, 0, 1);
 

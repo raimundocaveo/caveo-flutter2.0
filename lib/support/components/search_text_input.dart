@@ -21,7 +21,7 @@ class SearchTextInput extends StatelessWidget {
             borderRadius: BorderRadius.circular(32),
             boxShadow: const [
               BoxShadow(
-                color: ApplicationColors.gray03,
+                color: ApplicationColors.grey03,
                 blurRadius: 4,
                 offset: Offset(0, 2), // changes position of shadow
               ),

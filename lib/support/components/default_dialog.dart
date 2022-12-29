@@ -57,7 +57,7 @@ class DefaultDialog extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              const Divider(height: 0, color: ApplicationColors.lightGray01),
+              const Divider(height: 0, color: ApplicationColors.lightGrey01),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Column(
