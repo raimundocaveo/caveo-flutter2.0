@@ -10,7 +10,7 @@ class ApplicationThemes {
           fixedSize: const Size.fromHeight(50),
           foregroundColor: ApplicationColors.baseBlue01,
           textStyle: ApplicationTypography.segoeSemiBoldDarkGray(17),
-          backgroundColor: ApplicationColors.waterGray02,
+          backgroundColor: ApplicationColors.waterGrey02,
           side: const BorderSide(color: ApplicationColors.baseBlue01),
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
         ),

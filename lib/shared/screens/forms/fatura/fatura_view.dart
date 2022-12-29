@@ -264,7 +264,7 @@ class _FaturaViewState extends State<FaturaView> {
           children: [
             Row(
               children: const [
-                Icon(CaveoIcons.money, size: 20, color: ApplicationColors.gray),
+                Icon(CaveoIcons.money, size: 20, color: ApplicationColors.grey),
                 SizedBox(width: 8),
                 Text('Valor', style: ApplicationTypography.label6sp),
               ],
@@ -292,7 +292,7 @@ class _FaturaViewState extends State<FaturaView> {
       child: Icon(
         size: 15,
         FontAwesomeIcons.angleRight,
-        color: ApplicationColors.gray,
+        color: ApplicationColors.grey,
       ),
     );
   }

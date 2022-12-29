@@ -35,7 +35,7 @@ class ToastAlerts {
         ),
       ),
       behavior: SnackBarBehavior.fixed,
-      backgroundColor: ApplicationColors.darkGray,
+      backgroundColor: ApplicationColors.darkGrey,
       duration: const Duration(seconds: 3),
     );
   }
@@ -70,7 +70,7 @@ class ToastAlerts {
         ),
       ),
       behavior: SnackBarBehavior.fixed,
-      backgroundColor: ApplicationColors.darkGray,
+      backgroundColor: ApplicationColors.darkGrey,
       duration: const Duration(seconds: 3),
     );
   }
@@ -99,7 +99,7 @@ class ToastAlerts {
         ),
       ),
       behavior: SnackBarBehavior.fixed,
-      backgroundColor: ApplicationColors.darkGray,
+      backgroundColor: ApplicationColors.darkGrey,
       duration: const Duration(seconds: 3),
     );
   }

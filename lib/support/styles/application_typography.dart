@@ -251,7 +251,7 @@ class ApplicationTypography {
       fontSize: fontSize,
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w600,
-      color: ApplicationColors.gray,
+      color: ApplicationColors.grey,
     );
   }
 
@@ -260,7 +260,7 @@ class ApplicationTypography {
       fontSize: fontSize,
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w600,
-      color: ApplicationColors.darkGray,
+      color: ApplicationColors.darkGrey,
     );
   }
 
@@ -287,7 +287,7 @@ class ApplicationTypography {
       fontSize: fontSize,
       fontFamily: 'Segoe',
       fontWeight: FontWeight.w400,
-      color: ApplicationColors.lightGray01,
+      color: ApplicationColors.lightGrey01,
     );
   }
 
@@ -305,7 +305,7 @@ class ApplicationTypography {
       fontSize: fontSize,
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w600,
-      color: ApplicationColors.darkGray,
+      color: ApplicationColors.darkGrey,
     );
   }
 
@@ -314,7 +314,7 @@ class ApplicationTypography {
       fontSize: fontSize,
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w400,
-      color: ApplicationColors.darkGray,
+      color: ApplicationColors.darkGrey,
     );
   }
 
@@ -323,7 +323,7 @@ class ApplicationTypography {
       fontSize: fontSize,
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w400,
-      color: ApplicationColors.gray,
+      color: ApplicationColors.grey,
     );
   }
 
@@ -341,7 +341,7 @@ class ApplicationTypography {
       fontSize: fontSize,
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
-      color: ApplicationColors.darkGray,
+      color: ApplicationColors.darkGrey,
     );
   }
 
@@ -359,7 +359,7 @@ class ApplicationTypography {
       fontSize: fontSize,
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
-      color: ApplicationColors.lightGray02,
+      color: ApplicationColors.lightGrey02,
     );
   }
 
@@ -368,7 +368,7 @@ class ApplicationTypography {
       fontSize: fontSize,
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w500,
-      color: ApplicationColors.waterGray03,
+      color: ApplicationColors.waterGrey03,
     );
   }
 

@@ -53,7 +53,7 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                     textAlign: TextAlign.center,
                     style: ApplicationTypography.poppinsSemiBold(
                       18,
-                      ApplicationColors.darkGray,
+                      ApplicationColors.darkGrey,
                     ),
                   ),
                   const SizedBox(height: 40),
@@ -69,7 +69,7 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                     ),
                     style: ApplicationTypography.poppinsRegular(
                       18,
-                      ApplicationColors.lightGray02,
+                      ApplicationColors.lightGrey02,
                     ),
                   ),
                   const SizedBox(height: 24),

@@ -29,7 +29,7 @@ class RowCardItem extends StatelessWidget {
   Color get _selectColor {
     if (accentColor == colorValue) return colorValue.withOpacity(0.2);
 
-    return ApplicationColors.lightGray03;
+    return ApplicationColors.lightGrey03;
   }
 
   @override
@@ -44,7 +44,7 @@ class RowCardItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               SvgPicture.asset(iconPath),
-              Text(title, style: ApplicationTypography.segoeBold(12, ApplicationColors.darkGray)),
+              Text(title, style: ApplicationTypography.segoeBold(12, ApplicationColors.darkGrey)),
               FittedBox(
                 fit: BoxFit.cover,
                 child: Padding(

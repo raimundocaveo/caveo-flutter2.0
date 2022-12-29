@@ -45,7 +45,7 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
           const SizedBox(height: 4),
           Text(
             viewModel.totalBilling,
-            style: ApplicationTypography.segoeSemiBold(26, ApplicationColors.darkGray),
+            style: ApplicationTypography.segoeSemiBold(26, ApplicationColors.darkGrey),
           ),
           const SizedBox(height: 30),
           Expanded(
@@ -59,7 +59,7 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
                     barTouchData: BarTouchData(
                       touchTooltipData: BarTouchTooltipData(
                         tooltipRoundedRadius: 30,
-                        tooltipBgColor: ApplicationColors.lightGray03,
+                        tooltipBgColor: ApplicationColors.lightGrey03,
                         getTooltipItem: (_, __, bar, section) {
                           return BarTooltipItem(
                             viewModel.currencyBilling(bar.toY),
