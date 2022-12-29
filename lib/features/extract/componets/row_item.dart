@@ -31,14 +31,14 @@ class RowItem extends StatelessWidget {
         title,
         style: ApplicationTypography.poppinsMedium(
           14,
-          ApplicationColors.darkGray,
+          ApplicationColors.darkGrey,
         ),
       ),
       trailing: Text(
         price,
         style: ApplicationTypography.poppinsMedium(
           14,
-          ApplicationColors.darkGray,
+          ApplicationColors.darkGrey,
         ),
       ),
       subtitle: Text(

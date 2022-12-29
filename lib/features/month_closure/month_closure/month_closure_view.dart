@@ -63,7 +63,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                 Text(
                   l10n.balanceAvailableLabel,
                   textAlign: TextAlign.center,
-                  style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGray),
+                  style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGrey),
                 ),
                 const SizedBox(height: 8),
                 Text(
