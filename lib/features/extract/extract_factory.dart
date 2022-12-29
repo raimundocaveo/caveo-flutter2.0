@@ -6,7 +6,7 @@ import 'extract/extract_view_model.dart';
 import 'uses_case/extract_use_case.dart';
 
 class ExtractFactory {
-  static const route = '/extract';
+  static const route = '/bank_extract';
 
   static StatefulWidget extract() {
     final routes = BankDataRoutes();
