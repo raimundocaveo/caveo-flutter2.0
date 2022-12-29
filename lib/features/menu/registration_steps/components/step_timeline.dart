@@ -76,7 +76,7 @@ class StepTimeline extends StatelessWidget {
 
   TextStyle _selectTextStyle(TextStyle style) {
     if (state == StageState.notCompleted) {
-      return style.copyWith(color: ApplicationColors.darkGray.withOpacity(0.2));
+      return style.copyWith(color: ApplicationColors.darkGrey.withOpacity(0.2));
     }
     return style;
   }

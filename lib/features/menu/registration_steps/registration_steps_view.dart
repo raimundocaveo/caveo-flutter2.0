@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/utils/gradients.dart';
 import '../../../support/components/custom_painter/background_paint.dart';
+import '../../../support/components/default_scaffold.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_typography.dart';
@@ -27,19 +27,10 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          l10n.cadastralStatus,
-          style: ApplicationTypography.appbarText,
-        ),
-        flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
-      ),
+    return DefaultScaffold(
+      title: l10n.cadastralStatus,
       body: Stack(
         children: [
-          Container(decoration: BoxDecorationApp.baseGradientBackground),
           Container(
             width: double.maxFinite,
             height: double.maxFinite,

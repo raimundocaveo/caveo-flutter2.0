@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/month_taxes_simple.dart';
-import '../../../shared/utils/gradients.dart';
+import '../../../support/components/default_scaffold.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_typography.dart';
@@ -42,13 +42,8 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      backgroundColor: const Color.fromRGBO(248, 249, 249, 1),
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text(l10n.taxes),
-        flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
-      ),
+    return DefaultScaffold(
+      title: l10n.taxes,
       body: RefreshIndicator(
         onRefresh: viewModel.onRefresh,
         child: Stack(

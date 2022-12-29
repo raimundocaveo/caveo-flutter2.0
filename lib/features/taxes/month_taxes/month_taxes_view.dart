@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/rounded_button.dart';
-import '../../../shared/utils/gradients.dart';
+import '../../../support/components/default_scaffold.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
@@ -86,7 +86,7 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
     if (viewModel.isSelectable) return const SizedBox(width: 48);
 
     return IconButton(
-      color: ApplicationColors.lightGray01,
+      color: ApplicationColors.lightGrey01,
       onPressed: viewModel.didTapMonthSelector,
       icon: const Icon(Icons.keyboard_arrow_down_rounded),
     );
@@ -96,12 +96,8 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text(l10n.taxes),
-        flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
-      ),
+    return DefaultScaffold(
+      title: l10n.taxes,
       body: RefreshIndicator(
         onRefresh: viewModel.onRefresh,
         child: Stack(
@@ -143,13 +139,13 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
                         decoration: BoxDecoration(
                           color: ApplicationColors.white,
                           borderRadius: const BorderRadius.all(Radius.circular(6)),
-                          border: Border.all(color: ApplicationColors.lightGray01.withOpacity(0.18)),
+                          border: Border.all(color: ApplicationColors.lightGrey01.withOpacity(0.18)),
                         ),
                         child: Column(
                           children: [
                             MonthTaxTotalView(
                               label: l10n.totalTaxes,
-                              color: ApplicationColors.darkGray,
+                              color: ApplicationColors.darkGrey,
                               viewModel: viewModel.totalTaxesViewModel,
                             ),
                             Row(

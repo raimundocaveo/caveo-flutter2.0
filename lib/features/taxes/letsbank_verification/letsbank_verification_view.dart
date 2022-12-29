@@ -5,11 +5,11 @@ import 'package:flutter_svg/svg.dart';
 
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/counterdown.dart';
+import '../../../support/components/default_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/placeholders/text_animation_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
-import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
@@ -31,13 +31,8 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: BoxDecorationApp.baseGradientBackground,
-        ),
-        title: Text(l10n.taxes),
-      ),
+    return DefaultScaffold(
+      title: l10n.taxes,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -58,7 +53,7 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                     textAlign: TextAlign.center,
                     style: ApplicationTypography.poppinsSemiBold(
                       18,
-                      ApplicationColors.darkGray,
+                      ApplicationColors.darkGrey,
                     ),
                   ),
                   const SizedBox(height: 40),
@@ -74,7 +69,7 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                     ),
                     style: ApplicationTypography.poppinsRegular(
                       18,
-                      ApplicationColors.lightGray02,
+                      ApplicationColors.lightGrey02,
                     ),
                   ),
                   const SizedBox(height: 24),

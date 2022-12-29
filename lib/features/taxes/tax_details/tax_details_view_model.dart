@@ -1,6 +1,9 @@
+import 'package:flutter/material.dart';
+
 import '../../../models/tax.dart';
 import '../../../shared/utils/clipboard_utils.dart';
 import '../../../shared/utils/launch_url.dart';
+import '../../../support/extensions/double_formatter.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../use_cases/get_taxes_by_id_use_case.dart';
 import '../use_cases/pay_with_letsbank_use_case.dart';
@@ -32,6 +35,27 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   Tax get tax => _tax;
 
   @override
+  bool get reissue => _tax.reissue;
+
+  @override
+  String get issuer => _tax.issuer;
+
+  @override
+  String get price => tax.value.toMoney();
+
+  @override
+  String get billCode => tax.billCode;
+
+  @override
+  String get deadline => _tax.deadline;
+
+  @override
+  Color get statusColor => _tax.statusColor;
+
+  @override
+  String get statusName => _tax.statusName;
+
+  @override
   bool get isLoading => _isLoading ?? true;
 
   @override
@@ -61,6 +85,11 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   void didTapGenerateBillTicket() {
     EventTrigger.triggerEvent(event: Event.gerou_boleto);
     LaunchUrl.launchInBrowser(_tax.file);
+  }
+
+  @override
+  bool taxStatus(TaxStatus status) {
+    return _tax.status != status;
   }
 
   @override

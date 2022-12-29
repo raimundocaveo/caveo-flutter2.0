@@ -23,7 +23,7 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
-      backgroundColor: ApplicationColors.lightGray03,
+      backgroundColor: ApplicationColors.lightGrey03,
       appBar: AppBar(
         centerTitle: true,
         title: Text(l10n.report, style: ApplicationTypography.poppinsMediumWhite(18)),
