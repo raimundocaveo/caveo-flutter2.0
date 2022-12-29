@@ -71,7 +71,7 @@ class LocalNotification {
   }
 
   void _onSelectNotification(String? payload) {
-    final Map<String, dynamic> data = jsonDecode(payload!);
+    final Map<String, dynamic> data = jsonDecode(payload ?? '');
     final String linkExternal = data['link'] ?? '';
 
     if (linkExternal.isNotEmpty) {

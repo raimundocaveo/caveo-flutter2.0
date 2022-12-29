@@ -48,7 +48,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
                 const SizedBox(width: 8),
                 Text(
                   title,
-                  style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGray),
+                  style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGrey),
                 ),
                 const SizedBox(width: 8),
                 _iconExpansionTileWidget(),

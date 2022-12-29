@@ -21,11 +21,11 @@ class ExtractReview extends StatelessWidget {
             leading: SvgPicture.asset(item.iconPath),
             title: Text(
               item.typeDecription(Localize.instance.l10n),
-              style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGray),
+              style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGrey),
             ),
             trailing: Text(
               item.value.toMoney(),
-              style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGray),
+              style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGrey),
             ),
           );
         },
