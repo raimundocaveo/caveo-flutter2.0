@@ -8,5 +8,5 @@ class Transaction {
       : type = map['type'],
         date = map['date'],
         title = map['title'],
-        value = map['value'].toDouble();
+        value = (map['value'] ?? 0).toDouble();
 }
