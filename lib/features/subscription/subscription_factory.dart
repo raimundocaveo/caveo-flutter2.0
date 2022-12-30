@@ -17,6 +17,6 @@ class SubscriptionFactory {
       message: message,
     );
 
-    return SubscriptionViewController(key: ValueKey(viewModel), viewModel: viewModel);
+    return SubscriptionViewController(viewModel: viewModel);
   }
 }

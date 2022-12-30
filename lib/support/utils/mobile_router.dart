@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
@@ -32,53 +32,46 @@ import '../../shared/screens/home/main_view.dart';
 import '../../shared/screens/menu/profile_page.dart';
 
 class MobileRouter {
-  static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+  MobileRouter._();
+
+  static final navigatorKey = GlobalKey<NavigatorState>();
 
   static const String initialRoute = SplashViewController.route;
 
   static final Map<String, WidgetBuilder> routes = {
+    //SPLASH
     SplashViewController.route: (_) => SplashFactory.splash(),
-    MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
-    SignatureViewController.route: (_) => MenuFactory.signature(),
-    SelectClientViewController.route: (_) => ClientFlowFactory.selectClient(),
-    RegistrationStepsViewController.route: (context) => MenuFactory.registrationSteps(),
 
+    //ONBOARDING
+    OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
+
+    //HOME
+
+    //SERVICE
+
+    // TAX
+    MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
+    TaxDetailsViewController.route: (context) {
+      final id = ModalRoute.of(context)?.settings.arguments as String?;
+      return TaxesFactory.taxDetails(id);
+    },
     YearTaxesViewController.route: (context) {
       final year = ModalRoute.of(context)?.settings.arguments as DateTime;
 
       return TaxesFactory.yearTaxes(year: year);
     },
-
-    WalletViewController.route: (context) {
-      final driveUrl = ModalRoute.of(context)?.settings.arguments as String;
-
-      return WalletFactory.wallet(driveUrl);
-    },
-
-    TaxDetailsViewController.route: (context) {
+    TaxesFactory.verificationRoute: (context) {
       final id = ModalRoute.of(context)?.settings.arguments as String;
 
-      return TaxesFactory.taxDetails(id);
+      return TaxesFactory.letsbankVerification(id);
     },
+    MonthClosureFactory.route: (context) {
+      final id = ModalRoute.of(context)?.settings.arguments as String?;
 
-    BillingMonthViewController.route: (context) {
-      final url = ModalRoute.of(context)?.settings.arguments as String;
-
-      return BillingMonthFactory.billing(url: url);
+      return MonthClosureFactory.monthClosure(id);
     },
-
-    InvoiceDateViewController.route: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as ArgumentsInvoiceDate;
-
-      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: args);
-    },
-
-    SubscriptionViewController.route: (context) {
-      final message = ModalRoute.of(context)?.settings.arguments as String?;
-
-      return SubscriptionFactory.subscription(message: message);
-    },
-
+    //CLIENT
+    SelectClientViewController.route: (_) => ClientFlowFactory.selectClient(),
     ClientDetailsViewController.route: (context) {
       final client = ModalRoute.of(context)?.settings.arguments as Cliente;
 
@@ -91,34 +84,53 @@ class MobileRouter {
       return ClientFlowFactory.editClient(client: client);
     },
 
-    MonthlyReportFactory.route: (context) {
-      return MonthlyReportFactory.monthlyReport();
+    //INVOICE
+    InvoiceDateViewController.route: (context) {
+      final args = ModalRoute.of(context)?.settings.arguments as ArgumentsInvoiceDate;
+
+      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: args);
     },
 
-    TaxesFactory.verificationRoute: (context) {
-      final id = ModalRoute.of(context)?.settings.arguments as String;
+    //SIGNATURE
+    SignatureViewController.route: (_) => MenuFactory.signature(),
 
-      return TaxesFactory.letsbankVerification(id);
+    //REGISTRATION
+    RegistrationStepsViewController.route: (context) => MenuFactory.registrationSteps(),
+
+    //WALLET
+    WalletViewController.route: (context) {
+      final driveUrl = ModalRoute.of(context)?.settings.arguments as String;
+
+      return WalletFactory.wallet(driveUrl);
     },
 
-    MonthClosureFactory.route: (context) {
-      final id = ModalRoute.of(context)?.settings.arguments as String?;
+    MonthlyReportFactory.route: (_) => MonthlyReportFactory.monthlyReport(),
 
-      return MonthClosureFactory.monthClosure(id);
+    //SUBSCRIPTION
+    SubscriptionViewController.route: (context) {
+      final message = ModalRoute.of(context)?.settings.arguments as String?;
+
+      return SubscriptionFactory.subscription(message: message);
     },
 
+    //EXTRACT
     ExtractFactory.route: (_) {
       return ExtractFactory.extract();
     },
 
-    // TODO(Tiburcio): Refactor legacy routes
+    //CHARTS
+    BillingMonthViewController.route: (context) {
+      final url = ModalRoute.of(context)?.settings.arguments as String;
+
+      return BillingMonthFactory.billing(url: url);
+    },
+
+    //LEGACY
     '/menu': (context) {
       final data = ModalRoute.of(context)?.settings.arguments as Future<Myself>;
 
       return ProfilePage(data: data);
     },
-
-    OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
 
     '/home': (_) => const MainView(),
 
