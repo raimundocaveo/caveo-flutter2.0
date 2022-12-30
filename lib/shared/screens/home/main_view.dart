@@ -4,6 +4,7 @@ import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
+import '../../../features/extract/extract_factory.dart';
 import '../../../features/month_closure/month_closure_factory.dart';
 import '../../../features/onboarding/onboarding_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
@@ -64,26 +65,59 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   Widget get _documentButtonWidget {
     if (!_hasDocuments) return Container();
 
-    return HelperButton(
-      label: _l10n.completeRegistrationMessage,
-      onTap: _goToOnboarding,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: HelperButton(
+        label: _l10n.completeRegistrationMessage,
+        onTap: _goToOnboarding,
+      ),
     );
   }
 
   Widget get _monthClosureButtonWidget {
     if (!_hasDigitalBank) return Container();
 
-    return HelperButton(
-      icon: CaveoIcons.faturar,
-      label: _l10n.monthClosureLabel,
-      onTap: () {
-        data.then((value) {
-          Navigator.of(context).pushNamed(
-            MonthClosureFactory.route,
-            arguments: value.enterprises?[0].id,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: HelperButton(
+        icon: CaveoIcons.faturar,
+        label: _l10n.monthClosureLabel,
+        onTap: () {
+          data.then(
+            (value) {
+              Navigator.of(context).pushNamed(
+                MonthClosureFactory.route,
+                arguments: value.enterprises?[0].id,
+              );
+            },
           );
-        });
-      },
+        },
+      ),
+    );
+  }
+
+  Widget get _extractButtonWidget {
+    final l10n = Localize.instance.l10n;
+
+    if (!_hasDigitalBank) return Container();
+
+    return Row(
+      children: [
+        GradientTextButton(
+          iconPath: Constants.icOutlinedSheetPath,
+          description: l10n.extractsTitle,
+          onPressed: () async {
+            SubscriptionManage.stepPage(context);
+            final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
+            if (checkHasCompanySet) {
+              await Navigator.pushNamed(context, ExtractFactory.route);
+            } else {
+              await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
+            }
+          },
+        ),
+        const SizedBox(width: 16),
+      ],
     );
   }
 
@@ -126,13 +160,13 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 12),
-                InkWell(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: InkWell(
                   child: UserProfileWidget(expanded: false, data: data),
                   onTap: () {
                     SubscriptionManage.stepPage(context);
@@ -140,9 +174,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     CheckFunctions.logoutUserIfNotAuthenticated(context);
                   },
                 ),
-                const SizedBox(height: 20),
-                _documentButtonWidget,
-                Expanded(
+              ),
+              const SizedBox(height: 20),
+              _documentButtonWidget,
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Card(
                     clipBehavior: Clip.hardEdge,
                     shape: RoundedRectangleBorder(
@@ -158,13 +195,18 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                     ),
                   ),
                 ),
-                const SizedBox(height: 4),
-                _indicatorChartWidget,
-                const SizedBox(height: 16),
-                _monthClosureButtonWidget,
-                Row(
+              ),
+              const SizedBox(height: 4),
+              _indicatorChartWidget,
+              const SizedBox(height: 16),
+              _monthClosureButtonWidget,
+              SingleChildScrollView(
+                padding: const EdgeInsets.only(left: 28),
+                scrollDirection: Axis.horizontal,
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    _extractButtonWidget,
                     GradientTextButton(
                       icon: CaveoIcons.servicos,
                       description: 'Serviços',
@@ -207,11 +249,12 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                         }
                       },
                     ),
+                    const SizedBox(width: 16),
                   ],
                 ),
-                const SizedBox(height: 20),
-              ],
-            ),
+              ),
+              const SizedBox(height: 20),
+            ],
           ),
         ],
       ),

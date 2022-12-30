@@ -119,6 +119,7 @@
 
   "taxPayLetsbankLabel" : "Pagar com LetsBank",
   "taxPayNowLabel" : "Pagar agora",
+  "taxOperationLabel" : "Taxa de operação",
   "taxDownloadLabel" : "Download de boleto",
   "taxConfirmPaymentLabel" : "Confirmar pagamento",
   "taxLetsbankCodeInputTitle":"Insira o código aqui",
@@ -136,6 +137,14 @@
   "textAnimationLoading2Title" : "Estamos verificando...",
   "textAnimationLoading3Title" : "Aguarde...",
   "textAnimationLoading4Title" : "Pode levar alguns minutos...",
+
+  "bankLabel" : "Banco",
+  "accountLabel" : "Conta",
+  "agencyLabel" : "Agência",
+  "extractsTitle" : "Extratos",
+  "balanceAvailableTitle": "Saldo disponível",
+  "lastTransactionsTitle": "Últimas Transações",
+  "noTransactionMessage" : "Você ainda não possui movimentações!",
 
   "andConnective" : " e ",
   "informEmailMessage" : "Informe um e-mail",
@@ -157,7 +166,7 @@
   "otherLabel" : "Outros",
   "profitLabel": "Lucro",
   "selectLabel" : "Selecione",
-  "payNowLabel": "Pagar agora",
+  "payNowLabel": "Pagar e Receber",
   "receiveNowLabel" : "Receber agora",
   "billsToPayLabel": "Contas a pagar",
   "payAndReceiveLabel" : "Pagar e Receber",

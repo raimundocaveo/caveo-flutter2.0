@@ -22,6 +22,7 @@ class ExpansionItem {
     if (type == 'DAS') return l10n.typeDASDescriptionLabel;
     if (type == 'DRF') return l10n.typeDRFDescriptionLabel;
     if (type == 'GA') return l10n.typeIRPFDescriptionLabel;
+    if (type == 'TX') return l10n.taxOperationLabel;
     if (type == 'LU') return l10n.profitLabel;
     if (type == 'PROL') return l10n.salaryLabel;
 

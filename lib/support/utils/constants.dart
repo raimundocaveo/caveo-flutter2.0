@@ -8,6 +8,7 @@ class Constants {
   static const int firstItem = 1;
   static const int secondItem = 2;
   static const String profitLabel = 'LU';
+  static const String taxLabel = 'TX';
 
   static const String cpfMask = '000.000.000-00';
   static const String cepMask = '00000-000';
@@ -56,6 +57,7 @@ class Constants {
   static const String icUserPlaceholderPath = '$_svgImagesPath/ic_user.svg';
   static const String icLockerPath = '$_svgImagesPath/ic_locker.svg';
   static const String icRedClosePath = '$_svgImagesPath/ic_red_close.svg';
+  static const String icOutlinedSheetPath = '$_svgImagesPath/outlined_sheet.svg';
 
   static const String icDocumentsSafePath = '$_svgImagesPath/ic_documents_safe.svg';
   static const String imCardPath = '$_pngImagesPath/ic_credit_card.png';

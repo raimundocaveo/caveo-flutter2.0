@@ -8,6 +8,7 @@ import '../../features/client_flow/client_details/client_details_view_controller
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
+import '../../features/extract/extract_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
 import '../../features/invoice/models/args_invoice_date.dart';
@@ -69,7 +70,6 @@ class MobileRouter {
 
       return MonthClosureFactory.monthClosure(id);
     },
-
     //CLIENT
     SelectClientViewController.route: (_) => ClientFlowFactory.selectClient(),
     ClientDetailsViewController.route: (context) {
@@ -104,12 +104,6 @@ class MobileRouter {
       return WalletFactory.wallet(driveUrl);
     },
 
-    //CHARTS
-    BillingMonthViewController.route: (context) {
-      final url = ModalRoute.of(context)?.settings.arguments as String;
-
-      return BillingMonthFactory.billing(url: url);
-    },
     MonthlyReportFactory.route: (_) => MonthlyReportFactory.monthlyReport(),
 
     //SUBSCRIPTION
@@ -117,6 +111,18 @@ class MobileRouter {
       final message = ModalRoute.of(context)?.settings.arguments as String?;
 
       return SubscriptionFactory.subscription(message: message);
+    },
+
+    //EXTRACT
+    ExtractFactory.route: (_) {
+      return ExtractFactory.extract();
+    },
+
+    //CHARTS
+    BillingMonthViewController.route: (context) {
+      final url = ModalRoute.of(context)?.settings.arguments as String;
+
+      return BillingMonthFactory.billing(url: url);
     },
 
     //LEGACY

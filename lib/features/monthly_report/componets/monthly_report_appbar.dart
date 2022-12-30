@@ -60,7 +60,7 @@ class MonthlyReportAppBar extends StatelessWidget {
           const SizedBox(height: 15),
           Text(
             netRevenue,
-            style: ApplicationTypography.segoeBold(36, ApplicationColors.green),
+            style: ApplicationTypography.segoeBold(36, ApplicationColors.lightGreen),
           ).placeholder(isLoading: isLoading),
           const SizedBox(height: 15),
           const Divider(thickness: 0.15, color: ApplicationColors.white),

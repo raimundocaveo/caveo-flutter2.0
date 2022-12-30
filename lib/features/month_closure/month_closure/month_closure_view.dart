@@ -80,13 +80,10 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                   viewModel: viewModel.expansionExpensesViewModel,
                 ),
                 const Divider(thickness: 1),
-                Visibility(
-                  visible: false,
-                  child: ExpansionTileView(
-                    title: l10n.billsToReceiveLabel,
-                    amount: viewModel.totalRevenue,
-                    viewModel: viewModel.expansionRevenueViewModel,
-                  ),
+                ExpansionTileView(
+                  title: l10n.billsToReceiveLabel,
+                  amount: viewModel.totalRevenue,
+                  viewModel: viewModel.expansionRevenueViewModel,
                 ),
                 const SizedBox(height: 50),
               ],

@@ -31,7 +31,7 @@ class Tax {
         issuer = map['issuer'],
         billCode = map['billCode'],
         deadline = map['deadline'],
-        value = map['value'].toDouble(),
+        value = (map['value'] ?? 0).toDouble(),
         enterpriseId = map['enterpriseId'],
         type = map['documentType'],
         status = TaxStatus.values[map['status']],
