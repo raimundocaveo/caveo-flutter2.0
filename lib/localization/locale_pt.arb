@@ -137,6 +137,14 @@
   "textAnimationLoading3Title" : "Aguarde...",
   "textAnimationLoading4Title" : "Pode levar alguns minutos...",
 
+  "bankLabel" : "Banco",
+  "accountLabel" : "Conta",
+  "agencyLabel" : "Agência",
+  "extractsTitle" : "Extratos",
+  "balanceAvailableTitle": "Saldo disponível",
+  "lastTransactionsTitle": "Últimas Transações",
+  "noTransactionMessage" : "Você ainda não possui movimentações!",
+
   "andConnective" : " e ",
   "informEmailMessage" : "Informe um e-mail",
   "areYouSureMessage" : "Você tem certeza?",
