@@ -60,6 +60,8 @@ class ExtractView extends StatelessWidget {
   }
 
   Widget get _processingLabel {
+    final l10n = Localize.instance.l10n;
+
     if (viewModel.isEmptyProcessingList) return const SliverToBoxAdapter();
 
     return SliverPadding(
@@ -69,11 +71,9 @@ class ExtractView extends StatelessWidget {
           [
             const SizedBox(height: 20),
             Text(
-              'Processando',
+              l10n.waiting,
               style: ApplicationTypography.poppinsSemiBold(16, ApplicationColors.darkGrey),
             ).placeholder(isLoading: viewModel.isLoading),
-
-            // _taxesListTransaction,
           ],
         ),
       ),
@@ -155,7 +155,7 @@ class ExtractView extends StatelessWidget {
                     [
                       const SizedBox(height: 20),
                       Text(
-                        'Realizados',
+                        l10n.extractAccomplishedTitle,
                         style: ApplicationTypography.poppinsSemiBold(16, ApplicationColors.darkGrey),
                       ).placeholder(isLoading: viewModel.isLoading),
                     ],

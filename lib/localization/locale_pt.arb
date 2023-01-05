@@ -184,6 +184,7 @@
       "minutes": {}
     }
   },
+  "extractAccomplishedTitle" : "Realizados",
 
   "almostThereTitle" : "Quase lá...",
   "thereWasSomeMistakeTitle" : "Houve algum engano...",

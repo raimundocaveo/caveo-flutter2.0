@@ -24,11 +24,6 @@ class Extract {
         codeBank = map['codeBank'],
         type = map['type'],
         availableBalance = map['availableBalance'].toDouble(),
-        // processing = [],
-        processing = [
-          Transaction(type: 'expenses', value: -3123.4, date: '22/01/2022', title: 'Pagamento Banco Caveo'),
-          Transaction(type: 'expenses', value: -123.4, date: '22/01/2022', title: 'Pagamento Banco Caveo')
-        ],
-        //   processing = List.from(map['processing'].map((transactions) => Transaction.fromMap(transactions))),
+        processing = List.from(map['processing'].map((transactions) => Transaction.fromMap(transactions))),
         transactions = List.from(map['transactions'].map((transactions) => Transaction.fromMap(transactions)));
 }
