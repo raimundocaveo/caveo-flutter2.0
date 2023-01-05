@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../shared/components/toast.dart';
+import '../../../shared/services/storage_service.dart';
 import '../../../support/components/finished.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -25,6 +27,8 @@ abstract class TaxDetailsProtocol extends TaxDetailsViewModelProtocol {
   void Function(String error)? onFailureGetTax;
   void Function(String error)? onFailureUpdateTaxesStatus;
   void Function(String error)? onFailureReissueTaxBillTicket;
+  void Function(String error)? onFailureTimer;
+  Future<String> Function()? onSavedTime;
 
   void getTaxesById();
   void didTapConfirmPayTax();
@@ -80,6 +84,15 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
       final l10n = Localize.instance.l10n;
 
       if (mounted) setState(() => _isLoading = false);
+
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
+      );
+    };
+
+    widget.viewModel.onFailureTimer = (error) {
+      final l10n = Localize.instance.l10n;
 
       showDefaultDialog(
         content: error,
@@ -157,6 +170,9 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     };
 
     widget.viewModel.onFailureLetsbank = (error) {
+      final storage = context.read<StorageService>();
+      storage.setValue(key: 'failure_letsbank_timer', value: DateTime.now().toString());
+
       if (mounted) {
         Navigator.pushReplacement(
           context,
@@ -172,11 +188,18 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
         );
       }
     };
+
+    widget.viewModel.onSavedTime = () async {
+      final storage = context.read<StorageService>();
+      return await storage.getValue(key: 'failure_letsbank_timer');
+    };
   }
 
   void _popUntil() {
-    final predicate = ModalRoute.withName(MonthTaxesViewController.route);
-    Navigator.of(context).popUntil(predicate);
+    if (mounted) {
+      final predicate = ModalRoute.withName(MonthTaxesViewController.route);
+      Navigator.of(context).popUntil(predicate);
+    }
   }
 
   void _cancelPayTax() {

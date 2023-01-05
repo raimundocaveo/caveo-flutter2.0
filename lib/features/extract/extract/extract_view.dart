@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/transaction.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
@@ -8,7 +9,7 @@ import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
 import '../componets/data_bank.dart';
 import '../componets/header_balance.dart';
-import '../componets/row_item.dart';
+import '../componets/sliver_extract_list.dart';
 
 abstract class ExtractViewModelProtocol extends ChangeNotifier {
   String get bank;
@@ -20,11 +21,16 @@ abstract class ExtractViewModelProtocol extends ChangeNotifier {
   bool get isLoading;
   bool get isListEmpty;
 
+  List<Transaction> get listOfProcessed;
+  List<Transaction> get listOfProcessing;
+  int get lenghtProcessingList;
+  bool get isEmptyProcessingList;
+
   void setVisible();
-  String price(int index);
-  bool isExpenses(int index);
-  String description(int index);
-  String formateDate(int index);
+  String price(int index, List<Transaction> transaction);
+  bool isExpenses(int index, List<Transaction> transaction);
+  String description(int index, List<Transaction> transaction);
+  String formateDate(int index, List<Transaction> transaction);
 }
 
 class ExtractView extends StatelessWidget {
@@ -45,21 +51,31 @@ class ExtractView extends StatelessWidget {
       );
     }
 
-    return SliverList(
-      delegate: SliverChildBuilderDelegate(
-        (context, index) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: RowItem(
-              index: index,
-              price: viewModel.price(index),
-              date: viewModel.formateDate(index),
-              title: viewModel.description(index),
-              isExpenses: viewModel.isExpenses(index),
-            ),
-          );
-        },
-        childCount: viewModel.lengthList,
+    return SliverExtractList(
+      viewModel: viewModel,
+      count: viewModel.lengthList,
+      list: viewModel.listOfProcessed,
+      hasNotProcessed: false,
+    );
+  }
+
+  Widget get _processingLabel {
+    if (viewModel.isEmptyProcessingList) return const SliverToBoxAdapter();
+
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      sliver: SliverList(
+        delegate: SliverChildListDelegate(
+          [
+            const SizedBox(height: 20),
+            Text(
+              'Processando',
+              style: ApplicationTypography.poppinsSemiBold(16, ApplicationColors.darkGrey),
+            ).placeholder(isLoading: viewModel.isLoading),
+
+            // _taxesListTransaction,
+          ],
+        ),
       ),
     );
   }
@@ -117,10 +133,31 @@ class ExtractView extends StatelessWidget {
                       Center(
                         child: Text(
                           l10n.lastTransactionsTitle.toUpperCase(),
-                          style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.blackColor),
+                          style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.baseBlue01),
                         ).placeholder(isLoading: viewModel.isLoading),
                       ),
                       const SizedBox(height: 20),
+                    ],
+                  ),
+                ),
+              ),
+              _processingLabel,
+              SliverExtractList(
+                viewModel: viewModel,
+                count: viewModel.lenghtProcessingList,
+                list: viewModel.listOfProcessing,
+                hasNotProcessed: true,
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate(
+                    [
+                      const SizedBox(height: 20),
+                      Text(
+                        'Realizados',
+                        style: ApplicationTypography.poppinsSemiBold(16, ApplicationColors.darkGrey),
+                      ).placeholder(isLoading: viewModel.isLoading),
                     ],
                   ),
                 ),

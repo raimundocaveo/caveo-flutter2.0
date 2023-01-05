@@ -1,3 +1,4 @@
+import '../../../models/transaction.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../models/extract.dart';
@@ -45,16 +46,28 @@ class ExtractViewModel extends ExtractProtocol {
   String get balance => _extract.availableBalance.toMoney();
 
   @override
-  bool isExpenses(int index) => _extract.transactions[index].type == expenses;
+  bool get isEmptyProcessingList => _extract.processing.isEmpty;
 
   @override
-  String description(int index) => _extract.transactions[index].title;
+  int get lenghtProcessingList => _extract.processing.length;
 
   @override
-  String price(int index) {
-    final value = _extract.transactions[index].value.toMoney();
+  List<Transaction> get listOfProcessed => _extract.transactions;
 
-    if (_extract.transactions[index].type != expenses) {
+  @override
+  List<Transaction> get listOfProcessing => _extract.processing;
+
+  @override
+  bool isExpenses(int index, List<Transaction> transaction) => transaction[index].type == expenses;
+
+  @override
+  String description(int index, List<Transaction> transaction) => transaction[index].title;
+
+  @override
+  String price(int index, List<Transaction> transaction) {
+    final value = transaction[index].value.toMoney();
+
+    if (transaction[index].type != expenses) {
       return '+$value';
     }
     return value;
@@ -75,8 +88,8 @@ class ExtractViewModel extends ExtractProtocol {
   }
 
   @override
-  String formateDate(int index) {
-    final dateFormat = _extract.transactions[index].date.split('/');
+  String formateDate(int index, List<Transaction> transaction) {
+    final dateFormat = transaction[index].date.split('/');
 
     final day = dateFormat[0];
     final year = dateFormat[2];
