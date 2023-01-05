@@ -181,7 +181,20 @@
   "almostThereTitle" : "Quase lá...",
   "thereWasSomeMistakeTitle" : "Houve algum engano...",
   "successPasswordRecoveryMessage" : "Enviamos um email para você com sua senha temporária.",
-  "failurePasswordRecoveryMessage" : "Não identificamos esse email em nossa base de dados."
+  "failurePasswordRecoveryMessage" : "Não identificamos esse email em nossa base de dados.",
 
+  "crmLabel": "CRM",
+  "cnpjLabel": "CNPJ",
+  "insertLabel" : "Inserir",
+  "crmInputLabel" : "Novo CRM",
+  "enterpriseLabel": "Empresa",
+  "myAccountTitle" : "Minha conta",
+  "newPhoneLabel" : "Novo telefone",
+  "legalDataLabel": "Dados jurídicos",
+  "personalDataLabel": "Dados pessoais",
+  "dataSaveProfileMessage" : "Dados salvos com sucesso!",
+  "phoneInputErrorMessage" : "Insira um telefone válido!",
+  "emptyFieldsMessage" : "Voce deve preencher os campos habilitados!",
+  "triedToGoBackMessage" : "Voce deve salvar ou cancelar as alterações antes de sair da tela!"
 
 }

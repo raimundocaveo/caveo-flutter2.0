@@ -18,6 +18,7 @@ import '../../features/menu/signature/signature_view_controller.dart';
 import '../../features/month_closure/month_closure_factory.dart';
 import '../../features/monthly_report/monthly_report_factory.dart';
 import '../../features/onboarding/onboarding_factory.dart';
+import '../../features/profile/profile_account_factory.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
@@ -123,6 +124,11 @@ class MobileRouter {
       final url = ModalRoute.of(context)?.settings.arguments as String;
 
       return BillingMonthFactory.billing(url: url);
+    },
+
+    //PROFILE ACCOUNT
+    ProfileAccountFactory.route: (_) {
+      return ProfileAccountFactory.profileAccount();
     },
 
     //LEGACY
