@@ -51,21 +51,21 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
     widget.viewModel.errorMessage = () {
       showDefaultDialog(
         content: l10n.emptyFieldsMessage,
-        headTitle: Localize.instance.l10n.tryAgainLater,
+        headTitle: Localize.instance.l10n.youForgotSomethingMessage,
       );
     };
 
     widget.viewModel.tryPrevious = () {
       showDefaultDialog(
         content: l10n.triedToGoBackMessage,
-        headTitle: Localize.instance.l10n.tryAgainLater,
+        headTitle: Localize.instance.l10n.youForgotSomethingMessage,
       );
     };
 
     widget.viewModel.onSuccessSave = () {
       showDefaultDialog(
         content: l10n.dataSaveProfileMessage,
-        headTitle: Localize.instance.l10n.tryAgainLater,
+        headTitle: Localize.instance.l10n.changeMakeTitle,
       );
       Future.delayed(const Duration(seconds: 2), () {
         Navigator.pushAndRemoveUntil(

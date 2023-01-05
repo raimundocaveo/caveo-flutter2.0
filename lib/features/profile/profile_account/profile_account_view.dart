@@ -145,7 +145,7 @@ class ProfileAccountView extends StatelessWidget {
                   ).placeholder(isLoading: viewModel.isLoading),
                   const Expanded(child: SizedBox(height: 45)),
                   const Expanded(child: SizedBox()),
-                  visibleButtonSave
+                  visibleButtonSave.placeholder(isLoading: viewModel.isLoading)
                 ],
               ),
             );

@@ -13,7 +13,8 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   //Properties private
   String? _errorText;
   String _valueCRM = '';
-  bool _previous = false;
+  bool _previousCrm = false;
+  bool _previousPhone = false;
   bool _isLoading = false;
   String _valuePhone = '';
   bool _visibleCRM = false;
@@ -91,13 +92,13 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   void onTapEditCRM() {
-    setPrevious(!_previous);
+    setPreviousCrm(!_previousCrm);
     setVisibleCRM(_visibleCRM);
   }
 
   @override
   void onTapEditPhone() {
-    setPrevious(!_previous);
+    setPreviousPhone(!_previousPhone);
     setVisiblePhone(_visiblePhone);
   }
 
@@ -132,7 +133,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   bool previous() {
-    if (_previous) {
+    if (_previousCrm || _previousPhone) {
       tryPrevious?.call();
       return false;
     }
@@ -141,8 +142,8 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   void saveInfo() {
-    if (visibleCRM) saveInfoCrm();
-    if (visiblePhone) saveInfoPhone();
+    if (_valueCRM != '') saveInfoCrm();
+    if (_valuePhone != '') saveInfoPhone();
   }
 
   //Private Methods
@@ -191,8 +192,13 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     );
   }
 
-  void setPrevious(bool value) {
-    _previous = value;
+  void setPreviousCrm(bool value) {
+    _previousCrm = value;
+    notifyListeners();
+  }
+
+  void setPreviousPhone(bool value) {
+    _previousPhone = value;
     notifyListeners();
   }
 }
