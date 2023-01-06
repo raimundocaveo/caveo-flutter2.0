@@ -92,14 +92,14 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   void onTapEditCRM() {
-    setPreviousCrm(!_previousCrm);
-    setVisibleCRM(_visibleCRM);
+    _setPreviousCrm(_previousCrm);
+    _setVisibleCRM(_visibleCRM);
   }
 
   @override
   void onTapEditPhone() {
-    setPreviousPhone(!_previousPhone);
-    setVisiblePhone(_visiblePhone);
+    _setPreviousPhone(!_previousPhone);
+    _setVisiblePhone(_visiblePhone);
   }
 
   @override
@@ -113,25 +113,6 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   @override
-  void validateFields() {
-    final l10n = Localize.instance.l10n;
-    final phoneVisibleEmpty = _valuePhone.isEmpty && visiblePhone;
-    final crmVisibleEmpty = _valueCRM.isEmpty && visibleCRM;
-    final isPhone = Validator.isPhoneNumber(_valuePhone);
-
-    if (phoneVisibleEmpty || crmVisibleEmpty) {
-      errorMessage?.call();
-      return;
-    }
-    if (!isPhone && visiblePhone) {
-      _errorText = l10n.phoneInputErrorMessage;
-      notifyListeners();
-      return;
-    }
-    saveInfo();
-  }
-
-  @override
   bool previous() {
     if (_previousCrm || _previousPhone) {
       tryPrevious?.call();
@@ -141,9 +122,13 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   @override
-  void saveInfo() {
-    if (_valueCRM != '') saveInfoCrm();
-    if (_valuePhone != '') saveInfoPhone();
+  void saveInfoPhone() {
+    _validatePhone();
+  }
+
+  @override
+  void saveInfoCrm() {
+    _validateCRM();
   }
 
   //Private Methods
@@ -152,17 +137,17 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     notifyListeners();
   }
 
-  void setVisibleCRM(bool visible) {
+  void _setVisibleCRM(bool visible) {
     _visibleCRM = !visible;
     notifyListeners();
   }
 
-  void setVisiblePhone(bool visible) {
+  void _setVisiblePhone(bool visible) {
     _visiblePhone = !visible;
     notifyListeners();
   }
 
-  void saveInfoCrm() {
+  void _saveInfoCrm() {
     _setLoading(true);
     profileSaveInfoCrmUseCase.execute(
       crm: _valueCRM,
@@ -177,7 +162,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     );
   }
 
-  void saveInfoPhone() {
+  void _saveInfoPhone() {
     _setLoading(true);
     profileSavePhone.execute(
       phone: _valuePhone,
@@ -192,13 +177,34 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     );
   }
 
-  void setPreviousCrm(bool value) {
+  void _setPreviousCrm(bool value) {
     _previousCrm = value;
     notifyListeners();
   }
 
-  void setPreviousPhone(bool value) {
+  void _setPreviousPhone(bool value) {
     _previousPhone = value;
     notifyListeners();
+  }
+
+  void _validatePhone() {
+    if (_valuePhone.isEmpty && _visiblePhone) {
+      errorMessage?.call();
+      return;
+    }
+    if (Validator.isPhoneNumber(_valuePhone) == false) {
+      _errorText = Localize.instance.l10n.phoneInputErrorMessage;
+      notifyListeners();
+      return;
+    }
+    _saveInfoPhone();
+  }
+
+  void _validateCRM() {
+    if (_valueCRM.isEmpty && visibleCRM) {
+      errorMessage?.call();
+      return;
+    }
+    _saveInfoCrm();
   }
 }

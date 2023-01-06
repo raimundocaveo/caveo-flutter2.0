@@ -120,7 +120,7 @@ class _ProfilePageState extends State<ProfilePage> {
         await Navigator.pushNamed(
           context,
           ProfileAccountFactory.route,
-        ); //Navigator.push(context, MaterialPageRoute(builder: (context) => const AccountProfilePage()));
+        );
         break;
       case Menu.DADOSBANCARIOS:
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const BankView()));

@@ -192,11 +192,11 @@
   "newPhoneLabel" : "Novo telefone",
   "legalDataLabel": "Dados jurídicos",
   "personalDataLabel": "Dados pessoais",
-  "changeMakeTitle" : "alterações Feitas!",
+  "changeMakeTitle" : "Alterações Feitas!",
   "dataSaveProfileMessage" : "Dados salvos com sucesso!",
   "phoneInputErrorMessage" : "Insira um telefone válido!",
   "youForgotSomethingMessage" : "Ops! Você esqueceu algo!",
-  "emptyFieldsMessage" : "Voce deve preencher os campos habilitados!",
-  "triedToGoBackMessage" : "Voce deve salvar ou cancelar as alterações antes de sair da tela!"
+  "emptyFieldsMessage" : "Você deve preencher os campos habilitados!",
+  "triedToGoBackMessage" : "Você deve salvar ou cancelar as alterações antes de sair da tela!"
 
 }

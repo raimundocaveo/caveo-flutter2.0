@@ -7,6 +7,7 @@ class TextFieldVisible extends StatelessWidget {
   final bool visible;
   final String title;
   final String? errorText;
+  final VoidCallback onPressed;
   final TextInputType keyboardType;
 
   final TextInputFormatter formatter;
@@ -20,6 +21,7 @@ class TextFieldVisible extends StatelessWidget {
     this.errorText,
     required this.title,
     required this.visible,
+    required this.onPressed,
     required this.formatter,
     required this.keyboardType,
   });
@@ -28,18 +30,35 @@ class TextFieldVisible extends StatelessWidget {
   Widget build(BuildContext context) {
     return Visibility(
       visible: visible,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: TextField(
-          onChanged: onChanged,
-          keyboardType: keyboardType,
-          inputFormatters: [formatter],
-          style: ApplicationTypography.poppinsRegularDarkGray(16),
-          decoration: InputDecoration(
-            errorText: errorText,
-            label: Text(title),
-            labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
-          ),
+      child: SizedBox(
+        height: 60,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: TextField(
+                  onChanged: onChanged,
+                  keyboardType: keyboardType,
+                  inputFormatters: [formatter],
+                  style: ApplicationTypography.poppinsRegularDarkGray(16),
+                  decoration: InputDecoration(
+                    errorText: errorText,
+                    label: Text(title),
+                    labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: IconButton(
+                onPressed: onPressed,
+                icon: const Icon(Icons.check),
+              ),
+            )
+          ],
         ),
       ),
     );
