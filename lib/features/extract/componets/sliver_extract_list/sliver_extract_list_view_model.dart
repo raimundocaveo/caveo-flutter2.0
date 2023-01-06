@@ -1,6 +1,7 @@
 import '../../../../models/transaction.dart';
 import '../../../../shared/utils/date_format_utils.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/utils/constants.dart';
 import 'sliver_extract_list_view.dart';
 
 class SliverExtractListViewModel extends SliverExtractListViewModelProtocol {
@@ -12,7 +13,7 @@ class SliverExtractListViewModel extends SliverExtractListViewModelProtocol {
   int get lenghtTransactionList => transactions.length;
 
   @override
-  bool isExpenses(int index) => transactions[index].type == 'expenses';
+  bool isExpenses(int index) => transactions[index].type == Constants.expenseTaxType;
 
   @override
   String description(int index) => transactions[index].title;
@@ -21,7 +22,7 @@ class SliverExtractListViewModel extends SliverExtractListViewModelProtocol {
   String price(int index) {
     final value = transactions[index].value.toMoney();
 
-    if (transactions[index].type != 'expenses') {
+    if (transactions[index].type != Constants.expenseTaxType) {
       return '+$value';
     }
     return value;
