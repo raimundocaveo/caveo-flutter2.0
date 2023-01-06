@@ -15,7 +15,7 @@ class ProfileSaveInfoPhoneUseCase extends ProfileSaveInfoPhoneUseCaseProtocol {
 
   @override
   void execute({required String phone, Success? success, Failure? failure}) {
-    routes.saveInfoAccountPhone(
+    routes.updateUserPhone(
       phone: phone,
       success: (_) {
         success?.call();

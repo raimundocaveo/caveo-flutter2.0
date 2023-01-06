@@ -22,6 +22,6 @@ class ProfileAccountFactory {
       profileSaveInfoCrmUseCase: profileSaveInfoCrmUseCase,
     );
 
-    return ProfileViewController(viewModel: viewModel);
+    return ProfileViewController(viewModel: viewModel, key: ValueKey(viewModel));
   }
 }

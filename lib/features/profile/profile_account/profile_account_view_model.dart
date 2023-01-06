@@ -3,7 +3,6 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/utils/validators.dart';
 import '../../../support/utils/constants.dart';
-import '../../../support/utils/localize.dart';
 import '../uses_cases/profile_save_crm_use_case.dart';
 import '../uses_cases/profile_save_phone_use_case.dart';
 import '../uses_cases/profile_use_case.dart';
@@ -11,15 +10,16 @@ import 'profile_account_view_controller.dart';
 
 class ProfileAccountViewModel extends ProfileAccountProtocol {
   //Properties private
-  String? _errorText;
+  String? _errorTextPhone;
+  String? _errorTextCrm;
   String _valueCRM = '';
-  bool _previousCrm = false;
-  bool _previousPhone = false;
   bool _isLoading = false;
   String _valuePhone = '';
   bool _visibleCRM = false;
-  bool _visiblePhone = false;
   Myself _account = Myself();
+  bool _visiblePhone = false;
+  bool _isPreviousCrm = false;
+  bool _isPreviousPhone = false;
 
   final ProfileUseCaseProtocol profileAccountUseCase;
   final ProfileSaveInfoPhoneUseCaseProtocol profileSavePhone;
@@ -39,7 +39,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   bool get isLoading => _isLoading;
 
   @override
-  bool get visibleCRM => _visibleCRM;
+  bool get isVisibleCRM => _visibleCRM;
 
   @override
   String get newValueCRM => _valueCRM;
@@ -54,10 +54,13 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   String get newValuePhone => _valuePhone;
 
   @override
-  String? get errorText => _errorText;
+  String? get errorTextPhone => _errorTextPhone;
 
   @override
-  bool get visiblePhone => _visiblePhone;
+  String? get errorTextCrm => _errorTextCrm;
+
+  @override
+  bool get isVisiblePhone => _visiblePhone;
 
   @override
   String get email => _account.email ?? '';
@@ -87,18 +90,18 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   MaskTextInputFormatter get formatterPhone {
-    return MaskTextInputFormatter(mask: Constants.phoneMask, filter: {'0': RegExp(r'[0-9]')});
+    return MaskTextInputFormatter(mask: Constants.phoneMask, filter: {'0': RegExp(Constants.regexPhoneNumber)});
   }
 
   @override
   void onTapEditCRM() {
-    _setPreviousCrm(_previousCrm);
+    _setPreviousCrm(_isPreviousCrm);
     _setVisibleCRM(_visibleCRM);
   }
 
   @override
   void onTapEditPhone() {
-    _setPreviousPhone(!_previousPhone);
+    _setPreviousPhone(!_isPreviousPhone);
     _setVisiblePhone(_visiblePhone);
   }
 
@@ -114,7 +117,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   bool previous() {
-    if (_previousCrm || _previousPhone) {
+    if (_isPreviousCrm || _isPreviousPhone) {
       tryPrevious?.call();
       return false;
     }
@@ -122,13 +125,12 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   @override
-  void saveInfoPhone() {
-    _validatePhone();
-  }
-
-  @override
-  void saveInfoCrm() {
-    _validateCRM();
+  void cleanFields() {
+    _valueCRM = '';
+    _valuePhone = '';
+    _errorTextCrm = null;
+    _errorTextPhone = null;
+    notifyListeners();
   }
 
   //Private Methods
@@ -145,6 +147,42 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   void _setVisiblePhone(bool visible) {
     _visiblePhone = !visible;
     notifyListeners();
+  }
+
+  @override
+  void updateAllData() {
+    if (_valueCRM.isEmpty && _visibleCRM) {
+      _errorTextCrm = 'Campo de crm vazio';
+      notifyListeners();
+    }
+
+    if (_valuePhone.isEmpty && _visiblePhone) {
+      _errorTextPhone = 'Campo de telefone vazio';
+      notifyListeners();
+    }
+    if (_valueCRM.isNotEmpty && _valueCRM.length == 8) {
+      _saveInfoCrm();
+      _valueCRM = '';
+      _visibleCRM = false;
+      _errorTextCrm = null;
+    }
+    final isPhone = Validator.isPhoneNumber(_valuePhone);
+    if (_valuePhone.isNotEmpty && isPhone) {
+      _saveInfoPhone();
+      _valuePhone = '';
+      _visiblePhone = false;
+      _errorTextPhone = null;
+    }
+
+    if (!Validator.isPhoneNumber(_valuePhone) && _visiblePhone) {
+      _errorTextPhone = 'Insira um telefone válido';
+      notifyListeners();
+    }
+
+    if (_valueCRM.length < 8 && _visibleCRM) {
+      _errorTextCrm = 'Insira um crm válido';
+      notifyListeners();
+    }
   }
 
   void _saveInfoCrm() {
@@ -178,33 +216,12 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   void _setPreviousCrm(bool value) {
-    _previousCrm = value;
+    _isPreviousCrm = value;
     notifyListeners();
   }
 
   void _setPreviousPhone(bool value) {
-    _previousPhone = value;
+    _isPreviousPhone = value;
     notifyListeners();
-  }
-
-  void _validatePhone() {
-    if (_valuePhone.isEmpty && _visiblePhone) {
-      errorMessage?.call();
-      return;
-    }
-    if (Validator.isPhoneNumber(_valuePhone) == false) {
-      _errorText = Localize.instance.l10n.phoneInputErrorMessage;
-      notifyListeners();
-      return;
-    }
-    _saveInfoPhone();
-  }
-
-  void _validateCRM() {
-    if (_valueCRM.isEmpty && visibleCRM) {
-      errorMessage?.call();
-      return;
-    }
-    _saveInfoCrm();
   }
 }

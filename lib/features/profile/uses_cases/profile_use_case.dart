@@ -18,8 +18,12 @@ class ProfileUseCase extends ProfileUseCaseProtocol {
   void execute({Success? success, Failure? failure}) {
     routes.getProfile(
       success: (result) {
-        final myself = Myself.fromJson(result);
-        success?.call(myself);
+        try {
+          final myself = Myself.fromJson(result);
+          success?.call(myself);
+        } on Error catch (error) {
+          failure?.call(error.asInternalError());
+        }
       },
       failure: (error) {
         failure?.call(error.asServerError());

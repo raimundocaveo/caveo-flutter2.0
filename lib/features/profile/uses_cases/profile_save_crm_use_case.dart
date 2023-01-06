@@ -15,7 +15,7 @@ class ProfileSaveInfoCrmUseCase extends ProfileSaveInfoCrmUseCaseProtocol {
 
   @override
   void execute({required String crm, Success? success, Failure? failure}) {
-    routes.saveInfoAccountCRM(
+    routes.updateUserCRM(
       crm: crm,
       success: (_) {
         success?.call();

@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/screens/home/main_view.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import 'profile_account_view.dart';
 
 abstract class ProfileAccountProtocol extends ProfileAccountViewModelProtocol {
   void getAccount();
-  void Function()? errorMessage;
-  void Function()? onSuccessSave;
 
   void Function()? tryPrevious;
+  void Function()? errorMessage;
+  void Function()? onSuccessSave;
   void Function(String error)? onGetFailure;
 
   void Function(TextEditingController controller)? editField;
@@ -67,10 +66,7 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
         content: l10n.dataSaveProfileMessage,
         headTitle: Localize.instance.l10n.changeMakeTitle,
       );
-      Future.delayed(const Duration(seconds: 2), () {
-        Navigator.pushAndRemoveUntil(
-            context, MaterialPageRoute(builder: (context) => const MainView()), (route) => false);
-      });
+      widget.viewModel.getAccount();
     };
   }
 }
