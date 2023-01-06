@@ -1,6 +1,6 @@
-import '../../../models/transaction.dart';
-import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../componets/sliver_extract_list/sliver_extract_list_view.dart';
+import '../componets/sliver_extract_list/sliver_extract_list_view_model.dart';
 import '../models/extract.dart';
 import '../uses_case/extract_use_case.dart';
 import 'extract_view_controller.dart';
@@ -8,7 +8,6 @@ import 'extract_view_controller.dart';
 class ExtractViewModel extends ExtractProtocol {
   bool _isVisible = false;
   bool _isLoading = true;
-  String expenses = 'expenses';
   Extract _extract = Extract.initialValue();
 
   final BankDataUseCaseProtocol useCase;
@@ -17,12 +16,6 @@ class ExtractViewModel extends ExtractProtocol {
 
   @override
   bool get isVisible => _isVisible;
-
-  @override
-  void setVisible() {
-    _isVisible = !_isVisible;
-    notifyListeners();
-  }
 
   @override
   bool get isLoading => _isLoading;
@@ -37,40 +30,22 @@ class ExtractViewModel extends ExtractProtocol {
   String get agency => _extract.agency;
 
   @override
-  bool get isListEmpty => _extract.transactions.isEmpty;
-
-  @override
-  int get lengthList => _extract.transactions.length;
-
-  @override
-  String get balance => _extract.availableBalance.toMoney();
+  bool get isListTransactionEmpty => _extract.transactions.isEmpty;
 
   @override
   bool get isEmptyProcessingList => _extract.processing.isEmpty;
 
   @override
-  int get lenghtProcessingList => _extract.processing.length;
+  String get balance => _extract.availableBalance.toMoney();
 
   @override
-  List<Transaction> get listOfProcessed => _extract.transactions;
+  SliverExtractListViewModelProtocol get closeTrasaction {
+    return SliverExtractListViewModel(transactions: _extract.processing);
+  }
 
   @override
-  List<Transaction> get listOfProcessing => _extract.processing;
-
-  @override
-  bool isExpenses(int index, List<Transaction> transaction) => transaction[index].type == expenses;
-
-  @override
-  String description(int index, List<Transaction> transaction) => transaction[index].title;
-
-  @override
-  String price(int index, List<Transaction> transaction) {
-    final value = transaction[index].value.toMoney();
-
-    if (transaction[index].type != expenses) {
-      return '+$value';
-    }
-    return value;
+  SliverExtractListViewModelProtocol get openTrasaction {
+    return SliverExtractListViewModel(transactions: _extract.transactions);
   }
 
   @override
@@ -88,14 +63,9 @@ class ExtractViewModel extends ExtractProtocol {
   }
 
   @override
-  String formateDate(int index, List<Transaction> transaction) {
-    final dateFormat = transaction[index].date.split('/');
-
-    final day = dateFormat[0];
-    final year = dateFormat[2];
-    final month = dateFormat[1];
-
-    return DateFormatUtils.dMMMY('$year-$month-$day')?.toUpperCase() ?? '';
+  void setVisible() {
+    _isVisible = !_isVisible;
+    notifyListeners();
   }
 
   /// Private function

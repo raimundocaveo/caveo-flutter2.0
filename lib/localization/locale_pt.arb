@@ -178,8 +178,8 @@
   "typeDRFDescriptionLabel":"Pagamento do INSS",
   "typeIRPFDescriptionLabel":"Pagamento do IRPF",
 
-  "timerErrorMessage": "Tente daqui {minutes} minutos.",
-  "@timerErrorMessage": {
+  "timerError": "Tente novamente daqui {minutes} minutos.",
+  "@timerError": {
     "placeholders": {      
       "minutes": {}
     }

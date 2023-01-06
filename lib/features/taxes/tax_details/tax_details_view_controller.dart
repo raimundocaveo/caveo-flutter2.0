@@ -96,7 +96,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: 'Pagamento indisponível',
       );
     };
 

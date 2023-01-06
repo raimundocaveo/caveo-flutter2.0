@@ -146,25 +146,28 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   void didTapLetsbank() {
     _triedToPay += 1;
 
-    _isReadyForNewRequest().then((value) {
-      if (value) {
+    _isReadyForNewRequest().then((isReady) {
+      if (isReady) {
         onTapLetsbank?.call(_tax.enterpriseId.toString());
-
         if (_triedToPay == 1) {
-          payWithLetsbankUseCase.execute(
-            id: _tax.id.toString(),
-            success: (message) {
-              onSuccessLetsbank?.call(message);
-            },
-            failure: (error) {
-              onFailureLetsbank?.call(error.description);
-            },
-          );
+          _payWithLetsbank();
         }
       } else {
-        onFailureTimer?.call(l10n.timerErrorMessage(Constants.maxMinutesTimer - timerMinutes));
+        onFailureTimer?.call(l10n.timerError(Constants.maxMinutesTimer - timerMinutes));
       }
     });
+  }
+
+  void _payWithLetsbank() {
+    payWithLetsbankUseCase.execute(
+      id: _tax.id.toString(),
+      success: (message) {
+        onSuccessLetsbank?.call(message);
+      },
+      failure: (error) {
+        onFailureLetsbank?.call(error.description);
+      },
+    );
   }
 
   Future<int> _dateDifference() async {
@@ -181,11 +184,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   Future<bool> _isReadyForNewRequest() async {
     final minutes = await _dateDifference();
 
-    if (minutes >= Constants.maxMinutesTimer) {
-      return true;
-    } else {
-      return false;
-    }
+    return minutes >= Constants.maxMinutesTimer;
   }
 
   void _changeLoadingStatus(bool isLoading) {

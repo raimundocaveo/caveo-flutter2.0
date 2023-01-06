@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../models/transaction.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
@@ -9,7 +8,7 @@ import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
 import '../componets/data_bank.dart';
 import '../componets/header_balance.dart';
-import '../componets/sliver_extract_list.dart';
+import '../componets/sliver_extract_list/sliver_extract_list_view.dart';
 
 abstract class ExtractViewModelProtocol extends ChangeNotifier {
   String get bank;
@@ -17,20 +16,13 @@ abstract class ExtractViewModelProtocol extends ChangeNotifier {
   bool get isVisible;
   String get account;
   String get balance;
-  int get lengthList;
   bool get isLoading;
-  bool get isListEmpty;
-
-  List<Transaction> get listOfProcessed;
-  List<Transaction> get listOfProcessing;
-  int get lenghtProcessingList;
+  bool get isListTransactionEmpty;
   bool get isEmptyProcessingList;
+  SliverExtractListViewModelProtocol get openTrasaction;
+  SliverExtractListViewModelProtocol get closeTrasaction;
 
   void setVisible();
-  String price(int index, List<Transaction> transaction);
-  bool isExpenses(int index, List<Transaction> transaction);
-  String description(int index, List<Transaction> transaction);
-  String formateDate(int index, List<Transaction> transaction);
 }
 
 class ExtractView extends StatelessWidget {
@@ -45,17 +37,15 @@ class ExtractView extends StatelessWidget {
       return Container().sliverPlaceholder(isLoading: true, height: 350);
     }
 
-    if (viewModel.isListEmpty) {
+    if (viewModel.isListTransactionEmpty) {
       return SliverToBoxAdapter(
         child: EmptyPlaceholder(message: l10n.noTransactionMessage),
       );
     }
 
     return SliverExtractList(
-      viewModel: viewModel,
-      count: viewModel.lengthList,
-      list: viewModel.listOfProcessed,
-      hasNotProcessed: false,
+      viewModel: viewModel.openTrasaction,
+      isProcessingStatus: false,
     );
   }
 
@@ -143,10 +133,8 @@ class ExtractView extends StatelessWidget {
               ),
               _processingLabel,
               SliverExtractList(
-                viewModel: viewModel,
-                count: viewModel.lenghtProcessingList,
-                list: viewModel.listOfProcessing,
-                hasNotProcessed: true,
+                viewModel: viewModel.closeTrasaction,
+                isProcessingStatus: true,
               ),
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -156,7 +144,10 @@ class ExtractView extends StatelessWidget {
                       const SizedBox(height: 20),
                       Text(
                         l10n.extractAccomplishedTitle,
-                        style: ApplicationTypography.poppinsSemiBold(16, ApplicationColors.darkGrey),
+                        style: ApplicationTypography.poppinsSemiBold(
+                          16,
+                          ApplicationColors.darkGrey,
+                        ),
                       ).placeholder(isLoading: viewModel.isLoading),
                     ],
                   ),
