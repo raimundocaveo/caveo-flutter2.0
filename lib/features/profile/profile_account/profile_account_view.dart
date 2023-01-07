@@ -18,22 +18,22 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   String get phone;
   bool get isLoading;
   bool get isVisibleCRM;
-  String get newValueCRM;
+  String get valueCRM;
   bool get isVisiblePhone;
-  String get newValuePhone;
+  String get valuePhone;
   String? get errorTextCrm;
   String get documentNumber;
   String get enterpriseName;
   String? get errorTextPhone;
   MaskTextInputFormatter get formatterPhone;
 
-  bool previous();
+  Future<bool> didTapNavigatePrevious();
   void cleanFields();
   void onTapEditCRM();
   void updateAllData();
   void onTapEditPhone();
-  void updateCRMNumber(String value);
-  void updatePhoneNumber(String value);
+  void updateCRMNumber(String newValueCRM);
+  void updatePhoneNumber(String newValuePhone);
 }
 
 class ProfileAccountView extends StatelessWidget {
@@ -67,10 +67,10 @@ class ProfileAccountView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return WillPopScope(
-      onWillPop: () async => viewModel.previous(),
+      onWillPop: viewModel.didTapNavigatePrevious,
       child: AnimatedBuilder(
           animation: viewModel,
-          builder: (context, snapshot) {
+          builder: (_, __) {
             return DefaultScaffold(
               floatingActionButton: visibleButtonSave.placeholder(isLoading: viewModel.isLoading),
               title: l10n.myAccountTitle,
@@ -81,13 +81,13 @@ class ProfileAccountView extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: ListView(
                       children: [
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         Text(
                           l10n.personalDataLabel,
                           textAlign: TextAlign.center,
                           style: ApplicationTypography.titleLogin,
                         ).placeholder(isLoading: viewModel.isLoading),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         DetailRow(
                           icon: Icons.person,
                           body: viewModel.name,

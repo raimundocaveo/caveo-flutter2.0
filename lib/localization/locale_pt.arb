@@ -193,6 +193,7 @@
   "legalDataLabel": "Dados jurídicos",
   "personalDataLabel": "Dados pessoais",
   "changeMakeTitle" : "Alterações Feitas!",
+  "crmInputErrorMessage" :  "Insira um crm válido",
   "dataSaveProfileMessage" : "Dados salvos com sucesso!",
   "phoneInputErrorMessage" : "Insira um telefone válido!",
   "youForgotSomethingMessage" : "Ops! Você esqueceu algo!",

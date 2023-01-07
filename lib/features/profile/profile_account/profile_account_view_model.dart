@@ -1,3 +1,4 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../../shared/models/myself_model.dart';
@@ -10,22 +11,24 @@ import 'profile_account_view_controller.dart';
 
 class ProfileAccountViewModel extends ProfileAccountProtocol {
   //Properties private
-  String? _errorTextPhone;
   String? _errorTextCrm;
   String _valueCRM = '';
   bool _isLoading = false;
+  String? _errorTextPhone;
   String _valuePhone = '';
-  bool _visibleCRM = false;
   Myself _account = Myself();
-  bool _visiblePhone = false;
+  bool _isVisibleCRM = false;
+  bool _isVisiblePhone = false;
   bool _isPreviousCrm = false;
   bool _isPreviousPhone = false;
 
+  final Localization l10n;
   final ProfileUseCaseProtocol profileAccountUseCase;
   final ProfileSaveInfoPhoneUseCaseProtocol profileSavePhone;
   final ProfileSaveInfoCrmUseCaseProtocol profileSaveInfoCrmUseCase;
 
   ProfileAccountViewModel({
+    required this.l10n,
     required this.profileSavePhone,
     required this.profileAccountUseCase,
     required this.profileSaveInfoCrmUseCase,
@@ -33,16 +36,13 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   //Getters
   @override
-  String get documentNumber => '';
-
-  @override
   bool get isLoading => _isLoading;
 
   @override
-  bool get isVisibleCRM => _visibleCRM;
+  String get valueCRM => _valueCRM;
 
   @override
-  String get newValueCRM => _valueCRM;
+  bool get isVisibleCRM => _isVisibleCRM;
 
   @override
   String get crm => _account.crm ?? '';
@@ -51,38 +51,41 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   String get name => _account.name ?? '';
 
   @override
-  String get newValuePhone => _valuePhone;
-
-  @override
-  String? get errorTextPhone => _errorTextPhone;
-
-  @override
-  String? get errorTextCrm => _errorTextCrm;
-
-  @override
-  bool get isVisiblePhone => _visiblePhone;
-
-  @override
   String get email => _account.email ?? '';
 
   @override
   String get phone => _account.phone ?? '';
 
   @override
+  String get valuePhone => _valuePhone;
+
+  @override
+  bool get isVisiblePhone => _isVisiblePhone;
+
+  @override
+  String? get errorTextCrm => _errorTextCrm;
+
+  @override
+  String? get errorTextPhone => _errorTextPhone;
+
+  @override
   String get enterpriseName => _account.enterprises?.first.name ?? '';
+
+  @override
+  String get documentNumber => _account.enterprises?.first.documentNumber ?? '';
 
   //Public Methods
   @override
   void getAccount() {
     _setLoading(true);
     profileAccountUseCase.execute(
-      success: (myself) {
-        _account = myself;
+      success: (userData) {
+        _account = userData;
         notifyListeners();
         _setLoading(false);
       },
       failure: (error) {
-        onGetFailure?.call(error.description);
+        onFailureGetAccount?.call(error.description);
         _setLoading(false);
       },
     );
@@ -96,32 +99,32 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   @override
   void onTapEditCRM() {
     _setPreviousCrm(_isPreviousCrm);
-    _setVisibleCRM(_visibleCRM);
+    _setVisibleCRM(_isVisibleCRM);
   }
 
   @override
   void onTapEditPhone() {
     _setPreviousPhone(!_isPreviousPhone);
-    _setVisiblePhone(_visiblePhone);
+    _setVisiblePhone(_isVisiblePhone);
   }
 
   @override
-  void updateCRMNumber(String value) {
-    _valueCRM = value;
+  void updateCRMNumber(String newValueCRM) {
+    _valueCRM = newValueCRM;
   }
 
   @override
-  void updatePhoneNumber(String value) {
-    _valuePhone = value;
+  void updatePhoneNumber(String newValuePhone) {
+    _valuePhone = newValuePhone;
   }
 
   @override
-  bool previous() {
+  Future<bool> didTapNavigatePrevious() {
     if (_isPreviousCrm || _isPreviousPhone) {
-      tryPrevious?.call();
-      return false;
+      onNavigateBack?.call();
+      Future.value(false);
     }
-    return true;
+    return Future.value(true);
   }
 
   @override
@@ -140,46 +143,46 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   void _setVisibleCRM(bool visible) {
-    _visibleCRM = !visible;
+    _isVisibleCRM = !visible;
     notifyListeners();
   }
 
   void _setVisiblePhone(bool visible) {
-    _visiblePhone = !visible;
+    _isVisiblePhone = !visible;
     notifyListeners();
   }
 
   @override
   void updateAllData() {
-    if (_valueCRM.isEmpty && _visibleCRM) {
+    if (_valueCRM.isEmpty && _isVisibleCRM) {
       _errorTextCrm = 'Campo de crm vazio';
       notifyListeners();
     }
 
-    if (_valuePhone.isEmpty && _visiblePhone) {
+    if (_valuePhone.isEmpty && _isVisiblePhone) {
       _errorTextPhone = 'Campo de telefone vazio';
       notifyListeners();
     }
     if (_valueCRM.isNotEmpty && _valueCRM.length == 8) {
       _saveInfoCrm();
       _valueCRM = '';
-      _visibleCRM = false;
+      _isVisibleCRM = false;
       _errorTextCrm = null;
     }
     final isPhone = Validator.isPhoneNumber(_valuePhone);
     if (_valuePhone.isNotEmpty && isPhone) {
       _saveInfoPhone();
       _valuePhone = '';
-      _visiblePhone = false;
+      _isVisiblePhone = false;
       _errorTextPhone = null;
     }
 
-    if (!Validator.isPhoneNumber(_valuePhone) && _visiblePhone) {
-      _errorTextPhone = 'Insira um telefone válido';
+    if (!Validator.isPhoneNumber(_valuePhone) && _isVisiblePhone) {
+      _errorTextPhone = l10n.phoneInputErrorMessage;
       notifyListeners();
     }
 
-    if (_valueCRM.length < 8 && _visibleCRM) {
+    if (_valueCRM.length < 8 && _isVisibleCRM) {
       _errorTextCrm = 'Insira um crm válido';
       notifyListeners();
     }
@@ -192,10 +195,10 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
       success: () {
         _setLoading(false);
 
-        onSuccessSave?.call();
+        onSuccessSaveUserData?.call();
       },
       failure: (error) {
-        onGetFailure?.call(error.description);
+        onFailureGetAccount?.call(error.description);
       },
     );
   }
@@ -207,10 +210,10 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
       success: () {
         _setLoading(false);
 
-        onSuccessSave?.call();
+        onSuccessSaveUserData?.call();
       },
       failure: (error) {
-        onGetFailure?.call(error.description);
+        onFailureGetAccount?.call(error.description);
       },
     );
   }

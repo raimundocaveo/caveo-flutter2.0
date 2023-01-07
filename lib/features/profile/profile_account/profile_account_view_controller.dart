@@ -7,10 +7,10 @@ import 'profile_account_view.dart';
 abstract class ProfileAccountProtocol extends ProfileAccountViewModelProtocol {
   void getAccount();
 
-  void Function()? tryPrevious;
+  void Function()? onNavigateBack;
   void Function()? errorMessage;
-  void Function()? onSuccessSave;
-  void Function(String error)? onGetFailure;
+  void Function()? onSuccessSaveUserData;
+  void Function(String error)? onFailureGetAccount;
 
   void Function(TextEditingController controller)? editField;
 }
@@ -40,31 +40,31 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
   void _bind() {
     final l10n = Localize.instance.l10n;
 
-    widget.viewModel.onGetFailure = (error) {
+    widget.viewModel.onFailureGetAccount = (error) {
       showDefaultDialog(
         content: error,
-        headTitle: Localize.instance.l10n.tryAgainLater,
+        headTitle: l10n.tryAgainLater,
       );
     };
 
     widget.viewModel.errorMessage = () {
       showDefaultDialog(
         content: l10n.emptyFieldsMessage,
-        headTitle: Localize.instance.l10n.youForgotSomethingMessage,
+        headTitle: l10n.youForgotSomethingMessage,
       );
     };
 
-    widget.viewModel.tryPrevious = () {
+    widget.viewModel.onNavigateBack = () {
       showDefaultDialog(
         content: l10n.triedToGoBackMessage,
-        headTitle: Localize.instance.l10n.youForgotSomethingMessage,
+        headTitle: l10n.youForgotSomethingMessage,
       );
     };
 
-    widget.viewModel.onSuccessSave = () {
+    widget.viewModel.onSuccessSaveUserData = () {
       showDefaultDialog(
+        headTitle: l10n.changeMakeTitle,
         content: l10n.dataSaveProfileMessage,
-        headTitle: Localize.instance.l10n.changeMakeTitle,
       );
       widget.viewModel.getAccount();
     };

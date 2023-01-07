@@ -19,8 +19,8 @@ class ProfileUseCase extends ProfileUseCaseProtocol {
     routes.getProfile(
       success: (result) {
         try {
-          final myself = Myself.fromJson(result);
-          success?.call(myself);
+          final userData = Myself.fromJson(result);
+          success?.call(userData);
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }
