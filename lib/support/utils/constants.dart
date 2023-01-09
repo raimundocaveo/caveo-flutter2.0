@@ -4,11 +4,15 @@ class Constants {
   static const String appStore = 'itms-apps://apps.apple.com/us/app/caveo/id1581351235';
 
   static const int maxCharacterTextField = 1000;
+  static const int maxMinutesTimer = 5;
+  static const String timerLabelStorage = 'failure_letsbank_timer';
+  static const String plusSignalLabel = '+';
 
   static const int firstItem = 1;
   static const int secondItem = 2;
   static const String profitLabel = 'LU';
   static const String taxLabel = 'TX';
+  static const String expenseTaxType = 'expenses';
 
   static const String cpfMask = '000.000.000-00';
   static const String cepMask = '00000-000';
@@ -58,6 +62,9 @@ class Constants {
   static const String icLockerPath = '$_svgImagesPath/ic_locker.svg';
   static const String icRedClosePath = '$_svgImagesPath/ic_red_close.svg';
   static const String icOutlinedSheetPath = '$_svgImagesPath/outlined_sheet.svg';
+  static const String icClockPath = '$_svgImagesPath/ic_clock.svg';
+  static const String icArrowUpPath = '$_svgImagesPath/ic_arrow_up.svg';
+  static const String icArrowDownPath = '$_svgImagesPath/ic_arrow_down.svg';
 
   static const String icDocumentsSafePath = '$_svgImagesPath/ic_documents_safe.svg';
   static const String imCardPath = '$_pngImagesPath/ic_credit_card.png';

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/utils/clipboard_utils.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../use_cases/get_taxes_by_id_use_case.dart';
 import '../use_cases/pay_with_letsbank_use_case.dart';
@@ -16,7 +18,9 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   bool? _isLoading;
   bool? _isLoadingButton;
   int _triedToPay = 0;
+  int timerMinutes = 0;
 
+  final Localization l10n;
   final String? idTax;
   final PayWithLetsbankUseCase payWithLetsbankUseCase;
   final GetTaxesByIdUseCaseProtocol getTaxesByIdUseCase;
@@ -24,8 +28,9 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   final ReissueTaxBillTicketUseCaseProtocol reissueTaxBillTicketUseCase;
 
   TaxDetailsViewModel({
-    required this.payWithLetsbankUseCase,
     this.idTax,
+    required this.l10n,
+    required this.payWithLetsbankUseCase,
     required this.getTaxesByIdUseCase,
     required this.updateTaxesStatusUseCase,
     required this.reissueTaxBillTicketUseCase,
@@ -140,35 +145,51 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
 
   @override
   void didTapLetsbank() {
-    _setLoadingButton(true);
     _triedToPay += 1;
 
-    Future.delayed(const Duration(seconds: 15), () {
-      onTapLetsbank?.call(_tax.enterpriseId.toString());
-      _setLoadingButton(false);
+    _isReadyForNewRequest().then((isReady) {
+      if (isReady) {
+        onTapLetsbank?.call(_tax.enterpriseId.toString());
+        if (_triedToPay == 1) {
+          _payWithLetsbank();
+        }
+      } else {
+        onFailureTimer?.call(l10n.alertTimerErrorMessage(Constants.maxMinutesTimer - timerMinutes));
+      }
     });
+  }
 
-    if (_triedToPay == 1) {
-      payWithLetsbankUseCase.execute(
-        id: _tax.id.toString(),
-        success: (message) {
-          onSuccessLetsbank?.call(message);
-        },
-        failure: (error) {
-          _setLoadingButton(false);
-          onFailureLetsbank?.call(error.description);
-        },
-      );
-    }
+  void _payWithLetsbank() {
+    payWithLetsbankUseCase.execute(
+      id: _tax.id.toString(),
+      success: (message) {
+        onSuccessLetsbank?.call(message);
+      },
+      failure: (error) {
+        onFailureLetsbank?.call(error.description);
+      },
+    );
+  }
+
+  Future<int> _dateDifference() async {
+    final value = await onSavedTime?.call() ?? '';
+
+    final oldDate = DateTime.parse(value);
+    final newDate = DateTime.now();
+
+    timerMinutes = newDate.difference(oldDate).inMinutes;
+
+    return timerMinutes;
+  }
+
+  Future<bool> _isReadyForNewRequest() async {
+    final minutes = await _dateDifference();
+
+    return minutes >= Constants.maxMinutesTimer;
   }
 
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
-    notifyListeners();
-  }
-
-  void _setLoadingButton(bool isLoading) {
-    _isLoadingButton = isLoading;
     notifyListeners();
   }
 }

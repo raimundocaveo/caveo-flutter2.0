@@ -13,7 +13,7 @@ import 'monthly_report_view_controller.dart';
 class MonthlyReportViewModel extends MonthlyReportProtocol {
   /// Private Properties
   bool? _isLoading;
-  DateTime _date = DateTime.now();
+  DateTime _date = DateTime.now().subtract(const Duration(days: 31));
   MonthlyReport _monthlyReport = MonthlyReport.mock();
   StateReport _reportDescriptionType = StateReport.revenue;
 
@@ -54,7 +54,7 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
 
   @override
   String get previousMonth {
-    return DateTime(_date.year, _date.month - 1, _date.day).month.toString();
+    return DateTime(_date.year, _date.month, _date.day).month.toString();
   }
 
   @override
@@ -103,7 +103,7 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   void getMonthlyReport() {
     _changeLoadingStatus(true);
     monthlyReportUseCase.execute(
-      month: previousMonth,
+      month: _date.month.toString(),
       year: _date.year.toString(),
       success: (report) {
         _monthlyReport = report;
@@ -140,6 +140,9 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
     var percent = 100.0;
 
     if (_reportDescriptionType == StateReport.revenue) {
+      return '';
+    }
+    if (_reportDescriptionType == StateReport.expenses) {
       return '';
     }
     if (_reportDescriptionType == StateReport.taxes) {
@@ -185,7 +188,6 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   void selectDate(DateTime date) {
     _date = date;
     getMonthlyReport();
-    _date = DateTime.now();
   }
 
   /// Private function

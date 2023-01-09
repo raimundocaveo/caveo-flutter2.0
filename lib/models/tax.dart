@@ -4,7 +4,7 @@ import '../shared/models/empresa_model.dart';
 import '../support/styles/application_colors.dart';
 import '../support/utils/localize.dart';
 
-enum TaxStatus { paid, waiting, pending, expired }
+enum TaxStatus { paid, waiting, pending, expired, processing }
 
 class Tax {
   int id;
@@ -52,6 +52,8 @@ class Tax {
         return l10n.paid;
       case TaxStatus.waiting:
         return l10n.waiting;
+      case TaxStatus.processing:
+        return l10n.waiting;
     }
   }
 
@@ -65,6 +67,8 @@ class Tax {
         return ApplicationColors.lightRed;
       case TaxStatus.pending:
         return ApplicationColors.yellow;
+      case TaxStatus.processing:
+        return ApplicationColors.baseBlue01;
     }
   }
 }

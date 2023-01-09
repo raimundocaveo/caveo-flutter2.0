@@ -178,6 +178,15 @@
   "typeDRFDescriptionLabel":"Pagamento do INSS",
   "typeIRPFDescriptionLabel":"Pagamento do IRPF",
 
+  "alertTimerErrorMessage": "Tente novamente daqui {minutes} minutos.",
+  "@alertTimerErrorMessage": {
+    "placeholders": {      
+      "minutes": {}
+    }
+  },
+  "extractAccomplishedTitle" : "Realizados",
+  "paymentUnavailableLabel" : "Pagamento indisponível",
+
   "almostThereTitle" : "Quase lá...",
   "thereWasSomeMistakeTitle" : "Houve algum engano...",
   "successPasswordRecoveryMessage" : "Enviamos um email para você com sua senha temporária.",

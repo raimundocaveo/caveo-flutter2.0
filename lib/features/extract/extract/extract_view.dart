@@ -8,7 +8,7 @@ import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
 import '../componets/data_bank.dart';
 import '../componets/header_balance.dart';
-import '../componets/row_item.dart';
+import '../componets/sliver_extract_list/sliver_extract_list_view.dart';
 
 abstract class ExtractViewModelProtocol extends ChangeNotifier {
   String get bank;
@@ -16,15 +16,13 @@ abstract class ExtractViewModelProtocol extends ChangeNotifier {
   bool get isVisible;
   String get account;
   String get balance;
-  int get lengthList;
   bool get isLoading;
-  bool get isListEmpty;
+  bool get isListTransactionEmpty;
+  bool get isEmptyProcessingList;
+  SliverExtractListViewModelProtocol get openTrasaction;
+  SliverExtractListViewModelProtocol get closeTrasaction;
 
   void setVisible();
-  String price(int index);
-  bool isExpenses(int index);
-  String description(int index);
-  String formateDate(int index);
 }
 
 class ExtractView extends StatelessWidget {
@@ -39,27 +37,35 @@ class ExtractView extends StatelessWidget {
       return Container().sliverPlaceholder(isLoading: true, height: 350);
     }
 
-    if (viewModel.isListEmpty) {
+    if (viewModel.isListTransactionEmpty) {
       return SliverToBoxAdapter(
         child: EmptyPlaceholder(message: l10n.noTransactionMessage),
       );
     }
 
-    return SliverList(
-      delegate: SliverChildBuilderDelegate(
-        (context, index) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: RowItem(
-              index: index,
-              price: viewModel.price(index),
-              date: viewModel.formateDate(index),
-              title: viewModel.description(index),
-              isExpenses: viewModel.isExpenses(index),
-            ),
-          );
-        },
-        childCount: viewModel.lengthList,
+    return SliverExtractList(
+      viewModel: viewModel.openTrasaction,
+      isProcessingStatus: false,
+    );
+  }
+
+  Widget get _processingLabel {
+    final l10n = Localize.instance.l10n;
+
+    if (viewModel.isEmptyProcessingList) return const SliverToBoxAdapter();
+
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      sliver: SliverList(
+        delegate: SliverChildListDelegate(
+          [
+            const SizedBox(height: 20),
+            Text(
+              l10n.waiting,
+              style: ApplicationTypography.poppinsSemiBold(16, ApplicationColors.darkGrey),
+            ).placeholder(isLoading: viewModel.isLoading),
+          ],
+        ),
       ),
     );
   }
@@ -117,10 +123,32 @@ class ExtractView extends StatelessWidget {
                       Center(
                         child: Text(
                           l10n.lastTransactionsTitle.toUpperCase(),
-                          style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.blackColor),
+                          style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.baseBlue01),
                         ).placeholder(isLoading: viewModel.isLoading),
                       ),
                       const SizedBox(height: 20),
+                    ],
+                  ),
+                ),
+              ),
+              _processingLabel,
+              SliverExtractList(
+                viewModel: viewModel.closeTrasaction,
+                isProcessingStatus: true,
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate(
+                    [
+                      const SizedBox(height: 20),
+                      Text(
+                        l10n.extractAccomplishedTitle,
+                        style: ApplicationTypography.poppinsSemiBold(
+                          16,
+                          ApplicationColors.darkGrey,
+                        ),
+                      ).placeholder(isLoading: viewModel.isLoading),
                     ],
                   ),
                 ),

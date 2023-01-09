@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
+import '../../../support/utils/constants.dart';
 
 class RowItem extends StatelessWidget {
-  final int index;
   final String date;
   final String price;
   final String title;
   final bool isExpenses;
+  final bool hasNotProcessed;
 
   const RowItem({
     super.key,
-    required this.index,
+    this.hasNotProcessed = false,
     required this.date,
     required this.price,
     required this.title,
@@ -26,7 +27,12 @@ class RowItem extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       minLeadingWidth: 5,
       horizontalTitleGap: 8,
-      leading: _selectIcon(),
+      leading: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _selectIcon(),
+        ],
+      ),
       title: Text(
         title,
         style: ApplicationTypography.poppinsMedium(
@@ -45,16 +51,19 @@ class RowItem extends StatelessWidget {
         date,
         style: ApplicationTypography.poppinsMedium(
           12,
-          ApplicationColors.lightGrey,
+          ApplicationColors.lightGrey02,
         ),
       ),
     );
   }
 
   Widget _selectIcon() {
-    if (isExpenses) {
-      return const Icon(FontAwesomeIcons.arrowDownLong, size: 25, color: ApplicationColors.lightRed);
+    if (hasNotProcessed) {
+      return SvgPicture.asset(Constants.icClockPath);
     }
-    return const Icon(FontAwesomeIcons.arrowUpLong, size: 25, color: ApplicationColors.green);
+    if (isExpenses) {
+      return SvgPicture.asset(Constants.icArrowDownPath);
+    }
+    return SvgPicture.asset(Constants.icArrowUpPath);
   }
 }
