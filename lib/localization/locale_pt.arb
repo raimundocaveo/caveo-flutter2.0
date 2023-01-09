@@ -185,6 +185,7 @@
     }
   },
   "extractAccomplishedTitle" : "Realizados",
+  "paymentUnavailableTitle" : "Pagamento indisponível",
 
   "almostThereTitle" : "Quase lá...",
   "thereWasSomeMistakeTitle" : "Houve algum engano...",

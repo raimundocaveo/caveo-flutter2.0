@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/utils/clipboard_utils.dart';
@@ -6,7 +7,6 @@ import '../../../shared/utils/launch_url.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
-import '../../../support/utils/localize.dart';
 import '../use_cases/get_taxes_by_id_use_case.dart';
 import '../use_cases/pay_with_letsbank_use_case.dart';
 import '../use_cases/reissue_tax_bill_ticket_use_case.dart';
@@ -20,7 +20,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   int _triedToPay = 0;
   int timerMinutes = 0;
 
-  final l10n = Localize.instance.l10n;
+  final Localization l10n;
   final String? idTax;
   final PayWithLetsbankUseCase payWithLetsbankUseCase;
   final GetTaxesByIdUseCaseProtocol getTaxesByIdUseCase;
@@ -28,8 +28,9 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   final ReissueTaxBillTicketUseCaseProtocol reissueTaxBillTicketUseCase;
 
   TaxDetailsViewModel({
-    required this.payWithLetsbankUseCase,
     this.idTax,
+    required this.l10n,
+    required this.payWithLetsbankUseCase,
     required this.getTaxesByIdUseCase,
     required this.updateTaxesStatusUseCase,
     required this.reissueTaxBillTicketUseCase,

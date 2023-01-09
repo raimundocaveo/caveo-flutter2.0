@@ -96,7 +96,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: 'Pagamento indisponível',
+        headTitle: l10n.paymentUnavailableTitle,
       );
     };
 
@@ -191,7 +191,9 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
     widget.viewModel.onSavedTime = () async {
       final storage = context.read<StorageService>();
-      return await storage.getValue(key: Constants.timerLabelStorage);
+      final dateTime = await storage.getValue(key: Constants.timerLabelStorage);
+
+      return dateTime ?? DateTime.now().subtract(const Duration(minutes: 6)).toString();
     };
   }
 

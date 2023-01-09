@@ -23,7 +23,7 @@ class SliverExtractListViewModel extends SliverExtractListViewModelProtocol {
     final value = transactions[index].value.toMoney();
 
     if (transactions[index].type != Constants.expenseTaxType) {
-      return '+$value';
+      return '${Constants.plusSignalLabel}$value';
     }
     return value;
   }

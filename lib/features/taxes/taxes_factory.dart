@@ -48,12 +48,14 @@ class TaxesFactory {
 
   static StatefulWidget taxDetails(String? id) {
     final routes = TaxesRoutes();
+    final l10n = Localize.instance.l10n;
     final useCase = GetTaxesByIdUseCase(routes: routes);
     final payWithLetsbankUseCase = PayWithLetsbankUseCase(routes: routes);
     final updateTaxesStatusUseCase = UpdateTaxesStatusUseCase(routes: routes);
     final reissueTaxBillTicketUseCase = ReissueTaxBillTicketUseCase(routes: routes);
     final viewModel = TaxDetailsViewModel(
       idTax: id,
+      l10n: l10n,
       getTaxesByIdUseCase: useCase,
       payWithLetsbankUseCase: payWithLetsbankUseCase,
       updateTaxesStatusUseCase: updateTaxesStatusUseCase,
