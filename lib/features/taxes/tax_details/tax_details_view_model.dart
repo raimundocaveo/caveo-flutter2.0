@@ -154,7 +154,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
           _payWithLetsbank();
         }
       } else {
-        onFailureTimer?.call(l10n.timerError(Constants.maxMinutesTimer - timerMinutes));
+        onFailureTimer?.call(l10n.alertTimerErrorMessage(Constants.maxMinutesTimer - timerMinutes));
       }
     });
   }
