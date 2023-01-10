@@ -186,7 +186,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   String? _validatePhone() {
     if (_valuePhone.isEmpty && _isVisiblePhone) return l10n.phoneInputError;
-    if (Validator.isPhoneNumber(_valuePhone) == false && _isVisiblePhone) return l10n.phoneInputErrorNotValid;
+    if (!Validator.isPhoneNumber(_valuePhone) && _isVisiblePhone) return l10n.phoneInputErrorNotValid;
   }
 
   String? _validateCrm() {
