@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../support/styles/application_typography.dart';
 
 class TextFieldVisible extends StatelessWidget {
-  final bool visibility;
+  final bool isVisibility;
   final String title;
   final String? errorText;
   final TextInputType keyboardType;
@@ -19,7 +19,7 @@ class TextFieldVisible extends StatelessWidget {
     this.validator,
     this.errorText,
     required this.title,
-    required this.visibility,
+    required this.isVisibility,
     required this.formatter,
     required this.keyboardType,
   });
@@ -27,7 +27,7 @@ class TextFieldVisible extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Visibility(
-      visible: visibility,
+      visible: isVisibility,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: TextField(

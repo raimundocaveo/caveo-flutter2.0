@@ -180,24 +180,25 @@
 
   "almostThereTitle" : "Quase lá...",
   "thereWasSomeMistakeTitle" : "Houve algum engano...",
-  "successPasswordRecoveryMessage" : "Enviamos um email para você com sua senha temporária.",
-  "failurePasswordRecoveryMessage" : "Não identificamos esse email em nossa base de dados.",
+  "successPasswordRecoveryError" : "Enviamos um email para você com sua senha temporária.",
+  "failurePasswordRecoveryError" : "Não identificamos esse email em nossa base de dados.",
 
   "crmLabel": "CRM",
   "cnpjLabel": "CNPJ",
-  "insertLabel" : "Inserir",
   "crmInputLabel" : "Novo CRM",
   "enterpriseLabel": "Empresa",
   "myAccountTitle" : "Minha conta",
   "newPhoneLabel" : "Novo telefone",
   "legalDataLabel": "Dados jurídicos",
   "personalDataLabel": "Dados pessoais",
+  "crmInputError" : "Campo de crm vazio!",
   "changeMakeTitle" : "Alterações Feitas!",
+  "phoneInputError" : "Campo de telefone vazio!",
   "crmInputErrorMessage" :  "Insira um crm válido",
   "dataSaveProfileMessage" : "Dados salvos com sucesso!",
-  "phoneInputErrorMessage" : "Insira um telefone válido!",
   "youForgotSomethingMessage" : "Ops! Você esqueceu algo!",
-  "emptyFieldsMessage" : "Você deve preencher os campos habilitados!",
+  "crmInputErrorMessageNotValid" : "Insira um crm válido!",
+  "phoneInputErrorNotValid" : "Insira um telefone válido!",
   "triedToGoBackMessage" : "Você deve salvar ou cancelar as alterações antes de sair da tela!"
 
 }

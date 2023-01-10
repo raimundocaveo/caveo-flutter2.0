@@ -11,15 +11,15 @@ import 'profile_account_view_controller.dart';
 
 class ProfileAccountViewModel extends ProfileAccountProtocol {
   //Properties private
-  String? _errorTextCrm;
   String _valueCRM = '';
+  String? _errorTextCrm;
+  String _valuePhone = '';
   bool _isLoading = false;
   String? _errorTextPhone;
-  String _valuePhone = '';
   Myself _account = Myself();
   bool _isVisibleCRM = false;
-  bool _isVisiblePhone = false;
   bool _isPreviousCrm = false;
+  bool _isVisiblePhone = false;
   bool _isPreviousPhone = false;
 
   final Localization l10n;
@@ -39,9 +39,6 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   bool get isLoading => _isLoading;
 
   @override
-  String get valueCRM => _valueCRM;
-
-  @override
   bool get isVisibleCRM => _isVisibleCRM;
 
   @override
@@ -55,9 +52,6 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   String get phone => _account.phone ?? '';
-
-  @override
-  String get valuePhone => _valuePhone;
 
   @override
   bool get isVisiblePhone => _isVisiblePhone;
@@ -97,15 +91,17 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   @override
-  void onTapEditCRM() {
-    _setPreviousCrm(_isPreviousCrm);
-    _setVisibleCRM(_isVisibleCRM);
+  void didTapEditCRM() {
+    _isPreviousCrm = !_isPreviousCrm;
+    _isVisibleCRM = !_isVisibleCRM;
+    notifyListeners();
   }
 
   @override
-  void onTapEditPhone() {
-    _setPreviousPhone(!_isPreviousPhone);
-    _setVisiblePhone(_isVisiblePhone);
+  void didTapEditPhone() {
+    _isPreviousPhone = !_isPreviousPhone;
+    _isVisiblePhone = !_isVisiblePhone;
+    notifyListeners();
   }
 
   @override
@@ -128,64 +124,30 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   @override
-  void cleanFields() {
-    _valueCRM = '';
-    _valuePhone = '';
-    _errorTextCrm = null;
-    _errorTextPhone = null;
+  void updateAllData() {
+    _errorTextCrm = _validateCrm();
+    _errorTextPhone = _validatePhone();
     notifyListeners();
+
+    if (_valueCRM.length == 8) {
+      _saveInfoCrm();
+      _isVisibleCRM = false;
+      _isPreviousCrm = false;
+      notifyListeners();
+    }
+
+    if (Validator.isPhoneNumber(_valuePhone)) {
+      _saveInfoPhone();
+      _isVisiblePhone = false;
+      _isPreviousPhone = false;
+      notifyListeners();
+    }
   }
 
   //Private Methods
-  void _setLoading(bool loading) {
-    _isLoading = loading;
+  void _setLoading(bool isLoading) {
+    _isLoading = isLoading;
     notifyListeners();
-  }
-
-  void _setVisibleCRM(bool visible) {
-    _isVisibleCRM = !visible;
-    notifyListeners();
-  }
-
-  void _setVisiblePhone(bool visible) {
-    _isVisiblePhone = !visible;
-    notifyListeners();
-  }
-
-  @override
-  void updateAllData() {
-    if (_valueCRM.isEmpty && _isVisibleCRM) {
-      _errorTextCrm = 'Campo de crm vazio';
-      notifyListeners();
-    }
-
-    if (_valuePhone.isEmpty && _isVisiblePhone) {
-      _errorTextPhone = 'Campo de telefone vazio';
-      notifyListeners();
-    }
-    if (_valueCRM.isNotEmpty && _valueCRM.length == 8) {
-      _saveInfoCrm();
-      _valueCRM = '';
-      _isVisibleCRM = false;
-      _errorTextCrm = null;
-    }
-    final isPhone = Validator.isPhoneNumber(_valuePhone);
-    if (_valuePhone.isNotEmpty && isPhone) {
-      _saveInfoPhone();
-      _valuePhone = '';
-      _isVisiblePhone = false;
-      _errorTextPhone = null;
-    }
-
-    if (!Validator.isPhoneNumber(_valuePhone) && _isVisiblePhone) {
-      _errorTextPhone = l10n.phoneInputErrorMessage;
-      notifyListeners();
-    }
-
-    if (_valueCRM.length < 8 && _isVisibleCRM) {
-      _errorTextCrm = 'Insira um crm válido';
-      notifyListeners();
-    }
   }
 
   void _saveInfoCrm() {
@@ -195,7 +157,11 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
       success: () {
         _setLoading(false);
 
-        onSuccessSaveUserData?.call();
+        if (_valueCRM.isNotEmpty && _valuePhone.isNotEmpty) {
+          onSuccessSaveUserData?.call(false);
+          return;
+        }
+        onSuccessSaveUserData?.call(true);
       },
       failure: (error) {
         onFailureGetAccount?.call(error.description);
@@ -210,7 +176,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
       success: () {
         _setLoading(false);
 
-        onSuccessSaveUserData?.call();
+        onSuccessSaveUserData?.call(true);
       },
       failure: (error) {
         onFailureGetAccount?.call(error.description);
@@ -218,13 +184,13 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     );
   }
 
-  void _setPreviousCrm(bool value) {
-    _isPreviousCrm = value;
-    notifyListeners();
+  String? _validatePhone() {
+    if (_valuePhone.isEmpty && _isVisiblePhone) return l10n.phoneInputError;
+    if (Validator.isPhoneNumber(_valuePhone) == false && _isVisiblePhone) return l10n.phoneInputErrorNotValid;
   }
 
-  void _setPreviousPhone(bool value) {
-    _isPreviousPhone = value;
-    notifyListeners();
+  String? _validateCrm() {
+    if (_valueCRM.isEmpty && _isVisibleCRM) return l10n.crmInputError;
+    if (_valueCRM.length < 8 && _isVisibleCRM) return l10n.crmInputErrorMessageNotValid;
   }
 }

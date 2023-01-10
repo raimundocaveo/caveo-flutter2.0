@@ -8,11 +8,8 @@ abstract class ProfileAccountProtocol extends ProfileAccountViewModelProtocol {
   void getAccount();
 
   void Function()? onNavigateBack;
-  void Function()? errorMessage;
-  void Function()? onSuccessSaveUserData;
+  void Function(bool isChangedTwice)? onSuccessSaveUserData;
   void Function(String error)? onFailureGetAccount;
-
-  void Function(TextEditingController controller)? editField;
 }
 
 class ProfileViewController extends StatefulWidget {
@@ -47,13 +44,6 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
       );
     };
 
-    widget.viewModel.errorMessage = () {
-      showDefaultDialog(
-        content: l10n.emptyFieldsMessage,
-        headTitle: l10n.youForgotSomethingMessage,
-      );
-    };
-
     widget.viewModel.onNavigateBack = () {
       showDefaultDialog(
         content: l10n.triedToGoBackMessage,
@@ -61,12 +51,14 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
       );
     };
 
-    widget.viewModel.onSuccessSaveUserData = () {
-      showDefaultDialog(
-        headTitle: l10n.changeMakeTitle,
-        content: l10n.dataSaveProfileMessage,
-      );
-      widget.viewModel.getAccount();
+    widget.viewModel.onSuccessSaveUserData = (isChangedTwice) {
+      if (isChangedTwice) {
+        showDefaultDialog(
+          headTitle: l10n.changeMakeTitle,
+          content: l10n.dataSaveProfileMessage,
+        );
+        widget.viewModel.getAccount();
+      }
     };
   }
 }

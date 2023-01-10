@@ -18,20 +18,17 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   String get phone;
   bool get isLoading;
   bool get isVisibleCRM;
-  String get valueCRM;
   bool get isVisiblePhone;
-  String get valuePhone;
   String? get errorTextCrm;
   String get documentNumber;
   String get enterpriseName;
   String? get errorTextPhone;
   MaskTextInputFormatter get formatterPhone;
 
-  Future<bool> didTapNavigatePrevious();
-  void cleanFields();
-  void onTapEditCRM();
+  void didTapEditCRM();
   void updateAllData();
-  void onTapEditPhone();
+  void didTapEditPhone();
+  Future<bool> didTapNavigatePrevious();
   void updateCRMNumber(String newValueCRM);
   void updatePhoneNumber(String newValuePhone);
 }
@@ -41,7 +38,7 @@ class ProfileAccountView extends StatelessWidget {
 
   const ProfileAccountView({super.key, required this.viewModel});
 
-  Widget get visibleButtonSave {
+  Widget get visibleButtonSaveWidget {
     final l10n = Localize.instance.l10n;
 
     if (viewModel.isVisibleCRM || viewModel.isVisiblePhone) {
@@ -72,7 +69,7 @@ class ProfileAccountView extends StatelessWidget {
           animation: viewModel,
           builder: (_, __) {
             return DefaultScaffold(
-              floatingActionButton: visibleButtonSave.placeholder(isLoading: viewModel.isLoading),
+              floatingActionButton: visibleButtonSaveWidget.placeholder(isLoading: viewModel.isLoading),
               title: l10n.myAccountTitle,
               body: AnimatedBuilder(
                 animation: viewModel,
@@ -103,7 +100,7 @@ class ProfileAccountView extends StatelessWidget {
                           title: l10n.phoneInputTitle,
                           icon: Icons.phone_android_sharp,
                           trailing: IconButton(
-                            onPressed: viewModel.onTapEditPhone,
+                            onPressed: viewModel.didTapEditPhone,
                             icon: _closeEditFieldWidget(viewModel.isVisiblePhone),
                           ),
                         ).placeholder(isLoading: viewModel.isLoading),
@@ -112,7 +109,7 @@ class ProfileAccountView extends StatelessWidget {
                           errorText: viewModel.errorTextPhone,
                           keyboardType: TextInputType.number,
                           formatter: viewModel.formatterPhone,
-                          visibility: viewModel.isVisiblePhone,
+                          isVisibility: viewModel.isVisiblePhone,
                           onChanged: viewModel.updatePhoneNumber,
                         ).placeholder(isLoading: viewModel.isLoading),
                         DetailRow(
@@ -120,7 +117,7 @@ class ProfileAccountView extends StatelessWidget {
                           title: l10n.crmLabel,
                           icon: Icons.account_box_rounded,
                           trailing: IconButton(
-                            onPressed: viewModel.onTapEditCRM,
+                            onPressed: viewModel.didTapEditCRM,
                             icon: _closeEditFieldWidget(viewModel.isVisibleCRM),
                           ),
                         ).placeholder(isLoading: viewModel.isLoading),
@@ -128,7 +125,7 @@ class ProfileAccountView extends StatelessWidget {
                           title: l10n.crmInputLabel,
                           keyboardType: TextInputType.name,
                           errorText: viewModel.errorTextCrm,
-                          visibility: viewModel.isVisibleCRM,
+                          isVisibility: viewModel.isVisibleCRM,
                           onChanged: viewModel.updateCRMNumber,
                           formatter: LengthLimitingTextInputFormatter(8),
                         ).placeholder(isLoading: viewModel.isLoading),
@@ -138,7 +135,7 @@ class ProfileAccountView extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: ApplicationTypography.titleLogin,
                         ).placeholder(isLoading: viewModel.isLoading),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 16),
                         DetailRow(
                           icon: Icons.business,
                           title: l10n.enterpriseLabel,
