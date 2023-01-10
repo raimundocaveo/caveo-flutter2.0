@@ -6,6 +6,7 @@ import '../../../features/client_flow/client_flow_factory.dart';
 import '../../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../features/menu/signature/signature_view_controller.dart';
 import '../../../features/onboarding/onboarding_factory.dart';
+import '../../../features/profile/profile_account_factory.dart';
 import '../../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/enums/nav_client_flow.dart';
@@ -24,7 +25,6 @@ import '../../utils/launch_url.dart';
 import '../auth/login.dart';
 import '../bank/bank_view.dart';
 import '../forms/empresa/empresa_form.dart';
-import 'account_profile_page.dart';
 
 class ProfilePage extends StatefulWidget {
   static const String route = '/menu';
@@ -117,7 +117,10 @@ class _ProfilePageState extends State<ProfilePage> {
 
     switch (menu) {
       case Menu.MEUSDADOS:
-        await Navigator.push(context, MaterialPageRoute(builder: (context) => const AccountProfilePage()));
+        await Navigator.pushNamed(
+          context,
+          ProfileAccountFactory.route,
+        );
         break;
       case Menu.DADOSBANCARIOS:
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const BankView()));

@@ -313,12 +313,12 @@ class LoginState extends State<Login> {
                       if (hasEmail) {
                         showDefaultDialog(
                           headTitle: l10n.almostThereTitle,
-                          content: l10n.successPasswordRecoveryMessage,
+                          content: l10n.successPasswordRecoveryError,
                         );
                       } else {
                         showDefaultDialog(
                           headTitle: l10n.thereWasSomeMistakeTitle,
-                          content: l10n.failurePasswordRecoveryMessage,
+                          content: l10n.failurePasswordRecoveryError,
                         );
                       }
                     });
