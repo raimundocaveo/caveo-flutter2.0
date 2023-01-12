@@ -5,21 +5,24 @@ import '../styles/decorations/box_decorations.dart';
 class DefaultScaffold extends StatelessWidget {
   final String title;
   final Widget body;
+  final List<Widget>? actions;
   final Widget? floatingActionButton;
   final FloatingActionButtonLocation? floatingActionButtonLocation;
 
   const DefaultScaffold({
     super.key,
-    required this.title,
-    required this.body,
+    this.actions,
     this.floatingActionButton,
     this.floatingActionButtonLocation,
+    required this.title,
+    required this.body,
   });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        actions: actions,
         title: Text(title),
         flexibleSpace: Container(
           decoration: BoxDecorationApp.baseGradientBackground,

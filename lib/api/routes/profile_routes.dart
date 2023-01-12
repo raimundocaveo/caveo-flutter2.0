@@ -3,8 +3,7 @@ import '../setup/endpoint.dart';
 
 abstract class ProfileRoutesProtocol {
   void getProfile({Success? success, Failure? failure});
-  void updateUserCRM({required String crm, Success? success, Failure? failure});
-  void updateUserPhone({required String phone, Success? success, Failure? failure});
+  void updateDataUser({required String crm, required String phone, Success? success, Failure? failure});
 }
 
 class ProfileRoutes extends ProfileRoutesProtocol {
@@ -18,22 +17,11 @@ class ProfileRoutes extends ProfileRoutesProtocol {
   }
 
   @override
-  void updateUserCRM({required String crm, Success? success, Failure? failure}) {
+  void updateDataUser({required String crm, required String phone, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       path: '/auth/update',
       method: Method.put,
-      data: {'crm': crm},
-    );
-
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
-  }
-
-  @override
-  void updateUserPhone({required String phone, Success? success, Failure? failure}) {
-    final endpoint = Endpoint(
-      path: '/auth/update',
-      method: Method.put,
-      data: {'phone': phone},
+      data: {'crm': crm, 'phone': phone},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

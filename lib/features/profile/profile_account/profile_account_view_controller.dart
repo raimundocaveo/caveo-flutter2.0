@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/components/toast.dart';
 import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/localize.dart';
 import 'profile_account_view.dart';
 
 abstract class ProfileAccountProtocol extends ProfileAccountViewModelProtocol {
   void getAccount();
-
   void Function()? onNavigateBack;
-  void Function(bool isChangedTwice)? onSuccessSaveUserData;
+  void Function()? onSuccessSaveUserData;
   void Function(String error)? onFailureGetAccount;
 }
 
@@ -45,20 +46,31 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
     };
 
     widget.viewModel.onNavigateBack = () {
-      showDefaultDialog(
-        content: l10n.triedToGoBackMessage,
-        headTitle: l10n.youForgotSomethingMessage,
+      showDefaultBottomSheet(
+        title: l10n.areYouSureMessage,
+        onTapConfirmButton: _stayOnScreen,
+        onTapCancelButton: _goToBackNavigator,
+        message: l10n.yourChangesHaveNotBeenSavedMessage,
       );
     };
 
-    widget.viewModel.onSuccessSaveUserData = (isChangedTwice) {
-      if (isChangedTwice) {
-        showDefaultDialog(
-          headTitle: l10n.changeMakeTitle,
-          content: l10n.dataSaveProfileMessage,
+    widget.viewModel.onSuccessSaveUserData = () {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          ToastAlerts.successMessage(message: l10n.dataSaveProfileMessage),
         );
-        widget.viewModel.getAccount();
       }
+      widget.viewModel.getAccount();
     };
+  }
+
+  void _goToBackNavigator() {
+    Navigator.pop(context);
+  }
+
+  void _stayOnScreen() {
+    Navigator.of(context)
+      ..pop()
+      ..pop();
   }
 }
