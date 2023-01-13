@@ -24,8 +24,8 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   String? get errorTextPhone;
   MaskTextInputFormatter get formatterPhone;
 
-  void didTapEdit();
   void updateAllData();
+  void didTapEditProfile();
   Future<bool> didTapNavigatePrevious();
   void updateCRMNumber(String newValueCRM);
   void updatePhoneNumber(String newValuePhone);
@@ -68,7 +68,7 @@ class ProfileAccountView extends StatelessWidget {
         builder: (_, __) {
           return DefaultScaffold(
             actions: [
-              InkWell(onTap: viewModel.didTapEdit, child: _closeEditFieldWidget(viewModel.isModeEdit)),
+              InkWell(onTap: viewModel.didTapEditProfile, child: _closeEditFieldWidget(viewModel.isModeEdit)),
             ],
             floatingActionButton: visibleButtonSaveWidget.placeholder(isLoading: viewModel.isLoading),
             title: l10n.myAccountTitle,

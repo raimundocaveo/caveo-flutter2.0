@@ -16,7 +16,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   bool _isLoading = false;
   String? _errorTextPhone;
   Myself _account = Myself();
-  bool _isModeEdit = false;
+  bool _isEditMode = false;
 
   final Localization l10n;
   final ProfileUseCaseProtocol profileAccountUseCase;
@@ -33,7 +33,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   bool get isLoading => _isLoading;
 
   @override
-  bool get isModeEdit => _isModeEdit;
+  bool get isModeEdit => _isEditMode;
 
   @override
   String get crm => _account.crm ?? '';
@@ -86,8 +86,8 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   @override
-  void didTapEdit() {
-    _isModeEdit = !_isModeEdit;
+  void didTapEditProfile() {
+    _isEditMode = !_isEditMode;
     notifyListeners();
   }
 
@@ -103,14 +103,14 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   Future<bool> didTapNavigatePrevious() {
-    if (_isModeEdit) {
+    if (_isEditMode) {
       onNavigateBack?.call();
       Future.value(false);
     }
     return Future.value(true);
   }
 
-  bool get isNotValidateFiled {
+  bool get isNotValidFields {
     _errorTextCrm = _validateCrm();
     _errorTextPhone = _validatePhone();
     notifyListeners();
@@ -122,10 +122,10 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   void updateAllData() {
-    if (isNotValidateFiled) return;
+    if (isNotValidFields) return;
 
     _saveDataUser();
-    _isModeEdit = false;
+    _isEditMode = false;
     notifyListeners();
   }
 
