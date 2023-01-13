@@ -17,7 +17,7 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   String get email;
   String get phone;
   bool get isLoading;
-  bool get isModeEdit;
+  bool get isEditMode;
   String? get errorTextCrm;
   String get documentNumber;
   String get enterpriseName;
@@ -39,7 +39,7 @@ class ProfileAccountView extends StatelessWidget {
   Widget get visibleButtonSaveWidget {
     final l10n = Localize.instance.l10n;
 
-    if (viewModel.isModeEdit) {
+    if (viewModel.isEditMode) {
       return Padding(
         padding: const EdgeInsets.all(16),
         child: GradientButton(
@@ -68,7 +68,7 @@ class ProfileAccountView extends StatelessWidget {
         builder: (_, __) {
           return DefaultScaffold(
             actions: [
-              InkWell(onTap: viewModel.didTapEditProfile, child: _closeEditFieldWidget(viewModel.isModeEdit)),
+              InkWell(onTap: viewModel.didTapEditProfile, child: _closeEditFieldWidget(viewModel.isEditMode)),
             ],
             floatingActionButton: visibleButtonSaveWidget.placeholder(isLoading: viewModel.isLoading),
             title: l10n.myAccountTitle,
@@ -103,11 +103,11 @@ class ProfileAccountView extends StatelessWidget {
                       ).placeholder(isLoading: viewModel.isLoading),
                       TextFieldVisible(
                         title: l10n.newPhoneLabel,
-                        initialValue: viewModel.phone,
+                        initialTextValue: viewModel.phone,
                         errorText: viewModel.errorTextPhone,
                         keyboardType: TextInputType.number,
                         formatter: viewModel.formatterPhone,
-                        isVisibility: viewModel.isModeEdit,
+                        isVisibility: viewModel.isEditMode,
                         onChanged: viewModel.updatePhoneNumber,
                       ).placeholder(isLoading: viewModel.isLoading),
                       DetailRow(
@@ -117,10 +117,10 @@ class ProfileAccountView extends StatelessWidget {
                       ).placeholder(isLoading: viewModel.isLoading),
                       TextFieldVisible(
                         title: l10n.crmInputLabel,
-                        initialValue: viewModel.crm,
+                        initialTextValue: viewModel.crm,
                         keyboardType: TextInputType.name,
                         errorText: viewModel.errorTextCrm,
-                        isVisibility: viewModel.isModeEdit,
+                        isVisibility: viewModel.isEditMode,
                         onChanged: viewModel.updateCRMNumber,
                         formatter: LengthLimitingTextInputFormatter(9),
                       ).placeholder(isLoading: viewModel.isLoading),

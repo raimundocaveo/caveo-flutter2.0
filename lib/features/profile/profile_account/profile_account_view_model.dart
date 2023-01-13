@@ -33,7 +33,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   bool get isLoading => _isLoading;
 
   @override
-  bool get isModeEdit => _isEditMode;
+  bool get isEditMode => _isEditMode;
 
   @override
   String get crm => _account.crm ?? '';
