@@ -48,8 +48,8 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
     widget.viewModel.onNavigateBack = () {
       showDefaultBottomSheet(
         title: l10n.areYouSureMessage,
-        onTapConfirmButton: _stayOnScreen,
-        onTapCancelButton: _goToBackNavigator,
+        onTapCancelButton: _stayOnScreen,
+        onTapConfirmButton: _goToBackNavigator,
         message: l10n.yourChangesHaveNotBeenSavedMessage,
       );
     };
@@ -64,11 +64,11 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
     };
   }
 
-  void _goToBackNavigator() {
+  void _stayOnScreen() {
     Navigator.pop(context);
   }
 
-  void _stayOnScreen() {
+  void _goToBackNavigator() {
     Navigator.of(context)
       ..pop()
       ..pop();
