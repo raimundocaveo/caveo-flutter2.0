@@ -1,8 +1,6 @@
 import '../../../../support/utils/constants.dart';
-import '../../../../support/utils/localize.dart';
 
 class Timeline {
-  final l10n = Localize.instance.l10n;
 
   static const List<Map> data = [
     {
