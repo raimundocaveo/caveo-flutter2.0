@@ -122,7 +122,7 @@ class ProfileAccountView extends StatelessWidget {
                         errorText: viewModel.errorTextCrm,
                         isVisibility: viewModel.isModeEdit,
                         onChanged: viewModel.updateCRMNumber,
-                        formatter: LengthLimitingTextInputFormatter(12),
+                        formatter: LengthLimitingTextInputFormatter(9),
                       ).placeholder(isLoading: viewModel.isLoading),
                       const Divider(),
                       Text(
