@@ -1,29 +1,36 @@
 import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/localize.dart';
 
 class Timeline {
+  final l10n = Localize.instance.l10n;
+
   static const List<Map> data = [
     {
-      'title': 'Coleta de documentos e emissão de certificado PF',
+      'title': 'Coleta de documentos',
       'iconName': Constants.icPagesPath,
     },
     {
-      'title': 'CNPJ aberto',
+      'title': 'Emissão de certificado digital PF',
       'iconName': Constants.icCertificatePath,
     },
     {
-      'title': 'Inicio do processo de regularização do CNPJ',
+      'title': 'Emissão cartão CNPJ e Contrato Social',
       'iconName': Constants.icMagnifierPath,
     },
     {
-      'title': 'Protocolo do cadastro da empresa no CRM',
+      'title': 'Emissão certificado PJ',
+      'iconName': Constants.icCertificatePath,
+    },
+    {
+      'title': 'Obtenção Inscricão Municipal',
       'iconName': Constants.icCheckPagePath,
     },
     {
-      'title': 'Cadastro da empresa no CRM',
+      'title': 'Enquadramento do regime tributário',
       'iconName': Constants.icDoctorPath,
     },
     {
-      'title': 'Cadastro da empresa no hospital',
+      'title': 'Liberação para emissão NFS-e',
       'iconName': Constants.icPagesPath,
     },
     {
