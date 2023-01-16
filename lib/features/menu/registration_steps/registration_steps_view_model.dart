@@ -1,5 +1,6 @@
 import '../use_cases/get_step_use_case.dart';
-import 'mock/timeline.dart';
+import 'data_steps_timeline/timeline.dart';
+import 'models/item.dart';
 import 'models/stage_registration.dart';
 import 'registration_steps_view_controller.dart';
 
@@ -8,6 +9,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   bool? _isEmpty;
   bool? _isLoading;
   List<StageRegistration> stages = [];
+  List<Timeline> timeline = [];
 
   final GetStepUseCaseProtocol getStepUseCase;
 
@@ -32,31 +34,31 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
       return;
     }
 
-    for (var element in Timeline.data) {
+    for (Step step in Timeline.getData()) {
       count++;
 
       if (count < _stepNumber) {
         stages.add(StageRegistration(
-          title: element['title'],
-          iconName: element['iconName'],
+          title: step.title,
+          iconName: step.iconPath,
           state: StageState.concluded,
         ));
       } else if (count > _stepNumber) {
         stages.add(StageRegistration(
-          title: element['title'],
-          iconName: element['iconName'],
+          title: step.title,
+          iconName: step.iconPath,
           state: StageState.notCompleted,
         ));
-      } else if (count == Timeline.data.length) {
+      } else if (count == Timeline.getData().length) {
         stages.add(StageRegistration(
-          title: element['title'],
-          iconName: element['iconName'],
+          title: step.title,
+          iconName: step.iconPath,
           state: StageState.concluded,
         ));
       } else {
         stages.add(StageRegistration(
-          title: element['title'],
-          iconName: element['iconName'],
+          title: step.title,
+          iconName: step.iconPath,
           state: StageState.working,
         ));
       }
