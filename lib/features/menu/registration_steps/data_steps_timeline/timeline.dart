@@ -3,7 +3,7 @@ import '../../../../support/utils/localize.dart';
 import '../models/item.dart';
 
 class Timeline {
-  static List getData() {
+  static List get getData {
     late final l10n = Localize.instance.l10n;
 
     return <Step>[

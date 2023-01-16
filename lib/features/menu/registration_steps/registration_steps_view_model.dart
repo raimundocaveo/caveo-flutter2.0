@@ -34,7 +34,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
       return;
     }
 
-    for (Step step in Timeline.getData()) {
+    for (Step step in Timeline.getData) {
       count++;
 
       if (count < _stepNumber) {
@@ -49,7 +49,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
           iconName: step.iconPath,
           state: StageState.notCompleted,
         ));
-      } else if (count == Timeline.getData().length) {
+      } else if (count == Timeline.getData.length) {
         stages.add(StageRegistration(
           title: step.title,
           iconName: step.iconPath,
