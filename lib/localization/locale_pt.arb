@@ -208,6 +208,15 @@
   "youForgotSomethingMessage" : "Ops! Você esqueceu algo!",
   "crmInputErrorMessageNotValid" : "Insira um crm válido!",
   "phoneInputErrorNotValid" : "Insira um telefone válido!",
-  "triedToGoBackMessage" : "Você deve salvar ou cancelar as alterações antes de sair da tela!"
+  "triedToGoBackMessage" : "Você deve salvar ou cancelar as alterações antes de sair da tela!",
+
+  "certificatePjTitle" : "Emissão certificado PJ",
+  "regularizedCompanyTitle" : "Empresa regularizada",
+  "taxRegimeTitle" : "Enquadramento do regime tributário",
+  "certificateNfseTitle" : "Liberação para emissão NFS-e",
+  "municipalRegistrationTitle" : "Obtenção Inscricão Municipal",
+  "socialContractTitle" : "Emissão cartão CNPJ e Contrato Social",
+  "digitalCertificateTitle" : "Emissão de certificado digital PF"
+
 
 }
