@@ -4,9 +4,10 @@ import 'package:flutter/services.dart';
 import '../../../support/styles/application_typography.dart';
 
 class TextFieldVisible extends StatelessWidget {
-  final bool isVisibility;
   final String title;
+  final bool isVisibility;
   final String? errorText;
+  final String initialTextValue;
   final TextInputType keyboardType;
 
   final TextInputFormatter formatter;
@@ -19,8 +20,9 @@ class TextFieldVisible extends StatelessWidget {
     this.validator,
     this.errorText,
     required this.title,
-    required this.isVisibility,
     required this.formatter,
+    required this.initialTextValue,
+    required this.isVisibility,
     required this.keyboardType,
   });
 
@@ -31,6 +33,7 @@ class TextFieldVisible extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: TextField(
+          controller: TextEditingController(text: initialTextValue),
           onChanged: onChanged,
           keyboardType: keyboardType,
           inputFormatters: [formatter],

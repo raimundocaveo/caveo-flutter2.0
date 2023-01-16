@@ -4,18 +4,19 @@ import '../../../models/server_error.dart';
 typedef Success = void Function();
 typedef Failure = void Function(ServerError error);
 
-abstract class ProfileSaveInfoPhoneUseCaseProtocol {
-  void execute({required String phone, Success? success, Failure? failure});
+abstract class ProfileUpdateDataUserUseCaseProtocol {
+  void execute({required String crm, required String phone, Success? success, Failure? failure});
 }
 
-class ProfileSaveInfoPhoneUseCase extends ProfileSaveInfoPhoneUseCaseProtocol {
+class ProfileUpdateDataUserUseCase extends ProfileUpdateDataUserUseCaseProtocol {
   final ProfileRoutesProtocol routes;
 
-  ProfileSaveInfoPhoneUseCase({required this.routes});
+  ProfileUpdateDataUserUseCase({required this.routes});
 
   @override
-  void execute({required String phone, Success? success, Failure? failure}) {
-    routes.updateUserPhone(
+  void execute({required String crm, required String phone, Success? success, Failure? failure}) {
+    routes.updateDataUser(
+      crm: crm,
       phone: phone,
       success: (_) {
         success?.call();
