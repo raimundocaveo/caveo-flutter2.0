@@ -6,8 +6,9 @@ import 'onboarding/onboarding_view_model.dart';
 class OnboardingFactory {
   static const String onboardingRoute = '/onboarding';
 
-  static StatefulWidget onboarding() {
-    final viewModel = OnboardingViewModel();
+  static StatefulWidget onboarding({required String id}) {
+    final viewModel = OnboardingViewModel(id: id);
+
     return OnboardingViewController(viewModel: viewModel);
   }
 }

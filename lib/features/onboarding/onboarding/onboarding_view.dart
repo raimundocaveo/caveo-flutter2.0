@@ -5,6 +5,8 @@ import '../../../shared/utils/gradients.dart';
 import '../../../support/utils/localize.dart';
 
 abstract class OnboardingViewModelProtocol {
+  String get idUser;
+  String get ulrFileCollection;
   Future<bool> didTapPreviousStep();
   void checkUrl(InAppWebViewController controller, Uri? uri);
 }
@@ -13,7 +15,10 @@ abstract class OnboardingViewModelProtocol {
 class OnboardingView<ViewModel extends OnboardingViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
 
-  const OnboardingView({super.key, required this.viewModel});
+  const OnboardingView({
+    super.key,
+    required this.viewModel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +35,7 @@ class OnboardingView<ViewModel extends OnboardingViewModelProtocol> extends Stat
         onWillPop: viewModel.didTapPreviousStep,
         child: InAppWebView(
           initialUrlRequest: URLRequest(
-            url: Uri.https('vqgoa3u5t30.typeform.com', 'entregadocs'),
+            url: Uri.parse(viewModel.ulrFileCollection),
           ),
           onPageCommitVisible: viewModel.checkUrl,
           initialOptions: InAppWebViewGroupOptions(
