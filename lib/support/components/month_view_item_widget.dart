@@ -10,7 +10,7 @@ import 'default_scaffold.dart';
 class MonthViewItemWidget extends StatelessWidget {
   final String year;
   final String month;
-  final Function(DateTime date) onTap;
+  final void Function(DateTime date) onTap;
 
   const MonthViewItemWidget({
     super.key,
@@ -35,7 +35,7 @@ class MonthViewItemWidget extends StatelessWidget {
           itemCount: int.parse(month),
           itemBuilder: (_, index) {
             return GestureDetector(
-              onTap: onTap(DateTime(int.parse(year), index + 1)),
+              onTap: () => onTap(DateTime(int.parse(year), index + 1)),
               child: Row(
                 children: [
                   Container(
