@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 
 import '../../shared/components/rounded_button.dart';
@@ -10,17 +9,11 @@ import 'terms_checkbox.dart';
 class PrivacyPolicy extends StatefulWidget {
   final String title;
   final IconData icon;
-  bool checkboxTermsOfUse;
-  bool checkboxPrivacyPolicy;
-  bool checkboxContract;
 
-  PrivacyPolicy({
+  const PrivacyPolicy({
     super.key,
     required this.icon,
     required this.title,
-    this.checkboxTermsOfUse = false,
-    this.checkboxPrivacyPolicy = false,
-    this.checkboxContract = false,
   });
 
   @override
@@ -28,6 +21,10 @@ class PrivacyPolicy extends StatefulWidget {
 }
 
 class _PrivacyPolicyState extends State<PrivacyPolicy> {
+  bool checkboxTermsOfUse = false;
+  bool checkboxPrivacyPolicy = false;
+  bool checkboxContract = false;
+
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
@@ -52,21 +49,21 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
               title: l10n.readAndAgreeLabel,
               subtitle: l10n.termsOfUseMessage,
               onChange: _updateCheckboxTermsOfuse,
-              checkValue: widget.checkboxTermsOfUse,
+              checkValue: checkboxTermsOfUse,
             ),
             TermsCheckbox(
               title: l10n.readAndAgreeLabel,
               subtitle: l10n.privacyPolicyLabel,
               onChange: _updateCheckboxPrivacyPolicy,
-              checkValue: widget.checkboxPrivacyPolicy,
+              checkValue: checkboxPrivacyPolicy,
             ),
             TermsCheckbox(
               title: l10n.readAndAgreeLabel,
               subtitle: l10n.contractTermLabel,
-              checkValue: widget.checkboxContract,
+              checkValue: checkboxContract,
               onChange: _updateCheckboxContract,
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             SafeArea(
               child: RoundedButton(
                 label: l10n.toAcceptLabel,
@@ -82,18 +79,18 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
   }
 
   bool _validateCheckBox() {
-    return widget.checkboxContract && widget.checkboxTermsOfUse && widget.checkboxPrivacyPolicy;
+    return checkboxContract && checkboxTermsOfUse && checkboxPrivacyPolicy;
   }
 
   void _updateCheckboxTermsOfuse(bool? value) {
-    setState(() => widget.checkboxTermsOfUse = value ?? false);
+    setState(() => checkboxTermsOfUse = value ?? false);
   }
 
   void _updateCheckboxPrivacyPolicy(bool? value) {
-    setState(() => widget.checkboxPrivacyPolicy = value ?? false);
+    setState(() => checkboxPrivacyPolicy = value ?? false);
   }
 
   void _updateCheckboxContract(bool? value) {
-    setState(() => widget.checkboxContract = value ?? false);
+    setState(() => checkboxContract = value ?? false);
   }
 }
