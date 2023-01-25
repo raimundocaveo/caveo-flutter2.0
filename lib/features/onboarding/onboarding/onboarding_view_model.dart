@@ -1,17 +1,18 @@
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
+import '../../../shared/models/myself_model.dart';
 import '../../../support/utils/constants.dart';
 import 'onboarding_view_controller.dart';
 
 class OnboardingViewModel extends OnboardingProtocol {
-  final String id;
+  final Myself user;
 
-  OnboardingViewModel({required this.id});
-  @override
-  String get idUser => '0';
+  OnboardingViewModel({required this.user});
 
   @override
-  String get ulrFileCollection => Constants.urlTypeForm + id;
+  String get urlFileCollection {
+    return '${Constants.urlTypeForm}?user_id=${user.idUser}&user_email=${user.email}';
+  }
 
   @override
   Future<bool> didTapPreviousStep() async {

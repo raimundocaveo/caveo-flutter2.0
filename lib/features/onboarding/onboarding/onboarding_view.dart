@@ -5,8 +5,7 @@ import '../../../shared/utils/gradients.dart';
 import '../../../support/utils/localize.dart';
 
 abstract class OnboardingViewModelProtocol {
-  String get idUser;
-  String get ulrFileCollection;
+  String get urlFileCollection;
   Future<bool> didTapPreviousStep();
   void checkUrl(InAppWebViewController controller, Uri? uri);
 }
@@ -35,7 +34,7 @@ class OnboardingView<ViewModel extends OnboardingViewModelProtocol> extends Stat
         onWillPop: viewModel.didTapPreviousStep,
         child: InAppWebView(
           initialUrlRequest: URLRequest(
-            url: Uri.parse(viewModel.ulrFileCollection),
+            url: Uri.parse(viewModel.urlFileCollection),
           ),
           onPageCommitVisible: viewModel.checkUrl,
           initialOptions: InAppWebViewGroupOptions(
