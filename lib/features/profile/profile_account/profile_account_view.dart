@@ -17,17 +17,15 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   String get email;
   String get phone;
   bool get isLoading;
-  bool get isVisibleCRM;
-  bool get isVisiblePhone;
+  bool get isEditMode;
   String? get errorTextCrm;
   String get documentNumber;
   String get enterpriseName;
   String? get errorTextPhone;
   MaskTextInputFormatter get formatterPhone;
 
-  void didTapEditCRM();
   void updateAllData();
-  void didTapEditPhone();
+  void didTapEditProfile();
   Future<bool> didTapNavigatePrevious();
   void updateCRMNumber(String newValueCRM);
   void updatePhoneNumber(String newValuePhone);
@@ -41,7 +39,7 @@ class ProfileAccountView extends StatelessWidget {
   Widget get visibleButtonSaveWidget {
     final l10n = Localize.instance.l10n;
 
-    if (viewModel.isVisibleCRM || viewModel.isVisiblePhone) {
+    if (viewModel.isEditMode) {
       return Padding(
         padding: const EdgeInsets.all(16),
         child: GradientButton(
@@ -66,94 +64,92 @@ class ProfileAccountView extends StatelessWidget {
     return WillPopScope(
       onWillPop: viewModel.didTapNavigatePrevious,
       child: AnimatedBuilder(
-          animation: viewModel,
-          builder: (_, __) {
-            return DefaultScaffold(
-              floatingActionButton: visibleButtonSaveWidget.placeholder(isLoading: viewModel.isLoading),
-              title: l10n.myAccountTitle,
-              body: AnimatedBuilder(
-                animation: viewModel,
-                builder: (_, __) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: ListView(
-                      children: [
-                        const SizedBox(height: 12),
-                        Text(
-                          l10n.personalDataLabel,
-                          textAlign: TextAlign.center,
-                          style: ApplicationTypography.titleLogin,
-                        ).placeholder(isLoading: viewModel.isLoading),
-                        const SizedBox(height: 12),
-                        DetailRow(
-                          icon: Icons.person,
-                          body: viewModel.name,
-                          title: l10n.nameInputTitle,
-                        ).placeholder(isLoading: viewModel.isLoading),
-                        DetailRow(
-                          icon: Icons.email,
-                          body: viewModel.email,
-                          title: l10n.emailInputTitle,
-                        ).placeholder(isLoading: viewModel.isLoading),
-                        DetailRow(
-                          body: viewModel.phone,
-                          title: l10n.phoneInputTitle,
-                          icon: Icons.phone_android_sharp,
-                          trailing: IconButton(
-                            onPressed: viewModel.didTapEditPhone,
-                            icon: _closeEditFieldWidget(viewModel.isVisiblePhone),
-                          ),
-                        ).placeholder(isLoading: viewModel.isLoading),
-                        TextFieldVisible(
-                          title: l10n.newPhoneLabel,
-                          errorText: viewModel.errorTextPhone,
-                          keyboardType: TextInputType.number,
-                          formatter: viewModel.formatterPhone,
-                          isVisibility: viewModel.isVisiblePhone,
-                          onChanged: viewModel.updatePhoneNumber,
-                        ).placeholder(isLoading: viewModel.isLoading),
-                        DetailRow(
-                          body: viewModel.crm,
-                          title: l10n.crmLabel,
-                          icon: Icons.account_box_rounded,
-                          trailing: IconButton(
-                            onPressed: viewModel.didTapEditCRM,
-                            icon: _closeEditFieldWidget(viewModel.isVisibleCRM),
-                          ),
-                        ).placeholder(isLoading: viewModel.isLoading),
-                        TextFieldVisible(
-                          title: l10n.crmInputLabel,
-                          keyboardType: TextInputType.name,
-                          errorText: viewModel.errorTextCrm,
-                          isVisibility: viewModel.isVisibleCRM,
-                          onChanged: viewModel.updateCRMNumber,
-                          formatter: LengthLimitingTextInputFormatter(8),
-                        ).placeholder(isLoading: viewModel.isLoading),
-                        const Divider(),
-                        Text(
-                          l10n.legalDataLabel,
-                          textAlign: TextAlign.center,
-                          style: ApplicationTypography.titleLogin,
-                        ).placeholder(isLoading: viewModel.isLoading),
-                        const SizedBox(height: 16),
-                        DetailRow(
-                          icon: Icons.business,
-                          title: l10n.enterpriseLabel,
-                          body: viewModel.enterpriseName,
-                        ).placeholder(isLoading: viewModel.isLoading),
-                        DetailRow(
-                          icon: Icons.receipt,
-                          title: l10n.cnpjLabel,
-                          body: viewModel.documentNumber,
-                        ).placeholder(isLoading: viewModel.isLoading),
-                        const SizedBox(height: 80),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            );
-          }),
+        animation: viewModel,
+        builder: (_, __) {
+          return DefaultScaffold(
+            actions: [
+              InkWell(onTap: viewModel.didTapEditProfile, child: _closeEditFieldWidget(viewModel.isEditMode)),
+            ],
+            floatingActionButton: visibleButtonSaveWidget.placeholder(isLoading: viewModel.isLoading),
+            title: l10n.myAccountTitle,
+            body: AnimatedBuilder(
+              animation: viewModel,
+              builder: (_, __) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ListView(
+                    children: [
+                      const SizedBox(height: 12),
+                      Text(
+                        l10n.personalDataLabel,
+                        textAlign: TextAlign.center,
+                        style: ApplicationTypography.titleLogin,
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      const SizedBox(height: 12),
+                      DetailRow(
+                        icon: Icons.person,
+                        body: viewModel.name,
+                        title: l10n.nameInputTitle,
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      DetailRow(
+                        icon: Icons.email,
+                        body: viewModel.email,
+                        title: l10n.emailInputTitle,
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      DetailRow(
+                        body: viewModel.phone,
+                        title: l10n.phoneInputTitle,
+                        icon: Icons.phone_android_sharp,
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      TextFieldVisible(
+                        title: l10n.newPhoneLabel,
+                        initialTextValue: viewModel.phone,
+                        errorText: viewModel.errorTextPhone,
+                        keyboardType: TextInputType.number,
+                        formatter: viewModel.formatterPhone,
+                        isVisibility: viewModel.isEditMode,
+                        onChanged: viewModel.updatePhoneNumber,
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      DetailRow(
+                        body: viewModel.crm,
+                        title: l10n.crmLabel,
+                        icon: Icons.account_box_rounded,
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      TextFieldVisible(
+                        title: l10n.crmInputLabel,
+                        initialTextValue: viewModel.crm,
+                        keyboardType: TextInputType.name,
+                        errorText: viewModel.errorTextCrm,
+                        isVisibility: viewModel.isEditMode,
+                        onChanged: viewModel.updateCRMNumber,
+                        formatter: LengthLimitingTextInputFormatter(9),
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      const Divider(),
+                      Text(
+                        l10n.legalDataLabel,
+                        textAlign: TextAlign.center,
+                        style: ApplicationTypography.titleLogin,
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      const SizedBox(height: 16),
+                      DetailRow(
+                        icon: Icons.business,
+                        title: l10n.enterpriseLabel,
+                        body: viewModel.enterpriseName,
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      DetailRow(
+                        icon: Icons.receipt,
+                        title: l10n.cnpjLabel,
+                        body: viewModel.documentNumber,
+                      ).placeholder(isLoading: viewModel.isLoading),
+                      const SizedBox(height: 80),
+                    ],
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
     );
   }
 
