@@ -30,6 +30,8 @@ class Constants {
   static const String uxCamKey = '77o5vgty6eq9mst';
 
   static const String termsOfUse = '$linkPdf/Termos_de_Uso_CAVEO_Versao3_nov2022.pdf';
+  static const String contractOfUse = 'https://admin.caveo.com.br/contrato-prestacao-servico';
+
   static const String linkPdf = 'https://staging.caveo.jera.com.br/termsOfUseAndPrivacyPolicies';
   static const String privacyPolicy = '$linkPdf/Politica_de_Privacidade_CAVEO_Versao3_nov2022.pdf';
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';

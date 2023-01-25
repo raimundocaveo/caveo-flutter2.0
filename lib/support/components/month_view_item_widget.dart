@@ -4,8 +4,8 @@ import '../extensions/date_time_formatter.dart';
 import '../extensions/string_formatter.dart';
 import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
-import '../styles/decorations/box_decorations.dart';
 import '../utils/localize.dart';
+import 'default_scaffold.dart';
 
 class MonthViewItemWidget extends StatelessWidget {
   final String year;
@@ -23,11 +23,8 @@ class MonthViewItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.monthlyReportTitle),
-        flexibleSpace: Container(decoration: BoxDecorationApp.baseGradientBackground),
-      ),
+    return DefaultScaffold(
+      title: l10n.monthlyReportTitle,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
         child: ListView.separated(
@@ -38,7 +35,7 @@ class MonthViewItemWidget extends StatelessWidget {
           itemCount: int.parse(month),
           itemBuilder: (_, index) {
             return GestureDetector(
-              onTap: () => onTap(DateTime(int.parse(year), index + 2)),
+              onTap: () => onTap(DateTime(int.parse(year), index + 1)),
               child: Row(
                 children: [
                   Container(

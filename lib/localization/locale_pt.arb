@@ -111,7 +111,10 @@
 
   "toAcceptLabel" : "Aceitar",
   "termsOfUseMessage": "Termos de Uso",
-  "privacyPolicy" : "Políticas de Privacidade",
+  "readAndAgreeLabel" : "Li e concordo com ",
+  "privacyPolicyLabel" : "Políticas de Privacidade",
+  "contractTermLabel" : "Contrato de Prestação de Serviço",
+
   "documentCollectionTitle" : "Coleta de documentos",
   "completeRegistrationMessage" : "Complete seu cadastro",
   "termsOfUsePrivacyPolicyTitle" : "Termos de uso e política de privacidade",
