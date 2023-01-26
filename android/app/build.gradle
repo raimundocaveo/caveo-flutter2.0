@@ -73,7 +73,7 @@ android {
         multiDexEnabled true
         versionName flutterVersionName
         applicationId "br.com.caveo.app"
-        targetSdkVersion flutter.targetSdkVersion
+        targetSdkVersion 33
         versionCode flutterVersionCode.toInteger()
     }
 

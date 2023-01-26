@@ -6,10 +6,10 @@ import '../../../support/utils/localize.dart';
 import 'monthly_report_view.dart';
 
 abstract class MonthlyReportProtocol extends MonthlyReportViewModelProtocol {
-  String get previousMonth;
+  DateTime get previousDate;
   void getMonthlyReport();
   void selectDate(DateTime date);
-  String? Function()? onTapSelectMonth;
+  void Function()? onTapSelectMonth;
   void Function(String error)? onFailureGetReport;
 }
 
@@ -52,7 +52,7 @@ class _MonthlyReportViewControllerState extends State<MonthlyReportViewControlle
           builder: (context) {
             return MonthViewItemWidget(
               year: widget.viewModel.year,
-              month: widget.viewModel.previousMonth,
+              month: widget.viewModel.previousDate.month.toString(),
               onTap: (date) {
                 widget.viewModel.selectDate(date);
                 Navigator.pop(context);

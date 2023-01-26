@@ -13,7 +13,7 @@ import 'monthly_report_view_controller.dart';
 class MonthlyReportViewModel extends MonthlyReportProtocol {
   /// Private Properties
   bool? _isLoading;
-  DateTime _date = DateTime.now().subtract(const Duration(days: 31));
+  final currentDate = DateTime.now();
   MonthlyReport _monthlyReport = MonthlyReport.mock();
   StateReport _reportDescriptionType = StateReport.revenue;
 
@@ -53,8 +53,8 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   String get totalTaxes => _monthlyReport.taxes.total.toMoney();
 
   @override
-  String get previousMonth {
-    return DateTime(_date.year, _date.month, _date.day).month.toString();
+  DateTime get previousDate {
+    return DateTime(currentDate.year, currentDate.month - 1, currentDate.day);
   }
 
   @override
@@ -100,11 +100,11 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
 
   /// MonthlyReportViewModelProtocol - Functions
   @override
-  void getMonthlyReport() {
+  void getMonthlyReport([String? month, String? year]) {
     _changeLoadingStatus(true);
     monthlyReportUseCase.execute(
-      month: _date.month.toString(),
-      year: _date.year.toString(),
+      month: month ?? previousDate.month.toString(),
+      year: year ?? previousDate.year.toString(),
       success: (report) {
         _monthlyReport = report;
         _changeLoadingStatus(false);
@@ -186,8 +186,7 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
 
   @override
   void selectDate(DateTime date) {
-    _date = date;
-    getMonthlyReport();
+    getMonthlyReport(date.month.toString(), date.year.toString());
   }
 
   /// Private function
