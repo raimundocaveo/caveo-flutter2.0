@@ -11,7 +11,7 @@ class OnboardingViewModel extends OnboardingProtocol {
 
   @override
   String get urlFileCollection {
-    return '${Constants.urlTypeForm}?user_id=${user.idUser}&user_email=${user.email}';
+    return '${Constants.urlTypeForm}?user_id=${user.userId}&user_email=${user.email}';
   }
 
   @override
