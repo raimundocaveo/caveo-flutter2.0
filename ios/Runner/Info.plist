@@ -63,6 +63,6 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Post videos to profile</string>
 	<key>NSUserTrackingUsageDescription</key>
-  <string>Essa informação é importante para melhorar sua experiência na Caveo.</string>
+  <string>Seus dados serão usados para autenticação e histórico de navegação dentro do app</string>
 </dict>
 </plist>
