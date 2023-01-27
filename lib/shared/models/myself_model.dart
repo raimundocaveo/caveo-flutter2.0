@@ -3,6 +3,7 @@ import 'empresa_model.dart';
 import 'model.dart';
 
 class Myself extends Model {
+  String? userId;
   String? name;
   String? email;
   String? crm;
@@ -32,7 +33,7 @@ class Myself extends Model {
 
   Myself.fromJson(Map<String, dynamic> json) {
     json['enterprises'] ??= [];
-
+    userId = json['id'].toString();
     crm = json['crm'];
     name = json['name'];
     phone = json['phone'];

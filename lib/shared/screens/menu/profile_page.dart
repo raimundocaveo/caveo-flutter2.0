@@ -194,9 +194,9 @@ class _ProfilePageState extends State<ProfilePage> {
         await Navigator.pushNamed(context, SignatureViewController.route);
         break;
       case Menu.documentCollection:
+        final user = await authService.myself();
         await EventTrigger.triggerEvent(event: Event.visualizou_coleta_documentos);
-
-        await Navigator.pushNamed(context, OnboardingFactory.onboardingRoute);
+        await Navigator.pushNamed(context, OnboardingFactory.onboardingRoute, arguments: user);
         break;
     }
   }
