@@ -213,6 +213,9 @@
   "phoneInputErrorNotValid" : "Insira um telefone válido!",
   "triedToGoBackMessage" : "Você deve salvar ou cancelar as alterações antes de sair da tela!",
 
+  "loginNewAroundHereLabel" : "Novo por aqui? ",
+  "loginRegisterLabel" : "Cadastre-se",
+
   "certificatePjTitle" : "Emissão certificado PJ",
   "regularizedCompanyTitle" : "Empresa regularizada",
   "taxRegimeTitle" : "Enquadramento do regime tributário",
