@@ -13,6 +13,7 @@ import '../../../support/components/helper_button.dart';
 import '../../../support/components/privacy_policy.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/push_notification.dart';
 import '../../../support/utils/subscription_manage.dart';
@@ -52,6 +53,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   @override
   void initState() {
     _initializeFirebaseMessaging();
+    EventTrigger.triggerEvent(event: Event.inicio);
     data = Provider.of<AuthService>(context, listen: false).myself(force: true);
     billingChartWidget = BillingChartFactory.billingChart();
     barChartWidget = BillingChartFactory.barChart();
@@ -282,14 +284,16 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     });
   }
 
-  Future<void> _verifyDigitalBank(Future<Myself> user) async {
-    await user.then((value) {
-      final hasAccount = value.enterprises?[0].hasBank ?? false;
+  void _verifyDigitalBank(Future<Myself> user) {
+    user.then((value) {
+      if (value.enterprises?.isNotEmpty ?? false) {
+        final hasAccount = value.enterprises?.first.hasBank ?? false;
 
-      if (hasAccount) {
-        setState(() {
-          _hasDigitalBank = true;
-        });
+        if (hasAccount) {
+          setState(() {
+            _hasDigitalBank = true;
+          });
+        }
       }
     });
   }
@@ -314,8 +318,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
 
   void _goToOnboarding() {
     data.then((user) {
-      Navigator.pushNamed<bool>(context, OnboardingFactory.onboardingRoute, arguments: user).then((hasDocumentInbox) {
-        if (hasDocumentInbox ?? false) {
+      Navigator.pushNamed(context, OnboardingFactory.onboardingRoute, arguments: user).then((hasDocumentInbox) {
+        if (hasDocumentInbox as bool) {
           setState(() {
             _hasDocuments = false;
           });

@@ -26,42 +26,34 @@ class MonthViewItemWidget extends StatelessWidget {
     return DefaultScaffold(
       title: l10n.monthlyReportTitle,
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
         child: ListView.separated(
-          separatorBuilder: (_, __) {
-            return const Divider();
-          },
-          shrinkWrap: true,
+          separatorBuilder: (_, __) => const Divider(),
           itemCount: int.parse(month),
           itemBuilder: (_, index) {
-            return GestureDetector(
+            return ListTile(
               onTap: () => onTap(DateTime(int.parse(year), index + 1)),
-              child: Row(
-                children: [
-                  Container(
-                    height: 40,
-                    width: 4,
-                    color: ApplicationColors.baseBlue02,
-                  ),
-                  const SizedBox(width: 12),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _buildMonthName(index),
-                          style: ApplicationTypography.poppinsSemiBoldDarkGray(20),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          year,
-                          style: ApplicationTypography.poppinsRegularDarkGray(20),
-                        ),
-                      ],
+              minLeadingWidth: 6,
+              leading: Container(
+                height: 40,
+                width: 4,
+                color: ApplicationColors.baseBlue02,
+              ),
+              title: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    Text(
+                      _buildMonthName(index),
+                      style: ApplicationTypography.poppinsSemiBoldDarkGray(20),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 8),
+                    Text(
+                      year,
+                      style: ApplicationTypography.poppinsRegularDarkGray(20),
+                    ),
+                  ],
+                ),
               ),
             );
           },

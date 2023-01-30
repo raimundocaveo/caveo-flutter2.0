@@ -13,8 +13,6 @@ import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
-import '../../components/bottom_appbar_caveo.dart';
-import '../../components/floating_button_caveo.dart';
 import '../../components/user_profile_widget.dart';
 import '../../models/myself_model.dart';
 import '../../providers/home_app_provider.dart';
@@ -54,10 +52,9 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   void initState() {
+    super.initState();
     CheckFunctions.checkHasCompany(context);
     EventTrigger.triggerEvent(event: Event.visualizou_perfil);
-
-    super.initState();
   }
 
   Future<void> _doLogout(BuildContext context) async {
@@ -67,7 +64,7 @@ class _ProfilePageState extends State<ProfilePage> {
     await authService.logout();
     homeAppProvider.resetTaxesCounter();
 
-    await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
+    await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const Login()), (r) => false);
   }
 
   final List<dynamic> menuItens = [
@@ -83,36 +80,26 @@ class _ProfilePageState extends State<ProfilePage> {
     {'label': 'Encerrar sessão', 'icon': FontAwesomeIcons.arrowRightFromBracket, 'menu': Menu.SAIR},
   ];
 
-  Widget buildListItem(
-    BuildContext context,
-    Menu menu, {
-    IconData? icon,
-    String? label,
-    String description = '',
-    Function? callback,
-  }) {
-    const textStyle = ApplicationTypography.labelProfilePage;
-    final iconData = Icon(
-      icon,
-      color: Colors.white,
-      size: 20,
-    );
+  Widget _buildListItem(Menu menu, {IconData? icon, String? label, String description = ''}) {
     final iconArrow = menu != Menu.SAIR ? const Icon(Icons.keyboard_arrow_right, color: Colors.white) : null;
-    final titleText = Text(label ?? '', style: textStyle);
 
     return ListTile(
-      minLeadingWidth: 40,
-      leading: iconData,
-      title: titleText,
       trailing: iconArrow,
-      visualDensity: const VisualDensity(vertical: -4),
-      onTap: () {
-        _onTapMenuItem(context, menu);
-      },
+      minLeadingWidth: 40,
+      title: Text(
+        label ?? '',
+        style: ApplicationTypography.labelProfilePage,
+      ),
+      leading: Icon(
+        icon,
+        size: 20,
+        color: ApplicationColors.white,
+      ),
+      onTap: () => _onTapMenuItem(menu),
     );
   }
 
-  Future<void> _onTapMenuItem(BuildContext context, Menu menu) async {
+  Future<void> _onTapMenuItem(Menu menu) async {
     final authService = Provider.of<AuthService>(context, listen: false);
 
     switch (menu) {
@@ -135,7 +122,7 @@ class _ProfilePageState extends State<ProfilePage> {
           await Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => ClientFlowFactory.selectClient(
+              builder: (_) => ClientFlowFactory.selectClient(
                 navigation: NavClientFlow.clientDetail,
                 pageTitle: 'Clientes',
               ),
@@ -146,14 +133,14 @@ class _ProfilePageState extends State<ProfilePage> {
         }
         break;
       case Menu.SAIR:
-        await _showExitDialog(context);
+        await _showExitDialog();
         break;
       case Menu.WALLETUSER:
         final myself = await authService.myself();
         final hasNoLink = myself.userDocument!.isEmpty;
 
         if (hasNoLink) {
-          showEmptyLinkDialog();
+          _showEmptyLinkDialog();
         } else {
           await Navigator.pushNamed(
             context,
@@ -169,7 +156,7 @@ class _ProfilePageState extends State<ProfilePage> {
         await EventTrigger.triggerEvent(event: Event.visualizou_documentos);
 
         if (hasNoLink) {
-          showEmptyLinkDialog();
+          _showEmptyLinkDialog();
         } else {
           await Navigator.pushNamed(
             context,
@@ -201,10 +188,10 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
-  Future _showExitDialog(BuildContext context) {
+  Future _showExitDialog() {
     return showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (_) => AlertDialog(
         title: const Text(
           'Deseja sair?',
           style: ApplicationTypography.labelOptionDialog,
@@ -224,9 +211,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
               ),
               TextButton(
-                onPressed: () {
-                  _doLogout(context);
-                },
+                onPressed: () => _doLogout(context),
                 style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).primaryColor,
                 ),
@@ -245,18 +230,13 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: const FloatingButtonCaveo(),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: const BottomAppBarCaveo(setMain: false),
       body: Container(
         decoration: CaveoGradients.gradientBlue,
         child: SafeArea(
           child: CustomScrollView(
             slivers: [
               SliverAppBar(
-                elevation: 0,
                 expandedHeight: 180,
-                automaticallyImplyLeading: false,
                 backgroundColor: ApplicationColors.transparent,
                 flexibleSpace: FlexibleSpaceBar(
                   background: UserProfileWidget(
@@ -265,24 +245,20 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
               ),
-              SliverToBoxAdapter(
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: menuItens.length,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  separatorBuilder: (_, __) => const Divider(),
-                  itemBuilder: (BuildContext context, int index) {
+              SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (_, index) {
                     final item = menuItens[index];
                     final Menu menu = item['menu'];
                     final String label = item['label'];
                     final IconData icon = item['icon'];
                     final String description = item['description'] ?? '';
 
-                    return buildListItem(context, menu, icon: icon, label: label, description: description);
+                    return _buildListItem(menu, icon: icon, label: label, description: description);
                   },
+                  childCount: menuItens.length,
                 ),
-              ),
+              )
             ],
           ),
         ),
@@ -290,7 +266,7 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  void showEmptyLinkDialog() {
+  void _showEmptyLinkDialog() {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,

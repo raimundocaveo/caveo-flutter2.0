@@ -54,6 +54,8 @@ enum Event {
   //Coleta de documentos
   finalizou_coleta_documentos,
   visualizou_coleta_documentos,
+  //Cadastro
+  acessou_fluxo_cadastro
 }
 
 class EventTrigger {
