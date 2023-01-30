@@ -29,7 +29,7 @@
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleVersion</key>
-	<string>20221220.846</string>
+	<string>20230130.932</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
@@ -64,5 +64,7 @@
 	<string>Post videos to profile</string>
 	<key>NSUserTrackingUsageDescription</key>
   <string>Seus dados serão usados para autenticação e histórico de navegação dentro do app</string>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
 </dict>
 </plist>
