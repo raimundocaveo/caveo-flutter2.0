@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -7,6 +9,7 @@ import '../../../features/subscription/subscription_view_controller.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/local_auth_manager.dart';
 import '../../../support/utils/localize.dart';
@@ -14,6 +17,7 @@ import '../../components/gradient_button.dart';
 import '../../services/auth_service.dart';
 import '../../services/storage_service.dart';
 import '../../utils/input.dart';
+import '../../utils/launch_url.dart';
 import '../../utils/validators.dart';
 import '../home/main_view.dart';
 import 'reset-password.dart';
@@ -29,6 +33,7 @@ class LoginState extends State<Login> {
   String? email;
   String? password;
   bool loginProgress = false;
+  final l10n = Localize.instance.l10n;
 
   final _formKey = GlobalKey<FormState>();
   final _recoveryFormKey = GlobalKey<FormState>();
@@ -62,7 +67,7 @@ class LoginState extends State<Login> {
       emailFieldController.text = email!;
       passwordFieldController.text = password!;
 
-      await _login(context);
+      await _login();
     }
   }
 
@@ -71,8 +76,8 @@ class LoginState extends State<Login> {
     final dataUser = await authService.myself();
     String? company;
 
-    if (dataUser.enterprises!.isNotEmpty) {
-      company = dataUser.enterprises![0].name!;
+    if (dataUser.enterprises != null) {
+      company = dataUser.enterprises?.first.name!;
     }
 
     await EventTrigger.triggerEvent(event: Event.login, name: dataUser.name, email: dataUser.email, company: company);
@@ -85,13 +90,11 @@ class LoginState extends State<Login> {
     password = await storageService.getSecureValue(key: 'password');
 
     if (password != null) {
-      _showDialogBiometry(context);
+      _showDialogBiometry();
     }
   }
 
-  void _showDialogBiometry(BuildContext context) {
-    final l10n = Localize.instance.l10n;
-
+  void _showDialogBiometry() {
     showDialog(
       barrierDismissible: false,
       context: context,
@@ -194,12 +197,35 @@ class LoginState extends State<Login> {
                               borderRadius: BorderRadius.circular(32),
                               startColor: Theme.of(context).primaryColor,
                               endColor: Theme.of(context).colorScheme.secondary,
-                              onPressed: () async {
-                                await _login(context);
-                              },
+                              onPressed: () => _login(),
                               child: _selectButtonLabel,
                             ),
                             const SizedBox(height: 24),
+                            Align(
+                              child: SafeArea(
+                                child: Text.rich(
+                                  TextSpan(
+                                    text: l10n.loginNewAroundHereLabel,
+                                    style: ApplicationTypography.segoeSemiBold(
+                                      16,
+                                      ApplicationColors.lightGrey01,
+                                    ),
+                                    children: [
+                                      WidgetSpan(
+                                        child: InkWell(
+                                          onTap: _didTapRegister,
+                                          child: Text(
+                                            l10n.loginRegisterLabel,
+                                            style: ApplicationTypography.labelDestaque,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -214,7 +240,14 @@ class LoginState extends State<Login> {
     );
   }
 
-  Future _login(BuildContext context) async {
+  void _didTapRegister() {
+    final plataform = Platform.isAndroid ? 'android' : 'ios';
+    final url = '${Constants.pathCaveoAdmin}/cadastro?utm_source=aplicativo&utm_medium=$plataform&utm_content=login';
+    EventTrigger.triggerEvent(event: Event.acessou_fluxo_cadastro);
+    LaunchUrl.launchInBrowser(url);
+  }
+
+  Future _login() async {
     if (!loginProgress && _formKey.currentState!.validate()) {
       setState(() {
         loginProgress = true;
@@ -380,7 +413,7 @@ class LoginState extends State<Login> {
           actions: [
             TextButton(
               style: TextButton.styleFrom(
-                foregroundColor: Theme.of(context).errorColor,
+                foregroundColor: ApplicationColors.baseBlue01,
               ),
               child: const Text(
                 'OK',
