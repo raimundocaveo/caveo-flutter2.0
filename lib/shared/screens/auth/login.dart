@@ -73,14 +73,14 @@ class LoginState extends State<Login> {
 
   Future<void> sendPropertiesUserMixpanel() async {
     final authService = Provider.of<AuthService>(context, listen: false);
-    final dataUser = await authService.myself();
+    final userData = await authService.myself();
     String? company;
 
-    if (dataUser.enterprises != null) {
-      company = dataUser.enterprises?.first.name!;
+    if (userData.enterprises != null) {
+      company = userData.enterprises?.first.name;
     }
 
-    await EventTrigger.triggerEvent(event: Event.login, name: dataUser.name, email: dataUser.email, company: company);
+    await EventTrigger.triggerEvent(event: Event.login, name: userData.name, email: userData.email, company: company);
   }
 
   Future<void> _verifyCredentialsSaved() async {

@@ -285,9 +285,9 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   void _verifyDigitalBank(Future<Myself> user) {
-    user.then((value) {
-      if (value.enterprises?.isNotEmpty ?? false) {
-        final hasAccount = value.enterprises?.first.hasBank ?? false;
+    user.then((userData) {
+      if (userData.enterprises?.isNotEmpty ?? false) {
+        final hasAccount = userData.enterprises?.first.hasBank ?? false;
 
         if (hasAccount) {
           setState(() {
@@ -334,8 +334,8 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   void _verifyTermsOfUse(Future<Myself> user) {
-    user.then((value) {
-      final accepted = value.acceptedTermsOfUse ?? false;
+    user.then((userData) {
+      final accepted = userData.acceptedTermsOfUse ?? false;
 
       if (!accepted) {
         Future.delayed(const Duration(seconds: 2), () {

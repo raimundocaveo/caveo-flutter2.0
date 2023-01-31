@@ -26,7 +26,7 @@ class Constants {
 
   //utils
   static const String pathStaging = 'https://staging.caveo.jera.com.br';
-  static const String pathCaveoAdmin = 'https://admin.caveo.com.br/';
+  static const String pathCaveoAdmin = 'https://admin.caveo.com.br';
 
   static const String mixPanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
   // TODO : Prepare to get from API
