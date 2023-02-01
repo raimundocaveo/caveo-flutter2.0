@@ -98,14 +98,14 @@ mixin FormProgressWizard {
         leading: BackButton(
           color: textBarColor,
           onPressed: () {
-            isFirstStep ? Navigator.pop(context) : _onPressBackButton(context);
+            isFirstStep ? Navigator.pop(context, false) : _onPressBackButton(context);
           },
         ),
         actions: [
           IconButton(
             color: textBarColor,
             icon: const Icon(Icons.close),
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(context, false),
           ),
         ],
       ),

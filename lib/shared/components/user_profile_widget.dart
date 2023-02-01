@@ -104,7 +104,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   Widget _buildExpanded(Myself data) {
     return Column(
       children: [
-        _iconPhotoToUserWidget(data.avatarUrl!),
+        _iconPhotoToUserWidget(data.avatarUrl ?? ''),
         const SizedBox(width: 16),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,

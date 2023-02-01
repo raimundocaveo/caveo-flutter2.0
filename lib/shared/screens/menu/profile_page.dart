@@ -13,8 +13,7 @@ import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
-import '../../components/bottom_appbar_caveo.dart';
-import '../../components/floating_button_caveo.dart';
+import '../../../support/utils/localize.dart';
 import '../../components/user_profile_widget.dart';
 import '../../models/myself_model.dart';
 import '../../providers/home_app_provider.dart';
@@ -26,9 +25,22 @@ import '../auth/login.dart';
 import '../bank/bank_view.dart';
 import '../forms/empresa/empresa_form.dart';
 
+enum Menu {
+  myData,
+  bankData,
+  customers,
+  exit,
+  support,
+  walletEnterprise,
+  walletUser,
+  registrationSteps,
+  signature,
+  documentCollection
+}
+
 class ProfilePage extends StatefulWidget {
-  static const String route = '/menu';
   final Future<Myself> data;
+  static const String route = '/menu';
 
   const ProfilePage({super.key, required this.data});
 
@@ -36,108 +48,86 @@ class ProfilePage extends StatefulWidget {
   _ProfilePageState createState() => _ProfilePageState();
 }
 
-enum Menu {
-  MEUSDADOS,
-  DADOSBANCARIOS,
-  CLIENTES,
-  SAIR,
-  SUPORTE,
-  WALLETEENTERPRISE,
-  WALLETUSER,
-  registrationSteps,
-  signature,
-  documentCollection
-}
-
 class _ProfilePageState extends State<ProfilePage> {
-  bool notifiationsEnabled = false;
+  final l10n = Localize.instance.l10n;
 
   @override
   void initState() {
+    super.initState();
     CheckFunctions.checkHasCompany(context);
     EventTrigger.triggerEvent(event: Event.visualizou_perfil);
-
-    super.initState();
   }
 
-  Future<void> _doLogout(BuildContext context) async {
+  void _doLogout() {
     final authService = Provider.of<AuthService>(context, listen: false);
     final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
 
-    await authService.logout();
-    homeAppProvider.resetTaxesCounter();
+    authService.logout().whenComplete(() {
+      homeAppProvider.resetTaxesCounter();
+      final predicate = ModalRoute.withName('/');
 
-    await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
+      Navigator.pushNamedAndRemoveUntil(context, Login.route, predicate);
+    });
   }
 
   final List<dynamic> menuItens = [
-    {'label': 'Minha conta', 'icon': FontAwesomeIcons.userDoctor, 'menu': Menu.MEUSDADOS},
-    {'label': 'Clientes', 'icon': FontAwesomeIcons.hospital, 'menu': Menu.CLIENTES},
+    {'label': 'Minha conta', 'icon': FontAwesomeIcons.userDoctor, 'menu': Menu.myData},
+    {'label': 'Clientes', 'icon': FontAwesomeIcons.hospital, 'menu': Menu.customers},
     {'label': 'Assinatura', 'icon': FontAwesomeIcons.moneyCheckDollar, 'menu': Menu.signature},
     {'label': 'Coleta de documentos', 'icon': FontAwesomeIcons.fileCirclePlus, 'menu': Menu.documentCollection},
     {'label': 'Abertura de empresa', 'icon': FontAwesomeIcons.envelopeOpenText, 'menu': Menu.registrationSteps},
-    {'label': 'Dados bancários', 'icon': FontAwesomeIcons.buildingColumns, 'menu': Menu.DADOSBANCARIOS},
-    {'label': 'Meus documentos', 'icon': FontAwesomeIcons.file, 'menu': Menu.WALLETUSER},
-    {'label': 'Documentos da empresa', 'icon': FontAwesomeIcons.building, 'menu': Menu.WALLETEENTERPRISE},
-    {'label': 'Me ajuda', 'icon': FontAwesomeIcons.circleInfo, 'menu': Menu.SUPORTE},
-    {'label': 'Encerrar sessão', 'icon': FontAwesomeIcons.arrowRightFromBracket, 'menu': Menu.SAIR},
+    {'label': 'Dados bancários', 'icon': FontAwesomeIcons.buildingColumns, 'menu': Menu.bankData},
+    {'label': 'Meus documentos', 'icon': FontAwesomeIcons.file, 'menu': Menu.walletUser},
+    {'label': 'Documentos da empresa', 'icon': FontAwesomeIcons.building, 'menu': Menu.walletEnterprise},
+    {'label': 'Me ajuda', 'icon': FontAwesomeIcons.circleInfo, 'menu': Menu.support},
+    {'label': 'Encerrar sessão', 'icon': FontAwesomeIcons.arrowRightFromBracket, 'menu': Menu.exit},
   ];
 
-  Widget buildListItem(
-    BuildContext context,
-    Menu menu, {
-    IconData? icon,
-    String? label,
-    String description = '',
-    Function? callback,
-  }) {
-    const textStyle = ApplicationTypography.labelProfilePage;
-    final iconData = Icon(
-      icon,
-      color: Colors.white,
-      size: 20,
-    );
-    final iconArrow = menu != Menu.SAIR ? const Icon(Icons.keyboard_arrow_right, color: Colors.white) : null;
-    final titleText = Text(label ?? '', style: textStyle);
+  Widget _buildListItem({required Menu menu, IconData? icon, String? label, String description = ''}) {
+    final iconArrow = menu != Menu.exit ? const Icon(Icons.keyboard_arrow_right, color: Colors.white) : null;
 
     return ListTile(
-      minLeadingWidth: 40,
-      leading: iconData,
-      title: titleText,
       trailing: iconArrow,
-      visualDensity: const VisualDensity(vertical: -4),
-      onTap: () {
-        _onTapMenuItem(context, menu);
-      },
+      minLeadingWidth: 40,
+      title: Text(
+        label ?? '',
+        style: ApplicationTypography.segoeRegular(14, ApplicationColors.white),
+      ),
+      leading: Icon(
+        icon,
+        size: 20,
+        color: ApplicationColors.white,
+      ),
+      onTap: () => _onTapMenuItem(menu),
     );
   }
 
-  Future<void> _onTapMenuItem(BuildContext context, Menu menu) async {
+  Future<void> _onTapMenuItem(Menu menu) async {
     final authService = Provider.of<AuthService>(context, listen: false);
 
     switch (menu) {
-      case Menu.MEUSDADOS:
+      case Menu.myData:
         await Navigator.pushNamed(
           context,
           ProfileAccountFactory.route,
         );
         break;
-      case Menu.DADOSBANCARIOS:
+      case Menu.bankData:
         await Navigator.push(context, MaterialPageRoute(builder: (context) => const BankView()));
         break;
-      case Menu.SUPORTE:
+      case Menu.support:
         await EventTrigger.triggerEvent(event: Event.visualizou_ajuda);
         await authService.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
         break;
-      case Menu.CLIENTES:
+      case Menu.customers:
         final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
         if (checkHasCompanySet) {
           await Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => ClientFlowFactory.selectClient(
+              builder: (_) => ClientFlowFactory.selectClient(
                 navigation: NavClientFlow.clientDetail,
-                pageTitle: 'Clientes',
+                pageTitle: l10n.clientsLabel,
               ),
             ),
           );
@@ -145,15 +135,15 @@ class _ProfilePageState extends State<ProfilePage> {
           await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
         }
         break;
-      case Menu.SAIR:
-        await _showExitDialog(context);
+      case Menu.exit:
+        await _showExitDialog();
         break;
-      case Menu.WALLETUSER:
+      case Menu.walletUser:
         final myself = await authService.myself();
         final hasNoLink = myself.userDocument!.isEmpty;
 
         if (hasNoLink) {
-          showEmptyLinkDialog();
+          _showEmptyLinkDialog();
         } else {
           await Navigator.pushNamed(
             context,
@@ -162,14 +152,14 @@ class _ProfilePageState extends State<ProfilePage> {
           );
         }
         break;
-      case Menu.WALLETEENTERPRISE:
+      case Menu.walletEnterprise:
         final myself = await authService.myself();
         final hasEnterprise = myself.enterprises!.isNotEmpty;
         final hasNoLink = hasEnterprise ? myself.enterprises?.first.enterpriseDocument?.isEmpty ?? false : true;
         await EventTrigger.triggerEvent(event: Event.visualizou_documentos);
 
         if (hasNoLink) {
-          showEmptyLinkDialog();
+          _showEmptyLinkDialog();
         } else {
           await Navigator.pushNamed(
             context,
@@ -201,12 +191,12 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
-  Future _showExitDialog(BuildContext context) {
+  Future _showExitDialog() {
     return showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text(
-          'Deseja sair?',
+      builder: (_) => AlertDialog(
+        title: Text(
+          l10n.wantToLeaveLabel,
           style: ApplicationTypography.labelOptionDialog,
         ),
         actions: [
@@ -214,24 +204,20 @@ class _ProfilePageState extends State<ProfilePage> {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
+                onPressed: () => Navigator.pop(context),
                 style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
-                child: const Text(
-                  'Não',
+                child: Text(
+                  l10n.noLabel,
                   style: ApplicationTypography.labelDestaque,
                 ),
               ),
               TextButton(
-                onPressed: () {
-                  _doLogout(context);
-                },
+                onPressed: () => _doLogout(),
                 style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).primaryColor,
                 ),
-                child: const Text(
-                  'Sim',
+                child: Text(
+                  l10n.yesLabel,
                   style: ApplicationTypography.labelDestaque,
                 ),
               ),
@@ -245,18 +231,13 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: const FloatingButtonCaveo(),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: const BottomAppBarCaveo(setMain: false),
       body: Container(
         decoration: CaveoGradients.gradientBlue,
         child: SafeArea(
           child: CustomScrollView(
             slivers: [
               SliverAppBar(
-                elevation: 0,
                 expandedHeight: 180,
-                automaticallyImplyLeading: false,
                 backgroundColor: ApplicationColors.transparent,
                 flexibleSpace: FlexibleSpaceBar(
                   background: UserProfileWidget(
@@ -265,24 +246,25 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
               ),
-              SliverToBoxAdapter(
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: menuItens.length,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  separatorBuilder: (_, __) => const Divider(),
-                  itemBuilder: (BuildContext context, int index) {
+              SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (_, index) {
                     final item = menuItens[index];
                     final Menu menu = item['menu'];
                     final String label = item['label'];
                     final IconData icon = item['icon'];
                     final String description = item['description'] ?? '';
 
-                    return buildListItem(context, menu, icon: icon, label: label, description: description);
+                    return _buildListItem(
+                      menu: menu,
+                      icon: icon,
+                      label: label,
+                      description: description,
+                    );
                   },
+                  childCount: menuItens.length,
                 ),
-              ),
+              )
             ],
           ),
         ),
@@ -290,7 +272,7 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  void showEmptyLinkDialog() {
+  void _showEmptyLinkDialog() {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,

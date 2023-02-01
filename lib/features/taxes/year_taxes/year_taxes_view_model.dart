@@ -24,11 +24,11 @@ class YearTaxesViewModel extends YearTaxesProtocol {
 
   @override
   List<MonthItemViewModelProtocol> get monthsViewModels {
-    final viewModels = _months!.map((month) {
+    final viewModels = _months?.map((month) {
       return MonthItemViewModel(monthTaxes: month);
     }).toList();
 
-    return viewModels;
+    return viewModels ?? [];
   }
 
   @override

@@ -451,4 +451,13 @@ class ApplicationTypography {
       fontWeight: FontWeight.w700,
     );
   }
+
+  static TextStyle segoeRegular(double fontSize, Color color) {
+    return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w400,
+    );
+  }
 }

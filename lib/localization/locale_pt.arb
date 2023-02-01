@@ -8,6 +8,9 @@
   "value": "Valor",
   "open": "Em aberto",
   "issuer": "Emissor",
+  "yesLabel": "Sim",
+  "noLabel": "Não",
+  "wantToLeaveLabel" : "Deseja sair?",
   "totalTaxes": "Tributos totais",
   "partialPayment": "Pagamento parcial",
   "overdue": "Vencido",
@@ -212,6 +215,9 @@
   "crmInputErrorMessageNotValid" : "Insira um crm válido!",
   "phoneInputErrorNotValid" : "Insira um telefone válido!",
   "triedToGoBackMessage" : "Você deve salvar ou cancelar as alterações antes de sair da tela!",
+
+  "loginNewAroundHereLabel" : "Novo por aqui? ",
+  "loginRegisterInputTitle" : "Cadastre-se",
 
   "certificatePjTitle" : "Emissão certificado PJ",
   "regularizedCompanyTitle" : "Empresa regularizada",
