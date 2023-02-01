@@ -23,6 +23,8 @@ import '../home/main_view.dart';
 import 'reset-password.dart';
 
 class Login extends StatefulWidget {
+  static const String route = '/login';
+
   const Login({super.key});
 
   @override

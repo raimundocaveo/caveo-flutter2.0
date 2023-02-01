@@ -32,7 +32,10 @@ class MonthViewItemWidget extends StatelessWidget {
           itemCount: int.parse(month),
           itemBuilder: (_, index) {
             return ListTile(
-              onTap: () => onTap(DateTime(int.parse(year), index + 1)),
+              onTap: () {
+                final monthNumber = index + 1;
+                onTap(DateTime(int.parse(year), monthNumber));
+              },
               minLeadingWidth: 6,
               leading: Container(
                 height: 40,

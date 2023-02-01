@@ -22,6 +22,8 @@ import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
 
 class ClienteForm extends StatefulWidget {
+  static const String route = '/client_form';
+
   final bool? isJuridicalPerson;
 
   const ClienteForm({super.key, @required this.isJuridicalPerson});

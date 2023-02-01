@@ -28,6 +28,8 @@ import '../../features/wallet/wallet_factory.dart';
 import '../../shared/models/cliente_model.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
+import '../../shared/screens/auth/login.dart';
+import '../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
 import '../../shared/screens/home/main_view.dart';
 import '../../shared/screens/menu/profile_page.dart';
@@ -143,6 +145,13 @@ class MobileRouter {
     },
 
     '/home': (_) => const MainView(),
+    ClienteForm.route: (context) {
+      final isJuridicalPerson = ModalRoute.of(context)?.settings.arguments as bool;
+
+      return ClienteForm(isJuridicalPerson: isJuridicalPerson);
+    },
+
+    Login.route: (_) => const Login(),
 
     '/servico': (context) {
       final serviceJson = ModalRoute.of(context)?.settings.arguments as String?;

@@ -103,16 +103,9 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
     };
 
     widget.viewModel.onTapAddClient = (isLegalPerson) {
-      Navigator.push<bool>(
-        context,
-        MaterialPageRoute(
-          builder: (_) => ClienteForm(isJuridicalPerson: isLegalPerson),
-        ),
-      ).then(
-        (hasNewData) {
-          if (hasNewData ?? false) widget.viewModel.getAllClients();
-        },
-      );
+      Navigator.pushNamed(context, ClienteForm.route, arguments: isLegalPerson).then((hasNewData) {
+        if (hasNewData as bool) widget.viewModel.getAllClients();
+      });
     };
   }
 }
