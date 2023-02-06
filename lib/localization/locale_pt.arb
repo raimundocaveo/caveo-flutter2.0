@@ -17,6 +17,7 @@
   "files": "Documentos",
   "copied": "Copiado!",
   "clientsLabel" : "Clientes",
+  "closeLabel" : "Fechar",
   "quickAccess": "Acesso rápido",
   "login": "Entrar",
   "cancel": "Cancelar",
