@@ -8,10 +8,11 @@ import '../styles/application_typography.dart';
 import '../utils/localize.dart';
 
 class DefaultBottomSheet extends StatelessWidget {
-  final String? iconPath;
   final String title;
   final String message;
+  final String? iconPath;
   final bool hasDeleteButton;
+  final String? confirmButtonLabel;
 
   final void Function()? onTapConfirmButton;
   final void Function() onTapCancelButton;
@@ -19,9 +20,10 @@ class DefaultBottomSheet extends StatelessWidget {
   const DefaultBottomSheet({
     super.key,
     this.iconPath,
+    this.confirmButtonLabel,
+    this.onTapConfirmButton,
     required this.title,
     required this.message,
-    this.onTapConfirmButton,
     required this.onTapCancelButton,
     required this.hasDeleteButton,
   });
@@ -40,7 +42,7 @@ class DefaultBottomSheet extends StatelessWidget {
     if (onTapConfirmButton == null) return Container();
 
     return RoundedButton(
-      label: l10n.confirm,
+      label: confirmButtonLabel ?? l10n.confirm,
       onPressed: onTapConfirmButton,
     );
   }
@@ -67,7 +69,7 @@ class DefaultBottomSheet extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: ApplicationTypography.poppinsMediumDarkGray(16),
+              style: ApplicationTypography.poppinsMediumDarkGray(18),
             ),
             const SizedBox(height: 16),
             Text(

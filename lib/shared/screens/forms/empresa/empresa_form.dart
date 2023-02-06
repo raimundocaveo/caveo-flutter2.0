@@ -20,14 +20,16 @@ import '../../../utils/validators.dart';
 import '../../home/main_view.dart';
 import 'empresa_sucesso.dart';
 
-class EmpresaForm extends StatefulWidget {
-  const EmpresaForm({super.key});
+class CompanyForm extends StatefulWidget {
+  static const String route = '/company_form';
+
+  const CompanyForm({super.key});
 
   @override
-  _EmpresaFormState createState() => _EmpresaFormState();
+  _CompanyFormState createState() => _CompanyFormState();
 }
 
-class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin, FormProgressWizard {
+class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin, FormProgressWizard {
   late TextEditingController documentoController;
   late TextEditingController nomeResponsavelController;
   late TextEditingController telefoneController;
@@ -234,7 +236,7 @@ class _EmpresaFormState extends State<EmpresaForm> with TickerProviderStateMixin
             padding: const EdgeInsets.only(bottom: 16),
             child: Text(
               'Confirme seus dados',
-              style: Theme.of(context).textTheme.headline6!.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           CNPJDetalhes(

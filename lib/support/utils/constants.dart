@@ -82,4 +82,8 @@ class Constants {
   static const String icSheetPercentPath = '$_svgImagesPath/ic_sheet_percent.svg';
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';
+
+  //KEYS
+  static const String switchWidgetKey = 'switch';
+  static const String loadingWidgetKey = 'loading';
 }

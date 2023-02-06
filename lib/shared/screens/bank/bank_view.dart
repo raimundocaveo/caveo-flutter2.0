@@ -15,6 +15,8 @@ import '../faturas/fatura_main.dart';
 import 'widgets/selection_input_widget.dart';
 
 class BankView extends StatefulWidget {
+  static const String route = '/bank';
+
   final bool firstRegister;
 
   const BankView({super.key, this.firstRegister = false});

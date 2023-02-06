@@ -1,15 +1,24 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../api/routes/enterprise_routes.dart';
+import '../../api/routes/profile_routes.dart';
 import '../../api/routes/registration_routes.dart';
 import '../../api/routes/signature_routes.dart';
+import '../profile/uses_cases/profile_use_case.dart';
+import 'menu/menu_view_controller.dart';
+import 'menu/menu_view_model.dart';
 import 'registration_steps/registration_steps_view_controller.dart';
 import 'registration_steps/registration_steps_view_model.dart';
 import 'signature/signature_view_controller.dart';
 import 'signature/signature_view_model.dart';
 import 'use_cases/get_link_signature_use_case.dart';
 import 'use_cases/get_step_use_case.dart';
+import 'use_cases/stop_billing_use_case.dart';
 
 class MenuFactory {
+  static const String menuRoute = '/menu';
+
   static StatefulWidget registrationSteps() {
     final routes = RegistrationRoutes();
     final getStepUseCase = GetStepUseCase(routes: routes);
@@ -24,5 +33,21 @@ class MenuFactory {
     final viewModel = SignatureViewModel(getLinkSignatureUseCase: getLinkSignatureUseCase);
 
     return SignatureViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget menu() {
+    final profileRoutes = ProfileRoutes();
+    final enterpriseRoutes = EnterpriseRoutes();
+    final profileUseCase = ProfileUseCase(routes: profileRoutes);
+    final stopBillingUseCase = StopBillingUserUseCase(routes: enterpriseRoutes);
+
+    final viewModel = MenuViewModel(
+      profileUserCase: profileUseCase,
+      stopBillingUseCase: stopBillingUseCase,
+    );
+
+    final key = kDebugMode ? UniqueKey() : null;
+
+    return MenuViewController(key: key, viewModel: viewModel);
   }
 }

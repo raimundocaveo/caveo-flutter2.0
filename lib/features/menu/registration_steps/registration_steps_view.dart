@@ -28,7 +28,7 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
     final l10n = Localize.instance.l10n;
 
     return DefaultScaffold(
-      title: l10n.cadastralStatus,
+      title: l10n.cadastralStatusTitle,
       body: Stack(
         children: [
           Container(

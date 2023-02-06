@@ -44,7 +44,7 @@ class RegistroSucesso extends StatelessWidget {
               startColor: Theme.of(context).primaryColor,
               endColor: Theme.of(context).colorScheme.secondary,
               onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => EmpresaForm()));
+                Navigator.push(context, MaterialPageRoute(builder: (context) => CompanyForm()));
               },
               child: Text(
                 'Continuar',

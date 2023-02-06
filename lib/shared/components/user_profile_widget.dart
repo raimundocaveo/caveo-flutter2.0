@@ -17,9 +17,21 @@ import 'toast.dart';
 
 class UserProfileWidget extends StatefulWidget {
   final bool expanded;
-  final Future<Myself> data;
+  final Future<Myself>? data;
+  final String? photoUrl;
+  final String? userName;
+  final String? crmNumber;
+  final String? cnpjNumber;
 
-  const UserProfileWidget({super.key, required this.expanded, required this.data});
+  const UserProfileWidget({
+    super.key,
+    required this.expanded,
+    this.data,
+    this.photoUrl,
+    this.userName,
+    this.crmNumber,
+    this.cnpjNumber,
+  });
 
   @override
   _UserProfileWidgetState createState() => _UserProfileWidgetState();
@@ -29,12 +41,19 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   final ImagePicker _picker = ImagePicker();
   String _versionNumber = '';
   XFile? image;
+  Myself newData = Myself();
 
   @override
   void initState() {
     if (widget.expanded) {
       getVersionNumber();
     }
+
+    widget.data?.then((value) {
+      setState(() {
+        newData = value;
+      });
+    });
     super.initState();
   }
 
@@ -101,10 +120,10 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     );
   }
 
-  Widget _buildExpanded(Myself data) {
+  Widget _buildExpanded() {
     return Column(
       children: [
-        _iconPhotoToUserWidget(data.avatarUrl ?? ''),
+        _iconPhotoToUserWidget(widget.photoUrl ?? ''),
         const SizedBox(width: 16),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -116,7 +135,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                   text: TextSpan(children: <TextSpan>[
                     TextSpan(
                       style: ApplicationTypography.titleName,
-                      text: StringUtils.getTheFirstTwoWordsOfASentence(data.name!, 2),
+                      text: StringUtils.getTheFirstTwoWordsOfASentence(widget.userName ?? '', 2),
                     )
                   ]),
                 ),
@@ -129,10 +148,10 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
               ],
             ),
             Text(
-              'CRM ${selectCrmNumber(data.crm!)}',
+              'CRM ${selectCrmNumber(widget.crmNumber ?? '')}',
               style: ApplicationTypography.subtitleHero,
             ),
-            _enterpriseCNPJWidget(data),
+            _enterpriseCNPJWidget(widget.cnpjNumber ?? ''),
             Text(
               'v. $_versionNumber ',
               style: ApplicationTypography.subtitle3,
@@ -151,11 +170,11 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     });
   }
 
-  Widget _enterpriseCNPJWidget(Myself myself) {
-    if (myself.enterprises!.isEmpty) return const SizedBox();
+  Widget _enterpriseCNPJWidget(String docuNumber) {
+    if (docuNumber.isEmpty) return const SizedBox();
 
     return Text(
-      StringUtils.formatCnpj(myself.enterprises!.first.documentNumber!),
+      StringUtils.formatCnpj(docuNumber),
       style: ApplicationTypography.subtitleHero,
     );
   }
@@ -240,28 +259,13 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   }
 
   Widget _headerWidget(Myself data) {
-    if (widget.expanded) return _buildExpanded(data);
+    if (widget.expanded) return _buildExpanded();
 
     return _buildCollapsed(data);
   }
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: FutureBuilder<Myself>(
-        future: widget.data,
-        builder: (BuildContext context, AsyncSnapshot<Myself> snapshot) {
-          if (snapshot.hasData) {
-            return _headerWidget(snapshot.data!);
-          }
-          if (snapshot.hasError) {
-            return const Center(
-              child: Text('Tente novamente mais tarde', style: ApplicationTypography.titleName),
-            );
-          }
-          return const SizedBox();
-        },
-      ),
-    );
+    return SafeArea(child: _headerWidget(newData));
   }
 }

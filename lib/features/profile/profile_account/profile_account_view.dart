@@ -40,17 +40,14 @@ class ProfileAccountView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     if (viewModel.isEditMode) {
-      return Padding(
-        padding: const EdgeInsets.all(16),
-        child: GradientButton(
-          onPressed: viewModel.updateAllData,
-          endColor: ApplicationColors.baseBlue02,
-          borderRadius: BorderRadius.circular(32.0),
-          startColor: ApplicationColors.baseBlue01,
-          child: Text(
-            l10n.saveChanges,
-            style: ApplicationTypography.labelButtonText,
-          ),
+      return GradientButton(
+        onPressed: viewModel.updateAllData,
+        endColor: ApplicationColors.baseBlue02,
+        borderRadius: BorderRadius.circular(32.0),
+        startColor: ApplicationColors.baseBlue01,
+        child: Text(
+          l10n.saveChanges,
+          style: ApplicationTypography.labelButtonText,
         ),
       );
     }
@@ -68,7 +65,10 @@ class ProfileAccountView extends StatelessWidget {
         builder: (_, __) {
           return DefaultScaffold(
             actions: [
-              InkWell(onTap: viewModel.didTapEditProfile, child: _closeEditFieldWidget(viewModel.isEditMode)),
+              IconButton(
+                onPressed: viewModel.didTapEditProfile,
+                icon: _closeEditFieldWidget(viewModel.isEditMode),
+              ),
             ],
             floatingActionButton: visibleButtonSaveWidget.placeholder(isLoading: viewModel.isLoading),
             title: l10n.myAccountTitle,

@@ -176,10 +176,7 @@ class FaturaMainState extends State<FaturaMain> {
                 children: [
                   Text(
                     item.formattedValor,
-                    style: Theme.of(context).textTheme.bodyText1!.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF0090FF),
-                        ),
+                    style: ApplicationTypography.segoeBold(16, ApplicationColors.baseBlue02),
                   ),
                   const Icon(
                     Icons.chevron_right,

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../api/routes/client_routes.dart';
@@ -25,13 +26,15 @@ class ClientFlowFactory {
     final useCase = GetAllClientsUseCase(routes: routes);
     final viewModel = SelectClientViewModel(
       l10n: l10n,
-      pageTitle: pageTitle ?? '',
+      pageTitle: pageTitle ?? Localize.instance.l10n.clientsLabel,
       getAllClientUseCase: useCase,
-      navClientFlow: navigation ?? NavClientFlow.clientSelect,
+      navClientFlow: navigation ?? NavClientFlow.clientDetail,
     );
 
+    final key = kDebugMode ? UniqueKey() : null;
+
     return SelectClientViewController(
-      key: ValueKey(viewModel),
+      key: key,
       viewModel: viewModel,
       onSelected: onSelected ?? (_) {},
     );
@@ -47,8 +50,10 @@ class ClientFlowFactory {
       deleteClienteUseCase: useCase,
     );
 
+    final key = kDebugMode ? UniqueKey() : null;
+
     return ClientDetailsViewController(
-      key: ValueKey(viewModel),
+      key: key,
       viewModel: viewModel,
     );
   }
@@ -64,8 +69,10 @@ class ClientFlowFactory {
       updateClienteUseCase: useCase,
     );
 
+    final key = kDebugMode ? UniqueKey() : null;
+
     return EditClientViewController(
-      key: ValueKey(viewModel),
+      key: key,
       viewModel: viewModel,
     );
   }
