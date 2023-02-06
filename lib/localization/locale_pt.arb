@@ -217,7 +217,7 @@
   "triedToGoBackMessage" : "Você deve salvar ou cancelar as alterações antes de sair da tela!",
 
   "loginNewAroundHereLabel" : "Novo por aqui? ",
-  "loginRegisterLabel" : "Cadastre-se",
+  "loginRegisterInputTitle" : "Cadastre-se",
   "isThecompanyActiveInputTitle" : "Empresa esta ativa?",
   "clickForInformationMessage" : "Clique para mais informações",
   "dataBankTitle" : "Dados Bancários",

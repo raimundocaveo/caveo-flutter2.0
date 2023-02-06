@@ -217,7 +217,7 @@ class LoginState extends State<Login> {
                                         child: InkWell(
                                           onTap: _didTapRegister,
                                           child: Text(
-                                            l10n.loginRegisterLabel,
+                                            l10n.loginRegisterInputTitle,
                                             style: ApplicationTypography.labelDestaque,
                                           ),
                                         ),
