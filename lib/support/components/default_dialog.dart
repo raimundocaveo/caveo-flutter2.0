@@ -45,8 +45,8 @@ class DefaultDialog extends StatelessWidget {
               ),
             ),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Spacer(),
                 SizedBox(
                   height: 60,
                   child: Center(
@@ -60,7 +60,6 @@ class DefaultDialog extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Spacer(),
               ],
             ),
           ),
