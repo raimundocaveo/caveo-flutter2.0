@@ -39,20 +39,6 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
 
   MenuView({super.key, required this.viewModel});
 
-  Widget get _companySwitchWidget {
-    if (viewModel.hasNotCompany) return const SizedBox.shrink();
-
-    return ListTileSwitch(
-      isLoading: viewModel.isLoadingSwitch,
-      leadingIcon: FontAwesomeIcons.userGear,
-      title: _l10n.isThecompanyActiveInputTitle,
-      subtitle: _l10n.clickForInformationMessage,
-      onTap: viewModel.didTapMoreInformations,
-      switchValue: viewModel.switchValue,
-      onChangedSwitch: viewModel.didTapSwitch,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -86,7 +72,7 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                   SliverToBoxAdapter(
                     child: Column(
                       children: [
-                        _companySwitchWidget,
+                        _companySwitchWidget(),
                         const Divider(),
                         MenuItem(
                           label: _l10n.myAccountTitle,
@@ -147,6 +133,20 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
           ),
         ),
       ),
+    );
+  }
+
+  Widget _companySwitchWidget() {
+    if (viewModel.hasNotCompany) return const SizedBox.shrink();
+
+    return ListTileSwitch(
+      isLoading: viewModel.isLoadingSwitch,
+      leadingIcon: FontAwesomeIcons.userGear,
+      title: _l10n.isThecompanyActiveInputTitle,
+      subtitle: _l10n.clickForInformationMessage,
+      onTap: viewModel.didTapMoreInformations,
+      switchValue: viewModel.switchValue,
+      onChangedSwitch: viewModel.didTapSwitch,
     );
   }
 }
