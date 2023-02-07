@@ -230,7 +230,7 @@
   "documentsHaveNotYetBeenRegisteredMessage": "Os documentos ainda não foram cadastrados",
   "documentSessionUnavailableMessage": "Sessão de documentos indisponível",
   "disableCompanyLabel" : "Inativar Empresa",
-  "disableCompanyMessage" : "Ao pausar o faturamento da sua empresa você está dizendo que no(s) próximo(s) mes(es) sua empresa não ira faturar. É necessário que o faturamento da empresa permaneça desativado do primeiro dia do mês até o ultimo e que nenhuma fatura seja emitida para que na próxima cobrança você pague apenas pelo serviço administrativo.",
+  "disableCompanyMessage" : "Ao pausar o faturamento da sua empresa você está dizendo que no(s) próximo(s) mês(es) sua empresa não irá faturar. É necessário que o faturamento da empresa permaneça desativado do primeiro dia do mês até o último e que nenhuma fatura seja emitida para que na próxima cobrança você pague apenas pelo serviço administrativo.",
 
   "certificatePjTitle" : "Emissão certificado PJ",
   "regularizedCompanyTitle" : "Empresa regularizada",
