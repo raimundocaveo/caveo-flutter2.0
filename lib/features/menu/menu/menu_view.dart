@@ -12,7 +12,7 @@ import '../components/menu_item.dart';
 abstract class MenuViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get hasNotCompany;
-  String get photoUrl;
+  String get userPhotoUrl;
   String get userName;
   String get crmNumber;
   bool get switchValue;
@@ -76,7 +76,7 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                     flexibleSpace: FlexibleSpaceBar(
                       background: UserProfileWidget(
                         expanded: true,
-                        photoUrl: viewModel.photoUrl,
+                        photoUrl: viewModel.userPhotoUrl,
                         userName: viewModel.userName,
                         crmNumber: viewModel.crmNumber,
                         cnpjNumber: viewModel.cnpjNumber,
