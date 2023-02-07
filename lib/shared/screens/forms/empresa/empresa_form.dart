@@ -236,7 +236,7 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
             padding: const EdgeInsets.only(bottom: 16),
             child: Text(
               'Confirme seus dados',
-              style: Theme.of(context).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           CNPJDetalhes(
