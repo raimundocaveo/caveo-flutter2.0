@@ -99,6 +99,8 @@ class MobileRouter {
       return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: args);
     },
 
+    InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),
+
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
 

@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/extract/extract_factory.dart';
+import '../../../features/invoice/invoice_factory.dart';
 import '../../../features/menu/menu_factory.dart';
 import '../../../features/month_closure/month_closure_factory.dart';
 import '../../../features/onboarding/onboarding_factory.dart';
@@ -27,7 +28,6 @@ import '../../models/myself_model.dart';
 import '../../services/auth_service.dart';
 import '../../services/storage_service.dart';
 import '../../utils/check_function.dart';
-import '../faturas/fatura_main.dart';
 import '../forms/empresa/empresa_form.dart';
 import '../servicos/servicos_main.dart';
 
@@ -230,7 +230,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           SubscriptionManage.stepPage(context);
                           final checkHasCompanySet = await CheckFunctions.checkHasCompany(context);
                           if (checkHasCompanySet) {
-                            await Navigator.push(context, MaterialPageRoute(builder: (context) => const FaturaMain()));
+                            await Navigator.pushNamed(context, InvoiceFactory.invoiceListRoute);
                           } else {
                             await Navigator.push(context, MaterialPageRoute(builder: (context) => const CompanyForm()));
                           }
