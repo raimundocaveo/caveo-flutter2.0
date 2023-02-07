@@ -54,10 +54,16 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   String? get errorTextPhone => _errorTextPhone;
 
   @override
-  String get enterpriseName => _account.enterprises?.first.name ?? '';
+  String get enterpriseName {
+    return _hasCompany ? _account.enterprises?.first.name ?? '' : '';
+  }
 
   @override
-  String get documentNumber => _account.enterprises?.first.documentNumber ?? '';
+  String get documentNumber {
+    return _hasCompany ? _account.enterprises?.first.documentNumber ?? '' : '';
+  }
+
+  bool get _hasCompany => _account.enterprises?.isNotEmpty ?? false;
 
   //Public Methods
   @override

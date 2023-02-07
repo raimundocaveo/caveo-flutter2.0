@@ -203,31 +203,7 @@ class LoginState extends State<Login> {
                               child: _selectButtonLabel,
                             ),
                             const SizedBox(height: 24),
-                            Align(
-                              child: SafeArea(
-                                child: Text.rich(
-                                  TextSpan(
-                                    text: l10n.loginNewAroundHereLabel,
-                                    style: ApplicationTypography.segoeSemiBold(
-                                      16,
-                                      ApplicationColors.lightGrey01,
-                                    ),
-                                    children: [
-                                      WidgetSpan(
-                                        child: InkWell(
-                                          onTap: _didTapRegister,
-                                          child: Text(
-                                            l10n.loginRegisterLabel,
-                                            style: ApplicationTypography.labelDestaque,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ),
+                            _registerButtonWidget(),
                           ],
                         ),
                       ),
@@ -238,6 +214,36 @@ class LoginState extends State<Login> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _registerButtonWidget() {
+    if (Platform.isIOS) return const SizedBox.shrink();
+
+    return Align(
+      child: SafeArea(
+        child: Text.rich(
+          TextSpan(
+            text: l10n.loginNewAroundHereLabel,
+            style: ApplicationTypography.segoeSemiBold(
+              16,
+              ApplicationColors.lightGrey01,
+            ),
+            children: [
+              WidgetSpan(
+                child: InkWell(
+                  onTap: _didTapRegister,
+                  child: Text(
+                    l10n.loginRegisterInputTitle,
+                    style: ApplicationTypography.labelDestaque,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          textAlign: TextAlign.center,
+        ),
       ),
     );
   }

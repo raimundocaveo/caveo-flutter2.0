@@ -460,4 +460,20 @@ class ApplicationTypography {
       fontWeight: FontWeight.w400,
     );
   }
+
+  static TextStyle segoeRegularShadow(double fontSize, Color color) {
+    return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: 'Segoe',
+      fontWeight: FontWeight.w400,
+      shadows: const <Shadow>[
+        Shadow(
+          offset: Offset(2, 2),
+          color: ApplicationColors.black66,
+          blurRadius: 25.0,
+        ),
+      ],
+    );
+  }
 }

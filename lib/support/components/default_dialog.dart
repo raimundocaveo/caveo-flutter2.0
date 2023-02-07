@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
+import '../utils/localize.dart';
 
 class DefaultDialog extends StatelessWidget {
   final String content;
@@ -18,61 +19,75 @@ class DefaultDialog extends StatelessWidget {
 
     return Text(
       content,
-      textAlign: TextAlign.left,
+      textAlign: TextAlign.justify,
       style: ApplicationTypography.poppinsRegularDarkGray(16),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Dialog(
-          insetPadding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            children: [
-              const SizedBox(height: 8),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        headTitle,
-                        style: ApplicationTypography.poppinsMediumDarkGray(18),
+    return AlertDialog(
+      actionsPadding: EdgeInsets.zero,
+      actions: [
+        GestureDetector(
+          onTap: () => Navigator.of(context).pop(),
+          child: Container(
+            decoration: const BoxDecoration(
+              color: ApplicationColors.baseBlue01,
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(24),
+                bottomRight: Radius.circular(24),
+              ),
+              gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [ApplicationColors.baseBlue01, ApplicationColors.baseBlue02],
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(
+                  height: 60,
+                  child: Center(
+                    child: Text(
+                      Localize.instance.l10n.closeLabel,
+                      style: ApplicationTypography.segoeRegularShadow(
+                        18,
+                        ApplicationColors.white,
                       ),
+                      textAlign: TextAlign.center,
                     ),
-                    const SizedBox(width: 8),
-                    IconButton(
-                      splashRadius: 24,
-                      padding: EdgeInsets.zero,
-                      icon: const Icon(Icons.close),
-                      onPressed: () => Navigator.pop(context),
-                      constraints: const BoxConstraints.expand(height: 24, width: 24),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              const Divider(height: 0, color: ApplicationColors.lightGrey01),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const SizedBox(height: 16),
-                    _contentDialog,
-                    const SizedBox(height: 16),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ],
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24))),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: 8),
+          Text(
+            headTitle,
+            style: ApplicationTypography.poppinsMediumDarkGray(18),
+          ),
+          const SizedBox(height: 16),
+          const Divider(color: ApplicationColors.lightGrey01),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 16),
+              _contentDialog,
+              const SizedBox(height: 16),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

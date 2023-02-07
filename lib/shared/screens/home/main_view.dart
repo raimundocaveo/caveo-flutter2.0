@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/extract/extract_factory.dart';
+import '../../../features/menu/menu_factory.dart';
 import '../../../features/month_closure/month_closure_factory.dart';
 import '../../../features/onboarding/onboarding_factory.dart';
 import '../../../features/taxes/month_taxes/month_taxes_view_controller.dart';
@@ -28,7 +29,6 @@ import '../../services/storage_service.dart';
 import '../../utils/check_function.dart';
 import '../faturas/fatura_main.dart';
 import '../forms/empresa/empresa_form.dart';
-import '../menu/profile_page.dart';
 import '../servicos/servicos_main.dart';
 
 class MainView extends StatefulWidget {
@@ -114,7 +114,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
             if (checkHasCompanySet) {
               await Navigator.pushNamed(context, ExtractFactory.route);
             } else {
-              await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
+              await Navigator.push(context, MaterialPageRoute(builder: (_) => const CompanyForm()));
             }
           },
         ),
@@ -172,7 +172,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                   child: UserProfileWidget(expanded: false, data: data),
                   onTap: () {
                     SubscriptionManage.stepPage(context);
-                    Navigator.pushNamed(context, ProfilePage.route, arguments: data);
+                    Navigator.pushNamed(context, MenuFactory.menuRoute);
                     CheckFunctions.logoutUserIfNotAuthenticated(context);
                   },
                 ),
@@ -218,7 +218,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                         if (checkHasCompanySet) {
                           await Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicosMain()));
                         } else {
-                          await Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaForm()));
+                          await Navigator.push(context, MaterialPageRoute(builder: (_) => const CompanyForm()));
                         }
                       },
                     ),
@@ -232,7 +232,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                           if (checkHasCompanySet) {
                             await Navigator.push(context, MaterialPageRoute(builder: (context) => const FaturaMain()));
                           } else {
-                            await Navigator.push(context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
+                            await Navigator.push(context, MaterialPageRoute(builder: (context) => const CompanyForm()));
                           }
                         }),
                     const SizedBox(width: 16),
@@ -247,7 +247,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
                         if (checkHasCompanySet) {
                           await Navigator.pushNamed(context, MonthTaxesViewController.route);
                         } else {
-                          await Navigator.push(context, MaterialPageRoute(builder: (context) => const EmpresaForm()));
+                          await Navigator.push(context, MaterialPageRoute(builder: (context) => const CompanyForm()));
                         }
                       },
                     ),

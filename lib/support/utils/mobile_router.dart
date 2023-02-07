@@ -29,10 +29,11 @@ import '../../shared/models/cliente_model.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/login.dart';
+import '../../shared/screens/bank/bank_view.dart';
 import '../../shared/screens/forms/cliente/cliente_form.dart';
+import '../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
 import '../../shared/screens/home/main_view.dart';
-import '../../shared/screens/menu/profile_page.dart';
 
 class MobileRouter {
   MobileRouter._();
@@ -137,19 +138,20 @@ class MobileRouter {
       return ProfileAccountFactory.profileAccount();
     },
 
+    //MENU
+    MenuFactory.menuRoute: (_) => MenuFactory.menu(),
+
     //LEGACY
-    '/menu': (context) {
-      final data = ModalRoute.of(context)?.settings.arguments as Future<Myself>;
-
-      return ProfilePage(data: data);
-    },
-
     '/home': (_) => const MainView(),
     ClienteForm.route: (context) {
       final isJuridicalPerson = ModalRoute.of(context)?.settings.arguments as bool;
 
       return ClienteForm(isJuridicalPerson: isJuridicalPerson);
     },
+
+    BankView.route: (_) => const BankView(),
+
+    CompanyForm.route: (_) => const CompanyForm(),
 
     Login.route: (_) => const Login(),
 

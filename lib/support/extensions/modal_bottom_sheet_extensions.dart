@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../components/chart_filter.dart';
 import '../components/default_bottom_sheet.dart';
+import '../utils/localize.dart';
 
 extension StateBottomSheetExtension on State {
   void showDefaultBottomSheet({
-    bool hasDeleteButton = false,
     String? iconPath,
+    String? confirmButtonLabel,
+    bool hasDeleteButton = false,
     void Function()? onTapConfirmButton,
     required String title,
-    required String message,
+    String? message,
     required void Function() onTapCancelButton,
   }) {
     showModalBottomSheet(
@@ -26,7 +28,8 @@ extension StateBottomSheetExtension on State {
         return DefaultBottomSheet(
           hasDeleteButton: hasDeleteButton,
           iconPath: iconPath,
-          message: message,
+          message: message ?? '',
+          confirmButtonLabel: confirmButtonLabel ?? Localize.instance.l10n.confirm,
           onTapCancelButton: onTapCancelButton,
           onTapConfirmButton: onTapConfirmButton,
           title: title,
