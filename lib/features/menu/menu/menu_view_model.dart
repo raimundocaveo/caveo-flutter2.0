@@ -28,7 +28,7 @@ class MenuViewModel extends MenuProtocol {
   String get crmNumber => _profile.crm ?? '';
 
   @override
-  String get photoUrl => _profile.avatarUrl ?? '';
+  String get userPhotoUrl => _profile.avatarUrl ?? '';
 
   @override
   String get userName => _profile.name ?? '';

@@ -170,11 +170,11 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     });
   }
 
-  Widget _enterpriseCNPJWidget(String docuNumber) {
-    if (docuNumber.isEmpty) return const SizedBox();
+  Widget _enterpriseCNPJWidget(String documentNumber) {
+    if (documentNumber.isEmpty) return const SizedBox();
 
     return Text(
-      StringUtils.formatCnpj(docuNumber),
+      StringUtils.formatCnpj(documentNumber),
       style: ApplicationTypography.subtitleHero,
     );
   }

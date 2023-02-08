@@ -135,6 +135,14 @@ class _MenuViewControllerState extends State<MenuViewController> {
       }
     };
 
+    widget.viewModel.onTapSignOut = () {
+      showDefaultBottomSheet(
+        onTapConfirmButton: _logout,
+        title: l10n.wantToLeaveLabel,
+        onTapCancelButton: () => Navigator.pop(context),
+      );
+    };
+
     widget.viewModel.onFailureGetProfile = (error) {
       if (mounted) {
         showDefaultDialog(
@@ -166,14 +174,6 @@ class _MenuViewControllerState extends State<MenuViewController> {
 
     widget.viewModel.onFailureStopBilling = (error) {
       _showSnackBar(message: error);
-    };
-
-    widget.viewModel.onTapSignOut = () {
-      showDefaultBottomSheet(
-        onTapConfirmButton: _logout,
-        title: l10n.wantToLeaveLabel,
-        onTapCancelButton: () => Navigator.pop(context),
-      );
     };
   }
 

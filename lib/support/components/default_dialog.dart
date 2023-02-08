@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
+import '../utils/localize.dart';
 
 class DefaultDialog extends StatelessWidget {
   final String content;
@@ -44,13 +45,13 @@ class DefaultDialog extends StatelessWidget {
               ),
             ),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Spacer(),
                 SizedBox(
                   height: 60,
                   child: Center(
                     child: Text(
-                      'Fechar',
+                      Localize.instance.l10n.closeLabel,
                       style: ApplicationTypography.segoeRegularShadow(
                         18,
                         ApplicationColors.white,
@@ -59,7 +60,6 @@ class DefaultDialog extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Spacer(),
               ],
             ),
           ),

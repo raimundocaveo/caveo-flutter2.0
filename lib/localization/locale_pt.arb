@@ -18,6 +18,7 @@
   "copied": "Copiado!",
   "clientsLabel" : "Clientes",
   "activeLabel" : "Ativar",
+  "closeLabel" : "Fechar",
   "quickAccess": "Acesso rápido",
   "login": "Entrar",
   "cancel": "Cancelar",
@@ -222,7 +223,7 @@
 
   "loginNewAroundHereLabel" : "Novo por aqui? ",
   "loginRegisterInputTitle" : "Cadastre-se",
-  "isThecompanyActiveInputTitle" : "Empresa esta ativa?",
+  "isThecompanyActiveInputTitle" : "Empresa está ativa?",
   "clickForInformationMessage" : "Clique para mais informações",
   "dataBankTitle" : "Dados Bancários",
   "myFilesTitle" : "Meus Documentos",
@@ -235,7 +236,7 @@
   "disableCompanyLabel" : "Inativar Empresa",
   "inactiveCompanyLabel" : "Empresa Inativa",
   "invoiceDoNotBillingMessage" : "Sua empresa atualmente não está faturando, clique em ativar para voltar a faturar com sua empresa.",
-  "disableCompanyMessage" : "Ao pausar o faturamento da sua empresa você está dizendo que no(s) próximo(s) mes(es) sua empresa não ira faturar. É necessário que o faturamento da empresa permaneça desativado do primeiro dia do mês até o ultimo e que nenhuma fatura seja emitida para que na próxima cobrança você pague apenas pelo serviço administrativo.",
+  "disableCompanyMessage" : "Ao pausar o faturamento da sua empresa você está dizendo que no(s) próximo(s) mês(es) sua empresa não irá faturar. É necessário que o faturamento da empresa permaneça desativado do primeiro dia do mês até o último e que nenhuma fatura seja emitida para que na próxima cobrança você pague apenas pelo serviço administrativo.",
 
   "certificatePjTitle" : "Emissão certificado PJ",
   "regularizedCompanyTitle" : "Empresa regularizada",
