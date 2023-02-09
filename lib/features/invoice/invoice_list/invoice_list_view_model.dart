@@ -3,14 +3,13 @@ import '../../menu/use_cases/stop_billing_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../components/invoice_item_view_model.dart';
 import '../models/monthly_invoice.dart';
-import '../use_cases/get_invoices_by_month.dart';
+import '../use_cases/get_invoices_by_month_use_case.dart';
 import 'invoice_list_view_controller.dart';
 
 class InvoiceListViewModel extends InvoiceListProtocol {
   bool _isLoading = true;
   int _changeActivation = 0;
   bool _isButtonLoading = false;
-
   Myself? _profile;
   List<MonthlyInvoice>? _monthlyInvoices;
 
@@ -45,7 +44,6 @@ class InvoiceListViewModel extends InvoiceListProtocol {
     invoiceByMonthUseCase.execute(
       success: (invoices) {
         _setIsLoading(isLoading: false);
-
         _monthlyInvoices = invoices;
       },
       failure: (error) {
@@ -63,6 +61,24 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   @override
   void didTapRegisterInvoice() {
     _getProfile();
+  }
+
+  @override
+  void didTapActivation() {
+    if (_changeActivation <= 0) {
+      _changeActivation = 1;
+
+      stopBillingUseCase.execute(
+        id: _profile?.enterprises?.first.id ?? '',
+        success: () {
+          onTapPreviousStep?.call();
+        },
+        failure: (error) {
+          onFailure?.call(error.description);
+          _changeActivation = 0;
+        },
+      );
+    }
   }
 
   void _setIsLoading({required bool isLoading}) {
@@ -97,24 +113,6 @@ class InvoiceListViewModel extends InvoiceListProtocol {
       onTapRegisterInvoice?.call();
     } else {
       showActivationModal?.call();
-    }
-  }
-
-  @override
-  void didTapActivation() {
-    if (_changeActivation <= 0) {
-      _changeActivation = 1;
-
-      stopBillingUseCase.execute(
-        id: _profile?.enterprises?.first.id ?? '',
-        success: () {
-          onTapPreviousStep?.call();
-        },
-        failure: (error) {
-          onFailure?.call(error.description);
-          _changeActivation = 0;
-        },
-      );
     }
   }
 }

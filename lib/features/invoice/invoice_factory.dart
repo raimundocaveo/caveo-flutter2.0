@@ -11,7 +11,7 @@ import 'billing_date/invoice_date_view_model.dart';
 import 'invoice_list/invoice_list_view_controller.dart';
 import 'invoice_list/invoice_list_view_model.dart';
 import 'models/args_invoice_date.dart';
-import 'use_cases/get_invoices_by_month.dart';
+import 'use_cases/get_invoices_by_month_use_case.dart';
 
 class InvoiceFactory {
   static const String invoiceListRoute = '/invoice_list';
