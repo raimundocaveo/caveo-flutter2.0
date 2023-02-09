@@ -11,7 +11,11 @@ class SelectReportYearViewModel extends SelectReportYearProtocol {
   String get year => _currentDate.year.toString();
 
   @override
-  int get calenderSize => _monthNumberLenght();
+  int get calendarLength {
+    if (oldDate == null) return _currentDate.month - 1;
+
+    return oldDate?.month ?? 0;
+  }
 
   @override
   void didTapMonth(int index) {
@@ -43,13 +47,5 @@ class SelectReportYearViewModel extends SelectReportYearProtocol {
     }
 
     notifyListeners();
-  }
-
-  int _monthNumberLenght() {
-    if (oldDate == null) {
-      return _currentDate.month - 1;
-    }
-
-    return oldDate?.month ?? 0;
   }
 }

@@ -7,7 +7,7 @@ import '../../../support/utils/localize.dart';
 
 abstract class SelectReportYearViewModelProtocol with ChangeNotifier {
   String get year;
-  int get calenderSize;
+  int get calendarLength;
 
   String monthLabel(int index);
   void didTapMonth(int index);
@@ -86,7 +86,7 @@ class SelectReportYearView<ViewModel extends SelectReportYearViewModelProtocol> 
                         ),
                       );
                     },
-                    childCount: viewModel.calenderSize,
+                    childCount: viewModel.calendarLength,
                   ),
                 ),
               ],
