@@ -46,11 +46,13 @@ class _MonthlyReportViewControllerState extends State<MonthlyReportViewControlle
     };
 
     widget.viewModel.onTapSelectMonth = () {
-      Navigator.pushNamed(context, MonthlyReportFactory.selectReportRoute).then((newDate) {
-        if (newDate != null) {
-          widget.viewModel.selectDate(newDate as DateTime);
-        }
-      });
+      Navigator.pushNamed(context, MonthlyReportFactory.selectReportRoute).then(
+        (newDate) {
+          if (newDate != null) {
+            widget.viewModel.selectDate(newDate as DateTime);
+          }
+        },
+      );
     };
   }
 }

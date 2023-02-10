@@ -3,7 +3,7 @@ import '../../../support/extensions/string_formatter.dart';
 import 'select_report_year_view_controller.dart';
 
 class SelectReportYearViewModel extends SelectReportYearProtocol {
-  DateTime? oldDate;
+  DateTime? _oldDate;
   final _maxMonthNumber = 12;
   var _currentDate = DateTime.now();
 
@@ -11,26 +11,31 @@ class SelectReportYearViewModel extends SelectReportYearProtocol {
   String get year => _currentDate.year.toString();
 
   @override
+  bool get isSameYear => _currentDate.year == DateTime.now().year;
+
+  @override
   int get calendarLength {
-    if (oldDate == null) return _currentDate.month - 1;
+    final lastMonth = _currentDate.month - 1;
 
-    return oldDate?.month ?? 0;
+    if (_currentDate.year == DateTime.now().year) return lastMonth;
+
+    return _maxMonthNumber;
   }
 
   @override
-  void didTapMonth(int index) {
-    onTapMonth?.call(DateTime(_currentDate.year, index + 1));
+  void didTapMonth({required int monthNumber}) {
+    onTapMonth?.call(DateTime(_currentDate.year, monthNumber));
   }
 
   @override
-  String monthLabel(int index) {
-    return DateTime(_currentDate.year, index + 1).monthName().capitalized();
+  String monthLabel({required int monthNumber}) {
+    return DateTime(_currentDate.year, monthNumber).monthName().capitalized();
   }
 
   @override
   void didTapLastYear() {
     _currentDate = DateTime(_currentDate.year - 1, _maxMonthNumber);
-    oldDate = _currentDate;
+    _oldDate = _currentDate;
     notifyListeners();
   }
 
@@ -38,14 +43,13 @@ class SelectReportYearViewModel extends SelectReportYearProtocol {
   void didTapNextYear() {
     final newDate = DateTime.now();
 
-    if (oldDate?.year != newDate.year) {
-      _currentDate = newDate;
-      oldDate = null;
-    } else {
-      _currentDate = DateTime(_currentDate.year + 1, _maxMonthNumber);
-      oldDate = _currentDate;
-    }
+    if (!isSameYear) {
+      if (_currentDate.year == newDate.year) {
+        _oldDate = _currentDate;
+      }
+      _currentDate = DateTime(_currentDate.year + 1, newDate.month);
 
-    notifyListeners();
+      notifyListeners();
+    }
   }
 }

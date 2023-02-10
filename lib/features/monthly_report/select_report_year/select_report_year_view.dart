@@ -8,9 +8,10 @@ import '../../../support/utils/localize.dart';
 abstract class SelectReportYearViewModelProtocol with ChangeNotifier {
   String get year;
   int get calendarLength;
+  bool get isSameYear;
 
-  String monthLabel(int index);
-  void didTapMonth(int index);
+  String monthLabel({required int monthNumber});
+  void didTapMonth({required int monthNumber});
   void didTapLastYear();
   void didTapNextYear();
 }
@@ -49,7 +50,10 @@ class SelectReportYearView<ViewModel extends SelectReportYearViewModelProtocol> 
                           ),
                           IconButton(
                             onPressed: viewModel.didTapNextYear,
-                            icon: const Icon(Icons.keyboard_arrow_right_rounded),
+                            icon: Icon(
+                              Icons.keyboard_arrow_right_rounded,
+                              color: _selectIconColor(),
+                            ),
                           ),
                         ],
                       ),
@@ -61,8 +65,8 @@ class SelectReportYearView<ViewModel extends SelectReportYearViewModelProtocol> 
                   delegate: SliverChildBuilderDelegate(
                     (_, index) {
                       return ListTile(
-                        onTap: () => viewModel.didTapMonth(index),
-                        minLeadingWidth: 6,
+                        onTap: () => viewModel.didTapMonth(monthNumber: index + 1),
+                        minLeadingWidth: 4,
                         leading: Container(
                           height: 40,
                           width: 4,
@@ -73,7 +77,7 @@ class SelectReportYearView<ViewModel extends SelectReportYearViewModelProtocol> 
                           child: Row(
                             children: [
                               Text(
-                                viewModel.monthLabel(index),
+                                viewModel.monthLabel(monthNumber: index + 1),
                                 style: ApplicationTypography.poppinsSemiBoldDarkGray(20),
                               ),
                               const SizedBox(width: 8),
@@ -95,5 +99,9 @@ class SelectReportYearView<ViewModel extends SelectReportYearViewModelProtocol> 
         ),
       ),
     );
+  }
+
+  Color? _selectIconColor() {
+    return viewModel.isSameYear ? ApplicationColors.lightGrey80 : null;
   }
 }

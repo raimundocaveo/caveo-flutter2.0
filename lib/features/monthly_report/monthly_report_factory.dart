@@ -1,7 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../api/routes/report_routes.dart';
+import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import 'monthtly_report/monthly_report_view_controller.dart';
 import 'monthtly_report/monthly_report_view_model.dart';
@@ -22,16 +22,12 @@ class MonthlyReportFactory {
       monthlyReportUseCase: monthlyReportUseCase,
     );
 
-    final key = kDebugMode ? UniqueKey() : null;
-
-    return MonthlyReportViewController(key: key, viewModel: viewModel);
+    return MonthlyReportViewController(key: Constants.keyValue, viewModel: viewModel);
   }
 
   static StatefulWidget selectReportYear() {
     final viewModel = SelectReportYearViewModel();
 
-    final key = kDebugMode ? UniqueKey() : null;
-
-    return SelectReportYearViewController(key: key, viewModel: viewModel);
+    return SelectReportYearViewController(key: Constants.keyValue, viewModel: viewModel);
   }
 }

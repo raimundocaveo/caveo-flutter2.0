@@ -11,13 +11,15 @@ void main() {
   test(
     'Test didTapMonth when invoked, expect invoke onTapMonth',
     () {
-      var invokedOnTapMonth = 0;
-      sut.onTapMonth = (_) {
-        invokedOnTapMonth++;
+      int? tappedMonth;
+      const monthNumber = 2;
+      sut.onTapMonth = (month) {
+        tappedMonth = month.month;
       };
-      sut.didTapMonth(2);
 
-      expect(invokedOnTapMonth, 1);
+      sut.didTapMonth(monthNumber: monthNumber);
+
+      expect(tappedMonth, monthNumber);
     },
   );
 
