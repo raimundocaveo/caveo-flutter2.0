@@ -11,14 +11,17 @@ void main() {
   test(
     'Test didTapMonth when invoked, expect invoke onTapMonth',
     () {
+      // Arrange
       int? tappedMonth;
       const monthNumber = 2;
       sut.onTapMonth = (month) {
         tappedMonth = month.month;
       };
 
+      // Act
       sut.didTapMonth(monthNumber: monthNumber);
 
+      // Assert
       expect(tappedMonth, monthNumber);
     },
   );
@@ -26,19 +29,28 @@ void main() {
   test(
     'Test didTapLastYear when invoked, expect invoke last year',
     () {
-      final expectDate = (DateTime.now().year - 1).toString();
+      // Arrange
+      final expectDate = (DateTime.now().year - 1);
+
+      //Act
       sut.didTapLastYear();
 
-      expect(sut.year, expectDate);
+      // Assert
+      expect(sut.year, expectDate.toString());
     },
   );
 
   test(
     'Test didTapNextYear when invoked, expect invoke current year',
     () {
+      //Arrange
+      final currentYear = DateTime.now().year;
+
+      // Act
       sut.didTapNextYear();
 
-      expect(sut.year, DateTime.now().year.toString());
+      //Assert
+      expect(sut.year, currentYear.toString());
     },
   );
 }
