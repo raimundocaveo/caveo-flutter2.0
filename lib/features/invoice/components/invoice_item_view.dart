@@ -6,14 +6,14 @@ import '../../../support/styles/application_typography.dart';
 
 abstract class InvoiceItemViewModelProtocol {
   String get monthAbbr;
-  String get monthLabel;
+  String get monthAndYearLabel;
   String get invoiceValue;
   String get firstDayOfMonthFormatted;
   String get lastDayOfMonthFormatted;
 }
 
-class InvoiceItemView<ViewModel extends InvoiceItemViewModelProtocol> extends StatelessWidget {
-  final ViewModel viewModel;
+class InvoiceItemView extends StatelessWidget {
+  final InvoiceItemViewModelProtocol viewModel;
   final void Function(Map<String, dynamic> args) onPressed;
 
   const InvoiceItemView({super.key, required this.viewModel, required this.onPressed});
@@ -25,7 +25,7 @@ class InvoiceItemView<ViewModel extends InvoiceItemViewModelProtocol> extends St
         viewModel.monthAbbr,
         style: ApplicationTypography.mesIcon,
       ),
-      labelText: viewModel.monthLabel,
+      labelText: viewModel.monthAndYearLabel,
       trailing: Row(
         children: [
           Text(
@@ -34,7 +34,6 @@ class InvoiceItemView<ViewModel extends InvoiceItemViewModelProtocol> extends St
           ),
           const Icon(
             Icons.chevron_right,
-            size: 24.0,
             color: ApplicationColors.black66,
           ),
         ],

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../features/invoice/invoice_factory.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
@@ -12,7 +13,6 @@ import '../../../components/toast.dart';
 import '../../../models/fatura_model.dart';
 import '../../../services/fatura_service.dart';
 import '../../../utils/date_format_utils.dart';
-import '../../faturas/fatura_main.dart';
 import 'fatura_cancelamento_action.dart';
 import 'fatura_submit_action.dart';
 import 'fatura_view.dart';
@@ -94,7 +94,7 @@ class _FaturaReviewState extends State<FaturaReview> {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: RoundedButton(
-          label: l10n.invoiceLabel,
+          label: l10n.invoiceButtonLabel,
           onPressed: () {
             showModalBottomSheet(
               context: context,
@@ -206,8 +206,7 @@ class _FaturaReviewState extends State<FaturaReview> {
       if (response.ok) {
         if (duplicateMode) await EventTrigger.triggerEvent(event: Event.duplicou_fatura);
 
-        await Navigator.pushAndRemoveUntil(
-            context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst);
+        await Navigator.pushNamedAndRemoveUntil(context, InvoiceFactory.invoiceListRoute, (r) => r.isFirst);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           ToastAlerts().alertMessage(message: l10n.invoiceErrorCreationMessage),

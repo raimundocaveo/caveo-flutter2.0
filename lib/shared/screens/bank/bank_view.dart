@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/invoice/invoice_factory.dart';
 import '../../../support/components/continue_button.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -11,7 +12,6 @@ import '../../models/bank_model.dart';
 import '../../services/bank_data_service.dart';
 import '../../services/bank_service.dart';
 import '../../utils/input.dart';
-import '../faturas/fatura_main.dart';
 import 'widgets/selection_input_widget.dart';
 
 class BankView extends StatefulWidget {
@@ -193,12 +193,11 @@ class _BankViewState extends State<BankView> {
             ToastAlerts.successMessage(message: 'Conta bancária atualizada.'),
           );
         }
-      } on Exception catch (_) {
-        // AlertUtils.notifyError(context: context);
-      }
+      } 
       if (widget.firstRegister) {
-        return await Future.delayed(const Duration(seconds: 1)).then((value) => Navigator.pushAndRemoveUntil(
-            context, MaterialPageRoute(builder: (context) => const FaturaMain()), (r) => r.isFirst));
+        return await Future.delayed(const Duration(seconds: 1)).then(
+          (value) => Navigator.pushNamedAndRemoveUntil(context, InvoiceFactory.invoiceListRoute, (r) => r.isFirst),
+        );
       }
     }
   }

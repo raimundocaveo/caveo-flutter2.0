@@ -21,26 +21,16 @@ abstract class InvoiceListViewModelProtocol with ChangeNotifier {
   void didTapInvoiceItem(Map<String, dynamic> args);
 }
 
-class InvoiceListView<ViewModel extends InvoiceListViewModelProtocol> extends StatelessWidget {
-  final ViewModel viewModel;
-  final _l10n = Localize.instance.l10n;
+class InvoiceListView extends StatelessWidget {
+  final InvoiceListViewModelProtocol viewModel;
+  final l10n = Localize.instance.l10n;
 
   InvoiceListView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
     return DefaultScaffold(
-      title: _l10n.invoiceTitle,
-      floatingActionButton: AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          return RoundedButton(
-            loading: viewModel.isButtonLoading,
-            label: _l10n.invoiceInputTitle,
-            onPressed: viewModel.didTapRegisterInvoice,
-          );
-        },
-      ),
+      title: l10n.invoiceTitle,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -52,14 +42,26 @@ class InvoiceListView<ViewModel extends InvoiceListViewModelProtocol> extends St
               Container(
                 padding: const EdgeInsets.all(12),
                 child: Text(
-                  _l10n.invoiceLabel,
+                  l10n.invoiceLabel,
                   style: ApplicationTypography.segoeRegular(
                     14,
                     ApplicationColors.grey,
                   ),
                 ),
               ),
-              Expanded(child: _listOfInvoicesWidget()),
+              Expanded(
+                flex: 10,
+                child: _listOfInvoicesWidget(),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: RoundedButton(
+                  loading: viewModel.isButtonLoading,
+                  label: l10n.invoiceInputTitle,
+                  onPressed: viewModel.didTapRegisterInvoice,
+                ),
+              ),
+              const Spacer(),
             ],
           );
         },
@@ -70,7 +72,7 @@ class InvoiceListView<ViewModel extends InvoiceListViewModelProtocol> extends St
   Widget _listOfInvoicesWidget() {
     if (viewModel.invoiceViewModels.isEmpty) {
       return EmptyState(
-        message: _l10n.invoiceEmptyListMessage,
+        message: l10n.invoiceEmptyListMessage,
         onRefresh: () async {
           viewModel.getInvoices();
         },

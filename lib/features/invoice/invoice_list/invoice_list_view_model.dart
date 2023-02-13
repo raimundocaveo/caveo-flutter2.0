@@ -8,8 +8,8 @@ import 'invoice_list_view_controller.dart';
 
 class InvoiceListViewModel extends InvoiceListProtocol {
   bool _isLoading = true;
-  int _changeActivation = 0;
   bool _isButtonLoading = false;
+  bool _didYouStopBilling = true;
   Myself? _profile;
   List<MonthlyInvoice>? _monthlyInvoices;
 
@@ -60,13 +60,24 @@ class InvoiceListViewModel extends InvoiceListProtocol {
 
   @override
   void didTapRegisterInvoice() {
-    _getProfile();
+    _setIsButtonLoading(isLoading: true);
+    profileUserCase.execute(
+      success: (profile) {
+        _setIsButtonLoading(isLoading: false);
+        _profile = profile;
+        _verifyBilling();
+      },
+      failure: (error) {
+        _setIsButtonLoading(isLoading: false);
+        onFailure?.call(error.description);
+      },
+    );
   }
 
   @override
   void didTapActivation() {
-    if (_changeActivation <= 0) {
-      _changeActivation = 1;
+    if (_didYouStopBilling) {
+      _didYouStopBilling = false;
 
       stopBillingUseCase.execute(
         id: _profile?.enterprises?.first.id ?? '',
@@ -75,7 +86,7 @@ class InvoiceListViewModel extends InvoiceListProtocol {
         },
         failure: (error) {
           onFailure?.call(error.description);
-          _changeActivation = 0;
+          _didYouStopBilling = true;
         },
       );
     }
@@ -91,25 +102,10 @@ class InvoiceListViewModel extends InvoiceListProtocol {
     notifyListeners();
   }
 
-  bool get _isItBilling => _profile?.enterprises?.first.isProducing ?? true;
-
-  void _getProfile() {
-    _setIsButtonLoading(isLoading: true);
-    profileUserCase.execute(
-      success: (profile) {
-        _setIsButtonLoading(isLoading: false);
-        _profile = profile;
-        _verifyBilling();
-      },
-      failure: (error) {
-        _setIsButtonLoading(isLoading: false);
-        onFailure?.call(error.description);
-      },
-    );
-  }
-
   void _verifyBilling() {
-    if (_isItBilling) {
+    final isBilling = _profile?.enterprises?.first.isProducing ?? true;
+
+    if (isBilling) {
       onTapRegisterInvoice?.call();
     } else {
       showActivationModal?.call();

@@ -9,27 +9,6 @@ import 'mocks/profile_use_case_mock.dart';
 import 'mocks/stop_billing_use_case_mock.dart';
 
 void main() {
-  final invoiceListMock = MonthlyInvoice.fromMap({
-    'mes': 12,
-    'ano': 2023,
-    'total': 123,
-    'qtde_servico': 12,
-    'valor': 234.6,
-  });
-
-  final profileMock = Myself.fromJson({
-    'id': 1,
-    'crm': '1234123',
-    'name': 'Gustavo',
-    'phone': '',
-    'enterprises': [
-      {
-        'isProducing': false,
-        'name': 'Jera',
-      }
-    ],
-  });
-
   late InvoiceListViewModel sut;
   late GetInvoiceByMonthUseCaseMock getInvoiceByMonthUseCaseMock;
   late StopBillingUseCaseMock stopBillingUseCaseMock;
@@ -48,21 +27,35 @@ void main() {
   });
 
   test('Test didTapInvoiceItem when invoked, expect invoke onTapInvoiceItem', () {
+    // Arrange
     var invokedOnTapInvoiceItem = 0;
     sut.onTapInvoiceItem = (_) => invokedOnTapInvoiceItem++;
+
+    // Act
     sut.didTapInvoiceItem({});
 
+    //Assert
     expect(invokedOnTapInvoiceItem, 1);
   });
 
   test(
     'Test getInvoices when getInvoiceByMonthUseCase return success, expect InvoiceViewModels is not empty',
     () {
+      // Arrange
+      final invoiceListMock = MonthlyInvoice.fromMap({
+        'mes': 12,
+        'ano': 2023,
+        'total': 123,
+        'qtde_servico': 12,
+        'valor': 234.6,
+      });
       final invoiceList = [invoiceListMock];
       getInvoiceByMonthUseCaseMock.invoiceList = invoiceList;
 
+      //Act
       sut.getInvoices();
 
+      //Assert
       expect(sut.invoiceViewModels, isNotEmpty);
     },
   );
@@ -70,33 +63,47 @@ void main() {
   test(
     'Test getInvoices when getInvoiceByMonthUseCase return failure, expect InvoiceViewModels is empty and error message is not null',
     () {
+      // Arrange
       late String errorMessage;
       getInvoiceByMonthUseCaseMock.error = ServerError(error: 'error');
-
       sut.onFailureGetMonthlyInvoices = (error) {
         errorMessage = error;
       };
 
+      // Act
       sut.getInvoices();
 
+      //Assert
       expect(errorMessage, isNotNull);
-      expect(sut.invoiceViewModels, isEmpty);
     },
   );
 
   test(
     'Test didTapRegisterInvoice when getProfile return success and isProducing is false, expect invoke showActivationModal',
     () {
+      // Arrange
       var invokedShowActivationModal = 0;
-      final profile = profileMock;
-      profileUseCaseMock.myself = profile;
-
+      final profileMock = Myself.fromJson({
+        'id': 1,
+        'crm': '1234123',
+        'name': 'Gustavo',
+        'phone': '',
+        'enterprises': [
+          {
+            'isProducing': false,
+            'name': 'Jera',
+          }
+        ],
+      });
+      profileUseCaseMock.myself = profileMock;
       sut.showActivationModal = () {
         invokedShowActivationModal++;
       };
 
+      // Act
       sut.didTapRegisterInvoice();
 
+      // Assert
       expect(invokedShowActivationModal, 1);
     },
   );

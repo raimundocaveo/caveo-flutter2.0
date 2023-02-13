@@ -3,7 +3,6 @@ import '../../../support/extensions/string_formatter.dart';
 import 'select_report_year_view_controller.dart';
 
 class SelectReportYearViewModel extends SelectReportYearProtocol {
-  DateTime? _oldDate;
   final _maxMonthNumber = 12;
   var _currentDate = DateTime.now();
 
@@ -35,19 +34,13 @@ class SelectReportYearViewModel extends SelectReportYearProtocol {
   @override
   void didTapLastYear() {
     _currentDate = DateTime(_currentDate.year - 1, _maxMonthNumber);
-    _oldDate = _currentDate;
     notifyListeners();
   }
 
   @override
   void didTapNextYear() {
-    final newDate = DateTime.now();
-
     if (!isSameYear) {
-      if (_currentDate.year == newDate.year) {
-        _oldDate = _currentDate;
-      }
-      _currentDate = DateTime(_currentDate.year + 1, newDate.month);
+      _currentDate = DateTime(_currentDate.year + 1, DateTime.now().month);
 
       notifyListeners();
     }
