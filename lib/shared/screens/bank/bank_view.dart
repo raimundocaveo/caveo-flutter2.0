@@ -193,7 +193,7 @@ class _BankViewState extends State<BankView> {
             ToastAlerts.successMessage(message: 'Conta bancária atualizada.'),
           );
         }
-      } 
+      } on Exception catch (_) {}
       if (widget.firstRegister) {
         return await Future.delayed(const Duration(seconds: 1)).then(
           (value) => Navigator.pushNamedAndRemoveUntil(context, InvoiceFactory.invoiceListRoute, (r) => r.isFirst),
