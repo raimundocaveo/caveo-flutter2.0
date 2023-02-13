@@ -85,7 +85,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
         title: l10n.inactiveCompanyLabel,
         iconPath: Constants.icRedClosePath,
         confirmButtonLabel: l10n.activeLabel,
-        message: l10n.invoiceDoNotBillingMessage,
+        message: l10n.invoiceDoNotBillingLabel,
         onTapCancelButton: () => Navigator.pop(context),
         onTapConfirmButton: widget.viewModel.didTapActivation,
       );

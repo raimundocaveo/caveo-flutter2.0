@@ -235,8 +235,8 @@
   "documentSessionUnavailableMessage": "Sessão de documentos indisponível",
   "disableCompanyLabel" : "Inativar Empresa",
   "inactiveCompanyLabel" : "Empresa Inativa",
-  "invoiceDoNotBillingMessage" : "Sua empresa atualmente não está faturando, clique em ativar para voltar a faturar com sua empresa.",
-  "disableCompanyMessage" : "Ao pausar o faturamento da sua empresa você está dizendo que no(s) próximo(s) mês(es) sua empresa não irá faturar. É necessário que o faturamento da empresa permaneça desativado do primeiro dia do mês até o último e que nenhuma fatura seja emitida para que na próxima cobrança você pague apenas pelo serviço administrativo.",
+  "invoiceDoNotBillingLabel" : "Sua empresa atualmente não está faturando, clique em ativar para voltar a faturar com sua empresa.",
+  "disableCompanyLabel" : "Ao pausar o faturamento da sua empresa você está dizendo que no(s) próximo(s) mês(es) sua empresa não irá faturar. É necessário que o faturamento da empresa permaneça desativado do primeiro dia do mês até o último e que nenhuma fatura seja emitida para que na próxima cobrança você pague apenas pelo serviço administrativo.",
 
   "certificatePjTitle" : "Emissão certificado PJ",
   "regularizedCompanyTitle" : "Empresa regularizada",
