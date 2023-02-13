@@ -16,7 +16,7 @@ class GetInvoicesByMonthUseCase extends GetInvoicesByMonthUseCaseProtocol {
 
   @override
   void execute({Success? success, Failure? failure}) {
-    routes.getInvoicesByMonth(
+    routes.getAllInvoiceSeparatedByMonth(
       success: (result) {
         try {
           final invoice =
