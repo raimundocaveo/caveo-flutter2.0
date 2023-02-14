@@ -4,10 +4,13 @@ import '../../api/routes/report_routes.dart';
 import '../../support/utils/localize.dart';
 import 'monthtly_report/monthly_report_view_controller.dart';
 import 'monthtly_report/monthly_report_view_model.dart';
+import 'select_report_year/select_report_year_view_controller.dart';
+import 'select_report_year/select_report_year_view_model.dart';
 import 'uses_case/monthly_report_use_case.dart';
 
 class MonthlyReportFactory {
-  static const String route = '/monthly_report';
+  static const String monthlyReportRoute = '/monthly_report';
+  static const String selectReportRoute = '/select_report';
 
   static StatefulWidget monthlyReport() {
     final routes = ReportRoutes();
@@ -19,5 +22,11 @@ class MonthlyReportFactory {
     );
 
     return MonthlyReportViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget selectReportYear() {
+    final viewModel = SelectReportYearViewModel();
+
+    return SelectReportYearViewController(viewModel: viewModel);
   }
 }

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 class Constants {
   static const String playStore = 'market://details?id=br.com.caveo.app';
   static const String caveoUrl = 'https://www.caveo.com.br/';
@@ -84,6 +86,7 @@ class Constants {
   static const regexPhoneNumber = r'[0-9]';
 
   //KEYS
+  static final keyValue = kDebugMode ? UniqueKey() : null;
   static const String switchWidgetKey = 'switch';
   static const String loadingWidgetKey = 'loading';
 }

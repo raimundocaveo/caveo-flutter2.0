@@ -114,7 +114,10 @@ class MobileRouter {
       return WalletFactory.wallet(driveUrl);
     },
 
-    MonthlyReportFactory.route: (_) => MonthlyReportFactory.monthlyReport(),
+    //REPORT
+    MonthlyReportFactory.monthlyReportRoute: (_) => MonthlyReportFactory.monthlyReport(),
+
+    MonthlyReportFactory.selectReportRoute: (_) => MonthlyReportFactory.selectReportYear(),
 
     //SUBSCRIPTION
     SubscriptionViewController.route: (context) {

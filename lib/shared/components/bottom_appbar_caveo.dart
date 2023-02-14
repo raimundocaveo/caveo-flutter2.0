@@ -67,7 +67,7 @@ class BottomAppBarCaveo extends StatelessWidget {
                 final checkHasCompany = await CheckFunctions.checkHasCompany(context);
 
                 if (checkHasCompany) {
-                  await Navigator.pushNamed(context, MonthlyReportFactory.route);
+                  await Navigator.pushNamed(context, MonthlyReportFactory.monthlyReportRoute);
                 } else {
                   await Navigator.push(context, MaterialPageRoute(builder: (context) => const CompanyForm()));
                 }

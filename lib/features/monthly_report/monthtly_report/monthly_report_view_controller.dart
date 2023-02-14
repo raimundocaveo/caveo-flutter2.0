@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/components/month_view_item_widget.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
+import '../monthly_report_factory.dart';
 import 'monthly_report_view.dart';
 
 abstract class MonthlyReportProtocol extends MonthlyReportViewModelProtocol {
@@ -46,21 +46,11 @@ class _MonthlyReportViewControllerState extends State<MonthlyReportViewControlle
     };
 
     widget.viewModel.onTapSelectMonth = () {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) {
-            return MonthViewItemWidget(
-              year: widget.viewModel.year,
-              month: widget.viewModel.previousDate.month.toString(),
-              onTap: (date) {
-                widget.viewModel.selectDate(date);
-                Navigator.pop(context);
-              },
-            );
-          },
-        ),
-      );
+      Navigator.pushNamed(context, MonthlyReportFactory.selectReportRoute).then((newDate) {
+        if (newDate != null) {
+          widget.viewModel.selectDate(newDate as DateTime);
+        }
+      });
     };
   }
 }
