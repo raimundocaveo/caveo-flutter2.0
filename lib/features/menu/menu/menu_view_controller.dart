@@ -129,7 +129,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onTapMoreInformations = () {
       if (mounted) {
         showDefaultDialog(
-          content: l10n.disableCompanyMessage,
+          content: l10n.disableCompanyLabel,
           headTitle: l10n.disableCompanyLabel,
         );
       }
