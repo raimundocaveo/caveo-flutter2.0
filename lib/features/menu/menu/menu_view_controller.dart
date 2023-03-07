@@ -104,10 +104,10 @@ class _MenuViewControllerState extends State<MenuViewController> {
       Navigator.pushNamed(context, ProfileAccountFactory.route);
     };
 
-    widget.viewModel.onTapMyWallet = (document) {
+    widget.viewModel.onTapMyWallet = (enterpriseId) {
       EventTrigger.triggerEvent(event: Event.visualizou_documentos);
 
-      Navigator.pushNamed(context, WalletViewController.route, arguments: document);
+      Navigator.pushNamed(context, WalletViewController.route, arguments: enterpriseId);
     };
 
     widget.viewModel.onTapSendDocuments = (user) {

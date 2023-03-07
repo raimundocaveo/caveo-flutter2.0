@@ -115,17 +115,17 @@ class MenuViewModel extends MenuProtocol {
 
   @override
   void didTapMyWallet() {
-    if (_profile.userDocument?.isNotEmpty ?? false) {
-      onTapMyWallet?.call(_profile.userDocument ?? '');
-    } else {
-      showEmptyWalletDialog?.call();
+    var enterpriseId = '';
+    if (_profile.enterprises?.isNotEmpty ?? false) {
+      enterpriseId = _profile.enterprises?.first.id ?? '';
     }
+    onTapMyWallet?.call(enterpriseId);
   }
 
   @override
   void didTapCompanyWallet() {
     if (_company?.enterpriseDocument?.isNotEmpty ?? false) {
-      onTapCompanyWallet?.call(_company?.enterpriseDocument ?? '');
+      onTapCompanyWallet?.call(_company?.id ?? '');
     } else {
       showEmptyWalletDialog?.call();
     }

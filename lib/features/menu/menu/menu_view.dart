@@ -110,11 +110,6 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                           onTap: viewModel.didTapMyWallet,
                         ),
                         MenuItem(
-                          label: _l10n.companyFilesTitle,
-                          icon: FontAwesomeIcons.building,
-                          onTap: viewModel.didTapCompanyWallet,
-                        ),
-                        MenuItem(
                           label: _l10n.helpMeLabel,
                           icon: FontAwesomeIcons.circleInfo,
                           onTap: viewModel.didTapHelpMe,

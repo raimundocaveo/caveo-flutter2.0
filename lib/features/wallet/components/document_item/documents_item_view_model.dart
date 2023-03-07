@@ -1,0 +1,43 @@
+import '../../../../support/utils/constants.dart';
+import '../../models/wallet_document.dart';
+import 'document_item_view.dart';
+
+abstract class DocumentItemViewModelDelegate {
+  void didTapDocument({required WalletDocument document});
+}
+
+class DocumentItemViewModel extends DocumentItemViewModelProtocol {
+  final WalletDocument document;
+  final DocumentItemViewModelDelegate documentItemViewModelDelegate;
+
+  DocumentItemViewModel({
+    required this.document,
+    required this.documentItemViewModelDelegate,
+  });
+
+  @override
+  String get title => '${document.title}.$_fileExtension';
+
+  @override
+  String get iconPath {
+    if (_fileExtension == Constants.pdfExtension) {
+      return Constants.icPdfThumbPath;
+    } else {
+      return Constants.icImageThumbPath;
+    }
+  }
+
+  @override
+  void didTapItem() {
+    documentItemViewModelDelegate.didTapDocument(document: document);
+  }
+
+  @override
+  void didTapActions() {
+    // TODO: implement didTapActions
+  }
+
+  String get _fileExtension {
+    return document.link.split('.').last;
+  }
+}

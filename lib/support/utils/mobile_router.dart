@@ -109,9 +109,9 @@ class MobileRouter {
 
     //WALLET
     WalletViewController.route: (context) {
-      final driveUrl = ModalRoute.of(context)?.settings.arguments as String;
+      final enterpriseId = ModalRoute.of(context)?.settings.arguments as String;
 
-      return WalletFactory.wallet(driveUrl);
+      return WalletFactory.wallet(enterpriseId: enterpriseId);
     },
 
     //REPORT

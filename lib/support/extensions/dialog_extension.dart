@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../components/default_dialog.dart';
+import '../components/loading_dialog.dart';
 import '../utils/subscription_manage.dart';
 
 extension StateDialogExtension on State {
@@ -15,6 +16,16 @@ extension StateDialogExtension on State {
           headTitle: headTitle,
           content: content,
         );
+      },
+    );
+  }
+
+  void showLoadingDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) {
+        return const LoadingDialog();
       },
     );
   }
