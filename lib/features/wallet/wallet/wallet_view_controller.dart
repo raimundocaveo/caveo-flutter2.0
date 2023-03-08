@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
+import '../wallet_factory.dart';
 import 'wallet_view.dart';
 
 abstract class WalletProtocol extends WalletViewModelProtocol {
   void Function()? showLoadingFile;
   void Function()? onTapShareDrive;
+  void Function()? onTapAddDocument;
   void Function()? dismissLoadingFile;
   void Function()? onFailureOpenDocument;
   void Function(String error)? onFailureGetDocuments;
@@ -53,6 +55,10 @@ class _WalletViewControllerState extends State<WalletViewController> {
         content: error,
         headTitle: l10n.tryAgainLater,
       );
+    };
+
+    widget.viewModel.onTapAddDocument = () {
+      Navigator.pushNamed(context, WalletFactory.sendDocumentWalletRoute);
     };
 
     widget.viewModel.onFailureOpenDocument = () {

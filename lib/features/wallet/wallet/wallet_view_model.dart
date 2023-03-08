@@ -74,7 +74,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
 
   @override
   void didTapAddDocument() {
-    // TODO: implement didTapAddDocument
+    onTapAddDocument?.call();
   }
 
   @override

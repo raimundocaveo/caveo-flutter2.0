@@ -114,6 +114,10 @@ class MobileRouter {
       return WalletFactory.wallet(enterpriseId: enterpriseId);
     },
 
+    WalletFactory.sendDocumentWalletRoute: (context) {
+      return WalletFactory.sendDocument();
+    },
+
     //REPORT
     MonthlyReportFactory.monthlyReportRoute: (_) => MonthlyReportFactory.monthlyReport(),
 
