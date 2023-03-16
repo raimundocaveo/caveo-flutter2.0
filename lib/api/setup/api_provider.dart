@@ -50,7 +50,6 @@ class ApiProvider {
   }) async {
     _dio.options.responseType = ResponseType.bytes;
     _dio.options.followRedirects = false;
-    _dio.options.receiveTimeout = 0;
 
     await _dio.get(url).then((response) {
       success?.call(response.data);

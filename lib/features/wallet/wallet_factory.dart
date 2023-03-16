@@ -20,6 +20,6 @@ class WalletFactory {
       getTemporaryLinkUseCase: getTemporaryLinkUseCase,
     );
 
-    return WalletViewController(key: ValueKey(viewModel), viewModel: viewModel);
+    return WalletViewController(viewModel: viewModel);
   }
 }

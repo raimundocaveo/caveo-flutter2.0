@@ -10,6 +10,7 @@
   "issuer": "Emissor",
   "yesLabel": "Sim",
   "noLabel": "Não",
+  "awaitLabel" : "Aguarde",
   "errorToOpenDocumentLabel" : "Falha ao abrir documento",
   "wantToLeaveLabel" : "Tem certeza que deseja sair?",
   "totalTaxes": "Tributos totais",
