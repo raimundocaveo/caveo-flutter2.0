@@ -39,6 +39,30 @@
 A Caveo atualmente possui duas variávies de ambiente. Uma definida em ```/lib/.env.dart``` usada na parte legado do código e a outra definida em ```/lib/api/setup/api_host.dart``` usada no código novo
 
 ---
+
+## Instalação
+
+Atualmente não possuimos falvors no projeto.
+
+1. `flutter pub get`
+2. `flutter run`
+
+---
+
+## Push Notification
+
+O projeto da Caveo não possui jera push para isso normalmente é utilizado um ambiente usando google api que esta pronto no nesse [link](https://web.postman.co/workspace/My-Workspace~ae7a4d19-9390-4211-83a9-85aeced0653a/collection/20083936-6e4a1931-9e87-4364-ac0d-c652d85d6f20?ctx=documentation)
+> Um detalhes importante para esse teste é possuir o token/devideId do seu dispositivo para isso basta pesquisar por `getToken()` e colocar um breakpoint para assim obter o token e proseguir com os testes. 
+
+<div align="center">
+    <h1>
+        <img  alt="Caveo App" title="App Template" src=".gitlab/push_notification_postman.png"  width=50%/>
+    </h1>
+</div>
+
+
+---
+
 ## Deploy iOS
 
 1. Atualmente os deploys para testFlight são realizados através do Fastlane
