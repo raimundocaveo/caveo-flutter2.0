@@ -42,7 +42,7 @@ A Caveo atualmente possui duas variávies de ambiente. Uma definida em ```/lib/.
 
 ## Instalação
 
-Atualmente não possuimos falvors no projeto.
+Atualmente não possuimos flavors no projeto.
 
 1. `flutter pub get`
 2. `flutter run`
@@ -51,8 +51,8 @@ Atualmente não possuimos falvors no projeto.
 
 ## Push Notification
 
-O projeto da Caveo não possui jera push para isso normalmente é utilizado um ambiente usando google api que esta pronto no nesse [link](https://web.postman.co/workspace/My-Workspace~ae7a4d19-9390-4211-83a9-85aeced0653a/collection/20083936-6e4a1931-9e87-4364-ac0d-c652d85d6f20?ctx=documentation)
-> Um detalhes importante para esse teste é possuir o token/devideId do seu dispositivo para isso basta pesquisar por `getToken()` e colocar um breakpoint para assim obter o token e proseguir com os testes. 
+O projeto da Caveo não possui jera push para isso, normalmente é utilizado um ambiente usando google api que está pronto nesse [link](https://web.postman.co/workspace/My-Workspace~ae7a4d19-9390-4211-83a9-85aeced0653a/collection/20083936-6e4a1931-9e87-4364-ac0d-c652d85d6f20?ctx=documentation)
+> Um detalhe importante para esse teste é possuir o token/devideId do seu dispositivo, para isso basta pesquisar por `getToken()` e colocar um breakpoint para obter o token e proseguir com os testes. 
 
 <div align="center">
     <h1>
@@ -70,7 +70,7 @@ O projeto da Caveo não possui jera push para isso normalmente é utilizado um a
 
 3. Execute `pod install` antes de executar o comando `make deploy_testflight `
 
-4. Se for a primeira vez que esta realizando o deploy em sua máquina é necessário instalar os certificados. Para isso basta executar `make install_certificates`
+4. Se for a primeira vez que está realizando o deploy em sua máquina é necessário instalar os certificados. Para isso basta executar `make install_certificates`
 
 ___
 ## Deploy Android
