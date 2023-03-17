@@ -99,6 +99,13 @@
   "editClientLabel" : "Editar cliente",
   "clientDetailsLabel" : "Detalhes do cliente",
 
+  "onboardingFirstTitleLabel" : "Controle seus serviços",
+  "onboardingFirstDescriptionLabel" : "Tome nota de todos os seus serviços e clientes. Chega de planilhas externas.",
+  "onboardingSecondTitleLabel" : "Acompanhe seu faturamento",
+  "onboardingSecondDescriptionLabel" : "Veja os detalhes dos seus pagamentos e faturas mensais.",
+  "onboardingThirdTitleLabel" : "Bem-vindo ao Caveo",
+  "onboardingThirdDescriptionLabel" : "Agora você pode ter toda sua contabilidade na palma da sua mão.",
+
   "helloSendDocumentLabel": "Olá {name} ",
   "@helloSendDocumentLabel": {
     "placeholders": {      

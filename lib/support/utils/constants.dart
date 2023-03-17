@@ -9,6 +9,8 @@ class Constants {
   static const int maxCharacterTextField = 1000;
   static const int maxMinutesTimer = 5;
   static const String timerLabelStorage = 'failure_letsbank_timer';
+  static const String isFirstAccessKeyStorage = 'is_first_access';
+
   static const String plusSignalLabel = '+';
 
   static const int firstItem = 1;

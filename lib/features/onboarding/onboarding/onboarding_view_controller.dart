@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../shared/screens/auth/login.dart';
 import '../../../shared/services/storage_service.dart';
+import '../../../support/utils/constants.dart';
 import 'onboarding_view.dart';
 
 abstract class OnboardingProtocol extends OnboardingViewModelProtocol {
@@ -28,6 +29,7 @@ class _OnboardingViewControllerState extends State<OnboardingViewController> {
   @override
   void dispose() {
     widget.viewModel.pageController.dispose();
+    widget.viewModel.dispose();
     super.dispose();
   }
 
@@ -45,6 +47,6 @@ class _OnboardingViewControllerState extends State<OnboardingViewController> {
 
   Future<void> _setStorageOnboarding() async {
     final storage = Provider.of<StorageService>(context, listen: false);
-    await storage.setValue(key: 'is_first_access', value: false);
+    await storage.setValue(key: Constants.isFirstAccessKeyStorage, value: false);
   }
 }

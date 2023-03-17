@@ -29,14 +29,14 @@ class OnboardingView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
+      backgroundColor: ApplicationColors.lightGrey03,
       body: Stack(
         children: [
           ClipPath(
             clipper: RoundedBottomPath(),
             child: Container(
-              color: ApplicationColors.white,
               height: 500,
+              color: ApplicationColors.white,
             ),
           ),
           Padding(
@@ -54,21 +54,21 @@ class OnboardingView extends StatelessWidget {
                   child: PageView(
                     controller: viewModel.pageController,
                     onPageChanged: viewModel.onChangedPageView,
-                    children: const [
+                    children: [
                       OnboardingContent(
                         imagePath: Constants.imgHandPhonePath,
-                        title: 'Controle seus serviços',
-                        description: 'Tome nota de todos os seus serviços e clientes. Chega de planilhas externas.',
+                        title: l10n.onboardingFirstTitleLabel,
+                        description: l10n.onboardingFirstDescriptionLabel,
                       ),
                       OnboardingContent(
                         imagePath: Constants.imgHandPhonePath,
-                        title: 'Acompanhe seu faturamento',
-                        description: 'Veja os detalhes dos seus pagamentos e faturas mensais.',
+                        title: l10n.onboardingSecondTitleLabel,
+                        description: l10n.onboardingSecondDescriptionLabel,
                       ),
                       OnboardingContent(
                         imagePath: Constants.imgHandPhonePath,
-                        title: 'Bem-vindo ao Caveo',
-                        description: 'Agora você pode ter toda sua contabilidade na palma da sua mão.',
+                        title: l10n.onboardingThirdTitleLabel,
+                        description: l10n.onboardingThirdDescriptionLabel,
                       ),
                     ],
                   ),
@@ -88,10 +88,10 @@ class OnboardingView extends StatelessWidget {
                               SizedBox.square(
                                 dimension: 70,
                                 child: CircularProgressIndicator(
-                                  value: viewModel.valueProgressIndicator,
-                                  backgroundColor: Colors.grey.shade300,
-                                  color: ApplicationColors.greenMainButton01,
                                   strokeWidth: 2,
+                                  value: viewModel.valueProgressIndicator,
+                                  color: ApplicationColors.greenMainButton01,
+                                  backgroundColor: ApplicationColors.grey.withAlpha(50),
                                 ),
                               ),
                               ElevatedButton(
@@ -102,7 +102,7 @@ class OnboardingView extends StatelessWidget {
                                   backgroundColor: ApplicationColors.greenMainButton01,
                                   foregroundColor: ApplicationColors.greenMainButton02,
                                 ),
-                                child: const Icon(Icons.arrow_forward_ios, color: Colors.white),
+                                child: const Icon(Icons.arrow_forward_ios, color: ApplicationColors.white),
                               ),
                             ],
                           ),
