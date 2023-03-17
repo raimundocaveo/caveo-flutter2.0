@@ -72,6 +72,8 @@ class Constants {
   static const String icClockPath = '$_svgImagesPath/ic_clock.svg';
   static const String icArrowUpPath = '$_svgImagesPath/ic_arrow_up.svg';
   static const String icArrowDownPath = '$_svgImagesPath/ic_arrow_down.svg';
+  static const String icImageThumbPath = '$_svgImagesPath/ic_image_thumb.svg';
+  static const String icPdfThumbPath = '$_svgImagesPath/ic_pdf_thumb.svg';
 
   static const String icDocumentsSafePath = '$_svgImagesPath/ic_documents_safe.svg';
   static const String imCardPath = '$_pngImagesPath/ic_credit_card.png';
@@ -84,6 +86,7 @@ class Constants {
   static const String icSheetPercentPath = '$_svgImagesPath/ic_sheet_percent.svg';
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';
+  static const pdfExtension = 'pdf';
 
   //KEYS
   static final keyValue = kDebugMode ? UniqueKey() : null;

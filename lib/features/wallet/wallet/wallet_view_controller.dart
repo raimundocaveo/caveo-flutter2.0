@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import 'wallet_view.dart';
 
 abstract class WalletProtocol extends WalletViewModelProtocol {
+  void Function()? showLoadingFile;
   void Function()? onTapShareDrive;
+  void Function()? dismissLoadingFile;
+  void Function()? onFailureOpenDocument;
+  void Function(String error)? onFailureGetDocuments;
+  void Function(String error)? onFailureGetTemporaryLink;
+
+  void getDocuments();
 }
 
 class WalletViewController<ViewModel extends WalletProtocol> extends StatefulWidget {
@@ -18,10 +26,13 @@ class WalletViewController<ViewModel extends WalletProtocol> extends StatefulWid
 }
 
 class _WalletViewControllerState extends State<WalletViewController> {
+  final l10n = Localize.instance.l10n;
+
   @override
   void initState() {
-    _bind();
     super.initState();
+    _bind();
+    widget.viewModel.getDocuments();
   }
 
   @override
@@ -30,9 +41,33 @@ class _WalletViewControllerState extends State<WalletViewController> {
   }
 
   void _bind() {
-    widget.viewModel.onTapShareDrive = () {
-      final snackbar = SnackBar(content: Text(Localize.instance.l10n.copied));
-      ScaffoldMessenger.of(context).showSnackBar(snackbar);
+    widget.viewModel.onFailureGetDocuments = (error) {
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
+      );
+    };
+
+    widget.viewModel.onFailureGetTemporaryLink = (error) {
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
+      );
+    };
+
+    widget.viewModel.onFailureOpenDocument = () {
+      showDefaultDialog(
+        content: l10n.errorToOpenDocumentLabel,
+        headTitle: l10n.tryAgainLater,
+      );
+    };
+
+    widget.viewModel.showLoadingFile = () {
+      showLoadingDialog();
+    };
+
+    widget.viewModel.dismissLoadingFile = () {
+      Navigator.pop(context);
     };
   }
 }
