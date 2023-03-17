@@ -27,9 +27,9 @@ class SplashViewController<ViewModel extends SplashProtocol> extends StatefulWid
 class _SplashViewControllerState extends State<SplashViewController> {
   @override
   void initState() {
+    super.initState();
     _bind();
     widget.viewModel.verifyAppState(context);
-    super.initState();
   }
 
   @override

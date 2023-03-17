@@ -29,7 +29,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
     final l10n = Localize.instance.l10n;
 
     return FormView(
-      pageTitle: l10n.invoiceLabel,
+      pageTitle: l10n.issueInvoiceTitle,
       title: l10n.chooseTheDateYouWantToBill,
       content: Container(
         padding: const EdgeInsets.all(16),
@@ -83,9 +83,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
         padding: const EdgeInsets.only(left: 32),
         child: RoundedButton(
           label: l10n.continueLabel,
-          onPressed: () async {
-            viewModel.didTapNextStep();
-          },
+          onPressed: viewModel.didTapNextStep,
         ),
       ),
     );

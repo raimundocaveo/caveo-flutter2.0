@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../features/onboarding/form/form_view_controller.dart';
 import '../components/default_dialog.dart';
 import '../components/loading_dialog.dart';
+import '../components/source_file_dialog.dart';
 import '../utils/subscription_manage.dart';
 
 extension StateDialogExtension on State {
@@ -26,6 +28,15 @@ extension StateDialogExtension on State {
       barrierDismissible: false,
       builder: (_) {
         return const LoadingDialog();
+      },
+    );
+  }
+
+  void showSourceFileDialog({required void Function(FileSource source) onTapSource}) {
+    showDialog(
+      context: context,
+      builder: (_) {
+        return SourceFileDialog(onTap: onTapSource);
       },
     );
   }

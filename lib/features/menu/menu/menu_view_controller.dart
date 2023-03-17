@@ -8,7 +8,6 @@ import '../../../shared/screens/bank/bank_view.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/launch_url.dart';
-import '../../../support/components/default_snackbar.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -29,15 +28,12 @@ abstract class MenuProtocol extends MenuViewModelProtocol {
   void Function()? onTapSignOut;
   void Function()? onTapMyData;
   void Function()? onTapCustomers;
-  void Function()? onSucessStopBilling;
   void Function()? onTapCompanyRegister;
   void Function()? showEmptyWalletDialog;
-  void Function()? onTapMoreInformations;
   void Function()? onTapCompanyRegistration;
   void Function(String document)? onTapMyWallet;
   void Function(Myself user)? onTapSendDocuments;
   void Function(String error)? onFailureGetProfile;
-  void Function(String error)? onFailureStopBilling;
   void Function(String document)? onTapCompanyWallet;
 
   void getProfile();
@@ -113,7 +109,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onTapSendDocuments = (user) {
       EventTrigger.triggerEvent(event: Event.visualizou_coleta_documentos);
 
-      Navigator.pushNamed(context, OnboardingFactory.onboardingRoute, arguments: user);
+      Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: user);
     };
 
     widget.viewModel.onTapSign = () {
@@ -124,15 +120,6 @@ class _MenuViewControllerState extends State<MenuViewController> {
 
     widget.viewModel.onTapCompanyRegister = () {
       Navigator.pushNamed(context, CompanyForm.route);
-    };
-
-    widget.viewModel.onTapMoreInformations = () {
-      if (mounted) {
-        showDefaultDialog(
-          content: l10n.disableCompanyLabel,
-          headTitle: l10n.disableCompanyLabel,
-        );
-      }
     };
 
     widget.viewModel.onTapSignOut = () {
@@ -167,18 +154,6 @@ class _MenuViewControllerState extends State<MenuViewController> {
         },
       );
     };
-
-    widget.viewModel.onSucessStopBilling = () {
-      _showSnackBar(message: l10n.changeCompletedMessage);
-    };
-
-    widget.viewModel.onFailureStopBilling = (error) {
-      _showSnackBar(message: error);
-    };
-  }
-
-  void _showSnackBar({required String message}) {
-    ScaffoldMessenger.of(context).showSnackBar(DefaultSnackBar.message(message));
   }
 
   void _logout() {

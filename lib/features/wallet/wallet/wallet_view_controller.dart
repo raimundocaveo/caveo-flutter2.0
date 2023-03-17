@@ -1,20 +1,26 @@
 import 'package:flutter/material.dart';
 
 import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../models/wallet_document.dart';
 import '../wallet_factory.dart';
 import 'wallet_view.dart';
 
 abstract class WalletProtocol extends WalletViewModelProtocol {
   void Function()? showLoadingFile;
   void Function()? onTapShareDrive;
-  void Function()? onTapAddDocument;
   void Function()? dismissLoadingFile;
   void Function()? onFailureOpenDocument;
+  void Function(String id)? onTapAddDocument;
   void Function(String error)? onFailureGetDocuments;
   void Function(String error)? onFailureGetTemporaryLink;
+  void Function(WalletDocument document)? onTapDeleteDocument;
 
+  void deleteDocument();
   void getDocuments();
+  void includeNewDocument(WalletDocument document);
 }
 
 class WalletViewController<ViewModel extends WalletProtocol> extends StatefulWidget {
@@ -57,10 +63,24 @@ class _WalletViewControllerState extends State<WalletViewController> {
       );
     };
 
-    widget.viewModel.onTapAddDocument = () {
-      Navigator.pushNamed(context, WalletFactory.sendDocumentWalletRoute);
+    widget.viewModel.onTapAddDocument = (id) {
+      Navigator.pushNamed(context, WalletFactory.sendDocumentWalletRoute, arguments: id).then((document) {
+        if (document != null) {
+          widget.viewModel.includeNewDocument(document as WalletDocument);
+        }
+      });
     };
 
+    widget.viewModel.onTapDeleteDocument = (document) {
+      showDefaultBottomSheet(
+        hasDeleteButton: true,
+        title: l10n.deleteFileLabel,
+        message: l10n.deleteFileMessage,
+        iconPath: Constants.icRedClosePath,
+        onTapConfirmButton: () => _confirm(),
+        onTapCancelButton: () => Navigator.pop(context),
+      );
+    };
     widget.viewModel.onFailureOpenDocument = () {
       showDefaultDialog(
         content: l10n.errorToOpenDocumentLabel,
@@ -75,5 +95,10 @@ class _WalletViewControllerState extends State<WalletViewController> {
     widget.viewModel.dismissLoadingFile = () {
       Navigator.pop(context);
     };
+  }
+
+  void _confirm() {
+    widget.viewModel.deleteDocument();
+    Navigator.pop(context);
   }
 }

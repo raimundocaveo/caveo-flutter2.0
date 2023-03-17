@@ -6,7 +6,7 @@ enum DocumentType {
 class WalletDocument {
   int id;
   int size;
-  int userId;
+  int? userId;
   String link;
   String title;
   int? enterpriseId;

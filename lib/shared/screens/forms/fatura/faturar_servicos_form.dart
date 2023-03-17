@@ -42,7 +42,7 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
   Widget build(BuildContext context) {
     return ServicoFormSelect(
       onSelected: (_) {},
-      pageTitle: 'Faturar',
+      pageTitle: 'Emitir Nota Fiscal',
       queryParams: QueryParameters(params: filterParams),
       onSubmit: (servicos) => nextStep(context, servicos),
       child: _buildHeader(context),
@@ -53,7 +53,7 @@ class _FaturarServicosFormState extends State<FaturarServicosForm> {
     if (widget.startDate != null && widget.endDate != null) {
       final startDate = _formatDateLabel(widget.startDate!);
       final endDate = _formatDateLabel(widget.endDate!);
-      final textStyle = Theme.of(context).textTheme.caption;
+      final textStyle = Theme.of(context).textTheme.bodySmall;
 
       return Text(
         '$startDate - $endDate',

@@ -37,7 +37,7 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
   @override
   Widget build(BuildContext context) {
     return FormView(
-        pageTitle: 'Faturar',
+        pageTitle: 'Emitir Nota Fiscal',
         title: 'Qual o valor que deve constar na Nota Fiscal?',
         content: _buildPage(context),
         floatingActionButton: _buildSubmitButton(context));

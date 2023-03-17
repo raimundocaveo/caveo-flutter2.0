@@ -17,6 +17,7 @@ import '../../features/menu/registration_steps/registration_steps_view_controlle
 import '../../features/menu/signature/signature_view_controller.dart';
 import '../../features/month_closure/month_closure_factory.dart';
 import '../../features/monthly_report/monthly_report_factory.dart';
+import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/profile/profile_account_factory.dart';
 import '../../features/splash/splash_factory.dart';
@@ -52,6 +53,20 @@ class MobileRouter {
 
       return OnboardingFactory.onboarding(user: user);
     },
+
+    OnboardingFactory.documentSendRoute: (context) {
+      final profile = ModalRoute.of(context)?.settings.arguments as Myself;
+
+      return OnboardingFactory.documentSend(profile: profile);
+    },
+
+    OnboardingFactory.formRoute: (context) {
+      final formArguments = ModalRoute.of(context)?.settings.arguments as FormArguments;
+
+      return OnboardingFactory.form(formArguments: formArguments);
+    },
+
+    OnboardingFactory.finishedRoute: (_) => OnboardingFactory.finished(),
 
     //HOME
 
@@ -115,7 +130,9 @@ class MobileRouter {
     },
 
     WalletFactory.sendDocumentWalletRoute: (context) {
-      return WalletFactory.sendDocument();
+      final enterpriseId = ModalRoute.of(context)?.settings.arguments as String;
+
+      return WalletFactory.sendDocument(enterpriseId: enterpriseId);
     },
 
     //REPORT
@@ -151,7 +168,7 @@ class MobileRouter {
     MenuFactory.menuRoute: (_) => MenuFactory.menu(),
 
     //LEGACY
-    '/home': (_) => const MainView(),
+    MainView.route: (_) => const MainView(),
     ClienteForm.route: (context) {
       final isJuridicalPerson = ModalRoute.of(context)?.settings.arguments as bool;
 

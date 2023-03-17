@@ -3,7 +3,9 @@ import '../../models/wallet_document.dart';
 import 'document_item_view.dart';
 
 abstract class DocumentItemViewModelDelegate {
+  void didTapShareDocument({required String link});
   void didTapDocument({required WalletDocument document});
+  void didTapDeleteDocument({required WalletDocument document});
 }
 
 class DocumentItemViewModel extends DocumentItemViewModelProtocol {
@@ -37,7 +39,16 @@ class DocumentItemViewModel extends DocumentItemViewModelProtocol {
     // TODO: implement didTapActions
   }
 
+  @override
+  void onSelectedPopupMenu(int value) {
+    if (value == Constants.firstItem) {
+      documentItemViewModelDelegate.didTapShareDocument(link: document.link);
+    } else {
+      documentItemViewModelDelegate.didTapDeleteDocument(document: document);
+    }
+  }
+
   String get _fileExtension {
-    return document.link.split('.').last;
+    return document.link.split('.').last.split('?').first;
   }
 }

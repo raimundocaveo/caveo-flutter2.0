@@ -7,8 +7,6 @@ import 'menu_view_controller.dart';
 class MenuViewModel extends MenuProtocol {
   late Myself _profile;
   bool _isLoading = true;
-  bool _isLoadingSwitch = false;
-  bool _switchValue = false;
 
   final StopBillingUseCaseProtocol stopBillingUseCase;
   final ProfileUseCaseProtocol profileUserCase;
@@ -20,9 +18,6 @@ class MenuViewModel extends MenuProtocol {
 
   @override
   bool get isLoading => _isLoading;
-
-  @override
-  bool get switchValue => _switchValue;
 
   @override
   String get crmNumber => _profile.crm ?? '';
@@ -37,17 +32,7 @@ class MenuViewModel extends MenuProtocol {
   String get cnpjNumber => _company?.documentNumber ?? '';
 
   @override
-  bool get isLoadingSwitch => _isLoadingSwitch;
-
-  @override
   bool get hasNotCompany => _profile.enterprises?.isEmpty ?? false;
-
-  @override
-  void didTapSwitch(bool? state) {
-    _isLoadingSwitch = true;
-    notifyListeners();
-    _stopBilling();
-  }
 
   @override
   void getProfile() {
@@ -55,18 +40,13 @@ class MenuViewModel extends MenuProtocol {
     profileUserCase.execute(
       success: (profile) {
         _profile = profile;
-        _switchValue = _company?.isProducing ?? true;
+        // _switchValue = _company?.isProducing ?? true;
         _setIsLoading(isLoading: false);
       },
       failure: (error) {
         onFailureGetProfile?.call(error.description);
       },
     );
-  }
-
-  @override
-  void didTapMoreInformations() {
-    onTapMoreInformations?.call();
   }
 
   @override
@@ -134,23 +114,6 @@ class MenuViewModel extends MenuProtocol {
   //Private Methods
   Empresa? get _company {
     if (_profile.enterprises?.isNotEmpty ?? false) return _profile.enterprises?.first;
-  }
-
-  void _stopBilling() {
-    stopBillingUseCase.execute(
-      id: _company?.id ?? '',
-      failure: (error) {
-        _isLoadingSwitch = false;
-        onFailureStopBilling?.call(error.description);
-        notifyListeners();
-      },
-      success: () {
-        _isLoadingSwitch = false;
-        _switchValue = !_switchValue;
-        onSucessStopBilling?.call();
-        notifyListeners();
-      },
-    );
   }
 
   void _setIsLoading({required bool isLoading}) {

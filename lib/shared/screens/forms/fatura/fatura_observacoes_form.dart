@@ -45,7 +45,7 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   @override
   Widget build(BuildContext context) {
     return FormView(
-      pageTitle: l10n.invoiceInputTitle,
+      pageTitle: 'Emitir Nota Fiscal',
       title: l10n.invoiceObservationInputHelper,
       floatingActionButton: _buildSubmitButton(context),
       content: _buildPage(context),

@@ -3,6 +3,7 @@ import '../components/document_item/document_item_view.dart';
 import '../components/document_item/documents_item_view_model.dart';
 import '../models/wallet_data.dart';
 import '../models/wallet_document.dart';
+import '../use_cases/delete_document_use_case.dart';
 import '../use_cases/get_documents_use_case.dart';
 import '../use_cases/get_link_temporary_use_case.dart';
 import 'wallet_view_controller.dart';
@@ -11,12 +12,15 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   // Private Properties
   WalletData? _documents;
   bool _isLoading = false;
+  bool _hasTemporaryLink = false;
+
   late WalletDocument _currentDocument;
 
   // Public Properties
   final String enterpriseId;
   final RemoteFileProtocol remoteFile;
   final GetDocumentsUseCaseProtocol getDocumentUseCase;
+  final DeleteDocumentUseCaseProtocol deleteDocumentUseCase;
   final GetLinkTemporaryUseCaseProtocol getTemporaryLinkUseCase;
 
   // Init
@@ -24,6 +28,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
     required this.remoteFile,
     required this.enterpriseId,
     required this.getDocumentUseCase,
+    required this.deleteDocumentUseCase,
     required this.getTemporaryLinkUseCase,
   });
 
@@ -74,7 +79,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
 
   @override
   void didTapAddDocument() {
-    onTapAddDocument?.call();
+    onTapAddDocument?.call(enterpriseId);
   }
 
   @override
@@ -84,15 +89,56 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
     _downloadFile();
   }
 
+  @override
+  void didTapDeleteDocument({required WalletDocument document}) {
+    _currentDocument = document;
+    onTapDeleteDocument?.call(document);
+  }
+
+  @override
+  void deleteDocument() {
+    deleteDocumentUseCase.execute(
+      documentId: _currentDocument.id.toString(),
+      success: () {
+        if (_currentDocument.type == DocumentType.personal) {
+          _documents?.personalDocuments.remove(_currentDocument);
+        } else {
+          _documents?.companyDocuments.remove(_currentDocument);
+        }
+        notifyListeners();
+      },
+      failure: (error) {},
+    );
+  }
+
+  @override
+  void didTapShareDocument({required String link}) {
+    // TODO: implement didTapShareDocument
+  }
+
+  @override
+  void includeNewDocument(WalletDocument document) {
+    if (document.type == DocumentType.personal) {
+      _documents?.personalDocuments.add(document);
+    } else {
+      _documents?.companyDocuments.add(document);
+    }
+    notifyListeners();
+  }
+
   // Private Functions
   void _getTemporaryLink() {
     getTemporaryLinkUseCase.execute(
       id: _currentDocument.id,
       success: (link) {
         _updateDocumentLink(link);
+        _hasTemporaryLink = true;
         _downloadFile();
       },
-      failure: (error) => onFailureGetTemporaryLink?.call(error.description),
+      failure: (error) {
+        dismissLoadingFile?.call();
+        onFailureGetTemporaryLink?.call(error.description);
+      },
     );
   }
 
@@ -115,9 +161,14 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
       url: _currentDocument.link,
       success: (file) {
         _openFile(file: file);
+        _hasTemporaryLink = false;
         dismissLoadingFile?.call();
       },
-      failure: () => _getTemporaryLink(),
+      failure: () {
+        if (!_hasTemporaryLink) {
+          _getTemporaryLink();
+        }
+      },
     );
   }
 

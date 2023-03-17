@@ -17,6 +17,7 @@ class ApplicationColors {
   static const Color greyMiddle = Color.fromRGBO(102, 113, 128, 1);
   static const Color lightBlue = Color.fromRGBO(229, 234, 242, 1);
   static const Color greyDown = Color.fromARGB(255, 147, 151, 158);
+  static const Color blue = Color.fromRGBO(41, 105, 255, 1);
 
   static const Color yellow = Color.fromRGBO(255, 153, 0, 1);
 
