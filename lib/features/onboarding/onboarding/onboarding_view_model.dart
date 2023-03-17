@@ -1,29 +1,40 @@
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:flutter/material.dart';
 
-import '../../../shared/models/myself_model.dart';
-import '../../../support/utils/constants.dart';
 import 'onboarding_view_controller.dart';
 
 class OnboardingViewModel extends OnboardingProtocol {
-  final Myself user;
+  int _currentPage = 0;
 
-  OnboardingViewModel({required this.user});
+  final PageController controller;
 
-  @override
-  String get urlFileCollection {
-    return '${Constants.urlTypeForm}?user_id=${user.userId}&user_email=${user.email}';
-  }
+  OnboardingViewModel({required this.controller});
 
   @override
-  Future<bool> didTapPreviousStep() async {
-    onTapPreviousStep?.call();
-    return true;
-  }
+  int get currentPage => _currentPage;
 
   @override
-  void checkUrl(InAppWebViewController controller, Uri? uri) {
-    if (uri.toString().contains(Constants.caveoUrl)) {
-      onSuccessDocumentDelivery?.call();
+  PageController get pageController => controller;
+
+  @override
+  double get valueProgressIndicator => 0.35 + _currentPage * 0.33;
+
+  @override
+  void didTapNextPage() {
+    if (_currentPage == 2) {
+      onTapOnboardingClose?.call();
+    } else {
+      controller.nextPage(duration: const Duration(milliseconds: 500), curve: Curves.linear);
     }
+  }
+
+  @override
+  void didTapSkipOnboarding() {
+    onTapOnboardingClose?.call();
+  }
+
+  @override
+  void onChangedPageView(int index) {
+    _currentPage = index;
+    notifyListeners();
   }
 }

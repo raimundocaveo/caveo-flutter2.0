@@ -49,9 +49,7 @@ class MobileRouter {
 
     //ONBOARDING
     OnboardingFactory.onboardingRoute: (context) {
-      final user = ModalRoute.of(context)?.settings.arguments as Myself;
-
-      return OnboardingFactory.onboarding(user: user);
+      return OnboardingFactory.onboarding();
     },
 
     OnboardingFactory.documentSendRoute: (context) {

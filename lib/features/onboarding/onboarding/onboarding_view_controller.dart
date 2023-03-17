@@ -1,16 +1,16 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../shared/screens/auth/login.dart';
 import '../../../shared/services/storage_service.dart';
 import 'onboarding_view.dart';
 
 abstract class OnboardingProtocol extends OnboardingViewModelProtocol {
-  void Function()? onTapPreviousStep;
-  void Function()? onSuccessDocumentDelivery;
+  void Function()? onTapOnboardingClose;
 }
 
-class OnboardingViewController<ViewModel extends OnboardingProtocol> extends StatefulWidget {
-  final ViewModel viewModel;
+class OnboardingViewController extends StatefulWidget {
+  final OnboardingProtocol viewModel;
 
   const OnboardingViewController({super.key, required this.viewModel});
 
@@ -26,19 +26,25 @@ class _OnboardingViewControllerState extends State<OnboardingViewController> {
   }
 
   @override
+  void dispose() {
+    widget.viewModel.pageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return OnboardingView(viewModel: widget.viewModel);
   }
 
   void _bind() {
-    widget.viewModel.onTapPreviousStep = () {
-      Navigator.pop<bool>(context, false);
+    widget.viewModel.onTapOnboardingClose = () {
+      _setStorageOnboarding();
+      Navigator.pushReplacementNamed(context, Login.route);
     };
+  }
 
-    widget.viewModel.onSuccessDocumentDelivery = () {
-      final storage = Provider.of<StorageService>(context, listen: false);
-      storage.setValue(key: 'document_collected', value: true);
-      Navigator.pop<bool>(context, true);
-    };
+  Future<void> _setStorageOnboarding() async {
+    final storage = Provider.of<StorageService>(context, listen: false);
+    await storage.setValue(key: 'is_first_access', value: false);
   }
 }
