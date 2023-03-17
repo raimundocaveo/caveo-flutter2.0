@@ -16,7 +16,7 @@ class SkipButton extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18.0)),
       ),
       onPressed: onPressed,
-      child: Text(label, style: ApplicationTypography.labelDestaque),
+      child: Text(label, style: ApplicationTypography.poppinsMedium(16, Colors.grey)),
     );
   }
 }

@@ -1,13 +1,39 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/default_scroll_view.dart';
+import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
-import '../../components/gradient_button.dart';
+import '../../../support/utils/constants.dart';
 import '../../components/page_indicator.dart';
 import '../../components/skip_button.dart';
 import '../../services/storage_service.dart';
 import '../auth/login.dart';
+
+class CustomOnboardingClipPath extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final path = Path();
+
+    //  path.moveTo(0, size.height * 0.5);
+    path.lineTo(0, h);
+
+    path.quadraticBezierTo(size.width * 0.5, size.height - 50, size.width, size.height);
+    path.lineTo(size.width, 0);
+
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) {
+    return false;
+  }
+}
 
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
@@ -71,37 +97,84 @@ class OnboardingState extends State<Onboarding> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.only(top: 32.0),
-        child: Column(
-          children: [
-            _buildSkipButton(context),
-            Expanded(
-              child: PageView(
-                onPageChanged: onChangedFunction,
-                controller: _pageController,
-                children: <Widget>[
-                  buildOnboardingPage(context, 'assets/onboarding_01.png', 'Controle seus serviços',
-                      'Tome nota de todos os seus serviços e clientes. Chega de planilhas extensas!'),
-                  buildOnboardingPage(context, 'assets/onboarding_02.png', 'Acompanhe seu faturamento',
-                      'Veja os detalhes dos seus pagamentos e faturas mensais.'),
-                  buildOnboardingPage(context, 'assets/onboarding_03.png', 'Bem-vindo ao Caveo',
-                      'Agora você pode ter toda a sua contabilidade na palma da mão.'),
-                ],
-              ),
+      backgroundColor: Colors.grey.shade100,
+      body: Stack(
+        children: [
+          ClipPath(
+            clipper: CustomOnboardingClipPath(),
+            child: Container(
+              color: Colors.white,
+              height: 500,
             ),
-            buildIndicatorRow(),
-            GradientButton(
-              sizeButtonHeight: 70,
-              startColor: Theme.of(context).primaryColor,
-              endColor: Theme.of(context).colorScheme.secondary,
-              onPressed: () {
-                nextPage(context);
-              },
-              child: const Text('Continuar', style: ApplicationTypography.labelButtonText),
-            )
-          ],
-        ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 32.0),
+            child: Column(
+              children: [
+                _buildSkipButton(context),
+                Expanded(
+                  child: PageView(
+                    onPageChanged: onChangedFunction,
+                    controller: _pageController,
+                    children: <Widget>[
+                      buildOnboardingPage(context, Constants.imgHandPhonePath, 'Controle seus serviços',
+                          'Tome nota de todos os seus serviços e clientes. Chega de planilhas externas.'),
+                      buildOnboardingPage(context, Constants.imgReportDataPath, 'Acompanhe seu faturamento',
+                          'Veja os detalhes dos seus pagamentos e faturas mensais.'),
+                      buildOnboardingPage(context, Constants.imgHandReportPath, 'Bem-vindo ao Caveo',
+                          'Agora você pode ter toda sua contabilidade na palma da sua mão.'),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 30),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      buildIndicatorRow(),
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          SizedBox(
+                            height: 80,
+                            width: 80,
+                            child: CircularProgressIndicator(
+                              value: 0.35 + currentIndex * 0.33,
+                              backgroundColor: Colors.grey.shade300,
+                              color: ApplicationColors.greenMainButton01,
+                              strokeWidth: 2,
+                            ),
+                          ),
+                          ElevatedButton(
+                            onPressed: () {
+                              nextPage(context);
+                            },
+                            style: ElevatedButton.styleFrom(
+                              shape: const CircleBorder(),
+                              padding: const EdgeInsets.all(20),
+                              backgroundColor: ApplicationColors.greenMainButton01,
+                              foregroundColor: ApplicationColors.greenMainButton02,
+                            ),
+                            child: const Icon(Icons.arrow_forward_ios, color: Colors.white),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                )
+                // GradientButton(
+                //   sizeButtonHeight: 70,
+                //   startColor: Theme.of(context).primaryColor,
+                //   endColor: Theme.of(context).colorScheme.secondary,
+                //   onPressed: () {
+                //     nextPage(context);
+                //   },
+                //   child: const Text('Continuar', style: ApplicationTypography.labelButtonText),
+                // )
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -110,10 +183,7 @@ class OnboardingState extends State<Onboarding> {
     return DefaultScrollView(
       child: Column(
         children: [
-          AspectRatio(
-            aspectRatio: 1.1,
-            child: Image(image: AssetImage(imagePath)),
-          ),
+          SvgPicture.asset(imagePath),
           const Spacer(),
           Padding(
             padding: const EdgeInsets.all(16),
