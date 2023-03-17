@@ -56,12 +56,11 @@ O projeto da Caveo não possui jera push para isso normalmente é utilizado um a
 
 <div align="center">
     <h1>
-        <img  alt="Caveo App" title="App Template" src=".gitlab/push_notification_postman.png"  width=50%/>
+        <img  alt="Caveo App" title="App Template" src=".gitlab/push_notification_postman.png" />
     </h1>
 </div>
 
 
----
 
 ## Deploy iOS
 
