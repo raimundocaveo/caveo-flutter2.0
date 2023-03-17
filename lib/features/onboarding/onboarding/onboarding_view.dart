@@ -18,7 +18,6 @@ abstract class OnboardingViewModelProtocol with ChangeNotifier {
   void didTapNextPage();
 }
 
-// POC Production
 class OnboardingView extends StatelessWidget {
   final OnboardingViewModelProtocol viewModel;
 
