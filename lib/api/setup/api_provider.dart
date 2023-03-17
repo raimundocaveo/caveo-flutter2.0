@@ -36,11 +36,12 @@ class ApiProvider {
     _dio.options.contentType = endpoint.contentType ?? ContentType.json.value;
     _dio.options.responseType = responseType ?? ResponseType.json;
 
-    await _dio.request(endpoint.path, data: endpoint.data).then((response) {
+    try {
+      final response = await _dio.request(endpoint.path, data: endpoint.data);
       success?.call(response.data);
-    }).onError<DioError>((error, stackTrace) {
+    } on DioError catch (error) {
       failure?.call(error);
-    });
+    }
   }
 
   Future<void> get({
@@ -50,12 +51,12 @@ class ApiProvider {
   }) async {
     _dio.options.responseType = ResponseType.bytes;
     _dio.options.followRedirects = false;
-    _dio.options.receiveTimeout = 0;
 
-    await _dio.get(url).then((response) {
+    try {
+      final response = await _dio.get(url);
       success?.call(response.data);
-    }).onError<DioError>((error, stackTrace) {
+    } on DioError catch (error) {
       failure?.call(error);
-    });
+    }
   }
 }

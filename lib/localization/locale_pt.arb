@@ -10,6 +10,7 @@
   "issuer": "Emissor",
   "yesLabel": "Sim",
   "noLabel": "Não",
+  "awaitLabel" : "Aguarde",
   "attentionLabel" : "Atenção",
   "issueInvoiceTitle" : "Emitir Nota Fiscal",
   "errorToOpenDocumentLabel" : "Falha ao abrir documento",

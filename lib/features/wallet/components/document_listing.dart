@@ -11,7 +11,7 @@ class DocumentSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 64,
-      color: const Color(0xFFF8F9FC),
+      color: ApplicationColors.whiteAlpha,
       child: Align(
         alignment: Alignment.centerLeft,
         child: Padding(
