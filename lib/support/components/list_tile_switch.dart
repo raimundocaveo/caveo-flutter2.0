@@ -12,7 +12,6 @@ class ListTileSwitch extends StatelessWidget {
   final bool isLoading;
   final bool switchValue;
   final IconData leadingIcon;
-
   final VoidCallback onTap;
   final void Function(bool?) onChangedSwitch;
 
@@ -40,7 +39,7 @@ class ListTileSwitch extends StatelessWidget {
       value: switchValue,
       key: const Key(Constants.switchWidgetKey),
       onChanged: onChangedSwitch,
-      activeColor: ApplicationColors.greenMainButton02,
+      activeColor: ApplicationColors.baseBlue01,
     );
   }
 
@@ -53,15 +52,15 @@ class ListTileSwitch extends StatelessWidget {
           Icon(
             leadingIcon,
             size: 20,
-            color: ApplicationColors.white,
+            color: ApplicationColors.greyDown,
           ),
         ],
       ),
       title: Text(
         title,
-        style: ApplicationTypography.segoeRegularShadow(
-          16,
-          ApplicationColors.white,
+        style: ApplicationTypography.poppinsSemiBold(
+          14,
+          ApplicationColors.blackColor,
         ),
       ),
       subtitle: InkWell(
@@ -70,16 +69,16 @@ class ListTileSwitch extends StatelessWidget {
           children: [
             Text(
               subtitle,
-              style: ApplicationTypography.segoeRegularShadow(
+              style: ApplicationTypography.poppinsRegular(
                 12,
-                ApplicationColors.lightBlue,
+                ApplicationColors.blackColor,
               ),
             ),
             const SizedBox(width: 8),
             const Icon(
               FontAwesomeIcons.circleInfo,
               size: 12,
-              color: ApplicationColors.white,
+              color: ApplicationColors.blackColor,
             ),
           ],
         ),

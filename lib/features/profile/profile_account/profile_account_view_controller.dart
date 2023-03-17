@@ -7,10 +7,14 @@ import '../../../support/utils/localize.dart';
 import 'profile_account_view.dart';
 
 abstract class ProfileAccountProtocol extends ProfileAccountViewModelProtocol {
-  void getAccount();
   void Function()? onNavigateBack;
   void Function()? onSuccessSaveUserData;
+  void Function()? onTapMoreInformations;
+  void Function()? onSucessStopBilling;
+  void Function(String error)? onFailureStopBilling;
   void Function(String error)? onFailureGetAccount;
+
+  void getAccount();
 }
 
 class ProfileViewController extends StatefulWidget {
@@ -43,6 +47,15 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
         content: error,
         headTitle: l10n.tryAgainLater,
       );
+    };
+
+    widget.viewModel.onTapMoreInformations = () {
+      if (mounted) {
+        showDefaultDialog(
+          content: l10n.disableCompanyLabel,
+          headTitle: l10n.attentionLabel,
+        );
+      }
     };
 
     widget.viewModel.onNavigateBack = () {

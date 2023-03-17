@@ -58,6 +58,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
                 ]),
               ),
               _documentListWidget(viewModels: viewModel.personalDocumentsViewModels),
+              const SliverToBoxAdapter(child: SizedBox(height: 90)),
             ],
           );
         },

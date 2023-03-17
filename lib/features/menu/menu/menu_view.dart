@@ -6,7 +6,6 @@ import '../../../shared/utils/gradients.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/localize.dart';
-import '../components/list_tile_switch.dart';
 import '../components/menu_item.dart';
 
 abstract class MenuViewModelProtocol with ChangeNotifier {
@@ -15,9 +14,7 @@ abstract class MenuViewModelProtocol with ChangeNotifier {
   String get userPhotoUrl;
   String get userName;
   String get crmNumber;
-  bool get switchValue;
   String get cnpjNumber;
-  bool get isLoadingSwitch;
 
   void didTapSign();
   void didTapBank();
@@ -28,8 +25,6 @@ abstract class MenuViewModelProtocol with ChangeNotifier {
   void didTapCustomers();
   void didTapCompanyWallet();
   void didTapSendDocuments();
-  void didTapMoreInformations();
-  void didTapSwitch(bool? state);
   void didTapCompanyRegistration();
 }
 
@@ -72,7 +67,6 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                   SliverToBoxAdapter(
                     child: Column(
                       children: [
-                        _companySwitchWidget(),
                         const Divider(),
                         MenuItem(
                           label: _l10n.myAccountTitle,
@@ -128,20 +122,6 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
           ),
         ),
       ),
-    );
-  }
-
-  Widget _companySwitchWidget() {
-    if (viewModel.hasNotCompany) return const SizedBox.shrink();
-
-    return ListTileSwitch(
-      isLoading: viewModel.isLoadingSwitch,
-      leadingIcon: FontAwesomeIcons.userGear,
-      title: _l10n.isThecompanyActiveInputTitle,
-      subtitle: _l10n.clickForInformationMessage,
-      onTap: viewModel.didTapMoreInformations,
-      switchValue: viewModel.switchValue,
-      onChangedSwitch: viewModel.didTapSwitch,
     );
   }
 }

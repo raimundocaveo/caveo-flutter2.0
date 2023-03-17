@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../../shared/components/detail_row.dart';
 import '../../../shared/components/gradient_button.dart';
 import '../../../support/components/default_scaffold.dart';
+import '../../../support/components/list_tile_switch.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
@@ -12,29 +14,37 @@ import '../../../support/utils/localize.dart';
 import '../components/text_field_visible.dart';
 
 abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
-  String get crm;
-  String get name;
-  String get email;
-  String get phone;
   bool get isLoading;
   bool get isEditMode;
-  String? get errorTextCrm;
+  bool get hasNotCompany;
+  bool get isLoadingSwitch;
+  bool get switchValue;
+
+  String get crm;
+  String get email;
+  String get name;
+  String get phone;
   String get documentNumber;
   String get enterpriseName;
+  String? get errorTextCrm;
   String? get errorTextPhone;
+
   MaskTextInputFormatter get formatterPhone;
 
   void updateAllData();
   void didTapEditProfile();
+  void didTapMoreInformations();
+  void didTapSwitch(bool? state);
   Future<bool> didTapNavigatePrevious();
   void updateCRMNumber(String newValueCRM);
   void updatePhoneNumber(String newValuePhone);
 }
 
 class ProfileAccountView extends StatelessWidget {
+  final l10n = Localize.instance.l10n;
   final ProfileAccountViewModelProtocol viewModel;
 
-  const ProfileAccountView({super.key, required this.viewModel});
+  ProfileAccountView({super.key, required this.viewModel});
 
   Widget get visibleButtonSaveWidget {
     final l10n = Localize.instance.l10n;
@@ -56,8 +66,6 @@ class ProfileAccountView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = Localize.instance.l10n;
-
     return WillPopScope(
       onWillPop: viewModel.didTapNavigatePrevious,
       child: AnimatedBuilder(
@@ -79,6 +87,9 @@ class ProfileAccountView extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: ListView(
                     children: [
+                      const SizedBox(height: 12),
+                      _companySwitchWidget(),
+                      const Divider(),
                       const SizedBox(height: 12),
                       Text(
                         l10n.personalDataLabel,
@@ -155,5 +166,19 @@ class ProfileAccountView extends StatelessWidget {
 
   Widget _closeEditFieldWidget(bool isCloseField) {
     return isCloseField ? const Icon(Icons.close) : const Icon(Icons.edit);
+  }
+
+  Widget _companySwitchWidget() {
+    if (viewModel.hasNotCompany) return const SizedBox.shrink();
+
+    return ListTileSwitch(
+      isLoading: viewModel.isLoadingSwitch,
+      leadingIcon: FontAwesomeIcons.userGear,
+      title: l10n.isThecompanyActiveInputTitle,
+      subtitle: l10n.clickForInformationMessage,
+      onTap: viewModel.didTapMoreInformations,
+      switchValue: viewModel.switchValue,
+      onChangedSwitch: viewModel.didTapSwitch,
+    ).placeholder(isLoading: viewModel.isLoading);
   }
 }

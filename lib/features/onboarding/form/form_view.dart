@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+import '../../../support/styles/application_colors.dart';
+import '../../../support/styles/application_typography.dart';
+import '../../../support/utils/constants.dart';
+import '../components/answer_input/answer_input_view.dart';
+import '../components/rounded_button.dart';
+
+abstract class FormViewModelProtocol with ChangeNotifier {
+  String get kind;
+  String get title;
+  String get description;
+  String get labelButton;
+  bool get isDisabledButton;
+  double get progressFormValue;
+  AnswerInputViewModelProtocol get answerInputViewModel;
+
+  void didTapNextFormStep();
+  void didTapPreviousFormStep();
+}
+
+class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget {
+  final ViewModel viewModel;
+
+  const FormView({super.key, required this.viewModel});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            onPressed: viewModel.didTapPreviousFormStep,
+            icon: SvgPicture.asset(
+              height: 60,
+              Constants.icArrowLeftPath,
+            ),
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 320,
+                    height: 5,
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.all(Radius.circular(10)),
+                      child: AnimatedBuilder(
+                        animation: viewModel,
+                        builder: (_, __) {
+                          return LinearProgressIndicator(
+                            value: viewModel.progressFormValue,
+                            color: ApplicationColors.blue,
+                            backgroundColor: ApplicationColors.lightGrey03,
+                          );
+                        },
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
+        body: CustomScrollView(
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: SafeArea(
+                  child: AnimatedBuilder(
+                    animation: viewModel,
+                    builder: (_, __) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const SizedBox(height: 20),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  viewModel.title,
+                                  style: ApplicationTypography.segoeSemiBold(18, ApplicationColors.darkGrey),
+                                ),
+                                const SizedBox(height: 20),
+                                _descriptionFieldWidget(),
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 400),
+                                  child: AnswerInputView(
+                                    fieldKind: viewModel.kind,
+                                    viewModel: viewModel.answerInputViewModel,
+                                  ),
+                                ),
+                                const SizedBox(height: 50),
+                              ],
+                            ),
+                          ),
+                          RoundedButton(
+                            label: viewModel.labelButton,
+                            onTap: viewModel.didTapNextFormStep,
+                            isDisabled: viewModel.isDisabledButton,
+                          ),
+                          const SizedBox(height: 20)
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ),
+            )
+          ],
+        ));
+  }
+
+  Widget _descriptionFieldWidget() {
+    if (viewModel.description.isEmpty) return const SizedBox.shrink();
+
+    return Column(
+      children: [
+        Text(
+          viewModel.description,
+          style: ApplicationTypography.segoeSemiBold(14, ApplicationColors.grey),
+        ),
+        const SizedBox(height: 36),
+      ],
+    );
+  }
+}

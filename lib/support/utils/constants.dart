@@ -74,6 +74,7 @@ class Constants {
   static const String icArrowDownPath = '$_svgImagesPath/ic_arrow_down.svg';
   static const String icImageThumbPath = '$_svgImagesPath/ic_image_thumb.svg';
   static const String icPdfThumbPath = '$_svgImagesPath/ic_pdf_thumb.svg';
+  static const String icArrowLeftPath = '$_svgImagesPath/ic_arrow_left.svg';
 
   static const String icDocumentsSafePath = '$_svgImagesPath/ic_documents_safe.svg';
   static const String imCardPath = '$_pngImagesPath/ic_credit_card.png';
@@ -84,9 +85,17 @@ class Constants {
 
   static const String icSheetMoneyPath = '$_svgImagesPath/ic_sheet_money.svg';
   static const String icSheetPercentPath = '$_svgImagesPath/ic_sheet_percent.svg';
+  static const String icCaveoPath = '$_svgImagesPath/ic_caveo.svg';
+  static const String icHandBagPath = '$_svgImagesPath/ic_hand_bag.svg';
+  static const String icSmilePath = '$_svgImagesPath/ic_smile.svg';
+  static const String icCardPath = '$_svgImagesPath/ic_card.svg';
+
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';
   static const pdfExtension = 'pdf';
+
+  static const endFormPosition = 'end';
+  static const maxBytesLenghtFile = 2000000;
 
   //KEYS
   static final keyValue = kDebugMode ? UniqueKey() : null;

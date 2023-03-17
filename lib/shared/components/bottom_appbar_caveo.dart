@@ -55,7 +55,7 @@ class BottomAppBarCaveo extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.only(bottom: 12.0),
               child: Text(
-                'Cadastrar',
+                'Atalho',
                 textAlign: TextAlign.center,
                 style: ApplicationTypography.labelBottomBar,
               ),

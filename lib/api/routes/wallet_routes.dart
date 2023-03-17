@@ -1,9 +1,12 @@
+import '../../models/file_request.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
 abstract class WalletRoutesProtocol {
   void getDocuments({required String enterpriseId, Success? success, Failure? failure});
   void getLinkTemporary({required int id, Success? success, Failure? failure});
+  void deleteDocument({required String id, Success? success, Failure? failure});
+  void saveDocument({Success? success, Failure? failure, required FileRequest file});
 }
 
 class WalletRoutes extends WalletRoutesProtocol {
@@ -25,6 +28,27 @@ class WalletRoutes extends WalletRoutesProtocol {
     final endpoint = Endpoint(
       path: '/carteira-de-documentos/gerar-link-publico/$id',
       method: Method.get,
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void saveDocument({Success? success, Failure? failure, required FileRequest file}) {
+    final endpoint = Endpoint(
+      path: '/carteira-de-documentos',
+      method: Method.post,
+      data: file.toMap(),
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void deleteDocument({required String id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      path: '/carteira-de-documentos/$id',
+      method: Method.delete,
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

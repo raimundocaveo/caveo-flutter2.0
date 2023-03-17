@@ -1,15 +1,75 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../api/routes/onboarding_routes.dart';
 import '../../shared/models/myself_model.dart';
+import '../../support/utils/document_picker.dart';
+import 'documents_send/document_send_view_controller.dart';
+import 'documents_send/document_send_view_model.dart';
+import 'finished/finished_view_controller.dart';
+import 'finished/finished_view_model.dart';
+import 'form/form_view_controller.dart';
+import 'form/form_view_model.dart';
+import 'models/form_arguments.dart';
 import 'onboarding/onboarding_view_controller.dart';
 import 'onboarding/onboarding_view_model.dart';
+import 'use_cases/get_current_form_use_case.dart';
+import 'use_cases/get_new_form_use_case.dart';
+import 'use_cases/save_file_use_case.dart';
+import 'use_cases/save_form_use_case.dart';
 
 class OnboardingFactory {
   static const String onboardingRoute = '/onboarding';
+  static const String documentSendRoute = '/document_send';
+  static const String finishedRoute = '/finished';
+  static const String formRoute = '/onboarding_form';
 
   static StatefulWidget onboarding({required Myself user}) {
     final viewModel = OnboardingViewModel(user: user);
 
     return OnboardingViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget documentSend({required Myself profile}) {
+    final routes = OnboardingRoutes();
+    final getFormUseCase = GetNewFormUseCase(routes: routes);
+    final getCurrentFormUseCase = GetCurrentFormUseCase(routes: routes);
+
+    final viewModel = DocumentSendViewModel(
+      profile: profile,
+      getNewFormUseCase: getFormUseCase,
+      getCurrentFormUseCase: getCurrentFormUseCase,
+    );
+
+    final key = kDebugMode ? UniqueKey() : null;
+
+    return DocumentSendViewController(key: key, viewModel: viewModel);
+  }
+
+  static StatefulWidget finished() {
+    final viewModel = FinishedViewModel();
+
+    final key = kDebugMode ? UniqueKey() : null;
+
+    return FinishedViewController(key: key, viewModel: viewModel);
+  }
+
+  static StatefulWidget form({required FormArguments formArguments}) {
+    final routes = OnboardingRoutes();
+    final documentPicker = DocumentPicker();
+    final saveFormUseCase = SaveFormUseCase(routes: routes);
+    final saveFileUseCase = SaveFileUseCase(routes: routes);
+
+    final viewModel = FormViewModel(
+      data: formArguments.form,
+      documentPicker: documentPicker,
+      profile: formArguments.profile,
+      saveFileUseCase: saveFileUseCase,
+      saveFormUseCase: saveFormUseCase,
+    );
+
+    final key = kDebugMode ? UniqueKey() : null;
+
+    return FormViewController(key: key, viewModel: viewModel);
   }
 }

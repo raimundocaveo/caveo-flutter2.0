@@ -32,6 +32,7 @@ import '../forms/empresa/empresa_form.dart';
 import '../servicos/servicos_main.dart';
 
 class MainView extends StatefulWidget {
+  static const String route = '/home';
   const MainView({super.key});
 
   @override
@@ -317,8 +318,9 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   void _goToOnboarding() {
+    Navigator.pushNamed(context, OnboardingFactory.documentSendRoute);
     data.then((user) {
-      Navigator.pushNamed(context, OnboardingFactory.onboardingRoute, arguments: user).then((hasDocumentInbox) {
+      Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: user).then((hasDocumentInbox) {
         if (hasDocumentInbox as bool) {
           setState(() {
             _hasDocuments = false;
