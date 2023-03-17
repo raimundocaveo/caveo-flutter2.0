@@ -4,21 +4,21 @@
     </h1>
 </div>
 
-## Informações
+## Informações:
+>
+>**iOS**
+>
+>- RVM
+>- Swift 5
+>- iOS >= 13
+>- Fastlane
+>
+>**Android**
+>
+>- Min SDK version: 19
+>- Target SDK version: 33
 
-**iOS**
-
-- RVM
-- Swift 5
-- iOS >= 13
-- Fastlane
-
-**Android**
-
-- Min SDK version: 19
-- Target SDK version: 33
-
->## Acessos:
+## Acessos:
 >   
 > **Firebase**
 >
@@ -50,7 +50,6 @@ A Caveo atualmente possui duas variávies de ambiente. Uma definida em ```/lib/.
 4. Se for a primeira vez que esta realizando o deploy em sua máquina é necessário instalar os certificados. Para isso basta executar `make install_certificates`
 
 ___
-
 ## Deploy Android
 
 1. Atuamente não estamos utilizando o Fastlane
@@ -59,13 +58,8 @@ ___
 
 3. Com o AppBundle gerado basta inclui-lo manualmente na biblioteca de bundles no [console](https://play.google.com/console/u/0/developers/7672221632036842215/app-list?pli=1) do projeto. 
 
-
-
-
-
-
-
-
+___
+## Preview Caveo
 <p align="center">
-  <img src=".gitlab/home_view.gif" width=20%>
+  <img src=".gitlab/home_view.gif" width=25%>
 </p>
