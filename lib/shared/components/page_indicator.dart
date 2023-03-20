@@ -10,8 +10,8 @@ class PageIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 6,
-      width: positionIndex == currentIndex ? 25 : 8,
+      height: 8,
+      width: positionIndex == currentIndex ? 24 : 8,
       decoration: BoxDecoration(
         color: positionIndex == currentIndex ? ApplicationColors.lightGrey02 : ApplicationColors.lightGrey80,
         borderRadius: BorderRadius.circular(100),
