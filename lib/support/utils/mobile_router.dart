@@ -48,9 +48,7 @@ class MobileRouter {
     SplashViewController.route: (_) => SplashFactory.splash(),
 
     //ONBOARDING
-    OnboardingFactory.onboardingRoute: (context) {
-      return OnboardingFactory.onboarding();
-    },
+    OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
 
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;

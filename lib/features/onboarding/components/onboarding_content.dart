@@ -33,7 +33,7 @@ class OnboardingContent extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
-                Text(description, textAlign: TextAlign.center, style: ApplicationTypography.labelReviews)
+                Text(description, textAlign: TextAlign.center, style: ApplicationTypography.labelReviews,),
               ],
             ),
           ),
