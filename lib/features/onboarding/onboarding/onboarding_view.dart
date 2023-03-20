@@ -60,12 +60,12 @@ class OnboardingView extends StatelessWidget {
                         description: l10n.onboardingFirstDescriptionLabel,
                       ),
                       OnboardingContent(
-                        imagePath: Constants.imgHandPhonePath,
+                        imagePath: Constants.imgReportDataPath,
                         title: l10n.onboardingSecondTitleLabel,
                         description: l10n.onboardingSecondDescriptionLabel,
                       ),
                       OnboardingContent(
-                        imagePath: Constants.imgHandPhonePath,
+                        imagePath: Constants.imgHandReportPath,
                         title: l10n.onboardingThirdTitleLabel,
                         description: l10n.onboardingThirdDescriptionLabel,
                       ),
