@@ -24,8 +24,10 @@ class OnboardingFactory {
   static const String finishedRoute = '/finished';
   static const String formRoute = '/onboarding_form';
 
-  static StatefulWidget onboarding({required Myself user}) {
-    final viewModel = OnboardingViewModel(user: user);
+  static StatefulWidget onboarding() {
+    final pageController = PageController();
+
+    final viewModel = OnboardingViewModel(controller: pageController);
 
     return OnboardingViewController(viewModel: viewModel);
   }

@@ -9,6 +9,8 @@ class Constants {
   static const int maxCharacterTextField = 1000;
   static const int maxMinutesTimer = 5;
   static const String timerLabelStorage = 'failure_letsbank_timer';
+  static const String isFirstAccessKeyStorage = 'is_first_access';
+
   static const String plusSignalLabel = '+';
 
   static const int firstItem = 1;
@@ -50,8 +52,13 @@ class Constants {
   //images
   static const String imgPaymentPath = '$_svgImagesPath/img_payment.svg';
   static const String imgLatePaymentPath = '$_svgImagesPath/img_late_payment.svg';
+  static const String imgHandPhonePath = '$_svgImagesPath/img_hand_phone.svg';
+  static const String imgHandReportPath = '$_svgImagesPath/img_hand_report.svg';
+  static const String imgReportDataPath = '$_svgImagesPath/img_report_data.svg';
+
   static const String imgStatusPaymentPath = '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmptyListPath = 'assets/servico-empty.png';
+
   static const String subscriptionPath = '$_svgImagesPath/subscription.svg';
   static const String icCheckPagePath = '$_svgImagesPath/ic_check_page.svg';
   static const String icTodoPath = '$_svgImagesPath/ic_todo.svg';
