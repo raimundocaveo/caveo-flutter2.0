@@ -8,8 +8,8 @@ class RoundedBottomPath extends CustomClipper<Path> {
 
     final path = Path();
 
-    path.lineTo(0, height);
-    path.quadraticBezierTo(width * 0.5, height - 50, width, height);
+    path.lineTo(0, height - 50);
+    path.quadraticBezierTo(width * 0.5, height + 50, width, height - 50);
     path.lineTo(width, 0);
     path.close();
 
