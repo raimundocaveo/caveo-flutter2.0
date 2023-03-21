@@ -9,7 +9,7 @@ import 'form_view.dart';
 enum FileSource { gallery, camera, documents }
 
 abstract class FormProtocol extends FormViewModelProtocol {
-  void Function()? onTapCloseForm;
+  void Function(String message)? onTapCloseForm;
   void Function()? onTapSelectFile;
   void Function()? onTapPreviousForm;
 
@@ -40,11 +40,11 @@ class _FormViewControllerState extends State<FormViewController> {
   }
 
   void _bind() {
-    widget.viewModel.onTapCloseForm = () {
+    widget.viewModel.onTapCloseForm = (message) {
       final storage = Provider.of<StorageService>(context, listen: false);
 
       storage.setValue(key: 'document_collected', value: true);
-      Navigator.pushReplacementNamed(context, OnboardingFactory.finishedRoute);
+      Navigator.pushReplacementNamed(context, OnboardingFactory.finishedRoute, arguments: message);
     };
 
     widget.viewModel.onTapSelectFile = () {

@@ -9,6 +9,8 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
 abstract class FinishedViewModelProtocol {
+  String get finishedMessage;
+
   void didTapCompletedForm();
 }
 
@@ -47,7 +49,7 @@ class FinishedView extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
                     Text(
-                      l10n.finishedDocumentMessage,
+                      viewModel.finishedMessage,
                       style: ApplicationTypography.poppinsSemiBold(
                         16,
                         ApplicationColors.blueCircleAvatar,
