@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../features/session/session_factory.dart';
 import '../providers/home_app_provider.dart';
-import '../screens/auth/login.dart';
 import '../screens/bank/bank_view.dart';
 import '../services/auth_service.dart';
 import '../services/bank_data_service.dart';
@@ -24,7 +24,7 @@ class CheckFunctions {
     if (!auth) {
       await authService.logout();
       homeAppProvider.resetTaxesCounter();
-      await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
+      await Navigator.pushNamedAndRemoveUntil(context, SessionFactory.signInRoute, (route) => false);
     }
   }
 

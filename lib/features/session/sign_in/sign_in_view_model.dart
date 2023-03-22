@@ -1,0 +1,145 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
+import '../../../shared/services/storage_service.dart';
+import '../../../support/extensions/string_validations.dart';
+import '../../../support/utils/local_auth_manager.dart';
+import '../models/sign_in_request.dart';
+import '../use_cases/sign_in_use_case.dart';
+import 'sign_in_view_controller.dart';
+
+class SignInViewModel extends SignInProtocol {
+  /// Private Properties
+  String _email = '';
+  String _password = '';
+  bool _isLoading = false;
+  bool _isObscurePassword = true;
+
+  String? _emailErrorText;
+  String? _passwordErrorText;
+
+  final Localization l10n;
+  final StorageService storageService;
+  final SignInUseCaseProtocol signInUseCase;
+
+  SignInViewModel({
+    required this.storageService,
+    required this.signInUseCase,
+    required this.l10n,
+  });
+
+  @override
+  String? get emailErrorText => _emailErrorText;
+
+  @override
+  bool get hasKeyboard => verifyKeyboard?.call() ?? false;
+
+  @override
+  bool get isLoading => _isLoading;
+
+  @override
+  bool get isObscurePassword => _isObscurePassword;
+
+  @override
+  String? get passwordErrorText => _passwordErrorText;
+
+  @override
+  double get heightAnimatedContainer => hasKeyboard ? 140 : 420;
+
+  @override
+  void didTapPasswordRecovery() {
+    onTapPasswordRecovery?.call();
+  }
+
+  @override
+  void updateEmail(String email) {
+    _email = email;
+  }
+
+  @override
+  void uptadePassword(String password) {
+    _password = password;
+  }
+
+  @override
+  void didTapShowPassword() {
+    _isObscurePassword = !_isObscurePassword;
+    notifyListeners();
+  }
+
+  @override
+  void didTapSignIn() {
+    if (_validationSignIn) return;
+    _changeLoading(true);
+
+    final signInRequest = SignInRequest(email: _email, password: _password);
+
+    signInUseCase.execute(
+      request: signInRequest,
+      success: (token, hasResetPassword) {
+        onSaveToken?.call(token);
+
+        if (hasResetPassword) {
+          onTapResetPassword?.call();
+        } else {
+          onSuccessSignIn?.call();
+          saveCredentials();
+        }
+      },
+      failure: (error, hasSubscription) {
+        _changeLoading(false);
+
+        if (!hasSubscription) {
+          onTapSubscription?.call();
+        } else {
+          onFailureSignIn?.call(error.description);
+        }
+      },
+    );
+  }
+
+  Future<void> saveCredentials() async {
+    await storageService.setSecureValue(key: 'email', value: _email);
+    await storageService.setSecureValue(key: 'password', value: _password);
+  }
+
+  @override
+  Future<void> loginWithBiometry() async {
+    _email = await storageService.getSecureValue(key: 'email') ?? '';
+    _password = await storageService.getSecureValue(key: 'password') ?? '';
+
+    if (_password.isNotEmpty && _email.isNotEmpty) {
+      await _verifyCredentialsSaved();
+    }
+  }
+
+  Future<void> _verifyCredentialsSaved() async {
+    if (await LocalAuthManager.instance.authenticate()) {
+      didTapSignIn();
+    }
+  }
+
+  bool get _validationSignIn {
+    _emailErrorText = _getErrorTextFromEmail();
+    _passwordErrorText = _getErrorTextFromPassword();
+
+    final formError = [_emailErrorText ?? '', _passwordErrorText ?? ''].join();
+
+    notifyListeners();
+
+    return formError.isNotEmpty;
+  }
+
+  String? _getErrorTextFromEmail() {
+    if (_email.trim().isEmpty) return 'Informe um e-mail';
+    if (!_email.trim().isEmail) return 'E-mail inválido ';
+  }
+
+  String? _getErrorTextFromPassword() {
+    if (_password.trim().isEmpty) return 'Informe uma senha';
+  }
+
+  void _changeLoading(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
+}
