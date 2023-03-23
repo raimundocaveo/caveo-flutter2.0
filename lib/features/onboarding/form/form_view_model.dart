@@ -115,7 +115,7 @@ class FormViewModel extends FormProtocol implements AnswerInputViewModelDelegate
       if (nextQuestion == 'end') {
         data.currentQuestion = 'end';
         _saveForm();
-        onTapCloseForm?.call();
+        onTapCloseForm?.call(_currentStep?.feedback ?? '');
         return;
       }
 

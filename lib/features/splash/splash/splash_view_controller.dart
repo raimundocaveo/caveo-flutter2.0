@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../shared/screens/auth/login.dart';
 import '../../../shared/screens/home/main_view.dart';
 import '../../../support/components/update_dialog.dart';
-import '../../onboarding/onboarding_factory.dart';
 import 'splash_view.dart';
 import 'splash_view_model.dart';
 
@@ -41,7 +40,6 @@ class _SplashViewControllerState extends State<SplashViewController> {
     widget.viewModel.onSuccessVerifyAppState = (appState) {
       switch (appState) {
         case AppState.isFirstAccess:
-          Navigator.pushReplacementNamed(context, OnboardingFactory.onboardingRoute);
           break;
         case AppState.needToSignIn:
           _pushReplacementTo(const Login());
