@@ -104,16 +104,18 @@ class SignInViewModel extends SignInProtocol {
 
   @override
   Future<void> loginWithBiometry() async {
-    _email = await storageService.getSecureValue(key: 'email') ?? '';
-    _password = await storageService.getSecureValue(key: 'password') ?? '';
+    final cachedEmail = await storageService.getSecureValue(key: 'email') ?? '';
+    final cachedPassword = await storageService.getSecureValue(key: 'password') ?? '';
 
-    if (_password.isNotEmpty && _email.isNotEmpty) {
-      await _verifyCredentialsSaved();
+    if (cachedPassword.isNotEmpty && cachedEmail.isNotEmpty) {
+      await _verifyCredentialsSaved(email: cachedEmail, password: cachedPassword);
     }
   }
 
-  Future<void> _verifyCredentialsSaved() async {
+  Future<void> _verifyCredentialsSaved({required String email, required String password}) async {
     if (await LocalAuthManager.instance.authenticate()) {
+      _email = email;
+      _password = password;
       didTapSignIn();
     }
   }

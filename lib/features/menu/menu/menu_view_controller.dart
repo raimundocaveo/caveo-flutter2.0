@@ -161,6 +161,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
     final authService = Provider.of<AuthService>(context, listen: false);
     final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
 
+    authService.removeCredentials();
     authService.logout().whenComplete(() {
       homeAppProvider.resetTaxesCounter();
       final predicate = ModalRoute.withName('/');

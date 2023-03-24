@@ -175,6 +175,11 @@ class AuthService {
     await storageService.setSecureValue(key: 'password', value: password);
   }
 
+  Future<void> removeCredentials() async {
+    await storageService.deleteSecureValue(key: 'email');
+    await storageService.deleteSecureValue(key: 'password');
+  }
+
   Future<void> saveAcceptedTermsOfUse() async {
     final token = await AuthService.accessToken();
     final accessToken = 'Bearer $token';

@@ -63,7 +63,7 @@ class SignInView extends StatelessWidget {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 24),
                       Text(
                         'E-mail',
                         style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
