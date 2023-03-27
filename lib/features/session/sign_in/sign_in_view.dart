@@ -7,13 +7,13 @@ import '../../../support/components/custom_painter/rounded_bottom_path.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
 import '../components/rounded_text_input.dart';
 
 abstract class SignInViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get hasKeyboard;
   bool get isObscurePassword;
-  double get heightAnimatedContainer;
   String? get emailErrorText;
   String? get passwordErrorText;
 
@@ -31,6 +31,8 @@ class SignInView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -40,7 +42,7 @@ class SignInView extends StatelessWidget {
                 ClipPath(
                   clipper: RoundedBottomPath(),
                   child: AnimatedContainer(
-                    height: viewModel.heightAnimatedContainer,
+                    height: viewModel.hasKeyboard ? 140 : 420,
                     duration: const Duration(milliseconds: 200),
                     child: _selectAnimatedContainerChild(),
                   ),
@@ -65,14 +67,14 @@ class SignInView extends StatelessWidget {
                     children: [
                       const SizedBox(height: 24),
                       Text(
-                        'E-mail',
+                        l10n.emailInputTitle,
                         style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
                       ),
                       const SizedBox(height: 8),
                       RoundedTextInput(
                         onChange: viewModel.updateEmail,
                         errorText: viewModel.emailErrorText,
-                        hintText: 'exemplo@mail.com',
+                        hintText: l10n.signInEmailInputHint,
                         suffixIcon: const Icon(
                           FontAwesomeIcons.at,
                           size: 16,
@@ -82,13 +84,13 @@ class SignInView extends StatelessWidget {
                       ),
                       const SizedBox(height: 24),
                       Text(
-                        'Senha',
+                        l10n.signInPasswordLabel,
                         style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
                       ),
                       const SizedBox(height: 8),
                       RoundedTextInput(
                         errorText: viewModel.passwordErrorText,
-                        hintText: 'Digite sua senha',
+                        hintText: l10n.signInPasswordInputHint,
                         onChange: viewModel.uptadePassword,
                         obscureText: viewModel.isObscurePassword,
                         onPressedIcon: viewModel.didTapShowPassword,
@@ -126,7 +128,7 @@ class SignInView extends StatelessWidget {
                           width: double.maxFinite,
                           child: Center(
                             child: Text(
-                              'Esqueceu sua senha?',
+                              l10n.signInForgotYourPasswordInputHelper,
                               style: ApplicationTypography.poppinsSemiBold(
                                 12,
                                 ApplicationColors.lightGrey01,
@@ -155,7 +157,7 @@ class SignInView extends StatelessWidget {
     }
 
     return Text(
-      'Entrar',
+      Localize.instance.l10n.signInEnterLabel,
       style: ApplicationTypography.poppinsSemiBold(
         16,
         ApplicationColors.white,

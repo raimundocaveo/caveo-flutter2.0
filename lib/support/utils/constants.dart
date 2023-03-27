@@ -10,6 +10,8 @@ class Constants {
   static const int maxMinutesTimer = 5;
   static const String timerLabelStorage = 'failure_letsbank_timer';
   static const String isFirstAccessKeyStorage = 'is_first_access';
+  static const String emailKeyStorage = 'email';
+  static const String passwordKeyStorage = 'password';
 
   static const String plusSignalLabel = '+';
 
