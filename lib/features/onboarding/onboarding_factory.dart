@@ -48,8 +48,8 @@ class OnboardingFactory {
     return DocumentSendViewController(key: key, viewModel: viewModel);
   }
 
-  static StatefulWidget finished() {
-    final viewModel = FinishedViewModel();
+  static StatefulWidget finished({required String message}) {
+    final viewModel = FinishedViewModel(message: message);
 
     final key = kDebugMode ? UniqueKey() : null;
 

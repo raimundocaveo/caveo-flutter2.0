@@ -15,18 +15,16 @@ import '../../subscription/subscription_view_controller.dart';
 import 'sign_in_view.dart';
 
 abstract class SignInProtocol extends SignInViewModelProtocol {
+  bool Function()? verifyKeyboard;
   void Function()? onSuccessSignIn;
   void Function()? onTapSubscription;
   void Function()? onTapResetPassword;
   void Function()? onTapPasswordRecovery;
   void Function()? showLoginWithBiometry;
-
   void Function(String token)? onSaveToken;
   void Function(String message)? onFailureSignIn;
 
-  bool Function()? verifyKeyboard;
-
-  void loginWithBiometry();
+  void verifySavedCredentials();
 }
 
 class SignInViewController extends StatefulWidget {
@@ -46,7 +44,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
     super.initState();
     _bind();
     if (!kDebugMode) {
-      widget.viewModel.loginWithBiometry();
+      widget.viewModel.verifySavedCredentials();
     }
   }
 
@@ -99,6 +97,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
     };
   }
 
+  //TODO : Ajustar esse método legado
   Future<void> sendPropertiesUserMixpanel() async {
     final authService = Provider.of<AuthService>(context, listen: false);
     final userData = await authService.myself();

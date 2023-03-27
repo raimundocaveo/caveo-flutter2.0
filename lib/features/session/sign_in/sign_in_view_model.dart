@@ -2,6 +2,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/string_validations.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/local_auth_manager.dart';
 import '../models/sign_in_request.dart';
 import '../use_cases/sign_in_use_case.dart';
@@ -11,20 +12,20 @@ class SignInViewModel extends SignInProtocol {
   /// Private Properties
   String _email = '';
   String _password = '';
-  bool _isLoading = false;
-  bool _isObscurePassword = true;
-
   String? _emailErrorText;
   String? _passwordErrorText;
+
+  bool _isLoading = false;
+  bool _isObscurePassword = true;
 
   final Localization l10n;
   final StorageService storageService;
   final SignInUseCaseProtocol signInUseCase;
 
   SignInViewModel({
-    required this.storageService,
-    required this.signInUseCase,
     required this.l10n,
+    required this.signInUseCase,
+    required this.storageService,
   });
 
   @override
@@ -41,9 +42,6 @@ class SignInViewModel extends SignInProtocol {
 
   @override
   String? get passwordErrorText => _passwordErrorText;
-
-  @override
-  double get heightAnimatedContainer => hasKeyboard ? 140 : 420;
 
   @override
   void didTapPasswordRecovery() {
@@ -82,7 +80,7 @@ class SignInViewModel extends SignInProtocol {
           onTapResetPassword?.call();
         } else {
           onSuccessSignIn?.call();
-          saveCredentials();
+          _saveCredentials();
         }
       },
       failure: (error, hasSubscription) {
@@ -97,29 +95,17 @@ class SignInViewModel extends SignInProtocol {
     );
   }
 
-  Future<void> saveCredentials() async {
-    await storageService.setSecureValue(key: 'email', value: _email);
-    await storageService.setSecureValue(key: 'password', value: _password);
-  }
-
   @override
-  Future<void> loginWithBiometry() async {
-    final cachedEmail = await storageService.getSecureValue(key: 'email') ?? '';
-    final cachedPassword = await storageService.getSecureValue(key: 'password') ?? '';
+  Future<void> verifySavedCredentials() async {
+    final cachedEmail = await storageService.getSecureValue(key: Constants.emailKeyStorage) ?? '';
+    final cachedPassword = await storageService.getSecureValue(key: Constants.passwordKeyStorage) ?? '';
 
     if (cachedPassword.isNotEmpty && cachedEmail.isNotEmpty) {
-      await _verifyCredentialsSaved(email: cachedEmail, password: cachedPassword);
+      await _loginWithBiometry(email: cachedEmail, password: cachedPassword);
     }
   }
 
-  Future<void> _verifyCredentialsSaved({required String email, required String password}) async {
-    if (await LocalAuthManager.instance.authenticate()) {
-      _email = email;
-      _password = password;
-      didTapSignIn();
-    }
-  }
-
+  //Private Getters
   bool get _validationSignIn {
     _emailErrorText = _getErrorTextFromEmail();
     _passwordErrorText = _getErrorTextFromPassword();
@@ -131,13 +117,27 @@ class SignInViewModel extends SignInProtocol {
     return formError.isNotEmpty;
   }
 
+  // Private Functions
+  Future<void> _loginWithBiometry({required String email, required String password}) async {
+    if (await LocalAuthManager.instance.authenticate()) {
+      _email = email;
+      _password = password;
+      didTapSignIn();
+    }
+  }
+
+  Future<void> _saveCredentials() async {
+    await storageService.setSecureValue(key: Constants.emailKeyStorage, value: _email);
+    await storageService.setSecureValue(key: Constants.passwordKeyStorage, value: _password);
+  }
+
   String? _getErrorTextFromEmail() {
-    if (_email.trim().isEmpty) return 'Informe um e-mail';
-    if (!_email.trim().isEmail) return 'E-mail inválido ';
+    if (_email.trim().isEmpty) return l10n.signInEmptyEmailInputError;
+    if (!_email.trim().isEmail) return l10n.signInInvalidEmailInputError;
   }
 
   String? _getErrorTextFromPassword() {
-    if (_password.trim().isEmpty) return 'Informe uma senha';
+    if (_password.trim().isEmpty) return l10n.signInEmptyPasswordInputError;
   }
 
   void _changeLoading(bool isLoading) {

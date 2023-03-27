@@ -9,7 +9,7 @@ class RoundedTextInput extends StatelessWidget {
   final String? errorText;
   final bool? obscureText;
   final VoidCallback onPressedIcon;
-  final void Function(String value) onChange;
+  final void Function(String text) onChange;
 
   const RoundedTextInput({
     super.key,
@@ -32,8 +32,12 @@ class RoundedTextInput extends StatelessWidget {
           ApplicationColors.grey,
         ),
         decoration: InputDecoration(
+          hintText: hintText,
+          errorText: errorText,
+          suffixIcon: suffixIcon,
           hintStyle: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightGrey),
           errorStyle: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightRed),
+          labelStyle: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightGrey),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(24),
             borderSide: BorderSide(color: ApplicationColors.grey.withOpacity(0.1), width: 1.5),
@@ -50,13 +54,6 @@ class RoundedTextInput extends StatelessWidget {
             borderRadius: BorderRadius.circular(24),
             borderSide: const BorderSide(color: ApplicationColors.lightGrey02, width: 1.5),
           ),
-          hintText: hintText,
-          labelStyle: ApplicationTypography.poppinsMedium(
-            14,
-            ApplicationColors.lightGrey,
-          ),
-          errorText: errorText,
-          suffixIcon: suffixIcon,
         ),
       ),
     );
