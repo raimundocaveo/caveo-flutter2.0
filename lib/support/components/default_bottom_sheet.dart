@@ -6,6 +6,7 @@ import '../../shared/components/rounded_button.dart';
 import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
 import '../utils/localize.dart';
+import 'custom_painter/rounded_bottom_path.dart';
 
 class DefaultBottomSheet extends StatelessWidget {
   final String title;
@@ -42,8 +43,10 @@ class DefaultBottomSheet extends StatelessWidget {
     if (onTapConfirmButton == null) return Container();
 
     return RoundedButton(
-      label: confirmButtonLabel ?? l10n.confirm,
+      flat: true,
       onPressed: onTapConfirmButton,
+      label: confirmButtonLabel ?? l10n.confirm,
+      flatColor: ApplicationColors.greenMainButton01,
     );
   }
 
@@ -56,35 +59,66 @@ class DefaultBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return ClipRRect(
+      borderRadius: const BorderRadius.only(
+        topLeft: Radius.circular(16),
+        topRight: Radius.circular(16),
+      ),
+      child: Container(
+        color: ApplicationColors.lightGrey03,
+        child: Stack(
+          alignment: Alignment.topCenter,
           children: [
-            const SizedBox(height: 12),
-            _selectIcon,
-            const SizedBox(height: 16),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: ApplicationTypography.poppinsMediumDarkGray(18),
+            ClipPath(
+              clipper: RoundedBottomPath(),
+              child: Container(
+                height: 160,
+                color: ApplicationColors.white,
+              ),
             ),
-            const SizedBox(height: 16),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: ApplicationTypography.poppinsMediumLightGray02(14),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 40),
+                  _selectIcon,
+                  const SizedBox(height: 60),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: ApplicationTypography.poppinsMediumDarkGray(18),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: ApplicationTypography.poppinsMediumLightGray02(14),
+                  ),
+                  const SizedBox(height: 24),
+                  _mainButton(l10n),
+                  const SizedBox(height: 16),
+                  InkWell(
+                    onTap: onTapCancelButton,
+                    child: SizedBox(
+                      height: 50,
+                      width: double.maxFinite,
+                      child: Center(
+                        child: Text(
+                          l10n.cancel,
+                          style: ApplicationTypography.poppinsSemiBold(
+                            14,
+                            ApplicationColors.lightGrey01,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                ],
+              ),
             ),
-            const SizedBox(height: 12),
-            _mainButton(l10n),
-            const SizedBox(height: 16),
-            OutlinedButton(
-              onPressed: onTapCancelButton,
-              child: Text(l10n.cancel),
-            ),
-            const SizedBox(height: 24),
           ],
         ),
       ),

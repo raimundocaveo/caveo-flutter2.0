@@ -18,14 +18,17 @@ class ExtractReview extends StatelessWidget {
       children: items.map(
         (item) {
           return ListTile(
-            leading: SvgPicture.asset(item.iconPath),
+            leading: SvgPicture.asset(
+              item.iconPath,
+              color: ApplicationColors.grey,
+            ),
             title: Text(
               item.typeDecription(Localize.instance.l10n),
-              style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGrey),
+              style: ApplicationTypography.poppinsRegular(14, ApplicationColors.grey),
             ),
             trailing: Text(
               item.value.toMoney(),
-              style: ApplicationTypography.poppinsRegular(14, ApplicationColors.darkGrey),
+              style: ApplicationTypography.poppinsRegular(14, ApplicationColors.grey),
             ),
           );
         },

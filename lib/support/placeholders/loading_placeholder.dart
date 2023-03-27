@@ -24,7 +24,7 @@ class LoadingPlaceholder extends StatelessWidget {
     return Center(
       child: LoadingAnimationWidget.inkDrop(
         size: 40,
-        color: color ?? ApplicationColors.baseBlue01,
+        color: color ?? ApplicationColors.blueHight,
       ),
     );
   }

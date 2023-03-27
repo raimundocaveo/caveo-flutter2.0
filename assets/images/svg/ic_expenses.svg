@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
-  <g id="Grupo_1401" data-name="Grupo 1401" transform="translate(-292 -490)">
-    <path id="União_4" data-name="União 4" d="M-2645-570.213A11.8,11.8,0,0,1-2633.212-582a11.8,11.8,0,0,1,11.788,11.787,11.8,11.8,0,0,1-11.788,11.789A11.8,11.8,0,0,1-2645-570.213Zm4.964-6.822a9.585,9.585,0,0,0-2.82,6.822,9.6,9.6,0,0,0,2.82,6.828,9.6,9.6,0,0,0,6.825,2.824,9.664,9.664,0,0,0,9.652-9.653,9.58,9.58,0,0,0-2.825-6.822,9.588,9.588,0,0,0-6.826-2.822A9.584,9.584,0,0,0-2640.037-577.035Zm11.746,11.2-2.705-.841a.366.366,0,0,1-.258-.353.365.365,0,0,1,.266-.346l.792-.227-2.128-2.994-2.529,1.8a.363.363,0,0,1-.508-.086l-3.277-4.612a.367.367,0,0,1,.086-.508l.745-.529a.364.364,0,0,1,.508.086l2.537,3.572,2.529-1.8a.367.367,0,0,1,.509.086l2.866,4.036.475-.673a.361.361,0,0,1,.415-.136.362.362,0,0,1,.248.358l-.1,2.832a.367.367,0,0,1-.153.285.365.365,0,0,1-.211.067A.371.371,0,0,1-2628.291-565.836Z" transform="translate(2940.661 1075.283)" fill="#df5060"/>
-    <rect id="Retângulo_605" data-name="Retângulo 605" width="30" height="30" transform="translate(292 490)" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21">
+  <g id="Group_101" data-name="Group 101" transform="translate(-705.647 -4597.162)">
+    <g id="Group_100" data-name="Group 100">
+      <path id="Path_54" data-name="Path 54" d="M721.851,4610.773l-4.926-4.926-2.593,2.593-3.889-3.889" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      <path id="Path_55" data-name="Path 55" d="M718.74,4610.773h3.111v-3.111" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    </g>
+    <circle id="Ellipse_10" data-name="Ellipse 10" cx="10" cy="10" r="10" transform="translate(706.147 4597.662)" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
   </g>
 </svg>

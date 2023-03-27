@@ -129,7 +129,8 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   // Private Functions
   void _getTemporaryLink() {
     getTemporaryLinkUseCase.execute(
-      id: _currentDocument.id,
+      documentId: _currentDocument.id.toString(),
+      enterpriseId: _currentDocument.enterpriseId.toString(),
       success: (link) {
         _updateDocumentLink(link);
         _hasTemporaryLink = true;

@@ -88,6 +88,8 @@
   "billedLabel": "Faturados",
   "whatsAppLabel": "WhatsApp",
   "requestedLabel": "Solicitados",
+  "monthClosureTotalPayableLabel" : "Total a pagar",
+  "monthClosureTotalReceivableLabel" : "Total a receber",
 
   "nameInputTitle" : "Nome",
   "emailInputTitle" : "Email",
@@ -209,7 +211,7 @@
   "otherLabel" : "Outros",
   "profitLabel": "Lucro",
   "selectLabel" : "Selecione",
-  "payNowLabel": "Pagar e Receber",
+  "payNowLabel": "Pagar agora",
   "receiveNowLabel" : "Receber agora",
   "billsToPayLabel": "Contas a pagar",
   "payAndReceiveLabel" : "Pagar e Receber",

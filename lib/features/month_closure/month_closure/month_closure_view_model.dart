@@ -37,7 +37,7 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   bool get isLoadingButton => _isLoadingButton ?? false;
 
   @override
-  String get totalExpenses => '-${_monthClosure?.debit.total.toMoney()}';
+  String get totalExpenses => _monthClosure?.debit.total.toMoney() ?? '-';
 
   @override
   String get totalLiquid => _monthClosure?.availableBalance.toMoney() ?? '_';

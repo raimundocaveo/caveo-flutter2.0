@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import '../../../shared/components/dots_separator.dart';
-import '../../../shared/components/gradient_button.dart';
-import '../../../support/components/default_scaffold.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
@@ -47,7 +46,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return DefaultScaffold(
+    return DefaultNewScaffold(
       title: l10n.reviewPaymentTitle,
       body: Padding(
         padding: const EdgeInsets.only(top: 12),
@@ -63,13 +62,12 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                 Text(
                   l10n.balanceAvailableLabel,
                   textAlign: TextAlign.center,
-                  style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGrey),
+                  style: ApplicationTypography.poppinsRegular(12, ApplicationColors.darkGrey),
                 ),
-                const SizedBox(height: 8),
                 Text(
                   viewModel.totalLiquid,
                   textAlign: TextAlign.center,
-                  style: ApplicationTypography.poppinsSemiBold(22, ApplicationColors.baseBlue01),
+                  style: ApplicationTypography.poppinsMedium(28, ApplicationColors.greyHight),
                 ),
                 const SizedBox(height: 16),
                 const DotsSeparator(height: 1),
@@ -85,6 +83,37 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                   amount: viewModel.totalRevenue,
                   viewModel: viewModel.expansionRevenueViewModel,
                 ),
+                const Divider(thickness: 1),
+                const SizedBox(height: 20),
+                ListTile(
+                  title: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        l10n.monthClosureTotalPayableLabel,
+                        style: ApplicationTypography.poppinsRegular(14, ApplicationColors.grey),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.monthClosureTotalReceivableLabel,
+                        style: ApplicationTypography.poppinsRegular(12, ApplicationColors.lightGrey02),
+                      ),
+                    ],
+                  ),
+                  trailing: Column(
+                    children: [
+                      Text(
+                        viewModel.totalExpenses,
+                        style: ApplicationTypography.poppinsRegular(14, ApplicationColors.grey),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        viewModel.totalRevenue,
+                        style: ApplicationTypography.poppinsRegular(12, ApplicationColors.lightGrey02),
+                      ),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 50),
               ],
             );
@@ -96,12 +125,19 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
         builder: (_, __) {
           if (viewModel.isLoading) return const SizedBox.shrink();
 
-          return GradientButton(
-            startColor: ApplicationColors.baseBlue01,
-            endColor: ApplicationColors.baseBlue02,
-            borderRadius: BorderRadius.circular(32.0),
-            onPressed: viewModel.didTapPayNow,
-            child: _labelButton,
+          return InkWell(
+            onTap: viewModel.didTapPayNow,
+            child: Container(
+              height: 50,
+              width: double.maxFinite,
+              decoration: BoxDecoration(
+                color: ApplicationColors.greenMainButton01,
+                borderRadius: BorderRadius.circular(32),
+              ),
+              child: Center(
+                child: _labelButton,
+              ),
+            ),
           );
         },
       ),

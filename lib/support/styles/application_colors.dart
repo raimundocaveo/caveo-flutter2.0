@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ApplicationColors {
-  static const Color grey = Color.fromRGBO(103, 108, 118, 1);
+  static const Color grey = Color.fromRGBO(123, 133, 139, 1);
   static const Color grey03 = Color.fromRGBO(103, 108, 118, 0.3);
   static const Color white = Color.fromRGBO(255, 255, 255, 1);
   static const Color whiteAlpha = Color.fromRGBO(248, 249, 252, 1);
@@ -19,6 +19,8 @@ class ApplicationColors {
   static const Color lightBlue = Color.fromRGBO(229, 234, 242, 1);
   static const Color greyDown = Color.fromARGB(255, 147, 151, 158);
   static const Color blue = Color.fromRGBO(41, 105, 255, 1);
+  static const Color blueHight = Color.fromRGBO(0, 82, 204, 1);
+  static const Color greyHight = Color.fromRGBO(66, 66, 66, 1);
 
   static const Color yellow = Color.fromRGBO(255, 153, 0, 1);
 

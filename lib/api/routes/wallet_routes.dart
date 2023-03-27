@@ -4,7 +4,7 @@ import '../setup/endpoint.dart';
 
 abstract class WalletRoutesProtocol {
   void getDocuments({required String enterpriseId, Success? success, Failure? failure});
-  void getLinkTemporary({required int id, Success? success, Failure? failure});
+  void getLinkTemporary({required String documentId, required String enterpriseId, Success? success, Failure? failure});
   void deleteDocument({required String id, Success? success, Failure? failure});
   void saveDocument({Success? success, Failure? failure, required FileRequest file});
 }
@@ -24,9 +24,10 @@ class WalletRoutes extends WalletRoutesProtocol {
   }
 
   @override
-  void getLinkTemporary({required int id, Success? success, Failure? failure}) {
+  void getLinkTemporary(
+      {required String documentId, required String enterpriseId, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      path: '/carteira-de-documentos/gerar-link-publico/$id',
+      path: '/carteira-de-documentos/gerar-link-publico/$documentId?enterpriseId=$enterpriseId',
       method: Method.get,
     );
 
