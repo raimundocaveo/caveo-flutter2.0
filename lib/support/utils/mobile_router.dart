@@ -62,8 +62,11 @@ class MobileRouter {
       return OnboardingFactory.form(formArguments: formArguments);
     },
 
-    OnboardingFactory.finishedRoute: (_) => OnboardingFactory.finished(),
+    OnboardingFactory.finishedRoute: (context) {
+      final message = ModalRoute.of(context)?.settings.arguments as String;
 
+      return OnboardingFactory.finished(message: message);
+    },
     //HOME
 
     //SERVICE
