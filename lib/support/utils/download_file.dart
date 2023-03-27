@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:open_file/open_file.dart';
+import 'package:open_file_safe/open_file_safe.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../api/routes/documents_routes.dart';
