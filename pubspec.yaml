@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 1.24.0+54
+version: 1.24.2+58
 description: A new Flutter project.
 
 environment:
@@ -22,7 +22,7 @@ dependencies:
   animated_text_kit: ^4.2.2
   loading_animation_widget: ^1.2.0+4
   # API
-  dio: ^4.0.6
+  dio: ^5.1.0
   pretty_dio_logger: ^1.1.1
   # Cache
   local_auth: ^2.1.2
@@ -30,7 +30,7 @@ dependencies:
   flutter_secure_storage: ^6.0.0
   # Utils
   pdfx: ^2.3.0
-  intl: ^0.17.0
+  intl: ^0.18.0
   timezone: ^0.8.0
   url_launcher: ^6.1.5
   share_plus: ^4.1.0
