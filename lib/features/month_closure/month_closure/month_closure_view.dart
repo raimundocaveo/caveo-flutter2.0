@@ -134,9 +134,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                 color: ApplicationColors.greenMainButton01,
                 borderRadius: BorderRadius.circular(32),
               ),
-              child: Center(
-                child: _labelButton,
-              ),
+              child: Center(child: _labelButton),
             ),
           );
         },
