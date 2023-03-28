@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../support/utils/localize.dart';
+import '../support/utils/session_manager.dart';
 
 class ServerError {
   final String? _error;
@@ -37,14 +38,22 @@ extension DioErrorExtension on DioError {
   ServerError asServerError() {
     try {
       final serverError = ServerError.fromMap({
-        'error': response!.data['message'],
+        'error': response?.data['message'],
         'statusCode': response!.statusCode,
       });
+
+      _checkUserNeedsAuthentication(serverError.description);
       return serverError;
     } on TypeError catch (error) {
       return error.asInternalError();
     } on Error catch (error) {
       return error.mapToServerError();
+    }
+  }
+
+  void _checkUserNeedsAuthentication(String error) {
+    if (response?.statusCode == 401) {
+      SessionManager.instance.expireSession(error: error);
     }
   }
 }
@@ -59,11 +68,11 @@ extension ErrorExtension on Error {
   ServerError mapToServerError() {
     final error = this as DioError;
 
-    if (error.type == DioErrorType.connectTimeout) {
+    if (error.type == DioErrorType.connectionTimeout) {
       return ServerError(error: Localize.instance.l10n.timeoutError);
     }
 
-    if (error.type == DioErrorType.response) {
+    if (error.type == DioErrorType.badResponse) {
       if (error.response?.statusCode == 401) {
         return ServerError(error: Localize.instance.l10n.multipleAccountsLoggedError);
       }

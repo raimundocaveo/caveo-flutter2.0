@@ -24,8 +24,6 @@ class ApiClient {
     this.baseUrl = baseURL;
     options = BaseOptions(
       baseUrl: this.baseUrl,
-      connectTimeout: 8000,
-      receiveTimeout: 4000,
       headers: {
         'Content-Type': 'application/json',
       },

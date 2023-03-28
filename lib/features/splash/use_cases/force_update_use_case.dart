@@ -21,7 +21,7 @@ class ForceUpdateUseCase extends ForceUpdateUseCaseProtocol {
         success?.call(forceUpdate);
       },
       failure: (error) {
-        failure?.call(error.message);
+        failure?.call(error.message ?? '');
       },
     );
   }

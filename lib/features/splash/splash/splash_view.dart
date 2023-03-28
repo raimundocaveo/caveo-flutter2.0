@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../../../support/utils/constants.dart';
 
 abstract class SplashViewModelProtocol {}
 
-class SplashView<ViewModel extends SplashViewModelProtocol> extends StatelessWidget {
-  final ViewModel viewModel;
+class SplashView extends StatelessWidget {
+  final SplashViewModelProtocol viewModel;
 
   const SplashView({super.key, required this.viewModel});
 
@@ -23,7 +24,7 @@ class SplashView<ViewModel extends SplashViewModelProtocol> extends StatelessWid
             ],
           ),
         ),
-        child: Center(child: Image.asset(Constants.caveoIconPath)),
+        child: Center(child: SvgPicture.asset(Constants.icCaveoPath)),
       ),
     );
   }

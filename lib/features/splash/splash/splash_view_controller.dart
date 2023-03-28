@@ -1,21 +1,20 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/screens/home/main_view.dart';
-import '../../../support/components/update_dialog.dart';
+import '../../onboarding/onboarding_factory.dart';
 import '../../session/session_factory.dart';
 import 'splash_view.dart';
-import 'splash_view_model.dart';
 
 abstract class SplashProtocol extends SplashViewModelProtocol {
-  void Function(AppState state)? onSuccessVerifyAppState;
+  void Function()? onHasSession;
+  void Function()? onTapOnboarding;
+  void Function()? onHasNotSession;
 
-  void updateToNewerVersion();
-  void verifyAppState(BuildContext context);
+  void verifyIfHasSession(BuildContext context);
 }
 
 class SplashViewController<ViewModel extends SplashProtocol> extends StatefulWidget {
   final ViewModel viewModel;
-  static const String route = '/splash';
 
   const SplashViewController({super.key, required this.viewModel});
 
@@ -26,9 +25,9 @@ class SplashViewController<ViewModel extends SplashProtocol> extends StatefulWid
 class _SplashViewControllerState extends State<SplashViewController> {
   @override
   void initState() {
-    super.initState();
     _bind();
-    widget.viewModel.verifyAppState(context);
+    widget.viewModel.verifyIfHasSession(context);
+    super.initState();
   }
 
   @override
@@ -37,33 +36,16 @@ class _SplashViewControllerState extends State<SplashViewController> {
   }
 
   void _bind() {
-    widget.viewModel.onSuccessVerifyAppState = (appState) {
-      switch (appState) {
-        case AppState.isFirstAccess:
-          break;
-        case AppState.needToSignIn:
-          Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
-          break;
-        case AppState.authenticated:
-          _pushReplacementTo(const MainView());
-          break;
-        case AppState.needToUpdate:
-          _showNeedToUpdateAlert();
-      }
+    widget.viewModel.onHasSession = () {
+      if (mounted) Navigator.pushReplacementNamed(context, MainView.route);
     };
-  }
 
-  void _pushReplacementTo(StatefulWidget page) {
-    final route = MaterialPageRoute(builder: (_) => page);
+    widget.viewModel.onHasNotSession = () {
+      if (mounted) Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
+    };
 
-    Navigator.pushReplacement(context, route);
-  }
-
-  void _showNeedToUpdateAlert() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => UpdateDialog(action: widget.viewModel.updateToNewerVersion),
-    );
+    widget.viewModel.onTapOnboarding = () {
+      if (mounted) Navigator.pushReplacementNamed(context, OnboardingFactory.onboardingRoute);
+    };
   }
 }
