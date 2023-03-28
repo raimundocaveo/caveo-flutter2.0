@@ -43,6 +43,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
   void initState() {
     super.initState();
     _bind();
+
     if (!kDebugMode) {
       widget.viewModel.verifySavedCredentials();
     }

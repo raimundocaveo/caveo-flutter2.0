@@ -1,9 +1,11 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../models/user.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/local_auth_manager.dart';
+import '../../../support/utils/session_manager.dart';
 import '../models/sign_in_request.dart';
 import '../use_cases/sign_in_use_case.dart';
 import 'sign_in_view_controller.dart';
@@ -21,10 +23,12 @@ class SignInViewModel extends SignInProtocol {
   final Localization l10n;
   final StorageService storageService;
   final SignInUseCaseProtocol signInUseCase;
+  final SessionManagerProtocol sessionManager;
 
   SignInViewModel({
     required this.l10n,
     required this.signInUseCase,
+    required this.sessionManager,
     required this.storageService,
   });
 
@@ -79,6 +83,7 @@ class SignInViewModel extends SignInProtocol {
         if (hasResetPassword) {
           onTapResetPassword?.call();
         } else {
+          _saveUser();
           onSuccessSignIn?.call();
           _saveCredentials();
         }
@@ -93,6 +98,18 @@ class SignInViewModel extends SignInProtocol {
         }
       },
     );
+  }
+
+  void _saveUser() {
+    sessionManager.saveSession(User.fromMap(
+      {
+        'name': 'Marcio Scardua',
+        'email': 'marcio@mail.com',
+        'phone': '66996025663',
+        'token': '1234341234wsdfvsdf12dfsdfq234radc',
+        'crm': '1234MS'
+      },
+    ));
   }
 
   @override

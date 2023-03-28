@@ -2,20 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/models/myself_model.dart';
-import '../../../shared/providers/home_app_provider.dart';
 import '../../../shared/screens/bank/bank_view.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/extensions/dialog_extension.dart';
-import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../client_flow/select_client/select_client_view_controller.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../profile/profile_account_factory.dart';
-import '../../session/session_factory.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
 import '../registration_steps/registration_steps_view_controller.dart';
 import '../signature/signature_view_controller.dart';
@@ -25,7 +22,6 @@ abstract class MenuProtocol extends MenuViewModelProtocol {
   void Function()? onTapBank;
   void Function()? onTapSign;
   void Function()? onTapHelpMe;
-  void Function()? onTapSignOut;
   void Function()? onTapMyData;
   void Function()? onTapCustomers;
   void Function()? onTapCompanyRegister;
@@ -122,14 +118,6 @@ class _MenuViewControllerState extends State<MenuViewController> {
       Navigator.pushNamed(context, CompanyForm.route);
     };
 
-    widget.viewModel.onTapSignOut = () {
-      showDefaultBottomSheet(
-        onTapConfirmButton: _logout,
-        title: l10n.wantToLeaveLabel,
-        onTapCancelButton: () => Navigator.pop(context),
-      );
-    };
-
     widget.viewModel.onFailureGetProfile = (error) {
       if (mounted) {
         showDefaultDialog(
@@ -154,19 +142,5 @@ class _MenuViewControllerState extends State<MenuViewController> {
         },
       );
     };
-  }
-
-  void _logout() {
-    //TODO : Remove Provider on the next MR
-    final authService = Provider.of<AuthService>(context, listen: false);
-    final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
-
-    authService.removeCredentials();
-    authService.logout().whenComplete(() {
-      homeAppProvider.resetTaxesCounter();
-      final predicate = ModalRoute.withName('/');
-
-      Navigator.pushNamedAndRemoveUntil(context, SessionFactory.signInRoute, predicate);
-    });
   }
 }

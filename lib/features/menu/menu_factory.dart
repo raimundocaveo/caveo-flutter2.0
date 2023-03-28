@@ -5,6 +5,7 @@ import '../../api/routes/enterprise_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../api/routes/registration_routes.dart';
 import '../../api/routes/signature_routes.dart';
+import '../../support/utils/session_manager.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import 'menu/menu_view_controller.dart';
 import 'menu/menu_view_model.dart';
@@ -38,11 +39,14 @@ class MenuFactory {
   static StatefulWidget menu() {
     final profileRoutes = ProfileRoutes();
     final enterpriseRoutes = EnterpriseRoutes();
+    final sessionManager = SessionManager.instance;
     final profileUseCase = ProfileUseCase(routes: profileRoutes);
+
     final stopBillingUseCase = StopBillingUserUseCase(routes: enterpriseRoutes);
 
     final viewModel = MenuViewModel(
       profileUserCase: profileUseCase,
+      sessionManager: sessionManager,
       stopBillingUseCase: stopBillingUseCase,
     );
 
