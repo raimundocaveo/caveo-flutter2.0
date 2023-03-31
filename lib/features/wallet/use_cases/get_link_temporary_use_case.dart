@@ -5,7 +5,7 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function(String link);
 
 abstract class GetLinkTemporaryUseCaseProtocol {
-  void execute({required int id, Success? success, Failure? failure});
+  void execute({required String documentId, required String enterpriseId, Success? success, Failure? failure});
 }
 
 class GetTemporaryLinkUseCase extends GetLinkTemporaryUseCaseProtocol {
@@ -14,9 +14,10 @@ class GetTemporaryLinkUseCase extends GetLinkTemporaryUseCaseProtocol {
   GetTemporaryLinkUseCase({required this.routes});
 
   @override
-  void execute({required int id, Success? success, Failure? failure}) {
+  void execute({required String documentId, required String enterpriseId, Success? success, Failure? failure}) {
     routes.getLinkTemporary(
-      id: id,
+      documentId: documentId,
+      enterpriseId: enterpriseId,
       success: (link) {
         success?.call(link['publicLink']);
       },

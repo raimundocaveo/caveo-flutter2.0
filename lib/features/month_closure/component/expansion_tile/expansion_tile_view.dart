@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
+import '../../../../support/utils/constants.dart';
 import '../../models/expansion_item.dart';
 import '../extract_review.dart';
 
@@ -29,6 +30,12 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
     return viewModel.isNotExpense ? ApplicationColors.baseBlue01 : ApplicationColors.lightRed;
   }
 
+  Widget get _selectIcon {
+    if (viewModel.isNotExpense) return SvgPicture.asset(Constants.icPaperMoneyPath);
+
+    return SvgPicture.asset(Constants.icExpensesPath);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Theme(
@@ -39,31 +46,26 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
           return ExpansionTile(
             onExpansionChanged: viewModel.onExpansionChanged,
             childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
-            trailing: Text(
-              amount,
-              style: ApplicationTypography.poppinsSemiBold(16, _colorTrailing),
-            ),
             title: Row(
               children: [
-                const SizedBox(width: 8),
+                _selectIcon,
+                const SizedBox(width: 16),
                 Text(
                   title,
-                  style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.darkGrey),
+                  style: ApplicationTypography.poppinsRegular(16, ApplicationColors.grey),
                 ),
-                const SizedBox(width: 8),
-                _iconExpansionTileWidget(),
+                const SizedBox(width: 16),
+                SvgPicture.asset(Constants.icAngleDownPath),
               ],
+            ),
+            trailing: Text(
+              amount,
+              style: ApplicationTypography.poppinsRegular(16, _colorTrailing),
             ),
             children: [ExtractReview(items: viewModel.items)],
           );
         },
       ),
     );
-  }
-
-  Widget _iconExpansionTileWidget() {
-    if (viewModel.isExpanded) return const Icon(FontAwesomeIcons.chevronUp, size: 16);
-
-    return const Icon(FontAwesomeIcons.chevronDown, size: 16);
   }
 }
