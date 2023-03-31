@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import '../../support/utils/constants.dart';
 import '../models/myself_model.dart';
 import '../models/usuario_model.dart';
 import '../repositories/apiclient.dart';
@@ -171,13 +172,13 @@ class AuthService {
   }
 
   Future<void> saveCredentials(String email, String password) async {
-    await storageService.setSecureValue(key: 'email', value: email);
-    await storageService.setSecureValue(key: 'password', value: password);
+    await storageService.setSecureValue(key: Constants.emailKeyStorage, value: email);
+    await storageService.setSecureValue(key: Constants.passwordKeyStorage, value: password);
   }
 
   Future<void> removeCredentials() async {
-    await storageService.deleteSecureValue(key: 'email');
-    await storageService.deleteSecureValue(key: 'password');
+    await storageService.deleteSecureValue(key: Constants.emailKeyStorage);
+    await storageService.deleteSecureValue(key: Constants.passwordKeyStorage);
   }
 
   Future<void> saveAcceptedTermsOfUse() async {

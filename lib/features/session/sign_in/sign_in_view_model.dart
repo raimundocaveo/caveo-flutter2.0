@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/user.dart';
@@ -76,26 +77,18 @@ class SignInViewModel extends SignInProtocol {
     final signInRequest = SignInRequest(email: _email, password: _password);
 
     signInUseCase.execute(
-      request: signInRequest,
+      signInRequest: signInRequest,
       success: (token, hasResetPassword) {
-        onSaveToken?.call(token);
-
-        if (hasResetPassword) {
-          onTapResetPassword?.call();
-        } else {
-          _saveUser();
-          onSuccessSignIn?.call();
-          _saveCredentials();
-        }
+        _successSignIn(
+          token: token,
+          hasResetPassword: hasResetPassword,
+        );
       },
       failure: (error, hasSubscription) {
-        _changeLoading(false);
-
-        if (!hasSubscription) {
-          onTapSubscription?.call();
-        } else {
-          onFailureSignIn?.call(error.description);
-        }
+        _failureSignIn(
+          message: error.description,
+          hasSubscription: hasSubscription,
+        );
       },
     );
   }
@@ -114,6 +107,8 @@ class SignInViewModel extends SignInProtocol {
 
   @override
   Future<void> verifySavedCredentials() async {
+    if (kDebugMode) return;
+
     final cachedEmail = await storageService.getSecureValue(key: Constants.emailKeyStorage) ?? '';
     final cachedPassword = await storageService.getSecureValue(key: Constants.passwordKeyStorage) ?? '';
 
@@ -135,6 +130,27 @@ class SignInViewModel extends SignInProtocol {
   }
 
   // Private Functions
+  void _successSignIn({required String token, required bool hasResetPassword}) {
+    onSaveToken?.call(token);
+
+    if (hasResetPassword) {
+      onTapResetPassword?.call();
+    } else {
+      onSuccessSignIn?.call();
+      _saveCredentials();
+    }
+  }
+
+  void _failureSignIn({required String message, required bool hasSubscription}) {
+    _changeLoading(false);
+
+    if (hasSubscription) {
+      onTapSubscription?.call();
+    } else {
+      onFailureSignIn?.call(message);
+    }
+  }
+
   Future<void> _loginWithBiometry({required String email, required String password}) async {
     if (await LocalAuthManager.instance.authenticate()) {
       _email = email;
@@ -150,6 +166,7 @@ class SignInViewModel extends SignInProtocol {
 
   String? _getErrorTextFromEmail() {
     if (_email.trim().isEmpty) return l10n.signInEmptyEmailInputError;
+
     if (!_email.trim().isEmail) return l10n.signInInvalidEmailInputError;
   }
 

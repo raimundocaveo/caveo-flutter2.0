@@ -27,21 +27,6 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
 
   const MonthClosureView({super.key, required this.viewModel});
 
-  Widget get _labelButton {
-    final l10n = Localize.instance.l10n;
-
-    if (viewModel.isLoadingButton) {
-      return FittedBox(
-        child: SpinKitThreeBounce(
-          size: 30,
-          color: Colors.white.withAlpha(100),
-        ),
-      );
-    }
-
-    return Text(l10n.payNowLabel, style: ApplicationTypography.segoeRegularWhite(17));
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
@@ -134,13 +119,26 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                 color: ApplicationColors.greenMainButton01,
                 borderRadius: BorderRadius.circular(32),
               ),
-              child: Center(
-                child: _labelButton,
-              ),
+              child: Center(child: _labelButton),
             ),
           );
         },
       ),
     );
+  }
+
+  Widget get _labelButton {
+    final l10n = Localize.instance.l10n;
+
+    if (viewModel.isLoadingButton) {
+      return FittedBox(
+        child: SpinKitThreeBounce(
+          size: 30,
+          color: Colors.white.withAlpha(100),
+        ),
+      );
+    }
+
+    return Text(l10n.payNowLabel, style: ApplicationTypography.segoeRegularWhite(17));
   }
 }

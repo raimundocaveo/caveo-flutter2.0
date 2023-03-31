@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -43,10 +42,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
   void initState() {
     super.initState();
     _bind();
-
-    if (!kDebugMode) {
-      widget.viewModel.verifySavedCredentials();
-    }
+    widget.viewModel.verifySavedCredentials();
   }
 
   @override
@@ -72,8 +68,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
     };
 
     widget.viewModel.onTapResetPassword = () {
-      Navigator.pushAndRemoveUntil(
-          context, MaterialPageRoute(builder: (context) => const ResetPassword()), (r) => false);
+      Navigator.pushNamedAndRemoveUntil(context, ResetPassword.route, ModalRoute.withName('/'));
     };
 
     widget.viewModel.onFailureSignIn = (message) {

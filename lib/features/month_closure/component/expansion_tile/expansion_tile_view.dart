@@ -33,9 +33,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
   Widget get _selectIcon {
     if (viewModel.isNotExpense) return SvgPicture.asset(Constants.icPaperMoneyPath);
 
-    return SvgPicture.asset(
-      Constants.icExpensesPath,
-    );
+    return SvgPicture.asset(Constants.icExpensesPath);
   }
 
   @override
@@ -48,10 +46,6 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
           return ExpansionTile(
             onExpansionChanged: viewModel.onExpansionChanged,
             childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
-            trailing: Text(
-              amount,
-              style: ApplicationTypography.poppinsRegular(16, _colorTrailing),
-            ),
             title: Row(
               children: [
                 _selectIcon,
@@ -63,6 +57,10 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
                 const SizedBox(width: 16),
                 SvgPicture.asset(Constants.icAngleDownPath),
               ],
+            ),
+            trailing: Text(
+              amount,
+              style: ApplicationTypography.poppinsRegular(16, _colorTrailing),
             ),
             children: [ExtractReview(items: viewModel.items)],
           );
