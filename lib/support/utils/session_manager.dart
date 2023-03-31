@@ -1,27 +1,27 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-import '../../models/user.dart';
+import '../../models/user_session.dart';
 import 'mobile_router.dart';
 
 abstract class SessionManagerProtocol {
-  User? get user;
+  UserSession? get user;
   bool get hasSession;
 
   Future<void> verifySession();
   Future<void> removeSession();
-  Future<void> saveSession(User user);
+  Future<void> saveSession(UserSession user);
   Future<void> expireSession({required String error});
 }
 
 class SessionManager extends SessionManagerProtocol {
-  User? _user;
+  UserSession? _user;
   static final SessionManagerProtocol instance = SessionManager._();
   final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
 
   SessionManager._();
 
   @override
-  User? get user => _user;
+  UserSession? get user => _user;
 
   @override
   bool get hasSession => _user != null;
@@ -32,12 +32,12 @@ class SessionManager extends SessionManagerProtocol {
 
     if (map['token'] == null) return;
 
-    _user = User.fromMap({
+    _user = UserSession.fromMap({
       'name': map['name'],
       'email': map['email'],
       'token': map['token'],
       'crm': map['crm'],
-      'phone': map['phone'],
+      'avatar': map['avatar'],
     });
   }
 
@@ -60,7 +60,7 @@ class SessionManager extends SessionManagerProtocol {
   }
 
   @override
-  Future<void> saveSession(User user) async {
+  Future<void> saveSession(UserSession user) async {
     _user = user;
 
     user.toMap().forEach((key, value) async {

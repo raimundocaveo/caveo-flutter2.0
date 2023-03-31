@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../models/user.dart';
+import '../../../models/enterprise_session.dart';
+import '../../../models/user_session.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
@@ -78,10 +79,10 @@ class SignInViewModel extends SignInProtocol {
 
     signInUseCase.execute(
       signInRequest: signInRequest,
-      success: (token, hasResetPassword) {
+      success: (userSession, _) {
         _successSignIn(
-          token: token,
-          hasResetPassword: hasResetPassword,
+          userSession: userSession,
+          enterpriseSession: _,
         );
       },
       failure: (error, hasSubscription) {
@@ -91,18 +92,6 @@ class SignInViewModel extends SignInProtocol {
         );
       },
     );
-  }
-
-  void _saveUser() {
-    sessionManager.saveSession(User.fromMap(
-      {
-        'name': 'Marcio Scardua',
-        'email': 'marcio@mail.com',
-        'phone': '66996025663',
-        'token': '1234341234wsdfvsdf12dfsdfq234radc',
-        'crm': '1234MS'
-      },
-    ));
   }
 
   @override
@@ -130,14 +119,18 @@ class SignInViewModel extends SignInProtocol {
   }
 
   // Private Functions
-  void _successSignIn({required String token, required bool hasResetPassword}) {
-    onSaveToken?.call(token);
+  void _successSignIn({
+    required UserSession userSession,
+    required EnterpriseSession enterpriseSession,
+  }) {
+    onSaveToken?.call(userSession.token);
 
-    if (hasResetPassword) {
+    if (userSession.resetPassword) {
       onTapResetPassword?.call();
     } else {
       onSuccessSignIn?.call();
       _saveCredentials();
+      sessionManager.saveSession(userSession);
     }
   }
 
