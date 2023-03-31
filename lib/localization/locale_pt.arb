@@ -89,6 +89,15 @@
   "whatsAppLabel": "WhatsApp",
   "requestedLabel": "Solicitados",
 
+  "signInEmptyEmailInputError" : "Informe um e-mail",
+  "signInInvalidEmailInputError" : "E-mail inválido",
+  "signInEmptyPasswordInputError" : "Informe uma senha",
+  "signInEnterLabel" : "Entrar",
+  "signInPasswordLabel" : "Senha",
+  "signInPasswordInputHint" : "Digite sua senha",
+  "signInEmailInputHint" : "exemplo@mail.com",
+  "signInForgotYourPasswordInputHelper" : "Esqueceu sua senha?",
+
   "nameInputTitle" : "Nome",
   "emailInputTitle" : "Email",
   "editInputTitle" : "Editar",

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../shared/screens/auth/login.dart';
 import '../../shared/utils/launch_url.dart';
 import '../../support/extensions/dialog_extension.dart';
 import '../../support/utils/localize.dart';
+import '../session/session_factory.dart';
 import 'subscription_view.dart';
 
 abstract class SubscriptionProtocol extends SubscriptionViewModelProtocol {
@@ -39,8 +39,7 @@ class _SubscriptionViewControllerState extends State<SubscriptionViewController>
 
   void _bind() {
     widget.viewModel.onTapSignOut = () {
-      Navigator.pushAndRemoveUntil(
-          context, MaterialPageRoute(builder: (context) => const Login()), ModalRoute.withName('/'));
+      Navigator.pushNamedAndRemoveUntil(context, SessionFactory.signInRoute, ModalRoute.withName('/'));
     };
 
     widget.viewModel.onFailure = (error) {

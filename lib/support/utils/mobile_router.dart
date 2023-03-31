@@ -20,6 +20,7 @@ import '../../features/monthly_report/monthly_report_factory.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/profile/profile_account_factory.dart';
+import '../../features/session/session_factory.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
@@ -29,7 +30,7 @@ import '../../features/wallet/wallet_factory.dart';
 import '../../shared/models/cliente_model.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
-import '../../shared/screens/auth/login.dart';
+import '../../shared/screens/auth/reset-password.dart';
 import '../../shared/screens/bank/bank_view.dart';
 import '../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
@@ -166,8 +167,14 @@ class MobileRouter {
     //MENU
     MenuFactory.menuRoute: (_) => MenuFactory.menu(),
 
+    // SESSION
+    SessionFactory.signInRoute: (_) => SessionFactory.signIn(),
+
     //LEGACY
     MainView.route: (_) => const MainView(),
+
+    ResetPassword.route: (_) => const ResetPassword(),
+
     ClienteForm.route: (context) {
       final isJuridicalPerson = ModalRoute.of(context)?.settings.arguments as bool;
 
@@ -177,8 +184,6 @@ class MobileRouter {
     BankView.route: (_) => const BankView(),
 
     CompanyForm.route: (_) => const CompanyForm(),
-
-    Login.route: (_) => const Login(),
 
     '/servico': (context) {
       final serviceJson = ModalRoute.of(context)?.settings.arguments as String?;

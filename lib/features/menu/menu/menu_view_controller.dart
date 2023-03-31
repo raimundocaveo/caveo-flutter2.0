@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/providers/home_app_provider.dart';
-import '../../../shared/screens/auth/login.dart';
 import '../../../shared/screens/bank/bank_view.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
@@ -16,6 +15,7 @@ import '../../../support/utils/localize.dart';
 import '../../client_flow/select_client/select_client_view_controller.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../profile/profile_account_factory.dart';
+import '../../session/session_factory.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
 import '../registration_steps/registration_steps_view_controller.dart';
 import '../signature/signature_view_controller.dart';
@@ -161,11 +161,12 @@ class _MenuViewControllerState extends State<MenuViewController> {
     final authService = Provider.of<AuthService>(context, listen: false);
     final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
 
+    authService.removeCredentials();
     authService.logout().whenComplete(() {
       homeAppProvider.resetTaxesCounter();
       final predicate = ModalRoute.withName('/');
 
-      Navigator.pushNamedAndRemoveUntil(context, Login.route, predicate);
+      Navigator.pushNamedAndRemoveUntil(context, SessionFactory.signInRoute, predicate);
     });
   }
 }
