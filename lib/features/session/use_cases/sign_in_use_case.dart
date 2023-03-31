@@ -6,7 +6,7 @@ typedef Success = void Function(String token, bool hasResetPassword);
 typedef Failure = void Function(ServerError error, bool hasSubscription);
 
 abstract class SignInUseCaseProtocol {
-  void execute({required SignInRequest request, Success? success, Failure? failure});
+  void execute({required SignInRequest signInRequest, Success? success, Failure? failure});
 }
 
 class SignInUseCase extends SignInUseCaseProtocol {
@@ -15,9 +15,9 @@ class SignInUseCase extends SignInUseCaseProtocol {
   SignInUseCase({required this.routes});
 
   @override
-  void execute({required SignInRequest request, Success? success, Failure? failure}) {
+  void execute({required SignInRequest signInRequest, Success? success, Failure? failure}) {
     routes.signIn(
-      request: request,
+      signInRequest: signInRequest,
       success: (response) {
         final token = response['token'];
         final hasResetPassword = response['resetPassword'];
@@ -25,7 +25,7 @@ class SignInUseCase extends SignInUseCaseProtocol {
         success?.call(token, hasResetPassword);
       },
       failure: (dioError) {
-        final hasSubscription = dioError.response?.data['isSubscriptionActive'] ?? true;
+        final hasSubscription = dioError.response?.data['isSubscriptionActive'] ?? false;
 
         failure?.call(dioError.asServerError(), hasSubscription);
       },

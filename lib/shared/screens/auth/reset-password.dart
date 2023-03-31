@@ -10,6 +10,8 @@ import '../../utils/input.dart';
 import '../home/main_view.dart';
 
 class ResetPassword extends StatefulWidget {
+  static const String route = '/reset_password';
+
   const ResetPassword({super.key});
 
   @override
@@ -40,7 +42,7 @@ class LoginState extends State<ResetPassword> {
       appBar: AppBar(
         backgroundColor: const Color(0xffF9F9FA),
         elevation: 0,
-        iconTheme: IconThemeData(color: Theme.of(context).textTheme.bodyText1!.color),
+        iconTheme: IconThemeData(color: Theme.of(context).textTheme.bodyLarge!.color),
       ),
       body: Stack(
         children: [
@@ -109,7 +111,7 @@ class LoginState extends State<ResetPassword> {
             ? FittedBox(
                 child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
               )
-            : Text('Entrar', style: Theme.of(context).textTheme.bodyText2!.copyWith(color: Colors.white)),
+            : Text('Entrar', style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Colors.white)),
       ),
     );
   }

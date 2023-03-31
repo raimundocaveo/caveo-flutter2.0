@@ -4,8 +4,7 @@ import '../setup/endpoint.dart';
 
 abstract class ProfileRoutesProtocol {
   void getProfile({Success? success, Failure? failure});
-  void signIn({required SignInRequest request, Success? success, Failure? failure});
-
+  void signIn({required SignInRequest signInRequest, Success? success, Failure? failure});
   void updateDataUser({required String crm, required String phone, Success? success, Failure? failure});
 }
 
@@ -31,11 +30,11 @@ class ProfileRoutes extends ProfileRoutesProtocol {
   }
 
   @override
-  void signIn({required SignInRequest request, Success? success, Failure? failure}) {
+  void signIn({required SignInRequest signInRequest, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       path: '/auth/login',
       method: Method.post,
-      data: request.toMap(),
+      data: signInRequest.toMap(),
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

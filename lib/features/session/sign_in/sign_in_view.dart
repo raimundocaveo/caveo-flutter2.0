@@ -48,7 +48,7 @@ class SignInView extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  top: 90,
+                  top: 92,
                   left: 40,
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),
@@ -80,7 +80,6 @@ class SignInView extends StatelessWidget {
                           size: 16,
                           color: ApplicationColors.lightGrey80,
                         ),
-                        onPressedIcon: () {},
                       ),
                       const SizedBox(height: 24),
                       Text(
@@ -93,7 +92,6 @@ class SignInView extends StatelessWidget {
                         hintText: l10n.signInPasswordInputHint,
                         onChange: viewModel.uptadePassword,
                         obscureText: viewModel.isObscurePassword,
-                        onPressedIcon: viewModel.didTapShowPassword,
                         suffixIcon: IconButton(
                           icon: Icon(
                             FontAwesomeIcons.lock,
@@ -121,19 +119,13 @@ class SignInView extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      InkWell(
-                        onTap: viewModel.didTapPasswordRecovery,
-                        child: SizedBox(
-                          height: 50,
-                          width: double.maxFinite,
-                          child: Center(
-                            child: Text(
-                              l10n.signInForgotYourPasswordInputHelper,
-                              style: ApplicationTypography.poppinsSemiBold(
-                                12,
-                                ApplicationColors.lightGrey01,
-                              ),
-                            ),
+                      TextButton(
+                        onPressed: viewModel.didTapPasswordRecovery,
+                        child: Text(
+                          l10n.signInForgotYourPasswordInputHelper,
+                          style: ApplicationTypography.poppinsSemiBold(
+                            12,
+                            ApplicationColors.lightGrey01,
                           ),
                         ),
                       ),
