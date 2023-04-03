@@ -8,8 +8,10 @@ import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../../../support/utils/session_manager.dart';
 import '../../client_flow/select_client/select_client_view_controller.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../profile/profile_account_factory.dart';
@@ -30,6 +32,7 @@ abstract class MenuProtocol extends MenuViewModelProtocol {
   void Function(String document)? onTapMyWallet;
   void Function(Myself user)? onTapSendDocuments;
   void Function(String error)? onFailureGetProfile;
+  void Function(SessionManagerProtocol session)? onTapSignOut;
   void Function(String document)? onTapCompanyWallet;
 
   void getProfile();
@@ -112,6 +115,14 @@ class _MenuViewControllerState extends State<MenuViewController> {
       EventTrigger.triggerEvent(event: Event.visualizou_assinatura);
 
       Navigator.pushNamed(context, SignatureViewController.route);
+    };
+
+    widget.viewModel.onTapSignOut = (session) {
+      showDefaultBottomSheet(
+        title: l10n.wantToLeaveLabel,
+        onTapConfirmButton: () => session.removeSession(),
+        onTapCancelButton: () => Navigator.pop(context),
+      );
     };
 
     widget.viewModel.onTapCompanyRegister = () {

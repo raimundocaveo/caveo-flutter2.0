@@ -6,6 +6,7 @@ import '../../../models/user_session.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/local_auth_manager.dart';
 import '../../../support/utils/session_manager.dart';
 import '../models/sign_in_request.dart';
@@ -130,8 +131,13 @@ class SignInViewModel extends SignInProtocol {
     } else {
       onSuccessSignIn?.call();
       _saveCredentials();
+      _sendMixPanelProfile(name: userSession.name, company: enterpriseSession.enterpriseName);
       sessionManager.saveSession(userSession);
     }
+  }
+
+  void _sendMixPanelProfile({String? name, String? company}) {
+    EventTrigger.triggerEvent(event: Event.login, name: name, email: _email, company: company);
   }
 
   void _failureSignIn({required String message, required bool hasSubscription}) {
