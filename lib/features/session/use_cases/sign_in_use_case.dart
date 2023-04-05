@@ -21,10 +21,14 @@ class SignInUseCase extends SignInUseCaseProtocol {
     routes.signIn(
       signInRequest: signInRequest,
       success: (response) {
-        final userSession = UserSession.fromMap(response['user']);
-        final enterpriseSession = EnterpriseSession.fromMap(response['enterprises'].first);
+        try {
+          final userSession = UserSession.fromMap(response['user']);
+          final enterpriseSession = EnterpriseSession.fromMap(response['enterprises'].first);
 
-        success?.call(userSession, enterpriseSession);
+          success?.call(userSession, enterpriseSession);
+        } on Error catch (error) {
+          failure?.call(error.asInternalError(), false);
+        }
       },
       failure: (dioError) {
         final hasSubscription = dioError.response?.data['isSubscriptionActive'] ?? false;
