@@ -25,7 +25,7 @@ class UploadFileField extends StatelessWidget {
   });
 
   String get _selectLabel {
-    if (isLoading) return 'Aguarde ';
+    if (isLoading) return 'Aguarde';
 
     if (hasSendFile) return 'Clique aqui para alterar';
 
@@ -35,7 +35,7 @@ class UploadFileField extends StatelessWidget {
   String get _fileSizeLabel {
     if (isLoading) return '';
 
-    return 'Tamanho máx. 2MB';
+    return 'Tamanho máx. 4MB';
   }
 
   @override
