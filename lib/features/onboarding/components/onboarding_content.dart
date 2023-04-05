@@ -21,7 +21,10 @@ class OnboardingContent extends StatelessWidget {
     return DefaultScrollView(
       child: Column(
         children: [
-          SvgPicture.asset(imagePath),
+          Expanded(
+            flex: 4,
+            child: SvgPicture.asset(imagePath),
+          ),
           const Spacer(),
           Padding(
             padding: const EdgeInsets.all(16),
@@ -33,7 +36,11 @@ class OnboardingContent extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
-                Text(description, textAlign: TextAlign.center, style: ApplicationTypography.labelReviews,),
+                Text(
+                  description,
+                  textAlign: TextAlign.center,
+                  style: ApplicationTypography.labelReviews,
+                ),
               ],
             ),
           ),
