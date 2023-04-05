@@ -87,9 +87,12 @@ class ProfileAccountView extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: ListView(
                     children: [
+                      /* 
+                      TODO : Por hora comentamos esse trechos pois o time Caveo esta remodelando as regras
                       const SizedBox(height: 12),
                       _companySwitchWidget(),
                       const Divider(),
+                       */
                       const SizedBox(height: 12),
                       Text(
                         l10n.personalDataLabel,
