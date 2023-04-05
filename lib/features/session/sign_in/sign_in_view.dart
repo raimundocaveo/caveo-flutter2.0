@@ -34,10 +34,10 @@ class SignInView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Stack(
+      body: Column(
+        children: [
+          Expanded(
+            child: Stack(
               children: [
                 ClipPath(
                   clipper: RoundedBottomPath(),
@@ -57,7 +57,10 @@ class SignInView extends StatelessWidget {
                 ),
               ],
             ),
-            Padding(
+          ),
+          Expanded(
+            flex: viewModel.hasKeyboard ? 2 : 1,
+            child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: AnimatedBuilder(
                 animation: viewModel,
@@ -65,7 +68,8 @@ class SignInView extends StatelessWidget {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 8),
+                      const Spacer(),
                       Text(
                         l10n.emailInputTitle,
                         style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
@@ -81,7 +85,7 @@ class SignInView extends StatelessWidget {
                           color: ApplicationColors.lightGrey80,
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 20),
                       Text(
                         l10n.signInPasswordLabel,
                         style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
@@ -103,7 +107,8 @@ class SignInView extends StatelessWidget {
                           onPressed: viewModel.didTapShowPassword,
                         ),
                       ),
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 16),
+                      const Spacer(),
                       InkWell(
                         onTap: viewModel.didTapSignIn,
                         child: Container(
@@ -134,9 +139,9 @@ class SignInView extends StatelessWidget {
                   );
                 },
               ),
-            )
-          ],
-        ),
+            ),
+          )
+        ],
       ),
     );
   }
@@ -178,6 +183,7 @@ class SignInView extends StatelessWidget {
       width: double.maxFinite,
       color: ApplicationColors.lightGrey03,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const SizedBox(height: 28),
