@@ -15,7 +15,7 @@
   "issueInvoiceTitle" : "Emitir Nota Fiscal",
   "errorToOpenDocumentLabel" : "Falha ao abrir documento",
   "wantToLeaveLabel" : "Tem certeza que deseja sair?",
-  "documentSizeVerificationLabel":"O documento deve ser menor do que 2MB",
+  "documentSizeVerificationLabel":"O documento deve ser menor do que 4MB",
   "addDocumentLabel" : "Adicionar Documento",
   "addLabel" : "Adicionar",   
   "deleteFileLabel" : "Quero excluir",   
