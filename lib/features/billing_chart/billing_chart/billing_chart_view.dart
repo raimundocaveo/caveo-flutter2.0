@@ -1,45 +1,42 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../models/graphic.dart';
 import '../../../support/components/legend.dart';
-import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import '../components/billing_description_animated.dart';
 import '../components/billing_pie_chart.dart';
-import 'billing_chart_view_controller.dart';
 
-abstract class BillingChartViewModeProtocol with ChangeNotifier {
-  void refresh();
-  bool isLoading();
-  void showSheet();
-  void chooseFilter(int index);
-  String showDateRange();
-  void updateLabelSectionChart(int index);
-
+abstract class BillingChartViewModeProtocol {
   bool get isVisible;
   String get getAmount;
   bool get hasNotAmount;
   String get currentDate;
   BillingChart get currentInfo;
   List<BillingChart> get dataBilling;
+
+  void didTapDataPicker();
+  void updateLabelSectionChart(int index);
 }
 
 class BillingChartView extends StatelessWidget {
-  final BillingChartProtocol viewModel;
+  final BillingChartViewModeProtocol viewModel;
+  final double width;
 
-  const BillingChartView({super.key, required this.viewModel});
+  const BillingChartView({super.key, required this.viewModel, required this.width});
 
   List<PieChartSectionData>? get _sectionsChart {
     if (viewModel.hasNotAmount) {
       return [
         PieChartSectionData(
-          radius: 13,
+          radius: 10,
           showTitle: false,
-          color: ApplicationColors.lightGrey80,
+          color: ApplicationColors.grey.withOpacity(0.10),
         )
       ];
     }
@@ -47,7 +44,7 @@ class BillingChartView extends StatelessWidget {
     if (viewModel.dataBilling.isNotEmpty) {
       return viewModel.dataBilling.map((value) {
         return PieChartSectionData(
-          radius: 13,
+          radius: 10,
           showTitle: false,
           value: value.amount,
           color: _colorSection(status: value.status, currentStatus: viewModel.currentInfo.status),
@@ -60,84 +57,89 @@ class BillingChartView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return AnimatedBuilder(
-      animation: viewModel,
-      builder: (_, __) {
-        if (viewModel.isLoading()) return const LoadingPlaceholder();
-
-        return Stack(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 26,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Legend(
+                label: l10n.requestedLabel,
+                onTap: () => viewModel.updateLabelSectionChart(0),
+                color: ApplicationColors.yellow,
+              ),
+              const VerticalDivider(
+                thickness: 2,
+                color: ApplicationColors.lightGrey,
+              ),
+              Legend(
+                label: l10n.billedLabel,
+                onTap: () => viewModel.updateLabelSectionChart(1),
+                color: ApplicationColors.green,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        const Spacer(),
+        Stack(
           alignment: Alignment.center,
           children: [
+            BillingPieChart(
+              onTap: viewModel.updateLabelSectionChart,
+              padding: width * 0.17,
+              sections: _sectionsChart,
+            ),
             Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.all(5.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Text(l10n.invoicingTitle, style: ApplicationTypography.label),
-                      const SizedBox(width: 6),
-                      Row(
+                SvgPicture.asset(
+                  Constants.icStrokeDocumentPath,
+                  color: ApplicationColors.grey,
+                  height: 36,
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  viewModel.getAmount,
+                  style: ApplicationTypography.poppinsSemiBold(22, ApplicationColors.blackColor),
+                ).placeholder(isLoading: viewModel.isVisible),
+                const SizedBox(height: 20),
+                InkWell(
+                  onTap: viewModel.didTapDataPicker,
+                  child: Container(
+                    height: 30,
+                    width: 96,
+                    decoration: BoxDecoration(
+                      color: ApplicationColors.grey.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(28),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          InkWell(
-                            onTap: viewModel.refresh,
-                            child: const Icon(Icons.refresh, color: ApplicationColors.baseBlue01, size: 16),
+                          Icon(
+                            FontAwesomeIcons.calendar,
+                            color: ApplicationColors.lightGrey.withOpacity(0.7),
+                            size: 16,
                           ),
                           const SizedBox(width: 8),
-                          InkWell(
-                            child: Text(viewModel.showDateRange(), style: ApplicationTypography.segoeSemiBoldBlue(12)),
-                            onTap: () => viewModel.showSheet(),
-                          ),
-                          const SizedBox(width: 4),
-                          const Icon(
-                            Icons.calendar_month,
-                            size: 16,
-                            color: ApplicationColors.baseBlue01,
+                          Text(
+                            l10n.homeViewPeriodChartLabel,
+                            style: ApplicationTypography.poppinsMedium(10, ApplicationColors.lightGrey),
                           ),
                         ],
                       ),
-                    ],
-                  ),
-                ),
-                BillingPieChart(
-                  onTap: viewModel.updateLabelSectionChart,
-                  sections: _sectionsChart,
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Legend(
-                        label: l10n.billedLabel,
-                        onTap: () => viewModel.updateLabelSectionChart(1),
-                        color: ApplicationColors.green,
-                      ),
-                      Legend(
-                        label: l10n.requestedLabel,
-                        onTap: () => viewModel.updateLabelSectionChart(0),
-                        color: ApplicationColors.yellow,
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ],
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(Constants.imCardPath),
-                const SizedBox(height: 20),
-                BillingDescriptionAnimated(
-                  amount: viewModel.getAmount,
-                  isVisible: viewModel.isVisible,
-                  status: viewModel.currentInfo.status,
-                ),
-              ],
-            ),
+            )
           ],
-        );
-      },
+        ),
+        const Spacer(),
+      ],
     );
   }
 
@@ -149,7 +151,7 @@ class BillingChartView extends StatelessWidget {
     }
 
     if (currentStatus != status) {
-      color = color.withOpacity(0.5);
+      color = color.withOpacity(0.8);
     }
 
     return color;

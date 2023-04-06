@@ -250,6 +250,8 @@
   "homeViewShortcutLabel" : "Atalho",
   "homeViewReportLabel" : "Relatório",
   "homeViewWelcomeLabel": "Olá, {username}",
+  "homeViewPeriodChartLabel": "Período",
+  "homeViewTotalInvoiceChartLabel":"Faturamento total",
   "@homeViewWelcomeLabel": {
   "placeholders": {      
     "username": {}
