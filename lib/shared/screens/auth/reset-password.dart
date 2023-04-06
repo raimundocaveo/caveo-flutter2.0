@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/home/home_factory.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../components/gradient_button.dart';
 import '../../services/auth_service.dart';
 import '../../utils/input.dart';
-import '../home/main_view.dart';
 
 class ResetPassword extends StatefulWidget {
   static const String route = '/reset_password';
@@ -142,11 +142,7 @@ class LoginState extends State<ResetPassword> {
       try {
         final Response response = await authService.changePassword(password!);
         if (response.statusCode == 200) {
-          // ScaffoldMessenger.of(context).showSnackBar(
-          //   ToastAlerts.successMessage(message: 'Senha alterada com sucesso.'),
-          // );
-          await Navigator.pushAndRemoveUntil(
-              context, MaterialPageRoute(builder: (context) => const MainView()), (r) => false);
+          await Navigator.pushNamedAndRemoveUntil(context, HomeFactory.route, ModalRoute.withName('/'));
         }
       } catch (e) {
         await _showLoginErrorDialog(context);

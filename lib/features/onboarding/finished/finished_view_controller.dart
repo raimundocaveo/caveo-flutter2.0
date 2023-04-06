@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/screens/home/main_view.dart';
+import '../../home/home_factory.dart';
 import 'finished_view.dart';
 
 abstract class FinishedProtocol extends FinishedViewModelProtocol {
@@ -30,7 +30,7 @@ class _FinishedViewControllerState extends State<FinishedViewController> {
 
   void _bind() {
     widget.viewModel.onTapCompletedForm = () {
-      Navigator.pushReplacementNamed(context, MainView.route);
+      Navigator.pushReplacementNamed(context, HomeFactory.route);
     };
   }
 }

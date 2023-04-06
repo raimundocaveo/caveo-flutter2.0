@@ -1,0 +1,266 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flutter/src/widgets/page_view.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
+import '../../../models/graphic.dart';
+import '../../../shared/models/empresa_model.dart';
+import '../../../shared/models/myself_model.dart';
+import '../../../support/extensions/date_time_formatter.dart';
+import '../../../support/utils/constants.dart';
+import '../../billing_chart/bar_chart/bar_chart_view.dart';
+import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
+import '../../billing_chart/billing_chart/billing_chart_view.dart';
+import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
+import '../../billing_chart/models/bar_chart_billing.dart';
+import '../../billing_chart/uses_case/bar_chart_use_case.dart';
+import '../../billing_chart/uses_case/billing_chart_use_case.dart';
+import '../../profile/uses_cases/profile_use_case.dart';
+import 'home_view_controller.dart';
+
+class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
+  int _currentChart = 0;
+  double _totalBarChart = 0;
+  int _currentSectionBillingChart = 0;
+
+  bool? _isSecretMoney;
+  bool? _isLoading;
+  bool? _isLoadingChart;
+
+  Myself? _profile;
+  List<BillingChart>? _graphicMonth;
+  List<BarChartBilling>? _barChartData;
+
+  final Localization l10n;
+  final BarCharttUseCaseProtocol barChartUseCase;
+  final ProfileUseCaseProtocol profileAccountUseCase;
+  final BillingChartUseCaseProtocol billingChartUseCase;
+
+  HomeViewModel({
+    required this.l10n,
+    required this.pageController,
+    required this.barChartUseCase,
+    required this.billingChartUseCase,
+    required this.profileAccountUseCase,
+  });
+
+  @override
+  final PageController pageController;
+
+  @override
+  bool get hasDigitalBank => _company?.hasBank ?? false;
+
+  @override
+  String get avatarLink => _profile?.avatarUrl ?? '';
+
+  @override
+  String get crm => _profile?.crm ?? Constants.loadingWidgetKey;
+
+  @override
+  String get username => _profile?.name ?? Constants.loadingWidgetKey;
+
+  @override
+  bool get isLoading => _isLoading ?? true;
+
+  @override
+  bool get isLoadingChart => _isLoadingChart ?? true;
+
+  @override
+  int get currentChart => _currentChart;
+
+  @override
+  bool get isSecretMoney => _isSecretMoney ?? false;
+
+  bool get hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
+
+  @override
+  String get counterTaxes => _profile?.pendingTaxes.toString() ?? '';
+
+  @override
+  void loadContent() {
+    getProfile();
+    getInvoicing();
+    getBarChartData();
+  }
+
+  @override
+  BillingChartViewModeProtocol get billingChartViewModel {
+    return BillingChartViewModel(
+      isVisible: isSecretMoney,
+      billingViewModelDelegate: this,
+      graphicMonth: _graphicMonth ?? [],
+      currentSection: _currentSectionBillingChart,
+    );
+  }
+
+  @override
+  void didTapSectionChart(int index) {
+    _currentSectionBillingChart = index;
+    notifyListeners();
+  }
+
+  @override
+  void didTapDataPicker() {
+    showDataPicker?.call();
+  }
+
+  @override
+  void updateDate(DateTime startDate, DateTime endDate) {
+    getInvoicing(startDateInvoice: startDate, endDateInvoice: endDate);
+  }
+
+  @override
+  void refreshChart() {
+    if (_currentChart == 0) {
+      getInvoicing();
+    } else {
+      getBarChartData();
+    }
+  }
+
+  @override
+  BarChartViewModelProtocol get barChartViewModel {
+    return BarChartViewModel(
+      l10n: l10n,
+      total: _totalBarChart,
+      isVisible: isSecretMoney,
+      barInformation: _barChartData ?? [],
+    );
+  }
+
+  void getInvoicing({DateTime? startDateInvoice, DateTime? endDateInvoice}) {
+    startDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month);
+    endDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
+
+    _changeChartLoading(true);
+
+    billingChartUseCase.execute(
+      endDate: endDateInvoice.yyyyMMdd(),
+      startDate: startDateInvoice.yyyyMMdd(),
+      success: (graphic) {
+        _graphicMonth = graphic;
+        _changeChartLoading(false);
+      },
+      failure: (error) {},
+    );
+  }
+
+  void getBarChartData() {
+    final date = DateTime.now();
+
+    barChartUseCase.execute(
+      starDate: DateTime(date.year).yyyyMMdd(),
+      endDate: date.yyyyMMdd(),
+      success: (listTotalBilling, listDutyBilling) {
+        _totalBarChart = 0;
+
+        _barChartData = listTotalBilling.map(
+          (amount) {
+            _totalBarChart += amount.amount;
+
+            return BarChartBilling(day: 1, duty: 0, billing: amount.amount, month: amount.month);
+          },
+        ).toList();
+      },
+      failure: (error) {},
+    );
+  }
+
+  void getProfile() {
+    _changeLoading(true);
+
+    profileAccountUseCase.execute(
+      success: (profile) {
+        _profile = profile;
+        _verifyTermsOfUse();
+        _verifyDocuments();
+        _changeLoading(false);
+        onSuccessGetProfile?.call();
+      },
+      failure: (error) {
+        _changeLoading(false);
+      },
+    );
+  }
+
+  @override
+  void onChartChange(int page) {
+    _currentChart = page;
+    notifyListeners();
+  }
+
+  @override
+  void didTapMenu() {
+    onTapMenu?.call();
+  }
+
+  @override
+  void didTapSecretMoney() {
+    _isSecretMoney = !isSecretMoney;
+    notifyListeners();
+  }
+
+  @override
+  void didTapMonthClosure() {
+    _verifyHasCompany(onTapMonthClosure);
+  }
+
+  @override
+  void didTapBankStatement() {
+    _verifyHasCompany(onTapBankStatement);
+  }
+
+  @override
+  void didTapInvoices() {
+    _verifyHasCompany(onTapInvoices);
+  }
+
+  @override
+  void didTapMonthlyReport() {
+    _verifyHasCompany(onTapMonthlyReport);
+  }
+
+  @override
+  void didTapServices() {
+    _verifyHasCompany(onTapServices);
+  }
+
+  @override
+  void didTapTaxes() {
+    _verifyHasCompany(onTapTaxes);
+  }
+
+  //Private Methods
+  void _verifyHasCompany(Function()? navigation) {
+    if (hasNotCompany) {
+      onTapCompanyRegister?.call();
+    } else {
+      navigation?.call();
+    }
+  }
+
+  Empresa? get _company {
+    if (_profile?.enterprises?.isNotEmpty ?? false) return _profile?.enterprises?.first;
+  }
+
+  void _verifyTermsOfUse() {
+    final hasTerms = _profile?.acceptedTermsOfUse ?? false;
+
+    if (!hasTerms) showTermsOfUse?.call();
+  }
+
+  void _verifyDocuments() {
+    if (hasNotCompany) {
+      showDocumentCollector?.call(_profile);
+    }
+  }
+
+  void _changeLoading(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void _changeChartLoading(bool isLoading) {
+    _isLoadingChart = isLoading;
+    notifyListeners();
+  }
+}

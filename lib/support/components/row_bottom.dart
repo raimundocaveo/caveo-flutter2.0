@@ -18,20 +18,32 @@ class ResumeReportItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          title,
-          style: ApplicationTypography.segoeBold(14, ApplicationColors.white),
-        ).placeholder(isLoading: isLoading),
-        const SizedBox(height: 4),
-        FittedBox(
-          child: Text(
-            subtitle,
-            style: ApplicationTypography.segoeBold(20, ApplicationColors.lightGreen),
-          ).placeholder(isLoading: isLoading),
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: ApplicationColors.lightGrey80),
+        borderRadius: const BorderRadius.all(
+          Radius.circular(8),
         ),
-      ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: ApplicationTypography.poppinsSemiBold(12, ApplicationColors.grey),
+            ).placeholder(isLoading: isLoading),
+            isLoading ? const SizedBox(height: 8) : const SizedBox.shrink(),
+            FittedBox(
+              child: Text(
+                subtitle,
+                style: ApplicationTypography.poppinsRegular(16, ApplicationColors.darkGrey),
+              ).placeholder(isLoading: isLoading),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

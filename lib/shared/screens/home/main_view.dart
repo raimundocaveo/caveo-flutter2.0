@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 import 'package:provider/provider.dart';
 
-import '../../../features/billing_chart/billing_chart_factory.dart';
 import '../../../features/extract/extract_factory.dart';
 import '../../../features/invoice/invoice_factory.dart';
 import '../../../features/menu/menu_factory.dart';
@@ -32,7 +31,7 @@ import '../forms/empresa/empresa_form.dart';
 import '../servicos/servicos_main.dart';
 
 class MainView extends StatefulWidget {
-  static const String route = '/home';
+  static const String route = '/home2';
   const MainView({super.key});
 
   @override
@@ -56,8 +55,7 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
     _initializeFirebaseMessaging();
     EventTrigger.triggerEvent(event: Event.inicio);
     data = Provider.of<AuthService>(context, listen: false).myself(force: true);
-    billingChartWidget = BillingChartFactory.billingChart();
-    barChartWidget = BillingChartFactory.barChart();
+
     _verifyDocument(data);
     _verifyDigitalBank(data);
     _verifyTermsOfUse(data);

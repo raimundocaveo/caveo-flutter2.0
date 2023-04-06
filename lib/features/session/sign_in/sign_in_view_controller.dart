@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/screens/auth/reset-password.dart';
-import '../../../shared/screens/home/main_view.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/input.dart';
 import '../../../shared/utils/validators.dart';
@@ -10,6 +9,7 @@ import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../../home/home_factory.dart';
 import '../../subscription/subscription_view_controller.dart';
 import 'sign_in_view.dart';
 
@@ -81,7 +81,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
     };
 
     widget.viewModel.onSuccessSignIn = () {
-      Navigator.pushReplacementNamed(context, MainView.route);
+      Navigator.pushReplacementNamed(context, HomeFactory.route);
     };
 
     widget.viewModel.verifyKeyboard = () {

@@ -12,7 +12,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   # UI
-  fl_chart: ^0.55.2
+  fl_chart: ^0.61.0
   expandable: ^5.0.1
   flutter_svg: ^1.1.5
   table_calendar: ^3.0.7
@@ -21,6 +21,7 @@ dependencies:
   dotted_border: ^2.0.0+3
   animated_text_kit: ^4.2.2
   loading_animation_widget: ^1.2.0+4
+  cached_network_image: ^3.2.3
   # API
   dio: ^5.1.0
   pretty_dio_logger: ^1.1.1

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
 
 class Legend extends StatelessWidget {
@@ -32,7 +33,7 @@ class Legend extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Text(label, style: ApplicationTypography.poppinsRegularDarkGray(13))
+          Text(label, style: ApplicationTypography.poppinsMedium(13, ApplicationColors.grey))
         ],
       ),
     );

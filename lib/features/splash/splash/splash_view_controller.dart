@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/screens/home/main_view.dart';
+import '../../home/home_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../session/session_factory.dart';
 import 'splash_view.dart';
@@ -37,7 +37,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
 
   void _bind() {
     widget.viewModel.onHasSession = () {
-      if (mounted) Navigator.pushReplacementNamed(context, MainView.route);
+      if (mounted) Navigator.pushReplacementNamed(context, HomeFactory.route);
     };
 
     widget.viewModel.onHasNotSession = () {

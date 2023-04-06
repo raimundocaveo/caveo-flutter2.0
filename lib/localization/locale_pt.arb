@@ -15,7 +15,7 @@
   "issueInvoiceTitle" : "Emitir Nota Fiscal",
   "errorToOpenDocumentLabel" : "Falha ao abrir documento",
   "wantToLeaveLabel" : "Tem certeza que deseja sair?",
-  "documentSizeVerificationLabel":"O documento deve ser menor do que 2MB",
+  "documentSizeVerificationLabel":"O documento deve ser menor do que 4MB",
   "addDocumentLabel" : "Adicionar Documento",
   "addLabel" : "Adicionar",   
   "deleteFileLabel" : "Quero excluir",   
@@ -144,7 +144,7 @@
   "cancelRequestLabel" : "Cancelar Solicitação", 
   "cancelInvoiceLabel" : "Cancelar fatura",
   "totalBillingTitle" : "Faturamento total",
-  "totalBillingLabel" : "Total faturado",
+  "totalBillingLabel" : "Faturados",
   "dutyLabel" : "Plantão",
   "descriptionLabel" : "Descrição",
   "clientFlowDefaultObservationFieldLabel" : "Campo de observação padrão",
@@ -240,6 +240,22 @@
   },
   "extractAccomplishedTitle" : "Realizados",
   "paymentUnavailableLabel" : "Pagamento indisponível",
+
+  "homeViewMonthlyClosureLabel" : "Fechamento do Mês",
+  "homeViewBankStatementLabel" : "Extrato",
+  "homeViewServicesLabel" : "Serviços",
+  "homeViewInvoicesLabel" : "Notas Fiscais",
+  "homeViewTaxesLabel" : "Impostos",
+  "homeViewStartLabel" : "Início",
+  "homeViewShortcutLabel" : "Atalho",
+  "homeViewReportLabel" : "Relatório",
+  "homeViewWelcomeLabel": "Olá, {username}",
+  "@homeViewWelcomeLabel": {
+  "placeholders": {      
+    "username": {}
+    }
+  },
+
 
   "almostThereTitle" : "Quase lá...",
   "thereWasSomeMistakeTitle" : "Houve algum engano...",
