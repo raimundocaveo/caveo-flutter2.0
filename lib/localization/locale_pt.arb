@@ -217,6 +217,10 @@
   "invalidDateWeekMessage" : "Selecione uma data menor ou igual a uma semana",
   "errorDateWeekTitle": "Erro no intervalo de data",
 
+  "forceUpdateHasUpdatePendingLabel" : "Existe uma atualização pendente",
+  "forceUpdateToUpdateLabel" : "Atualizar",
+  "forceUpdateContinueUsingTheAppLabel" : "Para continuar utilizando o aplicativo é necessário atualizá-lo.",
+
   "otherLabel" : "Outros",
   "profitLabel": "Lucro",
   "selectLabel" : "Selecione",

@@ -1,5 +1,6 @@
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../support/utils/session_manager.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../use_cases/stop_billing_use_case.dart';
 import 'menu_view_controller.dart';
@@ -8,12 +9,14 @@ class MenuViewModel extends MenuProtocol {
   late Myself _profile;
   bool _isLoading = true;
 
-  final StopBillingUseCaseProtocol stopBillingUseCase;
+  final SessionManagerProtocol sessionManager;
   final ProfileUseCaseProtocol profileUserCase;
+  final StopBillingUseCaseProtocol stopBillingUseCase;
 
   MenuViewModel({
-    required this.stopBillingUseCase,
+    required this.sessionManager,
     required this.profileUserCase,
+    required this.stopBillingUseCase,
   });
 
   @override
@@ -52,6 +55,11 @@ class MenuViewModel extends MenuProtocol {
   @override
   void didTapSignOut() {
     onTapSignOut?.call();
+  }
+
+  @override
+  void removeSession() {
+    sessionManager.removeSession();
   }
 
   @override

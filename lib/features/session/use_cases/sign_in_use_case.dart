@@ -1,8 +1,10 @@
 import '../../../api/routes/profile_routes.dart';
+import '../../../models/enterprise_session.dart';
 import '../../../models/server_error.dart';
+import '../../../models/user_session.dart';
 import '../models/sign_in_request.dart';
 
-typedef Success = void Function(String token, bool hasResetPassword);
+typedef Success = void Function(UserSession userSession, EnterpriseSession enterpriseSession);
 typedef Failure = void Function(ServerError error, bool hasSubscription);
 
 abstract class SignInUseCaseProtocol {
@@ -19,10 +21,10 @@ class SignInUseCase extends SignInUseCaseProtocol {
     routes.signIn(
       signInRequest: signInRequest,
       success: (response) {
-        final token = response['token'];
-        final hasResetPassword = response['resetPassword'];
+        final userSession = UserSession.fromMap(response['user']);
+        final enterpriseSession = EnterpriseSession.fromMap(response['enterprises'].first);
 
-        success?.call(token, hasResetPassword);
+        success?.call(userSession, enterpriseSession);
       },
       failure: (dioError) {
         final hasSubscription = dioError.response?.data['isSubscriptionActive'] ?? false;

@@ -1,10 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../models/enterprise_session.dart';
+import '../../../models/user_session.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/local_auth_manager.dart';
+import '../../../support/utils/session_manager.dart';
 import '../models/sign_in_request.dart';
 import '../use_cases/sign_in_use_case.dart';
 import 'sign_in_view_controller.dart';
@@ -22,10 +26,12 @@ class SignInViewModel extends SignInProtocol {
   final Localization l10n;
   final StorageService storageService;
   final SignInUseCaseProtocol signInUseCase;
+  final SessionManagerProtocol sessionManager;
 
   SignInViewModel({
     required this.l10n,
     required this.signInUseCase,
+    required this.sessionManager,
     required this.storageService,
   });
 
@@ -74,10 +80,10 @@ class SignInViewModel extends SignInProtocol {
 
     signInUseCase.execute(
       signInRequest: signInRequest,
-      success: (token, hasResetPassword) {
+      success: (userSession, _) {
         _successSignIn(
-          token: token,
-          hasResetPassword: hasResetPassword,
+          userSession: userSession,
+          enterpriseSession: _,
         );
       },
       failure: (error, hasSubscription) {
@@ -114,15 +120,24 @@ class SignInViewModel extends SignInProtocol {
   }
 
   // Private Functions
-  void _successSignIn({required String token, required bool hasResetPassword}) {
-    onSaveToken?.call(token);
+  void _successSignIn({
+    required UserSession userSession,
+    required EnterpriseSession enterpriseSession,
+  }) {
+    onSaveToken?.call(userSession.token);
 
-    if (hasResetPassword) {
+    if (userSession.resetPassword) {
       onTapResetPassword?.call();
     } else {
       onSuccessSignIn?.call();
       _saveCredentials();
+      _sendMixPanelProfile(name: userSession.name, company: enterpriseSession.enterpriseName);
+      sessionManager.saveSession(userSession);
     }
+  }
+
+  void _sendMixPanelProfile({String? name, String? company}) {
+    EventTrigger.triggerEvent(event: Event.login, name: name, email: _email, company: company);
   }
 
   void _failureSignIn({required String message, required bool hasSubscription}) {

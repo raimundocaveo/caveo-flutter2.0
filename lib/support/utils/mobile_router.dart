@@ -9,6 +9,7 @@ import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/extract/extract_factory.dart';
+import '../../features/force_update/force_update_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
 import '../../features/invoice/models/args_invoice_date.dart';
@@ -42,11 +43,11 @@ class MobileRouter {
 
   static final navigatorKey = GlobalKey<NavigatorState>();
 
-  static const String initialRoute = SplashViewController.route;
+  static const String initialRoute = SplashFactory.route;
 
   static final Map<String, WidgetBuilder> routes = {
     //SPLASH
-    SplashViewController.route: (_) => SplashFactory.splash(),
+    SplashFactory.route: (_) => SplashFactory.splash(),
 
     //ONBOARDING
     OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
@@ -170,6 +171,9 @@ class MobileRouter {
     // SESSION
     SessionFactory.signInRoute: (_) => SessionFactory.signIn(),
 
+    //FORCE UPDATE
+    ForceUpdateFactory.route: (context) => ForceUpdateFactory.forceUpdate(),
+
     //LEGACY
     MainView.route: (_) => const MainView(),
 
@@ -192,4 +196,32 @@ class MobileRouter {
       return ServicoReview(servico: service, enableEdit: true, enableSubmit: true);
     },
   };
+
+  static void redirectToAuthentication() {
+    final predicate = ModalRoute.withName('/');
+    final context = MobileRouter.navigatorKey.currentContext;
+
+    if (context != null) {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        SessionFactory.signInRoute,
+        predicate,
+      );
+    }
+  }
+
+  static void forceUpdate({required bool isRequiredVersion}) {
+    final predicate = ModalRoute.withName('/');
+    final context = MobileRouter.navigatorKey.currentContext;
+
+    if (context != null) {
+      if (isRequiredVersion) {
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          ForceUpdateFactory.route,
+          predicate,
+        );
+      }
+    }
+  }
 }

@@ -21,7 +21,7 @@ class SubscriptionVerifyUseCase extends SubscriptionVerifyUseCaseProtocol {
         success?.call(subscription);
       },
       failure: (error) {
-        failure?.call(error.message);
+        failure?.call(error.message ?? '');
       },
     );
   }

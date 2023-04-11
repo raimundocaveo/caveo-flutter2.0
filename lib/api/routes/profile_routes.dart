@@ -32,7 +32,7 @@ class ProfileRoutes extends ProfileRoutesProtocol {
   @override
   void signIn({required SignInRequest signInRequest, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      path: '/auth/login',
+      path: '/auth/temp-login',
       method: Method.post,
       data: signInRequest.toMap(),
     );
