@@ -20,9 +20,10 @@ class BottomAppBarItem extends StatelessWidget {
         highlightColor: Colors.transparent,
         onTap: onTap,
         child: Column(children: [
-          const SizedBox(height: 4),
-          _selectIconWidget(),
-          const SizedBox(height: 4),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: _selectIconWidget(),
+          ),
           Text(
             label,
             textAlign: TextAlign.center,

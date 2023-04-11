@@ -17,7 +17,7 @@ import '../../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import 'home_view_controller.dart';
 
-class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
+class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegate {
   int _currentChart = 0;
   double _totalBarChart = 0;
   int _currentSectionBillingChart = 0;
@@ -73,7 +73,7 @@ class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
   bool get hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
 
   @override
-  String get counterTaxes => _profile?.pendingTaxes.toString() ?? '';
+  int? get counterTaxes => _profile?.pendingTaxes;
 
   @override
   void loadContent() {

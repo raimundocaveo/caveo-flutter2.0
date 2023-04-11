@@ -17,7 +17,7 @@ class LargeButton extends StatelessWidget {
       onTap: onTap,
       highlightColor: ApplicationColors.transparent,
       child: Container(
-        height: 55,
+        height: 52,
         width: double.maxFinite,
         margin: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(

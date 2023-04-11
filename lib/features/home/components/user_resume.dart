@@ -40,7 +40,7 @@ class UserResume extends StatelessWidget {
                 title,
                 style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.white),
               ).placeholder(isLoading: isLoading, height: 20),
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               Text(
                 subtitle,
                 overflow: TextOverflow.ellipsis,

@@ -5,7 +5,7 @@ import '../styles/application_colors.dart';
 extension WidgetExtension on Widget {
   Widget placeholder({required bool isLoading, double? height}) {
     return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 1000),
+      duration: const Duration(seconds: 1),
       child: isLoading
           ? Container(
               height: height,

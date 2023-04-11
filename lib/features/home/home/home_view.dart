@@ -24,7 +24,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   bool get isSecretMoney;
   bool get isLoadingChart;
   bool get hasDigitalBank;
-  String get counterTaxes;
+  int? get counterTaxes;
   PageController get pageController;
   BarChartViewModelProtocol get barChartViewModel;
   BillingChartViewModeProtocol get billingChartViewModel;
@@ -119,7 +119,10 @@ class HomeView extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    ChartIndicator(currentChart: viewModel.currentChart),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 20),
+                      child: ChartIndicator(currentChart: viewModel.currentChart),
+                    ),
                     const SizedBox(height: 20),
                     LargeButton(
                       onTap: viewModel.didTapMonthClosure,

@@ -16,9 +16,7 @@ class ChartIndicator extends StatelessWidget {
           positionIndex: 0,
           currentIndex: currentChart,
         ),
-        const SizedBox(
-          width: 8.0,
-        ),
+        const SizedBox(width: 8.0),
         PageIndicator(
           positionIndex: 1,
           currentIndex: currentChart,

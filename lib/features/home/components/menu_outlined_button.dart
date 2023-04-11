@@ -8,7 +8,7 @@ class MenuOutlinedButton extends StatelessWidget {
   final String label;
   final String iconPath;
   final VoidCallback onTap;
-  final String? notifications;
+  final int? notifications;
 
   const MenuOutlinedButton({
     super.key,
@@ -26,8 +26,8 @@ class MenuOutlinedButton extends StatelessWidget {
         alignment: Alignment.topRight,
         children: [
           Container(
-            width: 100,
-            height: 110,
+            width: 104,
+            height: 112,
             margin: const EdgeInsets.only(right: 8, top: 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
@@ -58,7 +58,7 @@ class MenuOutlinedButton extends StatelessWidget {
   }
 
   Widget _selectBadgeWidget() {
-    if (notifications == null || notifications == 'null') return const SizedBox.shrink();
+    if (notifications == null) return const SizedBox.shrink();
 
     return Container(
       width: 24,
@@ -69,7 +69,7 @@ class MenuOutlinedButton extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          notifications ?? '',
+          notifications.toString(),
           style: ApplicationTypography.poppinsMedium(14, ApplicationColors.white),
         ),
       ),
