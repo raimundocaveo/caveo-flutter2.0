@@ -210,19 +210,6 @@ class MobileRouter {
     }
   }
 
-  static void expireSession({required String error}) {
-    final predicate = ModalRoute.withName('/');
-    final context = MobileRouter.navigatorKey.currentContext;
-
-    if (context != null) {
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        SessionFactory.signInRoute,
-        predicate,
-      );
-    }
-  }
-
   static void forceUpdate({required bool isRequiredVersion}) {
     final predicate = ModalRoute.withName('/');
     final context = MobileRouter.navigatorKey.currentContext;

@@ -59,8 +59,13 @@ enum Event {
 }
 
 class EventTrigger {
-  static Future<void> triggerEvent(
-      {required Event event, Map<String, Object?>? parameters, String? name, String? email, String? company}) async {
+  static Future<void> triggerEvent({
+    required Event event,
+    Map<String, Object?>? parameters,
+    String? name,
+    String? email,
+    String? company,
+  }) async {
     final mixpanel = await Mixpanel.init(Constants.mixPanelToken);
 
     if (!kDebugMode) {

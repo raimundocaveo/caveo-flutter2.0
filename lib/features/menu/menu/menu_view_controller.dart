@@ -38,8 +38,8 @@ abstract class MenuProtocol extends MenuViewModelProtocol {
   void getProfile();
 }
 
-class MenuViewController<ViewModel extends MenuProtocol> extends StatefulWidget {
-  final ViewModel viewModel;
+class MenuViewController extends StatefulWidget {
+  final MenuProtocol viewModel;
 
   const MenuViewController({super.key, required this.viewModel});
 
