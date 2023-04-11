@@ -95,10 +95,11 @@
   "signInInvalidEmailInputError" : "E-mail inválido",
   "signInEmptyPasswordInputError" : "Informe uma senha",
   "signInEnterLabel" : "Entrar",
+  "signInEmailTitle" : "Email",
   "signInPasswordLabel" : "Senha",
   "signInPasswordInputHint" : "Digite sua senha",
   "signInEmailInputHint" : "exemplo@mail.com",
-  "signInForgotYourPasswordInputHelper" : "Esqueceu sua senha?",
+  "signInForgotYourPasswordInputTitle" : "Esqueceu sua senha?",
 
   "nameInputTitle" : "Nome",
   "emailInputTitle" : "Email",
@@ -245,6 +246,11 @@
   "thereWasSomeMistakeTitle" : "Houve algum engano...",
   "successPasswordRecoveryError" : "Enviamos um email para você com sua senha temporária.",
   "failurePasswordRecoveryError" : "Não identificamos esse email em nossa base de dados.",
+
+  "uploadFileAwaitLabel" : "Aguarde",
+  "uploadFileMaxSize" : "Tamanho máx. 4MB",
+  "uploadFileClickToChange" : "Clique aqui para alterar",
+  "uploadFileClickToInsert" : "Clique aqui para inserir",
 
   "crmLabel": "CRM",
   "emptyLabel": "Vazio",

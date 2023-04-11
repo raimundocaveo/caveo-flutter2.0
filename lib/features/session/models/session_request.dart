@@ -2,8 +2,8 @@ import '../../../models/enterprise_session.dart';
 import '../../../models/user_session.dart';
 
 class SessionRequest {
-  UserSession user;
-  EnterpriseSession? enterprise;
+  final UserSession user;
+  final EnterpriseSession? enterprise;
 
   SessionRequest.fromMap(Map<String, dynamic> map)
       : user = UserSession.fromMap(map['user']),

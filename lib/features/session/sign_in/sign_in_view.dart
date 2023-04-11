@@ -22,7 +22,7 @@ abstract class SignInViewModelProtocol with ChangeNotifier {
   void didTapShowPassword();
   void didTapPasswordRecovery();
   void updateEmail(String email);
-  void uptadePassword(String password);
+  void updatePassword(String password);
 }
 
 class SignInView extends StatelessWidget {
@@ -33,120 +33,122 @@ class SignInView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
-    final doctorImageSize = MediaQuery.of(context).size.height * 0.5;
 
     return Scaffold(
-      body: DefaultScrollView(
-        child: Column(
-          children: [
-            Expanded(
-              child: Stack(
-                children: [
-                  ClipPath(
-                    clipper: RoundedBottomPath(),
-                    child: AnimatedContainer(
-                      height: viewModel.hasKeyboard ? 150 : doctorImageSize,
-                      duration: const Duration(milliseconds: 200),
-                      child: _selectAnimatedContainerChild(),
-                    ),
+      body: LayoutBuilder(
+        builder: (_, contraints) {
+          return DefaultScrollView(
+            child: Column(
+              children: [
+                Expanded(
+                  child: Stack(
+                    children: [
+                      ClipPath(
+                        clipper: RoundedBottomPath(),
+                        child: AnimatedContainer(
+                          height: viewModel.hasKeyboard ? contraints.maxHeight * 0.35 : contraints.maxHeight * 0.5,
+                          duration: const Duration(milliseconds: 200),
+                          child: _selectAnimatedContainerChild(),
+                        ),
+                      ),
+                      Positioned(
+                        top: 92,
+                        left: 40,
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 200),
+                          child: _selectCaveoIconWidget(),
+                        ),
+                      ),
+                    ],
                   ),
-                  Positioned(
-                    top: 92,
-                    left: 40,
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 200),
-                      child: _selectCaveoIconWidget(),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              flex: viewModel.hasKeyboard ? 2 : 1,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: AnimatedBuilder(
-                  animation: viewModel,
-                  builder: (_, __) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Spacer(),
-                        Text(
-                          l10n.emailInputTitle,
-                          style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
-                        ),
-                        const SizedBox(height: 8),
-                        RoundedTextInput(
-                          onChange: viewModel.updateEmail,
-                          errorText: viewModel.emailErrorText,
-                          hintText: l10n.signInEmailInputHint,
-                          suffixIcon: const Icon(
-                            FontAwesomeIcons.at,
-                            size: 16,
-                            color: ApplicationColors.lightGrey80,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        const Spacer(),
-                        Text(
-                          l10n.signInPasswordLabel,
-                          style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
-                        ),
-                        const SizedBox(height: 8),
-                        RoundedTextInput(
-                          errorText: viewModel.passwordErrorText,
-                          hintText: l10n.signInPasswordInputHint,
-                          onChange: viewModel.uptadePassword,
-                          obscureText: viewModel.isObscurePassword,
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              FontAwesomeIcons.lock,
-                              size: 16,
-                              color: viewModel.isObscurePassword
-                                  ? ApplicationColors.lightGrey80
-                                  : ApplicationColors.lightRed,
-                            ),
-                            onPressed: viewModel.didTapShowPassword,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        const Spacer(),
-                        InkWell(
-                          onTap: viewModel.didTapSignIn,
-                          child: Container(
-                            height: 50,
-                            width: double.maxFinite,
-                            decoration: BoxDecoration(
-                              color: ApplicationColors.greenMainButton01,
-                              borderRadius: BorderRadius.circular(32),
-                            ),
-                            child: Center(
-                              child: _textChild(),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        TextButton(
-                          onPressed: viewModel.didTapPasswordRecovery,
-                          child: Text(
-                            l10n.signInForgotYourPasswordInputHelper,
-                            style: ApplicationTypography.poppinsSemiBold(
-                              12,
-                              ApplicationColors.lightGrey01,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        const Spacer(),
-                      ],
-                    );
-                  },
                 ),
-              ),
-            )
-          ],
-        ),
+                Expanded(
+                  flex: viewModel.hasKeyboard ? 2 : 1,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: AnimatedBuilder(
+                      animation: viewModel,
+                      builder: (_, __) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const Spacer(),
+                            Text(
+                              l10n.signInEmailTitle,
+                              style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
+                            ),
+                            const SizedBox(height: 8),
+                            RoundedTextInput(
+                              onChange: viewModel.updateEmail,
+                              errorText: viewModel.emailErrorText,
+                              hintText: l10n.signInEmailInputHint,
+                              suffixIcon: const Icon(
+                                FontAwesomeIcons.at,
+                                size: 16,
+                                color: ApplicationColors.lightGrey80,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            const Spacer(),
+                            Text(
+                              l10n.signInPasswordLabel,
+                              style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
+                            ),
+                            const SizedBox(height: 8),
+                            RoundedTextInput(
+                              errorText: viewModel.passwordErrorText,
+                              hintText: l10n.signInPasswordInputHint,
+                              onChange: viewModel.updatePassword,
+                              obscureText: viewModel.isObscurePassword,
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  FontAwesomeIcons.lock,
+                                  size: 16,
+                                  color: viewModel.isObscurePassword
+                                      ? ApplicationColors.lightGrey80
+                                      : ApplicationColors.lightRed,
+                                ),
+                                onPressed: viewModel.didTapShowPassword,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            const Spacer(),
+                            InkWell(
+                              onTap: viewModel.didTapSignIn,
+                              child: Container(
+                                height: 52,
+                                width: double.maxFinite,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: ApplicationColors.greenMainButton01,
+                                  borderRadius: BorderRadius.circular(32),
+                                ),
+                                child: _textChild(),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            TextButton(
+                              onPressed: viewModel.didTapPasswordRecovery,
+                              child: Text(
+                                l10n.signInForgotYourPasswordInputTitle,
+                                style: ApplicationTypography.poppinsSemiBold(
+                                  12,
+                                  ApplicationColors.lightGrey01,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            const Spacer(),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                )
+              ],
+            ),
+          );
+        },
       ),
     );
   }

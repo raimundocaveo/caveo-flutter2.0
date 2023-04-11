@@ -7,6 +7,7 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
+import '../utils/localize.dart';
 
 class UploadFileField extends StatelessWidget {
   final double? height;
@@ -25,17 +26,19 @@ class UploadFileField extends StatelessWidget {
   });
 
   String get _selectLabel {
-    if (isLoading) return 'Aguarde';
+    final l10n = Localize.instance.l10n;
 
-    if (hasSendFile) return 'Clique aqui para alterar';
+    if (isLoading) return l10n.uploadFileAwaitLabel;
 
-    return 'Clique aqui para inserir';
+    if (hasSendFile) return l10n.uploadFileClickToChange;
+
+    return l10n.uploadFileClickToInsert;
   }
 
   String get _fileSizeLabel {
     if (isLoading) return '';
 
-    return 'Tamanho máx. 4MB';
+    return Localize.instance.l10n.uploadFileMaxSize;
   }
 
   @override

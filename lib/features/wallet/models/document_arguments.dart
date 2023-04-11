@@ -1,6 +1,6 @@
 class DocumentArguments {
-  String enterpriseId;
-  int limitSizeDocument;
+  final String enterpriseId;
+  final int limitSizeDocument;
 
   DocumentArguments({
     required this.enterpriseId,

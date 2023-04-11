@@ -61,7 +61,7 @@ class SignInViewModel extends SignInProtocol {
   }
 
   @override
-  void uptadePassword(String password) {
+  void updatePassword(String password) {
     _password = password;
   }
 
