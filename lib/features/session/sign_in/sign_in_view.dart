@@ -36,7 +36,7 @@ class SignInView extends StatelessWidget {
 
     return Scaffold(
       body: LayoutBuilder(
-        builder: (_, contraints) {
+        builder: (_, constraints) {
           return DefaultScrollView(
             child: Column(
               children: [
@@ -46,7 +46,7 @@ class SignInView extends StatelessWidget {
                       ClipPath(
                         clipper: RoundedBottomPath(),
                         child: AnimatedContainer(
-                          height: viewModel.hasKeyboard ? contraints.maxHeight * 0.35 : contraints.maxHeight * 0.5,
+                          height: viewModel.hasKeyboard ? constraints.maxHeight * 0.35 : constraints.maxHeight * 0.5,
                           duration: const Duration(milliseconds: 200),
                           child: _selectAnimatedContainerChild(),
                         ),
