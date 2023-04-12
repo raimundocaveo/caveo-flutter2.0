@@ -24,7 +24,9 @@ class ApplicationColors {
 
   static const Color yellow = Color.fromRGBO(255, 153, 0, 1);
 
-  static const Color green = Color.fromRGBO(18, 200, 105, 1);
+  static const Color green02 = Color.fromRGBO(18, 200, 105, 1);
+  static const Color green = Color.fromRGBO(100, 216, 116, 1);
+
   static const Color lightGreen = Color.fromRGBO(0, 255, 122, 1);
 
   static const Color green12 = Color.fromRGBO(18, 200, 105, 0.12);
@@ -44,7 +46,7 @@ class ApplicationColors {
   static const Color blueCircleAvatar = Color(0xff7CA0DC);
   static const Color greenMainButton02 = Color(0xff65E37C);
   static const Color greenMainButton01 = Color(0xff12C869);
-  static const Color backgroundAppBarDefault = Color(0xffE9EEF6);
+  static const Color backgroundAppBarDefault = Color.fromRGBO(249, 242, 242, 1);
   static const Color activeCancelButtonColor = Color(0xFFDF5060);
   static const Color disabledCancelButtonColor = Color(0xFFE88E97);
 }

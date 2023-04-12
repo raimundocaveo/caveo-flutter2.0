@@ -9,6 +9,8 @@ import 'custom_painter/rounded_bottom_path.dart';
 class DefaultNewScaffold extends StatelessWidget {
   final String title;
   final Widget body;
+  final double? toolbarHeight;
+  final Widget? appBarButton;
   final List<Widget>? actions;
   final Widget? floatingActionButton;
   final FloatingActionButtonLocation? floatingActionButtonLocation;
@@ -16,6 +18,8 @@ class DefaultNewScaffold extends StatelessWidget {
   const DefaultNewScaffold({
     super.key,
     this.actions,
+    this.appBarButton,
+    this.toolbarHeight,
     this.floatingActionButton,
     this.floatingActionButtonLocation,
     required this.title,
@@ -27,7 +31,7 @@ class DefaultNewScaffold extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         actions: actions,
-        toolbarHeight: 90,
+        toolbarHeight: toolbarHeight ?? 90,
         automaticallyImplyLeading: false,
         flexibleSpace: ClipPath(
           clipper: RoundedBottomPath(curve: 20),
@@ -54,6 +58,8 @@ class DefaultNewScaffold extends StatelessWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: 16),
+                appBarButton ?? const SizedBox.shrink()
               ],
             ),
           ),

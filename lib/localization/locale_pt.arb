@@ -145,7 +145,7 @@
   "cancelRequestLabel" : "Cancelar Solicitação", 
   "cancelInvoiceLabel" : "Cancelar fatura",
   "totalBillingTitle" : "Faturamento total",
-  "totalBillingLabel" : "Total faturado",
+  "totalBillingLabel" : "Faturados",
   "dutyLabel" : "Plantão",
   "descriptionLabel" : "Descrição",
   "clientFlowDefaultObservationFieldLabel" : "Campo de observação padrão",
@@ -245,6 +245,22 @@
   },
   "extractAccomplishedTitle" : "Realizados",
   "paymentUnavailableLabel" : "Pagamento indisponível",
+
+  "homeViewMonthlyClosureLabel" : "Fechamento do Mês",
+  "homeViewBankStatementLabel" : "Extrato",
+  "homeViewServicesLabel" : "Serviços",
+  "homeViewInvoicesLabel" : "Notas Fiscais",
+  "homeViewTaxesLabel" : "Impostos",
+  "homeViewStartLabel" : "Início",
+  "homeViewShortcutLabel" : "Atalho",
+  "homeViewReportLabel" : "Relatório",
+  "homeViewHelloLabel": "Olá, {username}",
+  "@homeViewHelloLabel": {
+  "placeholders": {      
+    "username": {}
+    }
+  },
+
 
   "almostThereTitle" : "Quase lá...",
   "thereWasSomeMistakeTitle" : "Houve algum engano...",

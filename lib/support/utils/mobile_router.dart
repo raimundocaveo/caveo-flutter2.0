@@ -10,6 +10,7 @@ import '../../features/client_flow/edit_client/edit_client_view_controller.dart'
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
+import '../../features/home/home_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
 import '../../features/invoice/models/args_invoice_date.dart';
@@ -71,6 +72,7 @@ class MobileRouter {
       return OnboardingFactory.finished(message: message);
     },
     //HOME
+    HomeFactory.route: (_) => HomeFactory.home(),
 
     //SERVICE
 

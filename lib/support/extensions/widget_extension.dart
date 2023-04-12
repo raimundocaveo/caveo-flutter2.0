@@ -4,8 +4,6 @@ import '../styles/application_colors.dart';
 
 extension WidgetExtension on Widget {
   Widget placeholder({required bool isLoading, double? height}) {
-    if (!isLoading) return this;
-
     return Container(
       height: height,
       decoration: BoxDecoration(

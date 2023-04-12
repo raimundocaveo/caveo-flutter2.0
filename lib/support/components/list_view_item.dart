@@ -28,7 +28,7 @@ class ListViewItem extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(width: 4, color: accentColor),
+              Container(width: 2, color: accentColor),
               const SizedBox(width: 10),
               SizedBox(
                 width: 230,
@@ -38,10 +38,13 @@ class ListViewItem extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: ApplicationTypography.segoeSemiBold(16, ApplicationColors.greyMiddle),
+                      style: ApplicationTypography.poppinsMedium(14, ApplicationColors.grey),
                       overflow: TextOverflow.ellipsis,
                     ),
-                    Text(subTitle, style: ApplicationTypography.segoeRegularLightGray01(16)),
+                    Text(
+                      subTitle,
+                      style: ApplicationTypography.poppinsMedium(12, ApplicationColors.lightGrey),
+                    ),
                   ],
                 ),
               ),
@@ -49,7 +52,7 @@ class ListViewItem extends StatelessWidget {
           ),
           Text(
             value,
-            style: ApplicationTypography.segoeSemiBold(16, ApplicationColors.greyMiddle),
+            style: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightGrey),
           ),
         ],
       ),
