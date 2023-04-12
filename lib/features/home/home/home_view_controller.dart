@@ -25,7 +25,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapServices;
   void Function()? onTapInvoices;
   void Function()? showTermsOfUse;
-  void Function()? showDataPicker;
+  void Function()? onTapDataPicker;
   void Function()? onTapMonthClosure;
   void Function()? onTapBankStatement;
   void Function()? onTapMonthlyReport;
@@ -93,7 +93,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
       Navigator.pushNamed(context, CompanyForm.route);
     };
 
-    widget.viewModel.showDataPicker = () {
+    widget.viewModel.onTapDataPicker = () {
       showDateRangePicker(
         context: context,
         lastDate: DateTime(2028),
@@ -143,7 +143,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
     widget.viewModel.showDocumentCollector = (profile) {
       final storage = context.read<StorageService>();
 
-      storage.getValue(key: Constants.documentCollectedStorage).then((value) {
+      storage.getValue(key: Constants.documentCollectedKeyStorage).then((value) {
         final hasNotCollected = value ?? false;
 
         if (hasNotCollected) {

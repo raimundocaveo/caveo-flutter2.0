@@ -249,8 +249,8 @@
   "homeViewStartLabel" : "Início",
   "homeViewShortcutLabel" : "Atalho",
   "homeViewReportLabel" : "Relatório",
-  "homeViewWelcomeLabel": "Olá, {username}",
-  "@homeViewWelcomeLabel": {
+  "homeViewHelloLabel": "Olá, {username}",
+  "@homeViewHelloLabel": {
   "placeholders": {      
     "username": {}
     }
