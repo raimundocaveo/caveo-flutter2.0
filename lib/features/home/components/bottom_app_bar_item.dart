@@ -19,17 +19,20 @@ class BottomAppBarItem extends StatelessWidget {
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
         onTap: onTap,
-        child: Column(children: [
-          const SizedBox(height: 4),
-          _selectIconWidget(),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: ApplicationTypography.poppinsMedium(12, ApplicationColors.lightGrey),
-          ),
-          const SizedBox(height: 4),
-        ]),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: _selectIconWidget(),
+            ),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: ApplicationTypography.poppinsMedium(12, ApplicationColors.lightGrey),
+            ),
+            const SizedBox(height: 4),
+          ],
+        ),
       ),
     );
   }

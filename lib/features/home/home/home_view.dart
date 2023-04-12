@@ -21,10 +21,10 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   String get username;
   int get currentChart;
   String get avatarLink;
-  bool get isSecretMoney;
+  bool get isVisibleMoney;
   bool get isLoadingChart;
   bool get hasDigitalBank;
-  String get counterTaxes;
+  int? get counterTaxes;
   PageController get pageController;
   BarChartViewModelProtocol get barChartViewModel;
   BillingChartViewModeProtocol get billingChartViewModel;
@@ -70,22 +70,22 @@ class HomeView extends StatelessWidget {
                     animation: viewModel,
                     builder: (_, __) {
                       return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           UserResume(
                             subtitle: viewModel.crm,
                             onTap: viewModel.didTapMenu,
                             isLoading: viewModel.isLoading,
                             avatarLink: viewModel.avatarLink,
-                            title: l10n.homeViewWelcomeLabel(viewModel.username),
+                            title: l10n.homeViewHelloLabel(viewModel.username),
                           ),
-                          const Spacer(),
                           IconButton(
                             padding: EdgeInsets.zero,
                             onPressed: viewModel.didTapSecretMoney,
                             icon: SvgPicture.asset(
                               height: 16,
                               Constants.icOpenEyePath,
-                              color: viewModel.isSecretMoney ? ApplicationColors.white : ApplicationColors.green,
+                              color: viewModel.isVisibleMoney ? ApplicationColors.green : ApplicationColors.white,
                             ),
                           ),
                         ],
@@ -119,7 +119,10 @@ class HomeView extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    ChartIndicator(currentChart: viewModel.currentChart),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 20),
+                      child: ChartIndicator(currentChart: viewModel.currentChart),
+                    ),
                     const SizedBox(height: 20),
                     LargeButton(
                       onTap: viewModel.didTapMonthClosure,

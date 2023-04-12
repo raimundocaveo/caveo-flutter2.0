@@ -249,10 +249,10 @@
   "homeViewStartLabel" : "Início",
   "homeViewShortcutLabel" : "Atalho",
   "homeViewReportLabel" : "Relatório",
-  "homeViewWelcomeLabel": "Olá, {username}",
+  "homeViewHelloLabel": "Olá, {username}",
   "homeViewPeriodChartLabel": "Período",
   "homeViewTotalInvoiceChartLabel":"Faturamento total",
-  "@homeViewWelcomeLabel": {
+  "@homeViewHelloLabel": {
   "placeholders": {      
     "username": {}
     }
