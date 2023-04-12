@@ -26,6 +26,7 @@ import '../../features/splash/splash_factory.dart';
 import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
+import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
 import '../../shared/models/cliente_model.dart';
@@ -131,9 +132,9 @@ class MobileRouter {
     },
 
     WalletFactory.sendDocumentWalletRoute: (context) {
-      final enterpriseId = ModalRoute.of(context)?.settings.arguments as String;
+      final arguments = ModalRoute.of(context)?.settings.arguments as DocumentArguments;
 
-      return WalletFactory.sendDocument(enterpriseId: enterpriseId);
+      return WalletFactory.sendDocument(arguments: arguments);
     },
 
     //REPORT

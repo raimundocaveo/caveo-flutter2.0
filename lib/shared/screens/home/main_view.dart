@@ -318,7 +318,6 @@ class MainViewState extends State<MainView> with TickerProviderStateMixin {
   }
 
   void _goToOnboarding() {
-    Navigator.pushNamed(context, OnboardingFactory.documentSendRoute);
     data.then((user) {
       Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: user).then((hasDocumentInbox) {
         if (hasDocumentInbox as bool) {

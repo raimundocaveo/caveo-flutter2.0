@@ -13,6 +13,7 @@ class DefaultScrollView extends StatelessWidget {
     return CustomScrollView(
       slivers: [
         SliverFillRemaining(
+          hasScrollBody: false,
           child: child,
         )
       ],

@@ -3,10 +3,10 @@ import 'wallet_document.dart';
 class WalletData {
   List<WalletDocument> personalDocuments;
   List<WalletDocument> companyDocuments;
-  int? currentSize;
+  int limitSizeDocument;
 
   WalletData.fromMap(Map<String, dynamic> map)
-      : currentSize = map['currentSize'],
+      : limitSizeDocument = map['limitSizeDocument'],
         personalDocuments = List<WalletDocument>.from(
           map['personal'].map(
             (document) => WalletDocument.fromMap(document),

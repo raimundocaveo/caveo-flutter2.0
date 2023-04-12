@@ -73,7 +73,7 @@ class OnboardingView extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(26),
+                  padding: const EdgeInsets.all(20),
                   child: AnimatedBuilder(
                     animation: viewModel,
                     builder: (_, __) {

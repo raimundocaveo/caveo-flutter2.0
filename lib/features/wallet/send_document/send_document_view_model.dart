@@ -6,7 +6,6 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../models/file_request.dart';
 import '../../../support/extensions/files_extension.dart';
-import '../../../support/utils/constants.dart';
 import '../../../support/utils/document_picker.dart';
 import '../../onboarding/form/form_view_controller.dart';
 import '../use_cases/save_document_use_case.dart';
@@ -25,6 +24,7 @@ class SendDocumentViewModel extends SendDocumentProtocol {
 
   final Localization l10n;
   final String enterpriseId;
+  final int limitSizeDocument;
   final DocumentPickerProtocol documentPicker;
   final SaveDocumentUseCaseProtocol saveDocumentUseCase;
 
@@ -32,6 +32,7 @@ class SendDocumentViewModel extends SendDocumentProtocol {
     required this.l10n,
     required this.enterpriseId,
     required this.documentPicker,
+    required this.limitSizeDocument,
     required this.saveDocumentUseCase,
   });
 
@@ -147,7 +148,7 @@ class SendDocumentViewModel extends SendDocumentProtocol {
   }
 
   Future<void> _verifySize(File file) async {
-    if (await file.length() <= Constants.maxBytesLenghtFile) {
+    if (await file.length() <= limitSizeDocument) {
       _currentFile = file;
       _hasSend = true;
       notifyListeners();

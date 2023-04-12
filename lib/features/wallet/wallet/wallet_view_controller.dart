@@ -4,6 +4,7 @@ import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../models/document_arguments.dart';
 import '../models/wallet_document.dart';
 import '../wallet_factory.dart';
 import 'wallet_view.dart';
@@ -13,7 +14,7 @@ abstract class WalletProtocol extends WalletViewModelProtocol {
   void Function()? onTapShareDrive;
   void Function()? dismissLoadingFile;
   void Function()? onFailureOpenDocument;
-  void Function(String id)? onTapAddDocument;
+  void Function(DocumentArguments documentArguments)? onTapAddDocument;
   void Function(String error)? onFailureGetDocuments;
   void Function(String error)? onFailureGetTemporaryLink;
   void Function(WalletDocument document)? onTapDeleteDocument;
@@ -63,8 +64,9 @@ class _WalletViewControllerState extends State<WalletViewController> {
       );
     };
 
-    widget.viewModel.onTapAddDocument = (id) {
-      Navigator.pushNamed(context, WalletFactory.sendDocumentWalletRoute, arguments: id).then((document) {
+    widget.viewModel.onTapAddDocument = (documentArguments) {
+      Navigator.pushNamed(context, WalletFactory.sendDocumentWalletRoute, arguments: documentArguments)
+          .then((document) {
         if (document != null) {
           widget.viewModel.includeNewDocument(document as WalletDocument);
         }

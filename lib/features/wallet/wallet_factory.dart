@@ -4,6 +4,7 @@ import '../../api/routes/wallet_routes.dart';
 import '../../support/utils/document_picker.dart';
 import '../../support/utils/download_file.dart';
 import '../../support/utils/localize.dart';
+import 'models/document_arguments.dart';
 import 'send_document/send_document_view_controller.dart';
 import 'send_document/send_document_view_model.dart';
 import 'use_cases/delete_document_use_case.dart';
@@ -33,16 +34,17 @@ class WalletFactory {
     return WalletViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget sendDocument({required String enterpriseId}) {
+  static StatefulWidget sendDocument({required DocumentArguments arguments}) {
     final routes = WalletRoutes();
     final l10n = Localize.instance.l10n;
     final documentPicker = DocumentPicker();
     final saveDocumenUseCase = SaveDocumentUseCase(routes: routes);
     final viewModel = SendDocumentViewModel(
       l10n: l10n,
-      enterpriseId: enterpriseId,
       documentPicker: documentPicker,
+      enterpriseId: arguments.enterpriseId,
       saveDocumentUseCase: saveDocumenUseCase,
+      limitSizeDocument: arguments.limitSizeDocument,
     );
 
     return SendDocumentViewController(key: ValueKey(viewModel), viewModel: viewModel);

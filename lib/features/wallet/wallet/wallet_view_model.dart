@@ -1,6 +1,8 @@
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/download_file.dart';
 import '../components/document_item/document_item_view.dart';
 import '../components/document_item/documents_item_view_model.dart';
+import '../models/document_arguments.dart';
 import '../models/wallet_data.dart';
 import '../models/wallet_document.dart';
 import '../use_cases/delete_document_use_case.dart';
@@ -79,7 +81,12 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
 
   @override
   void didTapAddDocument() {
-    onTapAddDocument?.call(enterpriseId);
+    final arguments = DocumentArguments(
+      enterpriseId: enterpriseId,
+      limitSizeDocument: _documents?.limitSizeDocument ?? Constants.maxBytesLenghtFile,
+    );
+
+    onTapAddDocument?.call(arguments);
   }
 
   @override
