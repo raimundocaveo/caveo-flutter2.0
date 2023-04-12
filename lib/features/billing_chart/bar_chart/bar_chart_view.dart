@@ -48,7 +48,7 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
             clipBehavior: Clip.none,
             scrollDirection: Axis.horizontal,
             child: SizedBox(
-              width: viewModel.listBarGroups.length * 50,
+              width: 52.0 * viewModel.listBarGroups.length,
               child: BarChart(
                 BarChartData(
                   barTouchData: BarTouchData(

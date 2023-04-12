@@ -61,7 +61,7 @@ class BillingChartView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SizedBox(
-          height: 26,
+          height: 24,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
