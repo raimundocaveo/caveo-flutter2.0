@@ -11,7 +11,6 @@ import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
-import '../../../support/utils/session_manager.dart';
 import '../../client_flow/select_client/select_client_view_controller.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../profile/profile_account_factory.dart';
@@ -25,6 +24,7 @@ abstract class MenuProtocol extends MenuViewModelProtocol {
   void Function()? onTapSign;
   void Function()? onTapHelpMe;
   void Function()? onTapMyData;
+  void Function()? onTapSignOut;
   void Function()? onTapCustomers;
   void Function()? onTapCompanyRegister;
   void Function()? showEmptyWalletDialog;
@@ -32,14 +32,14 @@ abstract class MenuProtocol extends MenuViewModelProtocol {
   void Function(String document)? onTapMyWallet;
   void Function(Myself user)? onTapSendDocuments;
   void Function(String error)? onFailureGetProfile;
-  void Function(SessionManagerProtocol session)? onTapSignOut;
   void Function(String document)? onTapCompanyWallet;
 
   void getProfile();
+  void removeSession();
 }
 
-class MenuViewController<ViewModel extends MenuProtocol> extends StatefulWidget {
-  final ViewModel viewModel;
+class MenuViewController extends StatefulWidget {
+  final MenuProtocol viewModel;
 
   const MenuViewController({super.key, required this.viewModel});
 
@@ -117,10 +117,10 @@ class _MenuViewControllerState extends State<MenuViewController> {
       Navigator.pushNamed(context, SignatureViewController.route);
     };
 
-    widget.viewModel.onTapSignOut = (session) {
+    widget.viewModel.onTapSignOut = () {
       showDefaultBottomSheet(
         title: l10n.wantToLeaveLabel,
-        onTapConfirmButton: () => session.removeSession(),
+        onTapConfirmButton: widget.viewModel.removeSession,
         onTapCancelButton: () => Navigator.pop(context),
       );
     };

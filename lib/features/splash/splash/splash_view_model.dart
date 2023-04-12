@@ -34,7 +34,7 @@ class SplashViewModel extends SplashProtocol {
 
     storage.getValue(key: Constants.isFirstAccessKeyStorage).then((isFirstAccess) {
       if (isFirstAccess ?? true) {
-        onTapOnboarding?.call();
+        goToOnboarding?.call();
       } else {
         onHasNotSession?.call();
       }

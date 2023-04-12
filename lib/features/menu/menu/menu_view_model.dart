@@ -54,7 +54,12 @@ class MenuViewModel extends MenuProtocol {
 
   @override
   void didTapSignOut() {
-    onTapSignOut?.call(sessionManager);
+    onTapSignOut?.call();
+  }
+
+  @override
+  void removeSession() {
+    sessionManager.removeSession();
   }
 
   @override
