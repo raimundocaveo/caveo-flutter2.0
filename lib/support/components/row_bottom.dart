@@ -21,9 +21,7 @@ class ResumeReportItem extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: ApplicationColors.lightGrey80),
-        borderRadius: const BorderRadius.all(
-          Radius.circular(8),
-        ),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(12),
