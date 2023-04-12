@@ -17,12 +17,12 @@ import '../../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import 'home_view_controller.dart';
 
-class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
+class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegate {
   int _currentChart = 0;
   double _totalBarChart = 0;
   int _currentSectionBillingChart = 0;
 
-  bool? _isSecretMoney;
+  bool? _isVisibleMoney;
   bool? _isLoading;
   bool? _isLoadingChart;
 
@@ -68,12 +68,10 @@ class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
   int get currentChart => _currentChart;
 
   @override
-  bool get isSecretMoney => _isSecretMoney ?? false;
-
-  bool get hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
+  bool get isVisibleMoney => _isVisibleMoney ?? false;
 
   @override
-  String get counterTaxes => _profile?.pendingTaxes.toString() ?? '';
+  int? get counterTaxes => _profile?.pendingTaxes;
 
   @override
   void loadContent() {
@@ -85,7 +83,7 @@ class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
   @override
   BillingChartViewModeProtocol get billingChartViewModel {
     return BillingChartViewModel(
-      isVisible: isSecretMoney,
+      isVisible: isVisibleMoney,
       billingViewModelDelegate: this,
       graphicMonth: _graphicMonth ?? [],
       currentSection: _currentSectionBillingChart,
@@ -100,7 +98,7 @@ class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
 
   @override
   void didTapDataPicker() {
-    showDataPicker?.call();
+    onTapDataPicker?.call();
   }
 
   @override
@@ -122,7 +120,7 @@ class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
     return BarChartViewModel(
       l10n: l10n,
       total: _totalBarChart,
-      isVisible: isSecretMoney,
+      isVisible: isVisibleMoney,
       barInformation: _barChartData ?? [],
     );
   }
@@ -140,7 +138,9 @@ class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
         _graphicMonth = graphic;
         _changeChartLoading(false);
       },
-      failure: (error) {},
+      failure: (error) {
+        // TODO Implementar caso de falha
+      },
     );
   }
 
@@ -161,7 +161,9 @@ class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
           },
         ).toList();
       },
-      failure: (error) {},
+      failure: (error) {
+        // TODO Implementar caso de falha
+      },
     );
   }
 
@@ -195,7 +197,7 @@ class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
 
   @override
   void didTapSecretMoney() {
-    _isSecretMoney = !isSecretMoney;
+    _isVisibleMoney = !isVisibleMoney;
     notifyListeners();
   }
 
@@ -230,8 +232,10 @@ class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
   }
 
   //Private Methods
+  bool get _hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
+
   void _verifyHasCompany(Function()? navigation) {
-    if (hasNotCompany) {
+    if (_hasNotCompany) {
       onTapCompanyRegister?.call();
     } else {
       navigation?.call();
@@ -249,7 +253,7 @@ class HomeViewModel extends HomeProtocol with BillingChartViewModelDelegate {
   }
 
   void _verifyDocuments() {
-    if (hasNotCompany) {
+    if (_hasNotCompany) {
       showDocumentCollector?.call(_profile);
     }
   }
