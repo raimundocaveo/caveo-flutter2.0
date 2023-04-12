@@ -71,7 +71,7 @@ class RowCardItem extends StatelessWidget {
                 FittedBox(
                   fit: BoxFit.cover,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: Text(
                       value,
                       style: ApplicationTypography.poppinsMedium(16, _selectIconColor),

@@ -50,7 +50,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
         animation: viewModel,
         builder: (_, __) {
           return SizedBox(
-            height: 25,
+            height: 28,
             width: 120,
             child: MonthSelector(
               monthName: viewModel.month,
@@ -68,7 +68,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
               const SizedBox(height: 20),
               Center(
                 child: Text(
-                  l10n.monthlyReportTotalMessage,
+                  l10n.monthlyReportTotalLabel,
                   style: ApplicationTypography.poppinsMedium(12, ApplicationColors.lightGrey02),
                 ),
               ).placeholder(isLoading: viewModel.isLoading),
@@ -144,7 +144,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
               const SizedBox(height: 24),
               ListView.separated(
                 shrinkWrap: true,
-                padding: const EdgeInsets.all(0),
+                padding: EdgeInsets.zero,
                 itemCount: viewModel.listViewLength,
                 physics: const NeverScrollableScrollPhysics(),
                 separatorBuilder: (_, __) {

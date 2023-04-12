@@ -34,8 +34,8 @@ class MonthSelector extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Container(
-            height: 18,
-            width: 18,
+            height: 20,
+            width: 20,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: ApplicationColors.whiteDown.withOpacity(0.3),
