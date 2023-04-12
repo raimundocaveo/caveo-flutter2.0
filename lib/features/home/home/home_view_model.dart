@@ -70,8 +70,6 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   bool get isVisibleMoney => _isVisibleMoney ?? false;
 
-  bool get hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
-
   @override
   int? get counterTaxes => _profile?.pendingTaxes;
 
@@ -234,8 +232,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   //Private Methods
+  bool get _hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
+
   void _verifyHasCompany(Function()? navigation) {
-    if (hasNotCompany) {
+    if (_hasNotCompany) {
       onTapCompanyRegister?.call();
     } else {
       navigation?.call();
@@ -253,7 +253,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   void _verifyDocuments() {
-    if (hasNotCompany) {
+    if (_hasNotCompany) {
       showDocumentCollector?.call(_profile);
     }
   }
