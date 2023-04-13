@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/month_taxes_simple.dart';
-import '../../../support/components/default_scaffold.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_typography.dart';
@@ -42,7 +42,7 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return DefaultScaffold(
+    return DefaultNewScaffold(
       title: l10n.taxes,
       body: RefreshIndicator(
         onRefresh: viewModel.onRefresh,

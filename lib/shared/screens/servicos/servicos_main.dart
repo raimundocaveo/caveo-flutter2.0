@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../support/components/default_scaffold.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -33,7 +33,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
 
   @override
   Widget build(BuildContext context) {
-    return DefaultScaffold(
+    return DefaultNewScaffold(
       title: 'Serviços',
       body: Consumer<ServicoService>(builder: (_, service, child) {
         return Column(
@@ -89,9 +89,9 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             ),
           );
         } else {
-          return Column(
+          return const Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: const <Widget>[CircularProgressIndicator()],
+            children: [CircularProgressIndicator()],
           );
         }
       },

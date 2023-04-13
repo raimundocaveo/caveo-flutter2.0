@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/utils/gradients.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
@@ -25,18 +25,14 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.myFilesTitle),
-        flexibleSpace: Container(
-          decoration: CaveoGradients.baseGradient(context),
-        ),
-      ),
+    return DefaultNewScaffold(
+      title: l10n.myFilesTitle,
       floatingActionButton: FloatingActionButton(
         backgroundColor: ApplicationColors.baseBlue01,
         onPressed: viewModel.didTapAddDocument,
         child: const Icon(Icons.add),
       ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {

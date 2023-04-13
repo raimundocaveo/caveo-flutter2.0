@@ -8,9 +8,11 @@ class ResumeReportItem extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool isLoading;
+  final Color? color;
 
   const ResumeReportItem({
     super.key,
+    this.color,
     required this.title,
     required this.subtitle,
     required this.isLoading,
@@ -20,7 +22,7 @@ class ResumeReportItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: ApplicationColors.lightGrey80),
+        border: Border.all(color: color ?? ApplicationColors.lightGrey80),
         borderRadius: const BorderRadius.all(
           Radius.circular(8),
         ),
@@ -32,13 +34,13 @@ class ResumeReportItem extends StatelessWidget {
           children: [
             Text(
               title,
-              style: ApplicationTypography.poppinsSemiBold(12, ApplicationColors.grey),
+              style: ApplicationTypography.poppinsSemiBold(12, color ?? ApplicationColors.grey),
             ).placeholder(isLoading: isLoading),
             isLoading ? const SizedBox(height: 8) : const SizedBox.shrink(),
             FittedBox(
               child: Text(
                 subtitle,
-                style: ApplicationTypography.poppinsRegular(16, ApplicationColors.darkGrey),
+                style: ApplicationTypography.poppinsRegular(16, color ?? ApplicationColors.darkGrey),
               ).placeholder(isLoading: isLoading),
             ),
           ],

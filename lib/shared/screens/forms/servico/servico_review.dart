@@ -361,7 +361,15 @@ class ServicoReviewState extends State<ServicoReview> {
               editMode = !editMode;
             });
           },
-          icon: editMode ? const Icon(Icons.edit) : const Icon(Icons.edit_outlined),
+          icon: editMode
+              ? const Icon(
+                  Icons.edit,
+                  color: ApplicationColors.white,
+                )
+              : const Icon(
+                  Icons.edit_outlined,
+                  color: ApplicationColors.white,
+                ),
         ),
         IconButton(
           onPressed: () {

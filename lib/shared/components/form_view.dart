@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../support/components/default_new_scaffold.dart';
 import '../../support/extensions/container_extension.dart';
-import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 import '../../support/styles/decorations/box_decorations.dart';
 
@@ -44,31 +44,13 @@ class FormViewState extends State<FormView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return DefaultNewScaffold(
       floatingActionButton: widget.floatingActionButton,
       floatingActionButtonLocation: widget.floatingActionButtonLocation,
-      appBar: AppBar(
-        centerTitle: true,
-        elevation: 0,
-        actions: widget.actions,
-        flexibleSpace: Container(
-          decoration: BoxDecorationApp.baseGradientBackground,
-        ),
-        title: Text(widget.pageTitle!, style: ApplicationTypography.appbarText),
-      ),
-      bottomNavigationBar: widget.bottonButton,
+      title: widget.pageTitle!,
+      actions: widget.actions,
       body: Stack(
         children: [
-          Container(
-            decoration: BoxDecorationApp.baseGradientBackground,
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Container(
-              height: 300,
-              color: ApplicationColors.white,
-            ),
-          ),
           Container(
             decoration: BoxDecorationApp.containerTopRounded,
             child: Column(

@@ -71,7 +71,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
   Widget buildContinueButton(BuildContext context) {
     return Container(
       color: Colors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: RoundedButton(
         label: 'Continuar',
         onPressed: () {
@@ -105,8 +105,8 @@ class ServicoValorFormState extends State<ServicoValorForm> {
                 child: Text(
                   widget.servico.descricao ?? '',
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyText2!.copyWith(
-                        color: Theme.of(context).textTheme.headline3!.color,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        color: Theme.of(context).textTheme.displaySmall!.color,
                       ),
                 ),
               ),
@@ -179,10 +179,10 @@ class ServicoValorFormState extends State<ServicoValorForm> {
               borderSide: BorderSide(color: Color(0xff999999)),
             ),
             errorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).errorColor),
+              borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
             ),
             focusedErrorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).errorColor),
+              borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
             ),
           ),
           textInputAction: TextInputAction.done,

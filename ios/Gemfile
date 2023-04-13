@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-gem 'fastlane', git: 'https://github.com/fastlane/fastlane.git',  branch: "joshdholtz-implement-hashcash"
+gem 'fastlane'
 gem 'cocoapods'
 
 plugins_path = File.join(File.dirname(__FILE__), 'fastlane', 'Pluginfile')

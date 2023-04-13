@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/rounded_button.dart';
-import '../../../support/components/default_scaffold.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
@@ -96,7 +96,7 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return DefaultScaffold(
+    return DefaultNewScaffold(
       title: l10n.taxes,
       body: RefreshIndicator(
         onRefresh: viewModel.onRefresh,

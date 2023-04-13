@@ -8,11 +8,10 @@ import '../../../shared/components/rounded_button.dart';
 import '../../../shared/icons/caveo_icons_icons.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/components/copy_code_area.dart';
-import '../../../support/extensions/double_formatter.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
-import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
@@ -118,21 +117,10 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: BoxDecorationApp.baseGradientBackground,
-        ),
-        title: Text(
-          l10n.ticketCode,
-          style: ApplicationTypography.appbarText,
-        ),
-      ),
+    return DefaultNewScaffold(
+      title: l10n.ticketCode,
       body: Stack(
         children: [
-          Container(
-            decoration: BoxDecorationApp.baseGradientBackground,
-          ),
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
@@ -140,44 +128,41 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
               color: ApplicationColors.white,
             ),
           ),
-          Container(
-            decoration: BoxDecorationApp.containerTopRounded,
-            child: AnimatedBuilder(
-              animation: viewModel,
-              builder: (_, __) {
-                if (viewModel.isLoading) return const LoadingPlaceholder();
+          AnimatedBuilder(
+            animation: viewModel,
+            builder: (_, __) {
+              if (viewModel.isLoading) return const LoadingPlaceholder();
 
-                return Column(
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: SingleChildScrollView(
-                        child: _buildInformations(context),
-                      ),
+              return Column(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: SingleChildScrollView(
+                      child: _buildInformations(context),
                     ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const Spacer(flex: 4),
-                          _letsbankButtonWidget,
-                          const SizedBox(height: 8),
-                          const Spacer(),
-                          _confirmPaymentWidget,
-                          const SizedBox(height: 8),
-                          const Spacer(),
-                          _ticketDownload,
-                          const SizedBox(height: 8),
-                          const Spacer(),
-                          _reissueBillTicketWidget,
-                          const SizedBox(height: 20),
-                        ],
-                      ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Spacer(flex: 4),
+                        _letsbankButtonWidget,
+                        const SizedBox(height: 8),
+                        const Spacer(),
+                        _confirmPaymentWidget,
+                        const SizedBox(height: 8),
+                        const Spacer(),
+                        _ticketDownload,
+                        const SizedBox(height: 8),
+                        const Spacer(),
+                        _reissueBillTicketWidget,
+                        const SizedBox(height: 20),
+                      ],
                     ),
-                  ],
-                );
-              },
-            ),
+                  ),
+                ],
+              );
+            },
           ),
         ],
       ),

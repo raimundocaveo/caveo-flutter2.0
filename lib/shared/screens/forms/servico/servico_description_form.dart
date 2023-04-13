@@ -149,12 +149,9 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           ],
         ),
       ),
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: RoundedButton(
-          label: 'Continuar',
-          onPressed: submit,
-        ),
+      floatingActionButton: RoundedButton(
+        label: 'Continuar',
+        onPressed: submit,
       ),
       title: widget.title,
     );

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import '../../../shared/components/gradient_button.dart';
-import '../../../shared/utils/gradients.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/upload_file_field.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
@@ -32,13 +32,8 @@ class SendDocumentView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.addDocumentLabel),
-        flexibleSpace: Container(
-          decoration: CaveoGradients.baseGradient(context),
-        ),
-      ),
+    return DefaultNewScaffold(
+      title: l10n.addDocumentLabel,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {

@@ -39,9 +39,9 @@ class RowCardItem extends StatelessWidget {
   }
 
   TextStyle get _selectLabelStyle {
-    if (accentColor == colorValue) return ApplicationTypography.poppinsSemiBold(9, ApplicationColors.greyMiddle);
+    if (accentColor == colorValue) return ApplicationTypography.poppinsSemiBold(12, ApplicationColors.greyMiddle);
 
-    return ApplicationTypography.poppinsMedium(9, ApplicationColors.grey);
+    return ApplicationTypography.poppinsMedium(12, ApplicationColors.grey);
   }
 
   @override
@@ -56,7 +56,7 @@ class RowCardItem extends StatelessWidget {
           ),
           height: 115,
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(4),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -67,6 +67,7 @@ class RowCardItem extends StatelessWidget {
                 Text(
                   title,
                   style: _selectLabelStyle,
+                  textAlign: TextAlign.center,
                 ),
                 FittedBox(
                   fit: BoxFit.cover,
