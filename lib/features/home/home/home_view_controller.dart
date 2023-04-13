@@ -5,10 +5,8 @@ import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/screens/servicos/servicos_main.dart';
 import '../../../shared/services/auth_service.dart';
-import '../../../shared/services/storage_service.dart';
 import '../../../support/components/privacy_policy.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../extract/extract_factory.dart';
@@ -130,15 +128,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.showDocumentCollector = (profile) {
-      final storage = context.read<StorageService>();
-
-      storage.getValue(key: Constants.documentCollectedKeyStorage).then((value) {
-        final hasNotCollected = value ?? false;
-
-        if (hasNotCollected) {
-          Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: profile);
-        }
-      });
+      Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: profile);
     };
   }
 }

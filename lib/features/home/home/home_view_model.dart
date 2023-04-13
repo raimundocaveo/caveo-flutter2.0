@@ -253,7 +253,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   void _verifyDocuments() {
-    if (_hasNotCompany) {
+    final collected = _profile?.documentsCollected ?? false;
+    if (!collected) {
       showDocumentCollector?.call(_profile);
     }
   }

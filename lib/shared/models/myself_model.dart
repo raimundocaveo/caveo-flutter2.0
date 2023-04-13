@@ -13,6 +13,7 @@ class Myself extends Model {
   int? cadastralStatus;
   String? userDocument;
   bool? acceptedTermsOfUse;
+  bool? documentsCollected;
   List<Empresa>? enterprises;
   String? balanceOfTheMonthPdf;
   String? urlPdfCadastralStatus;
@@ -41,6 +42,7 @@ class Myself extends Model {
     avatarUrl = json['avatar'];
     pendingTaxes = json['pendingTaxes'];
     userDocument = json['userDocument'];
+    documentsCollected = json['documentsCollected'];
     cadastralStatus = json['enterpriseOpeningProcess'];
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     acceptedTermsOfUse = json['acceptedTermsOfUse'];
