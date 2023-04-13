@@ -4,60 +4,28 @@ import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../models/bar_chart_billing.dart';
-import '../uses_case/bar_chart_use_case.dart';
-import 'bar_chart_view_controller.dart';
+import 'bar_chart_view.dart';
 
-class BarChartViewModel extends BarChartProtocol {
-  double _total = 0.0;
-  List<BarChartBilling> _barInformation = [];
-
+class BarChartViewModel extends BarChartViewModelProtocol {
+  final double total;
   final Localization l10n;
-  final BarCharttUseCaseProtocol useCase;
+  final List<BarChartBilling> barInformation;
 
-  BarChartViewModel({required this.l10n, required this.useCase});
+  BarChartViewModel({
+    required this.l10n,
+    required this.total,
+    required this.isVisible,
+    required this.barInformation,
+  });
 
   @override
-  List<BarChartBilling> get listBarGroups => _barInformation;
+  final bool isVisible;
 
   @override
-  String get totalBilling => _total.toMoney();
+  List<BarChartBilling> get listBarGroups => barInformation;
 
   @override
-  void buildChart() {
-    final date = DateTime.now();
-
-    useCase.execute(
-      starDate: DateTime(date.year).yyyyMMdd(),
-      endDate: date.yyyyMMdd(),
-      success: (listTotalBilling, listDutyBilling) {
-        _total = 0;
-        _barInformation = listTotalBilling.map(
-          (amount) {
-            var dutyAmount = 0.0;
-            _total += amount.amount;
-
-            for (var element in listDutyBilling) {
-              if (element.month == amount.month) {
-                dutyAmount = element.amount;
-              }
-            }
-
-            return BarChartBilling(
-              billing: amount.amount,
-              duty: dutyAmount,
-              month: amount.month,
-              day: 1,
-            );
-          },
-        ).toList();
-
-        onSuccessGraphicMonth?.call();
-      },
-      failure: (error) {
-        onFailureGraphicMonth?.call(error.description);
-      },
-    );
-  }
+  String get totalBilling => total.toMoney();
 
   @override
   String currencyBilling(double value) {

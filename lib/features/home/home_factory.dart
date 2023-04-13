@@ -28,6 +28,6 @@ class HomeFactory {
       profileAccountUseCase: profileAccountUseCase,
     );
 
-    return HomeViewController(key: ValueKey(viewModel), viewModel: viewModel);
+    return HomeViewController(viewModel: viewModel);
   }
 }

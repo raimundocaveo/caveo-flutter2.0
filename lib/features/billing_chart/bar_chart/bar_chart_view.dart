@@ -2,14 +2,17 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 import '../../../support/components/legend.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import '../models/bar_chart_billing.dart';
 
-abstract class BarChartViewModelProtocol extends ChangeNotifier {
-  List<BarChartBilling> get listBarGroups;
+abstract class BarChartViewModelProtocol {
+  bool get isVisible;
   String get totalBilling;
+  List<BarChartBilling> get listBarGroups;
+
   String shortMonth(double month);
   String currencyBilling(double value);
   String sectionTooltipLabel(int section);
@@ -28,102 +31,84 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                l10n.totalBillingTitle,
-                style: ApplicationTypography.segoeRegularLightGray01(16),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            viewModel.totalBilling,
-            style: ApplicationTypography.segoeSemiBold(26, ApplicationColors.darkGrey),
-          ),
-          const SizedBox(height: 30),
-          Expanded(
-            child: SingleChildScrollView(
-              clipBehavior: Clip.none,
-              scrollDirection: Axis.horizontal,
-              child: SizedBox(
-                width: viewModel.listBarGroups.length * 50,
-                child: BarChart(
-                  BarChartData(
-                    barTouchData: BarTouchData(
-                      touchTooltipData: BarTouchTooltipData(
-                        tooltipRoundedRadius: 30,
-                        tooltipBgColor: ApplicationColors.lightGrey03,
-                        getTooltipItem: (_, __, bar, section) {
-                          return BarTooltipItem(
-                            viewModel.currencyBilling(bar.toY),
-                            ApplicationTypography.poppinsRegularDarkGray(14),
-                            children: [
-                              TextSpan(
-                                text: viewModel.sectionTooltipLabel(section),
-                                style: ApplicationTypography.poppinsMediumDarkGray(14),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
+    return Column(
+      children: [
+        Text(
+          l10n.homeViewTotalInvoiceChartLabel,
+          style: ApplicationTypography.poppinsSemiBold(12, ApplicationColors.grey),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          viewModel.totalBilling,
+          style: ApplicationTypography.poppinsSemiBold(24, ApplicationColors.blackColor),
+        ).placeholder(isLoading: viewModel.isVisible),
+        const SizedBox(height: 20),
+        Expanded(
+          child: SingleChildScrollView(
+            clipBehavior: Clip.none,
+            scrollDirection: Axis.horizontal,
+            child: SizedBox(
+              width: 52.0 * viewModel.listBarGroups.length,
+              child: BarChart(
+                BarChartData(
+                  barTouchData: BarTouchData(
+                    touchTooltipData: BarTouchTooltipData(
+                      tooltipRoundedRadius: 30,
+                      tooltipBgColor: ApplicationColors.lightGrey03,
+                      getTooltipItem: (_, __, bar, section) {
+                        return BarTooltipItem(
+                          viewModel.currencyBilling(bar.toY),
+                          ApplicationTypography.poppinsRegularDarkGray(14),
+                          children: [
+                            TextSpan(
+                              text: viewModel.sectionTooltipLabel(section),
+                              style: ApplicationTypography.poppinsMediumDarkGray(14),
+                            ),
+                          ],
+                        );
+                      },
                     ),
-                    titlesData: FlTitlesData(
-                      show: true,
-                      rightTitles: AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
-                      topTitles: AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
-                      bottomTitles: AxisTitles(
-                        sideTitles: SideTitles(
-                          showTitles: true,
-                          getTitlesWidget: _bottomTitles,
-                          reservedSize: 40,
-                        ),
-                      ),
-                      leftTitles: AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
-                    ),
-                    barGroups: showingBarGroups,
-                    alignment: BarChartAlignment.start,
-                    gridData: FlGridData(show: false),
-                    borderData: FlBorderData(show: false),
                   ),
+                  titlesData: FlTitlesData(
+                    show: true,
+                    rightTitles: AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    topTitles: AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        getTitlesWidget: _bottomTitles,
+                        reservedSize: 40,
+                      ),
+                    ),
+                    leftTitles: AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                  ),
+                  barGroups: showingBarGroups,
+                  alignment: BarChartAlignment.start,
+                  gridData: FlGridData(show: false),
+                  borderData: FlBorderData(show: false),
                 ),
               ),
             ),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              Legend(
-                label: l10n.dutyLabel,
-                color: ApplicationColors.baseBlue02,
-              ),
-              Legend(
-                label: l10n.totalBillingLabel,
-                color: ApplicationColors.green,
-              ),
-            ],
-          ),
-        ],
-      ),
+        ),
+        Legend(
+          label: l10n.totalBillingLabel,
+          color: ApplicationColors.green,
+        ),
+      ],
     );
   }
 
   Widget _bottomTitles(double value, TitleMeta meta) {
     return SideTitleWidget(
-      axisSide: meta.axisSide,
       space: 10,
+      axisSide: meta.axisSide,
       child: Text(
         viewModel.shortMonth(value),
         style: ApplicationTypography.segoeSemiBoldDarkGray(14),
@@ -132,32 +117,18 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
   }
 
   BarChartGroupData _makeGroupData(int x, double y1, double y2) {
-    const leftBarColor = ApplicationColors.baseBlue02;
-    const rightBarColor = ApplicationColors.green;
-
     return BarChartGroupData(
-      barsSpace: 5,
       x: x,
+      barsSpace: 5,
       barRods: [
         BarChartRodData(
-          toY: 0,
-          color: rightBarColor,
-          width: 4,
-        ),
-        BarChartRodData(
-          toY: y1,
-          color: leftBarColor,
-          width: 10.0,
-        ),
-        BarChartRodData(
           toY: y2,
-          color: rightBarColor,
-          width: 14.0,
-        ),
-        BarChartRodData(
-          toY: 0,
-          color: rightBarColor,
-          width: 4,
+          color: ApplicationColors.green,
+          width: 14,
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(12),
+            topRight: Radius.circular(12),
+          ),
         ),
       ],
     );
