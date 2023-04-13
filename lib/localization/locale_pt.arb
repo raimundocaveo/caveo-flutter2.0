@@ -159,7 +159,7 @@
   "monthlyReportHistoryAvenueTitle" : "Histórico de receitas",
   "monthlyReportHistoryTaxesTitle" : "Histórico de tributos",
   "monthlyReportHistoryExpensesTitle" : "Histórico de despesas",
-  "monthlyReportTotalMessage" : "Esse mês você receberá...",
+  "monthlyReportTotalLabel" : "Receita do mês",
 
   "toAcceptLabel" : "Aceitar",
   "termsOfUseMessage": "Termos de Uso",

@@ -27,9 +27,21 @@ class RowCardItem extends StatelessWidget {
   });
 
   Color get _selectColor {
-    if (accentColor == colorValue) return colorValue.withOpacity(0.2);
+    if (accentColor == colorValue) return colorValue;
 
     return ApplicationColors.lightGrey03;
+  }
+
+  Color get _selectIconColor {
+    if (accentColor == colorValue) return colorValue;
+
+    return ApplicationColors.lightGrey02;
+  }
+
+  TextStyle get _selectLabelStyle {
+    if (accentColor == colorValue) return ApplicationTypography.poppinsSemiBold(9, ApplicationColors.greyMiddle);
+
+    return ApplicationTypography.poppinsMedium(9, ApplicationColors.grey);
   }
 
   @override
@@ -38,24 +50,36 @@ class RowCardItem extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          decoration: BoxDecorationApp.decorationCard.copyWith(color: _selectColor),
+          decoration: BoxDecorationApp.decorationCard.copyWith(
+            color: _selectColor.withOpacity(0.1),
+            border: Border.all(color: _selectColor),
+          ),
           height: 115,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              SvgPicture.asset(iconPath),
-              Text(title, style: ApplicationTypography.segoeBold(12, ApplicationColors.darkGrey)),
-              FittedBox(
-                fit: BoxFit.cover,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: Text(
-                    value,
-                    style: ApplicationTypography.segoeSemiBold(24, colorValue),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                SvgPicture.asset(
+                  iconPath,
+                  color: _selectIconColor,
+                ),
+                Text(
+                  title,
+                  style: _selectLabelStyle,
+                ),
+                FittedBox(
+                  fit: BoxFit.cover,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Text(
+                      value,
+                      style: ApplicationTypography.poppinsMedium(16, _selectIconColor),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ).placeholder(isLoading: isLoading),
       ),
