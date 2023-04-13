@@ -37,12 +37,11 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
           l10n.homeViewTotalInvoiceChartLabel,
           style: ApplicationTypography.poppinsSemiBold(12, ApplicationColors.grey),
         ),
-        const SizedBox(height: 4),
         Text(
           viewModel.totalBilling,
           style: ApplicationTypography.poppinsSemiBold(24, ApplicationColors.blackColor),
         ).placeholder(isLoading: viewModel.isVisible),
-        const SizedBox(height: 20),
+        const SizedBox(height: 8),
         Expanded(
           child: SingleChildScrollView(
             clipBehavior: Clip.none,
@@ -111,7 +110,7 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
       axisSide: meta.axisSide,
       child: Text(
         viewModel.shortMonth(value),
-        style: ApplicationTypography.segoeSemiBoldDarkGray(14),
+        style: ApplicationTypography.segoeSemiBoldDarkGray(10),
       ),
     );
   }
@@ -119,16 +118,26 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
   BarChartGroupData _makeGroupData(int x, double y1, double y2) {
     return BarChartGroupData(
       x: x,
-      barsSpace: 5,
+      barsSpace: 10,
       barRods: [
         BarChartRodData(
           toY: y2,
+          color: ApplicationColors.transparent,
+          width: 1,
+        ),
+        BarChartRodData(
+          toY: y2,
           color: ApplicationColors.green,
-          width: 14,
+          width: 10,
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(12),
             topRight: Radius.circular(12),
           ),
+        ),
+        BarChartRodData(
+          toY: y2,
+          color: ApplicationColors.transparent,
+          width: 1,
         ),
       ],
     );
