@@ -45,7 +45,7 @@ class DefaultNewScaffold extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const BackButtonIcon(),
+                      const BackButtonNewIcon(),
                       Text(
                         title,
                         style: ApplicationTypography.poppinsMedium(16, ApplicationColors.white),
@@ -80,8 +80,8 @@ class DefaultNewScaffold extends StatelessWidget {
   }
 }
 
-class BackButtonIcon extends StatelessWidget {
-  const BackButtonIcon({super.key});
+class BackButtonNewIcon extends StatelessWidget {
+  const BackButtonNewIcon({super.key});
 
   @override
   Widget build(BuildContext context) {

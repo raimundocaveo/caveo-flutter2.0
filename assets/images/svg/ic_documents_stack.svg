@@ -1,0 +1,9 @@
+<svg id="icon_carteira_de_documentos" data-name="icon_carteira de documentos" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+  <g id="copy" transform="translate(3.889 2.206)">
+    <path id="Caminho_23" data-name="Caminho 23" d="M58.276,0H48.611a1.9,1.9,0,0,0-1.945,1.836v.612H45.329A1.331,1.331,0,0,0,44,3.778V18.259a1.331,1.331,0,0,0,1.329,1.329h10.9a1.331,1.331,0,0,0,1.329-1.329V17.14h.721A1.9,1.9,0,0,0,60.222,15.3V1.836A1.9,1.9,0,0,0,58.276,0ZM56.331,18.259a.105.105,0,0,1-.105.105h-10.9a.105.105,0,0,1-.105-.105V3.778a.105.105,0,0,1,.105-.105h10.9a.105.105,0,0,1,.105.105ZM59,15.3a.674.674,0,0,1-.721.612h-.721V3.778a1.331,1.331,0,0,0-1.329-1.329H47.89V1.836a.674.674,0,0,1,.721-.612h9.665A.674.674,0,0,1,59,1.836Z" transform="translate(-44)" fill="#fff"/>
+    <path id="Caminho_24" data-name="Caminho 24" d="M138.427,185.224h-5.815a.612.612,0,1,1,0-1.224h5.815a.612.612,0,1,1,0,1.224Z" transform="translate(-128.633 -176.96)" fill="#fff"/>
+    <path id="Caminho_25" data-name="Caminho 25" d="M138.427,249.224h-5.815a.612.612,0,1,1,0-1.224h5.815a.612.612,0,1,1,0,1.224Z" transform="translate(-128.633 -238.512)" fill="#fff"/>
+    <path id="Caminho_26" data-name="Caminho 26" d="M138.427,313.224h-5.815a.612.612,0,1,1,0-1.224h5.815a.612.612,0,1,1,0,1.224Z" transform="translate(-128.633 -300.063)" fill="#fff"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg id="icon_clientes" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <g id="Grupo_1689" data-name="Grupo 1689">
+    <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+    <line id="Linha_48" data-name="Linha 48" x2="18" transform="translate(3 21)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+    <path id="Caminho_8339" data-name="Caminho 8339" d="M5,21V5A2,2,0,0,1,7,3H17a2,2,0,0,1,2,2V21" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+    <path id="Caminho_8340" data-name="Caminho 8340" d="M9,21V17a2,2,0,0,1,2-2h2a2,2,0,0,1,2,2v4" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+    <line id="Linha_49" data-name="Linha 49" x2="4" transform="translate(10 9)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+    <line id="Linha_50" data-name="Linha 50" y2="4" transform="translate(12 7)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+  </g>
+</svg>
