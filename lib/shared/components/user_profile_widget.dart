@@ -6,11 +6,11 @@ import 'package:image_picker/image_picker.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
+import '../../features/home/home_factory.dart';
 import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 import '../models/myself_model.dart';
 import '../providers/home_app_provider.dart';
-import '../screens/home/main_view.dart';
 import '../services/auth_service.dart';
 import '../utils/string_utils.dart';
 import 'toast.dart';
@@ -196,8 +196,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
     await Provider.of<HomeAppProvider>(context, listen: false).updateAvatar(newUrl).then(
       (value) {
-        Navigator.pushAndRemoveUntil(
-            context, MaterialPageRoute(builder: (context) => const MainView()), (r) => r.isFirst);
+        Navigator.pushNamedAndRemoveUntil(context, HomeFactory.route, ModalRoute.withName('/'));
       },
     );
   }
@@ -218,8 +217,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       image = await _picker.pickImage(source: ImageSource.camera, maxHeight: 300, maxWidth: 300);
                       await _imageToBase64(image!);
                     },
-                    child: Row(
-                      children: const [
+                    child: const Row(
+                      children: [
                         Icon(Icons.camera_alt),
                         SizedBox(width: 10),
                         Text('Câmera', style: ApplicationTypography.titleLogin),
@@ -231,8 +230,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       image = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 300, maxHeight: 300);
                       await _imageToBase64(image!);
                     },
-                    child: Row(
-                      children: const [
+                    child: const Row(
+                      children: [
                         Icon(Icons.photo_library_rounded),
                         SizedBox(width: 10),
                         Text('Galeria', style: ApplicationTypography.titleLogin),

@@ -38,7 +38,6 @@ import '../../shared/screens/bank/bank_view.dart';
 import '../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
-import '../../shared/screens/home/main_view.dart';
 
 class MobileRouter {
   MobileRouter._();
@@ -178,8 +177,6 @@ class MobileRouter {
     ForceUpdateFactory.route: (context) => ForceUpdateFactory.forceUpdate(),
 
     //LEGACY
-    MainView.route: (_) => const MainView(),
-
     ResetPassword.route: (_) => const ResetPassword(),
 
     ClienteForm.route: (context) {
