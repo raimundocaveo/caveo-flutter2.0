@@ -79,12 +79,9 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
           ],
         ),
       ),
-      floatingActionButton: Container(
-        padding: const EdgeInsets.only(left: 32),
-        child: RoundedButton(
-          label: l10n.continueLabel,
-          onPressed: viewModel.didTapNextStep,
-        ),
+      floatingActionButton: RoundedButton(
+        label: l10n.continueLabel,
+        onPressed: viewModel.didTapNextStep,
       ),
     );
   }

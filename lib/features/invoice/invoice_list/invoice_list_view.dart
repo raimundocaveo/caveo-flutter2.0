@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/components/empty_state.dart';
 import '../../../shared/components/rounded_button.dart';
-import '../../../support/components/default_scaffold.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
@@ -29,7 +29,7 @@ class InvoiceListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DefaultScaffold(
+    return DefaultNewScaffold(
       title: l10n.invoiceTitle,
       body: AnimatedBuilder(
         animation: viewModel,

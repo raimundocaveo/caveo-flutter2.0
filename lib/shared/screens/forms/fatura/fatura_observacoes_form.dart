@@ -123,17 +123,14 @@ class _FaturaObservacoesFormState extends State<FaturaObservacoesForm> {
   }
 
   Widget _buildSubmitButton(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.only(left: 32),
-      child: RoundedButton(
-        label: l10n.continueLabel,
-        onPressed: () {
-          updateClient();
-          _formKey.currentState!.validate();
-          _formKey.currentState!.save();
-          nextStep(context, observacoes);
-        },
-      ),
+    return RoundedButton(
+      label: l10n.continueLabel,
+      onPressed: () {
+        updateClient();
+        _formKey.currentState!.validate();
+        _formKey.currentState!.save();
+        nextStep(context, observacoes);
+      },
     );
   }
 

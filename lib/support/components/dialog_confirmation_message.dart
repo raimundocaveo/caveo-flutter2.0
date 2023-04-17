@@ -70,10 +70,12 @@ class DialogConfirmMessage extends StatelessWidget {
   Widget _cancelButtonWidget(BuildContext context) {
     if (isCancelButtonDisabled ?? false) return Container();
 
-    return RoundedButton(
-      flat: true,
-      label: textButtonCancel ?? 'textButtonCancel',
+    return TextButton(
       onPressed: () => Navigator.pop(context),
+      child: Text(
+        textButtonCancel ?? '',
+        style: ApplicationTypography.poppinsSemiBoldDark14,
+      ),
     );
   }
 }

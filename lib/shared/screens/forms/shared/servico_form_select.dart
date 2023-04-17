@@ -138,14 +138,11 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   }
 
   Widget _buildFixedActionButton() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      child: RoundedButton(
-        label: 'Continuar',
-        onPressed: () {
-          widget.onSubmit!(selected);
-        },
-      ),
+    return RoundedButton(
+      label: 'Continuar',
+      onPressed: () {
+        widget.onSubmit!(selected);
+      },
     );
   }
 }

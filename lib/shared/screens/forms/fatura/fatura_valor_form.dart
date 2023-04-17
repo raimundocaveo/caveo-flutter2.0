@@ -90,17 +90,14 @@ class _FaturaValorFormState extends State<FaturaValorForm> {
   Widget _buildSubmitButton(BuildContext context) {
     final disabled = valorFatura <= 0;
 
-    return Container(
-      padding: const EdgeInsets.only(left: 32),
-      child: RoundedButton(
-        disabled: disabled,
-        label: 'Continuar',
-        onPressed: () {
-          _formKey.currentState!.validate();
-          _formKey.currentState!.save();
-          if (valorFatura > 0) nextStep(valorFatura);
-        },
-      ),
+    return RoundedButton(
+      disabled: disabled,
+      label: 'Continuar',
+      onPressed: () {
+        _formKey.currentState!.validate();
+        _formKey.currentState!.save();
+        if (valorFatura > 0) nextStep(valorFatura);
+      },
     );
   }
 

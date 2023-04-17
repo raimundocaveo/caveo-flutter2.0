@@ -29,7 +29,6 @@ class DataBank extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          const Divider(thickness: 0.10, color: ApplicationColors.white),
           const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -39,20 +38,25 @@ class DataBank extends StatelessWidget {
                   subtitle: bank,
                   isLoading: isLoading,
                   title: l10n.bankLabel,
+                  color: ApplicationColors.white,
                 ),
               ),
+              const SizedBox(width: 16),
               Expanded(
                 child: ResumeReportItem(
                   subtitle: account,
                   isLoading: isLoading,
                   title: l10n.accountLabel,
+                  color: ApplicationColors.white,
                 ),
               ),
+              const SizedBox(width: 16),
               Expanded(
                 child: ResumeReportItem(
                   subtitle: agency,
                   isLoading: isLoading,
                   title: l10n.agencyLabel,
+                  color: ApplicationColors.white,
                 ),
               ),
             ],

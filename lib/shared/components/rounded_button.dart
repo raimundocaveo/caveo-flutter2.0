@@ -37,15 +37,14 @@ class RoundedButton extends StatelessWidget {
   }
 
   Widget buildContent(BuildContext context) {
-    const textColor = ApplicationColors.white;
-    final textWidget = Text(label, style: ApplicationTypography.segoeRegularWhite(17).copyWith(color: textColor));
+    final textWidget = Text(label, style: ApplicationTypography.segoeRegularWhite(17).copyWith(color: flatTextColor));
 
     final children = <Widget>[];
 
     if (leftIcon != null) {
       children.add(Icon(
         leftIcon!.icon,
-        color: textColor,
+        color: flatTextColor,
         size: leftIcon!.size,
       ));
       children.add(

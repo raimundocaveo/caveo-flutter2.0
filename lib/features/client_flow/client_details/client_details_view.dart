@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/cliente_model.dart';
+import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
-import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/client_info/client_info_view.dart';
@@ -25,42 +26,33 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: BoxDecorationApp.baseGradientBackground,
-        ),
-        title: Text(
-          l10n.clientDetailsLabel,
-          style: ApplicationTypography.appbarText,
-        ),
-        leading: IconButton(
-          onPressed: viewModel.didTapPreviousStep,
-          icon: const Icon(Icons.arrow_back_ios_new),
-        ),
-        actions: [
-          PopupMenuButton(
-            position: PopupMenuPosition.under,
-            onSelected: viewModel.onSelectedPopupMenu,
-            child: const SizedBox(
-              width: 60,
-              child: Icon(Icons.more_vert_sharp),
+    return DefaultNewScaffold(
+      title: l10n.clientDetailsLabel,
+      actions: [
+        PopupMenuButton(
+          position: PopupMenuPosition.under,
+          onSelected: viewModel.onSelectedPopupMenu,
+          child: const SizedBox(
+            width: 60,
+            child: Icon(
+              Icons.more_vert_sharp,
+              color: ApplicationColors.white,
             ),
-            itemBuilder: (_) {
-              return [
-                PopupMenuItem(
-                  value: Constants.firstItem,
-                  child: Text(l10n.editInputTitle, style: ApplicationTypography.poppinsRegularDarkGray(14)),
-                ),
-                PopupMenuItem(
-                  value: Constants.secondItem,
-                  child: Text(l10n.deleteLabel, style: ApplicationTypography.poppinsRegularRed(14)),
-                ),
-              ];
-            },
           ),
-        ],
-      ),
+          itemBuilder: (_) {
+            return [
+              PopupMenuItem(
+                value: Constants.firstItem,
+                child: Text(l10n.editInputTitle, style: ApplicationTypography.poppinsRegularDarkGray(14)),
+              ),
+              PopupMenuItem(
+                value: Constants.secondItem,
+                child: Text(l10n.deleteLabel, style: ApplicationTypography.poppinsRegularRed(14)),
+              ),
+            ];
+          },
+        ),
+      ],
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
         child: SingleChildScrollView(

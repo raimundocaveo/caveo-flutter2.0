@@ -7,6 +7,7 @@ import '../../../shared/screens/servicos/servicos_main.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/components/privacy_policy.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
@@ -94,22 +95,10 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.onTapDataPicker = () {
-      showDateRangePicker(
-        context: context,
-        lastDate: DateTime(2028),
-        firstDate: DateTime(2020),
-        initialEntryMode: DatePickerEntryMode.calendarOnly,
-        builder: (context, child) {
-          return Theme(
-            data: ThemeData(),
-            child: child ?? Container(),
-          );
-        },
-      ).then(
-        (date) {
-          if (date != null) {
-            widget.viewModel.updateDate(date.start, date.end);
-          }
+      showFilterBottomSheet(
+        onSelectDate: (startDate, endDate) {
+          widget.viewModel.updateDate(startDate, endDate);
+          Navigator.pop(context);
         },
       );
     };

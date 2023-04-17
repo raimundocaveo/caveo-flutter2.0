@@ -161,6 +161,17 @@
   "monthlyReportHistoryExpensesTitle" : "Histórico de despesas",
   "monthlyReportTotalLabel" : "Receita do mês",
 
+  "chartFilterPeriodLabel" : "Período",
+  "chartFilter15DaysLabel" : "Últimos 15 dias",
+  "chartFilter30DaysLabel" : "Últimos 30 dias",
+  "chartFilter60DaysLabel" : "Últimos 60 dias",
+  "chartFilter90DaysLabel" : "Últimos 90 dias",
+  "chartFilterSpecificPeriodLabel": "Período específico",
+  "chartFilterFromLabel" : "De",
+  "chartFilterToLabel" : "Até",
+  "chartFilterApplyLabel" : "Aplicar",
+  "chartFilterCancelLabel" : "Cancelar",
+
   "toAcceptLabel" : "Aceitar",
   "termsOfUseMessage": "Termos de Uso",
   "readAndAgreeLabel" : "Li e concordo com ",

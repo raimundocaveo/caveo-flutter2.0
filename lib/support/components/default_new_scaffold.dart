@@ -30,7 +30,6 @@ class DefaultNewScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        actions: actions,
         toolbarHeight: toolbarHeight ?? 90,
         automaticallyImplyLeading: false,
         flexibleSpace: ClipPath(
@@ -41,22 +40,22 @@ class DefaultNewScaffold extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const SizedBox(height: 30),
-                Stack(
-                  children: [
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: 16),
-                        child: BackButtonIcon(),
-                      ),
-                    ),
-                    Center(
-                      child: Text(
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const BackButtonIcon(),
+                      Text(
                         title,
                         style: ApplicationTypography.poppinsMedium(16, ApplicationColors.white),
                       ),
-                    ),
-                  ],
+                      SizedBox.square(
+                        dimension: 30,
+                        child: _actionWidget(),
+                      )
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 16),
                 appBarButton ?? const SizedBox.shrink()
@@ -72,6 +71,12 @@ class DefaultNewScaffold extends StatelessWidget {
       ),
       floatingActionButtonLocation: floatingActionButtonLocation ?? FloatingActionButtonLocation.centerFloat,
     );
+  }
+
+  Widget? _actionWidget() {
+    final hasAction = actions?.isNotEmpty ?? false;
+
+    if (hasAction) return actions?.first ?? const SizedBox.shrink();
   }
 }
 

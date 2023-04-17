@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../support/components/custom_painter/background_paint.dart';
-import '../../../support/components/default_scaffold.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_typography.dart';
@@ -27,7 +27,7 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return DefaultScaffold(
+    return DefaultNewScaffold(
       title: l10n.cadastralStatusTitle,
       body: Stack(
         children: [

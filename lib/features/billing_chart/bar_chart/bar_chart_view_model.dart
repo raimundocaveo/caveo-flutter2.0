@@ -34,7 +34,7 @@ class BarChartViewModel extends BarChartViewModelProtocol {
 
   @override
   String sectionTooltipLabel(int section) {
-    if (section == 1) {
+    if (section == 0) {
       return l10n.dutyLabel;
     } else {
       return l10n.billedLabel;

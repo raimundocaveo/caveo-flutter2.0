@@ -5,7 +5,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../../shared/components/detail_row.dart';
 import '../../../shared/components/gradient_button.dart';
-import '../../../support/components/default_scaffold.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/list_tile_switch.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/application_colors.dart';
@@ -71,7 +71,7 @@ class ProfileAccountView extends StatelessWidget {
       child: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
-          return DefaultScaffold(
+          return DefaultNewScaffold(
             actions: [
               IconButton(
                 onPressed: viewModel.didTapEditProfile,
@@ -168,7 +168,13 @@ class ProfileAccountView extends StatelessWidget {
   }
 
   Widget _closeEditFieldWidget(bool isCloseField) {
-    return isCloseField ? const Icon(Icons.close) : const Icon(Icons.edit);
+    const color = ApplicationColors.white;
+
+    if (isCloseField) {
+      return const Icon(Icons.close, color: color);
+    }
+
+    return const Icon(Icons.edit, color: color);
   }
 
   Widget _companySwitchWidget() {

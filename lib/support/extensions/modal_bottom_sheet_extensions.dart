@@ -38,9 +38,7 @@ extension StateBottomSheetExtension on State {
     );
   }
 
-  void showFilterBottomSheet({
-    required Function(int index) onTap,
-  }) {
+  void showFilterBottomSheet({required Function(DateTime startDate, DateTime endDate) onSelectDate}) {
     showModalBottomSheet(
       context: context,
       enableDrag: false,
@@ -53,7 +51,7 @@ extension StateBottomSheetExtension on State {
       ),
       builder: (_) {
         return ChartFilter(
-          onTapList: onTap,
+          onSelectDate: onSelectDate,
         );
       },
     );

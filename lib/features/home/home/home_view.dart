@@ -118,12 +118,12 @@ class HomeView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 4),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 20),
                       child: ChartIndicator(currentChart: viewModel.currentChart),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 4),
                     LargeButton(
                       onTap: viewModel.didTapMonthClosure,
                       label: l10n.homeViewMonthlyClosureLabel,

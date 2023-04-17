@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../../../shared/utils/gradients.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 
 abstract class SignatureViewModelProtocol extends ChangeNotifier {
@@ -31,17 +30,8 @@ class SignatureView<ViewModel extends SignatureViewModelProtocol> extends Statel
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l10n.signatureTitle,
-          style: ApplicationTypography.appbarText,
-        ),
-        centerTitle: true,
-        flexibleSpace: Container(
-          decoration: CaveoGradients.baseGradient(context),
-        ),
-      ),
+    return DefaultNewScaffold(
+      title: l10n.signatureTitle,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
