@@ -127,7 +127,7 @@ class HomeView extends StatelessWidget {
                     LargeButton(
                       onTap: viewModel.didTapMonthClosure,
                       label: l10n.homeViewMonthlyClosureLabel,
-                    ).show(viewModel.hasDigitalBank),
+                    ).visibility(viewModel.hasDigitalBank),
                     const SizedBox(height: 16),
                     Center(
                       child: SingleChildScrollView(
@@ -139,7 +139,7 @@ class HomeView extends StatelessWidget {
                               label: l10n.homeViewBankStatementLabel,
                               iconPath: Constants.icDolarPath,
                               onTap: viewModel.didTapBankStatement,
-                            ).show(viewModel.hasDigitalBank),
+                            ).visibility(viewModel.hasDigitalBank),
                             const SizedBox(width: 8),
                             MenuOutlinedButton(
                               label: l10n.homeViewServicesLabel,
