@@ -7,14 +7,14 @@ import 'splash_view.dart';
 
 abstract class SplashProtocol extends SplashViewModelProtocol {
   void Function()? onHasSession;
-  void Function()? onTapOnboarding;
+  void Function()? goToOnboarding;
   void Function()? onHasNotSession;
 
   void verifyIfHasSession(BuildContext context);
 }
 
-class SplashViewController<ViewModel extends SplashProtocol> extends StatefulWidget {
-  final ViewModel viewModel;
+class SplashViewController extends StatefulWidget {
+  final SplashProtocol viewModel;
 
   const SplashViewController({super.key, required this.viewModel});
 
@@ -44,7 +44,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
       if (mounted) Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
     };
 
-    widget.viewModel.onTapOnboarding = () {
+    widget.viewModel.goToOnboarding = () {
       if (mounted) Navigator.pushReplacementNamed(context, OnboardingFactory.onboardingRoute);
     };
   }

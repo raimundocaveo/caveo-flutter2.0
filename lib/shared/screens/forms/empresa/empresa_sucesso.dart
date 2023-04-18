@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../features/home/home_factory.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../components/gradient_button.dart';
 import '../../../services/auth_service.dart';
-import '../../home/main_view.dart';
 
 class EmpresaSucesso extends StatelessWidget {
   const EmpresaSucesso({super.key});
@@ -20,12 +20,12 @@ class EmpresaSucesso extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          Flexible(
+          const Flexible(
             child: Padding(
-              padding: const EdgeInsets.all(32),
+              padding: EdgeInsets.all(32),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
+                children: [
                   Padding(
                     padding: EdgeInsets.all(16),
                     child: AspectRatio(
@@ -45,11 +45,11 @@ class EmpresaSucesso extends StatelessWidget {
               startColor: Theme.of(context).primaryColor,
               endColor: Theme.of(context).colorScheme.secondary,
               onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => const MainView()));
+                Navigator.pushNamed(context, HomeFactory.route);
               },
               child: Text(
                 'Continuar',
-                style: Theme.of(context).textTheme.bodyText2!.copyWith(
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                       color: Colors.white,
                       fontSize: 16.0,
                     ),

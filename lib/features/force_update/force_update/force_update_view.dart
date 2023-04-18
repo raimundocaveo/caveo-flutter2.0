@@ -8,7 +8,7 @@ import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
-abstract class ForceUpdateViewModelProtocol with ChangeNotifier {
+abstract class ForceUpdateViewModelProtocol {
   void didTapUpdate();
 }
 
@@ -35,12 +35,12 @@ class ForceUpdateView extends StatelessWidget {
                 const SizedBox(height: 40),
                 const Spacer(flex: 2),
                 Text(
-                  'Existe uma atualização pendente.',
+                  l10n.forceUpdateHasUpdatePendingLabel,
                   style: ApplicationTypography.poppinsSemiBold(24, ApplicationColors.white),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Para continuar utilizando o aplicativo é necessário atualizá-lo.',
+                  l10n.forceUpdateContinueUsingTheAppLabel,
                   style: ApplicationTypography.poppinsMedium(16, ApplicationColors.lightBlue),
                 ),
                 const SizedBox(height: 16),
@@ -48,10 +48,10 @@ class ForceUpdateView extends StatelessWidget {
                 GradientButton(
                   onPressed: viewModel.didTapUpdate,
                   endColor: ApplicationColors.white,
-                  borderRadius: BorderRadius.circular(32.0),
                   startColor: ApplicationColors.white,
+                  borderRadius: BorderRadius.circular(32),
                   child: Text(
-                    'Atualizar',
+                    l10n.forceUpdateToUpdateLabel,
                     style: ApplicationTypography.poppinsSemiBold(
                       18,
                       ApplicationColors.baseBlue01,

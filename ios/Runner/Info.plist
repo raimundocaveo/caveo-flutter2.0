@@ -29,7 +29,7 @@
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleVersion</key>
-	<string>20230320.982</string>
+	<string>20230417.1027</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
@@ -62,8 +62,6 @@
 	<string>Para atualizar sua foto de perfil, conceda o acesso a sua câmera.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Post videos to profile</string>
-	<key>NSUserTrackingUsageDescription</key>
-  <string>Seus dados serão usados para autenticação e histórico de navegação dentro do app</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 </dict>

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../features/home/home_factory.dart';
 import '../../../../support/styles/application_typography.dart';
 import '../../../components/cnpj_detalhes.dart';
 import '../../../components/skip_button.dart';
@@ -17,7 +18,6 @@ import '../../../utils/check_function.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
-import '../../home/main_view.dart';
 import 'empresa_sucesso.dart';
 
 class CompanyForm extends StatefulWidget {
@@ -280,7 +280,7 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
         Align(
           alignment: Alignment.centerRight,
           child: SkipButton(onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const MainView()));
+            Navigator.pushNamed(context, HomeFactory.route);
           }),
         ),
       ],

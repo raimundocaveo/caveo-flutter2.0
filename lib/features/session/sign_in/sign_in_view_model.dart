@@ -61,7 +61,7 @@ class SignInViewModel extends SignInProtocol {
   }
 
   @override
-  void uptadePassword(String password) {
+  void updatePassword(String password) {
     _password = password;
   }
 
@@ -80,10 +80,10 @@ class SignInViewModel extends SignInProtocol {
 
     signInUseCase.execute(
       signInRequest: signInRequest,
-      success: (userSession, _) {
+      success: (session) {
         _successSignIn(
-          userSession: userSession,
-          enterpriseSession: _,
+          userSession: session.user,
+          enterpriseSession: session.enterprise,
         );
       },
       failure: (error, hasSubscription) {
@@ -122,7 +122,7 @@ class SignInViewModel extends SignInProtocol {
   // Private Functions
   void _successSignIn({
     required UserSession userSession,
-    required EnterpriseSession enterpriseSession,
+    EnterpriseSession? enterpriseSession,
   }) {
     onSaveToken?.call(userSession.token);
 
@@ -131,7 +131,7 @@ class SignInViewModel extends SignInProtocol {
     } else {
       onSuccessSignIn?.call();
       _saveCredentials();
-      _sendMixPanelProfile(name: userSession.name, company: enterpriseSession.enterpriseName);
+      _sendMixPanelProfile(name: userSession.name, company: enterpriseSession?.enterpriseName);
       sessionManager.saveSession(userSession);
     }
   }
