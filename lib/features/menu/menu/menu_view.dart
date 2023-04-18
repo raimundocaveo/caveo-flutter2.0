@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/components/previous_button.dart';
 import '../../../shared/components/user_profile_widget.dart';
-import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
@@ -52,12 +52,9 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
               return CustomScrollView(
                 slivers: [
                   SliverAppBar(
-                    leading: SizedBox(
-                      height: 30,
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Container(margin: const EdgeInsets.only(left: 2), child: const BackButtonNewIcon()),
-                      ),
+                    leading: const Padding(
+                      padding: EdgeInsets.all(12),
+                      child: PreviousButton(),
                     ),
                     leadingWidth: 90,
                     expandedHeight: 190,

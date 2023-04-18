@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
+import '../../shared/components/previous_button.dart';
 import '../styles/application_colors.dart';
 import '../styles/application_typography.dart';
-import '../utils/constants.dart';
 import 'custom_painter/rounded_bottom_path.dart';
 
 class DefaultNewScaffold extends StatelessWidget {
@@ -45,7 +44,7 @@ class DefaultNewScaffold extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const BackButtonNewIcon(),
+                      const PreviousButton(),
                       Text(
                         title,
                         style: ApplicationTypography.poppinsMedium(16, ApplicationColors.white),
@@ -77,17 +76,5 @@ class DefaultNewScaffold extends StatelessWidget {
     final hasAction = actions?.isNotEmpty ?? false;
 
     if (hasAction) return actions?.first ?? const SizedBox.shrink();
-  }
-}
-
-class BackButtonNewIcon extends StatelessWidget {
-  const BackButtonNewIcon({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => Navigator.pop(context),
-      child: SvgPicture.asset(Constants.icAngleLeftPath),
-    );
   }
 }

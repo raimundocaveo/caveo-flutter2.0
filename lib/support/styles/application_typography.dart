@@ -15,7 +15,7 @@ class ApplicationTypography {
     fontFamily: 'Poppins',
     fontWeight: FontWeight.w600,
     color: Color(0xffF8F9FC),
-    fontSize: 18,
+    fontSize: 20,
   );
 
   static const TextStyle titleLogin = TextStyle(
