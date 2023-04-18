@@ -5,11 +5,7 @@ import 'force_update_view_controller.dart';
 
 class ForceUpdateViewModel extends ForceUpdateProtocol {
   @override
-  void didTapUpdate() {
-    onTapUpdate?.call(_url);
-  }
-
-  String get _url {
+  String didTapUpdate() {
     if (Platform.isAndroid) return Constants.playStore;
 
     return Constants.appStore;

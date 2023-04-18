@@ -34,10 +34,8 @@ extension WidgetExtension on Widget {
     );
   }
 
-  Widget show(bool show) {
-    if (show) return this;
-
-    return const SizedBox.shrink();
+  Widget visibility(bool visible) {
+    return visible ? this : const SizedBox.shrink();
   }
 
   Widget sliverPlaceholder({required bool isLoading, double? height}) {

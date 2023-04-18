@@ -7,12 +7,12 @@ import 'package:image_picker/image_picker.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
+import '../../features/home/home_factory.dart';
 import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
 import '../../support/utils/constants.dart';
 import '../models/myself_model.dart';
 import '../providers/home_app_provider.dart';
-import '../screens/home/main_view.dart';
 import '../services/auth_service.dart';
 import '../utils/string_utils.dart';
 import 'toast.dart';
@@ -189,8 +189,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
     await Provider.of<HomeAppProvider>(context, listen: false).updateAvatar(newUrl).then(
       (value) {
-        Navigator.pushAndRemoveUntil(
-            context, MaterialPageRoute(builder: (context) => const MainView()), (r) => r.isFirst);
+        Navigator.pushNamedAndRemoveUntil(context, HomeFactory.route, ModalRoute.withName('/'));
       },
     );
   }

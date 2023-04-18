@@ -14,7 +14,7 @@ abstract class WalletProtocol extends WalletViewModelProtocol {
   void Function()? onTapShareDrive;
   void Function()? dismissLoadingFile;
   void Function()? onFailureOpenDocument;
-  void Function(DocumentArguments args)? onTapAddDocument;
+  void Function(DocumentArguments documentArguments)? onTapAddDocument;
   void Function(String error)? onFailureGetDocuments;
   void Function(String error)? onFailureGetTemporaryLink;
   void Function(WalletDocument document)? onTapDeleteDocument;
@@ -64,8 +64,9 @@ class _WalletViewControllerState extends State<WalletViewController> {
       );
     };
 
-    widget.viewModel.onTapAddDocument = (arguments) {
-      Navigator.pushNamed(context, WalletFactory.sendDocumentWalletRoute, arguments: arguments).then((document) {
+    widget.viewModel.onTapAddDocument = (documentArguments) {
+      Navigator.pushNamed(context, WalletFactory.sendDocumentWalletRoute, arguments: documentArguments)
+          .then((document) {
         if (document != null) {
           widget.viewModel.includeNewDocument(document as WalletDocument);
         }
