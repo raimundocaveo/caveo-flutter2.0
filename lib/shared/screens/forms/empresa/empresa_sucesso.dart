@@ -20,12 +20,12 @@ class EmpresaSucesso extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          const Flexible(
+          Flexible(
             child: Padding(
-              padding: EdgeInsets.all(32),
+              padding: const EdgeInsets.all(32),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+                children: const [
                   Padding(
                     padding: EdgeInsets.all(16),
                     child: AspectRatio(

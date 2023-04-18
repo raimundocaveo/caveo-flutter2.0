@@ -89,9 +89,9 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             ),
           );
         } else {
-          return const Column(
+          return Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [CircularProgressIndicator()],
+            children: const [CircularProgressIndicator()],
           );
         }
       },
