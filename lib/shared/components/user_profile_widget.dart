@@ -217,8 +217,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       image = await _picker.pickImage(source: ImageSource.camera, maxHeight: 300, maxWidth: 300);
                       await _imageToBase64(image!);
                     },
-                    child: const Row(
-                      children: [
+                    child: Row(
+                      children: const [
                         Icon(Icons.camera_alt),
                         SizedBox(width: 10),
                         Text('Câmera', style: ApplicationTypography.titleLogin),
@@ -230,8 +230,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       image = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 300, maxHeight: 300);
                       await _imageToBase64(image!);
                     },
-                    child: const Row(
-                      children: [
+                    child: Row(
+                      children: const [
                         Icon(Icons.photo_library_rounded),
                         SizedBox(width: 10),
                         Text('Galeria', style: ApplicationTypography.titleLogin),
