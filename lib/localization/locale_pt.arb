@@ -329,7 +329,12 @@
   "certificateNfseTitle" : "Liberação para emissão NFS-e",
   "municipalRegistrationTitle" : "Obtenção Inscricão Municipal",
   "socialContractTitle" : "Emissão cartão CNPJ e Contrato Social",
-  "digitalCertificateTitle" : "Emissão de certificado digital PF"
+  "digitalCertificateTitle" : "Emissão de certificado digital PF",
+
+  "myAccountEditInformationsInputTitle":"Editar Informações",
+  "myAccountFederativeUnitInputLabel":"UF"
+
+
 
 
 }

@@ -12,7 +12,8 @@ import 'profile_account_view_controller.dart';
 
 class ProfileAccountViewModel extends ProfileAccountProtocol {
   //Properties private
-  String _valueCRM = '';
+  String _crmNumber = '';
+  String _crmState = '';
   String? _errorTextCrm;
   String _valuePhone = '';
   String? _errorTextPhone;
@@ -44,7 +45,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   bool get isEditMode => _isEditMode;
 
   @override
-  String get crm => _account.crm ?? '';
+  String get crmFormated => _account.crm ?? '';
 
   @override
   String get name => _account.name ?? '';
@@ -82,7 +83,8 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
         _account = userData;
         _switchValue = _company?.isProducing ?? true;
 
-        _valueCRM = userData.crm ?? '';
+        _crmNumber = userData.crm?.split('/').first ?? '';
+        _crmState = userData.crm?.split('/').elementAt(1) ?? '';
         _valuePhone = userData.phone ?? '';
 
         notifyListeners();
@@ -107,8 +109,13 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   @override
-  void updateCRMNumber(String newValueCRM) {
-    _valueCRM = newValueCRM;
+  void updateCrmNumber(String newCrmNumber) {
+    _crmNumber = newCrmNumber;
+  }
+
+  @override
+  void updateCrmState(String? newCrmState) {
+    _crmState = newCrmState ?? '';
   }
 
   @override
@@ -157,7 +164,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   void _saveDataUser() {
     _setLoading(true);
     profileUpdateDataUserUseCase.execute(
-      crm: _valueCRM,
+      crm: '$_crmNumber/$_crmState',
       phone: _valuePhone,
       success: () {
         onSuccessSaveUserData?.call();
@@ -176,8 +183,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   String? _validateCrm() {
-    if (_valueCRM.isEmpty) return l10n.crmInputError;
-    if (!Validator.isCRM(_valueCRM)) return l10n.crmInputErrorMessageNotValid;
+    if (_crmNumber.isEmpty) return l10n.crmInputError;
   }
 
   @override
@@ -217,4 +223,10 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
       },
     );
   }
+
+  @override
+  String get crmNumber => _crmNumber;
+
+  @override
+  String get crmState => _crmState;
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_typography.dart';
 
 class TextFieldVisible extends StatelessWidget {
@@ -37,10 +39,11 @@ class TextFieldVisible extends StatelessWidget {
           onChanged: onChanged,
           keyboardType: keyboardType,
           inputFormatters: [formatter],
-          style: ApplicationTypography.poppinsRegularDarkGray(16),
+          style: AppFonts.golosTextRegular(14, AppColors.grey),
           decoration: InputDecoration(
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(28)),
             errorText: errorText,
-            label: Text(title),
+            label: Text(title, style: AppFonts.golosTextRegular(14, AppColors.grey)),
             labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
           ),
         ),
