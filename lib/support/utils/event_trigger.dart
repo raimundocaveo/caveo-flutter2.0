@@ -65,13 +65,14 @@ class EventTrigger {
     String? name,
     String? email,
     String? company,
+    String? id,
   }) async {
     final mixpanel = await Mixpanel.init(Constants.mixPanelToken);
 
     if (!kDebugMode) {
       if (name != null && email != null) {
         final distinctId = await mixpanel.getDistinctId();
-        mixpanel.identify(distinctId);
+        mixpanel.identify(id ?? distinctId);
 
         mixpanel.getPeople().set('name', name);
         mixpanel.getPeople().set('\$email', email);
