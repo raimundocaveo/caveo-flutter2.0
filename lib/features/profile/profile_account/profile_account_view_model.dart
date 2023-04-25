@@ -4,6 +4,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/utils/validators.dart';
+import '../../../support/enums/brazilian_states.dart';
 import '../../../support/utils/constants.dart';
 import '../../menu/use_cases/stop_billing_use_case.dart';
 import '../uses_cases/profile_save_phone_use_case.dart';
@@ -71,6 +72,15 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   String get documentNumber {
     return _hasCompany ? _account.enterprises?.first.documentNumber ?? '' : '';
   }
+
+  @override
+  String get crmNumber => _crmNumber;
+
+  @override
+  String get crmState => _crmState;
+
+  @override
+  List<String> get statesAcronym => BrazilianStates.getStateAcronyms();
 
   bool get _hasCompany => _account.enterprises?.isNotEmpty ?? false;
 
@@ -184,6 +194,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   String? _validateCrm() {
     if (_crmNumber.isEmpty) return l10n.crmInputError;
+    if (_crmNumber.length < 4 || _crmNumber.length > 6) return l10n.myAccountCrmNumberInputError;
   }
 
   @override
@@ -223,10 +234,4 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
       },
     );
   }
-
-  @override
-  String get crmNumber => _crmNumber;
-
-  @override
-  String get crmState => _crmState;
 }

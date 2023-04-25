@@ -17,6 +17,7 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   bool get hasNotCompany;
   bool get isLoadingSwitch;
   bool get switchValue;
+  List<String> get statesAcronym;
 
   String get crmState;
   String get crmNumber;
@@ -109,7 +110,7 @@ class ProfileAccountView extends StatelessWidget {
                         title: l10n.emailInputTitle,
                       ).placeholder(isLoading: viewModel.isLoading),
                       DetailRow(
-                        body: !viewModel.isEditMode ? viewModel.phone : '',
+                        body: viewModel.isEditMode ? '' : viewModel.phone,
                         title: l10n.phoneInputTitle,
                         iconPath: Constants.icTelephonePath,
                       ).placeholder(isLoading: viewModel.isLoading),
@@ -123,7 +124,7 @@ class ProfileAccountView extends StatelessWidget {
                         onChanged: viewModel.updatePhoneNumber,
                       ).placeholder(isLoading: viewModel.isLoading),
                       DetailRow(
-                        body: !viewModel.isEditMode ? viewModel.crmFormated : '',
+                        body: viewModel.isEditMode ? '' : viewModel.crmFormated,
                         title: l10n.crmLabel,
                         iconPath: Constants.icDocumentProfilePath,
                       ).placeholder(isLoading: viewModel.isLoading),
@@ -190,35 +191,6 @@ class ProfileAccountView extends StatelessWidget {
 
   Widget _formCrmWidget() {
     if (!viewModel.isEditMode) return const SizedBox.shrink();
-    final states = [
-      'AC',
-      'AM',
-      'AP',
-      'PA',
-      'RO',
-      'RR',
-      'TO',
-      'AL',
-      'BA',
-      'CE',
-      'MA',
-      'PB',
-      'PE',
-      'PI',
-      'RN',
-      'SE',
-      'DF',
-      'GO',
-      'MT',
-      'MS',
-      'ES',
-      'MG',
-      'RJ',
-      'SP',
-      'PR',
-      'RS',
-      'SC'
-    ];
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -252,18 +224,18 @@ class ProfileAccountView extends StatelessWidget {
                 flex: 2,
                 child: DropdownButtonFormField(
                   value: viewModel.crmState,
-                  icon: const Icon(Icons.keyboard_arrow_down),
                   alignment: Alignment.topCenter,
+                  icon: const Icon(Icons.keyboard_arrow_down),
                   decoration: InputDecoration(
-                    labelStyle: AppFonts.golosTextRegular(14, AppColors.grey),
                     labelText: l10n.myAccountFederativeUnitInputLabel,
+                    labelStyle: AppFonts.golosTextRegular(14, AppColors.grey),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(32),
                     ),
                   ),
                   menuMaxHeight: 200,
                   onChanged: viewModel.updateCrmState,
-                  items: states.map((states) {
+                  items: viewModel.statesAcronym.map((states) {
                     return DropdownMenuItem(
                       value: states,
                       child: Text(
