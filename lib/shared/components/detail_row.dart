@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../support/styles/app_fonts.dart';
-import '../utils/svg_viewer.dart';
+import '../../support/utils/svg_viewer.dart';
 
 class DetailRow extends StatelessWidget {
   final String iconPath;
