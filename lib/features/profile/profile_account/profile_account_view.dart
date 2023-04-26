@@ -59,7 +59,7 @@ class ProfileAccountView extends StatelessWidget {
             actions: [
               _closeEditFieldWidget(),
             ],
-            floatingActionButton: _saveOrEditChangesWidget().placeholder(
+            floatingActionButton: _saveOrEditChangesButtonWidget().placeholder(
               isLoading: viewModel.isLoading,
             ),
             title: l10n.myAccountTitle,
@@ -154,7 +154,7 @@ class ProfileAccountView extends StatelessWidget {
     return const SizedBox.shrink();
   }
 
-  Widget _saveOrEditChangesWidget() {
+  Widget _saveOrEditChangesButtonWidget() {
     final l10n = Localize.instance.l10n;
 
     if (viewModel.isEditMode) {
