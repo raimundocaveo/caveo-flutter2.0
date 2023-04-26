@@ -113,7 +113,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   @override
-  void didTapEditProfile() {
+  void didTapSwitchEditMode() {
     _isEditMode = !_isEditMode;
     notifyListeners();
   }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   static const Color white = Color.fromRGBO(255, 255, 255, 1);
-  static const Color backgroundColor = Color.fromRGBO(255, 255, 255, 1);
   static const Color darkGrey02 = Color.fromRGBO(147, 151, 158, 1);
   static const Color iconGreyColor = Color.fromRGBO(147, 151, 158, 1);
   static const Color whiteAlpha = Color.fromRGBO(248, 249, 252, 1);

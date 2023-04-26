@@ -9,11 +9,15 @@ class DetailRow extends StatelessWidget {
   final String body;
   final Widget? trailing;
 
-  const DetailRow({super.key, required this.iconPath, required this.title, required this.body, this.trailing});
+  const DetailRow({
+    super.key,
+    required this.iconPath,
+    required this.title,
+    required this.body,
+    this.trailing,
+  });
 
   Widget get _subtitleWidget {
-    //if (body == null) return Container();
-
     return Text(body, style: AppFonts.golosTextRegular(12, Colors.grey));
   }
 

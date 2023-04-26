@@ -33,7 +33,7 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   MaskTextInputFormatter get formatterPhone;
 
   void updateAllData();
-  void didTapEditProfile();
+  void didTapSwitchEditMode();
   void didTapMoreInformations();
   void didTapSwitch(bool? state);
   Future<bool> didTapNavigatePrevious();
@@ -48,24 +48,6 @@ class ProfileAccountView extends StatelessWidget {
 
   ProfileAccountView({super.key, required this.viewModel});
 
-  Widget get visibleButtonSaveWidget {
-    final l10n = Localize.instance.l10n;
-
-    if (viewModel.isEditMode) {
-      return GradientButton(
-        onPressed: viewModel.updateAllData,
-        endColor: AppColors.green,
-        borderRadius: BorderRadius.circular(32.0),
-        startColor: AppColors.green,
-        child: Text(
-          l10n.saveChanges,
-          style: AppFonts.golosTextMedium(16, AppColors.white),
-        ),
-      );
-    }
-    return const SizedBox();
-  }
-
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
@@ -75,9 +57,11 @@ class ProfileAccountView extends StatelessWidget {
         builder: (_, __) {
           return DefaultNewScaffold(
             actions: [
-              _closeEditFieldWidget(viewModel.isEditMode),
+              _closeEditFieldWidget(),
             ],
-            floatingActionButton: visibleButtonSaveWidget.placeholder(isLoading: viewModel.isLoading),
+            floatingActionButton: _saveOrEditChangesWidget().placeholder(
+              isLoading: viewModel.isLoading,
+            ),
             title: l10n.myAccountTitle,
             body: AnimatedBuilder(
               animation: viewModel,
@@ -148,9 +132,7 @@ class ProfileAccountView extends StatelessWidget {
                         title: l10n.cnpjLabel,
                         body: viewModel.documentNumber,
                       ).placeholder(isLoading: viewModel.isLoading),
-                      const SizedBox(height: 40),
-                      _saveChangesButtomWidget(),
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 60),
                     ],
                   ),
                 );
@@ -162,26 +144,39 @@ class ProfileAccountView extends StatelessWidget {
     );
   }
 
-  Widget _closeEditFieldWidget(bool isCloseField) {
-    if (isCloseField) {
+  Widget _closeEditFieldWidget() {
+    if (viewModel.isEditMode) {
       return IconButton(
         icon: const Icon(Icons.close, color: AppColors.white),
-        onPressed: viewModel.didTapEditProfile,
+        onPressed: viewModel.didTapSwitchEditMode,
       );
     }
     return const SizedBox.shrink();
   }
 
-  Widget _saveChangesButtomWidget() {
-    if (viewModel.isEditMode) return const SizedBox.shrink();
+  Widget _saveOrEditChangesWidget() {
+    final l10n = Localize.instance.l10n;
 
+    if (viewModel.isEditMode) {
+      return GradientButton(
+        endColor: AppColors.green,
+        startColor: AppColors.green,
+        onPressed: viewModel.updateAllData,
+        borderRadius: BorderRadius.circular(32),
+        child: Text(
+          l10n.saveChanges,
+          style: AppFonts.golosTextMedium(16, AppColors.white),
+        ),
+      );
+    }
     return GradientButton(
       flat: true,
+      endColor: AppColors.white,
+      flatColor: AppColors.white,
+      startColor: AppColors.white,
       flatBorderColor: Colors.green,
-      endColor: AppColors.transparent,
-      startColor: AppColors.transparent,
-      onPressed: viewModel.didTapEditProfile,
-      borderRadius: BorderRadius.circular(28),
+      onPressed: viewModel.didTapSwitchEditMode,
+      borderRadius: BorderRadius.circular(32),
       child: Text(
         l10n.myAccountEditInformationsInputTitle,
         style: AppFonts.golosTextMedium(14, AppColors.green),
@@ -214,7 +209,7 @@ class ProfileAccountView extends StatelessWidget {
                       style: AppFonts.golosTextRegular(14, AppColors.grey),
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(28),
+                      borderRadius: BorderRadius.circular(32),
                     ),
                   ),
                 ),
@@ -257,9 +252,9 @@ class ProfileAccountView extends StatelessWidget {
     );
   }
 }
+// TODO : Por hora comentamos esse trechos pois o time Caveo esta remodelando as regras
   // Widget _companySwitchWidget() {
   //   if (viewModel.hasNotCompany) return const SizedBox.shrink();
-
   //   return ListTileSwitch(
   //     isLoading: viewModel.isLoadingSwitch,
   //     leadingIcon: FontAwesomeIcons.userGear,
