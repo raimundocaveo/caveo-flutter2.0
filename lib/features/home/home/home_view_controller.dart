@@ -9,6 +9,7 @@ import '../../../support/components/privacy_policy.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../../../support/utils/push_notification.dart';
 import '../../extract/extract_factory.dart';
 import '../../invoice/invoice_factory.dart';
 import '../../menu/menu_factory.dart';
@@ -50,6 +51,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
   void initState() {
     super.initState();
     EventTrigger.triggerEvent(event: Event.inicio);
+    _initializeFirebaseMessaging();
     _bind();
     widget.viewModel.loadContent();
   }
@@ -130,5 +132,10 @@ class _HomeViewControllerState extends State<HomeViewController> {
     widget.viewModel.showDocumentCollector = (profile) {
       Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: profile);
     };
+  }
+
+  void _initializeFirebaseMessaging() {
+    Provider.of<PushNotification>(context, listen: false).init();
+    Provider.of<PushNotification>(context, listen: false).saveToken(context);
   }
 }

@@ -131,13 +131,17 @@ class SignInViewModel extends SignInProtocol {
     } else {
       onSuccessSignIn?.call();
       _saveCredentials();
-      _sendMixPanelProfile(name: userSession.name, company: enterpriseSession?.enterpriseName);
+      _sendMixPanelProfile(
+        name: userSession.name,
+        company: enterpriseSession?.enterpriseName,
+        userId: userSession.userId,
+      );
       sessionManager.saveSession(userSession);
     }
   }
 
-  void _sendMixPanelProfile({String? name, String? company}) {
-    EventTrigger.triggerEvent(event: Event.login, name: name, email: _email, company: company);
+  void _sendMixPanelProfile({String? name, String? company, String? userId}) {
+    EventTrigger.triggerEvent(event: Event.login, name: name, email: _email, company: company, id: userId);
   }
 
   void _failureSignIn({required String message, required bool hasSubscription}) {

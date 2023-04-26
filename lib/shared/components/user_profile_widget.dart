@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +10,7 @@ import 'package:provider/provider.dart';
 import '../../features/home/home_factory.dart';
 import '../../support/styles/application_colors.dart';
 import '../../support/styles/application_typography.dart';
+import '../../support/utils/constants.dart';
 import '../models/myself_model.dart';
 import '../providers/home_app_provider.dart';
 import '../services/auth_service.dart';
@@ -124,33 +126,24 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     return Column(
       children: [
         _iconPhotoToUserWidget(widget.photoUrl ?? ''),
-        const SizedBox(width: 16),
+        const SizedBox(height: 12),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                RichText(
-                  text: TextSpan(children: <TextSpan>[
-                    TextSpan(
-                      style: ApplicationTypography.titleName,
-                      text: StringUtils.getTheFirstTwoWordsOfASentence(widget.userName ?? '', 2),
-                    )
-                  ]),
-                ),
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white70),
+            RichText(
+              text: TextSpan(children: [
+                TextSpan(
+                  style: ApplicationTypography.titleName,
+                  text: StringUtils.getTheFirstTwoWordsOfASentence(widget.userName ?? '', 2),
                 )
-              ],
+              ]),
             ),
+            const SizedBox(height: 4),
             Text(
               'CRM ${selectCrmNumber(widget.crmNumber ?? '')}',
               style: ApplicationTypography.subtitleHero,
             ),
+            const SizedBox(height: 4),
             _enterpriseCNPJWidget(widget.cnpjNumber ?? ''),
             Text(
               'v. $_versionNumber ',
@@ -217,8 +210,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       image = await _picker.pickImage(source: ImageSource.camera, maxHeight: 300, maxWidth: 300);
                       await _imageToBase64(image!);
                     },
-                    child: Row(
-                      children: const [
+                    child: const Row(
+                      children: [
                         Icon(Icons.camera_alt),
                         SizedBox(width: 10),
                         Text('Câmera', style: ApplicationTypography.titleLogin),
@@ -230,8 +223,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       image = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 300, maxHeight: 300);
                       await _imageToBase64(image!);
                     },
-                    child: Row(
-                      children: const [
+                    child: const Row(
+                      children: [
                         Icon(Icons.photo_library_rounded),
                         SizedBox(width: 10),
                         Text('Galeria', style: ApplicationTypography.titleLogin),
@@ -248,10 +241,19 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
         alignment: AlignmentDirectional.bottomEnd,
         children: [
           CircleAvatar(
-            radius: 35,
+            radius: 30,
             backgroundImage: Image.network(selectUrlAvatar(urlImage)).image,
           ),
-          const Icon(Icons.photo_camera, size: 15, color: ApplicationColors.backgroundColor)
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: ApplicationColors.blueHight, width: 4),
+              shape: BoxShape.circle,
+            ),
+            child: SvgPicture.asset(
+              Constants.icCameraPath,
+              height: 16,
+            ),
+          )
         ],
       ),
     );
