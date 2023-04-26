@@ -56,7 +56,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   String get crm => _profile?.crm ?? Constants.loadingWidgetKey;
 
   @override
-  String get username => _profile?.name ?? Constants.loadingWidgetKey;
+  String get username => _profile?.name?.split(' ').first ?? Constants.loadingWidgetKey;
 
   @override
   bool get isLoading => _isLoading ?? true;

@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 
 class MenuItem extends StatelessWidget {
   final String label;
-  final IconData icon;
+  final String iconPath;
   final void Function()? onTap;
 
-  const MenuItem({super.key, required this.label, required this.icon, this.onTap});
+  const MenuItem({super.key, required this.label, required this.iconPath, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +23,7 @@ class MenuItem extends StatelessWidget {
         size: 20,
         color: ApplicationColors.white,
       ),
-      leading: Icon(
-        icon,
-        size: 20,
-        color: ApplicationColors.white,
-      ),
+      leading: SvgPicture.asset(iconPath),
       onTap: onTap,
     );
   }

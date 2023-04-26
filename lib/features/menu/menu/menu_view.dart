@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../shared/components/previous_button.dart';
 import '../../../shared/components/user_profile_widget.dart';
-import '../../../shared/utils/gradients.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/menu_item.dart';
 
@@ -30,15 +30,16 @@ abstract class MenuViewModelProtocol with ChangeNotifier {
 
 class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
-  final _l10n = Localize.instance.l10n;
 
-  MenuView({super.key, required this.viewModel});
+  const MenuView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Scaffold(
       body: Container(
-        decoration: CaveoGradients.gradientBlue,
+        color: ApplicationColors.blueHight,
         child: SafeArea(
           child: AnimatedBuilder(
             animation: viewModel,
@@ -52,68 +53,78 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
               return CustomScrollView(
                 slivers: [
                   SliverAppBar(
-                    expandedHeight: 160,
+                    leading: const Padding(
+                      padding: EdgeInsets.all(12),
+                      child: PreviousButton(),
+                    ),
+                    leadingWidth: 90,
+                    expandedHeight: 190,
                     backgroundColor: ApplicationColors.transparent,
                     flexibleSpace: FlexibleSpaceBar(
-                      background: UserProfileWidget(
-                        expanded: true,
-                        photoUrl: viewModel.userPhotoUrl,
-                        userName: viewModel.userName,
-                        crmNumber: viewModel.crmNumber,
-                        cnpjNumber: viewModel.cnpjNumber,
+                      background: Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: UserProfileWidget(
+                          expanded: true,
+                          photoUrl: viewModel.userPhotoUrl,
+                          userName: viewModel.userName,
+                          crmNumber: viewModel.crmNumber,
+                          cnpjNumber: viewModel.cnpjNumber,
+                        ),
                       ),
                     ),
                   ),
                   SliverToBoxAdapter(
-                    child: Column(
-                      children: [
-                        const Divider(),
-                        MenuItem(
-                          label: _l10n.myAccountTitle,
-                          icon: FontAwesomeIcons.userDoctor,
-                          onTap: viewModel.didTapMyData,
-                        ),
-                        MenuItem(
-                          label: _l10n.clientsLabel,
-                          icon: FontAwesomeIcons.hospital,
-                          onTap: viewModel.didTapCustomers,
-                        ),
-                        MenuItem(
-                          label: _l10n.signatureTitle,
-                          icon: FontAwesomeIcons.moneyCheckDollar,
-                          onTap: viewModel.didTapSign,
-                        ),
-                        MenuItem(
-                          label: _l10n.documentCollectionTitle,
-                          icon: FontAwesomeIcons.fileCirclePlus,
-                          onTap: viewModel.didTapSendDocuments,
-                        ),
-                        MenuItem(
-                          label: _l10n.cadastralStatusTitle,
-                          icon: FontAwesomeIcons.envelopeOpenText,
-                          onTap: viewModel.didTapCompanyRegistration,
-                        ),
-                        MenuItem(
-                          label: _l10n.dataBankTitle,
-                          icon: FontAwesomeIcons.buildingColumns,
-                          onTap: viewModel.didTapBank,
-                        ),
-                        MenuItem(
-                          label: _l10n.myFilesTitle,
-                          icon: FontAwesomeIcons.file,
-                          onTap: viewModel.didTapMyWallet,
-                        ),
-                        MenuItem(
-                          label: _l10n.helpMeLabel,
-                          icon: FontAwesomeIcons.circleInfo,
-                          onTap: viewModel.didTapHelpMe,
-                        ),
-                        MenuItem(
-                          label: _l10n.logoutLabel,
-                          icon: FontAwesomeIcons.arrowRightFromBracket,
-                          onTap: viewModel.didTapSignOut,
-                        ),
-                      ],
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Column(
+                        children: [
+                          MenuItem(
+                            label: l10n.menuMyAccountLabel,
+                            iconPath: Constants.icPersonPath,
+                            onTap: viewModel.didTapMyData,
+                          ),
+                          MenuItem(
+                            label: l10n.menuClientsLabel,
+                            iconPath: Constants.icHospitalPath,
+                            onTap: viewModel.didTapCustomers,
+                          ),
+                          MenuItem(
+                            label: l10n.menuSignatureLabel,
+                            iconPath: Constants.icDocumentMoneyPath,
+                            onTap: viewModel.didTapSign,
+                          ),
+                          MenuItem(
+                            label: l10n.menuDocumentCollectionLabel,
+                            iconPath: Constants.icDocumentEditionPath,
+                            onTap: viewModel.didTapSendDocuments,
+                          ),
+                          MenuItem(
+                            label: l10n.menuCadastralStatusLabel,
+                            iconPath: Constants.icBuildingPath,
+                            onTap: viewModel.didTapCompanyRegistration,
+                          ),
+                          MenuItem(
+                            label: l10n.menuDataBankLabel,
+                            iconPath: Constants.icBankMoneyPath,
+                            onTap: viewModel.didTapBank,
+                          ),
+                          MenuItem(
+                            label: l10n.menuMyFilesLabel,
+                            iconPath: Constants.icDocumentsStackPath,
+                            onTap: viewModel.didTapMyWallet,
+                          ),
+                          MenuItem(
+                            label: l10n.menuHelpMeLabel,
+                            iconPath: Constants.icCircleInterrogationPath,
+                            onTap: viewModel.didTapHelpMe,
+                          ),
+                          MenuItem(
+                            label: l10n.logoutLabel,
+                            iconPath: Constants.icLogoutPath,
+                            onTap: viewModel.didTapSignOut,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

@@ -55,6 +55,16 @@
   "cadastralStatusTitle" : "Abertura de empresa",
   "youDoNotYetHaveRegistrationStatus" : "O processo de abertura da sua empresa ainda não foi atualizado.",
 
+  "menuClientsLabel" : "Clientes",
+  "menuCadastralStatusLabel" : "Abertura de empresa",
+  "menuSignatureLabel": "Assinatura",
+  "menuDocumentCollectionLabel" : "Coleta de documentos",
+  "menuMyAccountLabel" : "Minha conta",
+  "menuDataBankLabel" : "Dados Bancários",
+  "menuMyFilesLabel" : "Carteira de documentos",
+  "menuHelpMeLabel" : "Me Ajuda",
+  "menuLogoutLabel" : "Encerrar Sessão",
+
   "tryAgainLater": "Tente novamente mais tarde!",
   "emptyTaxesListMessage": "Você não tem tributos listados para o ano selecionado",
   "requestError": "Aconteceu um erro inesperado com os nossos servidores.",
