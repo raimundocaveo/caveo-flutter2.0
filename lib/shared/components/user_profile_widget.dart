@@ -131,7 +131,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             RichText(
-              text: TextSpan(children: <TextSpan>[
+              text: TextSpan(children: [
                 TextSpan(
                   style: ApplicationTypography.titleName,
                   text: StringUtils.getTheFirstTwoWordsOfASentence(widget.userName ?? '', 2),
@@ -210,8 +210,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       image = await _picker.pickImage(source: ImageSource.camera, maxHeight: 300, maxWidth: 300);
                       await _imageToBase64(image!);
                     },
-                    child: Row(
-                      children: const [
+                    child: const Row(
+                      children: [
                         Icon(Icons.camera_alt),
                         SizedBox(width: 10),
                         Text('Câmera', style: ApplicationTypography.titleLogin),
@@ -223,8 +223,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       image = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 300, maxHeight: 300);
                       await _imageToBase64(image!);
                     },
-                    child: Row(
-                      children: const [
+                    child: const Row(
+                      children: [
                         Icon(Icons.photo_library_rounded),
                         SizedBox(width: 10),
                         Text('Galeria', style: ApplicationTypography.titleLogin),

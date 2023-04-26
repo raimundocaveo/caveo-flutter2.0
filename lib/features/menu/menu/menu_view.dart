@@ -30,12 +30,13 @@ abstract class MenuViewModelProtocol with ChangeNotifier {
 
 class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
-  final _l10n = Localize.instance.l10n;
 
-  MenuView({super.key, required this.viewModel});
+  const MenuView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Scaffold(
       body: Container(
         color: ApplicationColors.blueHight,
@@ -78,47 +79,47 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                       child: Column(
                         children: [
                           MenuItem(
-                            label: _l10n.myAccountTitle,
+                            label: l10n.menuMyAccountLabel,
                             iconPath: Constants.icPersonPath,
                             onTap: viewModel.didTapMyData,
                           ),
                           MenuItem(
-                            label: _l10n.clientsLabel,
+                            label: l10n.menuClientsLabel,
                             iconPath: Constants.icHospitalPath,
                             onTap: viewModel.didTapCustomers,
                           ),
                           MenuItem(
-                            label: _l10n.signatureTitle,
+                            label: l10n.menuSignatureLabel,
                             iconPath: Constants.icDocumentMoneyPath,
                             onTap: viewModel.didTapSign,
                           ),
                           MenuItem(
-                            label: _l10n.documentCollectionTitle,
+                            label: l10n.menuDocumentCollectionLabel,
                             iconPath: Constants.icDocumentEditionPath,
                             onTap: viewModel.didTapSendDocuments,
                           ),
                           MenuItem(
-                            label: _l10n.cadastralStatusTitle,
+                            label: l10n.menuCadastralStatusLabel,
                             iconPath: Constants.icBuildingPath,
                             onTap: viewModel.didTapCompanyRegistration,
                           ),
                           MenuItem(
-                            label: _l10n.dataBankTitle,
+                            label: l10n.menuDataBankLabel,
                             iconPath: Constants.icBankMoneyPath,
                             onTap: viewModel.didTapBank,
                           ),
                           MenuItem(
-                            label: _l10n.myFilesTitle,
+                            label: l10n.menuMyFilesLabel,
                             iconPath: Constants.icDocumentsStackPath,
                             onTap: viewModel.didTapMyWallet,
                           ),
                           MenuItem(
-                            label: _l10n.helpMeLabel,
+                            label: l10n.menuHelpMeLabel,
                             iconPath: Constants.icCircleInterrogationPath,
                             onTap: viewModel.didTapHelpMe,
                           ),
                           MenuItem(
-                            label: _l10n.logoutLabel,
+                            label: l10n.logoutLabel,
                             iconPath: Constants.icLogoutPath,
                             onTap: viewModel.didTapSignOut,
                           ),
