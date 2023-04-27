@@ -88,6 +88,7 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                             iconPath: Constants.icHospitalPath,
                             onTap: viewModel.didTapCustomers,
                           ),
+                          // TODO : Removido por hora devido ao in-app-purchase
                           // MenuItem(
                           //   label: _l10n.signatureTitle,
                           //   iconPath: Constants.icDocumentMoneyPath,

@@ -115,7 +115,9 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
   }
 
   Widget _contentFormWidget() {
-    if (viewModel.kind == 'dropdown') {
+    const dropdownType = 'dropdown';
+
+    if (viewModel.kind == dropdownType) {
       return DropdownItemView(viewModel: viewModel.dropdownItemViewModel);
     }
 

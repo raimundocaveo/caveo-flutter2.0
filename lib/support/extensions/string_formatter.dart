@@ -13,13 +13,15 @@ extension StringFormatter on String {
   }
 
   String accentRemoval() {
-    const withAccents = 'ÀÁÂÃÄÅàáâãäåÒÓÔÕÕÖØòóôõöøÈÉÊËèéêëðÇçÐÌÍÎÏìíîïÙÚÛÜùúûüÑñŠšŸÿýŽž';
-    const withoutAccents = 'AAAAAAaaaaaaOOOOOOOooooooEEEEeeeeeCcDIIIIiiiiUUUUuuuuNnSsYyyZz';
+    var letter = this;
+
+    const withAccents = 'àáâãäåòóôõöøèéêëðçìíîïùúûüñšÿýž';
+    const withoutAccents = 'aaaaaaooooooeeeeeciiiiuuuunsyyz';
 
     for (var i = 0; i < withAccents.length; i++) {
-      replaceAll(withAccents[i], withoutAccents[i]);
+      letter = letter.toLowerCase().replaceAll(withAccents[i], withoutAccents[i]);
     }
 
-    return this;
+    return letter;
   }
 }

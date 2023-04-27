@@ -4,31 +4,32 @@ import '../../models/question_form.dart';
 import 'dropdown_item_view.dart';
 
 abstract class DropdownItemViewModelDelegate {
-  void changeDropdownArea(bool value);
-  void changeState(String state);
-  void dropdownFilter(String anwser);
+  void changeDropdownArea(bool hasDropdown);
+  void changeState(String selectedState);
+  void dropdownFilter(String searchQuery);
 }
 
 class DropdownItemViewModel extends DropdownItemViewModelProtocol {
+  final bool hasDropdown;
   final List<QuestionForm> filteredQuestion;
   final TextEditingController textController;
   final DropdownItemViewModelDelegate dropdownItemViewModelDelegate;
 
   DropdownItemViewModel({
-    required this.showDropdown,
+    required this.hasDropdown,
     required this.textController,
     required this.filteredQuestion,
     required this.dropdownItemViewModelDelegate,
   });
 
   @override
-  final bool showDropdown;
+  bool get hasDropdownArea => hasDropdown;
 
   @override
   int get stateListLenght => filteredQuestion.length;
 
   @override
-  TextEditingController get controller => textController;
+  TextEditingController get textEditingController => textController;
 
   @override
   String stateName(int stateIndex) {
@@ -46,7 +47,7 @@ class DropdownItemViewModel extends DropdownItemViewModelProtocol {
   }
 
   @override
-  void changeDropdownArea(bool value) {
-    dropdownItemViewModelDelegate.changeDropdownArea(value);
+  void changeDropdownArea(bool hasDropdown) {
+    dropdownItemViewModelDelegate.changeDropdownArea(hasDropdown);
   }
 }

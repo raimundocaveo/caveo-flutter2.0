@@ -30,12 +30,12 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   String lastId = '';
   String? previousQuestion;
   String _groupValue = 'não';
-  String? _labelButton;
+  String? _buttonLabel;
 
   late StepForm _currentStep;
   QuestionForm? _anwser;
   bool _showDropdown = false;
-  late List<QuestionForm> filteredAnwser = [];
+  List<QuestionForm> filteredAnwser = [];
   final _controllerTextField = TextEditingController(text: '');
 
   final Myself profile;
@@ -65,7 +65,7 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   String get title => _currentStep.title;
 
   @override
-  String get labelButton => _labelButton ?? l10n.formNextlabel;
+  String get labelButton => _buttonLabel ?? l10n.formNextlabel;
 
   @override
   double get progressFormValue => (100 / (data.form.length - _stepNumber)) * 0.1;
@@ -94,27 +94,23 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   @override
   DropdownItemViewModelProtocol get dropdownItemViewModel {
     return DropdownItemViewModel(
-      showDropdown: _showDropdown,
+      hasDropdown: _showDropdown,
       filteredQuestion: filteredAnwser,
       textController: _controllerTextField,
       dropdownItemViewModelDelegate: this,
     );
   }
 
-  StepForm get firstStepForm => data.form.first;
-
-  List<QuestionForm> get form => _currentStep.answer;
-
   @override
   void formSetup() {
     final question = data.currentQuestion ?? '';
-    lastId = firstStepForm.id;
+    lastId = _firstStepForm.id;
 
     if (question.isNotEmpty) {
       _currentStep = data.form.firstWhere((element) => element.id == data.currentQuestion);
       lastId = _currentStep.previous ?? '';
     } else {
-      _currentStep = firstStepForm;
+      _currentStep = _firstStepForm;
     }
   }
 
@@ -217,15 +213,52 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   }
 
   @override
+  void dropdownFilter(String searchQuery) {
+    filteredAnwser.clear();
+
+    if (searchQuery.isNotEmpty) {
+      changeDropdownArea(true);
+
+      filteredAnwser.addAll(
+        _currentStep.answer.where((state) {
+          final dropdownTextFormatted = state.label.accentRemoval();
+          final searchedTextFormatted = searchQuery.accentRemoval();
+
+          return dropdownTextFormatted.contains(searchedTextFormatted);
+        }),
+      );
+    } else {
+      filteredAnwser.addAll(_currentStep.answer);
+    }
+
+    _isDisabledButton = true;
+  }
+
+  @override
+  void changeState(String state) {
+    final form = _currentStep.answer.firstWhere((question) => question.label == state);
+
+    final anwserIndex = _currentStep.answer.indexOf(form);
+
+    didTapAnwser(anwserIndex);
+  }
+
+  @override
+  void changeDropdownArea(bool value) {
+    _showDropdown = value;
+    notifyListeners();
+  }
+
+  @override
   Future<void> didTapAnwser(int index) async {
     _position = index;
     _anwser = _currentStep.answer[index];
     nextQuestion = _anwser?.next;
 
     if (nextQuestion == _finalAddress) {
-      _labelButton = l10n.formFinishedLabel;
+      _buttonLabel = l10n.formFinishedLabel;
     } else {
-      _labelButton = l10n.formNextlabel;
+      _buttonLabel = l10n.formNextlabel;
     }
 
     if (_currentStep.kind != _fileType) {
@@ -238,6 +271,8 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
     changeDropdownArea(false);
   }
+
+  StepForm get _firstStepForm => data.form.first;
 
   void _saveFile(String base64) {
     saveFileUseCase.execute(
@@ -300,43 +335,6 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
   void _changeLoadingUpload(bool isLoading) {
     _isLoadingUploadFile = isLoading;
-    notifyListeners();
-  }
-
-  @override
-  void dropdownFilter(String searchedText) {
-    filteredAnwser.clear();
-
-    if (searchedText.isNotEmpty) {
-      changeDropdownArea(true);
-
-      filteredAnwser.addAll(
-        _currentStep.answer.where((state) {
-          final dropdowTextFormatted = state.label.toLowerCase().accentRemoval();
-          final searchedTextFormatted = searchedText.toLowerCase().accentRemoval();
-
-          return dropdowTextFormatted.contains(searchedTextFormatted);
-        }),
-      );
-    } else {
-      filteredAnwser.addAll(_currentStep.answer);
-    }
-
-    _isDisabledButton = true;
-  }
-
-  @override
-  void changeState(String state) {
-    final form = _currentStep.answer.firstWhere((question) => question.label == state);
-
-    final anwserIndex = _currentStep.answer.indexOf(form);
-
-    didTapAnwser(anwserIndex);
-  }
-
-  @override
-  void changeDropdownArea(bool value) {
-    _showDropdown = value;
     notifyListeners();
   }
 }

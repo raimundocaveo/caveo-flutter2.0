@@ -5,14 +5,14 @@ import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/localize.dart';
 import '../form_text_field.dart';
 
-abstract class DropdownItemViewModelProtocol extends ChangeNotifier {
-  bool get showDropdown;
+abstract class DropdownItemViewModelProtocol with ChangeNotifier {
+  bool get hasDropdownArea;
   int get stateListLenght;
-  TextEditingController get controller;
+  TextEditingController get textEditingController;
 
   String stateName(int stateIndex);
   void changeState(int stateIndex);
-  void changeDropdownArea(bool value);
+  void changeDropdownArea(bool hasDropdown);
   void filterInput(String searchQuery);
 }
 
@@ -33,7 +33,7 @@ class DropdownItemView extends StatelessWidget {
           return Column(
             children: [
               FormTextField(
-                controller: viewModel.controller,
+                controller: viewModel.textEditingController,
                 onChange: viewModel.filterInput,
                 hintText: l10n.dropdownItemStateSelectInputHint,
               ),
@@ -47,7 +47,7 @@ class DropdownItemView extends StatelessWidget {
   }
 
   Widget _selectDropdownWidget() {
-    if (!viewModel.showDropdown) const SizedBox.shrink();
+    if (!viewModel.hasDropdownArea) const SizedBox.shrink();
 
     return Container(
       height: 250,
