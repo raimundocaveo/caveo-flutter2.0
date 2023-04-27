@@ -4,6 +4,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/utils/validators.dart';
+import '../../../support/enums/brazilian_states.dart';
 import '../../../support/utils/constants.dart';
 import '../../menu/use_cases/stop_billing_use_case.dart';
 import '../uses_cases/profile_save_phone_use_case.dart';
@@ -12,7 +13,8 @@ import 'profile_account_view_controller.dart';
 
 class ProfileAccountViewModel extends ProfileAccountProtocol {
   //Properties private
-  String _valueCRM = '';
+  String _crmNumber = '';
+  String _crmState = 'AC';
   String? _errorTextCrm;
   String _valuePhone = '';
   String? _errorTextPhone;
@@ -44,7 +46,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   bool get isEditMode => _isEditMode;
 
   @override
-  String get crm => _account.crm ?? '';
+  String get crmFormated => _account.crm ?? '';
 
   @override
   String get name => _account.name ?? '';
@@ -71,6 +73,15 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     return _hasCompany ? _account.enterprises?.first.documentNumber ?? '' : '';
   }
 
+  @override
+  String get crmNumber => _crmNumber;
+
+  @override
+  String get crmState => _crmState;
+
+  @override
+  List<String> get statesAcronym => BrazilianStates.getStateAcronyms();
+
   bool get _hasCompany => _account.enterprises?.isNotEmpty ?? false;
 
   //Public Methods
@@ -81,9 +92,9 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
       success: (userData) {
         _account = userData;
         _switchValue = _company?.isProducing ?? true;
-
-        _valueCRM = userData.crm ?? '';
         _valuePhone = userData.phone ?? '';
+
+        _splitCrm(userData.crm);
 
         notifyListeners();
         _setLoading(false);
@@ -101,14 +112,19 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   @override
-  void didTapEditProfile() {
+  void didTapSwitchEditMode() {
     _isEditMode = !_isEditMode;
     notifyListeners();
   }
 
   @override
-  void updateCRMNumber(String newValueCRM) {
-    _valueCRM = newValueCRM;
+  void updateCrmNumber(String newCrmNumber) {
+    _crmNumber = newCrmNumber;
+  }
+
+  @override
+  void updateCrmState(String? newCrmState) {
+    _crmState = newCrmState ?? '';
   }
 
   @override
@@ -157,7 +173,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   void _saveDataUser() {
     _setLoading(true);
     profileUpdateDataUserUseCase.execute(
-      crm: _valueCRM,
+      crm: '$_crmNumber/$_crmState',
       phone: _valuePhone,
       success: () {
         onSuccessSaveUserData?.call();
@@ -176,8 +192,8 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   String? _validateCrm() {
-    if (_valueCRM.isEmpty) return l10n.crmInputError;
-    if (!Validator.isCRM(_valueCRM)) return l10n.crmInputErrorMessageNotValid;
+    if (_crmNumber.isEmpty) return l10n.crmInputError;
+    if (_crmNumber.length < 4 || _crmNumber.length > 6) return l10n.myAccountCrmNumberInputError;
   }
 
   @override
@@ -216,5 +232,13 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
         notifyListeners();
       },
     );
+  }
+
+  void _splitCrm(String? crm) {
+    final hasNotCrm = crm?.isNotEmpty ?? false;
+    if (hasNotCrm) {
+      _crmNumber = crm?.split('/').first ?? '';
+      _crmState = crm?.split('/').elementAt(1) ?? '';
+    }
   }
 }

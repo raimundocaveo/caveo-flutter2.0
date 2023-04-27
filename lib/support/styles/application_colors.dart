@@ -14,7 +14,6 @@ class ApplicationColors {
   static const Color waterGrey02 = Color.fromRGBO(233, 238, 246, 1);
   static const Color waterGrey03 = Color.fromRGBO(103, 108, 118, 1);
   static const Color whiteDown = Color.fromRGBO(248, 248, 248, 1);
-  static const Color redDown = Color.fromRGBO(249, 232, 234, 1);
   static const Color greyMiddle = Color.fromRGBO(102, 113, 128, 1);
   static const Color lightBlue = Color.fromRGBO(229, 234, 242, 1);
   static const Color greyDown = Color.fromARGB(255, 147, 151, 158);
@@ -24,12 +23,9 @@ class ApplicationColors {
 
   static const Color yellow = Color.fromRGBO(255, 153, 0, 1);
 
-  static const Color green02 = Color.fromRGBO(18, 200, 105, 1);
   static const Color green = Color.fromRGBO(100, 216, 116, 1);
 
   static const Color lightGreen = Color.fromRGBO(0, 255, 122, 1);
-
-  static const Color green12 = Color.fromRGBO(18, 200, 105, 0.12);
 
   static const Color lightRed = Color.fromRGBO(223, 80, 96, 1);
 
