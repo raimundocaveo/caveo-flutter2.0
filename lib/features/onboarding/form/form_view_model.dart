@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/files_extension.dart';
+import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/document_picker.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
@@ -28,22 +30,32 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   String lastId = '';
   String? previousQuestion;
   String _groupValue = 'não';
-  String _labelButton = 'Próximo';
+  String? _labelButton;
 
   late StepForm _currentStep;
   QuestionForm? _anwser;
-  bool _showDrop = false;
-  late List<QuestionForm> filtered = [];
+  bool _showDropdown = false;
+  late List<QuestionForm> filteredAnwser = [];
   final _controllerTextField = TextEditingController(text: '');
 
   final Myself profile;
+  final Localization l10n;
+
   final OnboardingForm data;
   final SaveFormUseCaseProtocol saveFormUseCase;
   final SaveFileUseCaseProtocol saveFileUseCase;
   final DocumentPickerProtocol documentPicker;
 
+  final String _crmType = 'crm';
+  final String _fileType = 'file';
+  final String _finalAddress = 'end';
+  final String _passwordType = 'password';
+  final String _dropdownType = 'dropdown';
+  final String _multipleChoiceType = 'multiple_choice';
+
   FormViewModel({
     required this.data,
+    required this.l10n,
     required this.profile,
     required this.documentPicker,
     required this.saveFileUseCase,
@@ -52,10 +64,8 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   @override
   String get title => _currentStep.title;
 
-  List<QuestionForm> get form => _currentStep.answer;
-
   @override
-  String get labelButton => _labelButton;
+  String get labelButton => _labelButton ?? l10n.formNextlabel;
 
   @override
   double get progressFormValue => (100 / (data.form.length - _stepNumber)) * 0.1;
@@ -64,10 +74,10 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   bool get isDisabledButton => _isDisabledButton;
 
   @override
-  String get description => _currentStep.description ?? '';
+  String get description => _currentStep.description;
 
   @override
-  String get kind => _currentStep.kind ?? 'text';
+  String get kind => _currentStep.kind;
 
   @override
   AnswerInputViewModelProtocol get answerInputViewModel {
@@ -76,12 +86,24 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
       hasSendFile: _sendFile,
       answerInputViewModelDelegate: this,
       textController: _controllerTextField,
-      questionForm: _currentStep.answer ?? [],
+      questionForm: _currentStep.answer,
       isLoadingUploadFile: _isLoadingUploadFile,
     );
   }
 
+  @override
+  DropdownItemViewModelProtocol get dropdownItemViewModel {
+    return DropdownItemViewModel(
+      showDropdown: _showDropdown,
+      filteredQuestion: filteredAnwser,
+      textController: _controllerTextField,
+      dropdownItemViewModelDelegate: this,
+    );
+  }
+
   StepForm get firstStepForm => data.form.first;
+
+  List<QuestionForm> get form => _currentStep.answer;
 
   @override
   void formSetup() {
@@ -104,15 +126,11 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
     );
   }
 
-  StepForm get dropdownSearch {
-    return data.form.firstWhere((element) => element.kind == 'dropdown');
-  }
-
   @override
   void didTapNextFormStep() {
     _groupValue = '';
     if (!_isDisabledButton) {
-      if (_currentStep.kind == 'multiple_choice' || _currentStep.kind == 'dropdown') {
+      if (_currentStep.kind == _multipleChoiceType || _currentStep.kind == _dropdownType) {
         final label = _currentStep.answer[_position].label;
 
         _currentStep.answer[_position].response = label;
@@ -120,8 +138,8 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
       nextQuestion = _anwser?.next ?? data.form.first.answer.first.next;
 
-      if (nextQuestion == 'end') {
-        data.currentQuestion = 'end';
+      if (nextQuestion == _finalAddress) {
+        data.currentQuestion = _finalAddress;
         _saveForm();
         onTapCloseForm?.call(_currentStep.feedback ?? '');
         return;
@@ -137,20 +155,18 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
       _isDisabledButton = true;
 
-      if (_currentStep.kind == 'password') {
+      if (_currentStep.kind == _passwordType) {
         updateAnwser('');
       }
 
-      if (_currentStep.kind == 'crm') {
+      if (_currentStep.kind == _crmType) {
         _controllerTextField.text = profile.crm ?? '';
         updateAnwser(profile.crm);
-      }
-
-      if (_currentStep.kind != 'crm') {
+      } else {
         _controllerTextField.clear();
       }
 
-      if (_currentStep.kind == 'dropdown') {
+      if (_currentStep.kind == _dropdownType) {
         dropdownFilter('');
       }
 
@@ -163,11 +179,14 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
   @override
   void didTapPreviousFormStep() {
+    const fisrtQuestionId = 'question_2';
+    const secondQuestionId = 'question_3';
+
     lastId = _currentStep.previous ?? '';
     if (lastId.isEmpty) {
-      lastId = 'question_2';
+      lastId = fisrtQuestionId;
     }
-    if (lastId == 'question_2' && _currentStep.id != 'question_3') {
+    if (lastId == fisrtQuestionId && _currentStep.id != secondQuestionId) {
       onTapPreviousForm?.call();
     } else {
       lastId = _currentStep.previous ?? '';
@@ -183,7 +202,7 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
   @override
   void updateAnwser(String? anwser) {
-    if (_currentStep.kind != 'multiple_choice') {
+    if (_currentStep.kind != _multipleChoiceType) {
       _currentStep.answer[0].response = anwser ?? '';
       _anwser = _currentStep.answer[0];
     }
@@ -203,23 +222,21 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
     _anwser = _currentStep.answer[index];
     nextQuestion = _anwser?.next;
 
-    if (nextQuestion == 'end') {
-      _labelButton = 'Finalizar';
+    if (nextQuestion == _finalAddress) {
+      _labelButton = l10n.formFinishedLabel;
     } else {
-      _labelButton = 'Próximo';
+      _labelButton = l10n.formNextlabel;
     }
 
-    if (_currentStep.kind != 'file') {
+    if (_currentStep.kind != _fileType) {
       _isDisabledButton = false;
-    }
-
-    if (_currentStep.kind == 'file') {
+    } else {
       onTapSelectFile?.call();
     }
 
     _controllerTextField.text = _anwser?.label ?? '';
-    changeDropDownArea(false);
-    notifyListeners();
+
+    changeDropdownArea(false);
   }
 
   void _saveFile(String base64) {
@@ -287,56 +304,39 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   }
 
   @override
-  void dropdownFilter(String searchQuery) {
-    filtered.clear();
-    if (searchQuery.isNotEmpty) {
-      changeDropDownArea(true);
+  void dropdownFilter(String searchedText) {
+    filteredAnwser.clear();
 
-      filtered.addAll(_currentStep.answer.where(
-          (state) => removerAcentos(state.label.toLowerCase()).contains(removerAcentos(searchQuery.toLowerCase()))));
+    if (searchedText.isNotEmpty) {
+      changeDropdownArea(true);
+
+      filteredAnwser.addAll(
+        _currentStep.answer.where((state) {
+          final dropdowTextFormatted = state.label.toLowerCase().accentRemoval();
+          final searchedTextFormatted = searchedText.toLowerCase().accentRemoval();
+
+          return dropdowTextFormatted.contains(searchedTextFormatted);
+        }),
+      );
     } else {
-      filtered.addAll(_currentStep.answer);
+      filteredAnwser.addAll(_currentStep.answer);
     }
 
     _isDisabledButton = true;
-
-    // notifyListeners();
   }
 
   @override
   void changeState(String state) {
-    final form = _currentStep.answer.firstWhere((element) => element.label == state);
+    final form = _currentStep.answer.firstWhere((question) => question.label == state);
 
-    final index = _currentStep.answer.indexOf(form);
+    final anwserIndex = _currentStep.answer.indexOf(form);
 
-    didTapAnwser(index);
+    didTapAnwser(anwserIndex);
   }
 
   @override
-  void changeDropDownArea(bool value) {
-    _showDrop = value;
-
+  void changeDropdownArea(bool value) {
+    _showDropdown = value;
     notifyListeners();
-  }
-
-  @override
-  DropdownItemViewModelProtocol get dropdownItemViewModel {
-    return DropdownItemViewModel(
-      showDropdown: _showDrop,
-      filteredQuestion: filtered,
-      textController: _controllerTextField,
-      dropdownItemViewModelDelegate: this,
-    );
-  }
-
-  String removerAcentos(String str) {
-    const comAcento = 'ÀÁÂÃÄÅàáâãäåÒÓÔÕÕÖØòóôõöøÈÉÊËèéêëðÇçÐÌÍÎÏìíîïÙÚÛÜùúûüÑñŠšŸÿýŽž';
-    const semAcento = 'AAAAAAaaaaaaOOOOOOOooooooEEEEeeeeeCcDIIIIiiiiUUUUuuuuNnSsYyyZz';
-
-    for (var i = 0; i < comAcento.length; i++) {
-      str = str.replaceAll(comAcento[i], semAcento[i]);
-    }
-
-    return str;
   }
 }

@@ -11,4 +11,15 @@ extension StringFormatter on String {
 
     return formatter.format(dateTime);
   }
+
+  String accentRemoval() {
+    const withAccents = 'ÀÁÂÃÄÅàáâãäåÒÓÔÕÕÖØòóôõöøÈÉÊËèéêëðÇçÐÌÍÎÏìíîïÙÚÛÜùúûüÑñŠšŸÿýŽž';
+    const withoutAccents = 'AAAAAAaaaaaaOOOOOOOooooooEEEEeeeeeCcDIIIIiiiiUUUUuuuuNnSsYyyZz';
+
+    for (var i = 0; i < withAccents.length; i++) {
+      replaceAll(withAccents[i], withoutAccents[i]);
+    }
+
+    return this;
+  }
 }

@@ -4,30 +4,35 @@ import '../../models/question_form.dart';
 import 'dropdown_item_view.dart';
 
 abstract class DropdownItemViewModelDelegate {
-  void changeDropDownArea(bool value);
+  void changeDropdownArea(bool value);
   void changeState(String state);
   void dropdownFilter(String anwser);
 }
 
 class DropdownItemViewModel extends DropdownItemViewModelProtocol {
-  final bool showDropdown;
   final List<QuestionForm> filteredQuestion;
   final TextEditingController textController;
   final DropdownItemViewModelDelegate dropdownItemViewModelDelegate;
 
   DropdownItemViewModel({
-    required this.dropdownItemViewModelDelegate,
     required this.showDropdown,
     required this.textController,
     required this.filteredQuestion,
+    required this.dropdownItemViewModelDelegate,
   });
+
+  @override
+  final bool showDropdown;
+
+  @override
+  int get stateListLenght => filteredQuestion.length;
 
   @override
   TextEditingController get controller => textController;
 
   @override
-  String stateName(int index) {
-    return filteredQuestion[index].label;
+  String stateName(int stateIndex) {
+    return filteredQuestion[stateIndex].label;
   }
 
   @override
@@ -36,18 +41,12 @@ class DropdownItemViewModel extends DropdownItemViewModelProtocol {
   }
 
   @override
-  int get listStateLenght => filteredQuestion.length;
-
-  @override
-  void changeState(String state) {
-    dropdownItemViewModelDelegate.changeState(state);
+  void changeState(int stateIndex) {
+    dropdownItemViewModelDelegate.changeState(filteredQuestion[stateIndex].label);
   }
 
   @override
-  void changeDropDownArea(bool value) {
-    dropdownItemViewModelDelegate.changeDropDownArea(value);
+  void changeDropdownArea(bool value) {
+    dropdownItemViewModelDelegate.changeDropdownArea(value);
   }
-
-  @override
-  bool get showArea => showDropdown;
 }

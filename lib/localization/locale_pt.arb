@@ -295,6 +295,12 @@
   "uploadFileClickToChange" : "Clique aqui para alterar",
   "uploadFileClickToInsert" : "Clique aqui para inserir",
 
+  "dropdownItemStateSelectInputHint" : "Informe o estado",
+  "dropdownItemNotFoundLabel" : "Não encontramos sua pesquisa",
+
+  "formNextlabel" : "Próximo",
+  "formFinishedLabel" : "Finalizar",
+
   "crmLabel": "CRM",
   "emptyLabel": "Vazio",
   "cnpjLabel": "CNPJ",

@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/application_typography.dart';
+import '../../../../support/utils/localize.dart';
 import '../form_text_field.dart';
 
 abstract class DropdownItemViewModelProtocol extends ChangeNotifier {
-  int get listStateLenght;
-  bool get showArea;
+  bool get showDropdown;
+  int get stateListLenght;
   TextEditingController get controller;
 
-  String stateName(int index);
-  void changeState(String state);
-  void changeDropDownArea(bool value);
+  String stateName(int stateIndex);
+  void changeState(int stateIndex);
+  void changeDropdownArea(bool value);
   void filterInput(String searchQuery);
 }
 
@@ -22,8 +23,10 @@ class DropdownItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Focus(
-      onFocusChange: viewModel.changeDropDownArea,
+      onFocusChange: viewModel.changeDropdownArea,
       child: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -31,26 +34,11 @@ class DropdownItemView extends StatelessWidget {
             children: [
               FormTextField(
                 controller: viewModel.controller,
-                hintText: 'Informe o estado',
                 onChange: viewModel.filterInput,
+                hintText: l10n.dropdownItemStateSelectInputHint,
               ),
               const SizedBox(height: 20),
-              viewModel.showArea
-                  ? Container(
-                      height: 250,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        boxShadow: [
-                          BoxShadow(
-                            color: ApplicationColors.grey.withOpacity(0.2),
-                            spreadRadius: 5,
-                            blurRadius: 7,
-                          ),
-                        ],
-                      ),
-                      child: _selectSearchAreaWidget(),
-                    )
-                  : const SizedBox.shrink(),
+              _selectDropdownWidget(),
             ],
           );
         },
@@ -58,11 +46,32 @@ class DropdownItemView extends StatelessWidget {
     );
   }
 
+  Widget _selectDropdownWidget() {
+    if (!viewModel.showDropdown) const SizedBox.shrink();
+
+    return Container(
+      height: 250,
+      decoration: BoxDecoration(
+        color: ApplicationColors.white,
+        boxShadow: [
+          BoxShadow(
+            color: ApplicationColors.grey.withOpacity(0.2),
+            spreadRadius: 5,
+            blurRadius: 7,
+          ),
+        ],
+      ),
+      child: _selectSearchAreaWidget(),
+    );
+  }
+
   Widget _selectSearchAreaWidget() {
-    if (viewModel.listStateLenght == 0) {
+    final l10n = Localize.instance.l10n;
+
+    if (viewModel.stateListLenght == 0) {
       return Center(
         child: Text(
-          'Não encontramos sua pesquisa',
+          l10n.dropdownItemNotFoundLabel,
           style: ApplicationTypography.poppinsMedium(14, ApplicationColors.darkGrey02),
         ),
       );
@@ -71,14 +80,12 @@ class DropdownItemView extends StatelessWidget {
     return Scrollbar(
       trackVisibility: true,
       child: ListView.builder(
-        itemCount: viewModel.listStateLenght,
+        itemCount: viewModel.stateListLenght,
         itemBuilder: (_, index) {
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             child: InkWell(
-              onTap: () {
-                viewModel.changeState(viewModel.stateName(index));
-              },
+              onTap: () => viewModel.changeState(index),
               child: Text(
                 viewModel.stateName(index),
                 style: ApplicationTypography.poppinsMedium(14, ApplicationColors.darkGrey02),

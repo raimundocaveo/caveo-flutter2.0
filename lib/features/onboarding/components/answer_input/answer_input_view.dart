@@ -9,16 +9,13 @@ abstract class AnswerInputViewModelProtocol {
   bool get hasSendFile;
   String get hintText;
   int get listLenght;
-
   String get groupValue;
   String? get inputErrorText;
   TextEditingController get controller;
 
   String questionLabel(int index);
-
   void didTapAnwser(int index);
   void updateAnwser(String anwser);
-
   void radioChange(String? value);
 }
 
