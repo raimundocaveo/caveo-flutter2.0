@@ -231,6 +231,7 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
       filteredAnwser.addAll(_currentStep.answer);
     }
 
+    notifyListeners();
     _isDisabledButton = true;
   }
 
