@@ -14,7 +14,7 @@ import 'profile_account_view_controller.dart';
 class ProfileAccountViewModel extends ProfileAccountProtocol {
   //Properties private
   String _crmNumber = '';
-  String _crmState = '';
+  String _crmState = 'AC';
   String? _errorTextCrm;
   String _valuePhone = '';
   String? _errorTextPhone;
@@ -92,10 +92,9 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
       success: (userData) {
         _account = userData;
         _switchValue = _company?.isProducing ?? true;
-
-        _crmNumber = userData.crm?.split('/').first ?? '';
-        _crmState = userData.crm?.split('/').elementAt(1) ?? '';
         _valuePhone = userData.phone ?? '';
+
+        _splitCrm(userData.crm);
 
         notifyListeners();
         _setLoading(false);
@@ -233,5 +232,13 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
         notifyListeners();
       },
     );
+  }
+
+  void _splitCrm(String? crm) {
+    final hasNotCrm = crm?.isNotEmpty ?? false;
+    if (hasNotCrm) {
+      _crmNumber = crm?.split('/').first ?? '';
+      _crmState = crm?.split('/').elementAt(1) ?? '';
+    }
   }
 }
