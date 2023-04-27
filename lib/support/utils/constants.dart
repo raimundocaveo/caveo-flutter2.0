@@ -124,6 +124,12 @@ class Constants {
   static const String icBankMoneyPath = '$_svgImagesPath/ic_bank_money.svg';
   static const String icDocumentsStackPath = '$_svgImagesPath/ic_documents_stack.svg';
   static const String icCircleInterrogationPath = '$_svgImagesPath/ic_circle_interrogation.svg';
+  static const String icProfilePath = '$_svgImagesPath/ic_profile.svg';
+  static const String icMailPath = '$_svgImagesPath/ic_mail.svg';
+  static const String icTelephonePath = '$_svgImagesPath/ic_telephone.svg';
+  static const String icDocumentProfilePath = '$_svgImagesPath/ic_document_profile.svg';
+  static const String icCompanyPath = '$_svgImagesPath/ic_company.svg';
+  static const String icBagProfilePath = '$_svgImagesPath/ic_bag_profile.svg';
 
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';

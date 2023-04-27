@@ -14,7 +14,7 @@ dependencies:
   # UI
   fl_chart: ^0.61.0
   expandable: ^5.0.1
-  flutter_svg: ^1.1.5
+  flutter_svg: ^2.0.4
   table_calendar: ^3.0.7
   flutter_spinkit: ^5.1.0
   font_awesome_flutter: ^10.2.1
@@ -105,3 +105,11 @@ flutter:
           weight: 500
         - asset: assets/fonts/poppins_semi_bold.ttf
           weight: 600
+    - family: GolosText
+      fonts: 
+        - asset: assets/fonts/golos_text_regular.ttf
+          weight: 400
+        - asset: assets/fonts/golos_text_medium.ttf
+          weight: 500
+        - asset: assets/fonts/golos_text_semi_bold.ttf
+          weight: 600  

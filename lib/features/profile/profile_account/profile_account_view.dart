@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../../shared/components/detail_row.dart';
 import '../../../shared/components/gradient_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
-import '../../../support/components/list_tile_switch.dart';
 import '../../../support/extensions/widget_extension.dart';
-import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/text_field_visible.dart';
 
@@ -19,8 +17,11 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   bool get hasNotCompany;
   bool get isLoadingSwitch;
   bool get switchValue;
+  List<String> get statesAcronym;
 
-  String get crm;
+  String get crmState;
+  String get crmNumber;
+  String get crmFormated;
   String get email;
   String get name;
   String get phone;
@@ -32,11 +33,12 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   MaskTextInputFormatter get formatterPhone;
 
   void updateAllData();
-  void didTapEditProfile();
+  void didTapSwitchEditMode();
   void didTapMoreInformations();
   void didTapSwitch(bool? state);
   Future<bool> didTapNavigatePrevious();
-  void updateCRMNumber(String newValueCRM);
+  void updateCrmState(String? newCrmState);
+  void updateCrmNumber(String newCrmNumber);
   void updatePhoneNumber(String newValuePhone);
 }
 
@@ -45,24 +47,6 @@ class ProfileAccountView extends StatelessWidget {
   final ProfileAccountViewModelProtocol viewModel;
 
   ProfileAccountView({super.key, required this.viewModel});
-
-  Widget get visibleButtonSaveWidget {
-    final l10n = Localize.instance.l10n;
-
-    if (viewModel.isEditMode) {
-      return GradientButton(
-        onPressed: viewModel.updateAllData,
-        endColor: ApplicationColors.baseBlue02,
-        borderRadius: BorderRadius.circular(32.0),
-        startColor: ApplicationColors.baseBlue01,
-        child: Text(
-          l10n.saveChanges,
-          style: ApplicationTypography.labelButtonText,
-        ),
-      );
-    }
-    return const SizedBox();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,12 +57,11 @@ class ProfileAccountView extends StatelessWidget {
         builder: (_, __) {
           return DefaultNewScaffold(
             actions: [
-              IconButton(
-                onPressed: viewModel.didTapEditProfile,
-                icon: _closeEditFieldWidget(viewModel.isEditMode),
-              ),
+              _closeEditFieldWidget(),
             ],
-            floatingActionButton: visibleButtonSaveWidget.placeholder(isLoading: viewModel.isLoading),
+            floatingActionButton: _saveOrEditChangesButtonWidget().placeholder(
+              isLoading: viewModel.isLoading,
+            ),
             title: l10n.myAccountTitle,
             body: AnimatedBuilder(
               animation: viewModel,
@@ -97,23 +80,23 @@ class ProfileAccountView extends StatelessWidget {
                       Text(
                         l10n.personalDataLabel,
                         textAlign: TextAlign.center,
-                        style: ApplicationTypography.titleLogin,
+                        style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey04),
                       ).placeholder(isLoading: viewModel.isLoading),
                       const SizedBox(height: 12),
                       DetailRow(
-                        icon: Icons.person,
                         body: viewModel.name,
                         title: l10n.nameInputTitle,
+                        iconPath: Constants.icProfilePath,
                       ).placeholder(isLoading: viewModel.isLoading),
                       DetailRow(
-                        icon: Icons.email,
                         body: viewModel.email,
+                        iconPath: Constants.icMailPath,
                         title: l10n.emailInputTitle,
                       ).placeholder(isLoading: viewModel.isLoading),
                       DetailRow(
-                        body: viewModel.phone,
+                        body: viewModel.isEditMode ? '' : viewModel.phone,
                         title: l10n.phoneInputTitle,
-                        icon: Icons.phone_android_sharp,
+                        iconPath: Constants.icTelephonePath,
                       ).placeholder(isLoading: viewModel.isLoading),
                       TextFieldVisible(
                         title: l10n.newPhoneLabel,
@@ -125,37 +108,31 @@ class ProfileAccountView extends StatelessWidget {
                         onChanged: viewModel.updatePhoneNumber,
                       ).placeholder(isLoading: viewModel.isLoading),
                       DetailRow(
-                        body: viewModel.crm,
+                        body: viewModel.isEditMode ? '' : viewModel.crmFormated,
                         title: l10n.crmLabel,
-                        icon: Icons.account_box_rounded,
+                        iconPath: Constants.icDocumentProfilePath,
                       ).placeholder(isLoading: viewModel.isLoading),
-                      TextFieldVisible(
-                        title: l10n.crmInputLabel,
-                        initialTextValue: viewModel.crm,
-                        keyboardType: TextInputType.name,
-                        errorText: viewModel.errorTextCrm,
-                        isVisibility: viewModel.isEditMode,
-                        onChanged: viewModel.updateCRMNumber,
-                        formatter: LengthLimitingTextInputFormatter(9),
-                      ).placeholder(isLoading: viewModel.isLoading),
+                      _formCrmWidget(),
+                      const SizedBox(height: 16),
                       const Divider(),
+                      const SizedBox(height: 20),
                       Text(
                         l10n.legalDataLabel,
                         textAlign: TextAlign.center,
-                        style: ApplicationTypography.titleLogin,
+                        style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey04),
                       ).placeholder(isLoading: viewModel.isLoading),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 28),
                       DetailRow(
-                        icon: Icons.business,
+                        iconPath: Constants.icCompanyPath,
                         title: l10n.enterpriseLabel,
                         body: viewModel.enterpriseName,
                       ).placeholder(isLoading: viewModel.isLoading),
                       DetailRow(
-                        icon: Icons.receipt,
+                        iconPath: Constants.icBagProfilePath,
                         title: l10n.cnpjLabel,
                         body: viewModel.documentNumber,
                       ).placeholder(isLoading: viewModel.isLoading),
-                      const SizedBox(height: 80),
+                      const SizedBox(height: 60),
                     ],
                   ),
                 );
@@ -167,27 +144,124 @@ class ProfileAccountView extends StatelessWidget {
     );
   }
 
-  Widget _closeEditFieldWidget(bool isCloseField) {
-    const color = ApplicationColors.white;
-
-    if (isCloseField) {
-      return const Icon(Icons.close, color: color);
+  Widget _closeEditFieldWidget() {
+    if (viewModel.isEditMode) {
+      return IconButton(
+        icon: const Icon(Icons.close, color: AppColors.white),
+        onPressed: viewModel.didTapSwitchEditMode,
+      );
     }
-
-    return const Icon(Icons.edit, color: color);
+    return const SizedBox.shrink();
   }
 
-  Widget _companySwitchWidget() {
-    if (viewModel.hasNotCompany) return const SizedBox.shrink();
+  Widget _saveOrEditChangesButtonWidget() {
+    final l10n = Localize.instance.l10n;
 
-    return ListTileSwitch(
-      isLoading: viewModel.isLoadingSwitch,
-      leadingIcon: FontAwesomeIcons.userGear,
-      title: l10n.isThecompanyActiveInputTitle,
-      subtitle: l10n.clickForInformationMessage,
-      onTap: viewModel.didTapMoreInformations,
-      switchValue: viewModel.switchValue,
-      onChangedSwitch: viewModel.didTapSwitch,
-    ).placeholder(isLoading: viewModel.isLoading);
+    if (viewModel.isEditMode) {
+      return GradientButton(
+        endColor: AppColors.green,
+        startColor: AppColors.green,
+        onPressed: viewModel.updateAllData,
+        borderRadius: BorderRadius.circular(32),
+        child: Text(
+          l10n.saveChanges,
+          style: AppFonts.golosTextMedium(16, AppColors.white),
+        ),
+      );
+    }
+    return GradientButton(
+      flat: true,
+      endColor: AppColors.white,
+      flatColor: AppColors.white,
+      startColor: AppColors.white,
+      flatBorderColor: Colors.green,
+      onPressed: viewModel.didTapSwitchEditMode,
+      borderRadius: BorderRadius.circular(32),
+      child: Text(
+        l10n.myAccountEditInformationsInputTitle,
+        style: AppFonts.golosTextMedium(14, AppColors.green),
+      ),
+    );
+  }
+
+  Widget _formCrmWidget() {
+    if (!viewModel.isEditMode) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Expanded(
+                flex: 3,
+                child: TextFormField(
+                  onChanged: viewModel.updateCrmNumber,
+                  keyboardType: TextInputType.number,
+                  initialValue: viewModel.crmNumber,
+                  textAlignVertical: TextAlignVertical.top,
+                  style: AppFonts.golosTextRegular(14, AppColors.grey),
+                  decoration: InputDecoration(
+                    label: Text(
+                      l10n.crmInputLabel,
+                      style: AppFonts.golosTextRegular(14, AppColors.grey),
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(32),
+                    ),
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Expanded(
+                flex: 2,
+                child: DropdownButtonFormField(
+                  value: viewModel.crmState,
+                  alignment: Alignment.topCenter,
+                  icon: const Icon(Icons.keyboard_arrow_down),
+                  decoration: InputDecoration(
+                    labelText: l10n.myAccountFederativeUnitInputLabel,
+                    labelStyle: AppFonts.golosTextRegular(14, AppColors.grey),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(32),
+                    ),
+                  ),
+                  menuMaxHeight: 200,
+                  onChanged: viewModel.updateCrmState,
+                  items: viewModel.statesAcronym.map((states) {
+                    return DropdownMenuItem(
+                      value: states,
+                      child: Text(
+                        states,
+                        style: AppFonts.golosTextRegular(14, AppColors.grey),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              )
+            ],
+          ),
+          Text(
+            viewModel.errorTextCrm ?? '',
+            style: AppFonts.golosTextMedium(14, AppColors.lightRed),
+          ),
+        ],
+      ),
+    );
   }
 }
+// TODO : Por hora comentamos esse trechos pois o time Caveo esta remodelando as regras
+  // Widget _companySwitchWidget() {
+  //   if (viewModel.hasNotCompany) return const SizedBox.shrink();
+  //   return ListTileSwitch(
+  //     isLoading: viewModel.isLoadingSwitch,
+  //     leadingIcon: FontAwesomeIcons.userGear,
+  //     title: l10n.isThecompanyActiveInputTitle,
+  //     subtitle: l10n.clickForInformationMessage,
+  //     onTap: viewModel.didTapMoreInformations,
+  //     switchValue: viewModel.switchValue,
+  //     onChangedSwitch: viewModel.didTapSwitch,
+  //   ).placeholder(isLoading: viewModel.isLoading);
+  // }
