@@ -5,7 +5,7 @@ import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/localize.dart';
 import '../form_text_field.dart';
 
-abstract class DropdownItemViewModelProtocol with ChangeNotifier {
+abstract class DropdownItemViewModelProtocol {
   bool get hasDropdownArea;
   int get stateListLenght;
   TextEditingController get textEditingController;
@@ -27,27 +27,22 @@ class DropdownItemView extends StatelessWidget {
 
     return Focus(
       onFocusChange: viewModel.changeDropdownArea,
-      child: AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          return Column(
-            children: [
-              FormTextField(
-                controller: viewModel.textEditingController,
-                onChange: viewModel.filterInput,
-                hintText: l10n.dropdownItemStateSelectInputHint,
-              ),
-              const SizedBox(height: 20),
-              _selectDropdownWidget(),
-            ],
-          );
-        },
+      child: Column(
+        children: [
+          FormTextField(
+            controller: viewModel.textEditingController,
+            onChange: viewModel.filterInput,
+            hintText: l10n.dropdownItemStateSelectInputHint,
+          ),
+          const SizedBox(height: 20),
+          _selectDropdownWidget(),
+        ],
       ),
     );
   }
 
   Widget _selectDropdownWidget() {
-    if (!viewModel.hasDropdownArea) const SizedBox.shrink();
+    if (!viewModel.hasDropdownArea) return const SizedBox.shrink();
 
     return Container(
       height: 250,
