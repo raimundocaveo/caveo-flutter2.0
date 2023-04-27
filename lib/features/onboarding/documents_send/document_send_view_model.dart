@@ -1,7 +1,6 @@
 import '../../../shared/models/myself_model.dart';
 import '../../../support/utils/constants.dart';
 import '../mock/data.dart';
-import '../models/onboarding_form.dart';
 import '../use_cases/get_current_form_use_case.dart';
 import '../use_cases/get_new_form_use_case.dart';
 import 'document_send_view_controller.dart';
@@ -52,8 +51,7 @@ class DocumentSendViewModel extends DocumentSendProtocol {
     _changeLoadingNewForm(true);
     getNewFormUseCase.execute(
       success: (form) {
-        final mock = OnboardingForm.fromMap(FormMock.data);
-        onTapForm?.call(mock, profile);
+        onTapForm?.call(form, profile);
         _changeLoadingNewForm(false);
       },
       failure: (error) {
