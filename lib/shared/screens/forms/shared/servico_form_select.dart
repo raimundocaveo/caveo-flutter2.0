@@ -7,6 +7,7 @@ import '../../../components/rounded_button.dart';
 import '../../../components/servico_checkbox_button.dart';
 import '../../../components/toast.dart';
 import '../../../models/servico_model.dart';
+import '../../../repositories/apiclient.dart';
 import '../../../repositories/query_parameters.dart';
 import '../../../services/servico_por_status_service.dart';
 
@@ -40,22 +41,21 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
   @override
   Widget build(BuildContext context) {
     final childWidget = widget.child ?? Container();
+    final client = Provider.of<ApiClient>(context, listen: false);
+    final service = ServicoPorStatusService(client: client);
+
     return FormView(
       pageTitle: widget.pageTitle!,
       floatingActionButton: _buildFixedActionButton(),
       floatingActionButtonLocation: widget.floatingActionButtonLocation ?? FloatingActionButtonLocation.centerFloat,
-      content: Consumer<ServicoPorStatusService>(
-        builder: (_, service, child) {
-          return Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                childWidget,
-                Expanded(child: listBuilder(service)),
-              ],
-            ),
-          );
-        },
+      content: Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            childWidget,
+            Expanded(child: listBuilder(service)),
+          ],
+        ),
       ),
       title: 'Lista de serviços feitos dentro do período',
     );

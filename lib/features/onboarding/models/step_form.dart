@@ -20,7 +20,7 @@ class StepForm {
         previous = map['previous'],
         feedback = map['feedback'],
         description = map['description'],
-        answer = List<QuestionForm>.from(map['answer']?.map((e) => QuestionForm.fromMap(e)));
+        answer = List<QuestionForm>.from(map['answer'].map((e) => QuestionForm.fromMap(e)));
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,6 +29,7 @@ class StepForm {
       'kind': kind,
       'label': label,
       'previous': previous ?? '',
+      'feedback': feedback ?? '',
       'description': description,
       'answer': answer.map((x) => x.toMap()).toList(),
     };

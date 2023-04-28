@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/files_extension.dart';
+import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/document_picker.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
+import '../components/dropdown_item/dropdown_item_view.dart';
+import '../components/dropdown_item/dropdown_item_view_model.dart';
 import '../models/onboarding_form.dart';
 import '../models/question_form.dart';
 import '../models/step_form.dart';
@@ -13,7 +17,7 @@ import '../use_cases/save_file_use_case.dart';
 import '../use_cases/save_form_use_case.dart';
 import 'form_view_controller.dart';
 
-class FormViewModel extends FormProtocol implements AnswerInputViewModelDelegate {
+class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate {
   int _stepNumber = 0;
   int _position = 0;
 
@@ -26,30 +30,42 @@ class FormViewModel extends FormProtocol implements AnswerInputViewModelDelegate
   String lastId = '';
   String? previousQuestion;
   String _groupValue = 'não';
-  String _labelButton = 'Próximo';
+  String? _buttonLabel;
 
-  StepForm? _currentStep;
+  late StepForm _currentStep;
   QuestionForm? _anwser;
+  bool _showDropdown = false;
+  List<QuestionForm> filteredAnwser = [];
   final _controllerTextField = TextEditingController(text: '');
 
   final Myself profile;
+  final Localization l10n;
+
   final OnboardingForm data;
   final SaveFormUseCaseProtocol saveFormUseCase;
   final SaveFileUseCaseProtocol saveFileUseCase;
   final DocumentPickerProtocol documentPicker;
 
+  final String _crmType = 'crm';
+  final String _fileType = 'file';
+  final String _finalAddress = 'end';
+  final String _passwordType = 'password';
+  final String _dropdownType = 'dropdown';
+  final String _multipleChoiceType = 'multiple_choice';
+
   FormViewModel({
     required this.data,
+    required this.l10n,
     required this.profile,
     required this.documentPicker,
     required this.saveFileUseCase,
     required this.saveFormUseCase,
   });
   @override
-  String get title => _currentStep?.title ?? '';
+  String get title => _currentStep.title;
 
   @override
-  String get labelButton => _labelButton;
+  String get labelButton => _buttonLabel ?? l10n.formNextlabel;
 
   @override
   double get progressFormValue => (100 / (data.form.length - _stepNumber)) * 0.1;
@@ -58,37 +74,43 @@ class FormViewModel extends FormProtocol implements AnswerInputViewModelDelegate
   bool get isDisabledButton => _isDisabledButton;
 
   @override
-  String get description => _currentStep?.description ?? '';
+  String get description => _currentStep.description;
 
   @override
-  String get kind => _currentStep?.kind ?? 'text';
+  String get kind => _currentStep.kind;
 
   @override
   AnswerInputViewModelProtocol get answerInputViewModel {
     return AnswerInputViewModel(
       groupValue: _groupValue,
       hasSendFile: _sendFile,
-      isLoadingUploadFile: _isLoadingUploadFile,
       answerInputViewModelDelegate: this,
       textController: _controllerTextField,
-      questionForm: _currentStep?.answer ?? [],
+      questionForm: _currentStep.answer,
+      isLoadingUploadFile: _isLoadingUploadFile,
     );
   }
 
-  StepForm get firstStepForm => data.form.first;
-
-  QuestionForm get firstQuestion => firstStepForm.answer.first;
+  @override
+  DropdownItemViewModelProtocol get dropdownItemViewModel {
+    return DropdownItemViewModel(
+      hasDropdown: _showDropdown,
+      filteredQuestion: filteredAnwser,
+      textController: _controllerTextField,
+      dropdownItemViewModelDelegate: this,
+    );
+  }
 
   @override
   void formSetup() {
     final question = data.currentQuestion ?? '';
-    lastId = firstStepForm.id;
+    lastId = _firstStepForm.id;
 
     if (question.isNotEmpty) {
       _currentStep = data.form.firstWhere((element) => element.id == data.currentQuestion);
-      lastId = _currentStep?.previous ?? '';
+      lastId = _currentStep.previous ?? '';
     } else {
-      _currentStep = firstStepForm;
+      _currentStep = _firstStepForm;
     }
   }
 
@@ -104,42 +126,44 @@ class FormViewModel extends FormProtocol implements AnswerInputViewModelDelegate
   void didTapNextFormStep() {
     _groupValue = '';
     if (!_isDisabledButton) {
-      if (_currentStep?.kind == 'multiple_choice') {
-        final label = _currentStep?.answer[_position].label;
+      if (_currentStep.kind == _multipleChoiceType || _currentStep.kind == _dropdownType) {
+        final label = _currentStep.answer[_position].label;
 
-        _currentStep?.answer[_position].response = label ?? '';
+        _currentStep.answer[_position].response = label;
       }
 
       nextQuestion = _anwser?.next ?? data.form.first.answer.first.next;
 
-      if (nextQuestion == 'end') {
-        data.currentQuestion = 'end';
+      if (nextQuestion == _finalAddress) {
+        data.currentQuestion = _finalAddress;
         _saveForm();
-        onTapCloseForm?.call(_currentStep?.feedback ?? '');
+        onTapCloseForm?.call(_currentStep.feedback ?? '');
         return;
       }
 
       _currentStep = data.form.firstWhere((element) => element.id == nextQuestion);
 
-      _currentStep?.previous = lastId;
-      lastId = _currentStep?.id ?? '';
+      _currentStep.previous = lastId;
+      lastId = _currentStep.id;
       data.currentQuestion = nextQuestion;
 
       _saveForm();
 
       _isDisabledButton = true;
 
-      if (_currentStep?.kind == 'password') {
+      if (_currentStep.kind == _passwordType) {
         updateAnwser('');
       }
 
-      if (_currentStep?.kind == 'crm') {
+      if (_currentStep.kind == _crmType) {
         _controllerTextField.text = profile.crm ?? '';
         updateAnwser(profile.crm);
+      } else {
+        _controllerTextField.clear();
       }
 
-      if (_currentStep?.kind != 'crm') {
-        _controllerTextField.clear();
+      if (_currentStep.kind == _dropdownType) {
+        dropdownFilter('');
       }
 
       _stepNumber++;
@@ -151,18 +175,21 @@ class FormViewModel extends FormProtocol implements AnswerInputViewModelDelegate
 
   @override
   void didTapPreviousFormStep() {
-    lastId = _currentStep?.previous ?? '';
+    const fisrtQuestionId = 'question_2';
+    const secondQuestionId = 'question_3';
+
+    lastId = _currentStep.previous ?? '';
     if (lastId.isEmpty) {
-      lastId = 'question_2';
+      lastId = fisrtQuestionId;
     }
-    if (lastId == 'question_2' && _currentStep?.id != 'question_3') {
+    if (lastId == fisrtQuestionId && _currentStep.id != secondQuestionId) {
       onTapPreviousForm?.call();
     } else {
-      lastId = _currentStep?.previous ?? '';
+      lastId = _currentStep.previous ?? '';
       _isDisabledButton = true;
 
       _currentStep = data.form.firstWhere((element) => element.id == lastId);
-      _controllerTextField.text = _currentStep?.answer[0].response ?? '';
+      _controllerTextField.text = _currentStep.answer[0].response;
 
       _stepNumber--;
       notifyListeners();
@@ -171,9 +198,9 @@ class FormViewModel extends FormProtocol implements AnswerInputViewModelDelegate
 
   @override
   void updateAnwser(String? anwser) {
-    if (_currentStep?.kind != 'multiple_choice') {
-      _currentStep?.answer[0].response = anwser ?? '';
-      _anwser = _currentStep?.answer[0];
+    if (_currentStep.kind != _multipleChoiceType) {
+      _currentStep.answer[0].response = anwser ?? '';
+      _anwser = _currentStep.answer[0];
     }
 
     _isDisabledButton = false;
@@ -186,26 +213,67 @@ class FormViewModel extends FormProtocol implements AnswerInputViewModelDelegate
   }
 
   @override
-  Future<void> didTapAnwser(int index) async {
-    _position = index;
-    _anwser = _currentStep?.answer[index];
-    nextQuestion = _anwser?.next;
+  void dropdownFilter(String searchQuery) {
+    filteredAnwser.clear();
 
-    if (nextQuestion == 'end') {
-      _labelButton = 'Finalizar';
+    if (searchQuery.isNotEmpty) {
+      changeDropdownArea(true);
+
+      filteredAnwser.addAll(
+        _currentStep.answer.where((state) {
+          final dropdownTextFormatted = state.label.accentRemoval();
+          final searchedTextFormatted = searchQuery.accentRemoval();
+
+          return dropdownTextFormatted.contains(searchedTextFormatted);
+        }),
+      );
     } else {
-      _labelButton = 'Próximo';
-    }
-
-    if (_currentStep?.kind == 'file') {}
-    _isDisabledButton = true;
-
-    if (_currentStep?.kind == 'file') {
-      onTapSelectFile?.call();
+      filteredAnwser.addAll(_currentStep.answer);
     }
 
     notifyListeners();
+    _isDisabledButton = true;
   }
+
+  @override
+  void changeState(String state) {
+    final form = _currentStep.answer.firstWhere((question) => question.label == state);
+
+    final anwserIndex = _currentStep.answer.indexOf(form);
+
+    didTapAnwser(anwserIndex);
+  }
+
+  @override
+  void changeDropdownArea(bool value) {
+    _showDropdown = value;
+    notifyListeners();
+  }
+
+  @override
+  Future<void> didTapAnwser(int index) async {
+    _position = index;
+    _anwser = _currentStep.answer[index];
+    nextQuestion = _anwser?.next;
+
+    if (nextQuestion == _finalAddress) {
+      _buttonLabel = l10n.formFinishedLabel;
+    } else {
+      _buttonLabel = l10n.formNextlabel;
+    }
+
+    if (_currentStep.kind != _fileType) {
+      _isDisabledButton = false;
+    } else {
+      onTapSelectFile?.call();
+    }
+
+    _controllerTextField.text = _anwser?.label ?? '';
+
+    changeDropdownArea(false);
+  }
+
+  StepForm get _firstStepForm => data.form.first;
 
   void _saveFile(String base64) {
     saveFileUseCase.execute(

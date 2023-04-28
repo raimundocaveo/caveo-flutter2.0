@@ -11,4 +11,17 @@ extension StringFormatter on String {
 
     return formatter.format(dateTime);
   }
+
+  String accentRemoval() {
+    var letter = this;
+
+    const withAccents = 'àáâãäåòóôõöøèéêëðçìíîïùúûüñšÿýž';
+    const withoutAccents = 'aaaaaaooooooeeeeeciiiiuuuunsyyz';
+
+    for (var i = 0; i < withAccents.length; i++) {
+      letter = letter.toLowerCase().replaceAll(withAccents[i], withoutAccents[i]);
+    }
+
+    return letter;
+  }
 }

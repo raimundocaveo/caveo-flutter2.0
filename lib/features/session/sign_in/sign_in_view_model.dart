@@ -76,7 +76,7 @@ class SignInViewModel extends SignInProtocol {
     if (_validationSignIn) return;
     _changeLoading(true);
 
-    final signInRequest = SignInRequest(email: _email, password: _password);
+    final signInRequest = SignInRequest(email: _email.trim(), password: _password);
 
     signInUseCase.execute(
       signInRequest: signInRequest,

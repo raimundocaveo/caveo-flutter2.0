@@ -5,6 +5,7 @@ import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../components/answer_input/answer_input_view.dart';
+import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/rounded_button.dart';
 
 abstract class FormViewModelProtocol with ChangeNotifier {
@@ -15,6 +16,7 @@ abstract class FormViewModelProtocol with ChangeNotifier {
   bool get isDisabledButton;
   double get progressFormValue;
   AnswerInputViewModelProtocol get answerInputViewModel;
+  DropdownItemViewModelProtocol get dropdownItemViewModel;
 
   void didTapNextFormStep();
   void didTapPreviousFormStep();
@@ -89,10 +91,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                                 _descriptionFieldWidget(),
                                 AnimatedSwitcher(
                                   duration: const Duration(milliseconds: 400),
-                                  child: AnswerInputView(
-                                    fieldKind: viewModel.kind,
-                                    viewModel: viewModel.answerInputViewModel,
-                                  ),
+                                  child: _contentFormWidget(),
                                 ),
                                 const SizedBox(height: 50),
                               ],
@@ -113,6 +112,19 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
             )
           ],
         ));
+  }
+
+  Widget _contentFormWidget() {
+    const dropdownType = 'dropdown';
+
+    if (viewModel.kind == dropdownType) {
+      return DropdownItemView(viewModel: viewModel.dropdownItemViewModel);
+    }
+
+    return AnswerInputView(
+      fieldKind: viewModel.kind,
+      viewModel: viewModel.answerInputViewModel,
+    );
   }
 
   Widget _descriptionFieldWidget() {
