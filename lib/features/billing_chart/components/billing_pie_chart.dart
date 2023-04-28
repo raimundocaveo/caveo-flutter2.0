@@ -4,24 +4,20 @@ import 'package:flutter/material.dart';
 class BillingPieChart extends StatelessWidget {
   final List<PieChartSectionData>? sections;
   final Function(int touchedIndex) onTap;
-  final double padding;
 
-  const BillingPieChart({super.key, this.sections, required this.onTap, required this.padding});
+  const BillingPieChart({super.key, this.sections, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: padding),
-      child: AspectRatio(
-        aspectRatio: 1.0,
-        child: PieChart(
-          PieChartData(
-            pieTouchData: PieTouchData(
-              touchCallback: _touchCallback,
-            ),
-            sectionsSpace: 8,
-            sections: sections,
+    return AspectRatio(
+      aspectRatio: 1.0,
+      child: PieChart(
+        PieChartData(
+          pieTouchData: PieTouchData(
+            touchCallback: _touchCallback,
           ),
+          sectionsSpace: 8,
+          sections: sections,
         ),
       ),
     );
