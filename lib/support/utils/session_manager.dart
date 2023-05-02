@@ -55,7 +55,11 @@ class SessionManager extends SessionManagerProtocol {
   @override
   Future<void> expireSession({required String error}) async {
     _user = null;
-    await _secureStorage.deleteAll();
+
+    user?.toMap().forEach((key, _) async {
+      await _secureStorage.delete(key: key);
+    });
+
     MobileRouter.redirectToAuthentication();
   }
 
