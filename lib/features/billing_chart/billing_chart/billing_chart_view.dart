@@ -1,6 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../models/graphic.dart';
@@ -11,6 +10,7 @@ import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../../../support/utils/svg_viewer.dart';
 import '../components/billing_pie_chart.dart';
 
 abstract class BillingChartViewModeProtocol {
@@ -85,59 +85,61 @@ class BillingChartView extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         const Spacer(),
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            BillingPieChart(
-              onTap: viewModel.updateLabelSectionChart,
-              padding: width * 0.17,
-              sections: _sectionsChart,
-            ),
-            Column(
-              children: [
-                SvgPicture.asset(
-                  Constants.icStrokeDocumentPath,
-                  color: ApplicationColors.grey,
-                  height: 36,
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  viewModel.getAmount,
-                  style: AppFonts.golosTextSemiBold(22, AppColors.blackColor),
-                ).placeholder(isLoading: viewModel.isVisible),
-                const SizedBox(height: 20),
-                InkWell(
-                  onTap: viewModel.didTapDataPicker,
-                  child: Container(
-                    height: 30,
-                    width: 96,
-                    decoration: BoxDecoration(
-                      color: ApplicationColors.grey.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(28),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Icon(
-                            FontAwesomeIcons.calendar,
-                            color: ApplicationColors.lightGrey.withOpacity(0.7),
-                            size: 16,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            l10n.homeViewPeriodChartLabel,
-                            style: AppFonts.golosTextMedium(10, AppColors.lightGrey),
-                          ),
-                        ],
+        Expanded(
+          flex: 20,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              BillingPieChart(
+                onTap: viewModel.updateLabelSectionChart,
+                sections: _sectionsChart,
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const SvgViewer(
+                    height: 36,
+                    assetPath: Constants.icStrokeDocumentPath,
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    viewModel.getAmount,
+                    style: AppFonts.golosTextSemiBold(22, AppColors.blackColor),
+                  ).placeholder(isLoading: viewModel.isVisible),
+                  const SizedBox(height: 20),
+                  InkWell(
+                    onTap: viewModel.didTapDataPicker,
+                    child: Container(
+                      height: 30,
+                      width: 96,
+                      decoration: BoxDecoration(
+                        color: ApplicationColors.grey.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(28),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Icon(
+                              FontAwesomeIcons.calendar,
+                              color: ApplicationColors.lightGrey.withOpacity(0.7),
+                              size: 16,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              l10n.homeViewPeriodChartLabel,
+                              style: AppFonts.golosTextMedium(10, AppColors.lightGrey),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            )
-          ],
+                ],
+              )
+            ],
+          ),
         ),
         const Spacer(),
       ],
