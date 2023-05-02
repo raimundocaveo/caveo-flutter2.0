@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../support/extensions/widget_extension.dart';
-import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 
 class HeaderBalance extends StatelessWidget {
   final String title;
@@ -38,7 +38,7 @@ class HeaderBalance extends StatelessWidget {
           children: [
             Text(
               title,
-              style: ApplicationTypography.poppinsSemiBold(28, ApplicationColors.white),
+              style: AppFonts.golosTextSemiBold(28, AppColors.white),
             ).placeholder(isLoading: isLoading),
           ],
         ),
@@ -48,12 +48,12 @@ class HeaderBalance extends StatelessWidget {
           children: [
             Text(
               _balance,
-              style: ApplicationTypography.segoeBold(36, ApplicationColors.lightGreen),
+              style: AppFonts.golosTextBold(36, AppColors.lightGreen),
             ),
             const SizedBox(width: 12),
             InkWell(
               onTap: onTap,
-              child: Icon(_selectIconBalance, color: ApplicationColors.white).placeholder(isLoading: isLoading),
+              child: Icon(_selectIconBalance, color: AppColors.white).placeholder(isLoading: isLoading),
             ),
           ],
         ).placeholder(isLoading: isLoading),

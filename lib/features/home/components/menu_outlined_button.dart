@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 
 class MenuOutlinedButton extends StatelessWidget {
   final String label;
@@ -45,7 +46,7 @@ class MenuOutlinedButton extends StatelessWidget {
                   ),
                   Text(
                     label,
-                    style: ApplicationTypography.poppinsSemiBold(12, ApplicationColors.grey),
+                    style: AppFonts.golosTextSemiBold(12, AppColors.grey),
                   )
                 ],
               ),
@@ -70,7 +71,7 @@ class MenuOutlinedButton extends StatelessWidget {
       child: Center(
         child: Text(
           notifications.toString(),
-          style: ApplicationTypography.poppinsMedium(14, ApplicationColors.white),
+          style: AppFonts.golosTextMedium(14, AppColors.white),
         ),
       ),
     );

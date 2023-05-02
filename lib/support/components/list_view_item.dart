@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 
 class ListViewItem extends StatelessWidget {
   final String title;
@@ -38,12 +38,12 @@ class ListViewItem extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: ApplicationTypography.poppinsMedium(14, ApplicationColors.grey),
+                      style: AppFonts.golosTextMedium(14, AppColors.grey),
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
                       subTitle,
-                      style: ApplicationTypography.poppinsMedium(12, ApplicationColors.lightGrey),
+                      style: AppFonts.golosTextMedium(12, AppColors.lightGrey),
                     ),
                   ],
                 ),
@@ -52,7 +52,7 @@ class ListViewItem extends StatelessWidget {
           ),
           Text(
             value,
-            style: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightGrey),
+            style: AppFonts.golosTextMedium(14, AppColors.lightGrey),
           ),
         ],
       ),

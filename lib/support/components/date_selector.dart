@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 
 class DateSelector extends StatelessWidget {
   final String label;
@@ -30,11 +31,11 @@ class DateSelector extends StatelessWidget {
           children: [
             Text(
               label,
-              style: ApplicationTypography.poppinsMedium(12, ApplicationColors.grey),
+              style: AppFonts.golosTextMedium(12, AppColors.grey),
             ),
             Text(
               dateFormat,
-              style: ApplicationTypography.poppinsMedium(12, ApplicationColors.grey),
+              style: AppFonts.golosTextMedium(12, AppColors.grey),
             ),
             Icon(
               FontAwesomeIcons.calendar,

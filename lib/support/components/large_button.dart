@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 import '../utils/constants.dart';
 
 class LargeButton extends StatelessWidget {
@@ -31,7 +32,7 @@ class LargeButton extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: ApplicationTypography.poppinsMedium(16, ApplicationColors.white),
+                style: AppFonts.golosTextMedium(16, AppColors.white),
               ),
               SvgPicture.asset(Constants.icAngleRightPath)
             ],

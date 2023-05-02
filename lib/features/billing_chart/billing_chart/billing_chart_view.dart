@@ -6,8 +6,9 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../models/graphic.dart';
 import '../../../support/components/legend.dart';
 import '../../../support/extensions/widget_extension.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/billing_pie_chart.dart';
@@ -102,7 +103,7 @@ class BillingChartView extends StatelessWidget {
                 const SizedBox(height: 20),
                 Text(
                   viewModel.getAmount,
-                  style: ApplicationTypography.poppinsSemiBold(22, ApplicationColors.blackColor),
+                  style: AppFonts.golosTextSemiBold(22, AppColors.blackColor),
                 ).placeholder(isLoading: viewModel.isVisible),
                 const SizedBox(height: 20),
                 InkWell(
@@ -127,7 +128,7 @@ class BillingChartView extends StatelessWidget {
                           const SizedBox(width: 8),
                           Text(
                             l10n.homeViewPeriodChartLabel,
-                            style: ApplicationTypography.poppinsMedium(10, ApplicationColors.lightGrey),
+                            style: AppFonts.golosTextMedium(10, AppColors.lightGrey),
                           ),
                         ],
                       ),

@@ -4,8 +4,9 @@ import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import '../components/month_tax_total/month_tax_total_view.dart';
 import '../components/selectable_tax_item/selectable_tax_item_view.dart';
@@ -122,12 +123,12 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
                           const SizedBox(width: 48),
                           Text(
                             viewModel.monthName,
-                            style: ApplicationTypography.poppinsSemiBoldDarkGray(20),
+                            style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey),
                           ),
                           const SizedBox(width: 4),
                           Text(
                             viewModel.year,
-                            style: ApplicationTypography.poppinsRegularDarkGray(20),
+                            style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
                           ),
                           _iconButtonWidget,
                         ],

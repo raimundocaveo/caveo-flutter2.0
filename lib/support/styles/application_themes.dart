@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'app_colors.dart';
+import 'app_fonts.dart';
 import 'application_colors.dart';
-import 'application_typography.dart';
 
 class ApplicationThemes {
   static final theme = ThemeData(
@@ -9,7 +10,7 @@ class ApplicationThemes {
         style: OutlinedButton.styleFrom(
           fixedSize: const Size.fromHeight(50),
           foregroundColor: ApplicationColors.baseBlue01,
-          textStyle: ApplicationTypography.segoeSemiBoldDarkGray(17),
+          textStyle: AppFonts.golosTextSemiBold(17, AppColors.darkGrey),
           backgroundColor: ApplicationColors.waterGrey02,
           side: const BorderSide(color: ApplicationColors.baseBlue01),
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),
@@ -19,22 +20,22 @@ class ApplicationThemes {
         elevation: 1,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
       ),
-      inputDecorationTheme: const InputDecorationTheme(
-        errorStyle: ApplicationTypography.errorStyle,
+      inputDecorationTheme: InputDecorationTheme(
+        errorStyle: AppFonts.golosTextMedium(14, AppColors.red),
       ),
-      primarySwatch: Colors.blue,
       primaryColor: ApplicationColors.baseBlue01,
       focusColor: ApplicationColors.lightRed,
       disabledColor: ApplicationColors.black66,
       fontFamily: 'Segoe',
-      backgroundColor: ApplicationColors.white,
-      errorColor: ApplicationColors.lightRed,
       canvasColor: ApplicationColors.white,
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         elevation: 0,
         centerTitle: true,
         backgroundColor: ApplicationColors.white,
-        titleTextStyle: ApplicationTypography.appbarText,
+        titleTextStyle: AppFonts.golosTextMedium(18, AppColors.white),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(elevation: 5));
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(elevation: 5),
+      colorScheme: ColorScheme.fromSwatch()
+          .copyWith(background: ApplicationColors.white)
+          .copyWith(error: ApplicationColors.lightRed));
 }

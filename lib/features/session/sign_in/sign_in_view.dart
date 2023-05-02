@@ -5,8 +5,9 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../support/components/custom_painter/rounded_bottom_path.dart';
 import '../../../support/components/default_scroll_view.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/rounded_text_input.dart';
@@ -75,7 +76,7 @@ class SignInView extends StatelessWidget {
                             const Spacer(),
                             Text(
                               l10n.signInEmailTitle,
-                              style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
+                              style: AppFonts.golosTextMedium(14, AppColors.greyMiddle),
                             ),
                             const SizedBox(height: 8),
                             RoundedTextInput(
@@ -92,7 +93,7 @@ class SignInView extends StatelessWidget {
                             const Spacer(),
                             Text(
                               l10n.signInPasswordLabel,
-                              style: ApplicationTypography.poppinsMedium(14, ApplicationColors.greyMiddle),
+                              style: AppFonts.golosTextMedium(14, AppColors.greyMiddle),
                             ),
                             const SizedBox(height: 8),
                             RoundedTextInput(
@@ -131,9 +132,9 @@ class SignInView extends StatelessWidget {
                               onPressed: viewModel.didTapPasswordRecovery,
                               child: Text(
                                 l10n.signInForgotYourPasswordInputTitle,
-                                style: ApplicationTypography.poppinsSemiBold(
+                                style: AppFonts.golosTextSemiBold(
                                   12,
-                                  ApplicationColors.lightGrey01,
+                                  AppColors.lightGrey01,
                                 ),
                               ),
                             ),
@@ -162,9 +163,9 @@ class SignInView extends StatelessWidget {
 
     return Text(
       Localize.instance.l10n.signInEnterLabel,
-      style: ApplicationTypography.poppinsSemiBold(
+      style: AppFonts.golosTextSemiBold(
         16,
-        ApplicationColors.white,
+        AppColors.white,
       ),
     );
   }

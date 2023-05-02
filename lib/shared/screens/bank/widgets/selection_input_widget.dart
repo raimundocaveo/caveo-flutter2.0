@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/styles/decorations/input_decoration_forms.dart';
 import '../../../components/error_state.dart';
@@ -34,9 +35,9 @@ class SelectionInputWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text(
+                    Text(
                       'Selecione o banco que deseja cadastrar.',
-                      style: ApplicationTypography.poppinsSemiBoldDark14,
+                      style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
                     ),
                     const SizedBox(height: 10),
                     SizedBox(
@@ -45,7 +46,7 @@ class SelectionInputWidget extends StatelessWidget {
                         controller: _filterInputTextController,
                         decoration: InputDecorationForms.outlineInputDecoration.copyWith(
                           hintText: 'Pesquisar',
-                          hintStyle: ApplicationTypography.labelTextinput,
+                          hintStyle: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
                         ),
                       ),
                     ),
@@ -76,7 +77,7 @@ class SelectionInputWidget extends StatelessWidget {
                                             Expanded(
                                               child: Text(
                                                 snapshot.data![index].code!,
-                                                style: ApplicationTypography.poppinsSemiBoldDark14,
+                                                style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
                                                 textAlign: TextAlign.left,
                                               ),
                                             ),
@@ -84,7 +85,7 @@ class SelectionInputWidget extends StatelessWidget {
                                               flex: 5,
                                               child: Text(
                                                 snapshot.data![index].name!,
-                                                style: ApplicationTypography.poppinsSemiBoldDark14,
+                                                style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
                                               ),
                                             ),
                                           ],
@@ -99,9 +100,9 @@ class SelectionInputWidget extends StatelessWidget {
                             return Container(
                               padding: const EdgeInsets.only(top: 18),
                               alignment: Alignment.center,
-                              child: const Text(
+                              child: Text(
                                 'Vazio',
-                                style: ApplicationTypography.labelTextinput,
+                                style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
                               ),
                             );
                           }
@@ -123,7 +124,7 @@ class SelectionInputWidget extends StatelessWidget {
           },
         );
       },
-      style: ApplicationTypography.label6sp,
+      style: AppFonts.golosTextRegular(16, AppColors.lightGrey01),
       controller: inputTextController,
       decoration: const InputDecoration(
         hintText: 'Banco',

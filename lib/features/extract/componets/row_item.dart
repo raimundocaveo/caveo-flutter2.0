@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 
 class RowItem extends StatelessWidget {
@@ -35,23 +35,23 @@ class RowItem extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: ApplicationTypography.poppinsMedium(
+        style: AppFonts.golosTextMedium(
           14,
-          ApplicationColors.darkGrey,
+          AppColors.darkGrey,
         ),
       ),
       trailing: Text(
         price,
-        style: ApplicationTypography.poppinsMedium(
+        style: AppFonts.golosTextMedium(
           14,
-          ApplicationColors.darkGrey,
+          AppColors.darkGrey,
         ),
       ),
       subtitle: Text(
         date,
-        style: ApplicationTypography.poppinsMedium(
+        style: AppFonts.golosTextMedium(
           12,
-          ApplicationColors.lightGrey02,
+          AppColors.lightGrey02,
         ),
       ),
     );

@@ -3,8 +3,9 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../shared/components/rounded_button.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 import '../utils/localize.dart';
 import 'custom_painter/rounded_bottom_path.dart';
 
@@ -88,13 +89,13 @@ class DefaultBottomSheet extends StatelessWidget {
                   Text(
                     title,
                     textAlign: TextAlign.center,
-                    style: ApplicationTypography.poppinsMediumDarkGray(18),
+                    style: AppFonts.golosTextMedium(18, AppColors.darkGrey),
                   ),
                   const SizedBox(height: 16),
                   Text(
                     message,
                     textAlign: TextAlign.center,
-                    style: ApplicationTypography.poppinsMediumLightGray02(14),
+                    style: AppFonts.golosTextMedium(14, AppColors.lightGrey02),
                   ),
                   const SizedBox(height: 24),
                   _mainButton(l10n),
@@ -107,9 +108,9 @@ class DefaultBottomSheet extends StatelessWidget {
                       child: Center(
                         child: Text(
                           l10n.cancel,
-                          style: ApplicationTypography.poppinsSemiBold(
+                          style: AppFonts.golosTextSemiBold(
                             14,
-                            ApplicationColors.lightGrey01,
+                            AppColors.lightGrey01,
                           ),
                         ),
                       ),

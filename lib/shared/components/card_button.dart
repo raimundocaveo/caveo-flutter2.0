@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 import '../utils/string_utils.dart';
 
 class CardButton extends StatelessWidget {
@@ -59,7 +60,7 @@ class CardButton extends StatelessWidget {
       return Text(
         subtitleText!,
         overflow: TextOverflow.ellipsis,
-        style: ApplicationTypography.cardButtonSubtitleText,
+        style: AppFonts.golosTextRegular(13, AppColors.lightGrey01),
       );
     }
     return Container();
@@ -70,7 +71,7 @@ class CardButton extends StatelessWidget {
 
     return Text(
       StringUtils.getMonthInitials(labelText!),
-      style: ApplicationTypography.mesIcon,
+      style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue02),
     );
   }
 
@@ -107,7 +108,7 @@ class CardButton extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(labelText!, style: ApplicationTypography.cardButtonLabelText),
+                      Text(labelText!, style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03)),
                       _buildSubtitle,
                     ],
                   ),

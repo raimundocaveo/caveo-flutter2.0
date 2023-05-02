@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 
 abstract class SelectableTaxItemViewModelProtocol with ChangeNotifier {
   int get taxId;
@@ -34,7 +35,7 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
                   padding: const EdgeInsets.only(left: 6.0),
                   child: Text(
                     viewModel.name,
-                    style: ApplicationTypography.segoeSemiBoldGray(16),
+                    style: AppFonts.golosTextSemiBold(16, AppColors.grey),
                   ),
                 ),
                 AnimatedBuilder(
@@ -52,7 +53,7 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
                         ),
                         Text(
                           viewModel.status,
-                          style: ApplicationTypography.segoeRegularLightGray01(14),
+                          style: AppFonts.golosTextRegular(14, AppColors.lightGrey01),
                         ),
                       ],
                     );
@@ -66,11 +67,11 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
               children: [
                 Text(
                   viewModel.value,
-                  style: ApplicationTypography.segoeSemiBoldDarkGray(16),
+                  style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
                 ),
                 Text(
                   viewModel.date,
-                  style: ApplicationTypography.segoeRegularLightGray01(14),
+                  style: AppFonts.golosTextRegular(14, AppColors.lightGrey01),
                 ),
               ],
             ),

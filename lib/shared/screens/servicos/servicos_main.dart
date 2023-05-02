@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
@@ -82,10 +83,10 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             );
           }
         } else if (snapshot.hasError) {
-          return const Center(
+          return Center(
             child: Text(
               'Tente novamente mais tarde.',
-              style: ApplicationTypography.label6sp,
+              style: AppFonts.golosTextRegular(16, AppColors.lightGrey01),
             ),
           );
         } else {
@@ -120,7 +121,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         children: [
           Container(
             margin: const EdgeInsets.only(bottom: 4),
-            child: Text(title, style: ApplicationTypography.labelBody),
+            child: Text(title, style: AppFonts.golosTextRegular(14, AppColors.waterGrey03)),
           ),
           expand ? Expanded(child: child) : child
         ],
@@ -167,7 +168,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           return CardButton(
             icon: Text(
               item.formattedMonthAbbr,
-              style: ApplicationTypography.mesIcon,
+              style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue02),
             ),
             labelText: item.formattedMonth,
             subtitleText: item.formattedTotal,

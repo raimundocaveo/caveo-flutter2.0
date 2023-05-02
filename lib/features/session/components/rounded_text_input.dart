@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 
 class RoundedTextInput extends StatelessWidget {
   final Widget? suffixIcon;
@@ -21,7 +22,7 @@ class RoundedTextInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyleGrey = ApplicationTypography.poppinsMedium(14, ApplicationColors.lightGrey);
+    final textStyleGrey = AppFonts.golosTextMedium(14, AppColors.lightGrey);
 
     return TextField(
       onChanged: onChange,
@@ -32,7 +33,7 @@ class RoundedTextInput extends StatelessWidget {
         errorText: errorText,
         suffixIcon: suffixIcon,
         hintStyle: textStyleGrey,
-        errorStyle: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightRed),
+        errorStyle: AppFonts.golosTextMedium(14, AppColors.lightRed),
         labelStyle: textStyleGrey,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),

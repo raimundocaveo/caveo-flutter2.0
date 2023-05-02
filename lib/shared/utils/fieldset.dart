@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/application_typography.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 
 class FieldSet extends StatelessWidget {
   final Widget child;
@@ -19,7 +20,7 @@ class FieldSet extends StatelessWidget {
             child: Text(
               label ?? 'label',
               textAlign: TextAlign.left,
-              style: ApplicationTypography.titleLogin,
+              style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
             ),
           ),
           const SizedBox(height: 15),

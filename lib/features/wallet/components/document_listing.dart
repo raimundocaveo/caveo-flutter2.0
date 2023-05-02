@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 
 class DocumentSection extends StatelessWidget {
   final String title;
@@ -18,9 +19,9 @@ class DocumentSection extends StatelessWidget {
           padding: const EdgeInsets.only(left: 26),
           child: Text(
             title,
-            style: ApplicationTypography.poppinsSemiBold(
+            style: AppFonts.golosTextSemiBold(
               16,
-              ApplicationColors.blackColor,
+              AppColors.blackColor,
             ),
           ),
         ),

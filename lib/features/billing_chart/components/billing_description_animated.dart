@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/graphic.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
 
 class BillingDescriptionAnimated extends StatelessWidget {
@@ -27,12 +28,12 @@ class BillingDescriptionAnimated extends StatelessWidget {
         children: [
           Text(
             amount,
-            style: ApplicationTypography.segoeSemiBoldDarkGray(25),
+            style: AppFonts.golosTextSemiBold(25, AppColors.darkGrey),
           ),
           const SizedBox(height: 20),
           Text(
             _selectTextDescription,
-            style: ApplicationTypography.poppinsRegularDarkGray(16),
+            style: AppFonts.golosTextRegular(16, AppColors.darkGrey),
           ),
         ],
       ),

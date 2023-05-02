@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 
 class ToastAlerts {
   static SnackBar failureMessage({required String message}) {
@@ -28,7 +29,7 @@ class ToastAlerts {
             ),
             Text(
               message,
-              style: ApplicationTypography.labelSnackBar,
+              style: AppFonts.golosTextRegular(14, AppColors.white),
               textAlign: TextAlign.center,
             )
           ],
@@ -63,7 +64,7 @@ class ToastAlerts {
             ),
             Text(
               message,
-              style: ApplicationTypography.labelSnackBar,
+              style: AppFonts.golosTextRegular(14, AppColors.white),
               textAlign: TextAlign.center,
             )
           ],
@@ -91,7 +92,7 @@ class ToastAlerts {
               ),
               Text(
                 message,
-                style: ApplicationTypography.labelLightButton,
+                style: AppFonts.golosTextSemiBold(14, AppColors.white),
                 textAlign: TextAlign.center,
               )
             ],

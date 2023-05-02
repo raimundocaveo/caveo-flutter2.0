@@ -6,8 +6,9 @@ import '../../shared/utils/gradients.dart';
 import '../../support/components/default_scroll_view.dart';
 import '../../support/placeholders/empty_placeholder.dart';
 import '../../support/placeholders/loading_placeholder.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 import '../../support/utils/localize.dart';
 
 abstract class SubscriptionViewModelProtocol extends ChangeNotifier {
@@ -50,7 +51,7 @@ class SubscriptionView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text(l10n.signatureTitle, style: ApplicationTypography.poppinsMediumWhite(18)),
+        title: Text(l10n.signatureTitle, style: AppFonts.golosTextMedium(18, AppColors.white)),
         flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
       ),
       body: AnimatedBuilder(

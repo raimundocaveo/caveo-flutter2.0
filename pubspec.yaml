@@ -31,7 +31,7 @@ dependencies:
   flutter_secure_storage: ^6.0.0
   # Utils
   pdfx: ^2.3.0
-  intl: ^0.18.0
+  intl: ^0.17.0
   timezone: ^0.8.0
   url_launcher: ^6.1.5
   share_plus: ^4.1.0
@@ -112,4 +112,6 @@ flutter:
         - asset: assets/fonts/golos_text_medium.ttf
           weight: 500
         - asset: assets/fonts/golos_text_semi_bold.ttf
-          weight: 600  
+          weight: 600
+        - asset: assets/fonts/golos_text_bold.ttf
+          weight: 700   

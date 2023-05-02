@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/components/rounded_button.dart';
-import '../styles/application_typography.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/decorations/box_decorations.dart';
 
 class DialogConfirmMessage extends StatelessWidget {
@@ -47,13 +48,14 @@ class DialogConfirmMessage extends StatelessWidget {
             ),
             Text(
               title ?? '',
-              style: ApplicationTypography.titleLogin,
+              style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
               textAlign: TextAlign.center,
             ),
             const SizedBox(
               height: 5,
             ),
-            Text(subtitle ?? '', style: ApplicationTypography.labelReviews, textAlign: TextAlign.center),
+            Text(subtitle ?? '',
+                style: AppFonts.golosTextMedium(14, AppColors.darkGrey02), textAlign: TextAlign.center),
             Column(
               children: [
                 RoundedButton(label: textButtonConfirm ?? '', onPressed: onPressed),
@@ -74,7 +76,7 @@ class DialogConfirmMessage extends StatelessWidget {
       onPressed: () => Navigator.pop(context),
       child: Text(
         textButtonCancel ?? '',
-        style: ApplicationTypography.poppinsSemiBoldDark14,
+        style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
       ),
     );
   }

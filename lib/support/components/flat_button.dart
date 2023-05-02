@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 
 class FlatButton extends StatelessWidget {
   final String label;
@@ -24,7 +25,7 @@ class FlatButton extends StatelessWidget {
         child: Center(
           child: Text(
             label,
-            style: ApplicationTypography.poppinsMedium(18, ApplicationColors.baseBlue01),
+            style: AppFonts.golosTextMedium(18, AppColors.baseBlue01),
           ),
         ),
       ),

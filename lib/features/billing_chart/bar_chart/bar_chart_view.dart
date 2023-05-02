@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 
 import '../../../support/components/legend.dart';
 import '../../../support/extensions/widget_extension.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import '../models/bar_chart_billing.dart';
 
@@ -35,11 +36,11 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
       children: [
         Text(
           l10n.homeViewTotalInvoiceChartLabel,
-          style: ApplicationTypography.poppinsSemiBold(12, ApplicationColors.grey),
+          style: AppFonts.golosTextSemiBold(12, AppColors.grey),
         ),
         Text(
           viewModel.totalBilling,
-          style: ApplicationTypography.poppinsSemiBold(24, ApplicationColors.blackColor),
+          style: AppFonts.golosTextSemiBold(24, AppColors.blackColor),
         ).placeholder(isLoading: viewModel.isVisible),
         const SizedBox(height: 8),
         Expanded(
@@ -57,11 +58,11 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
                       getTooltipItem: (_, __, bar, section) {
                         return BarTooltipItem(
                           viewModel.currencyBilling(bar.toY),
-                          ApplicationTypography.poppinsRegularDarkGray(14),
+                          AppFonts.golosTextRegular(14, AppColors.darkGrey),
                           children: [
                             TextSpan(
                               text: viewModel.sectionTooltipLabel(section),
-                              style: ApplicationTypography.poppinsMediumDarkGray(14),
+                              style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
                             ),
                           ],
                         );
@@ -110,7 +111,7 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
       axisSide: meta.axisSide,
       child: Text(
         viewModel.shortMonth(value),
-        style: ApplicationTypography.segoeSemiBoldDarkGray(10),
+        style: AppFonts.golosTextSemiBold(10, AppColors.darkGrey),
       ),
     );
   }

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 
 class RoundedButton extends StatelessWidget {
   final String label;
@@ -29,9 +30,9 @@ class RoundedButton extends StatelessWidget {
         child: Center(
           child: Text(
             label,
-            style: ApplicationTypography.poppinsSemiBold(
+            style: AppFonts.golosTextSemiBold(
               18,
-              isDisabled ? ApplicationColors.darkGrey : ApplicationColors.white,
+              isDisabled ? AppColors.darkGrey : AppColors.white,
             ),
           ),
         ),

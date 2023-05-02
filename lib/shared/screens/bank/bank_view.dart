@@ -3,7 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../../features/invoice/invoice_factory.dart';
 import '../../../support/components/continue_button.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/form_view.dart';
 import '../../components/toast.dart';
@@ -71,9 +72,9 @@ class _BankViewState extends State<BankView> {
               return Container(
                 padding: const EdgeInsets.only(top: 18),
                 alignment: Alignment.center,
-                child: const Text(
+                child: Text(
                   'Vazio',
-                  style: ApplicationTypography.labelTextinput,
+                  style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
                 ),
               );
             }

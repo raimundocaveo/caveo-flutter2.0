@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../support/components/default_scaffold.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 
 abstract class SelectReportYearViewModelProtocol with ChangeNotifier {
@@ -46,7 +47,7 @@ class SelectReportYearView<ViewModel extends SelectReportYearViewModelProtocol> 
                           ),
                           Text(
                             viewModel.year,
-                            style: ApplicationTypography.poppinsRegularDarkGray(20),
+                            style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
                           ),
                           IconButton(
                             onPressed: viewModel.didTapNextYear,
@@ -78,12 +79,12 @@ class SelectReportYearView<ViewModel extends SelectReportYearViewModelProtocol> 
                             children: [
                               Text(
                                 viewModel.monthLabel(monthNumber: index + 1),
-                                style: ApplicationTypography.poppinsSemiBoldDarkGray(20),
+                                style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey),
                               ),
                               const SizedBox(width: 8),
                               Text(
                                 viewModel.year,
-                                style: ApplicationTypography.poppinsRegularDarkGray(20),
+                                style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
                               ),
                             ],
                           ),

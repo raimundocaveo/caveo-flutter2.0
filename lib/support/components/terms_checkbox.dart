@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/utils/launch_url.dart';
-import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../utils/constants.dart';
 
 class TermsCheckbox extends StatelessWidget {
@@ -32,16 +32,16 @@ class TermsCheckbox extends StatelessWidget {
           child: Text.rich(
             TextSpan(
               text: title,
-              style: ApplicationTypography.poppinsMediumLightGray02(14),
+              style: AppFonts.golosTextMedium(14, AppColors.lightGrey02),
               children: [
                 WidgetSpan(
                   child: InkWell(
                     onTap: () => _openTermOfUser(Constants.contractOfUse),
                     child: Text(
                       subtitle,
-                      style: ApplicationTypography.poppinsSemiBold(
+                      style: AppFonts.golosTextSemiBold(
                         14,
-                        ApplicationColors.baseBlue02,
+                        AppColors.baseBlue02,
                       ),
                     ),
                   ),

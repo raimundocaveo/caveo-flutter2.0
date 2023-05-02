@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 
 class MenuItem extends StatelessWidget {
   final String label;
@@ -16,7 +17,7 @@ class MenuItem extends StatelessWidget {
     return ListTile(
       title: Text(
         label,
-        style: ApplicationTypography.segoeRegular(14, ApplicationColors.white),
+        style: AppFonts.golosTextRegular(14, AppColors.white),
       ),
       trailing: const Icon(
         Icons.keyboard_arrow_right,

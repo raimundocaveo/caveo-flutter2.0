@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../../support/styles/application_typography.dart';
+import '../../../../../support/styles/app_colors.dart';
+import '../../../../../support/styles/app_fonts.dart';
 import '../../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../models/servico_model.dart';
 import '../../../../services/servico_service.dart';
@@ -38,7 +39,7 @@ class CalendarViewState extends State<CalendarView> {
         flexibleSpace: Container(
           decoration: CaveoGradients.baseGradient(context),
         ),
-        title: const Text('Planejamento', style: ApplicationTypography.appbarText),
+        title: Text('Planejamento', style: AppFonts.golosTextMedium(18, AppColors.white)),
       ),
       body: Stack(
         alignment: Alignment.topCenter,
