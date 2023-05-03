@@ -35,19 +35,6 @@ class DocumentItemView extends StatelessWidget {
         onSelected: viewModel.onSelectedPopupMenu,
         itemBuilder: (_) {
           return [
-            // PopupMenuItem(
-            //   value: Constants.firstItem,
-            //   child: Row(
-            //     children: [
-            //       const Icon(
-            //         FontAwesomeIcons.paperPlane,
-            //         color: ApplicationColors.baseBlue02,
-            //       ),
-            //       const SizedBox(width: 12),
-            //       Text('Compartilhar', style: AppFonts.golosTextMedium(14, ApplicationColors.baseBlue02)),
-            //     ],
-            //   ),
-            // ),
             PopupMenuItem(
               value: Constants.secondItem,
               child: Row(

@@ -68,13 +68,13 @@ class DetailsTextField extends StatelessWidget {
 
     if (isDisabled) {
       return Text(
-        subtile ?? '-',
+        subtile ?? Constants.smallerSignalLabel,
         style: AppFonts.golosTextRegular(16, AppColors.grey),
       );
     }
 
     return Text(
-      subtile ?? '-',
+      subtile ?? Constants.smallerSignalLabel,
       style: AppFonts.golosTextRegular(16, AppColors.darkGrey),
     );
   }

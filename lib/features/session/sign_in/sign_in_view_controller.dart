@@ -120,7 +120,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
         return Form(
           key: recoveryFormKey,
           child: AlertDialog(
-            title: Text('Recuperar senha', style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
+            title: Text(l10n.signInRecoveryPasswordLabel, style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -129,14 +129,14 @@ class _SignInViewControllerState extends State<SignInViewController> {
                   onCleared: () {
                     recoveryTextController.clear();
                   },
-                  labelText: 'Digite seu email',
+                  labelText: l10n.signInTypeYourEmailLabel,
                   controller: recoveryTextController,
                   validator: (String? value) {
                     if (value!.isEmpty) {
-                      return 'Digite o email';
+                      return l10n.signInTypeEmailInputTitle;
                     }
                     if (!Validator.isEmail(value.trim())) {
-                      return 'Email inválido';
+                      return l10n.signInInvalidEmaiTitleError;
                     }
                   },
                 )
@@ -145,14 +145,14 @@ class _SignInViewControllerState extends State<SignInViewController> {
             actions: <Widget>[
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
-                child: Text('CANCELAR', style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03)),
+                child: Text(l10n.signInCancelInputTitle, style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03)),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
-                child: Text('OK', style: AppFonts.golosTextRegular(18, AppColors.waterGrey03)),
+                child: Text(l10n.signInIGetItInputTitle, style: AppFonts.golosTextRegular(18, AppColors.waterGrey03)),
                 onPressed: () {
                   if (recoveryFormKey.currentState?.validate() == true) {
                     final authService = Provider.of<AuthService>(context, listen: false);

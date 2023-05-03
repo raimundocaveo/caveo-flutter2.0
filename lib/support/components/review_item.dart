@@ -7,7 +7,7 @@ import '../styles/application_colors.dart';
 class ReviewItem extends StatelessWidget {
   final String? value;
   final String? title;
-  final bool? editMode;
+  final bool editMode;
   final IconData? icon;
   final Function()? onPressed;
 
@@ -44,7 +44,7 @@ class ReviewItem extends StatelessWidget {
   }
 
   TextStyle get _getTextStyles {
-    if (editMode!) {
+    if (editMode) {
       return AppFonts.golosTextSemiBold(16, AppColors.darkGrey);
     }
     return AppFonts.golosTextSemiBold(16, AppColors.iconGreyColor);
@@ -82,7 +82,7 @@ class ReviewItem extends StatelessWidget {
   }
 
   Function()? get _onPressed {
-    if (editMode!) {
+    if (editMode) {
       return onPressed;
     }
     return null;
