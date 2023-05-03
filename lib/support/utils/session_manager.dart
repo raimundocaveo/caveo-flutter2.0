@@ -10,7 +10,6 @@ abstract class SessionManagerProtocol {
   Future<void> verifySession();
   Future<void> removeSession();
   Future<void> saveSession(UserSession user);
-  Future<void> expireSession({required String error});
 }
 
 class SessionManager extends SessionManagerProtocol {
@@ -48,17 +47,6 @@ class SessionManager extends SessionManagerProtocol {
     });
 
     _user = null;
-
-    MobileRouter.redirectToAuthentication();
-  }
-
-  @override
-  Future<void> expireSession({required String error}) async {
-    _user = null;
-
-    user?.toMap().forEach((key, _) async {
-      await _secureStorage.delete(key: key);
-    });
 
     MobileRouter.redirectToAuthentication();
   }

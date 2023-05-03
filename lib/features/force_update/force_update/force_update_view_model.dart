@@ -8,6 +8,6 @@ class ForceUpdateViewModel extends ForceUpdateProtocol {
   void didTapUpdate() {
     if (Platform.isAndroid) return onTapUpdate?.call(Constants.playStore);
 
-    return onTapUpdate?.call(Constants.appStore);
+    onTapUpdate?.call(Constants.appStore);
   }
 }
