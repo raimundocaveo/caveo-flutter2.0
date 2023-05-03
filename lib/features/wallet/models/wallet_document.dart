@@ -1,7 +1,5 @@
-enum DocumentType {
-  personal,
-  company;
-}
+import '../../../support/enums/document_subtype.dart';
+import '../../../support/enums/document_type.dart';
 
 class WalletDocument {
   int id;
@@ -11,6 +9,7 @@ class WalletDocument {
   String title;
   int? enterpriseId;
   DocumentType type;
+  DocumentSubtype? subtype;
 
   WalletDocument.fromMap(Map<String, dynamic> map)
       : id = map['id'],
@@ -19,5 +18,12 @@ class WalletDocument {
         size = map['size'],
         userId = map['userId'],
         enterpriseId = map['enterpriseId'],
+        subtype = _verifySubtype(map['subtype']),
         type = DocumentType.values[map['type']];
+
+  static DocumentSubtype? _verifySubtype(int? subtypeNumber) {
+    if (subtypeNumber != null) {
+      return DocumentSubtype.values[subtypeNumber];
+    }
+  }
 }

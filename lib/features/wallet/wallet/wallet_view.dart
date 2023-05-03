@@ -10,10 +10,13 @@ import '../components/document_listing.dart';
 
 abstract class WalletViewModelProtocol with ChangeNotifier {
   bool get isLoading;
+  bool get hasStatements;
   List<DocumentItemViewModelProtocol> get personalDocumentsViewModels;
   List<DocumentItemViewModelProtocol> get companyDocumentsViewModels;
+  List<DocumentItemViewModelProtocol> get statementDocumentsViewModels;
 
   void didTapAddDocument();
+  void didTapStatements();
 }
 
 class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWidget {
@@ -50,6 +53,11 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
               _documentListWidget(viewModels: viewModel.companyDocumentsViewModels),
               SliverList(
                 delegate: SliverChildListDelegate([
+                  _statementSessionWidget(),
+                ]),
+              ),
+              SliverList(
+                delegate: SliverChildListDelegate([
                   DocumentSection(title: l10n.personalDocumentLabel),
                 ]),
               ),
@@ -58,6 +66,28 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
             ],
           );
         },
+      ),
+    );
+  }
+
+  Widget _statementSessionWidget() {
+    if (!viewModel.hasStatements) return const SizedBox.shrink();
+
+    return ListTile(
+      minLeadingWidth: 20,
+      onTap: viewModel.didTapStatements,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 26),
+      leading: const Icon(
+        Icons.folder,
+        size: 20,
+        color: ApplicationColors.blue,
+      ),
+      title: Text(
+        Localize.instance.l10n.walletStatementLabel,
+        style: ApplicationTypography.poppinsRegular(
+          14,
+          ApplicationColors.grey,
+        ),
       ),
     );
   }

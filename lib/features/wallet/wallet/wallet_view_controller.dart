@@ -4,7 +4,9 @@ import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../components/document_item/document_item_view.dart';
 import '../models/document_arguments.dart';
+import '../models/wallet_directory_arguments.dart';
 import '../models/wallet_document.dart';
 import '../wallet_factory.dart';
 import 'wallet_view.dart';
@@ -12,6 +14,7 @@ import 'wallet_view.dart';
 abstract class WalletProtocol extends WalletViewModelProtocol {
   void Function()? showLoadingFile;
   void Function()? onTapShareDrive;
+  void Function(List<DocumentItemViewModelProtocol> viewModels)? onTapStatements;
   void Function()? dismissLoadingFile;
   void Function()? onFailureOpenDocument;
   void Function(DocumentArguments documentArguments)? onTapAddDocument;
@@ -62,6 +65,12 @@ class _WalletViewControllerState extends State<WalletViewController> {
         content: error,
         headTitle: l10n.tryAgainLater,
       );
+    };
+
+    widget.viewModel.onTapStatements = (viewModels) {
+      final arguments = WalletDirectoryArguments(pageTitle: l10n.walletStatementLabel, viewModels: viewModels);
+
+      Navigator.pushNamed(context, WalletFactory.walletDirectoryRoute, arguments: arguments);
     };
 
     widget.viewModel.onTapAddDocument = (documentArguments) {
