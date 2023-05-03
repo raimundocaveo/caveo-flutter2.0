@@ -89,22 +89,6 @@ flutter:
     - family: CaveoIcons
       fonts:
         - asset: assets/fonts/caveo_icons.ttf
-    - family: Segoe
-      fonts:
-        - asset: assets/fonts/segoe_regular.ttf
-          weight: 400
-        - asset: assets/fonts/segoe_semi_bold.ttf
-          weight: 600
-        - asset: assets/fonts/segoe_bold.ttf
-          weight: 700
-    - family: Poppins
-      fonts:
-        - asset: assets/fonts/poppins_regular.ttf
-          weight: 400
-        - asset: assets/fonts/poppins_medium.ttf
-          weight: 500
-        - asset: assets/fonts/poppins_semi_bold.ttf
-          weight: 600
     - family: GolosText
       fonts: 
         - asset: assets/fonts/golos_text_regular.ttf
