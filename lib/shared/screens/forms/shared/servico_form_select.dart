@@ -37,12 +37,18 @@ class ServicoFormSelect extends StatefulWidget {
 
 class _ServicoFormSelectState extends State<ServicoFormSelect> {
   List<Servico> selected = [];
+  late ServicoPorStatusService service;
+
+  @override
+  void initState() {
+    final client = Provider.of<ApiClient>(context, listen: false);
+    service = ServicoPorStatusService(client: client);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     final childWidget = widget.child ?? Container();
-    final client = Provider.of<ApiClient>(context, listen: false);
-    final service = ServicoPorStatusService(client: client);
 
     return FormView(
       pageTitle: widget.pageTitle!,
