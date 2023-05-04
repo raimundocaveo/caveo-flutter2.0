@@ -66,16 +66,12 @@ class DetailsTextField extends StatelessWidget {
       );
     }
 
-    if (isDisabled) {
-      return Text(
-        subtile ?? Constants.smallerSignalLabel,
-        style: AppFonts.golosTextRegular(16, AppColors.grey),
-      );
-    }
-
     return Text(
       subtile ?? Constants.smallerSignalLabel,
-      style: AppFonts.golosTextRegular(16, AppColors.darkGrey),
+      style: AppFonts.golosTextRegular(
+        16,
+        isDisabled ? AppColors.grey : AppColors.darkGrey,
+      ),
     );
   }
 
