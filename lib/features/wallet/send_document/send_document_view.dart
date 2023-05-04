@@ -4,8 +4,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import '../../../shared/components/gradient_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/upload_file_field.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import '../../onboarding/components/form_text_field.dart';
 import '../../onboarding/components/selectable_anwser.dart';
@@ -53,7 +54,7 @@ class SendDocumentView extends StatelessWidget {
                 ),
                 Text(
                   l10n.informDocumentName,
-                  style: ApplicationTypography.poppinsSemiBold(16, ApplicationColors.darkGrey),
+                  style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
                 ),
                 const SizedBox(height: 26),
                 FormTextField(
@@ -63,7 +64,7 @@ class SendDocumentView extends StatelessWidget {
                 const SizedBox(height: 26),
                 Text(
                   l10n.whatTypOfDocumentLabel,
-                  style: ApplicationTypography.poppinsSemiBold(16, ApplicationColors.darkGrey),
+                  style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
                 ),
                 const SizedBox(height: 24),
                 SelectableAnwser(
@@ -110,9 +111,9 @@ class SendDocumentView extends StatelessWidget {
 
     return Text(
       Localize.instance.l10n.addLabel,
-      style: ApplicationTypography.poppinsSemiBold(
+      style: AppFonts.golosTextSemiBold(
         18,
-        ApplicationColors.white,
+        AppColors.white,
       ),
     );
   }

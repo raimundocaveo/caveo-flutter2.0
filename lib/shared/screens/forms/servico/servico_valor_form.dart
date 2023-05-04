@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../icons/caveo_icons_icons.dart';
@@ -98,7 +99,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
               const SizedBox(width: 4),
               Text(
                 StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente!.name!, 3),
-                style: ApplicationTypography.subtitle2,
+                style: AppFonts.golosTextRegular(15, AppColors.waterGrey03),
               ),
               const SizedBox(width: 12.0),
               Flexible(
@@ -135,7 +136,8 @@ class ServicoValorFormState extends State<ServicoValorForm> {
             const SizedBox(width: 8.0),
             Text(
               widget.servico.tipo!.description!,
-              style: ApplicationTypography.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary),
+              style: AppFonts.golosTextRegular(15, AppColors.darkGrey)
+                  .copyWith(color: Theme.of(context).colorScheme.secondary),
             ),
           ],
         ),
@@ -154,7 +156,8 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         const SizedBox(width: 8.0),
         Text(
           DateFormatUtils.dMMMY(widget.servico.data!)!,
-          style: ApplicationTypography.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary),
+          style: AppFonts.golosTextRegular(15, AppColors.darkGrey)
+              .copyWith(color: Theme.of(context).colorScheme.secondary),
         )
       ],
     );
@@ -168,7 +171,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         child: TextFormField(
           controller: fieldController,
           inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()],
-          style: ApplicationTypography.labelTextinput,
+          style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
           cursorColor: Theme.of(context).primaryColor,
           decoration: InputDecoration(
             hintText: 'R\$ 0,00',

@@ -2,8 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../support/extensions/widget_extension.dart';
-import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 
 class UserResume extends StatelessWidget {
   final String title;
@@ -38,15 +38,15 @@ class UserResume extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.white),
+                style: AppFonts.golosTextSemiBold(18, AppColors.white),
               ).placeholder(isLoading: isLoading, height: 20),
               const SizedBox(height: 4),
               Text(
                 subtitle,
                 overflow: TextOverflow.ellipsis,
-                style: ApplicationTypography.poppinsSemiBold(
+                style: AppFonts.golosTextSemiBold(
                   12,
-                  ApplicationColors.lightBlue.withOpacity(0.6),
+                  AppColors.lightBlue.withOpacity(0.6),
                 ),
               ).placeholder(isLoading: isLoading, height: 20)
             ],

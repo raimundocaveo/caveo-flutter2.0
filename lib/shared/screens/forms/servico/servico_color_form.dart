@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../components/form_view.dart';
 import '../../../models/servico_model.dart';
 import 'servico_review.dart';
@@ -56,7 +57,7 @@ class ServicoColorFormState extends State<ServicoColorForm> {
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
                           colorbank[index].keys.first,
-                          style: ApplicationTypography.poppinsWhite15,
+                          style: AppFonts.golosTextMedium(15, AppColors.white),
                         ),
                       ),
                     ],

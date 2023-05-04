@@ -4,7 +4,8 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/home/home_factory.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../components/gradient_button.dart';
 import '../../services/auth_service.dart';
 import '../../utils/input.dart';
@@ -76,9 +77,9 @@ class LoginState extends State<ResetPassword> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Digite sua nova senha',
-                          style: ApplicationTypography.titleLogin,
+                          style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
                         ),
                         const SizedBox(height: 32.0),
                         _buildPasswordField(),

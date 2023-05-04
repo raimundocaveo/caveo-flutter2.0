@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../features/home/home_factory.dart';
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../components/gradient_button.dart';
 import '../../../services/auth_service.dart';
 
@@ -25,15 +26,15 @@ class EmpresaSucesso extends StatelessWidget {
               padding: const EdgeInsets.all(32),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Padding(
+                children: [
+                  const Padding(
                     padding: EdgeInsets.all(16),
                     child: AspectRatio(
                       aspectRatio: 0.8,
                       child: Image(image: AssetImage(imagePath)),
                     ),
                   ),
-                  Text(message, textAlign: TextAlign.center, style: ApplicationTypography.numberDash)
+                  Text(message, textAlign: TextAlign.center, style: AppFonts.golosTextMedium(24, AppColors.darkGrey))
                 ],
               ),
             ),

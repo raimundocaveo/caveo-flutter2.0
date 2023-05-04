@@ -6,8 +6,9 @@ import '../../../shared/models/cliente_model.dart';
 import '../../../support/components/default_tab_bar.dart';
 import '../../../support/components/search_text_input.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
@@ -55,7 +56,7 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
         ),
         title: Text(
           viewModel.appBarTitle,
-          style: ApplicationTypography.appbarText,
+          style: AppFonts.golosTextMedium(18, AppColors.white),
         ),
         bottom: DefaultTabBar(
           controller: tabController,
@@ -85,7 +86,7 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
                 padding: const EdgeInsets.only(left: 12),
                 child: Text(
                   l10n.selectOrSearchClientMessage,
-                  style: ApplicationTypography.poppinsSemiBoldDarkGray(16),
+                  style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
                 ),
               ),
               const SizedBox(height: 16),

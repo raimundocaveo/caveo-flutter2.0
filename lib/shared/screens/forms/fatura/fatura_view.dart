@@ -7,8 +7,9 @@ import 'package:provider/provider.dart';
 import '../../../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../../../features/invoice/models/args_invoice_date.dart';
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../components/dots_separator.dart';
@@ -183,7 +184,7 @@ class _FaturaViewState extends State<FaturaView> {
             ),
           ),
           const SizedBox(height: 8),
-          Text(label ?? '', style: ApplicationTypography.labelReviews),
+          Text(label ?? '', style: AppFonts.golosTextMedium(14, AppColors.darkGrey02)),
         ],
       ),
     );
@@ -226,10 +227,10 @@ class _FaturaViewState extends State<FaturaView> {
         children: [
           Text(
             widget.duplicateMode ? 'Copiar faturamento' : widget.fatura.statusLabel,
-            style: ApplicationTypography.poppinsRegularGrey(17),
+            style: AppFonts.golosTextRegular(17, AppColors.grey),
           ),
           const SizedBox(height: 8),
-          Text(_getFaturaSubtitleTextHelper(widget.fatura), style: ApplicationTypography.labelReviews),
+          Text(_getFaturaSubtitleTextHelper(widget.fatura), style: AppFonts.golosTextMedium(14, AppColors.darkGrey02)),
         ],
       ),
     );
@@ -263,17 +264,17 @@ class _FaturaViewState extends State<FaturaView> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
-              children: const [
-                Icon(CaveoIcons.money, size: 20, color: ApplicationColors.grey),
-                SizedBox(width: 8),
-                Text('Valor', style: ApplicationTypography.label6sp),
+              children: [
+                const Icon(CaveoIcons.money, size: 20, color: ApplicationColors.grey),
+                const SizedBox(width: 8),
+                Text('Valor', style: AppFonts.golosTextRegular(16, AppColors.lightGrey01)),
               ],
             ),
             Row(
               children: [
                 Text(
                   CurrencyFormat.money(widget.fatura.total) ?? '',
-                  style: ApplicationTypography.labelDestaqueValor,
+                  style: AppFonts.golosTextSemiBold(17, AppColors.baseBlue02),
                 ),
                 _arrowRightWidget(),
               ],
@@ -468,8 +469,8 @@ class _FaturaViewState extends State<FaturaView> {
     Widget? trailing,
     bool breakLine = false,
   }) {
-    const textStyleValue = ApplicationTypography.labelTerms;
-    const textStyleTitle = ApplicationTypography.label6sp;
+    final textStyleValue = AppFonts.golosTextRegular(15, AppColors.darkGrey);
+    final textStyleTitle = AppFonts.golosTextRegular(16, AppColors.lightGrey01);
 
     final children = <Widget>[];
 
@@ -546,7 +547,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildContatoFinanceiroLine(BuildContext context, {IconData? icon, String? value}) {
-    const textStyleTitle = ApplicationTypography.labelReviews;
+    final textStyleTitle = AppFonts.golosTextMedium(14, AppColors.darkGrey02);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -574,7 +575,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildServicosListItem(BuildContext context, {String? description, String? date}) {
-    const textStyleTitle = ApplicationTypography.label6sp;
+    final textStyleTitle = AppFonts.golosTextRegular(16, AppColors.lightGrey01);
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Text(
         description ?? 'SEM DESCRIÇÃO',
@@ -585,7 +586,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildObservacoes(BuildContext context, String text) {
-    const textStyleTitle = ApplicationTypography.label6sp;
+    final textStyleTitle = AppFonts.golosTextRegular(16, AppColors.lightGrey01);
 
     return Opacity(
       opacity: widget.duplicateMode ? 0.4 : 1,
@@ -594,12 +595,12 @@ class _FaturaViewState extends State<FaturaView> {
         child: Column(
           children: [
             Row(
-              children: const [
-                Icon(
+              children: [
+                const Icon(
                   Icons.description_outlined,
                   color: ApplicationColors.iconGreyColor,
                 ),
-                SizedBox(width: 8),
+                const SizedBox(width: 8),
                 Text(
                   'Descrição',
                   style: textStyleTitle,
@@ -622,7 +623,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildRecebimento(BuildContext context, {FormaRecebimento? formaRecebimento, MeioPagamento? meioPagamento}) {
-    final textStyleTitle = Theme.of(context).textTheme.bodyText1;
+    final textStyleTitle = Theme.of(context).textTheme.bodyLarge;
     final lines = <Widget>[];
 
     if (meioPagamento == null && formaRecebimento == null) return Container();

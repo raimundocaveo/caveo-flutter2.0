@@ -3,8 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 
 //TODO : Refatorar - Bagunça
 class ClearableInput extends StatefulWidget {
@@ -91,7 +92,7 @@ class _ClearableInputState extends State<ClearableInput> {
           onChanged: widget.onChange,
           validator: widget.validator,
           controller: widget.controller,
-          style: ApplicationTypography.labelTextinput,
+          style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
           cursorColor: Theme.of(context).primaryColor,
           keyboardType: widget.keyboardType,
           decoration: InputDecoration(
@@ -101,14 +102,14 @@ class _ClearableInputState extends State<ClearableInput> {
               borderSide: BorderSide(color: Color(0xff999999)),
             ),
             errorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).errorColor),
+              borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
             ),
             focusedErrorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).errorColor),
+              borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
             ),
             hintText: widget.hint,
             suffixIcon: clearContent(),
-            labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
+            labelStyle: AppFonts.golosTextMedium(16, AppColors.lightGrey02),
             labelText: widget.showLabel ? widget.labelText : null,
           ),
         ),
@@ -169,7 +170,7 @@ class _PasswordInputState extends State<PasswordInput> {
           onSaved: widget.onChange ?? (String string) => {},
           validator: widget.validator ?? _validator,
           controller: widget.controller,
-          style: ApplicationTypography.labelTextinput,
+          style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
           cursorColor: const Color(0xff18a865),
           obscureText: cachePassword,
           keyboardType: widget.keyboardType ?? TextInputType.text,
@@ -289,7 +290,7 @@ class _HelpBalloonState extends State<HelpBalloon> {
             const SizedBox(
               width: 8,
             ),
-            Text(widget.title ?? 'tittle', style: Theme.of(context).textTheme.caption)
+            Text(widget.title ?? 'tittle', style: Theme.of(context).textTheme.bodySmall)
           ],
         ),
       ),
@@ -312,7 +313,7 @@ class _HelpBalloonState extends State<HelpBalloon> {
             Expanded(
               child: Text(
                 widget.content ?? 'content',
-                style: Theme.of(context).textTheme.caption!.copyWith(color: Colors.white),
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Colors.white),
               ),
             ),
           ],

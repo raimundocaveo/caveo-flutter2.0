@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import '../components/document_item/document_item_view.dart';
 import '../components/document_listing.dart';
@@ -84,7 +85,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
       ),
       title: Text(
         Localize.instance.l10n.walletStatementLabel,
-        style: ApplicationTypography.poppinsRegular(
+        style: AppFonts.golosTextRegular(
           14,
           ApplicationColors.grey,
         ),
@@ -101,9 +102,9 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
               padding: const EdgeInsets.all(12),
               child: Text(
                 Localize.instance.l10n.emptyLabel,
-                style: ApplicationTypography.poppinsMedium(
+                style: AppFonts.golosTextMedium(
                   16,
-                  ApplicationColors.black66,
+                  AppColors.black66,
                 ),
               ),
             ),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 
 class BottomAppBarItem extends StatelessWidget {
   final String label;
@@ -28,7 +28,7 @@ class BottomAppBarItem extends StatelessWidget {
             Text(
               label,
               textAlign: TextAlign.center,
-              style: ApplicationTypography.poppinsMedium(12, ApplicationColors.lightGrey),
+              style: AppFonts.golosTextMedium(12, AppColors.lightGrey),
             ),
             const SizedBox(height: 4),
           ],

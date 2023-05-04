@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/localize.dart';
 import '../form_text_field.dart';
 
@@ -67,7 +68,7 @@ class DropdownItemView extends StatelessWidget {
       return Center(
         child: Text(
           l10n.dropdownItemNotFoundLabel,
-          style: ApplicationTypography.poppinsMedium(14, ApplicationColors.darkGrey02),
+          style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
         ),
       );
     }
@@ -83,7 +84,7 @@ class DropdownItemView extends StatelessWidget {
               onTap: () => viewModel.changeState(index),
               child: Text(
                 viewModel.stateName(index),
-                style: ApplicationTypography.poppinsMedium(14, ApplicationColors.darkGrey02),
+                style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
               ),
             ),
           );

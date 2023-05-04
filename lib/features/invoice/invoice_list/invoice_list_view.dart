@@ -4,8 +4,8 @@ import '../../../shared/components/empty_state.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
 import '../components/invoice_item_view.dart';
 import '../components/invoice_item_view_model.dart';
@@ -43,9 +43,9 @@ class InvoiceListView extends StatelessWidget {
                 padding: const EdgeInsets.all(12),
                 child: Text(
                   l10n.invoiceLabel,
-                  style: ApplicationTypography.segoeRegular(
+                  style: AppFonts.golosTextRegular(
                     14,
-                    ApplicationColors.grey,
+                    AppColors.grey,
                   ),
                 ),
               ),

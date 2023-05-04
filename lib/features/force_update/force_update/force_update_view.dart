@@ -3,8 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../shared/components/gradient_button.dart';
 import '../../../shared/utils/gradients.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
@@ -36,12 +37,12 @@ class ForceUpdateView extends StatelessWidget {
                 const Spacer(flex: 2),
                 Text(
                   l10n.forceUpdateHasUpdatePendingLabel,
-                  style: ApplicationTypography.poppinsSemiBold(24, ApplicationColors.white),
+                  style: AppFonts.golosTextSemiBold(24, AppColors.white),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   l10n.forceUpdateContinueUsingTheAppLabel,
-                  style: ApplicationTypography.poppinsMedium(16, ApplicationColors.lightBlue),
+                  style: AppFonts.golosTextMedium(16, AppColors.lightBlue),
                 ),
                 const SizedBox(height: 16),
                 const Spacer(flex: 4),
@@ -52,9 +53,9 @@ class ForceUpdateView extends StatelessWidget {
                   borderRadius: BorderRadius.circular(32),
                   child: Text(
                     l10n.forceUpdateToUpdateLabel,
-                    style: ApplicationTypography.poppinsSemiBold(
+                    style: AppFonts.golosTextSemiBold(
                       18,
-                      ApplicationColors.baseBlue01,
+                      AppColors.baseBlue01,
                     ),
                   ),
                 ),

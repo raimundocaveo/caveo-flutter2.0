@@ -5,8 +5,9 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../utils/localize.dart';
 
 class UploadFileField extends StatelessWidget {
@@ -59,12 +60,12 @@ class UploadFileField extends StatelessWidget {
                   const SizedBox(height: 12),
                   Text(
                     _selectLabel,
-                    style: ApplicationTypography.poppinsSemiBold(14, ApplicationColors.blue),
+                    style: AppFonts.golosTextSemiBold(14, AppColors.blue),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     _fileSizeLabel,
-                    style: ApplicationTypography.poppinsRegular(14, ApplicationColors.blue),
+                    style: AppFonts.golosTextRegular(14, AppColors.blue),
                   ),
                 ],
               ),

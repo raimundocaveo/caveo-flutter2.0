@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/constants.dart';
 import '../../models/expansion_item.dart';
 import '../extract_review.dart';
@@ -52,7 +53,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
                 const SizedBox(width: 16),
                 Text(
                   title,
-                  style: ApplicationTypography.poppinsRegular(16, ApplicationColors.grey),
+                  style: AppFonts.golosTextRegular(16, AppColors.grey),
                 ),
                 const SizedBox(width: 16),
                 SvgPicture.asset(Constants.icAngleDownPath),
@@ -60,7 +61,7 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
             ),
             trailing: Text(
               amount,
-              style: ApplicationTypography.poppinsRegular(16, _colorTrailing),
+              style: AppFonts.golosTextRegular(16, _colorTrailing),
             ),
             children: [ExtractReview(items: viewModel.items)],
           );

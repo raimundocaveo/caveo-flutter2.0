@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/decorations/box_decorations.dart';
 
 class HelperButton extends StatelessWidget {
@@ -29,7 +29,7 @@ class HelperButton extends StatelessWidget {
             ),
             Text(
               label,
-              style: ApplicationTypography.poppinsRegular(16, ApplicationColors.white),
+              style: AppFonts.golosTextRegular(16, AppColors.white),
             ),
             const Icon(
               FontAwesomeIcons.chevronRight,

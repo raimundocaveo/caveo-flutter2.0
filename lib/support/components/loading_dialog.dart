@@ -2,8 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 import '../utils/localize.dart';
 
 class LoadingDialog extends StatelessWidget {
@@ -29,9 +30,9 @@ class LoadingDialog extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               l10n.awaitLabel,
-              style: ApplicationTypography.segoeRegular(
+              style: AppFonts.golosTextRegular(
                 16,
-                ApplicationColors.white,
+                AppColors.white,
               ),
             )
           ],

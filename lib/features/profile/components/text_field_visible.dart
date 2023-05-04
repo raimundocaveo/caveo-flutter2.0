@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_typography.dart';
 
 class TextFieldVisible extends StatelessWidget {
   final String title;
@@ -44,7 +43,7 @@ class TextFieldVisible extends StatelessWidget {
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(28)),
             errorText: errorText,
             label: Text(title, style: AppFonts.golosTextRegular(14, AppColors.grey)),
-            labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
+            labelStyle: AppFonts.golosTextMedium(16, AppColors.lightGrey02),
           ),
         ),
       ),

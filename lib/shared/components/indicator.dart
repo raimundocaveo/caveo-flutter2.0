@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/application_typography.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 
 class Indicator extends StatelessWidget {
   final Color? color;
@@ -34,7 +35,7 @@ class Indicator extends StatelessWidget {
         const SizedBox(
           width: 4,
         ),
-        Text(text!, style: ApplicationTypography.label)
+        Text(text!, style: AppFonts.golosTextRegular(13, AppColors.lightGrey01))
       ],
     );
   }

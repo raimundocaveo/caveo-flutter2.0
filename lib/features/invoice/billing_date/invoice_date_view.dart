@@ -4,7 +4,8 @@ import '../../../shared/components/form_view.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/models/fatura_model.dart';
 import '../../../shared/screens/forms/fatura/fatura_resumo_header.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
 import 'invoice_date_view_model.dart';
 
@@ -47,7 +48,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                       children: [
                         Text(
                           l10n.billNowLabel,
-                          style: ApplicationTypography.segoeRegularLightGray01(16),
+                          style: AppFonts.golosTextRegular(16, AppColors.lightGrey01),
                         ),
                         Radio<DateMode>(
                           value: DateMode.now,
@@ -62,7 +63,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(l10n.chooseADateLabel, style: ApplicationTypography.segoeRegularLightGray01(16)),
+                        Text(l10n.chooseADateLabel, style: AppFonts.golosTextRegular(16, AppColors.lightGrey01)),
                         Radio<DateMode>(
                           value: DateMode.future,
                           groupValue: viewModel.radioState,

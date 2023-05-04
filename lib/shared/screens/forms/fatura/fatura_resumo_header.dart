@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/fatura_model.dart';
 import '../../../utils/date_format_utils.dart';
@@ -36,7 +37,7 @@ class FaturaResumoHeader extends StatelessWidget {
   }
 
   Widget _buildTitle(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.caption;
+    final textStyle = Theme.of(context).textTheme.bodySmall;
 
     return Row(
       children: [
@@ -60,7 +61,7 @@ class FaturaResumoHeader extends StatelessWidget {
   }
 
   Widget _buildCliente(BuildContext context) {
-    const textStyle = ApplicationTypography.label;
+    final textStyle = AppFonts.golosTextRegular(13, AppColors.lightGrey01);
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(
@@ -84,7 +85,7 @@ class FaturaResumoHeader extends StatelessWidget {
   }
 
   Widget _buildInvoiceDate(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.caption;
+    final textStyle = Theme.of(context).textTheme.bodySmall;
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(
@@ -105,7 +106,7 @@ class FaturaResumoHeader extends StatelessWidget {
   }
 
   Widget _buildValor(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.caption;
+    final textStyle = Theme.of(context).textTheme.bodySmall;
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(

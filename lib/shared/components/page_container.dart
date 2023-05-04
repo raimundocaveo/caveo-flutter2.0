@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/application_typography.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/decorations/box_decorations.dart';
 
 class PageContainer extends StatelessWidget {
@@ -26,7 +27,7 @@ class PageContainer extends StatelessWidget {
         ),
         title: Text(
           pageTitle!,
-          style: ApplicationTypography.appbarText,
+          style: AppFonts.golosTextMedium(18, AppColors.white),
         ),
       ),
       body: Stack(

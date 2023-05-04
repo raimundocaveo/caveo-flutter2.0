@@ -1,8 +1,9 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 import '../utils/localize.dart';
 
 class CopyBarcodeArea extends StatelessWidget {
@@ -42,12 +43,12 @@ class CopyBarcodeArea extends StatelessWidget {
                     children: [
                       Text(
                         billCode,
-                        style: ApplicationTypography.poppinsSemiBold(14, ApplicationColors.baseBlue01),
+                        style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue01),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         l10n.taxClipboardMessage,
-                        style: ApplicationTypography.poppinsSemiBold(10, ApplicationColors.baseBlue01),
+                        style: AppFonts.golosTextSemiBold(10, AppColors.baseBlue01),
                       ),
                     ],
                   ),

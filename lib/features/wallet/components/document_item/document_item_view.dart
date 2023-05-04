@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/localize.dart';
 
@@ -35,9 +36,9 @@ class DocumentItemView extends StatelessWidget {
       ),
       title: Text(
         viewModel.title,
-        style: ApplicationTypography.poppinsRegular(
+        style: AppFonts.golosTextRegular(
           14,
-          ApplicationColors.grey,
+          AppColors.grey,
         ),
       ),
     );
@@ -62,7 +63,7 @@ class DocumentItemView extends StatelessWidget {
                 const SizedBox(width: 12),
                 Text(
                   Localize.instance.l10n.deleteLabel,
-                  style: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightRed),
+                  style: AppFonts.golosTextMedium(14, ApplicationColors.lightRed),
                 ),
               ],
             ),

@@ -2,7 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
 import '../../../models/fatura_model.dart';
@@ -24,7 +25,7 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
 
   BoxDecoration _buildViewContainerDecoration(BuildContext context) {
     return BoxDecoration(
-      color: Theme.of(context).backgroundColor,
+      color: Theme.of(context).colorScheme.background,
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(15.0),
         topRight: Radius.circular(15.0),
@@ -75,15 +76,15 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
 
   Widget _buildTitle(BuildContext context) {
     return widget.isExpired!
-        ? const Text('Atenção', style: ApplicationTypography.titleLogin)
-        : const Text('Cancelar nota fiscal', style: ApplicationTypography.titleLogin);
+        ? Text('Atenção', style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey))
+        : Text('Cancelar nota fiscal', style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey));
   }
 
   Widget _buildMessage(BuildContext context) {
     if (widget.isExpired!) {
-      return const Text(
+      return Text(
         'O cancelamento só pode ser solicitado até o último dia do mês da emissão da nota fiscal.',
-        style: ApplicationTypography.labelReviews,
+        style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
         textAlign: TextAlign.center,
       );
     } else {
@@ -91,18 +92,18 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
         textAlign: TextAlign.center,
         text: TextSpan(
           text: 'Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em ',
-          style: ApplicationTypography.labelReviews,
+          style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
           children: <TextSpan>[
             TextSpan(
               text: ' contato ',
-              style: ApplicationTypography.labelDestaque,
+              style: AppFonts.golosTextSemiBold(16, AppColors.baseBlue01),
               recognizer: TapGestureRecognizer()
                 ..onTap = () async {
                   final suporte = Provider.of<AuthService>(context, listen: false);
                   await suporte.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
                 },
             ),
-            const TextSpan(text: 'com nosso suporte.', style: ApplicationTypography.labelReviews),
+            TextSpan(text: 'com nosso suporte.', style: AppFonts.golosTextMedium(14, AppColors.darkGrey02)),
           ],
         ),
       );

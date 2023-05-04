@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/components/rounded_button.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 import '../utils/localize.dart';
 import 'terms_checkbox.dart';
 
@@ -41,7 +42,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
             const SizedBox(height: 8),
             Text(
               widget.title,
-              style: ApplicationTypography.poppinsMediumDarkGray(16),
+              style: AppFonts.golosTextMedium(16, AppColors.darkGrey),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),

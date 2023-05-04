@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../models/fatura_model.dart';
 
 class FaturaItemList extends StatelessWidget {
@@ -78,7 +79,7 @@ class FaturaItemList extends StatelessWidget {
       child: Text(
         label,
         overflow: TextOverflow.ellipsis,
-        style: textStyle ?? ApplicationTypography.cardButtonLabelText.copyWith(),
+        style: textStyle ?? AppFonts.golosTextSemiBold(16, AppColors.waterGrey03),
       ),
     );
   }
@@ -86,7 +87,7 @@ class FaturaItemList extends StatelessWidget {
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0),
-      child: Text(subtitle, style: ApplicationTypography.cardButtonSubtitleText),
+      child: Text(subtitle, style: AppFonts.golosTextRegular(13, AppColors.lightGrey01)),
     );
   }
 

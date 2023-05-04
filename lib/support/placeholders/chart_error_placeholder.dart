@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
+import '../utils/localize.dart';
 
 class ChartErrorPlaceholder extends StatelessWidget {
   const ChartErrorPlaceholder({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -22,8 +26,8 @@ class ChartErrorPlaceholder extends StatelessWidget {
           height: 12,
         ),
         Text(
-          'Tente novamente mais tarde',
-          style: ApplicationTypography.poppinsRegularDarkGray(18),
+          l10n.tryAgainLater,
+          style: AppFonts.golosTextRegular(18, AppColors.darkGrey),
         ),
       ],
     );

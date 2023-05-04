@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 
 class HideableText extends StatefulWidget {
   final String? data;
@@ -29,7 +30,7 @@ class _HideableTextState extends State<HideableText> {
 
   Widget get _selectWidget {
     if (visible) {
-      return Text(widget.data ?? 'data', style: ApplicationTypography.numberDash);
+      return Text(widget.data ?? 'data', style: AppFonts.golosTextMedium(24, AppColors.darkGrey));
     }
     return Container(
       decoration:

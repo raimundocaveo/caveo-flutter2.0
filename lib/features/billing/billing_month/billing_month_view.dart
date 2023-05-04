@@ -4,8 +4,9 @@ import 'package:pdfx/pdfx.dart';
 import '../../../shared/utils/gradients.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import 'billing_month_view_controller.dart';
 
@@ -26,7 +27,7 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
       backgroundColor: ApplicationColors.lightGrey03,
       appBar: AppBar(
         centerTitle: true,
-        title: Text(l10n.report, style: ApplicationTypography.poppinsMediumWhite(18)),
+        title: Text(l10n.report, style: AppFonts.golosTextMedium(18, AppColors.white)),
         flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
       ),
       body: PdfView(
@@ -44,7 +45,7 @@ class BillingMonthView<ViewModel extends BillingMonthProtocol> extends Stateless
         padding: const EdgeInsets.only(top: 12.0),
         child: FloatingActionButton.extended(
           icon: const Icon(Icons.arrow_drop_down),
-          label: Text(l10n.swipeDown, style: ApplicationTypography.poppinsMediumWhite(13)),
+          label: Text(l10n.swipeDown, style: AppFonts.golosTextMedium(13, AppColors.white)),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () => viewModel.pdfController.animateToPage(
             2,

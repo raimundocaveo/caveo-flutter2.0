@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../models/month_taxes_simple.dart';
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 
 abstract class MonthItemViewModelProtocol {
   String get year;
@@ -41,12 +42,12 @@ class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends Statel
                 children: [
                   Text(
                     viewModel.monthName,
-                    style: ApplicationTypography.poppinsSemiBoldDarkGray(20),
+                    style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     viewModel.year,
-                    style: ApplicationTypography.poppinsRegularDarkGray(20),
+                    style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
                   ),
                 ],
               ),
@@ -54,7 +55,7 @@ class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends Statel
             const Spacer(),
             Text(
               viewModel.value,
-              style: ApplicationTypography.segoeSemiBoldDarkGray(16),
+              style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
             ),
           ],
         ),

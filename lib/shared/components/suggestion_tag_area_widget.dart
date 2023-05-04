@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/application_typography.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../models/servicos/sugestao_servico_model.dart';
 import '../services/servico_service.dart';
 
@@ -20,13 +21,13 @@ class SuggestionTagAreaWidget extends StatelessWidget {
   Widget _suggestionBuilder(BuildContext context) {
     return Column(
       children: [
-        const Align(
+        Align(
           alignment: Alignment.bottomLeft,
           child: Padding(
-            padding: EdgeInsets.all(15.0),
+            padding: const EdgeInsets.all(15.0),
             child: Text(
               'Favoritos:',
-              style: ApplicationTypography.labelTextinput,
+              style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
             ),
           ),
         ),
@@ -45,22 +46,22 @@ class SuggestionTagAreaWidget extends StatelessWidget {
                     child: _buildSuggestionTagList(items),
                   );
                 } else {
-                  return const Padding(
-                    padding: EdgeInsets.all(15),
+                  return Padding(
+                    padding: const EdgeInsets.all(15),
                     child: Text(
                       'Vazio',
-                      style: ApplicationTypography.labelDestaque,
+                      style: AppFonts.golosTextSemiBold(16, AppColors.baseBlue01),
                     ),
                   );
                 }
               } else if (snapshot.hasError) {
                 return const Text('Tente novamente mais tarde.');
               } else {
-                return const Padding(
-                  padding: EdgeInsets.all(15.0),
+                return Padding(
+                  padding: const EdgeInsets.all(15.0),
                   child: Text(
                     'Carregando Favoritos..',
-                    style: ApplicationTypography.labelDestaque,
+                    style: AppFonts.golosTextSemiBold(16, AppColors.baseBlue01),
                   ),
                 );
               }
@@ -97,7 +98,7 @@ class SuggestionTagAreaWidget extends StatelessWidget {
                 onTap: () => textFieldFunction!(name),
                 child: Text(
                   name!,
-                  style: ApplicationTypography.subtitleLight,
+                  style: AppFonts.golosTextMedium(13, AppColors.white),
                 ),
               ),
               IconButton(

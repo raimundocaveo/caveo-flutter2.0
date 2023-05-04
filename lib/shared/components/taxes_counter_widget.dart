@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../support/styles/application_typography.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../providers/home_app_provider.dart';
 
 class TaxesCounterWidget extends StatelessWidget {
@@ -55,7 +56,7 @@ class TaxesCounterWidget extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text(
             item.toString(),
-            style: ApplicationTypography.subtitleLight.copyWith(fontSize: 12),
+            style: AppFonts.golosTextMedium(12, AppColors.white),
           ),
         ),
       ],

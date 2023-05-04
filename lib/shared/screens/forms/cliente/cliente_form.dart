@@ -5,7 +5,8 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../support/extensions/dialog_extension.dart';
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../../support/utils/localize.dart';
@@ -261,11 +262,11 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
-            padding: EdgeInsets.only(bottom: 16),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
             child: Text(
               'Confirme seus dados',
-              style: ApplicationTypography.titleLogin,
+              style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
             ),
           ),
           CNPJDetalhes(cnpjInfo: cnpjInfo)
@@ -373,10 +374,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             padding: const EdgeInsets.symmetric(vertical: 12.0),
             child: Text(cepInfo.toReadableAddress()),
           ),
-          const Text(
+          Text(
             'Digite o número',
             textAlign: TextAlign.left,
-            style: ApplicationTypography.titleLogin,
+            style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
           ),
           ClearableInput(
             labelText: '',
@@ -390,10 +391,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             },
           ),
           const SizedBox(height: 24),
-          const Text(
+          Text(
             'Digite o complemento',
             textAlign: TextAlign.left,
-            style: ApplicationTypography.titleLogin,
+            style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
           ),
           ClearableInput(
             onCleared: complementoController.clear,

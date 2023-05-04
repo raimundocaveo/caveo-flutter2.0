@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../support/extensions/double_formatter.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import '../models/expansion_item.dart';
 
@@ -24,11 +25,11 @@ class ExtractReview extends StatelessWidget {
             ),
             title: Text(
               item.typeDecription(Localize.instance.l10n),
-              style: ApplicationTypography.poppinsRegular(14, ApplicationColors.grey),
+              style: AppFonts.golosTextRegular(14, AppColors.grey),
             ),
             trailing: Text(
               item.value.toMoney(),
-              style: ApplicationTypography.poppinsRegular(14, ApplicationColors.grey),
+              style: AppFonts.golosTextRegular(14, AppColors.grey),
             ),
           );
         },

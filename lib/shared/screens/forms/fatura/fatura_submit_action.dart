@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
@@ -39,13 +40,13 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
           const SizedBox(
             height: 16,
           ),
-          const Text('Confirmar faturamento', style: ApplicationTypography.titleLogin),
+          Text('Confirmar faturamento', style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
           const SizedBox(
             height: 5,
           ),
-          const Text(
+          Text(
             'Em caso de cancelamento futuro das notas pode haver casos de cobrança adicional de acordo com o seu plano.',
-            style: ApplicationTypography.labelReviews,
+            style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
             textAlign: TextAlign.center,
           ),
           const SizedBox(
@@ -73,7 +74,7 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: ApplicationColors.baseBlue01,
                   fixedSize: const Size.fromHeight(50),
-                  textStyle: ApplicationTypography.segoeSemiBoldDarkGray(17),
+                  textStyle: AppFonts.golosTextSemiBold(17, AppColors.darkGrey),
                   backgroundColor: const Color.fromRGBO(233, 238, 246, 1),
                   side: const BorderSide(color: ApplicationColors.baseBlue01),
                   shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(25))),

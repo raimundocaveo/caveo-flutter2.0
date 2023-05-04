@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/application_typography.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 
 class EmptyState extends StatelessWidget {
   final String? imagePath;
@@ -28,10 +29,10 @@ class EmptyState extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 36.0),
               child: RichText(
                 textAlign: TextAlign.center,
-                text: TextSpan(style: ApplicationTypography.label6sp, children: <TextSpan>[
+                text: TextSpan(style: AppFonts.golosTextRegular(16, AppColors.lightGrey01), children: <TextSpan>[
                   TextSpan(
                     text: message,
-                    style: ApplicationTypography.label6sp,
+                    style: AppFonts.golosTextRegular(16, AppColors.lightGrey01),
                   ),
                 ]),
               ),

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 
 class SearchTextInput extends StatelessWidget {
   final String hintText;
@@ -28,7 +29,7 @@ class SearchTextInput extends StatelessWidget {
             ],
           ),
           child: TextField(
-            style: ApplicationTypography.segoeSemiBold(16, Colors.black),
+            style: AppFonts.golosTextSemiBold(16, AppColors.black),
             textInputAction: TextInputAction.search,
             onChanged: onChanged,
             decoration: InputDecoration(

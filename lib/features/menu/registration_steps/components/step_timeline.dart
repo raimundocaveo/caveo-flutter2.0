@@ -2,8 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../support/components/custom_painter/vertical_dotted_line.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 // ignore: unused_import
 import '../../../../support/utils/constants.dart';
 import '../models/stage_registration.dart';
@@ -58,7 +59,7 @@ class StepTimeline extends StatelessWidget {
                   child: Text(
                     label ?? '',
                     textAlign: TextAlign.left,
-                    style: _selectTextStyle(ApplicationTypography.poppinsMediumDarkGray(14)),
+                    style: _selectTextStyle(AppFonts.golosTextMedium(14, AppColors.darkGrey)),
                   ),
                 ),
               ),

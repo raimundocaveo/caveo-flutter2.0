@@ -5,8 +5,9 @@ import '../../../support/components/list_view_item.dart';
 import '../../../support/components/month_selector.dart';
 import '../../../support/components/row_bottom.dart';
 import '../../../support/extensions/widget_extension.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../componets/row_card_item.dart';
@@ -69,14 +70,14 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
               Center(
                 child: Text(
                   l10n.monthlyReportTotalLabel,
-                  style: ApplicationTypography.poppinsMedium(12, ApplicationColors.lightGrey02),
+                  style: AppFonts.golosTextMedium(12, AppColors.lightGrey02),
                 ),
               ).placeholder(isLoading: viewModel.isLoading),
               const SizedBox(height: 4),
               Center(
                 child: Text(
                   viewModel.totalLiquid,
-                  style: ApplicationTypography.poppinsSemiBold(24, ApplicationColors.blackColor),
+                  style: AppFonts.golosTextSemiBold(24, AppColors.blackColor),
                 ),
               ).placeholder(isLoading: viewModel.isLoading),
               const SizedBox(height: 32),
@@ -138,7 +139,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                 alignment: Alignment.centerLeft,
                 child: Text(
                   viewModel.historyLabel,
-                  style: ApplicationTypography.poppinsSemiBold(12, ApplicationColors.grey),
+                  style: AppFonts.golosTextSemiBold(12, AppColors.grey),
                 ).placeholder(isLoading: viewModel.isLoading),
               ),
               const SizedBox(height: 24),

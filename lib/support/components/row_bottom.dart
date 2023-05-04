@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../extensions/widget_extension.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 
 class ResumeReportItem extends StatelessWidget {
   final String title;
@@ -34,13 +35,13 @@ class ResumeReportItem extends StatelessWidget {
           children: [
             Text(
               title,
-              style: ApplicationTypography.poppinsSemiBold(12, color ?? ApplicationColors.grey),
+              style: AppFonts.golosTextSemiBold(12, color ?? AppColors.grey),
             ).placeholder(isLoading: isLoading),
             isLoading ? const SizedBox(height: 8) : const SizedBox.shrink(),
             FittedBox(
               child: Text(
                 subtitle,
-                style: ApplicationTypography.poppinsRegular(16, color ?? ApplicationColors.darkGrey),
+                style: AppFonts.golosTextRegular(16, color ?? AppColors.darkGrey),
               ).placeholder(isLoading: isLoading),
             ),
           ],
