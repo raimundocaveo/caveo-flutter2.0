@@ -3,7 +3,8 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-import '../../../../../support/styles/application_typography.dart';
+import '../../../../../support/styles/app_colors.dart';
+import '../../../../../support/styles/app_fonts.dart';
 import '../../../../components/rounded_button.dart';
 import '../../../../models/servico_model.dart';
 import '../../../../utils/currency_format.dart';
@@ -134,20 +135,20 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                 eventLoader: _getEventsForDay,
                 startingDayOfWeek: StartingDayOfWeek.monday,
                 calendarBuilders: CalendarBuilders(singleMarkerBuilder: _calendarDayBuilder),
-                calendarStyle: const CalendarStyle(
-                  defaultTextStyle: ApplicationTypography.defaultDaysCalendar,
-                  todayTextStyle: ApplicationTypography.defaultDaysCalendar,
-                  weekendTextStyle: ApplicationTypography.defaultDaysCalendar,
-                  outsideTextStyle: ApplicationTypography.disableDaysCalendar,
+                calendarStyle: CalendarStyle(
+                  defaultTextStyle: AppFonts.golosTextMedium(14, AppColors.black),
+                  todayTextStyle: AppFonts.golosTextMedium(14, AppColors.black),
+                  weekendTextStyle: AppFonts.golosTextMedium(14, AppColors.black),
+                  outsideTextStyle: AppFonts.golosTextMedium(13, AppColors.lightGrey01),
                 ),
                 onDaySelected: _onDaySelected,
                 // onRangeSelected: _onRangeSelected(),
-                daysOfWeekStyle: const DaysOfWeekStyle(
-                  weekdayStyle: ApplicationTypography.labelReviews,
-                  weekendStyle: ApplicationTypography.labelReviews,
+                daysOfWeekStyle: DaysOfWeekStyle(
+                  weekdayStyle: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+                  weekendStyle: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
                 ),
-                headerStyle: const HeaderStyle(
-                  titleTextStyle: ApplicationTypography.appbarTextDark,
+                headerStyle: HeaderStyle(
+                  titleTextStyle: AppFonts.golosTextMedium(17, AppColors.waterGrey03),
                   titleCentered: true,
                   formatButtonVisible: false,
                 ),
@@ -162,10 +163,10 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                 valueListenable: _selectedEvents,
                 builder: (context, value, _) {
                   if (value.isEmpty) {
-                    return const Center(
+                    return Center(
                       child: Text(
                         'Sem Eventos',
-                        style: ApplicationTypography.labelDestaque,
+                        style: AppFonts.golosTextSemiBold(16, AppColors.baseBlue01),
                       ),
                     );
                   }
@@ -276,13 +277,13 @@ class ListTileServiceCalendar extends StatelessWidget {
                             Text(
                               localServiceName ?? 'Serviço',
                               overflow: TextOverflow.ellipsis,
-                              style: ApplicationTypography.labelPricePlantao,
+                              style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
                             ),
                             Padding(
                               padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
                                 observationService!,
-                                style: ApplicationTypography.subtitle2,
+                                style: AppFonts.golosTextRegular(15, AppColors.waterGrey03),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
@@ -327,7 +328,7 @@ class ListTileServiceCalendar extends StatelessWidget {
     } else {
       return Text(
         CurrencyFormat.money(value)!,
-        style: ApplicationTypography.labelPricePlantao,
+        style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
       );
     }
   }
@@ -360,7 +361,7 @@ class ListTileServiceCalendar extends StatelessWidget {
         padding: const EdgeInsets.all(5.0),
         child: Text(
           status,
-          style: ApplicationTypography.labelStatusPlantao,
+          style: AppFonts.golosTextSemiBold(10, AppColors.white),
         ),
       ),
     );

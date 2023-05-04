@@ -1,8 +1,9 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 import '../utils/localize.dart';
 
 class TextAnimationPlaceholder extends StatelessWidget {
@@ -26,7 +27,7 @@ class TextAnimationPlaceholder extends StatelessWidget {
         SizedBox(
           height: 90,
           child: DefaultTextStyle(
-            style: ApplicationTypography.poppinsSemiBold(22, ApplicationColors.baseBlue01),
+            style: AppFonts.golosTextSemiBold(22, AppColors.baseBlue01),
             child: AnimatedTextKit(
               repeatForever: true,
               animatedTexts: [

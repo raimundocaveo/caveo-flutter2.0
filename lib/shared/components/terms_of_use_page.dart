@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../../support/styles/application_typography.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 
 class TermsOfUsePage extends StatefulWidget {
   const TermsOfUsePage({super.key});
@@ -18,9 +19,9 @@ class _TermsOfUsePageState extends State<TermsOfUsePage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFFF9F9FA),
-        title: const Text(
+        title: Text(
           'Termos de Uso',
-          style: ApplicationTypography.appbarTextDark,
+          style: AppFonts.golosTextMedium(17, AppColors.waterGrey03),
         ),
         elevation: 0,
         leading: BackButton(

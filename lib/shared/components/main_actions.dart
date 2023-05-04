@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 import '../../support/styles/decorations/box_decorations.dart';
 
 class ActionMenu {
@@ -26,11 +27,11 @@ class MainActions extends StatelessWidget {
       height: containerSize,
       child: Column(
         children: [
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
             child: Text(
               'O que você deseja cadastrar?',
-              style: ApplicationTypography.titleLogin,
+              style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
             ),
           ),
           _buildMenu(context),
@@ -75,7 +76,7 @@ class MainActions extends StatelessWidget {
           children: [
             Text(
               action.label!,
-              style: ApplicationTypography.labelOptionDialog,
+              style: AppFonts.golosTextRegular(16, AppColors.darkGrey),
             ),
             const SizedBox(
               width: 16,

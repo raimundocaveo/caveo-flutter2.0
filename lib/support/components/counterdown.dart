@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 
 class Counterdown extends StatefulWidget {
   final VoidCallback onFinishedTimer;
@@ -40,9 +40,9 @@ class _CounterdownState extends State<Counterdown> {
   Widget build(BuildContext context) {
     return Text(
       '$minutes:${seconds.toString().padLeft(2, '0')}',
-      style: ApplicationTypography.poppinsRegular(
+      style: AppFonts.golosTextRegular(
         14,
-        ApplicationColors.baseBlue01,
+        AppColors.baseBlue01,
       ),
     );
   }

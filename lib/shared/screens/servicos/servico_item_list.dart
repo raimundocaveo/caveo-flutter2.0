@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../models/servico_model.dart';
 import '../../utils/string_utils.dart';
 
@@ -68,14 +69,15 @@ class ServicoItemList extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label, overflow: TextOverflow.ellipsis, style: ApplicationTypography.cardButtonLabelText),
+      child: Text(label, overflow: TextOverflow.ellipsis, style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03)),
     );
   }
 
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, overflow: TextOverflow.ellipsis, style: ApplicationTypography.cardButtonSubtitleText),
+      child:
+          Text(subtitle, overflow: TextOverflow.ellipsis, style: AppFonts.golosTextRegular(13, AppColors.lightGrey01)),
     );
   }
 

@@ -4,8 +4,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import '../../../shared/components/dots_separator.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 import '../component/expansion_tile/expansion_tile_view.dart';
 
@@ -47,12 +48,12 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                 Text(
                   l10n.balanceAvailableLabel,
                   textAlign: TextAlign.center,
-                  style: ApplicationTypography.poppinsRegular(12, ApplicationColors.darkGrey),
+                  style: AppFonts.golosTextRegular(12, AppColors.darkGrey),
                 ),
                 Text(
                   viewModel.totalLiquid,
                   textAlign: TextAlign.center,
-                  style: ApplicationTypography.poppinsMedium(28, ApplicationColors.greyHight),
+                  style: AppFonts.golosTextMedium(28, AppColors.greyHight),
                 ),
                 const SizedBox(height: 16),
                 const DotsSeparator(height: 1),
@@ -76,12 +77,12 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                     children: [
                       Text(
                         l10n.monthClosureTotalPayableLabel,
-                        style: ApplicationTypography.poppinsRegular(14, ApplicationColors.grey),
+                        style: AppFonts.golosTextRegular(14, AppColors.grey),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         l10n.monthClosureTotalReceivableLabel,
-                        style: ApplicationTypography.poppinsRegular(12, ApplicationColors.lightGrey02),
+                        style: AppFonts.golosTextRegular(12, AppColors.lightGrey02),
                       ),
                     ],
                   ),
@@ -89,12 +90,12 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                     children: [
                       Text(
                         viewModel.totalExpenses,
-                        style: ApplicationTypography.poppinsRegular(14, ApplicationColors.grey),
+                        style: AppFonts.golosTextRegular(14, AppColors.grey),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         viewModel.totalRevenue,
-                        style: ApplicationTypography.poppinsRegular(12, ApplicationColors.lightGrey02),
+                        style: AppFonts.golosTextRegular(12, AppColors.lightGrey02),
                       ),
                     ],
                   ),
@@ -139,6 +140,6 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
       );
     }
 
-    return Text(l10n.payNowLabel, style: ApplicationTypography.segoeRegularWhite(17));
+    return Text(l10n.payNowLabel, style: AppFonts.golosTextRegular(17, AppColors.white));
   }
 }

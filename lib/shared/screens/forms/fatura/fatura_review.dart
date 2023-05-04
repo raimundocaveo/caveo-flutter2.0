@@ -3,8 +3,9 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../features/invoice/invoice_factory.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../../support/utils/localize.dart';
@@ -48,7 +49,7 @@ class _FaturaReviewState extends State<FaturaReview> {
         ),
         title: Text(
           l10n.invoiceDetailsTitle,
-          style: ApplicationTypography.appbarText,
+          style: AppFonts.golosTextMedium(18, AppColors.white),
         ),
       ),
       body: Container(

@@ -3,8 +3,9 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 
 class ListTileSwitch extends StatelessWidget {
   final String title;
@@ -58,9 +59,9 @@ class ListTileSwitch extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: ApplicationTypography.poppinsSemiBold(
+        style: AppFonts.golosTextSemiBold(
           14,
-          ApplicationColors.blackColor,
+          AppColors.blackColor,
         ),
       ),
       subtitle: InkWell(
@@ -69,9 +70,9 @@ class ListTileSwitch extends StatelessWidget {
           children: [
             Text(
               subtitle,
-              style: ApplicationTypography.poppinsRegular(
+              style: AppFonts.golosTextRegular(
                 12,
-                ApplicationColors.blackColor,
+                AppColors.blackColor,
               ),
             ),
             const SizedBox(width: 8),

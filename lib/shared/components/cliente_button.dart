@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 import '../utils/string_utils.dart';
 
 class ClienteButton extends StatelessWidget {
@@ -61,7 +62,7 @@ class ClienteButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(
         label,
-        style: ApplicationTypography.cardButtonLabelText,
+        style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03),
         overflow: TextOverflow.ellipsis,
       ),
     );
@@ -70,7 +71,7 @@ class ClienteButton extends StatelessWidget {
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, style: ApplicationTypography.cardButtonSubtitleText),
+      child: Text(subtitle, style: AppFonts.golosTextRegular(13, AppColors.lightGrey01)),
     );
   }
 
@@ -82,7 +83,7 @@ class ClienteButton extends StatelessWidget {
       child: Center(
         child: Text(
           StringUtils.getInitials(nome),
-          style: ApplicationTypography.mesIcon,
+          style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue02),
         ),
       ),
     );

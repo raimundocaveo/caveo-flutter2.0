@@ -27,4 +27,13 @@ class AppFonts {
       fontWeight: FontWeight.w600,
     );
   }
+
+  static TextStyle golosTextBold(double fontSize, Color color) {
+    return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: 'GolosText',
+      fontWeight: FontWeight.w700,
+    );
+  }
 }

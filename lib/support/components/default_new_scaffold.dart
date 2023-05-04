@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/components/previous_button.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 import 'custom_painter/rounded_bottom_path.dart';
 
 class DefaultNewScaffold extends StatelessWidget {
@@ -47,7 +48,7 @@ class DefaultNewScaffold extends StatelessWidget {
                       const PreviousButton(),
                       Text(
                         title,
-                        style: ApplicationTypography.poppinsMedium(16, ApplicationColors.white),
+                        style: AppFonts.golosTextMedium(16, AppColors.white),
                       ),
                       SizedBox.square(
                         dimension: 30,

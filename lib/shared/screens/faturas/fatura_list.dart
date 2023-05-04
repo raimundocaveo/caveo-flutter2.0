@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../components/empty_state.dart';
 import '../../components/error_state.dart';
@@ -65,9 +66,9 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
           flexibleSpace: Container(
             decoration: CaveoGradients.baseGradient(context),
           ),
-          title: const Text(
+          title: Text(
             'Faturar',
-            style: ApplicationTypography.appbarText,
+            style: AppFonts.golosTextMedium(18, AppColors.white),
           ),
           bottom: TabBar(
             controller: _tabController,

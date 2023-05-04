@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/localize.dart';
 
@@ -34,19 +35,6 @@ class DocumentItemView extends StatelessWidget {
         onSelected: viewModel.onSelectedPopupMenu,
         itemBuilder: (_) {
           return [
-            // PopupMenuItem(
-            //   value: Constants.firstItem,
-            //   child: Row(
-            //     children: [
-            //       const Icon(
-            //         FontAwesomeIcons.paperPlane,
-            //         color: ApplicationColors.baseBlue02,
-            //       ),
-            //       const SizedBox(width: 12),
-            //       Text('Compartilhar', style: ApplicationTypography.poppinsMedium(14, ApplicationColors.baseBlue02)),
-            //     ],
-            //   ),
-            // ),
             PopupMenuItem(
               value: Constants.secondItem,
               child: Row(
@@ -56,7 +44,7 @@ class DocumentItemView extends StatelessWidget {
                     color: ApplicationColors.lightRed,
                   ),
                   const SizedBox(width: 12),
-                  Text(l10n.deleteLabel, style: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightRed)),
+                  Text(l10n.deleteLabel, style: AppFonts.golosTextMedium(14, AppColors.lightRed)),
                 ],
               ),
             ),
@@ -69,9 +57,9 @@ class DocumentItemView extends StatelessWidget {
       ),
       title: Text(
         viewModel.title,
-        style: ApplicationTypography.poppinsRegular(
+        style: AppFonts.golosTextRegular(
           14,
-          ApplicationColors.grey,
+          AppColors.grey,
         ),
       ),
     );

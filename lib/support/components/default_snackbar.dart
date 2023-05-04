@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 
 class DefaultSnackBar {
   static SnackBar message(String message) {
     return SnackBar(
       content: Text(
         message,
-        style: ApplicationTypography.segoeRegular(16, ApplicationColors.waterGrey),
+        style: AppFonts.golosTextRegular(16, AppColors.waterGrey),
       ),
       margin: const EdgeInsets.all(20),
       behavior: SnackBarBehavior.floating,

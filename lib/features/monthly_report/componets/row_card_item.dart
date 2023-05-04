@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../support/extensions/widget_extension.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 
 class RowCardItem extends StatelessWidget {
@@ -39,9 +40,9 @@ class RowCardItem extends StatelessWidget {
   }
 
   TextStyle get _selectLabelStyle {
-    if (accentColor == colorValue) return ApplicationTypography.poppinsSemiBold(12, ApplicationColors.greyMiddle);
+    if (accentColor == colorValue) return AppFonts.golosTextSemiBold(12, AppColors.greyMiddle);
 
-    return ApplicationTypography.poppinsMedium(12, ApplicationColors.grey);
+    return AppFonts.golosTextMedium(12, AppColors.grey);
   }
 
   @override
@@ -75,7 +76,7 @@ class RowCardItem extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: Text(
                       value,
-                      style: ApplicationTypography.poppinsMedium(16, _selectIconColor),
+                      style: AppFonts.golosTextMedium(16, _selectIconColor),
                     ),
                   ),
                 ),

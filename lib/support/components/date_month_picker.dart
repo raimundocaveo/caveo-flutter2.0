@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../extensions/date_time_formatter.dart';
 import '../extensions/string_formatter.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 
 class DateMonthPicker extends StatefulWidget {
   final void Function(DateTime date) onTap;
@@ -48,7 +49,7 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
                 ),
                 Text(
                   date.year.toString(),
-                  style: ApplicationTypography.poppinsRegularDarkGray(20),
+                  style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
                 ),
                 InkWell(
                   onTap: () {
@@ -86,7 +87,7 @@ class _DateMonthPickerState extends State<DateMonthPicker> {
       },
       child: Text(
         name,
-        style: ApplicationTypography.poppinsRegular(
+        style: AppFonts.golosTextRegular(
           12,
           _selectMonthColor(indexMonth),
         ),

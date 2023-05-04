@@ -4,7 +4,8 @@ import '../../../support/components/custom_painter/background_paint.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
 import 'components/step_timeline.dart';
@@ -60,7 +61,7 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
                         Align(
                           child: Text(
                             l10n.companyOpeningProcessTitle,
-                            style: ApplicationTypography.poppinsSemiBoldDarkGray(18),
+                            style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
                           ),
                         ),
                         const Divider(),

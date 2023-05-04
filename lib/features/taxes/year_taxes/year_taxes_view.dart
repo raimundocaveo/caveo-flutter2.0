@@ -4,7 +4,8 @@ import '../../../models/month_taxes_simple.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
 import '../components/month_item/month_item_view.dart';
 
@@ -68,7 +69,7 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
                           ),
                           Text(
                             viewModel.year,
-                            style: ApplicationTypography.poppinsRegularDarkGray(20),
+                            style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
                           ),
                           IconButton(
                             onPressed: viewModel.didTapForward,

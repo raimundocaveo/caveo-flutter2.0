@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/extensions/container_extension.dart';
-import '../../support/styles/application_typography.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/decorations/box_decorations.dart';
 
 class FormView extends StatefulWidget {
@@ -37,7 +38,7 @@ class FormViewState extends State<FormView> {
       padding: const EdgeInsets.only(top: 20.0, left: 24.0, right: 24.0),
       child: Text(
         widget.title ?? '',
-        style: ApplicationTypography.titleLogin,
+        style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
       ),
     );
   }

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 import '../components/gradient_button.dart';
 
 mixin FormProgressWizard {
@@ -41,9 +42,9 @@ mixin FormProgressWizard {
       );
     }
     if (isFinalStep) {
-      return const Text('Finalizar', style: ApplicationTypography.labelButtonText);
+      return Text('Finalizar', style: AppFonts.golosTextSemiBold(16, AppColors.white));
     }
-    return const Text('Continuar', style: ApplicationTypography.labelButtonText);
+    return Text('Continuar', style: AppFonts.golosTextSemiBold(16, AppColors.white));
   }
 
   void _onPressBackButton(BuildContext context) {
@@ -89,9 +90,9 @@ mixin FormProgressWizard {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: ApplicationColors.backgroundAppBarDefault,
-        title: const Text(
+        title: Text(
           'Cadastro',
-          style: ApplicationTypography.appbarTextDark,
+          style: AppFonts.golosTextMedium(17, AppColors.waterGrey03),
         ),
         centerTitle: true,
         elevation: 0,

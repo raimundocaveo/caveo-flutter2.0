@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/application_typography.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 
 class SkipButton extends StatelessWidget {
   final Function()? onPressed;
@@ -16,7 +17,7 @@ class SkipButton extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18.0)),
       ),
       onPressed: onPressed,
-      child: Text(label, style: ApplicationTypography.poppinsMedium(16, Colors.grey)),
+      child: Text(label, style: AppFonts.golosTextMedium(16, AppColors.grey)),
     );
   }
 }

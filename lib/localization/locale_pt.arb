@@ -349,8 +349,17 @@
 
   "myAccountEditInformationsInputTitle":"Editar Informações",
   "myAccountFederativeUnitInputLabel":"UF",
-  "myAccountCrmNumberInputError" : "O CRM deve ser de 4 a 6 Números"
+  "myAccountCrmNumberInputError" : "O CRM deve ser de 4 a 6 Números",
 
+  "continueButtonContinueInputTitle":"Continuar",
+  "continueButtonRegisterInputTitle":"Registrar",
 
+  "signInCancelInputTitle":" CANCELAR",
+  "signInIGetItInputTitle":" OK",  
 
-}
+  "signInRecoveryPasswordLabel":"Recuperar Senha",
+  "signInTypeYourEmailLabel":"Digite seu email",
+  "signInInvalidEmaiTitleError":"Email inválido",
+  "signInTypeEmailInputTitle":"Digite o email"
+
+  }

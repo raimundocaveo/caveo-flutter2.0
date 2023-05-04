@@ -8,8 +8,9 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
 import '../../features/home/home_factory.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 import '../../support/utils/constants.dart';
 import '../models/myself_model.dart';
 import '../providers/home_app_provider.dart';
@@ -95,12 +96,12 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       overflow: TextOverflow.ellipsis,
                       text: TextSpan(
                         children: <TextSpan>[
-                          const TextSpan(
+                          TextSpan(
                             text: 'Olá, ',
-                            style: ApplicationTypography.titleWelcome,
+                            style: AppFonts.golosTextRegular(20, AppColors.whiteAlpha),
                           ),
                           TextSpan(
-                            style: ApplicationTypography.titleName,
+                            style: AppFonts.golosTextSemiBold(20, AppColors.whiteAlpha),
                             text: StringUtils.getTheFirstTwoWordsOfASentence(data.name ?? '', 2),
                           ),
                         ],
@@ -112,7 +113,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                 ),
                 Text(
                   'CRM ${selectCrmNumber(data.crm ?? '')}',
-                  style: ApplicationTypography.titleCrm,
+                  style: AppFonts.golosTextRegular(13, AppColors.blueCircleAvatar),
                 ),
               ],
             ),
@@ -133,7 +134,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
             RichText(
               text: TextSpan(children: [
                 TextSpan(
-                  style: ApplicationTypography.titleName,
+                  style: AppFonts.golosTextSemiBold(20, AppColors.whiteAlpha),
                   text: StringUtils.getTheFirstTwoWordsOfASentence(widget.userName ?? '', 2),
                 )
               ]),
@@ -141,13 +142,13 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
             const SizedBox(height: 4),
             Text(
               'CRM ${selectCrmNumber(widget.crmNumber ?? '')}',
-              style: ApplicationTypography.subtitleHero,
+              style: AppFonts.golosTextRegular(13, AppColors.waterGrey02),
             ),
             const SizedBox(height: 4),
             _enterpriseCNPJWidget(widget.cnpjNumber ?? ''),
             Text(
               'v. $_versionNumber ',
-              style: ApplicationTypography.subtitle3,
+              style: AppFonts.golosTextRegular(12, AppColors.blueCircleAvatar),
             ),
           ],
         ),
@@ -168,7 +169,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
     return Text(
       StringUtils.formatCnpj(documentNumber),
-      style: ApplicationTypography.subtitleHero,
+      style: AppFonts.golosTextRegular(13, AppColors.waterGrey02),
     );
   }
 
@@ -201,7 +202,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
           context: context,
           builder: (_) {
             return AlertDialog(
-              title: const Text('Escolha uma opção', style: ApplicationTypography.titleLogin),
+              title: Text('Escolha uma opção', style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -211,10 +212,10 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       await _imageToBase64(image!);
                     },
                     child: Row(
-                      children: const [
-                        Icon(Icons.camera_alt),
-                        SizedBox(width: 10),
-                        Text('Câmera', style: ApplicationTypography.titleLogin),
+                      children: [
+                        const Icon(Icons.camera_alt),
+                        const SizedBox(width: 10),
+                        Text('Câmera', style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
                       ],
                     ),
                   ),
@@ -224,10 +225,10 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
                       await _imageToBase64(image!);
                     },
                     child: Row(
-                      children: const [
-                        Icon(Icons.photo_library_rounded),
-                        SizedBox(width: 10),
-                        Text('Galeria', style: ApplicationTypography.titleLogin),
+                      children: [
+                        const Icon(Icons.photo_library_rounded),
+                        const SizedBox(width: 10),
+                        Text('Galeria', style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
                       ],
                     ),
                   ),

@@ -14,6 +14,7 @@ class Constants {
   static const String passwordKeyStorage = 'password_storage';
 
   static const String plusSignalLabel = '+';
+  static const String smallerSignalLabel = '-';
 
   static const int firstItem = 1;
   static const int secondItem = 2;
