@@ -54,8 +54,11 @@ class DialogConfirmMessage extends StatelessWidget {
             const SizedBox(
               height: 5,
             ),
-            Text(subtitle ?? '',
-                style: AppFonts.golosTextMedium(14, AppColors.darkGrey02), textAlign: TextAlign.center),
+            Text(
+              subtitle ?? '',
+              textAlign: TextAlign.center,
+              style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+            ),
             Column(
               children: [
                 RoundedButton(label: textButtonConfirm ?? '', onPressed: onPressed),
