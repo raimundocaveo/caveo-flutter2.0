@@ -56,7 +56,7 @@ class CEPInfo extends Model {
 
   String toReadableAddress() {
     return "$cep - ${[
-      '${tipoLogradouro ?? 'Ausente'} ${nomeLogradouro ?? 'Ausente'}',
+      (nomeLogradouro ?? 'Ausente'),
       bairro ?? 'Ausente',
       nomeLocalidade ?? 'Ausente',
       uf ?? 'Ausente',
