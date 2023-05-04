@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 
 class MonthSelector extends StatelessWidget {
   final String monthName;
@@ -30,7 +31,7 @@ class MonthSelector extends StatelessWidget {
           Text(
             monthName,
             overflow: TextOverflow.ellipsis,
-            style: ApplicationTypography.poppinsMedium(10, ApplicationColors.white),
+            style: AppFonts.golosTextMedium(10, AppColors.white),
           ),
           const SizedBox(width: 8),
           Container(

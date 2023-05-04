@@ -5,7 +5,8 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../features/home/home_factory.dart';
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../components/cnpj_detalhes.dart';
 import '../../../components/skip_button.dart';
 import '../../../mixins/form_progress_wizard.dart';
@@ -388,9 +389,9 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
         actions: [
           TextButton(
             style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
-            child: const Text(
+            child: Text(
               'OK',
-              style: ApplicationTypography.labelLightButton,
+              style: AppFonts.golosTextSemiBold(14, AppColors.white),
             ),
             onPressed: () {
               Navigator.pop(context);

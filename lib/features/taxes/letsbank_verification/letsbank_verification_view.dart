@@ -8,8 +8,8 @@ import '../../../support/components/counterdown.dart';
 import '../../../support/components/default_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/placeholders/text_animation_placeholder.dart';
-import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
@@ -51,9 +51,9 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                   Text(
                     l10n.taxVerificationSmsMessage,
                     textAlign: TextAlign.center,
-                    style: ApplicationTypography.poppinsSemiBold(
+                    style: AppFonts.golosTextSemiBold(
                       18,
-                      ApplicationColors.darkGrey,
+                      AppColors.darkGrey,
                     ),
                   ),
                   const SizedBox(height: 40),
@@ -62,14 +62,14 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                     decoration: InputDecoration(
                       hintText: l10n.taxLetsbankCodeInputTitle,
                       errorText: viewModel.errorTextCode,
-                      errorStyle: ApplicationTypography.poppinsRegular(
+                      errorStyle: AppFonts.golosTextRegular(
                         14,
-                        ApplicationColors.lightRed,
+                        AppColors.lightRed,
                       ),
                     ),
-                    style: ApplicationTypography.poppinsRegular(
+                    style: AppFonts.golosTextRegular(
                       18,
-                      ApplicationColors.lightGrey02,
+                      AppColors.lightGrey02,
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -79,9 +79,9 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                         WidgetSpan(
                           child: Text(
                             l10n.taxCodeExpirationMessage,
-                            style: ApplicationTypography.poppinsRegular(
+                            style: AppFonts.golosTextRegular(
                               14,
-                              ApplicationColors.baseBlue01,
+                              AppColors.baseBlue01,
                             ),
                           ),
                         ),
@@ -91,9 +91,9 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                         WidgetSpan(
                           child: Text(
                             l10n.minutesLabel,
-                            style: ApplicationTypography.poppinsRegular(
+                            style: AppFonts.golosTextRegular(
                               14,
-                              ApplicationColors.baseBlue01,
+                              AppColors.baseBlue01,
                             ),
                           ),
                         ),

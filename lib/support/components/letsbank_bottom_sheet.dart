@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../shared/components/rounded_button.dart';
-import '../styles/application_typography.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 
 class LetsbankBottomSheet extends StatelessWidget {
   final String? iconPath;
@@ -40,13 +41,13 @@ class LetsbankBottomSheet extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: ApplicationTypography.poppinsMediumDarkGray(22),
+            style: AppFonts.golosTextMedium(22, AppColors.darkGrey),
           ),
           const SizedBox(height: 32),
           Text(
             message,
             textAlign: TextAlign.center,
-            style: ApplicationTypography.poppinsMediumLightGray02(18),
+            style: AppFonts.golosTextMedium(18, AppColors.lightGrey02),
           ),
           const SizedBox(height: 32),
           const Spacer(),

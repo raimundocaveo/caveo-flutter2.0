@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/application_typography.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 
 class TipoButton extends StatelessWidget {
   final String? descricao;
@@ -59,7 +60,7 @@ class TipoButton extends StatelessWidget {
   Padding _buildDescription(String descricao, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(descricao, style: ApplicationTypography.cardButtonLabelText),
+      child: Text(descricao, style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03)),
     );
   }
 

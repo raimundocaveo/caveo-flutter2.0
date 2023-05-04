@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/card_button.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 
 abstract class InvoiceItemViewModelProtocol {
   String get monthAbbr;
@@ -23,14 +24,14 @@ class InvoiceItemView extends StatelessWidget {
     return CardButton(
       icon: Text(
         viewModel.monthAbbr,
-        style: ApplicationTypography.mesIcon,
+        style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue02),
       ),
       labelText: viewModel.monthAndYearLabel,
       trailing: Row(
         children: [
           Text(
             viewModel.invoiceValue,
-            style: ApplicationTypography.segoeBold(16, ApplicationColors.baseBlue02),
+            style: AppFonts.golosTextBold(16, AppColors.baseBlue02),
           ),
           const Icon(
             Icons.chevron_right,

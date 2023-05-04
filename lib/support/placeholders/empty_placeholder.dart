@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../styles/application_typography.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../utils/constants.dart';
 
 class EmptyPlaceholder extends StatelessWidget {
@@ -22,7 +23,7 @@ class EmptyPlaceholder extends StatelessWidget {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: ApplicationTypography.label6sp,
+            style: AppFonts.golosTextRegular(16, AppColors.lightGrey01),
           ),
         ],
       ),

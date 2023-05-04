@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 import '../utils/localize.dart';
 
 class DefaultDialog extends StatelessWidget {
@@ -20,7 +21,7 @@ class DefaultDialog extends StatelessWidget {
     return Text(
       content,
       textAlign: TextAlign.justify,
-      style: ApplicationTypography.poppinsRegularDarkGray(16),
+      style: AppFonts.golosTextRegular(16, AppColors.darkGrey),
     );
   }
 
@@ -52,10 +53,7 @@ class DefaultDialog extends StatelessWidget {
                   child: Center(
                     child: Text(
                       Localize.instance.l10n.closeLabel,
-                      style: ApplicationTypography.segoeRegularShadow(
-                        18,
-                        ApplicationColors.white,
-                      ),
+                      style: AppFonts.golosTextRegular(18, AppColors.white),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -73,7 +71,7 @@ class DefaultDialog extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             headTitle,
-            style: ApplicationTypography.poppinsMediumDarkGray(18),
+            style: AppFonts.golosTextMedium(18, AppColors.darkGrey),
           ),
           const SizedBox(height: 16),
           const Divider(color: ApplicationColors.lightGrey01),

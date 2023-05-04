@@ -10,8 +10,9 @@ import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/components/copy_code_area.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
@@ -81,7 +82,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
       );
     }
 
-    return Text(l10n.taxPayLetsbankLabel, style: ApplicationTypography.segoeRegularWhite(17));
+    return Text(l10n.taxPayLetsbankLabel, style: AppFonts.golosTextRegular(17, AppColors.white));
   }
 
   Widget get _ticketDownload {
@@ -183,13 +184,13 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
               ),
               Text(
                 l10n.value,
-                style: ApplicationTypography.labelReviews,
+                style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
               ),
             ],
           ),
           Text(
             viewModel.price,
-            style: ApplicationTypography.labelDestaqueValor,
+            style: AppFonts.golosTextSemiBold(17, AppColors.baseBlue02),
           ),
         ],
       ),
@@ -199,7 +200,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
   Widget _buildBillTicketLine() {
     return Text(
       viewModel.billCode,
-      style: ApplicationTypography.labelReviewResult,
+      style: AppFonts.golosTextMedium(14, AppColors.waterGrey03),
     );
   }
 
@@ -219,7 +220,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
               const SizedBox(width: 8),
               Text(
                 l10n.ticketCode,
-                style: ApplicationTypography.labelReviews,
+                style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
               ),
             ],
           ),
@@ -242,7 +243,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
           const SizedBox(width: 8),
           Text(
             l10n.payment,
-            style: ApplicationTypography.labelReviews,
+            style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
           ),
           const Spacer(),
           Container(
@@ -253,7 +254,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
             ),
             child: Text(
               viewModel.statusName,
-              style: ApplicationTypography.segoeRegularWhite(13),
+              style: AppFonts.golosTextRegular(13, AppColors.white),
             ),
           )
         ],
@@ -291,12 +292,12 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
       ),
     );
 
-    final titleWidget = Text(title ?? '', style: ApplicationTypography.labelReviews);
+    final titleWidget = Text(title ?? '', style: AppFonts.golosTextMedium(14, AppColors.darkGrey02));
 
     final valueWidget = Text(
       value ?? '',
       textAlign: TextAlign.end,
-      style: ApplicationTypography.labelReviewResult,
+      style: AppFonts.golosTextMedium(14, AppColors.waterGrey03),
     );
 
     children.add(

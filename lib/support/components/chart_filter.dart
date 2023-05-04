@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../extensions/date_time_formatter.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 import '../utils/localize.dart';
 import 'date_selector.dart';
 import 'outlined_filter_button.dart';
@@ -37,7 +38,7 @@ class _ChartFilterState extends State<ChartFilter> {
               alignment: Alignment.topLeft,
               child: Text(
                 l10n.chartFilterPeriodLabel,
-                style: ApplicationTypography.poppinsMediumDarkGray(18),
+                style: AppFonts.golosTextMedium(18, AppColors.darkGrey),
               ),
             ),
             const SizedBox(height: 8),
@@ -68,7 +69,7 @@ class _ChartFilterState extends State<ChartFilter> {
             const SizedBox(height: 20),
             Text(
               l10n.chartFilterSpecificPeriodLabel,
-              style: ApplicationTypography.poppinsMedium(12, ApplicationColors.grey),
+              style: AppFonts.golosTextMedium(12, AppColors.grey),
             ),
             const SizedBox(height: 12),
             Row(
@@ -107,7 +108,7 @@ class _ChartFilterState extends State<ChartFilter> {
                       child: Center(
                         child: Text(
                           l10n.chartFilterCancelLabel,
-                          style: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightGrey02),
+                          style: AppFonts.golosTextMedium(14, AppColors.lightGrey02),
                         ),
                       ),
                     ),
@@ -126,7 +127,7 @@ class _ChartFilterState extends State<ChartFilter> {
                       child: Center(
                         child: Text(
                           l10n.chartFilterApplyLabel,
-                          style: ApplicationTypography.poppinsMedium(14, ApplicationColors.white),
+                          style: AppFonts.golosTextMedium(14, AppColors.white),
                         ),
                       ),
                     ),

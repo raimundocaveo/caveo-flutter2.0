@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../support/components/default_scroll_view.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 
 class OnboardingContent extends StatelessWidget {
   final String imagePath;
@@ -32,14 +33,14 @@ class OnboardingContent extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: ApplicationTypography.titleLogin.copyWith(fontSize: 20),
+                  style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
                 Text(
                   description,
                   textAlign: TextAlign.center,
-                  style: ApplicationTypography.labelReviews,
+                  style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
                 ),
               ],
             ),

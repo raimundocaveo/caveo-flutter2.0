@@ -4,8 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../shared/components/gradient_button.dart';
 import '../../../shared/utils/gradients.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
@@ -50,17 +51,17 @@ class DocumentSendView extends StatelessWidget {
                         const SizedBox(height: 32),
                         Text(
                           l10n.helloSendDocumentLabel(viewModel.username),
-                          style: ApplicationTypography.poppinsSemiBold(
+                          style: AppFonts.golosTextSemiBold(
                             24,
-                            ApplicationColors.white,
+                            AppColors.white,
                           ),
                         ),
                         const SizedBox(height: 20),
                         Text(
                           l10n.sendDocumentVerificationMessage,
-                          style: ApplicationTypography.poppinsSemiBold(
+                          style: AppFonts.golosTextSemiBold(
                             16,
-                            ApplicationColors.blueCircleAvatar,
+                            AppColors.blueCircleAvatar,
                           ),
                         ),
                         const SizedBox(height: 80),
@@ -106,7 +107,7 @@ class DocumentSendView extends StatelessWidget {
       );
     }
 
-    return Text(label, style: ApplicationTypography.poppinsSemiBold(18, textColor));
+    return Text(label, style: AppFonts.golosTextSemiBold(18, textColor));
   }
 
   Widget _continueProgressForm() {

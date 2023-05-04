@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/localize.dart';
 
 class FormTextField extends StatelessWidget {
@@ -41,8 +42,8 @@ class FormTextField extends StatelessWidget {
         ),
         hintText: hintText ?? Localize.instance.l10n.informHereInputHint,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(4)),
-        hintStyle: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightGrey),
-        errorStyle: ApplicationTypography.poppinsMedium(14, ApplicationColors.lightRed),
+        hintStyle: AppFonts.golosTextMedium(14, AppColors.lightGrey),
+        errorStyle: AppFonts.golosTextMedium(14, AppColors.lightRed),
         errorText: errorText,
       ),
     );

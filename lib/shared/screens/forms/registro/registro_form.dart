@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../components/terms_of_use_page.dart';
 import '../../../mixins/form_progress_wizard.dart';
 import '../../../models/usuario_model.dart';
@@ -15,6 +16,8 @@ import '../../../utils/validators.dart';
 import 'registro_sucesso.dart';
 
 class RegistroForm extends StatefulWidget {
+  const RegistroForm({super.key});
+
   @override
   _RegistroFormState createState() => _RegistroFormState();
 }
@@ -237,7 +240,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
           }
         },
         controller: textEditingController,
-        style: ApplicationTypography.labelTextinput,
+        style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
         cursorColor: Theme.of(context).primaryColor,
         decoration: InputDecoration(
           contentPadding: const EdgeInsets.only(top: -5),
@@ -248,10 +251,10 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
             borderSide: BorderSide(color: Color(0xff999999)),
           ),
           errorBorder: UnderlineInputBorder(
-            borderSide: BorderSide(color: Theme.of(context).errorColor),
+            borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
           ),
           focusedErrorBorder: UnderlineInputBorder(
-            borderSide: BorderSide(color: Theme.of(context).errorColor),
+            borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
           ),
           hintText: 'seuemail@email.com',
           labelText: '',
@@ -278,12 +281,12 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
                 RichText(
                   text: TextSpan(
                     children: [
-                      const TextSpan(
-                        style: ApplicationTypography.labelTerms,
+                      TextSpan(
+                        style: AppFonts.golosTextRegular(15, AppColors.darkGrey),
                         text: 'Li e aceito os ',
                       ),
                       TextSpan(
-                          style: ApplicationTypography.labelDestaque,
+                          style: AppFonts.golosTextSemiBold(16, AppColors.baseBlue01),
                           text: 'termos de uso',
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
@@ -301,7 +304,7 @@ class _RegistroFormState extends State<RegistroForm> with TickerProviderStateMix
                 child: Text(
                   state.errorText ?? '',
                   textAlign: TextAlign.left,
-                  style: ApplicationTypography.errorStyle,
+                  style: AppFonts.golosTextMedium(14, AppColors.red),
                 ),
               ),
             ),

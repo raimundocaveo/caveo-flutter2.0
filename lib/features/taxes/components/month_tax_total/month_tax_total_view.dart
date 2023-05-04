@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../support/styles/application_typography.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 
 abstract class MonthTaxTotalViewModelProtocol {
   String get cents;
@@ -30,21 +31,21 @@ class MonthTaxTotalView<ViewModel extends MonthTaxTotalViewModelProtocol> extend
             text: TextSpan(children: [
               TextSpan(
                 text: viewModel.currency,
-                style: ApplicationTypography.segoeSemiBold(10, color),
+                style: AppFonts.golosTextSemiBold(10, color),
               ),
               TextSpan(
                 text: viewModel.value,
-                style: ApplicationTypography.segoeSemiBold(16, color),
+                style: AppFonts.golosTextSemiBold(16, color),
               ),
               TextSpan(
                 text: viewModel.cents,
-                style: ApplicationTypography.segoeSemiBold(10, color),
+                style: AppFonts.golosTextSemiBold(10, color),
               ),
             ]),
           ),
           Text(
             label,
-            style: ApplicationTypography.segoeRegularLightGray01(13),
+            style: AppFonts.golosTextRegular(13, AppColors.lightGrey01),
           ),
         ],
       ),

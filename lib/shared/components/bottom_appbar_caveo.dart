@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../features/monthly_report/monthly_report_factory.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 import '../../support/utils/event_trigger.dart';
 import '../../support/utils/subscription_manage.dart';
 import '../icons/caveo_icons_icons.dart';
@@ -43,21 +44,21 @@ class BottomAppBarCaveo extends StatelessWidget {
                     Container(
                         padding: const EdgeInsets.only(top: 8.0),
                         width: 64.0,
-                        child: const Text(
+                        child: Text(
                           'Início',
                           textAlign: TextAlign.center,
-                          style: ApplicationTypography.labelBottomBar,
+                          style: AppFonts.golosTextRegular(13, AppColors.blueGrey),
                         ))
                   ],
                 ),
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.only(bottom: 12.0),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12.0),
               child: Text(
                 'Atalho',
                 textAlign: TextAlign.center,
-                style: ApplicationTypography.labelBottomBar,
+                style: AppFonts.golosTextRegular(13, AppColors.blueGrey),
               ),
             ),
             MaterialButton(
@@ -82,9 +83,9 @@ class BottomAppBarCaveo extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.only(top: 8.0),
                       width: 64.0,
-                      child: const Text(
+                      child: Text(
                         'Relatórios',
-                        style: ApplicationTypography.labelBottomBar,
+                        style: AppFonts.golosTextRegular(13, AppColors.blueGrey),
                         textAlign: TextAlign.center,
                       ),
                     )

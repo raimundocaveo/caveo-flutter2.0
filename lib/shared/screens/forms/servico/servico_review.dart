@@ -8,8 +8,9 @@ import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
 import '../../../../support/enums/nav_client_flow.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
@@ -329,7 +330,7 @@ class ServicoReviewState extends State<ServicoReview> {
         padding: const EdgeInsets.all(5.0),
         child: Text(
           _serviceCompletionStatusMessage,
-          style: ApplicationTypography.segoeSemiBoldWhite(16),
+          style: AppFonts.golosTextMedium(16, AppColors.white),
         ),
       ),
     );

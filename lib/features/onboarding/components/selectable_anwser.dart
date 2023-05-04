@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 
 class SelectableAnwser extends StatelessWidget {
   final String label;
@@ -38,9 +39,9 @@ class SelectableAnwser extends StatelessWidget {
               flex: 5,
               child: Text(
                 label,
-                style: ApplicationTypography.poppinsMedium(
+                style: AppFonts.golosTextMedium(
                   14,
-                  ApplicationColors.darkGrey,
+                  AppColors.darkGrey,
                 ),
               ),
             ),

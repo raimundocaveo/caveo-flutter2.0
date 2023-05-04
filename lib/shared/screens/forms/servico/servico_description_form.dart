@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-import '../../../../support/styles/application_typography.dart';
 import '../../../../support/styles/decorations/input_decoration_forms.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
@@ -75,7 +76,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                           const SizedBox(width: 8.0),
                           Text(
                             DateFormatUtils.dMMMY(widget.servico!.data!) ?? '',
-                            style: ApplicationTypography.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
+                            style: AppFonts.golosTextRegular(15, AppColors.baseBlue02),
                           )
                         ],
                       ),
@@ -96,7 +97,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                               const SizedBox(width: 8),
                               Text(
                                 widget.servico!.tipo!.description!,
-                                style: ApplicationTypography.labelTerms.copyWith(color: ApplicationColors.baseBlue02),
+                                style: AppFonts.golosTextRegular(15, AppColors.baseBlue02),
                               ),
                             ],
                           ),
@@ -111,14 +112,14 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                       const SizedBox(width: 4),
                       Text(
                         StringUtils.getTheFirstTwoWordsOfASentence(widget.servico!.cliente!.name!, 2),
-                        style: ApplicationTypography.subtitle2,
+                        style: AppFonts.golosTextRegular(15, AppColors.waterGrey03),
                       ),
                       const SizedBox(width: 12),
                       Flexible(
                         child: Text(
                           widget.servico!.descricao ?? '',
                           overflow: TextOverflow.ellipsis,
-                          style: ApplicationTypography.label,
+                          style: AppFonts.golosTextRegular(13, AppColors.lightGrey01),
                         ),
                       ),
                     ],
@@ -132,7 +133,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                 padding: const EdgeInsets.symmetric(horizontal: 14.0),
                 child: TextFormField(
                   controller: fieldController,
-                  style: ApplicationTypography.labelTextinput,
+                  style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
                   cursorColor: ApplicationColors.baseBlue01,
                   decoration: InputDecorationForms.inputDecorationUnderline,
                   textInputAction: TextInputAction.done,

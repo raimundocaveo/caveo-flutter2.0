@@ -6,7 +6,8 @@ import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/input.dart';
 import '../../../shared/utils/validators.dart';
 import '../../../support/extensions/dialog_extension.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../home/home_factory.dart';
@@ -119,7 +120,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
         return Form(
           key: recoveryFormKey,
           child: AlertDialog(
-            title: const Text('Recuperar senha', style: ApplicationTypography.titleLogin),
+            title: Text(l10n.signInRecoveryPasswordLabel, style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -128,14 +129,14 @@ class _SignInViewControllerState extends State<SignInViewController> {
                   onCleared: () {
                     recoveryTextController.clear();
                   },
-                  labelText: 'Digite seu email',
+                  labelText: l10n.signInTypeYourEmailLabel,
                   controller: recoveryTextController,
                   validator: (String? value) {
                     if (value!.isEmpty) {
-                      return 'Digite o email';
+                      return l10n.signInTypeEmailInputTitle;
                     }
                     if (!Validator.isEmail(value.trim())) {
-                      return 'Email inválido';
+                      return l10n.signInInvalidEmaiTitleError;
                     }
                   },
                 )
@@ -144,14 +145,14 @@ class _SignInViewControllerState extends State<SignInViewController> {
             actions: <Widget>[
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
-                child: const Text('CANCELAR', style: ApplicationTypography.cardButtonLabelText),
+                child: Text(l10n.signInCancelInputTitle, style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03)),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
-                child: const Text('OK', style: ApplicationTypography.labelTextinput),
+                child: Text(l10n.signInIGetItInputTitle, style: AppFonts.golosTextRegular(18, AppColors.waterGrey03)),
                 onPressed: () {
                   if (recoveryFormKey.currentState?.validate() == true) {
                     final authService = Provider.of<AuthService>(context, listen: false);

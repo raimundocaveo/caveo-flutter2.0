@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/styles/application_typography.dart';
 
 class GradientButton extends StatelessWidget {
   final bool flat;
@@ -43,7 +44,7 @@ class GradientButton extends StatelessWidget {
             child: TextButton(
               style: TextButton.styleFrom(
                 foregroundColor: Colors.black,
-                textStyle: ApplicationTypography.labelLightButton,
+                textStyle: AppFonts.golosTextSemiBold(14, AppColors.white),
                 shape: RoundedRectangleBorder(
                   borderRadius: borderRadius ?? BorderRadius.circular(0.0),
                 ),

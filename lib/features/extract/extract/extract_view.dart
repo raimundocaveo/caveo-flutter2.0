@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
-import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
 import '../componets/data_bank.dart';
@@ -62,7 +62,7 @@ class ExtractView extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               l10n.waiting,
-              style: ApplicationTypography.poppinsSemiBold(16, ApplicationColors.darkGrey),
+              style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
             ).placeholder(isLoading: viewModel.isLoading),
           ],
         ),
@@ -123,7 +123,7 @@ class ExtractView extends StatelessWidget {
                       Center(
                         child: Text(
                           l10n.lastTransactionsTitle.toUpperCase(),
-                          style: ApplicationTypography.poppinsSemiBold(18, ApplicationColors.baseBlue01),
+                          style: AppFonts.golosTextSemiBold(18, AppColors.baseBlue01),
                         ).placeholder(isLoading: viewModel.isLoading),
                       ),
                       const SizedBox(height: 20),
@@ -144,9 +144,9 @@ class ExtractView extends StatelessWidget {
                       const SizedBox(height: 20),
                       Text(
                         l10n.extractAccomplishedTitle,
-                        style: ApplicationTypography.poppinsSemiBold(
+                        style: AppFonts.golosTextSemiBold(
                           16,
-                          ApplicationColors.darkGrey,
+                          AppColors.darkGrey,
                         ),
                       ).placeholder(isLoading: viewModel.isLoading),
                     ],

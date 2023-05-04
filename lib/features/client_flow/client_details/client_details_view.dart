@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/models/cliente_model.dart';
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/client_info/client_info_view.dart';
@@ -43,11 +44,11 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
             return [
               PopupMenuItem(
                 value: Constants.firstItem,
-                child: Text(l10n.editInputTitle, style: ApplicationTypography.poppinsRegularDarkGray(14)),
+                child: Text(l10n.editInputTitle, style: AppFonts.golosTextRegular(14, AppColors.darkGrey)),
               ),
               PopupMenuItem(
                 value: Constants.secondItem,
-                child: Text(l10n.deleteLabel, style: ApplicationTypography.poppinsRegularRed(14)),
+                child: Text(l10n.deleteLabel, style: AppFonts.golosTextRegular(14, AppColors.lightRed)),
               ),
             ];
           },

@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../shared/utils/input.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../styles/application_typography.dart';
 import '../utils/constants.dart';
 import '../utils/localize.dart';
 
@@ -56,25 +57,21 @@ class DetailsTextField extends StatelessWidget {
         initialValue: subtile,
         maxLines: maxLine,
         inputFormatters: inputFormatters,
-        style: ApplicationTypography.poppinsRegularDarkGray(16),
+        style: AppFonts.golosTextRegular(16, AppColors.darkGrey),
         decoration: InputDecoration(
           label: Text(title),
           errorText: errorText,
-          labelStyle: ApplicationTypography.poppinsMediumLightGray02(16),
+          labelStyle: AppFonts.golosTextMedium(16, AppColors.lightGrey02),
         ),
       );
     }
 
-    if (isDisabled) {
-      return Text(
-        subtile ?? '-',
-        style: ApplicationTypography.poppinsRegularDarkGray(16).copyWith(color: Colors.grey),
-      );
-    }
-
     return Text(
-      subtile ?? '-',
-      style: ApplicationTypography.poppinsRegularDarkGray(16),
+      subtile ?? Constants.smallerSignalLabel,
+      style: AppFonts.golosTextRegular(
+        16,
+        isDisabled ? AppColors.grey : AppColors.darkGrey,
+      ),
     );
   }
 
@@ -85,7 +82,7 @@ class DetailsTextField extends StatelessWidget {
       children: [
         Icon(icon, color: ApplicationColors.lightGrey),
         const SizedBox(width: 8),
-        Text(title, style: ApplicationTypography.poppinsMediumLightGray02(14))
+        Text(title, style: AppFonts.golosTextMedium(14, AppColors.lightGrey02))
       ],
     );
   }

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/application_typography.dart';
 import '../../../support/utils/constants.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
@@ -85,7 +86,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                               children: [
                                 Text(
                                   viewModel.title,
-                                  style: ApplicationTypography.segoeSemiBold(18, ApplicationColors.darkGrey),
+                                  style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
                                 ),
                                 const SizedBox(height: 20),
                                 _descriptionFieldWidget(),
@@ -134,7 +135,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
       children: [
         Text(
           viewModel.description,
-          style: ApplicationTypography.segoeSemiBold(14, ApplicationColors.grey),
+          style: AppFonts.golosTextSemiBold(14, AppColors.grey),
         ),
         const SizedBox(height: 36),
       ],
