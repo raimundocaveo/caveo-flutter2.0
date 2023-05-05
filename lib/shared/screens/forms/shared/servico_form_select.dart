@@ -41,9 +41,9 @@ class _ServicoFormSelectState extends State<ServicoFormSelect> {
 
   @override
   void initState() {
+    super.initState();
     final client = Provider.of<ApiClient>(context, listen: false);
     service = ServicoPorStatusService(client: client);
-    super.initState();
   }
 
   @override
