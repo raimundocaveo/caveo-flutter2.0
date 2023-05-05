@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -11,10 +12,13 @@ import '../components/document_listing.dart';
 
 abstract class WalletViewModelProtocol with ChangeNotifier {
   bool get isLoading;
+  bool get hasStatements;
   List<DocumentItemViewModelProtocol> get personalDocumentsViewModels;
   List<DocumentItemViewModelProtocol> get companyDocumentsViewModels;
+  List<DocumentItemViewModelProtocol> get statementDocumentsViewModels;
 
   void didTapAddDocument();
+  void didTapStatements();
 }
 
 class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWidget {
@@ -48,13 +52,20 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
                   DocumentSection(title: l10n.companyDocumentLabel),
                 ]),
               ),
-              _documentListWidget(viewModels: viewModel.companyDocumentsViewModels),
+              _documentListWidget(
+                l10n: l10n,
+                viewModels: viewModel.companyDocumentsViewModels,
+              ),
+              SliverToBoxAdapter(child: _statementSessionWidget(l10n: l10n)),
               SliverList(
                 delegate: SliverChildListDelegate([
                   DocumentSection(title: l10n.personalDocumentLabel),
                 ]),
               ),
-              _documentListWidget(viewModels: viewModel.personalDocumentsViewModels),
+              _documentListWidget(
+                l10n: l10n,
+                viewModels: viewModel.personalDocumentsViewModels,
+              ),
               const SliverToBoxAdapter(child: SizedBox(height: 90)),
             ],
           );
@@ -63,7 +74,29 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
     );
   }
 
-  Widget _documentListWidget({required List<DocumentItemViewModelProtocol> viewModels}) {
+  Widget _statementSessionWidget({required Localization l10n}) {
+    if (!viewModel.hasStatements) return const SizedBox.shrink();
+
+    return ListTile(
+      minLeadingWidth: 20,
+      onTap: viewModel.didTapStatements,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 26),
+      leading: const Icon(
+        Icons.folder,
+        size: 20,
+        color: ApplicationColors.blue,
+      ),
+      title: Text(
+        l10n.walletStatementLabel,
+        style: AppFonts.golosTextRegular(
+          14,
+          ApplicationColors.grey,
+        ),
+      ),
+    );
+  }
+
+  Widget _documentListWidget({required List<DocumentItemViewModelProtocol> viewModels, required Localization l10n}) {
     if (viewModels.isEmpty) {
       return SliverList(
         delegate: SliverChildListDelegate([
@@ -71,7 +104,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Text(
-                Localize.instance.l10n.emptyLabel,
+                l10n.emptyLabel,
                 style: AppFonts.golosTextMedium(
                   16,
                   AppColors.black66,

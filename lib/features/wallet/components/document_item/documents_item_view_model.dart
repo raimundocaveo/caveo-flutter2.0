@@ -1,3 +1,4 @@
+import '../../../../support/enums/document_subtype.dart';
 import '../../../../support/utils/constants.dart';
 import '../../models/wallet_document.dart';
 import 'document_item_view.dart';
@@ -19,6 +20,9 @@ class DocumentItemViewModel extends DocumentItemViewModelProtocol {
 
   @override
   String get title => '${document.title}.$_fileExtension';
+
+  @override
+  bool get hasPopupMenuButton => document.subtype != DocumentSubtype.statements;
 
   @override
   String get iconPath {

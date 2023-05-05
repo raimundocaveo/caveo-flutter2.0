@@ -1,8 +1,12 @@
+import '../../../support/enums/document_subtype.dart';
+import '../../../support/enums/document_type.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/download_file.dart';
 import '../components/document_item/document_item_view.dart';
 import '../components/document_item/documents_item_view_model.dart';
+import '../models/business_documents.dart';
 import '../models/document_arguments.dart';
+import '../models/personal_documents.dart';
 import '../models/wallet_data.dart';
 import '../models/wallet_document.dart';
 import '../use_cases/delete_document_use_case.dart';
@@ -12,7 +16,10 @@ import 'wallet_view_controller.dart';
 
 class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDelegate {
   // Private Properties
-  WalletData? _documents;
+  WalletStruct? _walletStruct;
+  BusinessDocuments? _businessDocuments;
+  PersonalDocuments? _personalDocuments;
+
   bool _isLoading = false;
   bool _hasTemporaryLink = false;
 
@@ -39,8 +46,11 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   bool get isLoading => _isLoading;
 
   @override
+  bool get hasStatements => _businessDocuments?.statements.isNotEmpty ?? false;
+
+  @override
   List<DocumentItemViewModelProtocol> get companyDocumentsViewModels {
-    final viewModels = _documents?.companyDocuments.map((document) {
+    final viewModels = _businessDocuments?.documents.map((document) {
       return DocumentItemViewModel(
         document: document,
         documentItemViewModelDelegate: this,
@@ -52,7 +62,19 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
 
   @override
   List<DocumentItemViewModelProtocol> get personalDocumentsViewModels {
-    final viewModels = _documents?.personalDocuments.map((document) {
+    final viewModels = _personalDocuments?.documents.map((document) {
+      return DocumentItemViewModel(
+        document: document,
+        documentItemViewModelDelegate: this,
+      );
+    }).toList();
+
+    return viewModels ?? [];
+  }
+
+  @override
+  List<DocumentItemViewModelProtocol> get statementDocumentsViewModels {
+    final viewModels = _businessDocuments?.statements.map((document) {
       return DocumentItemViewModel(
         document: document,
         documentItemViewModelDelegate: this,
@@ -68,8 +90,11 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
     _changeLoadingStatus(true);
     getDocumentUseCase.execute(
       enterpriseId: enterpriseId,
-      success: (documents) {
-        _documents = documents;
+      success: (wallet) {
+        _walletStruct = wallet;
+
+        _businessDocuments = _walletStruct?.business;
+        _personalDocuments = _walletStruct?.personal;
         _changeLoadingStatus(false);
       },
       failure: (error) {
@@ -83,7 +108,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   void didTapAddDocument() {
     final arguments = DocumentArguments(
       enterpriseId: enterpriseId,
-      limitSizeDocument: _documents?.limitSizeDocument ?? Constants.maxBytesLenghtFile,
+      limitSizeDocument: _walletStruct?.limitSizeDocument ?? Constants.maxBytesLenghtFile,
     );
 
     onTapAddDocument?.call(arguments);
@@ -103,15 +128,23 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   }
 
   @override
+  void didTapStatements() {
+    onTapStatements?.call(statementDocumentsViewModels);
+  }
+
+  @override
   void deleteDocument() {
     deleteDocumentUseCase.execute(
       documentId: _currentDocument.id.toString(),
       success: () {
         if (_currentDocument.type == DocumentType.personal) {
-          _documents?.personalDocuments.remove(_currentDocument);
+          _personalDocuments?.documents.remove(_currentDocument);
+        } else if (_currentDocument.subtype == DocumentSubtype.statements) {
+          _businessDocuments?.statements.remove(_currentDocument);
         } else {
-          _documents?.companyDocuments.remove(_currentDocument);
+          _businessDocuments?.documents.remove(_currentDocument);
         }
+
         notifyListeners();
       },
       failure: (error) {},
@@ -126,9 +159,9 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   @override
   void includeNewDocument(WalletDocument document) {
     if (document.type == DocumentType.personal) {
-      _documents?.personalDocuments.add(document);
+      _personalDocuments?.documents.add(document);
     } else {
-      _documents?.companyDocuments.add(document);
+      _businessDocuments?.documents.add(document);
     }
     notifyListeners();
   }
@@ -152,15 +185,19 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
 
   void _updateDocumentLink(String newLink) {
     if (_currentDocument.type == DocumentType.personal) {
-      final index = _documents?.personalDocuments.indexOf(_currentDocument) ?? 0;
+      final index = _personalDocuments?.documents.indexOf(_currentDocument) ?? 0;
 
-      _documents?.personalDocuments.elementAt(index).link = newLink;
+      _personalDocuments?.documents.elementAt(index).link = newLink;
     }
 
     if (_currentDocument.type == DocumentType.company) {
-      final index = _documents?.companyDocuments.indexOf(_currentDocument) ?? 0;
-
-      _documents?.companyDocuments.elementAt(index).link = newLink;
+      if (_currentDocument.subtype == DocumentSubtype.statements) {
+        final index = _businessDocuments?.statements.indexOf(_currentDocument) ?? 0;
+        _businessDocuments?.statements.elementAt(index).link = newLink;
+      } else {
+        final index = _businessDocuments?.documents.indexOf(_currentDocument) ?? 0;
+        _businessDocuments?.documents.elementAt(index).link = newLink;
+      }
     }
   }
 
