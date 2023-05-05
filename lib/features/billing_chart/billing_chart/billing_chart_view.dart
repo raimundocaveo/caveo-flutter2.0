@@ -1,6 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../models/graphic.dart';
 import '../../../support/components/legend.dart';
@@ -111,25 +110,22 @@ class BillingChartView extends StatelessWidget {
                     onTap: viewModel.didTapDataPicker,
                     child: Container(
                       height: 30,
-                      width: 96,
+                      width: 80,
                       decoration: BoxDecoration(
                         color: ApplicationColors.grey.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(28),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Icon(
-                              FontAwesomeIcons.calendar,
-                              color: ApplicationColors.lightGrey.withOpacity(0.7),
-                              size: 16,
-                            ),
+                            const SvgViewer(assetPath: Constants.icCalendarPath),
                             const SizedBox(width: 8),
                             Text(
                               l10n.homeViewPeriodChartLabel,
-                              style: AppFonts.golosTextMedium(10, AppColors.lightGrey),
+                              overflow: TextOverflow.ellipsis,
+                              style: AppFonts.golosTextRegular(10, AppColors.lightGrey),
                             ),
                           ],
                         ),
