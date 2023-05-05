@@ -24,7 +24,6 @@ class UserSession {
       'token': token,
       'userId': userId,
       'avatar': avatar,
-      'resetPassword': resetPassword,
     };
   }
 }

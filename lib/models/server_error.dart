@@ -53,7 +53,7 @@ extension DioErrorExtension on DioError {
 
   void _checkUserNeedsAuthentication(String error) {
     if (response?.statusCode == 401) {
-      SessionManager.instance.expireSession(error: error);
+      SessionManager.instance.removeSession();
     }
   }
 }
