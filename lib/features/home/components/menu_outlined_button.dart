@@ -45,7 +45,7 @@ class MenuOutlinedButton extends StatelessWidget {
                   ),
                   Text(
                     label,
-                    style: AppFonts.golosTextSemiBold(12, AppColors.white),
+                    style: AppFonts.golosTextMedium(12, AppColors.white),
                   )
                 ],
               ),
