@@ -72,16 +72,18 @@ class Cliente extends Pessoa {
 
   void importCNPJResult(CNPJInfo info) {
     name = info.nome;
+    city = info.municipio;
+    uf = info.uf;
     commercialName = info.fantasia;
   }
 
   void importCEPResult(CEPInfo info) {
     municipalIbgeCode = info.codigoIbge;
-    neighborhood = info.bairro ?? 'Ausente';
-    city = info.nomeLocalidade ?? 'Ausente';
-    street = info.nomeLogradouro ?? 'Ausente';
-    uf = info.uf ?? 'Ausente';
-    cep = info.cep ?? 'Ausente';
+    neighborhood = info.bairro ?? '';
+    city = info.nomeLocalidade ?? '';
+    street = info.nomeLogradouro ?? '';
+    uf = info.uf ?? '';
+    cep = info.cep ?? '';
   }
 
   String address() {
