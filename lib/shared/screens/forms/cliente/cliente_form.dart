@@ -239,9 +239,22 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         try {
           if (cnpjInfo.cep!.isNotEmpty) {
             final responseCep = await toolService.consultarCEP(cnpjInfo.cep!);
-            setState(() {
-              cepInfo = responseCep;
-            });
+
+            if (responseCep.cep == null) {
+              setState(() {
+                cepInfo = CEPInfo(
+                  cep: cnpjInfo.cep,
+                  bairro: cnpjInfo.bairro,
+                  uf: cnpjInfo.uf,
+                  nomeLocalidade: cnpjInfo.municipio,
+                  nomeLogradouro: cnpjInfo.logradouro,
+                );
+              });
+            } else {
+              setState(() {
+                cepInfo = responseCep;
+              });
+            }
           } else {
             cepRequired = true;
           }
@@ -381,7 +394,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           ),
           ClearableInput(
             labelText: '',
+            length: 10,
+            showMaxLimit: true,
             onCleared: numeroController.clear,
+            keyboardType: TextInputType.number,
             controller: numeroController,
             onSaved: (String? value) {
               setState(() {
@@ -397,8 +413,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
           ),
           ClearableInput(
-            onCleared: complementoController.clear,
             labelText: '',
+            length: 30,
+            showMaxLimit: true,
+            onCleared: complementoController.clear,
             controller: complementoController,
             onSaved: (String? value) async {
               setState(() {

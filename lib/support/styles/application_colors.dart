@@ -23,7 +23,7 @@ class ApplicationColors {
 
   static const Color yellow = Color.fromRGBO(255, 153, 0, 1);
 
-  static const Color green = Color.fromRGBO(100, 216, 116, 1);
+  static const Color green = Color.fromRGBO(89, 190, 114, 1);
 
   static const Color lightGreen = Color.fromRGBO(0, 255, 122, 1);
 

@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 1.26.2+65
+version: 1.26.3+67
 description: A new Flutter project.
 
 environment:
@@ -28,7 +28,7 @@ dependencies:
   # Cache
   local_auth: ^2.1.2
   shared_preferences: ^2.0.15
-  flutter_secure_storage: ^6.0.0
+  flutter_secure_storage: ^8.0.0
   # Utils
   pdfx: ^2.3.0
   intl: ^0.17.0
@@ -90,7 +90,7 @@ flutter:
       fonts:
         - asset: assets/fonts/caveo_icons.ttf
     - family: GolosText
-      fonts: 
+      fonts:
         - asset: assets/fonts/golos_text_regular.ttf
           weight: 400
         - asset: assets/fonts/golos_text_medium.ttf
@@ -98,4 +98,4 @@ flutter:
         - asset: assets/fonts/golos_text_semi_bold.ttf
           weight: 600
         - asset: assets/fonts/golos_text_bold.ttf
-          weight: 700   
+          weight: 700

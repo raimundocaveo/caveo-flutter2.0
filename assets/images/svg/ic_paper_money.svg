@@ -1,12 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="19.046" height="25" viewBox="0 0 19.046 25">
-  <g id="Group_42" data-name="Group 42" transform="translate(-1269.144 -4498.302)">
-    <g id="Group_41" data-name="Group 41">
-      <path id="Path_21" data-name="Path 21" d="M1277.438,4521.361H1271.9a2.252,2.252,0,0,1-2.256-2.255v-18.047a2.234,2.234,0,0,1,2.256-2.256h9.023l6.767,6.768v4.069" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
-      <path id="Path_22" data-name="Path 22" d="M1280.919,4498.8v6.767h6.768" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
-      <g id="Group_40" data-name="Group 40">
-        <path id="Path_23" data-name="Path 23" d="M1284.867,4512.463V4522.8" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
-        <path id="Path_24" data-name="Path 24" d="M1287.217,4514.343h-3.525a1.645,1.645,0,1,0,0,3.289h2.35a1.645,1.645,0,0,1,0,3.29h-3.995" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
-      </g>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="20.835" height="27.212" viewBox="0 0 20.835 27.212">
+  <g id="icon_notas_fiscais" data-name="icon_notas fiscais" transform="translate(-150.574 -600.069)">
+    <path id="Caminho_172" data-name="Caminho 172" d="M179.674,2725.549h-5.933a2.414,2.414,0,0,1-2.417-2.417V2703.8a2.392,2.392,0,0,1,2.417-2.416h9.667l7.251,7.25v4.359" transform="translate(-20 -2100.561)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Caminho_173" data-name="Caminho 173" d="M183.4,2701.38v7.25h7.251" transform="translate(-20 -2100.561)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Caminho_174" data-name="Caminho 174" d="M187.634,2716.016v11.076" transform="translate(-20 -2100.561)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Caminho_175" data-name="Caminho 175" d="M190.151,2718.03h-3.776a1.762,1.762,0,1,0,0,3.524h2.518a1.763,1.763,0,0,1,0,3.525h-4.28" transform="translate(-20 -2100.561)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
   </g>
 </svg>
