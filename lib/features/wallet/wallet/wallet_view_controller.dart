@@ -14,13 +14,14 @@ import 'wallet_view.dart';
 abstract class WalletProtocol extends WalletViewModelProtocol {
   void Function()? showLoadingFile;
   void Function()? onTapShareDrive;
-  void Function(List<DocumentItemViewModelProtocol> viewModels)? onTapStatements;
   void Function()? dismissLoadingFile;
   void Function()? onFailureOpenDocument;
-  void Function(DocumentArguments documentArguments)? onTapAddDocument;
   void Function(String error)? onFailureGetDocuments;
+  void Function(String error)? onFailureDeleteDocument;
   void Function(String error)? onFailureGetTemporaryLink;
   void Function(WalletDocument document)? onTapDeleteDocument;
+  void Function(DocumentArguments documentArguments)? onTapAddDocument;
+  void Function(List<DocumentItemViewModelProtocol> viewModels)? onTapStatements;
 
   void deleteDocument();
   void getDocuments();
@@ -61,6 +62,13 @@ class _WalletViewControllerState extends State<WalletViewController> {
     };
 
     widget.viewModel.onFailureGetTemporaryLink = (error) {
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.tryAgainLater,
+      );
+    };
+
+    widget.viewModel.onFailureDeleteDocument = (error) {
       showDefaultDialog(
         content: error,
         headTitle: l10n.tryAgainLater,
