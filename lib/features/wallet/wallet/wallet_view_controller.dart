@@ -68,7 +68,7 @@ class _WalletViewControllerState extends State<WalletViewController> {
     };
 
     widget.viewModel.onTapStatements = (viewModels) {
-      final arguments = WalletDirectoryArguments(pageTitle: l10n.walletStatementLabel, viewModels: viewModels);
+      final arguments = WalletDirectoryArguments(pageTitle: l10n.walletStatementLabel, itemViewModels: viewModels);
 
       Navigator.pushNamed(context, WalletFactory.walletDirectoryRoute, arguments: arguments);
     };

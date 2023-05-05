@@ -11,5 +11,5 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol {
   String get pageTitle => arguments.pageTitle;
 
   @override
-  List<DocumentItemViewModelProtocol> get documentsViewModels => arguments.viewModels;
+  List<DocumentItemViewModelProtocol> get documentsViewModels => arguments.itemViewModels;
 }
