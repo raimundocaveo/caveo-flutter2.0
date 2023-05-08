@@ -11,23 +11,26 @@ import '../components/document_listing.dart';
 
 abstract class WalletViewModelProtocol with ChangeNotifier {
   bool get isLoading;
+  bool get hasStatements;
   List<DocumentItemViewModelProtocol> get personalDocumentsViewModels;
   List<DocumentItemViewModelProtocol> get companyDocumentsViewModels;
+  List<DocumentItemViewModelProtocol> get statementDocumentsViewModels;
 
   void didTapAddDocument();
+  void refreshDocuments();
+  void didTapStatements();
 }
 
 class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
+  final _l10n = Localize.instance.l10n;
 
-  const WalletView({super.key, required this.viewModel});
+  WalletView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
-    final l10n = Localize.instance.l10n;
-
     return DefaultNewScaffold(
-      title: l10n.myFilesTitle,
+      title: _l10n.myFilesTitle,
       floatingActionButton: FloatingActionButton(
         backgroundColor: ApplicationColors.baseBlue01,
         onPressed: viewModel.didTapAddDocument,
@@ -41,45 +44,67 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
             return const LoadingPlaceholder();
           }
 
-          return CustomScrollView(
-            slivers: [
-              SliverList(
-                delegate: SliverChildListDelegate([
-                  DocumentSection(title: l10n.companyDocumentLabel),
-                ]),
-              ),
-              _documentListWidget(viewModels: viewModel.companyDocumentsViewModels),
-              SliverList(
-                delegate: SliverChildListDelegate([
-                  DocumentSection(title: l10n.personalDocumentLabel),
-                ]),
-              ),
-              _documentListWidget(viewModels: viewModel.personalDocumentsViewModels),
-              const SliverToBoxAdapter(child: SizedBox(height: 90)),
-            ],
+          return RefreshIndicator(
+            onRefresh: () async => viewModel.refreshDocuments(),
+            child: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: DocumentSection(title: _l10n.companyDocumentLabel),
+                ),
+                _documentListWidget(viewModels: viewModel.companyDocumentsViewModels),
+                SliverToBoxAdapter(child: _statementSessionWidget()),
+                SliverToBoxAdapter(
+                  child: DocumentSection(title: _l10n.personalDocumentLabel),
+                ),
+                _documentListWidget(viewModels: viewModel.personalDocumentsViewModels),
+                const SliverToBoxAdapter(child: SizedBox(height: 90)),
+              ],
+            ),
           );
         },
       ),
     );
   }
 
+  Widget _statementSessionWidget() {
+    if (!viewModel.hasStatements) return const SizedBox.shrink();
+
+    return ListTile(
+      minLeadingWidth: 20,
+      onTap: viewModel.didTapStatements,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 26),
+      leading: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: const [
+          Icon(
+            Icons.folder,
+            size: 20,
+            color: ApplicationColors.blue,
+          ),
+        ],
+      ),
+      title: Text(
+        _l10n.walletStatementLabel,
+        style: AppFonts.golosTextRegular(14, ApplicationColors.grey),
+      ),
+    );
+  }
+
   Widget _documentListWidget({required List<DocumentItemViewModelProtocol> viewModels}) {
     if (viewModels.isEmpty) {
-      return SliverList(
-        delegate: SliverChildListDelegate([
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                Localize.instance.l10n.emptyLabel,
-                style: AppFonts.golosTextMedium(
-                  16,
-                  AppColors.black66,
-                ),
+      return SliverToBoxAdapter(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(
+              _l10n.emptyLabel,
+              style: AppFonts.golosTextMedium(
+                16,
+                AppColors.black66,
               ),
             ),
           ),
-        ]),
+        ),
       );
     }
 

@@ -77,7 +77,12 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   String get crmNumber => _crmNumber;
 
   @override
-  String get crmState => _crmState;
+  String get crmState {
+    if (statesAcronym.contains(_crmState)) {
+      return _crmState;
+    }
+    return BrazilianStates.acre.stateAcronym;
+  }
 
   @override
   List<String> get statesAcronym => BrazilianStates.getStateAcronyms();
