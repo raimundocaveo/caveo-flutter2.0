@@ -29,7 +29,7 @@ class FerramentaService {
       final response = await client.getSimple(request);
       return CEPInfo.fromJson(response.data);
     } on Exception {
-      return CEPInfo(nome: 'Ausente', cep: 'xxxxx-xxx');
+      return CEPInfo();
     }
   }
 }

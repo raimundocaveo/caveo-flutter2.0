@@ -5,6 +5,7 @@ import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
 import '../utils/localize.dart';
+import 'default_scroll_view.dart';
 import 'terms_checkbox.dart';
 
 class PrivacyPolicy extends StatefulWidget {
@@ -34,46 +35,48 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
       height: 380,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            Icon(widget.icon, size: 80, color: ApplicationColors.baseBlue02),
-            const SizedBox(height: 8),
-            Text(
-              widget.title,
-              style: AppFonts.golosTextMedium(16, AppColors.darkGrey),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            TermsCheckbox(
-              title: l10n.readAndAgreeLabel,
-              subtitle: l10n.termsOfUseMessage,
-              onChange: _updateCheckboxTermsOfuse,
-              checkValue: checkboxTermsOfUse,
-            ),
-            TermsCheckbox(
-              title: l10n.readAndAgreeLabel,
-              subtitle: l10n.privacyPolicyLabel,
-              onChange: _updateCheckboxPrivacyPolicy,
-              checkValue: checkboxPrivacyPolicy,
-            ),
-            TermsCheckbox(
-              title: l10n.readAndAgreeLabel,
-              subtitle: l10n.contractTermLabel,
-              checkValue: checkboxContract,
-              onChange: _updateCheckboxContract,
-            ),
-            const SizedBox(height: 16),
-            SafeArea(
-              child: RoundedButton(
-                label: l10n.toAcceptLabel,
-                disabled: !_validateCheckBox(),
-                onPressed: () => Navigator.pop(context, true),
+        child: DefaultScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Icon(widget.icon, size: 80, color: ApplicationColors.baseBlue02),
+              const SizedBox(height: 8),
+              Text(
+                widget.title,
+                style: AppFonts.golosTextMedium(16, AppColors.darkGrey),
+                textAlign: TextAlign.center,
               ),
-            ),
-            const SizedBox(height: 8)
-          ],
+              const SizedBox(height: 8),
+              TermsCheckbox(
+                title: l10n.readAndAgreeLabel,
+                subtitle: l10n.termsOfUseMessage,
+                onChange: _updateCheckboxTermsOfuse,
+                checkValue: checkboxTermsOfUse,
+              ),
+              TermsCheckbox(
+                title: l10n.readAndAgreeLabel,
+                subtitle: l10n.privacyPolicyLabel,
+                onChange: _updateCheckboxPrivacyPolicy,
+                checkValue: checkboxPrivacyPolicy,
+              ),
+              TermsCheckbox(
+                title: l10n.readAndAgreeLabel,
+                subtitle: l10n.contractTermLabel,
+                checkValue: checkboxContract,
+                onChange: _updateCheckboxContract,
+              ),
+              const SizedBox(height: 16),
+              SafeArea(
+                child: RoundedButton(
+                  label: l10n.toAcceptLabel,
+                  disabled: !_validateCheckBox(),
+                  onPressed: () => Navigator.pop(context, true),
+                ),
+              ),
+              const SizedBox(height: 8)
+            ],
+          ),
         ),
       ),
     );

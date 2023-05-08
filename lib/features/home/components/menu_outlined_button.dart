@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
+import '../../../support/utils/svg_viewer.dart';
 
 class MenuOutlinedButton extends StatelessWidget {
   final String label;
@@ -31,8 +31,8 @@ class MenuOutlinedButton extends StatelessWidget {
             height: 112,
             margin: const EdgeInsets.only(right: 8, top: 8),
             decoration: BoxDecoration(
+              color: AppColors.green,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: ApplicationColors.lightGrey80),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -40,13 +40,12 @@ class MenuOutlinedButton extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  SvgPicture.asset(
-                    iconPath,
-                    color: ApplicationColors.baseBlue01,
+                  SvgViewer(
+                    assetPath: iconPath,
                   ),
                   Text(
                     label,
-                    style: AppFonts.golosTextSemiBold(12, AppColors.grey),
+                    style: AppFonts.golosTextMedium(12, AppColors.white),
                   )
                 ],
               ),

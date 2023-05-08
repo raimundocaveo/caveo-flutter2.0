@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="26.712" height="26.712" viewBox="0 0 26.712 26.712">
-  <g id="Group_257" data-name="Group 257" transform="translate(-284.164 -2700.88)">
-    <g id="Group_256" data-name="Group 256">
-      <path id="Path_176" data-name="Path 176" d="M297.521,2707.808v12.856" fill="none" stroke="#003894" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
-      <path id="Path_177" data-name="Path 177" d="M300.442,2710.146H296.06a2.045,2.045,0,1,0,0,4.09h2.921a2.045,2.045,0,1,1,0,4.091h-4.967" fill="none" stroke="#003894" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
-    </g>
-    <circle id="Ellipse_60" data-name="Ellipse 60" cx="12.856" cy="12.856" r="12.856" transform="translate(284.664 2701.38)" fill="none" stroke="#003894" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="27.212" height="27.212" viewBox="0 0 27.212 27.212">
+  <g id="icon_impostos" transform="translate(-263.914 -600.069)">
+    <path id="Caminho_176" data-name="Caminho 176" d="M297.521,2707.808v12.856" transform="translate(-20 -2100.561)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Caminho_177" data-name="Caminho 177" d="M300.442,2710.146H296.06a2.045,2.045,0,1,0,0,4.09h2.921a2.045,2.045,0,1,1,0,4.091h-4.967" transform="translate(-20 -2100.561)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle id="Elipse_60" data-name="Elipse 60" cx="12.856" cy="12.856" r="12.856" transform="translate(264.664 600.819)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
   </g>
 </svg>
