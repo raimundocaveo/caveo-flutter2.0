@@ -3,7 +3,7 @@ import '../../../models/server_error.dart';
 import '../models/wallet_data.dart';
 
 typedef Failure = void Function(ServerError error);
-typedef Success = void Function(WalletData walletData);
+typedef Success = void Function(WalletStruct walletData);
 
 abstract class GetDocumentsUseCaseProtocol {
   void execute({required String enterpriseId, Success? success, Failure? failure});
@@ -20,7 +20,7 @@ class GetDocumentsUseCase extends GetDocumentsUseCaseProtocol {
       enterpriseId: enterpriseId,
       success: (result) {
         try {
-          final documents = WalletData.fromMap(result);
+          final documents = WalletStruct.fromMap(result);
 
           success?.call(documents);
         } on Error catch (error) {

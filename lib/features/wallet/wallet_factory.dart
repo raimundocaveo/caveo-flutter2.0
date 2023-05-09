@@ -5,6 +5,7 @@ import '../../support/utils/document_picker.dart';
 import '../../support/utils/download_file.dart';
 import '../../support/utils/localize.dart';
 import 'models/document_arguments.dart';
+import 'models/wallet_directory_arguments.dart';
 import 'send_document/send_document_view_controller.dart';
 import 'send_document/send_document_view_model.dart';
 import 'use_cases/delete_document_use_case.dart';
@@ -13,9 +14,12 @@ import 'use_cases/get_link_temporary_use_case.dart';
 import 'use_cases/save_document_use_case.dart';
 import 'wallet/wallet_view_controller.dart';
 import 'wallet/wallet_view_model.dart';
+import 'wallet_directory/wallet_directory_view_controller.dart';
+import 'wallet_directory/wallet_directory_view_model.dart';
 
 class WalletFactory {
   static const String sendDocumentWalletRoute = '/send_document';
+  static const String walletDirectoryRoute = '/wallet_directory';
 
   static StatefulWidget wallet({required String enterpriseId}) {
     final routes = WalletRoutes();
@@ -32,6 +36,12 @@ class WalletFactory {
     );
 
     return WalletViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget walletDirectory({required WalletDirectoryArguments arguments}) {
+    final viewModel = WalletDirectoryViewModel(arguments: arguments);
+
+    return WalletDirectoryViewController(viewModel: viewModel);
   }
 
   static StatefulWidget sendDocument({required DocumentArguments arguments}) {

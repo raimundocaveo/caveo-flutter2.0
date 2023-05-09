@@ -1,0 +1,4 @@
+enum DocumentSubtype {
+  statements,
+  payslip;
+}
