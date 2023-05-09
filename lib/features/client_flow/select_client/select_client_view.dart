@@ -3,13 +3,12 @@ import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../shared/models/cliente_model.dart';
-import '../../../support/components/default_tab_bar.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/search_text_input.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/client_list/client_list_view.dart';
@@ -48,31 +47,33 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        flexibleSpace: Container(
-          decoration: BoxDecorationApp.baseGradientBackground,
-        ),
-        title: Text(
-          viewModel.appBarTitle,
-          style: AppFonts.golosTextMedium(18, AppColors.white),
-        ),
-        bottom: DefaultTabBar(
-          controller: tabController,
-          tabs: viewModel.personTypes,
-        ),
-      ),
+    return DefaultNewScaffold(
+      title: viewModel.appBarTitle,
+      // appBar: AppBar(
+      //   centerTitle: true,
+      //   flexibleSpace: Container(
+      //     decoration: BoxDecorationApp.baseGradientBackground,
+      //   ),
+      //   title: Text(
+      //     viewModel.appBarTitle,
+      //     style: AppFonts.golosTextMedium(18, AppColors.white),
+      //   ),
+      //   bottom: DefaultTabBar(
+      //     controller: tabController,
+      //     tabs: viewModel.personTypes,
+      //   ),
+      // ),
       floatingActionButton: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
           return FloatingActionButton(
-            backgroundColor: ApplicationColors.baseBlue01,
+            backgroundColor: ApplicationColors.blueHight,
             onPressed: viewModel.didTapAddClient,
             child: _icon,
           );
         },
       ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -94,7 +95,13 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
                 onChanged: viewModel.filter,
                 hintText: l10n.searchByNameInputHint,
               ),
-              const SizedBox(height: 16),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 30, 12, 12),
+                child: Text(
+                  'Pessoas jurídicas (1)',
+                  style: AppFonts.golosTextMedium(14, AppColors.grey),
+                ),
+              ),
               Expanded(
                 child: TabBarView(
                   controller: tabController,

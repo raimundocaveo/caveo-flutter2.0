@@ -30,7 +30,7 @@ class ClientListView<ViewModel extends ClientListViewModelProtocol> extends Stat
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.separated(
-        separatorBuilder: (_, __) => const Divider(),
+        separatorBuilder: (_, __) => const SizedBox(height: 20),
         itemCount: viewModel.length,
         itemBuilder: (_, int index) {
           return ClienteButton(

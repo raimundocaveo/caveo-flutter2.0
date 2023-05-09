@@ -19,7 +19,7 @@ class ClienteButton extends StatelessWidget {
 
   Widget _buildClienteButton(BuildContext context, String nome, {String? descricao}) {
     return SizedBox(
-      height: 45.0,
+      height: 40,
       child: TextButton(
         style: TextButton.styleFrom(
           foregroundColor: Colors.black,
@@ -62,7 +62,7 @@ class ClienteButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(
         label,
-        style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03),
+        style: AppFonts.golosTextMedium(14, AppColors.blackColor),
         overflow: TextOverflow.ellipsis,
       ),
     );
@@ -71,19 +71,19 @@ class ClienteButton extends StatelessWidget {
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, style: AppFonts.golosTextRegular(13, AppColors.lightGrey01)),
+      child: Text(subtitle, style: AppFonts.golosTextRegular(12, AppColors.lightGrey01)),
     );
   }
 
   Container _buildIcon(BuildContext context, String nome) {
     return Container(
-      width: 40.0,
-      height: 40.0,
+      width: 32,
+      height: 32,
       decoration: BoxDecoration(color: ApplicationColors.backgroundColor, borderRadius: BorderRadius.circular(8.0)),
       child: Center(
         child: Text(
           StringUtils.getInitials(nome),
-          style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue02),
+          style: AppFonts.golosTextSemiBold(14, AppColors.blueHight),
         ),
       ),
     );

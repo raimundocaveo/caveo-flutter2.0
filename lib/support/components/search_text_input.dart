@@ -15,25 +15,22 @@ class SearchTextInput extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Container(
           decoration: BoxDecoration(
             color: ApplicationColors.white,
             borderRadius: BorderRadius.circular(32),
-            boxShadow: const [
-              BoxShadow(
-                color: ApplicationColors.grey03,
-                blurRadius: 4,
-                offset: Offset(0, 2), // changes position of shadow
-              ),
-            ],
+            border: Border.all(
+              color: AppColors.grey.withOpacity(0.2),
+            ),
           ),
           child: TextField(
-            style: AppFonts.golosTextSemiBold(16, AppColors.black),
-            textInputAction: TextInputAction.search,
             onChanged: onChanged,
+            textInputAction: TextInputAction.search,
+            style: AppFonts.golosTextRegular(14, AppColors.lightGrey03),
             decoration: InputDecoration(
               border: InputBorder.none,
+              contentPadding: const EdgeInsets.all(16),
               hintText: hintText,
               prefixIcon: const Icon(Icons.search),
             ),
