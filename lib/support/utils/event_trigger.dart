@@ -55,7 +55,15 @@ enum Event {
   finalizou_coleta_documentos,
   visualizou_coleta_documentos,
   //Cadastro
-  acessou_fluxo_cadastro
+  acessou_fluxo_cadastro,
+  //Carteira de Documentos
+  visualizou_carteira,
+  excluiu_doc_pessoal,
+  excluiu_doc_empresa,
+  adicionou_doc_pessoal,
+  adicionou_doc_empresa,
+  clicou_add_doc_carteira,
+  visualizou_declaracoes,
 }
 
 class EventTrigger {
