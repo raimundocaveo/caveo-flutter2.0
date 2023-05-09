@@ -22,11 +22,12 @@ class Legend extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const SizedBox(width: 8),
           Container(
-            width: 15,
-            height: 15,
+            width: 10,
+            height: 10,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(100),
               color: color,

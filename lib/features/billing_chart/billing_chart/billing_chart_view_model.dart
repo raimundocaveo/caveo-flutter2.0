@@ -10,6 +10,7 @@ abstract class BillingChartViewModelDelegate {
 
 class BillingChartViewModel extends BillingChartViewModeProtocol {
   BillingChart? _currentData;
+  List<bool> _isSelectedCharts = [true, false];
 
   final int currentSection;
   final DateTime _startDate = DateTime.now();
@@ -58,4 +59,25 @@ class BillingChartViewModel extends BillingChartViewModeProtocol {
   void didTapDataPicker() {
     billingViewModelDelegate.didTapDataPicker();
   }
+
+  @override
+  void didTapSelectChart(int chartPosition) {
+    //_isSelectedCharts = _isSelectedCharts.reversed.toList();
+    // updateLabelSectionChart(chartPosition);
+    if (chartPosition == 0) {
+      _isSelectedCharts = [true, false];
+    } else {
+      _isSelectedCharts = [false, true];
+    }
+
+    // _isSelectedCharts.clear();
+
+    // _isSelectedCharts.addAll(_isSelectedCharts.reversed.toList());
+    billingViewModelDelegate.didTapSectionChart(chartPosition);
+
+    print(isSelectedCharts);
+  }
+
+  @override
+  List<bool> get isSelectedCharts => _isSelectedCharts;
 }

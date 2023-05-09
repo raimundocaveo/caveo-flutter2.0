@@ -16,11 +16,13 @@ abstract class BillingChartViewModeProtocol {
   bool get isVisible;
   String get getAmount;
   bool get hasNotAmount;
+  List<bool> get isSelectedCharts;
   String get currentDate;
   BillingChart get currentInfo;
   List<BillingChart> get dataBilling;
 
   void didTapDataPicker();
+  void didTapSelectChart(int chartPosition);
   void updateLabelSectionChart(int index);
 }
 
@@ -58,28 +60,46 @@ class BillingChartView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: 24,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Legend(
-                label: l10n.requestedLabel,
-                onTap: () => viewModel.updateLabelSectionChart(0),
-                color: ApplicationColors.yellow,
-              ),
-              const VerticalDivider(
-                thickness: 2,
-                color: ApplicationColors.lightGrey,
-              ),
-              Legend(
-                label: l10n.billedLabel,
-                onTap: () => viewModel.updateLabelSectionChart(1),
-                color: ApplicationColors.green,
-              ),
-            ],
+        Container(
+          width: 260,
+          height: 48,
+          decoration: const BoxDecoration(
+            color: AppColors.whiteGrey,
+            borderRadius: BorderRadius.all(
+              Radius.circular(50),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(4),
+            child: ToggleButtons(
+              color: Colors.amber,
+              fillColor: AppColors.white,
+              selectedColor: AppColors.black,
+              isSelected: viewModel.isSelectedCharts,
+              borderColor: AppColors.transparent,
+              selectedBorderColor: AppColors.transparent,
+              borderRadius: BorderRadius.circular(25),
+              onPressed: viewModel.didTapSelectChart,
+              children: [
+                SizedBox(
+                  width: 124,
+                  child: Legend(
+                    label: l10n.requestedLabel,
+                    //onTap: () => viewModel.updateLabelSectionChart(1),
+                    color: AppColors.yellow,
+                  ),
+                ),
+                SizedBox(
+                  width: 124,
+                  child: Legend(
+                    label: l10n.billedLabel,
+                    //onTap: () => viewModel.updateLabelSectionChart(1),
+                    color: AppColors.green,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 8),
