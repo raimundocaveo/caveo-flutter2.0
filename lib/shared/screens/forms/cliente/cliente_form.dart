@@ -249,6 +249,9 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
                   nomeLocalidade: cnpjInfo.municipio,
                   nomeLogradouro: cnpjInfo.logradouro,
                 );
+
+                numero = cnpjInfo.numero;
+                numeroController.text = numero ?? '';
               });
             } else {
               setState(() {
@@ -271,6 +274,8 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   Widget get _buildCNPJDetalhes {
+    validResponse = true;
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -399,10 +404,15 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             onCleared: numeroController.clear,
             keyboardType: TextInputType.number,
             controller: numeroController,
+            validator: (String? value) {
+              if (value!.isEmpty) {
+                return 'Informe o número';
+              }
+            },
             onSaved: (String? value) {
               setState(() {
                 numero = value;
-                validResponse = numero!.isNotEmpty;
+                validResponse = value!.isNotEmpty;
               });
             },
           ),
