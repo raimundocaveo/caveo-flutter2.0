@@ -73,7 +73,7 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 24),
                 SearchTextInput(
                   onChanged: viewModel.filter,
                   hintText: l10n.searchByNameInputHint,

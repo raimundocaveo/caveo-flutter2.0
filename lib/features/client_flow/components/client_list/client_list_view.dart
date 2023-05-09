@@ -9,7 +9,7 @@ abstract class ClientListViewModelProtocol {
   int get length;
   bool get isEmptyList;
   Cliente client(int index);
-  String nameClient(int index);
+  String clientName(int index);
   String formattedDocument(int index);
 }
 
@@ -35,7 +35,7 @@ class ClientListView<ViewModel extends ClientListViewModelProtocol> extends Stat
       itemCount: viewModel.length,
       itemBuilder: (_, int index) {
         return ClienteButton(
-          nome: viewModel.nameClient(index),
+          nome: viewModel.clientName(index),
           descricao: viewModel.formattedDocument(index),
           onPressed: () => onClientSelected(viewModel.client(index)),
         );
