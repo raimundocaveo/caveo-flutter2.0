@@ -27,19 +27,19 @@ class ClientListView<ViewModel extends ClientListViewModelProtocol> extends Stat
       return EmptyPlaceholder(message: l10n.looksLikeYouHaventRegisteredAnyClientYetMessage);
     }
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 12.0),
-      child: ListView.separated(
-        separatorBuilder: (_, __) => const SizedBox(height: 20),
-        itemCount: viewModel.length,
-        itemBuilder: (_, int index) {
-          return ClienteButton(
-            nome: viewModel.nameClient(index),
-            descricao: viewModel.formattedDocument(index),
-            onPressed: () => onClientSelected(viewModel.client(index)),
-          );
-        },
-      ),
+    return ListView.separated(
+      shrinkWrap: true,
+      padding: const EdgeInsets.only(top: 12),
+      physics: const NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, __) => const SizedBox(height: 20),
+      itemCount: viewModel.length,
+      itemBuilder: (_, int index) {
+        return ClienteButton(
+          nome: viewModel.nameClient(index),
+          descricao: viewModel.formattedDocument(index),
+          onPressed: () => onClientSelected(viewModel.client(index)),
+        );
+      },
     );
   }
 }

@@ -21,7 +21,7 @@ class SearchTextInput extends StatelessWidget {
             color: ApplicationColors.white,
             borderRadius: BorderRadius.circular(32),
             border: Border.all(
-              color: AppColors.grey.withOpacity(0.2),
+              color: AppColors.lightGrey,
             ),
           ),
           child: TextField(
