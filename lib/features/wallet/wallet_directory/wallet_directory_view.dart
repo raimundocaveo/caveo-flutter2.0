@@ -27,16 +27,14 @@ class WalletDirectoryView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
+            Container(
               height: 64,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 26, top: 20),
-                child: Text(
-                  viewModel.pageTitle,
-                  style: AppFonts.golosTextSemiBold(
-                    16,
-                    ApplicationColors.blackColor,
-                  ),
+              padding: const EdgeInsets.only(left: 26, top: 20),
+              child: Text(
+                viewModel.pageTitle,
+                style: AppFonts.golosTextSemiBold(
+                  16,
+                  ApplicationColors.blackColor,
                 ),
               ),
             ),

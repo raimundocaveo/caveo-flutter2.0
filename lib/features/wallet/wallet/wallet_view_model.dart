@@ -107,6 +107,11 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   }
 
   @override
+  void refreshDocuments() {
+    getDocuments();
+  }
+
+  @override
   void didTapAddDocument() {
     final arguments = DocumentArguments(
       enterpriseId: enterpriseId,
@@ -141,19 +146,12 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
     deleteDocumentUseCase.execute(
       documentId: _currentDocument.id.toString(),
       success: () {
-        if (_currentDocument.type == DocumentType.personal) {
-          _personalDocuments?.documents.remove(_currentDocument);
-          EventTrigger.triggerEvent(event: Event.excluiu_doc_pessoal);
-        } else if (_currentDocument.subtype == DocumentSubtype.statements) {
-          _businessDocuments?.statements.remove(_currentDocument);
-        } else {
-          _businessDocuments?.documents.remove(_currentDocument);
-          EventTrigger.triggerEvent(event: Event.excluiu_doc_empresa);
-        }
-
+        _deleteDocument();
         notifyListeners();
       },
-      failure: (error) {},
+      failure: (error) {
+        onFailureDeleteDocument?.call(error.description);
+      },
     );
   }
 
@@ -191,21 +189,36 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
     );
   }
 
-  void _updateDocumentLink(String newLink) {
-    if (_currentDocument.type == DocumentType.personal) {
-      final index = _personalDocuments?.documents.indexOf(_currentDocument) ?? 0;
+  void _deleteDocument() {
+    switch (_currentDocument.type) {
+      case DocumentType.personal:
+        _personalDocuments?.documents.remove(_currentDocument);
+        EventTrigger.triggerEvent(event: Event.excluiu_doc_pessoal);
 
-      _personalDocuments?.documents.elementAt(index).link = newLink;
+        break;
+      case DocumentType.company:
+        _businessDocuments?.documents.remove(_currentDocument);
+        EventTrigger.triggerEvent(event: Event.excluiu_doc_empresa);
+
+        break;
     }
+  }
 
-    if (_currentDocument.type == DocumentType.company) {
-      if (_currentDocument.subtype == DocumentSubtype.statements) {
-        final index = _businessDocuments?.statements.indexOf(_currentDocument) ?? 0;
-        _businessDocuments?.statements.elementAt(index).link = newLink;
-      } else {
-        final index = _businessDocuments?.documents.indexOf(_currentDocument) ?? 0;
-        _businessDocuments?.documents.elementAt(index).link = newLink;
-      }
+  void _updateDocumentLink(String newLink) {
+    switch (_currentDocument.type) {
+      case DocumentType.personal:
+        final index = _personalDocuments?.documents.indexOf(_currentDocument) ?? 0;
+        _personalDocuments?.documents.elementAt(index).link = newLink;
+        break;
+      case DocumentType.company:
+        if (_currentDocument.subtype == DocumentSubtype.statements) {
+          final index = _businessDocuments?.statements.indexOf(_currentDocument) ?? 0;
+          _businessDocuments?.statements.elementAt(index).link = newLink;
+        } else {
+          final index = _businessDocuments?.documents.indexOf(_currentDocument) ?? 0;
+          _businessDocuments?.documents.elementAt(index).link = newLink;
+        }
+        break;
     }
   }
 
