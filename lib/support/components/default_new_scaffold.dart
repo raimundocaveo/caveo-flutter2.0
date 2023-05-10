@@ -12,6 +12,7 @@ class DefaultNewScaffold extends StatelessWidget {
   final double? toolbarHeight;
   final Widget? appBarButton;
   final List<Widget>? actions;
+  final bool? extendBodyBehindAppBar;
   final Widget? floatingActionButton;
   final FloatingActionButtonLocation? floatingActionButtonLocation;
 
@@ -20,6 +21,7 @@ class DefaultNewScaffold extends StatelessWidget {
     this.actions,
     this.appBarButton,
     this.toolbarHeight,
+    this.extendBodyBehindAppBar,
     this.floatingActionButton,
     this.floatingActionButtonLocation,
     required this.title,
@@ -29,7 +31,9 @@ class DefaultNewScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: extendBodyBehindAppBar ?? false,
       appBar: AppBar(
+        backgroundColor: AppColors.transparent,
         toolbarHeight: toolbarHeight ?? 90,
         automaticallyImplyLeading: false,
         flexibleSpace: ClipPath(

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../api/routes/billing_chart_routes.dart';
@@ -28,6 +29,8 @@ class HomeFactory {
       profileAccountUseCase: profileAccountUseCase,
     );
 
-    return HomeViewController(viewModel: viewModel);
+    final key = kDebugMode ? UniqueKey() : null;
+
+    return HomeViewController(key: key, viewModel: viewModel);
   }
 }
