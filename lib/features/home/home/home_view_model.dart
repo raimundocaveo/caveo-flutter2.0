@@ -173,7 +173,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     profileAccountUseCase.execute(
       success: (profile) {
         _profile = profile;
+
         _verifyTermsOfUse();
+        _verifySubscription();
         _verifyDocuments();
         _changeLoading(false);
         onSuccessGetProfile?.call();
@@ -182,6 +184,12 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         _changeLoading(false);
       },
     );
+  }
+
+  void _verifySubscription() {
+    if (_profile?.statusSubscriptions == 'active') {
+      showSubscriptionModal?.call();
+    }
   }
 
   @override

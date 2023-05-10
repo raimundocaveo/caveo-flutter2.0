@@ -7,6 +7,7 @@ import '../../../shared/screens/servicos/servicos_main.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../support/components/privacy_policy.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/push_notification.dart';
@@ -31,6 +32,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapMonthlyReport;
   void Function()? onSuccessGetProfile;
   void Function()? onTapCompanyRegister;
+  void Function()? showSubscriptionModal;
   void Function(Myself? profile)? showDocumentCollector;
 
   void loadContent();
@@ -92,6 +94,20 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onTapCompanyRegister = () {
       Navigator.pushNamed(context, CompanyForm.route);
+    };
+
+    widget.viewModel.showSubscriptionModal = () {
+      showDefaultBottomSheet(
+        iconPath: Constants.imgHandPhonePath,
+        title: 'Renove sua assinatura',
+        cancelButtonLabel: 'Assinar depois',
+        message: 'Não conseguimos identificar seu pagamento. Para assinar novamente clique no botão abaixo.',
+        confirmButtonLabel: 'Assinar novamente',
+        onTapConfirmButton: () {},
+        onTapCancelButton: () {
+          Navigator.pop(context);
+        },
+      );
     };
 
     widget.viewModel.onTapDataPicker = () {

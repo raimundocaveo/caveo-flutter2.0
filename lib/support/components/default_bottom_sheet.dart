@@ -15,6 +15,7 @@ class DefaultBottomSheet extends StatelessWidget {
   final String? iconPath;
   final bool hasDeleteButton;
   final String? confirmButtonLabel;
+  final String? cancelButtonLabel;
 
   final void Function()? onTapConfirmButton;
   final void Function() onTapCancelButton;
@@ -24,6 +25,7 @@ class DefaultBottomSheet extends StatelessWidget {
     this.iconPath,
     this.confirmButtonLabel,
     this.onTapConfirmButton,
+    this.cancelButtonLabel,
     required this.title,
     required this.message,
     required this.onTapCancelButton,
@@ -73,51 +75,58 @@ class DefaultBottomSheet extends StatelessWidget {
             ClipPath(
               clipper: RoundedBottomPath(),
               child: Container(
-                height: 160,
+                height: 200,
+                width: double.maxFinite,
                 color: ApplicationColors.white,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: _selectIcon,
+                ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 40),
-                  _selectIcon,
-                  const SizedBox(height: 60),
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: AppFonts.golosTextMedium(18, AppColors.darkGrey),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    message,
-                    textAlign: TextAlign.center,
-                    style: AppFonts.golosTextMedium(14, AppColors.lightGrey02),
-                  ),
-                  const SizedBox(height: 24),
-                  _mainButton(l10n),
-                  const SizedBox(height: 16),
-                  InkWell(
-                    onTap: onTapCancelButton,
-                    child: SizedBox(
-                      height: 50,
-                      width: double.maxFinite,
-                      child: Center(
-                        child: Text(
-                          l10n.cancel,
-                          style: AppFonts.golosTextSemiBold(
-                            14,
-                            AppColors.lightGrey01,
+            SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 220),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: AppFonts.golosTextSemiBold(18, AppColors.blackColor),
+                    ),
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Text(
+                        message,
+                        textAlign: TextAlign.center,
+                        style: AppFonts.golosTextRegular(14, AppColors.lightGrey02),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    _mainButton(l10n),
+                    const SizedBox(height: 16),
+                    InkWell(
+                      onTap: onTapCancelButton,
+                      child: SizedBox(
+                        height: 50,
+                        width: double.maxFinite,
+                        child: Center(
+                          child: Text(
+                            cancelButtonLabel ?? l10n.cancel,
+                            style: AppFonts.golosTextSemiBold(
+                              14,
+                              AppColors.lightGrey01,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                ],
+                    const SizedBox(height: 24),
+                  ],
+                ),
               ),
             ),
           ],
