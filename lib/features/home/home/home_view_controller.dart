@@ -107,8 +107,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
         cancelButtonLabel: l10n.homeViewRenewalLateInputTitle,
         confirmButtonLabel: l10n.homeViewRenewalConfirmInputTitle,
         onTapConfirmButton: () {
-          Navigator.pop(context);
-          Navigator.pushNamed(context, RenewalSubscriptionFactory.route);
+          Navigator.pushReplacementNamed(context, RenewalSubscriptionFactory.route);
         },
         onTapCancelButton: () {
           Navigator.pop(context);
