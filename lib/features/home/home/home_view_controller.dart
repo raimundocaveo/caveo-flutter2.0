@@ -34,7 +34,6 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onSuccessGetProfile;
   void Function()? onTapCompanyRegister;
   void Function()? showSubscriptionModal;
-  void Function()? goToRenewalSubscription;
   void Function(Myself? profile)? showDocumentCollector;
 
   void loadContent();
@@ -66,6 +65,8 @@ class _HomeViewControllerState extends State<HomeViewController> {
   }
 
   void _bind() {
+    final l10n = Localize.instance.l10n;
+
     widget.viewModel.onTapMenu = () {
       Navigator.pushNamed(context, MenuFactory.menuRoute);
     };
@@ -98,20 +99,16 @@ class _HomeViewControllerState extends State<HomeViewController> {
       Navigator.pushNamed(context, CompanyForm.route);
     };
 
-    widget.viewModel.goToRenewalSubscription = () {
-      Navigator.pushNamed(context, RenewalSubscriptionFactory.route);
-    };
-
     widget.viewModel.showSubscriptionModal = () {
       showDefaultBottomSheet(
         iconPath: Constants.imgHandPhonePath,
-        title: 'Renove sua assinatura',
-        cancelButtonLabel: 'Assinar depois',
-        message: 'Não conseguimos identificar seu pagamento. Para assinar novamente clique no botão abaixo.',
-        confirmButtonLabel: 'Assinar novamente',
+        title: l10n.homeViewRenewalLabel,
+        message: l10n.homeViewDontIdentifyPaymentLabel,
+        cancelButtonLabel: l10n.homeViewRenewalLateInputTitle,
+        confirmButtonLabel: l10n.homeViewRenewalConfirmInputTitle,
         onTapConfirmButton: () {
           Navigator.pop(context);
-          widget.viewModel.goToRenewalSubscription?.call();
+          Navigator.pushNamed(context, RenewalSubscriptionFactory.route);
         },
         onTapCancelButton: () {
           Navigator.pop(context);

@@ -35,8 +35,8 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
     getRenewalLinkUseCase.execute(
       success: (message) {
         _link = message;
-        _changeLoadingStatus(false);
         _isSecondLoading = true;
+        _changeLoadingStatus(false);
       },
       failure: (error) {
         if (error.statusCode == 422) {
@@ -50,20 +50,11 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
     );
   }
 
-  void _changeLoadingStatus(bool isLoading) {
-    _isLoading = isLoading;
-    notifyListeners();
-  }
-
   @override
   void runJavascript() {
     _webViewController.runJavascript(Constants.removeStripeHeaderScript);
 
-    _webViewController.currentUrl().then((link) {
-      if (link?.contains('/successful-subscription-renewal') ?? false) {
-        onSuccessRenewalSubscription?.call();
-      }
-    });
+    _webViewController.currentUrl().then((link) => _verifyRenewalSuccess(link ?? ''));
   }
 
   @override
@@ -74,5 +65,16 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
         notifyListeners();
       });
     });
+  }
+
+  void _verifyRenewalSuccess(String link) {
+    if (link.contains('/successful-subscription-renewal')) {
+      onSuccessRenewalSubscription?.call();
+    }
+  }
+
+  void _changeLoadingStatus(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
   }
 }

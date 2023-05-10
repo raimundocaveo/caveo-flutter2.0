@@ -283,6 +283,11 @@
     "username": {}
     }
   },
+  "homeViewRenewalLabel" : "Renove sua assinatura",
+  "homeViewRenewalLateInputTitle" : "Assinar depois",
+  "homeViewDontIdentifyPaymentLabel" : "Não conseguimos identificar seu pagamento. Para assinar novamente clique no botão abaixo.",
+  "homeViewRenewalConfirmInputTitle" : "Assinar novamente",
+
 
 
   "almostThereTitle" : "Quase lá...",

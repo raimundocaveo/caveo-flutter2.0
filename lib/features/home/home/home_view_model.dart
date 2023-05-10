@@ -187,7 +187,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   void _verifySubscription() {
-    if (_profile?.statusSubscriptions == 'canceled' || _profile?.statusSubscriptions == 'past_due') {
+    //TODO : Contruir Enum para os tipos de status. Por hora deixamos como string devido algumas indefinições que serão puxada futuramente
+
+    final status = _profile?.statusSubscriptions;
+
+    if (status == 'canceled' || status == 'past_due') {
       showSubscriptionModal?.call();
     }
   }
