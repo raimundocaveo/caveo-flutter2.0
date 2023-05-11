@@ -7,19 +7,17 @@ import '../utils/localize.dart';
 extension StateBottomSheetExtension on State {
   void showDefaultBottomSheet({
     String? iconPath,
+    String? message,
     String? confirmButtonLabel,
     String? cancelButtonLabel,
     bool hasDeleteButton = false,
-    void Function()? onTapConfirmButton,
     required String title,
-    String? message,
+    void Function()? onTapConfirmButton,
     required void Function() onTapCancelButton,
   }) {
     showModalBottomSheet(
       context: context,
       enableDrag: false,
-      isDismissible: true,
-      constraints: const BoxConstraints(minHeight: 1000),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(16),

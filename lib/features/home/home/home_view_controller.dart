@@ -101,7 +101,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.showSubscriptionModal = () {
       showDefaultBottomSheet(
-        iconPath: Constants.imgHandPhonePath,
+        iconPath: Constants.imgNotificationPath,
         title: l10n.homeViewRenewalLabel,
         message: l10n.homeViewDontIdentifyPaymentLabel,
         cancelButtonLabel: l10n.homeViewRenewalLateInputTitle,

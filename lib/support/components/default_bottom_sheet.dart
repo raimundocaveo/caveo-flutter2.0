@@ -36,7 +36,7 @@ class DefaultBottomSheet extends StatelessWidget {
     if (hasDeleteButton) {
       return RoundedButton(
         flat: true,
-        label: l10n.deleteLabel,
+        label: confirmButtonLabel ?? l10n.deleteLabel,
         onPressed: onTapConfirmButton,
         flatTextColor: ApplicationColors.white,
         flatBorderColor: ApplicationColors.activeCancelButtonColor,
@@ -54,7 +54,7 @@ class DefaultBottomSheet extends StatelessWidget {
   }
 
   Widget get _selectIcon {
-    if (iconPath == null) return Container();
+    if (iconPath == null) return const SizedBox.shrink();
     return SvgPicture.asset(iconPath ?? '');
   }
 
@@ -75,11 +75,11 @@ class DefaultBottomSheet extends StatelessWidget {
             ClipPath(
               clipper: RoundedBottomPath(),
               child: Container(
-                height: 200,
+                height: 220,
                 width: double.maxFinite,
                 color: ApplicationColors.white,
                 child: Padding(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(16),
                   child: _selectIcon,
                 ),
               ),
