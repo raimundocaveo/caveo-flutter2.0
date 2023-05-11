@@ -4,7 +4,6 @@ import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import '../components/document_item/document_item_view.dart';
 import '../models/document_arguments.dart';
 import '../models/wallet_directory_arguments.dart';
 import '../models/wallet_document.dart';
@@ -21,7 +20,8 @@ abstract class WalletProtocol extends WalletViewModelProtocol {
   void Function(String error)? onFailureGetTemporaryLink;
   void Function(WalletDocument document)? onTapDeleteDocument;
   void Function(DocumentArguments documentArguments)? onTapAddDocument;
-  void Function(List<DocumentItemViewModelProtocol> viewModels)? onTapStatements;
+  void Function(List<WalletDocument> documents)? onTapStatements;
+  void Function(List<WalletDocument> documents)? onTapPayslip;
 
   void deleteDocument();
   void getDocuments();
@@ -75,8 +75,14 @@ class _WalletViewControllerState extends State<WalletViewController> {
       );
     };
 
-    widget.viewModel.onTapStatements = (viewModels) {
-      final arguments = WalletDirectoryArguments(pageTitle: l10n.walletStatementLabel, itemViewModels: viewModels);
+    widget.viewModel.onTapStatements = (documents) {
+      final arguments = WalletDirectoryArguments(pageTitle: l10n.walletStatementLabel, documents: documents);
+
+      Navigator.pushNamed(context, WalletFactory.walletDirectoryRoute, arguments: arguments);
+    };
+
+    widget.viewModel.onTapPayslip = (documents) {
+      final arguments = WalletDirectoryArguments(pageTitle: 'RPA/Holerite', documents: documents);
 
       Navigator.pushNamed(context, WalletFactory.walletDirectoryRoute, arguments: arguments);
     };

@@ -1,5 +1,6 @@
 class FileRequest {
   int type;
+  int? subtype;
   String title;
   String base64;
   int enterpriseId;
@@ -8,6 +9,7 @@ class FileRequest {
     required this.type,
     required this.title,
     required this.base64,
+    required this.subtype,
     required this.enterpriseId,
   });
 
@@ -16,6 +18,7 @@ class FileRequest {
       'type': type,
       'title': title,
       'base64': base64,
+      'subtype': subtype,
       'enterpriseId': enterpriseId,
     };
   }

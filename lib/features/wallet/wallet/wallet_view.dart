@@ -5,32 +5,36 @@ import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../../../support/utils/svg_viewer.dart';
 import '../components/document_item/document_item_view.dart';
 import '../components/document_listing.dart';
 
 abstract class WalletViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get hasStatements;
+  bool get hasPayslip;
+
   List<DocumentItemViewModelProtocol> get personalDocumentsViewModels;
   List<DocumentItemViewModelProtocol> get companyDocumentsViewModels;
-  List<DocumentItemViewModelProtocol> get statementDocumentsViewModels;
 
   void didTapAddDocument();
   void refreshDocuments();
   void didTapStatements();
+  void didTapPayslip();
 }
 
 class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
-  final _l10n = Localize.instance.l10n;
+  final l10n = Localize.instance.l10n;
 
   WalletView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
-      title: _l10n.myFilesTitle,
+      title: l10n.myFilesTitle,
       floatingActionButton: FloatingActionButton(
         backgroundColor: ApplicationColors.baseBlue01,
         onPressed: viewModel.didTapAddDocument,
@@ -49,13 +53,14 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
             child: CustomScrollView(
               slivers: [
                 SliverToBoxAdapter(
-                  child: DocumentSection(title: _l10n.companyDocumentLabel),
+                  child: DocumentSection(title: l10n.companyDocumentLabel),
                 ),
-                _documentListWidget(viewModels: viewModel.companyDocumentsViewModels),
                 SliverToBoxAdapter(child: _statementSessionWidget()),
+                _documentListWidget(viewModels: viewModel.companyDocumentsViewModels),
                 SliverToBoxAdapter(
-                  child: DocumentSection(title: _l10n.personalDocumentLabel),
+                  child: DocumentSection(title: l10n.personalDocumentLabel),
                 ),
+                SliverToBoxAdapter(child: _payslipSessionWidget()),
                 _documentListWidget(viewModels: viewModel.personalDocumentsViewModels),
                 const SliverToBoxAdapter(child: SizedBox(height: 90)),
               ],
@@ -72,19 +77,41 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
     return ListTile(
       minLeadingWidth: 20,
       onTap: viewModel.didTapStatements,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 26),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 24),
       leading: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: const [
-          Icon(
-            Icons.folder,
-            size: 20,
-            color: ApplicationColors.blue,
-          ),
+          SvgViewer(
+            assetPath: Constants.icFolderPath,
+            height: 20,
+          )
         ],
       ),
       title: Text(
-        _l10n.walletStatementLabel,
+        l10n.walletStatementLabel,
+        style: AppFonts.golosTextRegular(14, ApplicationColors.grey),
+      ),
+    );
+  }
+
+  Widget _payslipSessionWidget() {
+    if (!viewModel.hasPayslip) return const SizedBox.shrink();
+
+    return ListTile(
+      minLeadingWidth: 20,
+      onTap: viewModel.didTapPayslip,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+      leading: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: const [
+          SvgViewer(
+            assetPath: Constants.icFolderPath,
+            height: 20,
+          )
+        ],
+      ),
+      title: Text(
+        'RPA/Holerite',
         style: AppFonts.golosTextRegular(14, ApplicationColors.grey),
       ),
     );
@@ -97,7 +124,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Text(
-              _l10n.emptyLabel,
+              l10n.emptyLabel,
               style: AppFonts.golosTextMedium(
                 16,
                 AppColors.black66,

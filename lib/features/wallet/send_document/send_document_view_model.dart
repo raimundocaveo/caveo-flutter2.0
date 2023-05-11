@@ -5,6 +5,8 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../models/file_request.dart';
+import '../../../support/enums/document_subtype.dart';
+import '../../../support/enums/document_type.dart';
 import '../../../support/extensions/files_extension.dart';
 import '../../../support/utils/document_picker.dart';
 import '../../onboarding/form/form_view_controller.dart';
@@ -17,24 +19,27 @@ class SendDocumentViewModel extends SendDocumentProtocol {
   bool _hasSend = false;
 
   String? _fileName;
-  int? _typeDocument;
   File? _currentFile;
   String _groupValue = '';
+  DocumentSubtype? _subtypeDocument;
+  DocumentType _typeDocument = DocumentType.personal;
   final _controllerTextField = TextEditingController(text: '');
 
   final Localization l10n;
   final String enterpriseId;
   final int limitSizeDocument;
+  final bool _hasEnablePayslip;
   final DocumentPickerProtocol documentPicker;
   final SaveDocumentUseCaseProtocol saveDocumentUseCase;
 
   SendDocumentViewModel({
     required this.l10n,
+    required hasEnablePayslip,
     required this.enterpriseId,
     required this.documentPicker,
     required this.limitSizeDocument,
     required this.saveDocumentUseCase,
-  });
+  }) : _hasEnablePayslip = hasEnablePayslip;
 
   @override
   bool get hasSend => _hasSend;
@@ -49,13 +54,19 @@ class SendDocumentViewModel extends SendDocumentProtocol {
   bool get isLoadingButton => _isLoadingButton;
 
   @override
+  bool get hasEnablePayslip => _hasEnablePayslip;
+
+  @override
   void radioChange(String? value) {
     _groupValue = value ?? '';
 
-    if (_groupValue == 'Pessoal') {
-      _typeDocument = 0;
+    if (_groupValue == 'RPA/Holerite') {
+      _subtypeDocument = DocumentSubtype.payslip;
+      _typeDocument = DocumentType.personal;
+    } else if (_groupValue == 'Pessoal') {
+      _typeDocument = DocumentType.personal;
     } else {
-      _typeDocument = 1;
+      _typeDocument = DocumentType.company;
     }
 
     notifyListeners();
@@ -114,7 +125,10 @@ class SendDocumentViewModel extends SendDocumentProtocol {
   bool get isDisabledButton {
     final name = _fileName ?? '';
 
-    return name.isEmpty || _currentFile == null || _hasSendRequest || (_typeDocument != 1 && _typeDocument != 0);
+    return name.isEmpty ||
+        _currentFile == null ||
+        _hasSendRequest ||
+        (_typeDocument.index != 1 && _typeDocument.index != 0);
   }
 
   @override
@@ -129,7 +143,8 @@ class SendDocumentViewModel extends SendDocumentProtocol {
     saveDocumentUseCase.execute(
       file: FileRequest(
         base64: base64,
-        type: _typeDocument ?? 0,
+        subtype: _subtypeDocument?.index,
+        type: _typeDocument.index,
         title: _fileName ?? 'file',
         enterpriseId: int.parse(enterpriseId),
       ),
@@ -141,8 +156,6 @@ class SendDocumentViewModel extends SendDocumentProtocol {
       failure: (error) {
         onFailureSendDocument?.call(error.description);
         _changeLoadingButtonStatus(false);
-
-        notifyListeners();
       },
     );
   }
