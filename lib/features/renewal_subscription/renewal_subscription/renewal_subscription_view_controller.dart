@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
+import '../../home/home_factory.dart';
 import '../../subscription/subscription_view_controller.dart';
 import 'renewal_subscription_view.dart';
 
@@ -36,7 +37,7 @@ class _RenewalSubscriptionViewModelControllerState extends State<RenewalSubscrip
 
   void _bind() {
     widget.viewModel.onSuccessRenewalSubscription = () {
-      Navigator.pop(context);
+      Navigator.pushNamedAndRemoveUntil(context, HomeFactory.route, ModalRoute.withName('/'));
     };
 
     widget.viewModel.onFailureGetLink = (error) {

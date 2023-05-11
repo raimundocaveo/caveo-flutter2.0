@@ -43,7 +43,7 @@ class RenewalSubscriptionView<ViewModel extends RenewalSubscriptionViewModelProt
           return Stack(
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 52),
+                padding: const EdgeInsets.only(top: 72),
                 child: WebView(
                   initialUrl: viewModel.linkStripe,
                   javascriptMode: JavascriptMode.unrestricted,
