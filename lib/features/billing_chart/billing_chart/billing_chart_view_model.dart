@@ -60,4 +60,7 @@ class BillingChartViewModel extends BillingChartViewModeProtocol {
 
   @override
   List<bool> get isSelectedCharts => selectedCharts;
+
+  @override
+  bool get isRequestedPosition => selectedCharts.first;
 }

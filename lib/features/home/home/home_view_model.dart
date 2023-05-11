@@ -100,7 +100,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     if (index != _currentSectionBillingChart) {
       _currentSectionBillingChart = index;
       _currentDataBillingChart = _graphicMonth?[index];
-      _isSelectedCharts = _isSelectedCharts.map((valueChart) => !valueChart).toList();
+      _isSelectedCharts = _isSelectedCharts.map((valueChart) => false).toList();
+      _isSelectedCharts[index] = true;
 
       notifyListeners();
     }

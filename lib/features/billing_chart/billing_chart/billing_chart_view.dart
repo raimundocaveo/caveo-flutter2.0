@@ -16,6 +16,7 @@ abstract class BillingChartViewModeProtocol {
   bool get isVisible;
   String get getAmount;
   bool get hasNotAmount;
+  bool get isRequestedPosition;
   List<bool> get isSelectedCharts;
   String get currentDate;
   BillingChart get currentInfo;
@@ -62,50 +63,30 @@ class BillingChartView extends StatelessWidget {
         Container(
           width: 260,
           height: 48,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.lightGrey03,
-            borderRadius: BorderRadius.all(
-              Radius.circular(50),
-            ),
+            borderRadius: BorderRadius.circular(25),
           ),
           child: Padding(
             padding: const EdgeInsets.all(4),
             child: ToggleButtons(
               fillColor: AppColors.transparent,
-              splashColor: AppColors.transparent,
-              isSelected: viewModel.isSelectedCharts,
               borderColor: AppColors.transparent,
+              splashColor: AppColors.transparent,
               selectedBorderColor: AppColors.transparent,
+              isSelected: viewModel.isSelectedCharts,
               borderRadius: BorderRadius.circular(25),
               onPressed: viewModel.didTapSelectChart,
               children: [
-                Container(
-                  width: 124,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: viewModel.isSelectedCharts.first ? AppColors.white : AppColors.lightGrey03,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(50),
-                    ),
-                  ),
-                  child: Legend(
-                    label: l10n.requestedLabel,
-                    color: AppColors.yellow,
-                  ),
+                Legend(
+                  label: l10n.requestedLabel,
+                  color: AppColors.yellow,
+                  filledColor: viewModel.isRequestedPosition ? AppColors.white : AppColors.lightGrey03,
                 ),
-                Container(
-                  width: 124,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: viewModel.isSelectedCharts.first ? AppColors.lightGrey03 : AppColors.white,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(50),
-                    ),
-                  ),
-                  child: Legend(
-                    label: l10n.billedLabel,
-                    color: AppColors.green,
-                  ),
+                Legend(
+                  label: l10n.billedLabel,
+                  color: AppColors.green,
+                  filledColor: viewModel.isRequestedPosition ? AppColors.lightGrey03 : AppColors.white,
                 ),
               ],
             ),
