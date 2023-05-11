@@ -28,7 +28,7 @@ class ClienteButton extends StatelessWidget {
         onPressed: onPressed,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: 24.0,
+            horizontal: 4,
           ),
           child: Row(
             children: [

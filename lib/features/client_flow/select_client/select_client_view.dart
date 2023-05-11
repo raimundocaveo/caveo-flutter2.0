@@ -48,48 +48,50 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
         builder: (_, __) {
           if (viewModel.isLoading) return const LoadingPlaceholder();
 
-          return SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 16),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    children: [
-                      PersonSelectButton(
-                        onTap: viewModel.didTapLegalPerson,
-                        label: l10n.legalPersonLabel,
-                        iconPath: Constants.icBagProfilePath,
-                        groupLabel: viewModel.currentTypePerson,
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: CustomScrollView(
+              slivers: [
+                SliverList(
+                  delegate: SliverChildListDelegate(
+                    [
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          PersonTypeButton(
+                            onTap: viewModel.didTapLegalPerson,
+                            label: l10n.legalPersonLabel,
+                            iconPath: Constants.icBagProfilePath,
+                            groupLabel: viewModel.currentTypePerson,
+                          ),
+                          const SizedBox(width: 16),
+                          PersonTypeButton(
+                            onTap: viewModel.didTapNaturalPerson,
+                            label: l10n.naturalPersonLabel,
+                            iconPath: Constants.icPersonPath,
+                            groupLabel: viewModel.currentTypePerson,
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 16),
-                      PersonSelectButton(
-                        onTap: viewModel.didTapNaturalPerson,
-                        label: l10n.naturalPersonLabel,
-                        iconPath: Constants.icPersonPath,
-                        groupLabel: viewModel.currentTypePerson,
+                      const SizedBox(height: 24),
+                      SearchTextInput(
+                        onChanged: viewModel.filter,
+                        hintText: l10n.searchByNameInputHint,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(0, 30, 0, 12),
+                        child: Text(
+                          viewModel.currentTypePerson,
+                          style: AppFonts.golosTextMedium(14, AppColors.grey),
+                        ),
                       ),
                     ],
-                  ),
-                ),
-                const SizedBox(height: 24),
-                SearchTextInput(
-                  onChanged: viewModel.filter,
-                  hintText: l10n.searchByNameInputHint,
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 30, 12, 12),
-                  child: Text(
-                    viewModel.currentTypePerson,
-                    style: AppFonts.golosTextMedium(14, AppColors.grey),
                   ),
                 ),
                 ClientListView(
                   viewModel: viewModel.personListViewModel,
                   onClientSelected: viewModel.didTapClient,
                 ),
-                const SizedBox(height: 40),
               ],
             ),
           );

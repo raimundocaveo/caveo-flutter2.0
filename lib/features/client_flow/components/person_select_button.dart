@@ -4,13 +4,13 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/svg_viewer.dart';
 
-class PersonSelectButton extends StatelessWidget {
+class PersonTypeButton extends StatelessWidget {
   final String label;
   final String groupLabel;
   final String iconPath;
   final VoidCallback onTap;
 
-  const PersonSelectButton({
+  const PersonTypeButton({
     super.key,
     required this.label,
     required this.iconPath,

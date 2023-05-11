@@ -24,22 +24,25 @@ class ClientListView<ViewModel extends ClientListViewModelProtocol> extends Stat
     final l10n = Localize.instance.l10n;
 
     if (viewModel.isEmptyList) {
-      return EmptyPlaceholder(message: l10n.looksLikeYouHaventRegisteredAnyClientYetMessage);
+      return SliverToBoxAdapter(
+        child: EmptyPlaceholder(message: l10n.looksLikeYouHaventRegisteredAnyClientYetMessage),
+      );
     }
 
-    return ListView.separated(
-      shrinkWrap: true,
-      padding: const EdgeInsets.only(top: 12),
-      physics: const NeverScrollableScrollPhysics(),
-      separatorBuilder: (_, __) => const SizedBox(height: 20),
-      itemCount: viewModel.length,
-      itemBuilder: (_, int index) {
-        return ClienteButton(
-          nome: viewModel.clientName(index),
-          descricao: viewModel.formattedDocument(index),
-          onPressed: () => onClientSelected(viewModel.client(index)),
-        );
-      },
+    return SliverList(
+      delegate: SliverChildBuilderDelegate(
+        (_, index) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: ClienteButton(
+              nome: viewModel.clientName(index),
+              descricao: viewModel.formattedDocument(index),
+              onPressed: () => onClientSelected(viewModel.client(index)),
+            ),
+          );
+        },
+        childCount: viewModel.length,
+      ),
     );
   }
 }
