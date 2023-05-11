@@ -9,15 +9,18 @@ abstract class BillingChartViewModelDelegate {
 }
 
 class BillingChartViewModel extends BillingChartViewModeProtocol {
-  BillingChart? _currentData;
+  final BillingChart? currentData;
 
   final int currentSection;
+  final List<bool> selectedCharts;
   final DateTime _startDate = DateTime.now();
   final List<BillingChart> graphicMonth;
   final BillingChartViewModelDelegate billingViewModelDelegate;
 
   BillingChartViewModel({
     required this.isVisible,
+    required this.currentData,
+    required this.selectedCharts,
     required this.graphicMonth,
     required this.currentSection,
     required this.billingViewModelDelegate,
@@ -30,12 +33,10 @@ class BillingChartViewModel extends BillingChartViewModeProtocol {
   List<BillingChart> get dataBilling => graphicMonth;
 
   @override
-  BillingChart get currentInfo => _currentData ?? graphicMonth[1];
+  BillingChart get currentInfo => currentData ?? graphicMonth.first;
 
   @override
-  String get getAmount {
-    return _currentData?.amount.toMoney() ?? graphicMonth[currentSection].amount.toMoney();
-  }
+  String get getAmount => dataBilling[currentSection].amount.toMoney();
 
   @override
   String get currentDate => DateFormatUtils.yM(_startDate.toIso8601String()) ?? '';
@@ -48,14 +49,18 @@ class BillingChartViewModel extends BillingChartViewModeProtocol {
   double get billedBillingAmount => graphicMonth[1].amount;
 
   @override
-  void updateLabelSectionChart(int index) {
-    _currentData = graphicMonth[index];
-
-    billingViewModelDelegate.didTapSectionChart(index);
-  }
-
-  @override
   void didTapDataPicker() {
     billingViewModelDelegate.didTapDataPicker();
   }
+
+  @override
+  void didTapSelectChart(int chartPosition) {
+    billingViewModelDelegate.didTapSectionChart(chartPosition);
+  }
+
+  @override
+  List<bool> get isSelectedCharts => selectedCharts;
+
+  @override
+  bool get isRequestedPosition => selectedCharts.first;
 }
