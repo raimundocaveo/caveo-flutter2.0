@@ -219,10 +219,7 @@ class HomeView extends StatelessWidget {
       controller: viewModel.pageController,
       onPageChanged: viewModel.onChartChange,
       children: [
-        BillingChartView(
-          viewModel: viewModel.billingChartViewModel,
-          width: chartWidth,
-        ),
+        BillingChartView(viewModel: viewModel.billingChartViewModel),
         BarChartView(viewModel: viewModel.barChartViewModel),
       ],
     );

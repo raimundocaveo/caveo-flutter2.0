@@ -21,14 +21,17 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   int _currentChart = 0;
   double _totalBarChart = 0;
   int _currentSectionBillingChart = 0;
+  List<bool> _isSelectedCharts = [true, false];
 
   bool? _isVisibleMoney;
   bool? _isLoading;
   bool? _isLoadingChart;
 
   Myself? _profile;
+
   List<BillingChart>? _graphicMonth;
   List<BarChartBilling>? _barChartData;
+  BillingChart? _currentDataBillingChart;
 
   final Localization l10n;
   final BarCharttUseCaseProtocol barChartUseCase;
@@ -83,6 +86,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   BillingChartViewModeProtocol get billingChartViewModel {
     return BillingChartViewModel(
+      currentData: _currentDataBillingChart,
+      selectedCharts: _isSelectedCharts,
       isVisible: isVisibleMoney,
       billingViewModelDelegate: this,
       graphicMonth: _graphicMonth ?? [],
@@ -92,8 +97,14 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   @override
   void didTapSectionChart(int index) {
-    _currentSectionBillingChart = index;
-    notifyListeners();
+    if (index != _currentSectionBillingChart) {
+      _currentSectionBillingChart = index;
+      _currentDataBillingChart = _graphicMonth?[index];
+      _isSelectedCharts = _isSelectedCharts.map((valueChart) => false).toList();
+      _isSelectedCharts[index] = true;
+
+      notifyListeners();
+    }
   }
 
   @override
@@ -130,7 +141,6 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     endDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
 
     _changeChartLoading(true);
-
     billingChartUseCase.execute(
       endDate: endDateInvoice.yyyyMMdd(),
       startDate: startDateInvoice.yyyyMMdd(),

@@ -6,30 +6,34 @@ import '../styles/app_fonts.dart';
 class Legend extends StatelessWidget {
   final Color color;
   final String label;
-  final Function()? onTap;
+  final Color? filledColor;
 
   const Legend({
     super.key,
+    this.filledColor,
     required this.color,
     required this.label,
-    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
+    return Container(
+      width: 124,
+      height: 40,
+      decoration: BoxDecoration(
+        color: filledColor,
+        borderRadius: BorderRadius.circular(25),
+      ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const SizedBox(width: 8),
           Container(
-            width: 15,
-            height: 15,
+            width: 8,
+            height: 8,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(100),
               color: color,
+              borderRadius: BorderRadius.circular(100),
             ),
           ),
           const SizedBox(width: 8),

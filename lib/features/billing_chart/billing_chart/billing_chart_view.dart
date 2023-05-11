@@ -16,19 +16,20 @@ abstract class BillingChartViewModeProtocol {
   bool get isVisible;
   String get getAmount;
   bool get hasNotAmount;
+  bool get isRequestedPosition;
+  List<bool> get isSelectedCharts;
   String get currentDate;
   BillingChart get currentInfo;
   List<BillingChart> get dataBilling;
 
   void didTapDataPicker();
-  void updateLabelSectionChart(int index);
+  void didTapSelectChart(int chartPosition);
 }
 
 class BillingChartView extends StatelessWidget {
   final BillingChartViewModeProtocol viewModel;
-  final double width;
 
-  const BillingChartView({super.key, required this.viewModel, required this.width});
+  const BillingChartView({super.key, required this.viewModel});
 
   List<PieChartSectionData>? get _sectionsChart {
     if (viewModel.hasNotAmount) {
@@ -58,28 +59,37 @@ class BillingChartView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: 24,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Legend(
-                label: l10n.requestedLabel,
-                onTap: () => viewModel.updateLabelSectionChart(0),
-                color: ApplicationColors.yellow,
-              ),
-              const VerticalDivider(
-                thickness: 2,
-                color: ApplicationColors.lightGrey,
-              ),
-              Legend(
-                label: l10n.billedLabel,
-                onTap: () => viewModel.updateLabelSectionChart(1),
-                color: ApplicationColors.green,
-              ),
-            ],
+        Container(
+          width: 260,
+          height: 48,
+          decoration: BoxDecoration(
+            color: AppColors.lightGrey03,
+            borderRadius: BorderRadius.circular(25),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(4),
+            child: ToggleButtons(
+              fillColor: AppColors.transparent,
+              borderColor: AppColors.transparent,
+              splashColor: AppColors.transparent,
+              selectedBorderColor: AppColors.transparent,
+              isSelected: viewModel.isSelectedCharts,
+              borderRadius: BorderRadius.circular(25),
+              onPressed: viewModel.didTapSelectChart,
+              children: [
+                Legend(
+                  label: l10n.requestedLabel,
+                  color: AppColors.yellow,
+                  filledColor: viewModel.isRequestedPosition ? AppColors.white : AppColors.lightGrey03,
+                ),
+                Legend(
+                  label: l10n.billedLabel,
+                  color: AppColors.green,
+                  filledColor: viewModel.isRequestedPosition ? AppColors.lightGrey03 : AppColors.white,
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 8),
@@ -89,10 +99,7 @@ class BillingChartView extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              BillingPieChart(
-                onTap: viewModel.updateLabelSectionChart,
-                sections: _sectionsChart,
-              ),
+              BillingPieChart(sections: _sectionsChart),
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -150,7 +157,7 @@ class BillingChartView extends StatelessWidget {
     }
 
     if (currentStatus != status) {
-      color = color.withOpacity(0.8);
+      color = color.withOpacity(0.2);
     }
 
     return color;

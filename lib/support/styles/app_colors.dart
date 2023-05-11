@@ -24,6 +24,8 @@ class AppColors {
   static const Color blackColor = Color.fromRGBO(57, 64, 74, 1);
   static const Color darkGrey04 = Color.fromRGBO(40, 40, 40, 1);
   static const Color blueGrey = Color.fromRGBO(120, 131, 156, 1);
+  static const Color whiteGrey = Color.fromRGBO(225, 228, 235, 0.25);
+  static const Color whiteGrey01 = Color.fromRGBO(170, 178, 186, 1);
 
   static const Color transparent = Color.fromRGBO(0, 0, 0, 0);
   static const Color black = Color.fromRGBO(0, 0, 0, 1);
