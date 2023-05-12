@@ -28,7 +28,6 @@ class HomeFactory {
       billingChartUseCase: billingChartUseCase,
       profileAccountUseCase: profileAccountUseCase,
     );
-
     final key = kDebugMode ? UniqueKey() : null;
 
     return HomeViewController(key: key, viewModel: viewModel);

@@ -2,6 +2,7 @@ import '../../../support/enums/document_subtype.dart';
 import '../../../support/enums/document_type.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/download_file.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../components/document_item/document_item_view.dart';
 import '../components/document_item/documents_item_view_model.dart';
 import '../models/business_documents.dart';
@@ -96,6 +97,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
         _businessDocuments = _walletStruct?.business;
         _personalDocuments = _walletStruct?.personal;
         _changeLoadingStatus(false);
+        EventTrigger.triggerEvent(event: Event.visualizou_carteira);
       },
       failure: (error) {
         onFailureGetDocuments?.call(error.description);
@@ -115,6 +117,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
       enterpriseId: enterpriseId,
       limitSizeDocument: _walletStruct?.limitSizeDocument ?? Constants.maxBytesLenghtFile,
     );
+    EventTrigger.triggerEvent(event: Event.clicou_add_doc_carteira);
 
     onTapAddDocument?.call(arguments);
   }
@@ -135,6 +138,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   @override
   void didTapStatements() {
     onTapStatements?.call(statementDocumentsViewModels);
+    EventTrigger.triggerEvent(event: Event.visualizou_declaracoes);
   }
 
   @override
@@ -160,8 +164,10 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   void includeNewDocument(WalletDocument document) {
     if (document.type == DocumentType.personal) {
       _personalDocuments?.documents.add(document);
+      EventTrigger.triggerEvent(event: Event.adicionou_doc_pessoal);
     } else {
       _businessDocuments?.documents.add(document);
+      EventTrigger.triggerEvent(event: Event.adicionou_doc_empresa);
     }
     notifyListeners();
   }
@@ -187,9 +193,13 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
     switch (_currentDocument.type) {
       case DocumentType.personal:
         _personalDocuments?.documents.remove(_currentDocument);
+        EventTrigger.triggerEvent(event: Event.excluiu_doc_pessoal);
+
         break;
       case DocumentType.company:
         _businessDocuments?.documents.remove(_currentDocument);
+        EventTrigger.triggerEvent(event: Event.excluiu_doc_empresa);
+
         break;
     }
   }
