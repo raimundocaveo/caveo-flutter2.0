@@ -196,16 +196,6 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     );
   }
 
-  void _verifySubscription() {
-    //TODO : Contruir Enum para os tipos de status. Por hora deixamos como string devido algumas indefinições que serão puxada futuramente
-
-    final status = _profile?.statusSubscriptions;
-
-    if (status == 'cancelled' || status == 'canceled' || status == 'past_due') {
-      showSubscriptionModal?.call();
-    }
-  }
-
   @override
   void onChartChange(int page) {
     _currentChart = page;
@@ -289,5 +279,15 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void _changeChartLoading(bool isLoading) {
     _isLoadingChart = isLoading;
     notifyListeners();
+  }
+
+  void _verifySubscription() {
+    //TODO : Contruir Enum para os tipos de status. Por hora deixamos como string devido algumas indefinições que serão puxada futuramente
+
+    final status = _profile?.statusSubscriptions;
+
+    if (status == 'cancelled' || status == 'canceled' || status == 'past_due') {
+      showSubscriptionModal?.call();
+    }
   }
 }

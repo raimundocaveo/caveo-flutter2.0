@@ -9,7 +9,6 @@ import '../../../shared/utils/launch_url.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../client_flow/select_client/select_client_view_controller.dart';
@@ -121,9 +120,9 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onTapSignOut = () {
       showDefaultBottomSheet(
         hasDeleteButton: true,
+        height: 232,
         title: l10n.wantToLeaveLabel,
-        iconPath: Constants.icRedClosePath,
-        confirmButtonLabel: l10n.confirm,
+        confirmButtonLabel: l10n.confirmInputTitle,
         onTapConfirmButton: widget.viewModel.removeSession,
         onTapCancelButton: () => Navigator.pop(context),
       );
@@ -137,7 +136,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
       if (mounted) {
         showDefaultDialog(
           content: error,
-          headTitle: l10n.tryAgainLater,
+          headTitle: l10n.alertTryAgainLaterTitle,
         );
       }
     };

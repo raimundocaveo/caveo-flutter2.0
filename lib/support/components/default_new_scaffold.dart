@@ -9,6 +9,7 @@ import 'custom_painter/rounded_bottom_path.dart';
 class DefaultNewScaffold extends StatelessWidget {
   final String title;
   final Widget body;
+  final double? curveAppBar;
   final double? toolbarHeight;
   final Widget? appBarButton;
   final List<Widget>? actions;
@@ -19,6 +20,7 @@ class DefaultNewScaffold extends StatelessWidget {
   const DefaultNewScaffold({
     super.key,
     this.actions,
+    this.curveAppBar,
     this.appBarButton,
     this.toolbarHeight,
     this.extendBodyBehindAppBar,
@@ -34,10 +36,10 @@ class DefaultNewScaffold extends StatelessWidget {
       extendBodyBehindAppBar: extendBodyBehindAppBar ?? false,
       appBar: AppBar(
         backgroundColor: AppColors.transparent,
-        toolbarHeight: toolbarHeight ?? 90,
+        toolbarHeight: toolbarHeight ?? 92,
         automaticallyImplyLeading: false,
         flexibleSpace: ClipPath(
-          clipper: RoundedBottomPath(curve: 20),
+          clipper: RoundedBottomPath(curve: curveAppBar ?? 20),
           child: Container(
             color: ApplicationColors.blueHight,
             child: Column(

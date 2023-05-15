@@ -24,8 +24,8 @@ class _RenewalSubscriptionViewModelControllerState extends State<RenewalSubscrip
   @override
   void initState() {
     super.initState();
-    widget.viewModel.getWebViewLink();
     _bind();
+    widget.viewModel.getWebViewLink();
   }
 
   @override
@@ -44,7 +44,7 @@ class _RenewalSubscriptionViewModelControllerState extends State<RenewalSubscrip
       Navigator.pop(context);
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
   }

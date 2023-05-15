@@ -12,6 +12,7 @@ import 'custom_painter/rounded_bottom_path.dart';
 class DefaultBottomSheet extends StatelessWidget {
   final String title;
   final String message;
+  final double? height;
   final String? iconPath;
   final bool hasDeleteButton;
   final String? confirmButtonLabel;
@@ -22,6 +23,7 @@ class DefaultBottomSheet extends StatelessWidget {
 
   const DefaultBottomSheet({
     super.key,
+    this.height,
     this.iconPath,
     this.confirmButtonLabel,
     this.onTapConfirmButton,
@@ -48,7 +50,7 @@ class DefaultBottomSheet extends StatelessWidget {
     return RoundedButton(
       flat: true,
       onPressed: onTapConfirmButton,
-      label: confirmButtonLabel ?? l10n.confirm,
+      label: confirmButtonLabel ?? l10n.confirmInputTitle,
       flatColor: ApplicationColors.greenMainButton01,
     );
   }
@@ -67,30 +69,20 @@ class DefaultBottomSheet extends StatelessWidget {
         topLeft: Radius.circular(16),
         topRight: Radius.circular(16),
       ),
-      child: Container(
-        color: ApplicationColors.lightGrey03,
-        child: Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            ClipPath(
-              clipper: RoundedBottomPath(),
-              child: Container(
-                height: 220,
-                width: double.maxFinite,
-                color: ApplicationColors.white,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: _selectIcon,
-                ),
-              ),
-            ),
-            SingleChildScrollView(
-              child: Padding(
+      child: SingleChildScrollView(
+        child: Container(
+          height: height ?? 550,
+          color: ApplicationColors.lightGrey03,
+          child: Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              _selectIconWidget(),
+              Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 220),
+                    const Spacer(),
                     Text(
                       title,
                       textAlign: TextAlign.center,
@@ -111,11 +103,10 @@ class DefaultBottomSheet extends StatelessWidget {
                     InkWell(
                       onTap: onTapCancelButton,
                       child: SizedBox(
-                        height: 50,
-                        width: double.maxFinite,
+                        height: 52,
                         child: Center(
                           child: Text(
-                            cancelButtonLabel ?? l10n.cancel,
+                            cancelButtonLabel ?? l10n.cancelInputTitle,
                             style: AppFonts.golosTextSemiBold(
                               14,
                               AppColors.lightGrey01,
@@ -128,8 +119,25 @@ class DefaultBottomSheet extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _selectIconWidget() {
+    if (iconPath == null) return const SizedBox.shrink();
+
+    return ClipPath(
+      clipper: RoundedBottomPath(),
+      child: Container(
+        height: 252,
+        width: double.maxFinite,
+        color: ApplicationColors.white,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: _selectIcon,
         ),
       ),
     );

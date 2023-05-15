@@ -41,7 +41,7 @@ class _MonthlyReportViewControllerState extends State<MonthlyReportViewControlle
 
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
 

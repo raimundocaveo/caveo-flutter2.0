@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../support/utils/constants.dart';
@@ -7,9 +6,9 @@ import '../use_cases/get_renewal_link_use_case.dart';
 import 'renewal_subscription_view_controller.dart';
 
 class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
-  String? _link;
-  bool? _isLoading;
-  bool? _isSecondLoading;
+  String? _renewalLink;
+  bool _isLoading = false;
+  bool _isSecondLoading = false;
 
   late WebViewController _webViewController;
   final GetRenewalLinkUseCaseProtocol getRenewalLinkUseCase;
@@ -17,13 +16,13 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
   RenewalSubscriptionViewModel({required this.getRenewalLinkUseCase});
 
   @override
-  String get linkStripe => _link ?? '';
+  String get stripeLink => _renewalLink ?? '';
 
   @override
-  bool get isLoading => _isLoading ?? false;
+  bool get isLoading => _isLoading;
 
   @override
-  bool get isSecondLoading => _isSecondLoading ?? false;
+  bool get isSecondLoading => _isSecondLoading;
 
   @override
   void updateWebViewController(WebViewController controller) {
@@ -34,15 +33,14 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
   void getWebViewLink() {
     _changeLoadingStatus(true);
     getRenewalLinkUseCase.execute(
-      success: (message) {
-        _link = message;
+      success: (renewalLink) {
+        _renewalLink = renewalLink;
         _isSecondLoading = true;
         _changeLoadingStatus(false);
         EventTrigger.triggerEvent(event: Event.visualizou_renovacao_assinatura);
       },
       failure: (error) {
         onFailureGetLink?.call(error.description);
-        _changeLoadingStatus(true);
       },
     );
   }
@@ -64,8 +62,8 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
     });
   }
 
-  void _verifyRenewalSuccess(String link) {
-    if (link.contains('/successful-subscription-renewal')) {
+  void _verifyRenewalSuccess(String renewalLink) {
+    if (renewalLink.contains(Constants.stripeSuccessParam)) {
       onSuccessRenewalSubscription?.call();
     }
   }

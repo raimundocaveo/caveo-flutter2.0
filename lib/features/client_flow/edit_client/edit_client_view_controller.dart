@@ -42,7 +42,7 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
       if (mounted) {
         showDefaultDialog(
           content: error,
-          headTitle: l10n.tryAgainLater,
+          headTitle: l10n.alertTryAgainLaterTitle,
         );
       }
     };

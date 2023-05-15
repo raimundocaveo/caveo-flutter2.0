@@ -47,7 +47,7 @@ class _SubscriptionViewControllerState extends State<SubscriptionViewController>
 
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
 
