@@ -1,7 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../api/routes/wallet_routes.dart';
+import '../../support/utils/constants.dart';
 import '../../support/utils/document_picker.dart';
 import '../../support/utils/download_file.dart';
 import '../../support/utils/localize.dart';
@@ -36,9 +36,7 @@ class WalletFactory {
       getTemporaryLinkUseCase: getTemporaryLinkUseCase,
     );
 
-    final key = kDebugMode ? UniqueKey() : null;
-
-    return WalletViewController(key: key, viewModel: viewModel);
+    return WalletViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
   static StatefulWidget walletDirectory({required WalletDirectoryArguments arguments}) {
@@ -54,7 +52,7 @@ class WalletFactory {
       getTemporaryLinkUseCase: getTemporaryLinkUseCase,
     );
 
-    return WalletDirectoryViewController(viewModel: viewModel);
+    return WalletDirectoryViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
   static StatefulWidget sendDocument({required DocumentArguments arguments}) {
@@ -71,6 +69,6 @@ class WalletFactory {
       limitSizeDocument: arguments.limitSizeDocument,
     );
 
-    return SendDocumentViewController(key: ValueKey(viewModel), viewModel: viewModel);
+    return SendDocumentViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

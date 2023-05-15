@@ -23,6 +23,7 @@ abstract class SendDocumentViewModelProtocol with ChangeNotifier {
   void didTapUploadFile();
   void didTapAddDocument();
   void radioChange(String? value);
+  bool selectBoolean(String radioValue);
   void updateFileName(String fileName);
 }
 
@@ -74,15 +75,15 @@ class SendDocumentView extends StatelessWidget {
                   groupValue: viewModel.groupValue,
                   label: l10n.personalDocumentLabel,
                   radioValue: l10n.personalDocumentLabel,
-                  selectBoolean: l10n.personalDocumentLabel == viewModel.groupValue,
+                  selectBoolean: viewModel.selectBoolean(l10n.personalDocumentLabel),
                 ),
                 const SizedBox(height: 16).visibility(viewModel.hasEnablePayslip),
                 SelectableAnwser(
                   onChange: viewModel.radioChange,
-                  label: 'RPA/Holerite',
+                  label: l10n.walletSendDocumentsPayslipLabel,
                   groupValue: viewModel.groupValue,
-                  radioValue: 'RPA/Holerite',
-                  selectBoolean: 'RPA/Holerite' == viewModel.groupValue,
+                  radioValue: l10n.walletSendDocumentsPayslipLabel,
+                  selectBoolean: viewModel.selectBoolean(l10n.walletSendDocumentsPayslipLabel),
                 ).visibility(viewModel.hasEnablePayslip),
                 const SizedBox(height: 16),
                 SelectableAnwser(
@@ -90,7 +91,7 @@ class SendDocumentView extends StatelessWidget {
                   label: l10n.companyDocumentLabel,
                   groupValue: viewModel.groupValue,
                   radioValue: l10n.companyDocumentLabel,
-                  selectBoolean: l10n.companyDocumentLabel == viewModel.groupValue,
+                  selectBoolean: viewModel.selectBoolean(l10n.companyDocumentLabel),
                 ),
                 const SizedBox(height: 20),
                 SafeArea(

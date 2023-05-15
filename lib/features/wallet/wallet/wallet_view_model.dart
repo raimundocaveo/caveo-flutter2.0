@@ -181,8 +181,8 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
     } else {
       EventTrigger.triggerEvent(event: Event.adicionou_doc_empresa);
     }
+
     getDocuments();
-    //notifyListeners();
   }
 
   // Private Functions
@@ -279,6 +279,6 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   @override
   void didTapPayslip() {
     onTapPayslip?.call(_personalDocuments?.payslip ?? []);
-    EventTrigger.triggerEvent(event: Event.visualizou_declaracoes);
+    EventTrigger.triggerEvent(event: Event.visualizou_holerite);
   }
 }

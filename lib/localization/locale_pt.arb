@@ -352,6 +352,10 @@
   "digitalCertificateTitle" : "Emissão de certificado digital PF",
 
   "walletStatementLabel" : "Declarações",
+  "walletSendDocumentsPayslipLabel" : "RPA/Holerite",
+  "walletSendDocumentsPersonalLabel" : "Pessoal",
+
+
 
   "myAccountEditInformationsInputTitle":"Editar Informações",
   "myAccountFederativeUnitInputLabel":"UF",

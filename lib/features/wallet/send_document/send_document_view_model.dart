@@ -60,10 +60,10 @@ class SendDocumentViewModel extends SendDocumentProtocol {
   void radioChange(String? value) {
     _groupValue = value ?? '';
 
-    if (_groupValue == 'RPA/Holerite') {
+    if (_groupValue == l10n.walletSendDocumentsPayslipLabel) {
       _subtypeDocument = DocumentSubtype.payslip;
       _typeDocument = DocumentType.personal;
-    } else if (_groupValue == 'Pessoal') {
+    } else if (_groupValue == l10n.walletSendDocumentsPersonalLabel) {
       _typeDocument = DocumentType.personal;
     } else {
       _typeDocument = DocumentType.company;
@@ -124,11 +124,9 @@ class SendDocumentViewModel extends SendDocumentProtocol {
   @override
   bool get isDisabledButton {
     final name = _fileName ?? '';
+    final hasSelectType = (_typeDocument.index != 1 && _typeDocument.index != 0);
 
-    return name.isEmpty ||
-        _currentFile == null ||
-        _hasSendRequest ||
-        (_typeDocument.index != 1 && _typeDocument.index != 0);
+    return name.isEmpty || _currentFile == null || _hasSendRequest || hasSelectType;
   }
 
   @override
@@ -175,5 +173,10 @@ class SendDocumentViewModel extends SendDocumentProtocol {
     _hasSendRequest = _isLoadingButton;
 
     notifyListeners();
+  }
+
+  @override
+  bool selectBoolean(String radioValue) {
+    return radioValue == groupValue;
   }
 }

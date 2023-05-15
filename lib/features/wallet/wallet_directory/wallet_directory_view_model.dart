@@ -29,17 +29,7 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
   @override
   void didTapDeleteDocument({required WalletDocument document}) {
     _currentDocument = document;
-
-    deleteDocumentUseCase.execute(
-      documentId: document.id.toString(),
-      success: () {
-        _deleteDocument();
-        notifyListeners();
-      },
-      failure: (error) {
-        onFailureDeleteDocument?.call(error.description);
-      },
-    );
+    onTapDeleteDocument?.call();
   }
 
   @override
@@ -117,4 +107,18 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
 
   @override
   bool get hasDocuments => arguments.documents.isNotEmpty;
+
+  @override
+  void deleteDocument() {
+    deleteDocumentUseCase.execute(
+      documentId: _currentDocument.id.toString(),
+      success: () {
+        _deleteDocument();
+        notifyListeners();
+      },
+      failure: (error) {
+        onFailureDeleteDocument?.call(error.description);
+      },
+    );
+  }
 }

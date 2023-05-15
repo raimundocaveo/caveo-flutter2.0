@@ -9,7 +9,7 @@ import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/localize.dart';
 import '../components/document_item/document_item_view.dart';
 
-abstract class WalletDirectoryViewModelProtocol extends ChangeNotifier {
+abstract class WalletDirectoryViewModelProtocol with ChangeNotifier {
   String get pageTitle;
   bool get hasDocuments;
   List<DocumentItemViewModelProtocol> get documentsItemViewModels;
@@ -55,16 +55,12 @@ class WalletDirectoryView extends StatelessWidget {
 
   Widget _selectDocumentsList(Localization l10n) {
     if (!viewModel.hasDocuments) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Text(
-            l10n.emptyLabel,
-            style: AppFonts.golosTextMedium(
-              16,
-              AppColors.black66,
-            ),
-          ),
+      return Text(
+        l10n.emptyLabel,
+        textAlign: TextAlign.center,
+        style: AppFonts.golosTextMedium(
+          16,
+          AppColors.black66,
         ),
       );
     }

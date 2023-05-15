@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
 import 'wallet_directory_view.dart';
 
 abstract class WalletDirectoryProtocol extends WalletDirectoryViewModelProtocol {
   void Function()? showLoadingFile;
   void Function()? dismissLoadingFile;
+  void Function()? onTapDeleteDocument;
   void Function()? onFailureOpenDocument;
   void Function(String error)? onFailureGetDocuments;
   void Function(String error)? onFailureDeleteDocument;
   void Function(String error)? onFailureGetTemporaryLink;
+
+  void deleteDocument();
 }
 
 class WalletDirectoryViewController extends StatefulWidget {
@@ -40,6 +46,22 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
 
     widget.viewModel.dismissLoadingFile = () {
       Navigator.pop(context);
+    };
+
+    widget.viewModel.onTapDeleteDocument = () {
+      final l10n = Localize.instance.l10n;
+
+      showDefaultBottomSheet(
+        hasDeleteButton: true,
+        title: l10n.deleteFileLabel,
+        message: l10n.deleteFileMessage,
+        iconPath: Constants.icRedClosePath,
+        onTapConfirmButton: () {
+          widget.viewModel.deleteDocument();
+          Navigator.pop(context);
+        },
+        onTapCancelButton: () => Navigator.pop(context),
+      );
     };
   }
 }

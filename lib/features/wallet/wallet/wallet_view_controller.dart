@@ -82,7 +82,7 @@ class _WalletViewControllerState extends State<WalletViewController> {
     };
 
     widget.viewModel.onTapPayslip = (documents) {
-      final arguments = WalletDirectoryArguments(pageTitle: 'RPA/Holerite', documents: documents);
+      final arguments = WalletDirectoryArguments(pageTitle: l10n.walletSendDocumentsPayslipLabel, documents: documents);
 
       Navigator.pushNamed(context, WalletFactory.walletDirectoryRoute, arguments: arguments);
     };

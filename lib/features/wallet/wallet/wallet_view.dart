@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import '../../../support/utils/svg_viewer.dart';
 import '../components/document_item/document_item_view.dart';
 import '../components/document_listing.dart';
+import '../components/folder.dart';
 
 abstract class WalletViewModelProtocol with ChangeNotifier {
   bool get isLoading;
@@ -55,64 +55,28 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
                 SliverToBoxAdapter(
                   child: DocumentSection(title: l10n.companyDocumentLabel),
                 ),
-                SliverToBoxAdapter(child: _statementSessionWidget()),
+                SliverToBoxAdapter(
+                  child: Folder(
+                    title: l10n.walletStatementLabel,
+                    onTap: viewModel.didTapStatements,
+                  ).visibility(viewModel.hasStatements),
+                ),
                 _documentListWidget(viewModels: viewModel.companyDocumentsViewModels),
                 SliverToBoxAdapter(
                   child: DocumentSection(title: l10n.personalDocumentLabel),
                 ),
-                SliverToBoxAdapter(child: _payslipSessionWidget()),
+                SliverToBoxAdapter(
+                  child: Folder(
+                    title: l10n.walletSendDocumentsPayslipLabel,
+                    onTap: viewModel.didTapPayslip,
+                  ).visibility(viewModel.hasStatements),
+                ),
                 _documentListWidget(viewModels: viewModel.personalDocumentsViewModels),
                 const SliverToBoxAdapter(child: SizedBox(height: 90)),
               ],
             ),
           );
         },
-      ),
-    );
-  }
-
-  Widget _statementSessionWidget() {
-    if (!viewModel.hasStatements) return const SizedBox.shrink();
-
-    return ListTile(
-      minLeadingWidth: 20,
-      onTap: viewModel.didTapStatements,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 24),
-      leading: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: const [
-          SvgViewer(
-            assetPath: Constants.icFolderPath,
-            height: 20,
-          )
-        ],
-      ),
-      title: Text(
-        l10n.walletStatementLabel,
-        style: AppFonts.golosTextRegular(14, ApplicationColors.grey),
-      ),
-    );
-  }
-
-  Widget _payslipSessionWidget() {
-    if (!viewModel.hasPayslip) return const SizedBox.shrink();
-
-    return ListTile(
-      minLeadingWidth: 20,
-      onTap: viewModel.didTapPayslip,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 24),
-      leading: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: const [
-          SvgViewer(
-            assetPath: Constants.icFolderPath,
-            height: 20,
-          )
-        ],
-      ),
-      title: Text(
-        'RPA/Holerite',
-        style: AppFonts.golosTextRegular(14, ApplicationColors.grey),
       ),
     );
   }
