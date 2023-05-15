@@ -26,6 +26,7 @@ class RenewalSubscriptionView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
+      curveAppBar: 0,
       title: l10n.signatureTitle,
       body: AnimatedBuilder(
         animation: viewModel,
