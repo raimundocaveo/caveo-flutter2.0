@@ -2,6 +2,7 @@
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../use_cases/get_renewal_link_use_case.dart';
 import 'renewal_subscription_view_controller.dart';
 
@@ -30,21 +31,17 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
   }
 
   @override
-  void getLinkWebView() {
+  void getWebViewLink() {
     _changeLoadingStatus(true);
     getRenewalLinkUseCase.execute(
       success: (message) {
         _link = message;
         _isSecondLoading = true;
         _changeLoadingStatus(false);
+        EventTrigger.triggerEvent(event: Event.visualizou_renovacao_assinatura);
       },
       failure: (error) {
-        if (error.statusCode == 422) {
-          onFailureGetLink?.call(error.description);
-        } else {
-          onFailure?.call(error.description);
-        }
-
+        onFailureGetLink?.call(error.description);
         _changeLoadingStatus(true);
       },
     );

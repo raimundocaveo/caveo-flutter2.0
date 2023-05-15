@@ -3,18 +3,16 @@ import 'package:flutter/material.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import '../../home/home_factory.dart';
-import '../../subscription/subscription_view_controller.dart';
 import 'renewal_subscription_view.dart';
 
 abstract class RenewalSubscriptionProtocol extends RenewalSubscriptionViewModelProtocol {
-  void getLinkWebView();
+  void getWebViewLink();
   void Function(String error)? onFailureGetLink;
-  void Function(String error)? onFailure;
   void Function()? onSuccessRenewalSubscription;
 }
 
-class RenewalSubscriptionViewModelController<ViewModel extends RenewalSubscriptionProtocol> extends StatefulWidget {
-  final ViewModel viewModel;
+class RenewalSubscriptionViewModelController extends StatefulWidget {
+  final RenewalSubscriptionProtocol viewModel;
 
   const RenewalSubscriptionViewModelController({super.key, required this.viewModel});
 
@@ -25,9 +23,9 @@ class RenewalSubscriptionViewModelController<ViewModel extends RenewalSubscripti
 class _RenewalSubscriptionViewModelControllerState extends State<RenewalSubscriptionViewModelController> {
   @override
   void initState() {
-    widget.viewModel.getLinkWebView();
-    _bind();
     super.initState();
+    widget.viewModel.getWebViewLink();
+    _bind();
   }
 
   @override
@@ -41,18 +39,9 @@ class _RenewalSubscriptionViewModelControllerState extends State<RenewalSubscrip
     };
 
     widget.viewModel.onFailureGetLink = (error) {
-      Navigator.popAndPushNamed(
-        context,
-        arguments: error,
-        SubscriptionViewController.route,
-      );
-    };
-
-    widget.viewModel.onFailure = (error) {
       final l10n = Localize.instance.l10n;
 
       Navigator.pop(context);
-
       showDefaultDialog(
         content: error,
         headTitle: l10n.tryAgainLater,

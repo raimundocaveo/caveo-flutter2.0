@@ -15,13 +15,13 @@ abstract class RenewalSubscriptionViewModelProtocol extends ChangeNotifier {
   void updateWebViewController(WebViewController controller);
 }
 
-class RenewalSubscriptionView<ViewModel extends RenewalSubscriptionViewModelProtocol> extends StatelessWidget {
-  final ViewModel viewModel;
+class RenewalSubscriptionView extends StatelessWidget {
+  final RenewalSubscriptionViewModelProtocol viewModel;
 
   const RenewalSubscriptionView({super.key, required this.viewModel});
 
   Widget get _secondLoadingPlaceholder {
-    if (!viewModel.isSecondLoading) return Container();
+    if (!viewModel.isSecondLoading) return const SizedBox.shrink();
 
     return Container(color: Colors.white, child: const LoadingPlaceholder());
   }
@@ -32,7 +32,6 @@ class RenewalSubscriptionView<ViewModel extends RenewalSubscriptionViewModelProt
 
     return DefaultNewScaffold(
       title: l10n.signatureTitle,
-      extendBodyBehindAppBar: true,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -42,15 +41,12 @@ class RenewalSubscriptionView<ViewModel extends RenewalSubscriptionViewModelProt
 
           return Stack(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 72),
-                child: WebView(
-                  initialUrl: viewModel.linkStripe,
-                  javascriptMode: JavascriptMode.unrestricted,
-                  onWebViewCreated: viewModel.updateWebViewController,
-                  onPageFinished: (_) => viewModel.changeSecondaryLoading(),
-                  onProgress: (_) => viewModel.runJavascript(),
-                ),
+              WebView(
+                initialUrl: viewModel.linkStripe,
+                javascriptMode: JavascriptMode.unrestricted,
+                onWebViewCreated: viewModel.updateWebViewController,
+                onPageFinished: (_) => viewModel.changeSecondaryLoading(),
+                onProgress: (_) => viewModel.runJavascript(),
               ),
               _secondLoadingPlaceholder,
             ],
