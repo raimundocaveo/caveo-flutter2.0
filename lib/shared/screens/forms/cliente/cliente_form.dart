@@ -146,7 +146,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           if (responseCNPJ.cnpj == null) {
             showDefaultDialog(
               content: responseCNPJ.nome ?? '',
-              headTitle: l10n.tryAgainLater,
+              headTitle: l10n.alertTryAgainLaterTitle,
             );
             return false;
           }
@@ -154,7 +154,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           if (!responseCNPJ.isAtivo) {
             showDefaultDialog(
               content: 'Esta empresa não está ativa!',
-              headTitle: l10n.tryAgainLater,
+              headTitle: l10n.alertTryAgainLaterTitle,
             );
             return false;
           }
@@ -261,7 +261,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         } on Exception catch (error) {
           showDefaultDialog(
             content: error.toString(),
-            headTitle: l10n.tryAgainLater,
+            headTitle: l10n.alertTryAgainLaterTitle,
           );
         }
       } else {

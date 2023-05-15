@@ -52,7 +52,7 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
       if (mounted) {
         showDefaultDialog(
           content: error,
-          headTitle: l10n.tryAgainLater,
+          headTitle: l10n.alertTryAgainLaterTitle,
         );
       }
     };

@@ -193,7 +193,7 @@ class _FaturaReviewState extends State<FaturaReview> {
 
       await service.solicitarCancelamento(fatura);
     } on Error {
-      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts().alertMessage(message: l10n.tryAgainLater));
+      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts().alertMessage(message: l10n.alertTryAgainLaterTitle));
     }
   }
 

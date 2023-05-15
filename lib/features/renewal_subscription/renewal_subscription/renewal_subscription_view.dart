@@ -3,11 +3,12 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/localize.dart';
 
-abstract class RenewalSubscriptionViewModelProtocol extends ChangeNotifier {
+abstract class RenewalSubscriptionViewModelProtocol with ChangeNotifier {
   bool get isLoading;
-  String get linkStripe;
+  String get stripeLink;
   bool get isSecondLoading;
 
   void runJavascript();
@@ -19,12 +20,6 @@ class RenewalSubscriptionView extends StatelessWidget {
   final RenewalSubscriptionViewModelProtocol viewModel;
 
   const RenewalSubscriptionView({super.key, required this.viewModel});
-
-  Widget get _secondLoadingPlaceholder {
-    if (!viewModel.isSecondLoading) return const SizedBox.shrink();
-
-    return Container(color: Colors.white, child: const LoadingPlaceholder());
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,17 +37,23 @@ class RenewalSubscriptionView extends StatelessWidget {
           return Stack(
             children: [
               WebView(
-                initialUrl: viewModel.linkStripe,
+                initialUrl: viewModel.stripeLink,
                 javascriptMode: JavascriptMode.unrestricted,
                 onWebViewCreated: viewModel.updateWebViewController,
                 onPageFinished: (_) => viewModel.changeSecondaryLoading(),
                 onProgress: (_) => viewModel.runJavascript(),
               ),
-              _secondLoadingPlaceholder,
+              _secondLoadingPlaceholder(),
             ],
           );
         },
       ),
     );
+  }
+
+  Widget _secondLoadingPlaceholder() {
+    if (!viewModel.isSecondLoading) return const SizedBox.shrink();
+
+    return Container(color: AppColors.white, child: const LoadingPlaceholder());
   }
 }

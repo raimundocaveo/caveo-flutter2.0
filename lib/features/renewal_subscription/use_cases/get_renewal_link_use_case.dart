@@ -17,7 +17,11 @@ class GetRenewalLinkUseCase extends GetRenewalLinkUseCaseProtocol {
   void execute({Success? success, Failure? failure}) {
     routes.getRenewalLink(
       success: (result) {
-        success?.call(result['url']);
+        try {
+          success?.call(result['url']);
+        } on Error catch (error) {
+          failure?.call(error.asInternalError());
+        }
       },
       failure: (error) {
         failure?.call(error.asServerError());

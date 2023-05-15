@@ -57,21 +57,21 @@ class _WalletViewControllerState extends State<WalletViewController> {
     widget.viewModel.onFailureGetDocuments = (error) {
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
 
     widget.viewModel.onFailureGetTemporaryLink = (error) {
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
 
     widget.viewModel.onFailureDeleteDocument = (error) {
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
 
@@ -103,7 +103,7 @@ class _WalletViewControllerState extends State<WalletViewController> {
     widget.viewModel.onFailureOpenDocument = () {
       showDefaultDialog(
         content: l10n.errorToOpenDocumentLabel,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
 

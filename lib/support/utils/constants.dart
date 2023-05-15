@@ -44,6 +44,8 @@ class Constants {
 
   static const String linkPdf = 'https://staging.caveo.jera.com.br/termsOfUseAndPrivacyPolicies';
   static const String privacyPolicy = '$linkPdf/Politica_de_Privacidade_CAVEO_Versao3_nov2022.pdf';
+  static const String stripeSuccessParam = '/successful-subscription-renewal';
+
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
 
   //scripts
@@ -142,7 +144,7 @@ class Constants {
   static const maxBytesLenghtFile = 2000000;
 
   //KEYS
-  static final keyValue = kDebugMode ? UniqueKey() : null;
+  static Key? get debugUniqueKey => kDebugMode ? UniqueKey() : null;
   static const String switchWidgetKey = 'switch';
   static const String loadingWidgetKey = 'loading';
 }

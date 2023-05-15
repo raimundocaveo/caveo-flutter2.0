@@ -34,7 +34,7 @@ class DefaultNewScaffold extends StatelessWidget {
       extendBodyBehindAppBar: extendBodyBehindAppBar ?? false,
       appBar: AppBar(
         backgroundColor: AppColors.transparent,
-        toolbarHeight: toolbarHeight ?? 90,
+        toolbarHeight: toolbarHeight ?? 92,
         automaticallyImplyLeading: false,
         flexibleSpace: ClipPath(
           clipper: RoundedBottomPath(curve: 20),
