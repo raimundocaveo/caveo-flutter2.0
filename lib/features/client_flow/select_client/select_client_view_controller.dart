@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../shared/models/cliente_model.dart';
 import '../../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
-import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../client_details/client_details_view_controller.dart';
 import 'select_client_view.dart';
@@ -31,42 +30,18 @@ class SelectClientViewController<ViewModel extends SelectClientProtocol> extends
 }
 
 class _SelectClientViewControllerState extends State<SelectClientViewController> with SingleTickerProviderStateMixin {
-  late TabController _controller;
   final l10n = Localize.instance.l10n;
 
   @override
   Widget build(BuildContext context) {
-    return SelectClientView(
-      viewModel: widget.viewModel,
-      tabController: _controller,
-    );
+    return SelectClientView(viewModel: widget.viewModel);
   }
 
   @override
   void initState() {
-    _bind();
-    _tabController();
-    widget.viewModel.getAllClients();
-    EventTrigger.triggerEvent(event: Event.visualizou_clientes);
     super.initState();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _tabController() {
-    _controller = TabController(
-      vsync: this,
-      length: widget.viewModel.personTypes.length,
-    );
-    _controller.addListener(_didChangeTabIndex);
-  }
-
-  void _didChangeTabIndex() {
-    widget.viewModel.updateTabIndex(_controller.index);
+    _bind();
+    widget.viewModel.getAllClients();
   }
 
   void _bind() {
@@ -97,7 +72,7 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
       if (mounted) {
         showDefaultDialog(
           content: error,
-          headTitle: l10n.tryAgainLater,
+          headTitle: l10n.alertTryAgainLaterTitle,
         );
       }
     };

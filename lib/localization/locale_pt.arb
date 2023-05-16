@@ -32,15 +32,14 @@
   "closeLabel" : "Fechar",
   "quickAccess": "Acesso rápido",
   "login": "Entrar",
-  "cancel": "Cancelar",
   "dueDate": "Vencimento",
   "payment": "Pagamento",
   "waiting": "Processando",
   "updatePaymentStatus": "Atualizar pagamento",
   "saveChanges": "Salvar alterações",
   "pending": "Pendente",
-  "cancel": "Cancelar",
-  "confirm": "Confirmar",
+  "cancelInputTitle": "Cancelar",
+  "confirmInputTitle": "Confirmar",
   "ticketData": "Dados da guia",
   "issueNewTicket": "Emitir nova guia",
   "youWillReceiveTheNewTicket": "Você receberá a nova guia em até 3 dias úteis, com acréscimo de multa e juros diários",
@@ -65,7 +64,7 @@
   "menuHelpMeLabel" : "Me Ajuda",
   "menuLogoutLabel" : "Encerrar Sessão",
 
-  "tryAgainLater": "Tente novamente mais tarde!",
+  "alertTryAgainLaterTitle": "Tente novamente mais tarde!",
   "emptyTaxesListMessage": "Você não tem tributos listados para o ano selecionado",
   "requestError": "Aconteceu um erro inesperado com os nossos servidores.",
   "timeoutError": "O tempo de requisição esgotou, tente novamente mais tarde.",
@@ -89,8 +88,7 @@
   "unsuccessfulRequest":"Aconteceu um erro na requisição, tente novamente mais tarde!",
   "invoicingTitle": "Faturamento",
   "selectOrSearchClientMessage": "Selecione ou busque o cliente",
-  "searchByNameInputHint" : "busque por nome",
-  "informHereInputHint" : "Insira aqui",
+  "searchByNameInputHint" : "Pesquise aqui um cliente...",
   "informHereInputHint" : "Insira aqui",
   "notBilledLabel": "Não Faturados",
   "legalPersonLabel" : "Pessoa Jurídica",
@@ -283,6 +281,11 @@
     "username": {}
     }
   },
+  "homeViewRenewalLabel" : "Renove sua assinatura",
+  "homeViewRenewalLateInputTitle" : "Assinar depois",
+  "homeViewDontIdentifyPaymentLabel" : "Não conseguimos identificar seu pagamento. Para assinar novamente clique no botão abaixo.",
+  "homeViewRenewalConfirmInputTitle" : "Assinar novamente",
+
 
 
   "almostThereTitle" : "Quase lá...",

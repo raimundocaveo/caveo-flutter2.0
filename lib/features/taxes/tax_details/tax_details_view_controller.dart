@@ -87,7 +87,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
 
@@ -130,7 +130,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: _l10n.tryAgainLater,
+        headTitle: _l10n.alertTryAgainLaterTitle,
       );
     };
 
@@ -148,7 +148,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: _l10n.tryAgainLater,
+        headTitle: _l10n.alertTryAgainLaterTitle,
       );
     };
 

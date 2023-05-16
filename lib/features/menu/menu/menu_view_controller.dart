@@ -119,7 +119,10 @@ class _MenuViewControllerState extends State<MenuViewController> {
 
     widget.viewModel.onTapSignOut = () {
       showDefaultBottomSheet(
+        hasDeleteButton: true,
+        height: 232,
         title: l10n.wantToLeaveLabel,
+        confirmButtonLabel: l10n.confirmInputTitle,
         onTapConfirmButton: widget.viewModel.removeSession,
         onTapCancelButton: () => Navigator.pop(context),
       );
@@ -133,7 +136,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
       if (mounted) {
         showDefaultDialog(
           content: error,
-          headTitle: l10n.tryAgainLater,
+          headTitle: l10n.alertTryAgainLaterTitle,
         );
       }
     };

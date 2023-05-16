@@ -22,6 +22,7 @@ import '../../features/monthly_report/monthly_report_factory.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/profile/profile_account_factory.dart';
+import '../../features/renewal_subscription/renewal_subscription_factory.dart';
 import '../../features/session/session_factory.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/subscription/subscription_factory.dart';
@@ -122,6 +123,8 @@ class MobileRouter {
 
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
+
+    RenewalSubscriptionFactory.route: (_) => RenewalSubscriptionFactory.renewalSubscription(),
 
     //REGISTRATION
     RegistrationStepsViewController.route: (context) => MenuFactory.registrationSteps(),

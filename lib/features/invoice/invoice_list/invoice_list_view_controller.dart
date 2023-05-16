@@ -46,7 +46,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       if (mounted) {
         showDefaultDialog(
           content: error,
-          headTitle: l10n.tryAgainLater,
+          headTitle: l10n.alertTryAgainLaterTitle,
         );
       }
     };
@@ -55,7 +55,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       if (mounted) {
         showDefaultDialog(
           content: error,
-          headTitle: l10n.tryAgainLater,
+          headTitle: l10n.alertTryAgainLaterTitle,
         );
       }
     };

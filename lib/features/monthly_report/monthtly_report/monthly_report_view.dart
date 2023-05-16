@@ -52,7 +52,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
         builder: (_, __) {
           return SizedBox(
             height: 28,
-            width: 120,
+            width: 132,
             child: MonthSelector(
               monthName: viewModel.month,
               onTap: viewModel.didTapSelectMonth,

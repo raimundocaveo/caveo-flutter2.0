@@ -70,7 +70,7 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
 
@@ -81,7 +81,7 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
 
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
 

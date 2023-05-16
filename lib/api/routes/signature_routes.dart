@@ -3,6 +3,7 @@ import '../setup/endpoint.dart';
 
 abstract class SignatureRoutesProtocol {
   void getStripeLink({Success? success, Failure? failure});
+  void getRenewalLink({Success? success, Failure? failure});
 }
 
 class SignatureRoutes extends SignatureRoutesProtocol {
@@ -13,6 +14,16 @@ class SignatureRoutes extends SignatureRoutesProtocol {
     final endpoint = Endpoint(
       method: Method.get,
       path: '/assinatura/gerenciar',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getRenewalLink({Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      path: '/assinatura/subscription-renewal',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
