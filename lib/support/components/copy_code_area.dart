@@ -34,7 +34,7 @@ class CopyBarcodeArea extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           child: Container(
             decoration: BoxDecoration(
-              color: isEnabled ? AppColors.lightBlue : AppColors.whiteGrey,
+              color: isEnabled ? AppColors.lightblue01 : AppColors.whiteGrey,
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),
