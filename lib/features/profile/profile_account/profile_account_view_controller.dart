@@ -45,7 +45,7 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
     widget.viewModel.onFailureGetAccount = (error) {
       showDefaultDialog(
         content: error,
-        headTitle: l10n.tryAgainLater,
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
 

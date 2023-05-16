@@ -7,6 +7,7 @@ import '../../../shared/screens/servicos/servicos_main.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../support/components/privacy_policy.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/push_notification.dart';
@@ -16,6 +17,7 @@ import '../../menu/menu_factory.dart';
 import '../../month_closure/month_closure_factory.dart';
 import '../../monthly_report/monthly_report_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
+import '../../renewal_subscription/renewal_subscription_factory.dart';
 import '../../taxes/month_taxes/month_taxes_view_controller.dart';
 import 'home_view.dart';
 
@@ -31,6 +33,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapMonthlyReport;
   void Function()? onSuccessGetProfile;
   void Function()? onTapCompanyRegister;
+  void Function()? showSubscriptionModal;
   void Function(Myself? profile)? showDocumentCollector;
 
   void loadContent();
@@ -62,6 +65,8 @@ class _HomeViewControllerState extends State<HomeViewController> {
   }
 
   void _bind() {
+    final l10n = Localize.instance.l10n;
+
     widget.viewModel.onTapMenu = () {
       Navigator.pushNamed(context, MenuFactory.menuRoute);
     };
@@ -92,6 +97,24 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onTapCompanyRegister = () {
       Navigator.pushNamed(context, CompanyForm.route);
+    };
+
+    widget.viewModel.showSubscriptionModal = () {
+      showDefaultBottomSheet(
+        iconPath: Constants.imgNotificationPath,
+        title: l10n.homeViewRenewalLabel,
+        message: l10n.homeViewDontIdentifyPaymentLabel,
+        cancelButtonLabel: l10n.homeViewRenewalLateInputTitle,
+        confirmButtonLabel: l10n.homeViewRenewalConfirmInputTitle,
+        onTapConfirmButton: () {
+          EventTrigger.triggerEvent(event: Event.clicou_em_assinar_novamente);
+          Navigator.pushNamed(context, RenewalSubscriptionFactory.route);
+        },
+        onTapCancelButton: () {
+          EventTrigger.triggerEvent(event: Event.clicou_em_assinar_depois);
+          Navigator.pop(context);
+        },
+      );
     };
 
     widget.viewModel.onTapDataPicker = () {

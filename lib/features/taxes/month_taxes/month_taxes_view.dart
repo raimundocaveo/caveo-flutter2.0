@@ -49,7 +49,7 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
   String get _updateTaxActionLabel {
     if (!viewModel.isSelectable) return Localize.instance.l10n.updatePaymentStatus;
 
-    if (viewModel.anyTaxHaveBeenSelected) return Localize.instance.l10n.cancel;
+    if (viewModel.anyTaxHaveBeenSelected) return Localize.instance.l10n.cancelInputTitle;
 
     return Localize.instance.l10n.saveChanges;
   }

@@ -45,7 +45,7 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
     widget.viewModel.onFailureGetMonthClosure = (error) {
       showDefaultDialog(
         content: error,
-        headTitle: _l10n.tryAgainLater,
+        headTitle: _l10n.alertTryAgainLaterTitle,
       );
     };
 

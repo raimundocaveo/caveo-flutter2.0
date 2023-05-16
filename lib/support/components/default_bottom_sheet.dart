@@ -12,18 +12,22 @@ import 'custom_painter/rounded_bottom_path.dart';
 class DefaultBottomSheet extends StatelessWidget {
   final String title;
   final String message;
+  final double? height;
   final String? iconPath;
   final bool hasDeleteButton;
   final String? confirmButtonLabel;
+  final String? cancelButtonLabel;
 
   final void Function()? onTapConfirmButton;
   final void Function() onTapCancelButton;
 
   const DefaultBottomSheet({
     super.key,
+    this.height,
     this.iconPath,
     this.confirmButtonLabel,
     this.onTapConfirmButton,
+    this.cancelButtonLabel,
     required this.title,
     required this.message,
     required this.onTapCancelButton,
@@ -34,7 +38,7 @@ class DefaultBottomSheet extends StatelessWidget {
     if (hasDeleteButton) {
       return RoundedButton(
         flat: true,
-        label: l10n.deleteLabel,
+        label: confirmButtonLabel ?? l10n.deleteLabel,
         onPressed: onTapConfirmButton,
         flatTextColor: ApplicationColors.white,
         flatBorderColor: ApplicationColors.activeCancelButtonColor,
@@ -46,13 +50,13 @@ class DefaultBottomSheet extends StatelessWidget {
     return RoundedButton(
       flat: true,
       onPressed: onTapConfirmButton,
-      label: confirmButtonLabel ?? l10n.confirm,
+      label: confirmButtonLabel ?? l10n.confirmInputTitle,
       flatColor: ApplicationColors.greenMainButton01,
     );
   }
 
   Widget get _selectIcon {
-    if (iconPath == null) return Container();
+    if (iconPath == null) return const SizedBox.shrink();
     return SvgPicture.asset(iconPath ?? '');
   }
 
@@ -65,62 +69,75 @@ class DefaultBottomSheet extends StatelessWidget {
         topLeft: Radius.circular(16),
         topRight: Radius.circular(16),
       ),
-      child: Container(
-        color: ApplicationColors.lightGrey03,
-        child: Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            ClipPath(
-              clipper: RoundedBottomPath(),
-              child: Container(
-                height: 160,
-                color: ApplicationColors.white,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 40),
-                  _selectIcon,
-                  const SizedBox(height: 60),
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: AppFonts.golosTextMedium(18, AppColors.darkGrey),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    message,
-                    textAlign: TextAlign.center,
-                    style: AppFonts.golosTextMedium(14, AppColors.lightGrey02),
-                  ),
-                  const SizedBox(height: 24),
-                  _mainButton(l10n),
-                  const SizedBox(height: 16),
-                  InkWell(
-                    onTap: onTapCancelButton,
-                    child: SizedBox(
-                      height: 50,
-                      width: double.maxFinite,
-                      child: Center(
-                        child: Text(
-                          l10n.cancel,
-                          style: AppFonts.golosTextSemiBold(
-                            14,
-                            AppColors.lightGrey01,
+      child: SingleChildScrollView(
+        child: Container(
+          height: height ?? 550,
+          color: ApplicationColors.lightGrey03,
+          child: Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              _selectIconWidget(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Spacer(),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: AppFonts.golosTextSemiBold(18, AppColors.blackColor),
+                    ),
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Text(
+                        message,
+                        textAlign: TextAlign.center,
+                        style: AppFonts.golosTextRegular(14, AppColors.lightGrey02),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    _mainButton(l10n),
+                    const SizedBox(height: 16),
+                    InkWell(
+                      onTap: onTapCancelButton,
+                      child: SizedBox(
+                        height: 52,
+                        child: Center(
+                          child: Text(
+                            cancelButtonLabel ?? l10n.cancelInputTitle,
+                            style: AppFonts.golosTextSemiBold(
+                              14,
+                              AppColors.lightGrey01,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                ],
+                    const SizedBox(height: 24),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _selectIconWidget() {
+    if (iconPath == null) return const SizedBox.shrink();
+
+    return ClipPath(
+      clipper: RoundedBottomPath(),
+      child: Container(
+        height: 252,
+        width: double.maxFinite,
+        color: ApplicationColors.white,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: _selectIcon,
         ),
       ),
     );

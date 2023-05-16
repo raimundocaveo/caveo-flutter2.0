@@ -6,18 +6,20 @@ import '../utils/localize.dart';
 
 extension StateBottomSheetExtension on State {
   void showDefaultBottomSheet({
+    double? height,
     String? iconPath,
-    String? confirmButtonLabel,
-    bool hasDeleteButton = false,
-    void Function()? onTapConfirmButton,
-    required String title,
     String? message,
+    String? confirmButtonLabel,
+    String? cancelButtonLabel,
+    bool hasDeleteButton = false,
+    required String title,
+    void Function()? onTapConfirmButton,
     required void Function() onTapCancelButton,
   }) {
     showModalBottomSheet(
       context: context,
       enableDrag: false,
-      isDismissible: true,
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(16),
@@ -26,10 +28,12 @@ extension StateBottomSheetExtension on State {
       ),
       builder: (_) {
         return DefaultBottomSheet(
+          height: height,
           hasDeleteButton: hasDeleteButton,
           iconPath: iconPath,
           message: message ?? '',
-          confirmButtonLabel: confirmButtonLabel ?? Localize.instance.l10n.confirm,
+          cancelButtonLabel: cancelButtonLabel,
+          confirmButtonLabel: confirmButtonLabel ?? Localize.instance.l10n.confirmInputTitle,
           onTapCancelButton: onTapCancelButton,
           onTapConfirmButton: onTapConfirmButton,
           title: title,

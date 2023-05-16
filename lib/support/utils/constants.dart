@@ -44,6 +44,8 @@ class Constants {
 
   static const String linkPdf = 'https://staging.caveo.jera.com.br/termsOfUseAndPrivacyPolicies';
   static const String privacyPolicy = '$linkPdf/Politica_de_Privacidade_CAVEO_Versao3_nov2022.pdf';
+  static const String stripeSuccessParam = '/successful-subscription-renewal';
+
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
 
   //scripts
@@ -60,6 +62,7 @@ class Constants {
   static const String imgReportDataPath = '$_svgImagesPath/img_report_data.svg';
   static const String imgDoctorAndPhonePath = '$_svgImagesPath/img_doctor_and_phone.svg';
   static const String imgDoctorPath = '$_svgImagesPath/medico.svg';
+  static const String imgNotificationPath = '$_svgImagesPath/img_notification.svg';
 
   static const String imgStatusPaymentPath = '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmptyListPath = 'assets/servico-empty.png';
@@ -141,7 +144,7 @@ class Constants {
   static const maxBytesLenghtFile = 2000000;
 
   //KEYS
-  static final keyValue = kDebugMode ? UniqueKey() : null;
+  static Key? get debugUniqueKey => kDebugMode ? UniqueKey() : null;
   static const String switchWidgetKey = 'switch';
   static const String loadingWidgetKey = 'loading';
 }

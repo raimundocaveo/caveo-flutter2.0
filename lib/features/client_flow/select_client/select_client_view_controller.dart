@@ -72,7 +72,7 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
       if (mounted) {
         showDefaultDialog(
           content: error,
-          headTitle: l10n.tryAgainLater,
+          headTitle: l10n.alertTryAgainLaterTitle,
         );
       }
     };
