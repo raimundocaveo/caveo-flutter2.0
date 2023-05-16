@@ -2,6 +2,8 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/models/cliente_model.dart';
 import '../../../support/enums/nav_client_flow.dart';
+import '../../../support/extensions/string_formatter.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../components/client_list/client_list_view.dart';
 import '../components/client_list/client_list_view_model.dart';
 import '../use_cases/get_all_clients_use_case.dart';
@@ -11,14 +13,14 @@ class SelectClientViewModel extends SelectClientProtocol {
   bool? _isLoading;
   int _selectedIndex = 0;
   String _filterWord = '';
-  List<Cliente>? _legalPerson;
-  List<Cliente>? _naturalPerson;
+  String? _currentTypePerson;
+  late List<Cliente> _legalPerson;
+  late List<Cliente> _naturalPerson;
 
-  final Localization l10n;
   final String pageTitle;
-
-  final GetAllClientsUseCaseProtocol getAllClientUseCase;
+  final Localization l10n;
   final NavClientFlow navClientFlow;
+  final GetAllClientsUseCaseProtocol getAllClientUseCase;
 
   SelectClientViewModel({
     required this.navClientFlow,
@@ -28,14 +30,46 @@ class SelectClientViewModel extends SelectClientProtocol {
   });
 
   @override
+  String get appBarTitle => pageTitle;
+
+  @override
   bool get isLoading => _isLoading ?? false;
 
   @override
-  String get appBarTitle => pageTitle;
+  String get currentTypePerson => _currentTypePerson ?? '';
+
+  @override
+  ClientListViewModelProtocol get personListViewModel {
+    return ClientListViewModel(clientList: _filteredByNamePersonList);
+  }
+
+  @override
+  void filter(String name) {
+    _filterWord = name;
+    notifyListeners();
+  }
+
+  @override
+  void didTapLegalPerson() {
+    _currentTypePerson = l10n.legalPersonLabel;
+    updateTabIndex(0);
+  }
+
+  @override
+  void didTapNaturalPerson() {
+    _currentTypePerson = l10n.naturalPersonLabel;
+    updateTabIndex(1);
+  }
 
   @override
   void didTapAddClient() {
     onTapAddClient?.call(_selectedIndex == 0);
+  }
+
+  @override
+  void updateTabIndex(int index) {
+    _selectedIndex = index;
+    notifyListeners();
   }
 
   @override
@@ -54,8 +88,10 @@ class SelectClientViewModel extends SelectClientProtocol {
     _changeLoadingStatus(true);
     getAllClientUseCase.execute(
       success: (clients) {
+        EventTrigger.triggerEvent(event: Event.visualizou_clientes);
         _legalPerson = clients.legalPerson;
         _naturalPerson = clients.naturalPerson;
+        _currentTypePerson = l10n.legalPersonLabel;
         _changeLoadingStatus(false);
       },
       failure: (error) {
@@ -64,51 +100,24 @@ class SelectClientViewModel extends SelectClientProtocol {
     );
   }
 
+  List<Cliente> get _filteredByNamePersonList {
+    final personList = <Cliente>[];
+
+    if (_currentTypePerson == l10n.legalPersonLabel) {
+      personList.addAll(_legalPerson);
+    } else {
+      personList.addAll(_naturalPerson);
+    }
+
+    return personList.where((person) {
+      final personName = person.name ?? '';
+
+      return personName.accentRemoval().contains(_filterWord.accentRemoval());
+    }).toList();
+  }
+
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
   }
-
-  @override
-  List<String> get personTypes {
-    return [l10n.legalPersonLabel, l10n.naturalPersonLabel];
-  }
-
-  @override
-  void updateTabIndex(int index) {
-    _selectedIndex = index;
-    notifyListeners();
-  }
-
-  List<Cliente> get filteredByNameLegalPerson {
-    return _legalPerson!.where((element) => element.name!.toLowerCase().contains(_filterWord.toLowerCase())).toList();
-  }
-
-  List<Cliente> get filteredByNameNaturalPerson {
-    return _naturalPerson!.where((element) => element.name!.toLowerCase().contains(_filterWord.toLowerCase())).toList();
-  }
-
-  @override
-  String get filterWord {
-    return _filterWord;
-  }
-
-  @override
-  void filter(String name) {
-    _filterWord = name;
-    notifyListeners();
-  }
-
-  @override
-  ClientListViewModelProtocol get legalPersonListViewModel {
-    return ClientListViewModel(clientList: filteredByNameLegalPerson);
-  }
-
-  @override
-  ClientListViewModelProtocol get naturalPersonListViewModel {
-    return ClientListViewModel(clientList: filteredByNameNaturalPerson);
-  }
-
-  @override
-  bool get isButton => _selectedIndex == 0;
 }

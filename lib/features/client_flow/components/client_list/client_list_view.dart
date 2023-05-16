@@ -9,7 +9,7 @@ abstract class ClientListViewModelProtocol {
   int get length;
   bool get isEmptyList;
   Cliente client(int index);
-  String nameClient(int index);
+  String clientName(int index);
   String formattedDocument(int index);
 }
 
@@ -24,21 +24,24 @@ class ClientListView<ViewModel extends ClientListViewModelProtocol> extends Stat
     final l10n = Localize.instance.l10n;
 
     if (viewModel.isEmptyList) {
-      return EmptyPlaceholder(message: l10n.looksLikeYouHaventRegisteredAnyClientYetMessage);
+      return SliverToBoxAdapter(
+        child: EmptyPlaceholder(message: l10n.looksLikeYouHaventRegisteredAnyClientYetMessage),
+      );
     }
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 12.0),
-      child: ListView.separated(
-        separatorBuilder: (_, __) => const Divider(),
-        itemCount: viewModel.length,
-        itemBuilder: (_, int index) {
-          return ClienteButton(
-            nome: viewModel.nameClient(index),
-            descricao: viewModel.formattedDocument(index),
-            onPressed: () => onClientSelected(viewModel.client(index)),
+    return SliverList(
+      delegate: SliverChildBuilderDelegate(
+        (_, index) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: ClienteButton(
+              nome: viewModel.clientName(index),
+              descricao: viewModel.formattedDocument(index),
+              onPressed: () => onClientSelected(viewModel.client(index)),
+            ),
           );
         },
+        childCount: viewModel.length,
       ),
     );
   }
