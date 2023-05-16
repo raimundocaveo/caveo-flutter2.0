@@ -77,7 +77,6 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
   }
 
   void _openFile({required dynamic file}) {
-    onFailureOpenDocument?.call();
     remoteFile.openFile(
       fileContent: file,
       fileName: _currentDocument.link,

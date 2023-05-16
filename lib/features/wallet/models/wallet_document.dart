@@ -7,7 +7,7 @@ class WalletDocument {
   int? userId;
   String link;
   String title;
-  int? enterpriseId;
+  String? enterpriseId;
   DocumentType type;
   DocumentSubtype? subtype;
 
@@ -17,7 +17,7 @@ class WalletDocument {
         link = map['url'],
         size = map['size'],
         userId = map['userId'],
-        enterpriseId = map['enterpriseId'],
+        enterpriseId = map['enterpriseId'].toString(),
         subtype = _verifySubtype(map['subtype']),
         type = DocumentType.values[map['type']];
 

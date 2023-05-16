@@ -69,7 +69,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
                   child: Folder(
                     title: l10n.walletSendDocumentsPayslipLabel,
                     onTap: viewModel.didTapPayslip,
-                  ).visibility(viewModel.hasStatements),
+                  ).visibility(viewModel.hasPayslip),
                 ),
                 _documentListWidget(viewModels: viewModel.personalDocumentsViewModels),
                 const SliverToBoxAdapter(child: SizedBox(height: 90)),

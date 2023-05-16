@@ -3,7 +3,7 @@ class FileRequest {
   int? subtype;
   String title;
   String base64;
-  int enterpriseId;
+  String? enterpriseId;
 
   FileRequest({
     required this.type,

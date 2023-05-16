@@ -149,7 +149,7 @@ class SendDocumentViewModel extends SendDocumentProtocol {
         subtype: _subtypeDocument?.index,
         type: _typeDocument.index,
         title: _fileName ?? 'file',
-        enterpriseId: int.parse(enterpriseId),
+        enterpriseId: _enterpriseId,
       ),
       success: (document, message) {
         onSuccessAddDocument?.call(message);
@@ -161,6 +161,12 @@ class SendDocumentViewModel extends SendDocumentProtocol {
         _changeLoadingButtonStatus(false);
       },
     );
+  }
+
+  String? get _enterpriseId {
+    if (enterpriseId.isNotEmpty) {
+      return enterpriseId;
+    }
   }
 
   Future<void> _verifySize(File file) async {
