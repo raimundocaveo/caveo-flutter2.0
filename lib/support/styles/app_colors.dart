@@ -36,20 +36,27 @@ class AppColors {
   static const Color blueHight = Color.fromRGBO(0, 82, 204, 1);
   static const Color baseBlue01 = Color.fromRGBO(0, 56, 151, 1);
   static const Color baseBlue02 = Color.fromRGBO(0, 144, 255, 1);
+  static const Color baseBlue03 = Color.fromRGBO(33, 81, 193, 0.05);
+  static const Color blue01 = Color.fromRGBO(33, 81, 193, 1);
+  static const Color lightblue01 = Color.fromRGBO(33, 81, 193, 0.051);
 
   static const Color yellow = Color.fromRGBO(255, 153, 0, 1);
+  static const Color yellow01 = Color.fromRGBO(243, 186, 64, 1);
+  static const Color ligthYellow = Color.fromRGBO(243, 186, 64, 0.05);
 
   static const Color green = Color.fromRGBO(89, 190, 114, 1);
   static const Color lightGreen = Color.fromRGBO(0, 255, 122, 1);
   static const Color greenMainButton01 = Color.fromRGBO(18, 200, 105, 1);
   static const Color greenMainButton02 = Color.fromRGBO(101, 227, 124, 1);
   static const Color lightGreen01 = Color.fromRGBO(89, 190, 114, 1);
+  static const Color lightGreen02 = Color.fromRGBO(89, 190, 114, 0.051);
 
   static const Color backgroundAppBarDefault = Color.fromRGBO(249, 242, 242, 1);
 
   static const Color disabledCancelButtonColor = Color.fromRGBO(232, 142, 151, 1);
   static const Color red = Color.fromRGBO(239, 42, 42, 1);
   static const Color lightRed = Color.fromRGBO(223, 80, 96, 1);
+  static const Color lightRed01 = Color.fromRGBO(223, 80, 96, 0.051);
   static const Color activeCancelButtonColor = Color.fromRGBO(223, 80, 96, 1);
   static const Color error = Color.fromRGBO(160, 19, 19, 1);
 }

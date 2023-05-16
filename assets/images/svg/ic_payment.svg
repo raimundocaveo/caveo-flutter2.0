@@ -1,0 +1,13 @@
+<svg id="icon_pagamento" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+  <g id="icon_outros" transform="translate(-1265.466 -4630.204)">
+    <g id="Grupo_38" data-name="Grupo 38" transform="translate(1269.644 4631.801)">
+      <path id="Caminho_17" data-name="Caminho 17" d="M1276.4,4651.358h-4.8a1.952,1.952,0,0,1-1.956-1.956v-15.645a1.937,1.937,0,0,1,1.956-1.956h7.822l5.867,5.867v3.527" transform="translate(-1269.644 -4631.801)" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      <path id="Caminho_18" data-name="Caminho 18" d="M1280.919,4631.8v5.867h5.868" transform="translate(-1271.144 -4631.801)" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      <g id="Grupo_37" data-name="Grupo 37" transform="translate(10.753 11.843)">
+        <path id="Caminho_19" data-name="Caminho 19" d="M1284.867,4645.462v8.963" transform="translate(-1282.422 -4645.462)" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <path id="Caminho_20" data-name="Caminho 20" d="M1286.529,4647.341h-3.056a1.426,1.426,0,1,0,0,2.852h2.037a1.426,1.426,0,0,1,0,2.853h-3.463" transform="translate(-1282.047 -4645.712)" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

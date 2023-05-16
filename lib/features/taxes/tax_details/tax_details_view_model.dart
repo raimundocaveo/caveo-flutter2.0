@@ -58,6 +58,9 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   Color get statusColor => _tax.statusColor;
 
   @override
+  Color get statusNameColor => _tax.statusNameColor;
+
+  @override
   String get statusName => _tax.statusName;
 
   @override
