@@ -11,7 +11,6 @@ abstract class WalletDirectoryProtocol extends WalletDirectoryViewModelProtocol 
   void Function()? dismissLoadingFile;
   void Function()? onTapDeleteDocument;
   void Function()? onFailureOpenDocument;
-  void Function(String error)? onFailureGetDocuments;
   void Function(String error)? onFailureDeleteDocument;
   void Function(String error)? onFailureGetTemporaryLink;
 
@@ -28,6 +27,8 @@ class WalletDirectoryViewController extends StatefulWidget {
 }
 
 class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewController> {
+  final l10n = Localize.instance.l10n;
+
   @override
   void initState() {
     super.initState();
@@ -46,6 +47,27 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
 
     widget.viewModel.dismissLoadingFile = () {
       Navigator.pop(context);
+    };
+
+    widget.viewModel.onFailureOpenDocument = () {
+      showDefaultDialog(
+        content: l10n.alertTryAgainLaterTitle,
+        headTitle: l10n.alertAttentionTitle,
+      );
+    };
+
+    widget.viewModel.onFailureGetTemporaryLink = (error) {
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.alertTryAgainLaterTitle,
+      );
+    };
+
+    widget.viewModel.onFailureDeleteDocument = (error) {
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.alertTryAgainLaterTitle,
+      );
     };
 
     widget.viewModel.onTapDeleteDocument = () {

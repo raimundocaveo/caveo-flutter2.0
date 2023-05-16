@@ -11,7 +11,7 @@
   "yesLabel": "Sim",
   "noLabel": "Não",
   "awaitLabel" : "Aguarde",
-  "attentionLabel" : "Atenção",
+  "alertAttentionTitle" : "Atenção",
   "issueInvoiceTitle" : "Emitir Nota Fiscal",
   "errorToOpenDocumentLabel" : "Falha ao abrir documento",
   "wantToLeaveLabel" : "Tem certeza que deseja sair?",

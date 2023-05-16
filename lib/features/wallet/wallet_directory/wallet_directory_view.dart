@@ -29,7 +29,7 @@ class WalletDirectoryView extends StatelessWidget {
       body: DefaultScrollView(
         child: AnimatedBuilder(
           animation: viewModel,
-          builder: (context, snapshot) {
+          builder: (_, __) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

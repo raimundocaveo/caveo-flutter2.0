@@ -135,6 +135,11 @@ class SendDocumentViewModel extends SendDocumentProtocol {
     notifyListeners();
   }
 
+  @override
+  bool selectBoolean(String radioValue) {
+    return radioValue == groupValue;
+  }
+
   void _saveFile(String base64) {
     _changeLoadingButtonStatus(true);
 
@@ -173,10 +178,5 @@ class SendDocumentViewModel extends SendDocumentProtocol {
     _hasSendRequest = _isLoadingButton;
 
     notifyListeners();
-  }
-
-  @override
-  bool selectBoolean(String radioValue) {
-    return radioValue == groupValue;
   }
 }

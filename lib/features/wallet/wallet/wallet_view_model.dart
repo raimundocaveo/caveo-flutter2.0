@@ -227,13 +227,19 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   void _updateDocumentLink(String newLink) {
     switch (_currentDocument.type) {
       case DocumentType.personal:
-        if (_currentDocument.subtype == DocumentSubtype.payslip) {
-          final index = _personalDocuments?.payslip?.indexOf(_currentDocument) ?? 0;
-          _personalDocuments?.payslip?.elementAt(index).link = newLink;
+        var index = 0;
+        final personalDocuments = _personalDocuments?.documents;
+        final personalDocumentsPaylist = _personalDocuments?.payslip;
+        final isPayslip = _currentDocument.subtype == DocumentSubtype.payslip;
+
+        if (isPayslip) {
+          index = personalDocumentsPaylist?.indexOf(_currentDocument) ?? 0;
+          personalDocumentsPaylist?.elementAt(index).link = newLink;
         } else {
-          final index = _personalDocuments?.documents.indexOf(_currentDocument) ?? 0;
-          _personalDocuments?.documents.elementAt(index).link = newLink;
+          index = personalDocuments?.indexOf(_currentDocument) ?? 0;
+          personalDocuments?.elementAt(index).link = newLink;
         }
+
         break;
       case DocumentType.company:
         if (_currentDocument.subtype == DocumentSubtype.statements) {
