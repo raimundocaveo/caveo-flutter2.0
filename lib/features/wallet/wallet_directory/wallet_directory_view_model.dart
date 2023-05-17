@@ -46,14 +46,12 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
 
   @override
   List<DocumentItemViewModelProtocol> get documentsItemViewModels {
-    final viewModels = arguments.documents.map((document) {
+    return arguments.documents.map((document) {
       return DocumentItemViewModel(
         document: document,
         documentItemViewModelDelegate: this,
       );
     }).toList();
-
-    return viewModels;
   }
 
   void _deleteDocument() {

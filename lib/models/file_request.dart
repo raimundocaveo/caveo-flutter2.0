@@ -1,9 +1,12 @@
+import '../support/enums/document_subtype.dart';
+import '../support/enums/document_type.dart';
+
 class FileRequest {
-  int type;
-  int? subtype;
   String title;
   String base64;
+  DocumentType type;
   String? enterpriseId;
+  DocumentSubtype? subtype;
 
   FileRequest({
     required this.type,
@@ -15,10 +18,10 @@ class FileRequest {
 
   Map<String, dynamic> toMap() {
     return {
-      'type': type,
       'title': title,
       'base64': base64,
-      'subtype': subtype,
+      'type': type.index,
+      'subtype': subtype?.index,
       'enterpriseId': enterpriseId,
     };
   }

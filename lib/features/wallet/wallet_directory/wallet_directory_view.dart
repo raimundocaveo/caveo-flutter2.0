@@ -54,18 +54,13 @@ class WalletDirectoryView extends StatelessWidget {
   }
 
   Widget _selectDocumentsList(Localization l10n) {
-    if (!viewModel.hasDocuments) {
-      return Text(
-        l10n.emptyLabel,
-        textAlign: TextAlign.center,
-        style: AppFonts.golosTextMedium(
-          16,
-          AppColors.black66,
-        ),
-      );
-    }
+    if (viewModel.hasDocuments) return Column(children: _documentItemWidget());
 
-    return Column(children: _documentItemWidget());
+    return Text(
+      l10n.emptyLabel,
+      textAlign: TextAlign.center,
+      style: AppFonts.golosTextMedium(16, AppColors.black66),
+    );
   }
 
   List<Widget> _documentItemWidget() {

@@ -76,15 +76,13 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
     return viewModels ?? [];
   }
 
-  List<DocumentItemViewModelProtocol> get payslipDocumentsViewModels {
-    final viewModels = _personalDocuments?.payslip?.map((document) {
+  List<DocumentItemViewModelProtocol>? get payslipDocumentsViewModels {
+    return _personalDocuments?.payslip?.map((document) {
       return DocumentItemViewModel(
         document: document,
         documentItemViewModelDelegate: this,
       );
     }).toList();
-
-    return viewModels ?? [];
   }
 
   List<DocumentItemViewModelProtocol> get statementDocumentsViewModels {
@@ -170,6 +168,12 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   }
 
   @override
+  void didTapPayslip() {
+    onTapPayslip?.call(_personalDocuments?.payslip ?? []);
+    EventTrigger.triggerEvent(event: Event.visualizou_holerite);
+  }
+
+  @override
   void didTapShareDocument({required String link}) {
     // TODO: implement didTapShareDocument
   }
@@ -229,12 +233,12 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
       case DocumentType.personal:
         var index = 0;
         final personalDocuments = _personalDocuments?.documents;
-        final personalDocumentsPaylist = _personalDocuments?.payslip;
+        final personalDocumentsPayslip = _personalDocuments?.payslip;
         final isPayslip = _currentDocument.subtype == DocumentSubtype.payslip;
 
         if (isPayslip) {
-          index = personalDocumentsPaylist?.indexOf(_currentDocument) ?? 0;
-          personalDocumentsPaylist?.elementAt(index).link = newLink;
+          index = personalDocumentsPayslip?.indexOf(_currentDocument) ?? 0;
+          personalDocumentsPayslip?.elementAt(index).link = newLink;
         } else {
           index = personalDocuments?.indexOf(_currentDocument) ?? 0;
           personalDocuments?.elementAt(index).link = newLink;
@@ -280,11 +284,5 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
-  }
-
-  @override
-  void didTapPayslip() {
-    onTapPayslip?.call(_personalDocuments?.payslip ?? []);
-    EventTrigger.triggerEvent(event: Event.visualizou_holerite);
   }
 }

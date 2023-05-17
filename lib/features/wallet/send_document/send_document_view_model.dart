@@ -146,8 +146,8 @@ class SendDocumentViewModel extends SendDocumentProtocol {
     saveDocumentUseCase.execute(
       file: FileRequest(
         base64: base64,
-        subtype: _subtypeDocument?.index,
-        type: _typeDocument.index,
+        type: _typeDocument,
+        subtype: _subtypeDocument,
         title: _fileName ?? 'file',
         enterpriseId: _enterpriseId,
       ),
