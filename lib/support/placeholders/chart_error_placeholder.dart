@@ -26,7 +26,7 @@ class ChartErrorPlaceholder extends StatelessWidget {
           height: 12,
         ),
         Text(
-          l10n.tryAgainLater,
+          l10n.tryAgainLabel,
           style: AppFonts.golosTextRegular(18, AppColors.darkGrey),
         ),
       ],

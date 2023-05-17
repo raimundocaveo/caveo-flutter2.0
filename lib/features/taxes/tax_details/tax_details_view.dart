@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/components/dots_separator.dart';
-import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/components/copy_code_area.dart';
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -24,6 +24,8 @@ abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   Color get statusColor;
   Color get statusNameColor;
   bool get isLoadingButton;
+  bool get isPending;
+  bool get isExpired;
 
   void didTapPayTax();
   void didTapLetsbank();
@@ -83,7 +85,6 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
   }
 
   Widget _buildInformations() {
-    final deadline = DateFormatUtils.yMd(viewModel.deadline);
     return Column(
       children: [
         Padding(
@@ -124,7 +125,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
                 ),
                 child: Text(
                   viewModel.statusName,
-                  style: AppFonts.golosTextMedium(13, viewModel.statusNameColor),
+                  style: AppFonts.golosTextMedium(14, viewModel.statusNameColor),
                 ),
               )
             ],
@@ -154,7 +155,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
           child: Row(
             children: [
-              const SvgViewer(assetPath: Constants.icCalendar2Path, height: 24),
+              const SvgViewer(assetPath: Constants.icCalendarPath, height: 24),
               const SizedBox(width: 8),
               Text(
                 l10n.dueDate,
@@ -162,7 +163,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
               ),
               const Spacer(),
               Text(
-                deadline ?? '',
+                viewModel.deadline,
                 style: AppFonts.golosTextRegular(16, AppColors.grey),
               ),
             ],
@@ -175,10 +176,6 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
   }
 
   Widget _letsbankButtonWidget() {
-    final verifyPayment = viewModel.taxStatus(TaxStatus.pending) || !viewModel.hasOmieCash;
-
-    if (verifyPayment) return const SizedBox.shrink();
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
@@ -192,12 +189,10 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
           style: AppFonts.golosTextMedium(16, AppColors.white),
         ),
       ),
-    );
+    ).visibility(viewModel.isPending && viewModel.hasOmieCash);
   }
 
   Widget _confirmPaymentWidget() {
-    if (viewModel.taxStatus(TaxStatus.pending)) return Container();
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
@@ -211,12 +206,10 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
           style: AppFonts.golosTextMedium(16, AppColors.green),
         ),
       ),
-    );
+    ).visibility(viewModel.isPending);
   }
 
   Widget _ticketDownload() {
-    if (viewModel.taxStatus(TaxStatus.pending)) return const SizedBox.shrink();
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -229,18 +222,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
           ),
         )
       ],
-    );
-  }
-
-  Widget _billCode() {
-    if (viewModel.billCode.isNotEmpty) {
-      if (viewModel.taxStatus(TaxStatus.pending)) {
-        return _buildCopyBillTicketLine(false);
-      } else {
-        return _buildCopyBillTicketLine(true);
-      }
-    }
-    return const SizedBox.shrink();
+    ).visibility(viewModel.isPending);
   }
 
   Widget _buildCopyBillTicketLine(bool isCopyEnable) {
@@ -269,9 +251,14 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
     );
   }
 
-  Widget _reissueBillTicketWidget() {
-    if (viewModel.taxStatus(TaxStatus.expired)) return const SizedBox.shrink();
+  Widget _billCode() {
+    if (viewModel.billCode.isNotEmpty) {
+      return _buildCopyBillTicketLine(viewModel.isPending);
+    }
+    return const SizedBox.shrink();
+  }
 
+  Widget _reissueBillTicketWidget() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
@@ -285,6 +272,6 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
           style: AppFonts.golosTextRegular(16, AppColors.white),
         ),
       ),
-    );
+    ).visibility(viewModel.isExpired);
   }
 }

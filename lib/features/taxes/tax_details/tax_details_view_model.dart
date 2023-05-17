@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:intl/intl.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/utils/clipboard_utils.dart';
@@ -52,7 +53,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   String get billCode => tax.billCode;
 
   @override
-  String get deadline => _tax.deadline;
+  String get deadline => DateFormat('dd/MM/yyyy').format(DateTime.parse(_tax.deadline));
 
   @override
   Color get statusColor => _tax.statusColor;
@@ -71,6 +72,12 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
 
   @override
   bool get hasOmieCash => _tax.enterprise?.hasBank ?? false;
+
+  @override
+  bool get isPending => taxStatus(TaxStatus.pending);
+
+  @override
+  bool get isExpired => taxStatus(TaxStatus.expired);
 
   @override
   void didTapPayTax() {
@@ -97,7 +104,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
 
   @override
   bool taxStatus(TaxStatus status) {
-    return _tax.status != status;
+    return _tax.status == status;
   }
 
   @override

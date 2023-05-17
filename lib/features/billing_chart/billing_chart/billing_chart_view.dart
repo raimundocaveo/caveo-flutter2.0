@@ -123,18 +123,23 @@ class BillingChartView extends StatelessWidget {
                         borderRadius: BorderRadius.circular(28),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const SvgViewer(assetPath: Constants.icCalendarPath),
-                            const SizedBox(width: 8),
-                            Text(
-                              l10n.homeViewPeriodChartLabel,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppFonts.golosTextRegular(10, AppColors.lightGrey),
-                            ),
-                          ],
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: FittedBox(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const SvgViewer(
+                                assetPath: Constants.icCalendarPath,
+                                height: 16,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                l10n.homeViewPeriodChartLabel,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppFonts.golosTextRegular(10, AppColors.lightGrey),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

@@ -1,6 +1,7 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 
+import '../extensions/widget_extension.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 import '../utils/constants.dart';
@@ -51,20 +52,16 @@ class CopyBarcodeArea extends StatelessWidget {
                           style: AppFonts.golosTextMedium(14, isEnabled ? AppColors.blue01 : AppColors.lightGrey),
                         ),
                         const SizedBox(height: 8),
-                        isEnabled
-                            ? Text(
-                                l10n.taxClipboardMessage,
-                                style: AppFonts.golosTextMedium(8, AppColors.blue01),
-                              )
-                            : const SizedBox.shrink(),
+                        Text(
+                          l10n.taxClipboardMessage,
+                          style: AppFonts.golosTextMedium(8, AppColors.blue01),
+                        ).visibility(isEnabled),
                       ],
                     ),
                   ),
-                  isEnabled
-                      ? const SvgViewer(
-                          assetPath: Constants.icCopyCodePath,
-                        )
-                      : const SizedBox.shrink()
+                  const SvgViewer(
+                    assetPath: Constants.icCopyCodePath,
+                  ).visibility(isEnabled)
                 ],
               ),
             ),
