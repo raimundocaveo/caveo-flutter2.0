@@ -1,17 +1,17 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/counterdown.dart';
-import '../../../support/components/default_scaffold.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/placeholders/text_animation_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../../../support/utils/svg_viewer.dart';
 
 abstract class LetsbankVerificationViewModelProtocol with ChangeNotifier {
   bool get isLoading;
@@ -31,7 +31,7 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return DefaultScaffold(
+    return DefaultNewScaffold(
       title: l10n.taxes,
       body: AnimatedBuilder(
         animation: viewModel,
@@ -46,25 +46,36 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Spacer(),
-                  Align(child: SvgPicture.asset(Constants.icLockerPath)),
+                  const Center(
+                    child: SvgViewer(assetPath: Constants.icMessagePath),
+                  ),
                   const SizedBox(height: 40),
                   Text(
                     l10n.taxVerificationSmsMessage,
-                    textAlign: TextAlign.center,
+                    textAlign: TextAlign.left,
                     style: AppFonts.golosTextSemiBold(
-                      18,
+                      16,
                       AppColors.darkGrey,
                     ),
                   ),
                   const SizedBox(height: 40),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      l10n.taxLetsbankCodeInputTitle,
+                      style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
+                    ),
+                  ),
                   TextField(
                     onChanged: viewModel.updateCode,
                     decoration: InputDecoration(
-                      hintText: l10n.taxLetsbankCodeInputTitle,
                       errorText: viewModel.errorTextCode,
                       errorStyle: AppFonts.golosTextRegular(
                         14,
                         AppColors.lightRed,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(40),
                       ),
                     ),
                     style: AppFonts.golosTextRegular(
@@ -79,7 +90,7 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                         WidgetSpan(
                           child: Text(
                             l10n.taxCodeExpirationMessage,
-                            style: AppFonts.golosTextRegular(
+                            style: AppFonts.golosTextMedium(
                               14,
                               AppColors.baseBlue01,
                             ),
@@ -91,7 +102,7 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                         WidgetSpan(
                           child: Text(
                             l10n.minutesLabel,
-                            style: AppFonts.golosTextRegular(
+                            style: AppFonts.golosTextMedium(
                               14,
                               AppColors.baseBlue01,
                             ),
@@ -104,6 +115,8 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                   const Spacer(),
                   SafeArea(
                     child: RoundedButton(
+                      flat: true,
+                      flatColor: AppColors.green,
                       label: l10n.taxConfirmPaymentLabel,
                       onPressed: viewModel.didTapConfirm,
                     ),
