@@ -55,32 +55,29 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
             AnimatedBuilder(
               animation: viewModel,
               builder: (_, __) {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 24),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          IconButton(
-                            onPressed: viewModel.didTapBackward,
-                            icon: const Icon(Icons.keyboard_arrow_left_rounded),
-                          ),
-                          Text(
-                            viewModel.year,
-                            style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
-                          ),
-                          IconButton(
-                            onPressed: viewModel.didTapForward,
-                            icon: const Icon(Icons.keyboard_arrow_right_rounded),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                      Expanded(child: _monthListWidget),
-                    ],
-                  ),
+                return Column(
+                  children: [
+                    const SizedBox(height: 24),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        IconButton(
+                          onPressed: viewModel.didTapBackward,
+                          icon: const Icon(Icons.keyboard_arrow_left_rounded),
+                        ),
+                        Text(
+                          viewModel.year,
+                          style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
+                        ),
+                        IconButton(
+                          onPressed: viewModel.didTapForward,
+                          icon: const Icon(Icons.keyboard_arrow_right_rounded),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Expanded(child: _monthListWidget),
+                  ],
                 );
               },
             ),

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../models/month_taxes_simple.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
+import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/svg_viewer.dart';
 
 abstract class MonthItemViewModelProtocol {
   String get year;
@@ -24,38 +26,34 @@ class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends Statel
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => onPressed(viewModel.month),
-      child: IntrinsicHeight(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: InkWell(
+        onTap: () => onPressed(viewModel.month),
         child: Row(
           children: [
-            VerticalDivider(
-              width: 0,
-              thickness: 4,
-              color: viewModel.statusColor,
+            SvgViewer(
+              assetPath: Constants.icDividerPath,
+              colorFilter: ColorFilter.mode(viewModel.statusColor, BlendMode.srcIn),
             ),
             const SizedBox(width: 12),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    viewModel.monthName,
-                    style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    viewModel.year,
-                    style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
-                  ),
-                ],
-              ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  viewModel.monthName,
+                  style: AppFonts.golosTextRegular(14, AppColors.darkGrey01),
+                ),
+                Text(
+                  viewModel.year,
+                  style: AppFonts.golosTextRegular(12, AppColors.whiteGrey01),
+                ),
+              ],
             ),
             const Spacer(),
             Text(
               viewModel.value,
-              style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
+              style: AppFonts.golosTextRegular(14, AppColors.darkGrey01),
             ),
           ],
         ),

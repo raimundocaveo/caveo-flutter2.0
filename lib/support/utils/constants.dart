@@ -141,6 +141,7 @@ class Constants {
   static const String icCodePaymentPath = '$_svgImagesPath/ic_code_payment.svg';
   static const String icCoinValuePath = '$_svgImagesPath/ic_coin_value.svg';
   static const String icPaymentPath = '$_svgImagesPath/ic_payment.svg';
+  static const String icDividerPath = '$_svgImagesPath/ic_divider.svg';
 
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';
