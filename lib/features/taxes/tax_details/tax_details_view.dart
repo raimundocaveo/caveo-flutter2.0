@@ -64,16 +64,13 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
                   children: [
                     const Spacer(flex: 4),
                     _letsbankButtonWidget(),
-                    const SizedBox(height: 8),
                     const Spacer(),
                     _confirmPaymentWidget(),
-                    const SizedBox(height: 8),
                     const Spacer(),
                     _ticketDownload(),
-                    const SizedBox(height: 4),
                     const Spacer(),
                     _reissueBillTicketWidget(),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 16),
                   ],
                 ),
               ),
@@ -88,7 +85,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+          padding: const EdgeInsets.all(20),
           child: Row(
             children: [
               const SvgViewer(assetPath: Constants.icCoinValuePath, height: 24),
@@ -121,7 +118,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 decoration: BoxDecoration(
                   color: viewModel.statusColor,
-                  borderRadius: const BorderRadius.all(Radius.circular(12)),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   viewModel.statusName,
@@ -263,10 +260,10 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.green,
-          side: const BorderSide(color: AppColors.green),
+          backgroundColor: !viewModel.reissue ? AppColors.green : AppColors.grey03,
+          side: BorderSide(color: !viewModel.reissue ? AppColors.green : AppColors.grey03),
         ),
-        onPressed: viewModel.didTapReissueBillTicket,
+        onPressed: !viewModel.reissue ? viewModel.didTapReissueBillTicket : null,
         child: Text(
           viewModel.reissue ? l10n.secondTicketSolicited : l10n.requestNewTicket,
           style: AppFonts.golosTextRegular(16, AppColors.white),

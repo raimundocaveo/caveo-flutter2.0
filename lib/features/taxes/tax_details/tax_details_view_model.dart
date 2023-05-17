@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
-import 'package:intl/intl.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/utils/clipboard_utils.dart';
 import '../../../shared/utils/launch_url.dart';
+import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -53,7 +53,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   String get billCode => tax.billCode;
 
   @override
-  String get deadline => DateFormat('dd/MM/yyyy').format(DateTime.parse(_tax.deadline));
+  String get deadline => _tax.deadline.toDate().toFormattedString(DateFormatType.shortDisplay);
 
   @override
   Color get statusColor => _tax.statusColor;
