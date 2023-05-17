@@ -135,6 +135,7 @@ class Constants {
   static const String icCompanyPath = '$_svgImagesPath/ic_company.svg';
   static const String icBagProfilePath = '$_svgImagesPath/ic_bag_profile.svg';
   static const String icCalendarPath = '$_svgImagesPath/ic_calendar.svg';
+  static const String icMessagePath = '$_svgImagesPath/ic_message.svg';
   static const String icFolderPath = '$_svgImagesPath/ic_folder.svg';
 
   static const String phoneMask = '(00) 00000-0000';
