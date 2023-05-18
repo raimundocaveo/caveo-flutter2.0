@@ -134,7 +134,7 @@ class Constants {
   static const String icDocumentProfilePath = '$_svgImagesPath/ic_document_profile.svg';
   static const String icCompanyPath = '$_svgImagesPath/ic_company.svg';
   static const String icBagProfilePath = '$_svgImagesPath/ic_bag_profile.svg';
-  static const String icCalendarPath = '$_svgImagesPath/ic_calendar2.svg';
+  static const String icCalendarPath = '$_svgImagesPath/ic_calendar.svg';
   static const String icIssuerPath = '$_svgImagesPath/ic_issuer.svg';
   static const String icDownloadPath = '$_svgImagesPath/ic_download.svg';
   static const String icCopyCodePath = '$_svgImagesPath/ic_copy_code.svg';
@@ -142,6 +142,7 @@ class Constants {
   static const String icCoinValuePath = '$_svgImagesPath/ic_coin_value.svg';
   static const String icPaymentPath = '$_svgImagesPath/ic_payment.svg';
   static const String icDividerPath = '$_svgImagesPath/ic_divider.svg';
+  static const String icMessagePath = '$_svgImagesPath/ic_message.svg';
 
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';
