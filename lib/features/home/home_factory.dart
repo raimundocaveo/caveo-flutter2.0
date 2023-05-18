@@ -1,8 +1,8 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../api/routes/billing_chart_routes.dart';
 import '../../api/routes/profile_routes.dart';
+import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import '../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../billing_chart/uses_case/billing_chart_use_case.dart';
@@ -28,8 +28,7 @@ class HomeFactory {
       billingChartUseCase: billingChartUseCase,
       profileAccountUseCase: profileAccountUseCase,
     );
-    final key = kDebugMode ? UniqueKey() : null;
 
-    return HomeViewController(key: key, viewModel: viewModel);
+    return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

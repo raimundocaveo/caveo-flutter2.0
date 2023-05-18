@@ -50,6 +50,9 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   bool get hasStatements => _businessDocuments?.statements.isNotEmpty ?? false;
 
   @override
+  bool get hasPayslip => _personalDocuments?.payslip?.isNotEmpty ?? false;
+
+  @override
   List<DocumentItemViewModelProtocol> get companyDocumentsViewModels {
     final viewModels = _businessDocuments?.documents.map((document) {
       return DocumentItemViewModel(
@@ -73,7 +76,15 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
     return viewModels ?? [];
   }
 
-  @override
+  List<DocumentItemViewModelProtocol>? get payslipDocumentsViewModels {
+    return _personalDocuments?.payslip?.map((document) {
+      return DocumentItemViewModel(
+        document: document,
+        documentItemViewModelDelegate: this,
+      );
+    }).toList();
+  }
+
   List<DocumentItemViewModelProtocol> get statementDocumentsViewModels {
     final viewModels = _businessDocuments?.statements.map((document) {
       return DocumentItemViewModel(
@@ -115,6 +126,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   void didTapAddDocument() {
     final arguments = DocumentArguments(
       enterpriseId: enterpriseId,
+      hasEnablePayslip: _walletStruct?.hasEnablePayslip ?? false,
       limitSizeDocument: _walletStruct?.limitSizeDocument ?? Constants.maxBytesLenghtFile,
     );
     EventTrigger.triggerEvent(event: Event.clicou_add_doc_carteira);
@@ -137,7 +149,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
 
   @override
   void didTapStatements() {
-    onTapStatements?.call(statementDocumentsViewModels);
+    onTapStatements?.call(_businessDocuments?.statements ?? []);
     EventTrigger.triggerEvent(event: Event.visualizou_declaracoes);
   }
 
@@ -156,6 +168,12 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   }
 
   @override
+  void didTapPayslip() {
+    onTapPayslip?.call(_personalDocuments?.payslip ?? []);
+    EventTrigger.triggerEvent(event: Event.visualizou_holerite);
+  }
+
+  @override
   void didTapShareDocument({required String link}) {
     // TODO: implement didTapShareDocument
   }
@@ -163,13 +181,12 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   @override
   void includeNewDocument(WalletDocument document) {
     if (document.type == DocumentType.personal) {
-      _personalDocuments?.documents.add(document);
       EventTrigger.triggerEvent(event: Event.adicionou_doc_pessoal);
     } else {
-      _businessDocuments?.documents.add(document);
       EventTrigger.triggerEvent(event: Event.adicionou_doc_empresa);
     }
-    notifyListeners();
+
+    getDocuments();
   }
 
   // Private Functions
@@ -192,7 +209,12 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   void _deleteDocument() {
     switch (_currentDocument.type) {
       case DocumentType.personal:
-        _personalDocuments?.documents.remove(_currentDocument);
+        if (_currentDocument.subtype == DocumentSubtype.payslip) {
+          _personalDocuments?.payslip?.remove(_currentDocument);
+        } else {
+          _personalDocuments?.documents.remove(_currentDocument);
+        }
+
         EventTrigger.triggerEvent(event: Event.excluiu_doc_pessoal);
 
         break;
@@ -202,13 +224,26 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
 
         break;
     }
+
+    getDocuments();
   }
 
   void _updateDocumentLink(String newLink) {
     switch (_currentDocument.type) {
       case DocumentType.personal:
-        final index = _personalDocuments?.documents.indexOf(_currentDocument) ?? 0;
-        _personalDocuments?.documents.elementAt(index).link = newLink;
+        var index = 0;
+        final personalDocuments = _personalDocuments?.documents;
+        final personalDocumentsPayslip = _personalDocuments?.payslip;
+        final isPayslip = _currentDocument.subtype == DocumentSubtype.payslip;
+
+        if (isPayslip) {
+          index = personalDocumentsPayslip?.indexOf(_currentDocument) ?? 0;
+          personalDocumentsPayslip?.elementAt(index).link = newLink;
+        } else {
+          index = personalDocuments?.indexOf(_currentDocument) ?? 0;
+          personalDocuments?.elementAt(index).link = newLink;
+        }
+
         break;
       case DocumentType.company:
         if (_currentDocument.subtype == DocumentSubtype.statements) {
