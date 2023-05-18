@@ -28,16 +28,20 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
       child: IntrinsicHeight(
         child: Row(
           children: [
+            const VerticalDivider(
+              width: 0,
+              thickness: 2,
+              color: AppColors.yellow,
+            ),
+            const SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 6.0),
-                  child: Text(
-                    viewModel.name,
-                    style: AppFonts.golosTextSemiBold(16, AppColors.grey),
-                  ),
+                Text(
+                  viewModel.name,
+                  style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                 ),
+                const SizedBox(height: 4),
                 AnimatedBuilder(
                   animation: viewModel,
                   builder: (_, __) {
@@ -46,6 +50,7 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
                         Checkbox(
                           value: viewModel.isSelected,
                           onChanged: _didUpdateSelection,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
                           visualDensity: const VisualDensity(vertical: -4, horizontal: -4),
                           fillColor: MaterialStateProperty.resolveWith<Color>((states) {
                             return ApplicationColors.green;
@@ -53,7 +58,7 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
                         ),
                         Text(
                           viewModel.status,
-                          style: AppFonts.golosTextRegular(14, AppColors.lightGrey01),
+                          style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
                         ),
                       ],
                     );
@@ -67,11 +72,12 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
               children: [
                 Text(
                   viewModel.value,
-                  style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
+                  style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                 ),
+                const SizedBox(height: 4),
                 Text(
                   viewModel.date,
-                  style: AppFonts.golosTextRegular(14, AppColors.lightGrey01),
+                  style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
                 ),
               ],
             ),

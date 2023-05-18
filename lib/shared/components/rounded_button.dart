@@ -38,7 +38,7 @@ class RoundedButton extends StatelessWidget {
   }
 
   Widget buildContent(BuildContext context) {
-    final textWidget = Text(label, style: AppFonts.golosTextRegular(17, AppColors.white));
+    final textWidget = Text(label, style: AppFonts.golosTextRegular(17, flatTextColor ?? AppColors.white));
 
     final children = <Widget>[];
 

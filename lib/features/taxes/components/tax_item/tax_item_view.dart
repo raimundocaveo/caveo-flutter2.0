@@ -28,7 +28,7 @@ class TaxItemView<ViewModel extends TaxItemViewModelProtocol> extends StatelessW
           children: [
             VerticalDivider(
               width: 0,
-              thickness: 4,
+              thickness: 2,
               color: viewModel.statusColor,
             ),
             const SizedBox(width: 12),
@@ -37,11 +37,12 @@ class TaxItemView<ViewModel extends TaxItemViewModelProtocol> extends StatelessW
               children: [
                 Text(
                   viewModel.name,
-                  style: AppFonts.golosTextSemiBold(16, AppColors.grey),
+                  style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                 ),
+                const SizedBox(height: 4),
                 Text(
                   viewModel.status,
-                  style: AppFonts.golosTextRegular(14, AppColors.lightGrey01),
+                  style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
                 ),
               ],
             ),
@@ -50,11 +51,12 @@ class TaxItemView<ViewModel extends TaxItemViewModelProtocol> extends StatelessW
               children: [
                 Text(
                   viewModel.value,
-                  style: AppFonts.golosTextSemiBold(14, AppColors.darkGrey),
+                  style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                 ),
+                const SizedBox(height: 4),
                 Text(
                   viewModel.date,
-                  style: AppFonts.golosTextRegular(14, AppColors.lightGrey01),
+                  style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
                 ),
               ],
             ),
