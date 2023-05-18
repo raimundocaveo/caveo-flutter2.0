@@ -64,6 +64,7 @@ enum Event {
   adicionou_doc_empresa,
   clicou_add_doc_carteira,
   visualizou_declaracoes,
+  visualizou_holerite,
   visualizou_renovacao_assinatura,
   clicou_em_assinar_novamente,
   clicou_em_assinar_depois,

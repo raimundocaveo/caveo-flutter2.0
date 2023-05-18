@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../api/routes/wallet_routes.dart';
+import '../../support/utils/constants.dart';
 import '../../support/utils/document_picker.dart';
 import '../../support/utils/download_file.dart';
 import '../../support/utils/localize.dart';
@@ -35,13 +36,23 @@ class WalletFactory {
       getTemporaryLinkUseCase: getTemporaryLinkUseCase,
     );
 
-    return WalletViewController(viewModel: viewModel);
+    return WalletViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
   static StatefulWidget walletDirectory({required WalletDirectoryArguments arguments}) {
-    final viewModel = WalletDirectoryViewModel(arguments: arguments);
+    final routes = WalletRoutes();
+    final remoteFile = RemoteFile();
+    final deleteDocumentUseCase = DeleteDocumentUseCase(routes: routes);
+    final getTemporaryLinkUseCase = GetTemporaryLinkUseCase(routes: routes);
 
-    return WalletDirectoryViewController(viewModel: viewModel);
+    final viewModel = WalletDirectoryViewModel(
+      remoteFile: remoteFile,
+      arguments: arguments,
+      deleteDocumentUseCase: deleteDocumentUseCase,
+      getTemporaryLinkUseCase: getTemporaryLinkUseCase,
+    );
+
+    return WalletDirectoryViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
   static StatefulWidget sendDocument({required DocumentArguments arguments}) {
@@ -54,9 +65,10 @@ class WalletFactory {
       documentPicker: documentPicker,
       enterpriseId: arguments.enterpriseId,
       saveDocumentUseCase: saveDocumenUseCase,
+      hasEnablePayslip: arguments.hasEnablePayslip,
       limitSizeDocument: arguments.limitSizeDocument,
     );
 
-    return SendDocumentViewController(key: ValueKey(viewModel), viewModel: viewModel);
+    return SendDocumentViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

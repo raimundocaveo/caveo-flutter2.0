@@ -11,7 +11,7 @@
   "yesLabel": "Sim",
   "noLabel": "Não",
   "awaitLabel" : "Aguarde",
-  "attentionLabel" : "Atenção",
+  "alertAttentionTitle" : "Atenção",
   "issueInvoiceTitle" : "Emitir Nota Fiscal",
   "errorToOpenDocumentLabel" : "Falha ao abrir documento",
   "wantToLeaveLabel" : "Tem certeza que deseja sair?",
@@ -351,6 +351,10 @@
   "digitalCertificateTitle" : "Emissão de certificado digital PF",
 
   "walletStatementLabel" : "Declarações",
+  "walletSendDocumentsPayslipLabel" : "RPA/Holerite",
+  "walletSendDocumentsPersonalLabel" : "Pessoal",
+
+
 
   "myAccountEditInformationsInputTitle":"Editar Informações",
   "myAccountFederativeUnitInputLabel":"UF",

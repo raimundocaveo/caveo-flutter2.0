@@ -9,5 +9,10 @@ class PersonalDocuments {
           map['documents'].map(
             (document) => WalletDocument.fromMap(document),
           ),
+        ),
+        payslip = List<WalletDocument>.from(
+          map['rpaHolerite'].map(
+            (document) => WalletDocument.fromMap(document),
+          ),
         );
 }
