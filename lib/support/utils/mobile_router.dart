@@ -100,6 +100,9 @@ class MobileRouter {
     },
     //CLIENT
     SelectClientViewController.route: (_) => ClientFlowFactory.selectClient(),
+
+    ClientFlowFactory.selectHospitalRoute: (_) => ClientFlowFactory.selectHospital(),
+
     ClientDetailsViewController.route: (context) {
       final client = ModalRoute.of(context)?.settings.arguments as Cliente;
 

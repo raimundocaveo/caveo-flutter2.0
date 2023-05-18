@@ -18,6 +18,7 @@ import '../../../models/cliente_model.dart';
 import '../../../models/cnpj_info_model.dart';
 import '../../../services/cliente_service.dart';
 import '../../../services/ferramenta_service.dart';
+import '../../../utils/cnpj.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
@@ -25,9 +26,10 @@ import '../../../utils/validators.dart';
 class ClienteForm extends StatefulWidget {
   static const String route = '/client_form';
 
-  final bool? isJuridicalPerson;
+  final String? documentCompany;
+  final bool isJuridicalPerson;
 
-  const ClienteForm({super.key, @required this.isJuridicalPerson});
+  const ClienteForm({super.key, required this.isJuridicalPerson, this.documentCompany});
 
   @override
   _ClienteFormState createState() => _ClienteFormState();
@@ -42,7 +44,6 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   late TextEditingController numeroController;
   late TextEditingController complementoController;
   late TextEditingController inscricaoMunicipalController;
-
   String documento = '';
   String? nomeResponsavel;
   String? telefone;
@@ -53,6 +54,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   String? inscricaoMunicipal;
 
   bool cepRequired = false;
+  bool hasCompany = false;
 
   late CNPJInfo cnpjInfo;
   late CEPInfo cepInfo;
@@ -74,6 +76,35 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
     numeroController = TextEditingController();
     complementoController = TextEditingController();
     inscricaoMunicipalController = TextEditingController();
+    if (widget.documentCompany?.isNotEmpty ?? false) {
+      documentoController.text = CNPJ.format(widget.documentCompany ?? '') ?? '';
+      documento = widget.documentCompany ?? '';
+      final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
+
+      ferramentaService.consultarCNPJ(widget.documentCompany ?? '').then((value) {
+        if (value.cnpj == null) {
+          showDefaultDialog(
+            content: value.nome ?? '',
+            headTitle: l10n.alertTryAgainLaterTitle,
+          );
+        } else {
+          setState(() {
+            cnpjInfo = value;
+          });
+          cepInfo = CEPInfo(
+            cep: cnpjInfo.cep,
+            bairro: cnpjInfo.bairro,
+            uf: cnpjInfo.uf,
+            nomeLocalidade: cnpjInfo.municipio,
+            nomeLogradouro: cnpjInfo.logradouro,
+          );
+
+          hasCompany = true;
+          setState(() {});
+        }
+      });
+    }
+
     super.initState();
   }
 
@@ -83,18 +114,32 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   List<Function(BuildContext context)>? getDefaultWidgets() {
-    final widgets = <Function(BuildContext context)>[
-      (_) => _personTypeSelection,
-      (_) => _buildComplementoField,
-      (_) => _buildNomeField,
-      (_) => _buildEmailField,
-      (_) => _buildTelefoneField,
-    ];
+    var widgets = <Function(BuildContext context)>[];
+    if (hasCompany) {
+      widgets = <Function(BuildContext context)>[
+        (_) => _buildComplementoField,
+        (_) => _buildNomeField,
+        (_) => _buildEmailField,
+        (_) => _buildTelefoneField,
+      ];
+    } else {
+      widgets = <Function(BuildContext context)>[
+        (_) => _personTypeSelection,
+        (_) => _buildComplementoField,
+        (_) => _buildNomeField,
+        (_) => _buildEmailField,
+        (_) => _buildTelefoneField,
+      ];
+    }
 
     if (documento.length == 11) {
       return widgets;
     } else {
-      widgets.insert(1, (_) => _buildCNPJDetalhes);
+      if (hasCompany) {
+        widgets.insert(0, (_) => _buildCNPJDetalhes);
+      } else {
+        widgets.insert(1, (_) => _buildCNPJDetalhes);
+      }
       return widgets;
     }
   }
@@ -139,28 +184,30 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
     switch (index) {
       case 0:
-        if (documento.length == 14) {
-          final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
-          final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
+        if (!hasCompany) {
+          if (documento.length == 14) {
+            final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
+            final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
 
-          if (responseCNPJ.cnpj == null) {
-            showDefaultDialog(
-              content: responseCNPJ.nome ?? '',
-              headTitle: l10n.alertTryAgainLaterTitle,
-            );
-            return false;
-          }
+            if (responseCNPJ.cnpj == null) {
+              showDefaultDialog(
+                content: responseCNPJ.nome ?? '',
+                headTitle: l10n.alertTryAgainLaterTitle,
+              );
+              return false;
+            }
 
-          if (!responseCNPJ.isAtivo) {
-            showDefaultDialog(
-              content: 'Esta empresa não está ativa!',
-              headTitle: l10n.alertTryAgainLaterTitle,
-            );
-            return false;
+            if (!responseCNPJ.isAtivo) {
+              showDefaultDialog(
+                content: 'Esta empresa não está ativa!',
+                headTitle: l10n.alertTryAgainLaterTitle,
+              );
+              return false;
+            }
+            setState(() {
+              cnpjInfo = responseCNPJ;
+            });
           }
-          setState(() {
-            cnpjInfo = responseCNPJ;
-          });
         }
         return validResponse;
 
@@ -271,6 +318,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   Widget get _buildCNPJDetalhes {
+    validResponse = true;
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -289,7 +337,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   Widget get _personTypeSelection {
-    if (widget.isJuridicalPerson!) return _cnpjInputField;
+    if (widget.isJuridicalPerson) return _cnpjInputField;
 
     return _cpfInputField;
   }
@@ -430,7 +478,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   String get _labelEmailField {
-    if (widget.isJuridicalPerson!) return 'Qual o email do contato financeiro?';
+    if (widget.isJuridicalPerson) return 'Qual o email do contato financeiro?';
 
     return 'Qual email do cliente?';
   }
@@ -463,7 +511,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   String get _labelPhoneNumberField {
-    if (widget.isJuridicalPerson!) return 'Qual o telefone do contato financeiro?';
+    if (widget.isJuridicalPerson) return 'Qual o telefone do contato financeiro?';
 
     return 'Qual telefone do cliente?';
   }
@@ -497,7 +545,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   }
 
   String get _labelNameField {
-    if (widget.isJuridicalPerson!) return 'Qual o nome do contato financeiro?';
+    if (widget.isJuridicalPerson) return 'Qual o nome do contato financeiro?';
 
     return 'Qual o nome do cliente?';
   }

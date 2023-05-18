@@ -42,29 +42,37 @@ class DefaultNewScaffold extends StatelessWidget {
           clipper: RoundedBottomPath(curve: curveAppBar ?? 20),
           child: Container(
             color: ApplicationColors.blueHight,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+            child: Stack(
+              alignment: Alignment.centerRight,
               children: [
-                const SizedBox(height: 30),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const PreviousButton(),
-                      Text(
-                        title,
-                        style: AppFonts.golosTextMedium(16, AppColors.white),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 30),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const PreviousButton(),
+                          Text(
+                            title,
+                            style: AppFonts.golosTextMedium(16, AppColors.white),
+                          ),
+                          const SizedBox.square(
+                            dimension: 30,
+                          )
+                        ],
                       ),
-                      SizedBox.square(
-                        dimension: 30,
-                        child: _actionWidget(),
-                      )
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: 16),
+                    appBarButton ?? const SizedBox.shrink()
+                  ],
                 ),
-                const SizedBox(height: 16),
-                appBarButton ?? const SizedBox.shrink()
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: _actionWidget() ?? const SizedBox.shrink(),
+                ),
               ],
             ),
           ),
