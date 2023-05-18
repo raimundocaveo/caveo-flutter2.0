@@ -205,7 +205,7 @@ class MonthTaxesView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            l10n.attentionLabel,
+            l10n.alertAttentionTitle,
             style: AppFonts.golosTextMedium(18, AppColors.darkGrey04),
           ),
           const SizedBox(height: 20),

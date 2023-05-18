@@ -99,38 +99,38 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   @override
   void didTapPaid() {
     _currentTaxStatus = TaxStatus.paid;
+    _filterByTaxStatus();
 
-    final filtered = _monthTaxes?.taxes.where((element) => element.status == TaxStatus.paid).toList();
-
-    _currentTaxList.clear();
-
-    _currentTaxList.addAll(filtered ?? []);
     notifyListeners();
   }
 
   @override
   void didTapPending() {
     _currentTaxStatus = TaxStatus.pending;
+    _filterByTaxStatus();
 
-    final filtered = _monthTaxes?.taxes
-            .where((element) => (element.status == TaxStatus.expired || element.status == TaxStatus.pending))
-            .toList() ??
-        [];
-    _currentTaxList.clear();
-
-    _currentTaxList.addAll(filtered);
     notifyListeners();
   }
 
   @override
   void didTapWaiting() {
     _currentTaxStatus = TaxStatus.waiting;
+    _filterByTaxStatus();
 
-    final filtered = _monthTaxes?.taxes.where((element) => element.status == TaxStatus.waiting).toList();
-    _currentTaxList.clear();
-
-    _currentTaxList.addAll(filtered ?? []);
     notifyListeners();
+  }
+
+  void _filterByTaxStatus() {
+    final filteredList = <Tax>[];
+
+    if (_currentTaxStatus == TaxStatus.pending) {
+      filteredList.addAll(_monthTaxes?.taxes.where(_pendingTaxPredicate).toList() ?? []);
+    } else {
+      filteredList.addAll(_monthTaxes?.taxes.where(_taxStatusPredicate).toList() ?? []);
+    }
+
+    _currentTaxList.clear();
+    _currentTaxList.addAll(filteredList);
   }
 
   @override
@@ -228,6 +228,14 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
+  }
+
+  bool _taxStatusPredicate(Tax tax) {
+    return tax.status == _currentTaxStatus;
+  }
+
+  bool _pendingTaxPredicate(Tax tax) {
+    return tax.status == TaxStatus.expired || tax.status == TaxStatus.pending;
   }
 
   bool _selectableTaxPredicate(Tax tax) {
