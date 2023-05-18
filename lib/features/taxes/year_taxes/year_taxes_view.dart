@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../models/month_taxes_simple.dart';
 import '../../../support/components/default_new_scaffold.dart';
-import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -30,8 +29,23 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
 
     if (viewModel.isLoading) return const LoadingPlaceholder();
 
-    if (viewModel.monthsViewModels.isEmpty) return EmptyPlaceholder(message: l10n.emptyTaxesListMessage);
-
+    if (viewModel.monthsViewModels.isEmpty) {
+      return Column(
+        children: [
+          const SizedBox(height: 28),
+          Text(
+            l10n.yearTaxesNoTributesLabel,
+            style: AppFonts.golosTextMedium(18, AppColors.darkGrey01),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            l10n.emptyTaxesListMessage,
+            style: AppFonts.golosTextRegular(14, AppColors.whiteGrey01),
+            textAlign: TextAlign.center,
+          )
+        ],
+      );
+    }
     return ListView.separated(
       itemBuilder: _monthItemBuilder,
       itemCount: viewModel.monthsViewModels.length,

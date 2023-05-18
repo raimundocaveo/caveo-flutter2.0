@@ -65,7 +65,7 @@
   "menuLogoutLabel" : "Encerrar Sessão",
 
   "alertTryAgainLaterTitle": "Tente novamente mais tarde!",
-  "emptyTaxesListMessage": "Você não tem tributos listados para o ano selecionado",
+  "emptyTaxesListMessage": "Você não tem tributos listados \n para o ano selecionado",
   "requestError": "Aconteceu um erro inesperado com os nossos servidores.",
   "timeoutError": "O tempo de requisição esgotou, tente novamente mais tarde.",
   "mappingFailureError": "Ocorreu um erro na requisição. Estamos trabalhando nisso!",
@@ -98,6 +98,7 @@
   "requestedLabel": "Solicitados",
   "monthClosureTotalPayableLabel" : "Total a pagar",
   "monthClosureTotalReceivableLabel" : "Total a receber",
+  "yearTaxesNoTributesLabel":"Sem tributos",
 
   "signInEmptyEmailInputError" : "Informe um e-mail",
   "signInInvalidEmailInputError" : "E-mail inválido",
