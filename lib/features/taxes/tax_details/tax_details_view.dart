@@ -1,20 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/components/dots_separator.dart';
-import '../../../shared/components/gradient_button.dart';
-import '../../../shared/components/rounded_button.dart';
-import '../../../shared/icons/caveo_icons_icons.dart';
-import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/components/copy_code_area.dart';
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../../../support/utils/svg_viewer.dart';
 
 abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   bool get reissue;
@@ -26,7 +22,10 @@ abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   bool get hasOmieCash;
   String get statusName;
   Color get statusColor;
+  Color get statusNameColor;
   bool get isLoadingButton;
+  bool get isPending;
+  bool get isExpired;
 
   void didTapPayTax();
   void didTapLetsbank();
@@ -42,190 +41,205 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
   TaxDetailsView({super.key, required this.viewModel});
 
   final l10n = Localize.instance.l10n;
-
-  Widget get _confirmPaymentWidget {
-    if (viewModel.taxStatus(TaxStatus.pending)) return Container();
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: OutlinedButton(
-        onPressed: viewModel.didTapPayTax,
-        child: Text(l10n.taxConfirmPaymentLabel),
-      ),
-    );
-  }
-
-  Widget get _letsbankButtonWidget {
-    final verifyPayment = viewModel.taxStatus(TaxStatus.pending) || !viewModel.hasOmieCash;
-
-    if (verifyPayment) return Container();
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: GradientButton(
-        onPressed: viewModel.didTapLetsbank,
-        endColor: ApplicationColors.baseBlue02,
-        borderRadius: BorderRadius.circular(32.0),
-        startColor: ApplicationColors.baseBlue01,
-        child: _labelButton,
-      ),
-    );
-  }
-
-  Widget get _labelButton {
-    if (viewModel.isLoadingButton) {
-      return FittedBox(
-        child: SpinKitThreeBounce(
-          size: 30,
-          color: Colors.white.withAlpha(100),
-        ),
-      );
-    }
-
-    return Text(l10n.taxPayLetsbankLabel, style: AppFonts.golosTextRegular(17, AppColors.white));
-  }
-
-  Widget get _ticketDownload {
-    if (viewModel.taxStatus(TaxStatus.pending)) return Container();
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: OutlinedButton(
-        onPressed: viewModel.didTapGenerateBillTicket,
-        child: Text(l10n.taxDownloadLabel),
-      ),
-    );
-  }
-
-  Widget get _reissueBillTicketWidget {
-    if (viewModel.taxStatus(TaxStatus.expired)) return Container();
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: RoundedButton(
-        label: _labelRoundedButton,
-        disabled: viewModel.reissue,
-        onPressed: viewModel.didTapReissueBillTicket,
-      ),
-    );
-  }
-
-  String get _labelRoundedButton {
-    if (viewModel.reissue) return l10n.secondTicketSolicited;
-
-    return l10n.requestNewTicket;
-  }
-
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
       title: l10n.ticketCode,
-      body: Stack(
-        children: [
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Container(
-              height: 300,
-              color: ApplicationColors.white,
-            ),
-          ),
-          AnimatedBuilder(
-            animation: viewModel,
-            builder: (_, __) {
-              if (viewModel.isLoading) return const LoadingPlaceholder();
+      body: AnimatedBuilder(
+        animation: viewModel,
+        builder: (_, __) {
+          if (viewModel.isLoading) return const LoadingPlaceholder();
 
-              return Column(
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: SingleChildScrollView(
-                      child: _buildInformations(context),
-                    ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Spacer(flex: 4),
-                        _letsbankButtonWidget,
-                        const SizedBox(height: 8),
-                        const Spacer(),
-                        _confirmPaymentWidget,
-                        const SizedBox(height: 8),
-                        const Spacer(),
-                        _ticketDownload,
-                        const SizedBox(height: 8),
-                        const Spacer(),
-                        _reissueBillTicketWidget,
-                        const SizedBox(height: 20),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-        ],
+          return Column(
+            children: [
+              Expanded(
+                flex: 2,
+                child: SingleChildScrollView(
+                  child: _buildInformations(),
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Spacer(flex: 4),
+                    _letsbankButtonWidget(),
+                    const Spacer(),
+                    _confirmPaymentWidget(),
+                    const Spacer(),
+                    _ticketDownload(),
+                    const Spacer(),
+                    _reissueBillTicketWidget(),
+                    const SizedBox(height: 16),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 
-  Widget _buildValueLine() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
+  Widget _buildInformations() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(20),
+          child: Row(
             children: [
-              const Icon(CaveoIcons.money, size: 20, color: ApplicationColors.darkGrey02),
-              const SizedBox(
-                width: 8,
-              ),
+              const SvgViewer(assetPath: Constants.icCoinValuePath, height: 24),
+              const SizedBox(width: 8),
               Text(
                 l10n.value,
-                style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+                style: AppFonts.golosTextRegular(14, AppColors.grey),
+              ),
+              const Spacer(),
+              Text(
+                viewModel.price,
+                style: AppFonts.golosTextRegular(16, AppColors.blue01),
+              )
+            ],
+          ),
+        ),
+        const DotsSeparator(height: 1),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          child: Row(
+            children: [
+              const SvgViewer(assetPath: Constants.icPaymentPath, height: 24),
+              const SizedBox(width: 8),
+              Text(
+                l10n.payment,
+                style: AppFonts.golosTextRegular(14, AppColors.grey),
+              ),
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                decoration: BoxDecoration(
+                  color: viewModel.statusColor,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  viewModel.statusName,
+                  style: AppFonts.golosTextMedium(14, viewModel.statusNameColor),
+                ),
+              )
+            ],
+          ),
+        ),
+        const Divider(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          child: Row(
+            children: [
+              const SvgViewer(assetPath: Constants.icIssuerPath, height: 24),
+              const SizedBox(width: 8),
+              Text(
+                l10n.issuer,
+                style: AppFonts.golosTextRegular(14, AppColors.grey),
+              ),
+              const Spacer(),
+              Text(
+                viewModel.issuer,
+                style: AppFonts.golosTextRegular(16, AppColors.grey),
+              )
+            ],
+          ),
+        ),
+        const Divider(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          child: Row(
+            children: [
+              const SvgViewer(assetPath: Constants.icCalendarPath, height: 24),
+              const SizedBox(width: 8),
+              Text(
+                l10n.dueDate,
+                style: AppFonts.golosTextRegular(14, AppColors.grey),
+              ),
+              const Spacer(),
+              Text(
+                viewModel.deadline,
+                style: AppFonts.golosTextRegular(16, AppColors.grey),
               ),
             ],
           ),
-          Text(
-            viewModel.price,
-            style: AppFonts.golosTextSemiBold(17, AppColors.baseBlue02),
-          ),
-        ],
-      ),
+        ),
+        const Divider(),
+        _billCode()
+      ],
     );
   }
 
-  Widget _buildBillTicketLine() {
-    return Text(
-      viewModel.billCode,
-      style: AppFonts.golosTextMedium(14, AppColors.waterGrey03),
-    );
-  }
-
-  Widget _buildCopyBillTicketLine() {
+  Widget _letsbankButtonWidget() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: AppColors.green,
+          side: const BorderSide(color: AppColors.green),
+        ),
+        onPressed: viewModel.didTapLetsbank,
+        child: Text(
+          l10n.taxPayLetsbankLabel,
+          style: AppFonts.golosTextMedium(16, AppColors.white),
+        ),
+      ),
+    ).visibility(viewModel.isPending && viewModel.hasOmieCash);
+  }
+
+  Widget _confirmPaymentWidget() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: AppColors.white,
+          side: const BorderSide(color: AppColors.green),
+        ),
+        onPressed: viewModel.didTapPayTax,
+        child: Text(
+          l10n.taxConfirmPaymentLabel,
+          style: AppFonts.golosTextMedium(16, AppColors.green),
+        ),
+      ),
+    ).visibility(viewModel.isPending);
+  }
+
+  Widget _ticketDownload() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const SvgViewer(assetPath: Constants.icDownloadPath),
+        TextButton(
+          onPressed: viewModel.didTapGenerateBillTicket,
+          child: Text(
+            l10n.taxDownloadLabel,
+            style: AppFonts.golosTextMedium(16, AppColors.green),
+          ),
+        )
+      ],
+    ).visibility(viewModel.isPending);
+  }
+
+  Widget _buildCopyBillTicketLine(bool isCopyEnable) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
             children: [
-              const Icon(
-                CaveoIcons.archiveText,
-                size: 20,
-                color: ApplicationColors.darkGrey02,
-              ),
+              const SvgViewer(assetPath: Constants.icCodePaymentPath),
               const SizedBox(width: 8),
               Text(
                 l10n.ticketCode,
-                style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+                style: AppFonts.golosTextRegular(14, AppColors.grey),
               ),
             ],
           ),
           const SizedBox(height: 16),
           CopyBarcodeArea(
+            isEnabled: isCopyEnable,
             billCode: viewModel.billCode,
             didTapCopyBillCode: viewModel.didTapCopyBillCode,
           )
@@ -234,100 +248,27 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
     );
   }
 
-  Widget _buildStatusLine() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
-      child: Row(
-        children: [
-          Image.asset(Constants.imgStatusPaymentPath),
-          const SizedBox(width: 8),
-          Text(
-            l10n.payment,
-            style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
-          ),
-          const Spacer(),
-          Container(
-            padding: const EdgeInsets.only(left: 20, right: 20, bottom: 4),
-            decoration: BoxDecoration(
-              color: viewModel.statusColor,
-              borderRadius: const BorderRadius.all(Radius.circular(12)),
-            ),
-            child: Text(
-              viewModel.statusName,
-              style: AppFonts.golosTextRegular(13, AppColors.white),
-            ),
-          )
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInformations(BuildContext context) {
-    final deadline = DateFormatUtils.yMd(viewModel.deadline);
-    final rows = <Widget>[_buildValueLine(), const DotsSeparator(height: 1)];
-
-    rows.add(_buildStatusLine());
-    rows.add(_buildLine(icon: CaveoIcons.bank, title: l10n.issuer, value: viewModel.issuer));
-    rows.add(_buildLine(icon: CaveoIcons.calendar, title: l10n.dueDate, value: deadline ?? ''));
-
+  Widget _billCode() {
     if (viewModel.billCode.isNotEmpty) {
-      if (viewModel.taxStatus(TaxStatus.pending)) {
-        rows.add(_buildBillTicketLine());
-      } else {
-        rows.add(_buildCopyBillTicketLine());
-      }
+      return _buildCopyBillTicketLine(viewModel.isPending);
     }
-
-    return Column(children: rows);
+    return const SizedBox.shrink();
   }
 
-  Widget _buildLine({IconData? icon, String? title, String? value}) {
-    final children = <Widget>[];
-
-    children.add(
-      Icon(
-        size: 20,
-        icon ?? Icons.home,
-        color: ApplicationColors.greyDown,
-      ),
-    );
-
-    final titleWidget = Text(title ?? '', style: AppFonts.golosTextMedium(14, AppColors.darkGrey02));
-
-    final valueWidget = Text(
-      value ?? '',
-      textAlign: TextAlign.end,
-      style: AppFonts.golosTextMedium(14, AppColors.waterGrey03),
-    );
-
-    children.add(
-      Expanded(
-        child: Padding(
-          padding: const EdgeInsets.only(left: 8.0),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: titleWidget,
-            ),
-          ),
+  Widget _reissueBillTicketWidget() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: !viewModel.reissue ? AppColors.green : AppColors.grey03,
+          side: BorderSide(color: !viewModel.reissue ? AppColors.green : AppColors.grey03),
+        ),
+        onPressed: !viewModel.reissue ? viewModel.didTapReissueBillTicket : null,
+        child: Text(
+          viewModel.reissue ? l10n.secondTicketSolicited : l10n.requestNewTicket,
+          style: AppFonts.golosTextRegular(16, AppColors.white),
         ),
       ),
-    );
-    children.add(
-      const SizedBox(
-        width: 32.0,
-      ),
-    );
-    children.add(
-      valueWidget,
-    );
-
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
-      child: Row(
-        children: children,
-      ),
-    );
+    ).visibility(viewModel.isExpired);
   }
 }

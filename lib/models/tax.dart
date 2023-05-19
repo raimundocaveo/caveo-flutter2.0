@@ -1,7 +1,7 @@
 import 'package:flutter/painting.dart';
 
 import '../shared/models/empresa_model.dart';
-import '../support/styles/application_colors.dart';
+import '../support/styles/app_colors.dart';
 import '../support/utils/localize.dart';
 
 enum TaxStatus { paid, waiting, pending, expired, processing }
@@ -60,15 +60,30 @@ class Tax {
   Color get statusColor {
     switch (status) {
       case TaxStatus.paid:
-        return ApplicationColors.green;
+        return AppColors.lightGreen02;
       case TaxStatus.waiting:
-        return ApplicationColors.baseBlue02;
+        return AppColors.lightblue01;
       case TaxStatus.expired:
-        return ApplicationColors.lightRed;
+        return AppColors.lightRed01;
       case TaxStatus.pending:
-        return ApplicationColors.yellow;
+        return AppColors.ligthYellow;
       case TaxStatus.processing:
-        return ApplicationColors.baseBlue01;
+        return AppColors.lightblue01;
+    }
+  }
+
+  Color get statusNameColor {
+    switch (status) {
+      case TaxStatus.paid:
+        return AppColors.green;
+      case TaxStatus.waiting:
+        return AppColors.blue01;
+      case TaxStatus.expired:
+        return AppColors.lightRed;
+      case TaxStatus.pending:
+        return AppColors.yellow01;
+      case TaxStatus.processing:
+        return AppColors.blue01;
     }
   }
 }
