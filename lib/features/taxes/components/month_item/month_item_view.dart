@@ -17,9 +17,11 @@ abstract class MonthItemViewModelProtocol {
 class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
   final void Function(MonthTaxesSimple month) onPressed;
+  double? padding;
 
-  const MonthItemView({
+  MonthItemView({
     super.key,
+    this.padding,
     required this.viewModel,
     required this.onPressed,
   });
@@ -27,7 +29,7 @@ class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends Statel
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      padding: EdgeInsets.symmetric(horizontal: padding ?? 0),
       child: InkWell(
         onTap: () => onPressed(viewModel.month),
         child: Row(
@@ -46,7 +48,7 @@ class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends Statel
                 ),
                 Text(
                   viewModel.year,
-                  style: AppFonts.golosTextRegular(12, AppColors.whiteGrey01),
+                  style: AppFonts.golosTextRegular(12, AppColors.lightGrey04),
                 ),
               ],
             ),

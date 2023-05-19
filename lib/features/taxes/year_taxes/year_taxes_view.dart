@@ -39,8 +39,8 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
           ),
           const SizedBox(height: 20),
           Text(
-            l10n.emptyTaxesListMessage,
-            style: AppFonts.golosTextRegular(14, AppColors.whiteGrey01),
+            l10n.tributesEmptyTaxesLabel,
+            style: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
             textAlign: TextAlign.center,
           )
         ],
@@ -105,6 +105,7 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
     final monthViewModel = viewModel.monthsViewModels.elementAt(index);
 
     return MonthItemView(
+      padding: 24,
       viewModel: monthViewModel,
       onPressed: viewModel.didTapMonth,
     );

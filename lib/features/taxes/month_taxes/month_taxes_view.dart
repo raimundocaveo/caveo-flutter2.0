@@ -74,7 +74,7 @@ class MonthTaxesView<ViewModel extends MonthTaxesViewModelProtocol> extends Stat
   Widget get _taxesListWidget {
     final l10n = Localize.instance.l10n;
 
-    if (viewModel.taxesViewModels.isEmpty) return EmptyPlaceholder(message: l10n.emptyTaxesListMessage);
+    if (viewModel.taxesViewModels.isEmpty) return EmptyPlaceholder(message: l10n.tributesEmptyTaxesLabel);
 
     return ListView.separated(
       itemCount: _taxItemCount,
