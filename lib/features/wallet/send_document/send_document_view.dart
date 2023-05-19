@@ -4,6 +4,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import '../../../shared/components/gradient_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/upload_file_field.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
@@ -16,11 +17,13 @@ abstract class SendDocumentViewModelProtocol with ChangeNotifier {
   bool get isLoadingButton;
   String get groupValue;
   bool get isDisabledButton;
+  bool get hasEnablePayslip;
   TextEditingController get controller;
 
   void didTapUploadFile();
   void didTapAddDocument();
   void radioChange(String? value);
+  bool selectBoolean(String radioValue);
   void updateFileName(String fileName);
 }
 
@@ -44,7 +47,7 @@ class SendDocumentView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 28),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
                   child: UploadFileField(
                     height: 230,
                     isLoading: false,
@@ -56,7 +59,7 @@ class SendDocumentView extends StatelessWidget {
                   l10n.informDocumentName,
                   style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
                 ),
-                const SizedBox(height: 26),
+                const SizedBox(height: 20),
                 FormTextField(
                   controller: viewModel.controller,
                   onChange: viewModel.updateFileName,
@@ -72,17 +75,25 @@ class SendDocumentView extends StatelessWidget {
                   groupValue: viewModel.groupValue,
                   label: l10n.personalDocumentLabel,
                   radioValue: l10n.personalDocumentLabel,
-                  selectBoolean: l10n.personalDocumentLabel == viewModel.groupValue,
+                  selectBoolean: viewModel.selectBoolean(l10n.personalDocumentLabel),
                 ),
+                const SizedBox(height: 16).visibility(viewModel.hasEnablePayslip),
+                SelectableAnwser(
+                  onChange: viewModel.radioChange,
+                  label: l10n.walletSendDocumentsPayslipLabel,
+                  groupValue: viewModel.groupValue,
+                  radioValue: l10n.walletSendDocumentsPayslipLabel,
+                  selectBoolean: viewModel.selectBoolean(l10n.walletSendDocumentsPayslipLabel),
+                ).visibility(viewModel.hasEnablePayslip),
                 const SizedBox(height: 16),
                 SelectableAnwser(
                   onChange: viewModel.radioChange,
                   label: l10n.companyDocumentLabel,
                   groupValue: viewModel.groupValue,
                   radioValue: l10n.companyDocumentLabel,
-                  selectBoolean: l10n.companyDocumentLabel == viewModel.groupValue,
+                  selectBoolean: viewModel.selectBoolean(l10n.companyDocumentLabel),
                 ),
-                const SizedBox(height: 44),
+                const SizedBox(height: 20),
                 SafeArea(
                   child: GradientButton(
                     onPressed: viewModel.didTapAddDocument,

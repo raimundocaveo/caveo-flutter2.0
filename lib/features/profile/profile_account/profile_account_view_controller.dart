@@ -53,7 +53,7 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
       if (mounted) {
         showDefaultDialog(
           content: l10n.disableCompanyLabel,
-          headTitle: l10n.attentionLabel,
+          headTitle: l10n.alertAttentionTitle,
         );
       }
     };
