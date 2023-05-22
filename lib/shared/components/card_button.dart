@@ -108,7 +108,7 @@ class CardButton extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(labelText!, style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03)),
+                      Text(labelText!, style: AppFonts.golosTextSemiBold(16, AppColors.grey01)),
                       _buildSubtitle,
                     ],
                   ),

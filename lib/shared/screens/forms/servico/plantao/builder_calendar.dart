@@ -144,11 +144,11 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                 onDaySelected: _onDaySelected,
                 // onRangeSelected: _onRangeSelected(),
                 daysOfWeekStyle: DaysOfWeekStyle(
-                  weekdayStyle: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
-                  weekendStyle: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+                  weekdayStyle: AppFonts.golosTextMedium(14, AppColors.grey02),
+                  weekendStyle: AppFonts.golosTextMedium(14, AppColors.grey02),
                 ),
                 headerStyle: HeaderStyle(
-                  titleTextStyle: AppFonts.golosTextMedium(17, AppColors.waterGrey03),
+                  titleTextStyle: AppFonts.golosTextMedium(17, AppColors.grey01),
                   titleCentered: true,
                   formatButtonVisible: false,
                 ),
@@ -283,7 +283,7 @@ class ListTileServiceCalendar extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 10.0),
                               child: Text(
                                 observationService!,
-                                style: AppFonts.golosTextRegular(15, AppColors.waterGrey03),
+                                style: AppFonts.golosTextRegular(15, AppColors.grey01),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),

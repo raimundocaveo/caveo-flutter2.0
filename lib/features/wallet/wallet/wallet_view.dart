@@ -91,7 +91,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
               l10n.emptyLabel,
               style: AppFonts.golosTextMedium(
                 16,
-                AppColors.black66,
+                AppColors.black.withOpacity(0.4),
               ),
             ),
           ),

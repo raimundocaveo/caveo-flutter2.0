@@ -69,7 +69,7 @@ class ServicoItemList extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label, overflow: TextOverflow.ellipsis, style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03)),
+      child: Text(label, overflow: TextOverflow.ellipsis, style: AppFonts.golosTextSemiBold(16, AppColors.grey01)),
     );
   }
 

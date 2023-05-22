@@ -40,7 +40,7 @@ class OnboardingContent extends StatelessWidget {
                 Text(
                   description,
                   textAlign: TextAlign.center,
-                  style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+                  style: AppFonts.golosTextMedium(14, AppColors.grey02),
                 ),
               ],
             ),

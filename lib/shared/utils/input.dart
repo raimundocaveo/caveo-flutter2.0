@@ -90,7 +90,7 @@ class _ClearableInputState extends State<ClearableInput> {
           onChanged: widget.onChange,
           validator: widget.validator,
           controller: widget.controller,
-          style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
+          style: AppFonts.golosTextRegular(18, AppColors.grey01),
           cursorColor: Theme.of(context).primaryColor,
           keyboardType: widget.keyboardType,
           decoration: InputDecoration(
@@ -168,7 +168,7 @@ class _PasswordInputState extends State<PasswordInput> {
           onSaved: widget.onChange ?? (String string) => {},
           validator: widget.validator ?? _validator,
           controller: widget.controller,
-          style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
+          style: AppFonts.golosTextRegular(18, AppColors.grey01),
           cursorColor: const Color(0xff18a865),
           obscureText: cachePassword,
           keyboardType: widget.keyboardType ?? TextInputType.text,

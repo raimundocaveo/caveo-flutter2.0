@@ -46,7 +46,7 @@ class SelectionInputWidget extends StatelessWidget {
                         controller: _filterInputTextController,
                         decoration: InputDecorationForms.outlineInputDecoration.copyWith(
                           hintText: 'Pesquisar',
-                          hintStyle: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
+                          hintStyle: AppFonts.golosTextRegular(18, AppColors.grey01),
                         ),
                       ),
                     ),
@@ -102,7 +102,7 @@ class SelectionInputWidget extends StatelessWidget {
                               alignment: Alignment.center,
                               child: Text(
                                 'Vazio',
-                                style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
+                                style: AppFonts.golosTextRegular(18, AppColors.grey01),
                               ),
                             );
                           }

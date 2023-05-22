@@ -99,7 +99,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
               const SizedBox(width: 4),
               Text(
                 StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente!.name!, 3),
-                style: AppFonts.golosTextRegular(15, AppColors.waterGrey03),
+                style: AppFonts.golosTextRegular(15, AppColors.grey01),
               ),
               const SizedBox(width: 12.0),
               Flexible(
@@ -171,7 +171,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         child: TextFormField(
           controller: fieldController,
           inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()],
-          style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
+          style: AppFonts.golosTextRegular(18, AppColors.grey01),
           cursorColor: Theme.of(context).primaryColor,
           decoration: InputDecoration(
             hintText: 'R\$ 0,00',

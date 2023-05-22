@@ -79,7 +79,7 @@ class FaturaItemList extends StatelessWidget {
       child: Text(
         label,
         overflow: TextOverflow.ellipsis,
-        style: textStyle ?? AppFonts.golosTextSemiBold(16, AppColors.waterGrey03),
+        style: textStyle ?? AppFonts.golosTextSemiBold(16, AppColors.grey01),
       ),
     );
   }

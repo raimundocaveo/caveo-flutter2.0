@@ -21,7 +21,7 @@ class _TermsOfUsePageState extends State<TermsOfUsePage> {
         backgroundColor: const Color(0xFFF9F9FA),
         title: Text(
           'Termos de Uso',
-          style: AppFonts.golosTextMedium(17, AppColors.waterGrey03),
+          style: AppFonts.golosTextMedium(17, AppColors.grey01),
         ),
         elevation: 0,
         leading: BackButton(

@@ -80,7 +80,7 @@ class BillingChartView extends StatelessWidget {
               children: [
                 Legend(
                   label: l10n.requestedLabel,
-                  color: AppColors.yellow,
+                  color: AppColors.orange,
                   filledColor: viewModel.isRequestedPosition ? AppColors.white : AppColors.lightGrey03,
                 ),
                 Legend(
@@ -110,7 +110,7 @@ class BillingChartView extends StatelessWidget {
                   const SizedBox(height: 20),
                   Text(
                     viewModel.getAmount,
-                    style: AppFonts.golosTextSemiBold(22, AppColors.blackColor),
+                    style: AppFonts.golosTextSemiBold(22, AppColors.darkGrey),
                   ).placeholder(isLoading: viewModel.isVisible),
                   const SizedBox(height: 20),
                   InkWell(
