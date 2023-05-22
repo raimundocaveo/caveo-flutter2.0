@@ -2,62 +2,50 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   static const Color white = Color.fromRGBO(255, 255, 255, 1);
-  static const Color darkGrey02 = Color.fromRGBO(147, 151, 158, 1);
-  static const Color iconGreyColor = Color.fromRGBO(147, 151, 158, 1);
   static const Color whiteAlpha = Color.fromRGBO(248, 249, 252, 1);
-  static const Color lightGrey03 = Color.fromRGBO(245, 245, 245, 1);
   static const Color waterGrey = Color.fromRGBO(248, 249, 249, 1);
   static const Color waterGrey02 = Color.fromRGBO(233, 238, 246, 1);
   static const Color whiteDown = Color.fromRGBO(248, 248, 248, 1);
+  static const Color whiteGrey = Color.fromRGBO(225, 228, 235, 0.25);
   static const Color lightBlue = Color.fromRGBO(229, 234, 242, 1);
+  static const Color lightGrey = Color.fromRGBO(153, 153, 153, 1);
+  static const Color lightGrey01 = Color.fromRGBO(119, 134, 158, 1);
+  static const Color lightGrey02 = Color.fromRGBO(145, 148, 153, 1);
+  static const Color lightGrey03 = Color.fromRGBO(245, 245, 245, 1);
+  static const Color lightGrey04 = Color.fromRGBO(170, 178, 186, 1);
   static const Color lightGrey80 = Color.fromRGBO(231, 228, 228, 1);
   static const Color grey = Color.fromRGBO(123, 133, 139, 1);
-  static const Color lightGrey01 = Color.fromRGBO(119, 134, 158, 1);
-  static const Color greyDown = Color.fromARGB(255, 147, 151, 158);
-  static const Color lightGrey02 = Color.fromRGBO(145, 148, 153, 1);
-  static const Color waterGrey03 = Color.fromRGBO(103, 108, 118, 1);
+  static const Color grey01 = Color.fromRGBO(103, 108, 118, 1);
+  static const Color grey02 = Color.fromRGBO(147, 151, 158, 1);
+  static const Color greyHight = Color.fromRGBO(66, 66, 66, 1);
   static const Color greyMiddle = Color.fromRGBO(102, 113, 128, 1);
   static const Color darkGrey = Color.fromRGBO(57, 64, 74, 1);
-  static const Color grey03 = Color.fromRGBO(103, 108, 118, 0.3);
-  static const Color greyHight = Color.fromRGBO(66, 66, 66, 1);
-  static const Color lightGrey = Color.fromRGBO(153, 153, 153, 1);
-  static const Color blackColor = Color.fromRGBO(57, 64, 74, 1);
+  static const Color darkGrey01 = Color.fromRGBO(93, 98, 114, 1);
   static const Color darkGrey04 = Color.fromRGBO(40, 40, 40, 1);
   static const Color blueGrey = Color.fromRGBO(120, 131, 156, 1);
-  static const Color whiteGrey = Color.fromRGBO(225, 228, 235, 0.25);
-  static const Color lightGrey04 = Color.fromRGBO(170, 178, 186, 1);
-  static const Color darkGrey01 = Color.fromRGBO(93, 98, 114, 1);
-
-  static const Color transparent = Color.fromRGBO(0, 0, 0, 0);
   static const Color black = Color.fromRGBO(0, 0, 0, 1);
-  static const Color black66 = Color.fromRGBO(0, 0, 0, 0.4);
+  static const Color transparent = Color.fromRGBO(0, 0, 0, 0);
 
-  static const Color blueCircleAvatar = Color.fromRGBO(124, 160, 220, 1);
   static const Color blue = Color.fromRGBO(41, 105, 255, 1);
+  static const Color blue01 = Color.fromRGBO(33, 81, 193, 1);
   static const Color blueHight = Color.fromRGBO(0, 82, 204, 1);
   static const Color baseBlue01 = Color.fromRGBO(0, 56, 151, 1);
   static const Color baseBlue02 = Color.fromRGBO(0, 144, 255, 1);
-  static const Color baseBlue03 = Color.fromRGBO(33, 81, 193, 0.05);
-  static const Color blue01 = Color.fromRGBO(33, 81, 193, 1);
-  static const Color lightblue01 = Color.fromRGBO(33, 81, 193, 0.051);
+  static const Color blueCircleAvatar = Color.fromRGBO(124, 160, 220, 1);
 
-  static const Color yellow = Color.fromRGBO(255, 153, 0, 1);
-  static const Color yellow01 = Color.fromRGBO(243, 186, 64, 1);
-  static const Color ligthYellow = Color.fromRGBO(243, 186, 64, 0.05);
+  static const Color yellow = Color.fromRGBO(243, 186, 64, 1);
+
+  static const Color orange = Color.fromRGBO(255, 153, 0, 1);
 
   static const Color green = Color.fromRGBO(89, 190, 114, 1);
   static const Color lightGreen = Color.fromRGBO(0, 255, 122, 1);
   static const Color greenMainButton01 = Color.fromRGBO(18, 200, 105, 1);
   static const Color greenMainButton02 = Color.fromRGBO(101, 227, 124, 1);
-  static const Color lightGreen01 = Color.fromRGBO(89, 190, 114, 1);
-  static const Color lightGreen02 = Color.fromRGBO(89, 190, 114, 0.051);
 
   static const Color backgroundAppBarDefault = Color.fromRGBO(249, 242, 242, 1);
 
-  static const Color disabledCancelButtonColor = Color.fromRGBO(232, 142, 151, 1);
   static const Color red = Color.fromRGBO(239, 42, 42, 1);
-  static const Color lightRed = Color.fromRGBO(223, 80, 96, 1);
-  static const Color lightRed01 = Color.fromRGBO(223, 80, 96, 0.051);
-  static const Color activeCancelButtonColor = Color.fromRGBO(223, 80, 96, 1);
   static const Color error = Color.fromRGBO(160, 19, 19, 1);
+  static const Color lightRed = Color.fromRGBO(223, 80, 96, 1);
+  static const Color disabledCancelButtonColor = Color.fromRGBO(232, 142, 151, 1);
 }

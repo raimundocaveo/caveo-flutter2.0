@@ -40,7 +40,7 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
         ),
         Text(
           viewModel.totalBilling,
-          style: AppFonts.golosTextSemiBold(24, AppColors.blackColor),
+          style: AppFonts.golosTextSemiBold(24, AppColors.darkGrey),
         ).placeholder(isLoading: viewModel.isVisible),
         const SizedBox(height: 8),
         Expanded(

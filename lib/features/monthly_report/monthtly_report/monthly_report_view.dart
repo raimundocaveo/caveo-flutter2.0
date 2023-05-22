@@ -77,7 +77,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
               Center(
                 child: Text(
                   viewModel.totalLiquid,
-                  style: AppFonts.golosTextSemiBold(24, AppColors.blackColor),
+                  style: AppFonts.golosTextSemiBold(24, AppColors.darkGrey),
                 ),
               ).placeholder(isLoading: viewModel.isLoading),
               const SizedBox(height: 32),

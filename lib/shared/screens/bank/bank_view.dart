@@ -74,7 +74,7 @@ class _BankViewState extends State<BankView> {
                 alignment: Alignment.center,
                 child: Text(
                   'Vazio',
-                  style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
+                  style: AppFonts.golosTextRegular(18, AppColors.grey01),
                 ),
               );
             }

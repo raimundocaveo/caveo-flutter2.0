@@ -62,7 +62,7 @@ class ClienteButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(
         label,
-        style: AppFonts.golosTextMedium(14, AppColors.blackColor),
+        style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
         overflow: TextOverflow.ellipsis,
       ),
     );

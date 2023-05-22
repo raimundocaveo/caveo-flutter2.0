@@ -86,7 +86,7 @@ class DefaultBottomSheet extends StatelessWidget {
                     Text(
                       title,
                       textAlign: TextAlign.center,
-                      style: AppFonts.golosTextSemiBold(18, AppColors.blackColor),
+                      style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
                     ),
                     const SizedBox(height: 16),
                     Padding(

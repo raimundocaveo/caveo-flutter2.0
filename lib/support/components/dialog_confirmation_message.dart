@@ -57,7 +57,7 @@ class DialogConfirmMessage extends StatelessWidget {
             Text(
               subtitle ?? '',
               textAlign: TextAlign.center,
-              style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+              style: AppFonts.golosTextMedium(14, AppColors.grey02),
             ),
             Column(
               children: [

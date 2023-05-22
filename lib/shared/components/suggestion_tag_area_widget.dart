@@ -27,7 +27,7 @@ class SuggestionTagAreaWidget extends StatelessWidget {
             padding: const EdgeInsets.all(15.0),
             child: Text(
               'Favoritos:',
-              style: AppFonts.golosTextRegular(18, AppColors.waterGrey03),
+              style: AppFonts.golosTextRegular(18, AppColors.grey01),
             ),
           ),
         ),

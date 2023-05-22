@@ -60,15 +60,15 @@ class Tax {
   Color get statusColor {
     switch (status) {
       case TaxStatus.paid:
-        return AppColors.lightGreen02;
+        return AppColors.green.withOpacity(0.051);
       case TaxStatus.waiting:
-        return AppColors.lightblue01;
+        return AppColors.blue01.withOpacity(0.051);
       case TaxStatus.expired:
-        return AppColors.lightRed01;
+        return AppColors.lightRed.withOpacity(0.051);
       case TaxStatus.pending:
-        return AppColors.ligthYellow;
+        return AppColors.yellow.withOpacity(0.05);
       case TaxStatus.processing:
-        return AppColors.lightblue01;
+        return AppColors.blue01.withOpacity(0.051);
     }
   }
 
@@ -81,7 +81,7 @@ class Tax {
       case TaxStatus.expired:
         return AppColors.lightRed;
       case TaxStatus.pending:
-        return AppColors.yellow01;
+        return AppColors.yellow;
       case TaxStatus.processing:
         return AppColors.blue01;
     }
