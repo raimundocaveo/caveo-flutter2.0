@@ -260,10 +260,10 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
-          backgroundColor: !viewModel.reissue ? AppColors.green : AppColors.grey01.withOpacity(0.3),
-          side: BorderSide(color: !viewModel.reissue ? AppColors.green : AppColors.grey01.withOpacity(0.3)),
+          backgroundColor: viewModel.reissue ? AppColors.grey01.withOpacity(0.3) : AppColors.green,
+          side: BorderSide(color: viewModel.reissue ? AppColors.grey01.withOpacity(0.3) : AppColors.green),
         ),
-        onPressed: !viewModel.reissue ? viewModel.didTapReissueBillTicket : null,
+        onPressed: viewModel.reissue ? null : viewModel.didTapReissueBillTicket,
         child: Text(
           viewModel.reissue ? l10n.secondTicketSolicited : l10n.requestNewTicket,
           style: AppFonts.golosTextRegular(16, AppColors.white),
