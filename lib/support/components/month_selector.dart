@@ -23,6 +23,7 @@ class MonthSelector extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const SvgViewer(
+            height: 16,
             assetPath: Constants.icCalendarPath,
             colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
           ),

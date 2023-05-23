@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../models/tax.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
+import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/svg_viewer.dart';
 
 abstract class TaxItemViewModelProtocol {
   Tax get tax;
@@ -26,10 +28,9 @@ class TaxItemView<ViewModel extends TaxItemViewModelProtocol> extends StatelessW
       child: IntrinsicHeight(
         child: Row(
           children: [
-            VerticalDivider(
-              width: 0,
-              thickness: 2,
-              color: viewModel.statusColor,
+            SvgViewer(
+              assetPath: Constants.icDividerPath,
+              colorFilter: ColorFilter.mode(viewModel.statusColor, BlendMode.srcIn),
             ),
             const SizedBox(width: 12),
             Column(

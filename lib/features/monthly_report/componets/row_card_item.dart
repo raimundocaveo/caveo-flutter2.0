@@ -13,18 +13,18 @@ class RowCardItem extends StatelessWidget {
   final String iconPath;
   final Color colorValue;
   final Color accentColor;
-  final bool isLoading;
+  final bool? isLoading;
   final void Function()? onTap;
 
   const RowCardItem({
     super.key,
     this.onTap,
+    this.isLoading,
     required this.accentColor,
     required this.title,
     required this.value,
     required this.iconPath,
     required this.colorValue,
-    required this.isLoading,
   });
 
   Color get _selectColor {
@@ -46,7 +46,7 @@ class RowCardItem extends StatelessWidget {
   }
 
   TextStyle get _selectLabelStyle {
-    if (accentColor == colorValue) return AppFonts.golosTextMedium(12, AppColors.blackColor);
+    if (accentColor == colorValue) return AppFonts.golosTextMedium(12, AppColors.black);
 
     return AppFonts.golosTextMedium(12, AppColors.greyMiddle);
   }
@@ -89,7 +89,7 @@ class RowCardItem extends StatelessWidget {
               ],
             ),
           ),
-        ).placeholder(isLoading: isLoading),
+        ).placeholder(isLoading: isLoading ?? false),
       ),
     );
   }
