@@ -1,17 +1,21 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 
+import '../extensions/widget_extension.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
-import '../styles/application_colors.dart';
+import '../utils/constants.dart';
 import '../utils/localize.dart';
+import '../utils/svg_viewer.dart';
 
 class CopyBarcodeArea extends StatelessWidget {
+  final bool isEnabled;
   final String billCode;
   final VoidCallback didTapCopyBillCode;
 
   const CopyBarcodeArea({
     super.key,
+    required this.isEnabled,
     required this.didTapCopyBillCode,
     required this.billCode,
   });
@@ -20,47 +24,46 @@ class CopyBarcodeArea extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return DottedBorder(
-      color: ApplicationColors.baseBlue01,
-      dashPattern: const [8, 4],
-      borderType: BorderType.RRect,
-      radius: const Radius.circular(18),
-      child: ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(18)),
-        child: Container(
-          decoration: const BoxDecoration(
-            color: ApplicationColors.lightBlue,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Text(
-                        billCode,
-                        style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue01),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        l10n.taxClipboardMessage,
-                        style: AppFonts.golosTextSemiBold(10, AppColors.baseBlue01),
-                      ),
-                    ],
+    return InkWell(
+      onTap: isEnabled ? didTapCopyBillCode : null,
+      child: DottedBorder(
+        color: isEnabled ? AppColors.baseBlue01 : AppColors.transparent,
+        dashPattern: const [8, 4],
+        borderType: BorderType.RRect,
+        radius: const Radius.circular(8),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            decoration: BoxDecoration(
+              color: isEnabled ? AppColors.blue01.withOpacity(0.051) : AppColors.whiteGrey,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Text(
+                          billCode,
+                          style: AppFonts.golosTextMedium(14, isEnabled ? AppColors.blue01 : AppColors.lightGrey),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          l10n.taxClipboardMessage,
+                          style: AppFonts.golosTextMedium(8, AppColors.blue01),
+                        ).visibility(isEnabled),
+                      ],
+                    ),
                   ),
-                ),
-                IconButton(
-                  onPressed: didTapCopyBillCode,
-                  icon: const Icon(
-                    Icons.copy,
-                    color: ApplicationColors.baseBlue01,
-                  ),
-                )
-              ],
+                  const SvgViewer(
+                    assetPath: Constants.icCopyCodePath,
+                  ).visibility(isEnabled)
+                ],
+              ),
             ),
           ),
         ),

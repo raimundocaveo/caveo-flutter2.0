@@ -26,5 +26,5 @@ class TaxItemViewModel extends TaxItemViewModelProtocol {
   String get status => _tax.statusName;
 
   @override
-  Color get statusColor => _tax.statusColor;
+  Color get statusColor => _tax.statusNameColor;
 }

@@ -184,7 +184,7 @@ class _FaturaViewState extends State<FaturaView> {
             ),
           ),
           const SizedBox(height: 8),
-          Text(label ?? '', style: AppFonts.golosTextMedium(14, AppColors.darkGrey02)),
+          Text(label ?? '', style: AppFonts.golosTextMedium(14, AppColors.grey02)),
         ],
       ),
     );
@@ -230,7 +230,7 @@ class _FaturaViewState extends State<FaturaView> {
             style: AppFonts.golosTextRegular(17, AppColors.grey),
           ),
           const SizedBox(height: 8),
-          Text(_getFaturaSubtitleTextHelper(widget.fatura), style: AppFonts.golosTextMedium(14, AppColors.darkGrey02)),
+          Text(_getFaturaSubtitleTextHelper(widget.fatura), style: AppFonts.golosTextMedium(14, AppColors.grey02)),
         ],
       ),
     );
@@ -547,7 +547,7 @@ class _FaturaViewState extends State<FaturaView> {
   }
 
   Widget _buildContatoFinanceiroLine(BuildContext context, {IconData? icon, String? value}) {
-    final textStyleTitle = AppFonts.golosTextMedium(14, AppColors.darkGrey02);
+    final textStyleTitle = AppFonts.golosTextMedium(14, AppColors.grey02);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

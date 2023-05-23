@@ -145,14 +145,14 @@ class _SignInViewControllerState extends State<SignInViewController> {
             actions: <Widget>[
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
-                child: Text(l10n.signInCancelInputTitle, style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03)),
+                child: Text(l10n.signInCancelInputTitle, style: AppFonts.golosTextSemiBold(16, AppColors.grey01)),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
-                child: Text(l10n.signInIGetItInputTitle, style: AppFonts.golosTextRegular(18, AppColors.waterGrey03)),
+                child: Text(l10n.signInIGetItInputTitle, style: AppFonts.golosTextRegular(18, AppColors.grey01)),
                 onPressed: () {
                   if (recoveryFormKey.currentState?.validate() == true) {
                     final authService = Provider.of<AuthService>(context, listen: false);

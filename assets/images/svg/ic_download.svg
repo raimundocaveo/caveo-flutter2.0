@@ -1,0 +1,7 @@
+<svg id="icon_download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="rgba(0,0,0,0)"/>
+  <g id="download_1_" data-name="download (1)" transform="translate(1.386 1.817)">
+    <path id="Caminho_16046" data-name="Caminho 16046" d="M18.366,19H2.861a.861.861,0,0,0,0,1.723h15.5a.861.861,0,1,0,0-1.723Z" transform="translate(0 -2.357)" fill="#59be72"/>
+    <path id="Caminho_16047" data-name="Caminho 16047" d="M11.168,2a.861.861,0,0,0-.861.861v9.122L7.472,9.141a.865.865,0,0,0-1.223,1.223l4.307,4.307a.861.861,0,0,0,1.223,0l4.307-4.307a.865.865,0,0,0-1.223-1.223l-2.834,2.842V2.861A.861.861,0,0,0,11.168,2Z" transform="translate(-0.554)" fill="#59be72"/>
+  </g>
+</svg>

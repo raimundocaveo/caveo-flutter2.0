@@ -121,7 +121,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         children: [
           Container(
             margin: const EdgeInsets.only(bottom: 4),
-            child: Text(title, style: AppFonts.golosTextRegular(14, AppColors.waterGrey03)),
+            child: Text(title, style: AppFonts.golosTextRegular(14, AppColors.grey01)),
           ),
           expand ? Expanded(child: child) : child
         ],

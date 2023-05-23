@@ -84,7 +84,7 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
     if (widget.isExpired!) {
       return Text(
         'O cancelamento só pode ser solicitado até o último dia do mês da emissão da nota fiscal.',
-        style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+        style: AppFonts.golosTextMedium(14, AppColors.grey02),
         textAlign: TextAlign.center,
       );
     } else {
@@ -92,7 +92,7 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
         textAlign: TextAlign.center,
         text: TextSpan(
           text: 'Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em ',
-          style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+          style: AppFonts.golosTextMedium(14, AppColors.grey02),
           children: <TextSpan>[
             TextSpan(
               text: ' contato ',
@@ -103,7 +103,7 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
                   await suporte.whatsAppNumber().then((res) => LaunchUrl.launchInBrowser(res));
                 },
             ),
-            TextSpan(text: 'com nosso suporte.', style: AppFonts.golosTextMedium(14, AppColors.darkGrey02)),
+            TextSpan(text: 'com nosso suporte.', style: AppFonts.golosTextMedium(14, AppColors.grey02)),
           ],
         ),
       );

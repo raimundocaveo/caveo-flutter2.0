@@ -92,7 +92,7 @@ mixin FormProgressWizard {
         backgroundColor: ApplicationColors.backgroundAppBarDefault,
         title: Text(
           'Cadastro',
-          style: AppFonts.golosTextMedium(17, AppColors.waterGrey03),
+          style: AppFonts.golosTextMedium(17, AppColors.grey01),
         ),
         centerTitle: true,
         elevation: 0,
