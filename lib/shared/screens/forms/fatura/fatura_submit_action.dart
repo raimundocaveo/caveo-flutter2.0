@@ -46,7 +46,7 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
           ),
           Text(
             'Em caso de cancelamento futuro das notas pode haver casos de cobrança adicional de acordo com o seu plano.',
-            style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+            style: AppFonts.golosTextMedium(14, AppColors.grey02),
             textAlign: TextAlign.center,
           ),
           const SizedBox(

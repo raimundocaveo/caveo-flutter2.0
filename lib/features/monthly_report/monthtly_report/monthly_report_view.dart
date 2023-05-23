@@ -52,7 +52,6 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
         builder: (_, __) {
           return SizedBox(
             height: 28,
-            width: 112,
             child: MonthSelector(
               monthName: viewModel.month,
               onTap: viewModel.didTapSelectMonth,
@@ -77,7 +76,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
               Center(
                 child: Text(
                   viewModel.totalLiquid,
-                  style: AppFonts.golosTextSemiBold(24, AppColors.blackColor),
+                  style: AppFonts.golosTextSemiBold(24, AppColors.darkGrey),
                 ),
               ).placeholder(isLoading: viewModel.isLoading),
               const SizedBox(height: 32),

@@ -76,24 +76,24 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   List<SelectableTaxItemViewModelProtocol> get selectableTaxesViewModels {
-    final viewModels = _monthTaxes!.taxes.where(_selectableTaxPredicate).map((tax) {
+    final viewModels = _monthTaxes?.taxes.where(_selectableTaxPredicate).map((tax) {
       return SelectableTaxItemViewModel(tax: tax, isSelected: _selectedTaxesIds.contains(tax.id));
     }).toList();
 
-    return viewModels;
+    return viewModels ?? [];
   }
 
   @override
   String get taxListTitle {
     if (_currentTaxStatus == TaxStatus.paid) {
-      return 'Tributos pagos';
+      return l10n.monthTaxesPaidTaxesLabel;
     }
 
     if (_currentTaxStatus == TaxStatus.pending) {
-      return 'Tributos em aberto';
+      return l10n.monthTaxesOpenedTaxesLabel;
     }
 
-    return 'Tributos em processamento';
+    return l10n.monthTaxesWaitingTaxesLabel;
   }
 
   @override
@@ -179,8 +179,9 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
       month: _month.month.toString(),
       success: (monthTaxes) {
         _monthTaxes = monthTaxes;
+        _currentTaxStatus = TaxStatus.pending;
+        _filterByTaxStatus();
         _changeLoadingStatus(false);
-        didTapPending();
       },
       failure: (error) {
         if (error.isSubscriptionActive) {

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
+import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/svg_viewer.dart';
 
 abstract class SelectableTaxItemViewModelProtocol with ChangeNotifier {
   int get taxId;
@@ -28,10 +30,9 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
       child: IntrinsicHeight(
         child: Row(
           children: [
-            const VerticalDivider(
-              width: 0,
-              thickness: 2,
-              color: AppColors.yellow,
+            const SvgViewer(
+              assetPath: Constants.icDividerPath,
+              colorFilter: ColorFilter.mode(AppColors.yellow, BlendMode.srcIn),
             ),
             const SizedBox(width: 12),
             Column(

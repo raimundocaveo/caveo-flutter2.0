@@ -60,7 +60,7 @@ class TipoButton extends StatelessWidget {
   Padding _buildDescription(String descricao, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(descricao, style: AppFonts.golosTextSemiBold(16, AppColors.waterGrey03)),
+      child: Text(descricao, style: AppFonts.golosTextSemiBold(16, AppColors.grey01)),
     );
   }
 

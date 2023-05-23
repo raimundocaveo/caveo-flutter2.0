@@ -47,7 +47,7 @@ class ReviewItem extends StatelessWidget {
     if (editMode) {
       return AppFonts.golosTextSemiBold(16, AppColors.darkGrey);
     }
-    return AppFonts.golosTextSemiBold(16, AppColors.iconGreyColor);
+    return AppFonts.golosTextSemiBold(16, AppColors.grey02);
   }
 
   @override
@@ -62,7 +62,7 @@ class ReviewItem extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text(title ?? '', style: AppFonts.golosTextMedium(14, AppColors.darkGrey02)),
+                child: Text(title ?? '', style: AppFonts.golosTextMedium(14, AppColors.grey02)),
               ),
               Row(
                 children: [

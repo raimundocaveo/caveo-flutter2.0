@@ -21,7 +21,7 @@ class DocumentSection extends StatelessWidget {
             title,
             style: AppFonts.golosTextSemiBold(
               16,
-              AppColors.blackColor,
+              AppColors.darkGrey,
             ),
           ),
         ),

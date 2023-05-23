@@ -113,7 +113,7 @@ class CardButton extends StatelessWidget {
                       Text(
                         labelText ?? '',
                         overflow: TextOverflow.ellipsis,
-                        style: AppFonts.golosTextMedium(14, AppColors.blackColor),
+                        style: AppFonts.golosTextMedium(14, AppColors.grey01),
                       ),
                       const SizedBox(height: 4),
                       _buildSubtitle,

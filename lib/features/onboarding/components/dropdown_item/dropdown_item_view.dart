@@ -68,7 +68,7 @@ class DropdownItemView extends StatelessWidget {
       return Center(
         child: Text(
           l10n.dropdownItemNotFoundLabel,
-          style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+          style: AppFonts.golosTextMedium(14, AppColors.grey02),
         ),
       );
     }
@@ -84,7 +84,7 @@ class DropdownItemView extends StatelessWidget {
               onTap: () => viewModel.changeState(index),
               child: Text(
                 viewModel.stateName(index),
-                style: AppFonts.golosTextMedium(14, AppColors.darkGrey02),
+                style: AppFonts.golosTextMedium(14, AppColors.grey02),
               ),
             ),
           );

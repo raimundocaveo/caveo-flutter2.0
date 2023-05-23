@@ -61,7 +61,7 @@ class ListTileSwitch extends StatelessWidget {
         title,
         style: AppFonts.golosTextSemiBold(
           14,
-          AppColors.blackColor,
+          AppColors.darkGrey,
         ),
       ),
       subtitle: InkWell(
@@ -72,7 +72,7 @@ class ListTileSwitch extends StatelessWidget {
               subtitle,
               style: AppFonts.golosTextRegular(
                 12,
-                AppColors.blackColor,
+                AppColors.darkGrey,
               ),
             ),
             const SizedBox(width: 8),

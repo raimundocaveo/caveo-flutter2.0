@@ -65,7 +65,7 @@
   "menuLogoutLabel" : "Encerrar Sessão",
 
   "alertTryAgainLaterTitle": "Tente novamente mais tarde!",
-  "emptyTaxesListMessage": "Você não tem tributos listados para o ano selecionado",
+  "tributesEmptyTaxesLabel": "Você não tem tributos listados \n para o ano selecionado",
   "requestError": "Aconteceu um erro inesperado com os nossos servidores.",
   "timeoutError": "O tempo de requisição esgotou, tente novamente mais tarde.",
   "mappingFailureError": "Ocorreu um erro na requisição. Estamos trabalhando nisso!",
@@ -98,6 +98,7 @@
   "requestedLabel": "Solicitados",
   "monthClosureTotalPayableLabel" : "Total a pagar",
   "monthClosureTotalReceivableLabel" : "Total a receber",
+  "yearTaxesNoTributesLabel":"Sem tributos",
 
   "signInEmptyEmailInputError" : "Informe um e-mail",
   "signInInvalidEmailInputError" : "E-mail inválido",
@@ -161,13 +162,24 @@
 
   "avenueLabel" : "Receitas",
   "expensesLabel" : "Despesas",
-  "profitLabel" : "Lucro",
   "salaryLabel" : "Salário",
   "monthlyReportTitle" : "Relatório Mensal",
   "monthlyReportHistoryAvenueTitle" : "Histórico de receitas",
   "monthlyReportHistoryTaxesTitle" : "Histórico de tributos",
   "monthlyReportHistoryExpensesTitle" : "Histórico de despesas",
   "monthlyReportTotalLabel" : "Receita do mês",
+
+  "monthTaxesTotalTaxesLabel" : "Tributos totais",
+  "monthTaxesPaidLabel" : "Pago",
+  "monthTaxesOpenedLabel" : "Em aberto",
+  "monthTaxesWaitingLabel" : "Processando",
+  "monthTaxesUpdateStatusTaxInputHint" : "Você não possui tributos com status pendente para realizar essa operação.",
+  "monthTaxesNoTaxesLabel" : "Sem tributos",
+  "monthTaxesDoNotHaveSelectedTaxInputHint" : "Você não possui tributos listados para o status selecionado.",
+  "monthTaxesDoNotHaveSelectedTaxMessage" : "Sem tributos",
+  "monthTaxesPaidTaxesLabel" : "Tributos pagos",
+  "monthTaxesOpenedTaxesLabel" : "Tributos em aberto",
+  "monthTaxesWaitingTaxesLabel" : "Tributos em processamento",
 
   "chartFilterPeriodLabel" : "Período",
   "chartFilter15DaysLabel" : "Últimos 15 dias",

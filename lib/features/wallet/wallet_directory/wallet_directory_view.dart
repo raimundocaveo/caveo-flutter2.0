@@ -59,7 +59,7 @@ class WalletDirectoryView extends StatelessWidget {
     return Text(
       l10n.emptyLabel,
       textAlign: TextAlign.center,
-      style: AppFonts.golosTextMedium(16, AppColors.black66),
+      style: AppFonts.golosTextMedium(16, AppColors.black.withOpacity(0.4)),
     );
   }
 

@@ -6,6 +6,7 @@ import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/month_selector.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/placeholders/text_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
@@ -83,42 +84,39 @@ class MonthTaxesView extends StatelessWidget {
                       children: [
                         const SizedBox(height: 20),
                         Text(
-                          'Tributos totais',
+                          l10n.monthTaxesTotalTaxesLabel,
                           style: AppFonts.golosTextRegular(12, AppColors.lightGrey02),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           viewModel.totalTaxes,
-                          style: AppFonts.golosTextSemiBold(28, AppColors.blackColor),
+                          style: AppFonts.golosTextSemiBold(28, AppColors.black),
                         ),
                         const SizedBox(height: 32),
                         Row(
                           children: [
                             RowCardItem(
-                              isLoading: viewModel.isLoading,
                               accentColor: accentColor,
                               onTap: viewModel.didTapPaid,
                               iconPath: Constants.icPaperMoneyPath,
-                              title: 'Pago',
+                              title: l10n.monthTaxesPaidLabel,
                               value: viewModel.totalPaidTaxes,
                               colorValue: AppColors.green,
                             ),
                             const SizedBox(width: 20),
                             RowCardItem(
-                              isLoading: viewModel.isLoading,
                               accentColor: accentColor,
                               onTap: viewModel.didTapPending,
-                              title: 'Em aberto',
+                              title: l10n.monthTaxesOpenedLabel,
                               value: viewModel.totalPendingTaxes,
                               iconPath: Constants.icDocumentPath,
                               colorValue: AppColors.yellow,
                             ),
                             const SizedBox(width: 20),
                             RowCardItem(
-                              isLoading: viewModel.isLoading,
                               accentColor: accentColor,
                               onTap: viewModel.didTapWaiting,
-                              title: 'Processando',
+                              title: l10n.monthTaxesWaitingLabel,
                               value: viewModel.totalWaitingTaxes,
                               iconPath: Constants.icExpensesPath,
                               colorValue: AppColors.baseBlue02,
@@ -130,13 +128,15 @@ class MonthTaxesView extends StatelessWidget {
                           alignment: Alignment.centerLeft,
                           child: Text(
                             viewModel.taxListTitle,
-                            style: AppFonts.golosTextSemiBold(12, AppColors.blackColor),
+                            style: AppFonts.golosTextSemiBold(12, AppColors.black),
                           ),
                         ),
                         const SizedBox(height: 24),
                         Expanded(child: _taxesListWidget),
                         const SizedBox(height: 16),
-                        _buttonTaxAction.visibility(viewModel.verifyCurrentStatus(TaxStatus.pending)),
+                        _buttonTaxAction.visibility(
+                          viewModel.verifyCurrentStatus(TaxStatus.pending),
+                        ),
                         const SizedBox(height: 24),
                       ],
                     ),
@@ -201,38 +201,16 @@ class MonthTaxesView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     if (viewModel.isSelectable && viewModel.selectableTaxesViewModels.isEmpty) {
-      return Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            l10n.alertAttentionTitle,
-            style: AppFonts.golosTextMedium(18, AppColors.darkGrey04),
-          ),
-          const SizedBox(height: 20),
-          Text(
-            'Você não possui tributos com status pendente para realizar essa operação.',
-            textAlign: TextAlign.center,
-            style: AppFonts.golosTextRegular(14, AppColors.darkGrey02),
-          ),
-        ],
+      return TextPlaceholder(
+        title: l10n.alertAttentionTitle,
+        message: l10n.monthTaxesUpdateStatusTaxInputHint,
       );
     }
 
     if (viewModel.taxesViewModels.isEmpty) {
-      return Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            'Sem tributos',
-            style: AppFonts.golosTextMedium(18, AppColors.darkGrey04),
-          ),
-          const SizedBox(height: 20),
-          Text(
-            'Você não possui tributos listados para o status selecionado.',
-            textAlign: TextAlign.center,
-            style: AppFonts.golosTextRegular(14, AppColors.darkGrey02),
-          ),
-        ],
+      return TextPlaceholder(
+        title: l10n.monthTaxesNoTaxesLabel,
+        message: l10n.monthTaxesDoNotHaveSelectedTaxInputHint,
       );
     }
 
