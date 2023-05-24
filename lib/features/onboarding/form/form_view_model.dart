@@ -158,19 +158,7 @@ class FormViewModel extends FormProtocol
     );
   }
 
-  void _cepValidate() {
-    final cepNumber = _anwser?.response ?? '';
-    if (!isCepField) return;
-
-    if (cepNumber.isEmpty) {
-      _erroTextInput = 'Informe um CEP';
-      notifyListeners();
-
-      return;
-    }
-    _erroTextInput = null;
-    notifyListeners();
-
+  void _getAddress() {
     _changeLoadingButton(true);
 
     return cepQuery.getAddress(
@@ -186,6 +174,23 @@ class FormViewModel extends FormProtocol
         _changeLoadingButton(false);
       },
     );
+  }
+
+  void _cepValidate() {
+    if (!isCepField) return;
+
+    final cepNumber = _anwser?.response ?? '';
+
+    if (cepNumber.isEmpty) {
+      _erroTextInput = 'Informe um CEP';
+    } else if (cepNumber.length < 9) {
+      _erroTextInput = 'Informe um CEP válido';
+    } else {
+      _erroTextInput = null;
+      _getAddress();
+    }
+
+    notifyListeners();
   }
 
   void _fillingTextInput() {
