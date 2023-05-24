@@ -98,6 +98,9 @@ class FormViewModel extends FormProtocol
   bool get isCepField => _currentStep.label.contains('cep');
 
   @override
+  bool get isLoadingButton => _isLoadingButton;
+
+  @override
   AnswerInputViewModelProtocol get answerInputViewModel {
     return AnswerInputViewModel(
       groupValue: _groupValue,
@@ -117,6 +120,21 @@ class FormViewModel extends FormProtocol
       textController: _controllerTextField,
       dropdownItemViewModelDelegate: this,
     );
+  }
+
+  @override
+  CepItemViewModelProtocol get cepItemViewModel {
+    return CepItemViewModel(
+      errorText: _erroTextInput,
+      cepItemViewModelDelegate: this,
+      textController: _controllerTextField,
+      textInputFormatter: [cepMask],
+    );
+  }
+
+  @override
+  void changeCepNumber(String cepNumber) {
+    updateAnwser(cepNumber);
   }
 
   @override
@@ -281,9 +299,7 @@ class FormViewModel extends FormProtocol
       _currentStep.answer[0].response = anwser ?? '';
       _anwser = _currentStep.answer[0];
     }
-
-    _isDisabledButton = false;
-    notifyListeners();
+    _changeFormButton(anwser ?? '');
   }
 
   @override
@@ -418,26 +434,17 @@ class FormViewModel extends FormProtocol
     notifyListeners();
   }
 
+  void _changeFormButton(String anwser) {
+    if (anwser.isEmpty) {
+      _isDisabledButton = true;
+    } else {
+      _isDisabledButton = false;
+    }
+    notifyListeners();
+  }
+
   void _changeLoadingButton(bool isLoading) {
     _isLoadingButton = isLoading;
     notifyListeners();
   }
-
-  @override
-  CepItemViewModelProtocol get cepItemViewModel {
-    return CepItemViewModel(
-      errorText: _erroTextInput,
-      cepItemViewModelDelegate: this,
-      textController: _controllerTextField,
-      textInputFormatter: [cepMask],
-    );
-  }
-
-  @override
-  void changeCepNumber(String cepNumber) {
-    updateAnwser(cepNumber);
-  }
-
-  @override
-  bool get isLoadingButton => _isLoadingButton;
 }
