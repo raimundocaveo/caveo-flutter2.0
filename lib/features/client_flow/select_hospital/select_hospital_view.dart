@@ -1,25 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../shared/components/card_button.dart';
 import '../../../shared/components/rounded_button.dart';
-import '../../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/search_text_input.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/placeholders/text_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
+import '../components/client_item/client_item_view.dart';
+import '../components/skip_button.dart';
 
 abstract class SelectHospitalViewModelProtocol with ChangeNotifier {
   bool get isLoading;
-  int get listLenght;
+  List<ClientItemViewModelProtocol> get clientItemViewModels;
 
+  void didTapSkipStep();
   void onChangedSearchTextInput(String searchedtext);
-  String nameHospital(int index);
-  String cnpjHospital(int index);
-  String documentCompany(int index);
-
-  String abbvrHospital(int index);
 }
 
 class SelectHospitalView extends StatelessWidget {
@@ -32,27 +30,11 @@ class SelectHospitalView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      title: 'Lista de clientes',
+      title: l10n.selectHospitalClientListLabel,
       actions: [
-        TextButton(
-          onPressed: () {
-            Navigator.pushReplacement(context, MaterialPageRoute(
-              builder: (context) {
-                return const ClienteForm(isJuridicalPerson: true);
-              },
-            ));
-          },
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: const [
-              Text('Pular'),
-              Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 16,
-              ),
-            ],
-          ),
+        SkipButton(
+          onTap: viewModel.didTapSkipStep,
+          title: l10n.selectHospitalSkipInputTitle,
         ),
       ],
       body: Padding(
@@ -67,8 +49,8 @@ class SelectHospitalView extends StatelessWidget {
               children: [
                 const SizedBox(height: 24),
                 Text(
-                  'Selecione algum existente ou adicione',
-                  style: AppFonts.golosTextSemiBold(16, AppColors.blackColor),
+                  l10n.selectHospitalChooseClientLabel,
+                  style: AppFonts.golosTextSemiBold(16, AppColors.black),
                 ),
                 const SizedBox(height: 32),
                 SearchTextInput(
@@ -77,74 +59,58 @@ class SelectHospitalView extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Clientes (${viewModel.listLenght})',
+                  l10n.selectHospitaClientsLabel(viewModel.clientItemViewModels.length),
                   style: AppFonts.golosTextMedium(14, AppColors.lightGrey),
                 ),
-                const SizedBox(height: 24),
-                viewModel.listLenght == 0
-                    ? Expanded(
-                        child: Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Spacer(),
-                              Text(
-                                'Não encontrado',
-                                style: AppFonts.golosTextMedium(18, AppColors.darkGrey04),
-                              ),
-                              const SizedBox(height: 20),
-                              Text(
-                                'Não encontramos o cliente que você queria. Adicione-o caso tenha os dados.',
-                                textAlign: TextAlign.center,
-                                style: AppFonts.golosTextRegular(14, AppColors.darkGrey02),
-                              ),
-                              const Spacer(),
-                              SafeArea(
-                                child: RoundedButton(
-                                  flat: true,
-                                  label: 'Cadastrar novo cliente',
-                                  onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(
-                                      builder: (context) {
-                                        return const ClienteForm(isJuridicalPerson: true);
-                                      },
-                                    ));
-                                  },
-                                  flatBorderColor: AppColors.green,
-                                  flatColor: AppColors.green,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      )
-                    : Expanded(
-                        child: ListView.builder(
-                          itemCount: viewModel.listLenght,
-                          itemBuilder: (_, index) {
-                            return CardButton(
-                              icon: Text(viewModel.abbvrHospital(index)),
-                              labelText: viewModel.nameHospital(index),
-                              subtitleText: viewModel.cnpjHospital(index),
-                              onPressed: () {
-                                Navigator.push(context, MaterialPageRoute(
-                                  builder: (context) {
-                                    return ClienteForm(
-                                      isJuridicalPerson: true,
-                                      documentCompany: viewModel.documentCompany(index),
-                                    );
-                                  },
-                                ));
-                              },
-                            );
-                          },
-                        ),
-                      ),
+                const SizedBox(height: 16),
+                _clientItemListWidget(l10n),
               ],
             );
           },
         ),
       ),
     );
+  }
+
+  Widget _clientItemListWidget(Localization l10n) {
+    if (viewModel.clientItemViewModels.isNotEmpty) {
+      return Expanded(
+        child: ListView.builder(
+          itemCount: viewModel.clientItemViewModels.length,
+          itemBuilder: _clientItemBuilder,
+        ),
+      );
+    }
+
+    return Expanded(
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Spacer(),
+            TextPlaceholder(
+              title: l10n.selectHospitalNotFoundLabel,
+              message: l10n.selectHospitalNotFoundInputHint,
+            ),
+            const Spacer(),
+            SafeArea(
+              child: RoundedButton(
+                flat: true,
+                label: l10n.selectHospitalRegisterNewClientInputTitle,
+                onPressed: viewModel.didTapSkipStep,
+                flatBorderColor: AppColors.green,
+                flatColor: AppColors.green,
+              ),
+            ),
+            const SizedBox(height: 20),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _clientItemBuilder(BuildContext context, int index) {
+    final clientItemViewModel = viewModel.clientItemViewModels.elementAt(index);
+    return ClientItemView(viewModel: clientItemViewModel);
   }
 }

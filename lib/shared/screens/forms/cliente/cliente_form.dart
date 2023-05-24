@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../../../support/extensions/dialog_extension.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
@@ -131,7 +132,6 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         (_) => _buildTelefoneField,
       ];
     }
-
     if (documento.length == 11) {
       return widgets;
     } else {
@@ -268,7 +268,10 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         ScaffoldMessenger.of(context).showSnackBar(
           ToastAlerts.successMessage(message: 'Cliente registrado com sucesso'),
         );
-        Navigator.pop(context, true);
+        await Navigator.pushReplacementNamed(
+          context,
+          SelectClientViewController.route,
+        );
       }
     } on Exception catch (_) {
       ScaffoldMessenger.of(context).showSnackBar(

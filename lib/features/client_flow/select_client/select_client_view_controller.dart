@@ -81,11 +81,11 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
     widget.viewModel.onTapAddClient = (isLegalPerson) {
       if (isLegalPerson) {
         Navigator.pushNamed(context, ClientFlowFactory.selectHospitalRoute).then((hasNewData) {
-          if (hasNewData as bool) widget.viewModel.getAllClients();
+          widget.viewModel.getAllClients();
         });
       } else {
         Navigator.pushNamed(context, ClienteForm.route, arguments: isLegalPerson).then((hasNewData) {
-          if (hasNewData as bool) widget.viewModel.getAllClients();
+          widget.viewModel.getAllClients();
         });
       }
     };

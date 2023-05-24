@@ -1,15 +1,15 @@
 import '../../../shared/models/cliente_model.dart';
-import '../../../shared/utils/cnpj.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../../support/extensions/string_validations.dart';
+import '../components/client_item/client_item_view.dart';
+import '../components/client_item/client_item_view_model.dart';
 import '../use_cases/get_all_hospitals_use_case.dart';
 import 'select_hospital_view_controller.dart';
 
-class SelectHospitalViewModel extends SelectHospitalProtocol {
+class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientItemViewModelDelegate {
   bool _isLoading = false;
-  final String _textFilter = '';
+  String _searchedtext = '';
   List<Cliente> hospitals = [];
-
-  List<Cliente> listHospitals = [];
 
   final GetAllHospitalsUseCaseProtocol getAllHospitalsUseCase;
 
@@ -19,22 +19,29 @@ class SelectHospitalViewModel extends SelectHospitalProtocol {
   bool get isLoading => _isLoading;
 
   @override
+  List<ClientItemViewModelProtocol> get clientItemViewModels {
+    return _filteredList.map((client) {
+      return ClientItemViewModel(
+        client: client,
+        clientItemViewModelDelegate: this,
+      );
+    }).toList();
+  }
+
+  @override
   void onChangedSearchTextInput(String searchedtext) {
-    if (isNumeric(searchedtext)) {
-      listHospitals = listHospitals
-          .where((element) => element.documentNumber!.accentRemoval().contains(searchedtext.accentRemoval()))
-          .toList();
-    } else {
-      listHospitals = listHospitals
-          .where((element) => element.name!.accentRemoval().contains(searchedtext.accentRemoval()))
-          .toList();
-    }
-    if (searchedtext.isEmpty) listHospitals = hospitals;
+    _searchedtext = searchedtext;
     notifyListeners();
   }
 
-  bool isNumeric(String s) {
-    return double.tryParse(s) != null;
+  @override
+  void didTapClient(String documentNumber) {
+    onTapClient?.call(documentNumber);
+  }
+
+  @override
+  void didTapSkipStep() {
+    onTapSkipStep?.call();
   }
 
   @override
@@ -43,39 +50,31 @@ class SelectHospitalViewModel extends SelectHospitalProtocol {
     getAllHospitalsUseCase.execute(
       success: (allClients) {
         hospitals = allClients;
-        listHospitals = hospitals;
         _changeLoadingStatus(false);
       },
-      failure: (error) {},
+      failure: (error) {
+        onFailureGetAllHospitals?.call(error.description);
+      },
     );
-    // TODO: implement getAllHospitals
+  }
+
+  List<Cliente> get _filteredList {
+    return hospitals.where(_clientPredicate).toList();
+  }
+
+  bool _clientPredicate(Cliente client) {
+    var expression = '';
+
+    if (_searchedtext.isNumeric) {
+      expression = client.documentNumber ?? '';
+    } else {
+      expression = client.name ?? '';
+    }
+    return expression.accentRemoval().contains(_searchedtext.accentRemoval());
   }
 
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
-  }
-
-  @override
-  int get listLenght => listHospitals.length;
-
-  @override
-  String nameHospital(int index) {
-    return listHospitals[index].name ?? '';
-  }
-
-  @override
-  String cnpjHospital(int index) {
-    return CNPJ.format(listHospitals[index].documentNumber ?? '') ?? '';
-  }
-
-  @override
-  String abbvrHospital(int index) {
-    return listHospitals[index].name?.substring(0, 2) ?? '';
-  }
-
-  @override
-  String documentCompany(int index) {
-    return listHospitals[index].documentNumber ?? '';
   }
 }

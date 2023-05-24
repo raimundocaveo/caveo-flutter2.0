@@ -95,17 +95,17 @@ class CardButton extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                width: 40.0,
-                height: 40.0,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.lightBlue.withOpacity(0.8),
-                  borderRadius: BorderRadius.circular(8.0),
+                  color: AppColors.lightBlue.withOpacity(0.4),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(child: _icon),
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -113,7 +113,7 @@ class CardButton extends StatelessWidget {
                       Text(
                         labelText ?? '',
                         overflow: TextOverflow.ellipsis,
-                        style: AppFonts.golosTextMedium(14, AppColors.grey01),
+                        style: AppFonts.golosTextMedium(14, AppColors.black),
                       ),
                       const SizedBox(height: 4),
                       _buildSubtitle,
