@@ -16,6 +16,7 @@ class DefaultNewScaffold extends StatelessWidget {
   final bool? extendBodyBehindAppBar;
   final Widget? floatingActionButton;
   final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final VoidCallback? onTap;
 
   const DefaultNewScaffold({
     super.key,
@@ -26,6 +27,7 @@ class DefaultNewScaffold extends StatelessWidget {
     this.extendBodyBehindAppBar,
     this.floatingActionButton,
     this.floatingActionButtonLocation,
+    this.onTap,
     required this.title,
     required this.body,
   });
@@ -51,7 +53,7 @@ class DefaultNewScaffold extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const PreviousButton(),
+                      PreviousButton(onTap: onTap),
                       Text(
                         title,
                         style: AppFonts.golosTextMedium(16, AppColors.white),
