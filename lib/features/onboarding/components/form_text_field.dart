@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -10,8 +11,9 @@ class FormTextField extends StatelessWidget {
   final String? hintText;
   final bool? obscureText;
   final TextInputType? input;
-  final TextEditingController controller;
+  final TextEditingController? controller;
   final void Function(String text) onChange;
+  final List<TextInputFormatter>? inputFormatters;
 
   const FormTextField({
     super.key,
@@ -19,8 +21,9 @@ class FormTextField extends StatelessWidget {
     this.hintText,
     this.errorText,
     this.obscureText,
+    this.inputFormatters,
+    this.controller,
     required this.onChange,
-    required this.controller,
   });
 
   @override
@@ -30,6 +33,7 @@ class FormTextField extends StatelessWidget {
       keyboardType: input,
       controller: controller,
       obscureText: obscureText ?? false,
+      inputFormatters: inputFormatters,
       decoration: InputDecoration(
         enabledBorder: const OutlineInputBorder(
           borderSide: BorderSide(color: ApplicationColors.lightGrey80, width: 1.5),

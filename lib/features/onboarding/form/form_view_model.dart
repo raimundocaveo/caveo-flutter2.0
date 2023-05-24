@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
+import '../../../models/cep_query_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/files_extension.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../../support/utils/cep_query.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/document_picker.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
+import '../components/cep_item/cep_item_view.dart';
+import '../components/cep_item/cep_item_view_model.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/dropdown_item/dropdown_item_view_model.dart';
 import '../models/onboarding_form.dart';
@@ -17,12 +24,15 @@ import '../use_cases/save_file_use_case.dart';
 import '../use_cases/save_form_use_case.dart';
 import 'form_view_controller.dart';
 
-class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate {
+class FormViewModel extends FormProtocol
+    implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, CepItemViewModelDelegate {
   int _stepNumber = 0;
   int _position = 0;
 
   bool _isDisabledButton = true;
   bool _isLoadingUploadFile = false;
+  bool _isLoadingButton = false;
+
   bool _sendFile = false;
 
   String? nextQuestion;
@@ -31,8 +41,12 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   String? previousQuestion;
   String _groupValue = 'não';
   String? _buttonLabel;
+  String? _erroTextInput;
+
+  TextInputFormatter cepMask = MaskTextInputFormatter(mask: Constants.cepMask, filter: {'0': RegExp(r'[0-9]')});
 
   late StepForm _currentStep;
+  late CepQueryModel? _address;
   QuestionForm? _anwser;
   bool _showDropdown = false;
   List<QuestionForm> filteredAnwser = [];
@@ -40,8 +54,8 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
   final Myself profile;
   final Localization l10n;
-
   final OnboardingForm data;
+  final CepQueryProtocol cepQuery;
   final SaveFormUseCaseProtocol saveFormUseCase;
   final SaveFileUseCaseProtocol saveFileUseCase;
   final DocumentPickerProtocol documentPicker;
@@ -57,6 +71,7 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
     required this.data,
     required this.l10n,
     required this.profile,
+    required this.cepQuery,
     required this.documentPicker,
     required this.saveFileUseCase,
     required this.saveFormUseCase,
@@ -78,6 +93,9 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
   @override
   String get kind => _currentStep.kind;
+
+  @override
+  bool get isCepField => _currentStep.label.contains('cep');
 
   @override
   AnswerInputViewModelProtocol get answerInputViewModel {
@@ -122,55 +140,116 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
     );
   }
 
+  void _cepValidate() {
+    final cepNumber = _anwser?.response ?? '';
+    if (!isCepField) return;
+
+    if (cepNumber.isEmpty) {
+      _erroTextInput = 'Informe um CEP';
+      notifyListeners();
+
+      return;
+    }
+    _erroTextInput = null;
+    notifyListeners();
+
+    _changeLoadingButton(true);
+
+    return cepQuery.getAddress(
+      cepNumber: _anwser?.response ?? '',
+      success: (address) {
+        _address = address;
+        _formVerification();
+        _changeLoadingButton(false);
+      },
+      failure: (error) {
+        _address = null;
+        _formVerification();
+        _changeLoadingButton(false);
+      },
+    );
+  }
+
+  void _fillingTextInput() {
+    if (_address == null) return;
+
+    if (_currentStep.kind == _dropdownType) {
+      if (_currentStep.label.contains('estado')) {
+        changeState('Mato Grosso do Sul');
+      }
+    }
+
+    if (_currentStep.kind != 'text') return;
+
+    if (_currentStep.label.contains('cidade')) {
+      updateAnwser(_address?.city);
+      _controllerTextField.text = _address?.city ?? '';
+    } else if (_currentStep.label.contains('bairro')) {
+      updateAnwser(_address?.district);
+      _controllerTextField.text = _address?.district ?? '';
+    } else if (_currentStep.label.contains('rua')) {
+      updateAnwser(_address?.addressName);
+      _controllerTextField.text = _address?.addressName ?? '';
+    }
+  }
+
+  void _formVerification() {
+    if (_currentStep.kind == _multipleChoiceType || _currentStep.kind == _dropdownType) {
+      final label = _currentStep.answer[_position].label;
+
+      _currentStep.answer[_position].response = label;
+    }
+
+    nextQuestion = _anwser?.next ?? data.form.first.answer.first.next;
+
+    if (nextQuestion == _finalAddress) {
+      data.currentQuestion = _finalAddress;
+      _saveForm();
+      onTapCloseForm?.call(_currentStep.feedback ?? '');
+      return;
+    }
+
+    _currentStep = data.form.firstWhere((element) => element.id == nextQuestion);
+
+    _currentStep.previous = lastId;
+    lastId = _currentStep.id;
+    data.currentQuestion = nextQuestion;
+
+    _saveForm();
+
+    _isDisabledButton = true;
+
+    if (_currentStep.kind == _passwordType) {
+      updateAnwser('');
+    }
+
+    if (_currentStep.kind == _crmType) {
+      _controllerTextField.text = profile.crm ?? '';
+      updateAnwser(profile.crm);
+    } else {
+      _controllerTextField.clear();
+    }
+
+    if (_currentStep.kind == _dropdownType) {
+      dropdownFilter('');
+    }
+
+    _stepNumber++;
+    _sendFile = false;
+
+    notifyListeners();
+
+    _fillingTextInput();
+  }
+
   @override
   void didTapNextFormStep() {
     _groupValue = '';
-    if (!_isDisabledButton) {
-      if (_currentStep.kind == _multipleChoiceType || _currentStep.kind == _dropdownType) {
-        final label = _currentStep.answer[_position].label;
+    _cepValidate();
 
-        _currentStep.answer[_position].response = label;
-      }
+    if (_isDisabledButton || isCepField) return;
 
-      nextQuestion = _anwser?.next ?? data.form.first.answer.first.next;
-
-      if (nextQuestion == _finalAddress) {
-        data.currentQuestion = _finalAddress;
-        _saveForm();
-        onTapCloseForm?.call(_currentStep.feedback ?? '');
-        return;
-      }
-
-      _currentStep = data.form.firstWhere((element) => element.id == nextQuestion);
-
-      _currentStep.previous = lastId;
-      lastId = _currentStep.id;
-      data.currentQuestion = nextQuestion;
-
-      _saveForm();
-
-      _isDisabledButton = true;
-
-      if (_currentStep.kind == _passwordType) {
-        updateAnwser('');
-      }
-
-      if (_currentStep.kind == _crmType) {
-        _controllerTextField.text = profile.crm ?? '';
-        updateAnwser(profile.crm);
-      } else {
-        _controllerTextField.clear();
-      }
-
-      if (_currentStep.kind == _dropdownType) {
-        dropdownFilter('');
-      }
-
-      _stepNumber++;
-      _sendFile = false;
-
-      notifyListeners();
-    }
+    _formVerification();
   }
 
   @override
@@ -338,4 +417,27 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
     _isLoadingUploadFile = isLoading;
     notifyListeners();
   }
+
+  void _changeLoadingButton(bool isLoading) {
+    _isLoadingButton = isLoading;
+    notifyListeners();
+  }
+
+  @override
+  CepItemViewModelProtocol get cepItemViewModel {
+    return CepItemViewModel(
+      errorText: _erroTextInput,
+      cepItemViewModelDelegate: this,
+      textController: _controllerTextField,
+      textInputFormatter: [cepMask],
+    );
+  }
+
+  @override
+  void changeCepNumber(String cepNumber) {
+    updateAnwser(cepNumber);
+  }
+
+  @override
+  bool get isLoadingButton => _isLoadingButton;
 }

@@ -6,16 +6,20 @@ import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../components/answer_input/answer_input_view.dart';
+import '../components/cep_item/cep_item_view.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/rounded_button.dart';
 
 abstract class FormViewModelProtocol with ChangeNotifier {
   String get kind;
+  bool get isCepField;
   String get title;
   String get description;
   String get labelButton;
   bool get isDisabledButton;
+  bool get isLoadingButton;
   double get progressFormValue;
+  CepItemViewModelProtocol get cepItemViewModel;
   AnswerInputViewModelProtocol get answerInputViewModel;
   DropdownItemViewModelProtocol get dropdownItemViewModel;
 
@@ -99,6 +103,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                             ),
                           ),
                           RoundedButton(
+                            isLoading: viewModel.isLoadingButton,
                             label: viewModel.labelButton,
                             onTap: viewModel.didTapNextFormStep,
                             isDisabled: viewModel.isDisabledButton,
@@ -120,6 +125,10 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
 
     if (viewModel.kind == dropdownType) {
       return DropdownItemView(viewModel: viewModel.dropdownItemViewModel);
+    }
+
+    if (viewModel.kind == 'number' && viewModel.isCepField) {
+      return CepItemView(viewModel: viewModel.cepItemViewModel);
     }
 
     return AnswerInputView(
