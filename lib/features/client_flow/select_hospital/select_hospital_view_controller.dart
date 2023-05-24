@@ -46,7 +46,7 @@ class _SelectHospitalViewControllerState extends State<SelectHospitalViewControl
     };
 
     widget.viewModel.onTapClient = (documentNumber) {
-      Navigator.pushReplacement(context, MaterialPageRoute(
+      Navigator.push(context, MaterialPageRoute(
         builder: (context) {
           return ClienteForm(
             isJuridicalPerson: true,
@@ -57,7 +57,7 @@ class _SelectHospitalViewControllerState extends State<SelectHospitalViewControl
     };
 
     widget.viewModel.onTapSkipStep = () {
-      Navigator.pushReplacement(context, MaterialPageRoute(
+      Navigator.push(context, MaterialPageRoute(
         builder: (context) {
           return const ClienteForm(isJuridicalPerson: true);
         },

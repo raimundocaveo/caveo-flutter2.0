@@ -82,26 +82,27 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
       documento = widget.documentCompany ?? '';
       final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
 
-      ferramentaService.consultarCNPJ(widget.documentCompany ?? '').then((value) {
-        if (value.cnpj == null) {
+      ferramentaService.consultarCNPJ(widget.documentCompany ?? '').then((companyInfo) {
+        if (companyInfo.cnpj == null) {
           showDefaultDialog(
-            content: value.nome ?? '',
+            content: companyInfo.nome ?? '',
             headTitle: l10n.alertTryAgainLaterTitle,
           );
         } else {
           setState(() {
-            cnpjInfo = value;
-          });
-          cepInfo = CEPInfo(
-            cep: cnpjInfo.cep,
-            bairro: cnpjInfo.bairro,
-            uf: cnpjInfo.uf,
-            nomeLocalidade: cnpjInfo.municipio,
-            nomeLogradouro: cnpjInfo.logradouro,
-          );
+            cnpjInfo = companyInfo;
+            numeroController.text = cnpjInfo.numero ?? '';
 
-          hasCompany = true;
-          setState(() {});
+            cepInfo = CEPInfo(
+              cep: cnpjInfo.cep,
+              bairro: cnpjInfo.bairro,
+              uf: cnpjInfo.uf,
+              nomeLocalidade: cnpjInfo.municipio,
+              nomeLogradouro: cnpjInfo.logradouro,
+            );
+
+            hasCompany = true;
+          });
         }
       });
     }
@@ -268,10 +269,8 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
         ScaffoldMessenger.of(context).showSnackBar(
           ToastAlerts.successMessage(message: 'Cliente registrado com sucesso'),
         );
-        await Navigator.pushReplacementNamed(
-          context,
-          SelectClientViewController.route,
-        );
+
+        Navigator.popUntil(context, ModalRoute.withName(SelectClientViewController.route));
       }
     } on Exception catch (_) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -299,6 +298,9 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
                   nomeLocalidade: cnpjInfo.municipio,
                   nomeLogradouro: cnpjInfo.logradouro,
                 );
+
+                numero = cnpjInfo.numero;
+                numeroController.text = numero ?? '';
               });
             } else {
               setState(() {
@@ -450,10 +452,15 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             onCleared: numeroController.clear,
             keyboardType: TextInputType.number,
             controller: numeroController,
+            validator: (String? value) {
+              if (value!.isEmpty) {
+                return 'Informe o número';
+              }
+            },
             onSaved: (String? value) {
               setState(() {
                 numero = value;
-                validResponse = numero!.isNotEmpty;
+                validResponse = value?.isNotEmpty ?? false;
               });
             },
           ),
