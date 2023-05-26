@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/page_view.dart';
 
+import '../../models/client.dart';
 import '../../shared/utils/cpf.dart';
 import '../../support/extensions/string_validations.dart';
 import 'register_person_view_controller.dart';
 import 'use_cases/get_cep_use_case.dart';
+import 'use_cases/save_person_use_case.dart';
 
 class RegisterPersonViewModel extends RegisterPersonProtocol {
   String _cpf = '';
@@ -16,19 +18,24 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
   String _clientEmail = '';
   String _phoneNumber = '';
   String? _errorText;
+  bool _isFinalStep = false;
   int _currentStep = 0;
 
   final GetCepUseCaseProtocol getCepUseCase;
+  final SavePersonUseCaseProtocol savePersonUseCase;
 
   final PageController _pageController = PageController();
 
-  RegisterPersonViewModel({required this.getCepUseCase});
+  RegisterPersonViewModel({required this.getCepUseCase, required this.savePersonUseCase});
 
   @override
   String? get errorTextField => _errorText;
 
   @override
   String? get address => _address;
+
+  @override
+  bool get isFinalStep => _isFinalStep;
 
   @override
   PageController get pageController => _pageController;
@@ -78,59 +85,63 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     switch (_currentStep) {
       case 0:
         _validateCpf();
-        if (_errorText == null) {
-          _currentStep++;
-          _pageController.jumpToPage(_currentStep);
-        }
+        _nextStep(isFinalStep: false);
         break;
       case 1:
         _validateCep();
         if (_errorText == null) {
           _getCep();
+          _isFinalStep = false;
         }
         break;
       case 2:
         _validateAddress();
-        if (_errorText == null) {
-          _currentStep++;
-          _pageController.jumpToPage(_currentStep);
-        }
-
+        _nextStep(isFinalStep: false);
         break;
       case 3:
         _validateAddressNumber();
-        if (_errorText == null) {
-          _currentStep++;
-          _pageController.jumpToPage(_currentStep);
-        }
+        _nextStep(isFinalStep: false);
 
         break;
       case 4:
-        _currentStep++;
-        _pageController.jumpToPage(_currentStep);
+        _nextStep(isFinalStep: false);
+
         break;
       case 5:
         _validateClientName();
-        if (_errorText == null) {
-          _currentStep++;
-          _pageController.jumpToPage(_currentStep);
-        }
+        _nextStep(isFinalStep: false);
         break;
       case 6:
         _validateClientEmail();
-        if (_errorText == null) {
-          _currentStep++;
-          _pageController.jumpToPage(_currentStep);
-        }
+        _nextStep(isFinalStep: true);
         break;
-      case 7:
-        _validateClientphone();
-        _validateClientphone();
-        if (_errorText == null) {}
-        break;
+      default:
+        _pageController.jumpToPage(0);
     }
 
     notifyListeners();
+  }
+
+  void _nextStep({required bool isFinalStep}) {
+    if (_errorText == null) {
+      _currentStep++;
+      _pageController.jumpToPage(_currentStep);
+      _isFinalStep = isFinalStep;
+    }
+  }
+
+  void _savePerson() {
+    final client = Client(
+        name: _clientName,
+        documentNumber: _cpf,
+        cep: _cep,
+        street: _address,
+        number: _addressNumber,
+        complement: _addressComplement,
+        financialEmail: _clientEmail,
+        financialPhone: _phoneNumber,
+        personKind: 'FISICA');
+    savePersonUseCase.execute(client: client);
   }
 
   void _getCep() {
@@ -188,12 +199,23 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
 
   @override
   void didTapPreviousQuestion() {
-    _errorText = null;
-    if (_currentStep == -1) {
+    if (_currentStep < 0) {
       onTapBackButton?.call();
     }
-    print(_currentStep);
+    _errorText = null;
     _currentStep--;
     _pageController.jumpToPage(_currentStep);
+    notifyListeners();
+    print(_currentStep);
+  }
+
+  @override
+  void didTapSubmitForm() {
+    _validateClientphone();
+    if (_errorText == null) {
+      _savePerson();
+    }
+    notifyListeners();
+    print('finalizei o cadastro');
   }
 }

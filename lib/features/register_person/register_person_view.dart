@@ -9,6 +9,7 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   PageController get pageController;
   String? get errorTextField;
   String? get address;
+  bool get isFinalStep;
 
   void updateCpf(String cpf);
   void updateCep(String cep);
@@ -20,6 +21,7 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   void updatePhoneNumber(String phoneNumber);
   void didTapNextQuestion();
   void didTapPreviousQuestion();
+  void didTapSubmitForm();
 }
 
 class RegisterPersonView extends StatelessWidget {
@@ -42,6 +44,7 @@ class RegisterPersonView extends StatelessWidget {
                   const SizedBox(height: 20),
                   const LinearProgressIndicator(
                     value: 0.1,
+                    color: AppColors.green,
                   ),
                   Expanded(
                     child: PageView(
@@ -99,15 +102,13 @@ class RegisterPersonView extends StatelessWidget {
                     ),
                   ),
                   OutlinedButton(
-                    onPressed: viewModel.didTapNextQuestion,
+                    onPressed: viewModel.isFinalStep ? viewModel.didTapSubmitForm : viewModel.didTapNextQuestion,
                     style: OutlinedButton.styleFrom(
                       backgroundColor: AppColors.green,
                       side: const BorderSide(color: AppColors.green),
                     ),
-                    child: Text(
-                      'Continuar',
-                      style: AppFonts.golosTextMedium(16, AppColors.white),
-                    ),
+                    child: Text((viewModel.isFinalStep ? 'Finalizar' : 'Continuar'),
+                        style: AppFonts.golosTextMedium(16, AppColors.white)),
                   ),
                   const SizedBox(height: 20)
                 ],
