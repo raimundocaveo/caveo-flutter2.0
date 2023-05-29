@@ -17,7 +17,7 @@ class Myself extends Model {
   List<Empresa>? enterprises;
   String? balanceOfTheMonthPdf;
   String? urlPdfCadastralStatus;
-  bool? hasSubscriptions;
+  bool? hasSubscription;
 
   Myself({
     this.name,
@@ -47,7 +47,7 @@ class Myself extends Model {
     cadastralStatus = json['enterpriseOpeningProcess'];
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     acceptedTermsOfUse = json['acceptedTermsOfUse'];
-    hasSubscriptions = json['subscriptionRenewal'];
+    hasSubscription = json['subscriptionRenewal'];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
   }
 

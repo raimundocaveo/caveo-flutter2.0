@@ -282,9 +282,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   void _verifySubscription() {
-    final hasSubscriptions = _profile?.hasSubscriptions ?? false;
+    final hasSubscription = _profile?.hasSubscription ?? false;
 
-    if (!hasSubscriptions) return;
+    if (!hasSubscription) return;
     showSubscriptionModal?.call();
   }
 }
