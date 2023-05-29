@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
-import '../styles/application_colors.dart';
+import '../utils/constants.dart';
+import '../utils/svg_viewer.dart';
 
 class MonthSelector extends StatelessWidget {
   final String monthName;
@@ -17,15 +17,15 @@ class MonthSelector extends StatelessWidget {
       onPressed: onTap,
       style: OutlinedButton.styleFrom(
         backgroundColor: Colors.transparent,
-        side: const BorderSide(color: Colors.white),
+        side: const BorderSide(color: AppColors.whiteGrey),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(
-            FontAwesomeIcons.calendar,
-            color: ApplicationColors.white,
-            size: 12,
+          const SvgViewer(
+            height: 16,
+            assetPath: Constants.icCalendarPath,
+            colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
           ),
           const SizedBox(width: 8),
           Text(
@@ -34,19 +34,7 @@ class MonthSelector extends StatelessWidget {
             style: AppFonts.golosTextMedium(10, AppColors.white),
           ),
           const SizedBox(width: 8),
-          Container(
-            height: 20,
-            width: 20,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: ApplicationColors.whiteDown.withOpacity(0.3),
-            ),
-            child: const Icon(
-              FontAwesomeIcons.angleDown,
-              color: ApplicationColors.white,
-              size: 12,
-            ),
-          ),
+          const SvgViewer(assetPath: Constants.icAngleDownPath),
         ],
       ),
     );

@@ -95,7 +95,7 @@ class BillingChartView extends StatelessWidget {
         const SizedBox(height: 8),
         const Spacer(),
         Expanded(
-          flex: 20,
+          flex: 28,
           child: Stack(
             alignment: Alignment.center,
             children: [

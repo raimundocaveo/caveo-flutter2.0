@@ -1,11 +1,11 @@
 import 'package:flutter/painting.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/month_taxes.dart';
 import '../../../models/tax.dart';
 import '../../../support/extensions/date_time_formatter.dart';
+import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
-import '../components/month_tax_total/month_tax_total_view.dart';
-import '../components/month_tax_total/month_tax_total_view_model.dart';
 import '../components/selectable_tax_item/selectable_tax_item_view.dart';
 import '../components/selectable_tax_item/selectable_tax_item_view_model.dart';
 import '../components/tax_item/tax_item_view.dart';
@@ -19,12 +19,17 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   bool? _isSelectable;
   MonthTaxes? _monthTaxes;
   DateTime _month = DateTime.now();
+  TaxStatus _currentTaxStatus = TaxStatus.pending;
+
+  final List<Tax> _currentTaxList = [];
   final List<int> _selectedTaxesIds = [];
 
+  final Localization l10n;
   final GetTaxesByMonthUseCaseProtocol getTaxesByMonthUseCase;
   final UpdateTaxesStatusUseCaseProtocol updateTaxesStatusUseCase;
 
   MonthTaxesViewModel({
+    required this.l10n,
     required this.getTaxesByMonthUseCase,
     required this.updateTaxesStatusUseCase,
   });
@@ -51,41 +56,88 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   DateTime get month => _month;
 
   @override
+  String get totalTaxes => _monthTaxes?.total.toMoney() ?? '';
+
+  @override
+  String get totalPaidTaxes => _monthTaxes?.totalPaid.toMoney() ?? '';
+
+  @override
+  String get totalPendingTaxes {
+    final totalPending = _monthTaxes?.totalPending ?? 0.0;
+    final totalOverdue = _monthTaxes?.totalOverdue ?? 0.0;
+
+    return (totalPending + totalOverdue).toMoney();
+  }
+
+  @override
+  String get totalWaitingTaxes => _monthTaxes?.totalWaiting.toMoney() ?? '';
+
+  @override
   List<TaxItemViewModelProtocol> get taxesViewModels {
-    final viewModels = _monthTaxes!.taxes.map((tax) {
+    return _currentTaxList.map((tax) {
       return TaxItemViewModel(tax: tax);
     }).toList();
-
-    return viewModels;
-  }
-
-  @override
-  MonthTaxTotalViewModelProtocol get totalTaxesViewModel {
-    return MonthTaxTotalViewModel(total: _monthTaxes!.total);
-  }
-
-  @override
-  MonthTaxTotalViewModelProtocol get totalTaxesPaidViewModel {
-    return MonthTaxTotalViewModel(total: _monthTaxes!.totalPaid);
-  }
-
-  @override
-  MonthTaxTotalViewModelProtocol get totalTaxesUnpaidViewModel {
-    return MonthTaxTotalViewModel(total: _monthTaxes!.totalPending + _monthTaxes!.totalOverdue);
-  }
-
-  @override
-  MonthTaxTotalViewModelProtocol get totalWaitingViewModel {
-    return MonthTaxTotalViewModel(total: _monthTaxes!.totalWaiting);
   }
 
   @override
   List<SelectableTaxItemViewModelProtocol> get selectableTaxesViewModels {
-    final viewModels = _monthTaxes!.taxes.where(_selectableTaxPredicate).map((tax) {
+    final viewModels = _monthTaxes?.taxes.where(_selectableTaxPredicate).map((tax) {
       return SelectableTaxItemViewModel(tax: tax, isSelected: _selectedTaxesIds.contains(tax.id));
     }).toList();
 
-    return viewModels;
+    return viewModels ?? [];
+  }
+
+  @override
+  String get taxListTitle {
+    if (_currentTaxStatus == TaxStatus.paid) {
+      return l10n.monthTaxesPaidTaxesLabel;
+    }
+
+    if (_currentTaxStatus == TaxStatus.pending) {
+      return l10n.monthTaxesOpenedTaxesLabel;
+    }
+
+    return l10n.monthTaxesWaitingTaxesLabel;
+  }
+
+  @override
+  void didTapPaid() {
+    _currentTaxStatus = TaxStatus.paid;
+    _filterByTaxStatus();
+
+    notifyListeners();
+  }
+
+  @override
+  void didTapPending() {
+    _currentTaxStatus = TaxStatus.pending;
+    _filterByTaxStatus();
+
+    notifyListeners();
+  }
+
+  @override
+  void didTapWaiting() {
+    _currentTaxStatus = TaxStatus.waiting;
+    _filterByTaxStatus();
+
+    notifyListeners();
+  }
+
+  void _filterByTaxStatus() {
+    final filteredList = <Tax>[];
+
+    if (_currentTaxStatus == TaxStatus.pending) {
+      final pendingMonthTaxes = _monthTaxes?.taxes.where(_pendingTaxPredicate).toList() ?? [];
+      filteredList.addAll(pendingMonthTaxes);
+    } else {
+      final monthTaxes = _monthTaxes?.taxes.where(_taxStatusPredicate).toList() ?? [];
+      filteredList.addAll(monthTaxes);
+    }
+
+    _currentTaxList.clear();
+    _currentTaxList.addAll(filteredList);
   }
 
   @override
@@ -134,6 +186,8 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
       month: _month.month.toString(),
       success: (monthTaxes) {
         _monthTaxes = monthTaxes;
+        _currentTaxStatus = TaxStatus.pending;
+        _filterByTaxStatus();
         _changeLoadingStatus(false);
       },
       failure: (error) {
@@ -164,6 +218,16 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   }
 
   @override
+  bool verifyCurrentStatus(TaxStatus taxstatus) {
+    return _currentTaxStatus == taxstatus;
+  }
+
+  @override
+  Future<void> onRefresh() async {
+    getMonthTaxes();
+  }
+
+  @override
   void updateMonth(DateTime month) {
     _month = month;
     getMonthTaxes();
@@ -174,12 +238,15 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
     notifyListeners();
   }
 
-  bool _selectableTaxPredicate(Tax tax) {
-    return tax.status == TaxStatus.pending;
+  bool _taxStatusPredicate(Tax tax) {
+    return tax.status == _currentTaxStatus;
   }
 
-  @override
-  Future<void> onRefresh() async {
-    getMonthTaxes();
+  bool _pendingTaxPredicate(Tax tax) {
+    return tax.status == TaxStatus.expired || tax.status == TaxStatus.pending;
+  }
+
+  bool _selectableTaxPredicate(Tax tax) {
+    return tax.status == TaxStatus.pending;
   }
 }
