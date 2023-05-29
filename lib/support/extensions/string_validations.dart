@@ -4,4 +4,8 @@ extension StringValidations on String {
 
     return contains(RegExp(emailRegEx));
   }
+
+  bool get isNumeric {
+    return double.tryParse(this) != null;
+  }
 }

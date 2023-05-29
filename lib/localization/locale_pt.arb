@@ -366,7 +366,18 @@
   "walletSendDocumentsPayslipLabel" : "RPA/Holerite",
   "walletSendDocumentsPersonalLabel" : "Pessoal",
 
-
+  "selectHospitalClientListLabel" : "Lista de clientes",
+  "selectHospitalSkipInputTitle" : "Pular",
+  "selectHospitalChooseClientLabel" : "Selecione algum existente ou adicione",
+  "selectHospitalNotFoundLabel" : "Não encontrado",
+  "selectHospitalNotFoundInputHint" : "Não encontramos o cliente que você queria. Adicione-o caso tenha os dados.",
+  "selectHospitalRegisterNewClientInputTitle" : "Cadastrar novo cliente",
+  "selectHospitaClientsLabel": "Clientes ({amount})",
+  "@selectHospitaClientsLabel": {
+    "placeholders": {      
+      "amount": {}
+      }
+    },
 
   "myAccountEditInformationsInputTitle":"Editar Informações",
   "myAccountFederativeUnitInputLabel":"UF",

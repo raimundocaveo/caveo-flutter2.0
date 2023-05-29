@@ -5,6 +5,7 @@ import '../../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import '../client_details/client_details_view_controller.dart';
+import '../client_flow_factory.dart';
 import 'select_client_view.dart';
 
 abstract class SelectClientProtocol extends SelectClientViewModelProtocol {
@@ -78,9 +79,15 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
     };
 
     widget.viewModel.onTapAddClient = (isLegalPerson) {
-      Navigator.pushNamed(context, ClienteForm.route, arguments: isLegalPerson).then((hasNewData) {
-        if (hasNewData as bool) widget.viewModel.getAllClients();
-      });
+      if (isLegalPerson) {
+        Navigator.pushNamed(context, ClientFlowFactory.selectHospitalRoute).then((hasNewData) {
+          widget.viewModel.getAllClients();
+        });
+      } else {
+        Navigator.pushNamed(context, ClienteForm.route, arguments: isLegalPerson).then((hasNewData) {
+          widget.viewModel.getAllClients();
+        });
+      }
     };
   }
 }
