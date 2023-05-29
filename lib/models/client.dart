@@ -1,22 +1,22 @@
 class Client {
-  String? situation;
-  String? personKind;
-  String? name;
-  String? commercialName;
-  String? documentNumber;
-  String? municipalRegistration;
-  String? stateRegistration;
-  String? cep;
-  String? uf;
-  String? street;
-  String? number;
-  String? neighborhood;
-  String? complement;
-  String? city;
-  String? municipalIbgeCode;
-  String? financialName;
-  String? financialEmail;
-  String? financialPhone;
+  final String? situation;
+  final String? personKind;
+  final String? name;
+  final String? commercialName;
+  final String? documentNumber;
+  final String? municipalRegistration;
+  final String? stateRegistration;
+  final String? cep;
+  final String? uf;
+  final String? street;
+  final String? number;
+  final String? neighborhood;
+  final String? complement;
+  final String? city;
+  final String? municipalIbgeCode;
+  final String? financialName;
+  final String? financialEmail;
+  final String? financialPhone;
 
   Client({
     this.situation,

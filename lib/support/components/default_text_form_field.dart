@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-import '../../support/styles/app_colors.dart';
-import '../../support/styles/app_fonts.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 
-class TextFieldComponent extends StatelessWidget {
+class DefaultTextFormField extends StatelessWidget {
   final String initialText;
   final String hintText;
   final String? errorText;
   final String? initialValue;
+  final List<TextInputFormatter>? inputFormaters;
   final Function(String) onChange;
 
-  const TextFieldComponent({
+  const DefaultTextFormField({
     super.key,
     required this.initialText,
     required this.hintText,
     required this.onChange,
     this.errorText,
+    this.inputFormaters,
     this.initialValue,
   });
 
@@ -38,10 +41,16 @@ class TextFieldComponent extends StatelessWidget {
         TextFormField(
           onChanged: onChange,
           initialValue: initialValue,
+          inputFormatters: inputFormaters,
           decoration: InputDecoration(
             errorText: errorText,
-            hintText: 'XXX.XXX.XXX-XX',
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(28)),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(28),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(28),
+              borderSide: const BorderSide(color: AppColors.blue),
+            ),
           ),
         ),
         const Spacer(),

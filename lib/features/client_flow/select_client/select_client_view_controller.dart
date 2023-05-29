@@ -82,10 +82,16 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
       if (isLegalPerson) {
         //TODO: Implementar a nova navegação para pessoa jurídica(usar a antiga até lá)
         Navigator.pushNamed(context, ClienteForm.route, arguments: isLegalPerson).then((hasNewData) {
+          if (hasNewData == null) return;
+
           if (hasNewData as bool) widget.viewModel.getAllClients();
         });
       } else {
-        Navigator.pushNamed(context, RegisterPersonFactory.route);
+        Navigator.pushNamed(context, RegisterPersonFactory.route).then((hasNewData) {
+          if (hasNewData == null) return;
+
+          if (hasNewData as bool) widget.viewModel.getAllClients();
+        });
       }
     };
   }

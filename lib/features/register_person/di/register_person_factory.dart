@@ -13,9 +13,15 @@ class RegisterPersonFactory {
   static StatefulWidget registerPhysicalPerson() {
     final routes = QueryToolsRoutes();
     final clientRoutes = ClientRoutes();
+    final pageControllerPageView = PageController();
     final getCepUseCase = GetCepUseCase(routes: routes);
     final savePersonUseCase = SavePersonUseCase(routes: clientRoutes);
-    final viewModel = RegisterPersonViewModel(getCepUseCase: getCepUseCase, savePersonUseCase: savePersonUseCase);
+    final viewModel = RegisterPersonViewModel(
+      getCepUseCase: getCepUseCase,
+      savePersonUseCase: savePersonUseCase,
+      pageControllerPageView: pageControllerPageView,
+    );
+
     return RegisterPersonViewController(viewModel: viewModel);
   }
 }

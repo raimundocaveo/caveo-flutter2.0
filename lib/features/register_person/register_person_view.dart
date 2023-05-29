@@ -1,15 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../support/components/default_new_scaffold.dart';
+import '../../support/components/default_text_form_field.dart';
+import '../../support/components/loading_button_placeholder.dart';
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
-import 'text_field_component.dart';
+import '../../support/utils/constants.dart';
+import '../../support/utils/localize.dart';
 
 abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   PageController get pageController;
   String? get errorTextField;
+  String? get cpf;
+  int get currentStep;
+  int get totalSteps;
+  String? get cep;
   String? get address;
+  String? get addressNumber;
+  String? get addressComplement;
+  String? get clientName;
+  String? get clientEmail;
   bool get isFinalStep;
+  bool get isLoading;
 
   void updateCpf(String cpf);
   void updateCep(String cep);
@@ -22,28 +35,32 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   void didTapNextQuestion();
   void didTapPreviousQuestion();
   void didTapSubmitForm();
+  Future<bool> didTapCloseForm();
 }
 
 class RegisterPersonView extends StatelessWidget {
   final RegisterPersonViewModelProtocol viewModel;
-  const RegisterPersonView({super.key, required this.viewModel});
-
+  final l10n = Localize.instance.l10n;
+  RegisterPersonView({super.key, required this.viewModel});
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
       onTap: viewModel.didTapPreviousQuestion,
-      title: 'Cadastro',
+      title: l10n.registerPersonRegisterTitle,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: AnimatedBuilder(
+        child: WillPopScope(
+          onWillPop: viewModel.didTapCloseForm,
+          child: AnimatedBuilder(
             animation: viewModel,
             builder: (_, __) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 20),
-                  const LinearProgressIndicator(
-                    value: 0.1,
+                  LinearProgressIndicator(
+                    backgroundColor: AppColors.whiteGrey,
+                    value: ((viewModel.currentStep + 1) / viewModel.totalSteps),
                     color: AppColors.green,
                   ),
                   Expanded(
@@ -51,52 +68,76 @@ class RegisterPersonView extends StatelessWidget {
                       controller: viewModel.pageController,
                       physics: const NeverScrollableScrollPhysics(),
                       children: [
-                        TextFieldComponent(
+                        DefaultTextFormField(
                           onChange: viewModel.updateCpf,
-                          initialText: 'Cadastre seu cliente pessoa física',
-                          hintText: 'Digite o CPF',
+                          initialText: l10n.registerPersonPhysicalPersonInputTitle,
+                          initialValue: viewModel.cpf,
+                          hintText: l10n.registerPersonTypeCpfInputHint,
                           errorText: viewModel.errorTextField,
+                          inputFormaters: [
+                            MaskTextInputFormatter(
+                              mask: Constants.cpfMask,
+                              filter: {'0': RegExp(r'[0-9]')},
+                            ),
+                          ],
                         ),
-                        TextFieldComponent(
+                        DefaultTextFormField(
                             onChange: viewModel.updateCep,
-                            initialText: 'Digite o Cep do cliente',
-                            hintText: 'CEP',
-                            errorText: viewModel.errorTextField),
-                        TextFieldComponent(
+                            initialText: l10n.registerPersonTypeCepClientInputTitle,
+                            initialValue: viewModel.cep,
+                            hintText: l10n.registerPersonCepInputHint,
+                            errorText: viewModel.errorTextField,
+                            inputFormaters: [
+                              MaskTextInputFormatter(mask: Constants.cepMask, filter: {
+                                '0': RegExp(r'[0-9]'),
+                              }),
+                            ]),
+                        DefaultTextFormField(
                           onChange: viewModel.updateAddress,
                           errorText: viewModel.errorTextField,
+                          initialText: l10n.registerPersonCompleteInfoAddresInputTitle,
                           initialValue: viewModel.address,
-                          initialText: 'Complete os dados do endereço',
-                          hintText: 'Endereço',
+                          hintText: l10n.registerPersonAddressInputHint,
                         ),
-                        TextFieldComponent(
+                        DefaultTextFormField(
                           onChange: viewModel.updateAddressNumber,
+                          initialText: l10n.registerPersonTypeNumberInputTitle,
+                          initialValue: viewModel.addressNumber,
                           errorText: viewModel.errorTextField,
-                          initialText: 'Digite o Número',
-                          hintText: 'Número',
+                          hintText: l10n.registerPersonAddressNumberInputHint,
                         ),
-                        TextFieldComponent(
+                        DefaultTextFormField(
                           onChange: viewModel.updateAddressComplement,
-                          initialText: 'Digite o complemento(Opcional)',
-                          hintText: 'Complemento',
+                          initialText: l10n.registerPersonTypeComplementInputTitle,
+                          initialValue: viewModel.addressComplement,
+                          errorText: viewModel.errorTextField,
+                          hintText: l10n.registerPersonAddressComplementInputHint,
                         ),
-                        TextFieldComponent(
+                        DefaultTextFormField(
                           onChange: viewModel.updateClientName,
                           errorText: viewModel.errorTextField,
-                          initialText: 'Qual o nome do cliente?',
-                          hintText: 'Nome',
+                          initialText: l10n.registerPersonNameClientInputTitle,
+                          initialValue: viewModel.clientName,
+                          hintText: l10n.registerPersonClientNameInputHint,
                         ),
-                        TextFieldComponent(
+                        DefaultTextFormField(
                           onChange: viewModel.updateClientEmail,
                           errorText: viewModel.errorTextField,
-                          initialText: 'Qual o email do cliente?',
-                          hintText: 'Email',
+                          initialText: l10n.registerPersonEmailClientInputTitle,
+                          initialValue: viewModel.clientEmail,
+                          hintText: l10n.registerPersonEmailInputHint,
                         ),
-                        TextFieldComponent(
+                        DefaultTextFormField(
                           onChange: viewModel.updatePhoneNumber,
                           errorText: viewModel.errorTextField,
-                          initialText: 'Qual o telefone do Cliente?',
-                          hintText: 'Telefone',
+                          initialText: l10n.registerPersonPhoneClientIputTitle,
+                          hintText: l10n.registerPersonPhoneNumberInputHint,
+                          inputFormaters: [
+                            MaskTextInputFormatter(
+                              mask: Constants.phoneNumberMask,
+                              filter: {'0': RegExp(r'[0-9]')},
+                            )
+                          ],
                         ),
                       ],
                     ),
@@ -107,14 +148,23 @@ class RegisterPersonView extends StatelessWidget {
                       backgroundColor: AppColors.green,
                       side: const BorderSide(color: AppColors.green),
                     ),
-                    child: Text((viewModel.isFinalStep ? 'Finalizar' : 'Continuar'),
-                        style: AppFonts.golosTextMedium(16, AppColors.white)),
+                    child: _buildTextInfo(),
                   ),
                   const SizedBox(height: 20)
                 ],
               );
-            }),
+            },
+          ),
+        ),
       ),
     );
+  }
+
+  Widget _buildTextInfo() {
+    if (viewModel.isLoading) {
+      return const LoadingButtonPlaceholder();
+    }
+    return Text((viewModel.isFinalStep ? l10n.registerPersonFinalizeInputTitle : l10n.registerPersonContinueInputTitle),
+        style: AppFonts.golosTextMedium(16, AppColors.white));
   }
 }
