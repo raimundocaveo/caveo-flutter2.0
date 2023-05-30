@@ -12,10 +12,10 @@ import '../components/rounded_button.dart';
 
 abstract class FormViewModelProtocol with ChangeNotifier {
   String get kind;
-  bool get isCepField;
   String get title;
   String get description;
   String get labelButton;
+  bool get isZipCodeField;
   bool get isDisabledButton;
   bool get isLoadingButton;
   double get progressFormValue;
@@ -127,7 +127,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
       return DropdownItemView(viewModel: viewModel.dropdownItemViewModel);
     }
 
-    if (viewModel.kind == 'number' && viewModel.isCepField) {
+    if (viewModel.kind == Constants.numberType && viewModel.isZipCodeField) {
       return CepItemView(viewModel: viewModel.cepItemViewModel);
     }
 

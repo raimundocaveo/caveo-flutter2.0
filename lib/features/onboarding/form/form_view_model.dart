@@ -4,15 +4,15 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
-import '../../../models/cep_query_model.dart';
+import '../../../models/zip_code_query_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/enums/brazilian_states.dart';
 import '../../../support/extensions/files_extension.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/extensions/string_validations.dart';
-import '../../../support/utils/cep_query.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/document_picker.dart';
+import '../../../support/utils/zip_code_query.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
 import '../components/cep_item/cep_item_view.dart';
@@ -48,7 +48,7 @@ class FormViewModel extends FormProtocol
   TextInputFormatter cepMask = MaskTextInputFormatter(mask: Constants.cepMask, filter: {'0': RegExp(r'[0-9]')});
 
   late StepForm _currentStep;
-  CepQueryModel? _address;
+  ZipCodeQueryModel? _address;
   QuestionForm? _anwser;
   bool _showDropdown = false;
   List<QuestionForm> filteredAnwser = [];
@@ -57,7 +57,7 @@ class FormViewModel extends FormProtocol
   final Myself profile;
   final Localization l10n;
   final OnboardingForm data;
-  final CepQueryProtocol cepQuery;
+  final ZipCodeQueryProtocol zipCodeQuery;
   final SaveFormUseCaseProtocol saveFormUseCase;
   final SaveFileUseCaseProtocol saveFileUseCase;
   final DocumentPickerProtocol documentPicker;
@@ -73,7 +73,7 @@ class FormViewModel extends FormProtocol
     required this.data,
     required this.l10n,
     required this.profile,
-    required this.cepQuery,
+    required this.zipCodeQuery,
     required this.documentPicker,
     required this.saveFileUseCase,
     required this.saveFormUseCase,
@@ -97,7 +97,7 @@ class FormViewModel extends FormProtocol
   String get kind => _currentStep.kind;
 
   @override
-  bool get isCepField => _currentStep.label.contains(Constants.cepType);
+  bool get isZipCodeField => _currentStep.label.contains(Constants.zipCodeType);
 
   @override
   bool get isLoadingButton => _isLoadingButton;
@@ -157,7 +157,7 @@ class FormViewModel extends FormProtocol
     _groupValue = '';
     _cepValidate();
 
-    if (_isDisabledButton || isCepField) return;
+    if (_isDisabledButton || isZipCodeField) return;
 
     _formVerifications();
   }
@@ -286,8 +286,8 @@ class FormViewModel extends FormProtocol
   void _getAddress() {
     _changeLoadingButton(true);
 
-    return cepQuery.getAddress(
-      cepNumber: _anwser?.response ?? '',
+    return zipCodeQuery.getAddress(
+      zipCode: _anwser?.response ?? '',
       success: (address) {
         _address = address;
         _formVerifications();
@@ -302,7 +302,7 @@ class FormViewModel extends FormProtocol
   }
 
   void _cepValidate() {
-    if (!isCepField) return;
+    if (!isZipCodeField) return;
 
     final cepNumber = _anwser?.response ?? '';
     _erroTextInput = cepNumber.cepValidation();
