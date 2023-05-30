@@ -45,7 +45,7 @@ class FormViewModel extends FormProtocol
   String? _buttonLabel;
   String? _erroTextInput;
 
-  TextInputFormatter cepMask = MaskTextInputFormatter(mask: Constants.cepMask, filter: {'0': RegExp(r'[0-9]')});
+  TextInputFormatter zipCodeMask = MaskTextInputFormatter(mask: Constants.cepMask, filter: {'0': RegExp(r'[0-9]')});
 
   late StepForm _currentStep;
   ZipCodeQueryModel? _address;
@@ -125,18 +125,18 @@ class FormViewModel extends FormProtocol
   }
 
   @override
-  ZipCodeItemViewModelProtocol get cepItemViewModel {
-    return CepItemViewModel(
+  ZipCodeItemViewModelProtocol get zipCodeItemViewModel {
+    return ZipCodeItemViewModel(
       errorText: _erroTextInput,
       zipCodeItemViewModelDelegate: this,
       textController: _controllerTextField,
-      textInputFormatter: [cepMask],
+      textInputFormatter: [zipCodeMask],
     );
   }
 
   @override
-  void changeCepNumber(String cepNumber) {
-    updateAnwser(cepNumber);
+  void updateZipCode(String zipCode) {
+    updateAnwser(zipCode);
   }
 
   @override
@@ -155,7 +155,7 @@ class FormViewModel extends FormProtocol
   @override
   void didTapNextFormStep() {
     _groupValue = '';
-    _cepValidate();
+    _zipCodeValidate();
 
     if (_isDisabledButton || isZipCodeField) return;
 
@@ -301,11 +301,11 @@ class FormViewModel extends FormProtocol
     );
   }
 
-  void _cepValidate() {
+  void _zipCodeValidate() {
     if (!isZipCodeField) return;
 
-    final cepNumber = _anwser?.response ?? '';
-    _erroTextInput = cepNumber.cepValidation();
+    final zipCode = _anwser?.response ?? '';
+    _erroTextInput = zipCode.zipCodeValidation();
     notifyListeners();
 
     if (_erroTextInput != null) return;

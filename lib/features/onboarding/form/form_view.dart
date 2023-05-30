@@ -19,7 +19,7 @@ abstract class FormViewModelProtocol with ChangeNotifier {
   bool get isDisabledButton;
   bool get isLoadingButton;
   double get progressFormValue;
-  ZipCodeItemViewModelProtocol get cepItemViewModel;
+  ZipCodeItemViewModelProtocol get zipCodeItemViewModel;
   AnswerInputViewModelProtocol get answerInputViewModel;
   DropdownItemViewModelProtocol get dropdownItemViewModel;
 
@@ -128,7 +128,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
     }
 
     if (viewModel.kind == Constants.numberType && viewModel.isZipCodeField) {
-      return ZipCodeItemView(viewModel: viewModel.cepItemViewModel);
+      return ZipCodeItemView(viewModel: viewModel.zipCodeItemViewModel);
     }
 
     return AnswerInputView(
