@@ -268,6 +268,6 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     final phoneNumber = _phoneNumber.removeSpecialCharacters;
     if (_phoneNumber.isEmpty) return l10n.registerPersonFillClientPhoneInputError;
 
-    if (!phoneNumber.isPhoneNumber) return l10n.registerPersonTypeValidphoneInputError;
+    if (!phoneNumber.isPhoneNumber) return l10n.registerPersonTypeValidPhoneInputError;
   }
 }
