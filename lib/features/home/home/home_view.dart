@@ -120,7 +120,7 @@ class HomeView extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 20),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
                       child: ChartIndicator(currentChart: viewModel.currentChart),
                     ),
                     const SizedBox(height: 4),

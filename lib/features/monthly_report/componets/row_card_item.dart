@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
+import '../../../support/utils/svg_viewer.dart';
 
 class RowCardItem extends StatelessWidget {
   final String title;
@@ -13,21 +13,27 @@ class RowCardItem extends StatelessWidget {
   final String iconPath;
   final Color colorValue;
   final Color accentColor;
-  final bool isLoading;
+  final bool? isLoading;
   final void Function()? onTap;
 
   const RowCardItem({
     super.key,
     this.onTap,
+    this.isLoading,
     required this.accentColor,
     required this.title,
     required this.value,
     required this.iconPath,
     required this.colorValue,
-    required this.isLoading,
   });
 
   Color get _selectColor {
+    if (accentColor == colorValue) return colorValue.withOpacity(0.1);
+
+    return ApplicationColors.lightGrey03;
+  }
+
+  Color get _selectBorderColor {
     if (accentColor == colorValue) return colorValue;
 
     return ApplicationColors.lightGrey03;
@@ -40,9 +46,9 @@ class RowCardItem extends StatelessWidget {
   }
 
   TextStyle get _selectLabelStyle {
-    if (accentColor == colorValue) return AppFonts.golosTextSemiBold(12, AppColors.greyMiddle);
+    if (accentColor == colorValue) return AppFonts.golosTextMedium(12, AppColors.black);
 
-    return AppFonts.golosTextMedium(12, AppColors.grey);
+    return AppFonts.golosTextMedium(12, AppColors.greyMiddle);
   }
 
   @override
@@ -52,8 +58,8 @@ class RowCardItem extends StatelessWidget {
         onTap: onTap,
         child: Container(
           decoration: BoxDecorationApp.decorationCard.copyWith(
-            color: _selectColor.withOpacity(0.1),
-            border: Border.all(color: _selectColor),
+            color: _selectColor,
+            border: Border.all(color: _selectBorderColor),
           ),
           height: 115,
           child: Padding(
@@ -61,9 +67,9 @@ class RowCardItem extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                SvgPicture.asset(
-                  iconPath,
-                  color: _selectIconColor,
+                SvgViewer(
+                  assetPath: iconPath,
+                  colorFilter: ColorFilter.mode(_selectIconColor, BlendMode.srcIn),
                 ),
                 Text(
                   title,
@@ -83,7 +89,7 @@ class RowCardItem extends StatelessWidget {
               ],
             ),
           ),
-        ).placeholder(isLoading: isLoading),
+        ).placeholder(isLoading: isLoading ?? false),
       ),
     );
   }

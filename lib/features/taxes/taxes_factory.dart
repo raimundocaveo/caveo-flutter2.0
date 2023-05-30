@@ -27,10 +27,12 @@ class TaxesFactory {
 
   static StatefulWidget monthTaxes() {
     final routes = TaxesRoutes();
+    final l10n = Localize.instance.l10n;
     final getTaxesByMonthUseCase = GetTaxesByMonthUseCase(routes: routes);
     final updateTaxesStatusUseCase = UpdateTaxesStatusUseCase(routes: routes);
 
     final viewModel = MonthTaxesViewModel(
+      l10n: l10n,
       getTaxesByMonthUseCase: getTaxesByMonthUseCase,
       updateTaxesStatusUseCase: updateTaxesStatusUseCase,
     );

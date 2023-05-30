@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../models/tax.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
+import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/svg_viewer.dart';
 
 abstract class TaxItemViewModelProtocol {
   Tax get tax;
@@ -26,10 +28,9 @@ class TaxItemView<ViewModel extends TaxItemViewModelProtocol> extends StatelessW
       child: IntrinsicHeight(
         child: Row(
           children: [
-            VerticalDivider(
-              width: 0,
-              thickness: 4,
-              color: viewModel.statusColor,
+            SvgViewer(
+              assetPath: Constants.icDividerPath,
+              colorFilter: ColorFilter.mode(viewModel.statusColor, BlendMode.srcIn),
             ),
             const SizedBox(width: 12),
             Column(
@@ -37,11 +38,12 @@ class TaxItemView<ViewModel extends TaxItemViewModelProtocol> extends StatelessW
               children: [
                 Text(
                   viewModel.name,
-                  style: AppFonts.golosTextSemiBold(16, AppColors.grey),
+                  style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                 ),
+                const SizedBox(height: 4),
                 Text(
                   viewModel.status,
-                  style: AppFonts.golosTextRegular(14, AppColors.lightGrey01),
+                  style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
                 ),
               ],
             ),
@@ -50,11 +52,12 @@ class TaxItemView<ViewModel extends TaxItemViewModelProtocol> extends StatelessW
               children: [
                 Text(
                   viewModel.value,
-                  style: AppFonts.golosTextSemiBold(14, AppColors.darkGrey),
+                  style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                 ),
+                const SizedBox(height: 4),
                 Text(
                   viewModel.date,
-                  style: AppFonts.golosTextRegular(14, AppColors.lightGrey01),
+                  style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
                 ),
               ],
             ),

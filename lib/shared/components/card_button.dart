@@ -60,18 +60,18 @@ class CardButton extends StatelessWidget {
       return Text(
         subtitleText!,
         overflow: TextOverflow.ellipsis,
-        style: AppFonts.golosTextRegular(13, AppColors.lightGrey01),
+        style: AppFonts.golosTextRegular(12, AppColors.lightGrey01),
       );
     }
     return Container();
   }
 
-  Widget get _icon {
-    if (icon != null) return icon!;
+  Widget? get _icon {
+    if (icon != null) return icon;
 
     return Text(
-      StringUtils.getMonthInitials(labelText!),
-      style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue02),
+      StringUtils.getMonthInitials(labelText ?? ''),
+      style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue01),
     );
   }
 
@@ -95,20 +95,27 @@ class CardButton extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                width: 40.0,
-                height: 40.0,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
-                    color: ApplicationColors.backgroundAppBarDefault, borderRadius: BorderRadius.circular(8.0)),
+                  color: AppColors.lightBlue.withOpacity(0.4),
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 child: Center(child: _icon),
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(labelText!, style: AppFonts.golosTextSemiBold(16, AppColors.grey01)),
+                      Text(
+                        labelText ?? '',
+                        overflow: TextOverflow.ellipsis,
+                        style: AppFonts.golosTextMedium(14, AppColors.black),
+                      ),
+                      const SizedBox(height: 4),
                       _buildSubtitle,
                     ],
                   ),

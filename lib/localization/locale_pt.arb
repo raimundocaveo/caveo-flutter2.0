@@ -162,13 +162,24 @@
 
   "avenueLabel" : "Receitas",
   "expensesLabel" : "Despesas",
-  "profitLabel" : "Lucro",
   "salaryLabel" : "Salário",
   "monthlyReportTitle" : "Relatório Mensal",
   "monthlyReportHistoryAvenueTitle" : "Histórico de receitas",
   "monthlyReportHistoryTaxesTitle" : "Histórico de tributos",
   "monthlyReportHistoryExpensesTitle" : "Histórico de despesas",
   "monthlyReportTotalLabel" : "Receita do mês",
+
+  "monthTaxesTotalTaxesLabel" : "Tributos totais",
+  "monthTaxesPaidLabel" : "Pago",
+  "monthTaxesOpenedLabel" : "Em aberto",
+  "monthTaxesWaitingLabel" : "Processando",
+  "monthTaxesUpdateStatusTaxInputHint" : "Você não possui tributos com status pendente para realizar essa operação.",
+  "monthTaxesNoTaxesLabel" : "Sem tributos",
+  "monthTaxesDoNotHaveSelectedTaxInputHint" : "Você não possui tributos listados para o status selecionado.",
+  "monthTaxesDoNotHaveSelectedTaxMessage" : "Sem tributos",
+  "monthTaxesPaidTaxesLabel" : "Tributos pagos",
+  "monthTaxesOpenedTaxesLabel" : "Tributos em aberto",
+  "monthTaxesWaitingTaxesLabel" : "Tributos em processamento",
 
   "chartFilterPeriodLabel" : "Período",
   "chartFilter15DaysLabel" : "Últimos 15 dias",
@@ -355,7 +366,18 @@
   "walletSendDocumentsPayslipLabel" : "RPA/Holerite",
   "walletSendDocumentsPersonalLabel" : "Pessoal",
 
-
+  "selectHospitalClientListLabel" : "Lista de clientes",
+  "selectHospitalSkipInputTitle" : "Pular",
+  "selectHospitalChooseClientLabel" : "Selecione algum existente ou adicione",
+  "selectHospitalNotFoundLabel" : "Não encontrado",
+  "selectHospitalNotFoundInputHint" : "Não encontramos o cliente que você queria. Adicione-o caso tenha os dados.",
+  "selectHospitalRegisterNewClientInputTitle" : "Cadastrar novo cliente",
+  "selectHospitaClientsLabel": "Clientes ({amount})",
+  "@selectHospitaClientsLabel": {
+    "placeholders": {      
+      "amount": {}
+      }
+    },
 
   "myAccountEditInformationsInputTitle":"Editar Informações",
   "myAccountFederativeUnitInputLabel":"UF",
