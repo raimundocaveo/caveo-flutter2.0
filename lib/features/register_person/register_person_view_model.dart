@@ -194,14 +194,12 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
       zipCode: _zipCode,
       success: (zipCode) {
         _address = '${zipCode.descricao} ${zipCode.bairro}';
-        _currentStep++;
-        pageControllerPageView.jumpToPage(_currentStep);
         _changeLoadingStatus(false);
+        _nextStep();
       },
       failure: (error) {
-        _currentStep++;
         _changeLoadingStatus(false);
-        pageControllerPageView.jumpToPage(_currentStep);
+        _nextStep();
       },
     );
   }

@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/components/default_text_form_field.dart';
 import '../../support/components/loading_button_placeholder.dart';
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
-import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
+import '../../support/utils/mask_formatters.dart';
 
 abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   PageController get pageController;
@@ -75,24 +74,16 @@ class RegisterPersonView extends StatelessWidget {
                           initialValue: viewModel.cpf,
                           hintText: l10n.registerPersonTypeCpfInputHint,
                           errorText: viewModel.errorTextField,
-                          inputFormaters: [
-                            MaskTextInputFormatter(
-                              mask: Constants.cpfMask,
-                              filter: {'0': RegExp(r'[0-9]')},
-                            ),
-                          ],
+                          inputFormaters: [MaskFormatters.cpfMask],
                         ),
                         DefaultTextFormField(
-                            onChange: viewModel.updateZipCode,
-                            initialText: l10n.registerPersonTypeZipCodeClientInputTitle,
-                            initialValue: viewModel.zipCode,
-                            hintText: l10n.registerPersonZipCodeInputHint,
-                            errorText: viewModel.errorTextField,
-                            inputFormaters: [
-                              MaskTextInputFormatter(mask: Constants.zipCodeMask, filter: {
-                                '0': RegExp(r'[0-9]'),
-                              }),
-                            ]),
+                          onChange: viewModel.updateZipCode,
+                          initialText: l10n.registerPersonTypeZipCodeClientInputTitle,
+                          initialValue: viewModel.zipCode,
+                          hintText: l10n.registerPersonZipCodeInputHint,
+                          errorText: viewModel.errorTextField,
+                          inputFormaters: [MaskFormatters.zipCodeMask],
+                        ),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddress,
                           errorText: viewModel.errorTextField,
@@ -131,14 +122,9 @@ class RegisterPersonView extends StatelessWidget {
                         DefaultTextFormField(
                           onChange: viewModel.updatePhoneNumber,
                           errorText: viewModel.errorTextField,
-                          initialText: l10n.registerPersonPhoneClientIputTitle,
+                          initialText: l10n.registerPersonPhoneClientInputTitle,
                           hintText: l10n.registerPersonPhoneNumberInputHint,
-                          inputFormaters: [
-                            MaskTextInputFormatter(
-                              mask: Constants.phoneNumberMask,
-                              filter: {'0': RegExp(r'[0-9]')},
-                            )
-                          ],
+                          inputFormaters: [MaskFormatters.phoneNumberMask],
                         ),
                       ],
                     ),

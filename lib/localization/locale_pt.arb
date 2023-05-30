@@ -401,7 +401,7 @@
   "registerPersonTypeComplementInputTitle":"Digite o complemento (Opcional)",
   "registerPersonNameClientInputTitle":"Qual o nome do cliente?",
   "registerPersonEmailClientInputTitle":"Qual o email do cliente?",
-  "registerPersonPhoneClientIputTitle":"Qual o telefone do cliente?",
+  "registerPersonPhoneClientInputTitle":"Qual o telefone do cliente?",
   "registerPersonTypeCpfInputHint":"Digite o CPF",
   "registerPersonInvalidCpfInputError":"CPF inválido",
   "registerPersonZipCodeInputHint":"CEP",
