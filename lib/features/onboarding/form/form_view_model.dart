@@ -15,10 +15,10 @@ import '../../../support/utils/document_picker.dart';
 import '../../../support/utils/zip_code_query.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
-import '../components/cep_item/cep_item_view.dart';
-import '../components/cep_item/cep_item_view_model.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/dropdown_item/dropdown_item_view_model.dart';
+import '../components/zip_code_item/zip_code_item_view.dart';
+import '../components/zip_code_item/zip_code_item_view_model.dart';
 import '../models/onboarding_form.dart';
 import '../models/question_form.dart';
 import '../models/step_form.dart';
@@ -27,7 +27,7 @@ import '../use_cases/save_form_use_case.dart';
 import 'form_view_controller.dart';
 
 class FormViewModel extends FormProtocol
-    implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, CepItemViewModelDelegate {
+    implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, ZipCodeItemViewModelDelegate {
   int _stepNumber = 0;
   int _position = 0;
 
@@ -125,10 +125,10 @@ class FormViewModel extends FormProtocol
   }
 
   @override
-  CepItemViewModelProtocol get cepItemViewModel {
+  ZipCodeItemViewModelProtocol get cepItemViewModel {
     return CepItemViewModel(
       errorText: _erroTextInput,
-      cepItemViewModelDelegate: this,
+      zipCodeItemViewModelDelegate: this,
       textController: _controllerTextField,
       textInputFormatter: [cepMask],
     );
