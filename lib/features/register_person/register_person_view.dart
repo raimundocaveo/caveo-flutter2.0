@@ -13,9 +13,10 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   PageController get pageController;
   String? get errorTextField;
   String? get cpf;
-  int get currentStep;
-  int get totalSteps;
-  String? get cep;
+  double get progress;
+  //int get currentStep;
+  //int get totalSteps;
+  String? get zipCode;
   String? get address;
   String? get addressNumber;
   String? get addressComplement;
@@ -25,7 +26,7 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   bool get isLoading;
 
   void updateCpf(String cpf);
-  void updateCep(String cep);
+  void updateZipCode(String zipCode);
   void updateAddress(String address);
   void updateAddressNumber(String addressNumber);
   void updateAddressComplement(String addressComplement);
@@ -60,7 +61,7 @@ class RegisterPersonView extends StatelessWidget {
                   const SizedBox(height: 20),
                   LinearProgressIndicator(
                     backgroundColor: AppColors.whiteGrey,
-                    value: ((viewModel.currentStep + 1) / viewModel.totalSteps),
+                    value: viewModel.progress,
                     color: AppColors.green,
                   ),
                   Expanded(
@@ -82,13 +83,13 @@ class RegisterPersonView extends StatelessWidget {
                           ],
                         ),
                         DefaultTextFormField(
-                            onChange: viewModel.updateCep,
-                            initialText: l10n.registerPersonTypeCepClientInputTitle,
-                            initialValue: viewModel.cep,
-                            hintText: l10n.registerPersonCepInputHint,
+                            onChange: viewModel.updateZipCode,
+                            initialText: l10n.registerPersonTypeZipCodeClientInputTitle,
+                            initialValue: viewModel.zipCode,
+                            hintText: l10n.registerPersonZipCodeInputHint,
                             errorText: viewModel.errorTextField,
                             inputFormaters: [
-                              MaskTextInputFormatter(mask: Constants.cepMask, filter: {
+                              MaskTextInputFormatter(mask: Constants.zipCodeMask, filter: {
                                 '0': RegExp(r'[0-9]'),
                               }),
                             ]),
@@ -164,7 +165,9 @@ class RegisterPersonView extends StatelessWidget {
     if (viewModel.isLoading) {
       return const LoadingButtonPlaceholder();
     }
-    return Text((viewModel.isFinalStep ? l10n.registerPersonFinalizeInputTitle : l10n.registerPersonContinueInputTitle),
-        style: AppFonts.golosTextMedium(16, AppColors.white));
+    return Text(
+      (viewModel.isFinalStep ? l10n.registerPersonFinalizeInputTitle : l10n.registerPersonContinueInputTitle),
+      style: AppFonts.golosTextMedium(16, AppColors.white),
+    );
   }
 }

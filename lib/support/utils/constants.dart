@@ -23,7 +23,7 @@ class Constants {
   static const String expenseTaxType = 'expenses';
 
   static const String cpfMask = '000.000.000-00';
-  static const String cepMask = '00000-000';
+  static const String zipCodeMask = '00000-000';
   static const String cnpjMask = '00.000.000/0000-00';
   static const String phoneNumberMask = '(00) 0 0000-0000';
 

@@ -58,13 +58,9 @@ class _RegisterPersonViewControllerState extends State<RegisterPersonViewControl
         message: l10n.registerPersonLeftRegisterWithoutSaveLabel,
         confirmButtonLabel: l10n.confirmInputTitle,
         onTapConfirmButton: _goToBackNavigator,
-        onTapCancelButton: _stayOnScreen,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
-  }
-
-  void _stayOnScreen() {
-    Navigator.pop(context);
   }
 
   void _goToBackNavigator() {

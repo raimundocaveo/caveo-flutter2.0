@@ -1,5 +1,5 @@
-class Cep {
-  String cep;
+class ZipCode {
+  String zipCode;
   String tipo;
   String nome;
   String uf;
@@ -10,8 +10,8 @@ class Cep {
   String bairro;
   String descricao;
 
-  Cep.fromMap(Map<String, dynamic> map)
-      : cep = map['cep'],
+  ZipCode.fromMap(Map<String, dynamic> map)
+      : zipCode = map['cep'],
         tipo = map['tipo'],
         nome = map['nome'],
         uf = map['uf'],

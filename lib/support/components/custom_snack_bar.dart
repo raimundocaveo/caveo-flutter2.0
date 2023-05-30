@@ -19,7 +19,7 @@ class CustomSnackBar extends StatelessWidget {
               Icon(Icons.check_circle, color: AppColors.green),
             ],
           ),
-          const SizedBox(width: 9),
+          const SizedBox(width: 8),
           Text(
             text,
             style: AppFonts.golosTextRegular(14, AppColors.white),

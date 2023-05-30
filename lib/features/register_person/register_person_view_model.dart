@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/page_view.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../models/client.dart';
 import '../../support/extensions/string_validations.dart';
-import '../../support/utils/localize.dart';
 import 'register_person_view_controller.dart';
-import 'use_cases/get_cep_use_case.dart';
+import 'use_cases/get_zip_code_use_case.dart';
 import 'use_cases/save_person_use_case.dart';
 
 class RegisterPersonViewModel extends RegisterPersonProtocol {
-  final String _typePerson = 'FISICA';
+  final String _physicalPerson = 'FISICA';
   String _cpf = '';
-  String _cep = '';
+  String _zipCode = '';
   String _address = '';
   String _addressNumber = '';
   String _addressComplement = '';
@@ -25,14 +24,14 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
 
   final int _totalSteps = 8;
 
-  final l10n = Localize.instance.l10n;
-
-  final GetCepUseCaseProtocol getCepUseCase;
-  final SavePersonUseCaseProtocol savePersonUseCase;
+  final Localization l10n;
   final PageController pageControllerPageView;
+  final GetZipCodeUseCaseProtocol getZipCodeUseCase;
+  final SavePersonUseCaseProtocol savePersonUseCase;
 
   RegisterPersonViewModel({
-    required this.getCepUseCase,
+    required this.l10n,
+    required this.getZipCodeUseCase,
     required this.savePersonUseCase,
     required this.pageControllerPageView,
   });
@@ -44,13 +43,10 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
   String? get cpf => _cpf;
 
   @override
-  int get currentStep => _currentStep;
+  double get progress => (_currentStep + 1) / _totalSteps;
 
   @override
-  int get totalSteps => _totalSteps;
-
-  @override
-  String? get cep => _cep;
+  String? get zipCode => _zipCode;
 
   @override
   String? get address => _address;
@@ -82,8 +78,8 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
   }
 
   @override
-  void updateCep(String cep) {
-    _cep = cep;
+  void updateZipCode(String zipCode) {
+    _zipCode = zipCode;
   }
 
   @override
@@ -121,38 +117,35 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     switch (_currentStep) {
       case 0:
         _validateCpf();
-        _nextStep(isFinalStep: false);
+        _nextStep();
         break;
       case 1:
-        _validateCep();
+        _validateZipCode();
         if (_errorText == null) {
-          _getCep();
-          _isFinalStep = false;
+          _getZipCode();
         }
         break;
       case 2:
         _validateAddress();
-        _nextStep(isFinalStep: false);
+        _nextStep();
         break;
       case 3:
         _validateAddressNumber();
-        _nextStep(isFinalStep: false);
+        _nextStep();
 
         break;
       case 4:
-        _nextStep(isFinalStep: false);
+        _nextStep();
 
         break;
       case 5:
         _validateClientName();
-        _nextStep(isFinalStep: false);
+        _nextStep();
         break;
       case 6:
         _validateClientEmail();
         _nextStep(isFinalStep: true);
         break;
-      default:
-        pageControllerPageView.jumpToPage(0);
     }
 
     notifyListeners();
@@ -175,7 +168,7 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
 
   @override
   void didTapSubmitForm() {
-    _validateClientphone();
+    _validateClientPhone();
     if (_errorText == null) {
       _savePerson();
     }
@@ -188,20 +181,19 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     return Future.value(false);
   }
 
-  void _nextStep({required bool isFinalStep}) {
-    if (_errorText == null) {
-      _currentStep++;
-      pageControllerPageView.jumpToPage(_currentStep);
-      _isFinalStep = isFinalStep;
-    }
+  void _nextStep({bool? isFinalStep}) {
+    if (_errorText != null) return;
+    _currentStep++;
+    pageControllerPageView.jumpToPage(_currentStep);
+    _isFinalStep = isFinalStep ?? false;
   }
 
-  void _getCep() {
+  void _getZipCode() {
     _changeLoadingStatus(true);
-    getCepUseCase.execute(
-      cep: _cep,
-      success: (cep) {
-        _address = '${cep.descricao} ${cep.bairro}';
+    getZipCodeUseCase.execute(
+      zipCode: _zipCode,
+      success: (zipCode) {
+        _address = '${zipCode.descricao} ${zipCode.bairro}';
         _currentStep++;
         pageControllerPageView.jumpToPage(_currentStep);
         _changeLoadingStatus(false);
@@ -217,10 +209,10 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
   void _savePerson() {
     _changeLoadingStatus(true);
     final client = Client(
-      personKind: _typePerson,
+      personKind: _physicalPerson,
       name: _clientName,
       documentNumber: _cpf.removeSpecialCharacters,
-      cep: _cep.removeSpecialCharacters,
+      zipCode: _zipCode.removeSpecialCharacters,
       street: _address,
       number: _addressNumber,
       complement: _addressComplement,
@@ -244,7 +236,7 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
 
   void _validateCpf() => _errorText = _getErrorCpfText();
 
-  void _validateCep() => _errorText = _getErrorCepText();
+  void _validateZipCode() => _errorText = _getErrorZipCodeText();
 
   void _validateAddress() => _errorText = _getErrorAddress();
 
@@ -254,11 +246,11 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
 
   void _validateClientEmail() => _errorText = _getErrorClientEmail();
 
-  void _validateClientphone() => _errorText = _getErrorClientphone();
+  void _validateClientPhone() => _errorText = _getErrorClientPhone();
 
   String? _getErrorCpfText() => !_cpf.isValidCpf ? l10n.registerPersonInvalidCpfInputError : null;
 
-  String? _getErrorCepText() => _cep.isEmpty ? l10n.registerPersonCepInputError : null;
+  String? _getErrorZipCodeText() => _zipCode.isEmpty ? l10n.registerPersonZipCodeInputError : null;
 
   String? _getErrorAddress() => _address.isEmpty ? l10n.registerPersonAddressInputError : null;
 
@@ -272,7 +264,7 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     if (!_clientEmail.isEmail) return l10n.registerPersonTypeValidEmailInputError;
   }
 
-  String? _getErrorClientphone() {
+  String? _getErrorClientPhone() {
     final phoneNumber = _phoneNumber.removeSpecialCharacters;
     if (_phoneNumber.isEmpty) return l10n.registerPersonFillClientPhoneInputError;
 
