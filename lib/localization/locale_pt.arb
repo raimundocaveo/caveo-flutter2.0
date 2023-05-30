@@ -253,6 +253,9 @@
   "forceUpdateToUpdateLabel" : "Atualizar",
   "forceUpdateContinueUsingTheAppLabel" : "Para continuar utilizando o aplicativo é necessário atualizá-lo.",
 
+  "stringValidationsInformCepInputError" : "Informe um CEP",
+  "stringValidationsInformAValidCepInputError" : "Informe um CEP válido",
+
   "otherLabel" : "Outros",
   "profitLabel": "Lucro",
   "selectLabel" : "Selecione",

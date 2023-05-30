@@ -6,8 +6,10 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../../models/cep_query_model.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../support/enums/brazilian_states.dart';
 import '../../../support/extensions/files_extension.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/cep_query.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/document_picker.dart';
@@ -37,7 +39,7 @@ class FormViewModel extends FormProtocol
 
   String? nextQuestion;
   String? lastQuestion;
-  String lastId = '';
+  String _lastId = '';
   String? previousQuestion;
   String _groupValue = 'não';
   String? _buttonLabel;
@@ -46,7 +48,7 @@ class FormViewModel extends FormProtocol
   TextInputFormatter cepMask = MaskTextInputFormatter(mask: Constants.cepMask, filter: {'0': RegExp(r'[0-9]')});
 
   late StepForm _currentStep;
-  late CepQueryModel? _address;
+  CepQueryModel? _address;
   QuestionForm? _anwser;
   bool _showDropdown = false;
   List<QuestionForm> filteredAnwser = [];
@@ -95,7 +97,7 @@ class FormViewModel extends FormProtocol
   String get kind => _currentStep.kind;
 
   @override
-  bool get isCepField => _currentStep.label.contains('cep');
+  bool get isCepField => _currentStep.label.contains(Constants.cepType);
 
   @override
   bool get isLoadingButton => _isLoadingButton;
@@ -140,129 +142,14 @@ class FormViewModel extends FormProtocol
   @override
   void formSetup() {
     final question = data.currentQuestion ?? '';
-    lastId = _firstStepForm.id;
+    _lastId = _firstStepForm.id;
 
     if (question.isNotEmpty) {
       _currentStep = data.form.firstWhere((element) => element.id == data.currentQuestion);
-      lastId = _currentStep.previous ?? '';
+      _lastId = _currentStep.previous ?? '';
     } else {
       _currentStep = _firstStepForm;
     }
-  }
-
-  void _saveForm() {
-    saveFormUseCase.execute(
-      form: data.toJson(),
-      success: () {},
-      failure: (error) {},
-    );
-  }
-
-  void _getAddress() {
-    _changeLoadingButton(true);
-
-    return cepQuery.getAddress(
-      cepNumber: _anwser?.response ?? '',
-      success: (address) {
-        _address = address;
-        _formVerification();
-        _changeLoadingButton(false);
-      },
-      failure: (error) {
-        _address = null;
-        _formVerification();
-        _changeLoadingButton(false);
-      },
-    );
-  }
-
-  void _cepValidate() {
-    if (!isCepField) return;
-
-    final cepNumber = _anwser?.response ?? '';
-
-    if (cepNumber.isEmpty) {
-      _erroTextInput = 'Informe um CEP';
-    } else if (cepNumber.length < 9) {
-      _erroTextInput = 'Informe um CEP válido';
-    } else {
-      _erroTextInput = null;
-      _getAddress();
-    }
-
-    notifyListeners();
-  }
-
-  void _fillingTextInput() {
-    if (_address == null) return;
-
-    if (_currentStep.kind == _dropdownType) {
-      if (_currentStep.label.contains('estado')) {
-        changeState('Mato Grosso do Sul');
-      }
-    }
-
-    if (_currentStep.kind != 'text') return;
-
-    if (_currentStep.label.contains('cidade')) {
-      updateAnwser(_address?.city);
-      _controllerTextField.text = _address?.city ?? '';
-    } else if (_currentStep.label.contains('bairro')) {
-      updateAnwser(_address?.district);
-      _controllerTextField.text = _address?.district ?? '';
-    } else if (_currentStep.label.contains('rua')) {
-      updateAnwser(_address?.addressName);
-      _controllerTextField.text = _address?.addressName ?? '';
-    }
-  }
-
-  void _formVerification() {
-    if (_currentStep.kind == _multipleChoiceType || _currentStep.kind == _dropdownType) {
-      final label = _currentStep.answer[_position].label;
-
-      _currentStep.answer[_position].response = label;
-    }
-
-    nextQuestion = _anwser?.next ?? data.form.first.answer.first.next;
-
-    if (nextQuestion == _finalAddress) {
-      data.currentQuestion = _finalAddress;
-      _saveForm();
-      onTapCloseForm?.call(_currentStep.feedback ?? '');
-      return;
-    }
-
-    _currentStep = data.form.firstWhere((element) => element.id == nextQuestion);
-
-    _currentStep.previous = lastId;
-    lastId = _currentStep.id;
-    data.currentQuestion = nextQuestion;
-
-    _saveForm();
-
-    _isDisabledButton = true;
-
-    if (_currentStep.kind == _passwordType) {
-      updateAnwser('');
-    }
-
-    if (_currentStep.kind == _crmType) {
-      _controllerTextField.text = profile.crm ?? '';
-      updateAnwser(profile.crm);
-    } else {
-      _controllerTextField.clear();
-    }
-
-    if (_currentStep.kind == _dropdownType) {
-      dropdownFilter('');
-    }
-
-    _stepNumber++;
-    _sendFile = false;
-
-    notifyListeners();
-
-    _fillingTextInput();
   }
 
   @override
@@ -272,7 +159,7 @@ class FormViewModel extends FormProtocol
 
     if (_isDisabledButton || isCepField) return;
 
-    _formVerification();
+    _formVerifications();
   }
 
   @override
@@ -280,17 +167,17 @@ class FormViewModel extends FormProtocol
     const fisrtQuestionId = 'question_2';
     const secondQuestionId = 'question_3';
 
-    lastId = _currentStep.previous ?? '';
-    if (lastId.isEmpty) {
-      lastId = fisrtQuestionId;
+    _lastId = _currentStep.previous ?? '';
+    if (_lastId.isEmpty) {
+      _lastId = fisrtQuestionId;
     }
-    if (lastId == fisrtQuestionId && _currentStep.id != secondQuestionId) {
+    if (_lastId == fisrtQuestionId && _currentStep.id != secondQuestionId) {
       onTapPreviousForm?.call();
     } else {
-      lastId = _currentStep.previous ?? '';
+      _lastId = _currentStep.previous ?? '';
       _isDisabledButton = true;
 
-      _currentStep = data.form.firstWhere((element) => element.id == lastId);
+      _currentStep = data.form.firstWhere((element) => element.id == _lastId);
       _controllerTextField.text = _currentStep.answer[0].response;
 
       _stepNumber--;
@@ -301,8 +188,8 @@ class FormViewModel extends FormProtocol
   @override
   void updateAnwser(String? anwser) {
     if (_currentStep.kind != _multipleChoiceType) {
-      _currentStep.answer[0].response = anwser ?? '';
-      _anwser = _currentStep.answer[0];
+      _currentStep.answer.first.response = anwser ?? '';
+      _anwser = _currentStep.answer.first;
     }
     _changeFormButton(anwser ?? '');
   }
@@ -386,9 +273,145 @@ class FormViewModel extends FormProtocol
         _changeLoadingUpload(false);
       },
       failure: (error) {
-        // TODO : Implementar caso de falha ao salvar formulario
+        onFailure?.call(error.description);
       },
     );
+  }
+
+  void _saveForm() {
+    _isDisabledButton = true;
+    saveFormUseCase.execute(form: data.toJson());
+  }
+
+  void _getAddress() {
+    _changeLoadingButton(true);
+
+    return cepQuery.getAddress(
+      cepNumber: _anwser?.response ?? '',
+      success: (address) {
+        _address = address;
+        _formVerifications();
+        _changeLoadingButton(false);
+      },
+      failure: (error) {
+        _address = null;
+        _formVerifications();
+        _changeLoadingButton(false);
+      },
+    );
+  }
+
+  void _cepValidate() {
+    if (!isCepField) return;
+
+    final cepNumber = _anwser?.response ?? '';
+    _erroTextInput = cepNumber.cepValidation();
+    notifyListeners();
+
+    if (_erroTextInput != null) return;
+    _getAddress();
+  }
+
+  void _stateFieldFilling() {
+    if (_currentStep.kind != _dropdownType) return;
+
+    if (_currentStep.label.contains(Constants.stateType)) {
+      final state = BrazilianStates.getState.firstWhere(_predicateStateMatch);
+
+      changeState(state.stateName);
+    }
+  }
+
+  bool _predicateStateMatch(BrazilianStates state) {
+    return state.stateAcronym == _address?.uf;
+  }
+
+  void _fillingAddressTextInput() {
+    if (_address == null) return;
+
+    _stateFieldFilling();
+
+    if (_currentStep.kind != Constants.textType) return;
+
+    final inputFormType = _currentStep.label;
+    if (inputFormType.contains(Constants.cityType)) {
+      _updateAddressFields(_address?.city);
+    } else if (inputFormType.contains(Constants.districtType)) {
+      _updateAddressFields(_address?.district);
+    } else if (inputFormType.contains(Constants.streetType)) {
+      _updateAddressFields(_address?.addressName);
+    }
+  }
+
+  void _updateAddressFields(String? answer) {
+    updateAnwser(answer);
+    _controllerTextField.text = answer ?? '';
+  }
+
+  void _formVerifications() {
+    if (_currentStep.kind == _multipleChoiceType || _currentStep.kind == _dropdownType) {
+      final label = _currentStep.answer[_position].label;
+
+      _currentStep.answer[_position].response = label;
+    }
+    nextQuestion = _anwser?.next ?? _firstStepForm.answer.first.next;
+
+    _checkFormClose();
+    _changeCurrentFormStep();
+
+    _saveForm();
+    _fillingPasswordTextInput();
+    _fillingCrmTextInput();
+    _fillingDropdownMenu();
+
+    _stepNumber++;
+    _sendFile = false;
+    notifyListeners();
+
+    _fillingAddressTextInput();
+  }
+
+  void _changeCurrentFormStep() {
+    _currentStep = data.form.firstWhere(_predicateSameQuestion);
+    _currentStep.previous = _lastId;
+    _lastId = _currentStep.id;
+    data.currentQuestion = nextQuestion;
+  }
+
+  bool _predicateSameQuestion(StepForm stepForm) {
+    return stepForm.id == nextQuestion;
+  }
+
+  void _checkFormClose() {
+    if (nextQuestion != _finalAddress) return;
+
+    data.currentQuestion = _finalAddress;
+    _saveForm();
+
+    onTapCloseForm?.call(_currentStep.feedback ?? '');
+  }
+
+  void _fillingCrmTextInput() {
+    if (_currentStep.kind == _crmType) {
+      _controllerTextField.text = profile.crm ?? '';
+      updateAnwser(profile.crm);
+    } else {
+      _controllerTextField.clear();
+    }
+  }
+
+  void _fillingPasswordTextInput() {
+    if (_currentStep.kind != _passwordType) return;
+
+    updateAnwser('');
+    _isDisabledButton = false;
+    notifyListeners();
+  }
+
+  void _fillingDropdownMenu() {
+    if (_currentStep.kind != _dropdownType) return;
+
+    dropdownFilter('');
   }
 
   @override
@@ -402,7 +425,7 @@ class FormViewModel extends FormProtocol
             _changeLoadingUpload(true);
           },
           failure: (error) {
-            //TODO : Implementar caso de falha ao obter arquivo
+            onFailure?.call(error);
           },
         );
         break;
@@ -414,7 +437,7 @@ class FormViewModel extends FormProtocol
             _changeLoadingUpload(true);
           },
           failure: (error) {
-            //TODO : Implementar caso de falha ao obter arquivo
+            onFailure?.call(error);
           },
         );
         break;
@@ -425,7 +448,7 @@ class FormViewModel extends FormProtocol
             _changeLoadingUpload(true);
           },
           failure: (error) {
-            //TODO : Implementar caso de falha ao obter arquivo
+            onFailure?.call(error);
           },
         );
         break;
