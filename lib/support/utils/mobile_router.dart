@@ -22,6 +22,7 @@ import '../../features/monthly_report/monthly_report_factory.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/profile/profile_account_factory.dart';
+import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_person/di/register_person_factory.dart';
 import '../../features/renewal_subscription/renewal_subscription_factory.dart';
 import '../../features/session/session_factory.dart';
@@ -212,6 +213,9 @@ class MobileRouter {
 
     //Register physical person
     RegisterPersonFactory.route: (_) => RegisterPersonFactory.registerPhysicalPerson(),
+
+    //Register company
+    RegisterCompanyFactory.route: (_) => RegisterCompanyFactory.registerCompany(),
   };
 
   static void redirectToAuthentication() {

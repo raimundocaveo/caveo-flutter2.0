@@ -1,0 +1,7 @@
+<svg id="clientes" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+  <g id="pin" transform="translate(-4.267 -1.339)">
+    <path id="Caminho_15988" data-name="Caminho 15988" d="M14.8,23.971a.756.756,0,0,0,1.039,0c.338-.323,8.3-7.925,8.3-12.649a8.822,8.822,0,0,0-17.645,0C6.5,16.046,14.465,23.649,14.8,23.971Zm.519-19.959a7.315,7.315,0,0,1,7.31,7.31c0,3.141-4.87,8.621-7.31,11.046-2.44-2.425-7.31-7.9-7.31-11.046A7.315,7.315,0,0,1,15.322,4.012Z" transform="translate(0)" fill="#2151c1" stroke="#2151c1" stroke-width="0.2"/>
+    <path id="Caminho_15989" data-name="Caminho 15989" d="M24.062,16.281a3.781,3.781,0,1,0-3.781,3.781A3.782,3.782,0,0,0,24.062,16.281Zm-6.05,0a2.269,2.269,0,1,1,2.269,2.269A2.272,2.272,0,0,1,18.012,16.281Z" transform="translate(-4.959 -4.959)" fill="#2151c1" stroke="#2151c1" stroke-width="0.2"/>
+  </g>
+</svg>

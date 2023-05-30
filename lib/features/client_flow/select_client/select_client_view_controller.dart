@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/cliente_model.dart';
-import '../../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
+import '../../register_company/di/register_company_factory.dart';
 import '../../register_person/di/register_person_factory.dart';
 import '../client_details/client_details_view_controller.dart';
 import 'select_client_view.dart';
@@ -81,7 +81,7 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
     widget.viewModel.onTapAddClient = (isLegalPerson) {
       if (isLegalPerson) {
         //TODO: Implementar a nova navegação para pessoa jurídica(usar a antiga até lá)
-        Navigator.pushNamed(context, ClienteForm.route, arguments: isLegalPerson).then((hasNewData) {
+        Navigator.pushNamed(context, RegisterCompanyFactory.route).then((hasNewData) {
           if (hasNewData == null) return;
 
           if (hasNewData as bool) widget.viewModel.getAllClients();
