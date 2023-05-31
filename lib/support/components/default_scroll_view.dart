@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 class DefaultScrollView extends StatelessWidget {
   final Widget child;
+  final bool? hasScrollBody;
 
   const DefaultScrollView({
     super.key,
+    this.hasScrollBody,
     required this.child,
   });
 
@@ -13,7 +15,7 @@ class DefaultScrollView extends StatelessWidget {
     return CustomScrollView(
       slivers: [
         SliverFillRemaining(
-          hasScrollBody: false,
+          hasScrollBody: hasScrollBody ?? false,
           child: child,
         )
       ],

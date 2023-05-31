@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import '../../api/routes/enterprise_routes.dart';
 import '../../api/routes/invoices_routes.dart';
 import '../../api/routes/profile_routes.dart';
+import '../../api/routes/services_routes.dart';
+import '../../shared/models/fatura_model.dart';
+import '../../support/utils/constants.dart';
 import '../menu/use_cases/stop_billing_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import 'billing_date/invoice_date_view_controller.dart';
@@ -11,10 +14,14 @@ import 'billing_date/invoice_date_view_model.dart';
 import 'invoice_list/invoice_list_view_controller.dart';
 import 'invoice_list/invoice_list_view_model.dart';
 import 'models/args_invoice_date.dart';
+import 'service_listing/service_listing_view_controller.dart';
+import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';
+import 'use_cases/get_services_use_case.dart';
 
 class InvoiceFactory {
   static const String invoiceListRoute = '/invoice_list';
+  static const String serviceListingRoute = '/service_listing';
 
   static StatefulWidget selectBillingDate({required ArgumentsInvoiceDate argumentsInvoiceDate}) {
     final viewModel = InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
@@ -39,5 +46,13 @@ class InvoiceFactory {
     final key = kDebugMode ? UniqueKey() : null;
 
     return InvoiceListViewControlle(key: key, viewModel: viewModel);
+  }
+
+  static StatefulWidget serviceListing({required Fatura invoice}) {
+    final servicesRoutes = ServicesRoutes();
+    final getServicesUseCase = GetServicesUseCase(routes: servicesRoutes);
+    final viewModel = ServiceListingViewModel(invoice: invoice, getServicesUseCase: getServicesUseCase);
+
+    return ServiceListingViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }
