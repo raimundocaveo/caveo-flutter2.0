@@ -6,7 +6,7 @@ class Client {
   final String? documentNumber;
   final String? municipalRegistration;
   final String? stateRegistration;
-  final String? cep;
+  final String? zipCode;
   final String? uf;
   final String? street;
   final String? number;
@@ -26,7 +26,7 @@ class Client {
     this.documentNumber,
     this.municipalRegistration,
     this.stateRegistration,
-    this.cep,
+    this.zipCode,
     this.uf,
     this.street,
     this.number,
@@ -48,7 +48,7 @@ class Client {
       'documentNumber': documentNumber,
       'municipalRegistration': municipalRegistration,
       'stateRegistration': stateRegistration,
-      'cep': cep,
+      'cep': zipCode,
       'uf': uf,
       'street': street,
       'number': number,

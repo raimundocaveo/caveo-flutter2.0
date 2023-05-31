@@ -20,22 +20,27 @@ extension StringValidations on String {
   }
 
   bool get isValidCpf {
-    final cpf = replaceAll(RegExp(r'[^\d]'), '');
-    if (cpf.length != 11) {
+    final cleanedCpf = replaceAll(RegExp(r'[^\d]'), '');
+    if (cleanedCpf.length != 11) {
       return false;
     }
-    if (RegExp(r'^(\d)\1*$').hasMatch(cpf)) {
+    if (RegExp(r'^(\d)\1*$').hasMatch(cleanedCpf)) {
       return false;
     }
-    final digits = cpf.split('').map(int.parse).toList();
-    final verifyDigit1 = _calculateVerifierDigit(digits.sublist(0, 9));
-    final verifyDigit2 = _calculateVerifierDigit(digits.sublist(0, 9) + [verifyDigit1]);
-    return verifyDigit1 == digits[9] && verifyDigit2 == digits[10];
+    final separetedDigits = cleanedCpf.split('').map(int.parse).toList();
+    final firstValidatorDigit = _calculateVerifierDigit(separetedDigits.sublist(0, 9));
+    final secondValidatorDigit = _calculateVerifierDigit(separetedDigits.sublist(0, 9) + [firstValidatorDigit]);
+    return firstValidatorDigit == separetedDigits[9] && secondValidatorDigit == separetedDigits[10];
   }
 
   int _calculateVerifierDigit(List<int> digits) {
     final length = digits.length + 1;
-    final sum = digits.asMap().entries.fold(0, (prev, digit) => prev + digit.value * (length - digit.key));
+    final sum = digits.asMap().entries.fold(
+      0,
+      (prev, digit) {
+        return prev + digit.value * (length - digit.key);
+      },
+    );
     final remainder = sum % 11;
     return remainder < 2 ? 0 : 11 - remainder;
   }

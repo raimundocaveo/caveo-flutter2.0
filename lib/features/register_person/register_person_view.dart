@@ -1,21 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/components/default_text_form_field.dart';
 import '../../support/components/loading_button_placeholder.dart';
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
-import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
+import '../../support/utils/mask_formatters.dart';
 
 abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   PageController get pageController;
   String? get errorTextField;
   String? get cpf;
-  int get currentStep;
-  int get totalSteps;
-  String? get cep;
+  double get progress;
+  String? get zipCode;
   String? get address;
   String? get addressNumber;
   String? get addressComplement;
@@ -25,7 +23,7 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   bool get isLoading;
 
   void updateCpf(String cpf);
-  void updateCep(String cep);
+  void updateZipCode(String zipCode);
   void updateAddress(String address);
   void updateAddressNumber(String addressNumber);
   void updateAddressComplement(String addressComplement);
@@ -60,7 +58,7 @@ class RegisterPersonView extends StatelessWidget {
                   const SizedBox(height: 20),
                   LinearProgressIndicator(
                     backgroundColor: AppColors.whiteGrey,
-                    value: ((viewModel.currentStep + 1) / viewModel.totalSteps),
+                    value: viewModel.progress,
                     color: AppColors.green,
                   ),
                   Expanded(
@@ -74,28 +72,20 @@ class RegisterPersonView extends StatelessWidget {
                           initialValue: viewModel.cpf,
                           hintText: l10n.registerPersonTypeCpfInputHint,
                           errorText: viewModel.errorTextField,
-                          inputFormaters: [
-                            MaskTextInputFormatter(
-                              mask: Constants.cpfMask,
-                              filter: {'0': RegExp(r'[0-9]')},
-                            ),
-                          ],
+                          inputFormaters: [MaskFormatters.cpfMask],
                         ),
                         DefaultTextFormField(
-                            onChange: viewModel.updateCep,
-                            initialText: l10n.registerPersonTypeCepClientInputTitle,
-                            initialValue: viewModel.cep,
-                            hintText: l10n.registerPersonCepInputHint,
-                            errorText: viewModel.errorTextField,
-                            inputFormaters: [
-                              MaskTextInputFormatter(mask: Constants.cepMask, filter: {
-                                '0': RegExp(r'[0-9]'),
-                              }),
-                            ]),
+                          onChange: viewModel.updateZipCode,
+                          initialText: l10n.registerPersonTypeZipCodeClientInputTitle,
+                          initialValue: viewModel.zipCode,
+                          hintText: l10n.registerPersonZipCodeInputHint,
+                          errorText: viewModel.errorTextField,
+                          inputFormaters: [MaskFormatters.zipCodeMask],
+                        ),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddress,
                           errorText: viewModel.errorTextField,
-                          initialText: l10n.registerPersonCompleteInfoAddresInputTitle,
+                          initialText: l10n.registerPersonCompleteInfoAddressInputTitle,
                           initialValue: viewModel.address,
                           hintText: l10n.registerPersonAddressInputHint,
                         ),
@@ -130,14 +120,9 @@ class RegisterPersonView extends StatelessWidget {
                         DefaultTextFormField(
                           onChange: viewModel.updatePhoneNumber,
                           errorText: viewModel.errorTextField,
-                          initialText: l10n.registerPersonPhoneClientIputTitle,
+                          initialText: l10n.registerPersonPhoneClientInputTitle,
                           hintText: l10n.registerPersonPhoneNumberInputHint,
-                          inputFormaters: [
-                            MaskTextInputFormatter(
-                              mask: Constants.phoneNumberMask,
-                              filter: {'0': RegExp(r'[0-9]')},
-                            )
-                          ],
+                          inputFormaters: [MaskFormatters.phoneNumberMask],
                         ),
                       ],
                     ),
@@ -164,7 +149,9 @@ class RegisterPersonView extends StatelessWidget {
     if (viewModel.isLoading) {
       return const LoadingButtonPlaceholder();
     }
-    return Text((viewModel.isFinalStep ? l10n.registerPersonFinalizeInputTitle : l10n.registerPersonContinueInputTitle),
-        style: AppFonts.golosTextMedium(16, AppColors.white));
+    return Text(
+      (viewModel.isFinalStep ? l10n.registerPersonFinalizeInputTitle : l10n.registerPersonContinueInputTitle),
+      style: AppFonts.golosTextMedium(16, AppColors.white),
+    );
   }
 }
