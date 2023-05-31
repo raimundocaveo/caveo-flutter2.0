@@ -193,7 +193,7 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     getZipCodeUseCase.execute(
       zipCode: _zipCode,
       success: (zipCode) {
-        _address = '${zipCode.descricao} ${zipCode.bairro}';
+        _address = '${zipCode.description} ${zipCode.neighborhood}';
         _changeLoadingStatus(false);
         _nextStep();
       },
@@ -232,40 +232,45 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     notifyListeners();
   }
 
-  void _validateCpf() => _errorText = _getErrorCpfText();
-
-  void _validateZipCode() => _errorText = _getErrorZipCodeText();
-
-  void _validateAddress() => _errorText = _getErrorAddress();
-
-  void _validateAddressNumber() => _errorText = _getErrorAddressNumber();
-
-  void _validateClientName() => _errorText = _getErrorClientName();
-
-  void _validateClientEmail() => _errorText = _getErrorClientEmail();
-
-  void _validateClientPhone() => _errorText = _getErrorClientPhone();
-
-  String? _getErrorCpfText() => !_cpf.isValidCpf ? l10n.registerPersonInvalidCpfInputError : null;
-
-  String? _getErrorZipCodeText() => _zipCode.isEmpty ? l10n.registerPersonZipCodeInputError : null;
-
-  String? _getErrorAddress() => _address.isEmpty ? l10n.registerPersonAddressInputError : null;
-
-  String? _getErrorAddressNumber() => _addressNumber.isEmpty ? l10n.registerPersonAddressNumberInputError : null;
-
-  String? _getErrorClientName() => _clientName.isEmpty ? l10n.registerPersonNameClientInputError : null;
-
-  String? _getErrorClientEmail() {
-    if (_clientEmail.isEmpty) return l10n.registerPersonFillEmailClientInputError;
-
-    if (!_clientEmail.isEmail) return l10n.registerPersonTypeValidEmailInputError;
+  void _validateCpf() {
+    _errorText = !_cpf.isValidCpf ? l10n.registerPersonInvalidCpfInputError : null;
   }
 
-  String? _getErrorClientPhone() {
-    final phoneNumber = _phoneNumber.removeSpecialCharacters;
-    if (_phoneNumber.isEmpty) return l10n.registerPersonFillClientPhoneInputError;
+  void _validateZipCode() {
+    _errorText = _zipCode.isEmpty ? l10n.registerPersonZipCodeInputError : null;
+  }
 
-    if (!phoneNumber.isPhoneNumber) return l10n.registerPersonTypeValidPhoneInputError;
+  void _validateAddress() {
+    _errorText = _address.isEmpty ? l10n.registerPersonAddressInputError : null;
+  }
+
+  void _validateAddressNumber() {
+    _errorText = _addressNumber.isEmpty ? l10n.registerPersonAddressNumberInputError : null;
+  }
+
+  void _validateClientName() {
+    _errorText = _clientName.isEmpty ? l10n.registerPersonNameClientInputError : null;
+  }
+
+  void _validateClientEmail() {
+    if (_clientEmail.isEmpty) {
+      _errorText = l10n.registerPersonFillEmailClientInputError;
+    } else if (!_clientEmail.isEmail) {
+      _errorText = l10n.registerPersonTypeValidEmailInputError;
+    } else {
+      _errorText = null;
+    }
+  }
+
+  void _validateClientPhone() {
+    final phoneNumber = _phoneNumber.removeSpecialCharacters;
+
+    if (_phoneNumber.isEmpty) {
+      _errorText = l10n.registerPersonFillClientPhoneInputError;
+    } else if (!phoneNumber.isPhoneNumber) {
+      _errorText = l10n.registerPersonTypeValidPhoneInputError;
+    } else {
+      _errorText = null;
+    }
   }
 }

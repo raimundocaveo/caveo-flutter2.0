@@ -1,24 +1,24 @@
 class ZipCode {
   String zipCode;
-  String tipo;
-  String nome;
+  String type;
+  String name;
   String uf;
-  String nomeLocalidade;
-  String codigoIbge;
-  String tipoLogradouro;
-  String nomeLogradouro;
-  String bairro;
-  String descricao;
+  String localName;
+  String ibgeCode;
+  String typeStreet;
+  String streetName;
+  String neighborhood;
+  String description;
 
   ZipCode.fromMap(Map<String, dynamic> map)
       : zipCode = map['cep'],
-        tipo = map['tipo'],
-        nome = map['nome'],
+        type = map['tipo'],
+        name = map['nome'],
         uf = map['uf'],
-        nomeLocalidade = map['nome_localidade'],
-        codigoIbge = map['codigo_ibge'],
-        tipoLogradouro = map['tipo_logradouro'],
-        nomeLogradouro = map['nome_logradouro'],
-        bairro = map['bairro'],
-        descricao = map['descricao'];
+        localName = map['nome_localidade'],
+        ibgeCode = map['codigo_ibge'],
+        typeStreet = map['tipo_logradouro'],
+        streetName = map['nome_logradouro'],
+        neighborhood = map['bairro'],
+        description = map['descricao'];
 }
