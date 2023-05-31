@@ -47,10 +47,11 @@
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_idv
-**/ios/
+**/ios/Flutter/
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
+.flutter-plugins-dependencies 2
 .packages
 .pub-cache/
 .pub/
