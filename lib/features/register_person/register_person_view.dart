@@ -13,8 +13,6 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   String? get errorTextField;
   String? get cpf;
   double get progress;
-  //int get currentStep;
-  //int get totalSteps;
   String? get zipCode;
   String? get address;
   String? get addressNumber;
