@@ -1,24 +1,24 @@
 import '../../api/routes/query_tools_routes.dart';
-import '../../models/cep_query_model.dart';
 import '../../models/server_error.dart';
+import '../../models/zip_code_query_model.dart';
 
 typedef Failure = void Function(ServerError error);
-typedef Success = void Function(CepQueryModel address);
+typedef Success = void Function(ZipCodeQueryModel address);
 
-abstract class CepQueryProtocol {
-  void getAddress({required String cepNumber, Success? success, Failure? failure});
+abstract class ZipCodeQueryProtocol {
+  void getAddress({required String zipCode, Success? success, Failure? failure});
 }
 
-class CepQuery extends CepQueryProtocol {
+class ZipCodeQuery extends ZipCodeQueryProtocol {
   @override
-  void getAddress({required String cepNumber, Success? success, Failure? failure}) {
+  void getAddress({required String zipCode, Success? success, Failure? failure}) {
     final QueryToolsRoutesProtocol routes = QueryToolsRoutes();
 
     routes.getAddress(
-      cepNumber: cepNumber,
+      zipCode: zipCode,
       success: (result) {
         try {
-          final address = CepQueryModel.fromMap(result);
+          final address = ZipCodeQueryModel.fromMap(result);
           success?.call(address);
         } on Error catch (error) {
           failure?.call(error.asInternalError());

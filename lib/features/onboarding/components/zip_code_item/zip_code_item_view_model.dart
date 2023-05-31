@@ -1,23 +1,23 @@
 import 'package:flutter/src/services/text_formatter.dart';
 import 'package:flutter/src/widgets/editable_text.dart';
 
-import 'cep_item_view.dart';
+import 'zip_code_item_view.dart';
 
-abstract class CepItemViewModelDelegate {
-  void changeCepNumber(String cepNumber);
+abstract class ZipCodeItemViewModelDelegate {
+  void updateZipCode(String zipCode);
 }
 
-class CepItemViewModel extends CepItemViewModelProtocol {
+class ZipCodeItemViewModel extends ZipCodeItemViewModelProtocol {
   final String? errorText;
   final TextEditingController textController;
-  final CepItemViewModelDelegate cepItemViewModelDelegate;
+  final ZipCodeItemViewModelDelegate zipCodeItemViewModelDelegate;
   final List<TextInputFormatter> textInputFormatter;
 
-  CepItemViewModel({
+  ZipCodeItemViewModel({
     required this.errorText,
     required this.textController,
     required this.textInputFormatter,
-    required this.cepItemViewModelDelegate,
+    required this.zipCodeItemViewModelDelegate,
   });
 
   @override
@@ -28,7 +28,7 @@ class CepItemViewModel extends CepItemViewModelProtocol {
 
   @override
   void updateAnwser(String anwser) {
-    cepItemViewModelDelegate.changeCepNumber(anwser);
+    zipCodeItemViewModelDelegate.updateZipCode(anwser);
   }
 
   @override

@@ -157,8 +157,9 @@ class Constants {
   static const String switchWidgetKey = 'switch';
   static const String loadingWidgetKey = 'loading';
 
-  static const String cepType = 'cep';
+  static const String zipCodeType = 'cep';
   static const String textType = 'text';
+  static const String numberType = 'number';
   static const String cityType = 'cidade';
   static const String stateType = 'estado';
   static const String districtType = 'bairro';

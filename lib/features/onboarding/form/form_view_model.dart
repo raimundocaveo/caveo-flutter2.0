@@ -4,21 +4,21 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
-import '../../../models/cep_query_model.dart';
+import '../../../models/zip_code_query_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/enums/brazilian_states.dart';
 import '../../../support/extensions/files_extension.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/extensions/string_validations.dart';
-import '../../../support/utils/cep_query.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/document_picker.dart';
+import '../../../support/utils/zip_code_query.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
-import '../components/cep_item/cep_item_view.dart';
-import '../components/cep_item/cep_item_view_model.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/dropdown_item/dropdown_item_view_model.dart';
+import '../components/zip_code_item/zip_code_item_view.dart';
+import '../components/zip_code_item/zip_code_item_view_model.dart';
 import '../models/onboarding_form.dart';
 import '../models/question_form.dart';
 import '../models/step_form.dart';
@@ -27,7 +27,7 @@ import '../use_cases/save_form_use_case.dart';
 import 'form_view_controller.dart';
 
 class FormViewModel extends FormProtocol
-    implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, CepItemViewModelDelegate {
+    implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, ZipCodeItemViewModelDelegate {
   int _stepNumber = 0;
   int _position = 0;
 
@@ -45,10 +45,10 @@ class FormViewModel extends FormProtocol
   String? _buttonLabel;
   String? _erroTextInput;
 
-  TextInputFormatter cepMask = MaskTextInputFormatter(mask: Constants.cepMask, filter: {'0': RegExp(r'[0-9]')});
+  TextInputFormatter zipCodeMask = MaskTextInputFormatter(mask: Constants.cepMask, filter: {'0': RegExp(r'[0-9]')});
 
   late StepForm _currentStep;
-  CepQueryModel? _address;
+  ZipCodeQueryModel? _address;
   QuestionForm? _anwser;
   bool _showDropdown = false;
   List<QuestionForm> filteredAnwser = [];
@@ -57,7 +57,7 @@ class FormViewModel extends FormProtocol
   final Myself profile;
   final Localization l10n;
   final OnboardingForm data;
-  final CepQueryProtocol cepQuery;
+  final ZipCodeQueryProtocol zipCodeQuery;
   final SaveFormUseCaseProtocol saveFormUseCase;
   final SaveFileUseCaseProtocol saveFileUseCase;
   final DocumentPickerProtocol documentPicker;
@@ -73,7 +73,7 @@ class FormViewModel extends FormProtocol
     required this.data,
     required this.l10n,
     required this.profile,
-    required this.cepQuery,
+    required this.zipCodeQuery,
     required this.documentPicker,
     required this.saveFileUseCase,
     required this.saveFormUseCase,
@@ -97,7 +97,7 @@ class FormViewModel extends FormProtocol
   String get kind => _currentStep.kind;
 
   @override
-  bool get isCepField => _currentStep.label.contains(Constants.cepType);
+  bool get isZipCodeField => _currentStep.label.contains(Constants.zipCodeType);
 
   @override
   bool get isLoadingButton => _isLoadingButton;
@@ -125,18 +125,18 @@ class FormViewModel extends FormProtocol
   }
 
   @override
-  CepItemViewModelProtocol get cepItemViewModel {
-    return CepItemViewModel(
+  ZipCodeItemViewModelProtocol get zipCodeItemViewModel {
+    return ZipCodeItemViewModel(
       errorText: _erroTextInput,
-      cepItemViewModelDelegate: this,
+      zipCodeItemViewModelDelegate: this,
       textController: _controllerTextField,
-      textInputFormatter: [cepMask],
+      textInputFormatter: [zipCodeMask],
     );
   }
 
   @override
-  void changeCepNumber(String cepNumber) {
-    updateAnwser(cepNumber);
+  void updateZipCode(String zipCode) {
+    updateAnwser(zipCode);
   }
 
   @override
@@ -155,9 +155,9 @@ class FormViewModel extends FormProtocol
   @override
   void didTapNextFormStep() {
     _groupValue = '';
-    _cepValidate();
+    _zipCodeValidate();
 
-    if (_isDisabledButton || isCepField) return;
+    if (_isDisabledButton || isZipCodeField) return;
 
     _formVerifications();
   }
@@ -286,8 +286,8 @@ class FormViewModel extends FormProtocol
   void _getAddress() {
     _changeLoadingButton(true);
 
-    return cepQuery.getAddress(
-      cepNumber: _anwser?.response ?? '',
+    return zipCodeQuery.getAddress(
+      zipCode: _anwser?.response ?? '',
       success: (address) {
         _address = address;
         _formVerifications();
@@ -301,11 +301,11 @@ class FormViewModel extends FormProtocol
     );
   }
 
-  void _cepValidate() {
-    if (!isCepField) return;
+  void _zipCodeValidate() {
+    if (!isZipCodeField) return;
 
-    final cepNumber = _anwser?.response ?? '';
-    _erroTextInput = cepNumber.cepValidation();
+    final zipCode = _anwser?.response ?? '';
+    _erroTextInput = zipCode.zipCodeValidation();
     notifyListeners();
 
     if (_erroTextInput != null) return;

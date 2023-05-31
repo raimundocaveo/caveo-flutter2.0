@@ -11,7 +11,7 @@ extension StringValidations on String {
     return double.tryParse(this) != null;
   }
 
-  String? cepValidation() {
+  String? zipCodeValidation() {
     final l10n = Localize.instance.l10n;
 
     if (isEmpty) {

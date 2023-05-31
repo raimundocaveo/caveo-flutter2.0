@@ -3,9 +3,9 @@ import 'package:flutter/widgets.dart';
 
 import '../../api/routes/onboarding_routes.dart';
 import '../../shared/models/myself_model.dart';
-import '../../support/utils/cep_query.dart';
 import '../../support/utils/document_picker.dart';
 import '../../support/utils/localize.dart';
+import '../../support/utils/zip_code_query.dart';
 import 'documents_send/document_send_view_controller.dart';
 import 'documents_send/document_send_view_model.dart';
 import 'finished/finished_view_controller.dart';
@@ -62,14 +62,14 @@ class OnboardingFactory {
     final routes = OnboardingRoutes();
     final l10n = Localize.instance.l10n;
 
-    final cepQuery = CepQuery();
+    final zipCodeQuery = ZipCodeQuery();
     final documentPicker = DocumentPicker();
     final saveFormUseCase = SaveFormUseCase(routes: routes);
     final saveFileUseCase = SaveFileUseCase(routes: routes);
 
     final viewModel = FormViewModel(
       l10n: l10n,
-      cepQuery: cepQuery,
+      zipCodeQuery: zipCodeQuery,
       data: formArguments.form,
       documentPicker: documentPicker,
       profile: formArguments.profile,
