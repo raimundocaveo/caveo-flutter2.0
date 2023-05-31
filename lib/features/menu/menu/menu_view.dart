@@ -14,7 +14,7 @@ import '../components/menu_item.dart';
 abstract class MenuViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get hasNotCompany;
-  bool get hasDocumentsCollected;
+  bool get dontHaveDocumentsCollected;
   String get userPhotoUrl;
   String get userName;
   String get crmNumber;
@@ -101,7 +101,7 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                             label: l10n.menuDocumentCollectionLabel,
                             iconPath: Constants.icDocumentEditionPath,
                             onTap: viewModel.didTapSendDocuments,
-                          ).visibility(!viewModel.hasDocumentsCollected),
+                          ).visibility(viewModel.dontHaveDocumentsCollected),
                           MenuItem(
                             label: l10n.menuCadastralStatusLabel,
                             iconPath: Constants.icBuildingPath,
