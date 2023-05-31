@@ -63,7 +63,7 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
   final l10n = Localize.instance.l10n;
 
   final cpfFormatter = MaskTextInputFormatter(mask: Constants.cpfMask, filter: {'0': RegExp(r'[0-9]')});
-  final cepFormatter = MaskTextInputFormatter(mask: Constants.cepMask, filter: {'0': RegExp(r'[0-9]')});
+  final cepFormatter = MaskTextInputFormatter(mask: Constants.zipCodeMask, filter: {'0': RegExp(r'[0-9]')});
   final cnpjFormatter = MaskTextInputFormatter(mask: Constants.cnpjMask, filter: {'0': RegExp(r'[0-9]')});
   final phoneFormatter = MaskTextInputFormatter(mask: Constants.phoneNumberMask, filter: {'0': RegExp(r'[0-9]')});
 
