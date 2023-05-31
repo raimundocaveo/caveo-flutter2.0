@@ -1,4 +1,5 @@
 class Client {
+  final String? opening;
   final String? situation;
   final String? personKind;
   final String? name;
@@ -19,6 +20,7 @@ class Client {
   final String? financialPhone;
 
   Client({
+    this.opening,
     this.situation,
     this.personKind,
     this.name,
@@ -41,6 +43,7 @@ class Client {
 
   Map<String, dynamic> toMap() {
     return {
+      'opening': opening,
       'situation': situation,
       'personKind': personKind,
       'name': name,

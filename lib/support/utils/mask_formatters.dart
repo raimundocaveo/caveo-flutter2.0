@@ -17,4 +17,9 @@ class MaskFormatters {
     mask: Constants.phoneNumberMask,
     filter: {'0': RegExp(r'[0-9]')},
   );
+
+  static MaskTextInputFormatter cnpjFormatter = MaskTextInputFormatter(
+    mask: Constants.cnpjMask,
+    filter: {'0': RegExp(r'[0-9]')},
+  );
 }

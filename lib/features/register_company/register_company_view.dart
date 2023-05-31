@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
+import '../../shared/components/detail_row.dart';
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/components/default_text_form_field.dart';
 import '../../support/components/loading_button_placeholder.dart';
@@ -8,10 +8,10 @@ import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
+import '../../support/utils/mask_formatters.dart';
 
 abstract class RegisterCompanyViewModelProtocol with ChangeNotifier {
   PageController get pageController;
-  int get currentStep;
 
   String? get cnpj;
   String? get address;
@@ -19,8 +19,8 @@ abstract class RegisterCompanyViewModelProtocol with ChangeNotifier {
   String? get addressComplement;
   String? get financialContact;
   String? get financialEmail;
+  double get progress;
 
-  int get totalSteps;
   bool get isLoading;
   bool get isFinalStep;
 
@@ -62,8 +62,9 @@ class RegisterCompanyView extends StatelessWidget {
                 children: [
                   const SizedBox(height: 20),
                   LinearProgressIndicator(
+                    minHeight: 2,
                     backgroundColor: AppColors.whiteGrey,
-                    value: ((viewModel.currentStep + 1) / viewModel.totalSteps),
+                    value: viewModel.progress,
                     color: AppColors.green,
                   ),
                   Expanded(
@@ -77,22 +78,43 @@ class RegisterCompanyView extends StatelessWidget {
                           initialValue: viewModel.cnpj,
                           hintText: 'Digite o CNPJ',
                           errorText: viewModel.errorTextField,
-                          inputFormaters: [
-                            MaskTextInputFormatter(
-                              mask: Constants.cnpjMask,
-                              filter: {'0': RegExp(r'[0-9]')},
-                            ),
-                          ],
+                          inputFormaters: [MaskFormatters.cnpjFormatter],
                         ),
-                        Container(
-                          color: AppColors.lightRed,
-                          height: 50,
-                          width: 50,
+                        ListView(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20, bottom: 24),
+                              child: Text(
+                                'Confirme os dados',
+                                style: AppFonts.golosTextSemiBold(16, AppColors.black),
+                              ),
+                            ),
+                            const DetailRow(
+                              title: 'CLEANOI - HIGIENIZACAO E LIMPEZA',
+                              body: 'MARCOS MENDES LELIS JUNIOR',
+                              iconPath: Constants.icCompanyPath,
+                            ),
+                            const DetailRow(
+                              title: 'Atividade',
+                              body: 'Não informada',
+                              iconPath: Constants.icCompanyActivityPath,
+                            ),
+                            const DetailRow(
+                              title: 'Endereço',
+                              body: 'AV. Pedro Celestino...',
+                              iconPath: Constants.icLocalPath,
+                            ),
+                            const DetailRow(
+                              title: 'Situação',
+                              body: 'Ativo',
+                              iconPath: Constants.icSituationPath,
+                            )
+                          ],
                         ),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddress,
                           errorText: viewModel.errorTextField,
-                          initialText: l10n.registerPersonCompleteInfoAddresInputTitle,
+                          initialText: l10n.registerPersonCompleteInfoAddressInputTitle,
                           initialValue: viewModel.address,
                           hintText: l10n.registerPersonAddressInputHint,
                         ),
@@ -129,12 +151,7 @@ class RegisterCompanyView extends StatelessWidget {
                           errorText: viewModel.errorTextField,
                           initialText: 'Qual o telefone do contato financeiro?',
                           hintText: l10n.registerPersonPhoneNumberInputHint,
-                          inputFormaters: [
-                            MaskTextInputFormatter(
-                              mask: Constants.phoneNumberMask,
-                              filter: {'0': RegExp(r'[0-9]')},
-                            )
-                          ],
+                          inputFormaters: [MaskFormatters.phoneNumberMask],
                         ),
                       ],
                     ),
@@ -164,10 +181,4 @@ class RegisterCompanyView extends StatelessWidget {
     return Text((viewModel.isFinalStep ? l10n.registerPersonFinalizeInputTitle : l10n.registerPersonContinueInputTitle),
         style: AppFonts.golosTextMedium(16, AppColors.white));
   }
-
-  // @override
-  // Widget build(BuildContext context) {
-  //   // TODO: implement build
-  //   return Container();
-  // }
 }
