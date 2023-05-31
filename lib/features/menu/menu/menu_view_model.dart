@@ -41,9 +41,7 @@ class MenuViewModel extends MenuProtocol {
 
   @override
   bool get dontHaveDocumentsCollected {
-    if (kDebugMode) return false;
-
-    return _profile.documentsCollected ?? false;
+    return kDebugMode || !(_profile.documentsCollected ?? false);
   }
 
   @override
