@@ -46,7 +46,8 @@
 
 # Flutter/Dart/Pub related
 **/doc/api/
-**/ios/Flutter/.last_build_id
+**/ios/Flutter/.last_build_idv
+**/ios/
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
