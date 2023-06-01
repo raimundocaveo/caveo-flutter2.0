@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/fatura_model.dart';
+import '../../../support/extensions/double_formatter.dart';
 import '../models/args_invoice_date.dart';
 import 'invoice_date_view_controller.dart';
 
@@ -58,4 +59,17 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
       changeStatus(DateMode.future);
     }
   }
+
+  @override
+  String get clientName => argumentsInvoiceDate.invoice.client?.name ?? '';
+
+  @override
+  String get invoiceAmount {
+    final amount = argumentsInvoiceDate.invoice.total ?? 0.0;
+
+    return amount.toMoney();
+  }
+
+  @override
+  bool get isDisabledButton => false;
 }
