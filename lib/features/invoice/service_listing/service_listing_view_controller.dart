@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/fatura_model.dart';
-import '../../../shared/screens/forms/fatura/fatura_valor_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
+import '../invoice_factory.dart';
 import 'service_listing_view.dart';
 
 abstract class ServiceListingProtocol extends ServiceListingViewModelProtocol {
@@ -39,11 +39,7 @@ class _ServiceListingViewControllerState extends State<ServiceListingViewControl
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.onTapNextStep = (invoice) {
-      Navigator.push(context, MaterialPageRoute(
-        builder: (_) {
-          return FaturaValorForm(fatura: invoice);
-        },
-      ));
+      Navigator.pushNamed(context, InvoiceFactory.invoiceAmountRoute, arguments: invoice);
     };
 
     widget.viewModel.onFailureGetServices = (error) {

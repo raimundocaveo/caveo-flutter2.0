@@ -24,4 +24,12 @@ extension StringFormatter on String {
 
     return letter;
   }
+
+  double toDoubleMoney() {
+    final regex = RegExp(r'[R$]');
+    var valueWithout = replaceAll(regex, '');
+    valueWithout = valueWithout.replaceAll('.', '').replaceAll(',', '.');
+
+    return double.parse(valueWithout);
+  }
 }
