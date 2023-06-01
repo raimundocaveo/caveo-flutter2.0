@@ -18,7 +18,7 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
       path: '/coleta-de-documentos/formulario',
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
+    _provider.requestV3(endpoint: endpoint, success: success, failure: failure);
   }
 
   @override
@@ -29,7 +29,7 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
       data: {'form': form},
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
+    _provider.requestV3(endpoint: endpoint, success: success, failure: failure);
   }
 
   @override
@@ -39,7 +39,7 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
       path: '/coleta-de-documentos',
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
+    _provider.requestV3(endpoint: endpoint, success: success, failure: failure);
   }
 
   @override
@@ -53,6 +53,6 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
       },
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
+    _provider.requestV3(endpoint: endpoint, success: success, failure: failure);
   }
 }

@@ -89,4 +89,22 @@ class DocumentSendViewModel extends DocumentSendProtocol {
     _isLoadingCurrentForm = isLoading;
     notifyListeners();
   }
+
+  @override
+  String get labelButton {
+    if (profile.businessProfile == BusinessProfile.companyOpening) {
+      return 'Inicar abertura de empresa';
+    }
+
+    return 'Trocar de contabilidade';
+  }
+
+  @override
+  String get message {
+    if (profile.businessProfile == BusinessProfile.companyOpening) {
+      return 'Verificamos que você deseja abrir sua empresa e para iniciar esse processo precisamos de algumas informações.';
+    }
+
+    return 'Verificamos que você deseja trocar de contabilidade e para facilitar esse processo precisamos de algumas informações.';
+  }
 }

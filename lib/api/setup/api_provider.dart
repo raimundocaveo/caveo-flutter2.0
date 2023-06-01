@@ -44,6 +44,27 @@ class ApiProvider {
     }
   }
 
+  Future<void> requestV3({
+    required Endpoint endpoint,
+    ResponseType? responseType,
+    Success? success,
+    Failure? failure,
+  }) async {
+    _dio.options.method = endpoint.method.name;
+    _dio.options.headers = await ApiHost.sessionHeaders;
+    _dio.options.queryParameters = endpoint.queryParameters ?? {};
+    _dio.options.baseUrl = '${ApiHost.baseURL}/v3';
+    _dio.options.contentType = endpoint.contentType ?? ContentType.json.value;
+    _dio.options.responseType = responseType ?? ResponseType.json;
+
+    try {
+      final response = await _dio.request(endpoint.path, data: endpoint.data);
+      success?.call(response.data);
+    } on DioError catch (error) {
+      failure?.call(error);
+    }
+  }
+
   Future<void> get({
     required String url,
     Success? success,

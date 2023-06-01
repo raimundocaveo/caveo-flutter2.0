@@ -2,6 +2,12 @@
 import 'empresa_model.dart';
 import 'model.dart';
 
+enum BusinessProfile {
+  accountingExchange,
+  companyOpening,
+  unknown;
+}
+
 class Myself extends Model {
   String? userId;
   String? name;
@@ -18,6 +24,7 @@ class Myself extends Model {
   String? balanceOfTheMonthPdf;
   String? urlPdfCadastralStatus;
   String? statusSubscriptions;
+  BusinessProfile? businessProfile;
 
   Myself({
     this.name,
@@ -48,6 +55,7 @@ class Myself extends Model {
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     acceptedTermsOfUse = json['acceptedTermsOfUse'];
     statusSubscriptions = json['subscriptions'].first['status'];
+    businessProfile = BusinessProfile.values[json['businessProfile'].isEmpty ? 2 : int.parse(json['businessProfile'])];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
   }
 

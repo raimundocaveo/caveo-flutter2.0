@@ -127,7 +127,7 @@
   "onboardingThirdTitleLabel" : "Bem-vindo ao Caveo",
   "onboardingThirdDescriptionLabel" : "Agora você pode ter toda sua contabilidade na palma da sua mão.",
 
-  "helloSendDocumentLabel": "Olá {name} ",
+  "helloSendDocumentLabel": "Olá, Dr.(a) {name}!",
   "@helloSendDocumentLabel": {
     "placeholders": {      
       "name": {}
@@ -380,6 +380,7 @@
   "invoiceAmountDigitAmountInputHint" : "Digite aqui o valor",
   "invoiceAmountCurrencyInputHint" : "R$ x.xxx,xx",
   "invoiceAmountContinueInputTitle" : "Continuar",
+
 
   "selectHospitalClientListLabel" : "Lista de clientes",
   "selectHospitalSkipInputTitle" : "Pular",
