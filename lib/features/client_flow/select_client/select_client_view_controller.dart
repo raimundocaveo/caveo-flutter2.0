@@ -4,8 +4,8 @@ import '../../../shared/models/cliente_model.dart';
 import '../../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
+import '../../register_person/di/register_person_factory.dart';
 import '../client_details/client_details_view_controller.dart';
-import '../client_flow_factory.dart';
 import 'select_client_view.dart';
 
 abstract class SelectClientProtocol extends SelectClientViewModelProtocol {
@@ -80,12 +80,17 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
 
     widget.viewModel.onTapAddClient = (isLegalPerson) {
       if (isLegalPerson) {
-        Navigator.pushNamed(context, ClientFlowFactory.selectHospitalRoute).then((hasNewData) {
-          widget.viewModel.getAllClients();
+        //TODO: Implementar a nova navegação para pessoa jurídica(usar a antiga até lá)
+        Navigator.pushNamed(context, ClienteForm.route, arguments: isLegalPerson).then((hasNewData) {
+          if (hasNewData == null) return;
+
+          if (hasNewData as bool) widget.viewModel.getAllClients();
         });
       } else {
-        Navigator.pushNamed(context, ClienteForm.route, arguments: isLegalPerson).then((hasNewData) {
-          widget.viewModel.getAllClients();
+        Navigator.pushNamed(context, RegisterPersonFactory.route).then((hasNewData) {
+          if (hasNewData == null) return;
+
+          if (hasNewData as bool) widget.viewModel.getAllClients();
         });
       }
     };

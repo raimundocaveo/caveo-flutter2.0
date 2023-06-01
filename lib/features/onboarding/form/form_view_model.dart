@@ -45,7 +45,7 @@ class FormViewModel extends FormProtocol
   String? _buttonLabel;
   String? _erroTextInput;
 
-  TextInputFormatter zipCodeMask = MaskTextInputFormatter(mask: Constants.cepMask, filter: {'0': RegExp(r'[0-9]')});
+  TextInputFormatter zipCodeMask = MaskTextInputFormatter(mask: Constants.zipCodeMask, filter: {'0': RegExp(r'[0-9]')});
 
   late StepForm _currentStep;
   ZipCodeQueryModel? _address;
