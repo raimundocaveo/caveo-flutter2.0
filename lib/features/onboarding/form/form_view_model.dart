@@ -463,11 +463,7 @@ class FormViewModel extends FormProtocol
   }
 
   void _changeFormButton(String anwser) {
-    if (anwser.isEmpty) {
-      _isDisabledButton = true;
-    } else {
-      _isDisabledButton = false;
-    }
+    _isDisabledButton = anwser.isEmpty;
     notifyListeners();
   }
 

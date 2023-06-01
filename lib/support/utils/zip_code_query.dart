@@ -10,10 +10,12 @@ abstract class ZipCodeQueryProtocol {
 }
 
 class ZipCodeQuery extends ZipCodeQueryProtocol {
+  final QueryToolsRoutesProtocol routes;
+
+  ZipCodeQuery({required this.routes});
+
   @override
   void getAddress({required String zipCode, Success? success, Failure? failure}) {
-    final QueryToolsRoutesProtocol routes = QueryToolsRoutes();
-
     routes.getAddress(
       zipCode: zipCode,
       success: (result) {
