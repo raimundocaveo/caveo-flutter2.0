@@ -26,6 +26,7 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   @override
   void updateInvoiceAmount(String amount) {
     _invoiceAmount = amount.toDoubleMoney();
+    notifyListeners();
   }
 
   @override
@@ -37,4 +38,7 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
       _invoiceAmount += service.valorServico ?? 0.0;
     }
   }
+
+  @override
+  bool get isDisabledButton => _invoiceAmount == 0;
 }

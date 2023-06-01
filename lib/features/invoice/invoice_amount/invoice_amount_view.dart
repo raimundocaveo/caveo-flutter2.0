@@ -12,6 +12,7 @@ import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
 
 abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
+  bool get isDisabledButton;
   String get clientName;
   String get invoiceAmount;
 
@@ -88,12 +89,18 @@ class InvoiceAmountView extends StatelessWidget {
               ),
               const Spacer(),
               SafeArea(
-                child: RoundedButton(
-                  flat: true,
-                  flatColor: AppColors.green,
-                  flatBorderColor: AppColors.green,
-                  onPressed: viewModel.didTapNextStep,
-                  label: l10n.invoiceAmountContinueInputTitle,
+                child: AnimatedBuilder(
+                  animation: viewModel,
+                  builder: (_, __) {
+                    return RoundedButton(
+                      flat: true,
+                      flatColor: AppColors.green,
+                      flatBorderColor: AppColors.green,
+                      disabled: viewModel.isDisabledButton,
+                      onPressed: viewModel.didTapNextStep,
+                      label: l10n.invoiceAmountContinueInputTitle,
+                    );
+                  },
                 ),
               ),
               const SizedBox(height: 20),
