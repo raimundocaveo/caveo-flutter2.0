@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../models/tax.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/components/default_scroll_view.dart';
 import '../../../support/components/month_selector.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -69,82 +70,79 @@ class MonthTaxesView extends StatelessWidget {
       ),
       body: RefreshIndicator(
         onRefresh: viewModel.onRefresh,
-        child: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              child: AnimatedBuilder(
-                animation: viewModel,
-                builder: (_, __) {
-                  if (viewModel.isLoading) return const LoadingPlaceholder();
+        child: DefaultScrollView(
+          hasScrollBody: true,
+          child: AnimatedBuilder(
+            animation: viewModel,
+            builder: (_, __) {
+              if (viewModel.isLoading) return const LoadingPlaceholder();
 
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 20),
+                    Text(
+                      l10n.monthTaxesTotalTaxesLabel,
+                      style: AppFonts.golosTextRegular(12, AppColors.lightGrey02),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      viewModel.totalTaxes,
+                      style: AppFonts.golosTextSemiBold(28, AppColors.black),
+                    ),
+                    const SizedBox(height: 32),
+                    Row(
                       children: [
-                        const SizedBox(height: 20),
-                        Text(
-                          l10n.monthTaxesTotalTaxesLabel,
-                          style: AppFonts.golosTextRegular(12, AppColors.lightGrey02),
+                        RowCardItem(
+                          accentColor: accentColor,
+                          onTap: viewModel.didTapPaid,
+                          iconPath: Constants.icPaperMoneyPath,
+                          title: l10n.monthTaxesPaidLabel,
+                          value: viewModel.totalPaidTaxes,
+                          colorValue: AppColors.green,
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          viewModel.totalTaxes,
-                          style: AppFonts.golosTextSemiBold(28, AppColors.black),
+                        const SizedBox(width: 20),
+                        RowCardItem(
+                          accentColor: accentColor,
+                          onTap: viewModel.didTapPending,
+                          title: l10n.monthTaxesOpenedLabel,
+                          value: viewModel.totalPendingTaxes,
+                          iconPath: Constants.icDocumentPath,
+                          colorValue: AppColors.yellow,
                         ),
-                        const SizedBox(height: 32),
-                        Row(
-                          children: [
-                            RowCardItem(
-                              accentColor: accentColor,
-                              onTap: viewModel.didTapPaid,
-                              iconPath: Constants.icPaperMoneyPath,
-                              title: l10n.monthTaxesPaidLabel,
-                              value: viewModel.totalPaidTaxes,
-                              colorValue: AppColors.green,
-                            ),
-                            const SizedBox(width: 20),
-                            RowCardItem(
-                              accentColor: accentColor,
-                              onTap: viewModel.didTapPending,
-                              title: l10n.monthTaxesOpenedLabel,
-                              value: viewModel.totalPendingTaxes,
-                              iconPath: Constants.icDocumentPath,
-                              colorValue: AppColors.yellow,
-                            ),
-                            const SizedBox(width: 20),
-                            RowCardItem(
-                              accentColor: accentColor,
-                              onTap: viewModel.didTapWaiting,
-                              title: l10n.monthTaxesWaitingLabel,
-                              value: viewModel.totalWaitingTaxes,
-                              iconPath: Constants.icExpensesPath,
-                              colorValue: AppColors.baseBlue02,
-                            )
-                          ],
-                        ),
-                        const SizedBox(height: 32),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            viewModel.taxListTitle,
-                            style: AppFonts.golosTextSemiBold(12, AppColors.black),
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-                        Expanded(child: _taxesListWidget),
-                        const SizedBox(height: 16),
-                        _buttonTaxAction.visibility(
-                          viewModel.verifyCurrentStatus(TaxStatus.pending),
-                        ),
-                        const SizedBox(height: 24),
+                        const SizedBox(width: 20),
+                        RowCardItem(
+                          accentColor: accentColor,
+                          onTap: viewModel.didTapWaiting,
+                          title: l10n.monthTaxesWaitingLabel,
+                          value: viewModel.totalWaitingTaxes,
+                          iconPath: Constants.icExpensesPath,
+                          colorValue: AppColors.baseBlue02,
+                        )
                       ],
                     ),
-                  );
-                },
-              ),
-            ),
-          ],
+                    const SizedBox(height: 32),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        viewModel.taxListTitle,
+                        style: AppFonts.golosTextSemiBold(12, AppColors.black),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    Expanded(child: _taxesListWidget),
+                    const SizedBox(height: 16),
+                    _buttonTaxAction.visibility(
+                      viewModel.verifyCurrentStatus(TaxStatus.pending),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../api/routes/onboarding_routes.dart';
+import '../../api/routes/query_tools_routes.dart';
 import '../../shared/models/myself_model.dart';
 import '../../support/utils/document_picker.dart';
 import '../../support/utils/localize.dart';
@@ -59,13 +60,14 @@ class OnboardingFactory {
   }
 
   static StatefulWidget form({required FormArguments formArguments}) {
-    final routes = OnboardingRoutes();
     final l10n = Localize.instance.l10n;
+    final routes = OnboardingRoutes();
+    final queryToolsRoutes = QueryToolsRoutes();
 
-    final zipCodeQuery = ZipCodeQuery();
     final documentPicker = DocumentPicker();
     final saveFormUseCase = SaveFormUseCase(routes: routes);
     final saveFileUseCase = SaveFileUseCase(routes: routes);
+    final zipCodeQuery = ZipCodeQuery(routes: queryToolsRoutes);
 
     final viewModel = FormViewModel(
       l10n: l10n,

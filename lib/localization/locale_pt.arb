@@ -401,6 +401,41 @@
   "signInRecoveryPasswordLabel":"Recuperar Senha",
   "signInTypeYourEmailLabel":"Digite seu email",
   "signInInvalidEmaiTitleError":"Email inválido",
-  "signInTypeEmailInputTitle":"Digite o email"
+  "signInTypeEmailInputTitle":"Digite o email",
+
+  "registerPersonPhysicalPersonInputTitle":"Cadastre seu cliente pessoa física",
+  "registerPersonTypeZipCodeClientInputTitle":"Digite o Cep do cliente",
+  "registerPersonCompleteInfoAddressInputTitle":"Complete os dados do endereço",
+  "registerPersonTypeNumberInputTitle":"Digite o número",
+  "registerPersonTypeComplementInputTitle":"Digite o complemento (Opcional)",
+  "registerPersonNameClientInputTitle":"Qual o nome do cliente?",
+  "registerPersonEmailClientInputTitle":"Qual o email do cliente?",
+  "registerPersonPhoneClientInputTitle":"Qual o telefone do cliente?",
+  "registerPersonTypeCpfInputHint":"Digite o CPF",
+  "registerPersonInvalidCpfInputError":"CPF inválido",
+  "registerPersonZipCodeInputHint":"CEP",
+  "registerPersonZipCodeInputError":"Informe um CEP",
+  "registerPersonAddressInputHint":"Endereço",
+  "registerPersonAddressInputError":"Preencha o campo endereço",
+  "registerPersonAddressNumberInputHint":"Número",
+  "registerPersonAddressNumberInputError":"Preencha o número do endereço",
+  "registerPersonAddressComplementInputHint":"Complemento",
+  "registerPersonClientNameInputHint":"Nome",
+  "registerPersonNameClientInputError":"Preencha o nome do cliente",
+  "registerPersonEmailInputHint":"Email",
+  "registerPersonFillEmailClientInputError":"Preencha o email do cliente",
+  "registerPersonTypeValidEmailInputError":"Digite um email válido",
+  "registerPersonPhoneNumberInputHint":"Telefone",
+  "registerPersonFillClientPhoneInputError":"Preencha o telefone do cliente",
+  "registerPersonTypeValidPhoneInputError":"Digite um telefone válido",
+  
+  "registerPersonRegisterTitle":"Cadastro",
+  "registerPersonLeftRegisterLabel":"Sair do cadastro",
+  "registerPersonLeftRegisterWithoutSaveLabel":"Deseja sair sem salvar as informações?",
+  "registerPersonFinalizeInputTitle":"Finalizar",
+  "registerPersonContinueInputTitle":"Continuar",
+  "registerPersonClientCreatedMessage":"Cliente criado com sucesso!"
+  
+
 
   }
