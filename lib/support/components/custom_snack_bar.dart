@@ -13,8 +13,8 @@ class CustomSnackBar extends StatelessWidget {
       height: 30,
       child: Row(
         children: [
-          const Stack(
-            children: [
+          Stack(
+            children: const [
               Icon(Icons.circle, color: AppColors.white),
               Icon(Icons.check_circle, color: AppColors.green),
             ],

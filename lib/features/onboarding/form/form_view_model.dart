@@ -1,15 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
+import '../../../models/zip_code_query_model.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../support/enums/brazilian_states.dart';
 import '../../../support/extensions/files_extension.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../../support/extensions/string_validations.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/document_picker.dart';
+import '../../../support/utils/zip_code_query.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/dropdown_item/dropdown_item_view_model.dart';
+import '../components/zip_code_item/zip_code_item_view.dart';
+import '../components/zip_code_item/zip_code_item_view_model.dart';
 import '../models/onboarding_form.dart';
 import '../models/question_form.dart';
 import '../models/step_form.dart';
@@ -17,22 +26,29 @@ import '../use_cases/save_file_use_case.dart';
 import '../use_cases/save_form_use_case.dart';
 import 'form_view_controller.dart';
 
-class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate {
+class FormViewModel extends FormProtocol
+    implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, ZipCodeItemViewModelDelegate {
   int _stepNumber = 0;
   int _position = 0;
 
   bool _isDisabledButton = true;
   bool _isLoadingUploadFile = false;
+  bool _isLoadingButton = false;
+
   bool _sendFile = false;
 
   String? nextQuestion;
   String? lastQuestion;
-  String lastId = '';
+  String _lastId = '';
   String? previousQuestion;
   String _groupValue = 'não';
   String? _buttonLabel;
+  String? _erroTextInput;
+
+  TextInputFormatter zipCodeMask = MaskTextInputFormatter(mask: Constants.zipCodeMask, filter: {'0': RegExp(r'[0-9]')});
 
   late StepForm _currentStep;
+  ZipCodeQueryModel? _address;
   QuestionForm? _anwser;
   bool _showDropdown = false;
   List<QuestionForm> filteredAnwser = [];
@@ -40,8 +56,8 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
   final Myself profile;
   final Localization l10n;
-
   final OnboardingForm data;
+  final ZipCodeQueryProtocol zipCodeQuery;
   final SaveFormUseCaseProtocol saveFormUseCase;
   final SaveFileUseCaseProtocol saveFileUseCase;
   final DocumentPickerProtocol documentPicker;
@@ -57,6 +73,7 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
     required this.data,
     required this.l10n,
     required this.profile,
+    required this.zipCodeQuery,
     required this.documentPicker,
     required this.saveFileUseCase,
     required this.saveFormUseCase,
@@ -78,6 +95,12 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
   @override
   String get kind => _currentStep.kind;
+
+  @override
+  bool get isZipCodeField => _currentStep.label.contains(Constants.zipCodeType);
+
+  @override
+  bool get isLoadingButton => _isLoadingButton;
 
   @override
   AnswerInputViewModelProtocol get answerInputViewModel {
@@ -102,75 +125,41 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   }
 
   @override
+  ZipCodeItemViewModelProtocol get zipCodeItemViewModel {
+    return ZipCodeItemViewModel(
+      errorText: _erroTextInput,
+      zipCodeItemViewModelDelegate: this,
+      textController: _controllerTextField,
+      textInputFormatter: [zipCodeMask],
+    );
+  }
+
+  @override
+  void updateZipCode(String zipCode) {
+    updateAnwser(zipCode);
+  }
+
+  @override
   void formSetup() {
     final question = data.currentQuestion ?? '';
-    lastId = _firstStepForm.id;
+    _lastId = _firstStepForm.id;
 
     if (question.isNotEmpty) {
       _currentStep = data.form.firstWhere((element) => element.id == data.currentQuestion);
-      lastId = _currentStep.previous ?? '';
+      _lastId = _currentStep.previous ?? '';
     } else {
       _currentStep = _firstStepForm;
     }
   }
 
-  void _saveForm() {
-    saveFormUseCase.execute(
-      form: data.toJson(),
-      success: () {},
-      failure: (error) {},
-    );
-  }
-
   @override
   void didTapNextFormStep() {
     _groupValue = '';
-    if (!_isDisabledButton) {
-      if (_currentStep.kind == _multipleChoiceType || _currentStep.kind == _dropdownType) {
-        final label = _currentStep.answer[_position].label;
+    _zipCodeValidate();
 
-        _currentStep.answer[_position].response = label;
-      }
+    if (_isDisabledButton || isZipCodeField) return;
 
-      nextQuestion = _anwser?.next ?? data.form.first.answer.first.next;
-
-      if (nextQuestion == _finalAddress) {
-        data.currentQuestion = _finalAddress;
-        _saveForm();
-        onTapCloseForm?.call(_currentStep.feedback ?? '');
-        return;
-      }
-
-      _currentStep = data.form.firstWhere((element) => element.id == nextQuestion);
-
-      _currentStep.previous = lastId;
-      lastId = _currentStep.id;
-      data.currentQuestion = nextQuestion;
-
-      _saveForm();
-
-      _isDisabledButton = true;
-
-      if (_currentStep.kind == _passwordType) {
-        updateAnwser('');
-      }
-
-      if (_currentStep.kind == _crmType) {
-        _controllerTextField.text = profile.crm ?? '';
-        updateAnwser(profile.crm);
-      } else {
-        _controllerTextField.clear();
-      }
-
-      if (_currentStep.kind == _dropdownType) {
-        dropdownFilter('');
-      }
-
-      _stepNumber++;
-      _sendFile = false;
-
-      notifyListeners();
-    }
+    _formVerifications();
   }
 
   @override
@@ -178,17 +167,17 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
     const fisrtQuestionId = 'question_2';
     const secondQuestionId = 'question_3';
 
-    lastId = _currentStep.previous ?? '';
-    if (lastId.isEmpty) {
-      lastId = fisrtQuestionId;
+    _lastId = _currentStep.previous ?? '';
+    if (_lastId.isEmpty) {
+      _lastId = fisrtQuestionId;
     }
-    if (lastId == fisrtQuestionId && _currentStep.id != secondQuestionId) {
+    if (_lastId == fisrtQuestionId && _currentStep.id != secondQuestionId) {
       onTapPreviousForm?.call();
     } else {
-      lastId = _currentStep.previous ?? '';
+      _lastId = _currentStep.previous ?? '';
       _isDisabledButton = true;
 
-      _currentStep = data.form.firstWhere((element) => element.id == lastId);
+      _currentStep = data.form.firstWhere((element) => element.id == _lastId);
       _controllerTextField.text = _currentStep.answer[0].response;
 
       _stepNumber--;
@@ -199,12 +188,10 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
   @override
   void updateAnwser(String? anwser) {
     if (_currentStep.kind != _multipleChoiceType) {
-      _currentStep.answer[0].response = anwser ?? '';
-      _anwser = _currentStep.answer[0];
+      _currentStep.answer.first.response = anwser ?? '';
+      _anwser = _currentStep.answer.first;
     }
-
-    _isDisabledButton = false;
-    notifyListeners();
+    _changeFormButton(anwser ?? '');
   }
 
   @override
@@ -286,9 +273,145 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
         _changeLoadingUpload(false);
       },
       failure: (error) {
-        // TODO : Implementar caso de falha ao salvar formulario
+        onFailure?.call(error.description);
       },
     );
+  }
+
+  void _saveForm() {
+    _isDisabledButton = true;
+    saveFormUseCase.execute(form: data.toJson());
+  }
+
+  void _getAddress() {
+    _changeLoadingButton(true);
+
+    return zipCodeQuery.getAddress(
+      zipCode: _anwser?.response ?? '',
+      success: (address) {
+        _address = address;
+        _formVerifications();
+        _changeLoadingButton(false);
+      },
+      failure: (error) {
+        _address = null;
+        _formVerifications();
+        _changeLoadingButton(false);
+      },
+    );
+  }
+
+  void _zipCodeValidate() {
+    if (!isZipCodeField) return;
+
+    final zipCode = _anwser?.response ?? '';
+    _erroTextInput = zipCode.zipCodeValidation();
+    notifyListeners();
+
+    if (_erroTextInput != null) return;
+    _getAddress();
+  }
+
+  void _stateFieldFilling() {
+    if (_currentStep.kind != _dropdownType) return;
+
+    if (_currentStep.label.contains(Constants.stateType)) {
+      final state = BrazilianStates.getState.firstWhere(_predicateStateMatch);
+
+      changeState(state.stateName);
+    }
+  }
+
+  bool _predicateStateMatch(BrazilianStates state) {
+    return state.stateAcronym == _address?.uf;
+  }
+
+  void _fillingAddressTextInput() {
+    if (_address == null) return;
+
+    _stateFieldFilling();
+
+    if (_currentStep.kind != Constants.textType) return;
+
+    final inputFormType = _currentStep.label;
+    if (inputFormType.contains(Constants.cityType)) {
+      _updateAddressFields(_address?.city);
+    } else if (inputFormType.contains(Constants.districtType)) {
+      _updateAddressFields(_address?.district);
+    } else if (inputFormType.contains(Constants.streetType)) {
+      _updateAddressFields(_address?.addressName);
+    }
+  }
+
+  void _updateAddressFields(String? answer) {
+    updateAnwser(answer);
+    _controllerTextField.text = answer ?? '';
+  }
+
+  void _formVerifications() {
+    if (_currentStep.kind == _multipleChoiceType || _currentStep.kind == _dropdownType) {
+      final label = _currentStep.answer[_position].label;
+
+      _currentStep.answer[_position].response = label;
+    }
+    nextQuestion = _anwser?.next ?? _firstStepForm.answer.first.next;
+
+    _checkFormClose();
+    _changeCurrentFormStep();
+
+    _saveForm();
+    _fillingPasswordTextInput();
+    _fillingCrmTextInput();
+    _fillingDropdownMenu();
+
+    _stepNumber++;
+    _sendFile = false;
+    notifyListeners();
+
+    _fillingAddressTextInput();
+  }
+
+  void _changeCurrentFormStep() {
+    _currentStep = data.form.firstWhere(_predicateSameQuestion);
+    _currentStep.previous = _lastId;
+    _lastId = _currentStep.id;
+    data.currentQuestion = nextQuestion;
+  }
+
+  bool _predicateSameQuestion(StepForm stepForm) {
+    return stepForm.id == nextQuestion;
+  }
+
+  void _checkFormClose() {
+    if (nextQuestion != _finalAddress) return;
+
+    data.currentQuestion = _finalAddress;
+    _saveForm();
+
+    onTapCloseForm?.call(_currentStep.feedback ?? '');
+  }
+
+  void _fillingCrmTextInput() {
+    if (_currentStep.kind == _crmType) {
+      _controllerTextField.text = profile.crm ?? '';
+      updateAnwser(profile.crm);
+    } else {
+      _controllerTextField.clear();
+    }
+  }
+
+  void _fillingPasswordTextInput() {
+    if (_currentStep.kind != _passwordType) return;
+
+    updateAnwser('');
+    _isDisabledButton = false;
+    notifyListeners();
+  }
+
+  void _fillingDropdownMenu() {
+    if (_currentStep.kind != _dropdownType) return;
+
+    dropdownFilter('');
   }
 
   @override
@@ -302,7 +425,7 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
             _changeLoadingUpload(true);
           },
           failure: (error) {
-            //TODO : Implementar caso de falha ao obter arquivo
+            onFailure?.call(error);
           },
         );
         break;
@@ -314,7 +437,7 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
             _changeLoadingUpload(true);
           },
           failure: (error) {
-            //TODO : Implementar caso de falha ao obter arquivo
+            onFailure?.call(error);
           },
         );
         break;
@@ -325,7 +448,7 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
             _changeLoadingUpload(true);
           },
           failure: (error) {
-            //TODO : Implementar caso de falha ao obter arquivo
+            onFailure?.call(error);
           },
         );
         break;
@@ -336,6 +459,16 @@ class FormViewModel extends FormProtocol implements DropdownItemViewModelDelegat
 
   void _changeLoadingUpload(bool isLoading) {
     _isLoadingUploadFile = isLoading;
+    notifyListeners();
+  }
+
+  void _changeFormButton(String anwser) {
+    _isDisabledButton = anwser.isEmpty;
+    notifyListeners();
+  }
+
+  void _changeLoadingButton(bool isLoading) {
+    _isLoadingButton = isLoading;
     notifyListeners();
   }
 }

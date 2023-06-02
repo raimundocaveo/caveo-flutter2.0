@@ -8,14 +8,18 @@ import '../../../support/utils/constants.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/rounded_button.dart';
+import '../components/zip_code_item/zip_code_item_view.dart';
 
 abstract class FormViewModelProtocol with ChangeNotifier {
   String get kind;
   String get title;
   String get description;
   String get labelButton;
+  bool get isZipCodeField;
   bool get isDisabledButton;
+  bool get isLoadingButton;
   double get progressFormValue;
+  ZipCodeItemViewModelProtocol get zipCodeItemViewModel;
   AnswerInputViewModelProtocol get answerInputViewModel;
   DropdownItemViewModelProtocol get dropdownItemViewModel;
 
@@ -99,6 +103,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                             ),
                           ),
                           RoundedButton(
+                            isLoading: viewModel.isLoadingButton,
                             label: viewModel.labelButton,
                             onTap: viewModel.didTapNextFormStep,
                             isDisabled: viewModel.isDisabledButton,
@@ -120,6 +125,10 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
 
     if (viewModel.kind == dropdownType) {
       return DropdownItemView(viewModel: viewModel.dropdownItemViewModel);
+    }
+
+    if (viewModel.kind == Constants.numberType && viewModel.isZipCodeField) {
+      return ZipCodeItemView(viewModel: viewModel.zipCodeItemViewModel);
     }
 
     return AnswerInputView(
