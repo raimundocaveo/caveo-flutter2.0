@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/previous_button.dart';
 import '../../../shared/components/user_profile_widget.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
@@ -11,6 +14,7 @@ import '../components/menu_item.dart';
 abstract class MenuViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get hasNotCompany;
+  bool get dontHaveDocumentsCollected;
   String get userPhotoUrl;
   String get userName;
   String get crmNumber;
@@ -88,17 +92,16 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                             iconPath: Constants.icHospitalPath,
                             onTap: viewModel.didTapCustomers,
                           ),
-                          // TODO : Removido por hora devido ao in-app-purchase
-                          // MenuItem(
-                          //   label: _l10n.signatureTitle,
-                          //   iconPath: Constants.icDocumentMoneyPath,
-                          //   onTap: viewModel.didTapSign,
-                          // ),
+                          MenuItem(
+                            label: l10n.signatureTitle,
+                            iconPath: Constants.icDocumentMoneyPath,
+                            onTap: viewModel.didTapSign,
+                          ).visibility(Platform.isAndroid),
                           MenuItem(
                             label: l10n.menuDocumentCollectionLabel,
                             iconPath: Constants.icDocumentEditionPath,
                             onTap: viewModel.didTapSendDocuments,
-                          ),
+                          ).visibility(viewModel.dontHaveDocumentsCollected),
                           MenuItem(
                             label: l10n.menuCadastralStatusLabel,
                             iconPath: Constants.icBuildingPath,
