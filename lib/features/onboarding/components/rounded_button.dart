@@ -7,12 +7,12 @@ import '../../../support/styles/application_colors.dart';
 class RoundedButton extends StatelessWidget {
   final String label;
   final bool isDisabled;
-  final bool? isLoading;
+  final bool isLoading;
   final VoidCallback onTap;
 
   const RoundedButton({
     super.key,
-    this.isLoading,
+    this.isLoading = false,
     required this.label,
     required this.onTap,
     required this.isDisabled,
@@ -35,7 +35,7 @@ class RoundedButton extends StatelessWidget {
   }
 
   Widget _textWidget() {
-    if (isLoading ?? false) {
+    if (isLoading) {
       return const CircularProgressIndicator(
         color: AppColors.white,
       );

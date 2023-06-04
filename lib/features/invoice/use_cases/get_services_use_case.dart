@@ -6,7 +6,7 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function(List<Servico> services);
 
 abstract class GetServicesUseCaseProtocol {
-  void execute({required String clientId, Success? success, Failure? failure});
+  void execute({required String clientId, required String date, Success? success, Failure? failure});
 }
 
 class GetServicesUseCase extends GetServicesUseCaseProtocol {
@@ -15,12 +15,13 @@ class GetServicesUseCase extends GetServicesUseCaseProtocol {
   GetServicesUseCase({required this.routes});
 
   @override
-  void execute({required String clientId, Success? success, Failure? failure}) {
-    routes.getServicesByStatus(
+  void execute({required String clientId, required String date, Success? success, Failure? failure}) {
+    routes.getServicesByDateAndId(
+      date: date,
       clientId: clientId,
       success: (result) {
         try {
-          success?.call(List<Servico>.from(result.map((invoice) => Servico.fromJson(invoice))));
+          success?.call(Servico.fromMaps(result));
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }
