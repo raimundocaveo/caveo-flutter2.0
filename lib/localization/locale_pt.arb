@@ -369,6 +369,12 @@
   "walletSendDocumentsPayslipLabel" : "RPA/Holerite",
   "walletSendDocumentsPersonalLabel" : "Pessoal",
 
+  "serviceListingBuildInvoiceLabel" : "Emitir Nota Fiscal",
+  "serviceListingServicesListingLabel" : "Lista de serviços realizados dentro do período",
+  "serviceListingContinueInputTitle" : "Continuar",
+  "serviceListingNotFoundServiceLabel" : "Não encontramos serviços realizados com esse cliente",
+  "serviceListingNotFoundServiceInputHint" : "Você pode prosseguir mesmo na ausência de serviços",
+
   "selectHospitalClientListLabel" : "Lista de clientes",
   "selectHospitalSkipInputTitle" : "Pular",
   "selectHospitalChooseClientLabel" : "Selecione algum existente ou adicione",

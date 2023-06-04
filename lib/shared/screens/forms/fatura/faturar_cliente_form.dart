@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../features/client_flow/client_flow_factory.dart';
+import '../../../../features/invoice/invoice_factory.dart';
 import '../../../../support/enums/nav_client_flow.dart';
 import '../../../models/cliente_model.dart';
 import '../../../models/fatura_model.dart';
 import '../../../services/auth_service.dart';
-import 'faturar_servicos_form.dart';
 
 class FaturaClienteForm extends StatefulWidget {
   final Fatura? fatura;
@@ -43,6 +43,6 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
     fatura.status = 'NAO_FATURADO';
     fatura.issueDate = DateTime.now().toIso8601String();
 
-    await Navigator.push(context, MaterialPageRoute(builder: (context) => FaturarServicosForm(fatura: fatura)));
+    await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);
   }
 }
