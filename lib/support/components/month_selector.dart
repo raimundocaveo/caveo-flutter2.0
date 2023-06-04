@@ -25,7 +25,7 @@ class MonthSelector extends StatelessWidget {
           const SvgViewer(
             height: 16,
             assetPath: Constants.icCalendarPath,
-            colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
+            colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
           ),
           const SizedBox(width: 8),
           Text(

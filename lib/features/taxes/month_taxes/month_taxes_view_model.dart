@@ -62,7 +62,12 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   String get totalPaidTaxes => _monthTaxes?.totalPaid.toMoney() ?? '';
 
   @override
-  String get totalPendingTaxes => (_monthTaxes!.totalPending + _monthTaxes!.totalOverdue).toMoney();
+  String get totalPendingTaxes {
+    final totalPending = _monthTaxes?.totalPending ?? 0.0;
+    final totalOverdue = _monthTaxes?.totalOverdue ?? 0.0;
+
+    return (totalPending + totalOverdue).toMoney();
+  }
 
   @override
   String get totalWaitingTaxes => _monthTaxes?.totalWaiting.toMoney() ?? '';
@@ -124,9 +129,11 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
     final filteredList = <Tax>[];
 
     if (_currentTaxStatus == TaxStatus.pending) {
-      filteredList.addAll(_monthTaxes?.taxes.where(_pendingTaxPredicate).toList() ?? []);
+      final pendingMonthTaxes = _monthTaxes?.taxes.where(_pendingTaxPredicate).toList() ?? [];
+      filteredList.addAll(pendingMonthTaxes);
     } else {
-      filteredList.addAll(_monthTaxes?.taxes.where(_taxStatusPredicate).toList() ?? []);
+      final monthTaxes = _monthTaxes?.taxes.where(_taxStatusPredicate).toList() ?? [];
+      filteredList.addAll(monthTaxes);
     }
 
     _currentTaxList.clear();

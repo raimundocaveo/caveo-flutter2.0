@@ -16,6 +16,7 @@ class DefaultNewScaffold extends StatelessWidget {
   final bool? extendBodyBehindAppBar;
   final Widget? floatingActionButton;
   final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final VoidCallback? onTap;
 
   const DefaultNewScaffold({
     super.key,
@@ -26,6 +27,7 @@ class DefaultNewScaffold extends StatelessWidget {
     this.extendBodyBehindAppBar,
     this.floatingActionButton,
     this.floatingActionButtonLocation,
+    this.onTap,
     required this.title,
     required this.body,
   });
@@ -48,13 +50,13 @@ class DefaultNewScaffold extends StatelessWidget {
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 32),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const PreviousButton(),
+                          PreviousButton(onTap: onTap),
                           Text(
                             title,
                             style: AppFonts.golosTextMedium(16, AppColors.white),
@@ -69,10 +71,7 @@ class DefaultNewScaffold extends StatelessWidget {
                     appBarButton ?? const SizedBox.shrink()
                   ],
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  child: _actionWidget() ?? const SizedBox.shrink(),
-                ),
+                _actionWidget() ?? const SizedBox.shrink(),
               ],
             ),
           ),
@@ -90,6 +89,11 @@ class DefaultNewScaffold extends StatelessWidget {
   Widget? _actionWidget() {
     final hasAction = actions?.isNotEmpty ?? false;
 
-    if (hasAction) return actions?.first ?? const SizedBox.shrink();
+    if (hasAction) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: actions?.first ?? const SizedBox.shrink(),
+      );
+    }
   }
 }

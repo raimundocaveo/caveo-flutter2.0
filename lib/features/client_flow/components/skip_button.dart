@@ -15,6 +15,7 @@ class SkipButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Text(title),
+          const SizedBox(width: 4),
           const Icon(
             Icons.arrow_forward_ios_rounded,
             size: 16,
