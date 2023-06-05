@@ -1,3 +1,4 @@
+import '../../models/client.dart';
 import '../../shared/models/cliente_model.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
@@ -7,6 +8,7 @@ abstract class ClientRoutesProtocol {
   void getAllHospitals({Success? success, Failure? failure});
   void deleteClient({required int id, Success? success, Failure? failure});
   void updateClient({required Cliente request, required int id, Success? success, Failure? failure});
+  void createClient({required Client client, Success? success, Failure? failure});
 }
 
 class ClientRoutes extends ClientRoutesProtocol {
@@ -50,6 +52,16 @@ class ClientRoutes extends ClientRoutesProtocol {
       path: '/cliente/lista-pesquisa-pessoa-juridica',
     );
 
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void createClient({required Client client, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      path: '/cliente',
+      method: Method.post,
+      data: client.toMap(),
+    );
     _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 }

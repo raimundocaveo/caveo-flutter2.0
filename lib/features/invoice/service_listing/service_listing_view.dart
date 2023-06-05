@@ -16,7 +16,7 @@ import '../components/service_item/service_item_view.dart';
 abstract class ServiceListingViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   String get clientName;
-  List<ServiceItemViewModelProtocol> get clientItemViewModels;
+  List<ServiceItemViewModelProtocol> get serviceItemViewModels;
 
   void didTapNextStep();
 }
@@ -38,7 +38,7 @@ class ServiceListingView extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: AnimatedBuilder(
             animation: viewModel,
-            builder: (context, snapshot) {
+            builder: (_, __) {
               if (viewModel.isLoading) return const LoadingPlaceholder();
 
               return Column(
@@ -86,11 +86,11 @@ class ServiceListingView extends StatelessWidget {
   }
 
   Widget _serviceItemListWidget(Localization l10n) {
-    if (viewModel.clientItemViewModels.isNotEmpty) {
+    if (viewModel.serviceItemViewModels.isNotEmpty) {
       return Expanded(
         child: ListView.separated(
           separatorBuilder: (_, __) => const SizedBox(height: 16),
-          itemCount: viewModel.clientItemViewModels.length,
+          itemCount: viewModel.serviceItemViewModels.length,
           itemBuilder: _serviceItemBuilder,
         ),
       );
@@ -107,7 +107,7 @@ class ServiceListingView extends StatelessWidget {
   }
 
   Widget _serviceItemBuilder(BuildContext context, int index) {
-    final clientItemViewModel = viewModel.clientItemViewModels.elementAt(index);
+    final clientItemViewModel = viewModel.serviceItemViewModels.elementAt(index);
     return ServiceItemView(viewModel: clientItemViewModel);
   }
 }

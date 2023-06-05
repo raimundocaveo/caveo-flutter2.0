@@ -1,5 +1,6 @@
 import '../../../shared/models/fatura_model.dart';
 import '../../../shared/models/servico_model.dart';
+import '../../../support/extensions/date_time_formatter.dart';
 import '../components/service_item/service_item_view.dart';
 import '../components/service_item/service_item_view_model.dart';
 import '../use_cases/get_services_use_case.dart';
@@ -7,8 +8,8 @@ import 'service_listing_view_controller.dart';
 
 class ServiceListingViewModel extends ServiceListingProtocol implements ServiceItemViewModelDelegate {
   bool _isLoading = true;
-  final List<Servico> _services = [];
-  final List<Servico> _selectedServices = [];
+  final _services = List<Servico>.empty(growable: true);
+  final _selectedServices = List<Servico>.empty(growable: true);
 
   final Fatura invoice;
   final GetServicesUseCaseProtocol getServicesUseCase;
@@ -22,7 +23,7 @@ class ServiceListingViewModel extends ServiceListingProtocol implements ServiceI
   String get clientName => invoice.client?.name ?? '';
 
   @override
-  List<ServiceItemViewModelProtocol> get clientItemViewModels {
+  List<ServiceItemViewModelProtocol> get serviceItemViewModels {
     return _services.map((service) {
       return ServiceItemViewModel(
         service: service,
@@ -36,6 +37,7 @@ class ServiceListingViewModel extends ServiceListingProtocol implements ServiceI
   void getServices() {
     _setIsLoading(true);
     getServicesUseCase.execute(
+      date: DateTime.now().toFormattedString(DateFormatType.request),
       clientId: invoice.client?.id ?? '',
       success: (services) {
         _services.addAll(services);

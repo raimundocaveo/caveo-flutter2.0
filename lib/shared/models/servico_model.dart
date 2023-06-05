@@ -54,6 +54,12 @@ class Servico extends Model {
     return DateFormatUtils.yMMMMd(data ?? '') ?? '';
   }
 
+  static List<Servico> fromMaps(List<dynamic> result) {
+    return result.map((invoiceMap) {
+      return Servico.fromJson(invoiceMap);
+    }).toList();
+  }
+
   Servico.fromJson(Map<String, dynamic> json) {
     if (json['service_subtype'] != null) json['service_subtype']['type'] = json['service_type'];
 
