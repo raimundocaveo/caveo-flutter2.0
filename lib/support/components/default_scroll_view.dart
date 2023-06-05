@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class DefaultScrollView extends StatelessWidget {
-  final bool? hasScrollBody;
   final Widget child;
   final bool hasScrollBody;
 
