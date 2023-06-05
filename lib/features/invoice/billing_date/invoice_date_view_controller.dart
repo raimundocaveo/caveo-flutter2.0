@@ -41,9 +41,9 @@ class _InvoiceDateViewControllerState extends State<InvoiceDateViewController> {
       final date = await showDatePicker(
         locale: const Locale('pt'),
         context: context,
-        lastDate: DateTime(2030),
         firstDate: DateTime.now(),
         initialDate: DateTime.now(),
+        lastDate: DateTime.now().add(const Duration(days: 2555)),
       );
 
       return date ?? DateTime.now();
