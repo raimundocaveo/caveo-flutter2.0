@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../../support/components/custom_painter/vertical_dotted_line.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -7,6 +6,7 @@ import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
 // ignore: unused_import
 import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/svg_viewer.dart';
 import '../models/stage_registration.dart';
 import 'animated_indicator.dart';
 
@@ -85,11 +85,9 @@ class StepTimeline extends StatelessWidget {
 
     if (state == StageState.notCompleted) color = ApplicationColors.darkGrey;
 
-    return SvgPicture.asset(
-      icon,
-      height: 35,
-      color: _selectColor(color),
-      // theme: SvgTheme(currentColor: _selectColor(color)),
+    return SvgViewer(
+      assetPath: icon,
+      colorFilter: ColorFilter.mode(_selectColor(color), BlendMode.srcIn),
     );
   }
 }
