@@ -44,11 +44,7 @@ class StepTimeline extends StatelessWidget {
             ],
           ),
           const SizedBox(width: 10),
-          SvgPicture.asset(
-            icPath!,
-            height: 35,
-            color: _selectColor(ApplicationColors.baseBlue01),
-          ),
+          _getIcon(),
           Flexible(
             child: Container(
               constraints: const BoxConstraints(minHeight: 55),
@@ -80,5 +76,20 @@ class StepTimeline extends StatelessWidget {
       return style.copyWith(color: ApplicationColors.darkGrey.withOpacity(0.2));
     }
     return style;
+  }
+
+  Widget _getIcon() {
+    final icon = icPath;
+    if (icon == null) return const SizedBox.shrink();
+    var color = ApplicationColors.baseBlue01;
+
+    if (state == StageState.notCompleted) color = ApplicationColors.darkGrey;
+
+    return SvgPicture.asset(
+      icon,
+      height: 35,
+      color: _selectColor(color),
+      // theme: SvgTheme(currentColor: _selectColor(color)),
+    );
   }
 }
