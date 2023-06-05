@@ -7,6 +7,7 @@ import 'invoice_date_view.dart';
 abstract class InvoiceDateProtocol extends InvoiceDateViewModelProtocol {
   void Function(Fatura invoice)? onTapNextStep;
   void Function(String date)? oTapEditView;
+  Future<DateTime> Function()? showDatePicker;
 }
 
 class InvoiceDateViewController<ViewModel extends InvoiceDateProtocol> extends StatefulWidget {
@@ -22,8 +23,8 @@ class InvoiceDateViewController<ViewModel extends InvoiceDateProtocol> extends S
 class _InvoiceDateViewControllerState extends State<InvoiceDateViewController> {
   @override
   void initState() {
-    _bind();
     super.initState();
+    _bind();
   }
 
   @override
@@ -34,6 +35,18 @@ class _InvoiceDateViewControllerState extends State<InvoiceDateViewController> {
   void _bind() {
     widget.viewModel.oTapEditView = (date) {
       Navigator.pop(context, date);
+    };
+
+    widget.viewModel.showDatePicker = () async {
+      final date = await showDatePicker(
+        locale: const Locale('pt'),
+        context: context,
+        lastDate: DateTime(2030),
+        firstDate: DateTime.now(),
+        initialDate: DateTime.now(),
+      );
+
+      return date ?? DateTime.now();
     };
 
     widget.viewModel.onTapNextStep = (invoice) {
