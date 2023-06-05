@@ -8,7 +8,7 @@ import 'invoice_amount_view.dart';
 abstract class InvoiceAmountProtocol extends InvoiceAmountViewModelProtocol {
   void Function(Fatura invoice)? onTapNextStep;
 
-  void amountCalculate();
+  void calculateAmount();
 }
 
 class InvoiceAmountViewController extends StatefulWidget {
@@ -24,8 +24,8 @@ class _InvoiceAmountViewControllerState extends State<InvoiceAmountViewControlle
   @override
   void initState() {
     super.initState();
-    widget.viewModel.amountCalculate();
     _bind();
+    widget.viewModel.calculateAmount();
   }
 
   @override

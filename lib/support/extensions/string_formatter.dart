@@ -25,7 +25,7 @@ extension StringFormatter on String {
     return letter;
   }
 
-  double toDoubleMoney() {
+  double moneyToDouble() {
     final regex = RegExp(r'[R$]');
     var valueWithout = replaceAll(regex, '');
     valueWithout = valueWithout.replaceAll('.', '').replaceAll(',', '.');

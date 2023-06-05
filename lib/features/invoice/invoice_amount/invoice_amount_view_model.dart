@@ -25,12 +25,12 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
 
   @override
   void updateInvoiceAmount(String amount) {
-    _invoiceAmount = amount.toDoubleMoney();
+    _invoiceAmount = amount.moneyToDouble();
     notifyListeners();
   }
 
   @override
-  void amountCalculate() {
+  void calculateAmount() {
     final listOfServices = invoice.servicos ?? [];
     if (listOfServices.isEmpty) return;
 
@@ -40,5 +40,5 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   }
 
   @override
-  bool get isDisabledButton => _invoiceAmount == 0;
+  bool get isButtonDisabled => _invoiceAmount == 0;
 }
