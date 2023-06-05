@@ -13,7 +13,7 @@ class ReportRoutes extends ReportRoutesProtocol {
     final queryParameters = {'month': month, 'year': year};
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/relatorio/mensal',
+      path: '/v2/relatorio/mensal',
       queryParameters: queryParameters,
     );
 

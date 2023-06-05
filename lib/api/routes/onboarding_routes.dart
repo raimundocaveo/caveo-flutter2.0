@@ -15,44 +15,44 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
   void getNewForm({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/coleta-de-documentos/formulario',
+      path: '/v3/coleta-de-documentos/formulario',
     );
 
-    _provider.requestV3(endpoint: endpoint, success: success, failure: failure);
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 
   @override
   void saveForm({required String form, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
-      path: '/coleta-de-documentos/salvar-formulario',
+      path: '/v3/coleta-de-documentos/salvar-formulario',
       data: {'form': form},
     );
 
-    _provider.requestV3(endpoint: endpoint, success: success, failure: failure);
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 
   @override
   void getCurrentForm({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/coleta-de-documentos',
+      path: '/v3/coleta-de-documentos',
     );
 
-    _provider.requestV3(endpoint: endpoint, success: success, failure: failure);
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 
   @override
   void saveFile({required String base64, required String nameFile, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
-      path: '/coleta-de-documentos/salvar-arquivos',
+      path: '/v3/coleta-de-documentos/salvar-arquivos',
       data: {
         'base64': base64,
         'name': nameFile,
       },
     );
 
-    _provider.requestV3(endpoint: endpoint, success: success, failure: failure);
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 }

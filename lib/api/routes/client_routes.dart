@@ -18,7 +18,7 @@ class ClientRoutes extends ClientRoutesProtocol {
   void getAllClients({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/cliente',
+      path: '/v2/cliente',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -28,7 +28,7 @@ class ClientRoutes extends ClientRoutesProtocol {
   void deleteClient({required int id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.delete,
-      path: '/cliente/$id',
+      path: '/v2/cliente/$id',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -39,7 +39,7 @@ class ClientRoutes extends ClientRoutesProtocol {
     final endpoint = Endpoint(
       method: Method.put,
       data: request.toJson(),
-      path: '/cliente/$id',
+      path: '/v2/cliente/$id',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -49,7 +49,7 @@ class ClientRoutes extends ClientRoutesProtocol {
   void getAllHospitals({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/cliente/lista-pesquisa-pessoa-juridica',
+      path: '/v2/cliente/lista-pesquisa-pessoa-juridica',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -58,7 +58,7 @@ class ClientRoutes extends ClientRoutesProtocol {
   @override
   void createClient({required Client client, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      path: '/cliente',
+      path: '/v2/cliente',
       method: Method.post,
       data: client.toMap(),
     );

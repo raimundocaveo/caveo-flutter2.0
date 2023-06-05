@@ -11,14 +11,14 @@ class SubscriptionVerifyRoutes extends SubscriptionVerifyRoutesProtocol {
 
   @override
   void getSubscription({Success? success, Failure? failure}) {
-    final endpoint = Endpoint(path: '/auth/verificar-assinatura', method: Method.get);
+    final endpoint = Endpoint(path: '/v2/auth/verificar-assinatura', method: Method.get);
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 
   @override
   void getInformation({Success? success, Failure? failure}) {
-    final endpoint = Endpoint(path: '/app-informacoes', method: Method.get);
+    final endpoint = Endpoint(path: '/v2/app-informacoes', method: Method.get);
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
   }

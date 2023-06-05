@@ -15,7 +15,7 @@ class WalletRoutes extends WalletRoutesProtocol {
   @override
   void getDocuments({required String enterpriseId, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      path: '/carteira-de-documentos',
+      path: '/v2/carteira-de-documentos',
       queryParameters: {'enterpriseId': enterpriseId},
       method: Method.get,
     );
@@ -27,7 +27,7 @@ class WalletRoutes extends WalletRoutesProtocol {
   void getLinkTemporary(
       {required String documentId, required String enterpriseId, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      path: '/carteira-de-documentos/gerar-link-publico/$documentId?enterpriseId=$enterpriseId',
+      path: '/v2/carteira-de-documentos/gerar-link-publico/$documentId?enterpriseId=$enterpriseId',
       method: Method.get,
     );
 
@@ -37,7 +37,7 @@ class WalletRoutes extends WalletRoutesProtocol {
   @override
   void saveDocument({Success? success, Failure? failure, required FileRequest file}) {
     final endpoint = Endpoint(
-      path: '/carteira-de-documentos',
+      path: '/v2/carteira-de-documentos',
       method: Method.post,
       data: file.toMap(),
     );
@@ -48,7 +48,7 @@ class WalletRoutes extends WalletRoutesProtocol {
   @override
   void deleteDocument({required String id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      path: '/carteira-de-documentos/$id',
+      path: '/v2/carteira-de-documentos/$id',
       method: Method.delete,
     );
 

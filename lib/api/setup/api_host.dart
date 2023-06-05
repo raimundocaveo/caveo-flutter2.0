@@ -3,8 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../../shared/services/auth_service.dart';
 
 class ApiHost {
-  static String get versionPath => 'v2';
-
   static String get baseURL {
     if (kDebugMode) {
       return 'https://staging.caveo.jera.com.br/api';
