@@ -6,8 +6,8 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import '../../../support/utils/svg_viewer.dart';
 import '../components/date_radio.dart';
+import '../components/description_tile.dart';
 import 'invoice_date_view_model.dart';
 
 abstract class InvoiceDateViewModelProtocol extends ChangeNotifier {
@@ -30,7 +30,7 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      title: l10n.invoiceDateBuildInvoiceLabel,
+      title: l10n.invoiceDateBuildInvoiceTitle,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
@@ -43,35 +43,14 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
                 style: AppFonts.golosTextSemiBold(16, AppColors.black),
               ),
             ),
-            Row(
-              children: [
-                const SvgViewer(assetPath: Constants.icCompanyPath),
-                const SizedBox(width: 12),
-                Flexible(
-                  child: Text(
-                    viewModel.clientName,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppFonts.golosTextRegular(14, AppColors.black),
-                  ),
-                )
-              ],
+            DescriptionTile(
+              title: viewModel.clientName,
+              iconPath: Constants.icCompanyPath,
             ),
             const SizedBox(height: 24),
-            Row(
-              children: [
-                const SvgViewer(
-                  assetPath: Constants.icCoinValuePath,
-                  colorFilter: ColorFilter.mode(AppColors.blueHight, BlendMode.srcIn),
-                ),
-                const SizedBox(width: 12),
-                Flexible(
-                  child: Text(
-                    viewModel.invoiceAmount,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppFonts.golosTextRegular(14, AppColors.black),
-                  ),
-                )
-              ],
+            DescriptionTile(
+              title: viewModel.invoiceAmount,
+              iconPath: Constants.icCoinValuePath,
             ),
             const SizedBox(height: 32),
             AnimatedBuilder(

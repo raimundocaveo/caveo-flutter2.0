@@ -21,41 +21,39 @@ class DateRadio extends StatelessWidget {
       onTap: () => onTap(radioValue),
       child: Container(
         height: 56,
+        padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           border: Border.all(color: AppColors.lightGrey02.withOpacity(0.3)),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Row(
-            children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: AppColors.blueHight.withOpacity(0.05),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: const Center(
-                  child: SvgViewer(
-                    assetPath: Constants.icCalendarPath,
-                    colorFilter: ColorFilter.mode(AppColors.blueHight, BlendMode.srcIn),
-                  ),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: AppColors.blueHight.withOpacity(0.05),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: const Center(
+                child: SvgViewer(
+                  assetPath: Constants.icCalendarPath,
+                  colorFilter: ColorFilter.mode(AppColors.blueHight, BlendMode.srcIn),
                 ),
               ),
-              const SizedBox(width: 16),
-              Text(
-                title,
-                style: AppFonts.golosTextMedium(14, AppColors.black),
-              ),
-              const Spacer(),
-              Radio<DateMode>(
-                value: radioValue,
-                groupValue: radioGroup,
-                onChanged: onTap,
-              )
-            ],
-          ),
+            ),
+            const SizedBox(width: 16),
+            Text(
+              title,
+              style: AppFonts.golosTextMedium(14, AppColors.black),
+            ),
+            const Spacer(),
+            Radio<DateMode>(
+              value: radioValue,
+              groupValue: radioGroup,
+              onChanged: onTap,
+            )
+          ],
         ),
       ),
     );
