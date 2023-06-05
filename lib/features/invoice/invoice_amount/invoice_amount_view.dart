@@ -12,7 +12,7 @@ import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
 
 abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
-  bool get isDisabledButton;
+  bool get isButtonDisabled;
   String get clientName;
   String get invoiceAmount;
 
@@ -96,7 +96,7 @@ class InvoiceAmountView extends StatelessWidget {
                       flat: true,
                       flatColor: AppColors.green,
                       flatBorderColor: AppColors.green,
-                      disabled: viewModel.isDisabledButton,
+                      disabled: viewModel.isButtonDisabled,
                       onPressed: viewModel.didTapNextStep,
                       label: l10n.invoiceAmountContinueInputTitle,
                     );
