@@ -1,3 +1,5 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import '../../../shared/models/myself_model.dart';
 import '../../../support/utils/constants.dart';
 import '../use_cases/get_current_form_use_case.dart';
@@ -10,10 +12,12 @@ class DocumentSendViewModel extends DocumentSendProtocol {
   bool _isLoadingCurrentForm = false;
 
   final Myself profile;
+  final Localization l10n;
   final GetNewFormUseCaseProtocol getNewFormUseCase;
   final GetCurrentFormUseCaseProtocol getCurrentFormUseCase;
 
   DocumentSendViewModel({
+    required this.l10n,
     required this.profile,
     required this.getNewFormUseCase,
     required this.getCurrentFormUseCase,
@@ -93,18 +97,18 @@ class DocumentSendViewModel extends DocumentSendProtocol {
   @override
   String get labelButton {
     if (profile.businessProfile == BusinessProfile.companyOpening) {
-      return 'Inicar abertura de empresa';
+      return l10n.documentSendOpenCompanyInputTitle;
     }
 
-    return 'Trocar de contabilidade';
+    return l10n.documentSendAccountingExchangeInputTitle;
   }
 
   @override
   String get message {
     if (profile.businessProfile == BusinessProfile.companyOpening) {
-      return 'Verificamos que você deseja abrir sua empresa e para iniciar esse processo precisamos de algumas informações.';
+      return l10n.documentSendOpenCompanyLabel;
     }
 
-    return 'Verificamos que você deseja trocar de contabilidade e para facilitar esse processo precisamos de algumas informações.';
+    return l10n.documentSendAccountingExchangeLabel;
   }
 }

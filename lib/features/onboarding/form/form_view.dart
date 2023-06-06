@@ -13,6 +13,7 @@ import '../components/zip_code_item/zip_code_item_view.dart';
 abstract class FormViewModelProtocol with ChangeNotifier {
   String get kind;
   String get title;
+  String get label;
   String get description;
   String get labelButton;
   bool get isZipCodeField;
@@ -132,6 +133,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
     }
 
     return AnswerInputView(
+      label: viewModel.label,
       fieldKind: viewModel.kind,
       viewModel: viewModel.answerInputViewModel,
     );

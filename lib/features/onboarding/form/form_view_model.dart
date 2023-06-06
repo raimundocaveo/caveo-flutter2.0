@@ -103,6 +103,9 @@ class FormViewModel extends FormProtocol
   bool get isLoadingButton => _isLoadingButton;
 
   @override
+  String get label => _currentStep.label;
+
+  @override
   AnswerInputViewModelProtocol get answerInputViewModel {
     return AnswerInputViewModel(
       groupValue: _groupValue,

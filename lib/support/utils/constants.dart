@@ -164,4 +164,7 @@ class Constants {
   static const String stateType = 'estado';
   static const String districtType = 'bairro';
   static const String streetType = 'rua';
+  static const String companyNumberType = 'cnpj';
+  static const String phoneType = 'telefone';
+  static const String documentType = 'cpf';
 }
