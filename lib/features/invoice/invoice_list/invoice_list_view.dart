@@ -59,6 +59,10 @@ class InvoiceListView extends StatelessWidget {
                   loading: viewModel.isButtonLoading,
                   label: l10n.invoiceInputTitle,
                   onPressed: viewModel.didTapRegisterInvoice,
+                  flatColor: AppColors.green,
+                  flat: true,
+                  height: 60,
+                  textStyle: AppFonts.golosTextSemiBold(17, AppColors.white),
                 ),
               ),
               const Spacer(),
@@ -89,6 +93,9 @@ class InvoiceListView extends StatelessWidget {
   Widget _invoiceItemBuilder(BuildContext context, int index) {
     final invoiceViewModel = viewModel.invoiceViewModels.elementAt(index);
 
-    return InvoiceItemView(viewModel: invoiceViewModel, onPressed: viewModel.didTapInvoiceItem);
+    return InvoiceItemView(
+      viewModel: invoiceViewModel,
+      onPressed: viewModel.didTapInvoiceItem,
+    );
   }
 }
