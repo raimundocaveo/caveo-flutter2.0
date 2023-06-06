@@ -71,7 +71,7 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (_, index) {
                             return StepTimeline(
-                              isFinal: viewModel.checkFinalPosition(index),
+                              isEndTimeline: viewModel.checkFinalPosition(index),
                               label: viewModel.timelineStages.elementAt(index).title,
                               state: viewModel.timelineStages.elementAt(index).state,
                               icPath: viewModel.timelineStages.elementAt(index).iconName,

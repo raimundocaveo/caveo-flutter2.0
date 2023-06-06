@@ -1,6 +1,6 @@
 import '../../../api/routes/registration_routes.dart';
 import '../../../models/server_error.dart';
-import '../../../models/step_registration.dart';
+import '../registration_steps/models/step_registration.dart';
 
 typedef Failure = void Function(ServerError error);
 typedef Success = void Function(StepRegistration step);

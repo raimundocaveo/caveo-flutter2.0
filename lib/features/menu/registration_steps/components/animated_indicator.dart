@@ -29,7 +29,7 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 2000),
+      duration: const Duration(seconds: 2),
       vsync: this,
     );
 
@@ -60,7 +60,7 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
       painter: _CirclePainter(
         _controller,
         state: widget.state,
-        color: widget.state == StageState.notCompleted ? AppColors.lightGrey04 : widget.color,
+        color: _indicatorColor,
       ),
       child: SizedBox(
         width: widget.size,
@@ -68,6 +68,10 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
         child: Center(child: _icon),
       ),
     );
+  }
+
+  Color get _indicatorColor {
+    return widget.state == StageState.notCompleted ? AppColors.lightGrey04 : widget.color;
   }
 }
 
