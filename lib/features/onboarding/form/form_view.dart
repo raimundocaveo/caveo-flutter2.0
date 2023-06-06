@@ -1,6 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
@@ -14,6 +16,7 @@ abstract class FormViewModelProtocol with ChangeNotifier {
   String get kind;
   String get title;
   String get label;
+  String get imageLink;
   String get description;
   String get labelButton;
   bool get isZipCodeField;
@@ -130,6 +133,14 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
 
     if (viewModel.kind == Constants.numberType && viewModel.isZipCodeField) {
       return ZipCodeItemView(viewModel: viewModel.zipCodeItemViewModel);
+    }
+
+    if (viewModel.kind == Constants.imageHelperType) {
+      return CachedNetworkImage(
+        imageUrl: viewModel.imageLink,
+        placeholder: (_, __) => const LoadingPlaceholder(),
+        errorWidget: (_, __, ___) => const Icon(Icons.error),
+      );
     }
 
     return AnswerInputView(

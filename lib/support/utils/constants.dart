@@ -167,4 +167,5 @@ class Constants {
   static const String companyNumberType = 'cnpj';
   static const String phoneType = 'telefone';
   static const String documentType = 'cpf';
+  static const String imageHelperType = 'image_helper';
 }

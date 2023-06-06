@@ -70,7 +70,7 @@ class DocumentSendViewModel extends DocumentSendProtocol {
         if (documentForm.form.isNotEmpty) {
           _showButton = true;
 
-          if (documentForm.currentQuestion == Constants.endFormPosition) {
+          if (documentForm.formHeader.currentQuestion == Constants.endFormPosition) {
             _showButton = false;
           }
 
