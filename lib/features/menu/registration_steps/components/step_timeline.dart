@@ -11,7 +11,7 @@ import '../models/stage_registration.dart';
 import 'animated_indicator.dart';
 
 class StepTimeline extends StatelessWidget {
-  final bool? isFinal;
+  final bool isFinal;
   final String? label;
   final String? icPath;
   final StageState? state;
@@ -24,7 +24,7 @@ class StepTimeline extends StatelessWidget {
     this.isFinal = false,
   });
   Widget get _drawVerticalLine {
-    if (isFinal!) return Container();
+    if (isFinal) return Container();
     return CustomPaint(painter: VerticalDottedLine());
   }
 
@@ -38,7 +38,7 @@ class StepTimeline extends StatelessWidget {
             children: [
               AnimatedIndicator(
                 size: 25,
-                state: state!,
+                state: state ?? StageState.notCompleted,
               ),
               _drawVerticalLine,
             ],
@@ -80,9 +80,9 @@ class StepTimeline extends StatelessWidget {
 
   Widget _getIcon() {
     final icon = icPath;
-    if (icon == null) return const SizedBox.shrink();
     var color = ApplicationColors.baseBlue01;
 
+    if (icon == null) return const SizedBox.shrink();
     if (state == StageState.notCompleted) color = ApplicationColors.darkGrey;
 
     return SvgViewer(
