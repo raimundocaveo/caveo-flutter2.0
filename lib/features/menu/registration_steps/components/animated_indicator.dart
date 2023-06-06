@@ -19,7 +19,7 @@ class AnimatedIndicator extends StatefulWidget {
   });
 
   @override
-  _AnimatedIndicatorState createState() => _AnimatedIndicatorState();
+  State<AnimatedIndicator> createState() => _AnimatedIndicatorState();
 }
 
 class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProviderStateMixin {
@@ -27,6 +27,7 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
 
   @override
   void initState() {
+    super.initState();
     _controller = AnimationController(
       duration: const Duration(milliseconds: 2000),
       vsync: this,
@@ -35,7 +36,6 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
     if (widget.state == StageState.working) {
       _controller.repeat();
     }
-    super.initState();
   }
 
   @override
