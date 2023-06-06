@@ -164,7 +164,7 @@ class FormViewModel extends FormProtocol
     //TODO : Funcionalidade por hora desativada
     //_zipCodeValidate();
 
-    if (_isDisabledButton || isZipCodeField) return;
+    if (_isDisabledButton) return;
 
     _formVerifications();
   }
