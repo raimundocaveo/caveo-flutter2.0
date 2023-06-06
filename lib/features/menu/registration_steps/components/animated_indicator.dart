@@ -2,6 +2,7 @@ import 'dart:math' as math show sqrt;
 
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../models/stage_registration.dart';
 
@@ -59,7 +60,7 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
       painter: _CirclePainter(
         _controller,
         state: widget.state,
-        color: widget.color,
+        color: widget.state == StageState.notCompleted ? AppColors.lightGrey04 : widget.color,
       ),
       child: SizedBox(
         width: widget.size,
