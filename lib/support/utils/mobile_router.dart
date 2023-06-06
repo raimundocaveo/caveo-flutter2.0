@@ -34,6 +34,7 @@ import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
+import '../../models/company_data.dart';
 import '../../shared/models/cliente_model.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
@@ -215,7 +216,10 @@ class MobileRouter {
     RegisterPersonFactory.route: (_) => RegisterPersonFactory.registerPhysicalPerson(),
 
     //Register company
-    RegisterCompanyFactory.route: (_) => RegisterCompanyFactory.registerCompany(),
+    RegisterCompanyFactory.route: (context) {
+      final company = ModalRoute.of(context)?.settings.arguments as CompanyData?;
+      return RegisterCompanyFactory.registerCompany(company);
+    },
   };
 
   static void redirectToAuthentication() {

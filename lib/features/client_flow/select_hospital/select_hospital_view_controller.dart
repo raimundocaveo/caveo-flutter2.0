@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/screens/forms/cliente/cliente_form.dart';
+import '../../../models/company_data.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
+import '../../register_company/di/register_company_factory.dart';
 import 'select_hospital_view.dart';
 
 abstract class SelectHospitalProtocol extends SelectHospitalViewModelProtocol {
   void Function()? onTapSkipStep;
-  void Function(String documentNumber)? onTapClient;
+  void Function(CompanyData company)? onTapClient;
   void Function(String error)? onFailureGetAllHospitals;
 
   void getAllHospitals();
@@ -45,23 +46,12 @@ class _SelectHospitalViewControllerState extends State<SelectHospitalViewControl
       );
     };
 
-    widget.viewModel.onTapClient = (documentNumber) {
-      Navigator.push(context, MaterialPageRoute(
-        builder: (context) {
-          return ClienteForm(
-            isJuridicalPerson: true,
-            documentCompany: documentNumber,
-          );
-        },
-      ));
+    widget.viewModel.onTapClient = (company) {
+      Navigator.pushNamed(context, RegisterCompanyFactory.route, arguments: company);
     };
 
     widget.viewModel.onTapSkipStep = () {
-      Navigator.push(context, MaterialPageRoute(
-        builder: (context) {
-          return const ClienteForm(isJuridicalPerson: true);
-        },
-      ));
+      Navigator.pushNamed(context, RegisterCompanyFactory.route);
     };
   }
 }

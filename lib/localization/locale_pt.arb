@@ -425,7 +425,33 @@
   "registerPersonLeftRegisterWithoutSaveLabel":"Deseja sair sem salvar as informações?",
   "registerPersonFinalizeInputTitle":"Finalizar",
   "registerPersonContinueInputTitle":"Continuar",
-  "registerPersonClientCreatedMessage":"Cliente criado com sucesso!"
+  "registerPersonClientCreatedMessage":"Cliente criado com sucesso!",
+
+  "registerCompanyFillClientPhoneInputError":"Preencha o número de telefone",
+  "registerCompanyTypeValidEmailInputError":"Digite um email válido",
+  "registerCompanyFillEmailClientInputError":"Digite um email",
+  "registerCompanyAddressInputError":"Preencha o campo endereço",
+  "registerCompanyInvalidCnpjInputError":"Informe um CNPJ válido",
+  "registerCompanyAddressNumberInputError":"Preencha o número do endereço",
+  "registerCompanyFinancialContactInputError":"Informe o nome de um contato financeiro",
+  
+  
+  "registerCompanyRegisterInputTitle":"Cadastre seu cliente, clínica ou hospital",
+  "registerCompanyTypeCnpjInputHint":"Digite o CNPJ",
+
+  "registerCompanyConfirmDataTitle":"Confirme os dados",
+  "registerCompanyActivityTitle":"Atividade",
+  "registerCompanyAddressTitle":"Endereço",
+
+
+  "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
+  "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
+  "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",
+  "registerCompanyClientCreatedMessage":"Cliente criado com sucesso!"
+
+
+
+
   
 
 

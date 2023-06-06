@@ -1,9 +1,9 @@
 import '../../../api/routes/client_routes.dart';
+import '../../../models/client.dart';
 import '../../../models/server_error.dart';
-import '../../../shared/models/cliente_model.dart';
 
 typedef Failure = void Function(ServerError error);
-typedef Success = void Function(List<Cliente> allClients);
+typedef Success = void Function(List<Client> allClients);
 
 abstract class GetAllHospitalsUseCaseProtocol {
   void execute({Success success, Failure failure});
@@ -19,8 +19,8 @@ class GetAllHospitalsUseCase extends GetAllHospitalsUseCaseProtocol {
     routes.getAllHospitals(
       success: (result) {
         try {
-          final clients = <Cliente>[];
-          clients.addAll(List<Cliente>.from(result?.map((client) => Cliente.fromJson(client))));
+          final clients = <Client>[];
+          clients.addAll(List<Client>.from(result?.map((client) => Client.fromMap(client))));
 
           success?.call(clients);
         } on Error catch (error) {

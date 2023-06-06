@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 
+import '../../support/components/custom_snack_bar.dart';
+import '../../support/extensions/dialog_extension.dart';
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../support/extensions/snack_bar_extension.dart';
 import '../../support/utils/localize.dart';
 import '../client_flow/select_client/select_client_view_controller.dart';
 import 'register_company_view.dart';
 
 abstract class RegisterCompanyProtocol extends RegisterCompanyViewModelProtocol {
   void Function()? onCloseForm;
+  void Function()? onFinishForm;
+  void Function()? onTapBackButton;
+  void Function(String error)? onFailureSaveClient;
+
+  void formSetup();
 }
 
 class RegisterCompanyViewController extends StatefulWidget {
@@ -23,6 +31,7 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
   @override
   void initState() {
     super.initState();
+    widget.viewModel.formSetup();
     _bind();
   }
 
@@ -32,24 +41,35 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
   }
 
   void _bind() {
+    widget.viewModel.onTapBackButton = () {
+      final predicate = ModalRoute.withName(SelectClientViewController.route);
+      Navigator.popUntil(context, predicate);
+    };
+
+    widget.viewModel.onFinishForm = () {
+      Navigator.of(context)
+        ..pop()
+        ..pop(true);
+
+      showSnackBar(CustomSnackBar(text: l10n.registerCompanyClientCreatedMessage));
+    };
+
     widget.viewModel.onCloseForm = () {
       showDefaultBottomSheet(
         height: 260,
         title: l10n.registerPersonLeftRegisterLabel,
         message: l10n.registerPersonLeftRegisterWithoutSaveLabel,
         confirmButtonLabel: l10n.confirmInputTitle,
-        onTapConfirmButton: _goToBackNavigator,
-        onTapCancelButton: _stayOnScreen,
+        onTapConfirmButton: widget.viewModel.onTapBackButton,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
-  }
 
-  void _stayOnScreen() {
-    Navigator.pop(context);
-  }
-
-  void _goToBackNavigator() {
-    final predicate = ModalRoute.withName(SelectClientViewController.route);
-    Navigator.popUntil(context, predicate);
+    widget.viewModel.onFailureSaveClient = (error) {
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.alertTryAgainLaterTitle,
+      );
+    };
   }
 }

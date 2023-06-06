@@ -4,6 +4,7 @@ import '../../shared/components/detail_row.dart';
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/components/default_text_form_field.dart';
 import '../../support/components/loading_button_placeholder.dart';
+import '../../support/extensions/widget_extension.dart';
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
 import '../../support/utils/constants.dart';
@@ -13,8 +14,13 @@ import '../../support/utils/mask_formatters.dart';
 abstract class RegisterCompanyViewModelProtocol with ChangeNotifier {
   PageController get pageController;
 
-  String? get cnpj;
+  String? get situation;
+  String? get cnpjNumber;
+  String? get comercialName;
+  String? get companyName;
+  String? get fullAddress;
   String? get address;
+  String? get activity;
   String? get addressNumber;
   String? get addressComplement;
   String? get financialContact;
@@ -26,7 +32,7 @@ abstract class RegisterCompanyViewModelProtocol with ChangeNotifier {
 
   String? get errorTextField;
 
-  void updateCnpj(String cnpj);
+  void updateCnpj(String cnpjNumber);
   void updateAddress(String address);
   void updateAddressNumber(String addressNumber);
   void updateAddressComplement(String addressComplement);
@@ -74,41 +80,38 @@ class RegisterCompanyView extends StatelessWidget {
                       children: [
                         DefaultTextFormField(
                           onChange: viewModel.updateCnpj,
-                          initialText: 'Cadastre seu cliente, clínica ou hospital',
-                          initialValue: viewModel.cnpj,
-                          hintText: 'Digite o CNPJ',
+                          initialText: l10n.registerCompanyRegisterInputTitle,
+                          initialValue: viewModel.cnpjNumber,
+                          hintText: l10n.registerCompanyTypeCnpjInputHint,
                           errorText: viewModel.errorTextField,
                           inputFormaters: [MaskFormatters.cnpjFormatter],
+                          keyboardType: TextInputType.number,
                         ),
                         ListView(
                           children: [
                             Padding(
                               padding: const EdgeInsets.only(top: 20, bottom: 24),
                               child: Text(
-                                'Confirme os dados',
+                                l10n.registerCompanyConfirmDataTitle,
                                 style: AppFonts.golosTextSemiBold(16, AppColors.black),
                               ),
                             ),
-                            const DetailRow(
-                              title: 'CLEANOI - HIGIENIZACAO E LIMPEZA',
-                              body: 'MARCOS MENDES LELIS JUNIOR',
+                            DetailRow(
+                              title: viewModel.companyName ?? '',
+                              body: viewModel.comercialName ?? '',
                               iconPath: Constants.icCompanyPath,
                             ),
-                            const DetailRow(
-                              title: 'Atividade',
-                              body: 'Não informada',
+                            DetailRow(
+                              title: l10n.registerCompanyActivityTitle,
+                              body: viewModel.activity ?? '',
                               iconPath: Constants.icCompanyActivityPath,
-                            ),
-                            const DetailRow(
-                              title: 'Endereço',
-                              body: 'AV. Pedro Celestino...',
+                            ).visibility(viewModel.activity?.isNotEmpty ?? false),
+                            const SizedBox(height: 8),
+                            DetailRow(
+                              title: l10n.registerCompanyAddressTitle,
+                              body: viewModel.fullAddress ?? '',
                               iconPath: Constants.icLocalPath,
                             ),
-                            const DetailRow(
-                              title: 'Situação',
-                              body: 'Ativo',
-                              iconPath: Constants.icSituationPath,
-                            )
                           ],
                         ),
                         DefaultTextFormField(
@@ -135,23 +138,24 @@ class RegisterCompanyView extends StatelessWidget {
                         DefaultTextFormField(
                           onChange: viewModel.updateFinancialContact,
                           errorText: viewModel.errorTextField,
-                          initialText: 'Qual o nome do contato financeiro?',
+                          initialText: l10n.registerCompanyFinancialContactInputTitle,
                           initialValue: viewModel.financialContact,
                           hintText: l10n.registerPersonClientNameInputHint,
                         ),
                         DefaultTextFormField(
-                          onChange: viewModel.updateFinancialEmail,
-                          errorText: viewModel.errorTextField,
-                          initialText: 'Qual o email do contato financeiro?',
-                          initialValue: viewModel.financialEmail,
-                          hintText: l10n.registerPersonEmailInputHint,
-                        ),
+                            onChange: viewModel.updateFinancialEmail,
+                            errorText: viewModel.errorTextField,
+                            initialText: l10n.registerCompanyFinancialEmailInputTitle,
+                            initialValue: viewModel.financialEmail,
+                            hintText: l10n.registerPersonEmailInputHint,
+                            keyboardType: TextInputType.emailAddress),
                         DefaultTextFormField(
                           onChange: viewModel.updateFinancialPhone,
                           errorText: viewModel.errorTextField,
-                          initialText: 'Qual o telefone do contato financeiro?',
+                          initialText: l10n.registerCompanyFinancialPhoneTitle,
                           hintText: l10n.registerPersonPhoneNumberInputHint,
                           inputFormaters: [MaskFormatters.phoneNumberMask],
+                          keyboardType: TextInputType.number,
                         ),
                       ],
                     ),
