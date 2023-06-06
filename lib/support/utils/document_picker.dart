@@ -33,6 +33,8 @@ class DocumentPicker extends DocumentPickerProtocol {
         final file = File(photo.path);
         success?.call(file);
       }
+    }).catchError((error) {
+      failure?.call(error.message);
     });
   }
 

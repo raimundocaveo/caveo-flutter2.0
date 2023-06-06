@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../shared/components/toast.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../onboarding_factory.dart';
@@ -9,9 +10,10 @@ import 'form_view.dart';
 enum FileSource { gallery, camera, documents }
 
 abstract class FormProtocol extends FormViewModelProtocol {
-  void Function(String message)? onTapCloseForm;
   void Function()? onTapSelectFile;
   void Function()? onTapPreviousForm;
+  void Function(String error)? onFailure;
+  void Function(String message)? onTapCloseForm;
 
   void formSetup();
   void selectFileSource(FileSource source);
@@ -51,6 +53,12 @@ class _FormViewControllerState extends State<FormViewController> {
       showSourceFileDialog(onTapSource: (FileSource source) {
         widget.viewModel.selectFileSource(source);
       });
+    };
+
+    widget.viewModel.onFailure = (error) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts.failureMessage(message: error),
+      );
     };
 
     widget.viewModel.onTapPreviousForm = () {

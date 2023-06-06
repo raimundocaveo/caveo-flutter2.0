@@ -159,4 +159,12 @@ class Constants {
   static Key? get debugUniqueKey => kDebugMode ? UniqueKey() : null;
   static const String switchWidgetKey = 'switch';
   static const String loadingWidgetKey = 'loading';
+
+  static const String zipCodeType = 'cep';
+  static const String textType = 'text';
+  static const String numberType = 'number';
+  static const String cityType = 'cidade';
+  static const String stateType = 'estado';
+  static const String districtType = 'bairro';
+  static const String streetType = 'rua';
 }

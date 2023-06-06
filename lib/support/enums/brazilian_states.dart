@@ -1,36 +1,44 @@
 enum BrazilianStates {
-  acre('AC'),
-  amapa('AP'),
-  amazonas('AM'),
-  para('PA'),
-  rondonia('RO'),
-  roraima('RR'),
-  tocantins('TO'),
-  alagoas('AL'),
-  bahia('BA'),
-  ceara('CE'),
-  maranhao('MA'),
-  paraiba('PB'),
-  pernambuco('PE'),
-  piaui('PI'),
-  rioGrandeDoNorte('RN'),
-  sergipe('SE'),
-  goias('GO'),
-  matoGrosso('MT'),
-  matoGrossoDoSul('MS'),
-  distritoFederal('DF'),
-  espiritoSanto('ES'),
-  minasGerais('MG'),
-  rioDeJaneiro('RJ'),
-  saoPaulo('SP'),
-  parana('PR'),
-  rioGrandeDoSul('RS'),
-  santaSatarina('SC');
+  acre('AC', 'Acre'),
+  amapa('AP', 'Amapá'),
+  amazonas('AM', 'Amazonas'),
+  para('PA', 'Pará'),
+  rondonia('RO', 'Rondônia'),
+  roraima('RR', 'Roraima'),
+  tocantins('TO', 'Tocantis'),
+  alagoas('AL', 'Alagoas'),
+  bahia('BA', 'Bahia'),
+  ceara('CE', 'Ceará'),
+  maranhao('MA', 'Maranhão'),
+  paraiba('PB', 'Paraíba'),
+  pernambuco('PE', 'Pernanbuco'),
+  piaui('PI', 'Piauí'),
+  rioGrandeDoNorte('RN', 'Rio Grande do Norte'),
+  sergipe('SE', 'Sergipe'),
+  goias('GO', 'Goiás'),
+  matoGrosso('MT', 'Mato Grosso'),
+  matoGrossoDoSul('MS', 'Mato Grosso do Sul'),
+  distritoFederal('DF', 'Distrito Federal'),
+  espiritoSanto('ES', 'Espírito Santo'),
+  minasGerais('MG', 'Minas Gerais'),
+  rioDeJaneiro('RJ', 'Rio de Janeiro'),
+  saoPaulo('SP', 'São Paulo'),
+  parana('PR', 'Paraná'),
+  rioGrandeDoSul('RS', 'Rio Grande do Sul'),
+  santaSatarina('SC', 'Santa Catarina');
 
   final String stateAcronym;
-  const BrazilianStates(this.stateAcronym);
+  final String stateName;
+
+  const BrazilianStates(this.stateAcronym, this.stateName);
 
   static List<String> getStateAcronyms() {
     return values.map((state) => state.stateAcronym).toList();
   }
+
+  static List<String> getStateNames() {
+    return values.map((state) => state.stateName).toList();
+  }
+
+  static List<BrazilianStates> get getState => values;
 }

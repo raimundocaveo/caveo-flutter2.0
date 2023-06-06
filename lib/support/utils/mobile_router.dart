@@ -36,6 +36,7 @@ import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
 import '../../models/company_data.dart';
 import '../../shared/models/cliente_model.dart';
+import '../../shared/models/fatura_model.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
@@ -123,6 +124,11 @@ class MobileRouter {
       final args = ModalRoute.of(context)?.settings.arguments as ArgumentsInvoiceDate;
 
       return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: args);
+    },
+    InvoiceFactory.serviceListingRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
+
+      return InvoiceFactory.serviceListing(invoice: invoice);
     },
 
     InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),

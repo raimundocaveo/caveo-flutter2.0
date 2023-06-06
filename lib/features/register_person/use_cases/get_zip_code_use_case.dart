@@ -15,7 +15,7 @@ class GetZipCodeUseCase extends GetZipCodeUseCaseProtocol {
   GetZipCodeUseCase({required this.routes});
   @override
   void execute({required String zipCode, Success? success, Failure? failure}) {
-    routes.getZipCode(
+    routes.getAddress(
         zipCode: zipCode,
         success: (result) {
           try {

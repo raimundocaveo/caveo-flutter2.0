@@ -16,6 +16,7 @@ class TextPlaceholder extends StatelessWidget {
       children: [
         Text(
           title,
+          textAlign: TextAlign.center,
           style: AppFonts.golosTextMedium(18, AppColors.darkGrey04),
         ),
         const SizedBox(height: 20),

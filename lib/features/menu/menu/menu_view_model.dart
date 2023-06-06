@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/utils/session_manager.dart';
@@ -36,6 +38,11 @@ class MenuViewModel extends MenuProtocol {
 
   @override
   bool get hasNotCompany => _profile.enterprises?.isEmpty ?? false;
+
+  @override
+  bool get dontHaveDocumentsCollected {
+    return kDebugMode || !(_profile.documentsCollected ?? false);
+  }
 
   @override
   void getProfile() {
