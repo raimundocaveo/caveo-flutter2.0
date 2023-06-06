@@ -11,6 +11,8 @@ import '../menu/use_cases/stop_billing_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import 'billing_date/invoice_date_view_controller.dart';
 import 'billing_date/invoice_date_view_model.dart';
+import 'invoice_amount/invoice_amount_view_controller.dart';
+import 'invoice_amount/invoice_amount_view_model.dart';
 import 'invoice_list/invoice_list_view_controller.dart';
 import 'invoice_list/invoice_list_view_model.dart';
 import 'models/args_invoice_date.dart';
@@ -22,6 +24,7 @@ import 'use_cases/get_services_use_case.dart';
 class InvoiceFactory {
   static const String invoiceListRoute = '/invoice_list';
   static const String serviceListingRoute = '/service_listing';
+  static const String invoiceAmountRoute = '/invoice_amount';
 
   static StatefulWidget selectBillingDate({required ArgumentsInvoiceDate argumentsInvoiceDate}) {
     final viewModel = InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
@@ -54,5 +57,11 @@ class InvoiceFactory {
     final viewModel = ServiceListingViewModel(invoice: invoice, getServicesUseCase: getServicesUseCase);
 
     return ServiceListingViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+  }
+
+  static StatefulWidget invoiceAmount({required Fatura invoice}) {
+    final viewModel = InvoiceAmountViewModel(invoice: invoice);
+
+    return InvoiceAmountViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

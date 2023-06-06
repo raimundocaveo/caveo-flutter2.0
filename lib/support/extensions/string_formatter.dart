@@ -25,6 +25,14 @@ extension StringFormatter on String {
     return letter;
   }
 
+  double moneyToDouble() {
+    final regex = RegExp(r'[R$]');
+    var valueWithout = replaceAll(regex, '');
+    valueWithout = valueWithout.replaceAll('.', '').replaceAll(',', '.');
+
+    return double.parse(valueWithout);
+  }
+
   String formatAsCnpj() {
     return replaceAllMapped(
       RegExp(r'(\d{2})(\d{3})(\d{3})(\d{4})(\d+)'),
