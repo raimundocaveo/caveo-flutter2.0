@@ -1,0 +1,113 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../../shared/components/rounded_button.dart';
+import '../../../shared/utils/currency _input_formatter.dart';
+import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/components/default_scroll_view.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
+import '../../../support/utils/svg_viewer.dart';
+
+abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
+  bool get isButtonDisabled;
+  String get clientName;
+  String get invoiceAmount;
+
+  void didTapNextStep();
+  void updateInvoiceAmount(String amount);
+}
+
+class InvoiceAmountView extends StatelessWidget {
+  final InvoiceAmountViewModelProtocol viewModel;
+
+  const InvoiceAmountView({super.key, required this.viewModel});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
+    return DefaultNewScaffold(
+      title: l10n.invoiceAmountBuildInvoiceLabel,
+      body: DefaultScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 32),
+                child: Text(
+                  l10n.invoiceAmountWhatValueLabel,
+                  style: AppFonts.golosTextSemiBold(16, AppColors.black),
+                ),
+              ),
+              Row(
+                children: [
+                  const SvgViewer(assetPath: Constants.icCompanyPath),
+                  const SizedBox(width: 12),
+                  Flexible(
+                    child: Text(
+                      viewModel.clientName,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppFonts.golosTextRegular(14, AppColors.black),
+                    ),
+                  )
+                ],
+              ),
+              const SizedBox(height: 32),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    l10n.invoiceAmountDigitAmountInputHint,
+                    style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    initialValue: viewModel.invoiceAmount,
+                    keyboardType: TextInputType.number,
+                    onChanged: viewModel.updateInvoiceAmount,
+                    style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()],
+                    decoration: InputDecoration(
+                      hintText: l10n.invoiceAmountCurrencyInputHint,
+                      hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                      border: OutlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const Spacer(),
+              SafeArea(
+                child: AnimatedBuilder(
+                  animation: viewModel,
+                  builder: (_, __) {
+                    return RoundedButton(
+                      flat: true,
+                      flatColor: AppColors.green,
+                      flatBorderColor: AppColors.green,
+                      disabled: viewModel.isButtonDisabled,
+                      onPressed: viewModel.didTapNextStep,
+                      label: l10n.invoiceAmountContinueInputTitle,
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
