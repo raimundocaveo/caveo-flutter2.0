@@ -93,7 +93,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     if (statesAcronym.contains(_crmState)) {
       return _crmState;
     }
-    return BrazilianStates.acre.stateAcronym;
+    return BrazilianStates.federativeUnit.stateAcronym;
   }
 
   @override
