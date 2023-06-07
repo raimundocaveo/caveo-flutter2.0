@@ -11,7 +11,8 @@ class QueryToolsRoutes extends QueryToolsRoutesProtocol {
   @override
   void getAddress({required String zipCode, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      path: '/v2/ferramentas/consultar-cep/$zipCode',
+      version: 'v2',
+      path: '/ferramentas/consultar-cep/$zipCode',
       method: Method.get,
     );
 

@@ -12,7 +12,8 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   void getAllInvoiceSeparatedByMonth({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/v2/fatura/por-mes',
+      version: 'v2',
+      path: '/fatura/por-mes',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

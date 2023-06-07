@@ -12,7 +12,8 @@ class BankDataRoutes extends BankDataRoutesProtocol {
   void getBankData({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/v2/dados-bancarios/omie-cash',
+      version: 'v2',
+      path: '/dados-bancarios/omie-cash',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

@@ -15,7 +15,8 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
   void getNewForm({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/v3/coleta-de-documentos/formulario',
+      version: 'v3',
+      path: '/coleta-de-documentos/formulario',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -25,7 +26,8 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
   void saveForm({required String form, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
-      path: '/v3/coleta-de-documentos/salvar-formulario',
+      version: 'v3',
+      path: '/coleta-de-documentos/salvar-formulario',
       data: {'form': form},
     );
 
@@ -36,7 +38,8 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
   void getCurrentForm({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/v3/coleta-de-documentos',
+      version: 'v3',
+      path: '/coleta-de-documentos',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -46,7 +49,8 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
   void saveFile({required String base64, required String nameFile, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
-      path: '/v3/coleta-de-documentos/salvar-arquivos',
+      version: 'v3',
+      path: '/coleta-de-documentos/salvar-arquivos',
       data: {
         'base64': base64,
         'name': nameFile,

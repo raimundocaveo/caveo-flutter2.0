@@ -44,6 +44,7 @@ class FormViewModel extends FormProtocol
   String _groupValue = 'não';
   String? _buttonLabel;
   String? _erroTextInput;
+  String? _firstQuestionId;
 
   TextInputFormatter zipCodeMask = MaskTextInputFormatter(mask: Constants.zipCodeMask, filter: {'0': RegExp(r'[0-9]')});
 
@@ -155,6 +156,7 @@ class FormViewModel extends FormProtocol
       _lastId = _currentStep.previous ?? '';
     } else {
       _currentStep = _firstStepForm;
+      _firstQuestionId = _currentStep.id;
     }
   }
 
@@ -171,14 +173,9 @@ class FormViewModel extends FormProtocol
 
   @override
   void didTapPreviousFormStep() {
-    const fisrtQuestionId = 'question_1';
-    const secondQuestionId = 'question_2';
-
     _lastId = _currentStep.previous ?? '';
-    if (_lastId.isEmpty) {
-      _lastId = fisrtQuestionId;
-    }
-    if (_lastId == fisrtQuestionId && _currentStep.id != secondQuestionId) {
+
+    if (_currentStep.id == _firstQuestionId) {
       onTapPreviousForm?.call();
     } else {
       _lastId = _currentStep.previous ?? '';
@@ -485,7 +482,7 @@ class FormViewModel extends FormProtocol
   }
 
   void _verifyImageHelper() {
-    if (_currentStep.kind != 'image_helper') return;
+    if (_currentStep.kind != Constants.imageHelperType) return;
     _isDisabledButton = false;
   }
 

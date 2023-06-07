@@ -13,7 +13,8 @@ class SignatureRoutes extends SignatureRoutesProtocol {
   void getStripeLink({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/v2/assinatura/gerenciar',
+      version: 'v2',
+      path: '/assinatura/gerenciar',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -23,7 +24,8 @@ class SignatureRoutes extends SignatureRoutesProtocol {
   void getRenewalLink({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/v2/assinatura/subscription-renewal',
+      version: 'v2',
+      path: '/assinatura/subscription-renewal',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

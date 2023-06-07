@@ -152,6 +152,7 @@ class Constants {
   static const endFormPosition = 'end';
   static const maxBytesLenghtFile = 2000000;
 
+  static const defaultCompanyStatus = 2;
   //KEYS
   static Key? get debugUniqueKey => kDebugMode ? UniqueKey() : null;
   static const String switchWidgetKey = 'switch';
