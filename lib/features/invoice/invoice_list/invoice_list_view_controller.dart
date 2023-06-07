@@ -88,7 +88,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => FaturaReview(
+          builder: (_) => FaturaReview(
             fatura: invoice,
             enableSubmit: false,
           ),

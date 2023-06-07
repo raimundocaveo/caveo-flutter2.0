@@ -84,7 +84,7 @@ class InvoiceListView extends StatelessWidget {
     if (viewModel.recentInvoiceTitle.isEmpty) return [];
 
     return [
-      Container(
+      Padding(
         padding: const EdgeInsets.all(12),
         child: Text(
           l10n.invoiceRecentLabel,
