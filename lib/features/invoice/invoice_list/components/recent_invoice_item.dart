@@ -22,6 +22,7 @@ class RecentInvoiceItem extends StatelessWidget {
     return CardButton(
       icon: const SvgViewer(
         assetPath: Constants.icRecentClock,
+        colorFilter: ColorFilter.mode(AppColors.baseBlue01, BlendMode.srcIn),
       ),
       labelText: title,
       subtitleText: subtitle,

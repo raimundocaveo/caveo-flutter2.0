@@ -28,7 +28,7 @@ class InvoiceItemView extends StatelessWidget {
     return CardButton(
       icon: Text(
         viewModel.monthAbbr,
-        style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue02),
+        style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue01),
       ),
       labelText: viewModel.monthAndYearLabel,
       subtitleText: viewModel.invoiceValue,

@@ -1,3 +1,4 @@
+import '../../../shared/models/fatura_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../menu/use_cases/stop_billing_use_case.dart';
@@ -14,8 +15,7 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   bool _didYouStopBilling = true;
   Myself? _profile;
   List<MonthlyInvoice>? _monthlyInvoices;
-  String _recentInvoiceTitle = '';
-  String _recentInvoiceSubTitle = '';
+  Fatura? _mostRecentInvoice;
 
   final ProfileUseCaseProtocol profileUserCase;
   final StopBillingUseCaseProtocol stopBillingUseCase;
@@ -45,10 +45,10 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   }
 
   @override
-  String get recentInvoiceSubTitle => _recentInvoiceSubTitle;
+  String get recentInvoiceSubTitle => _mostRecentInvoice?.client?.commercialName ?? '';
 
   @override
-  String get recentInvoiceTitle => _recentInvoiceTitle;
+  String get recentInvoiceTitle => DateFormatUtils.yMMMMd(_mostRecentInvoice?.updatedAt ?? '') ?? '';
 
   @override
   void getInvoices() {
@@ -70,12 +70,20 @@ class InvoiceListViewModel extends InvoiceListProtocol {
     _setIsLoading(isLoading: true);
     getRecentInvoicesUseCase.execute(
       success: (invoices) {
-        final mostRecentInvoice = invoices.first;
-        _recentInvoiceSubTitle = mostRecentInvoice.client?.commercialName ?? '';
-        _recentInvoiceTitle = DateFormatUtils.yMMMMd(mostRecentInvoice.updatedAt ?? '') ?? '';
+        _mostRecentInvoice = invoices.first;
+        _setIsLoading(isLoading: false);
+      },
+      failure: (error) {
         _setIsLoading(isLoading: false);
       },
     );
+  }
+
+  @override
+  void didTapRecentInvoice() {
+    final invoice = _mostRecentInvoice;
+    if (invoice == null) return;
+    onTapRecentInvoice?.call(invoice);
   }
 
   @override
