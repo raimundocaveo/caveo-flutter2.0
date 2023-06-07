@@ -44,6 +44,7 @@ class FormViewModel extends FormProtocol
   String _groupValue = 'não';
   String? _buttonLabel;
   String? _erroTextInput;
+  String? _firstQuestionId;
 
   TextInputFormatter zipCodeMask = MaskTextInputFormatter(mask: Constants.zipCodeMask, filter: {'0': RegExp(r'[0-9]')});
 
@@ -85,7 +86,7 @@ class FormViewModel extends FormProtocol
   String get labelButton => _buttonLabel ?? l10n.formNextlabel;
 
   @override
-  double get progressFormValue => (100 / (data.form.length - _stepNumber)) * 0.1;
+  double get progressFormValue => _stepNumber / data.form.length;
 
   @override
   bool get isDisabledButton => _isDisabledButton;
@@ -101,6 +102,12 @@ class FormViewModel extends FormProtocol
 
   @override
   bool get isLoadingButton => _isLoadingButton;
+
+  @override
+  String get label => _currentStep.label;
+
+  @override
+  String get imageLink => _currentStep.link ?? '';
 
   @override
   AnswerInputViewModelProtocol get answerInputViewModel {
@@ -141,37 +148,34 @@ class FormViewModel extends FormProtocol
 
   @override
   void formSetup() {
-    final question = data.currentQuestion ?? '';
+    final question = data.formHeader.currentQuestion;
     _lastId = _firstStepForm.id;
 
     if (question.isNotEmpty) {
-      _currentStep = data.form.firstWhere((element) => element.id == data.currentQuestion);
+      _currentStep = data.form.firstWhere((element) => element.id == data.formHeader.currentQuestion);
       _lastId = _currentStep.previous ?? '';
     } else {
       _currentStep = _firstStepForm;
+      _firstQuestionId = _currentStep.id;
     }
   }
 
   @override
   void didTapNextFormStep() {
     _groupValue = '';
-    _zipCodeValidate();
+    //TODO : Funcionalidade por hora desativada
+    //_zipCodeValidate();
 
-    if (_isDisabledButton || isZipCodeField) return;
+    if (_isDisabledButton) return;
 
     _formVerifications();
   }
 
   @override
   void didTapPreviousFormStep() {
-    const fisrtQuestionId = 'question_2';
-    const secondQuestionId = 'question_3';
-
     _lastId = _currentStep.previous ?? '';
-    if (_lastId.isEmpty) {
-      _lastId = fisrtQuestionId;
-    }
-    if (_lastId == fisrtQuestionId && _currentStep.id != secondQuestionId) {
+
+    if (_currentStep.id == _firstQuestionId) {
       onTapPreviousForm?.call();
     } else {
       _lastId = _currentStep.previous ?? '';
@@ -179,6 +183,8 @@ class FormViewModel extends FormProtocol
 
       _currentStep = data.form.firstWhere((element) => element.id == _lastId);
       _controllerTextField.text = _currentStep.answer[0].response;
+
+      _verifyImageHelper();
 
       _stepNumber--;
       notifyListeners();
@@ -368,6 +374,7 @@ class FormViewModel extends FormProtocol
     _sendFile = false;
     notifyListeners();
 
+    _fillingHelper();
     _fillingAddressTextInput();
   }
 
@@ -375,7 +382,7 @@ class FormViewModel extends FormProtocol
     _currentStep = data.form.firstWhere(_predicateSameQuestion);
     _currentStep.previous = _lastId;
     _lastId = _currentStep.id;
-    data.currentQuestion = nextQuestion;
+    data.formHeader.currentQuestion = nextQuestion ?? 'end';
   }
 
   bool _predicateSameQuestion(StepForm stepForm) {
@@ -385,7 +392,7 @@ class FormViewModel extends FormProtocol
   void _checkFormClose() {
     if (nextQuestion != _finalAddress) return;
 
-    data.currentQuestion = _finalAddress;
+    data.formHeader.currentQuestion = _finalAddress;
     _saveForm();
 
     onTapCloseForm?.call(_currentStep.feedback ?? '');
@@ -412,6 +419,12 @@ class FormViewModel extends FormProtocol
     if (_currentStep.kind != _dropdownType) return;
 
     dropdownFilter('');
+  }
+
+  void _fillingHelper() {
+    if (_currentStep.kind != 'image_helper') return;
+
+    updateAnwser('');
   }
 
   @override
@@ -464,7 +477,13 @@ class FormViewModel extends FormProtocol
 
   void _changeFormButton(String anwser) {
     _isDisabledButton = anwser.isEmpty;
+    _verifyImageHelper();
     notifyListeners();
+  }
+
+  void _verifyImageHelper() {
+    if (_currentStep.kind != Constants.imageHelperType) return;
+    _isDisabledButton = false;
   }
 
   void _changeLoadingButton(bool isLoading) {

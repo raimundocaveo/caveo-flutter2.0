@@ -14,6 +14,7 @@ import '../components/menu_item.dart';
 abstract class MenuViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get hasNotCompany;
+  bool get isCompanyOpening;
   bool get dontHaveDocumentsCollected;
   String get userPhotoUrl;
   String get userName;
@@ -106,7 +107,7 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                             label: l10n.menuCadastralStatusLabel,
                             iconPath: Constants.icBuildingPath,
                             onTap: viewModel.didTapCompanyRegistration,
-                          ),
+                          ).visibility(viewModel.isCompanyOpening),
                           MenuItem(
                             label: l10n.menuDataBankLabel,
                             iconPath: Constants.icBankMoneyPath,

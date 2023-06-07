@@ -13,7 +13,9 @@ class BillingChartRoutes extends BillingChartRoutesProtocol {
   void getInvoicing({required String startDate, required String endDate, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/fatura/grafico-mensal?startDate=$startDate&endDate=$endDate',
+      version: 'v2',
+      path: '/fatura/grafico-mensal',
+      queryParameters: {'startDate': startDate, 'endDate': endDate},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -23,7 +25,9 @@ class BillingChartRoutes extends BillingChartRoutesProtocol {
   void getDuty({required String starDate, required String endDate, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/fatura/grafico-faturamento?startDate=$starDate&endDate=$endDate',
+      version: 'v2',
+      path: '/fatura/grafico-faturamento',
+      queryParameters: {'startDate': starDate, 'endDate': endDate},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

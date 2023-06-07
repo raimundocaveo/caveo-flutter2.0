@@ -1,6 +1,13 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import '../../support/utils/constants.dart';
 import 'empresa_model.dart';
 import 'model.dart';
+
+enum BusinessProfile {
+  accountingExchange,
+  companyOpening,
+  unknown;
+}
 
 class Myself extends Model {
   String? userId;
@@ -18,6 +25,7 @@ class Myself extends Model {
   String? balanceOfTheMonthPdf;
   String? urlPdfCadastralStatus;
   bool? hasSubscription;
+  BusinessProfile? businessProfile;
 
   Myself({
     this.name,
@@ -48,6 +56,8 @@ class Myself extends Model {
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     acceptedTermsOfUse = json['acceptedTermsOfUse'];
     hasSubscription = json['subscriptionRenewal'];
+    businessProfile = BusinessProfile
+        .values[json['businessProfile'].isEmpty ? Constants.defaultCompanyStatus : int.parse(json['businessProfile'])];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
   }
 

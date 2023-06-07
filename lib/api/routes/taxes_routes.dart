@@ -20,7 +20,9 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   void getTaxesByYear({required String year, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/tributos/anual?year=$year',
+      version: 'v2',
+      path: '/tributos/anual',
+      queryParameters: {'year': year},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -30,6 +32,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   void reissueTaxBillTicket({required int taxId, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
+      version: 'v2',
       path: '/tributos/segunda-via/$taxId',
     );
 
@@ -40,8 +43,9 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   void updateTaxesStatus({required List<int> taxesIds, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.put,
-      data: {'taxesIds': taxesIds},
+      version: 'v2',
       path: '/tributos/atualizar-status',
+      data: {'taxesIds': taxesIds},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -51,7 +55,9 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   void getTaxesByMonth({required String year, required String month, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      path: '/tributos/mensal?year=$year&month=$month',
+      version: 'v2',
+      path: '/tributos/mensal',
+      queryParameters: {'year': year, 'month': month},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -61,6 +67,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   void getTaxesById({required String id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
+      version: 'v2',
       path: '/tributos/$id',
     );
 
@@ -71,6 +78,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   void putLetsBank({required String id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.put,
+      version: 'v2',
       path: '/tributos/pagar-letsbank/$id',
     );
 
@@ -81,8 +89,9 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   void codeVerification({required String id, required String code, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.patch,
-      data: {'omieSmsCode': code},
+      version: 'v2',
       path: '/tributos/omie-sms-code/$id',
+      data: {'omieSmsCode': code},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
@@ -92,6 +101,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   void getMonthClosure({required String id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
+      version: 'v2',
       path: '/tributos/fechamento-mes/$id',
     );
 
@@ -102,8 +112,9 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   void payAllTaxes({required String id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
-      data: {'enterpriseId': id},
+      version: 'v2',
       path: '/tributos/fechamento-mes/pagar',
+      data: {'enterpriseId': id},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

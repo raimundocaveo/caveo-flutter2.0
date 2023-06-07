@@ -12,6 +12,8 @@ import '../../../support/utils/localize.dart';
 
 abstract class DocumentSendViewModelProtocol with ChangeNotifier {
   bool get showButton;
+  String get labelButton;
+  String get message;
   String get username;
   bool get isLoadingNewForm;
   bool get isLoadingCurrentForm;
@@ -58,7 +60,8 @@ class DocumentSendView extends StatelessWidget {
                         ),
                         const SizedBox(height: 20),
                         Text(
-                          l10n.sendDocumentVerificationMessage,
+                          viewModel.message,
+                          textAlign: TextAlign.left,
                           style: AppFonts.golosTextSemiBold(
                             16,
                             AppColors.blueCircleAvatar,
@@ -71,7 +74,7 @@ class DocumentSendView extends StatelessWidget {
                           startColor: ApplicationColors.white,
                           borderRadius: BorderRadius.circular(32),
                           child: _selectChildWidget(
-                            label: l10n.sendDocumentStarNewFormLabel,
+                            label: viewModel.labelButton,
                             isLoading: viewModel.isLoadingNewForm,
                             textColor: ApplicationColors.baseBlue01,
                             color: ApplicationColors.baseBlue01.withAlpha(100),

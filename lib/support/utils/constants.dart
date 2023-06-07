@@ -152,6 +152,7 @@ class Constants {
   static const endFormPosition = 'end';
   static const maxBytesLenghtFile = 2000000;
 
+  static const defaultCompanyStatus = 2;
   //KEYS
   static Key? get debugUniqueKey => kDebugMode ? UniqueKey() : null;
   static const String switchWidgetKey = 'switch';
@@ -164,4 +165,8 @@ class Constants {
   static const String stateType = 'estado';
   static const String districtType = 'bairro';
   static const String streetType = 'rua';
+  static const String companyNumberType = 'cnpj';
+  static const String phoneType = 'telefone';
+  static const String documentType = 'cpf';
+  static const String imageHelperType = 'image_helper';
 }
