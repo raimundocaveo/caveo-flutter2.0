@@ -31,6 +31,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
   void initState() {
     super.initState();
     widget.viewModel.getInvoices();
+    widget.viewModel.getRecentInvoices();
     _bind();
   }
 

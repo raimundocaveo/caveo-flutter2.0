@@ -177,6 +177,12 @@ class Fatura extends Model {
     }
   }
 
+  static List<Fatura> fromMaps(List<dynamic> invoicesList) {
+    return invoicesList.map((invoice) {
+      return Fatura.fromJson(invoice);
+    }).toList();
+  }
+
   Fatura.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
     createdAt = json['createdAt'];

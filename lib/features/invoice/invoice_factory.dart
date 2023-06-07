@@ -17,6 +17,7 @@ import 'models/args_invoice_date.dart';
 import 'service_listing/service_listing_view_controller.dart';
 import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';
+import 'use_cases/get_recent_invoices_use_case.dart';
 import 'use_cases/get_services_use_case.dart';
 
 class InvoiceFactory {
@@ -36,11 +37,13 @@ class InvoiceFactory {
     final profileUseCase = ProfileUseCase(routes: profileRoutes);
     final getInvoicesUseCase = GetInvoicesByMonthUseCase(routes: invoiceRoutes);
     final stopBillingUseCase = StopBillingUserUseCase(routes: enterpriseRoutes);
+    final getRecentInvoicesUseCase = GetRecentInvoicesUseCase(routes: invoiceRoutes);
 
     final viewModel = InvoiceListViewModel(
       invoiceByMonthUseCase: getInvoicesUseCase,
       stopBillingUseCase: stopBillingUseCase,
       profileUserCase: profileUseCase,
+      getRecentInvoicesUseCase: getRecentInvoicesUseCase,
     );
 
     final key = kDebugMode ? UniqueKey() : null;

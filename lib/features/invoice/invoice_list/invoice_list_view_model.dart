@@ -1,9 +1,11 @@
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/utils/date_format_utils.dart';
 import '../../menu/use_cases/stop_billing_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../components/invoice_item_view_model.dart';
 import '../models/monthly_invoice.dart';
 import '../use_cases/get_invoices_by_month_use_case.dart';
+import '../use_cases/get_recent_invoices_use_case.dart';
 import 'invoice_list_view_controller.dart';
 
 class InvoiceListViewModel extends InvoiceListProtocol {
@@ -12,15 +14,19 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   bool _didYouStopBilling = true;
   Myself? _profile;
   List<MonthlyInvoice>? _monthlyInvoices;
+  String _recentInvoiceTitle = '';
+  String _recentInvoiceSubTitle = '';
 
   final ProfileUseCaseProtocol profileUserCase;
   final StopBillingUseCaseProtocol stopBillingUseCase;
   final GetInvoicesByMonthUseCaseProtocol invoiceByMonthUseCase;
+  final GetRecentInvoicesUseCaseProtocol getRecentInvoicesUseCase;
 
   InvoiceListViewModel({
     required this.stopBillingUseCase,
     required this.invoiceByMonthUseCase,
     required this.profileUserCase,
+    required this.getRecentInvoicesUseCase,
   });
 
   @override
@@ -39,6 +45,12 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   }
 
   @override
+  String get recentInvoiceSubTitle => _recentInvoiceSubTitle;
+
+  @override
+  String get recentInvoiceTitle => _recentInvoiceTitle;
+
+  @override
   void getInvoices() {
     _setIsLoading(isLoading: true);
     invoiceByMonthUseCase.execute(
@@ -49,6 +61,19 @@ class InvoiceListViewModel extends InvoiceListProtocol {
       failure: (error) {
         _setIsLoading(isLoading: false);
         onFailureGetMonthlyInvoices?.call(error.description);
+      },
+    );
+  }
+
+  @override
+  void getRecentInvoices() {
+    _setIsLoading(isLoading: true);
+    getRecentInvoicesUseCase.execute(
+      success: (invoices) {
+        final mostRecentInvoice = invoices.first;
+        _recentInvoiceSubTitle = mostRecentInvoice.client?.commercialName ?? '';
+        _recentInvoiceTitle = DateFormatUtils.yMMMMd(mostRecentInvoice.updatedAt ?? '') ?? '';
+        _setIsLoading(isLoading: false);
       },
     );
   }

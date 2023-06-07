@@ -9,13 +9,17 @@ import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
 import '../components/invoice_item_view.dart';
 import '../components/invoice_item_view_model.dart';
+import 'components/recent_invoice_item.dart';
 
 abstract class InvoiceListViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isButtonLoading;
+  String get recentInvoiceTitle;
+  String get recentInvoiceSubTitle;
   List<InvoiceItemViewModel> get invoiceViewModels;
 
   void getInvoices();
+  void getRecentInvoices();
   void didTapActivation();
   void didTapRegisterInvoice();
   void didTapInvoiceItem(Map<String, dynamic> args);
@@ -39,6 +43,25 @@ class InvoiceListView extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              const SizedBox(height: 40),
+              Container(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  l10n.invoiceRecentLabel,
+                  style: AppFonts.golosTextRegular(
+                    14,
+                    AppColors.grey,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: RecentInvoiceItem(
+                  title: viewModel.recentInvoiceTitle,
+                  subtitle: viewModel.recentInvoiceSubTitle,
+                  onTap: () {},
+                ),
+              ),
               Container(
                 padding: const EdgeInsets.all(12),
                 child: Text(
