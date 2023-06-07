@@ -169,11 +169,9 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
       case 3:
         _validateAddressNumber();
         _nextStep();
-
         break;
       case 4:
         _nextStep();
-
         break;
       case 5:
         _validateFinancialContact();
@@ -262,10 +260,10 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
     final client = Client(
       situation: situation,
       personKind: _companyType,
-      name: companyName,
+      name: companyName ?? '',
       commercialName: comercialName,
-      zipCode: companyData?.zipCode?.removeSpecialCharacters,
-      documentNumber: companyData?.cnpj?.removeSpecialCharacters,
+      zipCode: companyData?.zipCode?.removeSpecialCharacters ?? '',
+      documentNumber: companyData?.cnpj?.removeSpecialCharacters ?? '',
       street: _address,
       number: _addressNumber,
       complement: _addressComplement,

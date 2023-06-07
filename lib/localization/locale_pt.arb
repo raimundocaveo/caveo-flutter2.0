@@ -403,7 +403,6 @@
 
   "signInCancelInputTitle":" CANCELAR",
   "signInIGetItInputTitle":" OK",  
-
   "signInRecoveryPasswordLabel":"Recuperar Senha",
   "signInTypeYourEmailLabel":"Digite seu email",
   "signInInvalidEmaiTitleError":"Email inválido",
@@ -463,11 +462,4 @@
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",
   "registerCompanyClientCreatedMessage":"Cliente criado com sucesso!"
-
-
-
-
-  
-
-
   }

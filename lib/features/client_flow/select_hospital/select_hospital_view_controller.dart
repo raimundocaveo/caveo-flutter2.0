@@ -4,6 +4,7 @@ import '../../../models/company_data.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import '../../register_company/di/register_company_factory.dart';
+import '../../register_company/models/register_arguments.dart';
 import 'select_hospital_view.dart';
 
 abstract class SelectHospitalProtocol extends SelectHospitalViewModelProtocol {
@@ -47,11 +48,15 @@ class _SelectHospitalViewControllerState extends State<SelectHospitalViewControl
     };
 
     widget.viewModel.onTapClient = (company) {
-      Navigator.pushNamed(context, RegisterCompanyFactory.route, arguments: company);
+      final registerArguments = RegisterArguments(formPosition: 1, companyData: company);
+
+      Navigator.pushNamed(context, RegisterCompanyFactory.route, arguments: registerArguments);
     };
 
     widget.viewModel.onTapSkipStep = () {
-      Navigator.pushNamed(context, RegisterCompanyFactory.route);
+      final registerArguments = RegisterArguments(formPosition: 0);
+
+      Navigator.pushNamed(context, RegisterCompanyFactory.route, arguments: registerArguments);
     };
   }
 }

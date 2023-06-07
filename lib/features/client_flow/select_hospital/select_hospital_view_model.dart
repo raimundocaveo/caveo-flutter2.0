@@ -38,20 +38,21 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
   @override
   void didTapClient(Client client) {
     final companyData = CompanyData(
-        openning: client.opening,
-        situation: client.situation,
-        name: client.name,
-        comercialName: client.commercialName,
-        city: client.city,
-        cnpj: client.documentNumber,
-        number: client.number,
-        uf: client.uf,
-        neighbourhood: client.neighborhood,
-        zipCode: client.zipCode,
-        street: client.street,
-        municipalIbgeCode: client.municipalIbgeCode,
-        municipalRegistration: client.municipalIbgeCode,
-        stateRegistration: client.stateRegistration);
+      openning: client.opening,
+      situation: client.situation,
+      name: client.name,
+      comercialName: client.commercialName,
+      city: client.city,
+      cnpj: client.documentNumber,
+      number: client.number,
+      uf: client.uf,
+      neighbourhood: client.neighborhood,
+      zipCode: client.zipCode,
+      street: client.street,
+      municipalIbgeCode: client.municipalIbgeCode,
+      municipalRegistration: client.municipalIbgeCode,
+      stateRegistration: client.stateRegistration,
+    );
     onTapClient?.call(companyData);
   }
 
