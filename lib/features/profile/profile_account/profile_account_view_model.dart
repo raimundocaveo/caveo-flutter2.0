@@ -58,10 +58,10 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   String get phone => _account.phone ?? '';
 
   @override
-  String? get errorTextCrmNumber => _errorTextCrmNumber;
+  String get errorTextCrmNumber => _errorTextCrmNumber ?? '';
 
   @override
-  String? get errorTextCrmUf => _errorTextCrmUf;
+  String get errorTextCrmUf => _errorTextCrmUf ?? '';
 
   @override
   String? get errorTextPhone => _errorTextPhone;

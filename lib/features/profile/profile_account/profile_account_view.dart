@@ -27,8 +27,8 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   String get phone;
   String get documentNumber;
   String get enterpriseName;
-  String? get errorTextCrmNumber;
-  String? get errorTextCrmUf;
+  String get errorTextCrmNumber;
+  String get errorTextCrmUf;
   String? get errorTextPhone;
 
   void updateAllData();
@@ -215,7 +215,7 @@ class ProfileAccountView extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      viewModel.errorTextCrmNumber ?? '',
+                      viewModel.errorTextCrmNumber,
                       style: AppFonts.golosTextMedium(14, AppColors.lightRed),
                     ),
                   ],
@@ -250,7 +250,7 @@ class ProfileAccountView extends StatelessWidget {
                       }).toList(),
                     ),
                     Text(
-                      viewModel.errorTextCrmUf ?? '',
+                      viewModel.errorTextCrmUf,
                       style: AppFonts.golosTextMedium(14, AppColors.lightRed),
                     ),
                   ],
