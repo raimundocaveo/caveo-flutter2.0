@@ -375,6 +375,20 @@
   "serviceListingNotFoundServiceLabel" : "Não encontramos serviços realizados com esse cliente",
   "serviceListingNotFoundServiceInputHint" : "Você pode prosseguir mesmo na ausência de serviços",
 
+  "invoiceAmountBuildInvoiceLabel" : "Emitir Nota Fiscal",
+  "invoiceAmountWhatValueLabel" : "Qual o valor que deve constar na nota fiscal?",
+  "invoiceAmountDigitAmountInputHint" : "Digite aqui o valor",
+  "invoiceAmountCurrencyInputHint" : "R$ x.xxx,xx",
+  "invoiceAmountContinueInputTitle" : "Continuar",
+
+  "invoiceDateBuildInvoiceTitle" : "Emitir Nota Fiscal",
+  "invoiceDateChooseInvoiceDateLabel" : "Escolha uma data que deseja faturar",
+  "invoiceDateInvoiceNowInputTitle" : "Faturar agora",
+  "invoiceDateChooseDateInputTitle" : "Escolher data",
+  "invoiceDateContinueInputTitle" : "Continuar",
+
+
+
   "selectHospitalClientListLabel" : "Lista de clientes",
   "selectHospitalSkipInputTitle" : "Pular",
   "selectHospitalChooseClientLabel" : "Selecione algum existente ou adicione",
