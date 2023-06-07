@@ -1,17 +1,15 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../../support/components/custom_painter/vertical_dotted_line.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
-// ignore: unused_import
-import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/svg_viewer.dart';
 import '../models/stage_registration.dart';
 import 'animated_indicator.dart';
 
 class StepTimeline extends StatelessWidget {
-  final bool? isFinal;
+  final bool isEndTimeline;
   final String? label;
   final String? icPath;
   final StageState? state;
@@ -21,10 +19,11 @@ class StepTimeline extends StatelessWidget {
     this.label,
     this.state,
     this.icPath,
-    this.isFinal = false,
+    this.isEndTimeline = false,
   });
+
   Widget get _drawVerticalLine {
-    if (isFinal!) return Container();
+    if (isEndTimeline) return Container();
     return CustomPaint(painter: VerticalDottedLine());
   }
 
@@ -38,17 +37,13 @@ class StepTimeline extends StatelessWidget {
             children: [
               AnimatedIndicator(
                 size: 25,
-                state: state!,
+                state: state ?? StageState.notCompleted,
               ),
               _drawVerticalLine,
             ],
           ),
           const SizedBox(width: 10),
-          SvgPicture.asset(
-            icPath!,
-            height: 35,
-            color: _selectColor(ApplicationColors.baseBlue01),
-          ),
+          _getIconWidget,
           Flexible(
             child: Container(
               constraints: const BoxConstraints(minHeight: 55),
@@ -80,5 +75,17 @@ class StepTimeline extends StatelessWidget {
       return style.copyWith(color: ApplicationColors.darkGrey.withOpacity(0.2));
     }
     return style;
+  }
+
+  Widget get _getIconWidget {
+    var color = ApplicationColors.baseBlue01;
+
+    if (icPath == null) return const SizedBox.shrink();
+    if (state == StageState.notCompleted) color = ApplicationColors.darkGrey;
+
+    return SvgViewer(
+      assetPath: icPath ?? '',
+      colorFilter: ColorFilter.mode(_selectColor(color), BlendMode.srcIn),
+    );
   }
 }
