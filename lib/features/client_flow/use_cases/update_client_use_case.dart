@@ -6,7 +6,7 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function(String allClients);
 
 abstract class UpdateClientUseCaseProtocol {
-  void execute({required Cliente request, required int id, Success? success, Failure? failure});
+  void execute({Cliente? client, String? id, Success? success, Failure? failure});
 }
 
 class UpdateClientUseCase extends UpdateClientUseCaseProtocol {
@@ -15,9 +15,9 @@ class UpdateClientUseCase extends UpdateClientUseCaseProtocol {
   UpdateClientUseCase({required this.routes});
 
   @override
-  void execute({required int id, required Cliente request, Success? success, Failure? failure}) {
+  void execute({String? id, Cliente? client, Success? success, Failure? failure}) {
     routes.updateClient(
-      request: request,
+      request: client,
       id: id,
       success: (result) {
         final clients = result.toString();

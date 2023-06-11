@@ -7,7 +7,7 @@ abstract class ClientRoutesProtocol {
   void getAllClients({Success? success, Failure? failure});
   void getAllHospitals({Success? success, Failure? failure});
   void deleteClient({required int id, Success? success, Failure? failure});
-  void updateClient({required Cliente request, required int id, Success? success, Failure? failure});
+  void updateClient({Cliente? request, String? id, Success? success, Failure? failure});
   void createClient({required Client client, Success? success, Failure? failure});
 }
 
@@ -37,10 +37,10 @@ class ClientRoutes extends ClientRoutesProtocol {
   }
 
   @override
-  void updateClient({required Cliente request, required int id, Success? success, Failure? failure}) {
+  void updateClient({Cliente? request, String? id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.put,
-      data: request.toJson(),
+      data: request?.toJson(),
       version: 'v2',
       path: '/cliente/$id',
     );
