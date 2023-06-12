@@ -4,7 +4,7 @@ import '../../../shared/components/card_button.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../models/invoice_month_range.dart';
+import '../models/monthly_invoice_range.dart';
 
 abstract class InvoiceItemViewModelProtocol {
   String get monthAbbr;

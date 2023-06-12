@@ -18,7 +18,7 @@ import 'invoice_list/invoice_list_view_model.dart';
 import 'invoice_list/montlhy_invoices/monthly_invoices_view_controller.dart';
 import 'invoice_list/montlhy_invoices/monthly_invoices_view_model.dart';
 import 'models/args_invoice_date.dart';
-import 'models/invoice_month_range.dart';
+import 'models/monthly_invoice_range.dart';
 import 'service_listing/service_listing_view_controller.dart';
 import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';

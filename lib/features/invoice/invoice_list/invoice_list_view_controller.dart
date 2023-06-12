@@ -6,7 +6,7 @@ import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../invoice_factory.dart';
-import '../models/invoice_month_range.dart';
+import '../models/monthly_invoice_range.dart';
 import 'invoice_list_view.dart';
 
 abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {

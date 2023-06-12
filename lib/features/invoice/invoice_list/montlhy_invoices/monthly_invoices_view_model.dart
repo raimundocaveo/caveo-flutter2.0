@@ -1,4 +1,4 @@
-import '../../models/invoice_month_range.dart';
+import '../../models/monthly_invoice_range.dart';
 import 'monthly_invoices_view.dart';
 
 class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol {

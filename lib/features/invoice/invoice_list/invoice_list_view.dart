@@ -9,7 +9,7 @@ import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
 import '../components/invoice_item_view.dart';
 import '../components/invoice_item_view_model.dart';
-import '../models/invoice_month_range.dart';
+import '../models/monthly_invoice_range.dart';
 
 abstract class InvoiceListViewModelProtocol with ChangeNotifier {
   bool get isLoading;
