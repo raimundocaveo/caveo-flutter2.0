@@ -224,7 +224,7 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   void _getCompanyData() {
     _changeLoadingStatus(true);
     getCompanyDataUseCase.execute(
-        companyNumber: _cnpjNumber.removeSpecialCharacters,
+        companyNumberCnpj: _cnpjNumber.removeSpecialCharacters,
         success: (companyData) {
           this.companyData = companyData;
           final zipCodeFormated = companyData.zipCode.formatAsCep();
@@ -267,7 +267,7 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
 
     saveCompanyUseCase.execute(
         client: client,
-        success: () => onFinishForm?.call(),
+        success: onFinishForm,
         failure: (error) {
           onFailureSaveClient?.call(error.description);
           _changeLoadingStatus(false);

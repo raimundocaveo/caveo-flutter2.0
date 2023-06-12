@@ -6,7 +6,7 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function(CompanyData companyData);
 
 abstract class GetCompanyDataUseCaseProtocol {
-  void execute({required String companyNumber, Success? success, Failure? failure});
+  void execute({required String companyNumberCnpj, Success? success, Failure? failure});
 }
 
 class GetCompanyDataUseCase extends GetCompanyDataUseCaseProtocol {
@@ -14,9 +14,9 @@ class GetCompanyDataUseCase extends GetCompanyDataUseCaseProtocol {
 
   GetCompanyDataUseCase({required this.routes});
   @override
-  void execute({required String companyNumber, Success? success, Failure? failure}) {
+  void execute({required String companyNumberCnpj, Success? success, Failure? failure}) {
     routes.getCompanyData(
-        cnpj: companyNumber,
+        cnpj: companyNumberCnpj,
         success: (result) {
           try {
             success?.call(CompanyData.fromMap(result));
