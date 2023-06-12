@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/invoice/models/invoice_month_range.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -14,8 +15,9 @@ import '../forms/fatura/fatura_review.dart';
 import '../forms/fatura/faturar_form.dart';
 import 'fatura_item_list.dart';
 
+// TODO: Remover todo este arquivo
 class FaturaList extends StatefulWidget {
-  final Map<String, dynamic>? filterParams;
+  final MonthlyInvoiceRange? filterParams;
 
   const FaturaList({super.key, this.filterParams});
 
@@ -101,7 +103,7 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
   }
 
   QueryParameters _prepareQueryParams(Map<String, dynamic> params) {
-    params.addAll(widget.filterParams!);
+    // params.addAll(widget.filterParams!);
     return QueryParameters(params: params);
   }
 
@@ -163,9 +165,9 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
         } else if (snapshot.hasError) {
           return ErrorState.generic(error: snapshot.error!);
         } else {
-          return Column(
+          return const Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: const <Widget>[CircularProgressIndicator()],
+            children: <Widget>[CircularProgressIndicator()],
           );
         }
       },

@@ -4,6 +4,7 @@ import '../../../shared/components/card_button.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
+import '../models/invoice_month_range.dart';
 
 abstract class InvoiceItemViewModelProtocol {
   String get monthAbbr;
@@ -15,7 +16,7 @@ abstract class InvoiceItemViewModelProtocol {
 
 class InvoiceItemView extends StatelessWidget {
   final InvoiceItemViewModelProtocol viewModel;
-  final void Function(Map<String, dynamic> args) onPressed;
+  final void Function(MonthlyInvoiceRange monthRange) onPressed;
 
   const InvoiceItemView({super.key, required this.viewModel, required this.onPressed});
 
@@ -40,11 +41,10 @@ class InvoiceItemView extends StatelessWidget {
         ],
       ),
       onPressed: () => onPressed(
-        //TODO : Remove Map when we have new InvoiceMainView
-        {
-          'data_emissao_before': viewModel.firstDayOfMonthFormatted,
-          'data_emissao_after': viewModel.lastDayOfMonthFormatted,
-        },
+        MonthlyInvoiceRange(
+          firstDay: viewModel.firstDayOfMonthFormatted,
+          lastDay: viewModel.lastDayOfMonthFormatted,
+        ),
       ),
     );
   }
