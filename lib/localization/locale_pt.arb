@@ -446,8 +446,8 @@
   "registerPersonTypeValidPhoneInputError":"Digite um telefone válido",
   
   "registerPersonRegisterTitle":"Cadastro",
-  "registerPersonLeftRegisterLabel":"Sair do cadastro",
-  "registerPersonLeftRegisterWithoutSaveLabel":"Deseja sair sem salvar as informações?",
+  "registerPersonAlertLeftRegisterLabel":"Sair do cadastro",
+  "registerPersonAlertLeftRegisterWithoutSaveLabel":"Deseja sair sem salvar as informações?",
   "registerPersonFinalizeInputTitle":"Finalizar",
   "registerPersonContinueInputTitle":"Continuar",
   "registerPersonClientCreatedMessage":"Cliente criado com sucesso!",
@@ -472,5 +472,5 @@
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",
-  "registerCompanyClientCreatedMessage":"Cliente criado com sucesso!"
+  "registerCompanyAlertClientCreatedMessage":"Cliente criado com sucesso!"
   }

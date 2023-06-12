@@ -51,14 +51,14 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
         ..pop()
         ..pop(true);
 
-      showSnackBar(CustomSnackBar(text: l10n.registerCompanyClientCreatedMessage));
+      showSnackBar(CustomSnackBar(text: l10n.registerCompanyAlertClientCreatedMessage));
     };
 
     widget.viewModel.onCloseForm = () {
       showDefaultBottomSheet(
         height: 260,
-        title: l10n.registerPersonLeftRegisterLabel,
-        message: l10n.registerPersonLeftRegisterWithoutSaveLabel,
+        title: l10n.registerPersonAlertLeftRegisterLabel,
+        message: l10n.registerPersonAlertLeftRegisterWithoutSaveLabel,
         confirmButtonLabel: l10n.confirmInputTitle,
         onTapConfirmButton: widget.viewModel.onTapBackButton,
         onTapCancelButton: Navigator.of(context).pop,
