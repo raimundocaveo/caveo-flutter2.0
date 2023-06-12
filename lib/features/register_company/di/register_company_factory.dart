@@ -16,8 +16,8 @@ class RegisterCompanyFactory {
   static StatefulWidget registerCompany({required RegisterArguments registerArguments}) {
     final l10n = Localize.instance.l10n;
     final clientRoutes = ClientRoutes();
-    final routes = QueryToolsRoutes();
-    final getCompanyDataUseCase = GetCompanyDataUseCase(routes: routes);
+    final queryToolsRoutes = QueryToolsRoutes();
+    final getCompanyDataUseCase = GetCompanyDataUseCase(routes: queryToolsRoutes);
     final saveCompanyUseCase = SaveCompanyUseCase(routes: clientRoutes);
     final pageController = PageController(initialPage: registerArguments.formPosition);
     final viewModel = RegisterCompanyViewModel(

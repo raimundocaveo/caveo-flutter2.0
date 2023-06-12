@@ -9,7 +9,7 @@ import 'select_hospital_view.dart';
 
 abstract class SelectHospitalProtocol extends SelectHospitalViewModelProtocol {
   void Function()? onTapSkipStep;
-  void Function(CompanyData company)? onTapClient;
+  void Function(CompanyData companyData)? onTapClient;
   void Function(String error)? onFailureGetAllHospitals;
 
   void getAllHospitals();
@@ -47,8 +47,8 @@ class _SelectHospitalViewControllerState extends State<SelectHospitalViewControl
       );
     };
 
-    widget.viewModel.onTapClient = (company) {
-      final registerArguments = RegisterArguments(formPosition: 1, companyData: company);
+    widget.viewModel.onTapClient = (companyData) {
+      final registerArguments = RegisterArguments(formPosition: 1, companyData: companyData);
 
       Navigator.pushNamed(context, RegisterCompanyFactory.route, arguments: registerArguments);
     };

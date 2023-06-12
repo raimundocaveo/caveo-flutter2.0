@@ -14,7 +14,7 @@ abstract class RegisterCompanyProtocol extends RegisterCompanyViewModelProtocol 
   void Function()? onTapBackButton;
   void Function(String error)? onFailureSaveClient;
 
-  void formSetup();
+  void loadContent();
 }
 
 class RegisterCompanyViewController extends StatefulWidget {
@@ -31,8 +31,8 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
   @override
   void initState() {
     super.initState();
-    widget.viewModel.formSetup();
     _bind();
+    widget.viewModel.loadContent();
   }
 
   @override

@@ -39,14 +39,14 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
   void didTapClient(Client client) {
     final companyData = CompanyData(
       openning: client.opening,
-      situation: client.situation,
+      situation: client.situation ?? '',
       name: client.name,
       comercialName: client.commercialName,
       city: client.city,
       cnpj: client.documentNumber,
       number: client.number,
       uf: client.uf,
-      neighbourhood: client.neighborhood,
+      neighbourhood: client.neighborhood ?? '',
       zipCode: client.zipCode,
       street: client.street,
       municipalIbgeCode: client.municipalIbgeCode,
@@ -83,9 +83,9 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
     var expression = '';
 
     if (_searchedtext.isNumeric) {
-      expression = client.documentNumber ?? '';
+      expression = client.documentNumber;
     } else {
-      expression = client.name ?? '';
+      expression = client.name;
     }
     return expression.accentRemoval().contains(_searchedtext.accentRemoval());
   }

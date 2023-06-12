@@ -2,18 +2,18 @@ import 'company_activity.dart';
 
 class CompanyData {
   final CompanyActivity? activity;
-  final String? name;
-  final String? situation;
-  final String? neighbourhood;
-  final String? number;
-  final String? zipCode;
-  final String? street;
+  final String name;
+  final String cnpj;
+  final String number;
+  final String street;
+  final String zipCode;
+  final String situation;
+  final String neighbourhood;
   final String? city;
   final String? comercialName;
   final String? legalNature;
   final String? openning;
   final String? uf;
-  final String? cnpj;
   final String? municipalRegistration;
   final String? municipalIbgeCode;
   final String? stateRegistration;
@@ -37,19 +37,19 @@ class CompanyData {
         cnpj = map['cnpj'];
 
   CompanyData({
-    this.name,
-    this.activity,
-    this.situation,
-    this.neighbourhood,
-    this.number,
-    this.zipCode,
-    this.street,
-    this.city,
-    this.comercialName,
-    this.legalNature,
-    this.openning,
+    required this.name,
+    required this.cnpj,
+    required this.situation,
+    required this.number,
+    required this.zipCode,
+    required this.street,
+    required this.neighbourhood,
     this.uf,
-    this.cnpj,
+    this.city,
+    this.activity,
+    this.openning,
+    this.legalNature,
+    this.comercialName,
     this.stateRegistration,
     this.municipalIbgeCode,
     this.municipalRegistration,
