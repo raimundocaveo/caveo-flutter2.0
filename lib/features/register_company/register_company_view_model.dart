@@ -33,17 +33,18 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   final Localization l10n;
   final SaveCompanyUseCase saveCompanyUseCase;
 
-  final PageController _pageController;
-
   final GetCompanyDataUseCaseProtocol getCompanyDataUseCase;
 
   RegisterCompanyViewModel({
     required this.l10n,
     required this.saveCompanyUseCase,
-    required pageController,
+    required this.pageController,
     required this.getCompanyDataUseCase,
     this.companyData,
-  }) : _pageController = pageController;
+  });
+
+  @override
+  final PageController pageController;
 
   @override
   String? get activityDescription => companyData?.activity?.description;
@@ -105,9 +106,6 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   bool get isLoading => _isLoading;
 
   @override
-  PageController get pageController => _pageController;
-
-  @override
   void updateCnpj(String cnpjNumber) {
     _cnpjNumber = cnpjNumber;
   }
@@ -157,7 +155,6 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
           if (_errorText == null) {
             _getCompanyData();
           }
-
           break;
         case 1:
           _nextStep();
