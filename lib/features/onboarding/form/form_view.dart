@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../support/components/default_network_image.dart';
+import '../../../support/components/default_scroll_view.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
@@ -13,6 +15,8 @@ import '../components/zip_code_item/zip_code_item_view.dart';
 abstract class FormViewModelProtocol with ChangeNotifier {
   String get kind;
   String get title;
+  String get label;
+  String get imageLink;
   String get description;
   String get labelButton;
   bool get isZipCodeField;
@@ -35,89 +39,94 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            onPressed: viewModel.didTapPreviousFormStep,
-            icon: SvgPicture.asset(
-              height: 60,
-              Constants.icArrowLeftPath,
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: viewModel.didTapPreviousFormStep,
+          icon: SvgPicture.asset(
+            height: 60,
+            Constants.icArrowLeftPath,
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 320,
+                  height: 5,
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.all(Radius.circular(10)),
+                    child: AnimatedBuilder(
+                      animation: viewModel,
+                      builder: (_, __) {
+                        return LinearProgressIndicator(
+                          value: viewModel.progressFormValue,
+                          color: ApplicationColors.blue,
+                          backgroundColor: ApplicationColors.lightGrey03,
+                        );
+                      },
+                    ),
+                  ),
+                )
+              ],
             ),
           ),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 320,
-                    height: 5,
-                    child: ClipRRect(
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
-                      child: AnimatedBuilder(
-                        animation: viewModel,
-                        builder: (_, __) {
-                          return LinearProgressIndicator(
-                            value: viewModel.progressFormValue,
-                            color: ApplicationColors.blue,
-                            backgroundColor: ApplicationColors.lightGrey03,
-                          );
-                        },
+        ],
+      ),
+      body: DefaultScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: SafeArea(
+            child: AnimatedBuilder(
+              animation: viewModel,
+              builder: (_, __) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 20),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            viewModel.title,
+                            style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+                          ),
+                          const SizedBox(height: 20),
+                          _descriptionFieldWidget(),
+                          AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 400),
+                            child: _contentFormWidget(),
+                          ),
+                          const SizedBox(height: 50),
+                        ],
                       ),
                     ),
-                  )
-                ],
-              ),
+                    const SizedBox(height: 20)
+                  ],
+                );
+              },
             ),
-          ],
+          ),
         ),
-        body: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: SafeArea(
-                  child: AnimatedBuilder(
-                    animation: viewModel,
-                    builder: (_, __) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const SizedBox(height: 20),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  viewModel.title,
-                                  style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
-                                ),
-                                const SizedBox(height: 20),
-                                _descriptionFieldWidget(),
-                                AnimatedSwitcher(
-                                  duration: const Duration(milliseconds: 400),
-                                  child: _contentFormWidget(),
-                                ),
-                                const SizedBox(height: 50),
-                              ],
-                            ),
-                          ),
-                          RoundedButton(
-                            isLoading: viewModel.isLoadingButton,
-                            label: viewModel.labelButton,
-                            onTap: viewModel.didTapNextFormStep,
-                            isDisabled: viewModel.isDisabledButton,
-                          ),
-                          const SizedBox(height: 20)
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ),
-            )
-          ],
-        ));
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: AnimatedBuilder(
+          animation: viewModel,
+          builder: (_, __) {
+            return RoundedButton(
+              isLoading: viewModel.isLoadingButton,
+              label: viewModel.labelButton,
+              onTap: viewModel.didTapNextFormStep,
+              isDisabled: viewModel.isDisabledButton,
+            );
+          },
+        ),
+      ),
+    );
   }
 
   Widget _contentFormWidget() {
@@ -131,7 +140,12 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
       return ZipCodeItemView(viewModel: viewModel.zipCodeItemViewModel);
     }
 
+    if (viewModel.kind == Constants.imageHelperType) {
+      return DefaultNetworkImage(path: viewModel.imageLink);
+    }
+
     return AnswerInputView(
+      label: viewModel.label,
       fieldKind: viewModel.kind,
       viewModel: viewModel.answerInputViewModel,
     );

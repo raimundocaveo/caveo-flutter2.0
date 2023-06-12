@@ -12,6 +12,7 @@ class EnterpriseRoutes extends EnterpriseRoutesProtocol {
   void stopBilling({required String id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.put,
+      version: 'v2',
       path: '/empresa/$id/pausar-faturamento',
     );
 

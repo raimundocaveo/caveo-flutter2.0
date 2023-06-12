@@ -127,7 +127,7 @@
   "onboardingThirdTitleLabel" : "Bem-vindo ao Caveo",
   "onboardingThirdDescriptionLabel" : "Agora você pode ter toda sua contabilidade na palma da sua mão.",
 
-  "helloSendDocumentLabel": "Olá {name} ",
+  "helloSendDocumentLabel": "Olá, Dr.(a) {name}!",
   "@helloSendDocumentLabel": {
     "placeholders": {      
       "name": {}
@@ -380,6 +380,17 @@
   "invoiceAmountDigitAmountInputHint" : "Digite aqui o valor",
   "invoiceAmountCurrencyInputHint" : "R$ x.xxx,xx",
   "invoiceAmountContinueInputTitle" : "Continuar",
+
+  "invoiceDateBuildInvoiceTitle" : "Emitir Nota Fiscal",
+  "invoiceDateChooseInvoiceDateLabel" : "Escolha uma data que deseja faturar",
+  "invoiceDateInvoiceNowInputTitle" : "Faturar agora",
+  "invoiceDateChooseDateInputTitle" : "Escolher data",
+  "invoiceDateContinueInputTitle" : "Continuar",
+
+  "documentSendOpenCompanyInputTitle" : "Inicar abertura de empresa",
+  "documentSendAccountingExchangeInputTitle" : "Trocar de contabilidade",
+  "documentSendOpenCompanyLabel" : "Verificamos que você deseja abrir sua empresa e para iniciar esse processo precisamos de algumas informações.",
+  "documentSendAccountingExchangeLabel" : "Verificamos que você deseja trocar de contabilidade e para facilitar esse processo precisamos de algumas informações.",
 
   "selectHospitalClientListLabel" : "Lista de clientes",
   "selectHospitalSkipInputTitle" : "Pular",

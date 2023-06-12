@@ -7,6 +7,7 @@ class StepForm {
   String title;
   String kind;
   String label;
+  String? link;
   String? previous;
   String description;
   String? feedback;
@@ -16,6 +17,7 @@ class StepForm {
       : id = map['id'],
         title = map['title'],
         kind = map['kind'],
+        link = map['link'],
         label = map['label'],
         previous = map['previous'],
         feedback = map['feedback'],
@@ -27,6 +29,7 @@ class StepForm {
       'id': id,
       'title': title,
       'kind': kind,
+      'link': link ?? '',
       'label': label,
       'previous': previous ?? '',
       'feedback': feedback ?? '',

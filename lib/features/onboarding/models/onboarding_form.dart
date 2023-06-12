@@ -1,26 +1,27 @@
 import 'dart:convert';
 
+import 'form_header.dart';
 import 'step_form.dart';
 
 class OnboardingForm {
-  String? currentQuestion;
+  FormHeader formHeader;
   List<StepForm> form;
 
   OnboardingForm({
-    this.currentQuestion,
+    required this.formHeader,
     required this.form,
   });
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'header': {'currentQuestion': currentQuestion},
+      'header': formHeader.toMap(),
       'form': form.map((value) => value.toMap()).toList(),
     };
   }
 
   factory OnboardingForm.fromMap(Map<String, dynamic> map) {
     return OnboardingForm(
-      currentQuestion: map['header']['currentQuestion'],
+      formHeader: FormHeader.fromMap(map['header']),
       form: List<StepForm>.from(map['form'].map((value) => StepForm.fromMap(value))),
     );
   }

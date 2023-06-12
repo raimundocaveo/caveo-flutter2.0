@@ -2,6 +2,7 @@ import 'dart:math' as math show sqrt;
 
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../models/stage_registration.dart';
 
@@ -18,7 +19,7 @@ class AnimatedIndicator extends StatefulWidget {
   });
 
   @override
-  _AnimatedIndicatorState createState() => _AnimatedIndicatorState();
+  State<AnimatedIndicator> createState() => _AnimatedIndicatorState();
 }
 
 class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProviderStateMixin {
@@ -26,15 +27,15 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
 
   @override
   void initState() {
+    super.initState();
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 2000),
+      duration: const Duration(seconds: 2),
       vsync: this,
     );
 
     if (widget.state == StageState.working) {
       _controller.repeat();
     }
-    super.initState();
   }
 
   @override
@@ -59,7 +60,7 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
       painter: _CirclePainter(
         _controller,
         state: widget.state,
-        color: widget.color,
+        color: _indicatorColor,
       ),
       child: SizedBox(
         width: widget.size,
@@ -67,6 +68,10 @@ class _AnimatedIndicatorState extends State<AnimatedIndicator> with TickerProvid
         child: Center(child: _icon),
       ),
     );
+  }
+
+  Color get _indicatorColor {
+    return widget.state == StageState.notCompleted ? AppColors.lightGrey04 : widget.color;
   }
 }
 
