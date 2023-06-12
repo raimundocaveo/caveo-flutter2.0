@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../features/invoice/models/invoice_month_range.dart';
+import '../../../features/invoice/models/monthly_invoice_range.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/event_trigger.dart';
