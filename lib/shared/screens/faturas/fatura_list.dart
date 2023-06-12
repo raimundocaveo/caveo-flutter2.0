@@ -103,7 +103,10 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
   }
 
   QueryParameters _prepareQueryParams(Map<String, dynamic> params) {
-    // params.addAll(widget.filterParams!);
+    params.addAll({
+      'data_emissao_before': widget.filterParams!.firstDay,
+      'data_emissao_after': widget.filterParams!.lastDay,
+    });
     return QueryParameters(params: params);
   }
 
