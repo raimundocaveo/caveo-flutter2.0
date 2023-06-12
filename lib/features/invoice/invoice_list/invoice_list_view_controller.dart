@@ -76,6 +76,9 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       Navigator.push(
         context,
         MaterialPageRoute(
+          // TODO: remover depois
+          // se quiser ver como tava o legado, é só trocar o builder
+          // builder: (_) => FaturaList(filterParams: monthRange),
           builder: (_) => InvoiceFactory.monthlyInvoices(monthRange: monthRange),
         ),
       );
