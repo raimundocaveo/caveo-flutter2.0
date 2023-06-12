@@ -177,9 +177,8 @@ class RegisterCompanyView extends StatelessWidget {
   }
 
   Widget _buildTextInfoWidget() {
-    if (viewModel.isLoading) {
-      return const LoadingButtonPlaceholder();
-    }
+    if (viewModel.isLoading) return const LoadingButtonPlaceholder();
+
     return Text(
       (viewModel.continueOrFinalizeForm),
       style: AppFonts.golosTextMedium(16, AppColors.white),
