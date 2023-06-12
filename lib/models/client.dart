@@ -89,4 +89,8 @@ class Client {
       'financialPhone': financialPhone,
     };
   }
+
+  static List<Client> fromMaps(List<dynamic> maps) {
+    return maps.map((map) => Client.fromMap(map)).toList();
+  }
 }

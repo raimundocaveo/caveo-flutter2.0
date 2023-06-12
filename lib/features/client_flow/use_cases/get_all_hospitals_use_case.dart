@@ -19,8 +19,7 @@ class GetAllHospitalsUseCase extends GetAllHospitalsUseCaseProtocol {
     routes.getAllHospitals(
       success: (result) {
         try {
-          final clients = <Client>[];
-          clients.addAll(List<Client>.from(result?.map((client) => Client.fromMap(client))));
+          final clients = Client.fromMaps(result);
 
           success?.call(clients);
         } on Error catch (error) {
