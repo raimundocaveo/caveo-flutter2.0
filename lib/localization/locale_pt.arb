@@ -133,6 +133,17 @@
       "name": {}
     }
   },
+  "invoiceDateSubtitleLabel": "{month} de {year}",
+  "@invoiceDateSubtitleLabel": {
+    "placeholders": {      
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
   "sendDocumentStarNewFormLabel" : "Iniciar nova abertura",
   "sendDocumentContinueFormLabel" : "Continuar de onde parei",
   "concludeLabel" : "Concluímos!",

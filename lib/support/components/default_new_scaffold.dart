@@ -8,6 +8,7 @@ import 'custom_painter/rounded_bottom_path.dart';
 
 class DefaultNewScaffold extends StatelessWidget {
   final String title;
+  final String? subTitle;
   final Widget body;
   final double? curveAppBar;
   final double? toolbarHeight;
@@ -28,6 +29,7 @@ class DefaultNewScaffold extends StatelessWidget {
     this.floatingActionButton,
     this.floatingActionButtonLocation,
     this.onTap,
+    this.subTitle,
     required this.title,
     required this.body,
   });
@@ -57,9 +59,18 @@ class DefaultNewScaffold extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           PreviousButton(onTap: onTap),
-                          Text(
-                            title,
-                            style: AppFonts.golosTextMedium(16, AppColors.white),
+                          Column(
+                            children: [
+                              Text(
+                                title,
+                                style: AppFonts.golosTextMedium(16, AppColors.white),
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                subTitle ?? '',
+                                style: AppFonts.golosTextMedium(12, AppColors.transparentWhite),
+                              )
+                            ],
                           ),
                           const SizedBox.square(
                             dimension: 30,
