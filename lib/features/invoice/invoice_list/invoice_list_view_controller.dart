@@ -73,7 +73,6 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
     };
 
     widget.viewModel.onTapInvoiceItem = (monthRange) {
-      print('qqq ${monthRange.firstDay}');
       Navigator.push(
         context,
         MaterialPageRoute(
