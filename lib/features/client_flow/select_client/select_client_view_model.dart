@@ -4,6 +4,8 @@ import '../../../shared/models/cliente_model.dart';
 import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../register_person/di/register_person_factory.dart';
+import '../client_flow_factory.dart';
 import '../components/client_list/client_list_view.dart';
 import '../components/client_list/client_list_view_model.dart';
 import '../use_cases/get_all_clients_use_case.dart';
@@ -63,7 +65,11 @@ class SelectClientViewModel extends SelectClientProtocol {
 
   @override
   void didTapAddClient() {
-    onTapAddClient?.call(_selectedIndex == 0);
+    if (_selectedIndex == 0) {
+      onTapAddClient?.call(ClientFlowFactory.selectHospitalRoute);
+    } else {
+      onTapAddClient?.call(RegisterPersonFactory.route);
+    }
   }
 
   @override

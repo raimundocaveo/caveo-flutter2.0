@@ -1,45 +1,33 @@
-import 'package:flutter/material.dart';
-
-import '../../../shared/models/fatura_model.dart';
+import '../../../support/extensions/double_formatter.dart';
 import '../models/args_invoice_date.dart';
 import 'invoice_date_view_controller.dart';
 
 enum DateMode { now, future }
 
 class InvoiceDateViewModel extends InvoiceDateProtocol {
+  DateTime _currentDate = DateTime.now();
+  DateMode _dateMode = DateMode.now;
+
   final ArgumentsInvoiceDate argumentsInvoiceDate;
-  DateTime _date = DateTime.now();
-  DateMode dateMode = DateMode.now;
 
   InvoiceDateViewModel({required this.argumentsInvoiceDate});
 
   @override
-  Fatura get invoiceResume => argumentsInvoiceDate.invoice;
+  DateMode get radioState => _dateMode;
 
   @override
-  DateTime get date => _date;
+  String get clientName => argumentsInvoiceDate.invoice.client?.name ?? '';
 
   @override
-  DateMode get radioState => dateMode;
+  String get invoiceAmount {
+    final amount = argumentsInvoiceDate.invoice.total ?? 0.0;
 
-  @override
-  void changeStatus(DateMode mode) {
-    dateMode = mode;
-    notifyListeners();
-  }
-
-  @override
-  void changeDateBilling(DateTime date) {
-    _date = date;
-
-    argumentsInvoiceDate.invoice.expectedDate = _date.toIso8601String();
-
-    ChangeNotifier();
+    return amount.toMoney();
   }
 
   @override
   void didTapNextStep() {
-    argumentsInvoiceDate.invoice.expectedDate ??= _date.toIso8601String();
+    argumentsInvoiceDate.invoice.expectedDate = _currentDate.toIso8601String();
 
     if (argumentsInvoiceDate.isEditable) {
       oTapEditView?.call(argumentsInvoiceDate.invoice.expectedDate ?? '');
@@ -49,13 +37,18 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
   }
 
   @override
-  void verifyNullDatePicker(DateTime? date) {
-    if (date == null) {
-      changeStatus(DateMode.now);
-      changeDateBilling(DateTime.now());
-    } else {
-      changeDateBilling(date);
-      changeStatus(DateMode.future);
-    }
+  void didTapBillingNow(DateMode? dateMode) {
+    _currentDate = DateTime.now();
+    _dateMode = dateMode ?? DateMode.now;
+
+    notifyListeners();
+  }
+
+  @override
+  Future<void> didTapChooseDate(DateMode? dateMode) async {
+    await showDatePicker?.call().then((value) => _currentDate = value);
+    _dateMode = dateMode ?? DateMode.future;
+
+    notifyListeners();
   }
 }

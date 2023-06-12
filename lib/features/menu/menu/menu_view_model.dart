@@ -40,6 +40,9 @@ class MenuViewModel extends MenuProtocol {
   bool get hasNotCompany => _profile.enterprises?.isEmpty ?? false;
 
   @override
+  bool get isCompanyOpening => _profile.businessProfile == BusinessProfile.companyOpening;
+
+  @override
   bool get dontHaveDocumentsCollected {
     return kDebugMode || !(_profile.documentsCollected ?? false);
   }

@@ -12,6 +12,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   void getServicesByDateAndId({required String clientId, required String date, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
+      version: 'v2',
       path: '/servico/por-status?status=PREVISTO&status=NAO_FATURADO',
       queryParameters: {'clientId': clientId, 'date': date},
     );

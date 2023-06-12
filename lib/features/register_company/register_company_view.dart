@@ -14,45 +14,44 @@ import '../../support/utils/mask_formatters.dart';
 abstract class RegisterCompanyViewModelProtocol with ChangeNotifier {
   PageController get pageController;
 
-  String? get situation;
-  String? get cnpjNumber;
-  String? get comercialName;
-  String? get companyName;
-  String? get fullAddress;
-  String? get address;
-  String? get activity;
-  String? get addressNumber;
-  String? get addressComplement;
-  String? get financialContact;
-  String? get financialEmail;
+  String get cnpjNumber;
+  String get companyName;
+  String get fullAddress;
+  String get address;
+  String get addressNumber;
+  String get financialContact;
+  String get financialEmail;
   double get progress;
+  String get continueOrFinalizeForm;
+  String? get comercialName;
+  String? get situation;
+  String? get addressComplement;
+  String? get activityDescription;
+  String? get errorTextField;
 
   bool get isLoading;
-  bool get isFinalStep;
-
-  String? get errorTextField;
 
   void updateCnpj(String cnpjNumber);
   void updateAddress(String address);
   void updateAddressNumber(String addressNumber);
-  void updateAddressComplement(String addressComplement);
-  void updateFinancialContact(String financialContact);
   void updateFinancialEmail(String financialEmail);
   void updateFinancialPhone(String financialPhone);
+  void updateFinancialContact(String financialContact);
+  void updateAddressComplement(String addressComplement);
 
   void didTapNextQuestion();
   void didTapPreviousQuestion();
-  void didTapSubmitForm();
   Future<bool> didTapCloseForm();
 }
 
 class RegisterCompanyView extends StatelessWidget {
-  final l10n = Localize.instance.l10n;
   final RegisterCompanyViewModelProtocol viewModel;
-  RegisterCompanyView({super.key, required this.viewModel});
+  const RegisterCompanyView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return DefaultNewScaffold(
       onTap: viewModel.didTapPreviousQuestion,
       title: l10n.registerPersonRegisterTitle,
@@ -97,19 +96,19 @@ class RegisterCompanyView extends StatelessWidget {
                               ),
                             ),
                             DetailRow(
-                              title: viewModel.companyName ?? '',
+                              title: viewModel.companyName,
                               body: viewModel.comercialName ?? '',
                               iconPath: Constants.icCompanyPath,
                             ),
                             DetailRow(
                               title: l10n.registerCompanyActivityTitle,
-                              body: viewModel.activity ?? '',
+                              body: viewModel.activityDescription ?? '',
                               iconPath: Constants.icCompanyActivityPath,
-                            ).visibility(viewModel.activity?.isNotEmpty ?? false),
+                            ).visibility(viewModel.activityDescription?.isNotEmpty ?? false),
                             const SizedBox(height: 8),
                             DetailRow(
                               title: l10n.registerCompanyAddressTitle,
-                              body: viewModel.fullAddress ?? '',
+                              body: viewModel.fullAddress,
                               iconPath: Constants.icLocalPath,
                             ),
                           ],
@@ -161,12 +160,12 @@ class RegisterCompanyView extends StatelessWidget {
                     ),
                   ),
                   OutlinedButton(
-                    onPressed: viewModel.isFinalStep ? viewModel.didTapSubmitForm : viewModel.didTapNextQuestion,
+                    onPressed: viewModel.didTapNextQuestion,
                     style: OutlinedButton.styleFrom(
                       backgroundColor: AppColors.green,
                       side: const BorderSide(color: AppColors.green),
                     ),
-                    child: _buildTextInfo(),
+                    child: _buildTextInfoWidget(),
                   ),
                   const SizedBox(height: 20)
                 ],
@@ -178,11 +177,12 @@ class RegisterCompanyView extends StatelessWidget {
     );
   }
 
-  Widget _buildTextInfo() {
-    if (viewModel.isLoading) {
-      return const LoadingButtonPlaceholder();
-    }
-    return Text((viewModel.isFinalStep ? l10n.registerPersonFinalizeInputTitle : l10n.registerPersonContinueInputTitle),
-        style: AppFonts.golosTextMedium(16, AppColors.white));
+  Widget _buildTextInfoWidget() {
+    if (viewModel.isLoading) return const LoadingButtonPlaceholder();
+
+    return Text(
+      (viewModel.continueOrFinalizeForm),
+      style: AppFonts.golosTextMedium(16, AppColors.white),
+    );
   }
 }

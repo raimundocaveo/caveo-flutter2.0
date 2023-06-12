@@ -22,7 +22,7 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   String? _errorText;
 
   bool _isFinalStep = false;
-  bool? _isLoading;
+  bool _isLoading = false;
   bool _hasCompanyData = false;
 
   int _currentStep = 0;
@@ -33,20 +33,21 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   final Localization l10n;
   final SaveCompanyUseCase saveCompanyUseCase;
 
-  final PageController _pageController;
-
   final GetCompanyDataUseCaseProtocol getCompanyDataUseCase;
 
   RegisterCompanyViewModel({
     required this.l10n,
     required this.saveCompanyUseCase,
-    required pageController,
+    required this.pageController,
     required this.getCompanyDataUseCase,
     this.companyData,
-  }) : _pageController = pageController;
+  });
 
   @override
-  String? get activity => companyData?.activity?.description;
+  final PageController pageController;
+
+  @override
+  String? get activityDescription => companyData?.activity?.description;
 
   @override
   String? get errorTextField => _errorText;
@@ -58,28 +59,28 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   String? get situation => companyData?.situation ?? '';
 
   @override
-  String? get companyName => companyData?.name;
+  String get companyName => companyData?.name ?? '';
 
   @override
   String? get comercialName => companyData?.comercialName == '' ? companyData?.name : companyData?.comercialName;
 
   @override
-  String? get cnpjNumber => _cnpjNumber;
+  String get cnpjNumber => _cnpjNumber;
 
   @override
-  String? get address {
-    if (_hasCompanyData) {
-      _address = companyData?.street ?? '';
-      return _address;
-    } else {
-      return _address;
-    }
+  String get continueOrFinalizeForm =>
+      _isFinalStep ? l10n.registerPersonFinalizeInputTitle : l10n.registerPersonContinueInputTitle;
+
+  @override
+  String get address {
+    _address = companyData?.street ?? _address;
+    return _address;
   }
 
   @override
-  String? get fullAddress {
+  String get fullAddress {
     if (_hasCompanyData) {
-      final zipCodeFormated = companyData?.zipCode?.formatAsCep();
+      final zipCodeFormated = companyData?.zipCode.formatAsCep();
       return '${companyData?.street},N°. ${companyData?.number}, ${companyData?.neighbourhood}, ${companyData?.city}/${companyData?.uf}, CEP: $zipCodeFormated';
     } else {
       return _fullAddress;
@@ -87,32 +88,22 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   }
 
   @override
-  String? get addressNumber {
-    if (_hasCompanyData) {
-      _addressNumber = companyData?.number ?? '';
-      return _addressNumber;
-    } else {
-      return _addressNumber;
-    }
+  String get addressNumber {
+    _addressNumber = companyData?.number ?? _addressNumber;
+    return _addressNumber;
   }
 
   @override
   String? get addressComplement => _addressComplement;
 
   @override
-  String? get financialContact => _financialContact;
+  String get financialContact => _financialContact;
 
   @override
-  String? get financialEmail => _financialEmail;
+  String get financialEmail => _financialEmail;
 
   @override
-  bool get isFinalStep => _isFinalStep;
-
-  @override
-  bool get isLoading => _isLoading ?? false;
-
-  @override
-  PageController get pageController => _pageController;
+  bool get isLoading => _isLoading;
 
   @override
   void updateCnpj(String cnpjNumber) {
@@ -151,57 +142,57 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
 
   @override
   void didTapNextQuestion() {
-    switch (_currentStep) {
-      case 0:
-        _validateCnpj();
-        if (_errorText == null) {
-          _getCompanyData();
-        }
+    if (_isFinalStep) {
+      _validateFinancialPhone();
+      if (_errorText == null) {
+        _saveCompany();
+      }
+      notifyListeners();
+    } else {
+      switch (_currentStep) {
+        case 0:
+          _validateCnpj();
+          if (_errorText == null) {
+            _getCompanyData();
+          }
+          break;
+        case 1:
+          _nextStep();
+          break;
+        case 2:
+          _validateAddress();
+          _nextStep();
+          break;
+        case 3:
+          _validateAddressNumber();
+          _nextStep();
+          break;
+        case 4:
+          _nextStep();
+          break;
+        case 5:
+          _validateFinancialContact();
+          _nextStep();
+          break;
+        case 6:
+          _validateFinancialEmail();
+          _nextStep(isFinalStep: true);
+          break;
+      }
 
-        break;
-      case 1:
-        _nextStep();
-        break;
-      case 2:
-        _validateAddress();
-        _nextStep();
-        break;
-      case 3:
-        _validateAddressNumber();
-        _nextStep();
-
-        break;
-      case 4:
-        _nextStep();
-
-        break;
-      case 5:
-        _validateFinancialContact();
-        _nextStep();
-        break;
-      case 6:
-        _validateFinancialEmail();
-        _nextStep(isFinalStep: true);
-        break;
+      notifyListeners();
     }
-
-    notifyListeners();
   }
 
   @override
   void didTapPreviousQuestion() {
-    if (_currentStep <= 0) {
-      onCloseForm?.call();
+    if (_currentStep <= 0 || _hasCompanyData && _currentStep == 1) {
+      return onCloseForm?.call();
     }
-
-    if (_hasCompanyData && _currentStep == 1) {
-      onCloseForm?.call();
-    } else if (_currentStep > 0) {
-      _currentStep--;
-      _errorText = null;
-      _isFinalStep = false;
-      pageController.jumpToPage(_currentStep);
-    }
+    _currentStep--;
+    _errorText = null;
+    _isFinalStep = false;
+    pageController.jumpToPage(_currentStep);
 
     notifyListeners();
   }
@@ -213,16 +204,7 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   }
 
   @override
-  void didTapSubmitForm() {
-    _validateFinancialPhone();
-    if (_errorText == null) {
-      _saveCompany();
-    }
-    notifyListeners();
-  }
-
-  @override
-  void formSetup() {
+  void loadContent() {
     if (companyData != null) {
       _hasCompanyData = true;
       _currentStep = 1;
@@ -239,12 +221,12 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   void _getCompanyData() {
     _changeLoadingStatus(true);
     getCompanyDataUseCase.execute(
-        companyNumber: _cnpjNumber.removeSpecialCharacters,
+        companyNumberCnpj: _cnpjNumber.removeSpecialCharacters,
         success: (companyData) {
           this.companyData = companyData;
-          final zipCodeFormated = companyData.zipCode?.formatAsCep();
-          _address = companyData.street ?? '';
-          _addressNumber = companyData.number ?? '';
+          final zipCodeFormated = companyData.zipCode.formatAsCep();
+          _address = companyData.street;
+          _addressNumber = companyData.number;
           _fullAddress =
               '${companyData.street}, N°. ${companyData.number}, ${companyData.neighbourhood}, ${companyData.city}/${companyData.uf}, CEP: $zipCodeFormated';
 
@@ -264,8 +246,8 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
       personKind: _companyType,
       name: companyName,
       commercialName: comercialName,
-      zipCode: companyData?.zipCode?.removeSpecialCharacters,
-      documentNumber: companyData?.cnpj?.removeSpecialCharacters,
+      zipCode: companyData?.zipCode.removeSpecialCharacters ?? '',
+      documentNumber: companyData?.cnpj.removeSpecialCharacters ?? '',
       street: _address,
       number: _addressNumber,
       complement: _addressComplement,
@@ -282,7 +264,7 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
 
     saveCompanyUseCase.execute(
         client: client,
-        success: () => onFinishForm?.call(),
+        success: onFinishForm,
         failure: (error) {
           onFailureSaveClient?.call(error.description);
           _changeLoadingStatus(false);

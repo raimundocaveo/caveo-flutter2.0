@@ -58,41 +58,33 @@ extension StringValidations on String {
   }
 
   bool get isValidCnpj {
-    // Obter somente os números do CNPJ
-    final numeros = replaceAll(RegExp(r'[^0-9]'), '');
+    final numbers = replaceAll(RegExp(r'[^0-9]'), '');
 
-    // Testar se o CNPJ possui 14 dígitos
-    if (numeros.length != 14) return false;
+    if (numbers.length != 14) return false;
 
-    // Testar se todos os dígitos do CNPJ são iguais
-    if (RegExp(r'^(\d)\1*$').hasMatch(numeros)) return false;
+    if (RegExp(r'^(\d)\1*$').hasMatch(numbers)) return false;
 
-    // Dividir dígitos
-    final digitos = numeros.split('').map((String d) => int.parse(d)).toList();
+    final cnpjDigits = numbers.split('').map((String d) => int.parse(d)).toList();
 
-    // Calcular o primeiro dígito verificador
-    var calcDv1 = 0;
+    var calcFirstCheckDigit = 0;
     var j = 0;
     for (var i in Iterable<int>.generate(12, (i) => i < 4 ? 5 - i : 13 - i)) {
-      calcDv1 += digitos[j++] * i;
+      calcFirstCheckDigit += cnpjDigits[j++] * i;
     }
-    calcDv1 %= 11;
-    final dv1 = calcDv1 < 2 ? 0 : 11 - calcDv1;
+    calcFirstCheckDigit %= 11;
+    final firstCheckDigit = calcFirstCheckDigit < 2 ? 0 : 11 - calcFirstCheckDigit;
 
-    // Testar o primeiro dígito verificado
-    if (digitos[12] != dv1) return false;
+    if (cnpjDigits[12] != firstCheckDigit) return false;
 
-    // Calcular o segundo dígito verificador
-    var calcDv2 = 0;
+    var calcSecondCheckDigit = 0;
     j = 0;
     for (var i in Iterable<int>.generate(13, (i) => i < 5 ? 6 - i : 14 - i)) {
-      calcDv2 += digitos[j++] * i;
+      calcSecondCheckDigit += cnpjDigits[j++] * i;
     }
-    calcDv2 %= 11;
-    final dv2 = calcDv2 < 2 ? 0 : 11 - calcDv2;
+    calcSecondCheckDigit %= 11;
+    final secondCheckDigit = calcSecondCheckDigit < 2 ? 0 : 11 - calcSecondCheckDigit;
 
-    // Testar o segundo dígito verificador
-    if (digitos[13] != dv2) return false;
+    if (cnpjDigits[13] != secondCheckDigit) return false;
 
     return true;
   }

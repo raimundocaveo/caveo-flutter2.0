@@ -36,11 +36,13 @@ class OnboardingFactory {
   }
 
   static StatefulWidget documentSend({required Myself profile}) {
+    final l10n = Localize.instance.l10n;
     final routes = OnboardingRoutes();
     final getFormUseCase = GetNewFormUseCase(routes: routes);
     final getCurrentFormUseCase = GetCurrentFormUseCase(routes: routes);
 
     final viewModel = DocumentSendViewModel(
+      l10n: l10n,
       profile: profile,
       getNewFormUseCase: getFormUseCase,
       getCurrentFormUseCase: getCurrentFormUseCase,

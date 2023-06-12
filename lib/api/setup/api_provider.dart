@@ -32,7 +32,7 @@ class ApiProvider {
     _dio.options.method = endpoint.method.name;
     _dio.options.headers = await ApiHost.sessionHeaders;
     _dio.options.queryParameters = endpoint.queryParameters ?? {};
-    _dio.options.baseUrl = '${ApiHost.baseURL}/${ApiHost.versionPath}';
+    _dio.options.baseUrl = ApiHost.baseURL;
     _dio.options.contentType = endpoint.contentType ?? ContentType.json.value;
     _dio.options.responseType = responseType ?? ResponseType.json;
 

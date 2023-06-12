@@ -18,6 +18,11 @@ class MaskFormatters {
     filter: {'0': RegExp(r'[0-9]')},
   );
 
+  static MaskTextInputFormatter companyNumberMask = MaskTextInputFormatter(
+    mask: Constants.cnpjMask,
+    filter: {'0': RegExp(r'[0-9]')},
+  );
+
   static MaskTextInputFormatter cnpjFormatter = MaskTextInputFormatter(
     mask: Constants.cnpjMask,
     filter: {'0': RegExp(r'[0-9]')},

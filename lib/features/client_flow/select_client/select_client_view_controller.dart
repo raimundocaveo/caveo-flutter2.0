@@ -3,15 +3,13 @@ import 'package:flutter/material.dart';
 import '../../../shared/models/cliente_model.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
-import '../../register_person/di/register_person_factory.dart';
 import '../client_details/client_details_view_controller.dart';
-import '../client_flow_factory.dart';
 import 'select_client_view.dart';
 
 abstract class SelectClientProtocol extends SelectClientViewModelProtocol {
   void getAllClients();
   void updateTabIndex(int index);
-  void Function(bool)? onTapAddClient;
+  void Function(String route)? onTapAddClient;
   void Function(Cliente client)? onPopNavigation;
   void Function(Cliente client)? onClientSelected;
   void Function(Cliente client)? onDetailsSelected;
@@ -78,20 +76,12 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
       }
     };
 
-    widget.viewModel.onTapAddClient = (isLegalPerson) {
-      if (isLegalPerson) {
-        Navigator.pushNamed(context, ClientFlowFactory.selectHospitalRoute).then((hasNewData) {
-          if (hasNewData == null) return;
+    widget.viewModel.onTapAddClient = (selectedRoute) {
+      Navigator.pushNamed(context, selectedRoute).then((hasNewData) {
+        if (hasNewData == null) return;
 
-          if (hasNewData as bool) widget.viewModel.getAllClients();
-        });
-      } else {
-        Navigator.pushNamed(context, RegisterPersonFactory.route).then((hasNewData) {
-          if (hasNewData == null) return;
-
-          if (hasNewData as bool) widget.viewModel.getAllClients();
-        });
-      }
+        if (hasNewData as bool) widget.viewModel.getAllClients();
+      });
     };
   }
 }

@@ -23,6 +23,7 @@ import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/profile/profile_account_factory.dart';
 import '../../features/register_company/di/register_company_factory.dart';
+import '../../features/register_company/models/register_arguments.dart';
 import '../../features/register_person/di/register_person_factory.dart';
 import '../../features/renewal_subscription/renewal_subscription_factory.dart';
 import '../../features/session/session_factory.dart';
@@ -34,7 +35,6 @@ import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
-import '../../models/company_data.dart';
 import '../../shared/models/cliente_model.dart';
 import '../../shared/models/fatura_model.dart';
 import '../../shared/models/myself_model.dart';
@@ -229,8 +229,9 @@ class MobileRouter {
 
     //Register company
     RegisterCompanyFactory.route: (context) {
-      final company = ModalRoute.of(context)?.settings.arguments as CompanyData?;
-      return RegisterCompanyFactory.registerCompany(company);
+      final registerArguments = ModalRoute.of(context)?.settings.arguments as RegisterArguments;
+
+      return RegisterCompanyFactory.registerCompany(registerArguments: registerArguments);
     },
   };
 

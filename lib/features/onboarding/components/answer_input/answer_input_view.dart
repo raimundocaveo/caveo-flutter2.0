@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../support/components/upload_file_field.dart';
+import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/mask_formatters.dart';
 import '../form_text_field.dart';
 import '../selectable_anwser.dart';
 
@@ -21,9 +24,10 @@ abstract class AnswerInputViewModelProtocol {
 
 class AnswerInputView extends StatelessWidget {
   final String fieldKind;
+  final String label;
   final AnswerInputViewModelProtocol viewModel;
 
-  const AnswerInputView({super.key, required this.viewModel, required this.fieldKind});
+  const AnswerInputView({super.key, required this.viewModel, required this.fieldKind, required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +55,7 @@ class AnswerInputView extends StatelessWidget {
         hintText: viewModel.hintText,
         onChange: viewModel.updateAnwser,
         errorText: viewModel.inputErrorText,
+        inputFormatters: _textFormatter(label),
       );
     }
     if (fieldKind == 'crm') {
@@ -95,5 +100,19 @@ class AnswerInputView extends StatelessWidget {
     }
 
     return const SizedBox.shrink();
+  }
+
+  List<TextInputFormatter>? _textFormatter(String questionLabel) {
+    if (questionLabel.contains(Constants.companyNumberType)) {
+      return [MaskFormatters.companyNumberMask];
+    }
+
+    if (questionLabel.contains(Constants.documentType)) {
+      return [MaskFormatters.cpfMask];
+    }
+
+    if (questionLabel.contains(Constants.phoneType)) {
+      return [MaskFormatters.phoneNumberMask];
+    }
   }
 }

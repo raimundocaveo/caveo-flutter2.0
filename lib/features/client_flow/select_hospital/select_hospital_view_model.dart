@@ -10,7 +10,8 @@ import 'select_hospital_view_controller.dart';
 class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientItemViewModelDelegate {
   bool _isLoading = false;
   String _searchedtext = '';
-  List<Client> hospitals = [];
+  final _hospitals = List<Client>.empty(growable: true);
+  //List<Client> hospitals = [];
 
   final GetAllHospitalsUseCaseProtocol getAllHospitalsUseCase;
 
@@ -38,20 +39,21 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
   @override
   void didTapClient(Client client) {
     final companyData = CompanyData(
-        openning: client.opening,
-        situation: client.situation,
-        name: client.name,
-        comercialName: client.commercialName,
-        city: client.city,
-        cnpj: client.documentNumber,
-        number: client.number,
-        uf: client.uf,
-        neighbourhood: client.neighborhood,
-        zipCode: client.zipCode,
-        street: client.street,
-        municipalIbgeCode: client.municipalIbgeCode,
-        municipalRegistration: client.municipalIbgeCode,
-        stateRegistration: client.stateRegistration);
+      openning: client.opening,
+      situation: client.situation ?? '',
+      name: client.name,
+      comercialName: client.commercialName,
+      city: client.city,
+      cnpj: client.documentNumber,
+      number: client.number,
+      uf: client.uf,
+      neighbourhood: client.neighborhood ?? '',
+      zipCode: client.zipCode,
+      street: client.street,
+      municipalIbgeCode: client.municipalIbgeCode,
+      municipalRegistration: client.municipalIbgeCode,
+      stateRegistration: client.stateRegistration,
+    );
     onTapClient?.call(companyData);
   }
 
@@ -65,7 +67,8 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
     _changeLoadingStatus(true);
     getAllHospitalsUseCase.execute(
       success: (allClients) {
-        hospitals = allClients;
+        _hospitals.clear();
+        _hospitals.addAll(allClients);
         _changeLoadingStatus(false);
       },
       failure: (error) {
@@ -75,16 +78,16 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
   }
 
   List<Client> get _filteredList {
-    return hospitals.where(_clientPredicate).toList();
+    return _hospitals.where(_clientPredicate).toList();
   }
 
   bool _clientPredicate(Client client) {
     var expression = '';
 
     if (_searchedtext.isNumeric) {
-      expression = client.documentNumber ?? '';
+      expression = client.documentNumber;
     } else {
-      expression = client.name ?? '';
+      expression = client.name;
     }
     return expression.accentRemoval().contains(_searchedtext.accentRemoval());
   }
