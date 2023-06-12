@@ -45,12 +45,13 @@ abstract class RegisterCompanyViewModelProtocol with ChangeNotifier {
 }
 
 class RegisterCompanyView extends StatelessWidget {
-  final l10n = Localize.instance.l10n;
   final RegisterCompanyViewModelProtocol viewModel;
-  RegisterCompanyView({super.key, required this.viewModel});
+  const RegisterCompanyView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return DefaultNewScaffold(
       onTap: viewModel.didTapPreviousQuestion,
       title: l10n.registerPersonRegisterTitle,

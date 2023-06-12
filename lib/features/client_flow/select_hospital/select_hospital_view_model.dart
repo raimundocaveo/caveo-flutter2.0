@@ -10,7 +10,8 @@ import 'select_hospital_view_controller.dart';
 class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientItemViewModelDelegate {
   bool _isLoading = false;
   String _searchedtext = '';
-  List<Client> hospitals = [];
+  final _hospitals = List<Client>.empty(growable: true);
+  //List<Client> hospitals = [];
 
   final GetAllHospitalsUseCaseProtocol getAllHospitalsUseCase;
 
@@ -66,7 +67,8 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
     _changeLoadingStatus(true);
     getAllHospitalsUseCase.execute(
       success: (allClients) {
-        hospitals = allClients;
+        _hospitals.clear();
+        _hospitals.addAll(allClients);
         _changeLoadingStatus(false);
       },
       failure: (error) {
@@ -76,7 +78,7 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
   }
 
   List<Client> get _filteredList {
-    return hospitals.where(_clientPredicate).toList();
+    return _hospitals.where(_clientPredicate).toList();
   }
 
   bool _clientPredicate(Client client) {
