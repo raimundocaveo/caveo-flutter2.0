@@ -11,7 +11,6 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
   bool _isLoading = false;
   String _searchedtext = '';
   final _hospitals = List<Client>.empty(growable: true);
-  //List<Client> hospitals = [];
 
   final GetAllHospitalsUseCaseProtocol getAllHospitalsUseCase;
 
