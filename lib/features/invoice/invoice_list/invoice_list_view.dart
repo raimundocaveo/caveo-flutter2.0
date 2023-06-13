@@ -44,16 +44,13 @@ class InvoiceListView extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 40),
+              const SizedBox(height: 20),
               _recentInvoiceWidget(),
-              Container(
+              Padding(
                 padding: const EdgeInsets.all(12),
                 child: Text(
                   l10n.invoiceLabel,
-                  style: AppFonts.golosTextRegular(
-                    14,
-                    AppColors.grey,
-                  ),
+                  style: AppFonts.golosTextRegular(14, AppColors.grey),
                 ),
               ),
               Expanded(
@@ -63,13 +60,12 @@ class InvoiceListView extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: RoundedButton(
-                  loading: viewModel.isButtonLoading,
-                  label: l10n.invoiceInputTitle,
-                  onPressed: viewModel.didTapRegisterInvoice,
-                  flatColor: AppColors.green,
                   flat: true,
-                  height: 60,
-                  textStyle: AppFonts.golosTextSemiBold(17, AppColors.white),
+                  flatColor: AppColors.green,
+                  label: l10n.invoiceInputTitle,
+                  loading: viewModel.isButtonLoading,
+                  onPressed: viewModel.didTapRegisterInvoice,
+                  textStyle: AppFonts.golosTextMedium(16, AppColors.white),
                 ),
               ),
               const Spacer(),
@@ -84,6 +80,7 @@ class InvoiceListView extends StatelessWidget {
     if (viewModel.recentInvoiceTitle.isEmpty) return const SizedBox.shrink();
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.all(12),
@@ -103,7 +100,7 @@ class InvoiceListView extends StatelessWidget {
             onTap: viewModel.didTapRecentInvoice,
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 12),
       ],
     );
   }

@@ -24,6 +24,7 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   void getRecentInvoices({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
+      version: 'v2',
       path: '/fatura/faturas-recentes',
     );
 
