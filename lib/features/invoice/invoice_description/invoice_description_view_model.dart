@@ -6,6 +6,7 @@ import 'invoice_description_view_controller.dart';
 
 class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
   String _description = '';
+
   final Fatura invoice;
   final UpdateClientUseCaseProtocol updateClientUseCase;
 
@@ -51,5 +52,14 @@ class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
 
     invoice.client?.description = _description;
     updateClientUseCase.execute(client: invoice.client, id: invoice.client?.id);
+  }
+
+  @override
+  bool get isDisabledButton {
+    if (_description.isNotEmpty) {
+      return false;
+    } else {
+      return true;
+    }
   }
 }

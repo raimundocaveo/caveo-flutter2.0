@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
+
+class DefaultTextArea extends StatelessWidget {
+  final String hintText;
+  final String couterText;
+  final String initialValue;
+  final Function(String? value) onChanged;
+
+  const DefaultTextArea({
+    super.key,
+    required this.initialValue,
+    required this.onChanged,
+    required this.hintText,
+    required this.couterText,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      minLines: 4,
+      maxLines: null,
+      initialValue: initialValue,
+      onChanged: onChanged,
+      keyboardType: TextInputType.multiline,
+      style: AppFonts.golosTextMedium(14, AppColors.darkGrey01),
+      decoration: InputDecoration(
+        hintText: hintText,
+        counterText: couterText,
+        counterStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey),
+        hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        border: OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+          borderRadius: BorderRadius.circular(8),
+        ),
+      ),
+    );
+  }
+}

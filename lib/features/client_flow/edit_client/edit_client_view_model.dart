@@ -59,7 +59,7 @@ class EditClientViewModel extends EditClientProtocol {
     updateClienteUseCase.execute(
       client: client,
       id: client.id,
-      success: (allClients) {
+      success: (_) {
         onSucessUpdate?.call();
       },
       failure: (error) {
