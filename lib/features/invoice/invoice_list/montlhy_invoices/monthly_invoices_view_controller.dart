@@ -12,6 +12,12 @@ class MonthlyInvoicesViewController extends StatefulWidget {
 
 class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController> {
   @override
+  void initState() {
+    super.initState();
+    widget.viewModel.getInvoices();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MonthlyInvoicesView(
       viewModel: widget.viewModel,

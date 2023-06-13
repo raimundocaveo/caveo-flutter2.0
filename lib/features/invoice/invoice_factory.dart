@@ -26,6 +26,7 @@ import 'models/monthly_invoice_range.dart';
 import 'service_listing/service_listing_view_controller.dart';
 import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';
+import 'use_cases/get_invoices_use_case.dart';
 import 'use_cases/get_recent_invoices_use_case.dart';
 import 'use_cases/get_services_use_case.dart';
 
@@ -77,7 +78,12 @@ class InvoiceFactory {
   }
 
   static StatefulWidget monthlyInvoices({required MonthlyInvoiceRange monthRange}) {
-    final viewModel = MonthlyInvoicesViewModel(monthRange: monthRange);
+    final routes = InvoicesRoutes();
+    final getInvoicesUseCase = GetInvoicesUseCase(routes: routes);
+    final viewModel = MonthlyInvoicesViewModel(
+      monthRange: monthRange,
+      getInvoicesUseCase: getInvoicesUseCase,
+    );
     return MonthlyInvoicesViewController(
       viewModel: viewModel,
     );

@@ -15,6 +15,7 @@ abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
   String get year;
 
   void onChangedSearchInvoice(String search);
+  void getInvoices();
 }
 
 class MonthlyInvoicesView extends StatelessWidget {

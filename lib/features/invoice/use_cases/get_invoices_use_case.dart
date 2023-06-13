@@ -27,8 +27,17 @@ class GetInvoicesUseCase extends GetInvoicesUseCaseProtocol {
     routes.getInvoices(
       starDate: dateRange?.firstDay,
       endDate: dateRange?.lastDay,
-      success: (result) {},
-      failure: (error) {},
+      success: (result) {
+        try {
+          final invoices = Fatura.fromMaps(result);
+          success?.call(invoices);
+        } on Error catch (error) {
+          failure?.call(error.asInternalError());
+        }
+      },
+      failure: (error) {
+        failure?.call(error.asServerError());
+      },
     );
   }
 }
