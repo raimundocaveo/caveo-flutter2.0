@@ -89,6 +89,7 @@
   "invoicingTitle": "Faturamento",
   "selectOrSearchClientMessage": "Selecione ou busque o cliente",
   "searchByNameInputHint" : "Pesquise aqui um cliente...",
+  "searchInvoiceNameInput": "Pesquise aqui...",
   "informHereInputHint" : "Insira aqui",
   "notBilledLabel": "Não Faturados",
   "legalPersonLabel" : "Pessoa Jurídica",

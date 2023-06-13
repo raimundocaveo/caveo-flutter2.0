@@ -22,8 +22,7 @@ class MonthlyInvoiceItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
+    return SizedBox(
       height: 56,
       child: TextButton(
         style: TextButton.styleFrom(
@@ -56,6 +55,7 @@ class MonthlyInvoiceItem extends StatelessWidget {
                 ),
               ),
               Expanded(
+                flex: 2,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
