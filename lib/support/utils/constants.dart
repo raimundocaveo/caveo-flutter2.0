@@ -174,4 +174,14 @@ class Constants {
   static const String phoneType = 'telefone';
   static const String documentType = 'cpf';
   static const String imageHelperType = 'image_helper';
+
+  //INVOICES STATUS
+  static const String invoiceStatusSuccess = 'FATURADO';
+  static const String invoiceStatusNotInvoice = 'NAO_FATURADO';
+  static const String invoiceStatusBillingRequested = 'FATURAMENTO_SOLICITADO';
+  static const String invoiceStatusRequestedCancel = 'CANCELAMENTO_SOLICITADO';
+  static const String invoiceStatusCancel = 'CANCELADO';
+  static const String invoiceStatusErrorInvoice = 'ERROR_FATURAMENTO';
+  static const String invoiceStatusErrorCancel = 'ERROR_CANCELAMENTO';
+  static const String invoiceStatusError = 'ERROR';
 }

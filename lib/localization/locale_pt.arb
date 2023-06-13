@@ -157,6 +157,14 @@
   "invoiceRecentLabel" : "Nota fiscal mais recente",
   "invoiceErrorCreationMessage" : "Erro na criação da fatura",
   "invoiceErrorSolicitionMessage" : "Erro ao solicitar o faturamento.",
+  "invoiceCountTotalLabel": "Total de faturas({CountInvoice})",
+  "@invoiceCountTotalLabel": {
+    "placeholders": {      
+      "CountInvoice": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceInputTitle" : "Faturar",
   "invoiceEnableEditingLabel" : "Habilitar edição",
   "invoiceBlockEditingLabel" : "Bloquear edição",

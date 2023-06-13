@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <g id="icon_erro_faturamento" data-name="icon_erro faturamento" transform="translate(-22 -207)">
-    <rect id="Retângulo_243" data-name="Retângulo 243" width="32" height="32" rx="4" transform="translate(22 207)" fill="#df5060"/>
-    <path id="Linha_20" data-name="Linha 20" d="M12.417,1.718H.254A1.578,1.578,0,0,1-1.36.179,1.578,1.578,0,0,1,.254-1.36H12.417A1.578,1.578,0,0,1,14.031.179,1.578,1.578,0,0,1,12.417,1.718Z" transform="translate(31.664 222.821)" fill="#fafafa"/>
+  <g id="icon_erro" transform="translate(-22 -207)">
+    <path id="Caminho_16406" data-name="Caminho 16406" d="M4,0H28a4,4,0,0,1,4,4V28a4,4,0,0,1-4,4H4a4,4,0,0,1-4-4V4A4,4,0,0,1,4,0Z" transform="translate(22 207)" fill="#df5060"/>
+    <path id="União_20" data-name="União 20" d="M-6172.419-4057.421l-5.366-5.365-5.366,5.365a1.335,1.335,0,0,1-.956.4,1.352,1.352,0,0,1-.958-.4,1.353,1.353,0,0,1,0-1.916l5.365-5.364-5.365-5.365a1.358,1.358,0,0,1,0-1.917,1.358,1.358,0,0,1,1.914,0l5.365,5.366,5.367-5.366a1.357,1.357,0,0,1,1.916,0,1.354,1.354,0,0,1,0,1.917l-5.365,5.366,5.365,5.366a1.348,1.348,0,0,1,.293,1.475,1.351,1.351,0,0,1-1.25.837A1.351,1.351,0,0,1-6172.419-4057.421Z" transform="translate(6215.785 4287.879)" fill="#fff"/>
   </g>
 </svg>

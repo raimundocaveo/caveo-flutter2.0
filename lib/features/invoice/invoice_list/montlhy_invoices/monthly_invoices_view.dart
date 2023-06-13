@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../../shared/models/fatura_model.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/components/search_text_input.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
-import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/localize.dart';
 import 'components/monthly_invoice_item.dart';
 
@@ -13,6 +13,8 @@ abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
   String get lastDay;
   String get month;
   String get year;
+  String getInvoiceIcon(String invoiceStatus);
+  List<Fatura> get invoices;
 
   void onChangedSearchInvoice(String search);
   void getInvoices();
@@ -47,7 +49,7 @@ class MonthlyInvoicesView extends StatelessWidget {
                       ),
                       const SizedBox(height: 40),
                       Text(
-                        'Total de faturas',
+                        l10n.invoiceCountTotalLabel(viewModel.invoices.length.toString()),
                         style: AppFonts.golosTextMedium(14, AppColors.grey),
                       ),
                       const SizedBox(height: 12),
@@ -60,15 +62,15 @@ class MonthlyInvoicesView extends StatelessWidget {
                       return Container(
                         margin: const EdgeInsets.symmetric(vertical: 8),
                         child: MonthlyInvoiceItem(
-                          icon: Constants.icRequestedPath,
-                          title: 'Hospital Monte Klimklim $index',
-                          date: '15 de Julho, 2023',
-                          value: '8.000,00',
-                          jobLabel: '3 serviços',
+                          icon: viewModel.getInvoiceIcon(viewModel.invoices[index].status ?? ''),
+                          title: viewModel.invoices[index].enterprise?.name ?? '',
+                          date: viewModel.invoices[index].dataEmissaoFormatada,
+                          value: viewModel.invoices[index].valorServicosFormatado,
+                          jobLabel: viewModel.invoices[index].formattedCountServicos,
                         ),
                       );
                     },
-                    childCount: 10,
+                    childCount: viewModel.invoices.length,
                   ),
                 ),
               ],

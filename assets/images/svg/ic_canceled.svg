@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
   <g id="icon_canceladas" transform="translate(-22 -207)">
-    <rect id="Retângulo_243" data-name="Retângulo 243" width="32" height="32" rx="4" transform="translate(22 207)" fill="#7b858b"/>
-    <path id="ponteiro_relogio" data-name="ponteiro relogio" d="M86.731,6526.982a1.353,1.353,0,0,1-.958-.4l-5.255-5.263a1.35,1.35,0,0,1-.4-.957v-7.459a1.351,1.351,0,1,1,2.7,0v6.9l4.866,4.866a1.351,1.351,0,0,1-.958,2.313Z" transform="translate(-46.106 -6296.27)" fill="#fafafa"/>
+    <rect id="Retângulo_243" data-name="Retângulo 243" width="32" height="32" rx="4" transform="translate(22 207)" fill="#aab2ba"/>
+    <path id="Linha_20" data-name="Linha 20" d="M12.417,1.718H.254A1.578,1.578,0,0,1-1.36.179,1.578,1.578,0,0,1,.254-1.36H12.417A1.578,1.578,0,0,1,14.031.179,1.578,1.578,0,0,1,12.417,1.718Z" transform="translate(31.664 222.821)" fill="#fafafa"/>
   </g>
 </svg>
