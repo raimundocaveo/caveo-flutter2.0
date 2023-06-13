@@ -2,7 +2,7 @@ import '../../../api/routes/invoices_routes.dart';
 import '../../../models/server_error.dart';
 import '../../../shared/models/fatura_model.dart';
 
-typedef Success = void Function(List<Fatura>);
+typedef Success = void Function(List<Fatura> invoices);
 typedef Failure = void Function(ServerError error);
 
 abstract class GetRecentInvoicesUseCaseProtocol {

@@ -45,7 +45,7 @@ class InvoiceListView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 40),
-              ..._recentInvoiceWidget(),
+              _recentInvoiceWidget(),
               Container(
                 padding: const EdgeInsets.all(12),
                 child: Text(
@@ -80,30 +80,32 @@ class InvoiceListView extends StatelessWidget {
     );
   }
 
-  List<Widget> _recentInvoiceWidget() {
-    if (viewModel.recentInvoiceTitle.isEmpty) return [];
+  Widget _recentInvoiceWidget() {
+    if (viewModel.recentInvoiceTitle.isEmpty) return const SizedBox.shrink();
 
-    return [
-      Padding(
-        padding: const EdgeInsets.all(12),
-        child: Text(
-          l10n.invoiceRecentLabel,
-          style: AppFonts.golosTextRegular(
-            14,
-            AppColors.grey,
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: Text(
+            l10n.invoiceRecentLabel,
+            style: AppFonts.golosTextRegular(
+              14,
+              AppColors.grey,
+            ),
           ),
         ),
-      ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: RecentInvoiceItem(
-          title: viewModel.recentInvoiceTitle,
-          subtitle: viewModel.recentInvoiceSubTitle,
-          onTap: viewModel.didTapRecentInvoice,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: RecentInvoiceItem(
+            title: viewModel.recentInvoiceTitle,
+            subtitle: viewModel.recentInvoiceSubTitle,
+            onTap: viewModel.didTapRecentInvoice,
+          ),
         ),
-      ),
-      const SizedBox(height: 20),
-    ];
+        const SizedBox(height: 20),
+      ],
+    );
   }
 
   Widget _listOfInvoicesWidget() {

@@ -20,17 +20,20 @@ class RecentInvoiceItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CardButton(
-      icon: const SvgViewer(
-        assetPath: Constants.icRecentClock,
-        colorFilter: ColorFilter.mode(AppColors.baseBlue01, BlendMode.srcIn),
-      ),
+      onPressed: onTap,
       labelText: title,
       subtitleText: subtitle,
       trailing: const Icon(
         Icons.chevron_right,
         color: AppColors.darkerGrey,
       ),
-      onPressed: onTap,
+      icon: const SvgViewer(
+        assetPath: Constants.icRecentClock,
+        colorFilter: ColorFilter.mode(
+          AppColors.baseBlue01,
+          BlendMode.srcIn,
+        ),
+      ),
     );
   }
 }
