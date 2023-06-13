@@ -52,14 +52,14 @@ class InvoiceListViewModel extends InvoiceListProtocol {
 
   @override
   void getInvoices() {
-    _setIsLoading(isLoading: true);
+    _setIsLoading(true);
     invoiceByMonthUseCase.execute(
       success: (invoices) {
-        _setIsLoading(isLoading: false);
+        _setIsLoading(false);
         _monthlyInvoices = invoices;
       },
       failure: (error) {
-        _setIsLoading(isLoading: false);
+        _setIsLoading(false);
         onFailureGetMonthlyInvoices?.call(error.description);
       },
     );
@@ -67,14 +67,14 @@ class InvoiceListViewModel extends InvoiceListProtocol {
 
   @override
   void getRecentInvoices() {
-    _setIsLoading(isLoading: true);
+    _setIsLoading(true);
     getRecentInvoicesUseCase.execute(
       success: (invoices) {
         _mostRecentInvoice = invoices.first;
-        _setIsLoading(isLoading: false);
+        _setIsLoading(false);
       },
       failure: (error) {
-        _setIsLoading(isLoading: false);
+        _setIsLoading(false);
       },
     );
   }
@@ -125,7 +125,7 @@ class InvoiceListViewModel extends InvoiceListProtocol {
     }
   }
 
-  void _setIsLoading({required bool isLoading}) {
+  void _setIsLoading(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
   }
