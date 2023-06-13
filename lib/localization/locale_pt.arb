@@ -142,6 +142,7 @@
   "invoiceDetailsTitle" : "Detalhes da Nota Fiscal",
   "invoiceTitle" : "Notas Fiscais",
   "invoiceLabel" : "Notas",
+  "invoiceRecentLabel" : "Nota fiscal mais recente",
   "invoiceErrorCreationMessage" : "Erro na criação da fatura",
   "invoiceErrorSolicitionMessage" : "Erro ao solicitar o faturamento.",
   "invoiceInputTitle" : "Faturar",

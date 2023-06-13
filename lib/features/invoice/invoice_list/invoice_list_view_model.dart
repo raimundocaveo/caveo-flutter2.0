@@ -1,9 +1,12 @@
+import '../../../shared/models/fatura_model.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/utils/date_format_utils.dart';
 import '../../menu/use_cases/stop_billing_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../components/invoice_item_view_model.dart';
 import '../models/monthly_invoice.dart';
 import '../use_cases/get_invoices_by_month_use_case.dart';
+import '../use_cases/get_recent_invoices_use_case.dart';
 import 'invoice_list_view_controller.dart';
 
 class InvoiceListViewModel extends InvoiceListProtocol {
@@ -12,15 +15,18 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   bool _didYouStopBilling = true;
   Myself? _profile;
   List<MonthlyInvoice>? _monthlyInvoices;
+  Fatura? _mostRecentInvoice;
 
   final ProfileUseCaseProtocol profileUserCase;
   final StopBillingUseCaseProtocol stopBillingUseCase;
   final GetInvoicesByMonthUseCaseProtocol invoiceByMonthUseCase;
+  final GetRecentInvoicesUseCaseProtocol getRecentInvoicesUseCase;
 
   InvoiceListViewModel({
     required this.stopBillingUseCase,
     required this.invoiceByMonthUseCase,
     required this.profileUserCase,
+    required this.getRecentInvoicesUseCase,
   });
 
   @override
@@ -39,18 +45,45 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   }
 
   @override
+  String get recentInvoiceSubTitle => _mostRecentInvoice?.client?.commercialName ?? '';
+
+  @override
+  String get recentInvoiceTitle => DateFormatUtils.yMMMMd(_mostRecentInvoice?.updatedAt ?? '') ?? '';
+
+  @override
   void getInvoices() {
-    _setIsLoading(isLoading: true);
+    _setIsLoading(true);
     invoiceByMonthUseCase.execute(
       success: (invoices) {
-        _setIsLoading(isLoading: false);
+        _setIsLoading(false);
         _monthlyInvoices = invoices;
       },
       failure: (error) {
-        _setIsLoading(isLoading: false);
+        _setIsLoading(false);
         onFailureGetMonthlyInvoices?.call(error.description);
       },
     );
+  }
+
+  @override
+  void getRecentInvoices() {
+    _setIsLoading(true);
+    getRecentInvoicesUseCase.execute(
+      success: (invoices) {
+        _mostRecentInvoice = invoices.first;
+        _setIsLoading(false);
+      },
+      failure: (error) {
+        _setIsLoading(false);
+      },
+    );
+  }
+
+  @override
+  void didTapRecentInvoice() {
+    final invoice = _mostRecentInvoice;
+    if (invoice == null) return;
+    onTapRecentInvoice?.call(invoice);
   }
 
   @override
@@ -92,7 +125,7 @@ class InvoiceListViewModel extends InvoiceListProtocol {
     }
   }
 
-  void _setIsLoading({required bool isLoading}) {
+  void _setIsLoading(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
   }
