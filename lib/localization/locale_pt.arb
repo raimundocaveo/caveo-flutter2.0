@@ -387,6 +387,12 @@
   "invoiceDateChooseDateInputTitle" : "Escolher data",
   "invoiceDateContinueInputTitle" : "Continuar",
 
+  "invoiceDescriptionBuildInvoiceTitle" : "Emitir Nota Fiscal",
+  "invoiceDescriptionWhatInvoiceDescriptionLabel" : "Qual a descrição que deve constar na sua nota fiscal?",
+  "invoiceDescriptionInformDescriptionLabel" : "Insira uma descrição",
+  "invoiceDescriptionWriteHereInputHint" : "Escreva aqui...",
+  "invoiceDescriptionContinueInputTitle" : "Continuar",
+
   "documentSendOpenCompanyInputTitle" : "Inicar abertura de empresa",
   "documentSendAccountingExchangeInputTitle" : "Trocar de contabilidade",
   "documentSendOpenCompanyLabel" : "Verificamos que você deseja abrir sua empresa e para iniciar esse processo precisamos de algumas informações.",
