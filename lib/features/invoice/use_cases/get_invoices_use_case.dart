@@ -1,15 +1,16 @@
 import '../../../api/routes/invoices_routes.dart';
 import '../../../models/server_error.dart';
+import '../../../shared/models/fatura_model.dart';
+import '../models/monthly_invoice_range.dart';
 
-typedef Success = void Function();
+typedef Success = void Function(List<Fatura> invoices);
 typedef Failure = void Function(ServerError error);
 
 abstract class GetInvoicesUseCaseProtocol {
   void execute({
     Success? success,
     Failure? failure,
-    required String starDate,
-    required String endDate,
+    MonthlyInvoiceRange? dateRange,
   });
 }
 
@@ -21,12 +22,11 @@ class GetInvoicesUseCase extends GetInvoicesUseCaseProtocol {
   void execute({
     Success? success,
     Failure? failure,
-    required String starDate,
-    required String endDate,
+    MonthlyInvoiceRange? dateRange,
   }) {
     routes.getInvoices(
-      starDate: starDate,
-      endDate: endDate,
+      starDate: dateRange?.firstDay,
+      endDate: dateRange?.lastDay,
       success: (result) {},
       failure: (error) {},
     );

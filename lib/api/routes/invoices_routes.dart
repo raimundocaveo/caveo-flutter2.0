@@ -4,6 +4,7 @@ import '../setup/endpoint.dart';
 abstract class InvoicesRoutesProtocol {
   void getAllInvoiceSeparatedByMonth({Success? success, Failure? failure});
   void getInvoices({Success? success, Failure? failure, String? starDate, String? endDate});
+  void getRecentInvoices({Success? success, Failure? failure});
 }
 
 class InvoicesRoutes extends InvoicesRoutesProtocol {
@@ -30,6 +31,17 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
         'data_emissao_before': starDate,
         'data_emissao_after': endDate,
       },
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getRecentInvoices({Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v2',
+      path: '/fatura/faturas-recentes',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

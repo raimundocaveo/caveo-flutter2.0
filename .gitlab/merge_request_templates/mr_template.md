@@ -1,26 +1,19 @@
-### Desenvolvido
+## O que?
 
->>>
-- lalala;
-- lalala;
-- lalala;
->>>
+- Lorem;
+- Lorem;
+- Lorem;
+- Lorem;
 
----
-### Link da tarefa
-- [x] link-do-painel-aqui
+## Prints
 
----
-### Prints
-Sugestão: http://imgur.com/
+<img src="/image1.png" width="250" />
+<img src="/image1.png" width="250" /> 
+<img src="/image1.png" width="250" />
 
-![alt search](url aqui)
 
----
-### Por quê?
+## Observações
 
->>>
-- lalala;
-- lalala;
-- lalala;
->>>
+- Lorem;
+- Lorem;
+- Lorem;

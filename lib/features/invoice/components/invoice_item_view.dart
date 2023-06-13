@@ -18,27 +18,25 @@ class InvoiceItemView extends StatelessWidget {
   final InvoiceItemViewModelProtocol viewModel;
   final void Function(MonthlyInvoiceRange monthRange) onPressed;
 
-  const InvoiceItemView({super.key, required this.viewModel, required this.onPressed});
+  const InvoiceItemView({
+    super.key,
+    required this.viewModel,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
     return CardButton(
       icon: Text(
         viewModel.monthAbbr,
-        style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue02),
+        style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue01),
       ),
       labelText: viewModel.monthAndYearLabel,
-      trailing: Row(
-        children: [
-          Text(
-            viewModel.invoiceValue,
-            style: AppFonts.golosTextBold(16, AppColors.baseBlue02),
-          ),
-          const Icon(
-            Icons.chevron_right,
-            color: ApplicationColors.black66,
-          ),
-        ],
+      subtitleText: viewModel.invoiceValue,
+      subtitleColor: AppColors.blue01,
+      trailing: const Icon(
+        Icons.chevron_right,
+        color: ApplicationColors.black66,
       ),
       onPressed: () => onPressed(
         MonthlyInvoiceRange(
