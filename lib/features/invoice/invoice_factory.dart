@@ -1,30 +1,36 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../api/routes/client_routes.dart';
 import '../../api/routes/enterprise_routes.dart';
 import '../../api/routes/invoices_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../api/routes/services_routes.dart';
 import '../../shared/models/fatura_model.dart';
 import '../../support/utils/constants.dart';
+import '../client_flow/use_cases/update_client_use_case.dart';
 import '../menu/use_cases/stop_billing_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import 'billing_date/invoice_date_view_controller.dart';
 import 'billing_date/invoice_date_view_model.dart';
 import 'invoice_amount/invoice_amount_view_controller.dart';
 import 'invoice_amount/invoice_amount_view_model.dart';
+import 'invoice_description/invoice_description_view_controller.dart';
+import 'invoice_description/invoice_description_view_model.dart';
 import 'invoice_list/invoice_list_view_controller.dart';
 import 'invoice_list/invoice_list_view_model.dart';
 import 'models/args_invoice_date.dart';
 import 'service_listing/service_listing_view_controller.dart';
 import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';
+import 'use_cases/get_recent_invoices_use_case.dart';
 import 'use_cases/get_services_use_case.dart';
 
 class InvoiceFactory {
   static const String invoiceListRoute = '/invoice_list';
   static const String serviceListingRoute = '/service_listing';
   static const String invoiceAmountRoute = '/invoice_amount';
+  static const String invoiceDescriptionRoute = '/invoice_desciption';
 
   static StatefulWidget selectBillingDate({required ArgumentsInvoiceDate argumentsInvoiceDate}) {
     final viewModel = InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
@@ -39,11 +45,13 @@ class InvoiceFactory {
     final profileUseCase = ProfileUseCase(routes: profileRoutes);
     final getInvoicesUseCase = GetInvoicesByMonthUseCase(routes: invoiceRoutes);
     final stopBillingUseCase = StopBillingUserUseCase(routes: enterpriseRoutes);
+    final getRecentInvoicesUseCase = GetRecentInvoicesUseCase(routes: invoiceRoutes);
 
     final viewModel = InvoiceListViewModel(
       invoiceByMonthUseCase: getInvoicesUseCase,
       stopBillingUseCase: stopBillingUseCase,
       profileUserCase: profileUseCase,
+      getRecentInvoicesUseCase: getRecentInvoicesUseCase,
     );
 
     final key = kDebugMode ? UniqueKey() : null;
@@ -63,5 +71,17 @@ class InvoiceFactory {
     final viewModel = InvoiceAmountViewModel(invoice: invoice);
 
     return InvoiceAmountViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+  }
+
+  static StatefulWidget invoiceDescription({required Fatura invoice}) {
+    final clientRoutes = ClientRoutes();
+    final updateClientUseCase = UpdateClientUseCase(routes: clientRoutes);
+
+    final viewModel = InvoiceDescriptionViewModel(
+      invoice: invoice,
+      updateClientUseCase: updateClientUseCase,
+    );
+
+    return InvoiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

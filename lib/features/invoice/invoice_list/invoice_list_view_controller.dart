@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/models/fatura_model.dart';
 import '../../../shared/screens/faturas/fatura_list.dart';
+import '../../../shared/screens/forms/fatura/fatura_review.dart';
 import '../../../shared/screens/forms/fatura/faturar_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -12,6 +14,7 @@ abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
   void Function()? showActivationModal;
   void Function()? onTapRegisterInvoice;
   void Function()? onTapPreviousStep;
+  void Function(Fatura invoice)? onTapRecentInvoice;
   void Function(String error)? onFailure;
   void Function(String error)? onFailureGetMonthlyInvoices;
   void Function(Map<String, dynamic> args)? onTapInvoiceItem;
@@ -31,6 +34,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
   void initState() {
     super.initState();
     widget.viewModel.getInvoices();
+    widget.viewModel.getRecentInvoices();
     _bind();
   }
 
@@ -76,6 +80,18 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
         context,
         MaterialPageRoute(
           builder: (_) => FaturaList(filterParams: arguments),
+        ),
+      );
+    };
+
+    widget.viewModel.onTapRecentInvoice = (Fatura invoice) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => FaturaReview(
+            fatura: invoice,
+            enableSubmit: false,
+          ),
         ),
       );
     };

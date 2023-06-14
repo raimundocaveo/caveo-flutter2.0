@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/fatura_model.dart';
-import '../../../shared/screens/forms/fatura/fatura_observacoes_form.dart';
+import '../invoice_factory.dart';
 import 'invoice_date_view.dart';
 
 abstract class InvoiceDateProtocol extends InvoiceDateViewModelProtocol {
@@ -50,12 +50,7 @@ class _InvoiceDateViewControllerState extends State<InvoiceDateViewController> {
     };
 
     widget.viewModel.onTapNextStep = (invoice) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => FaturaObservacoesForm(fatura: invoice),
-        ),
-      );
+      Navigator.pushNamed(context, InvoiceFactory.invoiceDescriptionRoute, arguments: invoice);
     };
   }
 }

@@ -9,16 +9,21 @@ import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
 import '../components/invoice_item_view.dart';
 import '../components/invoice_item_view_model.dart';
+import 'components/recent_invoice_item.dart';
 
 abstract class InvoiceListViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isButtonLoading;
+  String get recentInvoiceTitle;
+  String get recentInvoiceSubTitle;
   List<InvoiceItemViewModel> get invoiceViewModels;
 
   void getInvoices();
+  void getRecentInvoices();
   void didTapActivation();
   void didTapRegisterInvoice();
   void didTapInvoiceItem(Map<String, dynamic> args);
+  void didTapRecentInvoice();
 }
 
 class InvoiceListView extends StatelessWidget {
@@ -39,6 +44,8 @@ class InvoiceListView extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              const SizedBox(height: 40),
+              _recentInvoiceWidget(),
               Container(
                 padding: const EdgeInsets.all(12),
                 child: Text(
@@ -59,6 +66,10 @@ class InvoiceListView extends StatelessWidget {
                   loading: viewModel.isButtonLoading,
                   label: l10n.invoiceInputTitle,
                   onPressed: viewModel.didTapRegisterInvoice,
+                  flatColor: AppColors.green,
+                  flat: true,
+                  height: 60,
+                  textStyle: AppFonts.golosTextSemiBold(17, AppColors.white),
                 ),
               ),
               const Spacer(),
@@ -66,6 +77,34 @@ class InvoiceListView extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+
+  Widget _recentInvoiceWidget() {
+    if (viewModel.recentInvoiceTitle.isEmpty) return const SizedBox.shrink();
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: Text(
+            l10n.invoiceRecentLabel,
+            style: AppFonts.golosTextRegular(
+              14,
+              AppColors.grey,
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: RecentInvoiceItem(
+            title: viewModel.recentInvoiceTitle,
+            subtitle: viewModel.recentInvoiceSubTitle,
+            onTap: viewModel.didTapRecentInvoice,
+          ),
+        ),
+        const SizedBox(height: 20),
+      ],
     );
   }
 
@@ -89,6 +128,9 @@ class InvoiceListView extends StatelessWidget {
   Widget _invoiceItemBuilder(BuildContext context, int index) {
     final invoiceViewModel = viewModel.invoiceViewModels.elementAt(index);
 
-    return InvoiceItemView(viewModel: invoiceViewModel, onPressed: viewModel.didTapInvoiceItem);
+    return InvoiceItemView(
+      viewModel: invoiceViewModel,
+      onPressed: viewModel.didTapInvoiceItem,
+    );
   }
 }

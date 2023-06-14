@@ -90,6 +90,7 @@ class Constants {
   static const String icImageThumbPath = '$_svgImagesPath/ic_image_thumb.svg';
   static const String icPdfThumbPath = '$_svgImagesPath/ic_pdf_thumb.svg';
   static const String icArrowLeftPath = '$_svgImagesPath/ic_arrow_left.svg';
+  static const String icRecentClock = '$_svgImagesPath/ic_recent_clock.svg';
 
   static const String icDocumentsSafePath = '$_svgImagesPath/ic_documents_safe.svg';
   static const String imCardPath = '$_pngImagesPath/ic_credit_card.png';

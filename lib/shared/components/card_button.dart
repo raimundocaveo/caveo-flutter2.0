@@ -13,6 +13,7 @@ class CardButton extends StatelessWidget {
   final String? labelText;
   final Function()? onPressed;
   final String? subtitleText;
+  final Color? subtitleColor;
   final Decoration? iconDecoration;
 
   const CardButton({
@@ -22,6 +23,7 @@ class CardButton extends StatelessWidget {
     this.labelText,
     this.onPressed,
     this.subtitleText,
+    this.subtitleColor,
     this.iconDecoration,
     this.isTaxes = false,
     this.borderless = false,
@@ -60,7 +62,10 @@ class CardButton extends StatelessWidget {
       return Text(
         subtitleText!,
         overflow: TextOverflow.ellipsis,
-        style: AppFonts.golosTextRegular(12, AppColors.lightGrey01),
+        style: AppFonts.golosTextMedium(
+          12,
+          subtitleColor ?? AppColors.lightGrey01,
+        ),
       );
     }
     return Container();

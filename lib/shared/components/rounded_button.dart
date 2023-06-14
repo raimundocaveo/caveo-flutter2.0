@@ -16,6 +16,8 @@ class RoundedButton extends StatelessWidget {
   final Color? flatTextColor;
   final Color? flatBorderColor;
   final Icon? leftIcon;
+  final double? height;
+  final TextStyle? textStyle;
 
   const RoundedButton({
     super.key,
@@ -28,6 +30,8 @@ class RoundedButton extends StatelessWidget {
     this.flatBorderColor,
     this.flatTextColor,
     this.flatColor = const Color(0xFFE9EEF6),
+    this.height,
+    this.textStyle,
   });
 
   Widget buildLoading() {
@@ -38,7 +42,10 @@ class RoundedButton extends StatelessWidget {
   }
 
   Widget buildContent(BuildContext context) {
-    final textWidget = Text(label, style: AppFonts.golosTextRegular(17, flatTextColor ?? AppColors.white));
+    final textWidget = Text(
+      label,
+      style: textStyle ?? AppFonts.golosTextRegular(17, flatTextColor ?? AppColors.white),
+    );
 
     final children = <Widget>[];
 
@@ -66,6 +73,7 @@ class RoundedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GradientButton(
+      sizeButtonHeight: height,
       disabled: disabled,
       flat: flat,
       flatColor: flatColor,

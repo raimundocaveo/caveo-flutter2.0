@@ -56,12 +56,10 @@ class EditClientViewModel extends EditClientProtocol {
   }
 
   void updateClient() {
-    final id = int.parse(client.id ?? '');
-
     updateClienteUseCase.execute(
-      request: client,
-      id: id,
-      success: (allClients) {
+      client: client,
+      id: client.id,
+      success: (_) {
         onSucessUpdate?.call();
       },
       failure: (error) {
