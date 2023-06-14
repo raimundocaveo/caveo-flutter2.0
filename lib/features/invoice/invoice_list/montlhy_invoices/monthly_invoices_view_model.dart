@@ -3,6 +3,7 @@ import '../../../../support/extensions/string_formatter.dart';
 import '../../../../support/utils/constants.dart';
 import '../../models/monthly_invoice_range.dart';
 import '../../use_cases/get_invoices_use_case.dart';
+import 'components/monthly_invoice_item.dart';
 import 'monthly_invoices_view.dart';
 
 class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol {
@@ -29,7 +30,19 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol {
   String get year => monthRange.firstDay.yearFromDateFormatted();
 
   @override
-  List<Fatura> get invoices => _invoices;
+  List<MonthlyInvoiceItem> get invoiceItems {
+    final items = _invoices.map((invoice) {
+      return MonthlyInvoiceItem(
+        icon: getInvoiceIcon(invoice.status ?? ''),
+        title: invoice.enterprise?.name ?? '',
+        date: invoice.dataEmissaoFormatada,
+        value: invoice.valorServicosFormatado,
+        jobLabel: invoice.formattedCountServicos,
+        onTap: () => onTapInvoiceItem?.call(invoice),
+      );
+    });
+    return items.toList();
+  }
 
   @override
   String getInvoiceIcon(String invoiceStatus) {

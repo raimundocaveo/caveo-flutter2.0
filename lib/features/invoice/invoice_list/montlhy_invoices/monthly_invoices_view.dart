@@ -14,7 +14,8 @@ abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
   String get month;
   String get year;
   String getInvoiceIcon(String invoiceStatus);
-  List<Fatura> get invoices;
+  List<MonthlyInvoiceItem> get invoiceItems;
+  void Function(Fatura invoice)? onTapInvoiceItem;
 
   void onChangedSearchInvoice(String search);
   void getInvoices();
@@ -49,7 +50,7 @@ class MonthlyInvoicesView extends StatelessWidget {
                       ),
                       const SizedBox(height: 40),
                       Text(
-                        l10n.invoiceCountTotalLabel(viewModel.invoices.length.toString()),
+                        l10n.invoiceCountTotalLabel(viewModel.invoiceItems.length.toString()),
                         style: AppFonts.golosTextMedium(14, AppColors.grey),
                       ),
                       const SizedBox(height: 12),
@@ -61,18 +62,13 @@ class MonthlyInvoicesView extends StatelessWidget {
                     (_, index) {
                       return Container(
                         margin: const EdgeInsets.symmetric(vertical: 8),
-                        child: MonthlyInvoiceItem(
-                          icon: viewModel.getInvoiceIcon(viewModel.invoices[index].status ?? ''),
-                          title: viewModel.invoices[index].enterprise?.name ?? '',
-                          date: viewModel.invoices[index].dataEmissaoFormatada,
-                          value: viewModel.invoices[index].valorServicosFormatado,
-                          jobLabel: viewModel.invoices[index].formattedCountServicos,
-                        ),
+                        child: viewModel.invoiceItems[index],
                       );
                     },
-                    childCount: viewModel.invoices.length,
+                    childCount: viewModel.invoiceItems.length,
                   ),
                 ),
+                const SliverToBoxAdapter(child: SizedBox(height: 80)),
               ],
             ),
           );

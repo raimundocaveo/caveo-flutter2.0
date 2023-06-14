@@ -11,13 +11,16 @@ class MonthlyInvoiceItem extends StatelessWidget {
   final String value;
   final String jobLabel;
 
-  const MonthlyInvoiceItem({
+  void Function()? onTap;
+
+  MonthlyInvoiceItem({
     super.key,
     required this.icon,
     required this.title,
     required this.date,
     required this.value,
     required this.jobLabel,
+    required this.onTap,
   });
 
   @override
@@ -33,7 +36,7 @@ class MonthlyInvoiceItem extends StatelessWidget {
           ),
           padding: EdgeInsets.zero,
         ),
-        onPressed: () {},
+        onPressed: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: 8,
