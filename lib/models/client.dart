@@ -1,46 +1,74 @@
 class Client {
-  final String? situation;
-  final String? personKind;
-  final String? name;
-  final String? commercialName;
-  final String? documentNumber;
-  final String? municipalRegistration;
-  final String? stateRegistration;
-  final String? zipCode;
+  final int? id;
+  final String name;
+  final String personKind;
+  final String zipCode;
+  final String street;
+  final String number;
+  final String documentNumber;
+  final String financialEmail;
+  final String financialPhone;
   final String? uf;
-  final String? street;
-  final String? number;
-  final String? neighborhood;
-  final String? complement;
   final String? city;
-  final String? municipalIbgeCode;
+  final String? opening;
+  final String? situation;
+  final String? complement;
+  final String? neighborhood;
   final String? financialName;
-  final String? financialEmail;
-  final String? financialPhone;
+  final String? commercialName;
+  final String? municipalIbgeCode;
+  final String? stateRegistration;
+  final String? municipalRegistration;
 
   Client({
-    this.situation,
-    this.personKind,
-    this.name,
-    this.commercialName,
-    this.documentNumber,
-    this.municipalRegistration,
-    this.stateRegistration,
-    this.zipCode,
+    required this.personKind,
+    required this.name,
+    required this.documentNumber,
+    required this.zipCode,
+    required this.street,
+    required this.number,
+    required this.financialEmail,
+    required this.financialPhone,
+    this.id,
     this.uf,
-    this.street,
-    this.number,
-    this.neighborhood,
-    this.complement,
     this.city,
-    this.municipalIbgeCode,
+    this.opening,
+    this.situation,
+    this.complement,
+    this.neighborhood,
     this.financialName,
-    this.financialEmail,
-    this.financialPhone,
+    this.commercialName,
+    this.stateRegistration,
+    this.municipalIbgeCode,
+    this.municipalRegistration,
   });
+
+  Client.fromMap(Map<String, dynamic> map)
+      : id = map['id'],
+        opening = map['opening'],
+        situation = map['situation'],
+        personKind = map['personKind'],
+        name = map['name'],
+        commercialName = map['commercialName'],
+        documentNumber = map['documentNumber'],
+        municipalRegistration = map['municipalRegistration'],
+        stateRegistration = map['stateRegistration'],
+        zipCode = map['cep'],
+        uf = map['uf'],
+        street = map['street'],
+        number = map['number'],
+        neighborhood = map['neighborhood'],
+        complement = map['complement'],
+        city = map['city'],
+        municipalIbgeCode = map['municipalIbgeCode'],
+        financialName = map['financialName'],
+        financialEmail = map['financialEmail'],
+        financialPhone = map['financialPhone'];
 
   Map<String, dynamic> toMap() {
     return {
+      'id': id,
+      'opening': opening,
       'situation': situation,
       'personKind': personKind,
       'name': name,
@@ -60,5 +88,9 @@ class Client {
       'financialEmail': financialEmail,
       'financialPhone': financialPhone,
     };
+  }
+
+  static List<Client> fromMaps(List<dynamic> maps) {
+    return maps.map((map) => Client.fromMap(map)).toList();
   }
 }

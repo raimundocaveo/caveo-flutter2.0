@@ -54,8 +54,8 @@ class _RegisterPersonViewControllerState extends State<RegisterPersonViewControl
     widget.viewModel.onCloseForm = () {
       showDefaultBottomSheet(
         height: 260,
-        title: l10n.registerPersonLeftRegisterLabel,
-        message: l10n.registerPersonLeftRegisterWithoutSaveLabel,
+        title: l10n.registerPersonAlertLeftRegisterLabel,
+        message: l10n.registerPersonAlertLeftRegisterWithoutSaveLabel,
         confirmButtonLabel: l10n.confirmInputTitle,
         onTapConfirmButton: _goToBackNavigator,
         onTapCancelButton: Navigator.of(context).pop,

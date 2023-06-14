@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../../shared/components/detail_row.dart';
 import '../../../shared/components/gradient_button.dart';
@@ -9,6 +8,7 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../../../support/utils/mask_formatters.dart';
 import '../components/text_field_visible.dart';
 
 abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
@@ -27,10 +27,9 @@ abstract class ProfileAccountViewModelProtocol extends ChangeNotifier {
   String get phone;
   String get documentNumber;
   String get enterpriseName;
-  String? get errorTextCrm;
+  String get errorTextCrmNumber;
+  String get errorTextCrmUf;
   String? get errorTextPhone;
-
-  MaskTextInputFormatter get formatterPhone;
 
   void updateAllData();
   void didTapSwitchEditMode();
@@ -103,7 +102,7 @@ class ProfileAccountView extends StatelessWidget {
                         initialTextValue: viewModel.phone,
                         errorText: viewModel.errorTextPhone,
                         keyboardType: TextInputType.number,
-                        formatter: viewModel.formatterPhone,
+                        formatter: MaskFormatters.phoneNumberMask,
                         isVisibility: viewModel.isEditMode,
                         onChanged: viewModel.updatePhoneNumber,
                       ).placeholder(isLoading: viewModel.isLoading),
@@ -197,55 +196,67 @@ class ProfileAccountView extends StatelessWidget {
             children: [
               Expanded(
                 flex: 3,
-                child: TextFormField(
-                  onChanged: viewModel.updateCrmNumber,
-                  keyboardType: TextInputType.number,
-                  initialValue: viewModel.crmNumber,
-                  textAlignVertical: TextAlignVertical.top,
-                  style: AppFonts.golosTextRegular(14, AppColors.grey),
-                  decoration: InputDecoration(
-                    label: Text(
-                      l10n.crmInputLabel,
+                child: Column(
+                  children: [
+                    TextFormField(
+                      onChanged: viewModel.updateCrmNumber,
+                      keyboardType: TextInputType.number,
+                      initialValue: viewModel.crmNumber,
+                      textAlignVertical: TextAlignVertical.top,
                       style: AppFonts.golosTextRegular(14, AppColors.grey),
+                      decoration: InputDecoration(
+                        label: Text(
+                          l10n.crmInputLabel,
+                          style: AppFonts.golosTextRegular(14, AppColors.grey),
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(32),
+                        ),
+                      ),
                     ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(32),
+                    Text(
+                      viewModel.errorTextCrmNumber,
+                      style: AppFonts.golosTextMedium(14, AppColors.lightRed),
                     ),
-                  ),
+                  ],
                 ),
               ),
               const Spacer(),
               Expanded(
                 flex: 2,
-                child: DropdownButtonFormField(
-                  value: viewModel.crmState,
-                  alignment: Alignment.topCenter,
-                  icon: const Icon(Icons.keyboard_arrow_down),
-                  decoration: InputDecoration(
-                    labelText: l10n.myAccountFederativeUnitInputLabel,
-                    labelStyle: AppFonts.golosTextRegular(14, AppColors.grey),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(32),
-                    ),
-                  ),
-                  menuMaxHeight: 200,
-                  onChanged: viewModel.updateCrmState,
-                  items: viewModel.statesAcronym.map((states) {
-                    return DropdownMenuItem(
-                      value: states,
-                      child: Text(
-                        states,
-                        style: AppFonts.golosTextRegular(14, AppColors.grey),
+                child: Column(
+                  children: [
+                    DropdownButtonFormField(
+                      value: viewModel.crmState,
+                      alignment: Alignment.topCenter,
+                      icon: const Icon(Icons.keyboard_arrow_down),
+                      decoration: InputDecoration(
+                        labelText: l10n.myAccountFederativeUnitInputLabel,
+                        labelStyle: AppFonts.golosTextRegular(14, AppColors.grey),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(32),
+                        ),
                       ),
-                    );
-                  }).toList(),
+                      menuMaxHeight: 200,
+                      onChanged: viewModel.updateCrmState,
+                      items: viewModel.statesAcronym.map((states) {
+                        return DropdownMenuItem(
+                          value: states,
+                          child: Text(
+                            states,
+                            style: AppFonts.golosTextRegular(14, AppColors.grey),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                    Text(
+                      viewModel.errorTextCrmUf,
+                      style: AppFonts.golosTextMedium(14, AppColors.lightRed),
+                    ),
+                  ],
                 ),
               )
             ],
-          ),
-          Text(
-            viewModel.errorTextCrm ?? '',
-            style: AppFonts.golosTextMedium(14, AppColors.lightRed),
           ),
         ],
       ),

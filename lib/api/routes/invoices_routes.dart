@@ -22,11 +22,7 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
 
   @override
   void getRecentInvoices({Success? success, Failure? failure}) {
-    final endpoint = Endpoint(
-      method: Method.get,
-      version: 'v2',
-      path: '/fatura/faturas-recentes',
-    );
+    final endpoint = Endpoint(method: Method.get, path: '/fatura/faturas-recentes', version: 'v2');
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
   }

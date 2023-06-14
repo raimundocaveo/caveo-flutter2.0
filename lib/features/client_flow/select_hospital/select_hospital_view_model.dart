@@ -1,4 +1,5 @@
-import '../../../shared/models/cliente_model.dart';
+import '../../../models/client.dart';
+import '../../../models/company_data.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../components/client_item/client_item_view.dart';
@@ -9,7 +10,7 @@ import 'select_hospital_view_controller.dart';
 class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientItemViewModelDelegate {
   bool _isLoading = false;
   String _searchedtext = '';
-  List<Cliente> hospitals = [];
+  final _hospitals = List<Client>.empty(growable: true);
 
   final GetAllHospitalsUseCaseProtocol getAllHospitalsUseCase;
 
@@ -35,8 +36,24 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
   }
 
   @override
-  void didTapClient(String documentNumber) {
-    onTapClient?.call(documentNumber);
+  void didTapClient(Client client) {
+    final companyData = CompanyData(
+      openning: client.opening,
+      situation: client.situation ?? '',
+      name: client.name,
+      comercialName: client.commercialName,
+      city: client.city,
+      cnpj: client.documentNumber,
+      number: client.number,
+      uf: client.uf,
+      neighbourhood: client.neighborhood ?? '',
+      zipCode: client.zipCode,
+      street: client.street,
+      municipalIbgeCode: client.municipalIbgeCode,
+      municipalRegistration: client.municipalIbgeCode,
+      stateRegistration: client.stateRegistration,
+    );
+    onTapClient?.call(companyData);
   }
 
   @override
@@ -49,7 +66,8 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
     _changeLoadingStatus(true);
     getAllHospitalsUseCase.execute(
       success: (allClients) {
-        hospitals = allClients;
+        _hospitals.clear();
+        _hospitals.addAll(allClients);
         _changeLoadingStatus(false);
       },
       failure: (error) {
@@ -58,17 +76,17 @@ class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientIt
     );
   }
 
-  List<Cliente> get _filteredList {
-    return hospitals.where(_clientPredicate).toList();
+  List<Client> get _filteredList {
+    return _hospitals.where(_clientPredicate).toList();
   }
 
-  bool _clientPredicate(Cliente client) {
+  bool _clientPredicate(Client client) {
     var expression = '';
 
     if (_searchedtext.isNumeric) {
-      expression = client.documentNumber ?? '';
+      expression = client.documentNumber;
     } else {
-      expression = client.name ?? '';
+      expression = client.name;
     }
     return expression.accentRemoval().contains(_searchedtext.accentRemoval());
   }
