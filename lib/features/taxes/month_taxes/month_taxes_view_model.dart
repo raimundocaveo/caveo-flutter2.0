@@ -6,6 +6,7 @@ import '../../../models/tax.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../components/selectable_tax_item/selectable_tax_item_view.dart';
 import '../components/selectable_tax_item/selectable_tax_item_view_model.dart';
 import '../components/tax_item/tax_item_view.dart';
@@ -188,6 +189,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
         _monthTaxes = monthTaxes;
         _currentTaxStatus = TaxStatus.pending;
         _filterByTaxStatus();
+        EventTrigger.triggerEvent(event: Event.visualizou_impostos);
         _changeLoadingStatus(false);
       },
       failure: (error) {
