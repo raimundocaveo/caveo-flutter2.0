@@ -5,6 +5,7 @@ import 'package:caveo/shared/models/myself_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'mocks/get_invoice_by_month_use_case_mock.dart';
+import 'mocks/get_recent_invoices_use_case_mock.dart';
 import 'mocks/profile_use_case_mock.dart';
 import 'mocks/stop_billing_use_case_mock.dart';
 
@@ -13,16 +14,19 @@ void main() {
   late GetInvoiceByMonthUseCaseMock getInvoiceByMonthUseCaseMock;
   late StopBillingUseCaseMock stopBillingUseCaseMock;
   late ProfileUseCaseMock profileUseCaseMock;
+  late GetRecentInvoicesUseCaseMock getRecentInvoicesUseCaseMock;
 
   setUp(() {
     profileUseCaseMock = ProfileUseCaseMock();
     stopBillingUseCaseMock = StopBillingUseCaseMock();
     getInvoiceByMonthUseCaseMock = GetInvoiceByMonthUseCaseMock();
+    getRecentInvoicesUseCaseMock = GetRecentInvoicesUseCaseMock();
 
     sut = InvoiceListViewModel(
       stopBillingUseCase: stopBillingUseCaseMock,
       invoiceByMonthUseCase: getInvoiceByMonthUseCaseMock,
       profileUserCase: profileUseCaseMock,
+      getRecentInvoicesUseCase: getRecentInvoicesUseCaseMock,
     );
   });
 

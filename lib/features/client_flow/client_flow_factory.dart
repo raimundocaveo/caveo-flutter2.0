@@ -85,7 +85,6 @@ class ClientFlowFactory {
 
   static StatefulWidget selectHospital() {
     final routes = ClientRoutes();
-    final l10n = Localize.instance.l10n;
     final getAllHospitalUseCase = GetAllHospitalsUseCase(routes: routes);
 
     final viewModel = SelectHospitalViewModel(getAllHospitalsUseCase: getAllHospitalUseCase);

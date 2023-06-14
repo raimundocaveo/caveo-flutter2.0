@@ -22,7 +22,6 @@ import '../../../services/fatura_service.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../../utils/launch_url.dart';
-import 'fatura_valor_form.dart';
 
 class FaturaView extends StatefulWidget {
   final bool duplicateMode;
@@ -238,21 +237,6 @@ class _FaturaViewState extends State<FaturaView> {
 
   Future<void> _onTapValorLine() async {
     if (!widget.duplicateMode) return;
-
-    final result = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => FaturaValorForm(
-          isEditMode: true,
-          fatura: widget.fatura,
-        ),
-      ),
-    );
-    if (result != null) {
-      setState(() {
-        widget.fatura.total = result;
-      });
-    }
   }
 
   Widget _buildValorLine() {
