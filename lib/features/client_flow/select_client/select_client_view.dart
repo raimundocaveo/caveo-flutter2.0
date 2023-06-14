@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../../../shared/models/cliente_model.dart';
+import '../../../models/client.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/search_text_input.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -21,7 +21,7 @@ abstract class SelectClientViewModelProtocol extends ChangeNotifier {
 
   void didTapAddClient();
   void filter(String name);
-  void didTapClient(Cliente client);
+  void didTapClient(Client client);
   void didTapLegalPerson();
   void didTapNaturalPerson();
 }

@@ -45,4 +45,10 @@ extension StringFormatter on String {
       return '${match[1]}.${match[2]}-${match[3]}';
     });
   }
+
+  String toPhoneNumber() {
+    return replaceAllMapped(RegExp(r'^(\d{2})(\d)(\d{4})(\d{4})$'), (match) {
+      return '(${match[1]}) ${match[2]} ${match[3]}-${match[4]}';
+    });
+  }
 }

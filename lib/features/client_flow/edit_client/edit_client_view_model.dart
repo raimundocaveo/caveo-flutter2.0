@@ -1,6 +1,6 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../shared/models/cliente_model.dart';
+import '../../../models/client.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../components/client_info/client_info_view.dart';
 import '../components/client_info/client_info_view_model.dart';
@@ -8,9 +8,9 @@ import '../use_cases/update_client_use_case.dart';
 import 'edit_client_view_controller.dart';
 
 class EditClientViewModel extends EditClientProtocol {
-  String? _name = '';
-  String? _email = '';
-  String? _phoneNumber = '';
+  String _name = '';
+  String _email = '';
+  String _phoneNumber = '';
   String? _descriptionField = '';
 
   String? _nameErrorText;
@@ -18,6 +18,7 @@ class EditClientViewModel extends EditClientProtocol {
   String? _phoneNumberErrorText;
 
   bool _hasModifiedData = false;
+  bool _isLoading = false;
 
   final Localization l10n;
   final UpdateClientUseCaseProtocol updateClienteUseCase;
@@ -29,10 +30,13 @@ class EditClientViewModel extends EditClientProtocol {
         _descriptionField = client.description;
 
   @override
-  final Cliente client;
+  final Client client;
 
   @override
   bool get hasModifiedData => _hasModifiedData;
+
+  @override
+  bool get isLoading => _isLoading;
 
   @override
   String? get emailErrorText => _emailErrorText;
@@ -56,13 +60,16 @@ class EditClientViewModel extends EditClientProtocol {
   }
 
   void updateClient() {
+    _changeLoadingStatus(true);
     updateClienteUseCase.execute(
       client: client,
       id: client.id,
       success: (_) {
+        _changeLoadingStatus(false);
         onSucessUpdate?.call();
       },
       failure: (error) {
+        _changeLoadingStatus(false);
         onFailureUpdate?.call(error.description);
       },
     );
@@ -96,7 +103,7 @@ class EditClientViewModel extends EditClientProtocol {
   }
 
   @override
-  void updateDescriptionField(String description) {
+  void updateDescriptionField(String? description) {
     _descriptionField = description;
   }
 
@@ -112,20 +119,20 @@ class EditClientViewModel extends EditClientProtocol {
   }
 
   String? _validateEmail() {
-    final email = _email ?? '';
+    final email = _email;
 
     if (email.isEmpty) return l10n.informEmailMessage;
     if (!email.isEmail) return l10n.invalidEmailInputError;
   }
 
   String? _validateUserName() {
-    final name = _name ?? '';
+    final name = _name;
 
     if (name.isEmpty) return l10n.informNameInputError;
   }
 
   String? _validatePhoneNumber() {
-    final phoneNumber = _phoneNumber ?? '';
+    final phoneNumber = _phoneNumber;
 
     if (phoneNumber.isEmpty) return l10n.informNumberInputError;
     if (phoneNumber.length < 11) return l10n.informValidNumberInputError;
@@ -135,6 +142,11 @@ class EditClientViewModel extends EditClientProtocol {
     _nameErrorText = _validateUserName();
     _emailErrorText = _validateEmail();
     _phoneNumberErrorText = _validatePhoneNumber();
+    notifyListeners();
+  }
+
+  void _changeLoadingStatus(bool isLoading) {
+    _isLoading = isLoading;
     notifyListeners();
   }
 

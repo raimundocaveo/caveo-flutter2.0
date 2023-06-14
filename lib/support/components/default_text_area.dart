@@ -7,10 +7,12 @@ class DefaultTextArea extends StatelessWidget {
   final String hintText;
   final String couterText;
   final String initialValue;
-  final Function(String? value) onChanged;
+  final double radius;
+  final Function(String value)? onChanged;
 
   const DefaultTextArea({
     super.key,
+    this.radius = 8,
     required this.initialValue,
     required this.onChanged,
     required this.hintText,
@@ -33,11 +35,11 @@ class DefaultTextArea extends StatelessWidget {
         hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey),
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(radius),
         ),
         border: OutlineInputBorder(
           borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(radius),
         ),
       ),
     );

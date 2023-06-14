@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
-import '../../../../support/components/details_text_field.dart';
+import '../../../../shared/components/detail_row.dart';
+import '../../../../support/components/default_text_area.dart';
+import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/localize.dart';
+import '../../../../support/utils/mask_formatters.dart';
+import '../../../profile/components/text_field_visible.dart';
 
 abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   String get name;
@@ -29,7 +32,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
   final Function(String name)? updateName;
   final Function(String email)? updateEmail;
   final Function(String phone)? updatePhone;
-  final Function(String description)? updateDescription;
+  final Function(String? description)? updateDescription;
 
   const ClientInfoView({
     super.key,
@@ -43,83 +46,85 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
     required this.viewModel,
   });
 
-  Widget _nameLegalPerson(String title) {
-    if (!viewModel.isLegalPerson) return const SizedBox();
-
-    return DetailsTextField(
-      title: title,
-      icon: Icons.person_outline,
-      subtile: viewModel.fantasyName,
-      isDisabled: viewModel.isEditable,
-      isEditable: false,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
     return Column(
       children: [
-        DetailsTextField(
-          onChange: updateName,
+        DetailRow(
           title: l10n.nameInputTitle,
-          subtile: viewModel.name,
+          body: viewModel.isEditable ? '' : viewModel.name,
+          iconPath: Constants.icCompanyPath,
+          maxLines: 1,
+        ),
+        TextFieldVisible(
+          title: 'Novo nome',
+          initialTextValue: viewModel.name,
           errorText: nameErrorText,
-          icon: Icons.person_outline,
-          isDisabled: viewModel.isEditable,
-          isEditable: viewModel.isLegalPerson ? false : viewModel.isEditable,
+          onChanged: updateName,
+          isVisibility: viewModel.isEditable && !viewModel.isLegalPerson,
         ),
-        _nameLegalPerson(l10n.fantasyNameInputTitle),
-        DetailsTextField(
-          isEditable: false,
+        DetailRow(
+          title: 'Nome Fantasia',
+          body: viewModel.fantasyName,
+          iconPath: Constants.icCompanyPath,
+          maxLines: 1,
+        ).visibility(viewModel.isLegalPerson),
+        DetailRow(
           title: viewModel.documentType,
-          icon: Icons.person_outline,
-          subtile: viewModel.documentNumber,
-          isDisabled: viewModel.isEditable,
+          //TODO: REMOVER ESSA VALIDAÇÃO AQUI
+          body: viewModel.documentNumber ?? '',
+          iconPath: Constants.icBagProfilePath,
         ),
-        DetailsTextField(
-          isEditable: false,
+        DetailRow(
           title: l10n.addressInputTitle,
-          subtile: viewModel.address,
-          icon: Icons.place_outlined,
-          isDisabled: viewModel.isEditable,
+          body: viewModel.address,
+          iconPath: Constants.icLocalPath,
         ),
-        DetailsTextField(
-          isDisabled: false,
-          onChange: updateEmail,
-          subtile: viewModel.email,
-          errorText: emailErrorText,
+        DetailRow(
           title: viewModel.emailType,
-          icon: Icons.email_outlined,
-          isEditable: viewModel.isEditable,
+          body: viewModel.isEditable ? '' : viewModel.email,
+          iconPath: Constants.icMailPath,
         ),
-        DetailsTextField(
-          isDisabled: false,
-          onChange: updatePhone,
+        TextFieldVisible(
+          title: 'Novo email',
+          initialTextValue: viewModel.email,
+          errorText: emailErrorText,
+          keyboardType: TextInputType.emailAddress,
+          isVisibility: viewModel.isEditable,
+          onChanged: updateEmail,
+        ),
+        DetailRow(
           title: viewModel.phoneType,
+          body: viewModel.isEditable ? '' : viewModel.phoneNumber,
+          iconPath: Constants.icTelephonePath,
+        ),
+        TextFieldVisible(
+          onChanged: updatePhone,
+          title: l10n.newPhoneLabel,
+          initialTextValue: viewModel.phoneNumber,
           errorText: phoneNumberErrorText,
-          isEditable: viewModel.isEditable,
-          subtile: viewModel.phoneNumber,
-          icon: Icons.phone_outlined,
-          inputFormatters: [
-            MaskTextInputFormatter(
-              mask: Constants.phoneNumberMask,
-              filter: {'0': RegExp(r'[0-9]')},
-            )
-          ],
+          keyboardType: TextInputType.number,
+          formatter: [MaskFormatters.phoneNumberMask],
+          isVisibility: viewModel.isEditable,
         ),
-        DetailsTextField(
-          maxLine: 5,
-          isDisabled: false,
-          hasDescription: true,
-          title: l10n.clientFlowDefaultObservationFieldLabel,
-          isEditable: viewModel.isEditable,
-          onChange: updateDescription,
-          subtile: viewModel.descriptionField,
-          icon: Icons.description,
+        DetailRow(
+          title: 'Campo de descrição padrão',
+          body: viewModel.isEditable ? '' : viewModel.descriptionField,
+          iconPath: Constants.icSheet,
         ),
-        const SizedBox(height: 40),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: DefaultTextArea(
+            initialValue: viewModel.descriptionField,
+            radius: 28,
+            onChanged: updateDescription,
+            hintText: 'Insira uma descrição (Opcional)',
+            couterText: '${viewModel.descriptionField.length}/${Constants.maxCharacterTextField}',
+          ).visibility(viewModel.isEditable),
+        ),
+        const SizedBox(height: 80)
       ],
     );
   }

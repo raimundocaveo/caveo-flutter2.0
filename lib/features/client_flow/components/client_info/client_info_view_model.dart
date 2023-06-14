@@ -1,32 +1,33 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../../shared/models/cliente_model.dart';
+import '../../../../models/client.dart';
 import '../../../../shared/utils/cnpj.dart';
 import '../../../../shared/utils/cpf.dart';
+import '../../../../support/extensions/string_formatter.dart';
 import 'client_info_view.dart';
 
 class ClientInfoViewModel extends ClientInfoViewModelProtocol {
-  final Cliente _client;
+  final Client _client;
   final Localization l10n;
 
   ClientInfoViewModel({
     required this.l10n,
     this.isEditable = false,
-    required Cliente client,
+    required Client client,
   }) : _client = client;
 
   @override
   final bool isEditable;
 
   @override
-  String get name => _client.name ?? '';
+  String get name => _client.name;
 
   @override
-  String get address => _client.address();
+  String get address => '${_client.street}, ${_client.number}, ${_client.neighborhood}';
 
   @override
   String? get documentNumber {
-    final doc = _client.documentNumber ?? '';
+    final doc = _client.documentNumber;
 
     if (isLegalPerson) return CNPJ.format(doc);
 
@@ -40,13 +41,13 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   bool get isLegalPerson => _client.personKind == 'JURIDICA';
 
   @override
-  String get email => _client.financialEmail ?? '';
+  String get email => _client.financialEmail;
 
   @override
   String get emailType => isLegalPerson ? l10n.businessEmailInputTitle : l10n.emailInputTitle;
 
   @override
-  String get phoneNumber => _client.financialPhone ?? '-';
+  String get phoneNumber => _client.financialPhone.toPhoneNumber();
 
   @override
   String get phoneType => isLegalPerson ? l10n.businessPhoneInputTitle : l10n.phoneInputTitle;

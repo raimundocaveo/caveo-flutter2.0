@@ -514,12 +514,12 @@ class _FaturaViewState extends State<FaturaView> {
     final cliente = widget.fatura.client;
     final infos = <Widget>[];
 
-    if (cliente?.phone != null) {
-      infos.add(_buildContatoFinanceiroLine(context, icon: Icons.phone, value: cliente!.financialPhone!));
+    if (cliente?.financialPhone != null) {
+      infos.add(_buildContatoFinanceiroLine(context, icon: Icons.phone, value: cliente!.financialPhone));
     }
 
     if (cliente?.financialEmail != null) {
-      infos.add(_buildContatoFinanceiroLine(context, icon: Icons.email_outlined, value: cliente!.financialEmail!));
+      infos.add(_buildContatoFinanceiroLine(context, icon: Icons.email_outlined, value: cliente!.financialEmail));
     }
 
     if (infos.isEmpty) return Container();

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/models/cliente_model.dart';
+import '../../../models/client.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import '../client_details/client_details_view_controller.dart';
@@ -10,16 +10,16 @@ abstract class SelectClientProtocol extends SelectClientViewModelProtocol {
   void getAllClients();
   void updateTabIndex(int index);
   void Function(String route)? onTapAddClient;
-  void Function(Cliente client)? onPopNavigation;
-  void Function(Cliente client)? onClientSelected;
-  void Function(Cliente client)? onDetailsSelected;
+  void Function(Client client)? onPopNavigation;
+  void Function(Client client)? onClientSelected;
+  void Function(Client client)? onDetailsSelected;
 
   void Function(String error)? onFailureGetAllClients;
 }
 
 class SelectClientViewController<ViewModel extends SelectClientProtocol> extends StatefulWidget {
   final ViewModel viewModel;
-  final Function(Cliente) onSelected;
+  final Function(Client) onSelected;
   static const String route = '/select_client';
 
   const SelectClientViewController({super.key, required this.viewModel, required this.onSelected});
