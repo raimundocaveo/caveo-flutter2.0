@@ -1,0 +1,30 @@
+<svg id="clientes" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+  <g id="stethoscope" transform="translate(-32.289 1.797)">
+    <g id="Grupo_1706" data-name="Grupo 1706" transform="translate(35.501 0.794)">
+      <g id="Grupo_1705" data-name="Grupo 1705">
+        <path id="Caminho_15997" data-name="Caminho 15997" d="M46.672,19.932H44.289v1.489h1.638v2.805a4.468,4.468,0,0,1-8.937,0V21.421h1.589V19.932H36.246a.745.745,0,0,0-.745.745v3.55a5.958,5.958,0,0,0,11.916,0v-3.55A.745.745,0,0,0,46.672,19.932Z" transform="translate(-35.501 -19.932)" fill="#2151c1"/>
+      </g>
+    </g>
+    <g id="Grupo_1708" data-name="Grupo 1708" transform="translate(40.64 10.327)">
+      <g id="Grupo_1707" data-name="Grupo 1707">
+        <path id="Caminho_15998" data-name="Caminho 15998" d="M173.371,260.454v3.525a3.724,3.724,0,0,1-7.447,0v-4.866h-1.489v4.866a5.213,5.213,0,0,0,10.426,0v-3.525Z" transform="translate(-164.434 -259.114)" fill="#2151c1"/>
+      </g>
+    </g>
+    <g id="Grupo_1710" data-name="Grupo 1710" transform="translate(47.566 6.851)">
+      <g id="Grupo_1709" data-name="Grupo 1709">
+        <path id="Caminho_15999" data-name="Caminho 15999" d="M340.972,171.912a2.755,2.755,0,1,0,2.755,2.755A2.759,2.759,0,0,0,340.972,171.912Zm0,4.022a1.266,1.266,0,1,1,1.266-1.266A1.268,1.268,0,0,1,340.971,175.934Z" transform="translate(-338.216 -171.912)" fill="#2151c1"/>
+      </g>
+    </g>
+    <g id="Grupo_1712" data-name="Grupo 1712" transform="translate(37.81)">
+      <g id="Grupo_1711" data-name="Grupo 1711">
+        <path id="Caminho_16000" data-name="Caminho 16000" d="M94.173,0a.745.745,0,0,0-.745.745V2.333a.745.745,0,1,0,1.489,0V.745A.745.745,0,0,0,94.173,0Z" transform="translate(-93.428)" fill="#2151c1"/>
+      </g>
+    </g>
+    <g id="Grupo_1714" data-name="Grupo 1714" transform="translate(43.569)">
+      <g id="Grupo_1713" data-name="Grupo 1713">
+        <path id="Caminho_16001" data-name="Caminho 16001" d="M238.679,0a.745.745,0,0,0-.745.745V2.333a.745.745,0,0,0,1.489,0V.745A.745.745,0,0,0,238.679,0Z" transform="translate(-237.934)" fill="#2151c1"/>
+      </g>
+    </g>
+  </g>
+</svg>

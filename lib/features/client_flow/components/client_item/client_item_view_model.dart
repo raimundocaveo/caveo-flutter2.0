@@ -1,13 +1,13 @@
-import '../../../../shared/models/cliente_model.dart';
+import '../../../../models/client.dart';
 import '../../../../shared/utils/cnpj.dart';
 import 'client_item_view.dart';
 
 abstract class ClientItemViewModelDelegate {
-  void didTapClient(String documentNumber);
+  void didTapClient(Client client);
 }
 
 class ClientItemViewModel extends ClientItemViewModelProtocol {
-  final Cliente client;
+  final Client client;
   final ClientItemViewModelDelegate clientItemViewModelDelegate;
 
   ClientItemViewModel({
@@ -26,6 +26,6 @@ class ClientItemViewModel extends ClientItemViewModelProtocol {
 
   @override
   void didTapClient() {
-    clientItemViewModelDelegate.didTapClient(client.documentNumber ?? '');
+    clientItemViewModelDelegate.didTapClient(client);
   }
 }

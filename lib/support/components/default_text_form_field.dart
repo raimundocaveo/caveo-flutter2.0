@@ -11,7 +11,7 @@ class DefaultTextFormField extends StatelessWidget {
   final String? initialValue;
   final List<TextInputFormatter>? inputFormaters;
   final Function(String) onChange;
-
+  final TextInputType? keyboardType;
   const DefaultTextFormField({
     super.key,
     required this.initialText,
@@ -20,6 +20,7 @@ class DefaultTextFormField extends StatelessWidget {
     this.errorText,
     this.inputFormaters,
     this.initialValue,
+    this.keyboardType,
   });
 
   @override
@@ -42,6 +43,7 @@ class DefaultTextFormField extends StatelessWidget {
           onChanged: onChange,
           initialValue: initialValue,
           inputFormatters: inputFormaters,
+          keyboardType: keyboardType,
           decoration: InputDecoration(
             errorText: errorText,
             border: OutlineInputBorder(

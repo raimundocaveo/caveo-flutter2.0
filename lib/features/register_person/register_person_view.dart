@@ -73,6 +73,7 @@ class RegisterPersonView extends StatelessWidget {
                           hintText: l10n.registerPersonTypeCpfInputHint,
                           errorText: viewModel.errorTextField,
                           inputFormaters: [MaskFormatters.cpfMask],
+                          keyboardType: TextInputType.number,
                         ),
                         DefaultTextFormField(
                           onChange: viewModel.updateZipCode,
@@ -81,6 +82,7 @@ class RegisterPersonView extends StatelessWidget {
                           hintText: l10n.registerPersonZipCodeInputHint,
                           errorText: viewModel.errorTextField,
                           inputFormaters: [MaskFormatters.zipCodeMask],
+                          keyboardType: TextInputType.number,
                         ),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddress,
@@ -123,6 +125,7 @@ class RegisterPersonView extends StatelessWidget {
                           initialText: l10n.registerPersonPhoneClientInputTitle,
                           hintText: l10n.registerPersonPhoneNumberInputHint,
                           inputFormaters: [MaskFormatters.phoneNumberMask],
+                          keyboardType: TextInputType.number,
                         ),
                       ],
                     ),

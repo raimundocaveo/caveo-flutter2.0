@@ -56,4 +56,36 @@ extension StringValidations on String {
     final remainder = sum % 11;
     return remainder < 2 ? 0 : 11 - remainder;
   }
+
+  bool get isValidCnpj {
+    final numbers = replaceAll(RegExp(r'[^0-9]'), '');
+
+    if (numbers.length != 14) return false;
+
+    if (RegExp(r'^(\d)\1*$').hasMatch(numbers)) return false;
+
+    final cnpjDigits = numbers.split('').map((String d) => int.parse(d)).toList();
+
+    var calcFirstCheckDigit = 0;
+    var j = 0;
+    for (var i in Iterable<int>.generate(12, (i) => i < 4 ? 5 - i : 13 - i)) {
+      calcFirstCheckDigit += cnpjDigits[j++] * i;
+    }
+    calcFirstCheckDigit %= 11;
+    final firstCheckDigit = calcFirstCheckDigit < 2 ? 0 : 11 - calcFirstCheckDigit;
+
+    if (cnpjDigits[12] != firstCheckDigit) return false;
+
+    var calcSecondCheckDigit = 0;
+    j = 0;
+    for (var i in Iterable<int>.generate(13, (i) => i < 5 ? 6 - i : 14 - i)) {
+      calcSecondCheckDigit += cnpjDigits[j++] * i;
+    }
+    calcSecondCheckDigit %= 11;
+    final secondCheckDigit = calcSecondCheckDigit < 2 ? 0 : 11 - calcSecondCheckDigit;
+
+    if (cnpjDigits[13] != secondCheckDigit) return false;
+
+    return true;
+  }
 }
