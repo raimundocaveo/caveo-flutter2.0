@@ -414,7 +414,9 @@
 
   "myAccountEditInformationsInputTitle":"Editar Informações",
   "myAccountFederativeUnitInputLabel":"UF",
-  "myAccountCrmNumberInputError" : "O CRM deve ser de 4 a 6 Números",
+  "myAccountCrmNumberInputError" : "O CRM deve ser \nde 4 a 6 Números",
+  "myAccountCrmNumberVoidInputError" : "Informe o número \ndo CRM",
+  "myAccountCrmUfInputError" : "Selecione \no estado",
 
   "continueButtonContinueInputTitle":"Continuar",
   "continueButtonRegisterInputTitle":"Registrar",
