@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../shared/models/fatura_model.dart';
 import '../../../../support/components/default_new_scaffold.dart';
-import '../../../../support/components/search_text_input.dart';
-import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/localize.dart';
 import 'components/monthly_invoice_item.dart';
 
@@ -36,40 +33,16 @@ class MonthlyInvoicesView extends StatelessWidget {
         animation: viewModel,
         builder: (_, __) {
           return Container(
-            margin: const EdgeInsets.symmetric(horizontal: 20),
-            child: CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 40),
-                      SearchTextInput(
-                        onChanged: viewModel.onChangedSearchInvoice,
-                        hintText: l10n.searchInvoiceNameInput,
-                      ),
-                      const SizedBox(height: 40),
-                      Text(
-                        l10n.invoiceCountTotalLabel(viewModel.invoiceItems.length.toString()),
-                        style: AppFonts.golosTextMedium(14, AppColors.grey),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            child: const DefaultTabController(
+              length: 5,
+              child: Column(
+                children: [
+                  TabBar(
+                    tabs: [],
                   ),
-                ),
-                SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (_, index) {
-                      return Container(
-                        margin: const EdgeInsets.symmetric(vertical: 8),
-                        child: viewModel.invoiceItems[index],
-                      );
-                    },
-                    childCount: viewModel.invoiceItems.length,
-                  ),
-                ),
-                const SliverToBoxAdapter(child: SizedBox(height: 80)),
-              ],
+                ],
+              ),
             ),
           );
         },

@@ -16,6 +16,16 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol {
     required this.monthRange,
     required this.getInvoicesUseCase,
   });
+//Todo: Lista de filtragem das faturas
+  // List<String> get {
+  //   return [
+  //     'Todos',
+  //     'Solicitadas',
+  //     'Faturadas',
+  //     'Canceladas',
+  //     'Erro no faturamento',
+  //   ];
+  // }
 
   @override
   String get firstDay => monthRange.firstDay;
