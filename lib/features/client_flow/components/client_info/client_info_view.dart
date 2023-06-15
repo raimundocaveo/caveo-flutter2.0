@@ -20,7 +20,8 @@ abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   bool get isLegalPerson;
   bool get isEditable;
   String get documentType;
-  String? get documentNumber;
+  String get documentNumber;
+  String get counterText;
 }
 
 class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends StatelessWidget {
@@ -54,27 +55,26 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
       children: [
         DetailRow(
           title: l10n.nameInputTitle,
-          body: viewModel.isEditable ? '' : viewModel.name,
+          body: viewModel.isEditable && !viewModel.isLegalPerson ? '' : viewModel.name,
           iconPath: Constants.icCompanyPath,
           maxLines: 1,
         ),
         TextFieldVisible(
-          title: 'Novo nome',
+          title: l10n.clientFlowNewNameInputTitle,
           initialTextValue: viewModel.name,
           errorText: nameErrorText,
           onChanged: updateName,
           isVisibility: viewModel.isEditable && !viewModel.isLegalPerson,
         ),
         DetailRow(
-          title: 'Nome Fantasia',
+          title: l10n.clientFlowfantasyNameInputTitle,
           body: viewModel.fantasyName,
           iconPath: Constants.icCompanyPath,
           maxLines: 1,
         ).visibility(viewModel.isLegalPerson),
         DetailRow(
           title: viewModel.documentType,
-          //TODO: REMOVER ESSA VALIDAÇÃO AQUI
-          body: viewModel.documentNumber ?? '',
+          body: viewModel.documentNumber,
           iconPath: Constants.icBagProfilePath,
         ),
         DetailRow(
@@ -88,7 +88,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
           iconPath: Constants.icMailPath,
         ),
         TextFieldVisible(
-          title: 'Novo email',
+          title: l10n.clientFlowNewEmailInputTitle,
           initialTextValue: viewModel.email,
           errorText: emailErrorText,
           keyboardType: TextInputType.emailAddress,
@@ -110,7 +110,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
           isVisibility: viewModel.isEditable,
         ),
         DetailRow(
-          title: 'Campo de descrição padrão',
+          title: l10n.clientFlowDefaultDescriptionFieldInputTitle,
           body: viewModel.isEditable ? '' : viewModel.descriptionField,
           iconPath: Constants.icSheet,
         ),
@@ -120,8 +120,8 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
             initialValue: viewModel.descriptionField,
             radius: 28,
             onChanged: updateDescription,
-            hintText: 'Insira uma descrição (Opcional)',
-            couterText: '${viewModel.descriptionField.length}/${Constants.maxCharacterTextField}',
+            hintText: l10n.clientFlowInsertDescriptionInputTitle,
+            couterText: viewModel.counterText,
           ).visibility(viewModel.isEditable),
         ),
         const SizedBox(height: 80)

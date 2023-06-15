@@ -54,24 +54,20 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
           },
         ),
       ],
-      floatingActionButton: _editDataWidget(),
+      floatingActionButton: RoundedButton(
+        label: l10n.clientFlowEditDataInputTitle,
+        flatBorderColor: AppColors.green,
+        onPressed: viewModel.didTapEditClient,
+        flatTextColor: AppColors.green,
+        flat: true,
+        flatColor: AppColors.white,
+      ),
       body: DefaultScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: ClientInfoView(viewModel: viewModel.clientInfoViewModel),
         ),
       ),
-    );
-  }
-
-  Widget _editDataWidget() {
-    return RoundedButton(
-      label: 'Editar informações',
-      flatBorderColor: AppColors.green,
-      onPressed: viewModel.didTapEditClient,
-      flatTextColor: AppColors.green,
-      flat: true,
-      flatColor: AppColors.white,
     );
   }
 }

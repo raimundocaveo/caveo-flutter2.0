@@ -116,7 +116,6 @@
   "deleteLabel" : "Excluir",
   "phoneInputTitle" : "Telefone",
   "addressInputTitle" : "Endereço",
-  "fantasyNameInputTitle" : "Nome fantasia",
   "editClientLabel" : "Editar cliente",
   "clientDetailsLabel" : "Detalhes do cliente",
 
@@ -468,18 +467,20 @@
   "registerCompanyInvalidCnpjInputError":"Informe um CNPJ válido",
   "registerCompanyAddressNumberInputError":"Preencha o número do endereço",
   "registerCompanyFinancialContactInputError":"Informe o nome de um contato financeiro",
-  
-  
   "registerCompanyRegisterInputTitle":"Cadastre seu cliente, clínica ou hospital",
   "registerCompanyTypeCnpjInputHint":"Digite o CNPJ",
-
   "registerCompanyConfirmDataTitle":"Confirme os dados",
   "registerCompanyActivityTitle":"Atividade",
   "registerCompanyAddressTitle":"Endereço",
-
-
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",
-  "registerCompanyAlertClientCreatedMessage":"Cliente criado com sucesso!"
+  "registerCompanyAlertClientCreatedMessage":"Cliente criado com sucesso!",
+  "clientFlowEditDataInputTitle":"Editar informações",
+  "clientFlowfantasyNameInputTitle" : "Nome fantasia",
+  "clientFlowNewNameInputTitle":"Novo nome",
+  "clientFlowNewEmailInputTitle":"Novo email",
+  "clientFlowDefaultDescriptionFieldInputTitle":"Campo de descrição padrão",
+  "clientFlowInsertDescriptionInputTitle":"Insira uma descrição (Opcional)"
+
   }

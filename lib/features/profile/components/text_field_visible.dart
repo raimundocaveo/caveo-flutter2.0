@@ -12,7 +12,6 @@ class TextFieldVisible extends StatelessWidget {
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? formatter;
 
-  //final TextInputFormatter? formatter;
   final String? Function(String?)? validator;
   final void Function(String value)? onChanged;
 
@@ -23,7 +22,6 @@ class TextFieldVisible extends StatelessWidget {
     this.errorText,
     this.keyboardType,
     this.formatter,
-    //this.teste,
     required this.title,
     required this.initialTextValue,
     required this.isVisibility,

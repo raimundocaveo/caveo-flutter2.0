@@ -1,9 +1,8 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../../models/client.dart';
-import '../../../../shared/utils/cnpj.dart';
-import '../../../../shared/utils/cpf.dart';
 import '../../../../support/extensions/string_formatter.dart';
+import '../../../../support/utils/constants.dart';
 import 'client_info_view.dart';
 
 class ClientInfoViewModel extends ClientInfoViewModelProtocol {
@@ -26,12 +25,12 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   String get address => '${_client.street}, ${_client.number}, ${_client.neighborhood}';
 
   @override
-  String? get documentNumber {
+  String get documentNumber {
     final doc = _client.documentNumber;
 
-    if (isLegalPerson) return CNPJ.format(doc);
+    if (isLegalPerson) return doc.formatAsCnpj();
 
-    return CPF.format(doc);
+    return doc.toCpf();
   }
 
   @override
@@ -57,4 +56,7 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
 
   @override
   String get descriptionField => _client.description ?? '';
+
+  @override
+  String get counterText => '${descriptionField.length}/${Constants.maxCharacterTextField}';
 }
