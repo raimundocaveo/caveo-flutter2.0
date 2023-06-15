@@ -22,7 +22,8 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   String get name => _client.name;
 
   @override
-  String get address => '${_client.street}, ${_client.number}, ${_client.neighborhood}';
+  String get address =>
+      '${_client.street}, ${_client.number}, ${_client.neighborhood}, CEP: ${_client.zipCode.formatAsCep()}';
 
   @override
   String get documentNumber {

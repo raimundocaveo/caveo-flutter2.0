@@ -2,6 +2,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/client.dart';
 import '../../../support/extensions/string_validations.dart';
+import '../../../support/utils/constants.dart';
 import '../components/client_info/client_info_view.dart';
 import '../components/client_info/client_info_view_model.dart';
 import '../use_cases/update_client_use_case.dart';
@@ -27,7 +28,7 @@ class EditClientViewModel extends EditClientProtocol {
       : _name = client.name,
         _email = client.financialEmail,
         _phoneNumber = client.financialPhone,
-        _descriptionField = client.description;
+        _descriptionField = client.description ?? '';
 
   @override
   final Client client;
@@ -40,6 +41,11 @@ class EditClientViewModel extends EditClientProtocol {
 
   @override
   String? get emailErrorText => _emailErrorText;
+
+  @override
+  String? get counterText {
+    return '${_descriptionField?.length}/${Constants.maxCharacterTextField}';
+  }
 
   @override
   String? get nameErrorText => _nameErrorText;
@@ -105,6 +111,7 @@ class EditClientViewModel extends EditClientProtocol {
   @override
   void updateDescriptionField(String? description) {
     _descriptionField = description;
+    notifyListeners();
   }
 
   void modifyData() {

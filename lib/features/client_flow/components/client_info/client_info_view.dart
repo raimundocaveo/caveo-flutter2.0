@@ -21,7 +21,6 @@ abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   bool get isEditable;
   String get documentType;
   String get documentNumber;
-  String get counterText;
 }
 
 class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends StatelessWidget {
@@ -34,11 +33,13 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
   final Function(String email)? updateEmail;
   final Function(String phone)? updatePhone;
   final Function(String? description)? updateDescription;
+  final String? counterText;
 
   const ClientInfoView({
     super.key,
     this.updateName,
     this.updateEmail,
+    this.counterText,
     this.updatePhone,
     this.nameErrorText,
     this.emailErrorText,
@@ -121,7 +122,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
             radius: 28,
             onChanged: updateDescription,
             hintText: l10n.clientFlowInsertDescriptionInputTitle,
-            couterText: viewModel.counterText,
+            counterText: counterText,
           ).visibility(viewModel.isEditable),
         ),
         const SizedBox(height: 80)

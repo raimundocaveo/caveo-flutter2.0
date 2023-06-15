@@ -15,6 +15,7 @@ abstract class EditClientViewModelProtocol extends ChangeNotifier {
   String? get emailErrorText;
   String? get nameErrorText;
   String? get phoneNumberErrorText;
+  String? get counterText;
   ClientInfoViewModelProtocol get clientInfoViewModel;
 
   void didTapUpdate();
@@ -50,6 +51,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
               updatePhone: viewModel.updatePhone,
               updateEmail: viewModel.updateEmail,
               updateDescription: viewModel.updateDescriptionField,
+              counterText: viewModel.counterText,
             ),
           );
         },
