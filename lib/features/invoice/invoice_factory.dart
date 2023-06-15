@@ -8,6 +8,7 @@ import '../../api/routes/profile_routes.dart';
 import '../../api/routes/services_routes.dart';
 import '../../shared/models/fatura_model.dart';
 import '../../support/utils/constants.dart';
+import '../../support/utils/localize.dart';
 import '../client_flow/use_cases/update_client_use_case.dart';
 import '../menu/use_cases/stop_billing_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
@@ -78,11 +79,13 @@ class InvoiceFactory {
   }
 
   static StatefulWidget monthlyInvoices({required MonthlyInvoiceRange monthRange}) {
+    final l10n = Localize.instance.l10n;
     final routes = InvoicesRoutes();
     final getInvoicesUseCase = GetInvoicesUseCase(routes: routes);
     final viewModel = MonthlyInvoicesViewModel(
       monthRange: monthRange,
       getInvoicesUseCase: getInvoicesUseCase,
+      l10n: l10n,
     );
     return MonthlyInvoicesViewController(
       viewModel: viewModel,

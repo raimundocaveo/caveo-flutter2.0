@@ -11,7 +11,9 @@ class MonthlyInvoicesViewController extends StatefulWidget {
   State<StatefulWidget> createState() => _MonthlyInvoicesViewController();
 }
 
-class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController> {
+class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController> with TickerProviderStateMixin {
+  late final TabController _tabController;
+
   @override
   void initState() {
     super.initState();
@@ -21,9 +23,17 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
 
   @override
   Widget build(BuildContext context) {
-    return MonthlyInvoicesView(
-      viewModel: widget.viewModel,
+    _tabController = TabController(
+      length: widget.viewModel.tabs.length,
+      vsync: this,
     );
+    return MonthlyInvoicesView(viewModel: widget.viewModel, tabController: _tabController);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
   }
 
   void _bind() {

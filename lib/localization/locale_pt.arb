@@ -478,8 +478,12 @@
   "registerPersonLeftRegisterWithoutSaveLabel":"Deseja sair sem salvar as informações?",
   "registerPersonFinalizeInputTitle":"Finalizar",
   "registerPersonContinueInputTitle":"Continuar",
-  "registerPersonClientCreatedMessage":"Cliente criado com sucesso!"
+  "registerPersonClientCreatedMessage":"Cliente criado com sucesso!",
   
-
+  "invoiceTabAllTitle": "Todos",
+  "invoiceTabRequestedTitle": "Solicitado",
+  "invoiceTabSuccessTitle": "Faturado",
+  "invoiceTabErrorTitle": "Erro no faturamento",
+  "invoiceTabCanceledTitle": "Cancelado"
 
   }

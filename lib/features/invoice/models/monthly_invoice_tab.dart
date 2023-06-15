@@ -10,11 +10,11 @@ class MonthlyInvoiceTab {
 
   static List<MonthlyInvoiceTab> allTabs(Localization l10n) {
     return [
-      MonthlyInvoiceTab(name: 'Todos'),
-      MonthlyInvoiceTab(name: 'Solicitado', status: Constants.invoiceStatusBillingRequested),
-      MonthlyInvoiceTab(name: 'Faturado', status: Constants.invoiceStatusSuccess),
-      MonthlyInvoiceTab(name: 'Erro no faturamento', status: Constants.invoiceStatusErrorInvoice),
-      MonthlyInvoiceTab(name: 'Cancelado', status: Constants.invoiceStatusCancel),
+      MonthlyInvoiceTab(name: l10n.invoiceTabAllTitle),
+      MonthlyInvoiceTab(name: l10n.invoiceTabRequestedTitle, status: Constants.invoiceStatusBillingRequested),
+      MonthlyInvoiceTab(name: l10n.invoiceTabSuccessTitle, status: Constants.invoiceStatusSuccess),
+      MonthlyInvoiceTab(name: l10n.invoiceTabErrorTitle, status: Constants.invoiceStatusErrorInvoice),
+      MonthlyInvoiceTab(name: l10n.invoiceTabCanceledTitle, status: Constants.invoiceStatusCancel),
     ];
   }
 }
