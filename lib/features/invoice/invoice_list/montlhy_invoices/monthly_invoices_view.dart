@@ -51,39 +51,38 @@ class MonthlyInvoicesView extends StatelessWidget {
           child: const Icon(Icons.add),
         ),
       ),
-      body: AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          if (viewModel.isLoading) return const LoadingPlaceholder();
-
-          return Column(
-            children: [
-              Container(
-                margin: const EdgeInsets.symmetric(vertical: 32),
-                child: TabBar(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  isScrollable: true,
-                  labelColor: AppColors.blue01,
-                  indicatorColor: AppColors.baseBlue01,
-                  labelStyle: AppFonts.golosTextBold(14, AppColors.blue01),
-                  unselectedLabelColor: AppColors.lightGrey,
-                  unselectedLabelStyle: AppFonts.golosTextMedium(14, AppColors.lightGrey),
-                  controller: tabController,
-                  tabs: viewModel.tabs.map((tab) => Text(tab.name)).toList(),
-                ),
-              ),
-              Expanded(
-                child: TabBarView(
+      body: Column(
+        children: [
+          Container(
+            margin: const EdgeInsets.symmetric(vertical: 32),
+            child: TabBar(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              isScrollable: true,
+              labelColor: AppColors.blue01,
+              indicatorColor: AppColors.baseBlue01,
+              labelStyle: AppFonts.golosTextBold(14, AppColors.blue01),
+              unselectedLabelColor: AppColors.lightGrey,
+              unselectedLabelStyle: AppFonts.golosTextMedium(14, AppColors.lightGrey),
+              controller: tabController,
+              tabs: viewModel.tabs.map((tab) => Text(tab.name)).toList(),
+            ),
+          ),
+          Expanded(
+            child: AnimatedBuilder(
+              animation: viewModel,
+              builder: ((_, __) {
+                if (viewModel.isLoading) return const LoadingPlaceholder();
+                return TabBarView(
                   controller: tabController,
                   children: viewModel.tabs.map((tab) {
                     final tabViewModel = viewModel.getInvoiceListViewModel(status: tab.status);
                     return MonthlyInvoiceList(viewModel: tabViewModel);
                   }).toList(),
-                ),
-              ),
-            ],
-          );
-        },
+                );
+              }),
+            ),
+          ),
+        ],
       ),
     );
   }
