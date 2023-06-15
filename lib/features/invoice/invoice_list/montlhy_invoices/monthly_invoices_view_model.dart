@@ -29,10 +29,13 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
   List<MonthlyInvoiceTab> get tabs => MonthlyInvoiceTab.allTabs(l10n);
 
   @override
-  String get month => monthRange.firstDay.monthFromDateFormatted().capitalized();
-
-  @override
-  String get year => monthRange.firstDay.yearFromDateFormatted();
+  String get subtitle {
+    final date = monthRange.firstDay;
+    return l10n.invoiceDateSubtitleLabel(
+      date.monthFromDateFormatted().capitalized(),
+      date.yearFromDateFormatted(),
+    );
+  }
 
   @override
   void getInvoices() {

@@ -13,8 +13,7 @@ import 'components/monthly_invoice_list/monthly_invoice_list_view_model.dart';
 
 abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
-  String get month;
-  String get year;
+  String get subtitle;
   List<MonthlyInvoiceTab> get tabs;
   void Function(Fatura invoice)? onTapInvoiceItem;
   void Function(String error)? onFailure;
@@ -38,7 +37,7 @@ class MonthlyInvoicesView extends StatelessWidget {
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
       title: l10n.invoicingTitle,
-      subtitle: l10n.invoiceDateSubtitleLabel(viewModel.month, viewModel.year),
+      subtitle: viewModel.subtitle,
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(top: 12.0),
