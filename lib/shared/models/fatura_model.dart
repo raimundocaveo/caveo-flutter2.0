@@ -173,7 +173,7 @@ class Fatura extends Model {
       case FaturaStatus.TODOS:
       case FaturaStatus.NAO_FATURADO:
       default:
-        return FaturaStyle(icon: Icons.query_builder, color: Colors.black12);
+        return FaturaStyle(icon: Icons.query_builder_outlined, color: Colors.black12);
     }
   }
 

@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/svg_viewer.dart';
+
+class InvoiceItemDetails extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+  final String iconPath;
+  final Color subtitleColor;
+
+  const InvoiceItemDetails({
+    super.key,
+    this.subtitle,
+    this.subtitleColor = AppColors.darkGrey,
+    required this.title,
+    required this.iconPath,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 2,
+            child: Row(
+              children: [
+                SvgViewer(
+                  height: 24,
+                  assetPath: iconPath,
+                  colorFilter: const ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  title,
+                  style: AppFonts.golosTextRegular(14, AppColors.grey),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Text(
+              subtitle ?? '',
+              textAlign: TextAlign.right,
+              style: AppFonts.golosTextRegular(16, subtitleColor),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
