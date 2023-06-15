@@ -6,10 +6,10 @@ import '../../../../support/utils/constants.dart';
 import '../../models/monthly_invoice_range.dart';
 import '../../models/monthly_invoice_tab.dart';
 import '../../use_cases/get_invoices_use_case.dart';
-import 'components/monthly_invoice_item.dart';
+import 'components/monthly_invoice_list/monthly_invoice_list_view_model.dart';
 import 'monthly_invoices_view.dart';
 
-class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol {
+class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implements MonthlyInvoiceListDelegate {
   final Localization l10n;
   final MonthlyInvoiceRange monthRange;
   final GetInvoicesUseCaseProtocol getInvoicesUseCase;
@@ -34,21 +34,6 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol {
 
   @override
   String get year => monthRange.firstDay.yearFromDateFormatted();
-
-  @override
-  List<MonthlyInvoiceItem> get invoiceItems {
-    final items = _invoices.map((invoice) {
-      return MonthlyInvoiceItem(
-        icon: getInvoiceIcon(invoice.status ?? ''),
-        title: invoice.enterprise?.name ?? '',
-        date: invoice.dataEmissaoFormatada,
-        value: invoice.valorServicosFormatado,
-        jobLabel: invoice.formattedCountServicos,
-        onTap: () => onTapInvoiceItem?.call(invoice),
-      );
-    });
-    return items.toList();
-  }
 
   @override
   String getInvoiceIcon(String invoiceStatus) {
@@ -85,24 +70,10 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol {
     );
   }
 
-  // TODO remover ou implementar
   @override
-  void onChangedSearchInvoice(String search) {}
-
-  @override
-  List<MonthlyInvoiceItem> getInvoiceItemsByStatus(String? status) {
+  MonthlyInvoiceListViewModel getInvoiceListViewModel({String? status}) {
     final invoices = _filterInvoicesByStatus(status);
-
-    return invoices
-        .map((invoice) => MonthlyInvoiceItem(
-              icon: getInvoiceIcon(invoice.status ?? ''),
-              title: invoice.enterprise?.name ?? '',
-              date: invoice.dataEmissaoFormatada,
-              value: invoice.valorServicosFormatado,
-              jobLabel: invoice.formattedCountServicos,
-              onTap: () => onTapInvoiceItem?.call(invoice),
-            ))
-        .toList();
+    return MonthlyInvoiceListViewModel(invoices: invoices, delegate: this);
   }
 
   List<Fatura> _filterInvoicesByStatus(String? status) {
@@ -114,5 +85,10 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol {
   void _setLoading(bool status) {
     _isLoading = status;
     notifyListeners();
+  }
+
+  @override
+  void didTapInvoice(Fatura invoice) {
+    onTapInvoiceItem?.call(invoice);
   }
 }

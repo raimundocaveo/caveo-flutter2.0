@@ -7,22 +7,20 @@ import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/localize.dart';
 import '../../models/monthly_invoice_tab.dart';
-import 'components/monthly_invoice_item.dart';
-import 'components/monthly_invoice_list.dart';
+import 'components/monthly_invoice_list/monthly_invoice_list_view.dart';
+import 'components/monthly_invoice_list/monthly_invoice_list_view_model.dart';
 
 abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   String get month;
   String get year;
   List<MonthlyInvoiceTab> get tabs;
-  List<MonthlyInvoiceItem> get invoiceItems;
   void Function(Fatura invoice)? onTapInvoiceItem;
   void Function(String error)? onFailure;
 
-  void onChangedSearchInvoice(String search);
   void getInvoices();
   String getInvoiceIcon(String invoiceStatus);
-  List<MonthlyInvoiceItem> getInvoiceItemsByStatus(String? status);
+  MonthlyInvoiceListViewModel getInvoiceListViewModel({String? status});
 }
 
 class MonthlyInvoicesView extends StatelessWidget {
@@ -66,11 +64,8 @@ class MonthlyInvoicesView extends StatelessWidget {
                 child: TabBarView(
                   controller: tabController,
                   children: viewModel.tabs.map((tab) {
-                    return MonthlyInvoiceList(
-                      invoiceItems: viewModel.getInvoiceItemsByStatus(
-                        tab.status,
-                      ),
-                    );
+                    final tabViewModel = viewModel.getInvoiceListViewModel(status: tab.status);
+                    return MonthlyInvoiceList(viewModel: tabViewModel);
                   }).toList(),
                 ),
               ),
