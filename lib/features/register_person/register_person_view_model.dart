@@ -206,6 +206,7 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
 
   void _savePerson() {
     _changeLoadingStatus(true);
+
     final client = Client(
       personKind: _physicalPerson,
       name: _clientName,

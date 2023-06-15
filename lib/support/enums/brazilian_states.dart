@@ -1,4 +1,5 @@
 enum BrazilianStates {
+  federativeUnit('UF', 'Unidade Federativa'),
   acre('AC', 'Acre'),
   amapa('AP', 'Amapá'),
   amazonas('AM', 'Amazonas'),

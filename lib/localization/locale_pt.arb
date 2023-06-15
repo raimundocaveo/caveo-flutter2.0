@@ -434,14 +434,15 @@
 
   "myAccountEditInformationsInputTitle":"Editar Informações",
   "myAccountFederativeUnitInputLabel":"UF",
-  "myAccountCrmNumberInputError" : "O CRM deve ser de 4 a 6 Números",
+  "myAccountCrmNumberInputError" : "O CRM deve ser \nde 4 a 6 Números",
+  "myAccountCrmNumberVoidInputError" : "Informe o número \ndo CRM",
+  "myAccountCrmUfInputError" : "Selecione \no estado",
 
   "continueButtonContinueInputTitle":"Continuar",
   "continueButtonRegisterInputTitle":"Registrar",
 
   "signInCancelInputTitle":" CANCELAR",
   "signInIGetItInputTitle":" OK",  
-
   "signInRecoveryPasswordLabel":"Recuperar Senha",
   "signInTypeYourEmailLabel":"Digite seu email",
   "signInInvalidEmaiTitleError":"Email inválido",
@@ -474,18 +475,37 @@
   "registerPersonTypeValidPhoneInputError":"Digite um telefone válido",
   
   "registerPersonRegisterTitle":"Cadastro",
-  "registerPersonLeftRegisterLabel":"Sair do cadastro",
-  "registerPersonLeftRegisterWithoutSaveLabel":"Deseja sair sem salvar as informações?",
+  "registerPersonAlertLeftRegisterLabel":"Sair do cadastro",
+  "registerPersonAlertLeftRegisterWithoutSaveLabel":"Deseja sair sem salvar as informações?",
   "registerPersonFinalizeInputTitle":"Finalizar",
   "registerPersonContinueInputTitle":"Continuar",
   "registerPersonClientCreatedMessage":"Cliente criado com sucesso!",
+
+  "registerCompanyFillClientPhoneInputError":"Preencha o número de telefone",
+  "registerCompanyTypeValidEmailInputError":"Digite um email válido",
+  "registerCompanyFillEmailClientInputError":"Digite um email",
+  "registerCompanyAddressInputError":"Preencha o campo endereço",
+  "registerCompanyInvalidCnpjInputError":"Informe um CNPJ válido",
+  "registerCompanyAddressNumberInputError":"Preencha o número do endereço",
+  "registerCompanyFinancialContactInputError":"Informe o nome de um contato financeiro",
   
   "invoiceTabAllTitle": "Todos",
   "invoiceTabRequestedTitle": "Solicitado",
   "invoiceTabSuccessTitle": "Faturado",
   "invoiceTabErrorTitle": "Erro no faturamento",
   "invoiceTabCanceledTitle": "Cancelado",
-  "emptyInvoiceListTitle": "Nenhuma fatura encontrada"
-  
+  "emptyInvoiceListTitle": "Nenhuma fatura encontrada",
+    
+  "registerCompanyRegisterInputTitle":"Cadastre seu cliente, clínica ou hospital",
+  "registerCompanyTypeCnpjInputHint":"Digite o CNPJ",
 
+  "registerCompanyConfirmDataTitle":"Confirme os dados",
+  "registerCompanyActivityTitle":"Atividade",
+  "registerCompanyAddressTitle":"Endereço",
+
+
+  "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
+  "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
+  "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",
+  "registerCompanyAlertClientCreatedMessage":"Cliente criado com sucesso!"
   }

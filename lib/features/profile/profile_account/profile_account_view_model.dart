@@ -1,11 +1,10 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
-import '../../../shared/utils/validators.dart';
 import '../../../support/enums/brazilian_states.dart';
-import '../../../support/utils/constants.dart';
+import '../../../support/extensions/string_formatter.dart';
+import '../../../support/extensions/string_validations.dart';
 import '../../menu/use_cases/stop_billing_use_case.dart';
 import '../uses_cases/profile_save_phone_use_case.dart';
 import '../uses_cases/profile_use_case.dart';
@@ -14,8 +13,9 @@ import 'profile_account_view_controller.dart';
 class ProfileAccountViewModel extends ProfileAccountProtocol {
   //Properties private
   String _crmNumber = '';
-  String _crmState = 'AC';
-  String? _errorTextCrm;
+  String _crmState = 'UF';
+  String? _errorTextCrmNumber;
+  String? _errorTextCrmUf;
   String _valuePhone = '';
   String? _errorTextPhone;
 
@@ -58,10 +58,22 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   String get phone => _account.phone ?? '';
 
   @override
-  String? get errorTextCrm => _errorTextCrm;
+  String get errorTextCrmNumber => _errorTextCrmNumber ?? '';
+
+  @override
+  String get errorTextCrmUf => _errorTextCrmUf ?? '';
 
   @override
   String? get errorTextPhone => _errorTextPhone;
+
+  @override
+  bool get hasNotCompany => _account.enterprises?.isEmpty ?? false;
+
+  @override
+  bool get isLoadingSwitch => _isLoadingSwitch;
+
+  @override
+  bool get switchValue => _switchValue;
 
   @override
   String get enterpriseName {
@@ -70,7 +82,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   String get documentNumber {
-    return _hasCompany ? _account.enterprises?.first.documentNumber ?? '' : '';
+    return _hasCompany ? _account.enterprises?.first.documentNumber?.formatAsCnpj() ?? '' : '';
   }
 
   @override
@@ -81,11 +93,25 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     if (statesAcronym.contains(_crmState)) {
       return _crmState;
     }
-    return BrazilianStates.acre.stateAcronym;
+    return BrazilianStates.federativeUnit.stateAcronym;
   }
 
   @override
   List<String> get statesAcronym => BrazilianStates.getStateAcronyms();
+
+  Empresa? get _company {
+    if (_account.enterprises?.isNotEmpty ?? false) return _account.enterprises?.first;
+  }
+
+  bool get isNotValidFields {
+    _validateCrm();
+    _validatePhone();
+    notifyListeners();
+
+    final validates = [_errorTextCrmNumber ?? '', _errorTextPhone ?? '', _errorTextCrmUf ?? ''];
+
+    return validates.join().isNotEmpty;
+  }
 
   bool get _hasCompany => _account.enterprises?.isNotEmpty ?? false;
 
@@ -109,11 +135,6 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
         _setLoading(false);
       },
     );
-  }
-
-  @override
-  MaskTextInputFormatter get formatterPhone {
-    return MaskTextInputFormatter(mask: Constants.phoneMask, filter: {'0': RegExp(Constants.regexPhoneNumber)});
   }
 
   @override
@@ -146,16 +167,6 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     return Future.value(true);
   }
 
-  bool get isNotValidFields {
-    _errorTextCrm = _validateCrm();
-    _errorTextPhone = _validatePhone();
-    notifyListeners();
-
-    final validates = [_errorTextCrm ?? '', _errorTextPhone ?? ''];
-
-    return validates.join().isNotEmpty;
-  }
-
   @override
   void updateAllData() {
     if (isNotValidFields) return;
@@ -171,14 +182,17 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     notifyListeners();
   }
 
-  Empresa? get _company {
-    if (_account.enterprises?.isNotEmpty ?? false) return _account.enterprises?.first;
+  String _crmData() {
+    if (_crmNumber.isNotEmpty && _crmState != 'UF') {
+      return '$_crmNumber/$_crmState';
+    }
+    return '';
   }
 
   void _saveDataUser() {
     _setLoading(true);
     profileUpdateDataUserUseCase.execute(
-      crm: '$_crmNumber/$_crmState',
+      crm: _crmData(),
       phone: _valuePhone,
       success: () {
         onSuccessSaveUserData?.call();
@@ -191,14 +205,27 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     );
   }
 
-  String? _validatePhone() {
-    if (_valuePhone.isEmpty) return l10n.phoneInputError;
-    if (!Validator.isPhoneNumber(_valuePhone)) return l10n.phoneInputErrorNotValid;
+  void _validatePhone() {
+    if (_valuePhone.isEmpty) {
+      _errorTextPhone = l10n.phoneInputError;
+    } else if (!_valuePhone.removeSpecialCharacters.isPhoneNumber) {
+      _errorTextPhone = l10n.phoneInputErrorNotValid;
+    } else {
+      _errorTextPhone = null;
+    }
   }
 
-  String? _validateCrm() {
-    if (_crmNumber.isEmpty) return l10n.crmInputError;
-    if (_crmNumber.length < 4 || _crmNumber.length > 6) return l10n.myAccountCrmNumberInputError;
+  void _validateCrm() {
+    if (_crmNumber.isNotEmpty && _crmNumber.length < 4 || _crmNumber.length > 6) {
+      _errorTextCrmNumber = l10n.myAccountCrmNumberInputError;
+    } else if (_crmState != 'UF' && _crmNumber.isEmpty) {
+      _errorTextCrmNumber = l10n.myAccountCrmNumberVoidInputError;
+    } else if (_crmState == 'UF' && _crmNumber.isNotEmpty) {
+      _errorTextCrmUf = l10n.myAccountCrmUfInputError;
+    } else {
+      _errorTextCrmNumber = null;
+      _errorTextCrmUf = null;
+    }
   }
 
   @override
@@ -212,15 +239,6 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     notifyListeners();
     _stopBilling();
   }
-
-  @override
-  bool get hasNotCompany => _account.enterprises?.isEmpty ?? false;
-
-  @override
-  bool get isLoadingSwitch => _isLoadingSwitch;
-
-  @override
-  bool get switchValue => _switchValue;
 
   void _stopBilling() {
     stopBillingUseCase.execute(

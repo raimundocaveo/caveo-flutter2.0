@@ -37,9 +37,9 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
 
   @override
   void initState() {
+    super.initState();
     _bind();
     widget.viewModel.getMonthTaxes();
-    super.initState();
   }
 
   @override

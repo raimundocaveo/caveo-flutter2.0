@@ -145,6 +145,9 @@ class Constants {
   static const String icDividerPath = '$_svgImagesPath/ic_divider.svg';
   static const String icMessagePath = '$_svgImagesPath/ic_message.svg';
   static const String icFolderPath = '$_svgImagesPath/ic_folder.svg';
+  static const String icSituationPath = '$_svgImagesPath/ic_situation.svg';
+  static const String icLocalPath = '$_svgImagesPath/ic_local.svg';
+  static const String icCompanyActivityPath = '$_svgImagesPath/ic_company_activity.svg';
   static const String icRequestedPath = '$_svgImagesPath/ic_requested.svg';
   static const String icCanceledPath = '$_svgImagesPath/ic_canceled.svg';
   static const String icSuccessInvoicingPath = '$_svgImagesPath/ic_success_invoicing.svg';
