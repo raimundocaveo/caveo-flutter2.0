@@ -152,6 +152,7 @@ class Constants {
   static const String icServiceOthers = '$_svgImagesPath/ic_service_others.svg';
   static const String icServiceParticular = '$_svgImagesPath/ic_service_particular.svg';
   static const String icServiceHealthInsurance = '$_svgImagesPath/ic_service_health_insurance.svg';
+  static const String icServiceDuty = '$_svgImagesPath/ic_service_duty.svg';
 
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';

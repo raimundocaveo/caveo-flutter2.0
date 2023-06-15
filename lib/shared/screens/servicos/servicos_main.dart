@@ -52,6 +52,8 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           Navigator.push(
             context,
             MaterialPageRoute(
+              //Todo: esse builder é pra ver como era antes no legado
+              // builder: (context) => ServicoTipoForm(servico: Servico()),
               builder: (_) => ServiceTypeView(),
             ),
           );

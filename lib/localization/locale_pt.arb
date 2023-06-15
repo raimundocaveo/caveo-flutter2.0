@@ -375,6 +375,11 @@
   "serviceListingContinueInputTitle" : "Continuar",
   "serviceListingNotFoundServiceLabel" : "Não encontramos serviços realizados com esse cliente",
   "serviceListingNotFoundServiceInputHint" : "Você pode prosseguir mesmo na ausência de serviços",
+  "serviceTypeHealthInsurance": "Convênio",
+  "serviceTypeParticular": "Particular",
+  "serviceTypeDuty": "Plantão",
+  "serviceTypeOthers": "Outros",
+  "serviceTypeTitle": "Selecione o tipo de serviço",
 
   "invoiceAmountBuildInvoiceLabel" : "Emitir Nota Fiscal",
   "invoiceAmountWhatValueLabel" : "Qual o valor que deve constar na nota fiscal?",

@@ -5,7 +5,7 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import '../components/card_service_type.dart';
+import '../components/service_type_card.dart';
 
 abstract class ServiceTypeViewModelProtocol with ChangeNotifier {}
 
@@ -26,29 +26,33 @@ class ServiceTypeView extends StatelessWidget {
           children: [
             Container(
               child: Text(
-                'Selecione o tipo de serviço',
+                l10n.serviceTypeTitle,
                 style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
               ),
             ),
             const SizedBox(height: 36),
-            CardServiceType(
+            ServiceTypeCard(
               icon: Constants.icServiceHealthInsurance,
-              title: 'Convênio',
+              title: l10n.serviceTypeHealthInsurance,
+              //todo: a navegação está no legado vou estudar um jeito de fazer
               onTap: () {},
             ),
-            CardServiceType(
+            ServiceTypeCard(
               icon: Constants.icServiceParticular,
-              title: 'Particular',
+              title: l10n.serviceTypeParticular,
+              //todo: a navegação está no legado vou estudar um jeito de fazer
               onTap: () {},
             ),
-            CardServiceType(
-              icon: Icons.add.toString(),
-              title: 'Plantão',
+            ServiceTypeCard(
+              icon: Constants.icServiceDuty,
+              title: l10n.serviceTypeDuty,
+              //todo: a navegação está no legado vou estudar um jeito de fazer
               onTap: () {},
             ),
-            CardServiceType(
+            ServiceTypeCard(
               icon: Constants.icServiceOthers,
-              title: 'Outros',
+              title: l10n.serviceTypeOthers,
+              //todo: a navegação está no legado vou estudar um jeito de fazer
               onTap: () {},
             ),
           ],

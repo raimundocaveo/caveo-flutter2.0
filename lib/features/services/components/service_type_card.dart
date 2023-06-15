@@ -4,13 +4,13 @@ import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
 import '../../../../../support/utils/svg_viewer.dart';
 
-class CardServiceType extends StatelessWidget {
+class ServiceTypeCard extends StatelessWidget {
   final String icon;
   final String title;
 
   void Function()? onTap;
 
-  CardServiceType({
+  ServiceTypeCard({
     super.key,
     required this.icon,
     required this.title,
@@ -20,7 +20,7 @@ class CardServiceType extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 20),
+      margin: const EdgeInsets.only(bottom: 16),
       height: 56,
       child: TextButton(
         style: TextButton.styleFrom(
