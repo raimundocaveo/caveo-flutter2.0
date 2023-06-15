@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/models/fatura_model.dart';
 import '../../../shared/screens/faturas/fatura_list.dart';
-import '../../../shared/screens/forms/fatura/fatura_review.dart';
 import '../../../shared/screens/forms/fatura/faturar_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../invoice_factory.dart';
 import 'invoice_list_view.dart';
 
 abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
@@ -85,15 +85,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
     };
 
     widget.viewModel.onTapRecentInvoice = (Fatura invoice) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => FaturaReview(
-            fatura: invoice,
-            enableSubmit: false,
-          ),
-        ),
-      );
+      Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: invoice);
     };
 
     widget.viewModel.showActivationModal = () {

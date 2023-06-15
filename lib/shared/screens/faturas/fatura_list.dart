@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/invoice/invoice_factory.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -10,7 +11,6 @@ import '../../models/fatura_model.dart';
 import '../../repositories/query_parameters.dart';
 import '../../services/fatura_service.dart';
 import '../../utils/gradients.dart';
-import '../forms/fatura/fatura_review.dart';
 import '../forms/fatura/faturar_form.dart';
 import 'fatura_item_list.dart';
 
@@ -163,9 +163,9 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
         } else if (snapshot.hasError) {
           return ErrorState.generic(error: snapshot.error!);
         } else {
-          return Column(
+          return const Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: const <Widget>[CircularProgressIndicator()],
+            children: <Widget>[CircularProgressIndicator()],
           );
         }
       },
@@ -181,17 +181,18 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
           return FaturaItemList(
             fatura: itens[index],
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => FaturaReview(
-                    fatura: itens[index],
-                    enableSubmit: false,
-                  ),
-                ),
-              ).whenComplete(() {
-                setState(() {});
-              });
+              Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: itens[index]);
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(
+              //     builder: (context) => FaturaReview(
+              //       fatura: itens[index],
+              //       enableSubmit: false,
+              //     ),
+              //   ),
+              // ).whenComplete(() {
+              //   setState(() {});
+              // });
             },
           );
         },

@@ -28,7 +28,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   String get iconPathStatus => '';
 
   @override
-  String get invoiceMessage => '';
+  String get invoiceMessage => invoice.style.statusLabel ?? '';
 
   @override
   String get invoiceStatus => invoice.statusLabel;
@@ -67,7 +67,23 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   }
 
   @override
-  void didTapCreateInvoice() {}
+  void didTapCreateInvoice() {
+    showDialog?.call();
+  }
+
+  @override
+  void createInvoice() {
+    createInvoiceUseCase.execute(
+      invoice: invoice,
+      success: (invoice) {
+        print('criuou fatura');
+        onSuccessCreateInvoice?.call();
+      },
+      failure: (error) {
+        print('erro ao criar fatura');
+      },
+    );
+  }
 
   @override
   InvoiceExpandedItemViewModelProtocol get financeContactsViewModel {
@@ -104,5 +120,15 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     final email = invoice.client?.financialEmail;
 
     return [ExpandedItem(title: email ?? '')];
+  }
+
+  @override
+  bool get hasBilling {
+    return invoice.statusEnum == FaturaStatus.FATURADO;
+  }
+
+  @override
+  bool get hasSolicitade {
+    return invoice.statusEnum == FaturaStatus.FATURAMENTO_SOLICITADO;
   }
 }

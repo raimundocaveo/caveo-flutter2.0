@@ -37,8 +37,9 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   void createInvoice({required Fatura invoice, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       version: 'v2',
-      method: Method.get,
-      path: '/fatura/faturas-recentes',
+      method: Method.post,
+      path: '/fatura',
+      data: invoice.toJson(),
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
