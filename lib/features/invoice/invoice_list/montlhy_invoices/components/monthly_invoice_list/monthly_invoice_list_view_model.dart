@@ -21,7 +21,7 @@ class MonthlyInvoiceListViewModel extends MonthlyInvoiceListViewModelProtocol {
     return _displayedInvoices.map((invoice) {
       return MonthlyInvoiceItem(
         icon: _getInvoiceIcon(invoice.status ?? ''),
-        title: invoice.enterprise?.name ?? '',
+        title: invoice.client?.name ?? '',
         date: invoice.dataEmissaoFormatada,
         value: invoice.valorServicosFormatado,
         jobLabel: invoice.formattedCountServicos,
@@ -40,8 +40,7 @@ class MonthlyInvoiceListViewModel extends MonthlyInvoiceListViewModelProtocol {
 
     _displayedInvoices = invoices.where((invoice) {
       final byClientName = invoice.client?.name?.toLowerCase().contains(text.toLowerCase()) ?? false;
-      final byEnterPriseName = invoice.enterprise?.name?.toLowerCase().contains(text.toLowerCase()) ?? false;
-      return byClientName || byEnterPriseName;
+      return byClientName;
     }).toList();
     notifyListeners();
   }
