@@ -1,9 +1,17 @@
+import 'package:flutter/material.dart';
+
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
 abstract class InvoicesRoutesProtocol {
   void getAllInvoiceSeparatedByMonth({Success? success, Failure? failure});
-  void getInvoices({Success? success, Failure? failure, String? starDate, String? endDate});
+  void getInvoices({
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+    String? starDate,
+    String? endDate,
+  });
   void getRecentInvoices({Success? success, Failure? failure});
 }
 
@@ -22,7 +30,13 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   }
 
   @override
-  void getInvoices({Success? success, Failure? failure, String? starDate, String? endDate}) {
+  void getInvoices({
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+    String? starDate,
+    String? endDate,
+  }) {
     final endpoint = Endpoint(
       path: '/fatura',
       method: Method.get,
@@ -33,7 +47,12 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
       },
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
+    _provider.request(
+      endpoint: endpoint,
+      success: success,
+      failure: failure,
+      onComplete: onComplete,
+    );
   }
 
   @override

@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import '../../../api/routes/invoices_routes.dart';
 import '../../../models/server_error.dart';
 import '../../../shared/models/fatura_model.dart';
@@ -10,6 +12,7 @@ abstract class GetInvoicesUseCaseProtocol {
   void execute({
     Success? success,
     Failure? failure,
+    VoidCallback? onComplete,
     MonthlyInvoiceRange? dateRange,
   });
 }
@@ -22,6 +25,7 @@ class GetInvoicesUseCase extends GetInvoicesUseCaseProtocol {
   void execute({
     Success? success,
     Failure? failure,
+    VoidCallback? onComplete,
     MonthlyInvoiceRange? dateRange,
   }) {
     routes.getInvoices(
@@ -38,6 +42,7 @@ class GetInvoicesUseCase extends GetInvoicesUseCaseProtocol {
       failure: (error) {
         failure?.call(error.asServerError());
       },
+      onComplete: onComplete,
     );
   }
 }

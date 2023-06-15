@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../shared/screens/forms/fatura/fatura_review.dart';
+import '../../../../support/extensions/dialog_extension.dart';
+import '../../../../support/utils/localize.dart';
 import 'monthly_invoices_view.dart';
 
 class MonthlyInvoicesViewController extends StatefulWidget {
@@ -37,6 +39,7 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
   }
 
   void _bind() {
+    final l10n = Localize.instance.l10n;
     widget.viewModel.onTapInvoiceItem = (invoice) {
       Navigator.push(
         context,
@@ -47,6 +50,15 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
           );
         }),
       );
+    };
+
+    widget.viewModel.onFailure = (error) {
+      if (mounted) {
+        showDefaultDialog(
+          content: error,
+          headTitle: l10n.alertTryAgainLaterTitle,
+        );
+      }
     };
   }
 }
