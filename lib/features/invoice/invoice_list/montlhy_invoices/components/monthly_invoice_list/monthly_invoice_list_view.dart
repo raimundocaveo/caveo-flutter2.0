@@ -49,14 +49,8 @@ class MonthlyInvoiceList extends StatelessWidget {
             animation: viewModel,
             builder: ((_, __) {
               if (viewModel.invoiceItems.isEmpty) {
-                return SliverToBoxAdapter(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const SizedBox(height: 84),
-                      TextPlaceholder(title: l10n.emptyInvoiceListTitle),
-                    ],
-                  ),
+                return SliverFillRemaining(
+                  child: TextPlaceholder(title: l10n.emptyInvoiceListTitle),
                 );
               }
 

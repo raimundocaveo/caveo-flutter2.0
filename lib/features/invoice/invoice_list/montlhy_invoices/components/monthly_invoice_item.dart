@@ -11,9 +11,9 @@ class MonthlyInvoiceItem extends StatelessWidget {
   final String value;
   final String jobLabel;
 
-  void Function()? onTap;
+  final void Function()? onTap;
 
-  MonthlyInvoiceItem({
+  const MonthlyInvoiceItem({
     super.key,
     required this.icon,
     required this.title,
