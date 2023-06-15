@@ -51,7 +51,7 @@ class ServiceTypeView extends StatelessWidget {
             ServiceTypeCard(
               icon: Constants.icServiceDuty,
               title: l10n.serviceTypeDutyInputTitle,
-              onTap: () {},
+              onTap: viewModel?.didTapDuty,
             ),
             const SizedBox(height: 16),
             ServiceTypeCard(
