@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../../support/components/search_text_input.dart';
+import '../../../../../../support/placeholders/text_placeholder.dart';
 import '../../../../../../support/styles/app_colors.dart';
 import '../../../../../../support/styles/app_fonts.dart';
 import '../../../../../../support/utils/localize.dart';
@@ -47,6 +48,21 @@ class MonthlyInvoiceList extends StatelessWidget {
           AnimatedBuilder(
             animation: viewModel,
             builder: ((_, __) {
+              if (viewModel.invoiceItems.isEmpty) {
+                return SliverToBoxAdapter(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const SizedBox(height: 84),
+                      TextPlaceholder(
+                        title: l10n.emptyInvoiceListTitle,
+                        message: '',
+                      ),
+                    ],
+                  ),
+                );
+              }
+
               return SliverList(
                 delegate: SliverChildBuilderDelegate(
                   (_, index) {

@@ -484,6 +484,8 @@
   "invoiceTabRequestedTitle": "Solicitado",
   "invoiceTabSuccessTitle": "Faturado",
   "invoiceTabErrorTitle": "Erro no faturamento",
-  "invoiceTabCanceledTitle": "Cancelado"
+  "invoiceTabCanceledTitle": "Cancelado",
+  "emptyInvoiceListTitle": "Nenhuma fatura encontrada"
+  
 
   }
