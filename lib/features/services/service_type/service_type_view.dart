@@ -37,18 +37,21 @@ class ServiceTypeView extends StatelessWidget {
               //todo: a navegação está no legado vou estudar um jeito de fazer
               onTap: () {},
             ),
+            const SizedBox(height: 16),
             ServiceTypeCard(
               icon: Constants.icServiceParticular,
               title: l10n.serviceTypeParticular,
               //todo: a navegação está no legado vou estudar um jeito de fazer
               onTap: () {},
             ),
+            const SizedBox(height: 16),
             ServiceTypeCard(
               icon: Constants.icServiceDuty,
               title: l10n.serviceTypeDuty,
               //todo: a navegação está no legado vou estudar um jeito de fazer
               onTap: () {},
             ),
+            const SizedBox(height: 16),
             ServiceTypeCard(
               icon: Constants.icServiceOthers,
               title: l10n.serviceTypeOthers,

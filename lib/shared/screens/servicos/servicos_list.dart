@@ -57,7 +57,8 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  //Todo: esse builder é pra ver como era antes no legado
+                  //o builder referece a tela que ainda está no legado, caso
+                  //precise para ver como era antes.
                   // builder: (context) => ServicoTipoForm(servico: Servico()),
                   builder: (context) => ServiceTypeView(),
                 ),

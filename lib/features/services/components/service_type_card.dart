@@ -19,8 +19,7 @@ class ServiceTypeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
+    return SizedBox(
       height: 56,
       child: TextButton(
         style: TextButton.styleFrom(
@@ -33,19 +32,14 @@ class ServiceTypeCard extends StatelessWidget {
         ),
         onPressed: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 8,
-            vertical: 8,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           child: Row(
             children: [
               Container(
                 margin: const EdgeInsets.only(right: 8),
                 width: 40,
                 height: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
                 child: Center(
                   child: SvgViewer(
                     assetPath: icon,
@@ -56,10 +50,7 @@ class ServiceTypeCard extends StatelessWidget {
                 flex: 2,
                 child: Text(
                   title,
-                  style: AppFonts.golosTextMedium(
-                    14,
-                    AppColors.darkGrey04,
-                  ),
+                  style: AppFonts.golosTextMedium(14, AppColors.darkGrey04),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
