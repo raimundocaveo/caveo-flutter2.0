@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../shared/models/fatura_model.dart';
+import '../../../../shared/screens/forms/fatura/faturar_form.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -39,6 +40,17 @@ class MonthlyInvoicesView extends StatelessWidget {
     return DefaultNewScaffold(
       title: l10n.invoicingTitle,
       subTitle: l10n.invoiceDateSubtitleLabel(viewModel.month, viewModel.year),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(top: 12.0),
+        child: FloatingActionButton(
+          backgroundColor: Theme.of(context).primaryColor,
+          onPressed: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => const FaturarForm()));
+          },
+          child: const Icon(Icons.add),
+        ),
+      ),
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
