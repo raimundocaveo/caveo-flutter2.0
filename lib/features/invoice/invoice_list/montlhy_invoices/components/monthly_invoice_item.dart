@@ -64,19 +64,13 @@ class MonthlyInvoiceItem extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: AppFonts.golosTextMedium(
-                        14,
-                        AppColors.darkGrey01,
-                      ),
+                      style: AppFonts.golosTextMedium(14, AppColors.darkGrey01),
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 4),
                     Text(
                       date,
-                      style: AppFonts.golosTextMedium(
-                        12,
-                        AppColors.lightGrey04,
-                      ),
+                      style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
                     ),
                   ],
                 ),
@@ -92,10 +86,7 @@ class MonthlyInvoiceItem extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       jobLabel,
-                      style: AppFonts.golosTextMedium(
-                        12,
-                        AppColors.lightGrey04,
-                      ),
+                      style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
                     ),
                   ],
                 ),

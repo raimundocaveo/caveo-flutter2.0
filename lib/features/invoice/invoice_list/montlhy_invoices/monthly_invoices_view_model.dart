@@ -2,7 +2,6 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../../shared/models/fatura_model.dart';
 import '../../../../support/extensions/string_formatter.dart';
-import '../../../../support/utils/constants.dart';
 import '../../models/monthly_invoice_range.dart';
 import '../../models/monthly_invoice_tab.dart';
 import '../../use_cases/get_invoices_use_case.dart';
@@ -36,28 +35,8 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
   String get year => monthRange.firstDay.yearFromDateFormatted();
 
   @override
-  String getInvoiceIcon(String invoiceStatus) {
-    switch (invoiceStatus) {
-      case Constants.invoiceStatusSuccess:
-        return Constants.icSuccessInvoicingPath;
-      case Constants.invoiceStatusNotInvoice:
-      case Constants.invoiceStatusBillingRequested:
-        return Constants.icRequestedPath;
-      case Constants.invoiceStatusRequestedCancel:
-      case Constants.invoiceStatusCancel:
-        return Constants.icCanceledPath;
-      case Constants.invoiceStatusErrorInvoice:
-      case Constants.invoiceStatusErrorCancel:
-      case Constants.invoiceStatusError:
-        return Constants.icErrorInvoicingPath;
-      default:
-        return '';
-    }
-  }
-
-  @override
   void getInvoices() {
-    _isLoading = true;
+    _setLoading(true);
     getInvoicesUseCase.execute(
       dateRange: monthRange,
       success: (invoices) {

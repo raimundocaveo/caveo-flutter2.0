@@ -20,7 +20,6 @@ abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
   void Function(String error)? onFailure;
 
   void getInvoices();
-  String getInvoiceIcon(String invoiceStatus);
   MonthlyInvoiceListViewModel getInvoiceListViewModel({String? status});
 }
 
@@ -39,7 +38,7 @@ class MonthlyInvoicesView extends StatelessWidget {
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
       title: l10n.invoicingTitle,
-      subTitle: l10n.invoiceDateSubtitleLabel(viewModel.month, viewModel.year),
+      subtitle: l10n.invoiceDateSubtitleLabel(viewModel.month, viewModel.year),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(top: 12.0),
