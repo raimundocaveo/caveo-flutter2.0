@@ -1,4 +1,4 @@
 import 'service_type_view_controller.dart';
 
-//Todo: tem que ve como vai ficar a tela anterior que está legada
+//Todo: quando for fazer a navegação vai usar essa parte
 class ServiceTypeViewModel extends ServiceTypeProtocol {}
