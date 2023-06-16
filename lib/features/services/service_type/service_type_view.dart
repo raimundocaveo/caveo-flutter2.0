@@ -31,7 +31,7 @@ class ServiceTypeView extends StatelessWidget {
           children: [
             Container(
               child: Text(
-                l10n.serviceTypeTitleSelectServiceLabel,
+                l10n.serviceTypeSelectServiceLabel,
                 style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
               ),
             ),

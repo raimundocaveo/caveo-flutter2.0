@@ -6,7 +6,8 @@ class AppColors {
   static const Color waterGrey = Color.fromRGBO(248, 249, 249, 1);
   static const Color waterGrey02 = Color.fromRGBO(233, 238, 246, 1);
   static const Color whiteDown = Color.fromRGBO(248, 248, 248, 1);
-  static const Color whiteGrey = Color.fromRGBO(225, 228, 235, 0.25);
+  static const Color whiteGrey12 = Color.fromRGBO(225, 228, 235, 0.25);
+  static const Color whiteGrey = Color.fromRGBO(225, 228, 235, 1);
   static const Color lightBlue = Color.fromRGBO(229, 234, 242, 1);
   static const Color lightGrey = Color.fromRGBO(153, 153, 153, 1);
   static const Color lightGrey01 = Color.fromRGBO(119, 134, 158, 1);
@@ -24,6 +25,7 @@ class AppColors {
   static const Color darkGrey04 = Color.fromRGBO(40, 40, 40, 1);
   static const Color blueGrey = Color.fromRGBO(120, 131, 156, 1);
   static const Color black = Color.fromRGBO(0, 0, 0, 1);
+  static const Color black12 = Color.fromRGBO(0, 0, 0, 0.12);
   static const Color darkerGrey = Color.fromRGBO(170, 178, 186, 1);
 
   static const Color transparent = Color.fromRGBO(0, 0, 0, 0);

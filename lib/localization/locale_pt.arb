@@ -379,7 +379,7 @@
   "serviceTypeParticularInputTitle": "Particular",
   "serviceTypeDutyInputTitle": "Plantão",
   "serviceTypeOthersInputTitle": "Outros",
-  "serviceTypeTitleSelectServiceLabel": "Selecione o tipo de serviço",
+  "serviceTypeSelectServiceLabel": "Selecione o tipo de serviço",
 
   "invoiceAmountBuildInvoiceLabel" : "Emitir Nota Fiscal",
   "invoiceAmountWhatValueLabel" : "Qual o valor que deve constar na nota fiscal?",
