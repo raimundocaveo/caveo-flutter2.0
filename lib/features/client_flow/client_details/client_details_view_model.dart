@@ -38,7 +38,7 @@ class ClientDetailsViewModel extends ClientDetailsProtocol {
 
     deleteClienteUseCase.execute(
       id: id ?? -1,
-      success: (clients) {
+      success: (_) {
         onSuccessDelete?.call();
       },
       failure: (error) {

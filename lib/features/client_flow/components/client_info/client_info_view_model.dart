@@ -19,6 +19,9 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   final bool isEditable;
 
   @override
+  bool get visibility => isEditable && !isLegalPerson;
+
+  @override
   String get name => _client.name;
 
   @override
@@ -41,6 +44,18 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   bool get isLegalPerson => _client.personKind == 'JURIDICA';
 
   @override
+  String get showName => isEditable && !isLegalPerson ? '' : _client.name;
+
+  @override
+  String get showEmail => isEditable ? '' : _client.financialEmail;
+
+  @override
+  String get showPhone => isEditable ? '' : _client.financialPhone.toPhoneNumber();
+
+  @override
+  String get showDescription => isEditable ? '' : _client.description ?? '';
+
+  @override
   String get email => _client.financialEmail;
 
   @override
@@ -58,6 +73,5 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   @override
   String get descriptionField => _client.description ?? '';
 
-  @override
   String get counterText => '${descriptionField.length}/${Constants.maxCharacterTextField}';
 }

@@ -36,7 +36,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      title: 'Editar cliente',
+      title: l10n.clientFlowEditClientInputTitle,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {

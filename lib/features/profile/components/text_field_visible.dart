@@ -38,7 +38,7 @@ class TextFieldVisible extends StatelessWidget {
           onChanged: onChanged,
           keyboardType: keyboardType,
           inputFormatters: formatter,
-          style: AppFonts.golosTextRegular(14, AppColors.grey),
+          style: AppFonts.golosTextRegular(14, AppColors.darkGrey01),
           decoration: InputDecoration(
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),

@@ -15,7 +15,7 @@ abstract class ClientListViewModelProtocol {
 
 class ClientListView<ViewModel extends ClientListViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
-  final Function(Client) onClientSelected;
+  final Function(Client client) onClientSelected;
 
   const ClientListView({super.key, required this.onClientSelected, required this.viewModel});
 

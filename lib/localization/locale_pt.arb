@@ -475,12 +475,14 @@
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",
-  "registerCompanyAlertClientCreatedMessage":"Cliente criado com sucesso!",
+  "alertRegisterCompanyAlertClientCreatedLabel":"Cliente criado com sucesso!",
   "clientFlowEditDataInputTitle":"Editar informações",
   "clientFlowfantasyNameInputTitle" : "Nome fantasia",
   "clientFlowNewNameInputTitle":"Novo nome",
   "clientFlowNewEmailInputTitle":"Novo email",
   "clientFlowDefaultDescriptionFieldInputTitle":"Campo de descrição padrão",
-  "clientFlowInsertDescriptionInputTitle":"Insira uma descrição (Opcional)"
+  "clientFlowInsertDescriptionInputTitle":"Insira uma descrição (Opcional)",
+  "clientFlowEditClientInputTitle" : "Editar cliente"
+
 
   }

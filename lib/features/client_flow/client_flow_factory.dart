@@ -23,7 +23,7 @@ class ClientFlowFactory {
   static const selectHospitalRoute = '/select_hospital';
 
   static StatefulWidget selectClient({
-    Function(Client)? onSelected,
+    Function(Client client)? onSelected,
     NavClientFlow? navigation,
     String? pageTitle,
   }) {

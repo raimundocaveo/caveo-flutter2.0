@@ -9,6 +9,10 @@ import '../../../../support/utils/mask_formatters.dart';
 import '../../../profile/components/text_field_visible.dart';
 
 abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
+  String get showName;
+  String get showEmail;
+  String get showPhone;
+  String get showDescription;
   String get name;
   String get email;
   String get address;
@@ -19,6 +23,7 @@ abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   String get descriptionField;
   bool get isLegalPerson;
   bool get isEditable;
+  bool get visibility;
   String get documentType;
   String get documentNumber;
 }
@@ -56,7 +61,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
       children: [
         DetailRow(
           title: l10n.nameInputTitle,
-          body: viewModel.isEditable && !viewModel.isLegalPerson ? '' : viewModel.name,
+          body: viewModel.showName,
           iconPath: Constants.icCompanyPath,
           maxLines: 1,
         ),
@@ -65,7 +70,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
           initialTextValue: viewModel.name,
           errorText: nameErrorText,
           onChanged: updateName,
-          isVisibility: viewModel.isEditable && !viewModel.isLegalPerson,
+          isVisibility: viewModel.visibility,
         ),
         DetailRow(
           title: l10n.clientFlowfantasyNameInputTitle,
@@ -85,7 +90,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
         ),
         DetailRow(
           title: viewModel.emailType,
-          body: viewModel.isEditable ? '' : viewModel.email,
+          body: viewModel.showEmail,
           iconPath: Constants.icMailPath,
         ),
         TextFieldVisible(
@@ -98,7 +103,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
         ),
         DetailRow(
           title: viewModel.phoneType,
-          body: viewModel.isEditable ? '' : viewModel.phoneNumber,
+          body: viewModel.showPhone,
           iconPath: Constants.icTelephonePath,
         ),
         TextFieldVisible(
@@ -112,7 +117,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
         ),
         DetailRow(
           title: l10n.clientFlowDefaultDescriptionFieldInputTitle,
-          body: viewModel.isEditable ? '' : viewModel.descriptionField,
+          body: viewModel.showDescription,
           iconPath: Constants.icSheet,
         ),
         Padding(
