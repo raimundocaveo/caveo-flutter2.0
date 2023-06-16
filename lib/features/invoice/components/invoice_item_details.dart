@@ -44,6 +44,7 @@ class InvoiceItemDetails extends StatelessWidget {
           Expanded(
             child: Text(
               subtitle ?? '',
+              maxLines: 2,
               textAlign: TextAlign.right,
               style: AppFonts.golosTextRegular(16, subtitleColor),
             ),

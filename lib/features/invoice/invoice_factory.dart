@@ -93,10 +93,12 @@ class InvoiceFactory {
   static StatefulWidget invoiceDetails({required Fatura invoice}) {
     final l10n = Localize.instance.l10n;
     final invoiceRoutes = InvoicesRoutes();
+    final scrollController = ScrollController();
     final createInvoiceUseCase = CreateInvoiceUseCase(routes: invoiceRoutes);
     final viewModel = InvoiceDetailsViewModel(
       l10n: l10n,
       invoice: invoice,
+      scrollController: scrollController,
       createInvoiceUseCase: createInvoiceUseCase,
     );
 
