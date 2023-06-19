@@ -5,6 +5,6 @@ class AllClients {
   List<Client> legalPerson;
 
   AllClients.fromMap(Map<String, dynamic> map)
-      : naturalPerson = List<Client>.from(map['naturalPerson']?.map((e) => Client.fromMap(e))),
-        legalPerson = List<Client>.from(map['legalPerson']?.map((e) => Client.fromMap(e)));
+      : naturalPerson = List<Client>.from(map['naturalPerson']?.map((naturalPerson) => Client.fromMap(naturalPerson))),
+        legalPerson = List<Client>.from(map['legalPerson']?.map((legalPerson) => Client.fromMap(legalPerson)));
 }
