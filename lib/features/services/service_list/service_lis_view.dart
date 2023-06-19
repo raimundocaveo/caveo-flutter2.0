@@ -5,20 +5,25 @@ import '../../../support/components/recent_item.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
+import '../components/service_type_item/service_type_item_view.dart';
+import '../components/service_type_item/service_type_item_view_model.dart';
 
 abstract class ServiceListViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   String get recentServiceTitle;
   String get recentServiceSubtitle;
+  List<ServiceTypeItemViewModel> get serviceViewModels;
 
+  void getRecentServices();
   void didTapRecentService();
+  void didTapServiceItem(Map<String, dynamic> args);
 }
 
 class ServiceListView extends StatelessWidget {
-  final ServiceListViewModelProtocol? viewModel;
+  final ServiceListViewModelProtocol viewModel;
   final l10n = Localize.instance.l10n;
 
-  ServiceListView({super.key, this.viewModel});
+  ServiceListView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +41,10 @@ class ServiceListView extends StatelessWidget {
               style: AppFonts.golosTextMedium(14, AppColors.grey),
             ),
           ),
+          Expanded(
+            flex: 10,
+            child: _listOfServiceWidget(),
+          ),
           const Spacer(),
         ],
       ),
@@ -43,6 +52,8 @@ class ServiceListView extends StatelessWidget {
   }
 
   Widget _recentServiceWidget() {
+    if (viewModel.recentServiceTitle.isEmpty) return const SizedBox.shrink();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -56,13 +67,38 @@ class ServiceListView extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: RecentItem(
-            title: '11 de abril de 2023',
-            subtitle: 'Baukraft engenharia',
+            title: viewModel.recentServiceTitle,
+            subtitle: viewModel.recentServiceSubtitle,
             onTap: () {},
           ),
         ),
         const SizedBox(height: 12),
       ],
+    );
+  }
+
+  Widget _listOfServiceWidget() {
+    if (viewModel.serviceViewModels.isEmpty) {
+      return Center(
+        child: Text(
+          'Sem Serviços!',
+          style: AppFonts.golosTextSemiBold(14, AppColors.grey),
+        ),
+      );
+    }
+    return ListView.builder(
+      itemCount: viewModel.serviceViewModels.length,
+      itemBuilder: _serviceItemBuilder,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+    );
+  }
+
+  Widget _serviceItemBuilder(BuildContext context, int index) {
+    final serviceViewModel = viewModel.serviceViewModels.elementAt(index);
+
+    return ServiceTypeItemView(
+      viewModel: serviceViewModel,
+      onPressed: viewModel.didTapServiceItem,
     );
   }
 }

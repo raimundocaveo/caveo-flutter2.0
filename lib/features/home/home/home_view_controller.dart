@@ -17,7 +17,7 @@ import '../../month_closure/month_closure_factory.dart';
 import '../../monthly_report/monthly_report_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../renewal_subscription/renewal_subscription_factory.dart';
-import '../../services/service_list/service_lis_view.dart';
+import '../../services/di/service_factory.dart';
 import '../../taxes/month_taxes/month_taxes_view_controller.dart';
 import 'home_view.dart';
 
@@ -81,7 +81,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onTapServices = () {
       // Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicosMain()));
-      Navigator.push(context, MaterialPageRoute(builder: (_) => ServiceListView()));
+      Navigator.pushNamed(context, ServiceFactory.serviceListRoute);
     };
 
     widget.viewModel.onTapInvoices = () {

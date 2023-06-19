@@ -3,6 +3,7 @@ import '../setup/endpoint.dart';
 
 abstract class ServicesRoutesProtocol {
   void getServicesByDateAndId({required String clientId, required String date, Success? success, Failure? failure});
+  void getRecentService({Success? success, Failure? failure});
 }
 
 class ServicesRoutes extends ServicesRoutesProtocol {
@@ -15,6 +16,17 @@ class ServicesRoutes extends ServicesRoutesProtocol {
       version: 'v2',
       path: '/servico/por-status?status=PREVISTO&status=NAO_FATURADO',
       queryParameters: {'clientId': clientId, 'date': date},
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getRecentService({Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      path: '/servico/servicos-recentes',
+      method: Method.get,
+      version: 'v2',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

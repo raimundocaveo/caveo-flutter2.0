@@ -25,7 +25,7 @@ class RecentItem extends StatelessWidget {
       subtitleText: subtitle,
       trailing: const Icon(
         Icons.chevron_right,
-        color: AppColors.darkerGrey,
+        color: AppColors.lightGrey04,
       ),
       icon: const SvgViewer(
         assetPath: Constants.icRecentClock,
