@@ -89,7 +89,7 @@
   "invoicingTitle": "Faturamento",
   "selectOrSearchClientMessage": "Selecione ou busque o cliente",
   "searchByNameInputHint" : "Pesquise aqui um cliente...",
-  "searchInvoiceNameInput": "Pesquise aqui...",
+  "defaultSearchInputHint": "Pesquise aqui...",
   "informHereInputHint" : "Insira aqui",
   "notBilledLabel": "Não Faturados",
   "legalPersonLabel" : "Pessoa Jurídica",
@@ -494,7 +494,7 @@
   "invoiceTabSuccessTitle": "Faturado",
   "invoiceTabErrorTitle": "Erro no faturamento",
   "invoiceTabCanceledTitle": "Cancelado",
-  "emptyInvoiceListTitle": "Nenhuma fatura encontrada",
+  "emptyInvoiceListLabel": "Nenhuma fatura encontrada",
     
   "registerCompanyRegisterInputTitle":"Cadastre seu cliente, clínica ou hospital",
   "registerCompanyTypeCnpjInputHint":"Digite o CNPJ",

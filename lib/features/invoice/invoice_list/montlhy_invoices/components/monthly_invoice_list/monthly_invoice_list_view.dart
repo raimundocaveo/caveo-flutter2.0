@@ -34,7 +34,7 @@ class MonthlyInvoiceList extends StatelessWidget {
               children: [
                 SearchTextInput(
                   onChanged: viewModel.didChangeSearchText,
-                  hintText: l10n.searchInvoiceNameInput,
+                  hintText: l10n.defaultSearchInputHint,
                 ),
                 const SizedBox(height: 40),
                 Text(
@@ -50,7 +50,7 @@ class MonthlyInvoiceList extends StatelessWidget {
             builder: ((_, __) {
               if (viewModel.invoiceItems.isEmpty) {
                 return SliverFillRemaining(
-                  child: TextPlaceholder(title: l10n.emptyInvoiceListTitle),
+                  child: TextPlaceholder(title: l10n.emptyInvoiceListLabel),
                 );
               }
 
