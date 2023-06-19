@@ -1,4 +1,4 @@
-import '../../../shared/models/fatura_model.dart';
+import '../../../models/invoice.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../client_flow/use_cases/update_client_use_case.dart';
@@ -7,7 +7,7 @@ import 'invoice_description_view_controller.dart';
 class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
   String _description = '';
 
-  final Fatura invoice;
+  final Invoice invoice;
   final UpdateClientUseCaseProtocol updateClientUseCase;
 
   InvoiceDescriptionViewModel({
@@ -26,7 +26,7 @@ class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
 
   @override
   String get invoiceAmount {
-    final amount = invoice.total ?? 0.0;
+    final amount = invoice.amount ?? 0.0;
 
     return amount.toMoney();
   }

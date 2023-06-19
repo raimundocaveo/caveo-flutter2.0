@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 
-import '../../../../shared/models/fatura_model.dart';
+import '../../../../models/invoice.dart';
 import 'invoice_status_item_view.dart';
 
 class InvoiceStatusItemViewModel extends InvoiceStatusItemViewModelProtocol {
-  final Fatura invoice;
+  final Invoice invoice;
 
   InvoiceStatusItemViewModel({required this.invoice});
 

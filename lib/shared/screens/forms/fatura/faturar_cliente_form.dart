@@ -4,12 +4,12 @@ import 'package:provider/provider.dart';
 import '../../../../features/client_flow/client_flow_factory.dart';
 import '../../../../features/invoice/invoice_factory.dart';
 import '../../../../models/client.dart';
+import '../../../../models/invoice.dart';
 import '../../../../support/enums/nav_client_flow.dart';
-import '../../../models/fatura_model.dart';
 import '../../../services/auth_service.dart';
 
 class FaturaClienteForm extends StatefulWidget {
-  final Fatura? fatura;
+  final Invoice? fatura;
   final String? tipoPessoa;
 
   const FaturaClienteForm({
@@ -36,10 +36,9 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
     final authService = Provider.of<AuthService>(context, listen: false);
     final myself = await authService.myself();
 
-    final fatura = widget.fatura ?? Fatura();
+    final fatura = widget.fatura ?? Invoice();
     fatura.enterprise = myself.enterprises!.first;
     fatura.client = cliente;
-    fatura.efetiva = true;
     fatura.status = 'NAO_FATURADO';
     fatura.issueDate = DateTime.now().toIso8601String();
 

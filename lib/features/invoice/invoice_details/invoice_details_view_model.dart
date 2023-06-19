@@ -1,9 +1,10 @@
 import 'package:flutter/src/widgets/scroll_controller.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../shared/models/fatura_model.dart';
+import '../../../models/invoice.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../shared/utils/launch_url.dart';
+import '../../../support/enums/invoice_status.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/utils/constants.dart';
@@ -21,7 +22,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   double _opacity = 1.0;
   bool _isLoadingButton = false;
 
-  final Fatura invoice;
+  final Invoice invoice;
   final Localization l10n;
   final ScrollController _scrollController;
   final CreateInvoiceUseCaseProtocol createInvoiceUseCase;
@@ -51,13 +52,13 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   bool get isLoadingButton => _isLoadingButton;
 
   @override
-  bool get isBillingStatus => invoice.statusEnum == FaturaStatus.FATURADO;
+  bool get isBillingStatus => invoice.statusEnum == InvoiceStatus.billed;
 
   @override
-  bool get isSolicitationStatus => invoice.statusEnum == FaturaStatus.FATURAMENTO_SOLICITADO;
+  bool get isSolicitationStatus => invoice.statusEnum == InvoiceStatus.billingRequested;
 
   @override
-  bool get isNotBillingStatus => invoice.statusEnum == FaturaStatus.NAO_FATURADO;
+  bool get isNotBillingStatus => invoice.statusEnum == InvoiceStatus.notBilled;
 
   @override
   bool get isExpired => DateFormatUtils.month(invoice.issueDate!) != DateFormatUtils.month(DateTime.now().toString());
@@ -71,7 +72,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   String get invoiceAmount {
-    final amount = invoice.total ?? 0.0;
+    final amount = invoice.amount ?? 0.0;
 
     return amount.toMoney();
   }
@@ -161,7 +162,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   @override
   void deleteInvoice() {
     deleteInvoiceUseCase.execute(
-      id: invoice.id ?? '-1',
+      id: invoice.id ?? -1,
       success: () {
         onSuccessCancelInvoice?.call();
         EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
@@ -190,7 +191,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   }
 
   List<ExpandedItem> get _selectedServices {
-    final services = invoice.servicos ?? [];
+    final services = invoice.services ?? [];
 
     return services.map((service) {
       final serviceDate = service.data ?? '';

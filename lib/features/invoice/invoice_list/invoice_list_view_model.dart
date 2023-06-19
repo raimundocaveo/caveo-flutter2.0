@@ -1,4 +1,4 @@
-import '../../../shared/models/fatura_model.dart';
+import '../../../models/invoice.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../menu/use_cases/stop_billing_use_case.dart';
@@ -15,7 +15,7 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   bool _didYouStopBilling = true;
   Myself? _profile;
   List<MonthlyInvoice>? _monthlyInvoices;
-  Fatura? _mostRecentInvoice;
+  Invoice? _mostRecentInvoice;
 
   final ProfileUseCaseProtocol profileUserCase;
   final StopBillingUseCaseProtocol stopBillingUseCase;

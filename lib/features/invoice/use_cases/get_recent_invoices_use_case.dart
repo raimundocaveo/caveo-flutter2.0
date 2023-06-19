@@ -1,8 +1,8 @@
 import '../../../api/routes/invoices_routes.dart';
+import '../../../models/invoice.dart';
 import '../../../models/server_error.dart';
-import '../../../shared/models/fatura_model.dart';
 
-typedef Success = void Function(List<Fatura> invoices);
+typedef Success = void Function(List<Invoice> invoices);
 typedef Failure = void Function(ServerError error);
 
 abstract class GetRecentInvoicesUseCaseProtocol {
@@ -20,7 +20,7 @@ class GetRecentInvoicesUseCase extends GetRecentInvoicesUseCaseProtocol {
       success: (result) {
         try {
           final List<dynamic> rawInvoiceList = result['invoices'];
-          final invoiceList = Fatura.fromMaps(rawInvoiceList);
+          final invoiceList = Invoice.fromMaps(rawInvoiceList);
           success?.call(invoiceList);
         } on Error catch (error) {
           failure?.call(error.asInternalError());

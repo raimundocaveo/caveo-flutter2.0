@@ -2,16 +2,16 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../models/invoice.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
-import '../../../models/fatura_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../utils/launch_url.dart';
 
 class FaturaCancelamentoAction extends StatefulWidget {
-  final Fatura? fatura;
+  final Invoice? fatura;
   final bool? isExpired;
 
   const FaturaCancelamentoAction({super.key, this.fatura, this.isExpired});

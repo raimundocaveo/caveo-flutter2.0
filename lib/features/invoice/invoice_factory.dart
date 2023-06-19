@@ -6,7 +6,7 @@ import '../../api/routes/enterprise_routes.dart';
 import '../../api/routes/invoices_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../api/routes/services_routes.dart';
-import '../../shared/models/fatura_model.dart';
+import '../../models/invoice.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import '../client_flow/use_cases/update_client_use_case.dart';
@@ -65,7 +65,7 @@ class InvoiceFactory {
     return InvoiceListViewControlle(key: key, viewModel: viewModel);
   }
 
-  static StatefulWidget serviceListing({required Fatura invoice}) {
+  static StatefulWidget serviceListing({required Invoice invoice}) {
     final servicesRoutes = ServicesRoutes();
     final getServicesUseCase = GetServicesUseCase(routes: servicesRoutes);
     final viewModel = ServiceListingViewModel(invoice: invoice, getServicesUseCase: getServicesUseCase);
@@ -73,13 +73,13 @@ class InvoiceFactory {
     return ServiceListingViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget invoiceAmount({required Fatura invoice}) {
+  static StatefulWidget invoiceAmount({required Invoice invoice}) {
     final viewModel = InvoiceAmountViewModel(invoice: invoice);
 
     return InvoiceAmountViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget invoiceDescription({required Fatura invoice}) {
+  static StatefulWidget invoiceDescription({required Invoice invoice}) {
     final clientRoutes = ClientRoutes();
     final updateClientUseCase = UpdateClientUseCase(routes: clientRoutes);
 
@@ -91,7 +91,7 @@ class InvoiceFactory {
     return InvoiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget invoiceDetails({required Fatura invoice}) {
+  static StatefulWidget invoiceDetails({required Invoice invoice}) {
     final l10n = Localize.instance.l10n;
     final invoiceRoutes = InvoicesRoutes();
     final scrollController = ScrollController();
