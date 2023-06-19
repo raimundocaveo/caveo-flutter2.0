@@ -5,6 +5,7 @@ import '../../../../features/client_flow/client_flow_factory.dart';
 import '../../../../features/invoice/invoice_factory.dart';
 import '../../../../models/client.dart';
 import '../../../../models/invoice.dart';
+import '../../../../support/enums/invoice_status.dart';
 import '../../../../support/enums/nav_client_flow.dart';
 import '../../../services/auth_service.dart';
 
@@ -39,7 +40,7 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
     final fatura = widget.fatura ?? Invoice();
     fatura.enterprise = myself.enterprises!.first;
     fatura.client = cliente;
-    fatura.status = 'NAO_FATURADO';
+    fatura.status = InvoiceStatus.notBilled;
     fatura.issueDate = DateTime.now().toIso8601String();
 
     await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);

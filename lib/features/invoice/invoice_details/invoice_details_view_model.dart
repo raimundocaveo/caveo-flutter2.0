@@ -52,13 +52,13 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   bool get isLoadingButton => _isLoadingButton;
 
   @override
-  bool get isBillingStatus => invoice.statusEnum == InvoiceStatus.billed;
+  bool get isBillingStatus => invoice.status == InvoiceStatus.billed;
 
   @override
-  bool get isSolicitationStatus => invoice.statusEnum == InvoiceStatus.billingRequested;
+  bool get isSolicitationStatus => invoice.status == InvoiceStatus.billingRequested;
 
   @override
-  bool get isNotBillingStatus => invoice.statusEnum == InvoiceStatus.notBilled;
+  bool get isNotBillingStatus => invoice.status == InvoiceStatus.notBilled;
 
   @override
   bool get isExpired => DateFormatUtils.month(invoice.issueDate!) != DateFormatUtils.month(DateTime.now().toString());

@@ -1,6 +1,7 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../models/invoice.dart';
+import '../../../../support/styles/app_colors.dart';
 import 'invoice_status_item_view.dart';
 
 class InvoiceStatusItemViewModel extends InvoiceStatusItemViewModelProtocol {
@@ -9,14 +10,14 @@ class InvoiceStatusItemViewModel extends InvoiceStatusItemViewModelProtocol {
   InvoiceStatusItemViewModel({required this.invoice});
 
   @override
-  String get invoiceMessage => invoice.style.statusLabel ?? '';
+  String get invoiceMessage => invoice.status?.statusLabel ?? '';
 
   @override
-  String get invoiceStatus => invoice.statusLabel;
+  String get invoiceStatus => invoice.status?.statusLabel ?? '';
 
   @override
-  IconData get statusIcon => invoice.style.icon;
+  IconData get statusIcon => invoice.status?.style.icon ?? Icons.error;
 
   @override
-  Color get statusColor => invoice.style.color;
+  Color get statusColor => invoice.status?.style.color ?? AppColors.lightRed;
 }
