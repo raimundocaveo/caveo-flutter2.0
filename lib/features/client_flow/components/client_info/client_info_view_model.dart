@@ -1,36 +1,41 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../../shared/models/cliente_model.dart';
-import '../../../../shared/utils/cnpj.dart';
-import '../../../../shared/utils/cpf.dart';
+import '../../../../models/client.dart';
+import '../../../../support/extensions/string_formatter.dart';
+import '../../../../support/utils/constants.dart';
 import 'client_info_view.dart';
 
 class ClientInfoViewModel extends ClientInfoViewModelProtocol {
-  final Cliente _client;
+  final Client _client;
   final Localization l10n;
 
   ClientInfoViewModel({
     required this.l10n,
     this.isEditable = false,
-    required Cliente client,
+    required Client client,
   }) : _client = client;
 
   @override
   final bool isEditable;
 
   @override
-  String get name => _client.name ?? '';
+  bool get visibility => isEditable && !isLegalPerson;
 
   @override
-  String get address => _client.address();
+  String get name => _client.name;
+
+  //TODO:Débito Técnico: Criar um objeto para exibir o endereço sem precisar concatenar
+  @override
+  String get address =>
+      '${_client.street}, ${_client.number}, ${_client.neighborhood}, CEP: ${_client.zipCode.formatAsCep()}';
 
   @override
-  String? get documentNumber {
-    final doc = _client.documentNumber ?? '';
+  String get documentNumber {
+    final doc = _client.documentNumber;
 
-    if (isLegalPerson) return CNPJ.format(doc);
+    if (isLegalPerson) return doc.formatAsCnpj();
 
-    return CPF.format(doc);
+    return doc.toCpf();
   }
 
   @override
@@ -40,13 +45,25 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   bool get isLegalPerson => _client.personKind == 'JURIDICA';
 
   @override
-  String get email => _client.financialEmail ?? '';
+  String get showName => isEditable && !isLegalPerson ? '' : _client.name;
+
+  @override
+  String get showEmail => isEditable ? '' : _client.financialEmail;
+
+  @override
+  String get showPhone => isEditable ? '' : _client.financialPhone.toPhoneNumber();
+
+  @override
+  String get showDescription => isEditable ? '' : _client.description ?? '';
+
+  @override
+  String get email => _client.financialEmail;
 
   @override
   String get emailType => isLegalPerson ? l10n.businessEmailInputTitle : l10n.emailInputTitle;
 
   @override
-  String get phoneNumber => _client.financialPhone ?? '-';
+  String get phoneNumber => _client.financialPhone.toPhoneNumber();
 
   @override
   String get phoneType => isLegalPerson ? l10n.businessPhoneInputTitle : l10n.phoneInputTitle;
@@ -56,4 +73,6 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
 
   @override
   String get descriptionField => _client.description ?? '';
+
+  String get counterText => '${descriptionField.length}/${Constants.maxCharacterTextField}';
 }

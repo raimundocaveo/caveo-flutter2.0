@@ -102,7 +102,7 @@ class ProfileAccountView extends StatelessWidget {
                         initialTextValue: viewModel.phone,
                         errorText: viewModel.errorTextPhone,
                         keyboardType: TextInputType.number,
-                        formatter: MaskFormatters.phoneNumberMask,
+                        formatter: [MaskFormatters.phoneNumberMask],
                         isVisibility: viewModel.isEditMode,
                         onChanged: viewModel.updatePhoneNumber,
                       ).placeholder(isLoading: viewModel.isLoading),

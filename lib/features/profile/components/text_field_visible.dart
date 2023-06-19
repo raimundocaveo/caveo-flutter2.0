@@ -9,9 +9,9 @@ class TextFieldVisible extends StatelessWidget {
   final bool isVisibility;
   final String? errorText;
   final String initialTextValue;
-  final TextInputType keyboardType;
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? formatter;
 
-  final TextInputFormatter formatter;
   final String? Function(String?)? validator;
   final void Function(String value)? onChanged;
 
@@ -20,11 +20,11 @@ class TextFieldVisible extends StatelessWidget {
     this.onChanged,
     this.validator,
     this.errorText,
+    this.keyboardType,
+    this.formatter,
     required this.title,
-    required this.formatter,
     required this.initialTextValue,
     required this.isVisibility,
-    required this.keyboardType,
   });
 
   @override
@@ -37,10 +37,17 @@ class TextFieldVisible extends StatelessWidget {
           controller: TextEditingController(text: initialTextValue),
           onChanged: onChanged,
           keyboardType: keyboardType,
-          inputFormatters: [formatter],
-          style: AppFonts.golosTextRegular(14, AppColors.grey),
+          inputFormatters: formatter,
+          style: AppFonts.golosTextRegular(14, AppColors.darkGrey01),
           decoration: InputDecoration(
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(28)),
+            enabledBorder: OutlineInputBorder(
+              borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+              borderRadius: BorderRadius.circular(28),
+            ),
+            border: OutlineInputBorder(
+              borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+              borderRadius: BorderRadius.circular(28),
+            ),
             errorText: errorText,
             label: Text(title, style: AppFonts.golosTextRegular(14, AppColors.grey)),
             labelStyle: AppFonts.golosTextMedium(16, AppColors.lightGrey02),

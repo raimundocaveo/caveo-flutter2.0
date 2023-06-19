@@ -66,7 +66,7 @@ class InvoiceDescriptionView extends StatelessWidget {
                   initialValue: viewModel.invoiceDescription,
                   onChanged: viewModel.updateDescription,
                   hintText: l10n.invoiceDescriptionWriteHereInputHint,
-                  couterText: viewModel.descriptionCounter,
+                  counterText: viewModel.descriptionCounter,
                 ),
                 const SizedBox(height: 8),
                 const Spacer(),

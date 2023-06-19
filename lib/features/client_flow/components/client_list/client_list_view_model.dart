@@ -1,10 +1,10 @@
-import '../../../../shared/models/cliente_model.dart';
+import '../../../../models/client.dart';
 import '../../../../shared/utils/cnpj.dart';
 import '../../../../shared/utils/cpf.dart';
 import 'client_list_view.dart';
 
 class ClientListViewModel extends ClientListViewModelProtocol {
-  final List<Cliente> clientList;
+  final List<Client> clientList;
 
   ClientListViewModel({required this.clientList});
 
@@ -15,7 +15,7 @@ class ClientListViewModel extends ClientListViewModelProtocol {
   bool get isEmptyList => clientList.isEmpty;
 
   @override
-  Cliente client(int index) => clientList[index];
+  Client client(int index) => clientList[index];
 
   @override
   String clientName(int index) => clientList[index].name ?? '';
