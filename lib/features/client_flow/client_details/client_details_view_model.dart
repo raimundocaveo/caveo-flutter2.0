@@ -1,7 +1,6 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../shared/models/cliente_model.dart';
-import '../../../support/utils/constants.dart';
+import '../../../models/client.dart';
 import '../components/client_info/client_info_view.dart';
 import '../components/client_info/client_info_view_model.dart';
 import '../use_cases/delete_client_use_case.dart';
@@ -18,7 +17,7 @@ class ClientDetailsViewModel extends ClientDetailsProtocol {
   });
 
   @override
-  final Cliente client;
+  final Client client;
 
   @override
   ClientInfoViewModelProtocol get clientInfoViewModel => ClientInfoViewModel(client: client, l10n: l10n);
@@ -35,26 +34,17 @@ class ClientDetailsViewModel extends ClientDetailsProtocol {
 
   @override
   void didTapDeleteCliente() {
-    final id = int.parse(client.id ?? '');
+    final id = client.id;
 
     deleteClienteUseCase.execute(
-      id: id,
-      success: (clients) {
+      id: id ?? -1,
+      success: (_) {
         onSuccessDelete?.call();
       },
       failure: (error) {
         onFailureDeleteClient?.call(error.description);
       },
     );
-  }
-
-  @override
-  void onSelectedPopupMenu(int value) {
-    if (value == Constants.firstItem) {
-      didTapEditClient();
-    } else {
-      didTapDeleteClient();
-    }
   }
 
   @override

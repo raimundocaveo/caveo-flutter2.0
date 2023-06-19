@@ -38,7 +38,7 @@ class ServiceListingViewModel extends ServiceListingProtocol implements ServiceI
     _setIsLoading(true);
     getServicesUseCase.execute(
       date: DateTime.now().toFormattedString(DateFormatType.request),
-      clientId: invoice.client?.id ?? '',
+      clientId: invoice.client?.id.toString() ?? '',
       success: (services) {
         _services.addAll(services);
         _setIsLoading(false);

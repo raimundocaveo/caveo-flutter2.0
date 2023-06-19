@@ -1,0 +1,9 @@
+<svg id="clientes" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+  <path id="Caminho_15990" data-name="Caminho 15990" d="M4,0" transform="translate(10 9)" fill="none" stroke="#5d6272" stroke-linecap="round" stroke-width="1.5"/>
+  <g id="file" transform="translate(-2.634 -2.223)">
+    <path id="Caminho_15991" data-name="Caminho 15991" d="M10.863,18.727H15.18a.863.863,0,1,0,0-1.727H10.863a.863.863,0,1,0,0,1.727Z" transform="translate(-0.547 -1.913)" fill="#2151c1" stroke="#fff" stroke-width="0.2"/>
+    <path id="Caminho_15992" data-name="Caminho 15992" d="M10.863,22.727H19.5A.863.863,0,0,0,19.5,21H10.863a.863.863,0,0,0,0,1.727Z" transform="translate(-0.547 -2.46)" fill="#2151c1" stroke="#fff" stroke-width="0.2"/>
+    <path id="Caminho_15993" data-name="Caminho 15993" d="M15.652,3h-6.2A3.452,3.452,0,0,0,6,6.453v15.54a3.452,3.452,0,0,0,3.453,3.453h10.36a3.452,3.452,0,0,0,3.453-3.453V10.615a2.587,2.587,0,0,0-.76-1.83L17.482,3.76A2.6,2.6,0,0,0,15.652,3ZM21.54,21.994a1.732,1.732,0,0,1-1.727,1.727H9.453a1.732,1.732,0,0,1-1.727-1.727V6.453A1.732,1.732,0,0,1,9.453,4.727H15.5v2.59A3.452,3.452,0,0,0,18.95,10.77h2.59ZM18.95,9.043a1.732,1.732,0,0,1-1.727-1.727V5.953l3.091,3.091Z" transform="translate(0 0)" fill="#2151c1" stroke="#fff" stroke-width="0.2"/>
+  </g>
+</svg>

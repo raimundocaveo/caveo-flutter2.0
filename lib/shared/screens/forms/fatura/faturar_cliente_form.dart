@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../../../features/client_flow/client_flow_factory.dart';
 import '../../../../features/invoice/invoice_factory.dart';
+import '../../../../models/client.dart';
 import '../../../../support/enums/nav_client_flow.dart';
-import '../../../models/cliente_model.dart';
 import '../../../models/fatura_model.dart';
 import '../../../services/auth_service.dart';
 
@@ -28,11 +28,11 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
     return ClientFlowFactory.selectClient(
       pageTitle: 'Emitir Nota Fiscal',
       navigation: NavClientFlow.clientSelect,
-      onSelected: (Cliente cliente) async => onClienteSelected(context, cliente),
+      onSelected: (Client cliente) async => onClienteSelected(context, cliente),
     );
   }
 
-  Future<void> onClienteSelected(BuildContext context, Cliente cliente) async {
+  Future<void> onClienteSelected(BuildContext context, Client cliente) async {
     final authService = Provider.of<AuthService>(context, listen: false);
     final myself = await authService.myself();
 

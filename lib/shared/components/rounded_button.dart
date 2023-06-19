@@ -35,9 +35,11 @@ class RoundedButton extends StatelessWidget {
   });
 
   Widget buildLoading() {
-    final color = flat ? flatColor : Colors.white;
     return FittedBox(
-      child: SpinKitThreeBounce(size: 30, color: color.withAlpha(100)),
+      child: SpinKitThreeBounce(
+        size: 30,
+        color: AppColors.white.withAlpha(100),
+      ),
     );
   }
 

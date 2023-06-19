@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
-import '../../../../support/components/details_text_field.dart';
+import '../../../../shared/components/detail_row.dart';
+import '../../../../support/components/default_text_area.dart';
+import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/localize.dart';
+import '../../../../support/utils/mask_formatters.dart';
+import '../../../profile/components/text_field_visible.dart';
 
 abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
+  String get showName;
+  String get showEmail;
+  String get showPhone;
+  String get showDescription;
   String get name;
   String get email;
   String get address;
@@ -16,8 +23,9 @@ abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   String get descriptionField;
   bool get isLegalPerson;
   bool get isEditable;
+  bool get visibility;
   String get documentType;
-  String? get documentNumber;
+  String get documentNumber;
 }
 
 class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends StatelessWidget {
@@ -29,12 +37,14 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
   final Function(String name)? updateName;
   final Function(String email)? updateEmail;
   final Function(String phone)? updatePhone;
-  final Function(String description)? updateDescription;
+  final Function(String? description)? updateDescription;
+  final String? counterText;
 
   const ClientInfoView({
     super.key,
     this.updateName,
     this.updateEmail,
+    this.counterText,
     this.updatePhone,
     this.nameErrorText,
     this.emailErrorText,
@@ -43,83 +53,84 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
     required this.viewModel,
   });
 
-  Widget _nameLegalPerson(String title) {
-    if (!viewModel.isLegalPerson) return const SizedBox();
-
-    return DetailsTextField(
-      title: title,
-      icon: Icons.person_outline,
-      subtile: viewModel.fantasyName,
-      isDisabled: viewModel.isEditable,
-      isEditable: false,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
     return Column(
       children: [
-        DetailsTextField(
-          onChange: updateName,
+        DetailRow(
           title: l10n.nameInputTitle,
-          subtile: viewModel.name,
+          body: viewModel.showName,
+          iconPath: Constants.icCompanyPath,
+          maxLines: 1,
+        ),
+        TextFieldVisible(
+          title: l10n.clientFlowNewNameInputLabel,
+          initialTextValue: viewModel.name,
           errorText: nameErrorText,
-          icon: Icons.person_outline,
-          isDisabled: viewModel.isEditable,
-          isEditable: viewModel.isLegalPerson ? false : viewModel.isEditable,
+          onChanged: updateName,
+          isVisibility: viewModel.visibility,
         ),
-        _nameLegalPerson(l10n.fantasyNameInputTitle),
-        DetailsTextField(
-          isEditable: false,
+        DetailRow(
+          title: l10n.clientFlowfantasyNameInputLabel,
+          body: viewModel.fantasyName,
+          iconPath: Constants.icCompanyPath,
+          maxLines: 1,
+        ).visibility(viewModel.isLegalPerson),
+        DetailRow(
           title: viewModel.documentType,
-          icon: Icons.person_outline,
-          subtile: viewModel.documentNumber,
-          isDisabled: viewModel.isEditable,
+          body: viewModel.documentNumber,
+          iconPath: Constants.icBagProfilePath,
         ),
-        DetailsTextField(
-          isEditable: false,
+        DetailRow(
           title: l10n.addressInputTitle,
-          subtile: viewModel.address,
-          icon: Icons.place_outlined,
-          isDisabled: viewModel.isEditable,
+          body: viewModel.address,
+          iconPath: Constants.icLocalPath,
         ),
-        DetailsTextField(
-          isDisabled: false,
-          onChange: updateEmail,
-          subtile: viewModel.email,
-          errorText: emailErrorText,
+        DetailRow(
           title: viewModel.emailType,
-          icon: Icons.email_outlined,
-          isEditable: viewModel.isEditable,
+          body: viewModel.showEmail,
+          iconPath: Constants.icMailPath,
         ),
-        DetailsTextField(
-          isDisabled: false,
-          onChange: updatePhone,
+        TextFieldVisible(
+          title: l10n.clientFlowNewEmailInputTitle,
+          initialTextValue: viewModel.email,
+          errorText: emailErrorText,
+          keyboardType: TextInputType.emailAddress,
+          isVisibility: viewModel.isEditable,
+          onChanged: updateEmail,
+        ),
+        DetailRow(
           title: viewModel.phoneType,
+          body: viewModel.showPhone,
+          iconPath: Constants.icTelephonePath,
+        ),
+        TextFieldVisible(
+          onChanged: updatePhone,
+          title: l10n.newPhoneLabel,
+          initialTextValue: viewModel.phoneNumber,
           errorText: phoneNumberErrorText,
-          isEditable: viewModel.isEditable,
-          subtile: viewModel.phoneNumber,
-          icon: Icons.phone_outlined,
-          inputFormatters: [
-            MaskTextInputFormatter(
-              mask: Constants.phoneNumberMask,
-              filter: {'0': RegExp(r'[0-9]')},
-            )
-          ],
+          keyboardType: TextInputType.number,
+          formatter: [MaskFormatters.phoneNumberMask],
+          isVisibility: viewModel.isEditable,
         ),
-        DetailsTextField(
-          maxLine: 5,
-          isDisabled: false,
-          hasDescription: true,
-          title: l10n.clientFlowDefaultObservationFieldLabel,
-          isEditable: viewModel.isEditable,
-          onChange: updateDescription,
-          subtile: viewModel.descriptionField,
-          icon: Icons.description,
+        DetailRow(
+          title: l10n.clientFlowDefaultDescriptionFieldInputLabel,
+          body: viewModel.showDescription,
+          iconPath: Constants.icSheet,
         ),
-        const SizedBox(height: 40),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: DefaultTextArea(
+            initialValue: viewModel.descriptionField,
+            radius: 28,
+            onChanged: updateDescription,
+            hintText: l10n.clientFlowInsertDescriptionInputLabel,
+            counterText: counterText,
+          ).visibility(viewModel.isEditable),
+        ),
+        const SizedBox(height: 80)
       ],
     );
   }

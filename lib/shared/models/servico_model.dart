@@ -1,7 +1,7 @@
 import 'package:intl/intl.dart';
 
+import '../../models/client.dart';
 import '../utils/date_format_utils.dart';
-import 'cliente_model.dart';
 import 'empresa_model.dart';
 import 'model.dart';
 import 'subtipo_model.dart';
@@ -18,7 +18,7 @@ class Servico extends Model {
   bool? isFaturado;
   bool? selected = false;
   Empresa? empresa;
-  Cliente? cliente;
+  Client? cliente;
   Tipo? tipo;
   Subtipo? subtipo;
   String? paciente;
@@ -72,7 +72,7 @@ class Servico extends Model {
     data = json['date'];
     observacoes = json['observation'];
     paciente = json['patientName'];
-    cliente = json['client'] != null ? Cliente.fromJson(json['client']) : null;
+    cliente = json['client'] != null ? Client.fromMap(json['client']) : null;
     tipo = json['service_type'] != null ? Tipo.fromJson(json['service_type']) : null;
     isFaturado = json['invoiceFinished'] == 0 ? false : true;
     valorServico = json['total'] != null ? double.parse(json['total'].toString()) : 0.0;
