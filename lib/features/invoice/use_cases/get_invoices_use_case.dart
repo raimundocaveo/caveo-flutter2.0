@@ -29,8 +29,7 @@ class GetInvoicesUseCase extends GetInvoicesUseCaseProtocol {
     MonthlyInvoiceRange? dateRange,
   }) {
     routes.getInvoices(
-      starDate: dateRange?.firstDay,
-      endDate: dateRange?.lastDay,
+      dateRange: dateRange,
       success: (result) {
         try {
           final invoices = Fatura.fromMaps(result);
