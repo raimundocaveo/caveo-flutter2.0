@@ -53,6 +53,11 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
   }
 
   @override
+  void didTapInvoice(Fatura invoice) {
+    onTapInvoiceItem?.call(invoice);
+  }
+
+  @override
   MonthlyInvoiceListViewModel getInvoiceListViewModel({String? status}) {
     final invoices = _filterInvoicesByStatus(status);
     return MonthlyInvoiceListViewModel(invoices: invoices, delegate: this);
@@ -62,11 +67,6 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
     if (status == null) return _invoices;
 
     return _invoices.where((invoice) => invoice.status == status).toList();
-  }
-
-  @override
-  void didTapInvoice(Fatura invoice) {
-    onTapInvoiceItem?.call(invoice);
   }
 
   void _setLoading(bool status) {
