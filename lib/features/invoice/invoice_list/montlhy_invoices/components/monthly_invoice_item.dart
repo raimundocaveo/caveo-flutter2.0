@@ -25,65 +25,64 @@ class MonthlyInvoiceItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
-      style: TextButton.styleFrom(
-        minimumSize: const Size(0, 56),
-        backgroundColor: AppColors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-          side: const BorderSide(color: AppColors.waterGrey02),
-        ),
+    return InkWell(
+      onTap: onTap,
+      child: Container(
         padding: const EdgeInsets.all(8),
-      ),
-      onPressed: onTap,
-      child: Row(
-        children: [
-          Container(
-            margin: const EdgeInsets.only(right: 8),
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: AppColors.waterGrey02,
+            )),
+        child: Row(
+          children: [
+            Container(
+              margin: const EdgeInsets.only(right: 8),
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: SvgViewer(
+                assetPath: icon,
+              ),
             ),
-            child: SvgViewer(
-              assetPath: icon,
+            Expanded(
+              flex: 2,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: AppFonts.golosTextMedium(14, AppColors.darkGrey01),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    date,
+                    style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            flex: 2,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: AppFonts.golosTextMedium(14, AppColors.darkGrey01),
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  date,
-                  style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
-                ),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    value,
+                    style: AppFonts.golosTextMedium(14, AppColors.darkGrey01),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    jobLabel,
+                    style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  value,
-                  style: AppFonts.golosTextMedium(14, AppColors.darkGrey01),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  jobLabel,
-                  style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
