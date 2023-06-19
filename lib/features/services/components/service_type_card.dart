@@ -24,35 +24,33 @@ class ServiceTypeCard extends StatelessWidget {
       child: SizedBox(
         height: 56,
         child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           decoration: BoxDecoration(
             border: Border.all(color: AppColors.whiteGrey),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            child: Row(
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(right: 8),
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
-                  child: Center(child: SvgViewer(assetPath: icon)),
+          child: Row(
+            children: [
+              Container(
+                margin: const EdgeInsets.only(right: 8),
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
+                child: Center(child: SvgViewer(assetPath: icon)),
+              ),
+              Expanded(
+                flex: 2,
+                child: Text(
+                  title,
+                  style: AppFonts.golosTextMedium(14, AppColors.darkGrey04),
+                  overflow: TextOverflow.ellipsis,
                 ),
-                Expanded(
-                  flex: 2,
-                  child: Text(
-                    title,
-                    style: AppFonts.golosTextMedium(14, AppColors.darkGrey04),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                const Icon(
-                  Icons.chevron_right,
-                  color: AppColors.darkerGrey,
-                ),
-              ],
-            ),
+              ),
+              const Icon(
+                Icons.chevron_right,
+                color: AppColors.darkerGrey,
+              ),
+            ],
           ),
         ),
       ),

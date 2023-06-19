@@ -24,16 +24,14 @@ class ServiceTypeView extends StatelessWidget {
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
       title: l10n.homeViewServicesLabel,
-      body: Container(
+      body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              child: Text(
-                l10n.serviceTypeSelectServiceLabel,
-                style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
-              ),
+            Text(
+              l10n.serviceTypeSelectServiceLabel,
+              style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
             ),
             const SizedBox(height: 36),
             ServiceTypeCard(
