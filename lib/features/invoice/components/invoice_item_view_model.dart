@@ -28,9 +28,10 @@ class InvoiceItemViewModel extends InvoiceItemViewModelProtocol {
 
   @override
   void didTapInvoiceItem() {
-    onTapInvoiceItem(MonthlyInvoiceRange(
+    final invoiceRange = MonthlyInvoiceRange(
       firstDay: _date.firstDayOfMonth().toFormattedString(DateFormatType.request),
       lastDay: _date.lastDayOfMonth().toFormattedString(DateFormatType.request),
-    ));
+    );
+    onTapInvoiceItem(invoiceRange);
   }
 }

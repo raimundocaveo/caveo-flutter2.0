@@ -46,7 +46,7 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
         _invoices = invoices;
       },
       failure: (error) {
-        onFailure?.call(error.description);
+        onFailure?.call(l10n, error.description);
       },
       onComplete: () => _setLoading(false),
     );

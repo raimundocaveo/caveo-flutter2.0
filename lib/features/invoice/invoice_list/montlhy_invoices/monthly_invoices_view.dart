@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../../shared/models/fatura_model.dart';
 import '../../../../support/components/default_new_scaffold.dart';
@@ -16,7 +17,7 @@ abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
   List<MonthlyInvoiceTab> get tabs;
   void Function()? onTapNewInvoice;
   void Function(Fatura invoice)? onTapInvoiceItem;
-  void Function(String error)? onFailure;
+  void Function(Localization l10n, String error)? onFailure;
 
   void getInvoices();
   MonthlyInvoiceListViewModel getInvoiceListViewModel({String? status});
@@ -24,10 +25,10 @@ abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
 
 class MonthlyInvoicesView extends StatelessWidget {
   final MonthlyInvoicesViewModelProtocol viewModel;
-  final l10n = Localize.instance.l10n;
+
   final TabController tabController;
 
-  MonthlyInvoicesView({
+  const MonthlyInvoicesView({
     super.key,
     required this.viewModel,
     required this.tabController,
@@ -35,6 +36,7 @@ class MonthlyInvoicesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
     return DefaultNewScaffold(
       title: l10n.monthyInvoiceTitle,
       subtitle: viewModel.subtitle,

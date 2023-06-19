@@ -48,7 +48,7 @@ class MonthlyInvoiceListViewModel extends MonthlyInvoiceListViewModelProtocol {
 
   void _filterList(String text) {
     _displayedInvoices = invoices.where((invoice) {
-      final byClientName = invoice.client?.name?.toLowerCase().contains(text.toLowerCase()) ?? false;
+      final byClientName = invoice.client?.name.toLowerCase().contains(text.toLowerCase()) ?? false;
       return byClientName;
     }).toList();
   }

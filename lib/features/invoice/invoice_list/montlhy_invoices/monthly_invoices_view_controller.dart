@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../shared/screens/forms/fatura/fatura_review.dart';
 import '../../../../shared/screens/forms/fatura/faturar_form.dart';
 import '../../../../support/extensions/dialog_extension.dart';
-import '../../../../support/utils/localize.dart';
 import 'monthly_invoices_view.dart';
 
 class MonthlyInvoicesViewController extends StatefulWidget {
@@ -40,8 +39,6 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
   }
 
   void _bind() {
-    final l10n = Localize.instance.l10n;
-
     widget.viewModel.onTapNewInvoice = () {
       Navigator.push(context, MaterialPageRoute(builder: (context) => const FaturarForm()));
     };
@@ -58,7 +55,7 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
       );
     };
 
-    widget.viewModel.onFailure = (error) {
+    widget.viewModel.onFailure = (l10n, error) {
       if (mounted) {
         showDefaultDialog(
           content: error,
