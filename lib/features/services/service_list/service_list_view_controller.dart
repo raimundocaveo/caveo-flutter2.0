@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/models/servico_model.dart';
+import '../../../shared/screens/forms/servico/servico_review.dart';
+import '../../../shared/screens/servicos/servicos_list.dart';
 import 'service_lis_view.dart';
 
 abstract class ServiceListProtocol extends ServiceListViewModelProtocol {
   void Function(Map<String, dynamic>)? onTapServiceItem;
+  void Function(Servico service)? onTapResumeService;
+  void Function()? onTapServiceListAll;
 }
 
 class ServiceListViewController<ViewModel extends ServiceListProtocol> extends StatefulWidget {
@@ -12,15 +17,15 @@ class ServiceListViewController<ViewModel extends ServiceListProtocol> extends S
   const ServiceListViewController({super.key, required this.viewModel});
 
   @override
-  State<StatefulWidget> createState() => _ServiceListViewControlleState();
+  State<StatefulWidget> createState() => _ServiceListViewControllerState();
 }
 
-class _ServiceListViewControlleState extends State<ServiceListViewController> {
+class _ServiceListViewControllerState extends State<ServiceListViewController> {
   @override
   void initState() {
     super.initState();
     widget.viewModel.getRecentServices();
-    // _bind();
+    _bind();
   }
 
   @override
@@ -28,12 +33,33 @@ class _ServiceListViewControlleState extends State<ServiceListViewController> {
     return ServiceListView(viewModel: widget.viewModel);
   }
 
-  // void _bind() {
-  //   widget.viewModel.onTapServiceItem = (arguments) {
-  //     Navigator.push(
-  //       context,
+  void _bind() {
+    widget.viewModel.onTapResumeService = (Servico service) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) {
+            return ServicoReview(
+              servico: service,
+              enableEdit: true,
+            );
+          },
+        ),
+      );
+    };
 
-  //     );
-  //   };
-  // }
+    widget.viewModel.onTapServiceListAll = () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ServicosList(
+            filterParams: const {
+              'dateEnd': '',
+              'dateStart': '',
+            },
+          ),
+        ),
+      );
+    };
+  }
 }

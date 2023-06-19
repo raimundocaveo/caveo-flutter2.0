@@ -23,6 +23,9 @@ class ServiceListViewModel extends ServiceListProtocol {
   @override
   String get recentServiceTitle => DateFormatUtils.yMMMMd(_mostRecentService?.updatedAt ?? '') ?? '';
 
+  // @override
+  // List<Servico> get serviceList => _mostRecentService?;
+
   @override
   List<ServiceTypeItemViewModel> get serviceViewModels {
     final viewModels = _monthlyService?.map((service) {
@@ -53,7 +56,9 @@ class ServiceListViewModel extends ServiceListProtocol {
 
   @override
   void didTapRecentService() {
-    // TODO: implement didTapRecentService
+    final service = _mostRecentService;
+    if (service == null) return;
+    onTapResumeService?.call(service);
   }
 
   @override

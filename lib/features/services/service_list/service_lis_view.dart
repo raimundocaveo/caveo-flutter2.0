@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/recent_item.dart';
+import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
@@ -13,6 +14,7 @@ abstract class ServiceListViewModelProtocol with ChangeNotifier {
   String get recentServiceTitle;
   String get recentServiceSubtitle;
   List<ServiceTypeItemViewModel> get serviceViewModels;
+  // List<Servico> get serviceList;
 
   void getRecentServices();
   void didTapRecentService();
@@ -29,25 +31,31 @@ class ServiceListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
       title: l10n.homeViewServicesLabel,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const SizedBox(height: 20),
-          _recentServiceWidget(),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              l10n.serviceListLabel,
-              style: AppFonts.golosTextMedium(14, AppColors.grey),
-            ),
-          ),
-          Expanded(
-            flex: 10,
-            child: _listOfServiceWidget(),
-          ),
-          const Spacer(),
-        ],
-      ),
+      body: AnimatedBuilder(
+          animation: viewModel,
+          builder: (_, __) {
+            if (viewModel.isLoading) return const LoadingPlaceholder();
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 20),
+                _recentServiceWidget(),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    l10n.serviceListLabel,
+                    style: AppFonts.golosTextMedium(14, AppColors.grey),
+                  ),
+                ),
+                Expanded(
+                  flex: 10,
+                  child: _listOfServiceWidget(),
+                ),
+                const Spacer(),
+              ],
+            );
+          }),
     );
   }
 
@@ -69,7 +77,7 @@ class ServiceListView extends StatelessWidget {
           child: RecentItem(
             title: viewModel.recentServiceTitle,
             subtitle: viewModel.recentServiceSubtitle,
-            onTap: () {},
+            onTap: viewModel.didTapRecentService,
           ),
         ),
         const SizedBox(height: 12),

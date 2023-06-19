@@ -2,7 +2,7 @@ import '../../../api/routes/services_routes.dart';
 import '../../../models/server_error.dart';
 import '../../../shared/models/servico_model.dart';
 
-typedef Success = void Function(List<Servico> invoices);
+typedef Success = void Function(List<Servico> services);
 typedef Failure = void Function(ServerError error);
 
 abstract class GetRecentServiceUseCaseProtocol {
@@ -19,7 +19,7 @@ class GetRecentServiceUseCase extends GetRecentServiceUseCaseProtocol {
     routes.getRecentService(
       success: (result) {
         try {
-          final List<dynamic> rawServiceList = result['service'];
+          final List<dynamic> rawServiceList = result['services'];
           final invoiceList = Servico.fromMaps(rawServiceList);
           success?.call(invoiceList);
         } on Error catch (error) {
