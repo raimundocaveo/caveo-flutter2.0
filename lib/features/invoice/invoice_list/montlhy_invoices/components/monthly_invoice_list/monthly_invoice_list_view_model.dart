@@ -33,16 +33,24 @@ class MonthlyInvoiceListViewModel extends MonthlyInvoiceListViewModelProtocol {
   @override
   void didChangeSearchText(String text) {
     if (text.isEmpty) {
-      _displayedInvoices = invoices;
-      notifyListeners();
+      _resetList();
       return;
     }
 
+    _filterList(text);
+    notifyListeners();
+  }
+
+  void _resetList() {
+    _displayedInvoices = invoices;
+    notifyListeners();
+  }
+
+  void _filterList(String text) {
     _displayedInvoices = invoices.where((invoice) {
       final byClientName = invoice.client?.name?.toLowerCase().contains(text.toLowerCase()) ?? false;
       return byClientName;
     }).toList();
-    notifyListeners();
   }
 
   String _getInvoiceIcon(String invoiceStatus) {

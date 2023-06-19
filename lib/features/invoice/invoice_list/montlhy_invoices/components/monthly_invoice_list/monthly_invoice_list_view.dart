@@ -15,15 +15,15 @@ abstract class MonthlyInvoiceListViewModelProtocol with ChangeNotifier {
 
 class MonthlyInvoiceList extends StatelessWidget {
   final MonthlyInvoiceListViewModelProtocol viewModel;
-  final l10n = Localize.instance.l10n;
 
-  MonthlyInvoiceList({
+  const MonthlyInvoiceList({
     super.key,
     required this.viewModel,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       child: CustomScrollView(

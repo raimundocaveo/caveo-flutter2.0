@@ -11,7 +11,7 @@ class MonthlyInvoiceItem extends StatelessWidget {
   final String value;
   final String jobLabel;
 
-  final void Function()? onTap;
+  final void Function() onTap;
 
   const MonthlyInvoiceItem({
     super.key,
@@ -25,75 +25,65 @@ class MonthlyInvoiceItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 56,
-      child: TextButton(
-        style: TextButton.styleFrom(
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-            side: const BorderSide(color: Colors.black12),
-          ),
-          padding: EdgeInsets.zero,
+    return TextButton(
+      style: TextButton.styleFrom(
+        minimumSize: const Size(0, 56),
+        backgroundColor: AppColors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: const BorderSide(color: AppColors.waterGrey02),
         ),
-        onPressed: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 8,
-            vertical: 8,
+        padding: const EdgeInsets.all(8),
+      ),
+      onPressed: onTap,
+      child: Row(
+        children: [
+          Container(
+            margin: const EdgeInsets.only(right: 8),
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: SvgViewer(
+              assetPath: icon,
+            ),
           ),
-          child: Row(
-            children: [
-              Container(
-                margin: const EdgeInsets.only(right: 8),
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
+          Expanded(
+            flex: 2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: AppFonts.golosTextMedium(14, AppColors.darkGrey01),
+                  overflow: TextOverflow.ellipsis,
                 ),
-                child: Center(
-                  child: SvgViewer(
-                    assetPath: icon,
-                  ),
+                const SizedBox(height: 4),
+                Text(
+                  date,
+                  style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
                 ),
-              ),
-              Expanded(
-                flex: 2,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: AppFonts.golosTextMedium(14, AppColors.darkGrey01),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      date,
-                      style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      value,
-                      style: AppFonts.golosTextMedium(14, AppColors.darkGrey01),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      jobLabel,
-                      style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  value,
+                  style: AppFonts.golosTextMedium(14, AppColors.darkGrey01),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  jobLabel,
+                  style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
