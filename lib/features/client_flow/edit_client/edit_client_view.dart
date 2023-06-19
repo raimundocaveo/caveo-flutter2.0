@@ -15,7 +15,8 @@ abstract class EditClientViewModelProtocol extends ChangeNotifier {
   String? get emailErrorText;
   String? get nameErrorText;
   String? get phoneNumberErrorText;
-  String? get counterText;
+  String? get caracters;
+  String get totalCaracters;
   ClientInfoViewModelProtocol get clientInfoViewModel;
 
   void didTapUpdate();
@@ -51,7 +52,10 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
               updatePhone: viewModel.updatePhone,
               updateEmail: viewModel.updateEmail,
               updateDescription: viewModel.updateDescriptionField,
-              counterText: viewModel.counterText,
+              counterText: l10n.clientFlowTotalCaractersIndicatorLabel(
+                viewModel.caracters ?? '',
+                viewModel.totalCaracters,
+              ),
             ),
           );
         },

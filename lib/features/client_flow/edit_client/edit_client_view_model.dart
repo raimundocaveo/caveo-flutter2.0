@@ -43,8 +43,13 @@ class EditClientViewModel extends EditClientProtocol {
   String? get emailErrorText => _emailErrorText;
 
   @override
-  String? get counterText {
-    return '${_descriptionField?.length}/${Constants.maxCharacterTextField}';
+  String? get caracters {
+    return _descriptionField?.length.toString();
+  }
+
+  @override
+  String get totalCaracters {
+    return Constants.maxCharacterTextField.toString();
   }
 
   @override

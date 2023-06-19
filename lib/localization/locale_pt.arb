@@ -477,12 +477,16 @@
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",
   "alertRegisterCompanyAlertClientCreatedLabel":"Cliente criado com sucesso!",
   "clientFlowEditDataInputTitle":"Editar informações",
-  "clientFlowfantasyNameInputTitle" : "Nome fantasia",
-  "clientFlowNewNameInputTitle":"Novo nome",
+  "clientFlowfantasyNameInputLabel" : "Nome fantasia",
+  "clientFlowNewNameInputLabel":"Novo nome",
   "clientFlowNewEmailInputTitle":"Novo email",
-  "clientFlowDefaultDescriptionFieldInputTitle":"Campo de descrição padrão",
-  "clientFlowInsertDescriptionInputTitle":"Insira uma descrição (Opcional)",
-  "clientFlowEditClientInputTitle" : "Editar cliente"
+  "clientFlowDefaultDescriptionFieldInputLabel":"Campo de descrição padrão",
+  "clientFlowInsertDescriptionInputLabel":"Insira uma descrição (Opcional)",
+  "clientFlowEditClientInputTitle" : "Editar cliente",
+  "clientFlowTotalCaractersIndicatorLabel":"{caracters}/{totalCaracters}",
+  "@clientFlowTotalCaractersIndicatorLabel":{
+    "placeholders": {"caracters":{}, "totalCaracters":{} }
+  }
 
 
   }

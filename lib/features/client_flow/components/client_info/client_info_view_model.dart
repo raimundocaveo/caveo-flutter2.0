@@ -24,6 +24,7 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   @override
   String get name => _client.name;
 
+  //TODO:Débito Técnico: Criar um objeto para exibir o endereço sem precisar concatenar
   @override
   String get address =>
       '${_client.street}, ${_client.number}, ${_client.neighborhood}, CEP: ${_client.zipCode.formatAsCep()}';
