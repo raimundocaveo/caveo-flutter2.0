@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/client.dart';
 import '../../../shared/components/toast.dart';
-import '../../../shared/models/cliente_model.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
@@ -11,7 +11,7 @@ import 'client_details_view.dart';
 
 abstract class ClientDetailsProtocol extends ClientDetailsViewModelProtocol {
   void Function()? onTapDeleteClient;
-  void Function(Cliente client)? onTapEditClient;
+  void Function(Client client)? onTapEditClient;
   void Function(String error)? onFailureDeleteClient;
   void Function()? onSuccessDelete;
   void Function()? onTapPreviousStep;

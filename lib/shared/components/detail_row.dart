@@ -7,6 +7,7 @@ class DetailRow extends StatelessWidget {
   final String iconPath;
   final String title;
   final String body;
+  final int? maxLines;
   final Widget? trailing;
 
   const DetailRow({
@@ -14,11 +15,16 @@ class DetailRow extends StatelessWidget {
     required this.iconPath,
     required this.title,
     required this.body,
+    this.maxLines,
     this.trailing,
   });
 
   Widget get _subtitleWidget {
-    return Text(body, style: AppFonts.golosTextRegular(12, Colors.grey));
+    return Text(
+      body,
+      maxLines: maxLines,
+      style: AppFonts.golosTextRegular(12, Colors.grey),
+    );
   }
 
   @override

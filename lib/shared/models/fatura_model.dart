@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 
+import '../../models/client.dart';
 import '../../support/styles/app_colors.dart';
 import '../utils/currency_format.dart';
 import '../utils/date_format_utils.dart';
-import 'cliente_model.dart';
 import 'empresa_model.dart';
 import 'forma_recebimento.dart';
 import 'meio_pagamento.dart';
@@ -41,7 +41,7 @@ class FaturaStyle {
 class Fatura extends Model {
   String? status;
   double? total;
-  Cliente? client;
+  Client? client;
   String? cnaeCode;
   String? createdAt;
   String? updatedAt;
@@ -198,7 +198,7 @@ class Fatura extends Model {
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     enterprise = json['enterprise'] != null ? Empresa.fromJson(json['enterprise']) : null;
-    client = json['client'] != null ? Cliente.fromJson(json['client']) : null;
+    client = json['client'] != null ? Client.fromMap(json['client']) : null;
     status = json['status'];
     description = json['description'];
     total = double.tryParse(json['total'].toString())!;

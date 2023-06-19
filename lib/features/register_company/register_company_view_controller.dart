@@ -5,7 +5,6 @@ import '../../support/extensions/dialog_extension.dart';
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../support/extensions/snack_bar_extension.dart';
 import '../../support/utils/localize.dart';
-import '../client_flow/select_client/select_client_view_controller.dart';
 import 'register_company_view.dart';
 
 abstract class RegisterCompanyProtocol extends RegisterCompanyViewModelProtocol {
@@ -42,8 +41,13 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
 
   void _bind() {
     widget.viewModel.onTapBackButton = () {
-      final predicate = ModalRoute.withName(SelectClientViewController.route);
-      Navigator.popUntil(context, predicate);
+      // final predicate = ModalRoute.withName(SelectClientViewController.route);
+      // Navigator.popUntil(context, predicate);
+      //TODO:Deixar dessa forma até a remoção do fluxo legado por completo, pois no legado não há rotas nomeadas
+      Navigator.of(context)
+        ..pop()
+        ..pop()
+        ..pop();
     };
 
     widget.viewModel.onFinishForm = () {
@@ -51,7 +55,7 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
         ..pop()
         ..pop(true);
 
-      showSnackBar(CustomSnackBar(text: l10n.registerCompanyAlertClientCreatedMessage));
+      showSnackBar(CustomSnackBar(text: l10n.alertRegisterCompanyAlertClientCreatedLabel));
     };
 
     widget.viewModel.onCloseForm = () {
