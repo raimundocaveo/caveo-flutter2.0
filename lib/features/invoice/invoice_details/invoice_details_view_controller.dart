@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/components/toast.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
+import '../../../support/utils/localize.dart';
 import '../invoice_factory.dart';
 import 'invoice_details_view.dart';
 
@@ -10,10 +13,12 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void Function()? onTapCancelInvoice;
   void Function()? onSuccessCreateInvoice;
   void Function()? onSuccessCancelInvoice;
+  void Function()? showModalExpiredInvoice;
   void Function(String error)? onFailureCreateInvoice;
   void Function(String error)? onFailureCancelInvoice;
 
-  void createInvoice() {}
+  void createInvoice();
+  void deleteInvoice();
   void disposeListener();
   void addScrollListener();
 }
@@ -32,6 +37,7 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
   void initState() {
     super.initState();
     _bind();
+    EventTrigger.triggerEvent(event: Event.visualizou_detalhe_nota_fiscal);
     widget.viewModel.addScrollListener();
   }
 
@@ -47,22 +53,63 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
   }
 
   void _bind() {
+    final l10n = Localize.instance.l10n;
+
     widget.viewModel.onSuccessCreateInvoice = () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts.successMessage(message: l10n.alertInvoiceDetatilsSuccessBillingMessage),
+      );
       Navigator.popUntil(context, ModalRoute.withName(InvoiceFactory.invoiceListRoute));
+    };
+
+    widget.viewModel.onSuccessCancelInvoice = () {
+      Navigator.pop(context);
+    };
+
+    widget.viewModel.onFailureCreateInvoice = (error) {
+      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts.failureMessage(message: error));
+    };
+
+    widget.viewModel.onFailureCancelInvoice = (error) {
+      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts.failureMessage(message: error));
     };
 
     widget.viewModel.onTapCreateInvoice = () {
       showDefaultBottomSheet(
-        title: 'Confirmar faturamento',
         iconPath: Constants.imgHandDocumentPath,
-        message:
-            'Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em contato com o nosso suporte.',
+        title: l10n.invoiceDetailsConfirmBillingLabel,
+        message: l10n.invoiceDetailsQuestionAboutCancellationLabel,
+        confirmButtonLabel: l10n.invoiceDetailsConfirmInputTitle,
         onTapCancelButton: Navigator.of(context).pop,
-        confirmButtonLabel: 'Confirmar',
         onTapConfirmButton: () {
           widget.viewModel.createInvoice();
           Navigator.pop(context);
         },
+      );
+    };
+
+    widget.viewModel.onTapCancelInvoice = () {
+      showDefaultBottomSheet(
+        height: 300,
+        title: l10n.invoiceDetailsInvoiceCancelLabel,
+        message: l10n.invoiceDetailsQuestionAboutCancellationLabel,
+        cancelButtonLabel: l10n.invoiceDetailsIWantInputTitle,
+        confirmButtonLabel: l10n.invoiceDetailsIDontWantInputTitle,
+        onTapConfirmButton: Navigator.of(context).pop,
+        onTapCancelButton: () {
+          widget.viewModel.deleteInvoice();
+          Navigator.pop(context);
+        },
+      );
+    };
+
+    widget.viewModel.showModalExpiredInvoice = () {
+      showDefaultBottomSheet(
+        height: 300,
+        title: l10n.invoiceDetailsAttentionLabel,
+        message: l10n.invoiceDetailsCancellationDaysLabel,
+        cancelButtonLabel: l10n.invoiceDetailsOkInputTitle,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
   }

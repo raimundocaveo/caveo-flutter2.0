@@ -26,6 +26,7 @@ import 'models/args_invoice_date.dart';
 import 'service_listing/service_listing_view_controller.dart';
 import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/create_invoice_use_case.dart';
+import 'use_cases/delete_invoice_use_case.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';
 import 'use_cases/get_recent_invoices_use_case.dart';
 import 'use_cases/get_services_use_case.dart';
@@ -95,10 +96,12 @@ class InvoiceFactory {
     final invoiceRoutes = InvoicesRoutes();
     final scrollController = ScrollController();
     final createInvoiceUseCase = CreateInvoiceUseCase(routes: invoiceRoutes);
+    final deleteInvoiceUseCase = DeleteInvoiceUseCase(routes: invoiceRoutes);
     final viewModel = InvoiceDetailsViewModel(
       l10n: l10n,
       invoice: invoice,
       scrollController: scrollController,
+      deleteInvoiceUseCase: deleteInvoiceUseCase,
       createInvoiceUseCase: createInvoiceUseCase,
     );
 

@@ -6,6 +6,7 @@ abstract class InvoicesRoutesProtocol {
   void getAllInvoiceSeparatedByMonth({Success? success, Failure? failure});
   void getRecentInvoices({Success? success, Failure? failure});
   void createInvoice({required Fatura invoice, Success? success, Failure? failure});
+  void deleteInvoice({required String id, Success? success, Failure? failure});
 }
 
 class InvoicesRoutes extends InvoicesRoutesProtocol {
@@ -40,6 +41,17 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
       method: Method.post,
       path: '/fatura',
       data: invoice.toJson(),
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void deleteInvoice({required String id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      version: 'v2',
+      method: Method.patch,
+      path: '/fatura/cancelar/$id',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

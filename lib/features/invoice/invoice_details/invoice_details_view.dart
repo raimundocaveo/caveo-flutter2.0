@@ -1,37 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../shared/components/dots_separator.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
+import '../components/attachment/attachment_item_view.dart';
 import '../components/invoice_expanded_item/invoice_expanded_item_view.dart';
 import '../components/invoice_item_details.dart';
 import '../components/invoice_scaffold.dart';
+import '../components/invoice_status_item/invoice_status_item_view.dart';
 
 abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
+  double get opacity;
   String get clientName;
   String get invoiceAmount;
   String get issueDate;
   String get billingDate;
   String get invoiceDescription;
-  String get invoiceStatus;
-  String get invoiceMessage;
-  String get iconPathStatus;
-  IconData get iconData;
-  Color get iconColor;
-  double get opacity;
   bool get isLoadingButton;
-  bool get hasBilling;
-  bool get hasSolicitation;
+  bool get isBillingStatus;
+  bool get isNotBillingStatus;
+  bool get isSolicitationStatus;
+  bool get isExpired;
   ScrollController get scrollController;
+  InvoiceStatusItemViewModelProtocol get invoiceStatusViewModel;
   InvoiceExpandedItemViewModelProtocol get selectedServicesViewModel;
   InvoiceExpandedItemViewModelProtocol get financeContactsViewModel;
 
   void didTapCreateInvoice();
   void didTapCancelInvoice();
   void didTapDuplicateInvoice();
+  void didTapResendInvoice();
+  void didTapPdfFile();
+  void didTapXmlFile();
 }
 
 class InvoiceDetailsView extends StatelessWidget {
@@ -41,44 +45,16 @@ class InvoiceDetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return InvoiceScaffold(
-      title: 'Detalhes da Nota Fiscal',
+      title: l10n.invoiceDetailsInvoiceLabel,
       invoiceStatus: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
           return Opacity(
             opacity: viewModel.opacity,
-            child: Column(
-              children: [
-                const SizedBox(height: 68),
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    const Icon(
-                      Icons.circle,
-                      size: 62,
-                      color: ApplicationColors.white,
-                    ),
-                    Icon(
-                      viewModel.iconData,
-                      color: viewModel.iconColor,
-                      size: 44,
-                    ),
-                  ],
-                ),
-                Text(
-                  viewModel.invoiceStatus,
-                  style: AppFonts.golosTextRegular(18, AppColors.darkGrey04),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(
-                    viewModel.invoiceMessage,
-                    style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
-                  ),
-                ),
-              ],
-            ),
+            child: InvoiceStatusItemView(viewModel: viewModel.invoiceStatusViewModel),
           );
         },
       ),
@@ -86,9 +62,10 @@ class InvoiceDetailsView extends StatelessWidget {
         controller: viewModel.scrollController,
         children: [
           const SizedBox(height: 200),
+          _attachmentSelectWidget(l10n),
           const DotsSeparator(height: 1),
           InvoiceItemDetails(
-            title: 'Hospital',
+            title: l10n.invoiceDetailsHospitalLabel,
             subtitle: viewModel.clientName,
             iconPath: Constants.icHospitalPath,
           ),
@@ -102,26 +79,26 @@ class InvoiceDetailsView extends StatelessWidget {
           ),
           const Divider(),
           InvoiceItemDetails(
-            title: 'Valor',
+            title: l10n.invoiceDetailsAmountLabel,
             subtitle: viewModel.invoiceAmount,
             subtitleColor: AppColors.baseBlue01,
             iconPath: Constants.icPaymentPath,
           ),
           const Divider(),
           InvoiceItemDetails(
-            title: 'Data de emissão',
+            title: l10n.invoiceDetailsIssueDateLabel,
             subtitle: viewModel.issueDate,
             iconPath: Constants.icCalendarPath,
           ),
           const Divider(),
           InvoiceItemDetails(
-            title: 'Data de faturamento',
+            title: l10n.invoiceDetailsBillingDateLabel,
             subtitle: viewModel.billingDate,
             iconPath: Constants.icCalendarPath,
           ),
           const Divider(),
-          const InvoiceItemDetails(
-            title: 'Descrição',
+          InvoiceItemDetails(
+            title: l10n.invoiceDetailsDescriptionLabel,
             iconPath: Constants.icSheetBillPath,
           ),
           Padding(
@@ -147,7 +124,9 @@ class InvoiceDetailsView extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _selectButton(),
+                // TODO : Sera exibido no proximo MR
+                //  _selectCopyInvoiceWidget(l10n),
+                _selectActionButtonWidget(l10n),
               ],
             ),
           );
@@ -156,26 +135,76 @@ class InvoiceDetailsView extends StatelessWidget {
     );
   }
 
-  Widget _selectButton() {
-    if (viewModel.hasSolicitation) return const SizedBox.shrink();
+  Widget _attachmentSelectWidget(Localization l10n) {
+    if (!viewModel.isBillingStatus) return const SizedBox.shrink();
 
-    if (viewModel.hasBilling) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          AttachmentItemView(
+            onTap: viewModel.didTapPdfFile,
+            iconPath: Constants.icPdfPath,
+            label: l10n.defaultPdfLabel,
+          ),
+          AttachmentItemView(
+            onTap: viewModel.didTapPdfFile,
+            iconPath: Constants.icXmlPath,
+            label: l10n.defaultXmlLabel,
+          ),
+          AttachmentItemView(
+            onTap: viewModel.didTapPdfFile,
+            iconPath: Constants.icResendPath,
+            label: l10n.defaultResendLabel,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _selectActionButtonWidget(Localization l10n) {
+    if (viewModel.isSolicitationStatus) {
       return RoundedButton(
         flat: true,
-        label: 'Cancelar solicitação',
-        flatColor: AppColors.lightRed,
+        flatColor: _colorRoundedButtonHelper,
+        flatBorderColor: _colorRoundedButtonHelper,
         onPressed: viewModel.didTapCancelInvoice,
+        label: l10n.invoiceDetailsCancelSolicitationInputTitle,
       );
     }
 
-    return RoundedButton(
-      flat: true,
-      label: 'Faturar',
-      flatColor: AppColors.green,
-      flatBorderColor: AppColors.green,
-      loading: viewModel.isLoadingButton,
-      disabled: viewModel.isLoadingButton,
-      onPressed: viewModel.didTapCreateInvoice,
+    if (viewModel.isNotBillingStatus) {
+      return RoundedButton(
+        flat: true,
+        flatColor: AppColors.green,
+        loading: viewModel.isLoadingButton,
+        disabled: viewModel.isLoadingButton,
+        label: l10n.invoiceDetailsBillInputTitle,
+        onPressed: viewModel.didTapCreateInvoice,
+      );
+    }
+
+    return const SizedBox.shrink();
+  }
+
+  Widget _selectCopyInvoiceWidget(Localization l10n) {
+    if (!viewModel.isBillingStatus && !viewModel.isSolicitationStatus) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: RoundedButton(
+        flat: true,
+        flatTextColor: AppColors.baseBlue01,
+        flatBorderColor: AppColors.baseBlue01,
+        onPressed: viewModel.didTapDuplicateInvoice,
+        label: l10n.invoiceDetailsDuplicateInputTitle,
+        leftIcon: const Icon(FontAwesomeIcons.clone, size: 16),
+      ),
     );
+  }
+
+  Color get _colorRoundedButtonHelper {
+    return viewModel.isExpired ? AppColors.lightGrey : AppColors.lightRed;
   }
 }

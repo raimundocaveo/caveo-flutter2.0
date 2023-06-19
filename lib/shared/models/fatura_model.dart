@@ -172,9 +172,10 @@ class Fatura extends Model {
         return FaturaStyle(icon: Icons.remove_circle, color: const Color(0xFF77869E));
       case FaturaStatus.CANCELADO:
         return FaturaStyle(
-            icon: Icons.remove_circle,
-            color: const Color(0xFF39404A),
-            statusLabel: 'Cancelamento realizado pelo usuário');
+          icon: Icons.remove_circle,
+          color: const Color(0xFF39404A),
+          statusLabel: 'Cancelamento realizado pelo usuário',
+        );
       case FaturaStatus.ERRO_FATURAMENTO:
       case FaturaStatus.ERRO_CANCELAMENTO:
       case FaturaStatus.ERRO:

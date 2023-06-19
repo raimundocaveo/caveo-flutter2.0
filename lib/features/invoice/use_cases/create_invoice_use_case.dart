@@ -20,8 +20,8 @@ class CreateInvoiceUseCase extends CreateInvoiceUseCaseProtocol {
       invoice: invoice,
       success: (result) {
         try {
-          final invoiceList = Fatura.fromJson(result);
-          success?.call(invoiceList);
+          final invoice = Fatura.fromJson(result);
+          success?.call(invoice);
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }

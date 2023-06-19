@@ -182,17 +182,6 @@ class FaturaListState extends State<FaturaList> with TickerProviderStateMixin {
             fatura: itens[index],
             onPressed: () {
               Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: itens[index]);
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(
-              //     builder: (context) => FaturaReview(
-              //       fatura: itens[index],
-              //       enableSubmit: false,
-              //     ),
-              //   ),
-              // ).whenComplete(() {
-              //   setState(() {});
-              // });
             },
           );
         },
