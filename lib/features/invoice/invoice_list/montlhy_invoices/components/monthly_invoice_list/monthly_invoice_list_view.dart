@@ -13,10 +13,10 @@ abstract class MonthlyInvoiceListViewModelProtocol with ChangeNotifier {
   void didChangeSearchText(String text);
 }
 
-class MonthlyInvoiceList extends StatelessWidget {
+class MonthlyInvoiceListView extends StatelessWidget {
   final MonthlyInvoiceListViewModelProtocol viewModel;
 
-  const MonthlyInvoiceList({
+  const MonthlyInvoiceListView({
     super.key,
     required this.viewModel,
   });

@@ -64,13 +64,13 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
     return _invoices.where((invoice) => invoice.status == status).toList();
   }
 
-  void _setLoading(bool status) {
-    _isLoading = status;
-    notifyListeners();
-  }
-
   @override
   void didTapInvoice(Fatura invoice) {
     onTapInvoiceItem?.call(invoice);
+  }
+
+  void _setLoading(bool status) {
+    _isLoading = status;
+    notifyListeners();
   }
 }

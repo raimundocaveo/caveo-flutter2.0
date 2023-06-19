@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../shared/screens/forms/fatura/fatura_review.dart';
+import '../../../../shared/screens/forms/fatura/faturar_form.dart';
 import '../../../../support/extensions/dialog_extension.dart';
 import '../../../../support/utils/localize.dart';
 import 'monthly_invoices_view.dart';
@@ -19,8 +20,8 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
   @override
   void initState() {
     super.initState();
-    widget.viewModel.getInvoices();
     _bind();
+    widget.viewModel.getInvoices();
   }
 
   @override
@@ -40,6 +41,11 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
 
   void _bind() {
     final l10n = Localize.instance.l10n;
+
+    widget.viewModel.onTapNewInvoice = () {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => const FaturarForm()));
+    };
+
     widget.viewModel.onTapInvoiceItem = (invoice) {
       Navigator.push(
         context,

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../shared/models/fatura_model.dart';
-import '../../../../shared/screens/forms/fatura/faturar_form.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -15,6 +14,7 @@ abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   String get subtitle;
   List<MonthlyInvoiceTab> get tabs;
+  void Function()? onTapNewInvoice;
   void Function(Fatura invoice)? onTapInvoiceItem;
   void Function(String error)? onFailure;
 
@@ -36,7 +36,7 @@ class MonthlyInvoicesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
-      title: l10n.invoicingTitle,
+      title: l10n.monthyInvoiceTitle,
       subtitle: viewModel.subtitle,
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: Padding(
@@ -44,27 +44,26 @@ class MonthlyInvoicesView extends StatelessWidget {
         child: FloatingActionButton(
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const FaturarForm()));
+            viewModel.onTapNewInvoice?.call();
           },
           child: const Icon(Icons.add),
         ),
       ),
       body: Column(
         children: [
-          Container(
-            margin: const EdgeInsets.symmetric(vertical: 32),
-            child: TabBar(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              isScrollable: true,
-              labelColor: AppColors.blue01,
-              indicatorColor: AppColors.baseBlue01,
-              labelStyle: AppFonts.golosTextBold(14, AppColors.blue01),
-              unselectedLabelColor: AppColors.lightGrey,
-              unselectedLabelStyle: AppFonts.golosTextMedium(14, AppColors.lightGrey),
-              controller: tabController,
-              tabs: viewModel.tabs.map((tab) => Text(tab.name)).toList(),
-            ),
+          const SizedBox(height: 32),
+          TabBar(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            isScrollable: true,
+            labelColor: AppColors.blue01,
+            indicatorColor: AppColors.baseBlue01,
+            labelStyle: AppFonts.golosTextBold(14, AppColors.blue01),
+            unselectedLabelColor: AppColors.lightGrey,
+            unselectedLabelStyle: AppFonts.golosTextMedium(14, AppColors.lightGrey),
+            controller: tabController,
+            tabs: viewModel.tabs.map((tab) => Text(tab.name)).toList(),
           ),
+          const SizedBox(height: 32),
           Expanded(
             child: AnimatedBuilder(
               animation: viewModel,
@@ -74,7 +73,7 @@ class MonthlyInvoicesView extends StatelessWidget {
                   controller: tabController,
                   children: viewModel.tabs.map((tab) {
                     final tabViewModel = viewModel.getInvoiceListViewModel(status: tab.status);
-                    return MonthlyInvoiceList(viewModel: tabViewModel);
+                    return MonthlyInvoiceListView(viewModel: tabViewModel);
                   }).toList(),
                 );
               }),
