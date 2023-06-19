@@ -39,7 +39,10 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   @override
   List<InvoiceItemViewModel> get invoiceViewModels {
     final viewModels = _monthlyInvoices?.map((invoice) {
-      return InvoiceItemViewModel(monthlyInvoices: invoice);
+      return InvoiceItemViewModel(
+        monthlyInvoices: invoice,
+        onTapInvoiceItem: didTapInvoiceItem,
+      );
     }).toList();
 
     return viewModels ?? [];

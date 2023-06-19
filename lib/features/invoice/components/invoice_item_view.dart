@@ -4,24 +4,21 @@ import '../../../shared/components/card_button.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
-import '../models/monthly_invoice_range.dart';
 
 abstract class InvoiceItemViewModelProtocol {
   String get monthAbbr;
   String get monthAndYearLabel;
   String get invoiceValue;
-  String get firstDayOfMonthFormatted;
-  String get lastDayOfMonthFormatted;
+
+  void didTapInvoiceItem();
 }
 
 class InvoiceItemView extends StatelessWidget {
   final InvoiceItemViewModelProtocol viewModel;
-  final void Function(MonthlyInvoiceRange monthRange) onPressed;
 
   const InvoiceItemView({
     super.key,
     required this.viewModel,
-    required this.onPressed,
   });
 
   @override
@@ -38,12 +35,7 @@ class InvoiceItemView extends StatelessWidget {
         Icons.chevron_right,
         color: ApplicationColors.black66,
       ),
-      onPressed: () => onPressed(
-        MonthlyInvoiceRange(
-          firstDay: viewModel.firstDayOfMonthFormatted,
-          lastDay: viewModel.lastDayOfMonthFormatted,
-        ),
-      ),
+      onPressed: viewModel.didTapInvoiceItem,
     );
   }
 }

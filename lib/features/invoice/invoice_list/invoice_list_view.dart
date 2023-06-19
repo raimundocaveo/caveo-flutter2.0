@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/components/empty_state.dart';
 import '../../../shared/components/rounded_button.dart';
@@ -29,12 +30,12 @@ abstract class InvoiceListViewModelProtocol with ChangeNotifier {
 
 class InvoiceListView extends StatelessWidget {
   final InvoiceListViewModelProtocol viewModel;
-  final l10n = Localize.instance.l10n;
 
-  InvoiceListView({super.key, required this.viewModel});
+  const InvoiceListView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
     return DefaultNewScaffold(
       title: l10n.invoiceTitle,
       body: AnimatedBuilder(
@@ -46,7 +47,7 @@ class InvoiceListView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 20),
-              _recentInvoiceWidget(),
+              _recentInvoiceWidget(l10n),
               Padding(
                 padding: const EdgeInsets.all(12),
                 child: Text(
@@ -56,7 +57,7 @@ class InvoiceListView extends StatelessWidget {
               ),
               Expanded(
                 flex: 10,
-                child: _listOfInvoicesWidget(),
+                child: _listOfInvoicesWidget(l10n),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -77,7 +78,7 @@ class InvoiceListView extends StatelessWidget {
     );
   }
 
-  Widget _recentInvoiceWidget() {
+  Widget _recentInvoiceWidget(Localization l10n) {
     if (viewModel.recentInvoiceTitle.isEmpty) return const SizedBox.shrink();
 
     return Column(
@@ -106,7 +107,7 @@ class InvoiceListView extends StatelessWidget {
     );
   }
 
-  Widget _listOfInvoicesWidget() {
+  Widget _listOfInvoicesWidget(Localization l10n) {
     if (viewModel.invoiceViewModels.isEmpty) {
       return EmptyState(
         message: l10n.invoiceEmptyListMessage,
@@ -126,9 +127,6 @@ class InvoiceListView extends StatelessWidget {
   Widget _invoiceItemBuilder(BuildContext context, int index) {
     final invoiceViewModel = viewModel.invoiceViewModels.elementAt(index);
 
-    return InvoiceItemView(
-      viewModel: invoiceViewModel,
-      onPressed: viewModel.didTapInvoiceItem,
-    );
+    return InvoiceItemView(viewModel: invoiceViewModel);
   }
 }
