@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/fatura_model.dart';
-import '../../../shared/screens/forms/fatura/fatura_review.dart';
+import '../invoice_factory.dart';
 import 'invoice_description_view.dart';
 
 abstract class InvoiceDescriptionProtocol extends InvoiceDescriptionViewModelProtocol {
@@ -31,8 +31,7 @@ class _InvoiceDescriptionViewControllerState extends State<InvoiceDescriptionVie
 
   void _bind() {
     widget.viewModel.onTapNextStep = (invoice) {
-      // TODO : No proximo MR já teremos uma rota nomeada aqui
-      Navigator.push(context, MaterialPageRoute(builder: (_) => FaturaReview(fatura: invoice)));
+      Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: invoice);
     };
   }
 }

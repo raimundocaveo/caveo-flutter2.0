@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../shared/screens/forms/fatura/fatura_review.dart';
 import '../../../../shared/screens/forms/fatura/faturar_form.dart';
 import '../../../../support/extensions/dialog_extension.dart';
+import '../../invoice_factory.dart';
 import 'monthly_invoices_view.dart';
 
 class MonthlyInvoicesViewController extends StatefulWidget {
@@ -44,15 +44,7 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
     };
 
     widget.viewModel.onTapInvoiceItem = (invoice) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) {
-          return FaturaReview(
-            fatura: invoice,
-            enableSubmit: false,
-          );
-        }),
-      );
+      Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: invoice);
     };
 
     widget.viewModel.onFailure = (l10n, error) {
