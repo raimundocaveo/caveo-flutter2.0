@@ -13,23 +13,6 @@ enum InvoiceStatus {
   canceled,
   error;
 
-  static InvoiceStatus fromString(String value) {
-    switch (value) {
-      case 'FATURADO':
-        return InvoiceStatus.billed;
-      case 'NAO_FATURADO':
-        return InvoiceStatus.notBilled;
-      case 'FATURAMENTO_SOLICITADO':
-        return InvoiceStatus.billingRequested;
-      case 'CANCELAMENTO_SOLICITADO':
-        return InvoiceStatus.cancellationRequested;
-      case 'CANCELADO':
-        return InvoiceStatus.canceled;
-      default:
-        return InvoiceStatus.error;
-    }
-  }
-
   String get statusLabel {
     switch (this) {
       case InvoiceStatus.billed:
@@ -47,17 +30,17 @@ enum InvoiceStatus {
     }
   }
 
-  FaturaStyle get style {
+  InvoiceStyle get style {
     switch (this) {
       case InvoiceStatus.billed:
-        return FaturaStyle(
+        return InvoiceStyle(
           listingIconPath: Constants.icSuccessInvoicingPath,
           icon: FontAwesomeIcons.solidCircleCheck,
           color: const Color(0xFF12C869),
         );
 
       case InvoiceStatus.billingRequested:
-        return FaturaStyle(
+        return InvoiceStyle(
           listingIconPath: Constants.icRequestedPath,
           icon: FontAwesomeIcons.solidClock,
           color: const Color(0xFFFFBB00),
@@ -65,7 +48,7 @@ enum InvoiceStatus {
         );
 
       case InvoiceStatus.canceled:
-        return FaturaStyle(
+        return InvoiceStyle(
           listingIconPath: Constants.icCanceledPath,
           icon: Icons.remove_circle,
           color: const Color(0xFF39404A),
@@ -73,7 +56,7 @@ enum InvoiceStatus {
         );
 
       case InvoiceStatus.cancellationRequested:
-        return FaturaStyle(
+        return InvoiceStyle(
           listingIconPath: Constants.icCanceledPath,
           icon: Icons.remove_circle,
           color: const Color(0xFF39404A),
@@ -81,14 +64,14 @@ enum InvoiceStatus {
         );
 
       case InvoiceStatus.notBilled:
-        return FaturaStyle(
+        return InvoiceStyle(
           listingIconPath: Constants.icRequestedPath,
           icon: FontAwesomeIcons.solidClock,
           color: AppColors.grey,
         );
 
       default:
-        return FaturaStyle(
+        return InvoiceStyle(
           listingIconPath: Constants.icErrorInvoicingPath,
           icon: Icons.error,
           color: AppColors.lightRed,

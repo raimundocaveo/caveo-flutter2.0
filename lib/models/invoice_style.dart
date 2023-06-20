@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 
-class FaturaStyle {
+class InvoiceStyle {
   final String? statusLabel;
   final String? statusStage;
   final String? listingIconPath;
   final IconData icon;
   final Color color;
 
-  FaturaStyle({
+  InvoiceStyle({
     this.statusLabel,
     this.statusStage,
     required this.listingIconPath,

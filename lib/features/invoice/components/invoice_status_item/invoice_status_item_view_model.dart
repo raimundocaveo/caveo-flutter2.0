@@ -10,7 +10,7 @@ class InvoiceStatusItemViewModel extends InvoiceStatusItemViewModelProtocol {
   InvoiceStatusItemViewModel({required this.invoice});
 
   @override
-  String get invoiceMessage => invoice.status?.statusLabel ?? '';
+  String get invoiceMessage => invoice.status?.style.statusLabel ?? '';
 
   @override
   String get invoiceStatus => invoice.status?.statusLabel ?? '';

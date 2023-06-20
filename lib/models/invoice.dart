@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import '../shared/models/empresa_model.dart';
 import '../shared/models/servico_model.dart';
 import '../support/enums/invoice_status.dart';
@@ -23,34 +24,68 @@ class Invoice {
   String? cancellationReason;
   List<Servico>? services;
 
-  Invoice();
+  Invoice({
+    this.id,
+    this.clientId,
+    this.enterpriseId,
+    this.amount,
+    this.client,
+    this.payday,
+    this.xmlFile,
+    this.pdfFile,
+    this.cnaeCode,
+    this.issueDate,
+    this.description,
+    this.observation,
+    this.enterprise,
+    this.updatedAt,
+    this.expectedDate,
+    this.cancellationReason,
+    this.services,
+  });
 
   Invoice.fromMap(Map<String, dynamic> json) {
     id = json['id'];
     enterprise = json['enterprise'] != null ? Empresa.fromJson(json['enterprise']) : null;
     client = json['client'] != null ? Client.fromMap(json['client']) : null;
-    status = InvoiceStatus.fromString(json['status']);
+    status = _stringToEnum(json['status']);
     description = json['description'];
     amount = double.tryParse(json['total'].toString())!;
     cnaeCode = json['cnaeCode'];
     updatedAt = json['updatedAt'];
-
     xmlFile = json['xmlFile'];
     pdfFile = json['pdfFile'];
     issueDate = json['issueDate'];
     payday = json['payday'];
     observation = json['observation'];
     clientId = json['clientId'];
-    enterpriseId = json['enterpriseId'];
+    enterpriseId = int.tryParse(json['enterpriseId'].toString());
     cancellationReason = json['cancellationReason'];
     expectedDate = json['expectedDate'];
 
     if (json['services'] != null) {
       services = <Servico>[];
-      json['services'].forEach((v) {
-        v.addAll({'client': json['client'], 'enterprise': json['enterprise']});
-        services!.add(Servico.fromJson(v));
+      json['services'].forEach((service) {
+        service.addAll({'client': json['client'], 'enterprise': json['enterprise']});
+        services?.add(Servico.fromJson(service));
       });
+    }
+  }
+
+  static InvoiceStatus _stringToEnum(String value) {
+    switch (value) {
+      case 'FATURADO':
+        return InvoiceStatus.billed;
+      case 'NAO_FATURADO':
+        return InvoiceStatus.notBilled;
+      case 'FATURAMENTO_SOLICITADO':
+        return InvoiceStatus.billingRequested;
+      case 'CANCELAMENTO_SOLICITADO':
+        return InvoiceStatus.cancellationRequested;
+      case 'CANCELADO':
+        return InvoiceStatus.canceled;
+      default:
+        return InvoiceStatus.error;
     }
   }
 
@@ -61,34 +96,24 @@ class Invoice {
   }
 
   Map<String, dynamic> toMap() {
-    final data = <String, dynamic>{};
-    data['id'] = id;
-
-    data['status'] = status;
-    data['description'] = description;
-    data['total'] = amount;
-    data['cnaeCode'] = cnaeCode;
-    data['issueDate'] = issueDate;
-    data['payday'] = payday;
-    data['observation'] = observation;
-    data['cancellationReason'] = cancellationReason;
-    data['pdfFile'] = pdfFile;
-    data['xmlFile'] = xmlFile;
-    data['expectedDate'] = expectedDate;
-    data['servicesIds'] = services!.map((v) => v.id).toList();
-
-    if (enterprise != null) {
-      data['enterpriseId'] = enterprise!.id;
-    } else {
-      data['enterpriseId'] = enterpriseId;
-    }
-
-    if (client != null) {
-      data['clientId'] = client!.id;
-    } else {
-      data['clientId'] = clientId;
-    }
-
-    return data;
+    return <String, dynamic>{
+      'id': id,
+      'total': amount,
+      'client': client?.toMap(),
+      'payday': payday,
+      'xmlFile': xmlFile,
+      'pdfFile': pdfFile,
+      'cnaeCode': cnaeCode,
+      'issueDate': issueDate,
+      'description': description,
+      'observation': observation,
+      'enterprise': enterprise?.toJson(),
+      'updatedAt': updatedAt,
+      'expectedDate': expectedDate,
+      'cancellationReason': cancellationReason,
+      'servicesIds': services?.map((v) => v.id).toList(),
+      'clientId': client != null ? client?.id : clientId,
+      'enterpriseId': enterprise != null ? enterprise?.id : enterpriseId,
+    };
   }
 }
