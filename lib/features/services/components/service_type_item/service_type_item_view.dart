@@ -7,7 +7,7 @@ import '../../../../support/styles/app_fonts.dart';
 abstract class ServiceTypeItemViewModelProtocol {
   String get monthAbbr;
   String get monthAndYearLabel;
-  String get invoiceValue;
+  String get totalServices;
   String get firstDayOfMonthFormatted;
   String get lastDayOfMonthFormatted;
 }
@@ -30,14 +30,13 @@ class ServiceTypeItemView extends StatelessWidget {
         style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue01),
       ),
       labelText: viewModel.monthAndYearLabel,
-      subtitleText: viewModel.invoiceValue,
-      subtitleColor: AppColors.blue01,
+      subtitleText: viewModel.totalServices,
+      subtitleColor: AppColors.grey,
       trailing: const Icon(
         Icons.chevron_right,
         color: AppColors.lightGrey04,
       ),
       onPressed: () => onPressed(
-        //TODO : Remove Map when we have new InvoiceMainView
         {
           'data_emissao_before': viewModel.firstDayOfMonthFormatted,
           'data_emissao_after': viewModel.lastDayOfMonthFormatted,

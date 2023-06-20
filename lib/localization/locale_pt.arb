@@ -378,7 +378,15 @@
 
   "serviceListRecentLabel": "Mais recente",
   "serviceListLabel": "Lista de serviços",
-
+  "serviceNotListLabel": "Sem Serviços",
+  "serviceCountLabel": "{count, plural, =1{{count} serviço} other{{count} serviços}}",
+  "@serviceCountLabel": {
+    "placeholders": {      
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoiceAmountBuildInvoiceLabel" : "Emitir Nota Fiscal",
   "invoiceAmountWhatValueLabel" : "Qual o valor que deve constar na nota fiscal?",
   "invoiceAmountDigitAmountInputHint" : "Digite aqui o valor",

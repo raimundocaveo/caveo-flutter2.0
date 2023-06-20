@@ -24,6 +24,7 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
   @override
   void initState() {
     super.initState();
+    widget.viewModel.getServices();
     widget.viewModel.getRecentServices();
     _bind();
   }

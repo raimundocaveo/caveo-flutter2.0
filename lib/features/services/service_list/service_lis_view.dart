@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/recent_item.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/utils/localize.dart';
 import '../components/service_type_item/service_type_item_view.dart';
 import '../components/service_type_item/service_type_item_view_model.dart';
 
@@ -14,8 +14,9 @@ abstract class ServiceListViewModelProtocol with ChangeNotifier {
   String get recentServiceTitle;
   String get recentServiceSubtitle;
   List<ServiceTypeItemViewModel> get serviceViewModels;
-  // List<Servico> get serviceList;
+  Localization get l10n;
 
+  void getServices();
   void getRecentServices();
   void didTapRecentService();
   void didTapServiceItem(Map<String, dynamic> args);
@@ -23,14 +24,13 @@ abstract class ServiceListViewModelProtocol with ChangeNotifier {
 
 class ServiceListView extends StatelessWidget {
   final ServiceListViewModelProtocol viewModel;
-  final l10n = Localize.instance.l10n;
 
-  ServiceListView({super.key, required this.viewModel});
+  const ServiceListView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
-      title: l10n.homeViewServicesLabel,
+      title: viewModel.l10n.homeViewServicesLabel,
       body: AnimatedBuilder(
           animation: viewModel,
           builder: (_, __) {
@@ -44,7 +44,7 @@ class ServiceListView extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Text(
-                    l10n.serviceListLabel,
+                    viewModel.l10n.serviceListLabel,
                     style: AppFonts.golosTextMedium(14, AppColors.grey),
                   ),
                 ),
@@ -68,7 +68,7 @@ class ServiceListView extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(12),
           child: Text(
-            l10n.serviceListRecentLabel,
+            viewModel.l10n.serviceListRecentLabel,
             style: AppFonts.golosTextMedium(14, AppColors.grey),
           ),
         ),
@@ -89,7 +89,7 @@ class ServiceListView extends StatelessWidget {
     if (viewModel.serviceViewModels.isEmpty) {
       return Center(
         child: Text(
-          'Sem Serviços!',
+          viewModel.l10n.serviceNotListLabel,
           style: AppFonts.golosTextSemiBold(14, AppColors.grey),
         ),
       );

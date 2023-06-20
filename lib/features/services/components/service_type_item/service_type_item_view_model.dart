@@ -1,19 +1,22 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import '../../../../shared/utils/datetime_util.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
-import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/string_formatter.dart';
-import '../../../invoice/models/monthly_invoice.dart';
+import '../../models/monthly_service.dart';
 import 'service_type_item_view.dart';
 
 class ServiceTypeItemViewModel extends ServiceTypeItemViewModelProtocol {
-  final MonthlyInvoice monthlyServiceType;
+  final MonthlyService monthlyServiceType;
 
-  ServiceTypeItemViewModel({required this.monthlyServiceType});
+  final Localization l10n;
+
+  ServiceTypeItemViewModel({
+    required this.monthlyServiceType,
+    required this.l10n,
+  });
 
   DateTime get _date => DateTime(monthlyServiceType.year, monthlyServiceType.month);
-
-  @override
-  String get invoiceValue => monthlyServiceType.totalInvoices.toMoney();
 
   @override
   String get monthAbbr => _date.toFormattedString(DateFormatType.monthDisplay).capitalized();
@@ -26,4 +29,7 @@ class ServiceTypeItemViewModel extends ServiceTypeItemViewModelProtocol {
 
   @override
   String get lastDayOfMonthFormatted => _date.lastDayOfMonth().toFormattedString(DateFormatType.request);
+
+  @override
+  String get totalServices => l10n.serviceCountLabel(monthlyServiceType.totalServices);
 }

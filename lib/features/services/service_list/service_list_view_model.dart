@@ -1,18 +1,28 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
-import '../../invoice/models/monthly_invoice.dart';
 import '../components/service_type_item/service_type_item_view_model.dart';
+import '../models/monthly_service.dart';
 import '../use_case/get_recent_services_use_case.dart';
+import '../use_case/get_service_by_month_use_case.dart';
 import 'service_list_view_controller.dart';
 
 class ServiceListViewModel extends ServiceListProtocol {
   bool _isLoading = true;
-  List<MonthlyInvoice>? _monthlyService;
+  List<MonthlyService>? _monthlyService;
   Servico? _mostRecentService;
 
+  @override
+  final Localization l10n;
   final GetRecentServiceUseCaseProtocol getRecentServiceUseCase;
+  final GetServiceByMonthUseCaseProtocol serviceByMonthUseCase;
 
-  ServiceListViewModel({required this.getRecentServiceUseCase});
+  ServiceListViewModel({
+    required this.getRecentServiceUseCase,
+    required this.serviceByMonthUseCase,
+    required this.l10n,
+  });
 
   @override
   bool get isLoading => _isLoading;
@@ -29,7 +39,7 @@ class ServiceListViewModel extends ServiceListProtocol {
   @override
   List<ServiceTypeItemViewModel> get serviceViewModels {
     final viewModels = _monthlyService?.map((service) {
-      return ServiceTypeItemViewModel(monthlyServiceType: service);
+      return ServiceTypeItemViewModel(monthlyServiceType: service, l10n: l10n);
     }).toList();
 
     return viewModels ?? [];
@@ -47,6 +57,17 @@ class ServiceListViewModel extends ServiceListProtocol {
         _setIsLoading(false);
       },
     );
+  }
+
+  @override
+  void getServices() {
+    _setIsLoading(true);
+    serviceByMonthUseCase.execute(success: (services) {
+      _setIsLoading(false);
+      _monthlyService = services;
+    }, failure: (error) {
+      _setIsLoading(false);
+    });
   }
 
   void _setIsLoading(bool isLoading) {
