@@ -9,18 +9,16 @@ abstract class InvoiceItemViewModelProtocol {
   String get monthAbbr;
   String get monthAndYearLabel;
   String get invoiceValue;
-  String get firstDayOfMonthFormatted;
-  String get lastDayOfMonthFormatted;
+
+  void didTapInvoiceItem();
 }
 
 class InvoiceItemView extends StatelessWidget {
   final InvoiceItemViewModelProtocol viewModel;
-  final void Function(Map<String, dynamic> args) onPressed;
 
   const InvoiceItemView({
     super.key,
     required this.viewModel,
-    required this.onPressed,
   });
 
   @override
@@ -37,13 +35,7 @@ class InvoiceItemView extends StatelessWidget {
         Icons.chevron_right,
         color: ApplicationColors.black66,
       ),
-      onPressed: () => onPressed(
-        //TODO : Remove Map when we have new InvoiceMainView
-        {
-          'data_emissao_before': viewModel.firstDayOfMonthFormatted,
-          'data_emissao_after': viewModel.lastDayOfMonthFormatted,
-        },
-      ),
+      onPressed: viewModel.didTapInvoiceItem,
     );
   }
 }
