@@ -63,6 +63,7 @@ class Constants {
   static const String imgDoctorAndPhonePath = '$_svgImagesPath/img_doctor_and_phone.svg';
   static const String imgDoctorPath = '$_svgImagesPath/medico.svg';
   static const String imgNotificationPath = '$_svgImagesPath/img_notification.svg';
+  static const String imgHandDocumentPath = '$_svgImagesPath/img_hand_document.svg';
 
   static const String imgStatusPaymentPath = '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmptyListPath = 'assets/servico-empty.png';
@@ -80,6 +81,7 @@ class Constants {
   static const String icClonePath = '$_svgImagesPath/ic_clone.svg';
   static const String icPdfPath = '$_pngImagesPath/ic_pdf.png';
   static const String icXmlPath = '$_pngImagesPath/ic_xml.png';
+  static const String icResendPath = '$_pngImagesPath/ic_resend.png';
   static const String icUserPlaceholderPath = '$_svgImagesPath/ic_user.svg';
   static const String icLockerPath = '$_svgImagesPath/ic_locker.svg';
   static const String icRedClosePath = '$_svgImagesPath/ic_red_close.svg';

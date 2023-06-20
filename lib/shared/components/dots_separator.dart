@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/app_colors.dart';
 import '../../support/styles/application_colors.dart';
 
 class DotsSeparator extends StatelessWidget {
@@ -27,7 +28,7 @@ class DotsSeparator extends StatelessWidget {
                   height: dashHeight,
                   child: const DecoratedBox(
                     decoration: BoxDecoration(
-                      color: Color(0xFFBBC0C8),
+                      color: AppColors.lightGrey80,
                     ),
                   ),
                 );

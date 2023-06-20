@@ -143,6 +143,12 @@ class MobileRouter {
       return InvoiceFactory.invoiceDescription(invoice: invoice);
     },
 
+    InvoiceFactory.invoiceDetailsRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
+
+      return InvoiceFactory.invoiceDetails(invoice: invoice);
+    },
+
     InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),
 
     //SIGNATURE
