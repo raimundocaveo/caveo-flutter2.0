@@ -3,12 +3,17 @@ import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../models/monthly_invoice.dart';
+import '../models/monthly_invoice_range.dart';
 import 'invoice_item_view.dart';
 
 class InvoiceItemViewModel extends InvoiceItemViewModelProtocol {
   final MonthlyInvoice monthlyInvoices;
+  final Function(MonthlyInvoiceRange dateRange) onTapInvoiceItem;
 
-  InvoiceItemViewModel({required this.monthlyInvoices});
+  InvoiceItemViewModel({
+    required this.monthlyInvoices,
+    required this.onTapInvoiceItem,
+  });
 
   DateTime get _date => DateTime(monthlyInvoices.year, monthlyInvoices.month);
 
@@ -22,8 +27,11 @@ class InvoiceItemViewModel extends InvoiceItemViewModelProtocol {
   String get monthAndYearLabel => _date.toFormattedString(DateFormatType.fullMonthAndYearDisplay).capitalized();
 
   @override
-  String get firstDayOfMonthFormatted => _date.firstDayOfMonth().toFormattedString(DateFormatType.request);
-
-  @override
-  String get lastDayOfMonthFormatted => _date.lastDayOfMonth().toFormattedString(DateFormatType.request);
+  void didTapInvoiceItem() {
+    final invoiceRange = MonthlyInvoiceRange(
+      firstDay: _date.firstDayOfMonth().toFormattedString(DateFormatType.request),
+      lastDay: _date.lastDayOfMonth().toFormattedString(DateFormatType.request),
+    );
+    onTapInvoiceItem(invoiceRange);
+  }
 }
