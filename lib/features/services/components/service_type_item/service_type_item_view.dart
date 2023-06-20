@@ -14,7 +14,7 @@ abstract class ServiceTypeItemViewModelProtocol {
 
 class ServiceTypeItemView extends StatelessWidget {
   final ServiceTypeItemViewModelProtocol viewModel;
-  final void Function(Map<String, dynamic> args) onPressed;
+  final void Function((String, String) dateOfService) onPressed;
 
   const ServiceTypeItemView({
     super.key,
@@ -36,12 +36,12 @@ class ServiceTypeItemView extends StatelessWidget {
         Icons.chevron_right,
         color: AppColors.lightGrey04,
       ),
-      onPressed: () => onPressed(
-        {
-          'data_emissao_before': viewModel.firstDayOfMonthFormatted,
-          'data_emissao_after': viewModel.lastDayOfMonthFormatted,
-        },
-      ),
+      onPressed: () {
+        onPressed((
+          viewModel.firstDayOfMonthFormatted,
+          viewModel.lastDayOfMonthFormatted,
+        ));
+      },
     );
   }
 }

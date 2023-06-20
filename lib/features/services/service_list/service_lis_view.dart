@@ -19,7 +19,7 @@ abstract class ServiceListViewModelProtocol with ChangeNotifier {
   void getServices();
   void getRecentServices();
   void didTapRecentService();
-  void didTapServiceItem(Map<String, dynamic> args);
+  void didTapServiceItem((String, String) dateOfService);
 }
 
 class ServiceListView extends StatelessWidget {
@@ -32,30 +32,40 @@ class ServiceListView extends StatelessWidget {
     return DefaultNewScaffold(
       title: viewModel.l10n.homeViewServicesLabel,
       body: AnimatedBuilder(
-          animation: viewModel,
-          builder: (_, __) {
-            if (viewModel.isLoading) return const LoadingPlaceholder();
+        animation: viewModel,
+        builder: (_, __) {
+          if (viewModel.isLoading) return const LoadingPlaceholder();
 
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 20),
-                _recentServiceWidget(),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(
-                    viewModel.l10n.serviceListLabel,
-                    style: AppFonts.golosTextMedium(14, AppColors.grey),
-                  ),
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 20),
+              _recentServiceWidget(),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  viewModel.l10n.serviceListLabel,
+                  style: AppFonts.golosTextMedium(14, AppColors.grey),
                 ),
-                Expanded(
-                  flex: 10,
-                  child: _listOfServiceWidget(),
-                ),
-                const Spacer(),
-              ],
-            );
-          }),
+              ),
+              Expanded(
+                flex: 10,
+                child: _listOfServiceWidget(),
+              ),
+              const Spacer(),
+            ],
+          );
+        },
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(top: 12.0),
+        child: FloatingActionButton(
+          backgroundColor: Theme.of(context).primaryColor,
+          onPressed: () {},
+          child: const Icon(Icons.add),
+        ),
+      ),
     );
   }
 

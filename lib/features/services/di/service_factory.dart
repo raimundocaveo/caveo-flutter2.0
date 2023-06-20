@@ -19,7 +19,7 @@ class ServiceFactory {
     final viewModel = ServiceListViewModel(
       l10n: l10n,
       getRecentServiceUseCase: getRecentServiceUseCase,
-      serviceByMonthUseCase: getServicesUseCase,
+      getServiceByMonthUseCase: getServicesUseCase,
     );
 
     return ServiceListViewController(viewModel: viewModel);

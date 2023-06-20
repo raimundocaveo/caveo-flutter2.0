@@ -16,11 +16,11 @@ class ServiceListViewModel extends ServiceListProtocol {
   @override
   final Localization l10n;
   final GetRecentServiceUseCaseProtocol getRecentServiceUseCase;
-  final GetServiceByMonthUseCaseProtocol serviceByMonthUseCase;
+  final GetServiceByMonthUseCaseProtocol getServiceByMonthUseCase;
 
   ServiceListViewModel({
     required this.getRecentServiceUseCase,
-    required this.serviceByMonthUseCase,
+    required this.getServiceByMonthUseCase,
     required this.l10n,
   });
 
@@ -62,7 +62,7 @@ class ServiceListViewModel extends ServiceListProtocol {
   @override
   void getServices() {
     _setIsLoading(true);
-    serviceByMonthUseCase.execute(success: (services) {
+    getServiceByMonthUseCase.execute(success: (services) {
       _setIsLoading(false);
       _monthlyService = services;
     }, failure: (error) {
@@ -83,7 +83,7 @@ class ServiceListViewModel extends ServiceListProtocol {
   }
 
   @override
-  void didTapServiceItem(Map<String, dynamic> args) {
-    onTapServiceItem?.call(args);
+  void didTapServiceItem((String, String) dateOfService) {
+    onTapServiceListAll?.call(dateOfService);
   }
 }

@@ -6,9 +6,8 @@ import '../../../shared/screens/servicos/servicos_list.dart';
 import 'service_lis_view.dart';
 
 abstract class ServiceListProtocol extends ServiceListViewModelProtocol {
-  void Function(Map<String, dynamic>)? onTapServiceItem;
+  void Function((String, String) dateOfService)? onTapServiceListAll;
   void Function(Servico service)? onTapResumeService;
-  void Function()? onTapServiceListAll;
 }
 
 class ServiceListViewController<ViewModel extends ServiceListProtocol> extends StatefulWidget {
@@ -49,14 +48,16 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
       );
     };
 
-    widget.viewModel.onTapServiceListAll = () {
+    widget.viewModel.onTapServiceListAll = ((String, String) dateOfService) {
+      final (firstDate, lastDate) = dateOfService;
+
       Navigator.push(
         context,
         MaterialPageRoute(
           builder: (context) => ServicosList(
-            filterParams: const {
-              'dateEnd': '',
-              'dateStart': '',
+            filterParams: {
+              'dateEnd': lastDate,
+              'dateStart': firstDate,
             },
           ),
         ),
