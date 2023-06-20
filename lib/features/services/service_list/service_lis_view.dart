@@ -19,6 +19,7 @@ abstract class ServiceListViewModelProtocol with ChangeNotifier {
   void getServices();
   void getRecentServices();
   void didTapRecentService();
+  void didTapServiceType();
   void didTapServiceItem((String, String) dateOfService);
 }
 
@@ -59,10 +60,10 @@ class ServiceListView extends StatelessWidget {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(top: 12.0),
+        padding: const EdgeInsets.only(top: 12),
         child: FloatingActionButton(
           backgroundColor: Theme.of(context).primaryColor,
-          onPressed: () {},
+          onPressed: viewModel.didTapServiceType,
           child: const Icon(Icons.add),
         ),
       ),

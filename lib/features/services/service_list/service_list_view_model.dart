@@ -86,4 +86,9 @@ class ServiceListViewModel extends ServiceListProtocol {
   void didTapServiceItem((String, String) dateOfService) {
     onTapServiceListAll?.call(dateOfService);
   }
+
+  @override
+  void didTapServiceType() {
+    onTapServiceType?.call();
+  }
 }

@@ -82,6 +82,7 @@ class MobileRouter {
 
     //SERVICE
     ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
+    ServiceFactory.serviceTypeRoute: (context) => ServiceFactory.serviceType(),
 
     // TAX
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),

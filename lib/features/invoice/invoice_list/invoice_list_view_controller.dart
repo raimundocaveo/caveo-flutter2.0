@@ -88,10 +88,6 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: invoice);
     };
 
-    widget.viewModel.onTapRecentInvoice = (Fatura invoice) {
-      Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: invoice);
-    };
-
     widget.viewModel.showActivationModal = () {
       showDefaultBottomSheet(
         title: l10n.inactiveCompanyLabel,

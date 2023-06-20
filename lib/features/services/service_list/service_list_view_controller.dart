@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/screens/forms/servico/servico_review.dart';
 import '../../../shared/screens/servicos/servicos_list.dart';
+import '../di/service_factory.dart';
 import 'service_lis_view.dart';
 
 abstract class ServiceListProtocol extends ServiceListViewModelProtocol {
   void Function((String, String) dateOfService)? onTapServiceListAll;
   void Function(Servico service)? onTapResumeService;
+  void Function()? onTapServiceType;
 }
 
 class ServiceListViewController<ViewModel extends ServiceListProtocol> extends StatefulWidget {
@@ -62,6 +64,10 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
           ),
         ),
       );
+    };
+
+    widget.viewModel.onTapServiceType = () {
+      Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute);
     };
   }
 }
