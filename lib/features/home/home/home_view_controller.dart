@@ -80,7 +80,6 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.onTapServices = () {
-      // Navigator.push(context, MaterialPageRoute(builder: (_) => const ServicosMain()));
       Navigator.pushNamed(context, ServiceFactory.serviceListRoute);
     };
 
