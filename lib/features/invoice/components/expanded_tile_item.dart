@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 
@@ -26,19 +27,13 @@ class ExpandedTileItem extends StatelessWidget {
               style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
             ),
           ),
-          _selectSubtitleWidget(),
+          Flexible(
+            child: Text(
+              subtitle ?? '',
+              style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
+            ),
+          ).visibility(subtitle != null),
         ],
-      ),
-    );
-  }
-
-  Widget _selectSubtitleWidget() {
-    if (subtitle == null) return const SizedBox.shrink();
-
-    return Flexible(
-      child: Text(
-        subtitle ?? '',
-        style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
       ),
     );
   }
