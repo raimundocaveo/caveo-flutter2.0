@@ -7,6 +7,7 @@ import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../invoice_factory.dart';
+import '../models/monthly_invoice_range.dart';
 import 'invoice_list_view.dart';
 
 abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
@@ -16,7 +17,7 @@ abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
   void Function(Invoice invoice)? onTapRecentInvoice;
   void Function(String error)? onFailure;
   void Function(String error)? onFailureGetMonthlyInvoices;
-  void Function(Map<String, dynamic> args)? onTapInvoiceItem;
+  void Function(MonthlyInvoiceRange monthRange)? onTapInvoiceItem;
 }
 
 class InvoiceListViewControlle<ViewModel extends InvoiceListProtocol> extends StatefulWidget {
@@ -74,13 +75,8 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       Navigator.pop(context);
     };
 
-    widget.viewModel.onTapInvoiceItem = (arguments) {
-      // Navigator.push(
-      //   context,
-      //   MaterialPageRoute(
-      //     builder: (_) => FaturaList(filterParams: arguments),
-      //   ),
-      // );
+    widget.viewModel.onTapInvoiceItem = (dateRange) {
+      Navigator.pushNamed(context, InvoiceFactory.monthlyInvoicesRoute, arguments: dateRange);
     };
 
     widget.viewModel.onTapRecentInvoice = (Invoice invoice) {

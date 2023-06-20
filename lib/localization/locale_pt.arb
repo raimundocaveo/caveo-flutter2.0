@@ -86,9 +86,10 @@
   "companyOpeningProcessTitle" : "Processo de abertura de empresa",
   "comeBackLabel": "Voltar",
   "unsuccessfulRequest":"Aconteceu um erro na requisição, tente novamente mais tarde!",
-  "invoicingTitle": "Faturamento",
+  "monthyInvoiceTitle": "Faturamento",
   "selectOrSearchClientMessage": "Selecione ou busque o cliente",
   "searchByNameInputHint" : "Pesquise aqui um cliente...",
+  "defaultSearchInputHint": "Pesquise aqui...",
   "informHereInputHint" : "Insira aqui",
   "notBilledLabel": "Não Faturados",
   "legalPersonLabel" : "Pessoa Jurídica",
@@ -132,6 +133,17 @@
       "name": {}
     }
   },
+  "invoiceDateSubtitleLabel": "{month} de {year}",
+  "@invoiceDateSubtitleLabel": {
+    "placeholders": {      
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
   "sendDocumentStarNewFormLabel" : "Iniciar nova abertura",
   "sendDocumentContinueFormLabel" : "Continuar de onde parei",
   "concludeLabel" : "Concluímos!",
@@ -144,6 +156,14 @@
   "invoiceRecentLabel" : "Nota fiscal mais recente",
   "invoiceErrorCreationMessage" : "Erro na criação da fatura",
   "invoiceErrorSolicitionMessage" : "Erro ao solicitar o faturamento.",
+  "invoiceCountTotalLabel": "Total de faturas({CountInvoice})",
+  "@invoiceCountTotalLabel": {
+    "placeholders": {      
+      "CountInvoice": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceInputTitle" : "Faturar",
   "invoiceEnableEditingLabel" : "Habilitar edição",
   "invoiceBlockEditingLabel" : "Bloquear edição",
@@ -374,6 +394,14 @@
   "serviceListingContinueInputTitle" : "Continuar",
   "serviceListingNotFoundServiceLabel" : "Não encontramos serviços realizados com esse cliente",
   "serviceListingNotFoundServiceInputHint" : "Você pode prosseguir mesmo na ausência de serviços",
+  "serviceCountLabel": "{count, plural, zero{{count} serviços} one{{count} serviço} other{{count} serviços}}",
+  "@serviceCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
 
   "invoiceAmountBuildInvoiceLabel" : "Emitir Nota Fiscal",
   "invoiceAmountWhatValueLabel" : "Qual o valor que deve constar na nota fiscal?",
@@ -467,6 +495,14 @@
   "registerCompanyInvalidCnpjInputError":"Informe um CNPJ válido",
   "registerCompanyAddressNumberInputError":"Preencha o número do endereço",
   "registerCompanyFinancialContactInputError":"Informe o nome de um contato financeiro",
+  
+  "invoiceTabAllTitle": "Todos",
+  "invoiceTabRequestedTitle": "Solicitado",
+  "invoiceTabSuccessTitle": "Faturado",
+  "invoiceTabErrorTitle": "Erro no faturamento",
+  "invoiceTabCanceledTitle": "Cancelado",
+  "emptyInvoiceListLabel": "Nenhuma fatura encontrada",
+    
   "registerCompanyRegisterInputTitle":"Cadastre seu cliente, clínica ou hospital",
   "registerCompanyTypeCnpjInputHint":"Digite o CNPJ",
   "registerCompanyConfirmDataTitle":"Confirme os dados",

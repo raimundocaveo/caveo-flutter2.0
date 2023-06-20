@@ -3,6 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../models/invoice_style.dart';
 import '../styles/app_colors.dart';
+import '../utils/constants.dart';
 
 enum InvoiceStatus {
   billed,
@@ -10,7 +11,7 @@ enum InvoiceStatus {
   billingRequested,
   cancellationRequested,
   canceled,
-  erro;
+  error;
 
   static InvoiceStatus fromString(String value) {
     switch (value) {
@@ -25,7 +26,7 @@ enum InvoiceStatus {
       case 'CANCELADO':
         return InvoiceStatus.canceled;
       default:
-        return InvoiceStatus.erro;
+        return InvoiceStatus.error;
     }
   }
 
@@ -41,7 +42,7 @@ enum InvoiceStatus {
         return 'Cancelamento solicitado';
       case InvoiceStatus.canceled:
         return 'Cancelado';
-      case InvoiceStatus.erro:
+      case InvoiceStatus.error:
         return 'Erro';
     }
   }
@@ -50,12 +51,14 @@ enum InvoiceStatus {
     switch (this) {
       case InvoiceStatus.billed:
         return FaturaStyle(
+          listingIconPath: Constants.icSuccessInvoicingPath,
           icon: FontAwesomeIcons.solidCircleCheck,
           color: const Color(0xFF12C869),
         );
 
       case InvoiceStatus.billingRequested:
         return FaturaStyle(
+          listingIconPath: Constants.icRequestedPath,
           icon: FontAwesomeIcons.solidClock,
           color: const Color(0xFFFFBB00),
           statusLabel: 'Aguardando Prefeitura',
@@ -63,6 +66,7 @@ enum InvoiceStatus {
 
       case InvoiceStatus.canceled:
         return FaturaStyle(
+          listingIconPath: Constants.icCanceledPath,
           icon: Icons.remove_circle,
           color: const Color(0xFF39404A),
           statusLabel: 'Cancelamento realizado pelo usuário',
@@ -70,6 +74,7 @@ enum InvoiceStatus {
 
       case InvoiceStatus.cancellationRequested:
         return FaturaStyle(
+          listingIconPath: Constants.icCanceledPath,
           icon: Icons.remove_circle,
           color: const Color(0xFF39404A),
           statusLabel: 'Cancelamento realizado pelo usuário',
@@ -77,12 +82,17 @@ enum InvoiceStatus {
 
       case InvoiceStatus.notBilled:
         return FaturaStyle(
+          listingIconPath: Constants.icRequestedPath,
           icon: FontAwesomeIcons.solidClock,
           color: AppColors.grey,
         );
 
       default:
-        return FaturaStyle(icon: Icons.error, color: AppColors.lightRed);
+        return FaturaStyle(
+          listingIconPath: Constants.icErrorInvoicingPath,
+          icon: Icons.error,
+          color: AppColors.lightRed,
+        );
     }
   }
 }

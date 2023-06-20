@@ -14,10 +14,10 @@ class DateFormatUtils {
     }
   }
 
-  static String? yMMMMd(String date) {
+  static String? yMMMMd(String? date) {
     try {
       initializeDateFormatting('pt-BR');
-      final dateTime = DateTime.parse(date);
+      final dateTime = DateTime.parse(date!);
       return DateFormat.yMMMMd('pt-BR').format(dateTime).toString();
     } catch (e) {
       print(e);

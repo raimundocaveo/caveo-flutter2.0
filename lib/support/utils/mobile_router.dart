@@ -14,6 +14,7 @@ import '../../features/home/home_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
 import '../../features/invoice/models/args_invoice_date.dart';
+import '../../features/invoice/models/monthly_invoice_range.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
@@ -147,6 +148,12 @@ class MobileRouter {
       final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
 
       return InvoiceFactory.invoiceDetails(invoice: invoice);
+    },
+
+    InvoiceFactory.monthlyInvoicesRoute: (context) {
+      final dateRange = ModalRoute.of(context)?.settings.arguments as MonthlyInvoiceRange;
+
+      return InvoiceFactory.monthlyInvoices(monthRange: dateRange);
     },
 
     InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),
