@@ -1,5 +1,7 @@
 import 'package:intl/intl.dart';
 
+import 'date_time_formatter.dart';
+
 extension StringFormatter on String {
   String capitalized() {
     return replaceFirst(this[0], this[0].toUpperCase());
@@ -10,6 +12,19 @@ extension StringFormatter on String {
     final formatter = DateFormat('dd/MM/yyyy', 'pt_BR');
 
     return formatter.format(dateTime);
+  }
+
+  String monthFromDateFormatted() {
+    final dateTime = DateTime.parse(this);
+    final month = dateTime.monthName();
+
+    return month;
+  }
+
+  String yearFromDateFormatted() {
+    final dateTime = DateTime.parse(this);
+
+    return dateTime.year.toString();
   }
 
   String accentRemoval() {
@@ -44,5 +59,18 @@ extension StringFormatter on String {
     return replaceAllMapped(RegExp(r'^(\d{2})(\d{3})(\d{3})$'), (match) {
       return '${match[1]}.${match[2]}-${match[3]}';
     });
+  }
+
+  String toPhoneNumber() {
+    return replaceAllMapped(RegExp(r'^(\d{2})(\d)(\d{4})(\d{4})$'), (match) {
+      return '(${match[1]}) ${match[2]} ${match[3]}-${match[4]}';
+    });
+  }
+
+  String toCpf() {
+    return replaceAllMapped(
+      RegExp(r'(\d{3})(\d{3})(\d{3})(\d{2})'),
+      (Match m) => '${m[1]}.${m[2]}.${m[3]}-${m[4]}',
+    );
   }
 }

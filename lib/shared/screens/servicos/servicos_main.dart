@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/services/service_type/service_type_view.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -14,7 +15,6 @@ import '../../services/servico_service.dart';
 import '../../utils/check_function.dart';
 import '../../utils/string_utils.dart';
 import '../forms/servico/servico_review.dart';
-import '../forms/servico/servico_tipo_form.dart';
 import 'servicos_list.dart';
 
 class ServicosMain extends StatefulWidget {
@@ -52,7 +52,10 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => ServicoTipoForm(servico: Servico()),
+              //o builder referece a tela que ainda está no legado, caso
+              //precise para ver como era antes.
+              // builder: (context) => ServicoTipoForm(servico: Servico()),
+              builder: (_) => ServiceTypeView(),
             ),
           );
         },
@@ -90,9 +93,9 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             ),
           );
         } else {
-          return Column(
+          return const Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: const [CircularProgressIndicator()],
+            children: [CircularProgressIndicator()],
           );
         }
       },

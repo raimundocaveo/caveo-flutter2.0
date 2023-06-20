@@ -36,7 +36,7 @@ import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
-import '../../shared/models/cliente_model.dart';
+import '../../models/client.dart';
 import '../../shared/models/fatura_model.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
@@ -110,13 +110,13 @@ class MobileRouter {
     ClientFlowFactory.selectHospitalRoute: (_) => ClientFlowFactory.selectHospital(),
 
     ClientDetailsViewController.route: (context) {
-      final client = ModalRoute.of(context)?.settings.arguments as Cliente;
+      final client = ModalRoute.of(context)?.settings.arguments as Client;
 
       return ClientFlowFactory.clientDetails(client: client);
     },
 
     EditClientViewController.route: (context) {
-      final client = ModalRoute.of(context)?.settings.arguments as Cliente;
+      final client = ModalRoute.of(context)?.settings.arguments as Client;
 
       return ClientFlowFactory.editClient(client: client);
     },
@@ -143,6 +143,12 @@ class MobileRouter {
       final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
 
       return InvoiceFactory.invoiceDescription(invoice: invoice);
+    },
+
+    InvoiceFactory.invoiceDetailsRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
+
+      return InvoiceFactory.invoiceDetails(invoice: invoice);
     },
 
     InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),

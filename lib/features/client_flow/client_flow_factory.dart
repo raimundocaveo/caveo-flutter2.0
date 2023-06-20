@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../api/routes/client_routes.dart';
-import '../../shared/models/cliente_model.dart';
+import '../../models/client.dart';
 import '../../support/enums/nav_client_flow.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
@@ -23,7 +23,7 @@ class ClientFlowFactory {
   static const selectHospitalRoute = '/select_hospital';
 
   static StatefulWidget selectClient({
-    Function(Cliente)? onSelected,
+    Function(Client client)? onSelected,
     NavClientFlow? navigation,
     String? pageTitle,
   }) {
@@ -46,7 +46,7 @@ class ClientFlowFactory {
     );
   }
 
-  static StatefulWidget clientDetails({required Cliente client}) {
+  static StatefulWidget clientDetails({required Client client}) {
     final routes = ClientRoutes();
     final l10n = Localize.instance.l10n;
     final useCase = DeleteClientUseCase(routes: routes);
@@ -64,7 +64,7 @@ class ClientFlowFactory {
     );
   }
 
-  static StatefulWidget editClient({required Cliente client}) {
+  static StatefulWidget editClient({required Client client}) {
     final routes = ClientRoutes();
     final l10n = Localize.instance.l10n;
     final useCase = UpdateClientUseCase(routes: routes);

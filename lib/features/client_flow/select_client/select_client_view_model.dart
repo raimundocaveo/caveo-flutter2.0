@@ -1,6 +1,6 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../shared/models/cliente_model.dart';
+import '../../../models/client.dart';
 import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -16,8 +16,8 @@ class SelectClientViewModel extends SelectClientProtocol {
   int _selectedIndex = 0;
   String _filterWord = '';
   String? _currentTypePerson;
-  late List<Cliente> _legalPerson;
-  late List<Cliente> _naturalPerson;
+  late List<Client> _legalPerson;
+  late List<Client> _naturalPerson;
 
   final String pageTitle;
   final Localization l10n;
@@ -79,7 +79,7 @@ class SelectClientViewModel extends SelectClientProtocol {
   }
 
   @override
-  void didTapClient(Cliente client) {
+  void didTapClient(Client client) {
     if (navClientFlow == NavClientFlow.clientDetail) {
       onDetailsSelected?.call(client);
     } else if (navClientFlow == NavClientFlow.clientEdit) {
@@ -106,8 +106,8 @@ class SelectClientViewModel extends SelectClientProtocol {
     );
   }
 
-  List<Cliente> get _filteredByNamePersonList {
-    final personList = <Cliente>[];
+  List<Client> get _filteredByNamePersonList {
+    final personList = <Client>[];
 
     if (_currentTypePerson == l10n.legalPersonLabel) {
       personList.addAll(_legalPerson);
@@ -116,7 +116,7 @@ class SelectClientViewModel extends SelectClientProtocol {
     }
 
     return personList.where((person) {
-      final personName = person.name ?? '';
+      final personName = person.name;
 
       return personName.accentRemoval().contains(_filterWord.accentRemoval());
     }).toList();

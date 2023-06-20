@@ -86,9 +86,10 @@
   "companyOpeningProcessTitle" : "Processo de abertura de empresa",
   "comeBackLabel": "Voltar",
   "unsuccessfulRequest":"Aconteceu um erro na requisição, tente novamente mais tarde!",
-  "invoicingTitle": "Faturamento",
+  "monthyInvoiceTitle": "Faturamento",
   "selectOrSearchClientMessage": "Selecione ou busque o cliente",
   "searchByNameInputHint" : "Pesquise aqui um cliente...",
+  "defaultSearchInputHint": "Pesquise aqui...",
   "informHereInputHint" : "Insira aqui",
   "notBilledLabel": "Não Faturados",
   "legalPersonLabel" : "Pessoa Jurídica",
@@ -116,7 +117,6 @@
   "deleteLabel" : "Excluir",
   "phoneInputTitle" : "Telefone",
   "addressInputTitle" : "Endereço",
-  "fantasyNameInputTitle" : "Nome fantasia",
   "editClientLabel" : "Editar cliente",
   "clientDetailsLabel" : "Detalhes do cliente",
 
@@ -133,6 +133,17 @@
       "name": {}
     }
   },
+  "invoiceDateSubtitleLabel": "{month} de {year}",
+  "@invoiceDateSubtitleLabel": {
+    "placeholders": {      
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
   "sendDocumentStarNewFormLabel" : "Iniciar nova abertura",
   "sendDocumentContinueFormLabel" : "Continuar de onde parei",
   "concludeLabel" : "Concluímos!",
@@ -145,6 +156,14 @@
   "invoiceRecentLabel" : "Nota fiscal mais recente",
   "invoiceErrorCreationMessage" : "Erro na criação da fatura",
   "invoiceErrorSolicitionMessage" : "Erro ao solicitar o faturamento.",
+  "invoiceCountTotalLabel": "Total de faturas({CountInvoice})",
+  "@invoiceCountTotalLabel": {
+    "placeholders": {      
+      "CountInvoice": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceInputTitle" : "Faturar",
   "invoiceEnableEditingLabel" : "Habilitar edição",
   "invoiceBlockEditingLabel" : "Bloquear edição",
@@ -375,6 +394,11 @@
   "serviceListingContinueInputTitle" : "Continuar",
   "serviceListingNotFoundServiceLabel" : "Não encontramos serviços realizados com esse cliente",
   "serviceListingNotFoundServiceInputHint" : "Você pode prosseguir mesmo na ausência de serviços",
+  "serviceTypeHealthInsuranceInputTitle": "Convênio",
+  "serviceTypeParticularInputTitle": "Particular",
+  "serviceTypeDutyInputTitle": "Plantão",
+  "serviceTypeOthersInputTitle": "Outros",
+  "serviceTypeSelectServiceLabel": "Selecione o tipo de serviço",
 
   "serviceListRecentLabel": "Mais recente",
   "serviceListLabel": "Lista de serviços",
@@ -480,17 +504,74 @@
   "registerCompanyAddressNumberInputError":"Preencha o número do endereço",
   "registerCompanyFinancialContactInputError":"Informe o nome de um contato financeiro",
   
-  
+  "invoiceTabAllTitle": "Todos",
+  "invoiceTabRequestedTitle": "Solicitado",
+  "invoiceTabSuccessTitle": "Faturado",
+  "invoiceTabErrorTitle": "Erro no faturamento",
+  "invoiceTabCanceledTitle": "Cancelado",
+  "emptyInvoiceListLabel": "Nenhuma fatura encontrada",
+    
   "registerCompanyRegisterInputTitle":"Cadastre seu cliente, clínica ou hospital",
   "registerCompanyTypeCnpjInputHint":"Digite o CNPJ",
-
   "registerCompanyConfirmDataTitle":"Confirme os dados",
   "registerCompanyActivityTitle":"Atividade",
   "registerCompanyAddressTitle":"Endereço",
+
+  "invoiceDetailsConfirmBillingLabel" : "Confirmar faturamento",
+  "invoiceDetailsQuestionAboutCancellationLabel" : "Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em contato com o nosso suporte.",
+  "invoiceDetailsConfirmInputTitle" : "Confirmar",
+  "invoiceDetailsAttentionLabel" : "Atenção",
+  "invoiceDetailsCancellationDaysLabel" : "O cancelamento só pode ser solicidado até o último dia do mês da emissão da nota fiscal.",
+  "invoiceDetailsOkInputTitle" : "Ok!",
+  "invoiceDetailsInvoiceCancelLabel" :"Cancelar Nota Fiscal",
+  "invoiceDetailsIWantInputTitle" : "Sim, desejo",
+  "invoiceDetailsIDontWantInputTitle" :"Não quero",
+  "alertInvoiceDetatilsSuccessBillingMessage" : "Fatura criada com sucess.",
+  "invoiceDetailsFinancialInfoLabel" : "Contato financeiro",
+  "invoiceDetailsSelectedServicesLabel" : "Serviços selecionados",
+  "invoiceDetailsInvoiceLabel" : "Detalhes da Nota Fiscal",
+  "invoiceDetailsHospitalLabel" : "Hospital",
+  "invoiceDetailsAmountLabel" : "Valor",
+  "invoiceDetailsIssueDateLabel" : "Data de emissão",
+  "invoiceDetailsBillingDateLabel" : "Data de faturamento",
+  "invoiceDetailsDescriptionLabel" : "Descrição",
+  "invoiceDetailsCancelSolicitationInputTitle" : "Cancelar solicitação",
+  "invoiceDetailsBillInputTitle" : "Faturar",
+  "invoiceDetailsDuplicateInputTitle" : "Duplicar fatura",
+
+
+
+
+  "defaultPdfLabel" : "PDF",
+  "defaultXmlLabel" : "XML",
+  "defaultResendLabel" : "Reenviar",
+
+
+
+
+
+
+
+
+
+
 
 
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",
-  "registerCompanyAlertClientCreatedMessage":"Cliente criado com sucesso!"
+  "alertRegisterCompanyAlertClientCreatedLabel":"Cliente criado com sucesso!",
+  "clientFlowEditDataInputTitle":"Editar informações",
+  "clientFlowfantasyNameInputLabel" : "Nome fantasia",
+  "clientFlowNewNameInputLabel":"Novo nome",
+  "clientFlowNewEmailInputTitle":"Novo email",
+  "clientFlowDefaultDescriptionFieldInputLabel":"Campo de descrição padrão",
+  "clientFlowInsertDescriptionInputLabel":"Insira uma descrição (Opcional)",
+  "clientFlowEditClientInputTitle" : "Editar cliente",
+  "clientFlowTotalCaractersIndicatorLabel":"{caracters}/{totalCaracters}",
+  "@clientFlowTotalCaractersIndicatorLabel":{
+    "placeholders": {"caracters":{}, "totalCaracters":{} }
+  }
+
+
   }

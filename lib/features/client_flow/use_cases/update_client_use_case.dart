@@ -1,12 +1,12 @@
 import '../../../api/routes/client_routes.dart';
+import '../../../models/client.dart';
 import '../../../models/server_error.dart';
-import '../../../shared/models/cliente_model.dart';
 
 typedef Failure = void Function(ServerError error);
 typedef Success = void Function(String allClients);
 
 abstract class UpdateClientUseCaseProtocol {
-  void execute({Cliente? client, String? id, Success? success, Failure? failure});
+  void execute({Client? client, int? id, Success? success, Failure? failure});
 }
 
 class UpdateClientUseCase extends UpdateClientUseCaseProtocol {
@@ -15,9 +15,9 @@ class UpdateClientUseCase extends UpdateClientUseCaseProtocol {
   UpdateClientUseCase({required this.routes});
 
   @override
-  void execute({String? id, Cliente? client, Success? success, Failure? failure}) {
+  void execute({int? id, Client? client, Success? success, Failure? failure}) {
     routes.updateClient(
-      request: client,
+      client: client,
       id: id,
       success: (result) {
         final clients = result.toString();

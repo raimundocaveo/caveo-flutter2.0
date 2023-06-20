@@ -1,13 +1,14 @@
 class Client {
   final int? id;
-  final String name;
+  String name;
   final String personKind;
   final String zipCode;
-  final String street;
-  final String number;
-  final String documentNumber;
-  final String financialEmail;
-  final String financialPhone;
+  String street;
+  String number;
+  String documentNumber;
+  String financialEmail;
+  String financialPhone;
+  String? description;
   final String? uf;
   final String? city;
   final String? opening;
@@ -29,6 +30,7 @@ class Client {
     required this.number,
     required this.financialEmail,
     required this.financialPhone,
+    this.description,
     this.id,
     this.uf,
     this.city,
@@ -48,6 +50,7 @@ class Client {
         opening = map['opening'],
         situation = map['situation'],
         personKind = map['personKind'],
+        description = map['description'],
         name = map['name'],
         commercialName = map['commercialName'],
         documentNumber = map['documentNumber'],
@@ -71,6 +74,7 @@ class Client {
       'opening': opening,
       'situation': situation,
       'personKind': personKind,
+      'description': description,
       'name': name,
       'commercialName': commercialName,
       'documentNumber': documentNumber,

@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 
+import '../../../../models/client.dart';
 import '../../../../shared/components/cliente_button.dart';
-import '../../../../shared/models/cliente_model.dart';
 import '../../../../support/placeholders/empty_placeholder.dart';
 import '../../../../support/utils/localize.dart';
 
 abstract class ClientListViewModelProtocol {
   int get length;
   bool get isEmptyList;
-  Cliente client(int index);
+  Client client(int index);
   String clientName(int index);
   String formattedDocument(int index);
 }
 
 class ClientListView<ViewModel extends ClientListViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
-  final Function(Cliente) onClientSelected;
+  final Function(Client client) onClientSelected;
 
   const ClientListView({super.key, required this.onClientSelected, required this.viewModel});
 
