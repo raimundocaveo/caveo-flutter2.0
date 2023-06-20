@@ -1,0 +1,25 @@
+import 'package:flutter/material.dart';
+
+import 'service_type_view.dart';
+
+abstract class ServiceTypeProtocol extends ServiceTypeViewModelProtocol {}
+
+class ServiceTypeViewController<ViewModel extends ServiceTypeProtocol> extends StatefulWidget {
+  final ViewModel viewModel;
+
+  const ServiceTypeViewController({super.key, required this.viewModel});
+  @override
+  State<StatefulWidget> createState() => _ServiceTypeViewControllerState();
+}
+
+class _ServiceTypeViewControllerState extends State<ServiceTypeViewController> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ServiceTypeView(viewModel: widget.viewModel);
+  }
+}
