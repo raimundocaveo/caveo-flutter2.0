@@ -531,23 +531,22 @@
   "invoiceDetailsBillInputTitle" : "Faturar",
   "invoiceDetailsDuplicateInputTitle" : "Duplicar fatura",
 
+  "invoiceStatusBilledLabel" : "Faturado", 
+  "invoiceStatusNotBilledLabel" : "Não faturado", 
+  "invoiceStatusBillingRequestedLabel" : "Faturamento solicitado", 
+  "invoiceStatusCancellationRequestedLabel" : "Cancelamento solicitado", 
+  "invoiceStatusCanceledLabel" : "Cancelado", 
+  "invoiceStatusErrorLabel" : "Erro", 
+  "invoiceStatusWaitingLabel" : "Aguardando Prefeitura", 
+  "invoiceStatusCanceledOperationLabel" : "Cancelamento realizado pelo usuário", 
+  "invoiceStatusCancellationOperationLabel" : "Cancelamento solicitado pelo usuário", 
+
 
 
 
   "defaultPdfLabel" : "PDF",
   "defaultXmlLabel" : "XML",
   "defaultResendLabel" : "Reenviar",
-
-
-
-
-
-
-
-
-
-
-
 
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",

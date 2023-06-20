@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../models/invoice_style.dart';
 import '../styles/app_colors.dart';
 import '../utils/constants.dart';
+import '../utils/localize.dart';
 
 enum InvoiceStatus {
   billed,
@@ -14,53 +15,57 @@ enum InvoiceStatus {
   error;
 
   String get statusLabel {
+    final l10n = Localize.instance.l10n;
+
     switch (this) {
       case InvoiceStatus.billed:
-        return 'Faturado';
+        return l10n.invoiceStatusBilledLabel;
       case InvoiceStatus.notBilled:
-        return 'Não faturado';
+        return l10n.invoiceStatusNotBilledLabel;
       case InvoiceStatus.billingRequested:
-        return 'Faturamento solicitado';
+        return l10n.invoiceStatusBillingRequestedLabel;
       case InvoiceStatus.cancellationRequested:
-        return 'Cancelamento solicitado';
+        return l10n.invoiceStatusCancellationRequestedLabel;
       case InvoiceStatus.canceled:
-        return 'Cancelado';
+        return l10n.invoiceStatusCanceledLabel;
       case InvoiceStatus.error:
-        return 'Erro';
+        return l10n.invoiceStatusErrorLabel;
     }
   }
 
   InvoiceStyle get style {
+    final l10n = Localize.instance.l10n;
+
     switch (this) {
       case InvoiceStatus.billed:
         return InvoiceStyle(
           listingIconPath: Constants.icSuccessInvoicingPath,
           icon: FontAwesomeIcons.solidCircleCheck,
-          color: const Color(0xFF12C869),
+          color: AppColors.green,
         );
 
       case InvoiceStatus.billingRequested:
         return InvoiceStyle(
           listingIconPath: Constants.icRequestedPath,
           icon: FontAwesomeIcons.solidClock,
-          color: const Color(0xFFFFBB00),
-          statusLabel: 'Aguardando Prefeitura',
+          color: AppColors.yellow,
+          statusLabel: l10n.invoiceStatusWaitingLabel,
         );
 
       case InvoiceStatus.canceled:
         return InvoiceStyle(
           listingIconPath: Constants.icCanceledPath,
           icon: Icons.remove_circle,
-          color: const Color(0xFF39404A),
-          statusLabel: 'Cancelamento realizado pelo usuário',
+          color: AppColors.darkGrey04,
+          statusLabel: l10n.invoiceStatusCanceledOperationLabel,
         );
 
       case InvoiceStatus.cancellationRequested:
         return InvoiceStyle(
           listingIconPath: Constants.icCanceledPath,
           icon: Icons.remove_circle,
-          color: const Color(0xFF39404A),
-          statusLabel: 'Cancelamento realizado pelo usuário',
+          color: AppColors.darkGrey04,
+          statusLabel: l10n.invoiceStatusCancellationOperationLabel,
         );
 
       case InvoiceStatus.notBilled:
