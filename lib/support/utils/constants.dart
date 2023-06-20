@@ -149,6 +149,10 @@ class Constants {
   static const String icLocalPath = '$_svgImagesPath/ic_local.svg';
   static const String icCompanyActivityPath = '$_svgImagesPath/ic_company_activity.svg';
   static const String icSheet = '$_svgImagesPath/ic_sheet.svg';
+  static const String icRequestedPath = '$_svgImagesPath/ic_requested.svg';
+  static const String icCanceledPath = '$_svgImagesPath/ic_canceled.svg';
+  static const String icSuccessInvoicingPath = '$_svgImagesPath/ic_success_invoicing.svg';
+  static const String icErrorInvoicingPath = '$_svgImagesPath/ic_error_invoicing.svg';
 
   static const String icServiceOthers = '$_svgImagesPath/ic_others.svg';
   static const String icServiceParticular = '$_svgImagesPath/ic_particular.svg';
@@ -179,4 +183,14 @@ class Constants {
   static const String phoneType = 'telefone';
   static const String documentType = 'cpf';
   static const String imageHelperType = 'image_helper';
+
+  //INVOICES STATUS
+  static const String invoiceStatusSuccess = 'FATURADO';
+  static const String invoiceStatusNotInvoice = 'NAO_FATURADO';
+  static const String invoiceStatusBillingRequested = 'FATURAMENTO_SOLICITADO';
+  static const String invoiceStatusRequestedCancel = 'CANCELAMENTO_SOLICITADO';
+  static const String invoiceStatusCancel = 'CANCELADO';
+  static const String invoiceStatusErrorInvoice = 'ERROR_FATURAMENTO';
+  static const String invoiceStatusErrorCancel = 'ERROR_CANCELAMENTO';
+  static const String invoiceStatusError = 'ERROR';
 }

@@ -5,9 +5,9 @@ import '../styles/app_fonts.dart';
 
 class TextPlaceholder extends StatelessWidget {
   final String title;
-  final String message;
+  final String? message;
 
-  const TextPlaceholder({super.key, required this.title, required this.message});
+  const TextPlaceholder({super.key, required this.title, this.message});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class TextPlaceholder extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         Text(
-          message,
+          message ?? '',
           textAlign: TextAlign.center,
           style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
         ),

@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/fatura_model.dart';
-import '../../../shared/screens/faturas/fatura_list.dart';
 import '../../../shared/screens/forms/fatura/fatura_review.dart';
 import '../../../shared/screens/forms/fatura/faturar_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../invoice_factory.dart';
+import '../models/monthly_invoice_range.dart';
 import 'invoice_list_view.dart';
 
 abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
@@ -17,7 +18,7 @@ abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
   void Function(Fatura invoice)? onTapRecentInvoice;
   void Function(String error)? onFailure;
   void Function(String error)? onFailureGetMonthlyInvoices;
-  void Function(Map<String, dynamic> args)? onTapInvoiceItem;
+  void Function(MonthlyInvoiceRange monthRange)? onTapInvoiceItem;
 }
 
 class InvoiceListViewControlle<ViewModel extends InvoiceListProtocol> extends StatefulWidget {
@@ -75,11 +76,23 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       Navigator.pop(context);
     };
 
-    widget.viewModel.onTapInvoiceItem = (arguments) {
+    widget.viewModel.onTapInvoiceItem = (monthRange) {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => FaturaList(filterParams: arguments),
+          builder: (_) => InvoiceFactory.monthlyInvoices(monthRange: monthRange),
+        ),
+      );
+    };
+
+    widget.viewModel.onTapRecentInvoice = (Fatura invoice) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => FaturaReview(
+            fatura: invoice,
+            enableSubmit: false,
+          ),
         ),
       );
     };

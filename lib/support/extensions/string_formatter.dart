@@ -1,5 +1,7 @@
 import 'package:intl/intl.dart';
 
+import 'date_time_formatter.dart';
+
 extension StringFormatter on String {
   String capitalized() {
     return replaceFirst(this[0], this[0].toUpperCase());
@@ -10,6 +12,19 @@ extension StringFormatter on String {
     final formatter = DateFormat('dd/MM/yyyy', 'pt_BR');
 
     return formatter.format(dateTime);
+  }
+
+  String monthFromDateFormatted() {
+    final dateTime = DateTime.parse(this);
+    final month = dateTime.monthName();
+
+    return month;
+  }
+
+  String yearFromDateFormatted() {
+    final dateTime = DateTime.parse(this);
+
+    return dateTime.year.toString();
   }
 
   String accentRemoval() {
