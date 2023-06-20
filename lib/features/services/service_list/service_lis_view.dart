@@ -32,6 +32,15 @@ class ServiceListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
       title: viewModel.l10n.homeViewServicesLabel,
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: FloatingActionButton(
+          backgroundColor: Theme.of(context).primaryColor,
+          onPressed: viewModel.didTapServiceType,
+          child: const Icon(Icons.add),
+        ),
+      ),
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -49,23 +58,10 @@ class ServiceListView extends StatelessWidget {
                   style: AppFonts.golosTextMedium(14, AppColors.grey),
                 ),
               ),
-              Expanded(
-                flex: 10,
-                child: _listOfServiceWidget(),
-              ),
-              const Spacer(),
+              Expanded(child: _listOfServiceWidget()),
             ],
           );
         },
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: FloatingActionButton(
-          backgroundColor: Theme.of(context).primaryColor,
-          onPressed: viewModel.didTapServiceType,
-          child: const Icon(Icons.add),
-        ),
       ),
     );
   }
@@ -108,7 +104,7 @@ class ServiceListView extends StatelessWidget {
     return ListView.builder(
       itemCount: viewModel.serviceViewModels.length,
       itemBuilder: _serviceItemBuilder,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.only(left: 16, right: 16, bottom: 80),
     );
   }
 
