@@ -565,7 +565,7 @@
   "bankDataTitle":"Dados Bancários",
   "bankDataSelectBankInputTitle":"Selecione seu Banco",
   "bankDataSavedBankDataMessage":"Dados salvos com sucesso",
-  "bankDataAgencyNumberInputError":"Insira o número da agênccia",
+  "bankDataAgencyNumberInputError":"Insira o número da agência",
   "bankDataAccountNumberInputError":"Insira o número da conta",
   "bankDataAccountExampleInputLabel" : "Ex. 1181-9",
   "bankDataUpdateInputTitle":"Atualizar"
