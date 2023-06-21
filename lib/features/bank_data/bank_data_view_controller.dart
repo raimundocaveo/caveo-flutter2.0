@@ -4,6 +4,7 @@ import '../../support/components/custom_snack_bar.dart';
 import '../../support/extensions/dialog_extension.dart';
 import '../../support/extensions/snack_bar_extension.dart';
 import '../../support/utils/localize.dart';
+import '../select_bank/di/select_bank_factory.dart';
 import 'bank_data_view.dart';
 
 abstract class BankDataProtocol extends BankDataViewModelProtocol {
@@ -48,7 +49,8 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
         headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
-    //TODO: Implementar a navegação para a próxima tela na feature posterior
-    widget.viewModel.onTapSelectBank = () {};
+    widget.viewModel.onTapSelectBank = () {
+      Navigator.pushNamed(context, SelectBankFactory.route);
+    };
   }
 }

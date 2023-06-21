@@ -27,6 +27,7 @@ import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
 import '../../features/register_person/di/register_person_factory.dart';
 import '../../features/renewal_subscription/renewal_subscription_factory.dart';
+import '../../features/select_bank/di/select_bank_factory.dart';
 import '../../features/session/session_factory.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/subscription/subscription_factory.dart';
@@ -245,6 +246,9 @@ class MobileRouter {
     },
     //Bank Data
     BankDataFactory.route: (_) => BankDataFactory.bankData(),
+
+    //Select Bank
+    SelectBankFactory.route: (_) => SelectBankFactory.selectBank(),
   };
 
   static void redirectToAuthentication() {

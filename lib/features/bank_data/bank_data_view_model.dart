@@ -58,9 +58,10 @@ class BankDataViewModel extends BankDataProtocol {
     _changeDataStatus();
   }
 
-  //TODO: Implementar a navegação para a próxima tela na feature posterior
   @override
-  void didTapSelectBank() {}
+  void didTapSelectBank() {
+    onTapSelectBank?.call();
+  }
 
   @override
   void loadContent() {

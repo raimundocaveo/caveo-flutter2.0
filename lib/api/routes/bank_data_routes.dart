@@ -5,6 +5,7 @@ import '../setup/endpoint.dart';
 abstract class BankDataRoutesProtocol {
   void getBankData({Success? success, Failure? failure});
   void getDataBank({Success? success, Failure? failure});
+  void getAllBanks({Success? success, Failure? failure});
   void saveBankData({required BankData bankData, required int id, Success? success, Failure? failure});
 }
 
@@ -40,6 +41,17 @@ class BankDataRoutes extends BankDataRoutesProtocol {
       version: 'v2',
       path: '/dados-bancarios/$id',
       data: bankData.toMap(),
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getAllBanks({Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v2',
+      path: 'ferramentas/agencias-bancarias',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
