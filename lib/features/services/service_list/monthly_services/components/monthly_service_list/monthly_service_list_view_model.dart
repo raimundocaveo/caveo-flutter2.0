@@ -1,5 +1,5 @@
-import '../../../../../shared/models/servico_model.dart';
-import 'monthly_services_list.dart';
+import '../../../../../../shared/models/servico_model.dart';
+import 'monthly_service_list.dart';
 
 class MonthlyServiceListViewModel extends MonthlyServiceListViewModelProtocol {
   final List<Servico> services;

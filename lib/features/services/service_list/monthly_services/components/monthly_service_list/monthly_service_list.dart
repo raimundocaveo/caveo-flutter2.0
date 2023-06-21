@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../shared/models/servico_model.dart';
-import '../../../../../support/components/search_text_input.dart';
-import '../../../../../support/placeholders/text_placeholder.dart';
-import '../../../../../support/styles/app_colors.dart';
-import '../../../../../support/styles/app_fonts.dart';
-import '../../../../../support/utils/localize.dart';
+import '../../../../../../shared/models/servico_model.dart';
+import '../../../../../../support/components/search_text_input.dart';
+import '../../../../../../support/placeholders/text_placeholder.dart';
+import '../../../../../../support/styles/app_colors.dart';
+import '../../../../../../support/styles/app_fonts.dart';
+import '../../../../../../support/utils/localize.dart';
+import '../monthly_service_item.dart';
 
 abstract class MonthlyServiceListViewModelProtocol with ChangeNotifier {
   List<Servico> get displayedServices;
@@ -54,7 +55,7 @@ class MonthlyServiceList extends StatelessWidget {
                   (_, index) {
                     return Container(
                       margin: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(viewModel.displayedServices[index].status.toString()),
+                      child: MonthlyServiceItem(service: viewModel.displayedServices[index]),
                     );
                   },
                   childCount: viewModel.displayedServices.length,

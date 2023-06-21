@@ -5,7 +5,7 @@ import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/localize.dart';
-import 'components/monthly_services_list.dart';
+import 'components/monthly_service_list/monthly_service_list.dart';
 
 abstract class MonthlyServicesViewModelProtocol with ChangeNotifier {
   List<(String, MonthlyServiceListViewModelProtocol)> get tabs;

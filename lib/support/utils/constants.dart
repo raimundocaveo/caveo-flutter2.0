@@ -85,6 +85,7 @@ class Constants {
   static const String icRedClosePath = '$_svgImagesPath/ic_red_close.svg';
   static const String icOutlinedSheetPath = '$_svgImagesPath/outlined_sheet.svg';
   static const String icClockPath = '$_svgImagesPath/ic_clock.svg';
+  static const String icClockFilledPath = '$_svgImagesPath/ic_clock_filled.svg';
   static const String icArrowUpPath = '$_svgImagesPath/ic_arrow_up.svg';
   static const String icArrowDownPath = '$_svgImagesPath/ic_arrow_down.svg';
   static const String icImageThumbPath = '$_svgImagesPath/ic_image_thumb.svg';
