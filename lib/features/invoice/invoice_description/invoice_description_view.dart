@@ -15,6 +15,7 @@ abstract class InvoiceDescriptionViewModelProtocol with ChangeNotifier {
   String get invoiceAmount;
   String get invoiceDescription;
   String get descriptionCounter;
+  String? get errorText;
   bool get isDisabledButton;
 
   void didTapNextStep();
@@ -64,6 +65,7 @@ class InvoiceDescriptionView extends StatelessWidget {
                 const SizedBox(height: 8),
                 DefaultTextArea(
                   initialValue: viewModel.invoiceDescription,
+                  errorText: viewModel.errorText,
                   onChanged: viewModel.updateDescription,
                   hintText: l10n.invoiceDescriptionWriteHereInputHint,
                   counterText: viewModel.descriptionCounter,

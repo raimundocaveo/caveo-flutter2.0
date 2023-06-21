@@ -541,12 +541,10 @@
   "invoiceStatusCanceledOperationLabel" : "Cancelamento realizado pelo usuário", 
   "invoiceStatusCancellationOperationLabel" : "Cancelamento solicitado pelo usuário", 
 
-
-
-
   "defaultPdfLabel" : "PDF",
   "defaultXmlLabel" : "XML",
   "defaultResendLabel" : "Reenviar",
+  "defaultCharacterLimitationInputError" : "Limite de caracteres excedido",
 
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",

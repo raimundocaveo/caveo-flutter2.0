@@ -100,9 +100,12 @@ class InvoiceFactory {
 
   static StatefulWidget invoiceDescription({required Invoice invoice}) {
     final clientRoutes = ClientRoutes();
+    final l10n = Localize.instance.l10n;
+
     final updateClientUseCase = UpdateClientUseCase(routes: clientRoutes);
 
     final viewModel = InvoiceDescriptionViewModel(
+      l10n: l10n,
       invoice: invoice,
       updateClientUseCase: updateClientUseCase,
     );
