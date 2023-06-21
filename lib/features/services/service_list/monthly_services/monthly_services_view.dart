@@ -39,7 +39,7 @@ class MonthlyServicesView extends StatelessWidget {
         children: [
           const SizedBox(height: 32),
           TabBar(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 4),
             isScrollable: true,
             labelColor: AppColors.blue01,
             labelPadding: const EdgeInsets.symmetric(horizontal: 20),
