@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
@@ -239,6 +240,8 @@ class MobileRouter {
 
       return RegisterCompanyFactory.registerCompany(registerArguments: registerArguments);
     },
+    //Bank Data
+    BankDataFactory.route: (_) => BankDataFactory.bankData(),
   };
 
   static void redirectToAuthentication() {
