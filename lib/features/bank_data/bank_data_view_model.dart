@@ -122,6 +122,7 @@ class BankDataViewModel extends BankDataProtocol {
         bankdata: bankData,
         success: () {
           _getBank();
+          _isChangeData = false;
           onSaveBankData?.call();
         },
         failure: (error) {
