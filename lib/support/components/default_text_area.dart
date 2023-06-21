@@ -6,6 +6,7 @@ import '../styles/app_fonts.dart';
 class DefaultTextArea extends StatelessWidget {
   final String hintText;
   final String? counterText;
+  final String? errorText;
   final String initialValue;
   final double radius;
   final Function(String value)? onChanged;
@@ -14,6 +15,7 @@ class DefaultTextArea extends StatelessWidget {
     super.key,
     this.radius = 8,
     this.counterText,
+    this.errorText,
     required this.initialValue,
     required this.onChanged,
     required this.hintText,
@@ -31,6 +33,7 @@ class DefaultTextArea extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         counterText: counterText,
+        errorText: errorText,
         counterStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey),
         hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey),
         enabledBorder: OutlineInputBorder(

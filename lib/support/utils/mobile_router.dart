@@ -15,6 +15,7 @@ import '../../features/home/home_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
 import '../../features/invoice/models/args_invoice_date.dart';
+import '../../features/invoice/models/monthly_invoice_range.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
@@ -37,7 +38,7 @@ import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
 import '../../models/client.dart';
-import '../../shared/models/fatura_model.dart';
+import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
@@ -126,27 +127,33 @@ class MobileRouter {
       return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: args);
     },
     InvoiceFactory.serviceListingRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
 
       return InvoiceFactory.serviceListing(invoice: invoice);
     },
 
     InvoiceFactory.invoiceAmountRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
 
       return InvoiceFactory.invoiceAmount(invoice: invoice);
     },
 
     InvoiceFactory.invoiceDescriptionRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
 
       return InvoiceFactory.invoiceDescription(invoice: invoice);
     },
 
     InvoiceFactory.invoiceDetailsRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
 
       return InvoiceFactory.invoiceDetails(invoice: invoice);
+    },
+
+    InvoiceFactory.monthlyInvoicesRoute: (context) {
+      final dateRange = ModalRoute.of(context)?.settings.arguments as MonthlyInvoiceRange;
+
+      return InvoiceFactory.monthlyInvoices(monthRange: dateRange);
     },
 
     InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),

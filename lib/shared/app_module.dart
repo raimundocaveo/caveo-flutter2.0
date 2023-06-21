@@ -10,8 +10,6 @@ import 'services/auth_service.dart';
 import 'services/bank_data_service.dart';
 import 'services/bank_service.dart';
 import 'services/cliente_service.dart';
-import 'services/empresa_service.dart';
-import 'services/fatura_service.dart';
 import 'services/ferramenta_service.dart';
 import 'services/forma_recebimento_service.dart';
 import 'services/meio_pagamento_service.dart';
@@ -63,10 +61,6 @@ class AppModule extends StatelessWidget {
         }),
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
-          return EmpresaService(client: client);
-        }),
-        ChangeNotifierProvider(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
           return SubtipoService(client: client);
         }),
         ChangeNotifierProvider(create: (context) {
@@ -81,14 +75,6 @@ class AppModule extends StatelessWidget {
           final client = Provider.of<ApiClient>(context, listen: false);
           return FerramentaService(client: client);
         }),
-        ChangeNotifierProvider(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
-          return FaturaService(client: client);
-        }),
-        // ChangeNotifierProvider(create: (context) {
-        //   final client = Provider.of<ApiClient>(context, listen: false);
-        //   return AnalyticsService(client: client);
-        // }),
       ],
       child: const CaveoApp(),
     );

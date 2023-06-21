@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
+import '../../../../../support/utils/localize.dart';
 import '../../../../../support/utils/svg_viewer.dart';
 
 class MonthlyInvoiceItem extends StatelessWidget {
@@ -9,7 +10,7 @@ class MonthlyInvoiceItem extends StatelessWidget {
   final String title;
   final String date;
   final String value;
-  final String jobLabel;
+  final int serviceCount;
 
   final void Function() onTap;
 
@@ -19,12 +20,13 @@ class MonthlyInvoiceItem extends StatelessWidget {
     required this.title,
     required this.date,
     required this.value,
-    required this.jobLabel,
+    required this.serviceCount,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
     return InkWell(
       onTap: onTap,
       child: Container(
@@ -75,7 +77,7 @@ class MonthlyInvoiceItem extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    jobLabel,
+                    l10n.serviceCountLabel(serviceCount),
                     style: AppFonts.golosTextMedium(12, AppColors.lightGrey04),
                   ),
                 ],
