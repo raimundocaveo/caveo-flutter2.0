@@ -7,8 +7,14 @@ class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
   MonthlyServicesViewModel({required this.dateRange});
 
   @override
-  String get startDate => dateRange.firstDay;
+  bool get isLoading => false;
 
   @override
-  String get endDate => dateRange.lastDay;
+  List<(String, String)> get tabs {
+    return [
+      ('tab1', 'content1'),
+      ('tab2', 'content2'),
+      ('tab3', 'content3'),
+    ];
+  }
 }

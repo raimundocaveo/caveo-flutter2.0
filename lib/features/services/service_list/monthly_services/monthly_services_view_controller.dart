@@ -10,9 +10,20 @@ class MonthlyServices extends StatefulWidget {
   State<StatefulWidget> createState() => _MonthlyServices();
 }
 
-class _MonthlyServices extends State<MonthlyServices> {
+class _MonthlyServices extends State<MonthlyServices> with TickerProviderStateMixin {
+  late final TabController _tabController;
   @override
   Widget build(BuildContext context) {
-    return MonthlyServicesView(viewModel: widget.viewModel);
+    _tabController = TabController(length: 3, vsync: this);
+    return MonthlyServicesView(
+      viewModel: widget.viewModel,
+      tabController: _tabController,
+    );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _tabController.dispose();
   }
 }

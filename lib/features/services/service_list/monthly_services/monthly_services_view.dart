@@ -1,16 +1,65 @@
 import 'package:flutter/material.dart';
 
-abstract class MonthlyServicesViewModelProtocol {
-  String get startDate;
-  String get endDate;
+import '../../../../support/components/default_new_scaffold.dart';
+import '../../../../support/placeholders/loading_placeholder.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
+
+abstract class MonthlyServicesViewModelProtocol with ChangeNotifier {
+  List<(String, String)> get tabs;
+
+  bool get isLoading;
 }
 
 class MonthlyServicesView extends StatelessWidget {
+  final TabController tabController;
   final MonthlyServicesViewModelProtocol viewModel;
-  const MonthlyServicesView({super.key, required this.viewModel});
+  const MonthlyServicesView({super.key, required this.tabController, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
-    return Text('${viewModel.endDate}\n${viewModel.endDate}');
+    return DefaultNewScaffold(
+      title: 'Servicos',
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(top: 12.0),
+        child: FloatingActionButton(
+          backgroundColor: Theme.of(context).primaryColor,
+          onPressed: () {
+            // TODO: FAB tap
+          },
+          child: const Icon(Icons.add),
+        ),
+      ),
+      body: Column(
+        children: [
+          const SizedBox(height: 32),
+          TabBar(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            isScrollable: true,
+            labelColor: AppColors.blue01,
+            indicatorColor: AppColors.baseBlue01,
+            labelStyle: AppFonts.golosTextBold(14, AppColors.blue01),
+            unselectedLabelColor: AppColors.lightGrey,
+            unselectedLabelStyle: AppFonts.golosTextMedium(14, AppColors.lightGrey),
+            controller: tabController,
+            tabs: viewModel.tabs.map((e) => Text(e.$1)).toList(),
+          ),
+          const SizedBox(height: 32),
+          Expanded(
+            child: AnimatedBuilder(
+              animation: viewModel,
+              builder: ((_, __) {
+                if (viewModel.isLoading) return const LoadingPlaceholder();
+                return TabBarView(
+                  controller: tabController,
+                  children: viewModel.tabs.map((e) => Text(e.$2)).toList(),
+                );
+              }),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
