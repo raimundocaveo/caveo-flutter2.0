@@ -46,7 +46,7 @@ class MonthlyServiceList extends StatelessWidget {
             builder: ((_, __) {
               if (viewModel.displayedServices.isEmpty) {
                 return SliverFillRemaining(
-                  child: TextPlaceholder(title: l10n.emptyInvoiceListLabel),
+                  child: TextPlaceholder(title: l10n.emptyServiceListLabel),
                 );
               }
 

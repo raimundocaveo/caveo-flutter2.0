@@ -1,3 +1,5 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import '../../../../models/date_range.dart';
 import '../../../../shared/models/servico_model.dart';
 import '../../use_cases/get_services_by_date_range_use_case.dart';
@@ -6,12 +8,14 @@ import 'components/monthly_service_list/monthly_service_list_view_model.dart';
 import 'monthly_services_view.dart';
 
 class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
+  final Localization l10n;
   bool _isLoading = true;
   final DateRange dateRange;
   final GetServicesByDateRangeUseCaseProtocol getServices;
   List<Servico> _services = List.empty(growable: true);
 
   MonthlyServicesViewModel({
+    required this.l10n,
     required this.dateRange,
     required this.getServices,
   });
@@ -22,15 +26,15 @@ class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
   @override
   List<(String, MonthlyServiceListViewModelProtocol)> get tabs {
     final allServicesTab = (
-      'Todos',
+      l10n.allServiceTabLabel,
       MonthlyServiceListViewModel(services: _services),
     );
     final billedServicesTab = (
-      'Faturado',
+      l10n.billedServiceTabLabel,
       MonthlyServiceListViewModel(services: _billedServices()),
     );
     final unbilledServicesTab = (
-      'Não Faturado',
+      l10n.unbilledServiceTabLabel,
       MonthlyServiceListViewModel(services: _unbilledServices()),
     );
 

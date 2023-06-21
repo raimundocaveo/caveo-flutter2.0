@@ -520,7 +520,10 @@
   "@clientFlowTotalCaractersIndicatorLabel":{
     "placeholders": {"caracters":{}, "totalCaracters":{} }
   },
-
+  "allServiceTabLabel": "Todos",
+  "billedServiceTabLabel": "Faturado",
+  "unbilledServiceTabLabel": "Não faturado",
+  "emptyServiceListLabel": "Nenhum serviço encontrado",
   "totalOfServicesLabel": "Total de serviços ({count})",
   "@totalOfServicesLabel": {
     "placeholders": {

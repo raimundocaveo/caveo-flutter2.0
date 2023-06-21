@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../api/routes/services_routes.dart';
 import '../../../models/date_range.dart';
+import '../../../support/utils/localize.dart';
 import '../service_list/monthly_services/monthly_services_view_controller.dart';
 import '../service_list/monthly_services/monthly_services_view_model.dart';
 import '../service_type/service_type_view_controller.dart';
@@ -20,10 +21,12 @@ class ServiceFactory {
   }
 
   static StatefulWidget monthlyServices(DateRange dateRange) {
+    final l10n = Localize.instance.l10n;
     final routes = ServicesRoutes();
     final getServices = GetServicesByDateRangeUseCase(routes: routes);
 
     final viewModel = MonthlyServicesViewModel(
+      l10n: l10n,
       dateRange: dateRange,
       getServices: getServices,
     );

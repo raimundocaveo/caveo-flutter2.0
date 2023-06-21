@@ -25,6 +25,7 @@ class MonthlyServiceListViewModel extends MonthlyServiceListViewModelProtocol {
 
   void _filterServices(String searchText) {
     final text = searchText.toLowerCase().accentRemoval();
+
     _displayedServices = services.where((service) {
       final client = service.cliente?.name.toLowerCase().accentRemoval() ?? '';
       final type = service.tipo?.description?.toLowerCase().accentRemoval() ?? '';
