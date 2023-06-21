@@ -8,6 +8,7 @@ import '../../api/routes/profile_routes.dart';
 import '../../api/routes/services_routes.dart';
 import '../../shared/models/fatura_model.dart';
 import '../../support/utils/constants.dart';
+import '../../support/utils/localize.dart';
 import '../client_flow/use_cases/update_client_use_case.dart';
 import '../menu/use_cases/stop_billing_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
@@ -17,12 +18,20 @@ import 'invoice_amount/invoice_amount_view_controller.dart';
 import 'invoice_amount/invoice_amount_view_model.dart';
 import 'invoice_description/invoice_description_view_controller.dart';
 import 'invoice_description/invoice_description_view_model.dart';
+import 'invoice_details/invoice_details_view_controller.dart';
+import 'invoice_details/invoice_details_view_model.dart';
 import 'invoice_list/invoice_list_view_controller.dart';
 import 'invoice_list/invoice_list_view_model.dart';
+import 'invoice_list/montlhy_invoices/monthly_invoices_view_controller.dart';
+import 'invoice_list/montlhy_invoices/monthly_invoices_view_model.dart';
 import 'models/args_invoice_date.dart';
+import 'models/monthly_invoice_range.dart';
 import 'service_listing/service_listing_view_controller.dart';
 import 'service_listing/service_listing_view_model.dart';
+import 'use_cases/create_invoice_use_case.dart';
+import 'use_cases/delete_invoice_use_case.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';
+import 'use_cases/get_invoices_use_case.dart';
 import 'use_cases/get_recent_invoices_use_case.dart';
 import 'use_cases/get_services_use_case.dart';
 
@@ -31,6 +40,7 @@ class InvoiceFactory {
   static const String serviceListingRoute = '/service_listing';
   static const String invoiceAmountRoute = '/invoice_amount';
   static const String invoiceDescriptionRoute = '/invoice_desciption';
+  static const String invoiceDetailsRoute = '/invoice_details';
 
   static StatefulWidget selectBillingDate({required ArgumentsInvoiceDate argumentsInvoiceDate}) {
     final viewModel = InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
@@ -73,6 +83,20 @@ class InvoiceFactory {
     return InvoiceAmountViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
+  static StatefulWidget monthlyInvoices({required MonthlyInvoiceRange monthRange}) {
+    final l10n = Localize.instance.l10n;
+    final routes = InvoicesRoutes();
+    final getInvoicesUseCase = GetInvoicesUseCase(routes: routes);
+    final viewModel = MonthlyInvoicesViewModel(
+      monthRange: monthRange,
+      getInvoicesUseCase: getInvoicesUseCase,
+      l10n: l10n,
+    );
+    return MonthlyInvoicesViewController(
+      viewModel: viewModel,
+    );
+  }
+
   static StatefulWidget invoiceDescription({required Fatura invoice}) {
     final clientRoutes = ClientRoutes();
     final updateClientUseCase = UpdateClientUseCase(routes: clientRoutes);
@@ -83,5 +107,22 @@ class InvoiceFactory {
     );
 
     return InvoiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+  }
+
+  static StatefulWidget invoiceDetails({required Fatura invoice}) {
+    final l10n = Localize.instance.l10n;
+    final invoiceRoutes = InvoicesRoutes();
+    final scrollController = ScrollController();
+    final createInvoiceUseCase = CreateInvoiceUseCase(routes: invoiceRoutes);
+    final deleteInvoiceUseCase = DeleteInvoiceUseCase(routes: invoiceRoutes);
+    final viewModel = InvoiceDetailsViewModel(
+      l10n: l10n,
+      invoice: invoice,
+      scrollController: scrollController,
+      deleteInvoiceUseCase: deleteInvoiceUseCase,
+      createInvoiceUseCase: createInvoiceUseCase,
+    );
+
+    return InvoiceDetailsViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

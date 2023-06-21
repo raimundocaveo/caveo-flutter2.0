@@ -5,6 +5,7 @@ import '../../menu/use_cases/stop_billing_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../components/invoice_item_view_model.dart';
 import '../models/monthly_invoice.dart';
+import '../models/monthly_invoice_range.dart';
 import '../use_cases/get_invoices_by_month_use_case.dart';
 import '../use_cases/get_recent_invoices_use_case.dart';
 import 'invoice_list_view_controller.dart';
@@ -38,7 +39,10 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   @override
   List<InvoiceItemViewModel> get invoiceViewModels {
     final viewModels = _monthlyInvoices?.map((invoice) {
-      return InvoiceItemViewModel(monthlyInvoices: invoice);
+      return InvoiceItemViewModel(
+        monthlyInvoices: invoice,
+        onTapInvoiceItem: didTapInvoiceItem,
+      );
     }).toList();
 
     return viewModels ?? [];
@@ -87,8 +91,8 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   }
 
   @override
-  void didTapInvoiceItem(Map<String, dynamic> args) {
-    onTapInvoiceItem?.call(args);
+  void didTapInvoiceItem(MonthlyInvoiceRange monthRange) {
+    onTapInvoiceItem?.call(monthRange);
   }
 
   @override

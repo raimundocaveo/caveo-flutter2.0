@@ -63,6 +63,7 @@ class Constants {
   static const String imgDoctorAndPhonePath = '$_svgImagesPath/img_doctor_and_phone.svg';
   static const String imgDoctorPath = '$_svgImagesPath/medico.svg';
   static const String imgNotificationPath = '$_svgImagesPath/img_notification.svg';
+  static const String imgHandDocumentPath = '$_svgImagesPath/img_hand_document.svg';
 
   static const String imgStatusPaymentPath = '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmptyListPath = 'assets/servico-empty.png';
@@ -80,6 +81,7 @@ class Constants {
   static const String icClonePath = '$_svgImagesPath/ic_clone.svg';
   static const String icPdfPath = '$_pngImagesPath/ic_pdf.png';
   static const String icXmlPath = '$_pngImagesPath/ic_xml.png';
+  static const String icResendPath = '$_pngImagesPath/ic_resend.png';
   static const String icUserPlaceholderPath = '$_svgImagesPath/ic_user.svg';
   static const String icLockerPath = '$_svgImagesPath/ic_locker.svg';
   static const String icRedClosePath = '$_svgImagesPath/ic_red_close.svg';
@@ -149,6 +151,10 @@ class Constants {
   static const String icLocalPath = '$_svgImagesPath/ic_local.svg';
   static const String icCompanyActivityPath = '$_svgImagesPath/ic_company_activity.svg';
   static const String icSheet = '$_svgImagesPath/ic_sheet.svg';
+  static const String icRequestedPath = '$_svgImagesPath/ic_requested.svg';
+  static const String icCanceledPath = '$_svgImagesPath/ic_canceled.svg';
+  static const String icSuccessInvoicingPath = '$_svgImagesPath/ic_success_invoicing.svg';
+  static const String icErrorInvoicingPath = '$_svgImagesPath/ic_error_invoicing.svg';
 
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';
@@ -174,4 +180,14 @@ class Constants {
   static const String phoneType = 'telefone';
   static const String documentType = 'cpf';
   static const String imageHelperType = 'image_helper';
+
+  //INVOICES STATUS
+  static const String invoiceStatusSuccess = 'FATURADO';
+  static const String invoiceStatusNotInvoice = 'NAO_FATURADO';
+  static const String invoiceStatusBillingRequested = 'FATURAMENTO_SOLICITADO';
+  static const String invoiceStatusRequestedCancel = 'CANCELAMENTO_SOLICITADO';
+  static const String invoiceStatusCancel = 'CANCELADO';
+  static const String invoiceStatusErrorInvoice = 'ERROR_FATURAMENTO';
+  static const String invoiceStatusErrorCancel = 'ERROR_CANCELAMENTO';
+  static const String invoiceStatusError = 'ERROR';
 }

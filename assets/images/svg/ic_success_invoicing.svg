@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <g id="icon_faturadas" transform="translate(-22 -207)">
+    <rect id="Retângulo_243" data-name="Retângulo 243" width="32" height="32" rx="4" transform="translate(22 207)" fill="#59be72"/>
+    <path id="check" d="M20,4.286a.976.976,0,0,1,1.38,1.38l-8.783,8.783a.976.976,0,0,1-1.38,0L8.286,11.521a.976.976,0,0,1,1.38-1.38L11.9,12.378Z" transform="translate(23.169 213.633)" fill="#fff" stroke="#fff" stroke-width="0.5" fill-rule="evenodd"/>
+  </g>
+</svg>

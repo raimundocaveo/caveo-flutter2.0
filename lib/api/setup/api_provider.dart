@@ -28,6 +28,7 @@ class ApiProvider {
     ResponseType? responseType,
     Success? success,
     Failure? failure,
+    VoidCallback? onComplete,
   }) async {
     _dio.options.method = endpoint.method.name;
     _dio.options.headers = await ApiHost.sessionHeaders;
@@ -41,6 +42,8 @@ class ApiProvider {
       success?.call(response.data);
     } on DioError catch (error) {
       failure?.call(error);
+    } finally {
+      onComplete?.call();
     }
   }
 
