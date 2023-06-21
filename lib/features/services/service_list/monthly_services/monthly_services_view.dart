@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../../../shared/models/servico_model.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
+import '../../../../support/utils/localize.dart';
+import 'components/monthly_services_list.dart';
 
 abstract class MonthlyServicesViewModelProtocol with ChangeNotifier {
-  List<(String, List<Servico>)> get tabs;
+  List<(String, MonthlyServiceListViewModelProtocol)> get tabs;
   bool get isLoading;
 
   void loadContent();
@@ -20,8 +21,9 @@ class MonthlyServicesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
     return DefaultNewScaffold(
-      title: 'Servicos',
+      title: l10n.homeViewServicesLabel,
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(top: 12.0),
@@ -55,12 +57,8 @@ class MonthlyServicesView extends StatelessWidget {
                 if (viewModel.isLoading) return const LoadingPlaceholder();
                 return TabBarView(
                   controller: tabController,
-                  children: viewModel.tabs.map((e) {
-                    return Column(
-                      children: e.$2.map((s) {
-                        return Text(s.status.toString());
-                      }).toList(),
-                    );
+                  children: viewModel.tabs.map((tab) {
+                    return MonthlyServiceList(viewModel: tab.$2);
                   }).toList(),
                 );
               }),

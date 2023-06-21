@@ -22,7 +22,7 @@ class _MonthlyServices extends State<MonthlyServices> with TickerProviderStateMi
 
   @override
   Widget build(BuildContext context) {
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: widget.viewModel.tabs.length, vsync: this);
     return MonthlyServicesView(
       viewModel: widget.viewModel,
       tabController: _tabController,

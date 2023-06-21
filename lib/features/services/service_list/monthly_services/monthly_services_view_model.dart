@@ -1,9 +1,12 @@
 import '../../../../models/date_range.dart';
 import '../../../../shared/models/servico_model.dart';
 import '../../use_cases/get_services_by_date_range_use_case.dart';
+import 'components/monthly_service_list_view_model.dart';
+import 'components/monthly_services_list.dart';
 import 'monthly_services_view.dart';
 
 class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
+  bool _isLoading = true;
   final DateRange dateRange;
   final GetServicesByDateRangeUseCaseProtocol getServices;
   List<Servico> _services = List.empty(growable: true);
@@ -14,19 +17,33 @@ class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
   });
 
   @override
-  bool get isLoading => false;
+  bool get isLoading => _isLoading;
 
   @override
-  List<(String, List<Servico>)> get tabs {
+  List<(String, MonthlyServiceListViewModelProtocol)> get tabs {
+    final allServicesTab = (
+      'Todos',
+      MonthlyServiceListViewModel(services: _services),
+    );
+    final billedServicesTab = (
+      'Faturado',
+      MonthlyServiceListViewModel(services: _billedServices()),
+    );
+    final unbilledServicesTab = (
+      'Não Faturado',
+      MonthlyServiceListViewModel(services: _unbilledServices()),
+    );
+
     return [
-      ('tab1', _services),
-      ('tab2', _billedServices()),
-      ('tab3', _unbilledServices()),
+      allServicesTab,
+      billedServicesTab,
+      unbilledServicesTab,
     ];
   }
 
   @override
   void loadContent() {
+    _setLoading(true);
     getServices.execute(
       success: (services) {
         _services = services;
@@ -34,7 +51,7 @@ class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
       failure: (error) {
         // TODO: Failure
       },
-      onComplete: () => notifyListeners(),
+      onComplete: () => _setLoading(false),
     );
   }
 
@@ -46,7 +63,12 @@ class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
 
   List<Servico> _unbilledServices() {
     return _services.where((service) {
-      return service.status == ServicoStatus.NAO_FATURADO.toString();
+      return service.status != ServicoStatus.FATURADO.toString();
     }).toList();
+  }
+
+  void _setLoading(bool status) {
+    _isLoading = status;
+    notifyListeners();
   }
 }

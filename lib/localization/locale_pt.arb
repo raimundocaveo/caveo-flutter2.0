@@ -519,7 +519,14 @@
   "clientFlowTotalCaractersIndicatorLabel":"{caracters}/{totalCaracters}",
   "@clientFlowTotalCaractersIndicatorLabel":{
     "placeholders": {"caracters":{}, "totalCaracters":{} }
+  },
+
+  "totalOfServicesLabel": "Total de serviços ({count})",
+  "@totalOfServicesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
-
-
   }
