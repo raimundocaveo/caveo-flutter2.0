@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../di/service_factory.dart';
 import 'monthly_services_view.dart';
 
 class MonthlyServices extends StatefulWidget {
@@ -16,7 +17,7 @@ class _MonthlyServices extends State<MonthlyServices> with TickerProviderStateMi
   @override
   void initState() {
     super.initState();
-
+    _bind();
     widget.viewModel.loadContent();
   }
 
@@ -33,5 +34,11 @@ class _MonthlyServices extends State<MonthlyServices> with TickerProviderStateMi
   void dispose() {
     super.dispose();
     _tabController.dispose();
+  }
+
+  void _bind() {
+    widget.viewModel.onTapNewService = () {
+      Navigator.of(context).pushNamed(ServiceFactory.serviceTypeRoute);
+    };
   }
 }

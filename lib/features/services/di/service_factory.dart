@@ -10,6 +10,7 @@ import '../service_type/service_type_view_model.dart';
 import '../use_cases/get_services_by_date_range_use_case.dart';
 
 class ServiceFactory {
+  static const serviceTypeRoute = '/service_type';
   static const monthlyServicesRoute = '/monthly_services';
 
   static StatefulWidget serviceType() {

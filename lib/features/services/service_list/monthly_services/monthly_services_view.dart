@@ -10,6 +10,7 @@ import 'components/monthly_service_list/monthly_service_list.dart';
 abstract class MonthlyServicesViewModelProtocol with ChangeNotifier {
   List<(String, MonthlyServiceListViewModelProtocol)> get tabs;
   bool get isLoading;
+  void Function()? onTapNewService;
 
   void loadContent();
 }
@@ -30,7 +31,7 @@ class MonthlyServicesView extends StatelessWidget {
         child: FloatingActionButton(
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () {
-            // TODO: FAB tap
+            viewModel.onTapNewService?.call();
           },
           child: const Icon(Icons.add),
         ),
