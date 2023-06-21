@@ -1,8 +1,8 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../models/date_range.dart';
 import '../../../../shared/models/fatura_model.dart';
 import '../../../../support/extensions/string_formatter.dart';
-import '../../models/monthly_invoice_range.dart';
 import '../../models/monthly_invoice_tab.dart';
 import '../../use_cases/get_invoices_use_case.dart';
 import 'components/monthly_invoice_list/monthly_invoice_list_view_model.dart';
@@ -10,7 +10,7 @@ import 'monthly_invoices_view.dart';
 
 class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implements MonthlyInvoiceListDelegate {
   final Localization l10n;
-  final MonthlyInvoiceRange monthRange;
+  final DateRange monthRange;
   final GetInvoicesUseCaseProtocol getInvoicesUseCase;
 
   bool _isLoading = true;

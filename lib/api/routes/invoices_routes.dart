@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../features/invoice/models/monthly_invoice_range.dart';
+import '../../models/date_range.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
@@ -10,7 +10,7 @@ abstract class InvoicesRoutesProtocol {
     Success? success,
     Failure? failure,
     VoidCallback? onComplete,
-    MonthlyInvoiceRange? dateRange,
+    DateRange? dateRange,
   });
   void getRecentInvoices({Success? success, Failure? failure});
 }
@@ -34,13 +34,13 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
     Success? success,
     Failure? failure,
     VoidCallback? onComplete,
-    MonthlyInvoiceRange? dateRange,
+    DateRange? dateRange,
   }) {
     final endpoint = Endpoint(
       path: '/fatura',
       method: Method.get,
       version: 'v2',
-      queryParameters: dateRange?.toMap(),
+      queryParameters: dateRange?.asInvoiceParams(),
     );
 
     _provider.request(

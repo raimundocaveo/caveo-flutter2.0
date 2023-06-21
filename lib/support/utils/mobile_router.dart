@@ -26,6 +26,7 @@ import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
 import '../../features/register_person/di/register_person_factory.dart';
 import '../../features/renewal_subscription/renewal_subscription_factory.dart';
+import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/subscription/subscription_factory.dart';
@@ -36,6 +37,7 @@ import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
 import '../../models/client.dart';
+import '../../models/date_range.dart';
 import '../../shared/models/fatura_model.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
@@ -80,6 +82,10 @@ class MobileRouter {
     HomeFactory.route: (_) => HomeFactory.home(),
 
     //SERVICE
+    ServiceFactory.monthlyServicesRoute: (context) {
+      final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
+      return ServiceFactory.monthlyServices(dateRange);
+    },
 
     // TAX
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),

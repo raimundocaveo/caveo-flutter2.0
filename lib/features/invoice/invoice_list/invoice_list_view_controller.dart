@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/date_range.dart';
 import '../../../shared/models/fatura_model.dart';
 import '../../../shared/screens/forms/fatura/fatura_review.dart';
 import '../../../shared/screens/forms/fatura/faturar_form.dart';
@@ -8,7 +9,6 @@ import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../invoice_factory.dart';
-import '../models/monthly_invoice_range.dart';
 import 'invoice_list_view.dart';
 
 abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
@@ -18,7 +18,7 @@ abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
   void Function(Fatura invoice)? onTapRecentInvoice;
   void Function(String error)? onFailure;
   void Function(String error)? onFailureGetMonthlyInvoices;
-  void Function(MonthlyInvoiceRange monthRange)? onTapInvoiceItem;
+  void Function(DateRange monthRange)? onTapInvoiceItem;
 }
 
 class InvoiceListViewControlle<ViewModel extends InvoiceListProtocol> extends StatefulWidget {

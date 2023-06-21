@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 
 import 'monthly_services_view.dart';
 
-class MonthlyServicesViewController extends StatefulWidget {
-  const MonthlyServicesViewController({super.key});
+class MonthlyServices extends StatefulWidget {
+  final MonthlyServicesViewModelProtocol viewModel;
+  const MonthlyServices({super.key, required this.viewModel});
 
   @override
-  State<StatefulWidget> createState() => _MonthlyServicesViewController();
+  State<StatefulWidget> createState() => _MonthlyServices();
 }
 
-class _MonthlyServicesViewController extends State<MonthlyServicesViewController> {
+class _MonthlyServices extends State<MonthlyServices> {
   @override
   Widget build(BuildContext context) {
-    return const MonthlyServicesView();
+    return MonthlyServicesView(viewModel: widget.viewModel);
   }
 }

@@ -8,9 +8,9 @@ class ServiceTypeCard extends StatelessWidget {
   final String icon;
   final String title;
 
-  void Function()? onTap;
+  final void Function()? onTap;
 
-  ServiceTypeCard({
+  const ServiceTypeCard({
     super.key,
     required this.icon,
     required this.title,
