@@ -109,6 +109,7 @@ class BankDataViewModel extends BankDataProtocol {
 
   void _saveBank() {
     final bankData = BankData(
+      id: _bankdata?.id ?? -1,
       accountNumber: _accountNumber,
       agencyNumber: _agency,
       accountType: _bankdata?.accountType,
@@ -117,6 +118,7 @@ class BankDataViewModel extends BankDataProtocol {
     );
     _changeLoadingStatus(true);
     saveBankDataUseCase.execute(
+        id: bankData.id,
         bankdata: bankData,
         success: () {
           _getBank();

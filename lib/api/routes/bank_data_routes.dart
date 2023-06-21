@@ -5,7 +5,7 @@ import '../setup/endpoint.dart';
 abstract class BankDataRoutesProtocol {
   void getBankData({Success? success, Failure? failure});
   void getDataBank({Success? success, Failure? failure});
-  void saveBankData({required BankData bankData, Success? success, Failure? failure});
+  void saveBankData({required BankData bankData, required int id, Success? success, Failure? failure});
 }
 
 class BankDataRoutes extends BankDataRoutesProtocol {
@@ -34,11 +34,11 @@ class BankDataRoutes extends BankDataRoutesProtocol {
   }
 
   @override
-  void saveBankData({required BankData bankData, Success? success, Failure? failure}) {
+  void saveBankData({required BankData bankData, required int id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      method: Method.post,
+      method: Method.put,
       version: 'v2',
-      path: '/dados-bancarios',
+      path: '/dados-bancarios/$id',
       data: bankData.toMap(),
     );
 

@@ -1,5 +1,5 @@
 class BankData {
-  final int? id;
+  final int id;
   final int? userId;
   final String bankName;
   final String bankCode;
@@ -10,11 +10,11 @@ class BankData {
   final String? updatedAt;
 
   BankData({
+    required this.id,
     required this.bankName,
     required this.bankCode,
     required this.agencyNumber,
     required this.accountNumber,
-    this.id,
     this.userId,
     this.createdAt,
     this.updatedAt,
