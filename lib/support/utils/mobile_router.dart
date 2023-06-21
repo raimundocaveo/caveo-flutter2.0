@@ -41,7 +41,6 @@ import '../../shared/models/fatura_model.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
-import '../../shared/screens/bank/bank_view.dart';
 import '../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
@@ -219,8 +218,6 @@ class MobileRouter {
 
       return ClienteForm(isJuridicalPerson: isJuridicalPerson);
     },
-
-    BankView.route: (_) => const BankView(),
 
     CompanyForm.route: (_) => const CompanyForm(),
 

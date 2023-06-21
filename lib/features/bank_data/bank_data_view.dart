@@ -8,6 +8,7 @@ import '../../support/extensions/widget_extension.dart';
 import '../../support/placeholders/loading_placeholder.dart';
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
+import '../../support/utils/localize.dart';
 
 abstract class BankDataViewModelProtocol with ChangeNotifier {
   String get bankName;
@@ -32,13 +33,15 @@ class BankDataView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return DefaultNewScaffold(
         floatingActionButton: AnimatedBuilder(
             animation: viewModel,
             builder: (_, __) {
-              return _floatingActionButtonWidget();
+              return _floatingActionButtonWidget('Atualizar');
             }),
-        title: 'Dados Bancários',
+        title: l10n.bankDataBankDataTitle,
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
           child: AnimatedBuilder(
@@ -49,7 +52,7 @@ class BankDataView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Banco',
+                      l10n.bankLabel,
                       style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
                     ),
                     const SizedBox(height: 12),
@@ -79,8 +82,8 @@ class BankDataView extends StatelessWidget {
                         )),
                     const SizedBox(height: 24),
                     DefaultForm(
-                      labelText: 'Agência',
-                      hintText: 'Ex. 1181-9',
+                      labelText: l10n.agencyLabel,
+                      hintText: l10n.bankDataAccountExampleInputLabel,
                       initialValue: viewModel.agencyNumber,
                       onChanged: viewModel.updateAgency,
                       errorText: viewModel.agencyErrorText,
@@ -89,7 +92,7 @@ class BankDataView extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     DefaultForm(
-                      labelText: 'Conta',
+                      labelText: l10n.accountLabel,
                       hintText: 'Ex. 1181-9',
                       initialValue: viewModel.accountNumber,
                       onChanged: viewModel.updateAccountNumber,
@@ -103,12 +106,12 @@ class BankDataView extends StatelessWidget {
         ));
   }
 
-  Widget _floatingActionButtonWidget() {
+  Widget _floatingActionButtonWidget(String label) {
     return RoundedButton(
       disabled: !viewModel.isChangeData,
       flat: true,
       flatColor: AppColors.green,
-      label: 'Atualizar',
+      label: label,
       onPressed: viewModel.didTapSaveBank,
     ).visibility(!viewModel.isLoading);
   }

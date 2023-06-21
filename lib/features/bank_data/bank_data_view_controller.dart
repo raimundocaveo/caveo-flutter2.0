@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import '../../support/components/custom_snack_bar.dart';
 import '../../support/extensions/dialog_extension.dart';
 import '../../support/extensions/snack_bar_extension.dart';
+import '../../support/utils/localize.dart';
 import 'bank_data_view.dart';
 
 abstract class BankDataProtocol extends BankDataViewModelProtocol {
   void Function(String error)? onFailureSaveBankData;
   void Function()? onSaveBankData;
+  void Function()? onTapSelectBank;
 
   void loadContent();
 }
@@ -21,6 +23,8 @@ class BankDataViewController extends StatefulWidget {
 }
 
 class _BankDataViewControllerState extends State<BankDataViewController> {
+  final l10n = Localize.instance.l10n;
+
   @override
   void initState() {
     _bind();
@@ -35,14 +39,16 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
 
   void _bind() {
     widget.viewModel.onSaveBankData = () {
-      showSnackBar(const CustomSnackBar(text: 'Dados salvos com sucesso'));
+      showSnackBar(CustomSnackBar(text: l10n.bankDataSavedBankDataMessage));
     };
 
     widget.viewModel.onFailureSaveBankData = (error) {
       showDefaultDialog(
         content: error,
-        headTitle: 'Deu xabu',
+        headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
+    //TODO: Implementar a navegação para a próxima tela na feature posterior
+    widget.viewModel.onTapSelectBank = () {};
   }
 }

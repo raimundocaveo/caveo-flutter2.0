@@ -1,3 +1,5 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import '../../models/bank_data.dart';
 import 'bank_data_view_controller.dart';
 import 'use_cases/get_bank_data_use_case.dart';
@@ -13,10 +15,15 @@ class BankDataViewModel extends BankDataProtocol {
   bool _isLoading = false;
   bool _isChangeData = false;
 
+  final Localization l10n;
   final GetBankDataUseCaseProtocol getBankDataUsecase;
   final SaveBankDataUseCaseProtocol saveBankDataUseCase;
 
-  BankDataViewModel({required this.getBankDataUsecase, required this.saveBankDataUseCase});
+  BankDataViewModel({
+    required this.l10n,
+    required this.getBankDataUsecase,
+    required this.saveBankDataUseCase,
+  });
 
   @override
   bool get isLoading => _isLoading;
@@ -37,7 +44,7 @@ class BankDataViewModel extends BankDataProtocol {
   String? get agencyNumber => _bankdata?.agencyNumber;
 
   @override
-  String get bankName => _bankdata?.bankName ?? 'Selecione seu Banco';
+  String get bankName => _bankdata?.bankName ?? l10n.bankDataSelectBankInputTitle;
 
   @override
   void updateAccountNumber(String accountNumber) {
@@ -51,6 +58,7 @@ class BankDataViewModel extends BankDataProtocol {
     _changeDataStatus();
   }
 
+  //TODO: Implementar a navegação para a próxima tela na feature posterior
   @override
   void didTapSelectBank() {}
 
@@ -89,8 +97,8 @@ class BankDataViewModel extends BankDataProtocol {
   }
 
   void _validateFields() {
-    _agency.isEmpty ? _agencyErrorText = 'INSIRA A AGÊNCIA' : _agencyErrorText = null;
-    _accountNumber.isEmpty ? _accountErrorText = 'INSIRA O NÚMERO DA CONTA' : _accountErrorText = null;
+    _agency.isEmpty ? _agencyErrorText = l10n.bankDataAgencyNumberInputError : _agencyErrorText = null;
+    _accountNumber.isEmpty ? _accountErrorText = l10n.bankDataAccountNumberInputError : _accountErrorText = null;
     notifyListeners();
   }
 
@@ -101,7 +109,6 @@ class BankDataViewModel extends BankDataProtocol {
 
   void _saveBank() {
     final bankData = BankData(
-      id: 21,
       accountNumber: _accountNumber,
       agencyNumber: _agency,
       accountType: _bankdata?.accountType,

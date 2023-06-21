@@ -486,7 +486,16 @@
   "clientFlowTotalCaractersIndicatorLabel":"{caracters}/{totalCaracters}",
   "@clientFlowTotalCaractersIndicatorLabel":{
     "placeholders": {"caracters":{}, "totalCaracters":{} }
-  }
+  },
+  
+  "bankDataBankDataTitle":"Dados Bancários",
+  "bankDataSelectBankInputTitle":"Selecione seu Banco",
+  "bankDataSavedBankDataMessage":"Dados salvos com sucesso",
+  "bankDataAgencyNumberInputError":"Insira o número da agênccia",
+  "bankDataAccountNumberInputError":"Insira o número da conta",
+  "bankDataAccountExampleInputLabel" : "Ex. 1181-9"
 
+
+  
 
   }
