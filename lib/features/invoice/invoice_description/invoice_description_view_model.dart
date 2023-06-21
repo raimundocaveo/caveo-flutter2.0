@@ -1,4 +1,6 @@
-import '../../../shared/models/fatura_model.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
+import '../../../models/invoice.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../client_flow/use_cases/update_client_use_case.dart';
@@ -6,11 +8,15 @@ import 'invoice_description_view_controller.dart';
 
 class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
   String _description = '';
+  String? _errorText;
 
-  final Fatura invoice;
+  final Invoice invoice;
+  final Localization l10n;
+
   final UpdateClientUseCaseProtocol updateClientUseCase;
 
   InvoiceDescriptionViewModel({
+    required this.l10n,
     required this.invoice,
     required this.updateClientUseCase,
   }) : _description = invoice.client?.description ?? '';
@@ -22,13 +28,25 @@ class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
   String get invoiceDescription => _description;
 
   @override
+  String? get errorText => _errorText;
+
+  @override
   String get descriptionCounter => '${_description.length}/${Constants.maxCharacterTextField}';
 
   @override
   String get invoiceAmount {
-    final amount = invoice.total ?? 0.0;
+    final amount = invoice.amount ?? 0.0;
 
     return amount.toMoney();
+  }
+
+  @override
+  bool get isDisabledButton {
+    if (_description.isEmpty || _hasMaxCharacter) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
   @override
@@ -42,6 +60,7 @@ class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
   @override
   void updateDescription(String? description) {
     _description = description ?? '';
+    _validadeMaxCharacter();
 
     notifyListeners();
   }
@@ -54,12 +73,13 @@ class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
     updateClientUseCase.execute(client: invoice.client, id: invoice.client?.id);
   }
 
-  @override
-  bool get isDisabledButton {
-    if (_description.isNotEmpty) {
-      return false;
+  bool get _hasMaxCharacter => _description.length > Constants.maxCharacterTextField;
+
+  void _validadeMaxCharacter() {
+    if (_hasMaxCharacter) {
+      _errorText = l10n.defaultCharacterLimitationInputError;
     } else {
-      return true;
+      _errorText = null;
     }
   }
 }

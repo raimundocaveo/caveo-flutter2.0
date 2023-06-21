@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/models/fatura_model.dart';
+import '../../../models/invoice.dart';
 import '../invoice_factory.dart';
 import 'invoice_date_view.dart';
 
 abstract class InvoiceDateProtocol extends InvoiceDateViewModelProtocol {
-  void Function(Fatura invoice)? onTapNextStep;
+  void Function(Invoice invoice)? onTapNextStep;
   void Function(String date)? oTapEditView;
   Future<DateTime> Function()? showDatePicker;
 }

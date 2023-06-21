@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../../shared/models/fatura_model.dart';
+import '../../../../models/invoice.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -16,7 +16,7 @@ abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
   String get subtitle;
   List<MonthlyInvoiceTab> get tabs;
   void Function()? onTapNewInvoice;
-  void Function(Fatura invoice)? onTapInvoiceItem;
+  void Function(Invoice invoice)? onTapInvoiceItem;
   void Function(Localization l10n, String error)? onFailure;
 
   void getInvoices();

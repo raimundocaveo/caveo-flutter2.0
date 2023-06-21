@@ -44,7 +44,8 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
     };
 
     widget.viewModel.onTapInvoiceItem = (invoice) {
-      Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: invoice);
+      Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: invoice)
+          .whenComplete(() => widget.viewModel.getInvoices());
     };
 
     widget.viewModel.onFailure = (l10n, error) {
