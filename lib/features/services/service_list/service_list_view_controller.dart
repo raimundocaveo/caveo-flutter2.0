@@ -3,12 +3,15 @@ import 'package:flutter/material.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/screens/forms/servico/servico_review.dart';
 import '../../../shared/screens/servicos/servicos_list.dart';
+import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/utils/localize.dart';
 import '../di/service_factory.dart';
 import 'service_lis_view.dart';
 
 abstract class ServiceListProtocol extends ServiceListViewModelProtocol {
   void Function((String, String) dateOfService)? onTapServiceListAll;
   void Function(Servico service)? onTapResumeService;
+  void Function(String error)? onFailureGetMonthlyServices;
   void Function()? onTapServiceType;
 }
 
@@ -36,6 +39,17 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
   }
 
   void _bind() {
+    final l10n = Localize.instance.l10n;
+
+    widget.viewModel.onFailureGetMonthlyServices = (error) {
+      if (mounted) {
+        showDefaultDialog(
+          content: error,
+          headTitle: l10n.alertTryAgainLaterTitle,
+        );
+      }
+    };
+
     widget.viewModel.onTapResumeService = (Servico service) {
       Navigator.push(
         context,

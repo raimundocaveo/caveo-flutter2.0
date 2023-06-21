@@ -55,6 +55,7 @@ class ServiceListViewModel extends ServiceListProtocol {
       },
       failure: (error) {
         _setIsLoading(false);
+        onFailureGetMonthlyServices?.call(error.description);
       },
     );
   }
