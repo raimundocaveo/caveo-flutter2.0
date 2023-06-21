@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../api/routes/services_routes.dart';
 import '../../../models/date_range.dart';
 import '../service_list/monthly_services/monthly_services_view_controller.dart';
 import '../service_list/monthly_services/monthly_services_view_model.dart';
 import '../service_type/service_type_view_controller.dart';
 import '../service_type/service_type_view_model.dart';
+import '../use_cases/get_services_by_date_range_use_case.dart';
 
 class ServiceFactory {
   static const monthlyServicesRoute = '/monthly_services';
@@ -18,7 +20,13 @@ class ServiceFactory {
   }
 
   static StatefulWidget monthlyServices(DateRange dateRange) {
-    final viewModel = MonthlyServicesViewModel(dateRange: dateRange);
+    final routes = ServicesRoutes();
+    final getServices = GetServicesByDateRangeUseCase(routes: routes);
+
+    final viewModel = MonthlyServicesViewModel(
+      dateRange: dateRange,
+      getServices: getServices,
+    );
     return MonthlyServices(viewModel: viewModel);
   }
 }

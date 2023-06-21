@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../../../../shared/models/servico_model.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 
 abstract class MonthlyServicesViewModelProtocol with ChangeNotifier {
-  List<(String, String)> get tabs;
-
+  List<(String, List<Servico>)> get tabs;
   bool get isLoading;
+
+  void loadContent();
 }
 
 class MonthlyServicesView extends StatelessWidget {
@@ -53,7 +55,13 @@ class MonthlyServicesView extends StatelessWidget {
                 if (viewModel.isLoading) return const LoadingPlaceholder();
                 return TabBarView(
                   controller: tabController,
-                  children: viewModel.tabs.map((e) => Text(e.$2)).toList(),
+                  children: viewModel.tabs.map((e) {
+                    return Column(
+                      children: e.$2.map((s) {
+                        return Text(s.status.toString());
+                      }).toList(),
+                    );
+                  }).toList(),
                 );
               }),
             ),

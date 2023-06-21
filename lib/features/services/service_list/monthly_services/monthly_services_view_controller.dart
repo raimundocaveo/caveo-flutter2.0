@@ -12,6 +12,14 @@ class MonthlyServices extends StatefulWidget {
 
 class _MonthlyServices extends State<MonthlyServices> with TickerProviderStateMixin {
   late final TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+
+    widget.viewModel.loadContent();
+  }
+
   @override
   Widget build(BuildContext context) {
     _tabController = TabController(length: 3, vsync: this);

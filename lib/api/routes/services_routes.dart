@@ -1,8 +1,12 @@
+import 'package:flutter/material.dart';
+
+import '../../models/date_range.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
 abstract class ServicesRoutesProtocol {
   void getServicesByDateAndId({required String clientId, required String date, Success? success, Failure? failure});
+  void getServices({DateRange? dateRange, Success? success, Failure? failure, VoidCallback? onComplete});
 }
 
 class ServicesRoutes extends ServicesRoutesProtocol {
@@ -18,5 +22,27 @@ class ServicesRoutes extends ServicesRoutesProtocol {
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getServices({
+    DateRange? dateRange,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  }) {
+    final endpoint = Endpoint(
+      path: '/servico',
+      method: Method.get,
+      version: 'v2',
+      queryParameters: dateRange?.asServiceParams(),
+    );
+
+    _provider.request(
+      endpoint: endpoint,
+      success: success,
+      failure: failure,
+      onComplete: onComplete,
+    );
   }
 }
