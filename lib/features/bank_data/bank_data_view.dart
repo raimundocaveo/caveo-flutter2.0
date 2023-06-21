@@ -93,7 +93,7 @@ class BankDataView extends StatelessWidget {
                     const SizedBox(height: 24),
                     DefaultForm(
                       labelText: l10n.accountLabel,
-                      hintText: 'Ex. 1181-9',
+                      hintText: l10n.bankDataAccountExampleInputLabel,
                       initialValue: viewModel.accountNumber,
                       onChanged: viewModel.updateAccountNumber,
                       errorText: viewModel.accountErrorText,
