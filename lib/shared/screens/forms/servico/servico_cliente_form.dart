@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../../features/client_flow/client_flow_factory.dart';
+import '../../../../features/services/di/service_factory.dart';
 import '../../../../models/client.dart';
 import '../../../../support/enums/nav_client_flow.dart';
 import '../../../models/servico_model.dart';
 import 'servico_description_form.dart';
-import 'servico_plantao_form.dart';
 
 class ServicoClienteForm extends StatefulWidget {
   final Servico? servico;
@@ -33,8 +33,9 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
   }
 
   void _confirmCliente(Servico servico) {
-    if (servico.tipo!.description == 'Plantão') {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPlantaoForm(servico: servico)));
+    if (servico.tipoId == '3') {
+      // Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPlantaoForm(servico: servico)));
+      Navigator.pushNamed(context, ServiceFactory.serviceMedicalDutyRoute, arguments: servico);
     } else {
       Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoDescriptionForm(servico: servico)));
     }

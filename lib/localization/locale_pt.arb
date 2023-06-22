@@ -399,6 +399,10 @@
   "serviceTypeDutyInputTitle": "Plantão",
   "serviceTypeOthersInputTitle": "Outros",
   "serviceTypeSelectServiceLabel": "Selecione o tipo de serviço",
+  "serviceMedicalDutyTypeSelectServiceLabel": "Selecione o tipo de plantão",
+  "serviceMedicalDutyType6HoursInputTitle": "6 Horas",
+  "serviceMedicalDutyType12HoursInputTitle": "12 Horas",
+  "serviceMedicalDutyType24HoursInputTitle": "24 Horas",
 
   "serviceListRecentLabel": "Mais recente",
   "serviceListLabel": "Lista de serviços",

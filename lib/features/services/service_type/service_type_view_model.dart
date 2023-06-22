@@ -1,9 +1,12 @@
+import '../../../shared/models/servico_model.dart';
 import 'service_type_view_controller.dart';
 
 class ServiceTypeViewModel extends ServiceTypeProtocol {
   @override
   void didTapDuty() {
-    // TODO: implement didTapDuty
+    final service = Servico();
+    service.tipoId = '3';
+    onTapDuty?.call(service);
   }
 
   @override

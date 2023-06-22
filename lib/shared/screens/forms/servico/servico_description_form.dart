@@ -13,7 +13,6 @@ import '../../../models/servico_model.dart';
 import '../../../services/servico_service.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../../utils/string_utils.dart';
-import '../../../utils/tipo_icon_map.dart';
 import 'servico_observacao_form.dart';
 import 'servico_paciente_form.dart';
 
@@ -89,14 +88,14 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           child: Row(
                             children: [
-                              Icon(
-                                TipoIcons.icon[widget.servico!.tipo!.description],
-                                size: 16,
-                                color: ApplicationColors.baseBlue02,
-                              ),
+                              // Icon(
+                              //   TipoIcons.icon[widget.servico!.tipo!.description],
+                              //   size: 16,
+                              //   color: ApplicationColors.baseBlue02,
+                              // ),
                               const SizedBox(width: 8),
                               Text(
-                                widget.servico!.tipo!.description!,
+                                '',
                                 style: AppFonts.golosTextRegular(15, AppColors.baseBlue02),
                               ),
                             ],
@@ -111,7 +110,7 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
                       const Icon(CaveoIcons.clientes, size: 18),
                       const SizedBox(width: 4),
                       Text(
-                        StringUtils.getTheFirstTwoWordsOfASentence(widget.servico!.cliente!.name!, 2),
+                        StringUtils.getTheFirstTwoWordsOfASentence(widget.servico!.cliente!.name, 2),
                         style: AppFonts.golosTextRegular(15, AppColors.grey01),
                       ),
                       const SizedBox(width: 12),
