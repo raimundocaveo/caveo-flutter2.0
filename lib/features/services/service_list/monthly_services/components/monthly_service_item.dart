@@ -48,7 +48,7 @@ class MonthlyServiceItem extends StatelessWidget {
   }
 
   Widget get _icon {
-    if (service.isFaturado ?? false) {
+    if (service.status == Constants.invoiceStatusBilled) {
       return const Icon(Icons.check_circle, color: AppColors.green, size: 24);
     }
     return SvgPicture.asset(Constants.icClockFilledPath, height: 24);

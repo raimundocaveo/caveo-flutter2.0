@@ -55,7 +55,7 @@ class MonthlyInvoiceListViewModel extends MonthlyInvoiceListViewModelProtocol {
 
   String _getInvoiceIcon(String invoiceStatus) {
     switch (invoiceStatus) {
-      case Constants.invoiceStatusSuccess:
+      case Constants.invoiceStatusBilled:
         return Constants.icSuccessInvoicingPath;
       case Constants.invoiceStatusNotInvoice:
       case Constants.invoiceStatusBillingRequested:

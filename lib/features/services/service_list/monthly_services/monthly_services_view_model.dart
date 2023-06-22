@@ -2,6 +2,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../../models/date_range.dart';
 import '../../../../shared/models/servico_model.dart';
+import '../../../../support/utils/constants.dart';
 import '../../use_cases/get_services_by_date_range_use_case.dart';
 import 'components/monthly_service_list/monthly_service_list.dart';
 import 'components/monthly_service_list/monthly_service_list_view_model.dart';
@@ -61,13 +62,13 @@ class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
 
   List<Servico> _billedServices() {
     return _services.where((service) {
-      return service.isFaturado == true;
+      return service.status == Constants.invoiceStatusBilled;
     }).toList();
   }
 
   List<Servico> _unbilledServices() {
     return _services.where((service) {
-      return service.isFaturado != true;
+      return service.status != Constants.invoiceStatusBilled;
     }).toList();
   }
 

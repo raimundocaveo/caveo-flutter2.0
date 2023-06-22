@@ -54,7 +54,7 @@ class MonthlyServiceList extends StatelessWidget {
                 delegate: SliverChildBuilderDelegate(
                   (_, index) {
                     return Container(
-                      margin: const EdgeInsets.symmetric(vertical: 8),
+                      margin: const EdgeInsets.symmetric(vertical: 20),
                       child: MonthlyServiceItem(service: viewModel.displayedServices[index]),
                     );
                   },
