@@ -184,6 +184,18 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
                   lastDay: item.lastDayOfMonthFormatted,
                 ),
               );
+              // TODO: Remover [LEGADO]
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(
+              //     builder: (context) => ServicosList(
+              //       filterParams: {
+              //         'dateEnd': item.lastDayOfMonthFormatted,
+              //         'dateStart': item.firstDayOfMonthFormatted,
+              //       },
+              //     ),
+              //   ),
+              // );
             },
           );
         },
