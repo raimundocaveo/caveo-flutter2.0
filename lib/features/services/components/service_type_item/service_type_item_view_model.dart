@@ -19,7 +19,7 @@ class ServiceTypeItemViewModel extends ServiceTypeItemViewModelProtocol {
   DateTime get _date => DateTime(monthlyServiceType.year, monthlyServiceType.month);
 
   @override
-  String get monthAbbr => _date.toFormattedString(DateFormatType.monthDisplay).capitalized();
+  String get monthAbbreviated => _date.toFormattedString(DateFormatType.monthDisplay).capitalized();
 
   @override
   String get monthAndYearLabel => _date.toFormattedString(DateFormatType.fullMonthAndYearDisplay).capitalized();

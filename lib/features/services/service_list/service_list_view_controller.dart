@@ -12,7 +12,8 @@ abstract class ServiceListProtocol extends ServiceListViewModelProtocol {
   void Function((String, String) dateOfService)? onTapServiceListAll;
   void Function(Servico service)? onTapResumeService;
   void Function(String error)? onFailureGetMonthlyServices;
-  void Function()? onTapServiceType;
+  VoidCallback? onTapServiceType;
+  void loadContent();
 }
 
 class ServiceListViewController<ViewModel extends ServiceListProtocol> extends StatefulWidget {
@@ -28,8 +29,7 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
   @override
   void initState() {
     super.initState();
-    widget.viewModel.getServices();
-    widget.viewModel.getRecentServices();
+    widget.viewModel.loadContent();
     _bind();
   }
 
@@ -55,10 +55,7 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
         context,
         MaterialPageRoute(
           builder: (context) {
-            return ServicoReview(
-              servico: service,
-              enableEdit: true,
-            );
+            return ServicoReview(servico: service, enableEdit: true);
           },
         ),
       );
