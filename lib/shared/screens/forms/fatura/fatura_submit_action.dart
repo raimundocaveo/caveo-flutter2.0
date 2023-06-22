@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../../models/invoice.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/styles/decorations/box_decorations.dart';
 import '../../../../support/utils/event_trigger.dart';
 import '../../../components/rounded_button.dart';
-import '../../../models/fatura_model.dart';
 
 class FaturaSubmitAction extends StatefulWidget {
-  final Fatura? fatura;
+  final Invoice? fatura;
 
   const FaturaSubmitAction({super.key, this.fatura});
 

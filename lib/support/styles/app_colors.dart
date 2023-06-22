@@ -36,6 +36,8 @@ class AppColors {
   static const Color blueHight = Color.fromRGBO(0, 82, 204, 1);
   static const Color baseBlue01 = Color.fromRGBO(0, 56, 151, 1);
   static const Color baseBlue02 = Color.fromRGBO(0, 144, 255, 1);
+  static const Color blueDarkGrey = Color.fromRGBO(57, 64, 74, 1);
+
   static const Color blueCircleAvatar = Color.fromRGBO(124, 160, 220, 1);
 
   static const Color yellow = Color.fromRGBO(243, 186, 64, 1);

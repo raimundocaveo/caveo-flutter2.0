@@ -1,10 +1,10 @@
 import 'package:caveo/features/invoice/use_cases/get_recent_invoices_use_case.dart';
+import 'package:caveo/models/invoice.dart';
 import 'package:caveo/models/server_error.dart';
-import 'package:caveo/shared/models/fatura_model.dart';
 
 class GetRecentInvoicesUseCaseMock implements GetRecentInvoicesUseCaseProtocol {
   ServerError? error;
-  List<Fatura>? invoiceList;
+  List<Invoice>? invoiceList;
 
   @override
   void execute({Success? success, Failure? failure}) {

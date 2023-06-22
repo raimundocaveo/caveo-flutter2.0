@@ -1,12 +1,12 @@
 import '../../../api/routes/invoices_routes.dart';
+import '../../../models/invoice.dart';
 import '../../../models/server_error.dart';
-import '../../../shared/models/fatura_model.dart';
 
-typedef Success = void Function(Fatura invoice);
+typedef Success = void Function(Invoice invoice);
 typedef Failure = void Function(ServerError error);
 
 abstract class CreateInvoiceUseCaseProtocol {
-  void execute({required Fatura invoice, Success? success, Failure? failure});
+  void execute({required Invoice invoice, Success? success, Failure? failure});
 }
 
 class CreateInvoiceUseCase extends CreateInvoiceUseCaseProtocol {
@@ -15,12 +15,12 @@ class CreateInvoiceUseCase extends CreateInvoiceUseCaseProtocol {
   CreateInvoiceUseCase({required this.routes});
 
   @override
-  void execute({required Fatura invoice, Success? success, Failure? failure}) {
+  void execute({required Invoice invoice, Success? success, Failure? failure}) {
     routes.createInvoice(
       invoice: invoice,
       success: (result) {
         try {
-          final invoice = Fatura.fromJson(result);
+          final invoice = Invoice.fromMap(result);
           success?.call(invoice);
         } on Error catch (error) {
           failure?.call(error.asInternalError());
