@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/models/servico_model.dart';
+import '../../../shared/screens/forms/servico/plantao/calendar_view.dart';
 import 'service_type_view.dart';
 
 abstract class ServiceTypeProtocol extends ServiceTypeViewModelProtocol {
-  void Function()? onTapduty;
-  void Function()? onTapOthers;
-  void Function()? onTapParticular;
-  void Function()? onTapHealthInsurance;
+  void Function(String error)? onFailure;
+  void Function(Servico service)? onTapTypeService;
+
+  void getTypeService();
 }
 
-class ServiceTypeViewController<ViewModel extends ServiceTypeProtocol> extends StatefulWidget {
-  final ViewModel viewModel;
+class ServiceTypeViewController extends StatefulWidget {
+  final ServiceTypeProtocol viewModel;
 
   const ServiceTypeViewController({super.key, required this.viewModel});
 
@@ -23,6 +25,7 @@ class _ServiceTypeViewControllerState extends State<ServiceTypeViewController> {
   void initState() {
     super.initState();
     _bind();
+    widget.viewModel.getTypeService();
   }
 
   @override
@@ -31,12 +34,8 @@ class _ServiceTypeViewControllerState extends State<ServiceTypeViewController> {
   }
 
   void _bind() {
-    widget.viewModel.onTapduty = () {};
-
-    widget.viewModel.onTapOthers = () {};
-
-    widget.viewModel.onTapParticular = () {};
-
-    widget.viewModel.onTapHealthInsurance = () {};
+    widget.viewModel.onTapTypeService = (service) {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => CalendarView(servico: service)));
+    };
   }
 }
