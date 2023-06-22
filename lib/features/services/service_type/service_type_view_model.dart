@@ -3,21 +3,21 @@ import 'service_type_view_controller.dart';
 class ServiceTypeViewModel extends ServiceTypeProtocol {
   @override
   void didTapDuty() {
-    // TODO: implement didTapDuty
+    onTapduty?.call();
   }
 
   @override
   void didTapHealthInsurance() {
-    // TODO: implement didTapHealthInsurance
+    onTapHealthInsurance?.call();
   }
 
   @override
   void didTapOthers() {
-    // TODO: implement didTapOthers
+    onTapOthers?.call();
   }
 
   @override
   void didTapParticular() {
-    // TODO: implement didTapParticular
+    onTapParticular?.call();
   }
 }
