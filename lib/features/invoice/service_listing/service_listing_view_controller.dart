@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/models/fatura_model.dart';
+import '../../../models/invoice.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import '../invoice_factory.dart';
 import 'service_listing_view.dart';
 
 abstract class ServiceListingProtocol extends ServiceListingViewModelProtocol {
-  void Function(Fatura invoice)? onTapNextStep;
+  void Function(Invoice invoice)? onTapNextStep;
   void Function(String error)? onFailureGetServices;
 
   void getServices();

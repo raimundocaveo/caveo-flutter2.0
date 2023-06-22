@@ -1,6 +1,6 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../../shared/models/fatura_model.dart';
+import '../../../../models/invoice.dart';
 import '../../../../support/extensions/string_formatter.dart';
 import '../../models/monthly_invoice_range.dart';
 import '../../models/monthly_invoice_tab.dart';
@@ -14,7 +14,7 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
   final GetInvoicesUseCaseProtocol getInvoicesUseCase;
 
   bool _isLoading = true;
-  List<Fatura> _invoices = [];
+  List<Invoice> _invoices = [];
 
   MonthlyInvoicesViewModel({
     required this.l10n,
@@ -53,7 +53,7 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
   }
 
   @override
-  void didTapInvoice(Fatura invoice) {
+  void didTapInvoice(Invoice invoice) {
     onTapInvoiceItem?.call(invoice);
   }
 
@@ -63,7 +63,7 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
     return MonthlyInvoiceListViewModel(invoices: invoices, delegate: this);
   }
 
-  List<Fatura> _filterInvoicesByStatus(String? status) {
+  List<Invoice> _filterInvoicesByStatus(String? status) {
     if (status == null) return _invoices;
 
     return _invoices.where((invoice) => invoice.status == status).toList();

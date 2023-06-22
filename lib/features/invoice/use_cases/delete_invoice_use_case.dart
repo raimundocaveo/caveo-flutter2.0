@@ -5,7 +5,7 @@ typedef Success = void Function();
 typedef Failure = void Function(ServerError error);
 
 abstract class DeleteInvoiceUseCaseProtocol {
-  void execute({required String id, Success? success, Failure? failure});
+  void execute({required int id, Success? success, Failure? failure});
 }
 
 class DeleteInvoiceUseCase extends DeleteInvoiceUseCaseProtocol {
@@ -14,7 +14,7 @@ class DeleteInvoiceUseCase extends DeleteInvoiceUseCaseProtocol {
   DeleteInvoiceUseCase({required this.routes});
 
   @override
-  void execute({required String id, Success? success, Failure? failure}) {
+  void execute({required int id, Success? success, Failure? failure}) {
     routes.deleteInvoice(
       id: id,
       success: (_) {
