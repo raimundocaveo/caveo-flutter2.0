@@ -132,11 +132,11 @@ class DefaultBottomSheet extends StatelessWidget {
     return ClipPath(
       clipper: RoundedBottomPath(),
       child: Container(
-        height: 252,
+        height: 230,
         width: double.maxFinite,
         color: ApplicationColors.white,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(26),
           child: _selectIcon,
         ),
       ),

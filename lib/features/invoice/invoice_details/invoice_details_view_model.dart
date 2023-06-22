@@ -1,0 +1,220 @@
+import 'package:flutter/src/widgets/scroll_controller.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
+import '../../../models/invoice.dart';
+import '../../../shared/utils/date_format_utils.dart';
+import '../../../shared/utils/launch_url.dart';
+import '../../../support/enums/invoice_status.dart';
+import '../../../support/extensions/date_time_formatter.dart';
+import '../../../support/extensions/double_formatter.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
+import '../components/invoice_expanded_item/invoice_expanded_item_view.dart';
+import '../components/invoice_expanded_item/invoice_expanded_item_view_model.dart';
+import '../components/invoice_status_item/invoice_status_item_view.dart';
+import '../components/invoice_status_item/invoice_status_item_view_model.dart';
+import '../models/expanded_item.dart';
+import '../use_cases/create_invoice_use_case.dart';
+import '../use_cases/delete_invoice_use_case.dart';
+import 'invoice_details_view_controller.dart';
+
+class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
+  double _opacity = 1.0;
+  bool _isLoadingButton = false;
+
+  final Invoice invoice;
+  final Localization l10n;
+  final ScrollController _scrollController;
+  final CreateInvoiceUseCaseProtocol createInvoiceUseCase;
+  final DeleteInvoiceUseCaseProtocol deleteInvoiceUseCase;
+
+  InvoiceDetailsViewModel({
+    required scrollController,
+    required this.l10n,
+    required this.invoice,
+    required this.deleteInvoiceUseCase,
+    required this.createInvoiceUseCase,
+  }) : _scrollController = scrollController;
+
+  @override
+  String get clientName => invoice.client?.name ?? '';
+
+  @override
+  double get opacity => _opacity;
+
+  @override
+  ScrollController get scrollController => _scrollController;
+
+  @override
+  String get invoiceDescription => invoice.observation ?? '';
+
+  @override
+  bool get isLoadingButton => _isLoadingButton;
+
+  @override
+  bool get isBillingStatus => invoice.status == InvoiceStatus.billed;
+
+  @override
+  bool get isSolicitationStatus => invoice.status == InvoiceStatus.billingRequested;
+
+  @override
+  bool get isNotBillingStatus => invoice.status == InvoiceStatus.notBilled;
+
+  @override
+  bool get isExpired => DateFormatUtils.month(invoice.issueDate!) != DateFormatUtils.month(DateTime.now().toString());
+
+  @override
+  String get billingDate {
+    final billingDate = invoice.expectedDate ?? '';
+
+    return billingDate.toDate().toFormattedString(DateFormatType.shortDisplay);
+  }
+
+  @override
+  String get invoiceAmount {
+    final amount = invoice.amount ?? 0.0;
+
+    return amount.toMoney();
+  }
+
+  @override
+  String get issueDate {
+    final issueData = invoice.issueDate ?? '';
+
+    return issueData.toDate().toFormattedString(DateFormatType.shortDisplay);
+  }
+
+  @override
+  InvoiceExpandedItemViewModelProtocol get financeContactsViewModel {
+    return InvoiceExpandedItemViewModel(
+      items: _financialEmail,
+      iconPathItem: Constants.icPersonPath,
+      titleItem: l10n.invoiceDetailsFinancialInfoLabel,
+    );
+  }
+
+  @override
+  InvoiceExpandedItemViewModelProtocol get selectedServicesViewModel {
+    return InvoiceExpandedItemViewModel(
+      items: _selectedServices,
+      iconPathItem: Constants.icPaymentPath,
+      titleItem: l10n.invoiceDetailsSelectedServicesLabel,
+    );
+  }
+
+  @override
+  InvoiceStatusItemViewModelProtocol get invoiceStatusViewModel {
+    return InvoiceStatusItemViewModel(invoice: invoice);
+  }
+
+  @override
+  void didTapCreateInvoice() {
+    onTapCreateInvoice?.call();
+    EventTrigger.triggerEvent(event: Event.tentou_solicitar_nota_fiscal);
+  }
+
+  @override
+  void didTapCancelInvoice() {
+    if (isExpired) {
+      showModalExpiredInvoice?.call();
+    } else {
+      onTapCancelInvoice?.call();
+    }
+    EventTrigger.triggerEvent(event: Event.tentou_cancelar_nota_fiscal);
+  }
+
+  @override
+  void didTapPdfFile() {
+    _downloadFile(invoice.pdfFile ?? '');
+  }
+
+  @override
+  void didTapResendInvoice() {
+    //TODO : Implementar o reenvio de fatura
+  }
+
+  @override
+  void didTapXmlFile() {
+    _downloadFile(invoice.xmlFile ?? '');
+  }
+
+  @override
+  void didTapDuplicateInvoice() {
+    // TODO: Implementar a duplicação de fatura
+  }
+
+  @override
+  void createInvoice() {
+    _changeLoadingButton(true);
+    createInvoiceUseCase.execute(
+      invoice: invoice,
+      success: (invoice) {
+        _changeLoadingButton(false);
+        EventTrigger.triggerEvent(event: Event.solicitou_nota_fiscal);
+        onSuccessCreateInvoice?.call();
+      },
+      failure: (error) {
+        onFailureCreateInvoice?.call(error.description);
+      },
+    );
+  }
+
+  @override
+  void deleteInvoice() {
+    deleteInvoiceUseCase.execute(
+      id: invoice.id ?? -1,
+      success: () {
+        onSuccessCancelInvoice?.call();
+        EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
+      },
+      failure: (error) {
+        onFailureCancelInvoice?.call(error.description);
+      },
+    );
+  }
+
+  @override
+  void addScrollListener() {
+    _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void disposeListener() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+  }
+
+  void _onScroll() {
+    _opacity = 1.0 - _scrollController.offset / 25;
+    _opacity = _opacity.clamp(0.0, 1.0);
+    notifyListeners();
+  }
+
+  List<ExpandedItem> get _selectedServices {
+    final services = invoice.services ?? [];
+
+    return services.map((service) {
+      final serviceDate = service.data ?? '';
+
+      return ExpandedItem(
+        title: service.observacoes ?? '',
+        subtitle: serviceDate.toDate().toFormattedString(DateFormatType.shortDisplay),
+      );
+    }).toList();
+  }
+
+  List<ExpandedItem> get _financialEmail {
+    final email = invoice.client?.financialEmail;
+
+    return [ExpandedItem(title: email ?? '')];
+  }
+
+  void _changeLoadingButton(bool isLoading) {
+    _isLoadingButton = isLoading;
+    notifyListeners();
+  }
+
+  Future<void> _downloadFile(String url) async {
+    await LaunchUrl.launchInBrowser(url);
+  }
+}

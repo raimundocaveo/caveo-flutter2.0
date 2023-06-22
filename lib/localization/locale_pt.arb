@@ -399,6 +399,14 @@
   "serviceTypeDutyInputTitle": "Plantão",
   "serviceTypeOthersInputTitle": "Outros",
   "serviceTypeSelectServiceLabel": "Selecione o tipo de serviço",
+  "serviceCountLabel": "{count, plural, zero{{count} serviços} one{{count} serviço} other{{count} serviços}}",
+  "@serviceCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
 
   "invoiceAmountBuildInvoiceLabel" : "Emitir Nota Fiscal",
   "invoiceAmountWhatValueLabel" : "Qual o valor que deve constar na nota fiscal?",
@@ -505,6 +513,44 @@
   "registerCompanyConfirmDataTitle":"Confirme os dados",
   "registerCompanyActivityTitle":"Atividade",
   "registerCompanyAddressTitle":"Endereço",
+
+  "invoiceDetailsConfirmBillingLabel" : "Confirmar faturamento",
+  "invoiceDetailsQuestionAboutCancellationLabel" : "Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em contato com o nosso suporte.",
+  "invoiceDetailsConfirmInputTitle" : "Confirmar",
+  "invoiceDetailsAttentionLabel" : "Atenção",
+  "invoiceDetailsCancellationDaysLabel" : "O cancelamento só pode ser solicidado até o último dia do mês da emissão da nota fiscal.",
+  "invoiceDetailsOkInputTitle" : "Ok!",
+  "invoiceDetailsInvoiceCancelLabel" :"Cancelar Nota Fiscal",
+  "invoiceDetailsIWantInputTitle" : "Sim, desejo",
+  "invoiceDetailsIDontWantInputTitle" :"Não quero",
+  "alertInvoiceDetatilsSuccessBillingMessage" : "Fatura criada com sucess.",
+  "invoiceDetailsFinancialInfoLabel" : "Contato financeiro",
+  "invoiceDetailsSelectedServicesLabel" : "Serviços selecionados",
+  "invoiceDetailsInvoiceLabel" : "Detalhes da Nota Fiscal",
+  "invoiceDetailsHospitalLabel" : "Hospital",
+  "invoiceDetailsAmountLabel" : "Valor",
+  "invoiceDetailsIssueDateLabel" : "Data de emissão",
+  "invoiceDetailsBillingDateLabel" : "Data de faturamento",
+  "invoiceDetailsDescriptionLabel" : "Descrição",
+  "invoiceDetailsCancelSolicitationInputTitle" : "Cancelar solicitação",
+  "invoiceDetailsBillInputTitle" : "Faturar",
+  "invoiceDetailsDuplicateInputTitle" : "Duplicar fatura",
+
+  "invoiceStatusBilledLabel" : "Faturado", 
+  "invoiceStatusNotBilledLabel" : "Não faturado", 
+  "invoiceStatusBillingRequestedLabel" : "Faturamento solicitado", 
+  "invoiceStatusCancellationRequestedLabel" : "Cancelamento solicitado", 
+  "invoiceStatusCanceledLabel" : "Cancelado", 
+  "invoiceStatusErrorLabel" : "Erro", 
+  "invoiceStatusWaitingLabel" : "Aguardando Prefeitura", 
+  "invoiceStatusCanceledOperationLabel" : "Cancelamento realizado pelo usuário", 
+  "invoiceStatusCancellationOperationLabel" : "Cancelamento solicitado pelo usuário", 
+
+  "defaultPdfLabel" : "PDF",
+  "defaultXmlLabel" : "XML",
+  "defaultResendLabel" : "Reenviar",
+  "defaultCharacterLimitationInputError" : "Limite de caracteres excedido",
+
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",

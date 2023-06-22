@@ -34,6 +34,7 @@ enum Event {
   solicitou_nota_fiscal,
   visualizou_notas_fiscais,
   tentou_cancelar_nota_fiscal,
+  tentou_solicitar_nota_fiscal,
   visualizou_detalhe_nota_fiscal,
   cancelou_solicitacao_nota_fiscal,
   visualizou_notas_fiscais_listagem,

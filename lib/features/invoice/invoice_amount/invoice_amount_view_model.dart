@@ -1,4 +1,4 @@
-import '../../../shared/models/fatura_model.dart';
+import '../../../models/invoice.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import 'invoice_amount_view_controller.dart';
@@ -6,7 +6,7 @@ import 'invoice_amount_view_controller.dart';
 class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   double _invoiceAmount = 0.0;
 
-  final Fatura invoice;
+  final Invoice invoice;
 
   InvoiceAmountViewModel({required this.invoice});
 
@@ -18,7 +18,7 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
 
   @override
   void didTapNextStep() {
-    invoice.total = _invoiceAmount;
+    invoice.amount = _invoiceAmount;
 
     onTapNextStep?.call(invoice);
   }
@@ -31,7 +31,7 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
 
   @override
   void calculateAmount() {
-    final listOfServices = invoice.servicos ?? [];
+    final listOfServices = invoice.services ?? [];
     if (listOfServices.isEmpty) return;
 
     for (var service in listOfServices) {

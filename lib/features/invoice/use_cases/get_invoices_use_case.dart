@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../api/routes/invoices_routes.dart';
 import '../../../models/date_range.dart';
+import '../../../models/invoice.dart';
 import '../../../models/server_error.dart';
-import '../../../shared/models/fatura_model.dart';
 
-typedef Success = void Function(List<Fatura> invoices);
+typedef Success = void Function(List<Invoice> invoices);
 typedef Failure = void Function(ServerError error);
 
 abstract class GetInvoicesUseCaseProtocol {
@@ -32,7 +32,7 @@ class GetInvoicesUseCase extends GetInvoicesUseCaseProtocol {
       dateRange: dateRange,
       success: (result) {
         try {
-          final invoices = Fatura.fromMaps(result);
+          final invoices = Invoice.fromMaps(result);
           success?.call(invoices);
         } on Error catch (error) {
           failure?.call(error.asInternalError());

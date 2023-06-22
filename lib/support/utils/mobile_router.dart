@@ -38,7 +38,7 @@ import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
 import '../../models/client.dart';
 import '../../models/date_range.dart';
-import '../../shared/models/fatura_model.dart';
+import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
@@ -133,21 +133,33 @@ class MobileRouter {
       return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: args);
     },
     InvoiceFactory.serviceListingRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
 
       return InvoiceFactory.serviceListing(invoice: invoice);
     },
 
     InvoiceFactory.invoiceAmountRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
 
       return InvoiceFactory.invoiceAmount(invoice: invoice);
     },
 
     InvoiceFactory.invoiceDescriptionRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Fatura;
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
 
       return InvoiceFactory.invoiceDescription(invoice: invoice);
+    },
+
+    InvoiceFactory.invoiceDetailsRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceDetails(invoice: invoice);
+    },
+
+    InvoiceFactory.monthlyInvoicesRoute: (context) {
+      final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
+
+      return InvoiceFactory.monthlyInvoices(monthRange: dateRange);
     },
 
     InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),

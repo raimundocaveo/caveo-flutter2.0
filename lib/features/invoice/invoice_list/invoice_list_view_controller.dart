@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/date_range.dart';
-import '../../../shared/models/fatura_model.dart';
-import '../../../shared/screens/forms/fatura/fatura_review.dart';
+import '../../../models/invoice.dart';
 import '../../../shared/screens/forms/fatura/faturar_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -15,7 +14,7 @@ abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
   void Function()? showActivationModal;
   void Function()? onTapRegisterInvoice;
   void Function()? onTapPreviousStep;
-  void Function(Fatura invoice)? onTapRecentInvoice;
+  void Function(Invoice invoice)? onTapRecentInvoice;
   void Function(String error)? onFailure;
   void Function(String error)? onFailureGetMonthlyInvoices;
   void Function(DateRange monthRange)? onTapInvoiceItem;
@@ -76,37 +75,12 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       Navigator.pop(context);
     };
 
-    widget.viewModel.onTapInvoiceItem = (monthRange) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => InvoiceFactory.monthlyInvoices(monthRange: monthRange),
-        ),
-      );
+    widget.viewModel.onTapInvoiceItem = (dateRange) {
+      Navigator.pushNamed(context, InvoiceFactory.monthlyInvoicesRoute, arguments: dateRange);
     };
 
-    widget.viewModel.onTapRecentInvoice = (Fatura invoice) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => FaturaReview(
-            fatura: invoice,
-            enableSubmit: false,
-          ),
-        ),
-      );
-    };
-
-    widget.viewModel.onTapRecentInvoice = (Fatura invoice) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => FaturaReview(
-            fatura: invoice,
-            enableSubmit: false,
-          ),
-        ),
-      );
+    widget.viewModel.onTapRecentInvoice = (Invoice invoice) {
+      Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: invoice);
     };
 
     widget.viewModel.showActivationModal = () {
