@@ -54,7 +54,7 @@ class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
         _services = services;
       },
       failure: (error) {
-        // TODO: Failure
+        onFailure?.call(l10n, error.description);
       },
       onComplete: () => _setLoading(false),
     );

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../support/extensions/dialog_extension.dart';
 import '../../di/service_factory.dart';
 import 'monthly_services_view.dart';
 
@@ -39,6 +41,15 @@ class _MonthlyServices extends State<MonthlyServices> with TickerProviderStateMi
   void _bind() {
     widget.viewModel.onTapNewService = () {
       Navigator.of(context).pushNamed(ServiceFactory.serviceTypeRoute);
+    };
+
+    widget.viewModel.onFailure = (Localization l10n, error) {
+      if (mounted) {
+        showDefaultDialog(
+          content: error,
+          headTitle: l10n.alertTryAgainLaterTitle,
+        );
+      }
     };
   }
 }

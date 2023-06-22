@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
@@ -10,7 +11,9 @@ import 'components/monthly_service_list/monthly_service_list.dart';
 abstract class MonthlyServicesViewModelProtocol with ChangeNotifier {
   List<(String, MonthlyServiceListViewModelProtocol)> get tabs;
   bool get isLoading;
+
   void Function()? onTapNewService;
+  void Function(Localization l10n, String error)? onFailure;
 
   void loadContent();
 }
