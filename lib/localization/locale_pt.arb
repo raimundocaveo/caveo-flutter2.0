@@ -505,6 +505,47 @@
   "registerCompanyConfirmDataTitle":"Confirme os dados",
   "registerCompanyActivityTitle":"Atividade",
   "registerCompanyAddressTitle":"Endereço",
+
+  "invoiceDetailsConfirmBillingLabel" : "Confirmar faturamento",
+  "invoiceDetailsQuestionAboutCancellationLabel" : "Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em contato com o nosso suporte.",
+  "invoiceDetailsConfirmInputTitle" : "Confirmar",
+  "invoiceDetailsAttentionLabel" : "Atenção",
+  "invoiceDetailsCancellationDaysLabel" : "O cancelamento só pode ser solicidado até o último dia do mês da emissão da nota fiscal.",
+  "invoiceDetailsOkInputTitle" : "Ok!",
+  "invoiceDetailsInvoiceCancelLabel" :"Cancelar Nota Fiscal",
+  "invoiceDetailsIWantInputTitle" : "Sim, desejo",
+  "invoiceDetailsIDontWantInputTitle" :"Não quero",
+  "alertInvoiceDetatilsSuccessBillingMessage" : "Fatura criada com sucess.",
+  "invoiceDetailsFinancialInfoLabel" : "Contato financeiro",
+  "invoiceDetailsSelectedServicesLabel" : "Serviços selecionados",
+  "invoiceDetailsInvoiceLabel" : "Detalhes da Nota Fiscal",
+  "invoiceDetailsHospitalLabel" : "Hospital",
+  "invoiceDetailsAmountLabel" : "Valor",
+  "invoiceDetailsIssueDateLabel" : "Data de emissão",
+  "invoiceDetailsBillingDateLabel" : "Data de faturamento",
+  "invoiceDetailsDescriptionLabel" : "Descrição",
+  "invoiceDetailsCancelSolicitationInputTitle" : "Cancelar solicitação",
+  "invoiceDetailsBillInputTitle" : "Faturar",
+  "invoiceDetailsDuplicateInputTitle" : "Duplicar fatura",
+
+
+
+
+  "defaultPdfLabel" : "PDF",
+  "defaultXmlLabel" : "XML",
+  "defaultResendLabel" : "Reenviar",
+
+
+
+
+
+
+
+
+
+
+
+
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",

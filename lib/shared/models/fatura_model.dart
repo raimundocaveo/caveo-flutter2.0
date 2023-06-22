@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 
 import '../../models/client.dart';
+import '../../support/styles/app_colors.dart';
 import '../utils/currency_format.dart';
 import '../utils/date_format_utils.dart';
 import 'empresa_model.dart';
@@ -159,13 +161,21 @@ class Fatura extends Model {
   FaturaStyle get style {
     switch (statusEnum) {
       case FaturaStatus.FATURADO:
-        return FaturaStyle(icon: Icons.check_circle, color: const Color(0xFF12C869));
+        return FaturaStyle(icon: FontAwesomeIcons.solidCircleCheck, color: const Color(0xFF12C869));
       case FaturaStatus.FATURAMENTO_SOLICITADO:
-        return FaturaStyle(icon: Icons.query_builder_sharp, color: const Color(0xFFFFBB00));
+        return FaturaStyle(
+          icon: FontAwesomeIcons.solidClock,
+          color: const Color(0xFFFFBB00),
+          statusLabel: 'Aguardando Prefeitura',
+        );
       case FaturaStatus.CANCELAMENTO_SOLICITADO:
         return FaturaStyle(icon: Icons.remove_circle, color: const Color(0xFF77869E));
       case FaturaStatus.CANCELADO:
-        return FaturaStyle(icon: Icons.remove_circle, color: const Color(0xFF39404A));
+        return FaturaStyle(
+          icon: Icons.remove_circle,
+          color: const Color(0xFF39404A),
+          statusLabel: 'Cancelamento realizado pelo usuário',
+        );
       case FaturaStatus.ERRO_FATURAMENTO:
       case FaturaStatus.ERRO_CANCELAMENTO:
       case FaturaStatus.ERRO:
@@ -173,7 +183,7 @@ class Fatura extends Model {
       case FaturaStatus.TODOS:
       case FaturaStatus.NAO_FATURADO:
       default:
-        return FaturaStyle(icon: Icons.query_builder, color: Colors.black12);
+        return FaturaStyle(icon: FontAwesomeIcons.solidClock, color: AppColors.grey);
     }
   }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../features/invoice/models/monthly_invoice_range.dart';
+import '../../shared/models/fatura_model.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
@@ -13,6 +14,8 @@ abstract class InvoicesRoutesProtocol {
     MonthlyInvoiceRange? dateRange,
   });
   void getRecentInvoices({Success? success, Failure? failure});
+  void createInvoice({required Fatura invoice, Success? success, Failure? failure});
+  void deleteInvoice({required String id, Success? success, Failure? failure});
 }
 
 class InvoicesRoutes extends InvoicesRoutesProtocol {
@@ -54,9 +57,32 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   @override
   void getRecentInvoices({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      method: Method.get,
       version: 'v2',
+      method: Method.get,
       path: '/fatura/faturas-recentes',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void createInvoice({required Fatura invoice, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      version: 'v2',
+      method: Method.post,
+      path: '/fatura',
+      data: invoice.toJson(),
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void deleteInvoice({required String id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      version: 'v2',
+      method: Method.patch,
+      path: '/fatura/cancelar/$id',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
