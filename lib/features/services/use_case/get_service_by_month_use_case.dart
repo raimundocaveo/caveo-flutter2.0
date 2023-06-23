@@ -18,7 +18,9 @@ class GetServiceByMonthUseCase extends GetServiceByMonthUseCaseProtocol {
   void execute({Success? success, Failure? failure}) {
     routes.getAllServiceSeparatedByMonth(success: (result) {
       try {
-        final service = List<MonthlyService>.from(result.map((service) => MonthlyService.fromMap(service)));
+        final service = List<MonthlyService>.from(
+          result.map((service) => MonthlyService.fromMap(service)),
+        );
 
         success?.call(service);
       } on Error catch (error) {

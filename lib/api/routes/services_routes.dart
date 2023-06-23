@@ -2,7 +2,12 @@ import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
 abstract class ServicesRoutesProtocol {
-  void getServicesByDateAndId({required String clientId, required String date, Success? success, Failure? failure});
+  void getServicesByDateAndId({
+    required String clientId,
+    required String date,
+    Success? success,
+    Failure? failure,
+  });
   void getRecentService({Success? success, Failure? failure});
   void getAllServiceSeparatedByMonth({Success? success, Failure? failure});
   void getServiceType({required int type, Success? success, Failure? failure});
@@ -12,7 +17,12 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   final ApiProvider _provider = ApiProvider();
 
   @override
-  void getServicesByDateAndId({required String clientId, required String date, Success? success, Failure? failure}) {
+  void getServicesByDateAndId({
+    required String clientId,
+    required String date,
+    Success? success,
+    Failure? failure,
+  }) {
     final endpoint = Endpoint(
       method: Method.get,
       version: 'v2',
@@ -26,9 +36,9 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   @override
   void getRecentService({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      path: '/servico/servicos-recentes',
       method: Method.get,
       version: 'v2',
+      path: '/servico/servicos-recentes',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

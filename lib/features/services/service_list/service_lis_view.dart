@@ -16,8 +16,6 @@ abstract class ServiceListViewModelProtocol with ChangeNotifier {
   List<ServiceTypeItemViewModel> get serviceViewModels;
   Localization get l10n;
 
-  void getServices();
-  void getRecentServices();
   void didTapRecentService();
   void didTapServiceType();
   void didTapServiceItem((String, String) dateOfService);
@@ -36,7 +34,7 @@ class ServiceListView extends StatelessWidget {
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(top: 12),
         child: FloatingActionButton(
-          backgroundColor: Theme.of(context).primaryColor,
+          backgroundColor: AppColors.blue01,
           onPressed: viewModel.didTapServiceType,
           child: const Icon(Icons.add),
         ),
@@ -50,7 +48,7 @@ class ServiceListView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 20),
-              _recentServiceWidget(),
+              _recentServiceWidget,
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
@@ -58,7 +56,7 @@ class ServiceListView extends StatelessWidget {
                   style: AppFonts.golosTextMedium(14, AppColors.grey),
                 ),
               ),
-              Expanded(child: _listOfServiceWidget()),
+              Expanded(child: _listOfServiceWidget),
             ],
           );
         },
@@ -66,7 +64,7 @@ class ServiceListView extends StatelessWidget {
     );
   }
 
-  Widget _recentServiceWidget() {
+  Widget get _recentServiceWidget {
     if (viewModel.recentServiceTitle.isEmpty) return const SizedBox.shrink();
 
     return Column(
@@ -92,7 +90,7 @@ class ServiceListView extends StatelessWidget {
     );
   }
 
-  Widget _listOfServiceWidget() {
+  Widget get _listOfServiceWidget {
     if (viewModel.serviceViewModels.isEmpty) {
       return Center(
         child: Text(
@@ -113,7 +111,7 @@ class ServiceListView extends StatelessWidget {
 
     return ServiceTypeItemView(
       viewModel: serviceViewModel,
-      onPressed: viewModel.didTapServiceItem,
+      didTapMonthServices: viewModel.didTapServiceItem,
     );
   }
 }

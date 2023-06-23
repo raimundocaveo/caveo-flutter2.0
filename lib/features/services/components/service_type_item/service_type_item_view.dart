@@ -5,7 +5,7 @@ import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 
 abstract class ServiceTypeItemViewModelProtocol {
-  String get monthAbbr;
+  String get monthAbbreviated;
   String get monthAndYearLabel;
   String get totalServices;
   String get firstDayOfMonthFormatted;
@@ -14,19 +14,19 @@ abstract class ServiceTypeItemViewModelProtocol {
 
 class ServiceTypeItemView extends StatelessWidget {
   final ServiceTypeItemViewModelProtocol viewModel;
-  final void Function((String, String) dateOfService) onPressed;
+  final void Function((String, String) dateOfService) didTapMonthServices;
 
   const ServiceTypeItemView({
     super.key,
     required this.viewModel,
-    required this.onPressed,
+    required this.didTapMonthServices,
   });
 
   @override
   Widget build(BuildContext context) {
     return CardButton(
       icon: Text(
-        viewModel.monthAbbr,
+        viewModel.monthAbbreviated,
         style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue01),
       ),
       labelText: viewModel.monthAndYearLabel,
@@ -37,7 +37,7 @@ class ServiceTypeItemView extends StatelessWidget {
         color: AppColors.lightGrey04,
       ),
       onPressed: () {
-        onPressed((
+        didTapMonthServices((
           viewModel.firstDayOfMonthFormatted,
           viewModel.lastDayOfMonthFormatted,
         ));

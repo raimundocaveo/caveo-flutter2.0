@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../shared/models/fatura_model.dart';
+import '../../../models/invoice.dart';
 import '../billing_date/invoice_date_view_controller.dart';
 import '../models/args_invoice_date.dart';
 import 'invoice_amount_view.dart';
 
 abstract class InvoiceAmountProtocol extends InvoiceAmountViewModelProtocol {
-  void Function(Fatura invoice)? onTapNextStep;
+  void Function(Invoice invoice)? onTapNextStep;
 
   void calculateAmount();
 }

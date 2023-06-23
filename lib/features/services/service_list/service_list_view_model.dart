@@ -10,7 +10,7 @@ import 'service_list_view_controller.dart';
 
 class ServiceListViewModel extends ServiceListProtocol {
   bool _isLoading = true;
-  List<MonthlyService>? _monthlyService;
+  List<MonthlyService> _monthlyService = [];
   Servico? _mostRecentService;
 
   @override
@@ -33,12 +33,9 @@ class ServiceListViewModel extends ServiceListProtocol {
   @override
   String get recentServiceTitle => DateFormatUtils.yMMMMd(_mostRecentService?.updatedAt ?? '') ?? '';
 
-  // @override
-  // List<Servico> get serviceList => _mostRecentService?;
-
   @override
   List<ServiceTypeItemViewModel> get serviceViewModels {
-    final viewModels = _monthlyService?.map((service) {
+    final viewModels = _monthlyService.map((service) {
       return ServiceTypeItemViewModel(monthlyServiceType: service, l10n: l10n);
     }).toList();
 
@@ -46,34 +43,9 @@ class ServiceListViewModel extends ServiceListProtocol {
   }
 
   @override
-  void getRecentServices() {
-    _setIsLoading(true);
-    getRecentServiceUseCase.execute(
-      success: (services) {
-        _mostRecentService = services.first;
-        _setIsLoading(false);
-      },
-      failure: (error) {
-        _setIsLoading(false);
-        onFailureGetMonthlyServices?.call(error.description);
-      },
-    );
-  }
-
-  @override
-  void getServices() {
-    _setIsLoading(true);
-    getServiceByMonthUseCase.execute(success: (services) {
-      _setIsLoading(false);
-      _monthlyService = services;
-    }, failure: (error) {
-      _setIsLoading(false);
-    });
-  }
-
-  void _setIsLoading(bool isLoading) {
-    _isLoading = isLoading;
-    notifyListeners();
+  void loadContent() {
+    _getRecentServices();
+    _getServices();
   }
 
   @override
@@ -91,5 +63,34 @@ class ServiceListViewModel extends ServiceListProtocol {
   @override
   void didTapServiceType() {
     onTapServiceType?.call();
+  }
+
+  void _getRecentServices() {
+    _setIsLoading(true);
+    getRecentServiceUseCase.execute(
+      success: (services) {
+        _mostRecentService = services.first;
+        _setIsLoading(false);
+      },
+      failure: (error) {
+        _setIsLoading(false);
+        onFailureGetMonthlyServices?.call(error.description);
+      },
+    );
+  }
+
+  void _getServices() {
+    _setIsLoading(true);
+    getServiceByMonthUseCase.execute(success: (services) {
+      _monthlyService = services;
+      _setIsLoading(false);
+    }, failure: (error) {
+      _setIsLoading(false);
+    });
+  }
+
+  void _setIsLoading(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
   }
 }
