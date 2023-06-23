@@ -5,14 +5,14 @@ import '../models/medical_duty.dart';
 typedef Success = void Function(List<MedicalDuty> serviceDuty);
 typedef Failure = void Function(ServerError error);
 
-abstract class GetServiceTypeUseCaseProtocol {
+abstract class GetServiceTypeDutyUseCaseProtocol {
   void execute({required int type, Success? success, Failure? failure});
 }
 
-class GetServiceTypeUseCase extends GetServiceTypeUseCaseProtocol {
+class GetServiceTypeDutyUseCase extends GetServiceTypeDutyUseCaseProtocol {
   final ServicesRoutes routes;
 
-  GetServiceTypeUseCase({required this.routes});
+  GetServiceTypeDutyUseCase({required this.routes});
 
   @override
   void execute({required int type, Success? success, Failure? failure}) {

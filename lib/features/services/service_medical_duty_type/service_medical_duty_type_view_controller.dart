@@ -5,9 +5,8 @@ import '../../../shared/screens/forms/servico/servico_observacao_form.dart';
 import 'service_medical_duty_type_view.dart';
 
 abstract class ServiceDutyTypeProtocol extends ServiceDutyTypeViewModelProtocol {
-  void Function(Servico service)? onTapServiceDuty24Hours;
-  void Function()? onTapServiceDuty12Hours;
-  void Function()? onTapServiceDuty6Hours;
+  void Function(Servico service)? onTapServiceDuty;
+  void loadContent();
 }
 
 class ServiceDutyTypeViewController<ViewModel extends ServiceDutyTypeProtocol> extends StatefulWidget {
@@ -23,6 +22,7 @@ class _ServiceDutyTypeViewControllerState extends State<ServiceDutyTypeViewContr
   @override
   void initState() {
     super.initState();
+    widget.viewModel.loadContent();
     _bind();
   }
 
@@ -32,11 +32,7 @@ class _ServiceDutyTypeViewControllerState extends State<ServiceDutyTypeViewContr
   }
 
   void _bind() {
-    widget.viewModel.onTapServiceDuty6Hours = () {};
-
-    widget.viewModel.onTapServiceDuty12Hours = () {};
-
-    widget.viewModel.onTapServiceDuty24Hours = (Servico service) {
+    widget.viewModel.onTapServiceDuty = (Servico service) {
       Navigator.push(
         context,
         MaterialPageRoute(

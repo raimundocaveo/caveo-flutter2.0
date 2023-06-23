@@ -399,12 +399,11 @@
   "serviceTypeDutyInputTitle": "Plantão",
   "serviceTypeOthersInputTitle": "Outros",
   "serviceTypeSelectServiceLabel": "Selecione o tipo de serviço",
-<<<<<<< HEAD
   "serviceMedicalDutyTypeSelectServiceLabel": "Selecione o tipo de plantão",
+  
   "serviceMedicalDutyType6HoursInputTitle": "6 Horas",
   "serviceMedicalDutyType12HoursInputTitle": "12 Horas",
   "serviceMedicalDutyType24HoursInputTitle": "24 Horas",
-=======
   "serviceCountLabel": "{count, plural, zero{{count} serviços} one{{count} serviço} other{{count} serviços}}",
   "@serviceCountLabel": {
     "placeholders": {
@@ -413,7 +412,6 @@
       }
     }
   },
->>>>>>> services-flow
 
   "serviceListRecentLabel": "Mais recente",
   "serviceListLabel": "Lista de serviços",
