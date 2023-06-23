@@ -1,31 +1,58 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/models/tipo_model.dart';
+import '../components/type_selector/type_selector_item_view.dart';
+import '../components/type_selector/type_selector_item_view_model.dart';
+import '../use_cases/get_type_service_use_case.dart';
 import 'service_type_view_controller.dart';
 
-class ServiceTypeViewModel extends ServiceTypeProtocol {
-  Tipo type;
+class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorItemViewModelDelegate {
+  bool _isLoading = false;
 
-  ServiceTypeViewModel({required this.type});
+  final Servico service;
+  final _typeServiceList = List<Tipo>.empty(growable: true);
+  final GetTypeServiceUseCaseProtocol getTypeServiceUseCase;
+
+  ServiceTypeViewModel({
+    required this.service,
+    required this.getTypeServiceUseCase,
+  });
 
   @override
-  void didTapDuty() {
-    final service = Servico();
-    service.tipoId = type.id;
-    onTapDuty?.call(service);
+  bool get isLoading => _isLoading;
+
+  @override
+  List<TypeSelectorItemViewModelProtocol> get typeSelectorItems {
+    return _typeServiceList.map((type) {
+      return TypeSelectorItemViewModel(type: type, dropdownItemViewModelDelegate: this);
+    }).toList();
   }
 
   @override
-  void didTapHealthInsurance() {
-    // TODO: implement didTapHealthInsurance
+  void getTypeService() {
+    _setLoading(true);
+    getTypeServiceUseCase.execute(
+      success: (typeServiceList) {
+        _typeServiceList.addAll(typeServiceList);
+      },
+      failure: (error) {
+        onFailure?.call(error.description);
+      },
+      onComplete: () {
+        _setLoading(false);
+      },
+    );
   }
 
   @override
-  void didTapOthers() {
-    // TODO: implement didTapOthers
+  void didTapTypeItem(Tipo type) {
+    service.tipo = type;
+    onTapTypeService?.call(service);
   }
 
-  @override
-  void didTapParticular() {
-    // TODO: implement didTapParticular
+  void _setLoading(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
   }
 }

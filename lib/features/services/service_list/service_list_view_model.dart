@@ -4,8 +4,8 @@ import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../components/service_type_item/service_type_item_view_model.dart';
 import '../models/monthly_service.dart';
-import '../use_case/get_recent_services_use_case.dart';
-import '../use_case/get_service_by_month_use_case.dart';
+import '../use_cases/get_recent_services_use_case.dart';
+import '../use_cases/get_service_by_month_use_case.dart';
 import 'service_list_view_controller.dart';
 
 class ServiceListViewModel extends ServiceListProtocol {

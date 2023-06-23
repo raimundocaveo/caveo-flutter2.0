@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
@@ -10,6 +12,7 @@ abstract class ServicesRoutesProtocol {
   });
   void getRecentService({Success? success, Failure? failure});
   void getAllServiceSeparatedByMonth({Success? success, Failure? failure});
+  void getTypeService({Success? success, Failure? failure, VoidCallback? onComplete});
   void getServiceType({required int type, Success? success, Failure? failure});
 }
 
@@ -31,6 +34,22 @@ class ServicesRoutes extends ServicesRoutesProtocol {
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getTypeService({Success? success, Failure? failure, VoidCallback? onComplete}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v2',
+      path: '/servico/tipos-servico',
+    );
+
+    _provider.request(
+      endpoint: endpoint,
+      success: success,
+      failure: failure,
+      onComplete: onComplete,
+    );
   }
 
   @override

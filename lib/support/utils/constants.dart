@@ -189,6 +189,10 @@ class Constants {
   static const String documentType = 'cpf';
   static const String imageHelperType = 'image_helper';
 
+  static const String healthInsuranceDescription = 'Convênio';
+  static const String particularDescription = 'Particular';
+  static const String dutyDescription = 'Plantão';
+
   //INVOICES STATUS
   static const String invoiceStatusSuccess = 'FATURADO';
   static const String invoiceStatusNotInvoice = 'NAO_FATURADO';

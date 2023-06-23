@@ -2,7 +2,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/models/servico_model.dart';
 import '../models/medical_duty.dart';
-import '../use_case/get_service_type_duty_use_case.dart';
+import '../use_cases/get_service_type_duty_use_case.dart';
 import 'service_medical_duty_type_view_controller.dart';
 
 class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol {
