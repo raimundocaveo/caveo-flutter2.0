@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../models/agency_bank.dart';
 import '../../support/utils/localize.dart';
 import 'select_bank_view.dart';
 
 abstract class SelectBankProtocol extends SelectBankViewModelProtocol {
+  void Function(AgencyBank agencyBank)? onTapAgencyBank;
   void loadContent();
 }
 
@@ -32,5 +34,9 @@ class _SelectBankViewControllerState extends State<SelectBankViewController> {
     );
   }
 
-  void _bind() {}
+  void _bind() {
+    widget.viewModel.onTapAgencyBank = (agencyBank) {
+      Navigator.pop(context, agencyBank);
+    };
+  }
 }

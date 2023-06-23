@@ -1,5 +1,6 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../models/agency_bank.dart';
 import '../../models/bank_data.dart';
 import 'bank_data_view_controller.dart';
 import 'use_cases/get_bank_data_use_case.dart';
@@ -9,6 +10,8 @@ class BankDataViewModel extends BankDataProtocol {
   BankData? _bankdata;
   String _accountNumber = '';
   String _agency = '';
+  String? _bankName = '';
+  String? _bankCode = '';
 
   String? _agencyErrorText;
   String? _accountErrorText;
@@ -44,7 +47,7 @@ class BankDataViewModel extends BankDataProtocol {
   String? get agencyNumber => _bankdata?.agencyNumber;
 
   @override
-  String get bankName => _bankdata?.bankName ?? l10n.bankDataSelectBankInputTitle;
+  String get bankName => _bankName ?? l10n.bankDataSelectBankInputTitle;
 
   @override
   void updateAccountNumber(String accountNumber) {
@@ -86,7 +89,8 @@ class BankDataViewModel extends BankDataProtocol {
     getBankDataUsecase.execute(
       success: (bankData) {
         _bankdata = bankData;
-
+        _bankCode = bankData.bankCode;
+        _bankName = bankData.bankName;
         _accountNumber = bankData.accountNumber;
         _agency = bankData.agencyNumber;
         _changeLoadingStatus(false);
@@ -113,9 +117,9 @@ class BankDataViewModel extends BankDataProtocol {
       id: _bankdata?.id ?? -1,
       accountNumber: _accountNumber,
       agencyNumber: _agency,
+      bankCode: _bankCode ?? '',
+      bankName: _bankName ?? '',
       accountType: _bankdata?.accountType,
-      bankCode: _bankdata?.bankCode ?? '',
-      bankName: _bankdata?.bankName ?? '',
     );
     _changeLoadingStatus(true);
     saveBankDataUseCase.execute(
@@ -130,5 +134,13 @@ class BankDataViewModel extends BankDataProtocol {
           onFailureSaveBankData?.call(error.description);
           _changeLoadingStatus(false);
         });
+  }
+
+  @override
+  void updateAgencyBank(AgencyBank? agencyBank) {
+    _bankName = agencyBank?.name;
+    _bankCode = agencyBank?.code;
+    _isChangeData = true;
+    notifyListeners();
   }
 }

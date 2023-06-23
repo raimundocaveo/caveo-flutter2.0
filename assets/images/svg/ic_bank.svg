@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <g id="bank_icon" data-name="bank icon" transform="translate(-32 -332.2)">
+    <rect id="Retângulo_5503" data-name="Retângulo 5503" width="32" height="32" rx="4" transform="translate(32 332.2)" fill="rgba(33,81,193,0.05)"/>
+    <g id="bank" transform="translate(37.521 337.72)">
+      <path id="Caminho_16398" data-name="Caminho 16398" d="M20.386,447H.655a.835.835,0,0,0-.655.737v1.31a.614.614,0,0,0,.614.614H20.346a.614.614,0,0,0,.614-.614v-1.31A.858.858,0,0,0,20.386,447Z" transform="translate(0 -428.701)" fill="#2151c1"/>
+      <path id="Caminho_16399" data-name="Caminho 16399" d="M20.581,4.141,10.715.048a.614.614,0,0,0-.471,0L.379,4.141A.614.614,0,0,0,0,4.708V5.937a.614.614,0,0,0,.614.614H20.346a.614.614,0,0,0,.614-.614V4.708A.614.614,0,0,0,20.581,4.141Z" transform="translate(0 0)" fill="#2151c1"/>
+      <path id="Caminho_16400" data-name="Caminho 16400" d="M28.5,375.614v1.228h4.708v-1.228a.614.614,0,0,0-.614-.614h-3.48A.614.614,0,0,0,28.5,375.614Z" transform="translate(-27.333 -359.648)" fill="#2151c1"/>
+      <path id="Caminho_16401" data-name="Caminho 16401" d="M48.5,190h3.07v6.345H48.5Z" transform="translate(-46.515 -182.221)" fill="#2151c1"/>
+      <path id="Caminho_16402" data-name="Caminho 16402" d="M388.5,190h3.07v6.345H388.5Z" transform="translate(-372.596 -182.221)" fill="#2151c1"/>
+      <path id="Caminho_16403" data-name="Caminho 16403" d="M368.5,375.614v1.228h4.708v-1.228a.614.614,0,0,0-.614-.614h-3.48A.614.614,0,0,0,368.5,375.614Z" transform="translate(-353.415 -359.648)" fill="#2151c1"/>
+      <path id="Caminho_16404" data-name="Caminho 16404" d="M212.842,214.431a.559.559,0,0,1-.614-.475.634.634,0,0,0-1.228,0,1.5,1.5,0,0,0,1.228,1.343v.24a.634.634,0,0,0,1.228,0v-.24a1.5,1.5,0,0,0,1.228-1.343,1.676,1.676,0,0,0-1.842-1.424.491.491,0,1,1,.614-.475.634.634,0,0,0,1.228,0,1.5,1.5,0,0,0-1.228-1.343v-.24a.634.634,0,0,0-1.228,0v.24A1.5,1.5,0,0,0,211,212.057a1.676,1.676,0,0,0,1.842,1.424.491.491,0,1,1,0,.949Z" transform="translate(-202.362 -200.662)" fill="#2151c1"/>
+    </g>
+  </g>
+</svg>

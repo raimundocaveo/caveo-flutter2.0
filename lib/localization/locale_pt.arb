@@ -562,9 +562,14 @@
   "bankDataSavedBankDataMessage":"Dados salvos com sucesso",
   "bankDataAgencyNumberInputError":"Insira o número da agênccia",
   "bankDataAccountNumberInputError":"Insira o número da conta",
-  "bankDataAccountExampleInputLabel" : "Ex. 1181-9"
+  "bankDataAccountExampleInputLabel" : "Ex. 1181-9",
 
-
+  "selectBankLabel": "Lista de bancos ({amount})",
+  "@selectBankLabel": {
+    "placeholders": {      
+      "amount": {}
+      }
+    }
   
 
   }

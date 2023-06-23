@@ -19,4 +19,8 @@ class AgencyBank {
     required this.createdAt,
     required this.updatedAt,
   });
+
+  static List<AgencyBank> fromMaps(List<dynamic> maps) {
+    return maps.map((map) => AgencyBank.fromMap(map)).toList();
+  }
 }

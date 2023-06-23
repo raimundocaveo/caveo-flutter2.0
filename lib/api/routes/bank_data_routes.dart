@@ -51,7 +51,7 @@ class BankDataRoutes extends BankDataRoutesProtocol {
     final endpoint = Endpoint(
       method: Method.get,
       version: 'v2',
-      path: 'ferramentas/agencias-bancarias',
+      path: '/ferramentas/agencias-bancarias',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

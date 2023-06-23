@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../models/agency_bank.dart';
 import '../../support/components/custom_snack_bar.dart';
 import '../../support/extensions/dialog_extension.dart';
 import '../../support/extensions/snack_bar_extension.dart';
@@ -13,6 +14,7 @@ abstract class BankDataProtocol extends BankDataViewModelProtocol {
   void Function()? onTapSelectBank;
 
   void loadContent();
+  void updateAgencyBank(AgencyBank? agencyBank);
 }
 
 class BankDataViewController extends StatefulWidget {
@@ -50,7 +52,13 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
       );
     };
     widget.viewModel.onTapSelectBank = () {
-      Navigator.pushNamed(context, SelectBankFactory.route);
+      Navigator.pushNamed(context, SelectBankFactory.route).then((bank) {
+        if (bank == null) {
+          return;
+        } else {
+          widget.viewModel.updateAgencyBank(bank as AgencyBank);
+        }
+      });
     };
   }
 }
