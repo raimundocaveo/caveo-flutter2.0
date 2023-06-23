@@ -1,4 +1,4 @@
-import '../../../shared/models/fatura_model.dart';
+import '../../../models/invoice.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../components/service_item/service_item_view.dart';
@@ -11,7 +11,7 @@ class ServiceListingViewModel extends ServiceListingProtocol implements ServiceI
   final _services = List<Servico>.empty(growable: true);
   final _selectedServices = List<Servico>.empty(growable: true);
 
-  final Fatura invoice;
+  final Invoice invoice;
   final GetServicesUseCaseProtocol getServicesUseCase;
 
   ServiceListingViewModel({required this.invoice, required this.getServicesUseCase});
@@ -51,7 +51,7 @@ class ServiceListingViewModel extends ServiceListingProtocol implements ServiceI
 
   @override
   void didTapNextStep() {
-    invoice.servicos = _selectedServices;
+    invoice.services = _selectedServices;
 
     onTapNextStep?.call(invoice);
   }

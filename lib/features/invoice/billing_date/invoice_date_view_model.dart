@@ -20,7 +20,7 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
 
   @override
   String get invoiceAmount {
-    final amount = argumentsInvoiceDate.invoice.total ?? 0.0;
+    final amount = argumentsInvoiceDate.invoice.amount ?? 0.0;
 
     return amount.toMoney();
   }

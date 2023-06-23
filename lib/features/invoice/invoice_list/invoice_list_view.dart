@@ -4,6 +4,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import '../../../shared/components/empty_state.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/components/recent_item.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -11,7 +12,6 @@ import '../../../support/utils/localize.dart';
 import '../components/invoice_item_view.dart';
 import '../components/invoice_item_view_model.dart';
 import '../models/monthly_invoice_range.dart';
-import 'components/recent_invoice_item.dart';
 
 abstract class InvoiceListViewModelProtocol with ChangeNotifier {
   bool get isLoading;
@@ -96,7 +96,7 @@ class InvoiceListView extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: RecentInvoiceItem(
+          child: RecentItem(
             title: viewModel.recentInvoiceTitle,
             subtitle: viewModel.recentInvoiceSubTitle,
             onTap: viewModel.didTapRecentInvoice,

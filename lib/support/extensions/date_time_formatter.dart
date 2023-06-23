@@ -61,6 +61,6 @@ extension DateFormatter on DateTime {
 
 extension DateExtension on String {
   DateTime toDate() {
-    return DateTime.parse(this).toLocal();
+    return DateTime.parse(this);
   }
 }
