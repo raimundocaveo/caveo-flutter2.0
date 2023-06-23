@@ -16,6 +16,7 @@ class DateRange {
 
   Map<String, String> asServiceParams() {
     return {
+      'invoiceFinished': '-1',
       'dateStart': firstDay,
       'dateEnd': lastDay,
     };

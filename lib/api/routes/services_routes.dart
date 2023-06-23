@@ -32,7 +32,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
     VoidCallback? onComplete,
   }) {
     final endpoint = Endpoint(
-      path: '/servico',
+      path: '/servico/filtros',
       method: Method.get,
       version: 'v2',
       queryParameters: dateRange?.asServiceParams(),

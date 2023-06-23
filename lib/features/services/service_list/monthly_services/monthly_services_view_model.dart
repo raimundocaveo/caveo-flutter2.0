@@ -50,6 +50,7 @@ class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
   void loadContent() {
     _setLoading(true);
     getServices.execute(
+      dateRange: dateRange,
       success: (services) {
         _services = services;
       },
