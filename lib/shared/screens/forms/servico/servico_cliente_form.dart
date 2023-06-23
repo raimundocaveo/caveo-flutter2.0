@@ -33,8 +33,7 @@ class ServicoClienteFormState extends State<ServicoClienteForm> {
   }
 
   void _confirmCliente(Servico servico) {
-    if (servico.tipoId == '3') {
-      // Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPlantaoForm(servico: servico)));
+    if (servico.tipo!.description == 'Plantão') {
       Navigator.pushNamed(context, ServiceFactory.serviceMedicalDutyRoute, arguments: servico);
     } else {
       Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoDescriptionForm(servico: servico)));
