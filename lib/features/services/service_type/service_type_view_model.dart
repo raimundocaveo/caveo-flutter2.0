@@ -7,7 +7,7 @@ import '../components/type_selector/type_selector_item_view_model.dart';
 import '../use_cases/get_type_service_use_case.dart';
 import 'service_type_view_controller.dart';
 
-class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorItemViewModelDelegate {
+class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorItemViewModelDelegate<Tipo> {
   bool _isLoading = false;
 
   final Servico service;
@@ -25,7 +25,10 @@ class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorIt
   @override
   List<TypeSelectorItemViewModelProtocol> get typeSelectorItems {
     return _typeServiceList.map((type) {
-      return TypeSelectorItemViewModel(type: type, dropdownItemViewModelDelegate: this);
+      return TypeSelectorItemViewModel<Tipo>(
+        type: type,
+        dropdownItemViewModelDelegate: this,
+      );
     }).toList();
   }
 

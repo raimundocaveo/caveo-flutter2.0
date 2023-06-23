@@ -1,14 +1,16 @@
 import '../../support/utils/constants.dart';
+import 'model.dart';
 
-class Tipo {
+class Tipo extends BaseType {
+  @override
   String? id;
-  String? description;
+
   String? personKind;
   bool? isActive;
 
   Tipo({
     this.id,
-    this.description,
+    super.description,
     this.personKind,
     this.isActive,
   });
@@ -19,6 +21,7 @@ class Tipo {
     }).toList();
   }
 
+  @override
   String get iconPath {
     switch (description) {
       case Constants.healthInsuranceDescription:

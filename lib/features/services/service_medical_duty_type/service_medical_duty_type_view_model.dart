@@ -1,15 +1,15 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/models/servico_model.dart';
-import '../../../shared/models/tipo_model.dart';
+import '../../../shared/models/subtipo_model.dart';
 import '../components/type_selector/type_selector_item_view.dart';
 import '../components/type_selector/type_selector_item_view_model.dart';
 import '../use_cases/get_service_type_duty_use_case.dart';
 import 'service_medical_duty_type_view_controller.dart';
 
-class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol implements TypeSelectorItemViewModelDelegate {
+class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol implements TypeSelectorItemViewModelDelegate<Subtipo> {
   bool _isLoading = false;
-  final List<Tipo> _serviceTypeDuty = [];
+  final List<Subtipo> _serviceTypeDuty = [];
   final Servico service;
 
   @override
@@ -28,7 +28,7 @@ class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol implements TypeSe
   @override
   List<TypeSelectorItemViewModelProtocol> get typeSelectorItemViewModels {
     return _serviceTypeDuty.map((type) {
-      return TypeSelectorItemViewModel(
+      return TypeSelectorItemViewModel<Subtipo>(
         type: type,
         dropdownItemViewModelDelegate: this,
       );
@@ -41,8 +41,8 @@ class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol implements TypeSe
   }
 
   @override
-  void didTapTypeItem(Tipo type) {
-    service.tipo = type;
+  void didTapTypeItem(Subtipo type) {
+    service.subtipo = type;
     onTapTypeDuty?.call(service);
   }
 
