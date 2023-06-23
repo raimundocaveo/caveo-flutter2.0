@@ -50,7 +50,8 @@ class ServicesRoutes extends ServicesRoutesProtocol {
     final endpoint = Endpoint(
       method: Method.get,
       version: 'v2',
-      path: '/servico/subtipos-servico?type=$type',
+      path: '/servico/subtipos-servico',
+      queryParameters: {'type': type},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
