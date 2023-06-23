@@ -13,7 +13,12 @@ abstract class ServicesRoutesProtocol {
   void getRecentService({Success? success, Failure? failure});
   void getAllServiceSeparatedByMonth({Success? success, Failure? failure});
   void getTypeService({Success? success, Failure? failure, VoidCallback? onComplete});
-  void getServiceType({required int type, Success? success, Failure? failure});
+  void getServiceType({
+    required String type,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  });
 }
 
 class ServicesRoutes extends ServicesRoutesProtocol {
@@ -75,7 +80,12 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   }
 
   @override
-  void getServiceType({required int type, Success? success, Failure? failure}) {
+  void getServiceType({
+    required String type,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  }) {
     final endpoint = Endpoint(
       method: Method.get,
       version: 'v2',
@@ -83,6 +93,6 @@ class ServicesRoutes extends ServicesRoutesProtocol {
       queryParameters: {'type': type},
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
+    _provider.request(endpoint: endpoint, success: success, failure: failure, onComplete: onComplete);
   }
 }

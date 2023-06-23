@@ -1,13 +1,15 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/models/servico_model.dart';
-import '../models/medical_duty.dart';
+import '../../../shared/models/tipo_model.dart';
+import '../components/type_selector/type_selector_item_view.dart';
+import '../components/type_selector/type_selector_item_view_model.dart';
 import '../use_cases/get_service_type_duty_use_case.dart';
 import 'service_medical_duty_type_view_controller.dart';
 
-class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol {
-  bool _isLoading = true;
-  final List<MedicalDuty> _serviceTypeDuty = [];
+class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol implements TypeSelectorItemViewModelDelegate {
+  bool _isLoading = false;
+  final List<Tipo> _serviceTypeDuty = [];
   final Servico service;
 
   @override
@@ -21,18 +23,41 @@ class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol {
   });
 
   @override
+  bool get isLoading => _isLoading;
+
+  @override
+  List<TypeSelectorItemViewModelProtocol> get typeSelectorItemViewModels {
+    return _serviceTypeDuty.map((type) {
+      return TypeSelectorItemViewModel(
+        type: type,
+        dropdownItemViewModelDelegate: this,
+      );
+    }).toList();
+  }
+
+  @override
   void loadContent() {
     _getServiceTypeDuty();
   }
 
   @override
-  void didTapService() {
-    onTapServiceDuty?.call(service);
+  void didTapTypeItem(Tipo type) {
+    service.tipo = type;
+    onTapTypeDuty?.call(service);
   }
 
   void _getServiceTypeDuty() {
     _setIsLoading(true);
-    getServiceTypeDutyUseCase.execute(type: 3);
+    getServiceTypeDutyUseCase.execute(
+      type: service.tipo?.id ?? '',
+      success: (service) {
+        _serviceTypeDuty.addAll(service);
+      },
+      failure: (error) {},
+      onComplete: () {
+        _setIsLoading(false);
+      },
+    );
   }
 
   void _setIsLoading(bool isLoading) {

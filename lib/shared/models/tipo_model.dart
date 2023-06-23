@@ -1,8 +1,6 @@
 import '../../support/utils/constants.dart';
-import 'model.dart';
 
-class Tipo extends Model {
-  @override
+class Tipo {
   String? id;
   String? description;
   String? personKind;
@@ -29,6 +27,14 @@ class Tipo extends Model {
         return Constants.icServiceParticular;
       case Constants.dutyDescription:
         return Constants.icServiceDuty;
+      case Constants.othersDescription:
+        return Constants.icServiceDuty;
+      case Constants.sixHoursDutyDescription:
+        return Constants.icService6Hours;
+      case Constants.halfDutyDescription:
+        return Constants.icService12Hours;
+      case Constants.fullDutyDescription:
+        return Constants.icService24Hours;
       default:
         return Constants.icServiceOthers;
     }

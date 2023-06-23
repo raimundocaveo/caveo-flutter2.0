@@ -69,6 +69,9 @@ class ServiceFactory {
       getServiceTypeDutyUseCase: getServiceTypeDuty,
     );
 
-    return ServiceDutyTypeViewController(viewModel: viewModel);
+    return ServiceDutyTypeViewController(
+      viewModel: viewModel,
+      key: Constants.debugUniqueKey,
+    );
   }
 }

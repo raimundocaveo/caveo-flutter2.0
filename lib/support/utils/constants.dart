@@ -192,6 +192,10 @@ class Constants {
   static const String healthInsuranceDescription = 'Convênio';
   static const String particularDescription = 'Particular';
   static const String dutyDescription = 'Plantão';
+  static const String othersDescription = 'Outros';
+  static const String sixHoursDutyDescription = '6 horas';
+  static const String halfDutyDescription = '12 horas';
+  static const String fullDutyDescription = '24 horas';
 
   //INVOICES STATUS
   static const String invoiceStatusSuccess = 'FATURADO';
