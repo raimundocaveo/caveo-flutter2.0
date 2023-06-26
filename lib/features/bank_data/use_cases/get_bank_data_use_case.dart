@@ -19,7 +19,8 @@ class GetBankDataUseCase extends GetBankDataUseCaseProtocol {
     routes.getDataBank(
       success: (dataBank) {
         try {
-          success?.call(BankData.fromMap(dataBank.first));
+          dataBank = BankData.fromMap(dataBank.first);
+          success?.call(dataBank);
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }
