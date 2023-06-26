@@ -30,8 +30,6 @@ class Tipo extends BaseType {
         return Constants.icServiceParticular;
       case Constants.dutyDescription:
         return Constants.icServiceDuty;
-      case Constants.othersDescription:
-        return Constants.icServiceOthers;
       default:
         return Constants.icServiceOthers;
     }
