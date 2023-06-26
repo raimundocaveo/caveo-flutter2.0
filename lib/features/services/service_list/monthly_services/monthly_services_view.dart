@@ -4,9 +4,10 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/utils/localize.dart';
+import 'components/monthly_service_item.dart';
 import 'components/monthly_service_list/monthly_service_list.dart';
 
-abstract class MonthlyServicesViewModelProtocol with ChangeNotifier {
+abstract class MonthlyServicesViewModelProtocol with ChangeNotifier implements MonthlyServiceItemDelegate {
   List<(String, MonthlyServiceListViewModelProtocol)> get tabs;
   bool get isLoading;
 
@@ -56,7 +57,10 @@ class MonthlyServicesView extends StatelessWidget {
                   controller: tabController,
                   children: viewModel.tabs.map((tab) {
                     final (_, content) = tab;
-                    return MonthlyServiceList(viewModel: content);
+                    return MonthlyServiceList(
+                      viewModel: content,
+                      delegate: viewModel,
+                    );
                   }).toList(),
                 );
               }),

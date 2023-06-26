@@ -1,19 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../shared/models/servico_model.dart';
+import '../../../../shared/screens/forms/servico/servico_review.dart';
 import '../../../../support/extensions/dialog_extension.dart';
 import '../../di/service_factory.dart';
 import 'monthly_services_view.dart';
 
-class MonthlyServices extends StatefulWidget {
-  final MonthlyServicesViewModelProtocol viewModel;
-  const MonthlyServices({super.key, required this.viewModel});
+abstract class MonthlyServicesProtocol extends MonthlyServicesViewModelProtocol {
+  void Function(Servico service)? onTapServiceItem;
+}
+
+class MonthlyServicesViewController extends StatefulWidget {
+  final MonthlyServicesProtocol viewModel;
+  const MonthlyServicesViewController({super.key, required this.viewModel});
 
   @override
   State<StatefulWidget> createState() => _MonthlyServices();
 }
 
-class _MonthlyServices extends State<MonthlyServices> with TickerProviderStateMixin {
+class _MonthlyServices extends State<MonthlyServicesViewController> with TickerProviderStateMixin {
   late final TabController _tabController;
 
   @override
@@ -50,6 +56,18 @@ class _MonthlyServices extends State<MonthlyServices> with TickerProviderStateMi
           headTitle: l10n.alertTryAgainLaterTitle,
         );
       }
+    };
+
+    widget.viewModel.onTapServiceItem = (Servico service) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ServicoReview(
+            servico: service,
+            enableEdit: true,
+          ),
+        ),
+      );
     };
   }
 }

@@ -51,6 +51,6 @@ class ServiceFactory {
       dateRange: dateRange,
       getServices: getServices,
     );
-    return MonthlyServices(viewModel: viewModel);
+    return MonthlyServicesViewController(viewModel: viewModel);
   }
 }

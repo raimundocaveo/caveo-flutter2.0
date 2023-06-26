@@ -15,7 +15,8 @@ abstract class MonthlyServiceListViewModelProtocol with ChangeNotifier {
 
 class MonthlyServiceList extends StatelessWidget {
   final MonthlyServiceListViewModelProtocol viewModel;
-  const MonthlyServiceList({super.key, required this.viewModel});
+  final MonthlyServiceItemDelegate delegate;
+  const MonthlyServiceList({super.key, required this.viewModel, required this.delegate});
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +56,10 @@ class MonthlyServiceList extends StatelessWidget {
                   (_, index) {
                     return Container(
                       margin: const EdgeInsets.symmetric(vertical: 20),
-                      child: MonthlyServiceItem(service: viewModel.displayedServices[index]),
+                      child: MonthlyServiceItem(
+                        service: viewModel.displayedServices[index],
+                        delegate: delegate,
+                      ),
                     );
                   },
                   childCount: viewModel.displayedServices.length,

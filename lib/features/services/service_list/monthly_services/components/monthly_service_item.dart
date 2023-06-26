@@ -2,19 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../../shared/models/servico_model.dart';
-import '../../../../../shared/screens/forms/servico/servico_review.dart';
 import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
 import '../../../../../support/utils/constants.dart';
 
+abstract class MonthlyServiceItemDelegate {
+  void didTapService(Servico service);
+}
+
 class MonthlyServiceItem extends StatelessWidget {
   final Servico service;
-  const MonthlyServiceItem({super.key, required this.service});
+  final MonthlyServiceItemDelegate delegate;
+  const MonthlyServiceItem({
+    super.key,
+    required this.service,
+    required this.delegate,
+  });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => _goToDetails(context),
+      onTap: () => delegate.didTapService(service),
       child: Row(
         children: [
           _icon,
@@ -65,17 +73,5 @@ class MonthlyServiceItem extends StatelessWidget {
     ].nonNulls;
 
     return subtitleInfo.join(' - ');
-  }
-
-  void _goToDetails(BuildContext context) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ServicoReview(
-          servico: service,
-          enableEdit: true,
-        ),
-      ),
-    );
   }
 }

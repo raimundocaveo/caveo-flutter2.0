@@ -6,9 +6,9 @@ import '../../../../support/utils/constants.dart';
 import '../../use_cases/get_services_by_date_range_use_case.dart';
 import 'components/monthly_service_list/monthly_service_list.dart';
 import 'components/monthly_service_list/monthly_service_list_view_model.dart';
-import 'monthly_services_view.dart';
+import 'monthly_services_view_controller.dart';
 
-class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
+class MonthlyServicesViewModel extends MonthlyServicesProtocol {
   bool _isLoading = true;
   List<Servico> _services = List.empty(growable: true);
 
@@ -77,5 +77,10 @@ class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
   void _setLoading(bool status) {
     _isLoading = status;
     notifyListeners();
+  }
+
+  @override
+  void didTapService(Servico service) {
+    onTapServiceItem?.call(service);
   }
 }
