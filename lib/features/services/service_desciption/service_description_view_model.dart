@@ -41,6 +41,9 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
   bool get isButtonDisabled => _isButtonDisabled;
 
   @override
+  String get serviceType => service.tipo?.description ?? '';
+
+  @override
   TextEditingController get descriptionController => textEditingController;
 
   @override

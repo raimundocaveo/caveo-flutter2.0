@@ -15,6 +15,7 @@ abstract class ServiceDescriptionViewModelProtocol with ChangeNotifier {
   bool get isButtonDisabled;
   String get serviceDate;
   String get clientName;
+  String get serviceType;
   TextEditingController get descriptionController;
   List<SuggestionItemViewModelProtocol> get suggestionViewModels;
 
@@ -51,14 +52,41 @@ class ServiceDescriptionView extends StatelessWidget {
                     style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
                   ),
                 ),
-                DescriptionTile(
-                  title: viewModel.serviceDate,
-                  iconPath: Constants.icCalendarPath,
-                ),
-                const SizedBox(height: 17),
-                DescriptionTile(
-                  title: viewModel.clientName,
-                  iconPath: Constants.icCompanyPath,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Column(
+                        children: [
+                          DescriptionTile(
+                            title: viewModel.serviceDate,
+                            iconPath: Constants.icDotPath,
+                          ),
+                          const SizedBox(height: 17),
+                          DescriptionTile(
+                            title: viewModel.clientName,
+                            iconPath: Constants.icCompanyPath,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: AppColors.lightBlue.withOpacity(0.5),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          viewModel.serviceType,
+                          textAlign: TextAlign.center,
+                          style: AppFonts.golosTextMedium(14, AppColors.baseBlue01),
+                        ),
+                      ),
+                    )
+                  ],
                 ),
                 const SizedBox(height: 32),
                 Column(
