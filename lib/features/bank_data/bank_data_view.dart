@@ -17,6 +17,7 @@ abstract class BankDataViewModelProtocol with ChangeNotifier {
   String? get accountNumber;
   String? get agencyErrorText;
   String? get accountErrorText;
+  bool get bankError;
   bool get isLoading;
   bool get isChangeData;
 
@@ -91,6 +92,15 @@ class BankDataView extends StatelessWidget {
             ],
           ),
         ),
+        Column(
+          children: [
+            const SizedBox(height: 8),
+            Text(
+              'Selecione um banco',
+              style: AppFonts.golosTextMedium(14, AppColors.red),
+            ),
+          ],
+        ).visibility(viewModel.bankError),
         const SizedBox(height: 24),
         DefaultForm(
           labelText: l10n.agencyLabel,

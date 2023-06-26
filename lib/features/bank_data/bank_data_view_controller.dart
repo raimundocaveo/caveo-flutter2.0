@@ -9,7 +9,7 @@ import '../select_bank/di/select_bank_factory.dart';
 import 'bank_data_view.dart';
 
 abstract class BankDataProtocol extends BankDataViewModelProtocol {
-  void Function(String error)? onFailureSaveBankData;
+  void Function(String error)? onFailureBankData;
   void Function()? onSaveBankData;
   void Function()? onTapSelectBank;
 
@@ -46,7 +46,7 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
       showSnackBar(CustomSnackBar(text: l10n.bankDataSavedBankDataMessage));
     };
 
-    widget.viewModel.onFailureSaveBankData = (error) {
+    widget.viewModel.onFailureBankData = (error) {
       showDefaultDialog(
         content: error,
         headTitle: l10n.alertTryAgainLaterTitle,

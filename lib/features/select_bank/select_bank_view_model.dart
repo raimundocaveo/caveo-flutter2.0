@@ -7,10 +7,10 @@ import 'select_bank_view_controller.dart';
 import 'use_cases/get_banks_use_case.dart';
 
 class SelectBankViewModel extends SelectBankProtocol implements BankItemViewModelDelegate {
-  final _agenciesBanks = List<AgencyBank>.empty(growable: true);
-
   bool _isLoading = false;
   String _bankName = '';
+  final _agenciesBanks = List<AgencyBank>.empty(growable: true);
+
   final GetBanksUseCaseProtocol getBanksUseCase;
 
   SelectBankViewModel({required this.getBanksUseCase});
@@ -19,21 +19,6 @@ class SelectBankViewModel extends SelectBankProtocol implements BankItemViewMode
   void filterBank(String bankName) {
     _bankName = bankName;
     notifyListeners();
-  }
-
-  List<AgencyBank> get _filteredList {
-    return _agenciesBanks.where(_predicate).toList();
-  }
-
-  bool _predicate(AgencyBank agencyBank) {
-    var expression = '';
-
-    if (_bankName.isNumeric) {
-      expression = agencyBank.code;
-    } else {
-      expression = agencyBank.name;
-    }
-    return expression.accentRemoval().contains(_bankName.accentRemoval());
   }
 
   @override
@@ -64,6 +49,21 @@ class SelectBankViewModel extends SelectBankProtocol implements BankItemViewMode
   @override
   void didTapBank(AgencyBank agencyBank) {
     onTapAgencyBank?.call(agencyBank);
+  }
+
+  List<AgencyBank> get _filteredList {
+    return _agenciesBanks.where(_predicate).toList();
+  }
+
+  bool _predicate(AgencyBank agencyBank) {
+    var expression = '';
+
+    if (_bankName.isNumeric) {
+      expression = agencyBank.code;
+    } else {
+      expression = agencyBank.name;
+    }
+    return expression.accentRemoval().contains(_bankName.accentRemoval());
   }
 
   void _setIsLoading(bool isLoading) {

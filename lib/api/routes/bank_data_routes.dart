@@ -6,7 +6,8 @@ abstract class BankDataRoutesProtocol {
   void getBankData({Success? success, Failure? failure});
   void getDataBank({Success? success, Failure? failure});
   void getAllBanks({Success? success, Failure? failure});
-  void saveBankData({required BankData bankData, required int id, Success? success, Failure? failure});
+  void updateBankData({required BankData bankData, required int id, Success? success, Failure? failure});
+  void saveBankData({required BankData bankData, Success? success, Failure? failure});
 }
 
 class BankDataRoutes extends BankDataRoutesProtocol {
@@ -35,11 +36,23 @@ class BankDataRoutes extends BankDataRoutesProtocol {
   }
 
   @override
-  void saveBankData({required BankData bankData, required int id, Success? success, Failure? failure}) {
+  void updateBankData({required BankData bankData, required int id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.put,
       version: 'v2',
       path: '/dados-bancarios/$id',
+      data: bankData.toMap(),
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void saveBankData({required BankData bankData, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.post,
+      version: 'v2',
+      path: '/dados-bancarios',
       data: bankData.toMap(),
     );
 
