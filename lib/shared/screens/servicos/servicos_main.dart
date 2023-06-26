@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../features/services/di/service_factory.dart';
+import '../../../models/date_range.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -15,7 +16,6 @@ import '../../services/servico_service.dart';
 import '../../utils/check_function.dart';
 import '../../utils/string_utils.dart';
 import '../forms/servico/servico_review.dart';
-import 'servicos_list.dart';
 
 class ServicosMain extends StatefulWidget {
   const ServicosMain({super.key});
@@ -131,7 +131,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataFormatada,
-          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente!.name, 2),
+          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente?.name ?? '', 2),
           onPressed: () {
             Navigator.push(
               context,
@@ -168,15 +168,11 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             labelText: item.formattedMonth,
             subtitleText: item.formattedTotal,
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ServicosList(
-                    filterParams: {
-                      'dateEnd': item.lastDayOfMonthFormatted,
-                      'dateStart': item.firstDayOfMonthFormatted,
-                    },
-                  ),
+              Navigator.of(context).pushNamed(
+                ServiceFactory.monthlyServicesRoute,
+                arguments: DateRange(
+                  firstDay: item.firstDayOfMonthFormatted,
+                  lastDay: item.lastDayOfMonthFormatted,
                 ),
               );
             },

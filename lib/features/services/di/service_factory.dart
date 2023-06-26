@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../../api/routes/services_routes.dart';
+import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../service_desciption/service_description_view_controller.dart';
 import '../service_desciption/service_description_view_model.dart';
+import '../service_list/monthly_services/monthly_services_view_controller.dart';
+import '../service_list/monthly_services/monthly_services_view_model.dart';
 import '../service_list/service_list_view_controller.dart';
 import '../service_list/service_list_view_model.dart';
 import '../service_type/service_type_view_controller.dart';
@@ -14,12 +17,14 @@ import '../use_cases/create_suggetion_description_use_case.dart';
 import '../use_cases/delete_suggetions_description_use_case.dart';
 import '../use_cases/get_recent_services_use_case.dart';
 import '../use_cases/get_service_by_month_use_case.dart';
+import '../use_cases/get_services_by_date_range_use_case.dart';
 import '../use_cases/get_suggestions_description_use_case.dart';
 import '../use_cases/get_type_service_use_case.dart';
 
 class ServiceFactory {
-  static const serviceListRoute = '/service_list';
   static const serviceTypeRoute = '/service_type';
+  static const monthlyServicesRoute = '/monthly_services';
+  static const serviceListRoute = '/service_list';
   static const serviceDescriptionRoute = '/service_description';
 
   static StatefulWidget serviceList() {
@@ -65,5 +70,18 @@ class ServiceFactory {
     );
 
     return ServiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+  }
+
+  static StatefulWidget monthlyServices(DateRange dateRange) {
+    final l10n = Localize.instance.l10n;
+    final routes = ServicesRoutes();
+    final getServices = GetServicesByDateRangeUseCase(routes: routes);
+
+    final viewModel = MonthlyServicesViewModel(
+      l10n: l10n,
+      dateRange: dateRange,
+      getServices: getServices,
+    );
+    return MonthlyServicesViewController(viewModel: viewModel);
   }
 }

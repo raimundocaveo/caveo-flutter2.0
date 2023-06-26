@@ -9,7 +9,7 @@ import '../components/type_selector/type_selector_item_view.dart';
 
 abstract class ServiceTypeViewModelProtocol with ChangeNotifier {
   bool get isLoading;
-  List<TypeSelectorItemViewModelProtocol> get typeSelectorItems;
+  List<TypeSelectorItemViewModelProtocol> get typeSelectorItemViewModels;
 }
 
 class ServiceTypeView extends StatelessWidget {
@@ -30,29 +30,34 @@ class ServiceTypeView extends StatelessWidget {
           builder: (_, __) {
             if (viewModel.isLoading) return const LoadingPlaceholder();
 
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.serviceTypeSelectServiceLabel,
-                  style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
+            return CustomScrollView(
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
+              slivers: [
+                SliverList(
+                  delegate: SliverChildListDelegate([
+                    Text(
+                      l10n.serviceTypeSelectServiceLabel,
+                      style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
+                    ),
+                    const SizedBox(height: 36),
+                  ]),
                 ),
-                const SizedBox(height: 36),
-                ..._typeItemsWidget()
+                SliverList.builder(
+                  itemBuilder: (_, index) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: TypeSelectorItemView(viewModel: viewModel.typeSelectorItemViewModels[index]),
+                    );
+                  },
+                  itemCount: viewModel.typeSelectorItemViewModels.length,
+                )
               ],
             );
           },
         ),
       ),
     );
-  }
-
-  List<Widget> _typeItemsWidget() {
-    return viewModel.typeSelectorItems.map((viewModel) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: TypeSelectorItemView(viewModel: viewModel),
-      );
-    }).toList();
   }
 }
