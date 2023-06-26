@@ -1,9 +1,119 @@
+import 'package:flutter/src/widgets/editable_text.dart';
+
+import '../../../shared/models/servico_model.dart';
+import '../components/suggestion/suggestion_item_view.dart';
+import '../components/suggestion/suggestion_item_view_model.dart';
+import '../use_cases/create_suggetion_description_use_case.dart';
+import '../use_cases/delete_suggetions_description_use_case.dart';
+import '../use_cases/get_suggestions_description_use_case.dart';
+import 'models/suggestion.dart';
 import 'service_description_view_controller.dart';
 
-class ServiceDescriptionViewModel extends ServiceDescriptionProtocol {
-  @override
-  String get clientName => 'Jera';
+class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements SuggestionItemViewModelDelegate {
+  bool _isLoading = false;
+  bool _isButtonDisabled = true;
+  final _suggetionsList = List<Suggestion>.empty(growable: true);
+
+  final Servico service;
+  final TextEditingController textEditingController;
+  final GetSuggestionsDescriptionUseCase getSuggetionsDescriptionUseCase;
+  final CreateSuggestionDescriptionUseCaseProtocol creteSuggestionDescriptionUseCase;
+  final DeleteSuggestionDescriptionUseCaseProtocol deleteSuggestionsDescriptionUseCase;
+
+  ServiceDescriptionViewModel({
+    required this.service,
+    required this.textEditingController,
+    required this.getSuggetionsDescriptionUseCase,
+    required this.creteSuggestionDescriptionUseCase,
+    required this.deleteSuggestionsDescriptionUseCase,
+  });
 
   @override
-  String get serviceDate => 'dfg';
+  bool get isLoading => _isLoading;
+
+  @override
+  String get clientName => service.cliente?.name ?? '';
+
+  @override
+  String get serviceDate => service.dataFormatada;
+
+  @override
+  bool get isButtonDisabled => _isButtonDisabled;
+
+  @override
+  TextEditingController get descriptionController => textEditingController;
+
+  @override
+  List<SuggestionItemViewModelProtocol> get suggestionViewModels {
+    return _suggetionsList.map((suggestion) {
+      return SuggestionItemViewModel(
+        suggestion: suggestion,
+        suggestionItemViewModelDelegate: this,
+      );
+    }).toList();
+  }
+
+  @override
+  void getSuggestionsDescription() {
+    _setLoading(true);
+    getSuggetionsDescriptionUseCase.execute(
+      success: (suggestions) {
+        _suggetionsList.addAll(suggestions);
+        _suggetionsList.sort((a, b) => a.title.length.compareTo(b.title.length));
+      },
+      onComplete: () => _setLoading(false),
+    );
+  }
+
+  @override
+  void didTapDeleteSuggestion(String id) {
+    deleteSuggestionsDescriptionUseCase.execute(
+      id: id,
+      success: () {
+        _suggetionsList.removeWhere((element) => element.id.toString() == id);
+        notifyListeners();
+      },
+    );
+  }
+
+  @override
+  void didTapSuggestion(String suggestion) {
+    descriptionController.text = suggestion;
+    updateDescription(suggestion);
+  }
+
+  @override
+  void didTapNextStep() {
+    _checkIfExistsSuggestion();
+    service.descricao = descriptionController.text;
+    onTapNextStep?.call(service);
+  }
+
+  @override
+  void updateDescription(String? description) {
+    _isButtonDisabled = description?.isEmpty ?? false;
+    notifyListeners();
+  }
+
+  void _checkIfExistsSuggestion() {
+    final hasSuggestion = _suggetionsList.any((suggestion) => suggestion.title == descriptionController.text);
+
+    if (hasSuggestion) return;
+    _createSuggestion();
+  }
+
+  void _createSuggestion() {
+    creteSuggestionDescriptionUseCase.execute(
+      suggestion: descriptionController.text,
+      success: (suggestion) {
+        _suggetionsList.add(suggestion);
+        notifyListeners();
+      },
+    );
+  }
+
+  void _setLoading(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
 }

@@ -10,8 +10,11 @@ import '../service_list/service_list_view_controller.dart';
 import '../service_list/service_list_view_model.dart';
 import '../service_type/service_type_view_controller.dart';
 import '../service_type/service_type_view_model.dart';
+import '../use_cases/create_suggetion_description_use_case.dart';
+import '../use_cases/delete_suggetions_description_use_case.dart';
 import '../use_cases/get_recent_services_use_case.dart';
 import '../use_cases/get_service_by_month_use_case.dart';
+import '../use_cases/get_suggestions_description_use_case.dart';
 import '../use_cases/get_type_service_use_case.dart';
 
 class ServiceFactory {
@@ -47,9 +50,20 @@ class ServiceFactory {
     return ServiceTypeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget serviceDescription() {
-    final viewModel = ServiceDescriptionViewModel();
+  static StatefulWidget serviceDescription({required Servico service}) {
+    final serviceRoutes = ServicesRoutes();
+    final textEditingController = TextEditingController();
+    final getServiceDescriptionsUseCase = GetSuggestionsDescriptionUseCase(routes: serviceRoutes);
+    final createSuggestionDescriptionUseCase = CreateSuggetionDescriptionUseCase(routes: serviceRoutes);
+    final deleteSuggestiondescriptionsUseCase = DeleteSuggestionsDescriptionUseCase(routes: serviceRoutes);
+    final viewModel = ServiceDescriptionViewModel(
+      service: service,
+      textEditingController: textEditingController,
+      getSuggetionsDescriptionUseCase: getServiceDescriptionsUseCase,
+      creteSuggestionDescriptionUseCase: createSuggestionDescriptionUseCase,
+      deleteSuggestionsDescriptionUseCase: deleteSuggestiondescriptionsUseCase,
+    );
 
-    return ServiceDescriptionViewController(viewModel: viewModel);
+    return ServiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

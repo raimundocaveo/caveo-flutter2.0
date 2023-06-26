@@ -84,6 +84,11 @@ class MobileRouter {
     //SERVICE
     ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
     ServiceFactory.serviceTypeRoute: (context) => ServiceFactory.serviceType(),
+    ServiceFactory.serviceDescriptionRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.serviceDescription(service: service);
+    },
 
     // TAX
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
