@@ -49,7 +49,7 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   }
 
   @override
-  String get recentInvoiceSubTitle => _mostRecentInvoice?.client?.commercialName ?? '';
+  String get recentInvoiceSubTitle => _mostRecentInvoice?.client?.name ?? '';
 
   @override
   String get recentInvoiceTitle => DateFormatUtils.yMMMMd(_mostRecentInvoice?.updatedAt ?? '') ?? '';
