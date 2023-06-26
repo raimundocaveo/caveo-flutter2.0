@@ -49,7 +49,10 @@ class MonthlyServicesView extends StatelessWidget {
             unselectedLabelColor: AppColors.lightGrey,
             unselectedLabelStyle: AppFonts.golosTextMedium(14, AppColors.lightGrey),
             controller: tabController,
-            tabs: viewModel.tabs.map((tab) => Text(tab.$1)).toList(),
+            tabs: viewModel.tabs.map((tab) {
+              final (title, _) = tab;
+              return Text(title);
+            }).toList(),
           ),
           const SizedBox(height: 32),
           Expanded(
@@ -60,7 +63,8 @@ class MonthlyServicesView extends StatelessWidget {
                 return TabBarView(
                   controller: tabController,
                   children: viewModel.tabs.map((tab) {
-                    return MonthlyServiceList(viewModel: tab.$2);
+                    final (_, content) = tab;
+                    return MonthlyServiceList(viewModel: content);
                   }).toList(),
                 );
               }),
