@@ -13,22 +13,6 @@ enum ServicoStatus {
   NAO_FATURADO,
   PREVISTO,
   NAO_PRESTADO;
-
-  @override
-  String toString() {
-    switch (this) {
-      case FATURADO:
-        return 'FATURADO';
-      case NAO_FATURADO:
-        return 'NAO_FATURADO';
-      case PREVISTO:
-        return 'PREVISTO';
-      case NAO_PRESTADO:
-        return 'NAO_PRESTADO';
-      default:
-        return 'TODOS';
-    }
-  }
 }
 
 class Servico extends Model {

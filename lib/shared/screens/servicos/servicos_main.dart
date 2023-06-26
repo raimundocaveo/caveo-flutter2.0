@@ -140,7 +140,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataFormatada,
-          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente!.name, 2),
+          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente?.name ?? '', 2),
           onPressed: () {
             Navigator.push(
               context,
@@ -184,18 +184,6 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
                   lastDay: item.lastDayOfMonthFormatted,
                 ),
               );
-              // TODO: Remover [LEGADO]
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(
-              //     builder: (context) => ServicosList(
-              //       filterParams: {
-              //         'dateEnd': item.lastDayOfMonthFormatted,
-              //         'dateStart': item.firstDayOfMonthFormatted,
-              //       },
-              //     ),
-              //   ),
-              // );
             },
           );
         },

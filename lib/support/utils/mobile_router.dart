@@ -84,7 +84,6 @@ class MobileRouter {
     //SERVICE
     ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
     ServiceFactory.serviceTypeRoute: (context) => ServiceFactory.serviceType(),
-    ServiceFactory.serviceTypeRoute: (context) => ServiceFactory.serviceType(),
     ServiceFactory.monthlyServicesRoute: (context) {
       final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
       return ServiceFactory.monthlyServices(dateRange);
