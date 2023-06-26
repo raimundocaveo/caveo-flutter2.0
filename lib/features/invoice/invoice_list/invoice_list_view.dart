@@ -24,7 +24,7 @@ abstract class InvoiceListViewModelProtocol with ChangeNotifier {
   void getRecentInvoices();
   void didTapActivation();
   void didTapRegisterInvoice();
-  void didTapInvoiceItem(DateRange monthRange);
+  void didTapInvoiceItem(DateRange dateRange);
   void didTapRecentInvoice();
 }
 

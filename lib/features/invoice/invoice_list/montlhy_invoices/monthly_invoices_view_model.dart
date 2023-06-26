@@ -10,7 +10,7 @@ import 'monthly_invoices_view.dart';
 
 class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implements MonthlyInvoiceListDelegate {
   final Localization l10n;
-  final DateRange monthRange;
+  final DateRange dateRange;
   final GetInvoicesUseCaseProtocol getInvoicesUseCase;
 
   bool _isLoading = true;
@@ -18,7 +18,7 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
 
   MonthlyInvoicesViewModel({
     required this.l10n,
-    required this.monthRange,
+    required this.dateRange,
     required this.getInvoicesUseCase,
   });
 
@@ -30,7 +30,7 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
 
   @override
   String get subtitle {
-    final date = monthRange.firstDay;
+    final date = dateRange.firstDay;
     return l10n.invoiceDateSubtitleLabel(
       date.monthFromDateFormatted().capitalized(),
       date.yearFromDateFormatted(),
@@ -41,7 +41,7 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
   void getInvoices() {
     _setLoading(true);
     getInvoicesUseCase.execute(
-      dateRange: monthRange,
+      dateRange: dateRange,
       success: (invoices) {
         _invoices = invoices;
       },

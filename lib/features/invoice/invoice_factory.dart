@@ -84,12 +84,12 @@ class InvoiceFactory {
     return InvoiceAmountViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget monthlyInvoices({required DateRange monthRange}) {
+  static StatefulWidget monthlyInvoices({required DateRange dateRange}) {
     final l10n = Localize.instance.l10n;
     final routes = InvoicesRoutes();
     final getInvoicesUseCase = GetInvoicesUseCase(routes: routes);
     final viewModel = MonthlyInvoicesViewModel(
-      monthRange: monthRange,
+      dateRange: dateRange,
       getInvoicesUseCase: getInvoicesUseCase,
       l10n: l10n,
     );

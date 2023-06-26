@@ -91,8 +91,8 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   }
 
   @override
-  void didTapInvoiceItem(DateRange monthRange) {
-    onTapInvoiceItem?.call(monthRange);
+  void didTapInvoiceItem(DateRange dateRange) {
+    onTapInvoiceItem?.call(dateRange);
   }
 
   @override

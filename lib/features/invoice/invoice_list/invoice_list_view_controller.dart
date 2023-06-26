@@ -17,7 +17,7 @@ abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
   void Function(Invoice invoice)? onTapRecentInvoice;
   void Function(String error)? onFailure;
   void Function(String error)? onFailureGetMonthlyInvoices;
-  void Function(DateRange monthRange)? onTapInvoiceItem;
+  void Function(DateRange dateRange)? onTapInvoiceItem;
 }
 
 class InvoiceListViewControlle<ViewModel extends InvoiceListProtocol> extends StatefulWidget {
