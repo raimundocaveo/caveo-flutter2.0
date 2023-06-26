@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/components/rounded_button.dart';
+import '../../../shared/utils/tipo_icon_map.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
@@ -33,7 +35,7 @@ class ServiceDescriptionView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      title: 'Serviço',
+      title: l10n.serviceDescriptionServiceTitle,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: AnimatedBuilder(
@@ -48,7 +50,7 @@ class ServiceDescriptionView extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 32),
                   child: Text(
-                    'Qual o serviço?',
+                    l10n.serviceDescriptionWichServiceLabel,
                     style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
                   ),
                 ),
@@ -74,15 +76,25 @@ class ServiceDescriptionView extends StatelessWidget {
                     ),
                     Expanded(
                       child: Container(
-                        padding: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
                           color: AppColors.lightBlue.withOpacity(0.5),
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: Text(
-                          viewModel.serviceType,
-                          textAlign: TextAlign.center,
-                          style: AppFonts.golosTextMedium(14, AppColors.baseBlue01),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              TipoIcons.icon[viewModel.serviceType],
+                              size: 16,
+                              color: AppColors.blueHight,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              viewModel.serviceType,
+                              style: AppFonts.golosTextMedium(14, AppColors.blueHight),
+                            ),
+                          ],
                         ),
                       ),
                     )
@@ -93,7 +105,7 @@ class ServiceDescriptionView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'Insira uma descrição',
+                      l10n.serviceDescriptionInformDescriptionLabel,
                       style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
                     ),
                     const SizedBox(height: 12),
@@ -103,7 +115,7 @@ class ServiceDescriptionView extends StatelessWidget {
                       controller: viewModel.descriptionController,
                       style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                       decoration: InputDecoration(
-                        hintText: 'Escreva aqui',
+                        hintText: l10n.serviceDescriptionWriteHereInputHint,
                         hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
@@ -119,11 +131,11 @@ class ServiceDescriptionView extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 Text(
-                  'Favoritos:',
+                  l10n.serviceDescriptionFavoritesLabel,
                   style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
                 ),
                 const SizedBox(height: 17),
-                _suggestionAreawidget(),
+                _suggestionAreawidget(l10n),
               ],
             );
           },
@@ -134,7 +146,7 @@ class ServiceDescriptionView extends StatelessWidget {
         builder: (_, __) {
           return RoundedButton(
             flat: true,
-            label: 'Continuar',
+            label: l10n.serviceDescriptionContinueInputTitle,
             flatColor: AppColors.green,
             disabled: viewModel.isButtonDisabled,
             onPressed: viewModel.didTapNextStep,
@@ -144,10 +156,10 @@ class ServiceDescriptionView extends StatelessWidget {
     );
   }
 
-  Widget _suggestionAreawidget() {
+  Widget _suggestionAreawidget(Localization l10n) {
     if (viewModel.suggestionViewModels.isEmpty) {
       return Text(
-        'Vazio',
+        l10n.serviceDescriptionEmptyLabel,
         textAlign: TextAlign.center,
         style: AppFonts.golosTextMedium(14, AppColors.grey),
       );
