@@ -29,15 +29,12 @@ class MonthlyServicesView extends StatelessWidget {
     return DefaultNewScaffold(
       title: l10n.homeViewServicesLabel,
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(top: 12.0),
-        child: FloatingActionButton(
-          backgroundColor: Theme.of(context).primaryColor,
-          onPressed: () {
-            viewModel.onTapNewService?.call();
-          },
-          child: const Icon(Icons.add),
-        ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Theme.of(context).primaryColor,
+        onPressed: () {
+          viewModel.onTapNewService?.call();
+        },
+        child: const Icon(Icons.add),
       ),
       body: Column(
         children: [

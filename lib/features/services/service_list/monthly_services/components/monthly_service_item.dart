@@ -20,7 +20,6 @@ class MonthlyServiceItem extends StatelessWidget {
           _icon,
           const SizedBox(width: 20),
           Expanded(
-            flex: 2,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

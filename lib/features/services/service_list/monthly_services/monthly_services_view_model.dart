@@ -9,11 +9,12 @@ import 'components/monthly_service_list/monthly_service_list_view_model.dart';
 import 'monthly_services_view.dart';
 
 class MonthlyServicesViewModel extends MonthlyServicesViewModelProtocol {
-  final Localization l10n;
   bool _isLoading = true;
+  List<Servico> _services = List.empty(growable: true);
+
+  final Localization l10n;
   final DateRange dateRange;
   final GetServicesByDateRangeUseCaseProtocol getServices;
-  List<Servico> _services = List.empty(growable: true);
 
   MonthlyServicesViewModel({
     required this.l10n,

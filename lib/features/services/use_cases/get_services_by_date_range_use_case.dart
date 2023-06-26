@@ -24,18 +24,19 @@ class GetServicesByDateRangeUseCase extends GetServicesByDateRangeUseCaseProtoco
   @override
   void execute({DateRange? dateRange, Success? success, Failure? failure, VoidCallback? onComplete}) {
     routes.getServices(
-        dateRange: dateRange,
-        success: (result) {
-          try {
-            final services = result['services'];
-            success?.call(Servico.fromMaps(services));
-          } on Error catch (error) {
-            failure?.call(error.asInternalError());
-          }
-        },
-        failure: (error) {
-          failure?.call(error.asServerError());
-        },
-        onComplete: onComplete);
+      dateRange: dateRange,
+      success: (result) {
+        try {
+          final services = result['services'];
+          success?.call(Servico.fromMaps(services));
+        } on Error catch (error) {
+          failure?.call(error.asInternalError());
+        }
+      },
+      failure: (error) {
+        failure?.call(error.asServerError());
+      },
+      onComplete: onComplete,
+    );
   }
 }
