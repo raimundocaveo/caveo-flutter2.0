@@ -419,6 +419,14 @@
       }
     }
   },
+  "totalOfServicesLabel": "Total de serviços ({count})",
+  "@totalOfServicesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoiceAmountBuildInvoiceLabel" : "Emitir Nota Fiscal",
   "invoiceAmountWhatValueLabel" : "Qual o valor que deve constar na nota fiscal?",
   "invoiceAmountDigitAmountInputHint" : "Digite aqui o valor",
@@ -576,7 +584,9 @@
   "clientFlowTotalCaractersIndicatorLabel":"{caracters}/{totalCaracters}",
   "@clientFlowTotalCaractersIndicatorLabel":{
     "placeholders": {"caracters":{}, "totalCaracters":{} }
-  }
-
-
+  },
+  "allServiceTabLabel": "Todos",
+  "billedServiceTabLabel": "Faturado",
+  "unbilledServiceTabLabel": "Não faturado",
+  "emptyServiceListLabel": "Nenhum serviço encontrado"
   }

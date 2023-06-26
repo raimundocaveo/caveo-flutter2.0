@@ -14,7 +14,6 @@ import '../../features/home/home_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
 import '../../features/invoice/models/args_invoice_date.dart';
-import '../../features/invoice/models/monthly_invoice_range.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
@@ -38,6 +37,7 @@ import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
 import '../../models/client.dart';
+import '../../models/date_range.dart';
 import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
@@ -84,6 +84,10 @@ class MobileRouter {
     //SERVICE
     ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
     ServiceFactory.serviceTypeRoute: (context) => ServiceFactory.serviceType(),
+    ServiceFactory.monthlyServicesRoute: (context) {
+      final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
+      return ServiceFactory.monthlyServices(dateRange);
+    },
 
     // TAX
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
@@ -154,9 +158,9 @@ class MobileRouter {
     },
 
     InvoiceFactory.monthlyInvoicesRoute: (context) {
-      final dateRange = ModalRoute.of(context)?.settings.arguments as MonthlyInvoiceRange;
+      final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
 
-      return InvoiceFactory.monthlyInvoices(monthRange: dateRange);
+      return InvoiceFactory.monthlyInvoices(dateRange: dateRange);
     },
 
     InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),

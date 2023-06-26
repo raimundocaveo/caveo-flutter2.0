@@ -1,5 +1,6 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../models/date_range.dart';
 import '../../../../shared/utils/datetime_util.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/string_formatter.dart';
@@ -7,16 +8,16 @@ import '../../models/monthly_service.dart';
 import 'service_type_item_view.dart';
 
 class ServiceTypeItemViewModel extends ServiceTypeItemViewModelProtocol {
-  final MonthlyService monthlyServiceType;
+  final MonthlyService monthlyService;
 
   final Localization l10n;
 
   ServiceTypeItemViewModel({
-    required this.monthlyServiceType,
+    required this.monthlyService,
     required this.l10n,
   });
 
-  DateTime get _date => DateTime(monthlyServiceType.year, monthlyServiceType.month);
+  DateTime get _date => DateTime(monthlyService.year, monthlyService.month);
 
   @override
   String get monthAbbreviated => _date.toFormattedString(DateFormatType.monthDisplay).capitalized();
@@ -25,11 +26,13 @@ class ServiceTypeItemViewModel extends ServiceTypeItemViewModelProtocol {
   String get monthAndYearLabel => _date.toFormattedString(DateFormatType.fullMonthAndYearDisplay).capitalized();
 
   @override
-  String get firstDayOfMonthFormatted => _date.firstDayOfMonth().toFormattedString(DateFormatType.request);
+  DateRange get serviceDateRange {
+    final firstDay = _date.firstDayOfMonth().toFormattedString(DateFormatType.request);
+    final lastDay = _date.lastDayOfMonth().toFormattedString(DateFormatType.request);
+
+    return DateRange(firstDay: firstDay, lastDay: lastDay);
+  }
 
   @override
-  String get lastDayOfMonthFormatted => _date.lastDayOfMonth().toFormattedString(DateFormatType.request);
-
-  @override
-  String get totalServices => l10n.serviceCountLabel(monthlyServiceType.totalServices);
+  String get totalServices => l10n.serviceCountLabel(monthlyService.totalServices);
 }

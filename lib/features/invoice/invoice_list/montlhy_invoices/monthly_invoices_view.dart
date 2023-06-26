@@ -4,8 +4,6 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import '../../../../models/invoice.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
-import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/localize.dart';
 import '../../models/monthly_invoice_tab.dart';
 import 'components/monthly_invoice_list/monthly_invoice_list_view.dart';
@@ -57,11 +55,6 @@ class MonthlyInvoicesView extends StatelessWidget {
           TabBar(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             isScrollable: true,
-            labelColor: AppColors.blue01,
-            indicatorColor: AppColors.baseBlue01,
-            labelStyle: AppFonts.golosTextBold(14, AppColors.blue01),
-            unselectedLabelColor: AppColors.lightGrey,
-            unselectedLabelStyle: AppFonts.golosTextMedium(14, AppColors.lightGrey),
             controller: tabController,
             tabs: viewModel.tabs.map((tab) => Text(tab.name)).toList(),
           ),

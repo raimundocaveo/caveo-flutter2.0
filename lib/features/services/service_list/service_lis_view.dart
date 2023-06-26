@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../models/date_range.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/recent_item.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -18,7 +19,7 @@ abstract class ServiceListViewModelProtocol with ChangeNotifier {
 
   void didTapRecentService();
   void didTapServiceType();
-  void didTapServiceItem((String, String) dateOfService);
+  void didTapServiceItem(DateRange dateRange);
 }
 
 class ServiceListView extends StatelessWidget {

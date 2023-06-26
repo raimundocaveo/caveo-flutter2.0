@@ -1,11 +1,12 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../components/service_type_item/service_type_item_view_model.dart';
 import '../models/monthly_service.dart';
-import '../use_case/get_recent_services_use_case.dart';
-import '../use_case/get_service_by_month_use_case.dart';
+import '../use_cases/get_recent_services_use_case.dart';
+import '../use_cases/get_service_by_month_use_case.dart';
 import 'service_list_view_controller.dart';
 
 class ServiceListViewModel extends ServiceListProtocol {
@@ -36,10 +37,10 @@ class ServiceListViewModel extends ServiceListProtocol {
   @override
   List<ServiceTypeItemViewModel> get serviceViewModels {
     final viewModels = _monthlyService.map((service) {
-      return ServiceTypeItemViewModel(monthlyServiceType: service, l10n: l10n);
+      return ServiceTypeItemViewModel(monthlyService: service, l10n: l10n);
     }).toList();
 
-    return viewModels ?? [];
+    return viewModels;
   }
 
   @override
@@ -56,8 +57,8 @@ class ServiceListViewModel extends ServiceListProtocol {
   }
 
   @override
-  void didTapServiceItem((String, String) dateOfService) {
-    onTapServiceListAll?.call(dateOfService);
+  void didTapServiceItem(DateRange dateRange) {
+    onTapService?.call(dateRange);
   }
 
   @override
