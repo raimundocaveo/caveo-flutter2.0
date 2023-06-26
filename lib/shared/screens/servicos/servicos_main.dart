@@ -131,7 +131,7 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataFormatada,
-          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente!.name, 2),
+          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente?.name ?? '', 2),
           onPressed: () {
             Navigator.push(
               context,

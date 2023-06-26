@@ -40,7 +40,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   void initState() {
     super.initState();
     _selectedDay = _focusedDay;
-    _selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay!));
+    _selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay));
   }
 
   @override
@@ -49,7 +49,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
     super.dispose();
   }
 
-  List<Servico> _getEventsForDay(DateTime day) {
+  List<Servico> _getEventsForDay(DateTime? day) {
     final events = (widget.data[day] ?? []) as List;
 
     events.sort(((a, b) => a.status == 'PREVISTO' ? -1 : 1));
@@ -104,7 +104,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
           flatColor: AppColors.green,
           label: 'Cadastrar Serviço',
           onPressed: () {
-            _confirmTipoServico(_selectedDay!);
+            _confirmTipoServico(_selectedDay ?? DateTime.now());
           },
         ),
       ),
@@ -201,16 +201,18 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                       if (index == value.length) {
                         return const SizedBox(height: 70);
                       }
+                      final service = value[index];
+
                       return InkWell(
                         onTap: () => _navigateDetailsServices(value[index]),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                           child: ListTileServiceCalendar(
-                            priceService: value[index].valorServico,
-                            localServiceName: value[index].cliente!.name,
-                            observationService: value[index].observacoes,
-                            statusService: value[index].status,
-                            color: value[index].cor,
+                            priceService: service.valorServico,
+                            localServiceName: service.cliente?.name ?? '',
+                            observationService: service.observacoes,
+                            statusService: service.status,
+                            color: service.cor,
                           ),
                         ),
                       );
@@ -275,7 +277,7 @@ class ListTileServiceCalendar extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: _delegateColor(color!),
+              color: _delegateColor(color),
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(12),
                 bottomLeft: Radius.circular(12),
@@ -321,8 +323,8 @@ class ListTileServiceCalendar extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          _getPriceServiceTextWiget(priceService!),
-                          _delegateStatus(statusService!),
+                          _getPriceServiceTextWiget(priceService ?? 0.0),
+                          _delegateStatus(statusService ?? ''),
                         ],
                       ),
                     ),
@@ -336,7 +338,7 @@ class ListTileServiceCalendar extends StatelessWidget {
     );
   }
 
-  Color _delegateColor(String color) {
+  Color _delegateColor(String? color) {
     if (color == null) {
       return const Color(0xff3b0ab1);
     } else if (color == '') {
