@@ -575,7 +575,8 @@
       "amount": {}
       }
     },
-  
+  "bankDataUpdateInputTitle":"Atualizar",
+  "bankDataRegisterInputTitle":"Registrar",
+  "bankDataBankInputError":"Selecione um banco"
 
-  "bankDataUpdateInputTitle":"Atualizar"
   }

@@ -45,6 +45,10 @@ class BankDataViewModel extends BankDataProtocol {
   String? get accountNumber => _bankdata?.accountNumber;
 
   @override
+  String get registerOrUpdate =>
+      _bankdata?.id == null ? l10n.bankDataRegisterInputTitle : l10n.bankDataUpdateInputTitle;
+
+  @override
   String? get accountErrorText => _accountErrorText;
 
   @override

@@ -17,6 +17,7 @@ abstract class BankDataViewModelProtocol with ChangeNotifier {
   String? get accountNumber;
   String? get agencyErrorText;
   String? get accountErrorText;
+  String get registerOrUpdate;
   bool get bankError;
   bool get isLoading;
   bool get isChangeData;
@@ -43,7 +44,7 @@ class BankDataView extends StatelessWidget {
             floatingActionButton: RoundedButton(
               flat: true,
               flatColor: AppColors.green,
-              label: l10n.bankDataUpdateInputTitle,
+              label: viewModel.registerOrUpdate,
               disabled: !viewModel.isChangeData,
               onPressed: viewModel.didTapSaveBank,
             ).visibility(!viewModel.isLoading),
@@ -96,7 +97,7 @@ class BankDataView extends StatelessWidget {
           children: [
             const SizedBox(height: 8),
             Text(
-              'Selecione um banco',
+              l10n.bankDataBankInputError,
               style: AppFonts.golosTextMedium(14, AppColors.red),
             ),
           ],
