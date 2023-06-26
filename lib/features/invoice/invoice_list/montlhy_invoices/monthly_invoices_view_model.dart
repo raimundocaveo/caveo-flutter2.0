@@ -1,6 +1,7 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../../models/invoice.dart';
+import '../../../../support/enums/invoice_status.dart';
 import '../../../../support/extensions/string_formatter.dart';
 import '../../models/monthly_invoice_range.dart';
 import '../../models/monthly_invoice_tab.dart';
@@ -58,12 +59,12 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
   }
 
   @override
-  MonthlyInvoiceListViewModel getInvoiceListViewModel({String? status}) {
+  MonthlyInvoiceListViewModel getInvoiceListViewModel({InvoiceStatus? status}) {
     final invoices = _filterInvoicesByStatus(status);
     return MonthlyInvoiceListViewModel(invoices: invoices, delegate: this);
   }
 
-  List<Invoice> _filterInvoicesByStatus(String? status) {
+  List<Invoice> _filterInvoicesByStatus(InvoiceStatus? status) {
     if (status == null) return _invoices;
 
     return _invoices.where((invoice) => invoice.status == status).toList();
