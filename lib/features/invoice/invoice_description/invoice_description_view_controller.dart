@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/models/fatura_model.dart';
+import '../../../models/invoice.dart';
 import '../invoice_factory.dart';
 import 'invoice_description_view.dart';
 
 abstract class InvoiceDescriptionProtocol extends InvoiceDescriptionViewModelProtocol {
-  void Function(Fatura invoice)? onTapNextStep;
+  void Function(Invoice invoice)? onTapNextStep;
 }
 
 class InvoiceDescriptionViewController extends StatefulWidget {

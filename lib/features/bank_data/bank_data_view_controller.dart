@@ -19,6 +19,7 @@ abstract class BankDataProtocol extends BankDataViewModelProtocol {
 
 class BankDataViewController extends StatefulWidget {
   final BankDataProtocol viewModel;
+
   const BankDataViewController({super.key, required this.viewModel});
 
   @override
@@ -30,9 +31,9 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
 
   @override
   void initState() {
+    super.initState();
     _bind();
     widget.viewModel.loadContent();
-    super.initState();
   }
 
   @override

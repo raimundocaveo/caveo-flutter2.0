@@ -95,7 +95,7 @@ class BankDataViewModel extends BankDataProtocol {
         _agency = bankData.agencyNumber;
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (_) {
         _changeLoadingStatus(false);
       },
     );
@@ -123,17 +123,18 @@ class BankDataViewModel extends BankDataProtocol {
     );
     _changeLoadingStatus(true);
     saveBankDataUseCase.execute(
-        id: bankData.id,
-        bankdata: bankData,
-        success: () {
-          _getBank();
-          _isChangeData = false;
-          onSaveBankData?.call();
-        },
-        failure: (error) {
-          onFailureSaveBankData?.call(error.description);
-          _changeLoadingStatus(false);
-        });
+      id: bankData.id,
+      bankdata: bankData,
+      success: () {
+        _getBank();
+        _isChangeData = false;
+        onSaveBankData?.call();
+      },
+      failure: (error) {
+        onFailureSaveBankData?.call(error.description);
+        _changeLoadingStatus(false);
+      },
+    );
   }
 
   @override
