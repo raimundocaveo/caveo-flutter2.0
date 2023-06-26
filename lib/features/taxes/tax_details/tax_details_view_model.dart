@@ -53,7 +53,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   String get billCode => tax.billCode;
 
   @override
-  String get deadline => _tax.deadline.toDate().toFormattedString(DateFormatType.shortDisplay);
+  String get deadline => _tax.deadline.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
 
   @override
   Color get statusColor => _tax.statusColor;
