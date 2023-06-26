@@ -3,8 +3,6 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
-import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/localize.dart';
 import 'components/monthly_service_list/monthly_service_list.dart';
 
@@ -42,12 +40,6 @@ class MonthlyServicesView extends StatelessWidget {
           TabBar(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             isScrollable: true,
-            labelColor: AppColors.blue01,
-            labelPadding: const EdgeInsets.symmetric(horizontal: 20),
-            indicatorColor: AppColors.baseBlue01,
-            labelStyle: AppFonts.golosTextBold(14, AppColors.blue01),
-            unselectedLabelColor: AppColors.lightGrey,
-            unselectedLabelStyle: AppFonts.golosTextMedium(14, AppColors.lightGrey),
             controller: tabController,
             tabs: viewModel.tabs.map((tab) {
               final (title, _) = tab;
