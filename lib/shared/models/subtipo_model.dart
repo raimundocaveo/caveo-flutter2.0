@@ -9,7 +9,6 @@ class Subtipo extends BaseType {
   Tipo? type;
 
   Subtipo({
-    // this.description,
     required super.description,
     this.isActive,
     this.type,

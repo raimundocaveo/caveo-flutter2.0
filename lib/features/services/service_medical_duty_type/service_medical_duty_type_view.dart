@@ -43,7 +43,9 @@ class ServiceDutyTypeView extends StatelessWidget {
                     itemBuilder: (_, index) {
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8),
-                        child: TypeSelectorItemView(viewModel: viewModel.typeSelectorItemViewModels[index]),
+                        child: TypeSelectorItemView(
+                          viewModel: viewModel.typeSelectorItemViewModels[index],
+                        ),
                       );
                     },
                   ),

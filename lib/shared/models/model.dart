@@ -13,7 +13,5 @@ abstract class BaseType extends Model {
   BaseType({this.description});
 
   @override
-  Map<String, dynamic> toJson() {
-    throw UnimplementedError();
-  }
+  Map<String, dynamic> toJson();
 }

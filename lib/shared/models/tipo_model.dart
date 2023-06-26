@@ -31,13 +31,7 @@ class Tipo extends BaseType {
       case Constants.dutyDescription:
         return Constants.icServiceDuty;
       case Constants.othersDescription:
-        return Constants.icServiceDuty;
-      case Constants.sixHoursDutyDescription:
-        return Constants.icService6Hours;
-      case Constants.halfDutyDescription:
-        return Constants.icService12Hours;
-      case Constants.fullDutyDescription:
-        return Constants.icService24Hours;
+        return Constants.icServiceOthers;
       default:
         return Constants.icServiceOthers;
     }
