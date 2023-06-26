@@ -12,7 +12,7 @@ class MonthlyInvoiceTab {
     return [
       MonthlyInvoiceTab(name: l10n.invoiceTabAllTitle),
       MonthlyInvoiceTab(name: l10n.invoiceTabRequestedTitle, status: Constants.invoiceStatusBillingRequested),
-      MonthlyInvoiceTab(name: l10n.invoiceTabSuccessTitle, status: Constants.invoiceStatusSuccess),
+      MonthlyInvoiceTab(name: l10n.invoiceTabSuccessTitle, status: Constants.invoiceStatusBilled),
       MonthlyInvoiceTab(name: l10n.invoiceTabErrorTitle, status: Constants.invoiceStatusErrorInvoice),
       MonthlyInvoiceTab(name: l10n.invoiceTabCanceledTitle, status: Constants.invoiceStatusCancel),
     ];

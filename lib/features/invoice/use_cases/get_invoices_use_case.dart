@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../api/routes/invoices_routes.dart';
+import '../../../models/date_range.dart';
 import '../../../models/invoice.dart';
 import '../../../models/server_error.dart';
-import '../models/monthly_invoice_range.dart';
 
 typedef Success = void Function(List<Invoice> invoices);
 typedef Failure = void Function(ServerError error);
@@ -13,7 +13,7 @@ abstract class GetInvoicesUseCaseProtocol {
     Success? success,
     Failure? failure,
     VoidCallback? onComplete,
-    MonthlyInvoiceRange? dateRange,
+    DateRange? dateRange,
   });
 }
 
@@ -26,7 +26,7 @@ class GetInvoicesUseCase extends GetInvoicesUseCaseProtocol {
     Success? success,
     Failure? failure,
     VoidCallback? onComplete,
-    MonthlyInvoiceRange? dateRange,
+    DateRange? dateRange,
   }) {
     routes.getInvoices(
       dateRange: dateRange,

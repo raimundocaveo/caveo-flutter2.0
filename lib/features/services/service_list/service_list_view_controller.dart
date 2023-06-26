@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/screens/forms/servico/servico_review.dart';
-import '../../../shared/screens/servicos/servicos_list.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import '../di/service_factory.dart';
 import 'service_lis_view.dart';
 
 abstract class ServiceListProtocol extends ServiceListViewModelProtocol {
-  void Function((String, String) dateOfService)? onTapServiceListAll;
+  void Function(DateRange dateRange)? onTapService;
   void Function(Servico service)? onTapResumeService;
   void Function(String error)? onFailureGetMonthlyServices;
   VoidCallback? onTapServiceType;
@@ -61,20 +61,8 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
       );
     };
 
-    widget.viewModel.onTapServiceListAll = ((String, String) dateOfService) {
-      final (firstDate, lastDate) = dateOfService;
-
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => ServicosList(
-            filterParams: {
-              'dateEnd': lastDate,
-              'dateStart': firstDate,
-            },
-          ),
-        ),
-      );
+    widget.viewModel.onTapService = (DateRange dateRange) {
+      Navigator.of(context).pushNamed(ServiceFactory.monthlyServicesRoute, arguments: dateRange);
     };
 
     widget.viewModel.onTapServiceType = () {

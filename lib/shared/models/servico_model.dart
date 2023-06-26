@@ -7,7 +7,13 @@ import 'model.dart';
 import 'subtipo_model.dart';
 import 'tipo_model.dart';
 
-enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO, PREVISTO, NAO_PRESTADO }
+enum ServicoStatus {
+  TODOS,
+  FATURADO,
+  NAO_FATURADO,
+  PREVISTO,
+  NAO_PRESTADO;
+}
 
 class Servico extends Model {
   String? createdAt;
