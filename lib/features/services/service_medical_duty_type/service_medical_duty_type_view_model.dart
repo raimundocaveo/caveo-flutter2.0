@@ -1,5 +1,3 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
-
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/models/subtipo_model.dart';
 import '../components/type_selector/type_selector_item_view.dart';
@@ -9,15 +7,12 @@ import 'service_medical_duty_type_view_controller.dart';
 
 class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol implements TypeSelectorItemViewModelDelegate<Subtipo> {
   bool _isLoading = false;
-  final List<Subtipo> _serviceTypeDuty = [];
+  final _serviceTypeDuty = <Subtipo>[];
   final Servico service;
 
-  @override
-  final Localization l10n;
   final GetServiceTypeDutyUseCaseProtocol getServiceTypeDutyUseCase;
 
   ServiceDutyTypeViewModel({
-    required this.l10n,
     required this.service,
     required this.getServiceTypeDutyUseCase,
   });

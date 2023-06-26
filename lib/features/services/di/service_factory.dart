@@ -64,7 +64,7 @@ class ServiceFactory {
     final getServiceTypeDuty = GetServiceTypeDutyUseCase(routes: serviceRoutes);
 
     final viewModel = ServiceDutyTypeViewModel(
-      l10n: l10n,
+      // l10n: l10n,
       service: service,
       getServiceTypeDutyUseCase: getServiceTypeDuty,
     );

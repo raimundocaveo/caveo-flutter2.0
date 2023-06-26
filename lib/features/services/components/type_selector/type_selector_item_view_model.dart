@@ -6,7 +6,7 @@ abstract class TypeSelectorItemViewModelDelegate<T> {
 }
 
 class TypeSelectorItemViewModel<T extends BaseType> extends TypeSelectorItemViewModelProtocol {
-  final T type;
+  final BaseType type;
   final TypeSelectorItemViewModelDelegate dropdownItemViewModelDelegate;
 
   TypeSelectorItemViewModel({required this.type, required this.dropdownItemViewModelDelegate});
