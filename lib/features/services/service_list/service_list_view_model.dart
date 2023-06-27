@@ -63,7 +63,9 @@ class ServiceListViewModel extends ServiceListProtocol {
 
   @override
   void didTapServiceType() {
-    onTapServiceType?.call();
+    final type = _mostRecentService?.tipo;
+    if (type == null) return;
+    onTapServiceType?.call(type);
   }
 
   void _getRecentServices() {

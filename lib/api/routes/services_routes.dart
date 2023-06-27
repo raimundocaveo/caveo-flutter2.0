@@ -32,7 +32,12 @@ abstract class ServicesRoutesProtocol {
     Failure? failure,
     VoidCallback? onComplete,
   });
-  void getServices({DateRange? dateRange, Success? success, Failure? failure, VoidCallback? onComplete});
+  void getServiceType({
+    required String type,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  });
 }
 
 class ServicesRoutes extends ServicesRoutesProtocol {
@@ -157,5 +162,22 @@ class ServicesRoutes extends ServicesRoutesProtocol {
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getServiceType({
+    required String type,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  }) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v2',
+      path: '/servico/subtipos-servico',
+      queryParameters: {'type': type},
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure, onComplete: onComplete);
   }
 }

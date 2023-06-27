@@ -1,22 +1,44 @@
+import '../../support/utils/constants.dart';
 import 'model.dart';
 import 'tipo_model.dart';
 
-class Subtipo extends Model {
-  String? description;
+class Subtipo extends BaseType {
+  @override
+  String? id;
   bool? isActive;
   Tipo? type;
 
   Subtipo({
-    this.description,
+    required super.description,
     this.isActive,
     this.type,
   });
 
+  @override
+  String get iconPath {
+    switch (description) {
+      case Constants.sixHoursDutyDescription:
+        return Constants.icService6Hours;
+      case Constants.halfDutyDescription:
+        return Constants.icService12Hours;
+      case Constants.fullDutyDescription:
+        return Constants.icService24Hours;
+      default:
+        return Constants.icServiceOthers;
+    }
+  }
+
   Subtipo.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
     isActive = json['isActive'] == 0 ? false : true;
-    description = json['description'];
+    super.description = json['description'];
     type = json['type'] != null ? Tipo.fromJson(json['type']) : null;
+  }
+
+  static List<Subtipo> fromMaps(List<dynamic> subTypeList) {
+    return subTypeList.map((invoice) {
+      return Subtipo.fromJson(invoice);
+    }).toList();
   }
 
   @override
