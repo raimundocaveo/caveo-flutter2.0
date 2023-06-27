@@ -60,7 +60,7 @@ extension DateFormatter on DateTime {
 }
 
 extension DateExtension on String {
-  DateTime toDate() {
-    return DateTime.parse(this).toLocal();
+  DateTime? toDate() {
+    return DateTime.tryParse(this);
   }
 }
