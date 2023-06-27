@@ -174,6 +174,11 @@ class Constants {
   static const maxBytesLenghtFile = 2000000;
 
   static const defaultCompanyStatus = 2;
+
+  static const healthInsuranceService = 'Convênio';
+  static const particularService = 'Particular';
+  static const dutyService = 'Plantão';
+
   //KEYS
   static Key? get debugUniqueKey => kDebugMode ? UniqueKey() : null;
   static const String switchWidgetKey = 'switch';

@@ -1,6 +1,7 @@
 import 'package:flutter/src/widgets/editable_text.dart';
 
 import '../../../shared/models/servico_model.dart';
+import '../../../support/utils/constants.dart';
 import '../components/suggestion/suggestion_item_view.dart';
 import '../components/suggestion/suggestion_item_view_model.dart';
 import '../use_cases/create_suggetion_description_use_case.dart';
@@ -85,7 +86,14 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
   void didTapNextStep() {
     _checkIfExistsSuggestion();
     service.descricao = descriptionController.text;
-    onTapNextStep?.call(service);
+
+    final description = service.descricao;
+
+    if (description == Constants.icServiceHealthInsurance || description == Constants.icServiceParticular) {
+      goToPatient?.call(service);
+    } else {
+      goToObservation?.call(service);
+    }
   }
 
   @override

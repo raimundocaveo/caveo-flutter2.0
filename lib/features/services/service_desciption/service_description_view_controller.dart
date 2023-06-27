@@ -6,7 +6,9 @@ import '../../../shared/screens/forms/servico/servico_paciente_form.dart';
 import 'service_description_view.dart';
 
 abstract class ServiceDescriptionProtocol extends ServiceDescriptionViewModelProtocol {
-  void Function(Servico service)? onTapNextStep;
+  void Function(Servico service)? goToPatient;
+  void Function(Servico service)? goToObservation;
+
   void getSuggestionsDescription();
 }
 
@@ -39,17 +41,12 @@ class _ServiceDescriptionViewControllerState extends State<ServiceDescriptionVie
   }
 
   void _bind() {
-    widget.viewModel.onTapNextStep = (service) {
-      switch (service.tipo?.description) {
-        case 'Convênio':
-          Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: service)));
-          break;
-        case 'Particular':
-          Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: service)));
-          break;
-        default:
-          Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: service)));
-      }
+    widget.viewModel.goToObservation = (service) {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: service)));
+    };
+
+    widget.viewModel.goToObservation = (service) {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: service)));
     };
   }
 }
