@@ -161,6 +161,9 @@ class Constants {
   static const String icServiceParticular = '$_svgImagesPath/ic_particular.svg';
   static const String icServiceHealthInsurance = '$_svgImagesPath/ic_health_insurance.svg';
   static const String icServiceDuty = '$_svgImagesPath/ic_medical_duty.svg';
+  static const String icService6Hours = '$_svgImagesPath/ic_6_hours.svg';
+  static const String icService12Hours = '$_svgImagesPath/ic_12_hours.svg';
+  static const String icService24Hours = '$_svgImagesPath/ic_24_hours.svg';
 
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';
@@ -190,6 +193,10 @@ class Constants {
   static const String healthInsuranceDescription = 'Convênio';
   static const String particularDescription = 'Particular';
   static const String dutyDescription = 'Plantão';
+  static const String othersDescription = 'Outros';
+  static const String sixHoursDutyDescription = '6 horas';
+  static const String halfDutyDescription = '12 horas';
+  static const String fullDutyDescription = '24 horas';
 
   //INVOICES STATUS
   static const String invoiceStatusBilled = 'FATURADO';

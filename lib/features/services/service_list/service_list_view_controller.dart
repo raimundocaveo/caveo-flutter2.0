@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
+import '../../../shared/models/tipo_model.dart';
 import '../../../shared/screens/forms/servico/servico_review.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
@@ -12,7 +13,7 @@ abstract class ServiceListProtocol extends ServiceListViewModelProtocol {
   void Function(DateRange dateRange)? onTapService;
   void Function(Servico service)? onTapResumeService;
   void Function(String error)? onFailureGetMonthlyServices;
-  VoidCallback? onTapServiceType;
+  void Function(Tipo serviceType)? onTapServiceType;
   void loadContent();
 }
 
@@ -65,8 +66,8 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
       Navigator.of(context).pushNamed(ServiceFactory.monthlyServicesRoute, arguments: dateRange);
     };
 
-    widget.viewModel.onTapServiceType = () {
-      Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute);
+    widget.viewModel.onTapServiceType = (Tipo type) {
+      Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute, arguments: type);
     };
   }
 }
