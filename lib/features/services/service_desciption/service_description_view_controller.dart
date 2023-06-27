@@ -7,7 +7,7 @@ import 'service_description_view.dart';
 
 abstract class ServiceDescriptionProtocol extends ServiceDescriptionViewModelProtocol {
   void Function(Servico service)? goToPatient;
-  void Function(Servico service)? goToServiceObservation;
+  void Function(Servico service)? goToObservation;
 
   void getSuggestionsDescription();
 }
@@ -41,7 +41,7 @@ class _ServiceDescriptionViewControllerState extends State<ServiceDescriptionVie
   }
 
   void _bind() {
-    widget.viewModel.goToServiceObservation = (service) {
+    widget.viewModel.goToObservation = (service) {
       Navigator.push(context, MaterialPageRoute(builder: (_) => ServicoObservacaoForm(servico: service)));
     };
 

@@ -34,7 +34,7 @@ class GradientButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const disabledColor = ApplicationColors.lightGrey02;
+    const disabledColor = ApplicationColors.lightGrey;
 
     return SizedBox(
       height: sizeButtonHeight ?? 48,

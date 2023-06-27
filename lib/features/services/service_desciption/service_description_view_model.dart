@@ -1,6 +1,7 @@
 import 'package:flutter/src/widgets/editable_text.dart';
 
 import '../../../shared/models/servico_model.dart';
+import '../../../support/utils/constants.dart';
 import '../components/suggestion/suggestion_item_view.dart';
 import '../components/suggestion/suggestion_item_view_model.dart';
 import '../use_cases/create_suggetion_description_use_case.dart';
@@ -70,13 +71,9 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
 
   @override
   void didTapDeleteSuggestion(String id) {
-    deleteSuggestionsDescriptionUseCase.execute(
-      id: id,
-      success: () {
-        _suggetionsList.removeWhere((element) => element.id.toString() == id);
-        notifyListeners();
-      },
-    );
+    _suggetionsList.removeWhere((suggestion) => suggestion.id.toString() == id);
+    notifyListeners();
+    deleteSuggestionsDescriptionUseCase.execute(id: id);
   }
 
   @override
@@ -90,12 +87,12 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
     _checkIfExistsSuggestion();
     service.descricao = descriptionController.text;
 
-    final description = service.tipo?.description;
+    final description = service.descricao;
 
-    if (description == 'Convênio' || description == 'Particular') {
+    if (description == Constants.icServiceHealthInsurance || description == Constants.icServiceParticular) {
       goToPatient?.call(service);
     } else {
-      goToServiceObservation?.call(service);
+      goToObservation?.call(service);
     }
   }
 
