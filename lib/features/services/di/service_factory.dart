@@ -59,12 +59,10 @@ class ServiceFactory {
   }
 
   static StatefulWidget serviceMedicalDutyType({required Servico service}) {
-    final l10n = Localize.instance.l10n;
     final serviceRoutes = ServicesRoutes();
     final getServiceTypeDuty = GetServiceTypeDutyUseCase(routes: serviceRoutes);
 
     final viewModel = ServiceDutyTypeViewModel(
-      // l10n: l10n,
       service: service,
       getServiceTypeDutyUseCase: getServiceTypeDuty,
     );

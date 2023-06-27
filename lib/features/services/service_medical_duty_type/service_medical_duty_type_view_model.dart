@@ -48,7 +48,9 @@ class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol implements TypeSe
       success: (service) {
         _serviceTypeDuty.addAll(service);
       },
-      failure: (error) {},
+      failure: (error) {
+        onFailureGetTypeDutyService?.call(error.description);
+      },
       onComplete: () {
         _setIsLoading(false);
       },
