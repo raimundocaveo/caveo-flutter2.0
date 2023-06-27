@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../features/services/service_type/service_type_view.dart';
+import '../../../features/services/di/service_factory.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -54,15 +54,7 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
           child: FloatingActionButton(
             backgroundColor: Theme.of(context).primaryColor,
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  //o builder referece a tela que ainda está no legado, caso
-                  //precise para ver como era antes.
-                  // builder: (context) => ServicoTipoForm(servico: Servico()),
-                  builder: (context) => ServiceTypeView(),
-                ),
-              );
+              Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute);
             },
             child: const Icon(Icons.add),
           ),

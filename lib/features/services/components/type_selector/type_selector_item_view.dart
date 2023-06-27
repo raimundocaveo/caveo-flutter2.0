@@ -1,26 +1,25 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../support/styles/app_colors.dart';
-import '../../../../../support/styles/app_fonts.dart';
-import '../../../../../support/utils/svg_viewer.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
+import '../../../../support/utils/svg_viewer.dart';
 
-class ServiceTypeCard extends StatelessWidget {
-  final String icon;
-  final String title;
+abstract class TypeSelectorItemViewModelProtocol {
+  String get iconPath;
+  String get title;
 
-  final void Function()? onTap;
+  void didTapTypeItem();
+}
 
-  const ServiceTypeCard({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.onTap,
-  });
+class TypeSelectorItemView extends StatelessWidget {
+  final TypeSelectorItemViewModelProtocol viewModel;
+
+  const TypeSelectorItemView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
+      onTap: viewModel.didTapTypeItem,
       child: SizedBox(
         height: 56,
         child: Container(
@@ -32,16 +31,16 @@ class ServiceTypeCard extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                margin: const EdgeInsets.only(right: 8),
                 width: 40,
                 height: 40,
+                margin: const EdgeInsets.only(right: 8),
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
-                child: Center(child: SvgViewer(assetPath: icon)),
+                child: Center(child: SvgViewer(assetPath: viewModel.iconPath)),
               ),
               Expanded(
                 flex: 2,
                 child: Text(
-                  title,
+                  viewModel.title,
                   style: AppFonts.golosTextMedium(14, AppColors.darkGrey04),
                   overflow: TextOverflow.ellipsis,
                 ),

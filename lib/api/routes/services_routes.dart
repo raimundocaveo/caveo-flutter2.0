@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../models/date_range.dart';
 import '../setup/api_provider.dart';
@@ -12,7 +13,8 @@ abstract class ServicesRoutesProtocol {
     Failure? failure,
   });
   void getRecentService({Success? success, Failure? failure});
-  getAllServiceSeparatedByMonth({Success? success, Failure? failure});
+  void getAllServiceSeparatedByMonth({Success? success, Failure? failure});
+  void getTypeService({Success? success, Failure? failure, VoidCallback? onComplete});
   void getServices({DateRange? dateRange, Success? success, Failure? failure, VoidCallback? onComplete});
 }
 
@@ -34,6 +36,22 @@ class ServicesRoutes extends ServicesRoutesProtocol {
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getTypeService({Success? success, Failure? failure, VoidCallback? onComplete}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v2',
+      path: '/servico/tipos-servico',
+    );
+
+    _provider.request(
+      endpoint: endpoint,
+      success: success,
+      failure: failure,
+      onComplete: onComplete,
+    );
   }
 
   @override

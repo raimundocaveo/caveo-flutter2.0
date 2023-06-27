@@ -1,23 +1,56 @@
+import '../../../shared/models/servico_model.dart';
+import '../../../shared/models/tipo_model.dart';
+import '../components/type_selector/type_selector_item_view.dart';
+import '../components/type_selector/type_selector_item_view_model.dart';
+import '../use_cases/get_type_service_use_case.dart';
 import 'service_type_view_controller.dart';
 
-class ServiceTypeViewModel extends ServiceTypeProtocol {
+class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorItemViewModelDelegate {
+  bool _isLoading = false;
+  final _typeServiceList = List<Tipo>.empty(growable: true);
+
+  final Servico service;
+  final GetTypeServiceUseCaseProtocol getTypeServiceUseCase;
+
+  ServiceTypeViewModel({
+    required this.service,
+    required this.getTypeServiceUseCase,
+  });
+
   @override
-  void didTapDuty() {
-    // TODO: implement didTapDuty
+  bool get isLoading => _isLoading;
+
+  @override
+  List<TypeSelectorItemViewModelProtocol> get typeSelectorItemViewModels {
+    return _typeServiceList.map((type) {
+      return TypeSelectorItemViewModel(type: type, dropdownItemViewModelDelegate: this);
+    }).toList();
   }
 
   @override
-  void didTapHealthInsurance() {
-    // TODO: implement didTapHealthInsurance
+  void loadContent() {
+    _setLoading(true);
+    getTypeServiceUseCase.execute(
+      success: (typeServiceList) {
+        _typeServiceList.addAll(typeServiceList);
+      },
+      failure: (error) {
+        onFailureGetTypeService?.call(error.description);
+      },
+      onComplete: () {
+        _setLoading(false);
+      },
+    );
   }
 
   @override
-  void didTapOthers() {
-    // TODO: implement didTapOthers
+  void didTapTypeItem(Tipo type) {
+    service.tipo = type;
+    onTapTypeService?.call(service);
   }
 
-  @override
-  void didTapParticular() {
-    // TODO: implement didTapParticular
+  void _setLoading(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
   }
 }
