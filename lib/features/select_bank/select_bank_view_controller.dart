@@ -24,9 +24,9 @@ class _SelectBankViewControllerState extends State<SelectBankViewController> {
 
   @override
   void initState() {
-    widget.viewModel.loadContent();
-    _bind();
     super.initState();
+    _bind();
+    widget.viewModel.loadContent();
   }
 
   @override

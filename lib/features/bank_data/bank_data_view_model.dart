@@ -12,7 +12,7 @@ class BankDataViewModel extends BankDataProtocol {
   String _accountNumber = '';
   String _agency = '';
   String _bankName = '';
-  String? _bankCode = '';
+  String _bankCode = '';
 
   String? _agencyErrorText;
   String? _accountErrorText;
@@ -92,6 +92,14 @@ class BankDataViewModel extends BankDataProtocol {
     }
   }
 
+  @override
+  void updateAgencyBank(AgencyBank? agencyBank) {
+    _bankName = agencyBank?.name ?? '';
+    _bankCode = agencyBank?.code ?? '';
+    _hasChangeData = true;
+    notifyListeners();
+  }
+
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
@@ -106,18 +114,15 @@ class BankDataViewModel extends BankDataProtocol {
         _bankName = bankData.bankName;
         _accountNumber = bankData.accountNumber;
         _agency = bankData.agencyNumber;
-        _changeLoadingStatus(false);
       },
-      failure: (_) {
-        _changeLoadingStatus(false);
-      },
+      onComplete: () => _changeLoadingStatus(false),
     );
   }
 
   void _validateFields() {
-    _agency.isEmpty ? _agencyErrorText = l10n.bankDataAgencyNumberInputError : _agencyErrorText = null;
-    _accountNumber.isEmpty ? _accountErrorText = l10n.bankDataAccountNumberInputError : _accountErrorText = null;
-    _bankName.isEmpty ? _hasBankError = true : _hasBankError = false;
+    _agencyErrorText = _agency.isEmpty ? l10n.bankDataAgencyNumberInputError : _agencyErrorText = null;
+    _accountErrorText = _accountNumber.isEmpty ? l10n.bankDataAccountNumberInputError : _accountErrorText = null;
+    _hasBankError = _bankName.isEmpty ? true : false;
     notifyListeners();
   }
 
@@ -130,7 +135,7 @@ class BankDataViewModel extends BankDataProtocol {
     final bankData = BankData(
       accountNumber: _accountNumber,
       agencyNumber: _agency,
-      bankCode: _bankCode ?? '',
+      bankCode: _bankCode,
       bankName: _bankName,
       accountType: _bankdata?.accountType ?? '',
     );
@@ -154,14 +159,14 @@ class BankDataViewModel extends BankDataProtocol {
       id: _bankdata?.id ?? -1,
       accountNumber: _accountNumber,
       agencyNumber: _agency,
-      bankCode: _bankCode ?? '',
+      bankCode: _bankCode,
       bankName: _bankName,
       accountType: _bankdata?.accountType,
     );
     _changeLoadingStatus(true);
     updateBankDataUsecase.execute(
       id: bankData.id ?? -1,
-      bankdata: bankData,
+      bankData: bankData,
       success: () {
         _getBank();
         _hasChangeData = false;
@@ -172,13 +177,5 @@ class BankDataViewModel extends BankDataProtocol {
         _changeLoadingStatus(false);
       },
     );
-  }
-
-  @override
-  void updateAgencyBank(AgencyBank? agencyBank) {
-    _bankName = agencyBank?.name ?? '';
-    _bankCode = agencyBank?.code;
-    _hasChangeData = true;
-    notifyListeners();
   }
 }

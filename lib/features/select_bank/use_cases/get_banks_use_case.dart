@@ -17,9 +17,9 @@ class GetBanksUseCase extends GetBanksUseCaseProtocol {
   @override
   void execute({Success? success, Failure? failure}) {
     routes.getAllBanks(
-      success: (banks) {
+      success: (bankMaps) {
         try {
-          success?.call(AgencyBank.fromMaps(banks));
+          success?.call(AgencyBank.fromMaps(bankMaps));
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }

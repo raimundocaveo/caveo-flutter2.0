@@ -54,11 +54,9 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
     };
     widget.viewModel.onTapSelectBank = () {
       Navigator.pushNamed(context, SelectBankFactory.route).then((bank) {
-        if (bank == null) {
-          return;
-        } else {
-          widget.viewModel.updateAgencyBank(bank as AgencyBank);
-        }
+        if (bank == null) return;
+
+        widget.viewModel.updateAgencyBank(bank as AgencyBank);
       });
     };
   }

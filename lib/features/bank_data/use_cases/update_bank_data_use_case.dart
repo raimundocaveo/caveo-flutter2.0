@@ -8,7 +8,7 @@ typedef Success = VoidCallback;
 typedef Failure = void Function(ServerError error);
 
 abstract class UpdateBankDataUseCaseProtocol {
-  void execute({required BankData bankdata, required int id, Success? success, Failure? failure});
+  void execute({required BankData bankData, required int id, Success? success, Failure? failure});
 }
 
 class UpdateBankDataUseCase extends UpdateBankDataUseCaseProtocol {
@@ -17,10 +17,10 @@ class UpdateBankDataUseCase extends UpdateBankDataUseCaseProtocol {
   UpdateBankDataUseCase({required this.routes});
 
   @override
-  void execute({required BankData bankdata, required int id, Success? success, Failure? failure}) {
+  void execute({required BankData bankData, required int id, Success? success, Failure? failure}) {
     routes.updateBankData(
       id: id,
-      bankData: bankdata,
+      bankData: bankData,
       success: (_) {
         success?.call();
       },

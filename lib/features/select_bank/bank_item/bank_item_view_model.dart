@@ -15,10 +15,10 @@ class BankItemViewModel extends BankItemViewModelProtocol {
   });
 
   @override
-  String? get bankCode => agencyBank.code;
+  String get bankCode => agencyBank.code ?? '';
 
   @override
-  String? get bankName => agencyBank.name;
+  String get bankName => agencyBank.name ?? '';
 
   @override
   void didTapBank() {

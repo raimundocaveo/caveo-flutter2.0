@@ -93,14 +93,12 @@ class BankDataView extends StatelessWidget {
             ],
           ),
         ),
-        Column(
-          children: [
-            const SizedBox(height: 8),
-            Text(
-              l10n.bankDataBankInputError,
-              style: AppFonts.golosTextMedium(14, AppColors.red),
-            ),
-          ],
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            l10n.bankDataBankInputError,
+            style: AppFonts.golosTextMedium(14, AppColors.red),
+          ),
         ).visibility(viewModel.bankError),
         const SizedBox(height: 24),
         DefaultForm(

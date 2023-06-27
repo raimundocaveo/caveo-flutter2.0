@@ -6,8 +6,8 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/svg_viewer.dart';
 
 abstract class BankItemViewModelProtocol {
-  String? get bankName;
-  String? get bankCode;
+  String get bankName;
+  String get bankCode;
   void didTapBank();
 }
 
@@ -22,16 +22,13 @@ class BankItemView extends StatelessWidget {
     return Container(
       height: 60,
       margin: const EdgeInsets.symmetric(vertical: 4),
-      child: TextButton(
-        style: TextButton.styleFrom(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-            side: const BorderSide(color: Colors.black12),
-          ),
-          padding: EdgeInsets.zero,
-          backgroundColor: AppColors.white,
-        ),
-        onPressed: viewModel.didTapBank,
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.black.withOpacity(0.122)),
+      ),
+      child: InkWell(
+        onTap: viewModel.didTapBank,
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: Row(
@@ -55,13 +52,13 @@ class BankItemView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        viewModel.bankName ?? '',
+                        viewModel.bankName,
                         overflow: TextOverflow.ellipsis,
                         style: AppFonts.golosTextMedium(14, AppColors.black),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        viewModel.bankCode ?? '',
+                        viewModel.bankCode,
                         overflow: TextOverflow.ellipsis,
                         style: AppFonts.golosTextRegular(12, AppColors.lightGrey01),
                       )
