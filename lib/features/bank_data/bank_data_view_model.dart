@@ -11,14 +11,14 @@ class BankDataViewModel extends BankDataProtocol {
   BankData? _bankdata;
   String _accountNumber = '';
   String _agency = '';
-  String? _bankName = '';
+  String _bankName = '';
   String? _bankCode = '';
 
   String? _agencyErrorText;
   String? _accountErrorText;
   bool _isLoading = false;
-  bool _isChangeData = false;
-  bool _bankError = false;
+  bool _hasChangeData = false;
+  bool _hasBankError = false;
 
   final Localization l10n;
   final GetBankDataUseCaseProtocol getBankDataUsecase;
@@ -36,10 +36,10 @@ class BankDataViewModel extends BankDataProtocol {
   bool get isLoading => _isLoading;
 
   @override
-  bool get isChangeData => _isChangeData;
+  bool get isChangeData => _hasChangeData;
 
   @override
-  bool get bankError => _bankError;
+  bool get bankError => _hasBankError;
 
   @override
   String? get accountNumber => _bankdata?.accountNumber;
@@ -58,7 +58,7 @@ class BankDataViewModel extends BankDataProtocol {
   String? get agencyNumber => _bankdata?.agencyNumber;
 
   @override
-  String get bankName => _bankName == '' ? l10n.bankDataSelectBankInputTitle : _bankName ?? '';
+  String get bankName => _bankName.isEmpty ? l10n.bankDataSelectBankInputTitle : _bankName;
 
   @override
   void updateAccountNumber(String accountNumber) {
@@ -85,9 +85,9 @@ class BankDataViewModel extends BankDataProtocol {
   @override
   void didTapSaveBank() {
     _validateFields();
-    if (_accountErrorText == null && _agencyErrorText == null && _bankdata?.id == null && _bankError == false) {
+    if (_accountErrorText == null && _agencyErrorText == null && _bankdata?.id == null && _hasBankError == false) {
       _saveBankData();
-    } else if (accountErrorText == null && _agencyErrorText == null && _bankError == false) {
+    } else if (accountErrorText == null && _agencyErrorText == null && _hasBankError == false) {
       _updateDataBank();
     }
   }
@@ -108,7 +108,7 @@ class BankDataViewModel extends BankDataProtocol {
         _agency = bankData.agencyNumber;
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (_) {
         _changeLoadingStatus(false);
       },
     );
@@ -117,12 +117,12 @@ class BankDataViewModel extends BankDataProtocol {
   void _validateFields() {
     _agency.isEmpty ? _agencyErrorText = l10n.bankDataAgencyNumberInputError : _agencyErrorText = null;
     _accountNumber.isEmpty ? _accountErrorText = l10n.bankDataAccountNumberInputError : _accountErrorText = null;
-    _bankName == '' ? _bankError = true : _bankError = false;
+    _bankName.isEmpty ? _hasBankError = true : _hasBankError = false;
     notifyListeners();
   }
 
   void _changeDataStatus() {
-    _isChangeData = true;
+    _hasChangeData = true;
     notifyListeners();
   }
 
@@ -131,7 +131,7 @@ class BankDataViewModel extends BankDataProtocol {
       accountNumber: _accountNumber,
       agencyNumber: _agency,
       bankCode: _bankCode ?? '',
-      bankName: _bankName ?? '',
+      bankName: _bankName,
       accountType: _bankdata?.accountType ?? '',
     );
     _changeLoadingStatus(true);
@@ -139,7 +139,7 @@ class BankDataViewModel extends BankDataProtocol {
       bankdata: bankData,
       success: () {
         _getBank();
-        _isChangeData = false;
+        _hasChangeData = false;
         onSaveBankData?.call();
       },
       failure: (error) {
@@ -155,7 +155,7 @@ class BankDataViewModel extends BankDataProtocol {
       accountNumber: _accountNumber,
       agencyNumber: _agency,
       bankCode: _bankCode ?? '',
-      bankName: _bankName ?? '',
+      bankName: _bankName,
       accountType: _bankdata?.accountType,
     );
     _changeLoadingStatus(true);
@@ -164,7 +164,7 @@ class BankDataViewModel extends BankDataProtocol {
       bankdata: bankData,
       success: () {
         _getBank();
-        _isChangeData = false;
+        _hasChangeData = false;
         onSaveBankData?.call();
       },
       failure: (error) {
@@ -176,9 +176,9 @@ class BankDataViewModel extends BankDataProtocol {
 
   @override
   void updateAgencyBank(AgencyBank? agencyBank) {
-    _bankName = agencyBank?.name;
+    _bankName = agencyBank?.name ?? '';
     _bankCode = agencyBank?.code;
-    _isChangeData = true;
+    _hasChangeData = true;
     notifyListeners();
   }
 }

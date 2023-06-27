@@ -20,7 +20,7 @@ class BankItemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 58,
+      height: 60,
       margin: const EdgeInsets.symmetric(vertical: 4),
       child: TextButton(
         style: TextButton.styleFrom(

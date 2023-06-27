@@ -32,7 +32,9 @@ class SelectBankViewModel extends SelectBankProtocol implements BankItemViewMode
         _agenciesBanks.addAll(banks);
         _setIsLoading(false);
       },
-      failure: (error) {},
+      failure: (error) {
+        onFailureBanks?.call(error.description);
+      },
     );
   }
 
@@ -52,10 +54,10 @@ class SelectBankViewModel extends SelectBankProtocol implements BankItemViewMode
   }
 
   List<AgencyBank> get _filteredList {
-    return _agenciesBanks.where(_predicate).toList();
+    return _agenciesBanks.where(_isFindedItem).toList();
   }
 
-  bool _predicate(AgencyBank agencyBank) {
+  bool _isFindedItem(AgencyBank agencyBank) {
     var expression = '';
 
     if (_bankName.isNumeric) {

@@ -24,7 +24,7 @@ class SelectBankView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      title: 'Selecione o Banco',
+      title: l10n.selectBankTitle,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -37,7 +37,7 @@ class SelectBankView extends StatelessWidget {
               children: [
                 const SizedBox(height: 24),
                 Text(
-                  'Pesquise por um banco na lista abaixo',
+                  l10n.selectBankSearchBankLabel,
                   style: AppFonts.golosTextSemiBold(16, AppColors.black),
                 ),
                 const SizedBox(height: 28),
@@ -46,7 +46,7 @@ class SelectBankView extends StatelessWidget {
                   hintText: l10n.searchByNameInputHint,
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(0, 30, 0, 12),
+                  padding: const EdgeInsets.only(top: 30, bottom: 12),
                   child: Text(
                     l10n.selectBankLabel(viewModel.bankItemViewModels.length),
                     style: AppFonts.golosTextMedium(14, AppColors.grey),
