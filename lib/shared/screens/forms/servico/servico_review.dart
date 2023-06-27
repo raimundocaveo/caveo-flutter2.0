@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../features/client_flow/client_flow_factory.dart';
+import '../../../../features/services/di/service_factory.dart';
 import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
@@ -20,7 +21,6 @@ import '../../../services/auth_service.dart';
 import '../../../services/servico_service.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
-import '../../servicos/servicos_main.dart';
 import 'servico_color_form.dart';
 import 'servico_description_form.dart';
 import 'servico_observacao_form.dart';
@@ -403,8 +403,7 @@ class ServicoReviewState extends State<ServicoReview> {
       await service.update(widget.servico);
       await EventTrigger.triggerEvent(event: Event.editou_servico, parameters: eventParameters);
       //  AlertUtils.notifySuccess(context: context, message: 'Serviço atualizado');
-      await Navigator.pushAndRemoveUntil(
-          context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
+      Navigator.popUntil(context, ModalRoute.withName(ServiceFactory.serviceListRoute));
     } on Exception catch (_) {
       // AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
     }
@@ -416,8 +415,7 @@ class ServicoReviewState extends State<ServicoReview> {
     try {
       await service.update(widget.servico);
       //  AlertUtils.notifySuccess(context: context, message: 'Serviço Atualizado');
-      await Navigator.pushAndRemoveUntil(
-          context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
+      Navigator.popUntil(context, ModalRoute.withName(ServiceFactory.serviceListRoute));
     } on Exception catch (_) {
       //    AlertUtils.notifyError(context: context, message: 'Erro ao atualizar serviço');
     }
@@ -431,8 +429,7 @@ class ServicoReviewState extends State<ServicoReview> {
       await service.delete(widget.servico.id!);
       await EventTrigger.triggerEvent(event: Event.excluiu_servico, parameters: eventParameters);
       //AlertUtils.notifySuccess(context: context, message: 'Serviço excluído');
-      await Navigator.pushAndRemoveUntil(
-          context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
+      Navigator.popUntil(context, ModalRoute.withName(ServiceFactory.serviceListRoute));
     } on Exception catch (_) {
       // AlertUtils.notifyError(message: 'Erro ao excluir serviço');
     }
@@ -470,8 +467,7 @@ class ServicoReviewState extends State<ServicoReview> {
 
           ToastAlerts.successMessage(message: 'Serviço registrado com sucesso.');
 
-          await Navigator.pushAndRemoveUntil(
-              context, MaterialPageRoute(builder: (context) => const ServicosMain()), (r) => r.isFirst);
+          Navigator.popUntil(context, ModalRoute.withName(ServiceFactory.serviceListRoute));
         }
       } on Exception catch (_) {
         setState(() {
