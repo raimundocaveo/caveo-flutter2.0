@@ -123,9 +123,7 @@ class PatientView extends StatelessWidget {
         ),
       ),
       floatingActionButton: RoundedButton(
-        flat: true,
         label: l10n.patientContinueInputTitle,
-        flatColor: AppColors.green,
         onPressed: viewModel.didTapNextStep,
       ),
     );
