@@ -25,7 +25,7 @@ class RoundedButton extends StatelessWidget {
     this.onPressed,
     this.leftIcon,
     this.loading = false,
-    this.flat = false,
+    this.flat = true,
     this.disabled = false,
     this.flatBorderColor,
     this.flatTextColor,
@@ -57,11 +57,7 @@ class RoundedButton extends StatelessWidget {
         color: flatTextColor,
         size: leftIcon!.size,
       ));
-      children.add(
-        const SizedBox(
-          width: 16,
-        ),
-      );
+      children.add(const SizedBox(width: 16));
     }
 
     children.add(textWidget);

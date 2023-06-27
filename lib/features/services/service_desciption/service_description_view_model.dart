@@ -70,13 +70,9 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
 
   @override
   void didTapDeleteSuggestion(String id) {
-    deleteSuggestionsDescriptionUseCase.execute(
-      id: id,
-      success: () {
-        _suggetionsList.removeWhere((element) => element.id.toString() == id);
-        notifyListeners();
-      },
-    );
+    _suggetionsList.removeWhere((suggestion) => suggestion.id.toString() == id);
+    notifyListeners();
+    deleteSuggestionsDescriptionUseCase.execute(id: id);
   }
 
   @override

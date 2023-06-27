@@ -134,7 +134,7 @@ class ServiceDescriptionView extends StatelessWidget {
                   l10n.serviceDescriptionFavoritesLabel,
                   style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
                 ),
-                const SizedBox(height: 17),
+                const SizedBox(height: 16),
                 _suggestionAreawidget(l10n),
               ],
             );
@@ -145,7 +145,6 @@ class ServiceDescriptionView extends StatelessWidget {
         animation: viewModel,
         builder: (_, __) {
           return RoundedButton(
-            flat: true,
             label: l10n.serviceDescriptionContinueInputTitle,
             flatColor: AppColors.green,
             disabled: viewModel.isButtonDisabled,
