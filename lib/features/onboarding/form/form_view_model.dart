@@ -86,7 +86,13 @@ class FormViewModel extends FormProtocol
   String get labelButton => _buttonLabel ?? l10n.formNextlabel;
 
   @override
-  double get progressFormValue => _stepNumber / data.form.length;
+  double get progressFormValue {
+    final stepNumber = data.form.indexWhere((element) {
+      return element.id == data.formHeader.currentQuestion;
+    });
+
+    return stepNumber / data.form.length;
+  }
 
   @override
   bool get isDisabledButton => _isDisabledButton;
@@ -189,6 +195,8 @@ class FormViewModel extends FormProtocol
       _stepNumber--;
       notifyListeners();
     }
+    _cleanAnwsers();
+    _saveForm();
   }
 
   @override
@@ -354,10 +362,16 @@ class FormViewModel extends FormProtocol
     _controllerTextField.text = answer ?? '';
   }
 
+  void _cleanAnwsers() {
+    for (var i = 0; i < _currentStep.answer.length; i++) {
+      _currentStep.answer[i].response = '';
+    }
+  }
+
   void _formVerifications() {
     if (_currentStep.kind == _multipleChoiceType || _currentStep.kind == _dropdownType) {
       final label = _currentStep.answer[_position].label;
-
+      _cleanAnwsers();
       _currentStep.answer[_position].response = label;
     }
     nextQuestion = _anwser?.next ?? _firstStepForm.answer.first.next;

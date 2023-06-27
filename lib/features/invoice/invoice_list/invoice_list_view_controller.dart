@@ -68,7 +68,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const FaturarForm()),
-      );
+      ).then((_) => widget.viewModel.getRecentInvoices());
     };
 
     widget.viewModel.onTapPreviousStep = () {
