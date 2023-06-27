@@ -89,7 +89,14 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
   void didTapNextStep() {
     _checkIfExistsSuggestion();
     service.descricao = descriptionController.text;
-    onTapNextStep?.call(service);
+
+    final description = service.tipo?.description;
+
+    if (description == 'Convênio' || description == 'Particular') {
+      goToPatient?.call(service);
+    } else {
+      goToServiceObservation?.call(service);
+    }
   }
 
   @override

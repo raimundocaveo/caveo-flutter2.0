@@ -1,0 +1,35 @@
+import '../../../shared/models/servico_model.dart';
+import 'patient_view_controller.dart';
+
+class PatientViewModel extends PatientProtocol {
+  String _patientName = '';
+
+  final Servico service;
+
+  PatientViewModel({required this.service});
+
+  @override
+  String get clientName => service.cliente?.name ?? '';
+
+  @override
+  String get serviceDate => service.dataFormatada;
+
+  @override
+  String get serviceType => service.tipo?.description ?? '';
+
+  @override
+  void didTapNextStep() {
+    service.paciente = _patientName;
+
+    if (service.tipo?.description == 'Convênio') {
+      goToHealthInsurance?.call(service);
+    } else {
+      goToServiceObservation?.call(service);
+    }
+  }
+
+  @override
+  void updatePatientName(String? patientName) {
+    _patientName = patientName ?? '';
+  }
+}
