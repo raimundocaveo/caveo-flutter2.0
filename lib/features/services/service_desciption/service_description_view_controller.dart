@@ -9,6 +9,9 @@ abstract class ServiceDescriptionProtocol extends ServiceDescriptionViewModelPro
   void Function(Servico service)? goToPatient;
   void Function(Servico service)? goToObservation;
 
+  void Function(Servico service)? goToPatient;
+  void Function(Servico service)? goToObservation;
+
   void getSuggestionsDescription();
 }
 
