@@ -68,7 +68,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const FaturarForm()),
-      );
+      ).then((_) => widget.viewModel.getRecentInvoices());
     };
 
     widget.viewModel.onTapPreviousStep = () {
@@ -76,7 +76,11 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
     };
 
     widget.viewModel.onTapInvoiceItem = (dateRange) {
-      Navigator.pushNamed(context, InvoiceFactory.monthlyInvoicesRoute, arguments: dateRange);
+      Navigator.pushNamed(
+        context,
+        InvoiceFactory.monthlyInvoicesRoute,
+        arguments: dateRange,
+      ).then((_) => widget.viewModel.getInvoices());
     };
 
     widget.viewModel.onTapRecentInvoice = (Invoice invoice) {
