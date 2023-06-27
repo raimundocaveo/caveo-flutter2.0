@@ -1,14 +1,14 @@
+import '../../../models/date_range.dart';
 import '../../../shared/utils/datetime_util.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../models/monthly_invoice.dart';
-import '../models/monthly_invoice_range.dart';
 import 'invoice_item_view.dart';
 
 class InvoiceItemViewModel extends InvoiceItemViewModelProtocol {
   final MonthlyInvoice monthlyInvoices;
-  final Function(MonthlyInvoiceRange dateRange) onTapInvoiceItem;
+  final Function(DateRange dateRange) onTapInvoiceItem;
 
   InvoiceItemViewModel({
     required this.monthlyInvoices,
@@ -28,7 +28,7 @@ class InvoiceItemViewModel extends InvoiceItemViewModelProtocol {
 
   @override
   void didTapInvoiceItem() {
-    final invoiceRange = MonthlyInvoiceRange(
+    final invoiceRange = DateRange(
       firstDay: _date.firstDayOfMonth().toFormattedString(DateFormatType.request),
       lastDay: _date.lastDayOfMonth().toFormattedString(DateFormatType.request),
     );

@@ -1,5 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
-
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/models/tipo_model.dart';
 import '../components/type_selector/type_selector_item_view.dart';
@@ -9,9 +7,9 @@ import 'service_type_view_controller.dart';
 
 class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorItemViewModelDelegate<Tipo> {
   bool _isLoading = false;
+  final _typeServiceList = List<Tipo>.empty(growable: true);
 
   final Servico service;
-  final _typeServiceList = List<Tipo>.empty(growable: true);
   final GetTypeServiceUseCaseProtocol getTypeServiceUseCase;
 
   ServiceTypeViewModel({
@@ -23,7 +21,7 @@ class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorIt
   bool get isLoading => _isLoading;
 
   @override
-  List<TypeSelectorItemViewModelProtocol> get typeSelectorItems {
+  List<TypeSelectorItemViewModelProtocol> get typeSelectorItemViewModels {
     return _typeServiceList.map((type) {
       return TypeSelectorItemViewModel<Tipo>(
         type: type,
@@ -33,14 +31,14 @@ class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorIt
   }
 
   @override
-  void getTypeService() {
+  void loadContent() {
     _setLoading(true);
     getTypeServiceUseCase.execute(
       success: (typeServiceList) {
         _typeServiceList.addAll(typeServiceList);
       },
       failure: (error) {
-        onFailure?.call(error.description);
+        onFailureGetTypeService?.call(error.description);
       },
       onComplete: () {
         _setLoading(false);
