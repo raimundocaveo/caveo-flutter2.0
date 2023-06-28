@@ -94,6 +94,11 @@ class MobileRouter {
 
       return ServiceFactory.serviceMedicalDutyType(service: service);
     },
+    ServiceFactory.serviceDescriptionRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.serviceDescription(service: service);
+    },
     ServiceFactory.monthlyServicesRoute: (context) {
       final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
       return ServiceFactory.monthlyServices(dateRange);
