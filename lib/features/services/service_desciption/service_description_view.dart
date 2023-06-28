@@ -111,7 +111,6 @@ class ServiceDescriptionView extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     TextFormField(
-                      keyboardType: TextInputType.number,
                       onChanged: viewModel.updateDescription,
                       controller: viewModel.descriptionController,
                       style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
