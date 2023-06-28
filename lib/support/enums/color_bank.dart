@@ -3,53 +3,6 @@ import '../utils/localize.dart';
 final _l10n = Localize.instance.l10n;
 
 enum ColorBank {
-  // orange,
-  // red,
-  // blue,
-  // green,
-  // brown,
-  // pink,
-  // black;
-
-  // String get colorHex {
-  //   switch (this) {
-  //     case ColorBank.orange:
-  //       return '0xfffea00f';
-  //     case ColorBank.red:
-  //       return '0xffff453b';
-  //     case ColorBank.blue:
-  //       return '0xff2151C1';
-  //     case ColorBank.green:
-  //       return '0xff2fd058';
-  //     case ColorBank.brown:
-  //       return '0xff986633';
-  //     case ColorBank.pink:
-  //       return '0xfffe365e';
-  //     case ColorBank.black:
-  //       return '0xff000000';
-  //   }
-  // }
-
-  // Color get color{
-
-  //   switch (this) {
-  //     case ColorBank.orange:
-  //       return AppColors.orange;
-  //     case ColorBank.red:
-  //       return AppColors.red;
-  //     case ColorBank.blue:
-  //       return AppColors.blue01;
-  //     case ColorBank.green:
-  //       return AppColors.green;
-  //     case ColorBank.brown:
-  //       return AppColors.brown;
-  //     case ColorBank.pink:
-  //       return '0xfffe365e';
-  //     case ColorBank.black:
-  //       return '0xff000000';
-  //   }
-  // }
-
   orange('0xfffea00f'),
   red('0xffff453b'),
   blue('0xff2151C1'),
