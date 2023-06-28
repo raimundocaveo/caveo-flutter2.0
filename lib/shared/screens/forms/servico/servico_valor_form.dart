@@ -66,7 +66,6 @@ class ServicoValorFormState extends State<ServicoValorForm> {
       Navigator.pop(context, tempServico.valorServico);
     } else {
       Navigator.pushNamed(context, ServiceFactory.selectColor, arguments: tempServico);
-      // Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoColorForm(servico: tempServico)));
     }
   }
 

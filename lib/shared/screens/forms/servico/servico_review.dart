@@ -292,19 +292,6 @@ class ServicoReviewState extends State<ServicoReview> {
               onPressed: () {
                 Navigator.pushNamed(context, ServiceFactory.selectColor, arguments: widget.servico);
               },
-              // onPressed: () async {
-              //   final result = await Navigator.push(
-              //     context,
-              //     MaterialPageRoute(
-              //       builder: (context) => ServicoColorForm(servico: widget.servico, editMode: true),
-              //     ),
-              //   );
-              //   if (result != null) {
-              //     setState(() {
-              //       widget.servico.cor = result;
-              //     });
-              //   }
-              // },
             ),
             ReviewItem(
               title: 'Status',
