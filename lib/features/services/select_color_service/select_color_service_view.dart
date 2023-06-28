@@ -26,8 +26,6 @@ class SelectColorServiceView extends StatelessWidget {
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
-          // if (viewModel.isLoading) return const LoadingPlaceholder();
-
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
