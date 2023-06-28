@@ -4,6 +4,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/tipo_icon_map.dart';
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -110,7 +111,6 @@ class ServiceDescriptionView extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     TextFormField(
-                      keyboardType: TextInputType.number,
                       onChanged: viewModel.updateDescription,
                       controller: viewModel.descriptionController,
                       style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
@@ -133,9 +133,9 @@ class ServiceDescriptionView extends StatelessWidget {
                 Text(
                   l10n.serviceDescriptionFavoritesLabel,
                   style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
-                ),
+                ).visibility(viewModel.suggestionViewModels.isNotEmpty),
                 const SizedBox(height: 16),
-                _suggestionAreawidget(l10n),
+                _suggestionChipWidget(l10n),
               ],
             );
           },
@@ -146,7 +146,6 @@ class ServiceDescriptionView extends StatelessWidget {
         builder: (_, __) {
           return RoundedButton(
             label: l10n.serviceDescriptionContinueInputTitle,
-            flatColor: AppColors.green,
             disabled: viewModel.isButtonDisabled,
             onPressed: viewModel.didTapNextStep,
           );
@@ -155,13 +154,9 @@ class ServiceDescriptionView extends StatelessWidget {
     );
   }
 
-  Widget _suggestionAreawidget(Localization l10n) {
+  Widget _suggestionChipWidget(Localization l10n) {
     if (viewModel.suggestionViewModels.isEmpty) {
-      return Text(
-        l10n.serviceDescriptionEmptyLabel,
-        textAlign: TextAlign.center,
-        style: AppFonts.golosTextMedium(14, AppColors.grey),
-      );
+      return const SizedBox.shrink();
     }
 
     return Wrap(

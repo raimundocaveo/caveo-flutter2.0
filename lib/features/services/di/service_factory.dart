@@ -68,13 +68,13 @@ class ServiceFactory {
     final textEditingController = TextEditingController();
     final getServiceDescriptionsUseCase = GetSuggestionsDescriptionUseCase(routes: serviceRoutes);
     final createSuggestionDescriptionUseCase = CreateSuggetionDescriptionUseCase(routes: serviceRoutes);
-    final deleteSuggestiondescriptionsUseCase = DeleteSuggestionsDescriptionUseCase(routes: serviceRoutes);
+    final deleteSuggestionDescriptionsUseCase = DeleteSuggestionsDescriptionUseCase(routes: serviceRoutes);
     final viewModel = ServiceDescriptionViewModel(
       service: service,
       textEditingController: textEditingController,
       getSuggetionsDescriptionUseCase: getServiceDescriptionsUseCase,
       creteSuggestionDescriptionUseCase: createSuggestionDescriptionUseCase,
-      deleteSuggestionsDescriptionUseCase: deleteSuggestiondescriptionsUseCase,
+      deleteSuggestionsDescriptionUseCase: deleteSuggestionDescriptionsUseCase,
     );
 
     return ServiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
