@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 
+import '../../models/agency_bank.dart';
 import '../../support/components/custom_snack_bar.dart';
 import '../../support/extensions/dialog_extension.dart';
 import '../../support/extensions/snack_bar_extension.dart';
 import '../../support/utils/localize.dart';
+import '../select_bank/di/select_bank_factory.dart';
 import 'bank_data_view.dart';
 
 abstract class BankDataProtocol extends BankDataViewModelProtocol {
-  void Function(String error)? onFailureSaveBankData;
+  void Function(String error)? onFailureBankData;
   void Function()? onSaveBankData;
   void Function()? onTapSelectBank;
 
   void loadContent();
+  void updateAgencyBank(AgencyBank? agencyBank);
 }
 
 class BankDataViewController extends StatefulWidget {
@@ -43,13 +46,18 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
       showSnackBar(CustomSnackBar(text: l10n.bankDataSavedBankDataMessage));
     };
 
-    widget.viewModel.onFailureSaveBankData = (error) {
+    widget.viewModel.onFailureBankData = (error) {
       showDefaultDialog(
         content: error,
         headTitle: l10n.alertTryAgainLaterTitle,
       );
     };
-    //TODO: Implementar a navegação para a próxima tela na feature posterior
-    widget.viewModel.onTapSelectBank = () {};
+    widget.viewModel.onTapSelectBank = () {
+      Navigator.pushNamed(context, SelectBankFactory.route).then((bank) {
+        if (bank == null) return;
+
+        widget.viewModel.updateAgencyBank(bank as AgencyBank);
+      });
+    };
   }
 }

@@ -568,5 +568,16 @@
   "bankDataAgencyNumberInputError":"Insira o número da agência",
   "bankDataAccountNumberInputError":"Insira o número da conta",
   "bankDataAccountExampleInputLabel" : "Ex. 1181-9",
-  "bankDataUpdateInputTitle":"Atualizar"
+  "bankDataUpdateInputTitle":"Atualizar",
+  "bankDataRegisterInputTitle":"Registrar",
+  "bankDataBankInputError":"Selecione um banco",
+
+  "selectBankLabel": "Lista de bancos ({amount})",
+  "@selectBankLabel": {
+    "placeholders": {      
+      "amount": {}
+      }
+    },
+  "selectBankTitle":"Selecione o Banco",
+  "selectBankSearchBankLabel":"Pesquise por um banco na lista abaixo"
   }
