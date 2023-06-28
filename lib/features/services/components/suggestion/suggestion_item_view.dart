@@ -24,7 +24,7 @@ class SuggestionItemView extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
           child: Row(
             children: [
               InkWell(
