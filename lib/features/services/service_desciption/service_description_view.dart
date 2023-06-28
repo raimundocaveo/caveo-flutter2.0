@@ -136,7 +136,7 @@ class ServiceDescriptionView extends StatelessWidget {
                   style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
                 ).visibility(viewModel.suggestionViewModels.isNotEmpty),
                 const SizedBox(height: 16),
-                _suggestionAreaWidget(l10n),
+                _suggestionChipWidget(l10n),
               ],
             );
           },
@@ -155,7 +155,7 @@ class ServiceDescriptionView extends StatelessWidget {
     );
   }
 
-  Widget _suggestionAreaWidget(Localization l10n) {
+  Widget _suggestionChipWidget(Localization l10n) {
     if (viewModel.suggestionViewModels.isEmpty) {
       return const SizedBox.shrink();
     }
