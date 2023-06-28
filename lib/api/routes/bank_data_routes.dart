@@ -1,8 +1,11 @@
+import '../../models/bank_data.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
 abstract class BankDataRoutesProtocol {
   void getBankData({Success? success, Failure? failure});
+  void getDataBank({Success? success, Failure? failure});
+  void saveBankData({required BankData bankData, required int id, Success? success, Failure? failure});
 }
 
 class BankDataRoutes extends BankDataRoutesProtocol {
@@ -14,6 +17,29 @@ class BankDataRoutes extends BankDataRoutesProtocol {
       method: Method.get,
       version: 'v2',
       path: '/dados-bancarios/omie-cash',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getDataBank({Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v2',
+      path: '/dados-bancarios/',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void saveBankData({required BankData bankData, required int id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.put,
+      version: 'v2',
+      path: '/dados-bancarios/$id',
+      data: bankData.toMap(),
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

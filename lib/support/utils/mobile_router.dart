@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
@@ -41,7 +42,6 @@ import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
-import '../../shared/screens/bank/bank_view.dart';
 import '../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
@@ -232,8 +232,6 @@ class MobileRouter {
       return ClienteForm(isJuridicalPerson: isJuridicalPerson);
     },
 
-    BankView.route: (_) => const BankView(),
-
     CompanyForm.route: (_) => const CompanyForm(),
 
     '/servico': (context) {
@@ -252,6 +250,8 @@ class MobileRouter {
 
       return RegisterCompanyFactory.registerCompany(registerArguments: registerArguments);
     },
+    //Bank Data
+    BankDataFactory.route: (_) => BankDataFactory.bankData(),
   };
 
   static void redirectToAuthentication() {
