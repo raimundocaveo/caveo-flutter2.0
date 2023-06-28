@@ -19,14 +19,14 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
   final Servico service;
   final TextEditingController textEditingController;
   final GetSuggestionsDescriptionUseCaseProtocol getSuggetionsDescriptionUseCase;
-  final CreateSuggestionDescriptionUseCaseProtocol creteSuggestionDescriptionUseCase;
+  final CreateSuggestionDescriptionUseCaseProtocol createSuggestionDescriptionUseCase;
   final DeleteSuggestionDescriptionUseCaseProtocol deleteSuggestionsDescriptionUseCase;
 
   ServiceDescriptionViewModel({
     required this.service,
     required this.textEditingController,
     required this.getSuggetionsDescriptionUseCase,
-    required this.creteSuggestionDescriptionUseCase,
+    required this.createSuggestionDescriptionUseCase,
     required this.deleteSuggestionsDescriptionUseCase,
   });
 
@@ -114,7 +114,7 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
   }
 
   void _createSuggestion() {
-    creteSuggestionDescriptionUseCase.execute(
+    createSuggestionDescriptionUseCase.execute(
       suggestion: descriptionController.text,
       success: (suggestion) {
         _suggetionsList.add(suggestion);

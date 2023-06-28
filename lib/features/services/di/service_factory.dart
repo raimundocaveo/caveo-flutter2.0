@@ -70,7 +70,7 @@ class ServiceFactory {
       service: service,
       textEditingController: textEditingController,
       getSuggetionsDescriptionUseCase: getServiceDescriptionsUseCase,
-      creteSuggestionDescriptionUseCase: createSuggestionDescriptionUseCase,
+      createSuggestionDescriptionUseCase: createSuggestionDescriptionUseCase,
       deleteSuggestionsDescriptionUseCase: deleteSuggestionDescriptionsUseCase,
     );
 
