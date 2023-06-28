@@ -45,7 +45,7 @@ class _ServiceDescriptionViewControllerState extends State<ServiceDescriptionVie
       Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: service)));
     };
 
-    widget.viewModel.goToObservation = (service) {
+    widget.viewModel.goToPatient = (service) {
       Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: service)));
     };
   }

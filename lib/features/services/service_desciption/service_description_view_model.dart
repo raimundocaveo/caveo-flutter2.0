@@ -1,6 +1,7 @@
 import 'package:flutter/src/widgets/editable_text.dart';
 
 import '../../../shared/models/servico_model.dart';
+import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../components/suggestion/suggestion_item_view.dart';
 import '../components/suggestion/suggestion_item_view_model.dart';
@@ -17,7 +18,7 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
 
   final Servico service;
   final TextEditingController textEditingController;
-  final GetSuggestionsDescriptionUseCase getSuggetionsDescriptionUseCase;
+  final GetSuggestionsDescriptionUseCaseProtocol getSuggetionsDescriptionUseCase;
   final CreateSuggestionDescriptionUseCaseProtocol creteSuggestionDescriptionUseCase;
   final DeleteSuggestionDescriptionUseCaseProtocol deleteSuggestionsDescriptionUseCase;
 
@@ -62,6 +63,7 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
     _setLoading(true);
     getSuggetionsDescriptionUseCase.execute(
       success: (suggestions) {
+        _suggetionsList.clear();
         _suggetionsList.addAll(suggestions);
         _suggetionsList.sort((a, b) => a.title.length.compareTo(b.title.length));
       },
@@ -89,7 +91,7 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
 
     final description = service.descricao;
 
-    if (description == Constants.icServiceHealthInsurance || description == Constants.icServiceParticular) {
+    if (description == Constants.healthInsuranceService || description == Constants.particularService) {
       goToPatient?.call(service);
     } else {
       goToObservation?.call(service);
@@ -103,7 +105,9 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
   }
 
   void _checkIfExistsSuggestion() {
-    final hasSuggestion = _suggetionsList.any((suggestion) => suggestion.title == descriptionController.text);
+    final hasSuggestion = _suggetionsList.any((suggestion) {
+      return suggestion.title.accentRemoval() == descriptionController.text.accentRemoval();
+    });
 
     if (hasSuggestion) return;
     _createSuggestion();
