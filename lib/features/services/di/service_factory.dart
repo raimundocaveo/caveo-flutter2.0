@@ -6,6 +6,8 @@ import '../../../shared/models/servico_model.dart';
 import '../../../shared/models/tipo_model.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../select_color_service/select_color_service_view_controller.dart';
+import '../select_color_service/select_color_service_view_model.dart';
 import '../service_desciption/service_description_view_controller.dart';
 import '../service_desciption/service_description_view_model.dart';
 import '../service_list/monthly_services/monthly_services_view_controller.dart';
@@ -28,6 +30,7 @@ class ServiceFactory {
   static const serviceListRoute = '/service_list';
   static const serviceMedicalDutyRoute = '/service_medical_duty';
   static const serviceDescriptionRoute = '/service_description';
+  static const selectColor = '/select_color';
 
   static StatefulWidget serviceList() {
     final serviceRoutes = ServicesRoutes();
@@ -89,5 +92,18 @@ class ServiceFactory {
       getServices: getServices,
     );
     return MonthlyServicesViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget selectColorService({required Servico service}) {
+    final l10n = Localize.instance.l10n;
+
+    final viewModel = SelectColorServiceViewModel(
+      service: service,
+      l10n: l10n,
+    );
+
+    return SelectColorServiceViewController(
+      viewModel: viewModel,
+    );
   }
 }

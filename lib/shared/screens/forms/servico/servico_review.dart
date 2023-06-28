@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../features/client_flow/client_flow_factory.dart';
+import '../../../../features/services/di/service_factory.dart';
 import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
@@ -21,7 +22,6 @@ import '../../../services/servico_service.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../servicos/servicos_main.dart';
-import 'servico_color_form.dart';
 import 'servico_description_form.dart';
 import 'servico_observacao_form.dart';
 import 'servico_paciente_form.dart';
@@ -289,19 +289,22 @@ class ServicoReviewState extends State<ServicoReview> {
               title: 'Cor',
               editMode: editMode,
               value: widget.servico.cor,
-              onPressed: () async {
-                final result = await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ServicoColorForm(servico: widget.servico, editMode: true),
-                  ),
-                );
-                if (result != null) {
-                  setState(() {
-                    widget.servico.cor = result;
-                  });
-                }
+              onPressed: () {
+                Navigator.pushNamed(context, ServiceFactory.selectColor, arguments: widget.servico);
               },
+              // onPressed: () async {
+              //   final result = await Navigator.push(
+              //     context,
+              //     MaterialPageRoute(
+              //       builder: (context) => ServicoColorForm(servico: widget.servico, editMode: true),
+              //     ),
+              //   );
+              //   if (result != null) {
+              //     setState(() {
+              //       widget.servico.cor = result;
+              //     });
+              //   }
+              // },
             ),
             ReviewItem(
               title: 'Status',

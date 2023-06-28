@@ -98,6 +98,11 @@ class MobileRouter {
       final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
       return ServiceFactory.monthlyServices(dateRange);
     },
+    ServiceFactory.selectColor: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.selectColorService(service: service);
+    },
 
     // TAX
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
