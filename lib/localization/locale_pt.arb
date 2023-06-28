@@ -433,6 +433,14 @@
     }
   },
   "serviceSelectColorLabel": "Escolha uma cor",
+  "colorBankOrangeLabel": "Laranja",
+  "colorBankRedLabel": "Vermelho",
+  "colorBankBlueLabel": "Azul",
+  "colorBankGreenLabel": "Verde",
+  "colorBankBrownLabel": "Marrom",
+  "colorBankPinkLabel": "Rosa",
+  "colorBankBlackLabel": "Preto",
+
 
   "invoiceAmountBuildInvoiceLabel" : "Emitir Nota Fiscal",
   "invoiceAmountWhatValueLabel" : "Qual o valor que deve constar na nota fiscal?",

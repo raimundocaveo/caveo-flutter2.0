@@ -11,7 +11,7 @@ abstract class SelectColorServiceViewModelProtocol with ChangeNotifier {
   Localization get l10n;
   List<ColorBank> get colorBank;
 
-  didTapServiceSummary(String color);
+  void didTapServiceSummary(String color);
 }
 
 class SelectColorServiceView extends StatelessWidget {
