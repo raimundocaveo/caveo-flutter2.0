@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/components/default_scaffold.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../../../support/utils/svg_viewer.dart';
 
 abstract class SelectReportYearViewModelProtocol with ChangeNotifier {
   String get year;
@@ -26,7 +28,7 @@ class SelectReportYearView<ViewModel extends SelectReportYearViewModelProtocol> 
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return DefaultScaffold(
+    return DefaultNewScaffold(
       title: l10n.monthlyReportTitle,
       body: SafeArea(
         child: AnimatedBuilder(
@@ -65,30 +67,38 @@ class SelectReportYearView<ViewModel extends SelectReportYearViewModelProtocol> 
                 SliverList(
                   delegate: SliverChildBuilderDelegate(
                     (_, index) {
-                      return ListTile(
-                        onTap: () => viewModel.didTapMonth(monthNumber: index + 1),
-                        minLeadingWidth: 4,
-                        leading: Container(
-                          height: 40,
-                          width: 4,
-                          color: ApplicationColors.baseBlue02,
-                        ),
-                        title: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 4),
-                          child: Row(
-                            children: [
-                              Text(
-                                viewModel.monthLabel(monthNumber: index + 1),
-                                style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey),
+                      return Column(
+                        children: [
+                          InkWell(
+                            onTap: () => viewModel.didTapMonth(monthNumber: index + 1),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                              child: Row(
+                                children: [
+                                  const SvgViewer(
+                                    assetPath: Constants.icDividerPath,
+                                    colorFilter: ColorFilter.mode(AppColors.blue, BlendMode.srcIn),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        viewModel.monthLabel(monthNumber: index + 1),
+                                        style: AppFonts.golosTextRegular(14, AppColors.darkGrey01),
+                                      ),
+                                      Text(
+                                        viewModel.year,
+                                        style: AppFonts.golosTextRegular(12, AppColors.lightGrey04),
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: 8),
-                              Text(
-                                viewModel.year,
-                                style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
-                              ),
-                            ],
+                            ),
                           ),
-                        ),
+                          const Divider()
+                        ],
                       );
                     },
                     childCount: viewModel.calendarLength,
