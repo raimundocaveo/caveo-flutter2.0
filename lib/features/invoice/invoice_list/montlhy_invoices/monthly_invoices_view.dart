@@ -3,6 +3,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../../models/invoice.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import '../../../../support/enums/invoice_status.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/utils/localize.dart';
 import '../../models/monthly_invoice_tab.dart';
@@ -18,7 +19,7 @@ abstract class MonthlyInvoicesViewModelProtocol with ChangeNotifier {
   void Function(Localization l10n, String error)? onFailure;
 
   void getInvoices();
-  MonthlyInvoiceListViewModel getInvoiceListViewModel({String? status});
+  MonthlyInvoiceListViewModel getInvoiceListViewModel({InvoiceStatus? status});
 }
 
 class MonthlyInvoicesView extends StatelessWidget {

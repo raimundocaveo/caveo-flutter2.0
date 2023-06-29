@@ -67,7 +67,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   String get billingDate {
     final billingDate = invoice.expectedDate ?? '';
 
-    return billingDate.toDate().toFormattedString(DateFormatType.shortDisplay);
+    return billingDate.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
   }
 
   @override
@@ -81,7 +81,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   String get issueDate {
     final issueData = invoice.issueDate ?? '';
 
-    return issueData.toDate().toFormattedString(DateFormatType.shortDisplay);
+    return issueData.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
   }
 
   @override
@@ -198,7 +198,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
       return ExpandedItem(
         title: service.observacoes ?? '',
-        subtitle: serviceDate.toDate().toFormattedString(DateFormatType.shortDisplay),
+        subtitle: serviceDate.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '',
       );
     }).toList();
   }

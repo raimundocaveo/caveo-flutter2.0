@@ -612,5 +612,25 @@
   "allServiceTabLabel": "Todos",
   "billedServiceTabLabel": "Faturado",
   "unbilledServiceTabLabel": "Não faturado",
-  "emptyServiceListLabel": "Nenhum serviço encontrado"
+  "emptyServiceListLabel": "Nenhum serviço encontrado",
+
+  
+  "bankDataTitle":"Dados Bancários",
+  "bankDataSelectBankInputTitle":"Selecione seu Banco",
+  "bankDataSavedBankDataMessage":"Dados salvos com sucesso",
+  "bankDataAgencyNumberInputError":"Insira o número da agência",
+  "bankDataAccountNumberInputError":"Insira o número da conta",
+  "bankDataAccountExampleInputLabel" : "Ex. 1181-9",
+  "bankDataUpdateInputTitle":"Atualizar",
+  "bankDataRegisterInputTitle":"Registrar",
+  "bankDataBankInputError":"Selecione um banco",
+
+  "selectBankLabel": "Lista de bancos ({amount})",
+  "@selectBankLabel": {
+    "placeholders": {      
+      "amount": {}
+      }
+    },
+  "selectBankTitle":"Selecione o Banco",
+  "selectBankSearchBankLabel":"Pesquise por um banco na lista abaixo"
   }
