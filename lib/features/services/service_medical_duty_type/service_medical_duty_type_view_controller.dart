@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/servico_model.dart';
-import '../../../shared/screens/forms/servico/servico_observacao_form.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
+import '../di/service_factory.dart';
 import 'service_medical_duty_type_view.dart';
 
 abstract class ServiceDutyTypeProtocol extends ServiceDutyTypeViewModelProtocol {
@@ -47,12 +47,7 @@ class _ServiceDutyTypeViewControllerState extends State<ServiceDutyTypeViewContr
     };
 
     widget.viewModel.onTapTypeDuty = (Servico service) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => ServicoObservacaoForm(servico: service),
-        ),
-      );
+      Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: service);
     };
   }
 }

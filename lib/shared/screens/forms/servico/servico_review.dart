@@ -80,7 +80,6 @@ class ServicoReviewState extends State<ServicoReview> {
             Expanded(
               child: RoundedButton(
                 label: 'Não Realizado',
-                flat: true,
                 flatColor: const Color(0xFFDF5060),
                 flatBorderColor: const Color(0xFFDF5060),
                 flatTextColor: Colors.white,
@@ -271,6 +270,7 @@ class ServicoReviewState extends State<ServicoReview> {
               editMode: editMode,
               value: widget.servico.observacoes,
               onPressed: () async {
+                // TODO: Trocar legado
                 final result = await Navigator.push(
                   context,
                   MaterialPageRoute(
