@@ -36,7 +36,7 @@ class ServiceItemViewModel extends ServiceItemViewModelProtocol {
   String get monthAbbreviation {
     final date = service.data ?? '';
 
-    return date.toDate().toFormattedString(DateFormatType.monthDisplay).capitalized();
+    return date.toDate()?.toFormattedString(DateFormatType.monthDisplay).capitalized() ?? '';
   }
 
   @override

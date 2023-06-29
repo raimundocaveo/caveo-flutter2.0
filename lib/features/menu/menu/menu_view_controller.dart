@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/models/myself_model.dart';
-import '../../../shared/screens/bank/bank_view.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/launch_url.dart';
@@ -11,6 +10,7 @@ import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../../bank_data/di/bank_data_factory.dart';
 import '../../client_flow/select_client/select_client_view_controller.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../profile/profile_account_factory.dart';
@@ -66,7 +66,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
 
     widget.viewModel.onTapBank = () {
       EventTrigger.triggerEvent(event: Event.visualizou_dados_bancarios);
-      Navigator.pushNamed(context, BankView.route);
+      Navigator.pushNamed(context, BankDataFactory.route);
     };
 
     widget.viewModel.onTapCompanyRegistration = () {
