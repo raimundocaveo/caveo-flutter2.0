@@ -89,7 +89,7 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
     _checkIfExistsSuggestion();
     service.descricao = descriptionController.text;
 
-    final description = service.descricao;
+    final description = service.tipo?.description;
 
     if (description == Constants.healthInsuranceService || description == Constants.particularService) {
       goToPatient?.call(service);
