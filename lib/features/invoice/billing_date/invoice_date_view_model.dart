@@ -1,6 +1,6 @@
+import '../../../models/editable_form_arguments.dart';
 import '../../../models/invoice.dart';
 import '../../../support/extensions/double_formatter.dart';
-import '../models/args_invoice_date.dart';
 import 'invoice_date_view_controller.dart';
 
 enum DateMode { now, future }

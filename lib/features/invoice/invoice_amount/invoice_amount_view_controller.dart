@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../models/editable_form_arguments.dart';
 import '../../../models/invoice.dart';
 import '../billing_date/invoice_date_view_controller.dart';
-import '../models/args_invoice_date.dart';
 import 'invoice_amount_view.dart';
 
 abstract class InvoiceAmountProtocol extends InvoiceAmountViewModelProtocol {
