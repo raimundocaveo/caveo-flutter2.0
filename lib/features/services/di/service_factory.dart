@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../api/routes/services_routes.dart';
 import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
-import '../../../shared/models/tipo_model.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../service_desciption/service_description_view_controller.dart';
@@ -48,7 +47,7 @@ class ServiceFactory {
     return ServiceListViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget serviceType({required Tipo type}) {
+  static StatefulWidget serviceType() {
     final service = Servico();
     final serviceRoutes = ServicesRoutes();
     final getTypeServiceUseCase = GetTypeServiceUseCase(routes: serviceRoutes);
