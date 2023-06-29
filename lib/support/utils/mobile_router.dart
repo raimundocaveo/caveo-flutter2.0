@@ -109,6 +109,11 @@ class MobileRouter {
       final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
       return ServiceFactory.monthlyServices(dateRange);
     },
+    ServiceFactory.selectColor: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.selectColorMedicalDuty(service: service);
+    },
     ServiceFactory.insuranceRoute: (context) {
       final service = ModalRoute.of(context)?.settings.arguments as Servico;
 
