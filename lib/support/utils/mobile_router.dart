@@ -108,6 +108,11 @@ class MobileRouter {
       final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
       return ServiceFactory.monthlyServices(dateRange);
     },
+    ServiceFactory.insuranceRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.insurance(service: service);
+    },
 
     // TAX
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),

@@ -2,7 +2,7 @@ import '../../../shared/models/servico_model.dart';
 import '../../../shared/models/subtipo_model.dart';
 import '../components/type_selector/type_selector_item_view.dart';
 import '../components/type_selector/type_selector_item_view_model.dart';
-import '../use_cases/get_service_type_duty_use_case.dart';
+import '../use_cases/get_subtype_service_use_case.dart';
 import 'service_medical_duty_type_view_controller.dart';
 
 class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol implements TypeSelectorItemViewModelDelegate<Subtipo> {
@@ -10,7 +10,7 @@ class ServiceDutyTypeViewModel extends ServiceDutyTypeProtocol implements TypeSe
   final _serviceTypeDuty = <Subtipo>[];
   final Servico service;
 
-  final GetServiceTypeDutyUseCaseProtocol getServiceTypeDutyUseCase;
+  final GetSubtypeServiceUseCaseProtocol getServiceTypeDutyUseCase;
 
   ServiceDutyTypeViewModel({
     required this.service,
