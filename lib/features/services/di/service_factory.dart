@@ -7,6 +7,8 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../patient/patient_view_controller.dart';
 import '../patient/patient_view_model.dart';
+import '../select_color_medical_duty/select_color_medical_duty_view_controller.dart';
+import '../select_color_medical_duty/select_color_medical_duty_view_model.dart';
 import '../service_desciption/service_description_view_controller.dart';
 import '../service_desciption/service_description_view_model.dart';
 import '../service_list/monthly_services/monthly_services_view_controller.dart';
@@ -32,6 +34,7 @@ class ServiceFactory {
   static const serviceListRoute = '/service_list';
   static const serviceMedicalDutyRoute = '/service_medical_duty';
   static const serviceDescriptionRoute = '/service_description';
+  static const selectColor = '/select_color';
   static const patientRoute = '/service_patient';
 
   static StatefulWidget serviceList() {
@@ -105,6 +108,20 @@ class ServiceFactory {
       getServices: getServices,
     );
     return MonthlyServicesViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget selectColorMedicalDuty({required Servico service}) {
+    final l10n = Localize.instance.l10n;
+
+    final viewModel = SelectColorMedicalDutyViewModel(
+      service: service,
+      l10n: l10n,
+    );
+
+    return SelectColorMedicalDutyViewController(
+      viewModel: viewModel,
+      key: Constants.debugUniqueKey,
+    );
   }
 
   static StatefulWidget patient({required Servico service}) {

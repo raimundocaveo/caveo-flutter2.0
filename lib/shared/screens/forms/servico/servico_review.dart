@@ -21,7 +21,6 @@ import '../../../services/auth_service.dart';
 import '../../../services/servico_service.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
-import 'servico_color_form.dart';
 import 'servico_description_form.dart';
 import 'servico_observacao_form.dart';
 import 'servico_paciente_form.dart';
@@ -80,7 +79,6 @@ class ServicoReviewState extends State<ServicoReview> {
             Expanded(
               child: RoundedButton(
                 label: 'Não Realizado',
-                flat: true,
                 flatColor: const Color(0xFFDF5060),
                 flatBorderColor: const Color(0xFFDF5060),
                 flatTextColor: Colors.white,
@@ -289,18 +287,8 @@ class ServicoReviewState extends State<ServicoReview> {
               title: 'Cor',
               editMode: editMode,
               value: widget.servico.cor,
-              onPressed: () async {
-                final result = await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ServicoColorForm(servico: widget.servico, editMode: true),
-                  ),
-                );
-                if (result != null) {
-                  setState(() {
-                    widget.servico.cor = result;
-                  });
-                }
+              onPressed: () {
+                Navigator.pushNamed(context, ServiceFactory.selectColor, arguments: widget.servico);
               },
             ),
             ReviewItem(
