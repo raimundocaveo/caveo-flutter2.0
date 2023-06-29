@@ -101,7 +101,7 @@ class MobileRouter {
     ServiceFactory.selectColor: (context) {
       final service = ModalRoute.of(context)?.settings.arguments as Servico;
 
-      return ServiceFactory.selectColorService(service: service);
+      return ServiceFactory.selectColorMedicalDuty(service: service);
     },
 
     // TAX

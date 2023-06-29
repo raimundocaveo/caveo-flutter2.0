@@ -1,8 +1,6 @@
 import '../utils/localize.dart';
 
-final _l10n = Localize.instance.l10n;
-
-enum ColorBank {
+enum SelectTagColor {
   orange('0xfffea00f'),
   red('0xffff453b'),
   blue('0xff2151C1'),
@@ -13,31 +11,31 @@ enum ColorBank {
 
   final String color;
 
-  const ColorBank(this.color);
+  const SelectTagColor(this.color);
 
   static List<String> getColor() {
     return values.map((color) => color.color).toList();
   }
 
-  static List<ColorBank> get colorBank => values;
+  static List<SelectTagColor> get colorBank => values;
 
   String get nameColor {
     final l10n = Localize.instance.l10n;
 
     switch (this) {
-      case ColorBank.orange:
+      case SelectTagColor.orange:
         return l10n.colorBankOrangeLabel;
-      case ColorBank.red:
+      case SelectTagColor.red:
         return l10n.colorBankRedLabel;
-      case ColorBank.blue:
+      case SelectTagColor.blue:
         return l10n.colorBankBlueLabel;
-      case ColorBank.green:
+      case SelectTagColor.green:
         return l10n.colorBankGreenLabel;
-      case ColorBank.brown:
+      case SelectTagColor.brown:
         return l10n.colorBankBrownLabel;
-      case ColorBank.pink:
+      case SelectTagColor.pink:
         return l10n.colorBankPinkLabel;
-      case ColorBank.black:
+      case SelectTagColor.black:
         return l10n.colorBankBlackLabel;
     }
   }

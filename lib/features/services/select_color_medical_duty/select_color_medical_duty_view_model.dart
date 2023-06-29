@@ -2,29 +2,24 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/models/servico_model.dart';
 import '../../../support/enums/color_bank.dart';
-import 'select_color_service_view_controller.dart';
+import 'select_color_medical_duty_view_controller.dart';
 
-class SelectColorServiceViewModel extends SelectColorServiceProtocol {
-  final bool _isLoading = true;
-
+class SelectColorMedicalDutyViewModel extends SelectColorMedicalDutyProtocol {
   final Servico service;
 
   @override
   final Localization l10n;
 
-  SelectColorServiceViewModel({
+  SelectColorMedicalDutyViewModel({
     required this.service,
     required this.l10n,
   });
 
   @override
-  List<ColorBank> get colorBank => ColorBank.values;
+  List<SelectTagColor> get colorBank => SelectTagColor.values;
 
   @override
-  bool get isLoading => _isLoading;
-
-  @override
-  didTapServiceSummary(String color) {
+  void didTapServiceSummary(String color) {
     service.cor = color;
     onTapServiceSummary?.call(service);
   }

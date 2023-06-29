@@ -6,18 +6,17 @@ import '../../../support/enums/color_bank.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 
-abstract class SelectColorServiceViewModelProtocol with ChangeNotifier {
-  bool get isLoading;
+abstract class SelectColorMedicalDutyViewModelProtocol with ChangeNotifier {
   Localization get l10n;
-  List<ColorBank> get colorBank;
+  List<SelectTagColor> get colorBank;
 
   void didTapServiceSummary(String color);
 }
 
-class SelectColorServiceView extends StatelessWidget {
-  final SelectColorServiceViewModelProtocol viewModel;
+class SelectColorMedicalDutyView extends StatelessWidget {
+  final SelectColorMedicalDutyViewModelProtocol viewModel;
 
-  const SelectColorServiceView({super.key, required this.viewModel});
+  const SelectColorMedicalDutyView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -42,25 +41,17 @@ class SelectColorServiceView extends StatelessWidget {
                   itemBuilder: (_, index) {
                     return InkWell(
                       onTap: () => viewModel.didTapServiceSummary(viewModel.colorBank[index].color),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 20, right: 20, bottom: 8),
-                        child: Card(
-                          elevation: 0,
+                      child: Container(
+                        height: 44,
+                        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
+                        padding: const EdgeInsets.only(left: 16, top: 12),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
                           color: Color(int.parse(viewModel.colorBank[index].color)),
-                          child: SizedBox(
-                            height: 50,
-                            child: Row(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.all(8),
-                                  child: Text(
-                                    viewModel.colorBank[index].nameColor,
-                                    style: AppFonts.golosTextMedium(14, AppColors.white),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                        ),
+                        child: Text(
+                          viewModel.colorBank[index].nameColor,
+                          style: AppFonts.golosTextMedium(14, AppColors.white),
                         ),
                       ),
                     );

@@ -98,7 +98,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
               const Icon(CaveoIcons.clientes, size: 18),
               const SizedBox(width: 4),
               Text(
-                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente!.name, 3),
+                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente?.name ?? '', 3),
                 style: AppFonts.golosTextRegular(15, AppColors.grey01),
               ),
               const SizedBox(width: 12.0),

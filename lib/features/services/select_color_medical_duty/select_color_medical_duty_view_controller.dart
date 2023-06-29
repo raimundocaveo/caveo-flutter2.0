@@ -2,22 +2,22 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/screens/forms/servico/servico_review.dart';
-import 'select_color_service_view.dart';
+import 'select_color_medical_duty_view.dart';
 
-abstract class SelectColorServiceProtocol extends SelectColorServiceViewModelProtocol {
+abstract class SelectColorMedicalDutyProtocol extends SelectColorMedicalDutyViewModelProtocol {
   void Function(Servico service)? onTapServiceSummary;
 }
 
-class SelectColorServiceViewController<ViewModel extends SelectColorServiceProtocol> extends StatefulWidget {
+class SelectColorMedicalDutyViewController<ViewModel extends SelectColorMedicalDutyProtocol> extends StatefulWidget {
   final ViewModel viewModel;
 
-  const SelectColorServiceViewController({super.key, required this.viewModel});
+  const SelectColorMedicalDutyViewController({super.key, required this.viewModel});
 
   @override
-  State<StatefulWidget> createState() => _SelectColorServiceViewControllerState();
+  State<StatefulWidget> createState() => _SelectColorMedicalDutyViewControllerState();
 }
 
-class _SelectColorServiceViewControllerState extends State<SelectColorServiceViewController> {
+class _SelectColorMedicalDutyViewControllerState extends State<SelectColorMedicalDutyViewController> {
   @override
   void initState() {
     super.initState();
@@ -26,7 +26,7 @@ class _SelectColorServiceViewControllerState extends State<SelectColorServiceVie
 
   @override
   Widget build(BuildContext context) {
-    return SelectColorServiceView(viewModel: widget.viewModel);
+    return SelectColorMedicalDutyView(viewModel: widget.viewModel);
   }
 
   void _bind() {
