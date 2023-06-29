@@ -10,7 +10,7 @@ abstract class SelectColorMedicalDutyViewModelProtocol {
   Localization get l10n;
   List<SelectTagColor> get tagColors;
 
-  void didTapServiceSummary(String color);
+  void didTapColor(String color);
 }
 
 class SelectColorMedicalDutyView extends StatelessWidget {
@@ -37,7 +37,7 @@ class SelectColorMedicalDutyView extends StatelessWidget {
               itemCount: viewModel.tagColors.length,
               itemBuilder: (_, index) {
                 return InkWell(
-                  onTap: () => viewModel.didTapServiceSummary(viewModel.tagColors[index].color),
+                  onTap: () => viewModel.didTapColor(viewModel.tagColors[index].color),
                   child: Container(
                     height: 44,
                     margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),

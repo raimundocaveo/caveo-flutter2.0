@@ -19,7 +19,7 @@ class SelectColorMedicalDutyViewModel extends SelectColorMedicalDutyProtocol {
   List<SelectTagColor> get tagColors => SelectTagColor.values;
 
   @override
-  void didTapServiceSummary(String color) {
+  void didTapColor(String color) {
     service.cor = color;
     onTapServiceSummary?.call(service);
   }
