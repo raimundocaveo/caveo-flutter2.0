@@ -46,6 +46,9 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
   String get serviceType => service.tipo?.description ?? '';
 
   @override
+  bool get hasSuggestionChip => suggestionViewModels.isEmpty || _hasShowKeyboard;
+
+  @override
   TextEditingController get descriptionController => textEditingController;
 
   @override
@@ -127,4 +130,6 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
     _isLoading = isLoading;
     notifyListeners();
   }
+
+  bool get _hasShowKeyboard => verifyKeyboard?.call() ?? false;
 }

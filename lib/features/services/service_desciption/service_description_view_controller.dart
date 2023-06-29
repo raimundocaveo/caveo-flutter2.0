@@ -6,6 +6,7 @@ import '../di/service_factory.dart';
 import 'service_description_view.dart';
 
 abstract class ServiceDescriptionProtocol extends ServiceDescriptionViewModelProtocol {
+  bool Function()? verifyKeyboard;
   void Function(Servico service)? goToPatient;
   void Function(Servico service)? goToObservation;
 
@@ -47,6 +48,10 @@ class _ServiceDescriptionViewControllerState extends State<ServiceDescriptionVie
 
     widget.viewModel.goToPatient = (service) {
       Navigator.pushNamed(context, ServiceFactory.patientRoute, arguments: service);
+    };
+
+    widget.viewModel.verifyKeyboard = () {
+      return MediaQuery.of(context).viewInsets.bottom != 0;
     };
   }
 }
