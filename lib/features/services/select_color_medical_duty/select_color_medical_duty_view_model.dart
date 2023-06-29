@@ -1,7 +1,7 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../shared/models/servico_model.dart';
-import '../../../support/enums/color_bank.dart';
+import '../../../support/enums/select_tag_color.dart';
 import 'select_color_medical_duty_view_controller.dart';
 
 class SelectColorMedicalDutyViewModel extends SelectColorMedicalDutyProtocol {
@@ -16,7 +16,7 @@ class SelectColorMedicalDutyViewModel extends SelectColorMedicalDutyProtocol {
   });
 
   @override
-  List<SelectTagColor> get colorBank => SelectTagColor.values;
+  List<SelectTagColor> get tagColors => SelectTagColor.values;
 
   @override
   void didTapServiceSummary(String color) {
