@@ -583,6 +583,15 @@
   "serviceDescriptionContinueInputTitle":"Continuar",
   "serviceDescriptionEmptyLabel":"Vazio",
 
+  "patientServiceTitle":"Serviço",
+  "patientWichPatientLabel":"Qual o paciente?",
+  "patientInformNamePatientLabel":"Insira um nome",
+  "patientWriteHereInputHint":"Insira aqui...",
+  "patientContinueInputTitle":"Continuar",
+
+  "insuranceServiceTitle":"Serviço",
+  "insuranceSelectInsuranceLabel":"Selecione seu convênio",
+
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",

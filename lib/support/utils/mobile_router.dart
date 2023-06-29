@@ -94,9 +94,19 @@ class MobileRouter {
 
       return ServiceFactory.serviceDescription(service: service);
     },
+    ServiceFactory.patientRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.patient(service: service);
+    },
     ServiceFactory.monthlyServicesRoute: (context) {
       final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
       return ServiceFactory.monthlyServices(dateRange);
+    },
+    ServiceFactory.insuranceRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.insurance(service: service);
     },
 
     // TAX

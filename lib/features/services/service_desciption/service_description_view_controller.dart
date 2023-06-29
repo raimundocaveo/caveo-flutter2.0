@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/screens/forms/servico/servico_observacao_form.dart';
-import '../../../shared/screens/forms/servico/servico_paciente_form.dart';
+import '../di/service_factory.dart';
 import 'service_description_view.dart';
 
 abstract class ServiceDescriptionProtocol extends ServiceDescriptionViewModelProtocol {
@@ -42,11 +42,11 @@ class _ServiceDescriptionViewControllerState extends State<ServiceDescriptionVie
 
   void _bind() {
     widget.viewModel.goToObservation = (service) {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: service)));
+      Navigator.push(context, MaterialPageRoute(builder: (_) => ServicoObservacaoForm(servico: service)));
     };
 
     widget.viewModel.goToPatient = (service) {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: service)));
+      Navigator.pushNamed(context, ServiceFactory.patientRoute, arguments: service);
     };
   }
 }
