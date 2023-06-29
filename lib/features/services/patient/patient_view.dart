@@ -99,7 +99,7 @@ class PatientView extends StatelessWidget {
                       style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
                     ),
                     const SizedBox(height: 12),
-                    TextFormField(
+                    TextField(
                       onChanged: viewModel.updatePatientName,
                       style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                       decoration: InputDecoration(
