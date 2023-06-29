@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/models/servico_model.dart';
+import '../../../shared/screens/forms/servico/servico_observacao_form.dart';
+import '../../../shared/screens/forms/servico/servico_paciente_form.dart';
 import 'service_description_view.dart';
 
-abstract class ServiceDescriptionProtocol extends ServiceDescriptionViewModelProtocol {}
+abstract class ServiceDescriptionProtocol extends ServiceDescriptionViewModelProtocol {
+  void Function(Servico service)? goToPatient;
+  void Function(Servico service)? goToObservation;
+
+  void getSuggestionsDescription();
+}
 
 class ServiceDescriptionViewController extends StatefulWidget {
   final ServiceDescriptionProtocol viewModel;
@@ -17,6 +25,14 @@ class _ServiceDescriptionViewControllerState extends State<ServiceDescriptionVie
   @override
   void initState() {
     super.initState();
+    _bind();
+    widget.viewModel.getSuggestionsDescription();
+  }
+
+  @override
+  void dispose() {
+    widget.viewModel.descriptionController.dispose();
+    super.dispose();
   }
 
   @override
@@ -24,5 +40,13 @@ class _ServiceDescriptionViewControllerState extends State<ServiceDescriptionVie
     return ServiceDescriptionView(viewModel: widget.viewModel);
   }
 
-  void _bind() {}
+  void _bind() {
+    widget.viewModel.goToObservation = (service) {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: service)));
+    };
+
+    widget.viewModel.goToPatient = (service) {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: service)));
+    };
+  }
 }

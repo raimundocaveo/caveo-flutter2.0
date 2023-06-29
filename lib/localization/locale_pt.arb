@@ -585,6 +585,14 @@
   "defaultResendLabel" : "Reenviar",
   "defaultCharacterLimitationInputError" : "Limite de caracteres excedido",
 
+  "serviceDescriptionServiceTitle" : "Serviço",
+  "serviceDescriptionWichServiceLabel" : "Qual o serviço?",
+  "serviceDescriptionInformDescriptionLabel" : "Insira uma descrição",
+  "serviceDescriptionWriteHereInputHint" : "Escreva aqui...",
+  "serviceDescriptionFavoritesLabel" : "Favoritos:",
+  "serviceDescriptionContinueInputTitle":"Continuar",
+  "serviceDescriptionEmptyLabel":"Vazio",
+
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",

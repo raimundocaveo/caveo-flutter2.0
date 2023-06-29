@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../api/routes/services_routes.dart';
 import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
-import '../../../shared/models/tipo_model.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../select_color_medical_duty/select_color_medical_duty_view_controller.dart';
@@ -18,10 +17,13 @@ import '../service_medical_duty_type/service_medical_duty_type_view_controller.d
 import '../service_medical_duty_type/service_medical_duty_type_view_model.dart';
 import '../service_type/service_type_view_controller.dart';
 import '../service_type/service_type_view_model.dart';
+import '../use_cases/create_suggetion_description_use_case.dart';
+import '../use_cases/delete_suggetions_description_use_case.dart';
 import '../use_cases/get_recent_services_use_case.dart';
 import '../use_cases/get_service_by_month_use_case.dart';
 import '../use_cases/get_service_type_duty_use_case.dart';
 import '../use_cases/get_services_by_date_range_use_case.dart';
+import '../use_cases/get_suggestions_description_use_case.dart';
 import '../use_cases/get_type_service_use_case.dart';
 
 class ServiceFactory {
@@ -48,7 +50,7 @@ class ServiceFactory {
     return ServiceListViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget serviceType({required Tipo type}) {
+  static StatefulWidget serviceType() {
     final service = Servico();
     final serviceRoutes = ServicesRoutes();
     final getTypeServiceUseCase = GetTypeServiceUseCase(routes: serviceRoutes);
@@ -60,10 +62,21 @@ class ServiceFactory {
     return ServiceTypeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget serviceDescription() {
-    final viewModel = ServiceDescriptionViewModel();
+  static StatefulWidget serviceDescription({required Servico service}) {
+    final serviceRoutes = ServicesRoutes();
+    final textEditingController = TextEditingController();
+    final getServiceDescriptionsUseCase = GetSuggestionsDescriptionUseCase(routes: serviceRoutes);
+    final createSuggestionDescriptionUseCase = CreateSuggetionDescriptionUseCase(routes: serviceRoutes);
+    final deleteSuggestionDescriptionsUseCase = DeleteSuggestionsDescriptionUseCase(routes: serviceRoutes);
+    final viewModel = ServiceDescriptionViewModel(
+      service: service,
+      textEditingController: textEditingController,
+      getSuggetionsDescriptionUseCase: getServiceDescriptionsUseCase,
+      createSuggestionDescriptionUseCase: createSuggestionDescriptionUseCase,
+      deleteSuggestionsDescriptionUseCase: deleteSuggestionDescriptionsUseCase,
+    );
 
-    return ServiceDescriptionViewController(viewModel: viewModel);
+    return ServiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
   static StatefulWidget serviceMedicalDutyType({required Servico service}) {

@@ -41,7 +41,6 @@ import '../../models/date_range.dart';
 import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
-import '../../shared/models/tipo_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
 import '../../shared/screens/bank/bank_view.dart';
 import '../../shared/screens/forms/cliente/cliente_form.dart';
@@ -84,15 +83,16 @@ class MobileRouter {
 
     //SERVICE
     ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
-    ServiceFactory.serviceTypeRoute: (context) {
-      final type = ModalRoute.of(context)?.settings.arguments as Tipo;
-
-      return ServiceFactory.serviceType(type: type);
-    },
+    ServiceFactory.serviceTypeRoute: (context) => ServiceFactory.serviceType(),
     ServiceFactory.serviceMedicalDutyRoute: (context) {
       final service = ModalRoute.of(context)?.settings.arguments as Servico;
 
       return ServiceFactory.serviceMedicalDutyType(service: service);
+    },
+    ServiceFactory.serviceDescriptionRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.serviceDescription(service: service);
     },
     ServiceFactory.monthlyServicesRoute: (context) {
       final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
