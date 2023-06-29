@@ -2,18 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
-import '../../../shared/models/tipo_model.dart';
 import '../../../shared/screens/forms/servico/servico_review.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import '../di/service_factory.dart';
-import 'service_lis_view.dart';
+import 'service_list_view.dart';
 
 abstract class ServiceListProtocol extends ServiceListViewModelProtocol {
   void Function(DateRange dateRange)? onTapService;
   void Function(Servico service)? onTapResumeService;
   void Function(String error)? onFailureGetMonthlyServices;
-  void Function(Tipo serviceType)? onTapServiceType;
+  void Function()? onTapServiceType;
   void loadContent();
 }
 
@@ -59,15 +58,19 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
             return ServicoReview(servico: service, enableEdit: true);
           },
         ),
-      );
+      ).then((_) => widget.viewModel.loadContent());
     };
 
     widget.viewModel.onTapService = (DateRange dateRange) {
-      Navigator.of(context).pushNamed(ServiceFactory.monthlyServicesRoute, arguments: dateRange);
+      Navigator.of(context).pushNamed(ServiceFactory.monthlyServicesRoute, arguments: dateRange).then((_) {
+        widget.viewModel.loadContent();
+      });
     };
 
-    widget.viewModel.onTapServiceType = (Tipo type) {
-      Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute, arguments: type);
+    widget.viewModel.onTapServiceType = () {
+      Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute).then((_) {
+        widget.viewModel.loadContent();
+      });
     };
   }
 }
