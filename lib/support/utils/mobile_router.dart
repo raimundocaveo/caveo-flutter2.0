@@ -94,6 +94,11 @@ class MobileRouter {
 
       return ServiceFactory.serviceDescription(service: service);
     },
+    ServiceFactory.serviceObservationRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.serviceObservation(service);
+    },
     ServiceFactory.patientRoute: (context) {
       final service = ModalRoute.of(context)?.settings.arguments as Servico;
 

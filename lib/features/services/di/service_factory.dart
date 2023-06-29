@@ -17,6 +17,8 @@ import '../service_list/service_list_view_controller.dart';
 import '../service_list/service_list_view_model.dart';
 import '../service_medical_duty_type/service_medical_duty_type_view_controller.dart';
 import '../service_medical_duty_type/service_medical_duty_type_view_model.dart';
+import '../service_observation/service_observation_view_controller.dart';
+import '../service_observation/service_observation_view_model.dart';
 import '../service_type/service_type_view_controller.dart';
 import '../service_type/service_type_view_model.dart';
 import '../use_cases/create_suggetion_description_use_case.dart';
@@ -34,6 +36,7 @@ class ServiceFactory {
   static const serviceListRoute = '/service_list';
   static const serviceMedicalDutyRoute = '/service_medical_duty';
   static const serviceDescriptionRoute = '/service_description';
+  static const serviceObservationRoute = '/service_observation';
   static const patientRoute = '/service_patient';
   static const insuranceRoute = '/service_insurance';
 
@@ -95,6 +98,11 @@ class ServiceFactory {
       viewModel: viewModel,
       key: Constants.debugUniqueKey,
     );
+  }
+
+  static StatefulWidget serviceObservation(Servico service) {
+    final viewModel = ServiceObservationViewModel(service: service);
+    return ServiceObservationViewController(viewModel: viewModel);
   }
 
   static StatefulWidget monthlyServices(DateRange dateRange) {

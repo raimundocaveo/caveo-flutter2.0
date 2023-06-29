@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/servico_model.dart';
-import '../../../shared/screens/forms/servico/servico_observacao_form.dart';
 import '../di/service_factory.dart';
 import 'patient_view.dart';
 
@@ -37,7 +36,7 @@ class _PatientViewControllerState extends State<PatientViewController> {
     };
 
     widget.viewModel.goToServiceObservation = (service) {
-      Navigator.push(context, MaterialPageRoute(builder: (_) => ServicoObservacaoForm(servico: service)));
+      Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: service);
     };
   }
 }

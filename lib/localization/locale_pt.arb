@@ -400,6 +400,8 @@
   "serviceTypeOthersInputTitle": "Outros",
   "serviceTypeSelectServiceLabel": "Selecione o tipo de serviço",
   "serviceMedicalDutyTypeSelectServiceLabel": "Selecione o tipo de plantão",
+  "serviceObservationFormTitle": "Alguma observação?",
+  "serviceObservationFormHint": "Insira uma observação",
   
   "serviceMedicalDutyType6HoursInputTitle": "6 Horas",
   "serviceMedicalDutyType12HoursInputTitle": "12 Horas",
