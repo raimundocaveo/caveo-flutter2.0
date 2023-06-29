@@ -3,13 +3,14 @@ import 'package:flutter/material.dart';
 import '../../../api/routes/services_routes.dart';
 import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
-import '../../../shared/models/tipo_model.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../insurance/insurance_view_controller.dart';
 import '../insurance/insurance_view_model.dart';
 import '../patient/patient_view_controller.dart';
 import '../patient/patient_view_model.dart';
+import '../select_color_medical_duty/select_color_medical_duty_view_controller.dart';
+import '../select_color_medical_duty/select_color_medical_duty_view_model.dart';
 import '../service_desciption/service_description_view_controller.dart';
 import '../service_desciption/service_description_view_model.dart';
 import '../service_list/monthly_services/monthly_services_view_controller.dart';
@@ -35,6 +36,7 @@ class ServiceFactory {
   static const serviceListRoute = '/service_list';
   static const serviceMedicalDutyRoute = '/service_medical_duty';
   static const serviceDescriptionRoute = '/service_description';
+  static const selectColor = '/select_color';
   static const patientRoute = '/service_patient';
   static const insuranceRoute = '/service_insurance';
 
@@ -54,7 +56,7 @@ class ServiceFactory {
     return ServiceListViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget serviceType({required Tipo type}) {
+  static StatefulWidget serviceType() {
     final service = Servico();
     final serviceRoutes = ServicesRoutes();
     final getTypeServiceUseCase = GetTypeServiceUseCase(routes: serviceRoutes);
@@ -76,7 +78,7 @@ class ServiceFactory {
       service: service,
       textEditingController: textEditingController,
       getSuggetionsDescriptionUseCase: getServiceDescriptionsUseCase,
-      creteSuggestionDescriptionUseCase: createSuggestionDescriptionUseCase,
+      createSuggestionDescriptionUseCase: createSuggestionDescriptionUseCase,
       deleteSuggestionsDescriptionUseCase: deleteSuggestionDescriptionsUseCase,
     );
 
@@ -109,6 +111,20 @@ class ServiceFactory {
       getServices: getServices,
     );
     return MonthlyServicesViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget selectColorMedicalDuty({required Servico service}) {
+    final l10n = Localize.instance.l10n;
+
+    final viewModel = SelectColorMedicalDutyViewModel(
+      service: service,
+      l10n: l10n,
+    );
+
+    return SelectColorMedicalDutyViewController(
+      viewModel: viewModel,
+      key: Constants.debugUniqueKey,
+    );
   }
 
   static StatefulWidget patient({required Servico service}) {
