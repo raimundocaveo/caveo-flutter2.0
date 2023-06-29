@@ -35,7 +35,7 @@ class _InvoiceAmountViewControllerState extends State<InvoiceAmountViewControlle
 
   void _bind() {
     widget.viewModel.onTapNextStep = (invoice) {
-      final arguments = ArgumentsInvoiceDate(invoice: invoice, isEditable: false);
+      final arguments = EditableFormArguments<Invoice>(value: invoice, isEditable: false);
 
       Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: arguments);
     };
