@@ -4,6 +4,7 @@ import '../../../models/invoice.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import '../invoice_factory.dart';
+import '../models/invoice_arguments.dart';
 import 'service_listing_view.dart';
 
 abstract class ServiceListingProtocol extends ServiceListingViewModelProtocol {
@@ -39,7 +40,9 @@ class _ServiceListingViewControllerState extends State<ServiceListingViewControl
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.onTapNextStep = (invoice) {
-      Navigator.pushNamed(context, InvoiceFactory.invoiceAmountRoute, arguments: invoice);
+      final arguments = InvoiceArguments(invoice: invoice, isEditable: false);
+
+      Navigator.pushNamed(context, InvoiceFactory.invoiceAmountRoute, arguments: arguments);
     };
 
     widget.viewModel.onFailureGetServices = (error) {

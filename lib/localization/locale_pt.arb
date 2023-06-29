@@ -572,6 +572,8 @@
   "bankDataRegisterInputTitle":"Registrar",
   "bankDataBankInputError":"Selecione um banco",
 
+  "invoiceStatusCopyInvoiceLabel" : "Copiar faturamento",
+
   "selectBankLabel": "Lista de bancos ({amount})",
   "@selectBankLabel": {
     "placeholders": {      
