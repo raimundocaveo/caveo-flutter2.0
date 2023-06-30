@@ -93,7 +93,7 @@ class RegisterPersonView extends StatelessWidget {
                         ),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddressNumber,
-                          maxLenght: 10,
+                          maxLength: 10,
                           initialText: l10n.registerPersonTypeNumberInputTitle,
                           initialValue: viewModel.addressNumber,
                           errorText: viewModel.errorTextField,
