@@ -9,6 +9,7 @@ class DefaultTextFormField extends StatelessWidget {
   final String hintText;
   final String? errorText;
   final String? initialValue;
+  final int? maxLenght;
   final List<TextInputFormatter>? inputFormaters;
   final Function(String) onChange;
   final TextInputType? keyboardType;
@@ -21,6 +22,7 @@ class DefaultTextFormField extends StatelessWidget {
     this.inputFormaters,
     this.initialValue,
     this.keyboardType,
+    this.maxLenght,
   });
 
   @override
@@ -40,6 +42,7 @@ class DefaultTextFormField extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         TextFormField(
+          maxLength: maxLenght,
           onChanged: onChange,
           initialValue: initialValue,
           inputFormatters: inputFormaters,
