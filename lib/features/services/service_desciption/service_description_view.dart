@@ -18,6 +18,7 @@ abstract class ServiceDescriptionViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isButtonDisabled;
   bool get hasSuggestionChip;
+  bool get hasNotSuggestionChip;
   String get serviceDate;
   String get clientName;
   String get serviceType;
@@ -135,7 +136,7 @@ class ServiceDescriptionView extends StatelessWidget {
                 Text(
                   l10n.serviceDescriptionFavoritesLabel,
                   style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
-                ).visibility(!viewModel.hasSuggestionChip),
+                ).visibility(viewModel.hasNotSuggestionChip),
                 Expanded(
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 500),

@@ -132,4 +132,7 @@ class ServiceDescriptionViewModel extends ServiceDescriptionProtocol implements 
   }
 
   bool get _hasShowKeyboard => verifyKeyboard?.call() ?? false;
+
+  @override
+  bool get hasNotSuggestionChip => !hasSuggestionChip;
 }
