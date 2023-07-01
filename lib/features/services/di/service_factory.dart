@@ -5,6 +5,8 @@ import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../insurance/insurance_view_controller.dart';
+import '../insurance/insurance_view_model.dart';
 import '../patient/patient_view_controller.dart';
 import '../patient/patient_view_model.dart';
 import '../select_color_medical_duty/select_color_medical_duty_view_controller.dart';
@@ -23,8 +25,8 @@ import '../use_cases/create_suggetion_description_use_case.dart';
 import '../use_cases/delete_suggetions_description_use_case.dart';
 import '../use_cases/get_recent_services_use_case.dart';
 import '../use_cases/get_service_by_month_use_case.dart';
-import '../use_cases/get_service_type_duty_use_case.dart';
 import '../use_cases/get_services_by_date_range_use_case.dart';
+import '../use_cases/get_subtype_service_use_case.dart';
 import '../use_cases/get_suggestions_description_use_case.dart';
 import '../use_cases/get_type_service_use_case.dart';
 
@@ -36,6 +38,7 @@ class ServiceFactory {
   static const serviceDescriptionRoute = '/service_description';
   static const selectColor = '/select_color';
   static const patientRoute = '/service_patient';
+  static const insuranceRoute = '/service_insurance';
 
   static StatefulWidget serviceList() {
     final serviceRoutes = ServicesRoutes();
@@ -84,7 +87,7 @@ class ServiceFactory {
 
   static StatefulWidget serviceMedicalDutyType({required Servico service}) {
     final serviceRoutes = ServicesRoutes();
-    final getServiceTypeDuty = GetServiceTypeDutyUseCase(routes: serviceRoutes);
+    final getServiceTypeDuty = GetSubtypeServiceUseCase(routes: serviceRoutes);
 
     final viewModel = ServiceDutyTypeViewModel(
       service: service,
@@ -128,5 +131,16 @@ class ServiceFactory {
     final viewModel = PatientViewModel(service: service);
 
     return PatientViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget insurance({required Servico service}) {
+    final serviceRoutes = ServicesRoutes();
+    final getSubtypeServiceUseCase = GetSubtypeServiceUseCase(routes: serviceRoutes);
+    final viewModel = InsuranceViewModel(
+      service: service,
+      getSubtypeServiceUseCase: getSubtypeServiceUseCase,
+    );
+
+    return InsuranceViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

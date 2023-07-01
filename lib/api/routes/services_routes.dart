@@ -32,7 +32,7 @@ abstract class ServicesRoutesProtocol {
     Failure? failure,
     VoidCallback? onComplete,
   });
-  void getServiceType({
+  void getSubtypeService({
     required String type,
     Success? success,
     Failure? failure,
@@ -165,7 +165,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   }
 
   @override
-  void getServiceType({
+  void getSubtypeService({
     required String type,
     Success? success,
     Failure? failure,

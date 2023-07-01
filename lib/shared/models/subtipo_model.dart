@@ -3,8 +3,6 @@ import 'model.dart';
 import 'tipo_model.dart';
 
 class Subtipo extends BaseType {
-  @override
-  String? id;
   bool? isActive;
   Tipo? type;
 
