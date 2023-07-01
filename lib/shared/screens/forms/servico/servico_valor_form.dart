@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../features/services/di/service_factory.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../components/form_view.dart';
@@ -12,7 +13,6 @@ import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../../utils/string_utils.dart';
 import '../../../utils/tipo_icon_map.dart';
-import 'servico_color_form.dart';
 
 class ServicoValorForm extends StatefulWidget {
   final bool editMode;
@@ -65,7 +65,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
     if (widget.editMode) {
       Navigator.pop(context, tempServico.valorServico);
     } else {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoColorForm(servico: tempServico)));
+      Navigator.pushNamed(context, ServiceFactory.selectColor, arguments: tempServico);
     }
   }
 
@@ -98,7 +98,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
               const Icon(CaveoIcons.clientes, size: 18),
               const SizedBox(width: 4),
               Text(
-                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente!.name!, 3),
+                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente?.name ?? '', 3),
                 style: AppFonts.golosTextRegular(15, AppColors.grey01),
               ),
               const SizedBox(width: 12.0),

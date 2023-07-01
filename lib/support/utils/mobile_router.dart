@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/billing/billing_month/billing_month_view_controller.dart';
 import '../../features/billing/blling_month_factory.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
@@ -26,6 +27,7 @@ import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
 import '../../features/register_person/di/register_person_factory.dart';
 import '../../features/renewal_subscription/renewal_subscription_factory.dart';
+import '../../features/select_bank/di/select_bank_factory.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
 import '../../features/splash/splash_factory.dart';
@@ -42,7 +44,6 @@ import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
-import '../../shared/screens/bank/bank_view.dart';
 import '../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../shared/screens/forms/servico/servico_review.dart';
@@ -102,6 +103,16 @@ class MobileRouter {
     ServiceFactory.monthlyServicesRoute: (context) {
       final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
       return ServiceFactory.monthlyServices(dateRange);
+    },
+    ServiceFactory.insuranceRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.insurance(service: service);
+    },
+    ServiceFactory.selectColor: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.selectColorMedicalDuty(service: service);
     },
 
     // TAX
@@ -254,8 +265,6 @@ class MobileRouter {
       return ClienteForm(isJuridicalPerson: isJuridicalPerson);
     },
 
-    BankView.route: (_) => const BankView(),
-
     CompanyForm.route: (_) => const CompanyForm(),
 
     '/servico': (context) {
@@ -274,6 +283,11 @@ class MobileRouter {
 
       return RegisterCompanyFactory.registerCompany(registerArguments: registerArguments);
     },
+    //Bank Data
+    BankDataFactory.route: (_) => BankDataFactory.bankData(),
+
+    //Select Bank
+    SelectBankFactory.route: (_) => SelectBankFactory.selectBank(),
   };
 
   static void redirectToAuthentication() {

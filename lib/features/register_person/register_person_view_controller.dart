@@ -5,7 +5,6 @@ import '../../support/extensions/dialog_extension.dart';
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../support/extensions/snack_bar_extension.dart';
 import '../../support/utils/localize.dart';
-import '../client_flow/select_client/select_client_view_controller.dart';
 import 'register_person_view.dart';
 
 abstract class RegisterPersonProtocol extends RegisterPersonViewModelProtocol {
@@ -64,7 +63,8 @@ class _RegisterPersonViewControllerState extends State<RegisterPersonViewControl
   }
 
   void _goToBackNavigator() {
-    final predicate = ModalRoute.withName(SelectClientViewController.route);
-    Navigator.popUntil(context, predicate);
+    Navigator.of(context)
+      ..pop()
+      ..pop();
   }
 }

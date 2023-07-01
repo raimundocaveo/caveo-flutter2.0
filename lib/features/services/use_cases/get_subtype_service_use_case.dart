@@ -7,18 +7,18 @@ import '../../../shared/models/subtipo_model.dart';
 typedef Success = void Function(List<Subtipo> serviceDuty);
 typedef Failure = void Function(ServerError error);
 
-abstract class GetServiceTypeDutyUseCaseProtocol {
+abstract class GetSubtypeServiceUseCaseProtocol {
   void execute({required String type, Success? success, Failure? failure, VoidCallback? onComplete});
 }
 
-class GetServiceTypeDutyUseCase extends GetServiceTypeDutyUseCaseProtocol {
+class GetSubtypeServiceUseCase extends GetSubtypeServiceUseCaseProtocol {
   final ServicesRoutes routes;
 
-  GetServiceTypeDutyUseCase({required this.routes});
+  GetSubtypeServiceUseCase({required this.routes});
 
   @override
   void execute({required String type, Success? success, Failure? failure, VoidCallback? onComplete}) {
-    routes.getServiceType(
+    routes.getSubtypeService(
       type: type,
       success: (result) {
         try {
