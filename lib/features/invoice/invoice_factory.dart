@@ -24,7 +24,7 @@ import 'invoice_list/invoice_list_view_controller.dart';
 import 'invoice_list/invoice_list_view_model.dart';
 import 'invoice_list/montlhy_invoices/monthly_invoices_view_controller.dart';
 import 'invoice_list/montlhy_invoices/monthly_invoices_view_model.dart';
-import 'models/args_invoice_date.dart';
+import 'models/invoice_arguments.dart';
 import 'models/monthly_invoice_range.dart';
 import 'service_listing/service_listing_view_controller.dart';
 import 'service_listing/service_listing_view_model.dart';
@@ -43,7 +43,7 @@ class InvoiceFactory {
   static const String invoiceDetailsRoute = '/invoice_details';
   static const String monthlyInvoicesRoute = '/monthly_invoices';
 
-  static StatefulWidget selectBillingDate({required ArgumentsInvoiceDate argumentsInvoiceDate}) {
+  static StatefulWidget selectBillingDate({required InvoiceArguments argumentsInvoiceDate}) {
     final viewModel = InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
 
     return InvoiceDateViewController(viewModel: viewModel);
@@ -78,8 +78,11 @@ class InvoiceFactory {
     return ServiceListingViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget invoiceAmount({required Invoice invoice}) {
-    final viewModel = InvoiceAmountViewModel(invoice: invoice);
+  static StatefulWidget invoiceAmount({required InvoiceArguments arguments}) {
+    final viewModel = InvoiceAmountViewModel(
+      invoice: arguments.invoice,
+      isEditable: arguments.isEditable,
+    );
 
     return InvoiceAmountViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
@@ -94,6 +97,7 @@ class InvoiceFactory {
       l10n: l10n,
     );
     return MonthlyInvoicesViewController(
+      key: Constants.debugUniqueKey,
       viewModel: viewModel,
     );
   }

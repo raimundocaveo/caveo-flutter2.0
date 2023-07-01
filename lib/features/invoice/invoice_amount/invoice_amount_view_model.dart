@@ -7,8 +7,9 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   double _invoiceAmount = 0.0;
 
   final Invoice invoice;
+  final bool isEditable;
 
-  InvoiceAmountViewModel({required this.invoice});
+  InvoiceAmountViewModel({required this.invoice, required this.isEditable});
 
   @override
   String get clientName => invoice.client?.name ?? '';
@@ -20,7 +21,11 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   void didTapNextStep() {
     invoice.amount = _invoiceAmount;
 
-    onTapNextStep?.call(invoice);
+    if (isEditable) {
+      onPopWithResult?.call(invoice);
+    } else {
+      onTapNextStep?.call(invoice);
+    }
   }
 
   @override
