@@ -35,63 +35,59 @@ class ServiceFormStep extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
+              child: Text(
+                title,
+                style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
+              ),
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 32),
-                  child: Text(
-                    title,
-                    style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
+                Expanded(
+                  flex: 2,
+                  child: Column(
+                    children: [
+                      DescriptionTile(
+                        title: serviceDate,
+                        iconPath: Constants.icDotPath,
+                      ),
+                      const SizedBox(height: 17),
+                      DescriptionTile(
+                        title: clientName,
+                        iconPath: Constants.icCompanyPath,
+                      ),
+                    ],
                   ),
                 ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: Column(
-                        children: [
-                          DescriptionTile(
-                            title: serviceDate,
-                            iconPath: Constants.icDotPath,
-                          ),
-                          const SizedBox(height: 17),
-                          DescriptionTile(
-                            title: clientName,
-                            iconPath: Constants.icCompanyPath,
-                          ),
-                        ],
-                      ),
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: AppColors.lightBlue.withOpacity(0.5),
+                      borderRadius: BorderRadius.circular(20),
                     ),
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: AppColors.lightBlue.withOpacity(0.5),
-                          borderRadius: BorderRadius.circular(20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          TipoIcons.icon[serviceType],
+                          size: 16,
+                          color: AppColors.blueHight,
                         ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              TipoIcons.icon[serviceType],
-                              size: 16,
-                              color: AppColors.blueHight,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              serviceType,
-                              style: AppFonts.golosTextMedium(14, AppColors.blueHight),
-                            ),
-                          ],
+                        const SizedBox(width: 8),
+                        Text(
+                          serviceType,
+                          style: AppFonts.golosTextMedium(14, AppColors.blueHight),
                         ),
-                      ),
-                    )
-                  ],
-                ),
+                      ],
+                    ),
+                  ),
+                )
               ],
             ),
             const SizedBox(height: 32),
