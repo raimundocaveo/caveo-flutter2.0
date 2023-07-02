@@ -26,6 +26,10 @@ class ServiceObservationViewModel extends ServiceObservationProtocol {
 
   @override
   void didTapNext() {
+    if (service.isEditable) {
+      onTapEditObservation?.call(_service.observacoes ?? '');
+    }
+
     if (_service.tipo?.description == Constants.dutyService) {
       goToServiceValue?.call(_service);
     } else {

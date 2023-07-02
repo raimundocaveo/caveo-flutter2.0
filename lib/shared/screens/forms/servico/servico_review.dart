@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../features/client_flow/client_flow_factory.dart';
 import '../../../../features/services/di/service_factory.dart';
+import '../../../../models/editable_form_arguments.dart';
 import '../../../../support/components/continue_button.dart';
 import '../../../../support/components/dialog_confirmation_message.dart';
 import '../../../../support/components/review_item.dart';
@@ -22,7 +23,6 @@ import '../../../services/servico_service.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import 'servico_description_form.dart';
-import 'servico_observacao_form.dart';
 import 'servico_paciente_form.dart';
 import 'servico_tipo_form.dart';
 import 'servico_valor_form.dart';
@@ -269,16 +269,14 @@ class ServicoReviewState extends State<ServicoReview> {
               editMode: editMode,
               value: widget.servico.observacoes,
               onPressed: () async {
-                // TODO: Trocar legado
-                final result = await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ServicoObservacaoForm(servico: widget.servico, editMode: true),
-                  ),
+                final serviceArguments = EditableFormArgument(value: widget.servico, isEditable: true);
+                final result = await Navigator.of(context).pushNamed(
+                  ServiceFactory.serviceObservationRoute,
+                  arguments: serviceArguments,
                 );
                 if (result != null) {
                   setState(() {
-                    widget.servico.observacoes = result;
+                    widget.servico.observacoes = result as String?;
                   });
                 }
               },

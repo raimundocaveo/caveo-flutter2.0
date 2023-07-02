@@ -8,6 +8,7 @@ import 'service_observation_view.dart';
 abstract class ServiceObservationProtocol extends ServiceObservationViewModelProtocol {
   void Function(Servico service)? goToServiceValue;
   void Function(Servico service)? goToServiceDetails;
+  void Function(String onservation)? onTapEditObservation;
 }
 
 class ServiceObservationViewController extends StatefulWidget {
@@ -50,6 +51,10 @@ class _ServiceObservationViewController extends State<ServiceObservationViewCont
           ),
         ),
       );
+    };
+
+    widget.viewModel.onTapEditObservation = (observation) {
+      Navigator.of(context).pop(observation);
     };
   }
 }
