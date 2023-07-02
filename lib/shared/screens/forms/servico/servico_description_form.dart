@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../features/services/di/service_factory.dart';
+import '../../../../models/editable_form_arguments.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
@@ -175,7 +176,8 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: tempServico)));
           break;
         default:
-          Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: tempServico);
+          final serviceArgument = EditableFormArgument(value: tempServico);
+          Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: serviceArgument);
       }
     }
   }

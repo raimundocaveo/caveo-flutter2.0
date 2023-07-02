@@ -43,7 +43,7 @@ class InvoiceFactory {
   static const String invoiceDetailsRoute = '/invoice_details';
   static const String monthlyInvoicesRoute = '/monthly_invoices';
 
-  static StatefulWidget selectBillingDate({required EditableFormArguments<Invoice> argumentsInvoiceDate}) {
+  static StatefulWidget selectBillingDate({required EditableFormArgument<Invoice> argumentsInvoiceDate}) {
     final viewModel = InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
 
     return InvoiceDateViewController(viewModel: viewModel);

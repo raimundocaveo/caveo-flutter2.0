@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
 import '../di/service_factory.dart';
 import 'service_description_view.dart';
@@ -41,7 +42,8 @@ class _ServiceDescriptionViewControllerState extends State<ServiceDescriptionVie
 
   void _bind() {
     widget.viewModel.goToObservation = (service) {
-      Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: service);
+      final serviceArgument = EditableFormArgument(value: service);
+      Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: serviceArgument);
     };
 
     widget.viewModel.goToPatient = (service) {

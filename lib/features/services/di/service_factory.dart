@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../api/routes/services_routes.dart';
 import '../../../models/date_range.dart';
+import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
@@ -103,7 +104,7 @@ class ServiceFactory {
     );
   }
 
-  static StatefulWidget serviceObservation(Servico service) {
+  static StatefulWidget serviceObservation(EditableFormArgument<Servico> service) {
     final viewModel = ServiceObservationViewModel(service: service);
     return ServiceObservationViewController(viewModel: viewModel);
   }

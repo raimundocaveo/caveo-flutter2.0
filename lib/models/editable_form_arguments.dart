@@ -1,9 +1,11 @@
-class EditableFormArguments<T> {
+class EditableFormArgument<T> {
   T value;
-  bool isEditable;
+  bool isEditable = false;
 
-  EditableFormArguments({
+  EditableFormArgument({
     required this.value,
-    required this.isEditable,
-  });
+    bool? isEditable,
+  }) {
+    this.isEditable = isEditable ?? false;
+  }
 }

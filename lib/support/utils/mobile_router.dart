@@ -96,7 +96,7 @@ class MobileRouter {
       return ServiceFactory.serviceDescription(service: service);
     },
     ServiceFactory.serviceObservationRoute: (context) {
-      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+      final service = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
 
       return ServiceFactory.serviceObservation(service);
     },
@@ -160,7 +160,7 @@ class MobileRouter {
 
     //INVOICE
     InvoiceDateViewController.route: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as EditableFormArguments<Invoice>;
+      final args = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
 
       return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: args);
     },

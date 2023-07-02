@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
@@ -38,7 +39,8 @@ class _InsuranceViewControllerState extends State<InsuranceViewController> {
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.onTapInsurance = (service) {
-      Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: service);
+      final serviceArgument = EditableFormArgument(value: service);
+      Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: serviceArgument);
     };
 
     widget.viewModel.onFailureGetInsurance = (error) {

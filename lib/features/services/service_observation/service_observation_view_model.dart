@@ -1,31 +1,35 @@
+import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../support/utils/constants.dart';
 import 'service_observation_view_controller.dart';
 
 class ServiceObservationViewModel extends ServiceObservationProtocol {
-  final Servico service;
-  ServiceObservationViewModel({required this.service});
+  final EditableFormArgument<Servico> service;
+  late final Servico _service;
+  ServiceObservationViewModel({required this.service}) {
+    _service = service.value;
+  }
 
   @override
-  String get clientName => service.cliente?.name ?? '';
+  String get clientName => _service.cliente?.name ?? '';
 
   @override
-  String get serviceDate => service.dataFormatada;
+  String get serviceDate => _service.dataFormatada;
 
   @override
-  String get serviceType => service.tipo?.description ?? '';
+  String get serviceType => _service.tipo?.description ?? '';
 
   @override
   void didChangeObservation(String text) {
-    service.observacoes = text;
+    _service.observacoes = text;
   }
 
   @override
   void didTapNext() {
-    if (service.tipo?.description == Constants.dutyService) {
-      goToServiceValue?.call(service);
+    if (_service.tipo?.description == Constants.dutyService) {
+      goToServiceValue?.call(_service);
     } else {
-      goToServiceDetails?.call(service);
+      goToServiceDetails?.call(_service);
     }
   }
 }

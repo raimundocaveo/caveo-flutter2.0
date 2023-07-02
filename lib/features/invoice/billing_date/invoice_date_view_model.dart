@@ -9,7 +9,7 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
   DateTime _currentDate = DateTime.now();
   DateMode _dateMode = DateMode.now;
 
-  final EditableFormArguments<Invoice> argumentsInvoiceDate;
+  final EditableFormArgument<Invoice> argumentsInvoiceDate;
 
   InvoiceDateViewModel({required this.argumentsInvoiceDate});
 
