@@ -4,10 +4,10 @@ import '../../../support/utils/constants.dart';
 import 'service_observation_view_controller.dart';
 
 class ServiceObservationViewModel extends ServiceObservationProtocol {
-  final EditableFormArgument<Servico> service;
+  final EditableFormArgument<Servico> serviceArguments;
   late final Servico _service;
-  ServiceObservationViewModel({required this.service}) {
-    _service = service.value;
+  ServiceObservationViewModel({required this.serviceArguments}) {
+    _service = serviceArguments.value;
   }
 
   @override
@@ -26,7 +26,7 @@ class ServiceObservationViewModel extends ServiceObservationProtocol {
 
   @override
   void didTapNext() {
-    if (service.isEditable) {
+    if (serviceArguments.isEditable) {
       onTapEditObservation?.call(_service.observacoes ?? '');
     }
 

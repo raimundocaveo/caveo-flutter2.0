@@ -104,8 +104,8 @@ class ServiceFactory {
     );
   }
 
-  static StatefulWidget serviceObservation(EditableFormArgument<Servico> service) {
-    final viewModel = ServiceObservationViewModel(service: service);
+  static StatefulWidget serviceObservation(EditableFormArgument<Servico> serviceArguments) {
+    final viewModel = ServiceObservationViewModel(serviceArguments: serviceArguments);
     return ServiceObservationViewController(viewModel: viewModel);
   }
 

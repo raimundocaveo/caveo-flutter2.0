@@ -10,12 +10,12 @@ import '../../../support/utils/localize.dart';
 import '../../invoice/components/description_tile.dart';
 
 class ServiceFormStep extends StatelessWidget {
+  final Function() onTapContinue;
   final String title;
-  final Widget body;
   final String serviceType;
   final String clientName;
   final String serviceDate;
-  final Function() onTapContinue;
+  final Widget body;
 
   const ServiceFormStep({
     super.key,
