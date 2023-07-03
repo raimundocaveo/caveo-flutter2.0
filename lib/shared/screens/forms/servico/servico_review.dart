@@ -25,7 +25,6 @@ import '../../../utils/date_format_utils.dart';
 import 'servico_description_form.dart';
 import 'servico_paciente_form.dart';
 import 'servico_tipo_form.dart';
-import 'servico_valor_form.dart';
 
 class ServicoReview extends StatefulWidget {
   Servico servico;
@@ -134,18 +133,14 @@ class ServicoReviewState extends State<ServicoReview> {
         editMode: editMode,
         value: CurrencyFormat.money(widget.servico.valorServico),
         onPressed: () async {
-          final result = await Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => ServicoValorForm(
-                servico: widget.servico,
-                editMode: true,
-              ),
-            ),
+          final servuceArguments = EditableFormArgument<Servico>(value: widget.servico, isEditable: true);
+          final result = await Navigator.of(context).pushNamed(
+            ServiceFactory.servicePriceRoute,
+            arguments: servuceArguments,
           );
           if (result != null) {
             setState(() {
-              widget.servico.valorServico = result;
+              widget.servico.valorServico = result as double?;
             });
           }
         },
