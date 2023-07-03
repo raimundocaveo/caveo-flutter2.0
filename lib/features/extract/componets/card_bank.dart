@@ -12,6 +12,7 @@ class CardBank extends StatelessWidget {
   final String agency;
   final String account;
   final bool isVisible;
+  final VoidCallback onTap;
 
   const CardBank({
     super.key,
@@ -19,7 +20,8 @@ class CardBank extends StatelessWidget {
     required this.bank,
     required this.agency,
     required this.account,
-    this.isVisible = true,
+    required this.isVisible,
+    required this.onTap,
   });
 
   @override
@@ -45,11 +47,14 @@ class CardBank extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      isVisible ? value : '******',
+                      value,
                       style: AppFonts.golosTextSemiBold(28, AppColors.white),
                     ),
                     const SizedBox(width: 8),
-                    const SvgViewer(assetPath: Constants.icOpenEyePath)
+                    InkWell(
+                      onTap: onTap,
+                      child: SvgViewer(assetPath: isVisible ? Constants.icOpenEyePath : Constants.icCloseEyePath),
+                    )
                   ],
                 ),
               ],

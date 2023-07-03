@@ -18,6 +18,8 @@ abstract class ExtractViewModelProtocol with ChangeNotifier {
   String get balance;
   bool get isLoading;
   List<Transaction> get transactions;
+  bool get visible;
+  void ontap();
 }
 
 class ExtractView extends StatelessWidget {
@@ -42,6 +44,8 @@ class ExtractView extends StatelessWidget {
                 agency: viewModel.agency,
                 account: viewModel.account,
                 bank: viewModel.bank,
+                onTap: viewModel.ontap,
+                isVisible: viewModel.visible,
               ),
               Text(
                 l10n.lastTransactionsTitle,

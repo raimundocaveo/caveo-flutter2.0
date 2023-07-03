@@ -8,6 +8,8 @@ class ExtractViewModel extends ExtractProtocol {
   bool _isLoading = true;
   Extract _extract = Extract.initialValue();
 
+  bool isVisible = true;
+
   final BankDataUseCaseProtocol useCase;
 
   ExtractViewModel({required this.useCase});
@@ -25,10 +27,13 @@ class ExtractViewModel extends ExtractProtocol {
   String get agency => _extract.agency;
 
   @override
-  String get balance => _extract.availableBalance.toMoney();
+  String get balance => isVisible ? _extract.availableBalance.toMoney() : '**********';
 
   @override
   List<Transaction> get transactions => _extract.transactions;
+
+  @override
+  bool get visible => isVisible;
 
   @override
   void getBankExtract() {
@@ -47,6 +52,12 @@ class ExtractViewModel extends ExtractProtocol {
   /// Private function
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  @override
+  void ontap() {
+    isVisible = !isVisible;
     notifyListeners();
   }
 }
