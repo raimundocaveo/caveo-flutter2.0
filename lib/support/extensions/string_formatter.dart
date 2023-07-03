@@ -73,4 +73,18 @@ extension StringFormatter on String {
       (Match m) => '${m[1]}.${m[2]}.${m[3]}-${m[4]}',
     );
   }
+
+  String formatDateString() {
+    final months = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+
+    final parts = split('/');
+    if (parts.length != 3) return this;
+
+    final day = parts[0].padLeft(2, '0');
+    final monthIndex = int.parse(parts[1]) - 1;
+    final month = months[monthIndex];
+    final year = parts[2];
+
+    return '$day DE $month $year';
+  }
 }
