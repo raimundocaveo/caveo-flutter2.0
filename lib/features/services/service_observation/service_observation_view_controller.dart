@@ -6,9 +6,9 @@ import '../../../shared/screens/forms/servico/servico_valor_form.dart';
 import 'service_observation_view.dart';
 
 abstract class ServiceObservationProtocol extends ServiceObservationViewModelProtocol {
-  void Function(Servico service)? goToServiceValue;
+  void Function(Servico service)? goToServicePrice;
   void Function(Servico service)? goToServiceDetails;
-  void Function(String onservation)? onTapEditObservation;
+  void Function(String observation)? onTapEditObservation;
 }
 
 class ServiceObservationViewController extends StatefulWidget {
@@ -34,7 +34,7 @@ class _ServiceObservationViewController extends State<ServiceObservationViewCont
   }
 
   void _bind() {
-    widget.viewModel.goToServiceValue = (service) {
+    widget.viewModel.goToServicePrice = (service) {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => ServicoValorForm(servico: service)),

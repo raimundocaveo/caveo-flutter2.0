@@ -96,7 +96,7 @@ class ServiceFormStep extends StatelessWidget {
         ),
       ),
       floatingActionButton: RoundedButton(
-        label: l10n.patientContinueInputTitle,
+        label: l10n.defaultContinueInputTitle,
         onPressed: onTapContinue,
       ),
     );

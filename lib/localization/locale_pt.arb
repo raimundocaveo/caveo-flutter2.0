@@ -101,6 +101,8 @@
   "monthClosureTotalReceivableLabel" : "Total a receber",
   "yearTaxesNoTributesLabel":"Sem tributos",
 
+  "defaultContinueInputTitle": "Continuar",
+
   "signInEmptyEmailInputError" : "Informe um e-mail",
   "signInInvalidEmailInputError" : "E-mail inválido",
   "signInEmptyPasswordInputError" : "Informe uma senha",
@@ -599,7 +601,6 @@
   "patientWichPatientLabel":"Qual o paciente?",
   "patientInformNamePatientLabel":"Insira um nome",
   "patientWriteHereInputHint":"Insira aqui...",
-  "patientContinueInputTitle":"Continuar",
 
   "insuranceServiceTitle":"Serviço",
   "insuranceSelectInsuranceLabel":"Selecione seu convênio",
