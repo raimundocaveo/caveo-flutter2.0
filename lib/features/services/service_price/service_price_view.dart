@@ -24,7 +24,7 @@ class ServicePriceView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
     return ServiceFormStep(
-      title: 'Qual foi o valor?',
+      title: l10n.servicePriceTitle,
       serviceType: viewModel.serviceType,
       clientName: viewModel.clientName,
       serviceDate: viewModel.serviceDate,
