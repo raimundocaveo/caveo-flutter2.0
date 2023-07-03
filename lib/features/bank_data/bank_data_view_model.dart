@@ -123,7 +123,7 @@ class BankDataViewModel extends BankDataProtocol {
   void _validateFields() {
     _agencyErrorText = _agency.isEmpty ? l10n.bankDataAgencyNumberInputError : _agencyErrorText = null;
     _accountErrorText = _accountNumber.isEmpty ? l10n.bankDataAccountNumberInputError : _accountErrorText = null;
-    _hasBankError = _bankName.isEmpty ? true : false;
+    _hasBankError = _bankName.isEmpty.isTrue();
     notifyListeners();
   }
 
