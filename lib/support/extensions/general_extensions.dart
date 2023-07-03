@@ -1,15 +1,8 @@
 extension DynamicExtension on dynamic {
-  bool isNull() {
-    return this == null;
-  }
+  bool isNull() => this == null;
 }
 
 extension BooleanExtension on bool? {
-  bool isTrue() {
-    return this == true;
-  }
-
-  bool isFalse() {
-    return this == false;
-  }
+  bool isTrue() => this == true;
+  bool isFalse() => this == false;
 }
