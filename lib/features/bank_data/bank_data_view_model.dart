@@ -2,6 +2,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../models/agency_bank.dart';
 import '../../models/bank_data.dart';
+import '../../support/extensions/general_extensions.dart';
 import 'bank_data_view_controller.dart';
 import 'use_cases/get_bank_data_use_case.dart';
 import 'use_cases/save_bank_data_use_case.dart';
@@ -85,9 +86,9 @@ class BankDataViewModel extends BankDataProtocol {
   @override
   void didTapSaveBank() {
     _validateFields();
-    if (_accountErrorText == null && _agencyErrorText == null && _bankdata?.id == null && _hasBankError == false) {
+    if (_accountErrorText.isNull() && _agencyErrorText.isNull() && _bankdata?.id == null && _hasBankError.isFalse()) {
       _saveBankData();
-    } else if (accountErrorText == null && _agencyErrorText == null && _hasBankError == false) {
+    } else if (accountErrorText.isNull() && _agencyErrorText.isNull() && _hasBankError.isFalse()) {
       _updateDataBank();
     }
   }
