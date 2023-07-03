@@ -33,7 +33,7 @@ class ServicePriceView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            l10n.serviceDescriptionInformDescriptionLabel,
+            l10n.servicePriceLabel,
             style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
           ),
           const SizedBox(height: 12),
@@ -46,7 +46,7 @@ class ServicePriceView extends StatelessWidget {
             onChanged: viewModel.didChangePrice,
             style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
             decoration: InputDecoration(
-              hintText: 'R\$ x.xxx.xx',
+              hintText: l10n.servicePriceHint,
               hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
               enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
