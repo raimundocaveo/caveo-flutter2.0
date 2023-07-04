@@ -27,7 +27,7 @@ class ExtractViewModel extends ExtractProtocol {
   String get agency => _extract.agency;
 
   @override
-  String get balance => isVisible ? _extract.availableBalance.toMoney() : '**********';
+  String get balance => _extract.availableBalance.toMoney();
 
   @override
   List<Transaction> get transactions => _extract.transactions;

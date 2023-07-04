@@ -46,15 +46,14 @@ class CardBank extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      value,
-                      style: AppFonts.golosTextSemiBold(28, AppColors.white),
-                    ),
+                    _valueAccount(),
                     const SizedBox(width: 8),
                     InkWell(
                       onTap: onTap,
-                      child: SvgViewer(assetPath: isVisible ? Constants.icOpenEyePath : Constants.icCloseEyePath),
-                    )
+                      child: SvgViewer(
+                        assetPath: isVisible ? Constants.icOpenEyePath : Constants.icCloseEyePath,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -105,5 +104,16 @@ class CardBank extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _valueAccount() {
+    if (isVisible) {
+      return Text(
+        value,
+        style: AppFonts.golosTextSemiBold(28, AppColors.white),
+      );
+    } else {
+      return const SvgViewer(assetPath: Constants.icHideValueAccountPath);
+    }
   }
 }

@@ -16,9 +16,10 @@ abstract class ExtractViewModelProtocol with ChangeNotifier {
   String get agency;
   String get account;
   String get balance;
+  bool get visible;
   bool get isLoading;
   List<Transaction> get transactions;
-  bool get visible;
+
   void ontap();
 }
 
