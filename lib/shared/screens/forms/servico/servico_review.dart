@@ -133,10 +133,10 @@ class ServicoReviewState extends State<ServicoReview> {
         editMode: editMode,
         value: CurrencyFormat.money(widget.servico.valorServico),
         onPressed: () async {
-          final servuceArguments = EditableFormArgument<Servico>(value: widget.servico, isEditable: true);
+          final serviceArguments = EditableFormArgument<Servico>(value: widget.servico, isEditable: true);
           final result = await Navigator.of(context).pushNamed(
             ServiceFactory.servicePriceRoute,
-            arguments: servuceArguments,
+            arguments: serviceArguments,
           );
           if (result != null) {
             setState(() {

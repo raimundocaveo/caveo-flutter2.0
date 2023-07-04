@@ -12,7 +12,7 @@ abstract class ServicePriceViewModelProtocol {
   String get clientName;
   String get serviceType;
 
-  void didChangePrice(String text);
+  void didChangePrice(String newPrice);
   void didTapNext();
 }
 
@@ -46,7 +46,7 @@ class ServicePriceView extends StatelessWidget {
             onChanged: viewModel.didChangePrice,
             style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
             decoration: InputDecoration(
-              hintText: l10n.servicePriceHint,
+              hintText: l10n.servicePriceInputHint,
               hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
               enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),

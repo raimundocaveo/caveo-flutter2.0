@@ -406,7 +406,7 @@
   "serviceObservationFormHint": "Insira uma observação",
   "servicePriceTitle": "Qual o valor?",
   "servicePriceLabel": "Insira o valor",
-  "servicePriceHint": "R$ x.xxx.xx",
+  "servicePriceInputHint": "R$ x.xxx.xx",
   "serviceMedicalDutyType6HoursInputTitle": "6 Horas",
   "serviceMedicalDutyType12HoursInputTitle": "12 Horas",
   "serviceMedicalDutyType24HoursInputTitle": "24 Horas",

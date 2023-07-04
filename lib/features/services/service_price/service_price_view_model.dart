@@ -5,10 +5,8 @@ import 'service_price_view_controller.dart';
 
 class ServicePriceViewModel extends ServicePriceProtocol {
   final EditableFormArgument<Servico> serviceArguments;
-  late final Servico _service;
-  ServicePriceViewModel({required this.serviceArguments}) {
-    _service = serviceArguments.value;
-  }
+  final Servico _service;
+  ServicePriceViewModel({required this.serviceArguments}) : _service = serviceArguments.value;
 
   @override
   String get clientName => _service.cliente?.name ?? '';
@@ -20,8 +18,8 @@ class ServicePriceViewModel extends ServicePriceProtocol {
   String get serviceType => _service.tipo?.description ?? '';
 
   @override
-  void didChangePrice(String text) {
-    _service.valorServico = text.moneyToDouble();
+  void didChangePrice(String newPrice) {
+    _service.valorServico = newPrice.moneyToDouble();
   }
 
   @override
