@@ -244,9 +244,9 @@
   "textAnimationLoading3Title" : "Aguarde...",
   "textAnimationLoading4Title" : "Pode levar alguns minutos...",
 
-  "bankLabel" : "Banco",
-  "accountLabel" : "Conta",
-  "agencyLabel" : "Agência",
+  "bankLabel" : "BANCO",
+  "accountLabel" : "CONTA",
+  "agencyLabel" : "AG",
   "extractsTitle" : "Extratos",
   "balanceAvailableTitle": "Saldo disponível",
   "lastTransactionsTitle": "ÚLTIMAS TRANSAÇÕES",

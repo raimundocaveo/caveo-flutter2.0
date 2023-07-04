@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
 
 class CardBank extends StatelessWidget {
@@ -26,6 +27,7 @@ class CardBank extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
@@ -39,7 +41,7 @@ class CardBank extends StatelessWidget {
             Column(
               children: [
                 Text(
-                  'Saldo disponível',
+                  l10n.balanceAvailableTitle,
                   style: AppFonts.golosTextMedium(12, AppColors.green),
                 ),
                 const SizedBox(height: 8),
@@ -63,7 +65,7 @@ class CardBank extends StatelessWidget {
               Column(
                 children: [
                   Text(
-                    'BANCO',
+                    l10n.bankLabel,
                     style: AppFonts.golosTextMedium(12, AppColors.green),
                   ),
                   const SizedBox(height: 8),
@@ -76,7 +78,7 @@ class CardBank extends StatelessWidget {
               Column(
                 children: [
                   Text(
-                    'AG',
+                    l10n.agencyLabel,
                     style: AppFonts.golosTextMedium(12, AppColors.green),
                   ),
                   const SizedBox(height: 8),
@@ -89,7 +91,7 @@ class CardBank extends StatelessWidget {
               Column(
                 children: [
                   Text(
-                    'CONTA',
+                    l10n.accountLabel,
                     style: AppFonts.golosTextMedium(12, AppColors.green),
                   ),
                   const SizedBox(height: 8),

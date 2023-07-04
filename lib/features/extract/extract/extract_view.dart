@@ -48,39 +48,54 @@ class ExtractView extends StatelessWidget {
                 onTap: viewModel.ontap,
                 isVisible: viewModel.visible,
               ),
-              Text(
-                l10n.lastTransactionsTitle,
-                style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
-              ),
-              const SizedBox(height: 20),
-              Expanded(
-                child: CustomScrollView(
-                  slivers: [
-                    SliverList(
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          return Column(
-                            children: [
-                              ExtractItem(
-                                date: viewModel.transactions[index].date.formatDateString(),
-                                type: viewModel.transactions[index].type,
-                                title: viewModel.transactions[index].title,
-                                value: viewModel.transactions[index].value.toMoney(),
-                              ),
-                              const Divider(),
-                            ],
-                          );
-                        },
-                        childCount: viewModel.transactions.length,
-                      ),
-                    ),
-                  ],
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Text(
+                  l10n.lastTransactionsTitle,
+                  style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
                 ),
-              )
+              ),
+              Expanded(child: _buildList())
             ],
           );
         },
       ),
+    );
+  }
+
+  Widget _buildList() {
+    if (viewModel.transactions.isEmpty) {
+      final l10n = Localize.instance.l10n;
+
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 44),
+        child: Text(
+          l10n.noTransactionMessage,
+          style: AppFonts.golosTextMedium(16, AppColors.grey),
+        ),
+      );
+    }
+    return CustomScrollView(
+      slivers: [
+        SliverList(
+          delegate: SliverChildBuilderDelegate(
+            (context, index) {
+              return Column(
+                children: [
+                  ExtractItem(
+                    date: viewModel.transactions[index].date.formatDateString(),
+                    type: viewModel.transactions[index].type,
+                    title: viewModel.transactions[index].title,
+                    value: viewModel.transactions[index].value.toMoney(),
+                  ),
+                  const Divider(),
+                ],
+              );
+            },
+            childCount: viewModel.transactions.length,
+          ),
+        ),
+      ],
     );
   }
 }
