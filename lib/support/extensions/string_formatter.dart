@@ -7,6 +7,10 @@ extension StringFormatter on String {
     return replaceFirst(this[0], this[0].toUpperCase());
   }
 
+  String neutral() {
+    return toLowerCase().accentRemoval();
+  }
+
   String fromDateFormatted() {
     final dateTime = DateTime.parse(this);
     final formatter = DateFormat('dd/MM/yyyy', 'pt_BR');
