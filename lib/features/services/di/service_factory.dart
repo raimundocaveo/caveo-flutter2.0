@@ -43,7 +43,7 @@ class ServiceFactory {
   static const serviceDescriptionRoute = '/service_description';
   static const selectColor = '/select_color';
   static const serviceObservationRoute = '/service_observation';
-  static const servicePriceRoute = 'service_price';
+  static const servicePriceRoute = '/service_price';
   static const patientRoute = '/service_patient';
   static const insuranceRoute = '/service_insurance';
 
