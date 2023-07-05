@@ -73,4 +73,10 @@ extension StringFormatter on String {
       (Match m) => '${m[1]}.${m[2]}.${m[3]}-${m[4]}',
     );
   }
+
+  String formatDateString() {
+    final date = DateFormat('dd/MM/yyyy').parse(this);
+
+    return '${date.day} DE ${date.shortMonthName.toUpperCase()} ${date.year}';
+  }
 }

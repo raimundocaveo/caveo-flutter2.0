@@ -118,6 +118,8 @@ class Constants {
   static const String icPizzaChartPath = '$_svgImagesPath/ic_pizza_chart.svg';
   static const String icBellPath = '$_svgImagesPath/ic_bell.svg';
   static const String icOpenEyePath = '$_svgImagesPath/ic_open_eye.svg';
+  static const String icCloseEyePath = '$_svgImagesPath/ic_close_eye.svg';
+  static const String icHideValueAccountPath = '$_svgImagesPath/ic_hide_value_account.svg';
   static const String icDolarPath = '$_svgImagesPath/ic_dolar.svg';
   static const String icDocumentPath = '$_svgImagesPath/ic_document.svg';
   static const String icStrokeDocumentPath = '$_svgImagesPath/ic_stroke_document.svg';

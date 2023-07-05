@@ -1,28 +1,26 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/extensions/widget_extension.dart';
-import '../../../support/placeholders/empty_placeholder.dart';
+import '../../../models/transaction.dart';
+import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/double_formatter.dart';
+import '../../../support/extensions/string_formatter.dart';
+import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
-import '../componets/data_bank.dart';
-import '../componets/header_balance.dart';
-import '../componets/sliver_extract_list/sliver_extract_list_view.dart';
+import '../componets/card_bank.dart';
+import '../componets/extract_item.dart';
 
-abstract class ExtractViewModelProtocol extends ChangeNotifier {
+abstract class ExtractViewModelProtocol with ChangeNotifier {
   String get bank;
   String get agency;
-  bool get isVisible;
   String get account;
   String get balance;
+  bool get isVisible;
   bool get isLoading;
-  bool get isListTransactionEmpty;
-  bool get isEmptyProcessingList;
-  SliverExtractListViewModelProtocol get openTrasaction;
-  SliverExtractListViewModelProtocol get closeTrasaction;
+  List<Transaction> get transactions;
 
-  void setVisible();
+  void onTap();
 }
 
 class ExtractView extends StatelessWidget {
@@ -30,134 +28,75 @@ class ExtractView extends StatelessWidget {
 
   const ExtractView({super.key, required this.viewModel});
 
-  Widget get _taxesListTransaction {
-    final l10n = Localize.instance.l10n;
-
-    if (viewModel.isLoading) {
-      return Container().sliverPlaceholder(isLoading: true, height: 350);
-    }
-
-    if (viewModel.isListTransactionEmpty) {
-      return SliverToBoxAdapter(
-        child: EmptyPlaceholder(message: l10n.noTransactionMessage),
-      );
-    }
-
-    return SliverExtractList(
-      viewModel: viewModel.openTrasaction,
-      isProcessingStatus: false,
-    );
-  }
-
-  Widget get _processingLabel {
-    final l10n = Localize.instance.l10n;
-
-    if (viewModel.isEmptyProcessingList) return const SliverToBoxAdapter();
-
-    return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      sliver: SliverList(
-        delegate: SliverChildListDelegate(
-          [
-            const SizedBox(height: 20),
-            Text(
-              l10n.waiting,
-              style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
-            ).placeholder(isLoading: viewModel.isLoading),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
+    return DefaultNewScaffold(
+      title: l10n.extractsTitle,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
-          return CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                pinned: true,
-                expandedHeight: 280,
-                collapsedHeight: 190,
-                title: Text(l10n.extractsTitle),
-                flexibleSpace: ClipRRect(
-                  borderRadius: const BorderRadius.only(
-                    bottomRight: Radius.circular(12),
-                    bottomLeft: Radius.circular(12),
-                  ),
-                  child: Container(
-                    decoration: BoxDecorationApp.decorationCircular,
-                    child: FlexibleSpaceBar(
-                      expandedTitleScale: 1,
-                      titlePadding: const EdgeInsets.symmetric(horizontal: 36),
-                      title: SafeArea(
-                        child: HeaderBalance(
-                          balance: viewModel.balance,
-                          onTap: viewModel.setVisible,
-                          isVisible: viewModel.isVisible,
-                          isLoading: viewModel.isLoading,
-                          title: l10n.balanceAvailableTitle,
-                        ),
-                      ),
-                      background: DataBank(
-                        bank: viewModel.bank,
-                        agency: viewModel.agency,
-                        account: viewModel.account,
-                        isLoading: viewModel.isLoading,
-                      ),
-                    ),
-                  ),
+          if (viewModel.isLoading) return const LoadingPlaceholder();
+          return Column(
+            children: [
+              CardBank(
+                value: viewModel.balance,
+                agency: viewModel.agency,
+                account: viewModel.account,
+                bank: viewModel.bank,
+                onTap: viewModel.onTap,
+                isVisible: viewModel.isVisible,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Text(
+                  l10n.lastTransactionsTitle,
+                  style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
                 ),
               ),
-              SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                sliver: SliverList(
-                  delegate: SliverChildListDelegate(
-                    [
-                      const SizedBox(height: 20),
-                      Center(
-                        child: Text(
-                          l10n.lastTransactionsTitle.toUpperCase(),
-                          style: AppFonts.golosTextSemiBold(18, AppColors.baseBlue01),
-                        ).placeholder(isLoading: viewModel.isLoading),
-                      ),
-                      const SizedBox(height: 20),
-                    ],
-                  ),
-                ),
-              ),
-              _processingLabel,
-              SliverExtractList(
-                viewModel: viewModel.closeTrasaction,
-                isProcessingStatus: true,
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                sliver: SliverList(
-                  delegate: SliverChildListDelegate(
-                    [
-                      const SizedBox(height: 20),
-                      Text(
-                        l10n.extractAccomplishedTitle,
-                        style: AppFonts.golosTextSemiBold(
-                          16,
-                          AppColors.darkGrey,
-                        ),
-                      ).placeholder(isLoading: viewModel.isLoading),
-                    ],
-                  ),
-                ),
-              ),
-              _taxesListTransaction,
+              Expanded(child: _buildList())
             ],
           );
         },
       ),
+    );
+  }
+
+  Widget _buildList() {
+    if (viewModel.transactions.isEmpty) {
+      final l10n = Localize.instance.l10n;
+
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 44),
+        child: Text(
+          l10n.noTransactionMessage,
+          style: AppFonts.golosTextMedium(16, AppColors.grey),
+        ),
+      );
+    }
+    return CustomScrollView(
+      slivers: [
+        SliverList(
+          delegate: SliverChildBuilderDelegate(
+            (context, index) {
+              final item = viewModel.transactions[index];
+              return Column(
+                children: [
+                  ExtractItem(
+                    date: item.date.formatDateString(),
+                    type: item.type,
+                    title: item.title,
+                    value: item.value.toMoney(),
+                  ),
+                  const Divider(),
+                ],
+              );
+            },
+            childCount: viewModel.transactions.length,
+          ),
+        ),
+      ],
     );
   }
 }

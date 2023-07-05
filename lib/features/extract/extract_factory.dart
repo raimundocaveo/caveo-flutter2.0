@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../api/routes/bank_data_routes.dart';
+import '../../support/utils/constants.dart';
 import 'extract/extract_view_controller.dart';
 import 'extract/extract_view_model.dart';
 import 'uses_case/extract_use_case.dart';
@@ -14,6 +15,9 @@ class ExtractFactory {
 
     final viewModel = ExtractViewModel(useCase: useCase);
 
-    return ExtractViewController(viewModel: viewModel);
+    return ExtractViewController(
+      viewModel: viewModel,
+      key: Constants.debugUniqueKey,
+    );
   }
 }
