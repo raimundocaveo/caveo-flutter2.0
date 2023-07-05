@@ -9,11 +9,9 @@ class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorIt
   bool _isLoading = false;
   final _typeServiceList = List<Tipo>.empty(growable: true);
 
-  final Servico service;
   final GetTypeServiceUseCaseProtocol getTypeServiceUseCase;
 
   ServiceTypeViewModel({
-    required this.service,
     required this.getTypeServiceUseCase,
   });
 
@@ -48,7 +46,7 @@ class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorIt
 
   @override
   void didTapTypeItem(Tipo type) {
-    service.tipo = type;
+    final service = Servico(tipo: type);
     onTapTypeService?.call(service);
   }
 
