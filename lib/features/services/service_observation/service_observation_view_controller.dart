@@ -36,8 +36,8 @@ class _ServiceObservationViewController extends State<ServiceObservationViewCont
 
   void _bind() {
     widget.viewModel.goToServicePrice = (service) {
-      final arguments = EditableFormArgument<Servico>(value: service);
-      Navigator.of(context).pushNamed(ServiceFactory.servicePriceRoute, arguments: arguments);
+      final serviceArguments = EditableFormArgument<Servico>(value: service);
+      Navigator.of(context).pushNamed(ServiceFactory.servicePriceRoute, arguments: serviceArguments);
     };
 
     widget.viewModel.goToServiceDetails = (service) {
