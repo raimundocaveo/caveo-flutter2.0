@@ -16,7 +16,7 @@ class ServiceFormStep extends StatelessWidget {
   final String serviceDate;
   final Widget body;
 
-  final Function() onTapContinue;
+  final void Function() onTapContinue;
 
   const ServiceFormStep({
     super.key,
@@ -57,7 +57,7 @@ class ServiceFormStep extends StatelessWidget {
                         title: serviceDate,
                         iconPath: Constants.icDotPath,
                       ),
-                      const SizedBox(height: 17),
+                      const SizedBox(height: 16),
                       DescriptionTile(
                         title: clientName,
                         iconPath: Constants.icCompanyPath,
