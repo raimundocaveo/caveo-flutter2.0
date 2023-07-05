@@ -104,9 +104,9 @@ class Servico extends Model {
     data['total'] = valorServico;
     data['patientName'] = paciente;
 
-    data['serviceTypeId'] = tipo!.id;
-    data['clientId'] = cliente!.id;
-    data['enterpriseId'] = empresa!.id;
+    data['serviceTypeId'] = tipo?.id;
+    data['clientId'] = cliente?.id;
+    data['enterpriseId'] = empresa?.id;
     data['serviceSubtypeId'] = subtipo?.id;
 
     data.removeWhere((key, value) => value == null);
