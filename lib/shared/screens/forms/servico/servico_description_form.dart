@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../features/services/di/service_factory.dart';
+import '../../../../models/editable_form_arguments.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/styles/application_colors.dart';
@@ -14,7 +16,6 @@ import '../../../services/servico_service.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../../utils/string_utils.dart';
 import '../../../utils/tipo_icon_map.dart';
-import 'servico_observacao_form.dart';
 import 'servico_paciente_form.dart';
 
 class ServicoDescriptionForm extends StatefulWidget {
@@ -175,7 +176,8 @@ class ServicoDescriptionFormState extends State<ServicoDescriptionForm> {
           Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoPacienteForm(servico: tempServico)));
           break;
         default:
-          Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
+          final serviceArgument = EditableFormArgument(value: tempServico);
+          Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: serviceArgument);
       }
     }
   }

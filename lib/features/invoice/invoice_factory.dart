@@ -7,6 +7,7 @@ import '../../api/routes/invoices_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../api/routes/services_routes.dart';
 import '../../models/date_range.dart';
+import '../../models/editable_form_arguments.dart';
 import '../../models/invoice.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
@@ -25,7 +26,6 @@ import 'invoice_list/invoice_list_view_controller.dart';
 import 'invoice_list/invoice_list_view_model.dart';
 import 'invoice_list/montlhy_invoices/monthly_invoices_view_controller.dart';
 import 'invoice_list/montlhy_invoices/monthly_invoices_view_model.dart';
-import 'models/args_invoice_date.dart';
 import 'service_listing/service_listing_view_controller.dart';
 import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/create_invoice_use_case.dart';
@@ -43,7 +43,7 @@ class InvoiceFactory {
   static const String invoiceDetailsRoute = '/invoice_details';
   static const String monthlyInvoicesRoute = '/monthly_invoices';
 
-  static StatefulWidget selectBillingDate({required ArgumentsInvoiceDate argumentsInvoiceDate}) {
+  static StatefulWidget selectBillingDate({required EditableFormArgument<Invoice> argumentsInvoiceDate}) {
     final viewModel = InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
 
     return InvoiceDateViewController(viewModel: viewModel);

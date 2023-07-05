@@ -1,4 +1,5 @@
 import '../../../shared/models/servico_model.dart';
+import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
 import 'patient_view_controller.dart';
 
@@ -21,8 +22,10 @@ class PatientViewModel extends PatientProtocol {
   @override
   void didTapNextStep() {
     service.paciente = _patientName;
+    final description = service.tipo?.description?.toLowerCase().accentRemoval();
+    final healthInsuranceType = Constants.healthInsuranceService.toLowerCase().accentRemoval();
 
-    if (service.tipo?.description == Constants.healthInsuranceService) {
+    if (description == healthInsuranceType) {
       goToHealthInsurance?.call(service);
     } else {
       goToServiceObservation?.call(service);
