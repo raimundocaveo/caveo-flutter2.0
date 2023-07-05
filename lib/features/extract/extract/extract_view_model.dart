@@ -33,7 +33,7 @@ class ExtractViewModel extends ExtractProtocol {
   List<Transaction> get transactions => _extract.transactions;
 
   @override
-  bool get visible => _isVisible;
+  bool get isVisible => _isVisible;
 
   @override
   void getBankExtract() {
