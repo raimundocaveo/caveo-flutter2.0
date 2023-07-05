@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/screens/forms/servico/servico_review.dart';
-import '../../../shared/screens/forms/servico/servico_valor_form.dart';
+import '../di/service_factory.dart';
 import 'service_observation_view.dart';
 
 abstract class ServiceObservationProtocol extends ServiceObservationViewModelProtocol {
@@ -35,10 +36,8 @@ class _ServiceObservationViewController extends State<ServiceObservationViewCont
 
   void _bind() {
     widget.viewModel.goToServicePrice = (service) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => ServicoValorForm(servico: service)),
-      );
+      final serviceArguments = EditableFormArgument<Servico>(value: service);
+      Navigator.of(context).pushNamed(ServiceFactory.servicePriceRoute, arguments: serviceArguments);
     };
 
     widget.viewModel.goToServiceDetails = (service) {

@@ -100,6 +100,10 @@ class MobileRouter {
 
       return ServiceFactory.serviceObservation(arguments);
     },
+    ServiceFactory.servicePriceRoute: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+      return ServiceFactory.servicePrice(serviceArguments: arguments);
+    },
     ServiceFactory.patientRoute: (context) {
       final service = ModalRoute.of(context)?.settings.arguments as Servico;
 

@@ -22,6 +22,8 @@ import '../service_medical_duty_type/service_medical_duty_type_view_controller.d
 import '../service_medical_duty_type/service_medical_duty_type_view_model.dart';
 import '../service_observation/service_observation_view_controller.dart';
 import '../service_observation/service_observation_view_model.dart';
+import '../service_price/service_price_view_controller.dart';
+import '../service_price/service_price_view_model.dart';
 import '../service_type/service_type_view_controller.dart';
 import '../service_type/service_type_view_model.dart';
 import '../use_cases/create_suggetion_description_use_case.dart';
@@ -41,6 +43,7 @@ class ServiceFactory {
   static const serviceDescriptionRoute = '/service_description';
   static const selectColor = '/select_color';
   static const serviceObservationRoute = '/service_observation';
+  static const servicePriceRoute = '/service_price';
   static const patientRoute = '/service_patient';
   static const insuranceRoute = '/service_insurance';
 
@@ -87,6 +90,11 @@ class ServiceFactory {
     );
 
     return ServiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+  }
+
+  static StatefulWidget servicePrice({required EditableFormArgument<Servico> serviceArguments}) {
+    final viewModel = ServicePriceViewModel(serviceArguments: serviceArguments);
+    return ServicePriceViewController(viewModel: viewModel);
   }
 
   static StatefulWidget serviceMedicalDutyType({required Servico service}) {
