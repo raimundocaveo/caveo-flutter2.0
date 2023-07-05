@@ -1,10 +1,10 @@
 import '../../../models/invoice.dart';
 
-class ArgumentsInvoiceDate {
+class InvoiceArguments {
   Invoice invoice;
   bool isEditable;
 
-  ArgumentsInvoiceDate({
+  InvoiceArguments({
     required this.invoice,
     required this.isEditable,
   });

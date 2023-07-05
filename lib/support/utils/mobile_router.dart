@@ -14,7 +14,7 @@ import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
-import '../../features/invoice/models/args_invoice_date.dart';
+import '../../features/invoice/models/invoice_arguments.dart';
 import '../../features/invoice/models/monthly_invoice_range.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
@@ -123,9 +123,9 @@ class MobileRouter {
 
     //INVOICE
     InvoiceDateViewController.route: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as ArgumentsInvoiceDate;
+      final arguments = ModalRoute.of(context)?.settings.arguments as InvoiceArguments;
 
-      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: args);
+      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: arguments);
     },
     InvoiceFactory.serviceListingRoute: (context) {
       final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
@@ -134,9 +134,9 @@ class MobileRouter {
     },
 
     InvoiceFactory.invoiceAmountRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+      final arguments = ModalRoute.of(context)?.settings.arguments as InvoiceArguments;
 
-      return InvoiceFactory.invoiceAmount(invoice: invoice);
+      return InvoiceFactory.invoiceAmount(arguments: arguments);
     },
 
     InvoiceFactory.invoiceDescriptionRoute: (context) {

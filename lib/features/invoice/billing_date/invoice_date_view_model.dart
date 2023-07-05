@@ -1,5 +1,5 @@
 import '../../../support/extensions/double_formatter.dart';
-import '../models/args_invoice_date.dart';
+import '../models/invoice_arguments.dart';
 import 'invoice_date_view_controller.dart';
 
 enum DateMode { now, future }
@@ -8,7 +8,7 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
   DateTime _currentDate = DateTime.now();
   DateMode _dateMode = DateMode.now;
 
-  final ArgumentsInvoiceDate argumentsInvoiceDate;
+  final InvoiceArguments argumentsInvoiceDate;
 
   InvoiceDateViewModel({required this.argumentsInvoiceDate});
 
