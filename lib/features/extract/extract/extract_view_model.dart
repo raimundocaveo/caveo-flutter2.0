@@ -8,7 +8,7 @@ class ExtractViewModel extends ExtractProtocol {
   bool _isLoading = true;
   Extract _extract = Extract.initialValue();
 
-  bool isVisible = true;
+  bool _isVisible = true;
 
   final BankDataUseCaseProtocol useCase;
 
@@ -33,7 +33,7 @@ class ExtractViewModel extends ExtractProtocol {
   List<Transaction> get transactions => _extract.transactions;
 
   @override
-  bool get visible => isVisible;
+  bool get visible => _isVisible;
 
   @override
   void getBankExtract() {
@@ -57,7 +57,7 @@ class ExtractViewModel extends ExtractProtocol {
 
   @override
   void onTap() {
-    isVisible = !isVisible;
+    _isVisible = !_isVisible;
     notifyListeners();
   }
 }
