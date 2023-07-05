@@ -20,7 +20,7 @@ abstract class ExtractViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   List<Transaction> get transactions;
 
-  void ontap();
+  void onTap();
 }
 
 class ExtractView extends StatelessWidget {
@@ -45,7 +45,7 @@ class ExtractView extends StatelessWidget {
                 agency: viewModel.agency,
                 account: viewModel.account,
                 bank: viewModel.bank,
-                onTap: viewModel.ontap,
+                onTap: viewModel.onTap,
                 isVisible: viewModel.visible,
               ),
               Padding(
@@ -80,13 +80,14 @@ class ExtractView extends StatelessWidget {
         SliverList(
           delegate: SliverChildBuilderDelegate(
             (context, index) {
+              final item = viewModel.transactions[index];
               return Column(
                 children: [
                   ExtractItem(
-                    date: viewModel.transactions[index].date.formatDateString(),
-                    type: viewModel.transactions[index].type,
-                    title: viewModel.transactions[index].title,
-                    value: viewModel.transactions[index].value.toMoney(),
+                    date: item.date.formatDateString(),
+                    type: item.type,
+                    title: item.title,
+                    value: item.value.toMoney(),
                   ),
                   const Divider(),
                 ],

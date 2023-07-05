@@ -56,7 +56,7 @@ class ExtractViewModel extends ExtractProtocol {
   }
 
   @override
-  void ontap() {
+  void onTap() {
     isVisible = !isVisible;
     notifyListeners();
   }
