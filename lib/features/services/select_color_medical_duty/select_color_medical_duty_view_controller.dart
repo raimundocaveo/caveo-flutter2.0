@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../../../shared/screens/forms/servico/servico_review.dart';
+import '../di/service_factory.dart';
 import 'select_color_medical_duty_view.dart';
 
 abstract class SelectColorMedicalDutyProtocol extends SelectColorMedicalDutyViewModelProtocol {
@@ -31,15 +32,9 @@ class _SelectColorMedicalDutyViewControllerState extends State<SelectColorMedica
 
   void _bind() {
     widget.viewModel.onTapServiceSummary = (Servico service) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => ServicoReview(
-            servico: service,
-            enableSubmit: true,
-          ),
-        ),
-      );
+      // TODO: get this from nav args
+      final argumens = EditableFormArgument<Servico>(value: service);
+      Navigator.pushNamed(context, ServiceFactory.serviceReviewRoute, arguments: argumens);
     };
   }
 }
