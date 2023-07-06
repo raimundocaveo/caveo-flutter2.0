@@ -89,12 +89,13 @@ class ServiceReviewItem extends StatelessWidget {
 
     if (enabled) {
       return TextField(
+        maxLength: isMoneyInput.isTrue() ? 17 : null,
         onTap: onTap,
         readOnly: onTap != null,
         onChanged: onChanged,
         maxLines: maxLines,
-        controller: TextEditingController(text: contentText),
         inputFormatters: _formatters,
+        controller: TextEditingController(text: contentText),
         keyboardType: isMoneyInput == true ? TextInputType.number : null,
         decoration: InputDecoration(
           enabledBorder: OutlineInputBorder(
@@ -168,8 +169,13 @@ class ServiceReviewItem extends StatelessWidget {
     return CrossAxisAlignment.center;
   }
 
-  List<TextInputFormatter> get _formatters {
-    if (isMoneyInput.isTrue()) return List.empty();
-    return [FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()];
+  List<TextInputFormatter>? get _formatters {
+    if (isMoneyInput.isTrue()) {
+      return [
+        FilteringTextInputFormatter.digitsOnly,
+        CurrencyInputFormatter(),
+      ];
+    }
+    return null;
   }
 }

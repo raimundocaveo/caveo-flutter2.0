@@ -55,7 +55,14 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   String? get serviceColor => _service.cor;
 
   @override
-  String? get price => CurrencyFormat.money(_service.valorServico);
+  String? get price {
+    final value = _service.valorServico;
+    if (value != null && value > 0) {
+      return CurrencyFormat.money(_service.valorServico);
+    }
+
+    return null;
+  }
 
   @override
   String? get status => _service.status;

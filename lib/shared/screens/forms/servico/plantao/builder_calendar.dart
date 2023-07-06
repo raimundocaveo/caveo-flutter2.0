@@ -100,8 +100,6 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: RoundedButton(
-          flat: true,
-          flatColor: AppColors.green,
           label: 'Cadastrar Serviço',
           onPressed: () {
             _confirmTipoServico(_selectedDay ?? DateTime.now());
@@ -294,7 +292,7 @@ class ListTileServiceCalendar extends StatelessWidget {
                   Expanded(
                     flex: 2,
                     child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,

@@ -42,6 +42,7 @@ class ServiceReviewView extends StatelessWidget {
       animation: viewModel,
       builder: (_, __) {
         return DefaultNewScaffold(
+          autoResize: true,
           title: viewModel.l10n.homeViewServicesLabel,
           floatingActionButton: viewModel.confirmButton,
           body: Padding(
