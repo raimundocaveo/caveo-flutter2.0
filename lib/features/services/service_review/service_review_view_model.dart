@@ -7,19 +7,28 @@ import '../../../shared/utils/currency_format.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/styles/app_colors.dart';
 import '../use_cases/create_service_use_case.dart';
+import '../use_cases/edit_service_use_case.dart';
 import 'service_review_view_controller.dart';
 
 class ServiceReviewViewModel extends ServiceReviewProtocol {
   @override
   final Localization l10n;
   final EditableFormArgument<Servico> service;
-  final Servico _service;
   final CreateServiceUseCaseProtocol createServiceUseCase;
+  final EditServiceUseCaseProtocol editServiceUseCase;
+
+  Servico _service;
+  bool _editMode = false;
+
   ServiceReviewViewModel({
     required this.service,
     required this.l10n,
     required this.createServiceUseCase,
+    required this.editServiceUseCase,
   }) : _service = service.value;
+
+  @override
+  bool get editMode => _editMode;
 
   @override
   String get date => DateFormatUtils.dMMMY(_service.data ?? '') ?? '';
@@ -50,11 +59,11 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
 
   @override
   RoundedButton get confirmButton {
-    if (service.isEditable) {
+    if (service.isEditable && !_editMode) {
       return RoundedButton(
         label: l10n.serviceEditInputTitle,
         flatBorderColor: AppColors.green,
-        onPressed: _editService,
+        onPressed: _enterEditMode,
         flatTextColor: AppColors.green,
         flatColor: AppColors.white,
       );
@@ -66,6 +75,14 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   }
 
   void _registerService() {
+    if (_editMode) {
+      _updateService();
+    } else {
+      _createService();
+    }
+  }
+
+  void _createService() {
     createServiceUseCase.execute(
       service: _service,
       success: () {
@@ -77,5 +94,20 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
     );
   }
 
-  void _editService() {/* TODO: Editar servico*/}
+  void _enterEditMode() {
+    _editMode = true;
+    notifyListeners();
+  }
+
+  void _updateService() {
+    editServiceUseCase.execute(
+      service: _service,
+      success: (response) {
+        _service = response;
+      },
+      failure: (error) {
+        onFailure?.call(error.description);
+      },
+    );
+  }
 }

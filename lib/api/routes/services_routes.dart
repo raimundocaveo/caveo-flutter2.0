@@ -8,6 +8,7 @@ import '../setup/endpoint.dart';
 
 abstract class ServicesRoutesProtocol {
   void createService({required Servico service, Success? success, Failure? failure});
+  void editService({required Servico service, Success? success, Failure? failure});
   void getServices({
     DateRange? dateRange,
     Success? success,
@@ -56,6 +57,18 @@ class ServicesRoutes extends ServicesRoutesProtocol {
     final endpoint = Endpoint(
       path: '/servico',
       method: Method.post,
+      version: 'v2',
+      queryParameters: service.toJson(),
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void editService({required Servico service, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      path: '/servico/${service.id}',
+      method: Method.put,
       version: 'v2',
       queryParameters: service.toJson(),
     );

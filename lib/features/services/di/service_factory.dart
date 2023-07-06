@@ -31,6 +31,7 @@ import '../service_type/service_type_view_model.dart';
 import '../use_cases/create_service_use_case.dart';
 import '../use_cases/create_suggetion_description_use_case.dart';
 import '../use_cases/delete_suggetions_description_use_case.dart';
+import '../use_cases/edit_service_use_case.dart';
 import '../use_cases/get_recent_services_use_case.dart';
 import '../use_cases/get_service_by_month_use_case.dart';
 import '../use_cases/get_services_by_date_range_use_case.dart';
@@ -152,10 +153,12 @@ class ServiceFactory {
     final l10n = Localize.instance.l10n;
     final routes = ServicesRoutes();
     final createServiceUseCase = CreateServiceUseCase(routes: routes);
+    final editServiceUseCase = EditServiceUseCase(routes: routes);
     final viewModel = ServiceReviewViewModel(
       l10n: l10n,
       service: service,
       createServiceUseCase: createServiceUseCase,
+      editServiceUseCase: editServiceUseCase,
     );
 
     return ServiceReviewViewController(viewModel: viewModel);
