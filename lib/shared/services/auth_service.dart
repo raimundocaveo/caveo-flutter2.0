@@ -102,7 +102,7 @@ class AuthService {
   }
 
   Future<dynamic> logout() async {
-    _myselfCache = Myself();
+    _myselfCache = null;
     await clearTokens();
   }
 
