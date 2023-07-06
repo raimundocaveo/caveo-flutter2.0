@@ -18,7 +18,7 @@ abstract class GetServicesByDateRangeUseCaseProtocol {
 }
 
 class GetServicesByDateRangeUseCase extends GetServicesByDateRangeUseCaseProtocol {
-  final ServicesRoutes routes;
+  final ServicesRoutesProtocol routes;
   GetServicesByDateRangeUseCase({required this.routes});
 
   @override

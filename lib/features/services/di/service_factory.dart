@@ -28,6 +28,7 @@ import '../service_review/service_review_view_controller.dart';
 import '../service_review/service_review_view_model.dart';
 import '../service_type/service_type_view_controller.dart';
 import '../service_type/service_type_view_model.dart';
+import '../use_cases/create_service_use_case.dart';
 import '../use_cases/create_suggetion_description_use_case.dart';
 import '../use_cases/delete_suggetions_description_use_case.dart';
 import '../use_cases/get_recent_services_use_case.dart';
@@ -148,7 +149,14 @@ class ServiceFactory {
   }
 
   static StatefulWidget serviceReview({required EditableFormArgument<Servico> service}) {
-    final viewModel = ServiceReviewViewModel(service: service);
+    final l10n = Localize.instance.l10n;
+    final routes = ServicesRoutes();
+    final createServiceUseCase = CreateServiceUseCase(routes: routes);
+    final viewModel = ServiceReviewViewModel(
+      l10n: l10n,
+      service: service,
+      createServiceUseCase: createServiceUseCase,
+    );
 
     return ServiceReviewViewController(viewModel: viewModel);
   }
