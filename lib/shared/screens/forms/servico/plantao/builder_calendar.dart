@@ -3,13 +3,14 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../../../../features/services/di/service_factory.dart';
+import '../../../../../models/editable_form_arguments.dart';
 import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
 import '../../../../components/rounded_button.dart';
 import '../../../../models/servico_model.dart';
 import '../../../../utils/currency_format.dart';
 import '../servico_cliente_form.dart';
-import '../servico_review.dart';
 import 'calendar_controller.dart';
 
 class BuilderCalendar extends StatefulWidget {
@@ -240,14 +241,8 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   }
 
   void _navigateDetailsServices(Servico service) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) {
-          return ServicoReview(servico: service, enableEdit: true);
-        },
-      ),
-    );
+    final serviceArguments = EditableFormArgument<Servico>(value: service, isEditable: true);
+    Navigator.of(context).pushNamed(ServiceFactory.serviceReviewRoute, arguments: serviceArguments);
   }
 }
 
