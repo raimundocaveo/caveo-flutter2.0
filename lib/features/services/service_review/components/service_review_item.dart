@@ -42,6 +42,7 @@ class ServiceReviewItem extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           return Row(
+            crossAxisAlignment: _rowAlignment,
             children: [
               _icon,
               const SizedBox(width: 20),
@@ -150,6 +151,14 @@ class ServiceReviewItem extends StatelessWidget {
         )
       ],
     );
+  }
+
+  CrossAxisAlignment get _rowAlignment {
+    final fieldSize = maxLines ?? 1;
+
+    if (fieldSize > 1) return CrossAxisAlignment.start;
+
+    return CrossAxisAlignment.center;
   }
 
   List<TextInputFormatter> get _formatters {

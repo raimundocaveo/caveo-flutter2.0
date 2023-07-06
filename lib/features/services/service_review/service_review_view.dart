@@ -77,12 +77,6 @@ class ServiceReviewView extends StatelessWidget {
                     onChanged: viewModel.didChangeDescription,
                   ),
                   ServiceReviewItem(
-                    enabled: false,
-                    title: viewModel.l10n.serviceTypeLabel,
-                    content: viewModel.serviceType,
-                    iconData: TipoIcons.icon[viewModel.serviceType],
-                  ),
-                  ServiceReviewItem(
                     enabled: viewModel.editMode,
                     title: viewModel.l10n.defaultObservationsLabel,
                     iconPath: Constants.icDocumentPath,
@@ -111,6 +105,12 @@ class ServiceReviewView extends StatelessWidget {
                     color: viewModel.serviceColor,
                     iconPath: Constants.icCalendarPath,
                     onTap: viewModel.didTapChangeColor,
+                  ),
+                  ServiceReviewItem(
+                    enabled: false,
+                    title: viewModel.l10n.serviceTypeLabel,
+                    content: viewModel.serviceType,
+                    iconData: TipoIcons.icon[viewModel.serviceType],
                   ),
                   ServiceReviewItem(
                     enabled: false,
