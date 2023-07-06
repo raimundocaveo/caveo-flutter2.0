@@ -69,11 +69,9 @@ class ServiceFactory {
   }
 
   static StatefulWidget serviceType() {
-    final service = Servico();
     final serviceRoutes = ServicesRoutes();
     final getTypeServiceUseCase = GetTypeServiceUseCase(routes: serviceRoutes);
     final viewModel = ServiceTypeViewModel(
-      service: service,
       getTypeServiceUseCase: getTypeServiceUseCase,
     );
 

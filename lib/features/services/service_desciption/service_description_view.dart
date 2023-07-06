@@ -4,6 +4,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/tipo_icon_map.dart';
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/components/default_scroll_view.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
@@ -16,6 +17,8 @@ import '../components/suggestion/suggestion_item_view.dart';
 abstract class ServiceDescriptionViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isButtonDisabled;
+  bool get hasSuggestionChip;
+  bool get hasNotSuggestionChip;
   String get serviceDate;
   String get clientName;
   String get serviceType;
@@ -133,9 +136,14 @@ class ServiceDescriptionView extends StatelessWidget {
                 Text(
                   l10n.serviceDescriptionFavoritesLabel,
                   style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
-                ).visibility(viewModel.suggestionViewModels.isNotEmpty),
-                const SizedBox(height: 16),
-                _suggestionChipWidget(l10n),
+                ).visibility(viewModel.hasNotSuggestionChip),
+                Expanded(
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 500),
+                    child: SafeArea(child: _suggestionChipWidget(l10n)),
+                  ),
+                ),
+                const SizedBox(height: 80),
               ],
             );
           },
@@ -155,16 +163,35 @@ class ServiceDescriptionView extends StatelessWidget {
   }
 
   Widget _suggestionChipWidget(Localization l10n) {
-    if (viewModel.suggestionViewModels.isEmpty) {
+    if (viewModel.hasSuggestionChip) {
       return const SizedBox.shrink();
     }
 
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: viewModel.suggestionViewModels.map((viewModel) {
-        return SuggestionItemView(viewModel: viewModel);
-      }).toList(),
+    return ShaderMask(
+      shaderCallback: (Rect rect) {
+        return const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppColors.white,
+            AppColors.transparent,
+            AppColors.transparent,
+            AppColors.white,
+          ],
+          stops: [0.0, 0.1, 0.96, 1],
+        ).createShader(rect);
+      },
+      blendMode: BlendMode.dstOut,
+      child: DefaultScrollView(
+        padding: const EdgeInsets.only(top: 24, bottom: 20),
+        child: Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          children: viewModel.suggestionViewModels.map((viewModel) {
+            return SuggestionItemView(viewModel: viewModel);
+          }).toList(),
+        ),
+      ),
     );
   }
 }

@@ -46,6 +46,7 @@ class InsuranceViewModel extends InsuranceProtocol implements TypeSelectorItemVi
     getSubtypeServiceUseCase.execute(
       type: service.tipo?.id ?? '',
       success: (service) {
+        _insuranceList.clear();
         _insuranceList.addAll(service);
       },
       failure: (error) {

@@ -24,7 +24,7 @@ class PatientView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return ServiceFormStep(
-      title: l10n.patientWichPatientLabel,
+      title: l10n.patientWhichPatientLabel,
       serviceType: viewModel.serviceType,
       clientName: viewModel.clientName,
       serviceDate: viewModel.serviceDate,

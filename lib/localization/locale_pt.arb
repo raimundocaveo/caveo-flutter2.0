@@ -611,7 +611,7 @@
   "serviceDescriptionEmptyLabel":"Vazio",
 
   "patientServiceTitle":"Serviço",
-  "patientWichPatientLabel":"Qual o paciente?",
+  "patientWhichPatientLabel":"Qual o paciente?",
   "patientInformNamePatientLabel":"Insira um nome",
   "patientWriteHereInputHint":"Insira aqui...",
 
