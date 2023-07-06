@@ -87,7 +87,16 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
 
   @override
   void didTapChangeHospital() {
-    onTapEditHospital?.call(service);
+    final editHospital = onTapEditHospital;
+    if (editHospital == null) return;
+
+    editHospital(
+      serviceArguments: service,
+      onClientSelected: (client) {
+        _service.cliente = client;
+        notifyListeners();
+      },
+    );
   }
 
   @override

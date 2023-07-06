@@ -108,6 +108,7 @@
   "defaultObservationsLabel": "Observações",
   "defaultPatientLabel": "Paciente",
   "defaultPriceLabel": "Valor",
+  "defaultDatePickerHint": "Confirme a data",
 
   "signInEmptyEmailInputError" : "Informe um e-mail",
   "signInInvalidEmailInputError" : "E-mail inválido",
