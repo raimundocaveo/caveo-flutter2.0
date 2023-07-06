@@ -78,8 +78,11 @@ class InvoiceFactory {
     return ServiceListingViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget invoiceAmount({required Invoice invoice}) {
-    final viewModel = InvoiceAmountViewModel(invoice: invoice);
+  static StatefulWidget invoiceAmount({required EditableFormArgument<Invoice> arguments}) {
+    final viewModel = InvoiceAmountViewModel(
+      invoice: arguments.value,
+      isEditable: arguments.isEditable,
+    );
 
     return InvoiceAmountViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
@@ -94,6 +97,7 @@ class InvoiceFactory {
       l10n: l10n,
     );
     return MonthlyInvoicesViewController(
+      key: Constants.debugUniqueKey,
       viewModel: viewModel,
     );
   }

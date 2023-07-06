@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/editable_form_arguments.dart';
+import '../../../models/invoice.dart';
 import '../../../shared/components/toast.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../billing_date/invoice_date_view_controller.dart';
 import '../invoice_factory.dart';
 import 'invoice_details_view.dart';
 
 abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void Function()? onTapCreateInvoice;
   void Function()? onTapCancelInvoice;
+  void Function(Invoice invoice)? onTapAmount;
+  void Function(Invoice invoice)? onTapBillingDate;
   void Function()? onSuccessCreateInvoice;
   void Function()? onSuccessCancelInvoice;
   void Function()? showModalExpiredInvoice;
@@ -21,6 +26,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void deleteInvoice();
   void disposeListener();
   void addScrollListener();
+  void onRefresh();
 }
 
 class InvoiceDetailsViewController extends StatefulWidget {
@@ -111,6 +117,20 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
         cancelButtonLabel: l10n.invoiceDetailsOkInputTitle,
         onTapCancelButton: Navigator.of(context).pop,
       );
+    };
+
+    widget.viewModel.onTapAmount = (invoice) {
+      final arguments = EditableFormArgument<Invoice>(value: invoice, isEditable: true);
+
+      Navigator.pushNamed(context, InvoiceFactory.invoiceAmountRoute, arguments: arguments).then((_) {
+        widget.viewModel.onRefresh();
+      });
+    };
+    widget.viewModel.onTapBillingDate = (invoice) {
+      final arguments = EditableFormArgument(value: invoice, isEditable: true);
+      Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: arguments).then((_) {
+        widget.viewModel.onRefresh();
+      });
     };
   }
 }
