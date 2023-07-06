@@ -102,6 +102,12 @@
   "yearTaxesNoTributesLabel":"Sem tributos",
 
   "defaultContinueInputTitle": "Continuar",
+  "defaultSummaryTitle": "Resumo",
+  "defaultDateLabel": "Data",
+  "defaultHospitalLabel": "Hospital",
+  "defaultObservationsLabel": "Observações",
+  "defaultPatientLabel": "Paciente",
+  "defaultPriceLabel": "Valor",
 
   "signInEmptyEmailInputError" : "Informe um e-mail",
   "signInInvalidEmailInputError" : "E-mail inválido",
@@ -418,7 +424,9 @@
       }
     }
   },
-
+  "serviceTypeLabel": "Tipo",
+  "serviceColorLabel": "Cor",
+  "serviceStatusLabel": "Status",
   "serviceListRecentLabel": "Mais recente",
   "serviceListLabel": "Lista de serviços",
   "serviceNotListLabel": "Sem Serviços",

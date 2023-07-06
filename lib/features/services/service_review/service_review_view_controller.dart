@@ -15,6 +15,6 @@ class ServiceReviewViewController extends StatefulWidget {
 class _ServiceReviewViewController extends State<ServiceReviewViewController> {
   @override
   Widget build(BuildContext context) {
-    return const ServiceReviewView();
+    return ServiceReviewView(viewModel: widget.viewModel);
   }
 }

@@ -89,3 +89,7 @@ extension StringValidations on String {
     return true;
   }
 }
+
+extension NullableStringValidations on String? {
+  bool isNullOrEmpty() => this == '' || this == null;
+}
