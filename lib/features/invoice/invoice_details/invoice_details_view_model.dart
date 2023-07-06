@@ -21,6 +21,7 @@ import 'invoice_details_view_controller.dart';
 class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   double _opacity = 1.0;
   bool _isLoadingButton = false;
+  bool _isDuplicate = false;
 
   final Invoice invoice;
   final Localization l10n;
@@ -41,6 +42,9 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   double get opacity => _opacity;
+
+  @override
+  bool get isDuplicate => _isDuplicate;
 
   @override
   ScrollController get scrollController => _scrollController;
@@ -85,6 +89,12 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   }
 
   @override
+  bool get hasService {
+    final services = invoice.services ?? [];
+    return services.isNotEmpty;
+  }
+
+  @override
   InvoiceExpandedItemViewModelProtocol get financeContactsViewModel {
     return InvoiceExpandedItemViewModel(
       items: _financialEmail,
@@ -109,8 +119,9 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapCreateInvoice() {
-    onTapCreateInvoice?.call();
     EventTrigger.triggerEvent(event: Event.tentou_solicitar_nota_fiscal);
+
+    onTapCreateInvoice?.call();
   }
 
   @override
@@ -140,7 +151,12 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapDuplicateInvoice() {
-    // TODO: Implementar a duplicação de fatura
+    _isDuplicate = !_isDuplicate;
+    invoice.services = [];
+    invoice.expectedDate = DateTime.now().toIso8601String();
+    invoice.issueDate = DateTime.now().toIso8601String();
+    EventTrigger.triggerEvent(event: Event.tentou_duplicar_fatura);
+    notifyListeners();
   }
 
   @override
@@ -182,6 +198,21 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   void disposeListener() {
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
+  }
+
+  @override
+  void didTapAmount() {
+    onTapAmount?.call(invoice);
+  }
+
+  @override
+  void didTapBillingDate() {
+    onTapBillingDate?.call(invoice);
+  }
+
+  @override
+  void onRefresh() {
+    notifyListeners();
   }
 
   void _onScroll() {

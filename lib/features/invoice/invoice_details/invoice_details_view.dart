@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../shared/components/dots_separator.dart';
 import '../../../shared/components/rounded_button.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
@@ -25,6 +26,8 @@ abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
   bool get isNotBillingStatus;
   bool get isSolicitationStatus;
   bool get isExpired;
+  bool get isDuplicate;
+  bool get hasService;
   ScrollController get scrollController;
   InvoiceStatusItemViewModelProtocol get invoiceStatusViewModel;
   InvoiceExpandedItemViewModelProtocol get selectedServicesViewModel;
@@ -34,6 +37,8 @@ abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
   void didTapCancelInvoice();
   void didTapDuplicateInvoice();
   void didTapResendInvoice();
+  void didTapAmount();
+  void didTapBillingDate();
   void didTapPdfFile();
   void didTapXmlFile();
 }
@@ -47,91 +52,103 @@ class InvoiceDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return InvoiceScaffold(
-      title: l10n.invoiceDetailsInvoiceLabel,
-      invoiceStatus: AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          return Opacity(
+    return AnimatedBuilder(
+      animation: viewModel,
+      builder: (_, __) {
+        return InvoiceScaffold(
+          title: l10n.invoiceDetailsInvoiceLabel,
+          invoiceStatus: Opacity(
             opacity: viewModel.opacity,
-            child: InvoiceStatusItemView(viewModel: viewModel.invoiceStatusViewModel),
-          );
-        },
-      ),
-      body: ListView(
-        controller: viewModel.scrollController,
-        children: [
-          const SizedBox(height: 200),
-          _attachmentSelectWidget(l10n),
-          const DotsSeparator(height: 1),
-          InvoiceItemDetails(
-            title: l10n.invoiceDetailsHospitalLabel,
-            subtitle: viewModel.clientName,
-            iconPath: Constants.icHospitalPath,
-          ),
-          const Divider(),
-          InvoiceExpandedItemView(
-            viewModel: viewModel.financeContactsViewModel,
-          ),
-          const Divider(),
-          InvoiceExpandedItemView(
-            viewModel: viewModel.selectedServicesViewModel,
-          ),
-          const Divider(),
-          InvoiceItemDetails(
-            title: l10n.invoiceDetailsAmountLabel,
-            subtitle: viewModel.invoiceAmount,
-            subtitleColor: AppColors.baseBlue01,
-            iconPath: Constants.icPaymentPath,
-          ),
-          const Divider(),
-          InvoiceItemDetails(
-            title: l10n.invoiceDetailsIssueDateLabel,
-            subtitle: viewModel.issueDate,
-            iconPath: Constants.icCalendarPath,
-          ),
-          const Divider(),
-          InvoiceItemDetails(
-            title: l10n.invoiceDetailsBillingDateLabel,
-            subtitle: viewModel.billingDate,
-            iconPath: Constants.icCalendarPath,
-          ),
-          const Divider(),
-          InvoiceItemDetails(
-            title: l10n.invoiceDetailsDescriptionLabel,
-            iconPath: Constants.icSheetBillPath,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 120),
-              padding: const EdgeInsets.all(12),
-              decoration: const BoxDecoration(
-                color: AppColors.lightBlue,
-                borderRadius: BorderRadius.all(Radius.circular(4)),
-              ),
-              child: Text(viewModel.invoiceDescription),
+            child: InvoiceStatusItemView(
+              isDuplicate: viewModel.isDuplicate,
+              viewModel: viewModel.invoiceStatusViewModel,
             ),
           ),
-          const SizedBox(height: 120),
-        ],
-      ),
-      floatingActionButton: AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          return Padding(
+          body: ListView(
+            controller: viewModel.scrollController,
+            children: [
+              const SizedBox(height: 200),
+              Opacity(
+                opacity: _opacity,
+                child: _attachmentSelectWidget(l10n),
+              ),
+              const DotsSeparator(height: 1),
+              InvoiceItemDetails(
+                title: l10n.invoiceDetailsHospitalLabel,
+                subtitle: viewModel.clientName,
+                iconPath: Constants.icHospitalPath,
+                opacity: _opacity,
+              ),
+              const Divider(),
+              InvoiceExpandedItemView(
+                viewModel: viewModel.financeContactsViewModel,
+                opacity: _opacity,
+              ),
+              const Divider(),
+              InvoiceExpandedItemView(
+                viewModel: viewModel.selectedServicesViewModel,
+                opacity: _opacity,
+              ).visibility(viewModel.hasService),
+              const Divider().visibility(viewModel.hasService),
+              InvoiceItemDetails(
+                title: l10n.invoiceDetailsAmountLabel,
+                subtitle: viewModel.invoiceAmount,
+                subtitleColor: AppColors.baseBlue01,
+                iconPath: Constants.icPaymentPath,
+                isDuplicate: viewModel.isDuplicate,
+                onTap: viewModel.didTapAmount,
+              ),
+              const Divider(),
+              InvoiceItemDetails(
+                title: l10n.invoiceDetailsIssueDateLabel,
+                subtitle: viewModel.issueDate,
+                iconPath: Constants.icCalendarPath,
+                opacity: _opacity,
+              ),
+              const Divider(),
+              InvoiceItemDetails(
+                title: l10n.invoiceDetailsBillingDateLabel,
+                subtitle: viewModel.billingDate,
+                iconPath: Constants.icCalendarPath,
+                onTap: viewModel.didTapBillingDate,
+                isDuplicate: viewModel.isDuplicate,
+              ),
+              const Divider(),
+              InvoiceItemDetails(
+                title: l10n.invoiceDetailsDescriptionLabel,
+                iconPath: Constants.icSheetBillPath,
+                opacity: _opacity,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Opacity(
+                  opacity: _opacity,
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 120),
+                    padding: const EdgeInsets.all(12),
+                    decoration: const BoxDecoration(
+                      color: AppColors.lightBlue,
+                      borderRadius: BorderRadius.all(Radius.circular(4)),
+                    ),
+                    child: Text(viewModel.invoiceDescription),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 120),
+            ],
+          ),
+          floatingActionButton: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // TODO : Sera exibido no proximo MR
-                //  _selectCopyInvoiceWidget(l10n),
+                _selectCopyInvoiceWidget(l10n),
                 _selectActionButtonWidget(l10n),
               ],
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 
@@ -164,19 +181,8 @@ class InvoiceDetailsView extends StatelessWidget {
   }
 
   Widget _selectActionButtonWidget(Localization l10n) {
-    if (viewModel.isSolicitationStatus) {
+    if (viewModel.isNotBillingStatus || viewModel.isDuplicate) {
       return RoundedButton(
-        flat: true,
-        flatColor: _colorRoundedButtonHelper,
-        flatBorderColor: _colorRoundedButtonHelper,
-        onPressed: viewModel.didTapCancelInvoice,
-        label: l10n.invoiceDetailsCancelSolicitationInputTitle,
-      );
-    }
-
-    if (viewModel.isNotBillingStatus) {
-      return RoundedButton(
-        flat: true,
         flatColor: AppColors.green,
         loading: viewModel.isLoadingButton,
         disabled: viewModel.isLoadingButton,
@@ -185,18 +191,28 @@ class InvoiceDetailsView extends StatelessWidget {
       );
     }
 
+    if (viewModel.isSolicitationStatus) {
+      return RoundedButton(
+        flatColor: _colorRoundedButtonHelper,
+        flatBorderColor: _colorRoundedButtonHelper,
+        onPressed: viewModel.didTapCancelInvoice,
+        label: l10n.invoiceDetailsCancelSolicitationInputTitle,
+      );
+    }
+
     return const SizedBox.shrink();
   }
 
   Widget _selectCopyInvoiceWidget(Localization l10n) {
+    if (viewModel.isDuplicate) return const SizedBox.shrink();
+
     if (!viewModel.isBillingStatus && !viewModel.isSolicitationStatus) return const SizedBox.shrink();
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: RoundedButton(
-        flat: true,
-        flatTextColor: AppColors.baseBlue01,
-        flatBorderColor: AppColors.baseBlue01,
+        flatTextColor: AppColors.white,
+        flatBorderColor: AppColors.white,
         onPressed: viewModel.didTapDuplicateInvoice,
         label: l10n.invoiceDetailsDuplicateInputTitle,
         leftIcon: const Icon(FontAwesomeIcons.clone, size: 16),
@@ -207,4 +223,6 @@ class InvoiceDetailsView extends StatelessWidget {
   Color get _colorRoundedButtonHelper {
     return viewModel.isExpired ? AppColors.lightGrey : AppColors.lightRed;
   }
+
+  double get _opacity => viewModel.isDuplicate ? 0.4 : 1;
 }

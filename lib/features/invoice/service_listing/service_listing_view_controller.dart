@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/editable_form_arguments.dart';
 import '../../../models/invoice.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
@@ -39,7 +40,9 @@ class _ServiceListingViewControllerState extends State<ServiceListingViewControl
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.onTapNextStep = (invoice) {
-      Navigator.pushNamed(context, InvoiceFactory.invoiceAmountRoute, arguments: invoice);
+      final arguments = EditableFormArgument<Invoice>(value: invoice, isEditable: false);
+
+      Navigator.pushNamed(context, InvoiceFactory.invoiceAmountRoute, arguments: arguments);
     };
 
     widget.viewModel.onFailureGetServices = (error) {
