@@ -31,9 +31,9 @@ class ServiceObservationViewModel extends ServiceObservationProtocol {
     }
 
     if (_service.tipo?.description == Constants.dutyService) {
-      goToServicePrice?.call(_service);
+      goToServicePrice?.call(serviceArguments);
     } else {
-      goToServiceDetails?.call(_service);
+      goToServiceDetails?.call(serviceArguments);
     }
   }
 }
