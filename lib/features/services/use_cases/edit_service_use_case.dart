@@ -1,12 +1,19 @@
+import 'package:flutter/material.dart';
+
 import '../../../api/routes/services_routes.dart';
 import '../../../models/server_error.dart';
 import '../../../shared/models/servico_model.dart';
 
-typedef Success = Function(Servico service);
-typedef Failure = Function(ServerError error);
+typedef Success = void Function();
+typedef Failure = void Function(ServerError error);
 
 abstract class EditServiceUseCaseProtocol {
-  void execute({required Servico service, Success? success, Failure? failure});
+  void execute({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  });
 }
 
 class EditServiceUseCase extends EditServiceUseCaseProtocol {
@@ -14,13 +21,17 @@ class EditServiceUseCase extends EditServiceUseCaseProtocol {
   EditServiceUseCase({required this.routes});
 
   @override
-  void execute({required Servico service, Success? success, Failure? failure}) {
+  void execute({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  }) {
     routes.editService(
       service: service,
-      success: (result) {
+      success: (_) {
         try {
-          final service = Servico.fromJson(result);
-          success?.call(service);
+          success?.call();
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }
@@ -28,6 +39,7 @@ class EditServiceUseCase extends EditServiceUseCaseProtocol {
       failure: (error) {
         failure?.call(error.asServerError());
       },
+      onComplete: onComplete,
     );
   }
 }

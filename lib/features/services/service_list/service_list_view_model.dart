@@ -32,7 +32,7 @@ class ServiceListViewModel extends ServiceListProtocol {
   String get recentServiceSubtitle => _mostRecentService?.cliente?.commercialName ?? '';
 
   @override
-  String get recentServiceTitle => DateFormatUtils.yMMMMd(_mostRecentService?.createdAt ?? '') ?? '';
+  String get recentServiceTitle => DateFormatUtils.yMMMMd(_mostRecentService?.data ?? '') ?? '';
 
   @override
   List<ServiceTypeItemViewModel> get serviceViewModels {

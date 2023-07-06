@@ -1,24 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/extensions/string_validations.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/svg_viewer.dart';
 
 class ServiceReviewItem extends StatelessWidget {
+  final bool enabled;
   final String title;
   final String? iconPath;
   final String? content;
   final String? color;
   final IconData? iconData;
+  final int? maxLines;
+  final bool? isMoneyInput;
+
+  final void Function()? onTap;
+  final void Function(String text)? onChanged;
 
   const ServiceReviewItem({
     super.key,
     required this.title,
+    required this.enabled,
     this.iconPath,
     this.iconData,
     this.content,
     this.color,
+    this.maxLines,
+    this.isMoneyInput,
+    this.onTap,
+    this.onChanged,
   });
 
   @override
@@ -34,17 +47,7 @@ class ServiceReviewItem extends StatelessWidget {
               const SizedBox(width: 20),
               SizedBox(
                 width: constraints.maxWidth - 50,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
-                    ),
-                    const SizedBox(height: 4),
-                    _content,
-                  ],
-                ),
+                child: _content,
               )
             ],
           );
@@ -79,25 +82,78 @@ class ServiceReviewItem extends StatelessWidget {
 
   Widget get _content {
     final contentText = content;
-    if (contentText != null) {
-      return Text(
-        maxLines: 1,
-        softWrap: false,
-        overflow: TextOverflow.ellipsis,
-        contentText,
-        style: AppFonts.golosTextRegular(12, AppColors.grey),
+
+    if (contentText == null) {
+      return InkWell(
+        onTap: enabled ? onTap : null,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
+            ),
+            const SizedBox(height: 4),
+            Container(
+              width: 80,
+              height: 30,
+              decoration: BoxDecoration(
+                color: Color(int.parse(color!)),
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(10),
+                ),
+              ),
+            )
+          ],
+        ),
       );
     }
 
-    return Container(
-      width: 80,
-      height: 30,
-      decoration: BoxDecoration(
-        color: Color(int.parse(color!)),
-        borderRadius: const BorderRadius.all(
-          Radius.circular(10),
+    if (enabled) {
+      return TextField(
+        onTap: onTap,
+        readOnly: onTap != null,
+        onChanged: onChanged,
+        maxLines: maxLines,
+        controller: TextEditingController(text: contentText),
+        inputFormatters: _formatters,
+        keyboardType: isMoneyInput == true ? TextInputType.number : null,
+        decoration: InputDecoration(
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+            borderRadius: BorderRadius.circular(28),
+          ),
+          border: OutlineInputBorder(
+            borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+            borderRadius: BorderRadius.circular(28),
+          ),
+          label: Text(title, style: AppFonts.golosTextRegular(14, AppColors.grey)),
+          labelStyle: AppFonts.golosTextMedium(16, AppColors.lightGrey02),
         ),
-      ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          maxLines: 1,
+          softWrap: false,
+          overflow: TextOverflow.ellipsis,
+          contentText,
+          style: AppFonts.golosTextRegular(12, AppColors.grey),
+        )
+      ],
     );
+  }
+
+  List<TextInputFormatter> get _formatters {
+    if (isMoneyInput != true) return List.empty();
+    return [FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()];
   }
 }

@@ -5,6 +5,7 @@ import '../../../shared/components/rounded_button.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/currency_format.dart';
 import '../../../shared/utils/date_format_utils.dart';
+import '../../../support/extensions/string_formatter.dart';
 import '../../../support/styles/app_colors.dart';
 import '../use_cases/create_service_use_case.dart';
 import '../use_cases/edit_service_use_case.dart';
@@ -16,9 +17,10 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   final EditableFormArgument<Servico> service;
   final CreateServiceUseCaseProtocol createServiceUseCase;
   final EditServiceUseCaseProtocol editServiceUseCase;
+  final Servico _service;
 
-  Servico _service;
   bool _editMode = false;
+  bool _isLoading = false;
 
   ServiceReviewViewModel({
     required this.service,
@@ -61,6 +63,7 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   RoundedButton get confirmButton {
     if (service.isEditable && !_editMode) {
       return RoundedButton(
+        loading: _isLoading,
         label: l10n.serviceEditInputTitle,
         flatBorderColor: AppColors.green,
         onPressed: _enterEditMode,
@@ -69,9 +72,47 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
       );
     }
     return RoundedButton(
+      loading: _isLoading,
       label: l10n.continueButtonRegisterInputTitle,
       onPressed: _registerService,
     );
+  }
+
+  @override
+  Future<void> didTapChangeDate() async {
+    final datetime = await onTapEditDate?.call();
+    _service.data = datetime?.toIso8601String();
+    notifyListeners();
+  }
+
+  @override
+  void didTapChangeHospital() {
+    onTapEditHospital?.call(service);
+  }
+
+  @override
+  void didChangeDescription(String description) {
+    _service.descricao = description;
+  }
+
+  @override
+  void didChangeObservations(String observations) {
+    _service.observacoes = observations;
+  }
+
+  @override
+  void didChangePatient(String patient) {
+    _service.paciente = patient;
+  }
+
+  @override
+  void didChangePrice(String price) {
+    _service.valorServico = price.moneyToDouble();
+  }
+
+  @override
+  void didTapChangeColor() {
+    // TODO: implement didTapChangeColor
   }
 
   void _registerService() {
@@ -83,6 +124,7 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   }
 
   void _createService() {
+    _setLoading(true);
     createServiceUseCase.execute(
       service: _service,
       success: () {
@@ -91,6 +133,7 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
       failure: (error) {
         onFailure?.call(error.description);
       },
+      onComplete: () => _setLoading(false),
     );
   }
 
@@ -100,14 +143,21 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   }
 
   void _updateService() {
+    _setLoading(true);
     editServiceUseCase.execute(
       service: _service,
-      success: (response) {
-        _service = response;
+      success: () {
+        _editMode = false;
       },
       failure: (error) {
         onFailure?.call(error.description);
       },
+      onComplete: () => _setLoading(false),
     );
+  }
+
+  void _setLoading(bool loadingStatus) {
+    _isLoading = loadingStatus;
+    notifyListeners();
   }
 }

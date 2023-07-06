@@ -7,8 +7,18 @@ import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
 abstract class ServicesRoutesProtocol {
-  void createService({required Servico service, Success? success, Failure? failure});
-  void editService({required Servico service, Success? success, Failure? failure});
+  void createService({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  });
+  void editService({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  });
   void getServices({
     DateRange? dateRange,
     Success? success,
@@ -53,7 +63,12 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   final ApiProvider _provider = ApiProvider();
 
   @override
-  void createService({required Servico service, Success? success, Failure? failure}) {
+  void createService({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  }) {
     final endpoint = Endpoint(
       path: '/servico',
       method: Method.post,
@@ -61,11 +76,21 @@ class ServicesRoutes extends ServicesRoutesProtocol {
       queryParameters: service.toJson(),
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
+    _provider.request(
+      endpoint: endpoint,
+      success: success,
+      failure: failure,
+      onComplete: onComplete,
+    );
   }
 
   @override
-  void editService({required Servico service, Success? success, Failure? failure}) {
+  void editService({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  }) {
     final endpoint = Endpoint(
       path: '/servico/${service.id}',
       method: Method.put,
@@ -73,7 +98,12 @@ class ServicesRoutes extends ServicesRoutesProtocol {
       queryParameters: service.toJson(),
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
+    _provider.request(
+      endpoint: endpoint,
+      success: success,
+      failure: failure,
+      onComplete: onComplete,
+    );
   }
 
   @override

@@ -22,6 +22,14 @@ abstract class ServiceReviewViewModelProtocol with ChangeNotifier {
   String? get price;
   RoundedButton get confirmButton;
   Localization get l10n;
+
+  void didTapChangeDate();
+  void didTapChangeHospital();
+  void didChangeDescription(String description);
+  void didChangeObservations(String observations);
+  void didChangePatient(String patient);
+  void didChangePrice(String price);
+  void didTapChangeColor();
 }
 
 class ServiceReviewView extends StatelessWidget {
@@ -30,72 +38,93 @@ class ServiceReviewView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DefaultNewScaffold(
-      title: viewModel.l10n.homeViewServicesLabel,
-      floatingActionButton: viewModel.confirmButton,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
-        child: AnimatedBuilder(
-          animation: viewModel,
-          builder: (_, __) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  viewModel.l10n.defaultSummaryTitle,
-                  style: AppFonts.golosTextRegular(18, AppColors.black),
-                ),
-                const SizedBox(height: 4),
-                ServiceReviewItem(
-                  title: viewModel.l10n.defaultDateLabel,
-                  content: viewModel.date,
-                  iconPath: Constants.icCalendarPath,
-                ),
-                ServiceReviewItem(
-                  title: viewModel.l10n.defaultHospitalLabel,
-                  content: viewModel.hospital,
-                  iconPath: Constants.icBuildingPath,
-                ),
-                ServiceReviewItem(
-                  title: viewModel.l10n.serviceDescriptionServiceTitle,
-                  content: viewModel.serviceDescription,
-                  iconPath: Constants.icCodePaymentPath,
-                ),
-                ServiceReviewItem(
-                  title: viewModel.l10n.serviceTypeLabel,
-                  content: viewModel.serviceType,
-                  iconData: TipoIcons.icon[viewModel.serviceType],
-                ),
-                ServiceReviewItem(
-                  title: viewModel.l10n.defaultObservationsLabel,
-                  iconPath: Constants.icDocumentPath,
-                  content: viewModel.observations,
-                ),
-                ServiceReviewItem(
-                  title: viewModel.l10n.defaultPatientLabel,
-                  iconPath: Constants.icProfilePath,
-                  content: viewModel.patient,
-                ),
-                ServiceReviewItem(
-                  title: viewModel.l10n.defaultPriceLabel,
-                  iconPath: Constants.icBankMoneyPath,
-                  content: viewModel.price,
-                ),
-                ServiceReviewItem(
-                  title: viewModel.l10n.serviceColorLabel,
-                  color: viewModel.serviceColor,
-                  iconPath: Constants.icCalendarPath,
-                ),
-                ServiceReviewItem(
-                  title: viewModel.l10n.serviceStatusLabel,
-                  iconPath: Constants.icClockPath,
-                  content: viewModel.status,
-                ),
-              ],
-            );
-          },
-        ),
-      ),
+    return AnimatedBuilder(
+      animation: viewModel,
+      builder: (_, __) {
+        return DefaultNewScaffold(
+          title: viewModel.l10n.homeViewServicesLabel,
+          floatingActionButton: viewModel.confirmButton,
+          body: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    viewModel.l10n.defaultSummaryTitle,
+                    style: AppFonts.golosTextRegular(18, AppColors.black),
+                  ),
+                  const SizedBox(height: 4),
+                  ServiceReviewItem(
+                    enabled: viewModel.editMode,
+                    title: viewModel.l10n.defaultDateLabel,
+                    content: viewModel.date,
+                    iconPath: Constants.icCalendarPath,
+                    onTap: viewModel.didTapChangeDate,
+                  ),
+                  ServiceReviewItem(
+                    enabled: viewModel.editMode,
+                    title: viewModel.l10n.defaultHospitalLabel,
+                    content: viewModel.hospital,
+                    iconPath: Constants.icBuildingPath,
+                    onTap: viewModel.didTapChangeHospital,
+                  ),
+                  ServiceReviewItem(
+                    enabled: viewModel.editMode,
+                    title: viewModel.l10n.serviceDescriptionServiceTitle,
+                    content: viewModel.serviceDescription,
+                    iconPath: Constants.icCodePaymentPath,
+                    onChanged: viewModel.didChangeDescription,
+                  ),
+                  ServiceReviewItem(
+                    enabled: false,
+                    title: viewModel.l10n.serviceTypeLabel,
+                    content: viewModel.serviceType,
+                    iconData: TipoIcons.icon[viewModel.serviceType],
+                  ),
+                  ServiceReviewItem(
+                    enabled: viewModel.editMode,
+                    title: viewModel.l10n.defaultObservationsLabel,
+                    iconPath: Constants.icDocumentPath,
+                    content: viewModel.observations,
+                    maxLines: 5,
+                    onChanged: viewModel.didChangeObservations,
+                  ),
+                  ServiceReviewItem(
+                    enabled: viewModel.editMode,
+                    title: viewModel.l10n.defaultPatientLabel,
+                    iconPath: Constants.icProfilePath,
+                    content: viewModel.patient,
+                    onChanged: viewModel.didChangePatient,
+                  ),
+                  ServiceReviewItem(
+                    isMoneyInput: true,
+                    enabled: viewModel.editMode,
+                    title: viewModel.l10n.defaultPriceLabel,
+                    iconPath: Constants.icBankMoneyPath,
+                    content: viewModel.price,
+                    onChanged: viewModel.didChangePrice,
+                  ),
+                  ServiceReviewItem(
+                    enabled: viewModel.editMode,
+                    title: viewModel.l10n.serviceColorLabel,
+                    color: viewModel.serviceColor,
+                    iconPath: Constants.icCalendarPath,
+                    onTap: viewModel.didTapChangeColor,
+                  ),
+                  ServiceReviewItem(
+                    enabled: false,
+                    title: viewModel.l10n.serviceStatusLabel,
+                    iconPath: Constants.icClockPath,
+                    content: viewModel.status,
+                  ),
+                  const SizedBox(height: 80)
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
