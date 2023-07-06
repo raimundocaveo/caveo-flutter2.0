@@ -6,7 +6,7 @@ import '../di/service_factory.dart';
 import 'select_color_medical_duty_view.dart';
 
 abstract class SelectColorMedicalDutyProtocol extends SelectColorMedicalDutyViewModelProtocol {
-  void Function(Servico service)? onTapServiceSummary;
+  void Function(EditableFormArgument<Servico> service)? onTapServiceSummary;
 }
 
 class SelectColorMedicalDutyViewController<ViewModel extends SelectColorMedicalDutyProtocol> extends StatefulWidget {
@@ -31,10 +31,13 @@ class _SelectColorMedicalDutyViewControllerState extends State<SelectColorMedica
   }
 
   void _bind() {
-    widget.viewModel.onTapServiceSummary = (Servico service) {
-      // TODO: get this from nav args
-      final argumens = EditableFormArgument<Servico>(value: service);
-      Navigator.pushNamed(context, ServiceFactory.serviceReviewRoute, arguments: argumens);
+    widget.viewModel.onTapServiceSummary = (EditableFormArgument<Servico> service) {
+      if (service.isEditable) {
+        Navigator.of(context).pop(service.value.cor);
+        return;
+      }
+
+      Navigator.pushNamed(context, ServiceFactory.serviceReviewRoute, arguments: service);
     };
   }
 }

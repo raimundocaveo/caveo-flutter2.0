@@ -45,7 +45,7 @@ class ServiceFactory {
   static const serviceListRoute = '/service_list';
   static const serviceMedicalDutyRoute = '/service_medical_duty';
   static const serviceDescriptionRoute = '/service_description';
-  static const selectColor = '/select_color';
+  static const selectColorRoute = '/select_color';
   static const serviceObservationRoute = '/service_observation';
   static const servicePriceRoute = '/service_price';
   static const patientRoute = '/service_patient';
@@ -135,7 +135,7 @@ class ServiceFactory {
     return MonthlyServicesViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget selectColorMedicalDuty({required Servico service}) {
+  static StatefulWidget selectColorMedicalDuty({required EditableFormArgument<Servico> service}) {
     final l10n = Localize.instance.l10n;
 
     final viewModel = SelectColorMedicalDutyViewModel(

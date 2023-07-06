@@ -1,5 +1,6 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../models/client.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/models/servico_model.dart';
@@ -86,20 +87,6 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   }
 
   @override
-  void didTapChangeHospital() {
-    final editHospital = onTapEditHospital;
-    if (editHospital == null) return;
-
-    editHospital(
-      serviceArguments: service,
-      onClientSelected: (client) {
-        _service.cliente = client;
-        notifyListeners();
-      },
-    );
-  }
-
-  @override
   void didChangeDescription(String description) {
     _service.descricao = description;
   }
@@ -120,8 +107,34 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   }
 
   @override
+  void didTapChangeHospital() {
+    final editHospital = onTapEditHospital;
+    if (editHospital == null) return;
+
+    editHospital(
+      serviceArguments: service,
+      onClientSelected: _updateServiceHospital,
+    );
+  }
+
+  @override
   void didTapChangeColor() {
-    // TODO: implement didTapChangeColor
+    final editColor = onTapEditColor;
+    if (editColor == null) return;
+    editColor(
+      serviceArguments: service,
+      onColorSelected: _updateServiceColor,
+    );
+  }
+
+  void _updateServiceHospital(Client hospital) {
+    _service.cliente = hospital;
+    notifyListeners();
+  }
+
+  void _updateServiceColor(String color) {
+    _service.cor = color;
+    notifyListeners();
   }
 
   void _registerService() {

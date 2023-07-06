@@ -6,6 +6,7 @@ import '../../../shared/models/servico_model.dart';
 import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../client_flow/client_flow_factory.dart';
+import '../../home/home_factory.dart';
 import '../di/service_factory.dart';
 import 'service_review_view.dart';
 
@@ -18,7 +19,11 @@ abstract class ServiceReviewProtocol extends ServiceReviewViewModelProtocol {
     required EditableFormArgument<Servico> serviceArguments,
     required Function(Client client) onClientSelected,
   })? onTapEditHospital;
-  void Function(EditableFormArgument<Servico> serviceArguments)? onTapEditColor;
+
+  void Function({
+    required EditableFormArgument<Servico> serviceArguments,
+    required void Function(String color) onColorSelected,
+  })? onTapEditColor;
 }
 
 class ServiceReviewViewController extends StatefulWidget {
@@ -43,7 +48,10 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
 
   void _bind() {
     widget.viewModel.onCreationSucces = () {
-      Navigator.of(context).popUntil(ModalRoute.withName(ServiceFactory.serviceListRoute));
+      Navigator.of(context).popUntil((route) {
+        final routeName = route.settings.name;
+        return routeName == ServiceFactory.serviceListRoute || routeName == HomeFactory.route;
+      });
     };
 
     widget.viewModel.onFailure = (error) {
@@ -85,5 +93,17 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
         ),
       );
     };
+
+    widget.viewModel.onTapEditColor = (({
+      required EditableFormArgument<Servico> serviceArguments,
+      required void Function(String color) onColorSelected,
+    }) async {
+      final color = await Navigator.of(context).pushNamed(
+        ServiceFactory.selectColorRoute,
+        arguments: serviceArguments,
+      );
+
+      onColorSelected(color as String);
+    });
   }
 }

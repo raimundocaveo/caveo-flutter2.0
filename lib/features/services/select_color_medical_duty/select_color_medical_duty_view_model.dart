@@ -1,11 +1,12 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../support/enums/select_tag_color.dart';
 import 'select_color_medical_duty_view_controller.dart';
 
 class SelectColorMedicalDutyViewModel extends SelectColorMedicalDutyProtocol {
-  final Servico service;
+  final EditableFormArgument<Servico> service;
 
   @override
   final Localization l10n;
@@ -20,7 +21,7 @@ class SelectColorMedicalDutyViewModel extends SelectColorMedicalDutyProtocol {
 
   @override
   void didTapColor(String color) {
-    service.cor = color;
+    service.value.cor = color;
     onTapServiceSummary?.call(service);
   }
 }

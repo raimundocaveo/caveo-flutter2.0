@@ -282,7 +282,7 @@ class ServicoReviewState extends State<ServicoReview> {
               editMode: editMode,
               value: widget.servico.cor,
               onPressed: () {
-                Navigator.pushNamed(context, ServiceFactory.selectColor, arguments: widget.servico);
+                Navigator.pushNamed(context, ServiceFactory.selectColorRoute, arguments: widget.servico);
               },
             ),
             ReviewItem(
