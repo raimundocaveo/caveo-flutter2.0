@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../shared/utils/currency _input_formatter.dart';
+import '../../../../support/extensions/general_extensions.dart';
 import '../../../../support/extensions/string_validations.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
@@ -84,31 +85,7 @@ class ServiceReviewItem extends StatelessWidget {
   Widget get _content {
     final contentText = content;
 
-    if (contentText == null) {
-      return InkWell(
-        onTap: enabled ? onTap : null,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
-            ),
-            const SizedBox(height: 4),
-            Container(
-              width: 80,
-              height: 30,
-              decoration: BoxDecoration(
-                color: Color(int.parse(color!)),
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(10),
-                ),
-              ),
-            )
-          ],
-        ),
-      );
-    }
+    if (contentText == null) return _colorItem;
 
     if (enabled) {
       return TextField(
@@ -153,6 +130,36 @@ class ServiceReviewItem extends StatelessWidget {
     );
   }
 
+  Widget get _colorItem {
+    final colorValue = color;
+
+    if (colorValue == null) return const SizedBox.shrink();
+
+    return InkWell(
+      onTap: enabled ? onTap : null,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
+          ),
+          const SizedBox(height: 4),
+          Container(
+            width: 80,
+            height: 30,
+            decoration: BoxDecoration(
+              color: Color(int.parse(colorValue)),
+              borderRadius: const BorderRadius.all(
+                Radius.circular(10),
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
   CrossAxisAlignment get _rowAlignment {
     final fieldSize = maxLines ?? 1;
 
@@ -162,7 +169,7 @@ class ServiceReviewItem extends StatelessWidget {
   }
 
   List<TextInputFormatter> get _formatters {
-    if (isMoneyInput != true) return List.empty();
+    if (isMoneyInput.isTrue()) return List.empty();
     return [FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()];
   }
 }

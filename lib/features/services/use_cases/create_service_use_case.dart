@@ -27,7 +27,7 @@ class CreateServiceUseCase extends CreateServiceUseCaseProtocol {
   }) {
     routes.createService(
       service: service,
-      success: (result) {
+      success: (_) {
         success?.call();
       },
       failure: (error) {
