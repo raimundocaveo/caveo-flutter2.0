@@ -447,6 +447,12 @@
   "colorBankPinkLabel": "Rosa",
   "colorBankBlackLabel": "Preto",
 
+  "calendarTypeLabel": "Cadastrar {serviceType}",
+  "@calendarTypeLabel": {
+    "placeholders": {
+      "serviceType": {}
+    }
+  },
 
   "invoiceAmountBuildInvoiceLabel" : "Emitir Nota Fiscal",
   "invoiceAmountWhatValueLabel" : "Qual o valor que deve constar na nota fiscal?",

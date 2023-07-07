@@ -5,6 +5,7 @@ import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
+import '../../../../../support/utils/localize.dart';
 import '../../../../components/rounded_button.dart';
 import '../../../../models/servico_model.dart';
 import '../../../../utils/currency_format.dart';
@@ -96,13 +97,14 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   }
 
   Widget _buildContinueButton(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return SafeArea(
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: RoundedButton(
-          flat: true,
           flatColor: AppColors.green,
-          label: 'Cadastrar Serviço',
+          label: l10n.calendarTypeLabel(widget.servico?.tipo?.description ?? ''),
           onPressed: () {
             _confirmTipoServico(_selectedDay ?? DateTime.now());
           },
