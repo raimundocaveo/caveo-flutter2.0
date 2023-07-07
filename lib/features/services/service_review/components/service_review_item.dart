@@ -87,31 +87,37 @@ class ServiceReviewItem extends StatelessWidget {
 
     if (contentText == null) return _colorItem;
 
-    if (enabled) {
-      return TextField(
-        maxLength: isMoneyInput.isTrue() ? 17 : null,
-        onTap: onTap,
-        readOnly: onTap != null,
-        onChanged: onChanged,
-        maxLines: maxLines,
-        inputFormatters: _formatters,
-        controller: TextEditingController(text: contentText),
-        keyboardType: isMoneyInput == true ? TextInputType.number : null,
-        decoration: InputDecoration(
-          enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
-            borderRadius: BorderRadius.circular(28),
-          ),
-          border: OutlineInputBorder(
-            borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
-            borderRadius: BorderRadius.circular(28),
-          ),
-          label: Text(title, style: AppFonts.golosTextRegular(14, AppColors.grey)),
-          labelStyle: AppFonts.golosTextMedium(16, AppColors.lightGrey02),
-        ),
-      );
-    }
+    if (enabled) return _editableTextField(contentText);
 
+    return _textItem(contentText);
+  }
+
+  TextField _editableTextField(String text) {
+    return TextField(
+      maxLength: isMoneyInput.isTrue() ? 17 : null,
+      onTap: onTap,
+      readOnly: onTap != null,
+      onChanged: onChanged,
+      maxLines: maxLines,
+      inputFormatters: _formatters,
+      controller: TextEditingController(text: text),
+      keyboardType: isMoneyInput == true ? TextInputType.number : null,
+      decoration: InputDecoration(
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+          borderRadius: BorderRadius.circular(28),
+        ),
+        border: OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+          borderRadius: BorderRadius.circular(28),
+        ),
+        label: Text(title, style: AppFonts.golosTextRegular(14, AppColors.grey)),
+        labelStyle: AppFonts.golosTextMedium(16, AppColors.lightGrey02),
+      ),
+    );
+  }
+
+  Column _textItem(String text) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -124,7 +130,7 @@ class ServiceReviewItem extends StatelessWidget {
           maxLines: 1,
           softWrap: false,
           overflow: TextOverflow.ellipsis,
-          contentText,
+          text,
           style: AppFonts.golosTextRegular(12, AppColors.grey),
         )
       ],
