@@ -56,8 +56,9 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
           .pushNamed(
             ServiceFactory.serviceReviewRoute,
             arguments: serviceArguments,
-          )
-          .then((_) => widget.viewModel.loadContent());
+          ).then((_) { 
+             widget.viewModel.loadContent();
+            });
     };
 
     widget.viewModel.onTapService = (DateRange dateRange) {
