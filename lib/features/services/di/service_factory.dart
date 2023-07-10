@@ -24,10 +24,14 @@ import '../service_observation/service_observation_view_controller.dart';
 import '../service_observation/service_observation_view_model.dart';
 import '../service_price/service_price_view_controller.dart';
 import '../service_price/service_price_view_model.dart';
+import '../service_review/service_review_view_controller.dart';
+import '../service_review/service_review_view_model.dart';
 import '../service_type/service_type_view_controller.dart';
 import '../service_type/service_type_view_model.dart';
+import '../use_cases/create_service_use_case.dart';
 import '../use_cases/create_suggetion_description_use_case.dart';
 import '../use_cases/delete_suggetions_description_use_case.dart';
+import '../use_cases/edit_service_use_case.dart';
 import '../use_cases/get_recent_services_use_case.dart';
 import '../use_cases/get_service_by_month_use_case.dart';
 import '../use_cases/get_services_by_date_range_use_case.dart';
@@ -41,11 +45,12 @@ class ServiceFactory {
   static const serviceListRoute = '/service_list';
   static const serviceMedicalDutyRoute = '/service_medical_duty';
   static const serviceDescriptionRoute = '/service_description';
-  static const selectColor = '/select_color';
+  static const selectColorRoute = '/select_color';
   static const serviceObservationRoute = '/service_observation';
   static const servicePriceRoute = '/service_price';
   static const patientRoute = '/service_patient';
   static const insuranceRoute = '/service_insurance';
+  static const serviceReviewRoute = '/service_review';
 
   static StatefulWidget serviceList() {
     final serviceRoutes = ServicesRoutes();
@@ -128,7 +133,7 @@ class ServiceFactory {
     return MonthlyServicesViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget selectColorMedicalDuty({required Servico service}) {
+  static StatefulWidget selectColorMedicalDuty({required EditableFormArgument<Servico> service}) {
     final l10n = Localize.instance.l10n;
 
     final viewModel = SelectColorMedicalDutyViewModel(
@@ -140,6 +145,21 @@ class ServiceFactory {
       viewModel: viewModel,
       key: Constants.debugUniqueKey,
     );
+  }
+
+  static StatefulWidget serviceReview({required EditableFormArgument<Servico> service}) {
+    final l10n = Localize.instance.l10n;
+    final routes = ServicesRoutes();
+    final createServiceUseCase = CreateServiceUseCase(routes: routes);
+    final editServiceUseCase = EditServiceUseCase(routes: routes);
+    final viewModel = ServiceReviewViewModel(
+      l10n: l10n,
+      service: service,
+      createServiceUseCase: createServiceUseCase,
+      editServiceUseCase: editServiceUseCase,
+    );
+
+    return ServiceReviewViewController(viewModel: viewModel);
   }
 
   static StatefulWidget patient({required Servico service}) {

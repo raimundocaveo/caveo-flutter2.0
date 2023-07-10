@@ -10,6 +10,7 @@ class TextFieldVisible extends StatelessWidget {
   final String? errorText;
   final String initialTextValue;
   final TextInputType? keyboardType;
+  final EdgeInsetsGeometry? padding;
   final List<TextInputFormatter>? formatter;
 
   final String? Function(String?)? validator;
@@ -22,6 +23,7 @@ class TextFieldVisible extends StatelessWidget {
     this.errorText,
     this.keyboardType,
     this.formatter,
+    this.padding,
     required this.title,
     required this.initialTextValue,
     required this.isVisibility,
@@ -32,7 +34,7 @@ class TextFieldVisible extends StatelessWidget {
     return Visibility(
       visible: isVisibility,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
+        padding: padding ?? const EdgeInsets.symmetric(horizontal: 24),
         child: TextField(
           controller: TextEditingController(text: initialTextValue),
           onChanged: onChanged,

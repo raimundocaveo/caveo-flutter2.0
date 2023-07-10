@@ -2,10 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../models/date_range.dart';
+import '../../shared/models/servico_model.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
 abstract class ServicesRoutesProtocol {
+  void createService({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  });
+  void editService({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  });
+  void getServices({
+    DateRange? dateRange,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  });
   void getServicesByDateAndId({
     required String clientId,
     required String date,
@@ -42,6 +61,50 @@ abstract class ServicesRoutesProtocol {
 
 class ServicesRoutes extends ServicesRoutesProtocol {
   final ApiProvider _provider = ApiProvider();
+
+  @override
+  void createService({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  }) {
+    final endpoint = Endpoint(
+      path: '/servico',
+      method: Method.post,
+      version: 'v2',
+      queryParameters: service.toJson(),
+    );
+
+    _provider.request(
+      endpoint: endpoint,
+      success: success,
+      failure: failure,
+      onComplete: onComplete,
+    );
+  }
+
+  @override
+  void editService({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  }) {
+    final endpoint = Endpoint(
+      path: '/servico/${service.id}',
+      method: Method.put,
+      version: 'v2',
+      queryParameters: service.toJson(),
+    );
+
+    _provider.request(
+      endpoint: endpoint,
+      success: success,
+      failure: failure,
+      onComplete: onComplete,
+    );
+  }
 
   @override
   void getServicesByDateAndId({

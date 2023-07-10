@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../../../shared/screens/forms/servico/servico_review.dart';
 import '../di/service_factory.dart';
 import 'service_observation_view.dart';
 
 abstract class ServiceObservationProtocol extends ServiceObservationViewModelProtocol {
-  void Function(Servico service)? goToServicePrice;
-  void Function(Servico service)? goToServiceDetails;
+  void Function(EditableFormArgument<Servico> service)? goToServicePrice;
+  void Function(EditableFormArgument<Servico> service)? goToServiceDetails;
   void Function(String observation)? onTapEditObservation;
 }
 
@@ -36,20 +35,11 @@ class _ServiceObservationViewController extends State<ServiceObservationViewCont
 
   void _bind() {
     widget.viewModel.goToServicePrice = (service) {
-      final serviceArguments = EditableFormArgument<Servico>(value: service);
-      Navigator.of(context).pushNamed(ServiceFactory.servicePriceRoute, arguments: serviceArguments);
+      Navigator.of(context).pushNamed(ServiceFactory.servicePriceRoute, arguments: service);
     };
 
     widget.viewModel.goToServiceDetails = (service) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => ServicoReview(
-            servico: service,
-            enableSubmit: true,
-          ),
-        ),
-      );
+      Navigator.of(context).pushNamed(ServiceFactory.serviceReviewRoute, arguments: service);
     };
 
     widget.viewModel.onTapEditObservation = (observation) {

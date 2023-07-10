@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
 import '../di/service_factory.dart';
 import 'service_price_view.dart';
 
 abstract class ServicePriceProtocol extends ServicePriceViewModelProtocol {
-  void Function(Servico service)? goToColorSelection;
+  void Function(EditableFormArgument<Servico> service)? goToColorSelection;
   void Function(double price)? onTapEditPrice;
 }
 
@@ -33,7 +34,7 @@ class _ServicePriceViewController extends State<ServicePriceViewController> {
 
   void _bind() {
     widget.viewModel.goToColorSelection = (service) {
-      Navigator.of(context).pushNamed(ServiceFactory.selectColor, arguments: service);
+      Navigator.of(context).pushNamed(ServiceFactory.selectColorRoute, arguments: service);
     };
 
     widget.viewModel.onTapEditPrice = (price) {
