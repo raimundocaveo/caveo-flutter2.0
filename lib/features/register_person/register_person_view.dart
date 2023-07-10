@@ -57,7 +57,7 @@ class RegisterPersonView extends StatelessWidget {
                 children: [
                   const SizedBox(height: 20),
                   LinearProgressIndicator(
-                    backgroundColor: AppColors.whiteGrey,
+                    backgroundColor: AppColors.whiteGrey12,
                     value: viewModel.progress,
                     color: AppColors.green,
                   ),

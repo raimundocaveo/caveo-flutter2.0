@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
-import '../../../../shared/components/card_button.dart';
-import '../../../../support/styles/app_colors.dart';
-import '../../../../support/utils/constants.dart';
-import '../../../../support/utils/svg_viewer.dart';
+import '../../shared/components/card_button.dart';
+import '../styles/app_colors.dart';
+import '../utils/constants.dart';
+import '../utils/svg_viewer.dart';
 
-class RecentInvoiceItem extends StatelessWidget {
+class RecentItem extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback onTap;
 
-  const RecentInvoiceItem({
+  const RecentItem({
     super.key,
     required this.title,
     required this.subtitle,
@@ -25,7 +25,7 @@ class RecentInvoiceItem extends StatelessWidget {
       subtitleText: subtitle,
       trailing: const Icon(
         Icons.chevron_right,
-        color: AppColors.darkerGrey,
+        color: AppColors.lightGrey04,
       ),
       icon: const SvgViewer(
         assetPath: Constants.icRecentClock,

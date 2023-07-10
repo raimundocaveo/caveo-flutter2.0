@@ -1,5 +1,6 @@
+import '../../../models/editable_form_arguments.dart';
+import '../../../models/invoice.dart';
 import '../../../support/extensions/double_formatter.dart';
-import '../models/invoice_arguments.dart';
 import 'invoice_date_view_controller.dart';
 
 enum DateMode { now, future }
@@ -8,7 +9,7 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
   DateTime _currentDate = DateTime.now();
   DateMode _dateMode = DateMode.now;
 
-  final InvoiceArguments argumentsInvoiceDate;
+  final EditableFormArgument<Invoice> argumentsInvoiceDate;
 
   InvoiceDateViewModel({required this.argumentsInvoiceDate});
 
@@ -16,23 +17,23 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
   DateMode get radioState => _dateMode;
 
   @override
-  String get clientName => argumentsInvoiceDate.invoice.client?.name ?? '';
+  String get clientName => argumentsInvoiceDate.value.client?.name ?? '';
 
   @override
   String get invoiceAmount {
-    final amount = argumentsInvoiceDate.invoice.amount ?? 0.0;
+    final amount = argumentsInvoiceDate.value.amount ?? 0.0;
 
     return amount.toMoney();
   }
 
   @override
   void didTapNextStep() {
-    argumentsInvoiceDate.invoice.expectedDate = _currentDate.toIso8601String();
+    argumentsInvoiceDate.value.expectedDate = _currentDate.toIso8601String();
 
     if (argumentsInvoiceDate.isEditable) {
-      oTapEditView?.call(argumentsInvoiceDate.invoice.expectedDate ?? '');
+      oTapEditView?.call(argumentsInvoiceDate.value.expectedDate ?? '');
     } else {
-      onTapNextStep?.call(argumentsInvoiceDate.invoice);
+      onTapNextStep?.call(argumentsInvoiceDate.value);
     }
   }
 

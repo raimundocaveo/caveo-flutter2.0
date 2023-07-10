@@ -3,13 +3,14 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../../../../features/services/di/service_factory.dart';
+import '../../../../../models/editable_form_arguments.dart';
 import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
 import '../../../../components/rounded_button.dart';
 import '../../../../models/servico_model.dart';
 import '../../../../utils/currency_format.dart';
 import '../servico_cliente_form.dart';
-import '../servico_review.dart';
 import 'calendar_controller.dart';
 
 class BuilderCalendar extends StatefulWidget {
@@ -40,7 +41,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   void initState() {
     super.initState();
     _selectedDay = _focusedDay;
-    _selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay!));
+    _selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay));
   }
 
   @override
@@ -49,7 +50,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
     super.dispose();
   }
 
-  List<Servico> _getEventsForDay(DateTime day) {
+  List<Servico> _getEventsForDay(DateTime? day) {
     final events = (widget.data[day] ?? []) as List;
 
     events.sort(((a, b) => a.status == 'PREVISTO' ? -1 : 1));
@@ -100,9 +101,9 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: RoundedButton(
-          label: 'Cadastrar Plantão',
+          label: 'Cadastrar Serviço',
           onPressed: () {
-            _confirmTipoServico(_selectedDay!);
+            _confirmTipoServico(_selectedDay ?? DateTime.now());
           },
         ),
       ),
@@ -120,10 +121,19 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
       alignment: Alignment.bottomCenter,
       children: [
         Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 28, 12, 8),
+              child: Text(
+                'Selecione a data de serviço',
+                style: AppFonts.golosTextSemiBold(16, AppColors.black),
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: TableCalendar<Servico>(
+                rowHeight: 44,
                 firstDay: widget.controller.kFirstDay,
                 lastDay: widget.controller.kLastDay,
                 focusedDay: _focusedDay,
@@ -136,19 +146,29 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                 startingDayOfWeek: StartingDayOfWeek.monday,
                 calendarBuilders: CalendarBuilders(singleMarkerBuilder: _calendarDayBuilder),
                 calendarStyle: CalendarStyle(
-                  defaultTextStyle: AppFonts.golosTextMedium(14, AppColors.black),
-                  todayTextStyle: AppFonts.golosTextMedium(14, AppColors.black),
-                  weekendTextStyle: AppFonts.golosTextMedium(14, AppColors.black),
-                  outsideTextStyle: AppFonts.golosTextMedium(13, AppColors.lightGrey01),
+                  defaultTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
+                  todayTextStyle: AppFonts.golosTextRegular(14, AppColors.blue),
+                  weekendTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
+                  outsideTextStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey80),
+                  disabledTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
+                  weekNumberTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
+                  selectedTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
+                  todayDecoration: BoxDecoration(
+                    color: AppColors.blue.withOpacity(0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  selectedDecoration: const BoxDecoration(
+                    color: AppColors.baseBlue01,
+                    shape: BoxShape.circle,
+                  ),
                 ),
                 onDaySelected: _onDaySelected,
-                // onRangeSelected: _onRangeSelected(),
                 daysOfWeekStyle: DaysOfWeekStyle(
                   weekdayStyle: AppFonts.golosTextMedium(14, AppColors.grey02),
                   weekendStyle: AppFonts.golosTextMedium(14, AppColors.grey02),
                 ),
                 headerStyle: HeaderStyle(
-                  titleTextStyle: AppFonts.golosTextMedium(17, AppColors.grey01),
+                  titleTextStyle: AppFonts.golosTextMedium(16, AppColors.grey01),
                   titleCentered: true,
                   formatButtonVisible: false,
                 ),
@@ -158,6 +178,10 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
               ),
             ),
             const SizedBox(height: 8.0),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: Divider(),
+            ),
             Expanded(
               child: ValueListenableBuilder<List<Servico>>(
                 valueListenable: _selectedEvents,
@@ -165,8 +189,8 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                   if (value.isEmpty) {
                     return Center(
                       child: Text(
-                        'Sem Eventos',
-                        style: AppFonts.golosTextSemiBold(16, AppColors.baseBlue01),
+                        'Nenhum serviço aqui',
+                        style: AppFonts.golosTextRegular(14, AppColors.lightGrey),
                       ),
                     );
                   }
@@ -174,18 +198,21 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                     itemCount: value.length + 1,
                     itemBuilder: (context, index) {
                       if (index == value.length) {
-                        return const SizedBox(
-                          height: 70,
-                        );
+                        return const SizedBox(height: 70);
                       }
+                      final service = value[index];
+
                       return InkWell(
                         onTap: () => _navigateDetailsServices(value[index]),
-                        child: ListTileServiceCalendar(
-                          priceService: value[index].valorServico,
-                          localServiceName: value[index].cliente!.name,
-                          observationService: value[index].observacoes,
-                          statusService: value[index].status,
-                          color: value[index].cor,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          child: ListTileServiceCalendar(
+                            priceService: service.valorServico,
+                            localServiceName: service.cliente?.name ?? '',
+                            observationService: service.observacoes,
+                            statusService: service.status,
+                            color: service.cor,
+                          ),
                         ),
                       );
                     },
@@ -201,25 +228,21 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   }
 
   Widget? _calendarDayBuilder(BuildContext context, DateTime day, Servico service) {
+    var color = AppColors.darkGrey01;
+
     if (day.isAfter(DateTime.now()) && service.status == 'PREVISTO') {
-      return Container(
-        decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber),
-        width: 7.0,
-        height: 7.0,
-        margin: const EdgeInsets.symmetric(horizontal: 1.5),
-      );
+      color = AppColors.yellow;
     }
+    return Container(
+      width: 7.0,
+      height: 7.0,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+    );
   }
 
   void _navigateDetailsServices(Servico service) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) {
-          return ServicoReview(servico: service, enableEdit: true);
-        },
-      ),
-    );
+    final serviceArguments = EditableFormArgument<Servico>(value: service, isEditable: true);
+    Navigator.of(context).pushNamed(ServiceFactory.serviceReviewRoute, arguments: serviceArguments);
   }
 }
 
@@ -241,78 +264,74 @@ class ListTileServiceCalendar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: SizedBox(
-        height: 70,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                color: _delegateColor(color!),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(12),
-                  bottomLeft: Radius.circular(12),
-                ),
+    return SizedBox(
+      height: 70,
+      child: Row(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: _delegateColor(color),
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(12),
+                bottomLeft: Radius.circular(12),
               ),
-              width: 9,
             ),
-            Expanded(
-              child: Container(
-                width: 200,
-                decoration: _eventsContainerDecoration(context),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: SizedBox(
-                        width: 230,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              localServiceName ?? 'Serviço',
+            width: 4,
+          ),
+          Expanded(
+            child: Container(
+              decoration: _eventsContainerDecoration(context),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            localServiceName ?? 'Serviço',
+                            overflow: TextOverflow.ellipsis,
+                            style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 10.0),
+                            child: Text(
+                              observationService ?? '',
                               overflow: TextOverflow.ellipsis,
-                              style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
+                              style: AppFonts.golosTextRegular(12, AppColors.grey01),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.only(top: 10.0),
-                              child: Text(
-                                observationService!,
-                                style: AppFonts.golosTextRegular(15, AppColors.grey01),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
-                    Padding(
+                  ),
+                  Expanded(
+                    child: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          _getPriceServiceTextWiget(priceService!),
-                          _delegateStatus(statusService!),
+                          _getPriceServiceTextWiget(priceService ?? 0.0),
+                          _delegateStatus(statusService ?? ''),
                         ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
-  Color _delegateColor(String color) {
+  Color _delegateColor(String? color) {
     if (color == null) {
       return const Color(0xff3b0ab1);
     } else if (color == '') {
@@ -327,8 +346,8 @@ class ListTileServiceCalendar extends StatelessWidget {
       return const SizedBox();
     } else {
       return Text(
-        CurrencyFormat.money(value)!,
-        style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
+        CurrencyFormat.money(value) ?? '',
+        style: AppFonts.golosTextSemiBold(14, AppColors.darkGrey),
       );
     }
   }

@@ -101,6 +101,15 @@
   "monthClosureTotalReceivableLabel" : "Total a receber",
   "yearTaxesNoTributesLabel":"Sem tributos",
 
+  "defaultContinueInputTitle": "Continuar",
+  "defaultSummaryTitle": "Resumo",
+  "defaultDateLabel": "Data",
+  "defaultHospitalLabel": "Hospital",
+  "defaultObservationsLabel": "Observações",
+  "defaultPatientLabel": "Paciente",
+  "defaultPriceLabel": "Valor",
+  "defaultDatePickerHint": "Confirme a data",
+
   "signInEmptyEmailInputError" : "Informe um e-mail",
   "signInInvalidEmailInputError" : "E-mail inválido",
   "signInEmptyPasswordInputError" : "Informe uma senha",
@@ -394,6 +403,20 @@
   "serviceListingContinueInputTitle" : "Continuar",
   "serviceListingNotFoundServiceLabel" : "Não encontramos serviços realizados com esse cliente",
   "serviceListingNotFoundServiceInputHint" : "Você pode prosseguir mesmo na ausência de serviços",
+  "serviceTypeHealthInsuranceInputTitle": "Convênio",
+  "serviceTypeParticularInputTitle": "Particular",
+  "serviceTypeDutyInputTitle": "Plantão",
+  "serviceTypeOthersInputTitle": "Outros",
+  "serviceTypeSelectServiceLabel": "Selecione o tipo de serviço",
+  "serviceMedicalDutyTypeSelectServiceLabel": "Selecione o tipo de plantão",
+  "serviceObservationFormTitle": "Alguma observação?",
+  "serviceObservationFormHint": "Insira uma observação",
+  "servicePriceTitle": "Qual o valor?",
+  "servicePriceLabel": "Insira o valor",
+  "servicePriceInputHint": "R$ x.xxx.xx",
+  "serviceMedicalDutyType6HoursInputTitle": "6 Horas",
+  "serviceMedicalDutyType12HoursInputTitle": "12 Horas",
+  "serviceMedicalDutyType24HoursInputTitle": "24 Horas",
   "serviceCountLabel": "{count, plural, zero{{count} serviços} one{{count} serviço} other{{count} serviços}}",
   "@serviceCountLabel": {
     "placeholders": {
@@ -402,6 +425,39 @@
       }
     }
   },
+  "serviceTypeLabel": "Tipo",
+  "serviceColorLabel": "Cor",
+  "serviceStatusLabel": "Status",
+  "serviceListRecentLabel": "Mais recente",
+  "serviceListLabel": "Lista de serviços",
+  "serviceNotListLabel": "Sem Serviços",
+  "serviceCountLabel": "{count, plural, =1{{count} serviço} other{{count} serviços}}",
+  "@serviceCountLabel": {
+    "placeholders": {      
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "serviceEditInputTitle": "Editar serviço",
+  "totalOfServicesLabel": "Total de serviços ({count})",
+  "@totalOfServicesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "serviceSelectColorLabel": "Escolha uma cor",
+  "colorBankOrangeLabel": "Laranja",
+  "colorBankRedLabel": "Vermelho",
+  "colorBankBlueLabel": "Azul",
+  "colorBankGreenLabel": "Verde",
+  "colorBankBrownLabel": "Marrom",
+  "colorBankPinkLabel": "Rosa",
+  "colorBankBlackLabel": "Preto",
+
 
   "invoiceAmountBuildInvoiceLabel" : "Emitir Nota Fiscal",
   "invoiceAmountWhatValueLabel" : "Qual o valor que deve constar na nota fiscal?",
@@ -546,6 +602,22 @@
   "defaultResendLabel" : "Reenviar",
   "defaultCharacterLimitationInputError" : "Limite de caracteres excedido",
 
+  "serviceDescriptionServiceTitle" : "Serviço",
+  "serviceDescriptionWichServiceLabel" : "Qual o serviço?",
+  "serviceDescriptionInformDescriptionLabel" : "Insira uma descrição",
+  "serviceDescriptionWriteHereInputHint" : "Escreva aqui...",
+  "serviceDescriptionFavoritesLabel" : "Favoritos:",
+  "serviceDescriptionContinueInputTitle":"Continuar",
+  "serviceDescriptionEmptyLabel":"Vazio",
+
+  "patientServiceTitle":"Serviço",
+  "patientWhichPatientLabel":"Qual o paciente?",
+  "patientInformNamePatientLabel":"Insira um nome",
+  "patientWriteHereInputHint":"Insira aqui...",
+
+  "insuranceServiceTitle":"Serviço",
+  "insuranceSelectInsuranceLabel":"Selecione seu convênio",
+
   "registerCompanyFinancialContactInputTitle":"Qual o nome do contato financeiro?",
   "registerCompanyFinancialEmailInputTitle":"Qual o email do contato financeiro?",
   "registerCompanyFinancialPhoneTitle":"Qual o telefone do contato financeiro?",
@@ -561,6 +633,11 @@
   "@clientFlowTotalCaractersIndicatorLabel":{
     "placeholders": {"caracters":{}, "totalCaracters":{} }
   },
+  "allServiceTabLabel": "Todos",
+  "billedServiceTabLabel": "Faturado",
+  "unbilledServiceTabLabel": "Não faturado",
+  "emptyServiceListLabel": "Nenhum serviço encontrado",
+
   
   "bankDataTitle":"Dados Bancários",
   "bankDataSelectBankInputTitle":"Selecione seu Banco",

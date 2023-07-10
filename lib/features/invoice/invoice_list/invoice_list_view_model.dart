@@ -1,3 +1,4 @@
+import '../../../models/date_range.dart';
 import '../../../models/invoice.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
@@ -5,7 +6,6 @@ import '../../menu/use_cases/stop_billing_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../components/invoice_item_view_model.dart';
 import '../models/monthly_invoice.dart';
-import '../models/monthly_invoice_range.dart';
 import '../use_cases/get_invoices_by_month_use_case.dart';
 import '../use_cases/get_recent_invoices_use_case.dart';
 import 'invoice_list_view_controller.dart';
@@ -91,8 +91,8 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   }
 
   @override
-  void didTapInvoiceItem(MonthlyInvoiceRange monthRange) {
-    onTapInvoiceItem?.call(monthRange);
+  void didTapInvoiceItem(DateRange dateRange) {
+    onTapInvoiceItem?.call(dateRange);
   }
 
   @override

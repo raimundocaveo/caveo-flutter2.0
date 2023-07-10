@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../models/editable_form_arguments.dart';
 import '../../../models/invoice.dart';
 import '../../../shared/components/toast.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -8,7 +9,6 @@ import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../billing_date/invoice_date_view_controller.dart';
 import '../invoice_factory.dart';
-import '../models/invoice_arguments.dart';
 import 'invoice_details_view.dart';
 
 abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
@@ -120,14 +120,14 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
     };
 
     widget.viewModel.onTapAmount = (invoice) {
-      final arguments = InvoiceArguments(invoice: invoice, isEditable: true);
+      final arguments = EditableFormArgument<Invoice>(value: invoice, isEditable: true);
 
       Navigator.pushNamed(context, InvoiceFactory.invoiceAmountRoute, arguments: arguments).then((_) {
         widget.viewModel.onRefresh();
       });
     };
     widget.viewModel.onTapBillingDate = (invoice) {
-      final arguments = InvoiceArguments(invoice: invoice, isEditable: true);
+      final arguments = EditableFormArgument(value: invoice, isEditable: true);
       Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: arguments).then((_) {
         widget.viewModel.onRefresh();
       });
