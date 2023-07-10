@@ -19,8 +19,8 @@ class GetRecentServiceUseCase extends GetRecentServiceUseCaseProtocol {
     routes.getRecentService(
       success: (result) {
         try {
-          final List rawServiceList = result['services'];
-          final invoiceList = Servico.fromMaps(rawServiceList);
+          final List? rawServiceList = result['services'];
+          final invoiceList = Servico.fromMaps(rawServiceList ?? []);
           success?.call(invoiceList);
         } on Error catch (error) {
           failure?.call(error.asInternalError());
