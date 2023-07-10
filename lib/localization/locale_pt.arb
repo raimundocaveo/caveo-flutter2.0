@@ -450,7 +450,9 @@
   "calendarTypeLabel": "Cadastrar {serviceType}",
   "@calendarTypeLabel": {
     "placeholders": {
-      "serviceType": {}
+      "serviceType": {
+        "type": "String"
+      }
     }
   },
 
