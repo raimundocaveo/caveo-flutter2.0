@@ -7,7 +7,13 @@ import 'model.dart';
 import 'subtipo_model.dart';
 import 'tipo_model.dart';
 
-enum ServicoStatus { TODOS, FATURADO, NAO_FATURADO, PREVISTO, NAO_PRESTADO }
+enum ServicoStatus {
+  TODOS,
+  FATURADO,
+  NAO_FATURADO,
+  PREVISTO,
+  NAO_PRESTADO;
+}
 
 class Servico extends Model {
   String? createdAt;
@@ -98,9 +104,9 @@ class Servico extends Model {
     data['total'] = valorServico;
     data['patientName'] = paciente;
 
-    data['serviceTypeId'] = tipo!.id;
-    data['clientId'] = cliente!.id;
-    data['enterpriseId'] = empresa!.id;
+    data['serviceTypeId'] = tipo?.id;
+    data['clientId'] = cliente?.id;
+    data['enterpriseId'] = empresa?.id;
     data['serviceSubtypeId'] = subtipo?.id;
 
     data.removeWhere((key, value) => value == null);

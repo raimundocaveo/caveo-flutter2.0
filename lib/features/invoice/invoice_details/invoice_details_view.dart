@@ -183,7 +183,6 @@ class InvoiceDetailsView extends StatelessWidget {
   Widget _selectActionButtonWidget(Localization l10n) {
     if (viewModel.isNotBillingStatus || viewModel.isDuplicate) {
       return RoundedButton(
-        flat: true,
         flatColor: AppColors.green,
         loading: viewModel.isLoadingButton,
         disabled: viewModel.isLoadingButton,
@@ -194,7 +193,6 @@ class InvoiceDetailsView extends StatelessWidget {
 
     if (viewModel.isSolicitationStatus) {
       return RoundedButton(
-        flat: true,
         flatColor: _colorRoundedButtonHelper,
         flatBorderColor: _colorRoundedButtonHelper,
         onPressed: viewModel.didTapCancelInvoice,
@@ -213,9 +211,8 @@ class InvoiceDetailsView extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: RoundedButton(
-        flat: true,
-        flatTextColor: AppColors.baseBlue01,
-        flatBorderColor: AppColors.baseBlue01,
+        flatTextColor: AppColors.white,
+        flatBorderColor: AppColors.white,
         onPressed: viewModel.didTapDuplicateInvoice,
         label: l10n.invoiceDetailsDuplicateInputTitle,
         leftIcon: const Icon(FontAwesomeIcons.clone, size: 16),

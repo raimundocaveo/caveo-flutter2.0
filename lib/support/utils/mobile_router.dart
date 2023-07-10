@@ -14,8 +14,6 @@ import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
-import '../../features/invoice/models/invoice_arguments.dart';
-import '../../features/invoice/models/monthly_invoice_range.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
@@ -29,6 +27,7 @@ import '../../features/register_company/models/register_arguments.dart';
 import '../../features/register_person/di/register_person_factory.dart';
 import '../../features/renewal_subscription/renewal_subscription_factory.dart';
 import '../../features/select_bank/di/select_bank_factory.dart';
+import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
 import '../../features/splash/splash_factory.dart';
 import '../../features/subscription/subscription_factory.dart';
@@ -39,6 +38,8 @@ import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
 import '../../models/client.dart';
+import '../../models/date_range.dart';
+import '../../models/editable_form_arguments.dart';
 import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
@@ -82,6 +83,52 @@ class MobileRouter {
     HomeFactory.route: (_) => HomeFactory.home(),
 
     //SERVICE
+    ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
+    ServiceFactory.serviceTypeRoute: (context) => ServiceFactory.serviceType(),
+    ServiceFactory.serviceMedicalDutyRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.serviceMedicalDutyType(service: service);
+    },
+    ServiceFactory.serviceDescriptionRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.serviceDescription(service: service);
+    },
+    ServiceFactory.serviceObservationRoute: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+
+      return ServiceFactory.serviceObservation(arguments);
+    },
+    ServiceFactory.servicePriceRoute: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+      return ServiceFactory.servicePrice(serviceArguments: arguments);
+    },
+    ServiceFactory.patientRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.patient(service: service);
+    },
+    ServiceFactory.monthlyServicesRoute: (context) {
+      final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
+      return ServiceFactory.monthlyServices(dateRange);
+    },
+    ServiceFactory.insuranceRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.insurance(service: service);
+    },
+    ServiceFactory.selectColorRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+
+      return ServiceFactory.selectColorMedicalDuty(service: service);
+    },
+
+    ServiceFactory.serviceReviewRoute: (context) {
+      final serviceArguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+
+      return ServiceFactory.serviceReview(service: serviceArguments);
+    },
 
     // TAX
     MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
@@ -123,8 +170,9 @@ class MobileRouter {
 
     //INVOICE
     InvoiceDateViewController.route: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments as InvoiceArguments;
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
 
+      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: arguments);
       return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: arguments);
     },
     InvoiceFactory.serviceListingRoute: (context) {
@@ -134,8 +182,9 @@ class MobileRouter {
     },
 
     InvoiceFactory.invoiceAmountRoute: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments as InvoiceArguments;
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
 
+      return InvoiceFactory.invoiceAmount(arguments: arguments);
       return InvoiceFactory.invoiceAmount(arguments: arguments);
     },
 
@@ -152,9 +201,9 @@ class MobileRouter {
     },
 
     InvoiceFactory.monthlyInvoicesRoute: (context) {
-      final dateRange = ModalRoute.of(context)?.settings.arguments as MonthlyInvoiceRange;
+      final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
 
-      return InvoiceFactory.monthlyInvoices(monthRange: dateRange);
+      return InvoiceFactory.monthlyInvoices(dateRange: dateRange);
     },
 
     InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),

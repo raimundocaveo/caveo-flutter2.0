@@ -17,7 +17,6 @@ import 'services/servico_por_status_service.dart';
 import 'services/servico_service.dart';
 import 'services/storage_service.dart';
 import 'services/subtipo_service.dart';
-import 'services/tipo_service.dart';
 
 class AppModule extends StatelessWidget {
   const AppModule({super.key});
@@ -34,10 +33,6 @@ class AppModule extends StatelessWidget {
         Provider<AuthService>(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return AuthService(client: client);
-        }),
-        ChangeNotifierProvider(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
-          return TipoService(client: client);
         }),
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);

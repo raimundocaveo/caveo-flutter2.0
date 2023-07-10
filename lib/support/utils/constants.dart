@@ -87,6 +87,7 @@ class Constants {
   static const String icRedClosePath = '$_svgImagesPath/ic_red_close.svg';
   static const String icOutlinedSheetPath = '$_svgImagesPath/outlined_sheet.svg';
   static const String icClockPath = '$_svgImagesPath/ic_clock.svg';
+  static const String icClockFilledPath = '$_svgImagesPath/ic_clock_filled.svg';
   static const String icArrowUpPath = '$_svgImagesPath/ic_arrow_up.svg';
   static const String icArrowDownPath = '$_svgImagesPath/ic_arrow_down.svg';
   static const String icImageThumbPath = '$_svgImagesPath/ic_image_thumb.svg';
@@ -158,6 +159,15 @@ class Constants {
   static const String icSuccessInvoicingPath = '$_svgImagesPath/ic_success_invoicing.svg';
   static const String icErrorInvoicingPath = '$_svgImagesPath/ic_error_invoicing.svg';
   static const String icBankPath = '$_svgImagesPath/ic_bank.svg';
+  static const String icDotPath = '$_svgImagesPath/ic_dot.svg';
+
+  static const String icServiceOthers = '$_svgImagesPath/ic_others.svg';
+  static const String icServiceParticular = '$_svgImagesPath/ic_particular.svg';
+  static const String icServiceHealthInsurance = '$_svgImagesPath/ic_health_insurance.svg';
+  static const String icServiceDuty = '$_svgImagesPath/ic_medical_duty.svg';
+  static const String icService6Hours = '$_svgImagesPath/ic_6_hours.svg';
+  static const String icService12Hours = '$_svgImagesPath/ic_12_hours.svg';
+  static const String icService24Hours = '$_svgImagesPath/ic_24_hours.svg';
 
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';
@@ -167,6 +177,11 @@ class Constants {
   static const maxBytesLenghtFile = 2000000;
 
   static const defaultCompanyStatus = 2;
+
+  static const healthInsuranceService = 'Convênio';
+  static const particularService = 'Particular';
+  static const dutyService = 'Plantão';
+
   //KEYS
   static Key? get debugUniqueKey => kDebugMode ? UniqueKey() : null;
   static const String switchWidgetKey = 'switch';
@@ -184,8 +199,16 @@ class Constants {
   static const String documentType = 'cpf';
   static const String imageHelperType = 'image_helper';
 
+  static const String healthInsuranceDescription = 'Convênio';
+  static const String particularDescription = 'Particular';
+  static const String dutyDescription = 'Plantão';
+  static const String othersDescription = 'Outros';
+  static const String sixHoursDutyDescription = '6 horas';
+  static const String halfDutyDescription = '12 horas';
+  static const String fullDutyDescription = '24 horas';
+
   //INVOICES STATUS
-  static const String invoiceStatusSuccess = 'FATURADO';
+  static const String invoiceStatusBilled = 'FATURADO';
   static const String invoiceStatusNotInvoice = 'NAO_FATURADO';
   static const String invoiceStatusBillingRequested = 'FATURAMENTO_SOLICITADO';
   static const String invoiceStatusRequestedCancel = 'CANCELAMENTO_SOLICITADO';

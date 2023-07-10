@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../models/editable_form_arguments.dart';
 import '../../../models/invoice.dart';
 import '../billing_date/invoice_date_view_controller.dart';
-import '../models/invoice_arguments.dart';
 import 'invoice_amount_view.dart';
 
 abstract class InvoiceAmountProtocol extends InvoiceAmountViewModelProtocol {
@@ -39,8 +39,12 @@ class _InvoiceAmountViewControllerState extends State<InvoiceAmountViewControlle
       Navigator.pop(context, invoice);
     };
 
+    widget.viewModel.onPopWithResult = (invoice) {
+      Navigator.pop(context, invoice);
+    };
+
     widget.viewModel.onTapNextStep = (invoice) {
-      final arguments = InvoiceArguments(invoice: invoice, isEditable: false);
+      final arguments = EditableFormArgument<Invoice>(value: invoice, isEditable: false);
 
       Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: arguments);
     };

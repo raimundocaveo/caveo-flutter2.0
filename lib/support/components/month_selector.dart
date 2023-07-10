@@ -17,7 +17,7 @@ class MonthSelector extends StatelessWidget {
       onPressed: onTap,
       style: OutlinedButton.styleFrom(
         backgroundColor: Colors.transparent,
-        side: const BorderSide(color: AppColors.whiteGrey),
+        side: const BorderSide(color: AppColors.whiteGrey12),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

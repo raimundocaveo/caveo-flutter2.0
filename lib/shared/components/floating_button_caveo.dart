@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/services/di/service_factory.dart';
 import '../../support/styles/application_colors.dart';
 import '../../support/utils/event_trigger.dart';
 import '../../support/utils/subscription_manage.dart';
@@ -9,7 +10,6 @@ import '../models/tipo_model.dart';
 import '../screens/forms/empresa/empresa_form.dart';
 import '../screens/forms/fatura/faturar_form.dart';
 import '../screens/forms/servico/plantao/calendar_view.dart';
-import '../screens/forms/servico/servico_tipo_form.dart';
 import '../utils/check_function.dart';
 import 'main_actions.dart';
 
@@ -61,8 +61,7 @@ class FloatingButtonCaveo extends StatelessWidget {
                     SubscriptionManage.stepPage(context);
                     final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                     if (checkHasEmpresaSet) {
-                      await Navigator.pushReplacement(
-                          context, MaterialPageRoute(builder: (context) => ServicoTipoForm(servico: Servico())));
+                      await Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute);
                     } else {
                       await Navigator.pushReplacement(
                           context, MaterialPageRoute(builder: (context) => const CompanyForm()));

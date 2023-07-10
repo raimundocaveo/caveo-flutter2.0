@@ -1,9 +1,9 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../models/date_range.dart';
 import '../../../../models/invoice.dart';
 import '../../../../support/enums/invoice_status.dart';
 import '../../../../support/extensions/string_formatter.dart';
-import '../../models/monthly_invoice_range.dart';
 import '../../models/monthly_invoice_tab.dart';
 import '../../use_cases/get_invoices_use_case.dart';
 import 'components/monthly_invoice_list/monthly_invoice_list_view_model.dart';
@@ -11,7 +11,7 @@ import 'monthly_invoices_view.dart';
 
 class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implements MonthlyInvoiceListDelegate {
   final Localization l10n;
-  final MonthlyInvoiceRange monthRange;
+  final DateRange dateRange;
   final GetInvoicesUseCaseProtocol getInvoicesUseCase;
 
   bool _isLoading = true;
@@ -19,7 +19,7 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
 
   MonthlyInvoicesViewModel({
     required this.l10n,
-    required this.monthRange,
+    required this.dateRange,
     required this.getInvoicesUseCase,
   });
 
@@ -31,7 +31,7 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
 
   @override
   String get subtitle {
-    final date = monthRange.firstDay;
+    final date = dateRange.firstDay;
     return l10n.invoiceDateSubtitleLabel(
       date.monthFromDateFormatted().capitalized(),
       date.yearFromDateFormatted(),
@@ -42,7 +42,7 @@ class MonthlyInvoicesViewModel extends MonthlyInvoicesViewModelProtocol implemen
   void getInvoices() {
     _setLoading(true);
     getInvoicesUseCase.execute(
-      dateRange: monthRange,
+      dateRange: dateRange,
       success: (invoices) {
         _invoices = invoices;
       },

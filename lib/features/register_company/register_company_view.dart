@@ -68,7 +68,7 @@ class RegisterCompanyView extends StatelessWidget {
                   const SizedBox(height: 20),
                   LinearProgressIndicator(
                     minHeight: 2,
-                    backgroundColor: AppColors.whiteGrey,
+                    backgroundColor: AppColors.whiteGrey12,
                     value: viewModel.progress,
                     color: AppColors.green,
                   ),

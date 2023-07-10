@@ -1,18 +1,39 @@
+import '../../support/utils/constants.dart';
 import 'model.dart';
 
-class Tipo extends Model {
+class Tipo extends BaseType {
   @override
   String? id;
-  String? description;
+
   String? personKind;
   bool? isActive;
 
   Tipo({
     this.id,
-    this.description,
+    super.description,
     this.personKind,
     this.isActive,
   });
+
+  static List<Tipo> fromMaps(List<dynamic> typeServiceList) {
+    return typeServiceList.map((invoice) {
+      return Tipo.fromJson(invoice);
+    }).toList();
+  }
+
+  @override
+  String get iconPath {
+    switch (description) {
+      case Constants.healthInsuranceDescription:
+        return Constants.icServiceHealthInsurance;
+      case Constants.particularDescription:
+        return Constants.icServiceParticular;
+      case Constants.dutyDescription:
+        return Constants.icServiceDuty;
+      default:
+        return Constants.icServiceOthers;
+    }
+  }
 
   Tipo.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();

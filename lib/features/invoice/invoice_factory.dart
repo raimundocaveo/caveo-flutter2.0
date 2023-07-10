@@ -6,6 +6,8 @@ import '../../api/routes/enterprise_routes.dart';
 import '../../api/routes/invoices_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../api/routes/services_routes.dart';
+import '../../models/date_range.dart';
+import '../../models/editable_form_arguments.dart';
 import '../../models/invoice.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
@@ -24,8 +26,6 @@ import 'invoice_list/invoice_list_view_controller.dart';
 import 'invoice_list/invoice_list_view_model.dart';
 import 'invoice_list/montlhy_invoices/monthly_invoices_view_controller.dart';
 import 'invoice_list/montlhy_invoices/monthly_invoices_view_model.dart';
-import 'models/invoice_arguments.dart';
-import 'models/monthly_invoice_range.dart';
 import 'service_listing/service_listing_view_controller.dart';
 import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/create_invoice_use_case.dart';
@@ -43,7 +43,7 @@ class InvoiceFactory {
   static const String invoiceDetailsRoute = '/invoice_details';
   static const String monthlyInvoicesRoute = '/monthly_invoices';
 
-  static StatefulWidget selectBillingDate({required InvoiceArguments argumentsInvoiceDate}) {
+  static StatefulWidget selectBillingDate({required EditableFormArgument<Invoice> argumentsInvoiceDate}) {
     final viewModel = InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
 
     return InvoiceDateViewController(viewModel: viewModel);
@@ -78,21 +78,21 @@ class InvoiceFactory {
     return ServiceListingViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget invoiceAmount({required InvoiceArguments arguments}) {
+  static StatefulWidget invoiceAmount({required EditableFormArgument<Invoice> arguments}) {
     final viewModel = InvoiceAmountViewModel(
-      invoice: arguments.invoice,
+      invoice: arguments.value,
       isEditable: arguments.isEditable,
     );
 
     return InvoiceAmountViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget monthlyInvoices({required MonthlyInvoiceRange monthRange}) {
+  static StatefulWidget monthlyInvoices({required DateRange dateRange}) {
     final l10n = Localize.instance.l10n;
     final routes = InvoicesRoutes();
     final getInvoicesUseCase = GetInvoicesUseCase(routes: routes);
     final viewModel = MonthlyInvoicesViewModel(
-      monthRange: monthRange,
+      dateRange: dateRange,
       getInvoicesUseCase: getInvoicesUseCase,
       l10n: l10n,
     );
