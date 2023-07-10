@@ -2,12 +2,10 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/client.dart';
 import '../../../models/editable_form_arguments.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/currency_format.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/string_formatter.dart';
-import '../../../support/styles/app_colors.dart';
 import '../use_cases/create_service_use_case.dart';
 import '../use_cases/edit_service_use_case.dart';
 import 'service_review_view_controller.dart';
@@ -29,6 +27,12 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
     required this.createServiceUseCase,
     required this.editServiceUseCase,
   }) : _service = service.value;
+
+  @override
+  bool get isLoading => _isLoading;
+
+  @override
+  bool get isEditable => service.isEditable;
 
   @override
   bool get editMode => _editMode;
@@ -66,25 +70,6 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
 
   @override
   String? get status => _service.status;
-
-  @override
-  RoundedButton get confirmButton {
-    if (service.isEditable && !_editMode) {
-      return RoundedButton(
-        loading: _isLoading,
-        label: l10n.serviceEditInputTitle,
-        flatBorderColor: AppColors.green,
-        onPressed: _enterEditMode,
-        flatTextColor: AppColors.green,
-        flatColor: AppColors.white,
-      );
-    }
-    return RoundedButton(
-      loading: _isLoading,
-      label: l10n.continueButtonRegisterInputTitle,
-      onPressed: _registerService,
-    );
-  }
 
   @override
   Future<void> didTapChangeDate() async {
@@ -134,6 +119,21 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
     );
   }
 
+  @override
+  void registerService() {
+    if (_editMode) {
+      _updateService();
+    } else {
+      _createService();
+    }
+  }
+
+  @override
+  void enableEditMode() {
+    _editMode = true;
+    notifyListeners();
+  }
+
   void _updateServiceHospital(Client hospital) {
     _service.cliente = hospital;
     notifyListeners();
@@ -142,14 +142,6 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   void _updateServiceColor(String color) {
     _service.cor = color;
     notifyListeners();
-  }
-
-  void _registerService() {
-    if (_editMode) {
-      _updateService();
-    } else {
-      _createService();
-    }
   }
 
   void _createService() {
@@ -164,11 +156,6 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
       },
       onComplete: () => _setLoading(false),
     );
-  }
-
-  void _enterEditMode() {
-    _editMode = true;
-    notifyListeners();
   }
 
   void _updateService() {

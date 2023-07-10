@@ -10,6 +10,8 @@ import '../../../support/utils/constants.dart';
 import 'components/service_review_item.dart';
 
 abstract class ServiceReviewViewModelProtocol with ChangeNotifier {
+  bool get isLoading;
+  bool get isEditable;
   bool get editMode;
   String get date;
   String get hospital;
@@ -20,7 +22,6 @@ abstract class ServiceReviewViewModelProtocol with ChangeNotifier {
   String? get observations;
   String? get status;
   String? get price;
-  RoundedButton get confirmButton;
   Localization get l10n;
 
   void didTapChangeDate();
@@ -30,6 +31,8 @@ abstract class ServiceReviewViewModelProtocol with ChangeNotifier {
   void didChangePatient(String patient);
   void didChangePrice(String price);
   void didTapChangeColor();
+  void enableEditMode();
+  void registerService();
 }
 
 class ServiceReviewView extends StatelessWidget {
@@ -44,7 +47,7 @@ class ServiceReviewView extends StatelessWidget {
         return DefaultNewScaffold(
           autoResize: true,
           title: viewModel.l10n.homeViewServicesLabel,
-          floatingActionButton: viewModel.confirmButton,
+          floatingActionButton: _confirmButton,
           body: Padding(
             padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
             child: SingleChildScrollView(
@@ -126,6 +129,24 @@ class ServiceReviewView extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  RoundedButton get _confirmButton {
+    if (viewModel.isEditable && !viewModel.editMode) {
+      return RoundedButton(
+        loading: viewModel.isLoading,
+        label: viewModel.l10n.serviceEditInputTitle,
+        flatBorderColor: AppColors.green,
+        onPressed: viewModel.enableEditMode,
+        flatTextColor: AppColors.green,
+        flatColor: AppColors.white,
+      );
+    }
+    return RoundedButton(
+      loading: viewModel.isLoading,
+      label: viewModel.l10n.continueButtonRegisterInputTitle,
+      onPressed: viewModel.registerService,
     );
   }
 }
