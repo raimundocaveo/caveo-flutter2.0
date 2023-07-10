@@ -123,7 +123,10 @@ class _MenuViewControllerState extends State<MenuViewController> {
         height: 232,
         title: l10n.wantToLeaveLabel,
         confirmButtonLabel: l10n.confirmInputTitle,
-        onTapConfirmButton: widget.viewModel.removeSession,
+        onTapConfirmButton: () {
+          context.read<AuthService>().logout();
+          widget.viewModel.removeSession();
+        },
         onTapCancelButton: () => Navigator.pop(context),
       );
     };

@@ -18,6 +18,7 @@ class DefaultNewScaffold extends StatelessWidget {
   final Widget? floatingActionButton;
   final FloatingActionButtonLocation? floatingActionButtonLocation;
   final VoidCallback? onTap;
+  final bool? autoResize;
 
   const DefaultNewScaffold({
     super.key,
@@ -30,6 +31,7 @@ class DefaultNewScaffold extends StatelessWidget {
     this.floatingActionButtonLocation,
     this.onTap,
     this.subtitle,
+    this.autoResize,
     required this.title,
     required this.body,
   });
@@ -37,7 +39,7 @@ class DefaultNewScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: autoResize ?? false,
       extendBodyBehindAppBar: extendBodyBehindAppBar ?? false,
       appBar: AppBar(
         backgroundColor: AppColors.transparent,

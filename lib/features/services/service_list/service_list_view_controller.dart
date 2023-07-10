@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/date_range.dart';
+import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../../../shared/screens/forms/servico/servico_review.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/utils/localize.dart';
 import '../di/service_factory.dart';
@@ -51,14 +51,14 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
     };
 
     widget.viewModel.onTapResumeService = (Servico service) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) {
-            return ServicoReview(servico: service, enableEdit: true);
-          },
-        ),
-      ).then((_) => widget.viewModel.loadContent());
+      final serviceArguments = EditableFormArgument<Servico>(value: service, isEditable: true);
+      Navigator.of(context)
+          .pushNamed(
+            ServiceFactory.serviceReviewRoute,
+            arguments: serviceArguments,
+          ).then((_) { 
+             widget.viewModel.loadContent();
+            });
     };
 
     widget.viewModel.onTapService = (DateRange dateRange) {

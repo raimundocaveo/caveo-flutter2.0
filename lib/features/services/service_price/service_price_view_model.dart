@@ -29,6 +29,6 @@ class ServicePriceViewModel extends ServicePriceProtocol {
       return;
     }
 
-    goToColorSelection?.call(_service);
+    goToColorSelection?.call(serviceArguments);
   }
 }

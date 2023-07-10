@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../models/editable_form_arguments.dart';
 import '../../../../shared/models/servico_model.dart';
-import '../../../../shared/screens/forms/servico/servico_review.dart';
 import '../../../../support/extensions/dialog_extension.dart';
 import '../../di/service_factory.dart';
 import 'monthly_services_view.dart';
@@ -59,15 +59,8 @@ class _MonthlyServices extends State<MonthlyServicesViewController> with TickerP
     };
 
     widget.viewModel.onTapServiceItem = (Servico service) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => ServicoReview(
-            servico: service,
-            enableEdit: true,
-          ),
-        ),
-      );
+      final serviceArguments = EditableFormArgument<Servico>(value: service, isEditable: true);
+      Navigator.of(context).pushNamed(ServiceFactory.serviceReviewRoute, arguments: serviceArguments);
     };
   }
 }

@@ -118,10 +118,16 @@ class MobileRouter {
 
       return ServiceFactory.insurance(service: service);
     },
-    ServiceFactory.selectColor: (context) {
-      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+    ServiceFactory.selectColorRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
 
       return ServiceFactory.selectColorMedicalDuty(service: service);
+    },
+
+    ServiceFactory.serviceReviewRoute: (context) {
+      final serviceArguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+
+      return ServiceFactory.serviceReview(service: serviceArguments);
     },
 
     // TAX
