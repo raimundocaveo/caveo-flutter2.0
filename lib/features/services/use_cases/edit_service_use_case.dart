@@ -30,11 +30,7 @@ class EditServiceUseCase extends EditServiceUseCaseProtocol {
     routes.editService(
       service: service,
       success: (_) {
-        try {
-          success?.call();
-        } on Error catch (error) {
-          failure?.call(error.asInternalError());
-        }
+        success?.call();
       },
       failure: (error) {
         failure?.call(error.asServerError());
