@@ -173,6 +173,7 @@ class MobileRouter {
       final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
 
       return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: arguments);
+      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: arguments);
     },
     InvoiceFactory.serviceListingRoute: (context) {
       final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
@@ -183,6 +184,7 @@ class MobileRouter {
     InvoiceFactory.invoiceAmountRoute: (context) {
       final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
 
+      return InvoiceFactory.invoiceAmount(arguments: arguments);
       return InvoiceFactory.invoiceAmount(arguments: arguments);
     },
 

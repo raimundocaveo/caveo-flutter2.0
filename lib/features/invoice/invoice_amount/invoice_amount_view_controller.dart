@@ -39,6 +39,10 @@ class _InvoiceAmountViewControllerState extends State<InvoiceAmountViewControlle
       Navigator.pop(context, invoice);
     };
 
+    widget.viewModel.onPopWithResult = (invoice) {
+      Navigator.pop(context, invoice);
+    };
+
     widget.viewModel.onTapNextStep = (invoice) {
       final arguments = EditableFormArgument<Invoice>(value: invoice, isEditable: false);
 
