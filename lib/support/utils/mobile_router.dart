@@ -164,9 +164,9 @@ class MobileRouter {
 
     //INVOICE
     InvoiceDateViewController.route: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
 
-      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: args);
+      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: arguments);
     },
     InvoiceFactory.serviceListingRoute: (context) {
       final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
@@ -175,9 +175,9 @@ class MobileRouter {
     },
 
     InvoiceFactory.invoiceAmountRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
 
-      return InvoiceFactory.invoiceAmount(invoice: invoice);
+      return InvoiceFactory.invoiceAmount(arguments: arguments);
     },
 
     InvoiceFactory.invoiceDescriptionRoute: (context) {

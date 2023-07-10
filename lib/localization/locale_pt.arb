@@ -246,12 +246,12 @@
   "textAnimationLoading3Title" : "Aguarde...",
   "textAnimationLoading4Title" : "Pode levar alguns minutos...",
 
-  "bankLabel" : "Banco",
-  "accountLabel" : "Conta",
-  "agencyLabel" : "Agência",
+  "bankLabel" : "BANCO",
+  "accountLabel" : "CONTA",
+  "agencyLabel" : "AG",
   "extractsTitle" : "Extratos",
   "balanceAvailableTitle": "Saldo disponível",
-  "lastTransactionsTitle": "Últimas Transações",
+  "lastTransactionsTitle": "ÚLTIMAS TRANSAÇÕES",
   "noTransactionMessage" : "Você ainda não possui movimentações!",
 
   "andConnective" : " e ",
@@ -645,6 +645,8 @@
   "bankDataUpdateInputTitle":"Atualizar",
   "bankDataRegisterInputTitle":"Registrar",
   "bankDataBankInputError":"Selecione um banco",
+
+  "invoiceStatusCopyInvoiceLabel" : "Copiar faturamento",
 
   "selectBankLabel": "Lista de bancos ({amount})",
   "@selectBankLabel": {

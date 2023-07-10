@@ -7,6 +7,7 @@ import 'invoice_amount_view.dart';
 
 abstract class InvoiceAmountProtocol extends InvoiceAmountViewModelProtocol {
   void Function(Invoice invoice)? onTapNextStep;
+  void Function(Invoice invoice)? onPopWithResult;
 
   void calculateAmount();
 }
@@ -34,6 +35,10 @@ class _InvoiceAmountViewControllerState extends State<InvoiceAmountViewControlle
   }
 
   void _bind() {
+    widget.viewModel.onPopWithResult = (invoice) {
+      Navigator.pop(context, invoice);
+    };
+
     widget.viewModel.onTapNextStep = (invoice) {
       final arguments = EditableFormArgument<Invoice>(value: invoice, isEditable: false);
 
