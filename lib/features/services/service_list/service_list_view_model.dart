@@ -70,7 +70,7 @@ class ServiceListViewModel extends ServiceListProtocol {
     _setIsLoading(true);
     getRecentServiceUseCase.execute(
       success: (services) {
-        _mostRecentService = services.first;
+        _mostRecentService = services.isEmpty ? null : services.first;
         _setIsLoading(false);
       },
       failure: (error) {
