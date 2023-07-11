@@ -115,6 +115,7 @@ class RegisterCompanyView extends StatelessWidget {
                         ),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddress,
+                          maxLength: 60,
                           errorText: viewModel.errorTextField,
                           initialText: l10n.registerPersonCompleteInfoAddressInputTitle,
                           initialValue: viewModel.address,
@@ -130,6 +131,7 @@ class RegisterCompanyView extends StatelessWidget {
                         ),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddressComplement,
+                          maxLength: 10,
                           initialText: l10n.registerPersonTypeComplementInputTitle,
                           initialValue: viewModel.addressComplement,
                           errorText: viewModel.errorTextField,
