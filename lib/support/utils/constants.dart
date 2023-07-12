@@ -168,6 +168,7 @@ class Constants {
   static const String icService6Hours = '$_svgImagesPath/ic_6_hours.svg';
   static const String icService12Hours = '$_svgImagesPath/ic_12_hours.svg';
   static const String icService24Hours = '$_svgImagesPath/ic_24_hours.svg';
+  static const String imgPendingInvoice = '$_imagesPath/png/pending_invoice.png';
 
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';

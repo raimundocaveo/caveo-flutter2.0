@@ -54,11 +54,12 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
       final serviceArguments = EditableFormArgument<Servico>(value: service, isEditable: true);
       Navigator.of(context)
           .pushNamed(
-            ServiceFactory.serviceReviewRoute,
-            arguments: serviceArguments,
-          ).then((_) { 
-             widget.viewModel.loadContent();
-            });
+        ServiceFactory.serviceReviewRoute,
+        arguments: serviceArguments,
+      )
+          .then((_) {
+        widget.viewModel.loadContent();
+      });
     };
 
     widget.viewModel.onTapService = (DateRange dateRange) {
