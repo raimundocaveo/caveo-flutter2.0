@@ -144,13 +144,30 @@ class RegisterCompanyView extends StatelessWidget {
                           initialValue: viewModel.financialContact,
                           hintText: l10n.registerPersonClientNameInputHint,
                         ),
-                        DefaultTextFormField(
-                            onChange: viewModel.updateFinancialEmail,
-                            errorText: viewModel.errorTextField,
-                            initialText: l10n.registerCompanyFinancialEmailInputTitle,
-                            initialValue: viewModel.financialEmail,
-                            hintText: l10n.registerPersonEmailInputHint,
-                            keyboardType: TextInputType.emailAddress),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Flexible(
+                              flex: 10,
+                              child: DefaultTextFormField(
+                                onChange: viewModel.updateFinancialEmail,
+                                errorText: viewModel.errorTextField,
+                                initialText: l10n.registerCompanyFinancialEmailInputTitle,
+                                initialValue: viewModel.financialEmail,
+                                hintText: l10n.registerPersonEmailInputHint,
+                                keyboardType: TextInputType.emailAddress,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () => {},
+                              child: Text(
+                                '+ Adicionar um email alternativo',
+                                style: AppFonts.golosTextBold(16, AppColors.baseBlue01),
+                              ),
+                            ),
+                            const Spacer(flex: 20),
+                          ],
+                        ),
                         DefaultTextFormField(
                           onChange: viewModel.updateFinancialPhone,
                           errorText: viewModel.errorTextField,
