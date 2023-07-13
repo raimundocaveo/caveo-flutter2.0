@@ -56,8 +56,7 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
           .pushNamed(
         ServiceFactory.serviceReviewRoute,
         arguments: serviceArguments,
-      )
-          .then((_) {
+      ).then((_) {
         widget.viewModel.loadContent();
       });
     };
