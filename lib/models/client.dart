@@ -7,6 +7,7 @@ class Client {
   String number;
   String documentNumber;
   String financialEmail;
+  List<String>? extraEmails;
   String financialPhone;
   String? description;
   final String? uf;
@@ -30,6 +31,7 @@ class Client {
     required this.number,
     required this.financialEmail,
     required this.financialPhone,
+    this.extraEmails,
     this.description,
     this.id,
     this.uf,
@@ -66,6 +68,7 @@ class Client {
         municipalIbgeCode = map['municipalIbgeCode'],
         financialName = map['financialName'],
         financialEmail = map['financialEmail'],
+        extraEmails = List<String>.from(map['extraEmails']?.map((email) => email as String) ?? []),
         financialPhone = map['financialPhone'];
 
   Map<String, dynamic> toMap() {
@@ -90,6 +93,7 @@ class Client {
       'municipalIbgeCode': municipalIbgeCode,
       'financialName': financialName,
       'financialEmail': financialEmail,
+      'extraEmails': extraEmails,
       'financialPhone': financialPhone,
     };
   }

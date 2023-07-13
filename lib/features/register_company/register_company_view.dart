@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../shared/components/detail_row.dart';
 import '../../support/components/default_new_scaffold.dart';
@@ -13,6 +14,7 @@ import '../../support/utils/mask_formatters.dart';
 
 abstract class RegisterCompanyViewModelProtocol with ChangeNotifier {
   PageController get pageController;
+  bool get hasSecondaryEmail;
 
   String get cnpjNumber;
   String get companyName;
@@ -21,6 +23,7 @@ abstract class RegisterCompanyViewModelProtocol with ChangeNotifier {
   String get addressNumber;
   String get financialContact;
   String get financialEmail;
+  String? get secondaryEmail;
   double get progress;
   String get continueOrFinalizeForm;
   String? get comercialName;
@@ -28,6 +31,7 @@ abstract class RegisterCompanyViewModelProtocol with ChangeNotifier {
   String? get addressComplement;
   String? get activityDescription;
   String? get errorTextField;
+  String? get secondTextFieldError;
 
   bool get isLoading;
 
@@ -35,9 +39,11 @@ abstract class RegisterCompanyViewModelProtocol with ChangeNotifier {
   void updateAddress(String address);
   void updateAddressNumber(String addressNumber);
   void updateFinancialEmail(String financialEmail);
+  void updateSecondaryEmail(String email);
   void updateFinancialPhone(String financialPhone);
   void updateFinancialContact(String financialContact);
   void updateAddressComplement(String addressComplement);
+  void toggleSecondaryEmail(bool isEnabled);
 
   void didTapNextQuestion();
   void didTapPreviousQuestion();
@@ -144,30 +150,7 @@ class RegisterCompanyView extends StatelessWidget {
                           initialValue: viewModel.financialContact,
                           hintText: l10n.registerPersonClientNameInputHint,
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Flexible(
-                              flex: 10,
-                              child: DefaultTextFormField(
-                                onChange: viewModel.updateFinancialEmail,
-                                errorText: viewModel.errorTextField,
-                                initialText: l10n.registerCompanyFinancialEmailInputTitle,
-                                initialValue: viewModel.financialEmail,
-                                hintText: l10n.registerPersonEmailInputHint,
-                                keyboardType: TextInputType.emailAddress,
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: () => {},
-                              child: Text(
-                                '+ Adicionar um email alternativo',
-                                style: AppFonts.golosTextBold(16, AppColors.baseBlue01),
-                              ),
-                            ),
-                            const Spacer(flex: 20),
-                          ],
-                        ),
+                        _buildEmailForm(l10n),
                         DefaultTextFormField(
                           onChange: viewModel.updateFinancialPhone,
                           errorText: viewModel.errorTextField,
@@ -197,12 +180,80 @@ class RegisterCompanyView extends StatelessWidget {
     );
   }
 
+  Widget _buildEmailForm(Localization l10n) {
+    if (viewModel.hasSecondaryEmail) {
+      return _multipleEmailsForm(l10n);
+    } else {
+      return _singleEmailForm(l10n);
+    }
+  }
+
   Widget _buildTextInfoWidget() {
     if (viewModel.isLoading) return const LoadingButtonPlaceholder();
 
     return Text(
       (viewModel.continueOrFinalizeForm),
       style: AppFonts.golosTextMedium(16, AppColors.white),
+    );
+  }
+
+  Widget _singleEmailForm(Localization l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Flexible(
+          child: DefaultTextFormField(
+            onChange: viewModel.updateFinancialEmail,
+            errorText: viewModel.errorTextField,
+            initialText: l10n.registerCompanyFinancialEmailInputTitle,
+            initialValue: viewModel.financialEmail,
+            hintText: l10n.registerPersonEmailInputHint,
+            keyboardType: TextInputType.emailAddress,
+          ),
+        ),
+        TextButton(
+          onPressed: () => {viewModel.toggleSecondaryEmail(true)},
+          child: Text(
+            '+ Adicionar um email alternativo',
+            style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
+          ),
+        ),
+        const Spacer(flex: 2),
+      ],
+    );
+  }
+
+  Widget _multipleEmailsForm(Localization l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        DefaultTextFormField(
+          onChange: viewModel.updateFinancialEmail,
+          errorText: viewModel.errorTextField,
+          initialText: l10n.registerCompanyFinancialEmailInputTitle,
+          initialValue: viewModel.financialEmail,
+          hintText: l10n.registerPersonEmailInputHint,
+          keyboardType: TextInputType.emailAddress,
+          fillSpace: false,
+        ),
+        DefaultTextFormField(
+          onChange: viewModel.updateSecondaryEmail,
+          errorText: viewModel.secondTextFieldError,
+          initialText: '',
+          initialValue: viewModel.secondaryEmail,
+          hintText: 'Email alternativo',
+          keyboardType: TextInputType.emailAddress,
+          fillSpace: false,
+        ),
+        TextButton(
+          onPressed: () => {viewModel.toggleSecondaryEmail(false)},
+          child: Text(
+            '- Remover um email alternativo',
+            style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
+          ),
+        ),
+        const Spacer(flex: 2),
+      ],
     );
   }
 }

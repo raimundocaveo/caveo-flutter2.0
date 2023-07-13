@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../extensions/string_validations.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 
 class DefaultTextFormField extends StatelessWidget {
-  final String initialText;
+  final String? initialText;
   final String hintText;
   final String? errorText;
   final String? initialValue;
@@ -13,6 +14,7 @@ class DefaultTextFormField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormaters;
   final Function(String) onChange;
   final TextInputType? keyboardType;
+  final bool fillSpace;
   const DefaultTextFormField({
     super.key,
     required this.initialText,
@@ -23,6 +25,7 @@ class DefaultTextFormField extends StatelessWidget {
     this.initialValue,
     this.keyboardType,
     this.maxLength,
+    this.fillSpace = true,
   });
 
   @override
@@ -31,11 +34,7 @@ class DefaultTextFormField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 20),
-        Text(
-          initialText,
-          style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
-        ),
-        const SizedBox(height: 36),
+        _headerWidget,
         Text(
           hintText,
           style: AppFonts.golosTextMedium(14, AppColors.greyHight.withOpacity(0.9)),
@@ -58,7 +57,20 @@ class DefaultTextFormField extends StatelessWidget {
             ),
           ),
         ),
-        const Spacer(),
+        fillSpace ? const Spacer() : const SizedBox.shrink(),
+      ],
+    );
+  }
+
+  Widget get _headerWidget {
+    if (initialText.isNullOrEmpty()) return const SizedBox.shrink();
+    return Column(
+      children: [
+        Text(
+          initialText ?? '',
+          style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
+        ),
+        const SizedBox(height: 36),
       ],
     );
   }
