@@ -198,9 +198,9 @@ class ServiceReviewView extends StatelessWidget {
         Expanded(
           child: RoundedButton(
             label: l10n.serviceNotRealizedInputTitle,
-            flatColor: const Color(0xFFDF5060),
-            flatBorderColor: const Color(0xFFDF5060),
-            flatTextColor: Colors.white,
+            flatColor: AppColors.lightRed,
+            flatBorderColor: AppColors.lightRed,
+            flatTextColor: AppColors.white,
             onPressed: () {
               viewModel.didtapChangeStatus(ServicoStatus.NAO_PRESTADO);
             },
