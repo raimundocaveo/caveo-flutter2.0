@@ -11,11 +11,13 @@ import 'edit_client_view_controller.dart';
 class EditClientViewModel extends EditClientProtocol {
   String _name = '';
   String _email = '';
+  String _secondaryEmail = '';
   String _phoneNumber = '';
   String? _descriptionField = '';
 
   String? _nameErrorText;
   String? _emailErrorText;
+  String? _secondaryEmailErrorText;
   String? _phoneNumberErrorText;
 
   bool _hasModifiedData = false;
@@ -43,6 +45,9 @@ class EditClientViewModel extends EditClientProtocol {
   String? get emailErrorText => _emailErrorText;
 
   @override
+  String? get secondaryEmailErrorText => _secondaryEmailErrorText;
+
+  @override
   String? get caracters {
     return _descriptionField?.length.toString();
   }
@@ -66,6 +71,11 @@ class EditClientViewModel extends EditClientProtocol {
     client.financialEmail = _email;
     client.financialPhone = _phoneNumber;
     client.description = _descriptionField;
+    if (_secondaryEmail.isNullOrEmpty()) {
+      client.extraEmails = [];
+    } else {
+      client.extraEmails = [_secondaryEmail];
+    }
 
     updateClient();
   }
@@ -108,6 +118,12 @@ class EditClientViewModel extends EditClientProtocol {
   }
 
   @override
+  void updateSecondaryEmail(String email) {
+    _secondaryEmail = email;
+    modifyData();
+  }
+
+  @override
   void updatePhone(String phone) {
     _phoneNumber = phone.replaceAll(RegExp('[-() ]*'), '');
     modifyData();
@@ -125,13 +141,25 @@ class EditClientViewModel extends EditClientProtocol {
 
   bool get _isNotAValidForm {
     _validateForm();
-    final validates = [_emailErrorText ?? '', _nameErrorText ?? '', _phoneNumberErrorText ?? ''];
+    final validates = [
+      _emailErrorText ?? '',
+      _secondaryEmailErrorText ?? '',
+      _nameErrorText ?? '',
+      _phoneNumberErrorText ?? ''
+    ];
 
     return validates.join().isNotEmpty;
   }
 
   String? _validateEmail() {
     final email = _email;
+
+    if (email.isEmpty) return l10n.informEmailMessage;
+    if (!email.isEmail) return l10n.invalidEmailInputError;
+  }
+
+  String? _validateSecondaryEmail() {
+    final email = _secondaryEmail;
 
     if (email.isEmpty) return l10n.informEmailMessage;
     if (!email.isEmail) return l10n.invalidEmailInputError;
@@ -153,6 +181,7 @@ class EditClientViewModel extends EditClientProtocol {
   void _validateForm() {
     _nameErrorText = _validateUserName();
     _emailErrorText = _validateEmail();
+    _secondaryEmailErrorText = _validateSecondaryEmail();
     _phoneNumberErrorText = _validatePhoneNumber();
     notifyListeners();
   }

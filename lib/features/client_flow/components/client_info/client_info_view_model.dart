@@ -49,6 +49,18 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
 
   @override
   String get showEmail => isEditable ? '' : _client.financialEmail;
+  @override
+  String get showSecondaryEmail {
+    final extraEmails = _client.extraEmails;
+    if (isEditable || extraEmails == null || extraEmails.isEmpty) return '';
+    return extraEmails.first;
+  }
+
+  @override
+  bool get hasSecondaryEmail {
+    final extraEmails = _client.extraEmails;
+    return extraEmails != null && extraEmails.isNotEmpty;
+  }
 
   @override
   String get showPhone => isEditable ? '' : _client.financialPhone.toPhoneNumber();
@@ -58,6 +70,13 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
 
   @override
   String get email => _client.financialEmail;
+
+  @override
+  String get secondaryEmail {
+    final extraEmails = _client.extraEmails;
+    if (extraEmails == null || extraEmails.isEmpty) return '';
+    return extraEmails.first;
+  }
 
   @override
   String get emailType => isLegalPerson ? l10n.businessEmailInputTitle : l10n.emailInputTitle;
