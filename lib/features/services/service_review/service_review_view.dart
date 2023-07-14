@@ -147,17 +147,12 @@ class ServiceReviewView extends StatelessWidget {
 
   Widget get _statusWidget {
     if (viewModel.statusLabel.isEmpty) return const SizedBox.shrink();
-    return Container(
-      decoration: BoxDecoration(
-        color: _statusColor,
-        borderRadius: const BorderRadius.all(Radius.circular(5)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Text(
-          viewModel.statusLabel,
-          style: AppFonts.golosTextMedium(16, AppColors.white),
-        ),
+
+    return Chip(
+      backgroundColor: _statusColor,
+      label: Text(
+        viewModel.statusLabel,
+        style: AppFonts.golosTextMedium(16, AppColors.white),
       ),
     );
   }
