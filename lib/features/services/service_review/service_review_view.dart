@@ -29,7 +29,7 @@ abstract class ServiceReviewViewModelProtocol with ChangeNotifier {
 
   void didTapChangeDate();
   void didTapChangeHospital();
-  void didtapChangeStatus(ServicoStatus status);
+  void didTapChangeStatus(ServicoStatus status);
   void didChangeDescription(String description);
   void didChangeObservations(String observations);
   void didChangePatient(String patient);
@@ -153,7 +153,7 @@ class ServiceReviewView extends StatelessWidget {
         borderRadius: const BorderRadius.all(Radius.circular(5)),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(5.0),
+        padding: const EdgeInsets.all(4),
         child: Text(
           viewModel.statusLabel,
           style: AppFonts.golosTextMedium(16, AppColors.white),
@@ -202,7 +202,7 @@ class ServiceReviewView extends StatelessWidget {
             flatBorderColor: AppColors.lightRed,
             flatTextColor: AppColors.white,
             onPressed: () {
-              viewModel.didtapChangeStatus(ServicoStatus.NAO_PRESTADO);
+              viewModel.didTapChangeStatus(ServicoStatus.NAO_PRESTADO);
             },
           ),
         ),
@@ -211,7 +211,7 @@ class ServiceReviewView extends StatelessWidget {
           child: RoundedButton(
             label: l10n.serviceRealizedInputTitle,
             onPressed: () {
-              viewModel.didtapChangeStatus(ServicoStatus.NAO_FATURADO);
+              viewModel.didTapChangeStatus(ServicoStatus.NAO_FATURADO);
             },
           ),
         ),

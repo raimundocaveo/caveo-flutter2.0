@@ -153,7 +153,7 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   }
 
   @override
-  void didtapChangeStatus(ServicoStatus status) {
+  void didTapChangeStatus(ServicoStatus status) {
     final changeStatus = onChangeStatus;
     if (changeStatus == null) return;
 
