@@ -194,6 +194,7 @@ class RegisterPersonView extends StatelessWidget {
           initialText: l10n.registerPersonEmailClientInputTitle,
           initialValue: viewModel.clientEmail,
           hintText: l10n.registerPersonEmailInputHint,
+          fillSpace: false,
         ),
         DefaultTextFormField(
           onChange: viewModel.updateClientSecondaryEmail,
