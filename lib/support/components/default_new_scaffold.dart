@@ -39,7 +39,7 @@ class DefaultNewScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: autoResize ?? false,
+      resizeToAvoidBottomInset: autoResize ?? true,
       extendBodyBehindAppBar: extendBodyBehindAppBar ?? false,
       appBar: AppBar(
         backgroundColor: AppColors.transparent,
