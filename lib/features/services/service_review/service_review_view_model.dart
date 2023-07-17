@@ -72,6 +72,24 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   String? get status => _service.status;
 
   @override
+  bool get hasInvoice {
+    return _service.status == ServicoStatus.FATURADO.name ||
+        _service.status == ServicoStatus.FATURAMENTO_SOLICITADO.name;
+  }
+
+  @override
+  String get statusLabel {
+    if (status == ServicoStatus.PREVISTO.name) return l10n.pending;
+    if (status == ServicoStatus.NAO_PRESTADO.name) return l10n.serviceNotRealizedLabel;
+    if (status == ServicoStatus.FATURAMENTO_SOLICITADO.name ||
+        status == ServicoStatus.NAO_FATURADO.name ||
+        status == ServicoStatus.FATURADO.name) {
+      return l10n.serviceRealizedLabel;
+    }
+    return '';
+  }
+
+  @override
   Future<void> didTapChangeDate() async {
     final datetime = await onTapEditDate?.call();
     _service.data = datetime?.toIso8601String();
@@ -134,6 +152,20 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
     notifyListeners();
   }
 
+  @override
+  void didTapChangeStatus(ServicoStatus status) {
+    final changeStatus = onChangeStatus;
+    if (changeStatus == null) return;
+
+    changeStatus(
+      status: status,
+      onConfirm: () {
+        _service.status = status.name;
+        _updateService();
+      },
+    );
+  }
+
   void _updateServiceHospital(Client hospital) {
     _service.cliente = hospital;
     notifyListeners();
@@ -146,6 +178,8 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
 
   void _createService() {
     _setLoading(true);
+    _insertEnterprise();
+    _handleSchedule();
     createServiceUseCase.execute(
       service: _service,
       success: () {
@@ -156,6 +190,18 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
       },
       onComplete: () => _setLoading(false),
     );
+  }
+
+  void _handleSchedule() {
+    final date = _service.data;
+    if (date == null) return;
+
+    final isScheduled = DateTime.now().isBefore(DateTime.parse(date));
+    if (isScheduled) _service.previsto = true;
+  }
+
+  void _insertEnterprise() {
+    _service.empresa = enterprise;
   }
 
   void _updateService() {
