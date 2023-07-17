@@ -16,11 +16,14 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
   String _addressComplement = '';
   String _clientName = '';
   String _clientEmail = '';
+  String? _clientSecondaryEmail;
   String _phoneNumber = '';
   String? _errorText;
+  String? _secondErrorText;
   bool _isFinalStep = false;
   bool? _isLoading;
   int _currentStep = 0;
+  bool _hasSecondaryEmail = false;
 
   final int _totalSteps = 8;
 
@@ -35,6 +38,12 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     required this.savePersonUseCase,
     required this.pageControllerPageView,
   });
+
+  @override
+  bool get hasSecondaryEmail => _hasSecondaryEmail;
+
+  @override
+  String? get secondTextFieldError => _secondErrorText;
 
   @override
   String? get errorTextField => _errorText;
@@ -56,6 +65,9 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
 
   @override
   String? get clientEmail => _clientEmail;
+
+  @override
+  String? get clientSecondaryEmail => _clientSecondaryEmail;
 
   @override
   String get addressNumber => _addressNumber;
@@ -105,6 +117,11 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
   @override
   void updateClientEmail(String clientEmail) {
     _clientEmail = clientEmail;
+  }
+
+  @override
+  void updateClientSecondaryEmail(String email) {
+    _clientSecondaryEmail = email;
   }
 
   @override
@@ -181,11 +198,29 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     return Future.value(false);
   }
 
+  @override
+  void toggleSecondaryEmail(bool isEnabled) {
+    _hasSecondaryEmail = isEnabled;
+    if (isEnabled) {
+      _clientSecondaryEmail = '';
+    } else {
+      _clientSecondaryEmail = null;
+    }
+    notifyListeners();
+  }
+
   void _nextStep({bool? isFinalStep}) {
-    if (_errorText != null) return;
+    if (_errorText != null || _secondErrorText != null) return;
     _currentStep++;
     pageControllerPageView.jumpToPage(_currentStep);
     _isFinalStep = isFinalStep ?? false;
+  }
+
+  List<String> get _getExtraEmails {
+    final email = _clientSecondaryEmail;
+    if (email == null) return [];
+
+    return [email];
   }
 
   void _getZipCode() {
@@ -216,6 +251,7 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
       number: _addressNumber,
       complement: _addressComplement,
       financialEmail: _clientEmail,
+      extraEmails: _getExtraEmails,
       financialPhone: _phoneNumber.removeSpecialCharacters,
     );
 
@@ -260,6 +296,19 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
       _errorText = l10n.registerPersonTypeValidEmailInputError;
     } else {
       _errorText = null;
+    }
+
+    final secondEmail = _clientSecondaryEmail;
+    if (secondEmail == null) {
+      _secondErrorText = null;
+      return;
+    }
+    if (secondEmail.isEmpty) {
+      _secondErrorText = l10n.registerCompanyFillEmailClientInputError;
+    } else if (!secondEmail.isEmail) {
+      _secondErrorText = l10n.registerCompanyTypeValidEmailInputError;
+    } else {
+      _secondErrorText = null;
     }
   }
 

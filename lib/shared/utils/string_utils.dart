@@ -2,6 +2,7 @@ class StringUtils {
   static String getInitials(String name) {
     if (name.isEmpty) return '';
     final splitName = name.split(' ');
+    if (splitName.length == 1) return '${splitName[0]}'.toUpperCase();
     if (splitName.length > 3) {
       return "${splitName[0][0]}${splitName[1][0]}".toUpperCase();
     }
