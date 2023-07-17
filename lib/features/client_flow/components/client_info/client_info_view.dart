@@ -111,7 +111,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
         Visibility(
           visible: viewModel.hasSecondaryEmail || viewModel.isEditable,
           child: DetailRow(
-            title: 'Email Alternativo',
+            title: l10n.clientSecondaryEmailLabel,
             body: viewModel.showSecondaryEmail,
             iconPath: Constants.icMailPath,
           ),

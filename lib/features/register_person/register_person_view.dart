@@ -167,16 +167,15 @@ class RegisterPersonView extends StatelessWidget {
           child: DefaultTextFormField(
             onChange: viewModel.updateClientEmail,
             errorText: viewModel.errorTextField,
-            initialText: l10n.registerCompanyFinancialEmailInputTitle,
+            initialText: l10n.registerPersonEmailClientInputTitle,
             initialValue: viewModel.clientEmail,
             hintText: l10n.registerPersonEmailInputHint,
-            keyboardType: TextInputType.emailAddress,
           ),
         ),
         TextButton(
           onPressed: () => {viewModel.toggleSecondaryEmail(true)},
           child: Text(
-            '+ Adicionar um email alternativo',
+            l10n.clientAddSecondaryEmailInputTitle,
             style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
           ),
         ),
@@ -192,25 +191,23 @@ class RegisterPersonView extends StatelessWidget {
         DefaultTextFormField(
           onChange: viewModel.updateClientEmail,
           errorText: viewModel.errorTextField,
-          initialText: l10n.registerCompanyFinancialEmailInputTitle,
+          initialText: l10n.registerPersonEmailClientInputTitle,
           initialValue: viewModel.clientEmail,
           hintText: l10n.registerPersonEmailInputHint,
-          keyboardType: TextInputType.emailAddress,
-          fillSpace: false,
         ),
         DefaultTextFormField(
           onChange: viewModel.updateClientSecondaryEmail,
           errorText: viewModel.secondTextFieldError,
           initialText: '',
           initialValue: viewModel.clientSecondaryEmail,
-          hintText: 'Email alternativo',
+          hintText: l10n.clientSecondaryEmailLabel,
           keyboardType: TextInputType.emailAddress,
           fillSpace: false,
         ),
         TextButton(
           onPressed: () => {viewModel.toggleSecondaryEmail(false)},
           child: Text(
-            '- Remover um email alternativo',
+            l10n.clientRemoveSecondaryEmailInputTitle,
             style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
           ),
         ),

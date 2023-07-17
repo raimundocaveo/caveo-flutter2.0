@@ -214,7 +214,7 @@ class RegisterCompanyView extends StatelessWidget {
         TextButton(
           onPressed: () => {viewModel.toggleSecondaryEmail(true)},
           child: Text(
-            '+ Adicionar um email alternativo',
+            l10n.clientAddSecondaryEmailInputTitle,
             style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
           ),
         ),
@@ -241,14 +241,14 @@ class RegisterCompanyView extends StatelessWidget {
           errorText: viewModel.secondTextFieldError,
           initialText: '',
           initialValue: viewModel.secondaryEmail,
-          hintText: 'Email alternativo',
+          hintText: l10n.clientSecondaryEmailLabel,
           keyboardType: TextInputType.emailAddress,
           fillSpace: false,
         ),
         TextButton(
           onPressed: () => {viewModel.toggleSecondaryEmail(false)},
           child: Text(
-            '- Remover um email alternativo',
+            l10n.clientAddSecondaryEmailInputTitle,
             style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
           ),
         ),
