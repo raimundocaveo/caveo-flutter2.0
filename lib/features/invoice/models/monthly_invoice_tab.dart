@@ -13,7 +13,8 @@ class MonthlyInvoiceTab {
       MonthlyInvoiceTab(name: l10n.invoiceTabAllTitle),
       MonthlyInvoiceTab(name: l10n.invoiceTabRequestedTitle, status: InvoiceStatus.billingRequested),
       MonthlyInvoiceTab(name: l10n.invoiceTabSuccessTitle, status: InvoiceStatus.billed),
-      MonthlyInvoiceTab(name: l10n.invoiceTabErrorTitle, status: InvoiceStatus.error),
+      //TODO:Comentamos essa tab pois não tratamos essa situação, mas caso solicitem iremos reativar
+      //MonthlyInvoiceTab(name: l10n.invoiceTabErrorTitle, status: InvoiceStatus.error),
       MonthlyInvoiceTab(name: l10n.invoiceTabCanceledTitle, status: InvoiceStatus.canceled),
     ];
   }

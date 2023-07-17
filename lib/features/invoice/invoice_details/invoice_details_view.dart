@@ -21,6 +21,7 @@ abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
   String get issueDate;
   String get billingDate;
   String get invoiceDescription;
+  String get submitInvoice;
   bool get isLoadingButton;
   bool get isBillingStatus;
   bool get isNotBillingStatus;
@@ -183,10 +184,9 @@ class InvoiceDetailsView extends StatelessWidget {
   Widget _selectActionButtonWidget(Localization l10n) {
     if (viewModel.isNotBillingStatus || viewModel.isDuplicate) {
       return RoundedButton(
-        flatColor: AppColors.green,
         loading: viewModel.isLoadingButton,
         disabled: viewModel.isLoadingButton,
-        label: l10n.invoiceDetailsBillInputTitle,
+        label: viewModel.submitInvoice,
         onPressed: viewModel.didTapCreateInvoice,
       );
     }

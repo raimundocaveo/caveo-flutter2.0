@@ -92,9 +92,9 @@
   "notBilledLabel": "Não Faturados",
   "legalPersonLabel" : "Pessoa Jurídica",
   "naturalPersonLabel" : "Pessoa Física",
-  "billedLabel": "Faturados",
+  "billedLabel": "Emitidas",
   "whatsAppLabel": "WhatsApp",
-  "requestedLabel": "Solicitados",
+  "requestedLabel": "Solicitadas",
   "monthClosureTotalPayableLabel" : "Total a pagar",
   "monthClosureTotalReceivableLabel" : "Total a receber",
   "yearTaxesNoTributesLabel":"Sem tributos",
@@ -176,7 +176,7 @@
   "invoiceEmptyListMessage":"Parece que você ainda não registrou nenhuma nota fiscal. Cadastre alguma nota para começar.",
 
   "cancelRequestLabel" : "Cancelar Solicitação", 
-  "totalBillingLabel" : "Faturados",
+  "totalBillingLabel" : "Emitidas",
   "dutyLabel" : "Plantão",
   "descriptionLabel" : "Descrição",
   "clientFlowDefaultObservationFieldLabel" : "Campo de observação padrão",
@@ -312,7 +312,7 @@
   "homeViewReportLabel" : "Relatório",
   "homeViewHelloLabel": "Olá, {username}",
   "homeViewPeriodChartLabel": "Período",
-  "homeViewTotalInvoiceChartLabel":"Faturamento total",
+  "homeViewTotalInvoiceChartLabel":"Total de Notas Fiscais emitidas",
   "@homeViewHelloLabel": {
   "placeholders": {      
     "username": {}
@@ -553,11 +553,11 @@
   "registerCompanyAddressNumberInputError":"Preencha o número do endereço",
   "registerCompanyFinancialContactInputError":"Informe o nome de um contato financeiro",
   
-  "invoiceTabAllTitle": "Todos",
-  "invoiceTabRequestedTitle": "Solicitado",
-  "invoiceTabSuccessTitle": "Emitida",
+  "invoiceTabAllTitle": "Todas",
+  "invoiceTabRequestedTitle": "Solicitadas",
+  "invoiceTabSuccessTitle": "Emitidas",
   "invoiceTabErrorTitle": "Erro na emissão",
-  "invoiceTabCanceledTitle": "Cancelado",
+  "invoiceTabCanceledTitle": "Canceladas",
   "emptyInvoiceListLabel": "Nenhuma nota fiscal encontrada",
     
   "registerCompanyRegisterInputTitle":"Cadastre seu cliente, clínica ou hospital",
@@ -566,7 +566,7 @@
   "registerCompanyActivityTitle":"Atividade",
   "registerCompanyAddressTitle":"Endereço",
 
-  "invoiceDetailsConfirmBillingLabel" : "Confirmar faturamento",
+  "invoiceDetailsConfirmBillingLabel" : "Criar Nota Fiscal",
   "invoiceDetailsQuestionAboutCancellationLabel" : "Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em contato com o nosso suporte.",
   "invoiceDetailsConfirmInputTitle" : "Confirmar",
   "invoiceDetailsAttentionLabel" : "Atenção",
@@ -575,7 +575,7 @@
   "invoiceDetailsInvoiceCancelLabel" :"Cancelar Nota Fiscal",
   "invoiceDetailsIWantInputTitle" : "Sim, desejo",
   "invoiceDetailsIDontWantInputTitle" :"Não quero",
-  "alertInvoiceDetatilsSuccessBillingMessage" : "Fatura criada com sucess.",
+  "alertInvoiceDetatilsSuccessBillingMessage" : "Nota fiscal criada com sucesso",
   "invoiceDetailsFinancialInfoLabel" : "Contato financeiro",
   "invoiceDetailsSelectedServicesLabel" : "Serviços selecionados",
   "invoiceDetailsInvoiceLabel" : "Detalhes da Nota Fiscal",
@@ -585,7 +585,8 @@
   "invoiceDetailsBillingDateLabel" : "Data de emissão",
   "invoiceDetailsDescriptionLabel" : "Descrição",
   "invoiceDetailsCancelSolicitationInputTitle" : "Cancelar solicitação",
-  "invoiceDetailsBillInputTitle" : "Emitir nota fiscal",
+  "invoiceDetailsBillInputTitle" : "Emitir Nota Fiscal",
+  "invoiceDetailsScheduleInputTitle" : "Agendar Nota Fiscal",
   "invoiceDetailsDuplicateInputTitle" : "Duplicar nota fiscal",
 
   "invoiceStatusBilledLabel" : "Emitida", 
@@ -650,7 +651,7 @@
   "bankDataRegisterInputTitle":"Registrar",
   "bankDataBankInputError":"Selecione um banco",
 
-  "invoiceStatusCopyInvoiceLabel" : "Copiar faturamento",
+  "invoiceStatusCopyInvoiceLabel" : "Copiar Nota Fiscal",
 
   "selectBankLabel": "Lista de bancos ({amount})",
   "@selectBankLabel": {
