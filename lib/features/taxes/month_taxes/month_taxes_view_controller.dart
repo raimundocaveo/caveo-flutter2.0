@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+
+import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
+import '../../subscription/subscription_view_controller.dart';
+import '../taxes_factory.dart';
+import 'month_taxes_view.dart';
+
+abstract class MonthTaxesProtocol extends MonthTaxesViewModelProtocol {
+  DateTime get month;
+  void Function(String id)? onTapTax;
+  void Function()? onTapSaveStatusUpdate;
+  void Function(DateTime month)? onTapMonthSelector;
+  void Function(String error)? onFailureGetMonthTaxes;
+  void Function(String error)? onFailureUpdateTaxesStatus;
+  void Function(bool isSubscriptionActive)? verifySubscription;
+  void getMonthTaxes();
+  void updateTaxesStatus();
+  void updateMonth(DateTime month);
+}
+
+class MonthTaxesViewController<ViewModel extends MonthTaxesProtocol> extends StatefulWidget {
+  final ViewModel viewModel;
+  static const String route = '/month_taxes';
+
+  const MonthTaxesViewController({super.key, required this.viewModel});
+
+  @override
+  State<MonthTaxesViewController> createState() => _MonthTaxesViewControllerState();
+}
+
+class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
+  bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _bind();
+    widget.viewModel.getMonthTaxes();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoading) return const LoadingPlaceholder();
+
+    return MonthTaxesView(viewModel: widget.viewModel);
+  }
+
+  void _bind() {
+    widget.viewModel.onTapTax = (id) {
+      Navigator.pushNamed(context, TaxDetailsViewController.route, arguments: id).then((haveChanged) {
+        // if (haveChanged) widget.viewModel.getMonthTaxes();
+        widget.viewModel.getMonthTaxes();
+      });
+    };
+
+    widget.viewModel.onTapMonthSelector = (month) {
+      Navigator.pushNamed(context, YearTaxesViewController.route, arguments: month).then((month) {
+        if (month != null) widget.viewModel.updateMonth(month as DateTime);
+      });
+    };
+
+    widget.viewModel.onFailureGetMonthTaxes = (error) {
+      final l10n = Localize.instance.l10n;
+
+      if (mounted) setState(() => _isLoading = false);
+
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.alertTryAgainLaterTitle,
+      );
+    };
+
+    widget.viewModel.onFailureUpdateTaxesStatus = (error) {
+      final l10n = Localize.instance.l10n;
+
+      if (mounted) setState(() => _isLoading = false);
+
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.alertTryAgainLaterTitle,
+      );
+    };
+
+    widget.viewModel.onTapSaveStatusUpdate = () {
+      final l10n = Localize.instance.l10n;
+
+      showDefaultBottomSheet(
+        iconPath: Constants.imgPaymentPath,
+        title: l10n.confirmPayments,
+        message: l10n.afterMarkingAPaymentYouCannotUndo,
+        onTapConfirmButton: _confirmStatusUpdate,
+        onTapCancelButton: _cancelStatusUpdate,
+      );
+    };
+
+    widget.viewModel.verifySubscription = (isSubscriptionActive) {
+      final predicate = ModalRoute.withName('/');
+      Navigator.pushNamedAndRemoveUntil(context, SubscriptionViewController.route, predicate);
+    };
+  }
+
+  void _cancelStatusUpdate() {
+    Navigator.pop(context);
+    widget.viewModel.didTapUpdateStatus();
+  }
+
+  void _confirmStatusUpdate() {
+    Navigator.pop(context);
+    widget.viewModel.updateTaxesStatus();
+  }
+}

@@ -1,30 +1,46 @@
 import 'package:flutter/material.dart';
 
-import '../utils/app_text_styles.dart';
+import '../../support/styles/app_fonts.dart';
+import '../../support/utils/svg_viewer.dart';
 
 class DetailRow extends StatelessWidget {
-  final IconData icon;
+  final String iconPath;
   final String title;
   final String body;
-  final Widget trailing;
-  const DetailRow({this.icon, @required this.title, @required this.body, this.trailing});
+  final int? maxLines;
+  final Widget? trailing;
+
+  const DetailRow({
+    super.key,
+    required this.iconPath,
+    required this.title,
+    required this.body,
+    this.maxLines,
+    this.trailing,
+  });
 
   Widget get _subtitleWidget {
-    if (body == null) return Container();
-
-    return Text(body, style: TextStyles.label6sp);
+    return Text(
+      body,
+      maxLines: maxLines,
+      style: AppFonts.golosTextRegular(12, Colors.grey),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      horizontalTitleGap: 0,
       leading: Padding(
-        child: Icon(icon, size: 30),
-        padding: const EdgeInsets.only(top: 6),
+        padding: const EdgeInsets.only(top: 8),
+        child: SvgViewer(assetPath: iconPath),
       ),
-      title: Text(
-        title,
-        style: TextStyles.poppinsSemiBoldDark14,
+      title: Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Text(
+          title,
+          style: AppFonts.golosTextMedium(14, Colors.black),
+        ),
       ),
       subtitle: _subtitleWidget,
       trailing: trailing,

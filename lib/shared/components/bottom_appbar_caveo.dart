@@ -1,19 +1,26 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/colors/application_colors.dart';
+import '../../features/monthly_report/monthly_report_factory.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
+import '../../support/styles/application_colors.dart';
+import '../../support/utils/event_trigger.dart';
+import '../../support/utils/subscription_manage.dart';
 import '../icons/caveo_icons_icons.dart';
-import '../utils/app_text_styles.dart';
+import '../screens/forms/empresa/empresa_form.dart';
+import '../utils/check_function.dart';
 
 class BottomAppBarCaveo extends StatelessWidget {
   final bool setMain;
-  const BottomAppBarCaveo({Key key, this.setMain}) : super(key: key);
+
+  const BottomAppBarCaveo({super.key, required this.setMain});
 
   @override
   Widget build(BuildContext context) {
     return BottomAppBar(
       elevation: 0,
       color: ApplicationColors.backgroundAppBarDefault,
-      child: Container(
+      child: SizedBox(
         height: 72.0,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -40,7 +47,7 @@ class BottomAppBarCaveo extends StatelessWidget {
                         child: Text(
                           'Início',
                           textAlign: TextAlign.center,
-                          style: TextStyles.labelBottomBar,
+                          style: AppFonts.golosTextRegular(13, AppColors.blueGrey),
                         ))
                   ],
                 ),
@@ -49,53 +56,45 @@ class BottomAppBarCaveo extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 12.0),
               child: Text(
-                'Cadastrar',
+                'Atalho',
                 textAlign: TextAlign.center,
-                style: TextStyles.labelBottomBar,
+                style: AppFonts.golosTextRegular(13, AppColors.blueGrey),
               ),
             ),
-            InkWell(
-              onTap: () => _showToast(context),
-              child: MaterialButton(
-                disabledTextColor: Colors.black12,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 12.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      const Icon(CaveoIcons.charts),
-                      Container(
-                        padding: const EdgeInsets.only(top: 8.0),
-                        width: 64.0,
-                        child: Text(
-                          'Relatórios',
-                          style: TextStyles.labelBottomBarDisable,
-                          textAlign: TextAlign.center,
-                        ),
-                      )
-                    ],
-                  ),
+            MaterialButton(
+              onPressed: () async {
+                await EventTrigger.triggerEvent(event: Event.visualizou_balanco_mensal);
+                SubscriptionManage.stepPage(context);
+                final checkHasCompany = await CheckFunctions.checkHasCompany(context);
+
+                if (checkHasCompany) {
+                  await Navigator.pushNamed(context, MonthlyReportFactory.monthlyReportRoute);
+                } else {
+                  await Navigator.push(context, MaterialPageRoute(builder: (context) => const CompanyForm()));
+                }
+              },
+              disabledTextColor: Colors.black12,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 12.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    const Icon(CaveoIcons.charts, color: Color(0xff78839C)),
+                    Container(
+                      padding: const EdgeInsets.only(top: 8.0),
+                      width: 64.0,
+                      child: Text(
+                        'Relatórios',
+                        style: AppFonts.golosTextRegular(13, AppColors.blueGrey),
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  ],
                 ),
               ),
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  void _showToast(BuildContext context) {
-    final scaffold = ScaffoldMessenger.of(context);
-    scaffold.showSnackBar(
-      SnackBar(
-        content: Text(
-          'Esta funcionalidade está sendo desenvolvida.',
-          style: TextStyles.subtitleLight,
-          textAlign: TextAlign.center,
-        ),
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xef474a51),
-        duration: const Duration(seconds: 2),
       ),
     );
   }

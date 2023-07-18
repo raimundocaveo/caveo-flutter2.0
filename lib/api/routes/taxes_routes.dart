@@ -1,0 +1,122 @@
+import '../setup/api_provider.dart';
+import '../setup/endpoint.dart';
+
+abstract class TaxesRoutesProtocol {
+  void getTaxesByYear({required String year, Success? success, Failure? failure});
+  void reissueTaxBillTicket({required int taxId, Success? success, Failure? failure});
+  void updateTaxesStatus({required List<int> taxesIds, Success? success, Failure? failure});
+  void getTaxesByMonth({required String year, required String month, Success? success, Failure? failure});
+  void getTaxesById({required String id, Success? success, Failure? failure});
+  void putLetsBank({required String id, Success? success, Failure? failure});
+  void codeVerification({required String id, required String code, Success? success, Failure? failure});
+  void getMonthClosure({required String id, Success? success, Failure? failure});
+  void payAllTaxes({required String id, Success? success, Failure? failure});
+}
+
+class TaxesRoutes extends TaxesRoutesProtocol {
+  final ApiProvider _provider = ApiProvider();
+
+  @override
+  void getTaxesByYear({required String year, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v2',
+      path: '/tributos/anual',
+      queryParameters: {'year': year},
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void reissueTaxBillTicket({required int taxId, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.post,
+      version: 'v2',
+      path: '/tributos/segunda-via/$taxId',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void updateTaxesStatus({required List<int> taxesIds, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.put,
+      version: 'v2',
+      path: '/tributos/atualizar-status',
+      data: {'taxesIds': taxesIds},
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getTaxesByMonth({required String year, required String month, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v2',
+      path: '/tributos/mensal',
+      queryParameters: {'year': year, 'month': month},
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getTaxesById({required String id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v2',
+      path: '/tributos/$id',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void putLetsBank({required String id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.put,
+      version: 'v2',
+      path: '/tributos/pagar-letsbank/$id',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void codeVerification({required String id, required String code, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.patch,
+      version: 'v2',
+      path: '/tributos/omie-sms-code/$id',
+      data: {'omieSmsCode': code},
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getMonthClosure({required String id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v2',
+      path: '/tributos/fechamento-mes/$id',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void payAllTaxes({required String id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.post,
+      version: 'v2',
+      path: '/tributos/fechamento-mes/pagar',
+      data: {'enterpriseId': id},
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+}

@@ -1,0 +1,12 @@
+<svg id="icon_abertura_da_empresa" data-name="icon_abertura da empresa" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+  <g id="Layer_1" transform="translate(0.947 0.558)">
+    <g id="Grupo_1683" data-name="Grupo 1683" transform="translate(1 1.585)">
+      <path id="Caminho_15955" data-name="Caminho 15955" d="M20.436,19.958V9.344a1.451,1.451,0,0,0-1.45-1.45H15.074V3.027a1.52,1.52,0,0,0-.643-1.2,1.524,1.524,0,0,0-1.358-.136L3.238,5.736a1.444,1.444,0,0,0-.9,1.34V19.958H1.67a.67.67,0,1,0,0,1.34H20.436a.67.67,0,0,0,0-1.34ZM3.681,7.077a.109.109,0,0,1,.068-.1l9.835-4.049a.1.1,0,0,1,.1.01.1.1,0,0,1,.048.09V19.958H3.681ZM15.074,19.958V9.235h3.912a.109.109,0,0,1,.109.109V19.958Z" transform="translate(-1 -1.585)" fill="#fff"/>
+      <path id="Caminho_15956" data-name="Caminho 15956" d="M13.021,24H9.67a.67.67,0,0,0,0,1.34h3.351a.67.67,0,0,0,0-1.34Z" transform="translate(-3.638 -8.978)" fill="#fff"/>
+      <path id="Caminho_15957" data-name="Caminho 15957" d="M13.021,20H9.67a.67.67,0,0,0,0,1.34h3.351a.67.67,0,0,0,0-1.34Z" transform="translate(-3.638 -7.658)" fill="#fff"/>
+      <path id="Caminho_15958" data-name="Caminho 15958" d="M13.021,16H9.67a.67.67,0,1,0,0,1.34h3.351a.67.67,0,0,0,0-1.34Z" transform="translate(-3.638 -6.339)" fill="#fff"/>
+      <path id="Caminho_15959" data-name="Caminho 15959" d="M13.021,12H9.67a.67.67,0,1,0,0,1.34h3.351a.67.67,0,0,0,0-1.34Z" transform="translate(-3.638 -5.02)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

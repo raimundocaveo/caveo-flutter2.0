@@ -1,20 +1,28 @@
-import 'package:caveo/shared/components/card_button.dart';
-import 'package:caveo/shared/icons/caveo_icons_icons.dart';
-import 'package:caveo/shared/models/servico_model.dart';
 import 'package:flutter/material.dart';
+
+import '../../../support/extensions/double_formatter.dart';
+import '../icons/caveo_icons_icons.dart';
+import '../models/servico_model.dart';
+import 'card_button.dart';
 
 class ServicoCheckboxButton extends StatefulWidget {
   final Servico servico;
   final bool checked;
   final Function(bool, Servico) onPressed;
-  const ServicoCheckboxButton({this.servico, this.checked = false, this.onPressed});
+
+  const ServicoCheckboxButton({
+    super.key,
+    required this.servico,
+    this.checked = false,
+    required this.onPressed,
+  });
 
   @override
   _ServicoCheckboxButtonState createState() => _ServicoCheckboxButtonState();
 }
 
 class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
-  bool isChecked;
+  bool isChecked = true;
 
   @override
   void initState() {
@@ -24,38 +32,44 @@ class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
 
   String _buildSubtitelString() {
     final subtitle = [
-      if (widget.servico.descricao != null) widget.servico.descricao,
-      if (widget.servico.observacoes != null) widget.servico.observacoes,
-      if (widget.servico.tipo.descricao != null) widget.servico.tipo.descricao,
+      if (widget.servico.descricao?.isNotEmpty ?? false) widget.servico.descricao,
+      if (widget.servico.observacoes?.isNotEmpty ?? false) widget.servico.observacoes,
+      if (widget.servico.tipo?.description?.isNotEmpty ?? false) widget.servico.tipo!.description,
     ].where((element) => element != null).join(' - ');
     return subtitle.toString();
   }
 
-  void _verifyDateForSelect(){
-    if (DateTime.now().isAfter(DateTime.parse(widget.servico.data))) {
+  void _verifyDateForSelect() {
+    if (DateTime.now().isAfter(DateTime.parse(widget.servico.data!))) {
       setState(() {
         isChecked = !isChecked;
       });
     }
 
-    if (widget.onPressed != null) {
-      widget.onPressed(isChecked, widget.servico);
-    }
+    widget.onPressed(isChecked, widget.servico);
   }
 
   @override
   Widget build(BuildContext context) {
     return CardButton(
       borderless: true,
-      trailing: Container(),
-      iconDecoration: BoxDecoration(),
+      trailing: _hasServiceValue,
+      iconDecoration: const BoxDecoration(),
       icon: Icon(
-        isChecked ? CaveoIcons.checked : CaveoIcons.check_empty,
+        isChecked ? CaveoIcons.checked : CaveoIcons.checkEmpty,
         color: Theme.of(context).colorScheme.secondary,
       ),
       labelText: widget.servico.dataFormatada,
       subtitleText: _buildSubtitelString(),
-      onPressed: () =>  _verifyDateForSelect(),
+      onPressed: () => _verifyDateForSelect(),
     );
+  }
+
+  Widget get _hasServiceValue {
+    final serviceAmount = widget.servico.valorServico;
+
+    if (serviceAmount == 0) return Container();
+
+    return Text(serviceAmount?.toMoney() ?? '');
   }
 }

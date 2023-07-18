@@ -1,0 +1,15 @@
+<svg id="icon_emissão_de_certificado_digital_PF" data-name="icon_emissão de certificado digital PF" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+  <g id="icon_vencimento">
+    <g id="Grupo_1689" data-name="Grupo 1689">
+      <path id="Caminho_8338-2" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+      <g id="surface1" transform="translate(2.457 1.142)">
+        <path id="Caminho_16054" data-name="Caminho 16054" d="M2.545,5.09V19.808a.636.636,0,0,0,.636.636h7.635v.636a.636.636,0,0,0,.989.529l1.556-1.037,1.556,1.037a.636.636,0,0,0,.989-.529v-.636h2.545a.636.636,0,0,0,.636-.636V2.545A2.548,2.548,0,0,0,16.542,0h-14a2.545,2.545,0,1,0,0,5.09ZM13.361,16.542a1.909,1.909,0,1,1,1.909-1.909A1.911,1.911,0,0,1,13.361,16.542Zm1.272,3.35-.92-.613a.636.636,0,0,0-.706,0l-.92.613V17.548a3.172,3.172,0,0,0,2.545,0ZM16.542,1.272a1.274,1.274,0,0,1,1.272,1.272V19.172H15.906V16.54a3.181,3.181,0,1,0-5.09,0v2.632h-7V5.09h12.9a.636.636,0,1,0,0-1.272h-.176a1.272,1.272,0,0,1,0-2.545Zm-14,0H14.338a2.542,2.542,0,0,0,0,2.545H2.545a1.273,1.273,0,0,1,0-2.545Zm0,0" fill="#2151c1"/>
+        <path id="Caminho_16055" data-name="Caminho 16055" d="M130.816,150h-10.18a.636.636,0,1,0,0,1.272h10.18a.636.636,0,1,0,0-1.272Zm0,0" transform="translate(-114.91 -143.638)" fill="#2151c1"/>
+        <path id="Caminho_16056" data-name="Caminho 16056" d="M130.816,210h-10.18a.636.636,0,0,0,0,1.272h10.18a.636.636,0,0,0,0-1.272Zm0,0" transform="translate(-114.91 -201.093)" fill="#2151c1"/>
+        <path id="Caminho_16057" data-name="Caminho 16057" d="M123.181,270h-2.545a.636.636,0,1,0,0,1.272h2.545a.636.636,0,1,0,0-1.272Zm0,0" transform="translate(-114.91 -258.548)" fill="#2151c1"/>
+        <path id="Caminho_16058" data-name="Caminho 16058" d="M123.181,330h-2.545a.636.636,0,0,0,0,1.272h2.545a.636.636,0,0,0,0-1.272Zm0,0" transform="translate(-114.91 -316.003)" fill="#2151c1"/>
+      </g>
+    </g>
+  </g>
+</svg>

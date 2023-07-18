@@ -1,6 +1,7 @@
-import 'package:caveo/shared/repositories/query_parameters.dart';
 import 'package:flutter/foundation.dart';
-import 'package:caveo/shared/utils/datetime_util.dart';
+
+import '../repositories/query_parameters.dart';
+import '../utils/datetime_util.dart';
 
 class AnalyticsFilterProvider extends ChangeNotifier {
   DateTime _start = DateTime.now();
@@ -14,7 +15,7 @@ class AnalyticsFilterProvider extends ChangeNotifier {
     return _end;
   }
 
-  change({DateTime start, DateTime end}) {
+  change({DateTime? start, DateTime? end}) {
     _start = start ?? _start;
     _end = end ?? _end;
     notifyListeners();
@@ -26,11 +27,11 @@ class AnalyticsFilterProvider extends ChangeNotifier {
   }
 
   QueryParameters toQueryParameters() {
-    Map<String, dynamic> paramsMap = {};
+    var paramsMap = <String, dynamic>{};
 
-    if(_start != null) paramsMap['start'] = _start.toIsoDateString();
-    if(_end != null) paramsMap['end'] = _end.toIsoDateString();
-    
+    paramsMap['start'] = _start.toIsoDateString();
+    paramsMap['end'] = _end.toIsoDateString();
+
     return QueryParameters(params: paramsMap);
   }
 }

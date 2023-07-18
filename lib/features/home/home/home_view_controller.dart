@@ -1,0 +1,164 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../shared/models/myself_model.dart';
+import '../../../shared/screens/forms/empresa/empresa_form.dart';
+import '../../../shared/services/auth_service.dart';
+import '../../../support/components/privacy_policy.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
+import '../../../support/utils/localize.dart';
+import '../../../support/utils/push_notification.dart';
+import '../../extract/extract_factory.dart';
+import '../../invoice/invoice_factory.dart';
+import '../../menu/menu_factory.dart';
+import '../../month_closure/month_closure_factory.dart';
+import '../../monthly_report/monthly_report_factory.dart';
+import '../../onboarding/onboarding_factory.dart';
+import '../../renewal_subscription/renewal_subscription_factory.dart';
+import '../../services/di/service_factory.dart';
+import '../../taxes/month_taxes/month_taxes_view_controller.dart';
+import 'home_view.dart';
+
+abstract class HomeProtocol extends HomeViewModelProtocol {
+  void Function()? onTapMenu;
+  void Function()? onTapTaxes;
+  void Function()? onTapServices;
+  void Function()? onTapInvoices;
+  void Function()? showTermsOfUse;
+  void Function()? onTapDataPicker;
+  void Function()? onTapMonthClosure;
+  void Function()? onTapBankStatement;
+  void Function()? onTapMonthlyReport;
+  void Function()? onSuccessGetProfile;
+  void Function()? onTapCompanyRegister;
+  void Function()? showSubscriptionModal;
+  void Function(Myself? profile)? showDocumentCollector;
+
+  void loadContent();
+  void updateDate(DateTime startDate, DateTime endDate);
+}
+
+class HomeViewController extends StatefulWidget {
+  final HomeProtocol viewModel;
+
+  const HomeViewController({required this.viewModel, super.key});
+
+  @override
+  State<HomeViewController> createState() => _HomeViewControllerState();
+}
+
+class _HomeViewControllerState extends State<HomeViewController> {
+  @override
+  void initState() {
+    super.initState();
+    EventTrigger.triggerEvent(event: Event.inicio);
+    _initializeFirebaseMessaging();
+    _bind();
+    widget.viewModel.loadContent();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return HomeView(viewModel: widget.viewModel);
+  }
+
+  void _bind() {
+    final l10n = Localize.instance.l10n;
+
+    widget.viewModel.onTapMenu = () {
+      Navigator.pushNamed(context, MenuFactory.menuRoute);
+    };
+
+    widget.viewModel.onTapMonthClosure = () {
+      Navigator.pushNamed(context, MonthClosureFactory.route);
+    };
+
+    widget.viewModel.onTapBankStatement = () {
+      Navigator.pushNamed(context, ExtractFactory.route);
+    };
+
+    widget.viewModel.onTapServices = () {
+      Navigator.pushNamed(context, ServiceFactory.serviceListRoute);
+    };
+
+    widget.viewModel.onTapInvoices = () {
+      Navigator.pushNamed(context, InvoiceFactory.invoiceListRoute);
+    };
+
+    widget.viewModel.onTapTaxes = () {
+      Navigator.pushNamed(context, MonthTaxesViewController.route);
+    };
+
+    widget.viewModel.onTapMonthlyReport = () {
+      Navigator.pushNamed(context, MonthlyReportFactory.monthlyReportRoute);
+    };
+
+    widget.viewModel.onTapCompanyRegister = () {
+      Navigator.pushNamed(context, CompanyForm.route);
+    };
+
+    widget.viewModel.showSubscriptionModal = () {
+      showDefaultBottomSheet(
+        iconPath: Constants.imgNotificationPath,
+        title: l10n.homeViewRenewalLabel,
+        message: l10n.homeViewDontIdentifyPaymentLabel,
+        cancelButtonLabel: l10n.homeViewRenewalLateInputTitle,
+        confirmButtonLabel: l10n.homeViewRenewalConfirmInputTitle,
+        onTapConfirmButton: () {
+          EventTrigger.triggerEvent(event: Event.clicou_em_assinar_novamente);
+          Navigator.pushNamed(context, RenewalSubscriptionFactory.route);
+        },
+        onTapCancelButton: () {
+          EventTrigger.triggerEvent(event: Event.clicou_em_assinar_depois);
+          Navigator.pop(context);
+        },
+      );
+    };
+
+    widget.viewModel.onTapDataPicker = () {
+      showFilterBottomSheet(
+        onSelectDate: (startDate, endDate) {
+          widget.viewModel.updateDate(startDate, endDate);
+          Navigator.pop(context);
+        },
+      );
+    };
+
+    widget.viewModel.showTermsOfUse = () {
+      Future.delayed(const Duration(seconds: 2), () {
+        showModalBottomSheet(
+            context: context,
+            enableDrag: false,
+            isDismissible: true,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(16),
+                topRight: Radius.circular(16),
+              ),
+            ),
+            builder: (_) {
+              return WillPopScope(
+                onWillPop: () async => false,
+                child: PrivacyPolicy(
+                  icon: Icons.verified_user,
+                  title: Localize.instance.l10n.termsOfUsePrivacyPolicyTitle,
+                ),
+              );
+            }).whenComplete(() {
+          Provider.of<AuthService>(context, listen: false).saveAcceptedTermsOfUse();
+        });
+      });
+    };
+
+    widget.viewModel.showDocumentCollector = (profile) {
+      Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: profile);
+    };
+  }
+
+  void _initializeFirebaseMessaging() {
+    Provider.of<PushNotification>(context, listen: false).init();
+    Provider.of<PushNotification>(context, listen: false).saveToken(context);
+  }
+}

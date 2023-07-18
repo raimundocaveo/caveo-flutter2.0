@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/application_colors.dart';
+
 class PageIndicator extends StatelessWidget {
-  final int positionIndex, currentIndex;
-  const PageIndicator({this.currentIndex, this.positionIndex});
+  final int? positionIndex;
+  final int? currentIndex;
+
+  const PageIndicator({super.key, this.currentIndex, this.positionIndex});
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 8,
-      width: positionIndex == currentIndex ? 24 : 8,
+      height: 6,
+      width: positionIndex == currentIndex ? 28 : 8,
       decoration: BoxDecoration(
-          color: positionIndex == currentIndex
-              ? Theme.of(context).primaryColor
-              : Colors.grey.shade300,
-          borderRadius: BorderRadius.circular(100)),
+        color: positionIndex == currentIndex ? ApplicationColors.lightGrey02 : ApplicationColors.lightGrey80,
+        borderRadius: BorderRadius.circular(100),
+      ),
     );
   }
 }

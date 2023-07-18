@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../models/servico_model.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/string_utils.dart';
 
 class ServicoItemList extends StatelessWidget {
   final Servico servico;
-  final Function onPressed;
+  final Function() onPressed;
 
-  const ServicoItemList({Key key, this.servico, this.onPressed}) : super(key: key);
+  const ServicoItemList({super.key, required this.servico, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class ServicoItemList extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 2.0),
       child: TextButton(
         style: TextButton.styleFrom(
-          primary: Colors.black,
+          foregroundColor: Colors.black,
         ),
         onPressed: onPressed,
         child: Padding(
@@ -41,17 +42,17 @@ class ServicoItemList extends StatelessWidget {
 
   Widget _buildIcon(BuildContext context) {
     return Icon(
-      servico.isFaturado ? Icons.check_circle : Icons.query_builder,
+      servico.isFaturado! ? Icons.check_circle : Icons.query_builder,
       size: 24.0,
-      color: servico.isFaturado ? Colors.green : Colors.black12,
+      color: servico.isFaturado! ? Colors.green : Colors.black12,
     );
   }
 
   Widget _buildContent(BuildContext context) {
     final subtitle = [
-      if (servico.tipo != null) servico.tipo?.descricao,
-      if (servico.subtipo != null) servico.subtipo?.descricao,
-      if (servico.cliente != null) StringUtils.getTheFirstTwoWordsOfASentence(servico.cliente?.nome, 2),
+      if (servico.tipo != null) servico.tipo!.description,
+      if (servico.subtipo != null) servico.subtipo!.description,
+      if (servico.cliente != null) StringUtils.getTheFirstTwoWordsOfASentence(servico.cliente!.name!, 2),
     ].where((element) => element != null).join(' - ');
 
     return Column(
@@ -68,14 +69,15 @@ class ServicoItemList extends StatelessWidget {
   Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(label, overflow: TextOverflow.ellipsis, style: TextStyles.cardButtonLabelText),
+      child: Text(label, overflow: TextOverflow.ellipsis, style: AppFonts.golosTextSemiBold(16, AppColors.grey01)),
     );
   }
 
   Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, overflow: TextOverflow.ellipsis, style: TextStyles.cardButtonSubtitleText),
+      child:
+          Text(subtitle, overflow: TextOverflow.ellipsis, style: AppFonts.golosTextRegular(13, AppColors.lightGrey01)),
     );
   }
 

@@ -3,15 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/home/home_factory.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
 import '../../components/gradient_button.dart';
-import '../../components/toast.dart';
 import '../../services/auth_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/input.dart';
-import '../home/main_view.dart';
 
 class ResetPassword extends StatefulWidget {
-  const ResetPassword({Key key}) : super(key: key);
+  static const String route = '/reset_password';
+
+  const ResetPassword({super.key});
 
   @override
   LoginState createState() => LoginState();
@@ -27,7 +29,7 @@ class LoginState extends State<ResetPassword> {
   bool loginProgress = false;
   TextEditingController passwordFieldController = TextEditingController();
 
-  String password;
+  String? password;
 
   @override
   void dispose() {
@@ -41,12 +43,12 @@ class LoginState extends State<ResetPassword> {
       appBar: AppBar(
         backgroundColor: const Color(0xffF9F9FA),
         elevation: 0,
-        iconTheme: IconThemeData(color: Theme.of(context).textTheme.bodyText1.color),
+        iconTheme: IconThemeData(color: Theme.of(context).textTheme.bodyLarge!.color),
       ),
       body: Stack(
         children: [
           const Image(
-            image: const AssetImage('assets/security.png'),
+            image: AssetImage('assets/security.png'),
           ),
           _buildFormLayout(context),
         ],
@@ -60,33 +62,36 @@ class LoginState extends State<ResetPassword> {
       children: [
         Card(
           elevation: 30,
-          shape: RoundedRectangleBorder(
+          shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
           ),
           margin: EdgeInsets.zero,
           child: Padding(
             padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 16.0),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              SingleChildScrollView(
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Digite sua nova senha',
-                        style: TextStyles.titleLogin,
-                      ),
-                      const SizedBox(height: 32.0),
-                      _buildPasswordField(),
-                      const SizedBox(height: 40.0),
-                      // _buildPasswordField(),
-                      _buildLoginButton(context),
-                    ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SingleChildScrollView(
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Digite sua nova senha',
+                          style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+                        ),
+                        const SizedBox(height: 32.0),
+                        _buildPasswordField(),
+                        const SizedBox(height: 40.0),
+                        // _buildPasswordField(),
+                        _buildLoginButton(context),
+                      ],
+                    ),
                   ),
-                ),
-              )
-            ]),
+                )
+              ],
+            ),
           ),
         ),
       ],
@@ -95,19 +100,19 @@ class LoginState extends State<ResetPassword> {
 
   Widget _buildLoginButton(BuildContext context) {
     return Padding(
-      padding:  EdgeInsets.only(bottom: 15.0),
+      padding: const EdgeInsets.only(bottom: 15.0),
       child: GradientButton(
         borderRadius: BorderRadius.circular(32.0),
-        child: loginProgress
-            ? FittedBox(
-                child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
-              )
-            : Text('Entrar', style: Theme.of(context).textTheme.bodyText2.copyWith(color: Colors.white)),
         startColor: Theme.of(context).primaryColor,
         endColor: Theme.of(context).colorScheme.secondary,
         onPressed: () async {
           await _login(context);
         },
+        child: loginProgress
+            ? FittedBox(
+                child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
+              )
+            : Text('Entrar', style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Colors.white)),
       ),
     );
   }
@@ -116,11 +121,11 @@ class LoginState extends State<ResetPassword> {
     return PasswordInput(
       hint: 'Nova Senha',
       controller: passwordFieldController,
-      onChange: (String val) {
-        password = val.trim();
+      onChange: (String? val) {
+        password = val!.trim();
       },
-      validator: (String val) {
-        if (val.isEmpty) {
+      validator: (String? val) {
+        if (val!.isEmpty) {
           return 'Digite a nova senha';
         }
       },
@@ -128,23 +133,20 @@ class LoginState extends State<ResetPassword> {
   }
 
   Future _login(BuildContext context) async {
-    if (!loginProgress && _formKey.currentState.validate()) {
+    if (!loginProgress && _formKey.currentState!.validate()) {
       setState(() {
         loginProgress = true;
       });
-      _formKey.currentState.save();
+      _formKey.currentState!.save();
       final authService = Provider.of<AuthService>(context, listen: false);
 
       try {
-        Response response = await authService.changePassword(password);
+        final Response response = await authService.changePassword(password!);
         if (response.statusCode == 200) {
-          ScaffoldMessenger.of(context)
-              .showSnackBar(ToastAlerts.successMessage(message: 'Senha alterada com sucesso.'));
-          await Navigator.pushAndRemoveUntil(
-              context, MaterialPageRoute(builder: (context) => const MainView()), (r) => false);
+          await Navigator.pushNamedAndRemoveUntil(context, HomeFactory.route, ModalRoute.withName('/'));
         }
       } catch (e) {
-        _showLoginErrorDialog(context);
+        await _showLoginErrorDialog(context);
       }
       setState(() {
         loginProgress = false;
@@ -152,23 +154,24 @@ class LoginState extends State<ResetPassword> {
     }
   }
 
-  _showLoginErrorDialog(BuildContext context) {
+  Future _showLoginErrorDialog(BuildContext context) {
     return showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-              title: const Text('Dados de login incorretos'),
-              content: const Text('Tente novamente.'),
-              actions: [
-                TextButton(
-                  style: TextButton.styleFrom(
-                    primary: Theme.of(context).primaryColor,
-                  ),
-                  child: const Text('OK'),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                )
-              ],
-            ));
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Dados de login incorretos'),
+        content: const Text('Tente novamente.'),
+        actions: [
+          TextButton(
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).primaryColor,
+            ),
+            child: const Text('OK'),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          )
+        ],
+      ),
+    );
   }
 }

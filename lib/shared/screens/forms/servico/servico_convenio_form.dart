@@ -11,9 +11,10 @@ import '../../../services/subtipo_service.dart';
 import 'servico_observacao_form.dart';
 
 class ServicoConvenioForm extends StatefulWidget {
-  const ServicoConvenioForm({Key key, this.servico}) : super(key: key);
-  final Servico servico;
+  final Servico? servico;
   final String title = 'Qual o plano de saúde?';
+
+  const ServicoConvenioForm({super.key, this.servico});
 
   @override
   ServicoConvenioFormState createState() => ServicoConvenioFormState();
@@ -34,43 +35,40 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
   }
 
   void selected(Subtipo subtipo) {
-    Servico tempServico = widget.servico;
-    tempServico.subtipo = subtipo;
+    final tempServico = widget.servico;
+    tempServico!.subtipo = subtipo;
     Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));
   }
 
   Widget listBuilder(SubtipoService service) {
-    QueryParameters params = QueryParameters(params: {'tipo': widget.servico.tipo.id});
+    final params = QueryParameters(params: {'type': widget.servico!.tipo!.id});
 
     return FutureBuilder<List<Subtipo>>(
         future: service.list(params: params),
         builder: (context, AsyncSnapshot<List<Subtipo>> snapshot) {
           if (snapshot.hasData) {
-            List<Subtipo> items = service.state;
+            final items = service.state;
 
-
-            if (items.length > 0) {
+            if (items.isNotEmpty) {
               return RefreshIndicator(
-                  onRefresh: () async {
-                    await service.refresh(params: params);
-                  },
-                  child: buildSubtipoButtonList(snapshot, service));
+                child: buildSubtipoButtonList(snapshot, service),
+                onRefresh: () async => service.refresh(params: params),
+              );
             } else {
               return EmptyState(
+                onRefresh: () async => service.refresh(params: params),
                 message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
-                onRefresh: () async {
-                  await service.refresh(params: params);
-                },
               );
             }
           } else if (snapshot.hasError) {
             // return ErrorState();
-            return Center(child: Text('Erro'),);
+            return const Center(
+              child: Text('Erro'),
+            );
           } else {
             return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[CircularProgressIndicator()],
+              children: const <Widget>[CircularProgressIndicator()],
             );
           }
         });
@@ -80,11 +78,11 @@ class ServicoConvenioFormState extends State<ServicoConvenioForm> {
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),
       child: ListView.separated(
-        separatorBuilder: (_, __) => Divider(),
-        itemCount: snapshot.data.length,
+        separatorBuilder: (_, __) => const Divider(),
+        itemCount: snapshot.data!.length,
         itemBuilder: (BuildContext context, int index) {
           return ClienteButton(
-            nome: service.state[index].descricao,
+            nome: service.state[index].description!,
             onPressed: () {
               selected(service.state[index]);
             },

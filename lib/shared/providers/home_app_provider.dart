@@ -4,23 +4,24 @@ import 'package:provider/provider.dart';
 import '../services/auth_service.dart';
 
 class HomeAppProvider extends ChangeNotifier {
-  int counterTaxes = -1;
+  int _counterTaxes = 0;
 
   String urlAvatarImage = '';
   String crmNumber = '';
 
-  void updateCounter()  {
-    counterTaxes--;
+  void updateCounter() {
+    _counterTaxes--;
     notifyListeners();
   }
 
-  Future<String> getCounter(context) async {
-    if(counterTaxes == -1){
+  Future<int> getCounter(context) async {
+    if (_counterTaxes == 0) {
       final authService = Provider.of<AuthService>(context, listen: false);
       final mySelf = await authService.myself();
-      counterTaxes = int.parse(mySelf.contadorTributosPendentes);
+      _counterTaxes = mySelf.pendingTaxes ?? 0;
     }
-    return counterTaxes.toString();
+
+    return _counterTaxes;
   }
 
   Future updateAvatar(String newUrl) async {
@@ -28,7 +29,11 @@ class HomeAppProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future updateCrmNumber(String crm){
+  void resetTaxesCounter() {
+    _counterTaxes = 0;
+  }
+
+  void updateCrmNumber(String crm) {
     crmNumber = crm;
   }
 }

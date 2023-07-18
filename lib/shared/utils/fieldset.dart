@@ -1,30 +1,29 @@
 import 'package:flutter/material.dart';
 
-import 'app_text_styles.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 
 class FieldSet extends StatelessWidget {
   final Widget child;
-  final String label;
+  final String? label;
 
-  const FieldSet({Key key, this.label, this.child}) : super(key: key);
+  const FieldSet({super.key, this.label, required this.child});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: 16),
+      margin: const EdgeInsets.only(bottom: 16),
       child: Column(
         children: [
-          Container(
-            child: Align(
-              alignment: Alignment.topLeft,
-              child: Text(
-                label,
-                textAlign: TextAlign.left,
-                style: TextStyles.titleLogin,
-              ),
+          Align(
+            alignment: Alignment.topLeft,
+            child: Text(
+              label ?? 'label',
+              textAlign: TextAlign.left,
+              style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
             ),
           ),
-          SizedBox(height: 15),
+          const SizedBox(height: 15),
           child,
         ],
       ),

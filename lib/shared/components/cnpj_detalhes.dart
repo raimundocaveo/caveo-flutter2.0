@@ -4,13 +4,13 @@ import '../icons/caveo_icons_icons.dart';
 import '../models/cnpj_info_model.dart';
 
 class CNPJDetalhes extends StatelessWidget {
-  final iconColor = Color(0xFF77869E);
+  final iconColor = const Color(0xFF77869E);
   final iconSize = 20.0;
-  final textColor = Color(0xFF707070);
+  final textColor = const Color(0xFF707070);
 
   final CNPJInfo cnpjInfo;
 
-  CNPJDetalhes({this.cnpjInfo});
+  const CNPJDetalhes({super.key, required this.cnpjInfo});
 
   CNPJInfo get info {
     return cnpjInfo;
@@ -18,55 +18,60 @@ class CNPJDetalhes extends StatelessWidget {
 
   String get endereco {
     final linhas = [
-      info?.logradouro ?? "",
-      info?.numero ?? "",
-      info?.bairro ?? "",
-      info?.municipio ?? "",
+      info.logradouro ?? '',
+      info.numero ?? '',
+      info.bairro ?? '',
+      info.municipio ?? '',
     ];
 
-    return linhas.join(", ");
+    return linhas.join(', ');
   }
 
   Widget _buildNome(BuildContext context) {
-    List<Widget> lines = [];
+    final lines = <Widget>[];
 
-    if (cnpjInfo?.fantasia != null && cnpjInfo.fantasia.isNotEmpty) {
-      lines.addAll([
-        Text(cnpjInfo?.fantasia, style: Theme.of(context).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold)),
-        SizedBox(
-          height: 4,
-        ),
-      ]);
+    if (cnpjInfo.fantasia != null && cnpjInfo.fantasia!.isNotEmpty) {
+      lines.addAll(
+        [
+          Text(cnpjInfo.fantasia!, style: Theme.of(context).textTheme.bodyText1!.copyWith(fontWeight: FontWeight.bold)),
+          const SizedBox(
+            height: 4,
+          ),
+        ],
+      );
     }
 
-    lines.add(Text(cnpjInfo?.nome ?? "", style: Theme.of(context).textTheme.caption.copyWith(fontWeight: FontWeight.bold, color: textColor)));
+    lines.add(Text(cnpjInfo.nome ?? '',
+        style: Theme.of(context).textTheme.caption!.copyWith(fontWeight: FontWeight.bold, color: textColor)));
 
-    return _buildRow(context,
-        icon: Icon(
-          CaveoIcons.clientes,
-          color: iconColor,
-          size: iconSize,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: lines,
-        ));
+    return _buildRow(
+      context,
+      icon: Icon(
+        CaveoIcons.clientes,
+        color: iconColor,
+        size: iconSize,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: lines,
+      ),
+    );
   }
 
-  Widget _buildRow(BuildContext context, {Widget icon, Widget child}) {
+  Widget _buildRow(BuildContext context, {Widget? icon, Widget? child}) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
+        SizedBox(
           width: 36,
           child: Padding(
-            padding: EdgeInsets.all(8),
+            padding: const EdgeInsets.all(8),
             child: icon,
           ),
         ),
         Expanded(
           child: Padding(
-            padding: EdgeInsets.all(8),
+            padding: const EdgeInsets.all(8),
             child: child,
           ),
         )
@@ -75,35 +80,37 @@ class CNPJDetalhes extends StatelessWidget {
   }
 
   Widget _buildEndereco(BuildContext context) {
-    return _buildRow(context,
-        icon: Icon(
-          CaveoIcons.pin,
-          color: iconColor,
-          size: iconSize,
-        ),
-        child: Text(
-          endereco,
-          textAlign: TextAlign.left,
-          style: TextStyle(color: textColor),
-        ));
+    return _buildRow(
+      context,
+      icon: Icon(
+        CaveoIcons.pin,
+        color: iconColor,
+        size: iconSize,
+      ),
+      child: Text(
+        endereco,
+        textAlign: TextAlign.left,
+        style: TextStyle(color: textColor),
+      ),
+    );
   }
 
   Widget _buildSituacao(BuildContext context) {
     if (info == null) return Container();
 
-    String situacaoTexto = info.isAtivo ? "Ativo" : "Inativo";
-    Color situacaoCor = info.isAtivo ? Color(0xFF12C869) : Color(0xFFF24750);
+    final situacaoTexto = info.isAtivo ? 'Ativo' : 'Inativo';
+    final situacaoCor = info.isAtivo ? const Color(0xFF12C869) : const Color(0xFFF24750);
 
     return _buildRow(context,
         icon: Icon(
-          CaveoIcons.archive_checked,
+          CaveoIcons.archiveChecked,
           color: iconColor,
           size: iconSize,
         ),
         child: Row(
           children: [
             Text(
-              "Situação: ",
+              'Situação: ',
               style: TextStyle(color: textColor),
             ),
             Text(
@@ -116,7 +123,6 @@ class CNPJDetalhes extends StatelessWidget {
 
   Widget _buildAtividades(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         _buildAtividadePrincipal(context),
         _buildAtividadeSecundarias(context),
@@ -125,51 +131,57 @@ class CNPJDetalhes extends StatelessWidget {
   }
 
   Widget _buildAtividadePrincipal(BuildContext context) {
-    Atividade atividade = info?.atividadePrincipal;
+    final atividade = info.atividadePrincipal!;
 
-    final text = Text(atividade?.text ?? "", style: Theme.of(context).textTheme.bodyText1);
+    final text = Text(atividade.text ?? '', style: Theme.of(context).textTheme.bodyText1);
 
-    return _buildRow(context,
-        icon: Icon(
-          CaveoIcons.particular,
-          color: iconColor,
-          size: iconSize,
-        ),
-        child: text);
+    return _buildRow(
+      context,
+      icon: Icon(
+        CaveoIcons.particular,
+        color: iconColor,
+        size: iconSize,
+      ),
+      child: text,
+    );
   }
 
   Widget _buildAtividadeSecundarias(BuildContext context) {
-    List<Atividade> atividades = info?.atividadesSecundarias;
-    List<Widget> elements = [];
+    final atividades = info.atividadesSecundarias!;
+    final elements = <Widget>[];
 
-    atividades?.forEach((atividade) {
+    for (var atividade in atividades) {
       elements.add(_buildAtividadeSecundariaRow(context, atividade));
-    });
+    }
 
     return Column(children: elements);
   }
 
   Widget _buildAtividadeSecundariaRow(BuildContext context, Atividade atividade) {
-    return _buildRow(context,
-        icon: Icon(
-          Icons.circle,
-          color: iconColor,
-          size: 7,
-        ),
-        child: Text(atividade.text, style: Theme.of(context).textTheme.caption.copyWith(color: textColor)));
+    return _buildRow(
+      context,
+      icon: Icon(
+        Icons.circle,
+        color: iconColor,
+        size: 7,
+      ),
+      child: Text(
+        atividade.text!,
+        style: Theme.of(context).textTheme.caption!.copyWith(color: textColor),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    print(cnpjInfo);
     return Column(
       children: [
         _buildNome(context),
-        Divider(),
+        const Divider(),
         _buildAtividades(context),
-        Divider(),
+        const Divider(),
         _buildEndereco(context),
-        Divider(),
+        const Divider(),
         _buildSituacao(context),
       ],
     );

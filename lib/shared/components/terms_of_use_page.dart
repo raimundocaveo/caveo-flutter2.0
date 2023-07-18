@@ -1,26 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../utils/app_text_styles.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 
 class TermsOfUsePage extends StatefulWidget {
-  const TermsOfUsePage({Key key}) : super(key: key);
+  const TermsOfUsePage({super.key});
 
   @override
   State<TermsOfUsePage> createState() => _TermsOfUsePageState();
 }
 
 class _TermsOfUsePageState extends State<TermsOfUsePage> {
-  WebViewController controller;
+  late WebViewController controller;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFFF9F9FA),
+        backgroundColor: const Color(0xFFF9F9FA),
         title: Text(
           'Termos de Uso',
-          style: TextStyles.appbarTextDark,
+          style: AppFonts.golosTextMedium(17, AppColors.grey01),
         ),
         elevation: 0,
         leading: BackButton(

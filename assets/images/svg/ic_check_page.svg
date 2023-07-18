@@ -1,0 +1,9 @@
+<svg id="icon_obtenção_inscrição_municipal" data-name="icon_obtenção inscrição municipal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+  <g id="copy" transform="translate(2.736 0.813)">
+    <path id="Caminho_23" data-name="Caminho 23" d="M60.307,0H49.267a2.165,2.165,0,0,0-2.222,2.1v.7H45.518A1.52,1.52,0,0,0,44,4.315V20.856a1.52,1.52,0,0,0,1.518,1.518H57.965a1.52,1.52,0,0,0,1.518-1.518V19.577h.824a2.165,2.165,0,0,0,2.222-2.1V2.1A2.165,2.165,0,0,0,60.307,0ZM58.085,20.856a.12.12,0,0,1-.12.12H45.518a.12.12,0,0,1-.12-.12V4.315a.12.12,0,0,1,.12-.12H57.965a.12.12,0,0,1,.12.12ZM61.13,17.48a.77.77,0,0,1-.823.7h-.824V4.315A1.52,1.52,0,0,0,57.965,2.8H48.444V2.1a.77.77,0,0,1,.823-.7H60.307a.77.77,0,0,1,.823.7Z" transform="translate(-44)" fill="#2151c1"/>
+    <path id="Caminho_24" data-name="Caminho 24" d="M139.341,185.4H132.7a.7.7,0,1,1,0-1.4h6.642a.7.7,0,1,1,0,1.4Z" transform="translate(-128.154 -175.959)" fill="#2151c1"/>
+    <path id="Caminho_25" data-name="Caminho 25" d="M139.341,249.4H132.7a.7.7,0,1,1,0-1.4h6.642a.7.7,0,0,1,0,1.4Z" transform="translate(-128.154 -237.163)" fill="#2151c1"/>
+    <path id="Caminho_26" data-name="Caminho 26" d="M139.341,313.4H132.7a.7.7,0,1,1,0-1.4h6.642a.7.7,0,1,1,0,1.4Z" transform="translate(-128.154 -298.366)" fill="#2151c1"/>
+  </g>
+</svg>

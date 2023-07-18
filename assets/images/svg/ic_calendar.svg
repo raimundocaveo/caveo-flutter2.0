@@ -1,0 +1,14 @@
+<svg id="icon_vencimento" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <g id="Grupo_1689" data-name="Grupo 1689">
+    <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+    <g id="icon_calendário" transform="translate(-589.034 -2758.827)">
+      <g id="Grupo_231" data-name="Grupo 231" transform="translate(592.867 2761.089)">
+        <rect id="Retângulo_31" data-name="Retângulo 31" width="16.334" height="16.334" rx="1.548" transform="translate(0 3.141)" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <line id="Linha_9" data-name="Linha 9" y2="5.026" transform="translate(12.055)" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <line id="Linha_10" data-name="Linha 10" y2="5.026" transform="translate(5.026)" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <line id="Linha_11" data-name="Linha 11" x2="16.334" transform="translate(0 8.167)" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        <rect id="Retângulo_32" data-name="Retângulo 32" width="1.256" height="1.256" transform="translate(3.769 13.193)" fill="none" stroke="#7b858b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

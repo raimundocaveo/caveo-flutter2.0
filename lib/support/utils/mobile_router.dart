@@ -1,0 +1,335 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+
+import '../../features/bank_data/di/bank_data_factory.dart';
+import '../../features/billing/billing_month/billing_month_view_controller.dart';
+import '../../features/billing/blling_month_factory.dart';
+import '../../features/client_flow/client_details/client_details_view_controller.dart';
+import '../../features/client_flow/client_flow_factory.dart';
+import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
+import '../../features/client_flow/select_client/select_client_view_controller.dart';
+import '../../features/extract/extract_factory.dart';
+import '../../features/force_update/force_update_factory.dart';
+import '../../features/home/home_factory.dart';
+import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
+import '../../features/invoice/invoice_factory.dart';
+import '../../features/menu/menu_factory.dart';
+import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
+import '../../features/menu/signature/signature_view_controller.dart';
+import '../../features/month_closure/month_closure_factory.dart';
+import '../../features/monthly_report/monthly_report_factory.dart';
+import '../../features/onboarding/models/form_arguments.dart';
+import '../../features/onboarding/onboarding_factory.dart';
+import '../../features/profile/profile_account_factory.dart';
+import '../../features/register_company/di/register_company_factory.dart';
+import '../../features/register_company/models/register_arguments.dart';
+import '../../features/register_person/di/register_person_factory.dart';
+import '../../features/renewal_subscription/renewal_subscription_factory.dart';
+import '../../features/select_bank/di/select_bank_factory.dart';
+import '../../features/services/di/service_factory.dart';
+import '../../features/session/session_factory.dart';
+import '../../features/splash/splash_factory.dart';
+import '../../features/subscription/subscription_factory.dart';
+import '../../features/subscription/subscription_view_controller.dart';
+import '../../features/taxes/taxes_factory.dart';
+import '../../features/wallet/models/document_arguments.dart';
+import '../../features/wallet/models/wallet_directory_arguments.dart';
+import '../../features/wallet/wallet/wallet_view_controller.dart';
+import '../../features/wallet/wallet_factory.dart';
+import '../../models/client.dart';
+import '../../models/date_range.dart';
+import '../../models/editable_form_arguments.dart';
+import '../../models/invoice.dart';
+import '../../shared/models/myself_model.dart';
+import '../../shared/models/servico_model.dart';
+import '../../shared/screens/auth/reset-password.dart';
+import '../../shared/screens/forms/cliente/cliente_form.dart';
+import '../../shared/screens/forms/empresa/empresa_form.dart';
+import '../../shared/screens/forms/servico/servico_review.dart';
+
+class MobileRouter {
+  MobileRouter._();
+
+  static final navigatorKey = GlobalKey<NavigatorState>();
+
+  static const String initialRoute = SplashFactory.route;
+
+  static final Map<String, WidgetBuilder> routes = {
+    //SPLASH
+    SplashFactory.route: (_) => SplashFactory.splash(),
+
+    //ONBOARDING
+    OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
+
+    OnboardingFactory.documentSendRoute: (context) {
+      final profile = ModalRoute.of(context)?.settings.arguments as Myself;
+
+      return OnboardingFactory.documentSend(profile: profile);
+    },
+
+    OnboardingFactory.formRoute: (context) {
+      final formArguments = ModalRoute.of(context)?.settings.arguments as FormArguments;
+
+      return OnboardingFactory.form(formArguments: formArguments);
+    },
+
+    OnboardingFactory.finishedRoute: (context) {
+      final message = ModalRoute.of(context)?.settings.arguments as String;
+
+      return OnboardingFactory.finished(message: message);
+    },
+    //HOME
+    HomeFactory.route: (_) => HomeFactory.home(),
+
+    //SERVICE
+    ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
+    ServiceFactory.serviceTypeRoute: (context) => ServiceFactory.serviceType(),
+    ServiceFactory.serviceMedicalDutyRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.serviceMedicalDutyType(service: service);
+    },
+    ServiceFactory.serviceDescriptionRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.serviceDescription(service: service);
+    },
+    ServiceFactory.serviceObservationRoute: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+
+      return ServiceFactory.serviceObservation(arguments);
+    },
+    ServiceFactory.servicePriceRoute: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+      return ServiceFactory.servicePrice(serviceArguments: arguments);
+    },
+    ServiceFactory.patientRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.patient(service: service);
+    },
+    ServiceFactory.monthlyServicesRoute: (context) {
+      final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
+      return ServiceFactory.monthlyServices(dateRange);
+    },
+    ServiceFactory.insuranceRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as Servico;
+
+      return ServiceFactory.insurance(service: service);
+    },
+    ServiceFactory.selectColorRoute: (context) {
+      final service = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+
+      return ServiceFactory.selectColorMedicalDuty(service: service);
+    },
+
+    ServiceFactory.serviceReviewRoute: (context) {
+      final serviceArguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+
+      return ServiceFactory.serviceReview(service: serviceArguments);
+    },
+
+    // TAX
+    MonthTaxesViewController.route: (_) => TaxesFactory.monthTaxes(),
+    TaxDetailsViewController.route: (context) {
+      final id = ModalRoute.of(context)?.settings.arguments as String?;
+      return TaxesFactory.taxDetails(id);
+    },
+    YearTaxesViewController.route: (context) {
+      final year = ModalRoute.of(context)?.settings.arguments as DateTime;
+
+      return TaxesFactory.yearTaxes(year: year);
+    },
+    TaxesFactory.verificationRoute: (context) {
+      final id = ModalRoute.of(context)?.settings.arguments as String;
+
+      return TaxesFactory.letsbankVerification(id);
+    },
+    MonthClosureFactory.route: (context) {
+      final id = ModalRoute.of(context)?.settings.arguments as String?;
+
+      return MonthClosureFactory.monthClosure(id);
+    },
+    //CLIENT
+    SelectClientViewController.route: (_) => ClientFlowFactory.selectClient(),
+
+    ClientFlowFactory.selectHospitalRoute: (_) => ClientFlowFactory.selectHospital(),
+
+    ClientDetailsViewController.route: (context) {
+      final client = ModalRoute.of(context)?.settings.arguments as Client;
+
+      return ClientFlowFactory.clientDetails(client: client);
+    },
+
+    EditClientViewController.route: (context) {
+      final client = ModalRoute.of(context)?.settings.arguments as Client;
+
+      return ClientFlowFactory.editClient(client: client);
+    },
+
+    //INVOICE
+    InvoiceDateViewController.route: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
+
+      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: arguments);
+    },
+    InvoiceFactory.serviceListingRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.serviceListing(invoice: invoice);
+    },
+
+    InvoiceFactory.invoiceAmountRoute: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
+
+      return InvoiceFactory.invoiceAmount(arguments: arguments);
+    },
+
+    InvoiceFactory.invoiceDescriptionRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceDescription(invoice: invoice);
+    },
+
+    InvoiceFactory.invoiceDetailsRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceDetails(invoice: invoice);
+    },
+
+    InvoiceFactory.monthlyInvoicesRoute: (context) {
+      final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
+
+      return InvoiceFactory.monthlyInvoices(dateRange: dateRange);
+    },
+
+    InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),
+
+    //SIGNATURE
+    SignatureViewController.route: (_) => MenuFactory.signature(),
+
+    RenewalSubscriptionFactory.route: (_) => RenewalSubscriptionFactory.renewalSubscription(),
+
+    //REGISTRATION
+    RegistrationStepsViewController.route: (context) => MenuFactory.registrationSteps(),
+
+    //WALLET
+    WalletViewController.route: (context) {
+      final enterpriseId = ModalRoute.of(context)?.settings.arguments as String;
+
+      return WalletFactory.wallet(enterpriseId: enterpriseId);
+    },
+
+    WalletFactory.sendDocumentWalletRoute: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments as DocumentArguments;
+
+      return WalletFactory.sendDocument(arguments: arguments);
+    },
+
+    WalletFactory.walletDirectoryRoute: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments as WalletDirectoryArguments;
+
+      return WalletFactory.walletDirectory(arguments: arguments);
+    },
+
+    //REPORT
+    MonthlyReportFactory.monthlyReportRoute: (_) => MonthlyReportFactory.monthlyReport(),
+
+    MonthlyReportFactory.selectReportRoute: (_) => MonthlyReportFactory.selectReportYear(),
+
+    //SUBSCRIPTION
+    SubscriptionViewController.route: (context) {
+      final message = ModalRoute.of(context)?.settings.arguments as String?;
+
+      return SubscriptionFactory.subscription(message: message);
+    },
+
+    //EXTRACT
+    ExtractFactory.route: (_) {
+      return ExtractFactory.extract();
+    },
+
+    //CHARTS
+    BillingMonthViewController.route: (context) {
+      final url = ModalRoute.of(context)?.settings.arguments as String;
+
+      return BillingMonthFactory.billing(url: url);
+    },
+
+    //PROFILE ACCOUNT
+    ProfileAccountFactory.route: (_) {
+      return ProfileAccountFactory.profileAccount();
+    },
+
+    //MENU
+    MenuFactory.menuRoute: (_) => MenuFactory.menu(),
+
+    // SESSION
+    SessionFactory.signInRoute: (_) => SessionFactory.signIn(),
+
+    //FORCE UPDATE
+    ForceUpdateFactory.route: (context) => ForceUpdateFactory.forceUpdate(),
+
+    //LEGACY
+    ResetPassword.route: (_) => const ResetPassword(),
+
+    ClienteForm.route: (context) {
+      final isJuridicalPerson = ModalRoute.of(context)?.settings.arguments as bool;
+
+      return ClienteForm(isJuridicalPerson: isJuridicalPerson);
+    },
+
+    CompanyForm.route: (_) => const CompanyForm(),
+
+    '/servico': (context) {
+      final serviceJson = ModalRoute.of(context)?.settings.arguments as String?;
+      final service = Servico.fromJson(jsonDecode(serviceJson ?? ''));
+
+      return ServicoReview(servico: service, enableEdit: true, enableSubmit: true);
+    },
+
+    //Register physical person
+    RegisterPersonFactory.route: (_) => RegisterPersonFactory.registerPhysicalPerson(),
+
+    //Register company
+    RegisterCompanyFactory.route: (context) {
+      final registerArguments = ModalRoute.of(context)?.settings.arguments as RegisterArguments;
+
+      return RegisterCompanyFactory.registerCompany(registerArguments: registerArguments);
+    },
+    //Bank Data
+    BankDataFactory.route: (_) => BankDataFactory.bankData(),
+
+    //Select Bank
+    SelectBankFactory.route: (_) => SelectBankFactory.selectBank(),
+  };
+
+  static void redirectToAuthentication() {
+    final predicate = ModalRoute.withName('/');
+    final context = MobileRouter.navigatorKey.currentContext;
+
+    if (context != null) {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        SessionFactory.signInRoute,
+        predicate,
+      );
+    }
+  }
+
+  static void forceUpdate({required bool isRequiredVersion}) {
+    final predicate = ModalRoute.withName('/');
+    final context = MobileRouter.navigatorKey.currentContext;
+
+    if (context != null) {
+      if (isRequiredVersion) {
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          ForceUpdateFactory.route,
+          predicate,
+        );
+      }
+    }
+  }
+}

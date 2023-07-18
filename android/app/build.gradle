@@ -30,22 +30,38 @@ if (flutterVersionName == null) {
 }
 
 def keystoreProperties = new Properties()
-def keystorePropertiesFile = rootProject.file('key.properties')
+def keystorePropertiesFile = rootProject.file('keystore/key.properties')
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
-apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'com.android.application'
 apply plugin: 'com.google.gms.google-services'
 apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
 
 android {
-    compileSdkVersion 32
+    compileSdkVersion 33
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
     }
+    
+    packagingOptions {
+        exclude 'META-INF/com.android.tools/proguard/coroutines.pro'
+        pickFirst 'lib/armeabi-v7a/libassmidi.so'
+        pickFirst 'lib/x86/libassmidi.so'
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/license.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/notice.txt'
+        exclude 'META-INF/ASL2.0'
+        exclude("META-INF/*.kotlin_module")
+      }          
+
 
     lintOptions {
         disable 'InvalidPackage'
@@ -53,28 +69,31 @@ android {
     }
 
     defaultConfig {
-        multiDexEnabled true
-        applicationId "br.com.caveo.app"
         minSdkVersion 19
-        targetSdkVersion 32
-        versionCode flutterVersionCode.toInteger()
+        multiDexEnabled true
         versionName flutterVersionName
+        applicationId "br.com.caveo.app"
+        targetSdkVersion 33
+        versionCode flutterVersionCode.toInteger()
     }
 
     signingConfigs {
         release {
             keyAlias keystoreProperties['keyAlias']
             keyPassword keystoreProperties['keyPassword']
-            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
             storePassword keystoreProperties['storePassword']
+            storeFile rootProject.file(keystoreProperties['storeFile'])
         }
     }
+
     buildTypes {
-        release {
+        debug {
             signingConfig signingConfigs.release
-            shrinkResources false
+        }
+        release {
             minifyEnabled false
-            //signingConfig signingConfigs.debug
+            shrinkResources false
+            signingConfig signingConfigs.release
         }
     }
 }

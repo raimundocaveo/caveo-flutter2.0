@@ -29,6 +29,13 @@
             {
               "client_id": "1049058299183-3ib7g2o875ulp99636gph85su771n8np.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "1049058299183-bo7tq365hb5jccv4rd0jn7ib5ivcrjep.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "br.com.caveo.caveoapp"
+              }
             }
           ]
         }

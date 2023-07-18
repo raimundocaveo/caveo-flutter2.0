@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/colors/application_colors.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/application_colors.dart';
 
 class DotsSeparator extends StatelessWidget {
-  final double height;
+  final double? height;
 
-  const DotsSeparator({Key key, this.height}) : super(key: key);
+  const DotsSeparator({super.key, this.height});
 
   @override
   Widget build(BuildContext context) {
@@ -19,19 +20,19 @@ class DotsSeparator extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             Flex(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              direction: Axis.horizontal,
               children: List.generate(dashCount, (_) {
                 return SizedBox(
                   width: dashWidth,
                   height: dashHeight,
                   child: const DecoratedBox(
                     decoration: BoxDecoration(
-                      color: Color(0xFFBBC0C8),
+                      color: AppColors.lightGrey80,
                     ),
                   ),
                 );
               }),
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              direction: Axis.horizontal,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

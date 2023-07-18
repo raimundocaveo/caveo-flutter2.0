@@ -1,27 +1,32 @@
 import 'package:flutter/material.dart';
 
+import '../../support/components/default_new_scaffold.dart';
+import '../../support/extensions/container_extension.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/decorations/box_decorations.dart';
-import '../utils/app_text_styles.dart';
 
 class FormView extends StatefulWidget {
-  final Widget content;
-  final Widget bottonButton;
-  final Widget floatingActionButton;
-  final FloatingActionButtonLocation floatingActionButtonLocation;
-  final String title;
-  final String pageTitle;
-  final List<Widget> actions;
+  final Widget? content;
+  final Widget? bottonButton;
+  final Widget? floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final String? title;
+  final String? pageTitle;
+  final List<Widget>? actions;
+  final bool isScrollable;
 
-  const FormView(
-      {Key key,
-      @required this.pageTitle,
-      this.content,
-      this.title,
-      this.floatingActionButton,
-      this.floatingActionButtonLocation,
-      this.bottonButton,
-      this.actions})
-      : super(key: key);
+  const FormView({
+    super.key,
+    required this.pageTitle,
+    this.content,
+    this.title,
+    this.floatingActionButton,
+    this.floatingActionButtonLocation,
+    this.bottonButton,
+    this.actions,
+    this.isScrollable = false,
+  });
 
   @override
   FormViewState createState() => FormViewState();
@@ -29,48 +34,32 @@ class FormView extends StatefulWidget {
 
 class FormViewState extends State<FormView> {
   Widget _buildTitleHeader(BuildContext context) {
-    if (widget.title != null) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 20.0, left: 24.0, right: 24.0),
-        child: Text(
-          widget.title ?? '',
-          style: TextStyles.titleLogin,
-        ),
-      );
-    }
-    return Container();
+    return Padding(
+      padding: const EdgeInsets.only(top: 20.0, left: 24.0, right: 24.0),
+      child: Text(
+        widget.title ?? '',
+        style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      floatingActionButton: Padding(
-        padding: EdgeInsets.zero,
-        child: widget.floatingActionButton,
-      ),
+    return DefaultNewScaffold(
+      floatingActionButton: widget.floatingActionButton,
       floatingActionButtonLocation: widget.floatingActionButtonLocation,
-      appBar: AppBar(
-        centerTitle: true,
-        elevation: 0,
-        actions: widget.actions,
-        flexibleSpace: Container(
-          decoration: BoxDecorationApp.baseGradientBackground,
-        ),
-        title: Text(widget.pageTitle, style: TextStyles.appbarText),
-      ),
-      bottomNavigationBar: widget.bottonButton,
-      body: Container(
-        decoration: BoxDecorationApp.baseGradientBackground,
-        child: SingleChildScrollView(
-          child: Container(
+      title: widget.pageTitle!,
+      actions: widget.actions,
+      body: Stack(
+        children: [
+          Container(
             decoration: BoxDecorationApp.containerTopRounded,
-            height: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top - kToolbarHeight,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [_buildTitleHeader(context), widget.content],
+              children: [_buildTitleHeader(context), widget.content!],
             ),
-          ),
-        ),
+          ).scrollable(isScrollable: widget.isScrollable),
+        ],
       ),
     );
   }

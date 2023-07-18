@@ -1,23 +1,23 @@
 class NotaFiscal {
-  String id;
-  String fatura;
-  String empresa;
-  String cliente;
-  String descricao;
-  double valorServicos;
-  String dataEmissao;
-  String dataAutorizacao;
-  String dataCancelamento;
-  String nfseStatus;
-  bool nfseEnviada;
-  String nfseMotivo;
-  String nfseJustificativa;
-  String nfseSerie;
-  String nfseNumero;
-  String nfseCodigoVerificacao;
-  String urlDownloadXml;
-  String urlDownloadPdf;
-  String observacoes;
+  String? id;
+  String? fatura;
+  String? empresa;
+  String? cliente;
+  String? descricao;
+  double? valorServicos;
+  String? dataEmissao;
+  String? dataAutorizacao;
+  String? dataCancelamento;
+  String? nfseStatus;
+  String? nfseMotivo;
+  String? nfseJustificativa;
+  String? nfseSerie;
+  String? nfseNumero;
+  String? nfseCodigoVerificacao;
+  String? urlDownloadXml;
+  String? urlDownloadPdf;
+  String? observacoes;
+  bool? nfseEnviada;
 
   NotaFiscal(
       {this.id,
@@ -63,26 +63,26 @@ class NotaFiscal {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['fatura'] = this.fatura;
-    data['empresa'] = this.empresa;
-    data['cliente'] = this.cliente;
-    data['descricao'] = this.descricao;
-    data['valor_servicos'] = this.valorServicos;
-    data['data_emissao'] = this.dataEmissao;
-    data['data_autorizacao'] = this.dataAutorizacao;
-    data['data_cancelamento'] = this.dataCancelamento;
-    data['nfse_status'] = this.nfseStatus;
-    data['nfse_enviada'] = this.nfseEnviada;
-    data['nfse_motivo'] = this.nfseMotivo;
-    data['nfse_justificativa'] = this.nfseJustificativa;
-    data['nfse_serie'] = this.nfseSerie;
-    data['nfse_numero'] = this.nfseNumero;
-    data['nfse_codigo_verificacao'] = this.nfseCodigoVerificacao;
-    data['arquivo_xml'] = this.urlDownloadXml;
-    data['arquivo_pdf'] = this.urlDownloadPdf;
-    data['observacoes'] = this.observacoes;
+    final data = <String, dynamic>{};
+    data['id'] = id;
+    data['fatura'] = fatura;
+    data['empresa'] = empresa;
+    data['cliente'] = cliente;
+    data['descricao'] = descricao;
+    data['valor_servicos'] = valorServicos;
+    data['data_emissao'] = dataEmissao;
+    data['data_autorizacao'] = dataAutorizacao;
+    data['data_cancelamento'] = dataCancelamento;
+    data['nfse_status'] = nfseStatus;
+    data['nfse_enviada'] = nfseEnviada;
+    data['nfse_motivo'] = nfseMotivo;
+    data['nfse_justificativa'] = nfseJustificativa;
+    data['nfse_serie'] = nfseSerie;
+    data['nfse_numero'] = nfseNumero;
+    data['nfse_codigo_verificacao'] = nfseCodigoVerificacao;
+    data['arquivo_xml'] = urlDownloadXml;
+    data['arquivo_pdf'] = urlDownloadPdf;
+    data['observacoes'] = observacoes;
     return data;
   }
 }

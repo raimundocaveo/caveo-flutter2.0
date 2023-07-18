@@ -1,0 +1,35 @@
+<svg id="icon_coleta_de_documentos" data-name="icon_coleta de documentos" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+  <g id="contract" transform="translate(3.619 1.818)">
+    <g id="Grupo_1671" data-name="Grupo 1671" transform="translate(0.018)">
+      <g id="Grupo_1670" data-name="Grupo 1670" transform="translate(0)">
+        <path id="Caminho_15949" data-name="Caminho 15949" d="M19.856,6.409a1.792,1.792,0,0,0-2.531,0l-1.795,1.8V3.477a1.778,1.778,0,0,0-.524-1.266L13.318.524A1.778,1.778,0,0,0,12.053,0H1.808A1.792,1.792,0,0,0,.018,1.79V18.574a1.792,1.792,0,0,0,1.79,1.79H13.74a1.792,1.792,0,0,0,1.79-1.79v-5.3l4.326-4.33A1.789,1.789,0,0,0,19.856,6.409ZM11.95,1.193a.651.651,0,0,1,.524.175l1.687,1.687a.651.651,0,0,1,.175.524H11.95Zm2.386,17.381a.6.6,0,0,1-.6.6H1.808a.6.6,0,0,1-.6-.6V1.79a.6.6,0,0,1,.6-.6h8.949V4.176a.6.6,0,0,0,.6.6h2.983V9.4l-1.76,1.762L11.733,12a.6.6,0,0,0-.144.233l-.844,2.531a.6.6,0,0,0,.755.755l2.531-.844a.6.6,0,0,0,.233-.144l.072-.072v4.111ZM13,12.426l.844.844-.322.322-1.266.422.422-1.266Zm1.687,0-.844-.844,2.868-2.87.844.844ZM19.012,8.1l-.615.616-.844-.844.615-.616a.6.6,0,1,1,.844.844Z" transform="translate(-0.018 0)" fill="#fff"/>
+      </g>
+    </g>
+    <g id="Grupo_1673" data-name="Grupo 1673" transform="translate(2.404 5.966)">
+      <g id="Grupo_1672" data-name="Grupo 1672">
+        <path id="Caminho_15950" data-name="Caminho 15950" d="M68.967,150H60.615a.6.6,0,1,0,0,1.193h8.353a.6.6,0,1,0,0-1.193Z" transform="translate(-60.018 -150)" fill="#fff"/>
+      </g>
+    </g>
+    <g id="Grupo_1675" data-name="Grupo 1675" transform="translate(2.404 8.353)">
+      <g id="Grupo_1674" data-name="Grupo 1674">
+        <path id="Caminho_15951" data-name="Caminho 15951" d="M66.581,210H60.615a.6.6,0,1,0,0,1.193h5.966a.6.6,0,1,0,0-1.193Z" transform="translate(-60.018 -210)" fill="#fff"/>
+      </g>
+    </g>
+    <g id="Grupo_1677" data-name="Grupo 1677" transform="translate(2.404 10.739)">
+      <g id="Grupo_1676" data-name="Grupo 1676">
+        <path id="Caminho_15952" data-name="Caminho 15952" d="M66.581,270H60.615a.6.6,0,1,0,0,1.193h5.966a.6.6,0,1,0,0-1.193Z" transform="translate(-60.018 -270)" fill="#fff"/>
+      </g>
+    </g>
+    <g id="Grupo_1679" data-name="Grupo 1679" transform="translate(2.404 13.125)">
+      <g id="Grupo_1678" data-name="Grupo 1678">
+        <path id="Caminho_15953" data-name="Caminho 15953" d="M66.581,330H60.615a.6.6,0,0,0,0,1.193h5.966a.6.6,0,0,0,0-1.193Z" transform="translate(-60.018 -330)" fill="#fff"/>
+      </g>
+    </g>
+    <g id="Grupo_1681" data-name="Grupo 1681" transform="translate(7.177 16.785)">
+      <g id="Grupo_1680" data-name="Grupo 1680">
+        <path id="Caminho_15954" data-name="Caminho 15954" d="M184.194,422h-3.58a.6.6,0,0,0,0,1.193h3.58a.6.6,0,0,0,0-1.193Z" transform="translate(-180.018 -422)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

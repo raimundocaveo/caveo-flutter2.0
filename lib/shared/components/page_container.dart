@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../../support/styles/decorations/box_decorations.dart';
-import '../utils/app_text_styles.dart';
-import '../utils/gradients.dart';
 
 class PageContainer extends StatelessWidget {
   final Widget child;
-  final Widget floatingActionButton;
-  final String pageTitle;
+  final Widget? floatingActionButton;
+  final String? pageTitle;
 
   const PageContainer({
-    Key key,
-    @required this.child,
+    super.key,
+    required this.child,
     this.pageTitle,
     this.floatingActionButton,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +26,8 @@ class PageContainer extends StatelessWidget {
           decoration: BoxDecorationApp.baseGradientBackground,
         ),
         title: Text(
-          pageTitle,
-          style: TextStyles.appbarText,
+          pageTitle!,
+          style: AppFonts.golosTextMedium(18, AppColors.white),
         ),
       ),
       body: Stack(

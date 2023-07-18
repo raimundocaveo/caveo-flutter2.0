@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../../../support/components/default_new_scaffold.dart';
 import '../../../../../support/styles/decorations/box_decorations.dart';
-import 'builder_calendar.dart';
-import 'calendar_controller.dart';
 import '../../../../models/servico_model.dart';
 import '../../../../services/servico_service.dart';
-import '../../../../utils/app_text_styles.dart';
-import '../../../../utils/gradients.dart';
+import 'builder_calendar.dart';
+import 'calendar_controller.dart';
 
 class CalendarView extends StatefulWidget {
-  final Servico servico;
+  final Servico? servico;
 
-  CalendarView({Key key, this.servico}) : super(key: key);
+  const CalendarView({super.key, this.servico});
 
   @override
   CalendarViewState createState() => CalendarViewState();
@@ -19,7 +19,7 @@ class CalendarView extends StatefulWidget {
 
 class CalendarViewState extends State<CalendarView> {
   CalendarController controller = CalendarController();
-  Future<List<Servico>> fetchServicesForCalendar;
+  Future<List<Servico>>? fetchServicesForCalendar;
 
   @override
   void initState() {
@@ -30,47 +30,31 @@ class CalendarViewState extends State<CalendarView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        elevation: 0,
-        flexibleSpace: Container(
-          decoration: CaveoGradients.baseGradient(context),
-        ),
-        title: const Text('Planejamento', style: TextStyles.appbarText),
-      ),
-      body: Stack(
+    return DefaultNewScaffold(
+      title: 'Serviços',
+      body: Container(
         alignment: Alignment.topCenter,
-        children: [
-          Container(
-            height: 70,
-            decoration: CaveoGradients.baseGradient(context),
-          ),
-          Container(
-            alignment: Alignment.topCenter,
-            decoration: BoxDecorationApp.containerTopRounded,
-            child: FutureBuilder<List<Servico>>(
-              future: fetchServicesForCalendar,
-              builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (snapshot.connectionState == ConnectionState.done) {
-                  if (snapshot.hasError) return const Text('Tente novamente mais tarde');
-                  if (snapshot.hasData) {
-                    return BuilderCalendar(
-                      servico: widget.servico,
-                      controller: controller,
-                      data: controller.convertListOfServices(listServices: snapshot.data),
-                    );
-                  }
-                  return const Center(child: Text('Sem Dados'));
-                }
-                return const Text('Tente novamente mais tarde');
-              },
-            ),
-          ),
-        ],
+        decoration: BoxDecorationApp.containerTopRounded,
+        child: FutureBuilder<List<Servico>>(
+          future: fetchServicesForCalendar,
+          builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (snapshot.connectionState == ConnectionState.done) {
+              if (snapshot.hasError) return const Text('Tente novamente mais tarde');
+              if (snapshot.hasData) {
+                return BuilderCalendar(
+                  servico: widget.servico,
+                  controller: controller,
+                  data: controller.convertListOfServices(listServices: snapshot.data!),
+                );
+              }
+              return const Center(child: Text('Sem Dados'));
+            }
+            return const Text('Tente novamente mais tarde');
+          },
+        ),
       ),
     );
   }

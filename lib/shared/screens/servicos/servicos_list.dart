@@ -1,28 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/services/di/service_factory.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../components/empty_state.dart';
 import '../../components/error_state.dart';
 import '../../models/servico_model.dart';
 import '../../repositories/query_parameters.dart';
 import '../../services/servico_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/gradients.dart';
 import '../forms/servico/servico_review.dart';
-import '../forms/servico/servico_tipo_form.dart';
 import 'servico_item_list.dart';
 
 class ServicosList extends StatefulWidget {
-  final Map<String, dynamic> filterParams;
+  late Map<String, dynamic>? filterParams;
 
-  const ServicosList({Key key, this.filterParams}) : super(key: key);
+  ServicosList({super.key, this.filterParams});
 
   @override
   ServicosListState createState() => ServicosListState();
 }
 
 class ServicosListState extends State<ServicosList> with TickerProviderStateMixin {
-  TabController _tabController;
+  late TabController _tabController;
 
   final Map<ServicoStatus, Tab> statusTabs = {
     ServicoStatus.TODOS: const Tab(text: 'Todos'),
@@ -45,38 +47,45 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-        length: 3,
-        child: Scaffold(
-          floatingActionButton: Padding(
-            padding: const EdgeInsets.only(bottom: 0.0, top: 12.0),
-            child: FloatingActionButton(
-              child: const Icon(Icons.add),
-              backgroundColor: Theme.of(context).primaryColor,
-              onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
-              },
-            ),
+      length: 3,
+      child: Scaffold(
+        floatingActionButton: Padding(
+          padding: const EdgeInsets.only(top: 12.0),
+          child: FloatingActionButton(
+            backgroundColor: Theme.of(context).primaryColor,
+            onPressed: () {
+              Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute);
+            },
+            child: const Icon(Icons.add),
           ),
-          appBar: AppBar(
-            centerTitle: true,
-            flexibleSpace: Container(
-              decoration: CaveoGradients.baseGradient(context),
-            ),
-            title: Text(
-              'Serviços',
-              style: TextStyles.appbarText,
-            ),
-            bottom: TabBar(
-              controller: _tabController,
-              tabs: statusTabs.values.toList(),
-            ),
+        ),
+        appBar: AppBar(
+          centerTitle: true,
+          flexibleSpace: Container(
+            decoration: CaveoGradients.baseGradient(context),
           ),
-          body: TabBarView(
-              controller: _tabController,
-              children: statusTabs.keys.map((ServicoStatus status) {
-                return buildServiceList(context, status);
-              }).toList()),
-        ));
+          title: Text(
+            'Serviços',
+            style: AppFonts.golosTextMedium(18, AppColors.white),
+          ),
+          bottom: TabBar(
+            controller: _tabController,
+            tabs: statusTabs.values.toList(),
+            onTap: _selectCurrentServiceTab,
+          ),
+        ),
+        body: TabBarView(
+            controller: _tabController,
+            children: statusTabs.keys.map((ServicoStatus status) {
+              return buildServiceList(context, status);
+            }).toList()),
+      ),
+    );
+  }
+
+  void _selectCurrentServiceTab(int index) {
+    final tabName = statusTabs.keys.elementAt(index).name;
+    EventTrigger.triggerEvent(event: Event.visualizou_servicos, parameters: {'aba': tabName});
   }
 
   Widget buildServiceList(BuildContext context, ServicoStatus status) {
@@ -93,79 +102,86 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
   }
 
   QueryParameters _prepareQueryParams(Map<String, dynamic> params) {
-    params.addAll(widget.filterParams);
+    params.addAll(widget.filterParams!);
     return QueryParameters(params: params);
   }
 
   Widget listBuilder(ServicoService service, ServicoStatus status) {
-    Map<String, dynamic> paramsMap = {};
+    var paramsMap = <String, dynamic>{};
 
     switch (status) {
       case ServicoStatus.TODOS:
-        paramsMap = {'is_faturado': -1};
+        paramsMap = {'invoiceFinished': -1};
         break;
       case ServicoStatus.FATURADO:
-        paramsMap = {'is_faturado': 1};
+        paramsMap = {'invoiceFinished': 1};
+        break;
+      case ServicoStatus.FATURAMENTO_SOLICITADO:
+        paramsMap = {'invoiceFinished': 0};
         break;
       case ServicoStatus.NAO_FATURADO:
-        paramsMap = {'is_faturado': 0};
+        paramsMap = {'invoiceFinished': 0};
+        break;
+      case ServicoStatus.PREVISTO:
+        paramsMap = {'invoiceFinished': -1};
+        break;
+      case ServicoStatus.NAO_PRESTADO:
+        paramsMap = {'invoiceFinished': -1};
         break;
     }
 
-    QueryParameters params = _prepareQueryParams(paramsMap);
+    final params = _prepareQueryParams(paramsMap);
 
     return FutureBuilder<List<Servico>>(
-        future: service.list(params: params),
-        builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
-          if (snapshot.hasData) {
-            List<Servico> items = service.state;
-            if (items.isNotEmpty) {
-              return RefreshIndicator(
-                onRefresh: () async {
-                  await service.refresh(params: params);
-                },
-                child: _buildServicoButtonList(snapshot, service),
-              );
-            } else {
-              return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
-                onRefresh: () async {
-                  await service.refresh(params: params);
-                },
-              );
-            }
-          } else if (snapshot.hasError) {
-            return ErrorState.generic(error: snapshot.error);
+      future: service.list(params: params),
+      builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
+        if (snapshot.hasData) {
+          final items = service.state;
+          if (items.isNotEmpty) {
+            return RefreshIndicator(
+              child: _buildServicoButtonList(snapshot, service),
+              onRefresh: () async => service.refresh(params: params),
+            );
           } else {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: const <Widget>[CircularProgressIndicator()],
+            return EmptyState(
+              onRefresh: () async => service.refresh(params: params),
+              message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
             );
           }
-        });
+        } else if (snapshot.hasError) {
+          return ErrorState.generic(error: snapshot.error!);
+        } else {
+          return const Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[CircularProgressIndicator()],
+          );
+        }
+      },
+    );
   }
 
   Widget _buildServicoButtonList(AsyncSnapshot<List<Servico>> snapshot, ServicoService service) {
-    List<Widget> values = [];
+    final values = <Widget>[];
 
-    snapshot.data.forEach((item) {
+    for (var item in snapshot.data!) {
       values.add(
         ServicoItemList(
-            servico: item,
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ServicoReview(
-                    servico: item,
-                    enableEdit: true,
-                  ),
+          servico: item,
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => ServicoReview(
+                  servico: item,
+                  enableEdit: true,
                 ),
-              );
-            }),
+              ),
+            );
+          },
+        ),
       );
       values.add(const Divider());
-    });
+    }
 
     return Padding(
       padding: const EdgeInsets.only(top: 12.0),

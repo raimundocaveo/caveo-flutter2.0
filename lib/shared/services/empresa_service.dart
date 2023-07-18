@@ -4,16 +4,17 @@ import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class EmpresaService extends HttpEntityService<Empresa> {
-  EmpresaService({ApiClient client}) : super(client: client, resource: "/empresa");
+  late QueryParameters params;
 
-  QueryParameters params;
+  EmpresaService({required ApiClient client}) : super(client: client, resource: '/empresa');
 
+  @override
   Empresa fromJson(Map<String, dynamic> json) {
     return Empresa.fromJson(json);
   }
 
   void removeAll() {
-    this.state = null;
+    state = [];
     notifyListeners();
   }
 }

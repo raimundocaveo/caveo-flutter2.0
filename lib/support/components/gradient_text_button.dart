@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../../shared/components/taxes_counter_widget.dart';
-import '../../shared/utils/app_text_styles.dart';
-import '../styles/colors/application_colors.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
+import '../styles/application_colors.dart';
 
 class GradientTextButton extends StatelessWidget {
-  final IconData icon;
-  final bool taxesCount;
-  final String description;
+  final IconData? icon;
+  final bool? taxesCount;
+  final String? description;
   final Function() onPressed;
+  final String? iconPath;
 
-  const GradientTextButton({Key key, this.icon, this.taxesCount = false, this.description, @required this.onPressed})
-      : super(key: key);
+  const GradientTextButton({
+    super.key,
+    this.icon,
+    this.description,
+    this.iconPath,
+    this.taxesCount = false,
+    required this.onPressed,
+  });
 
   Widget get _taxesCount {
     if (taxesCount == true) {
@@ -20,28 +29,37 @@ class GradientTextButton extends StatelessWidget {
     return Container();
   }
 
+  Widget get _selectIcon {
+    if (iconPath != null) return SvgPicture.asset(iconPath ?? '');
+
+    return Icon(icon, size: 48.0, color: ApplicationColors.backgroundColor);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: TextButton(
-        style: TextButton.styleFrom(
-          padding: const EdgeInsets.all(0.0),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
-        ),
-        onPressed: onPressed,
-        child: Ink(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              stops: [0.5, 1.0],
-              end: Alignment.topRight,
-              begin: Alignment.bottomLeft,
-              colors: [
-                ApplicationColors.greenMainButton01,
-                ApplicationColors.greenMainButton02,
-              ],
-            ),
-            borderRadius: BorderRadius.all(Radius.circular(8.0)),
+    return TextButton(
+      style: TextButton.styleFrom(
+        elevation: 1,
+        padding: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
+      ),
+      onPressed: onPressed,
+      child: Ink(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            stops: [0.5, 1.0],
+            end: Alignment.topRight,
+            begin: Alignment.bottomLeft,
+            colors: [
+              ApplicationColors.greenMainButton01,
+              ApplicationColors.greenMainButton02,
+            ],
           ),
+          borderRadius: BorderRadius.all(Radius.circular(8.0)),
+        ),
+        child: SizedBox(
+          width: 100,
+          height: 130,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -51,11 +69,7 @@ class GradientTextButton extends StatelessWidget {
                     padding: const EdgeInsets.all(8.0),
                     child: Align(
                       alignment: Alignment.centerRight,
-                      child: Icon(
-                        icon,
-                        size: 48.0,
-                        color: ApplicationColors.backgroundColor,
-                      ),
+                      child: _selectIcon,
                     ),
                   ),
                   _taxesCount,
@@ -65,7 +79,7 @@ class GradientTextButton extends StatelessWidget {
                 alignment: Alignment.bottomLeft,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-                  child: Text(description, style: TextStyles.subtitleLight),
+                  child: Text(description ?? '', style: AppFonts.golosTextMedium(13, AppColors.white)),
                 ),
               ),
             ],

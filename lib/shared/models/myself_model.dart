@@ -1,50 +1,78 @@
-import '../utils/string_utils.dart';
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import '../../support/utils/constants.dart';
 import 'empresa_model.dart';
 import 'model.dart';
-import 'usuario_model.dart';
+
+enum BusinessProfile {
+  accountingExchange,
+  companyOpening,
+  unknown;
+}
 
 class Myself extends Model {
-  String firstName;
-  String lastName;
-  String username;
-  String email;
-  String phoneNumber;
-  String contadorTributosPendentes;
-  UsuarioPerfil profile;
-  Empresa empresa;
+  String? userId;
+  String? name;
+  String? email;
+  String? crm;
+  String? phone;
+  String? avatarUrl;
+  int? pendingTaxes;
+  int? cadastralStatus;
+  String? userDocument;
+  bool? acceptedTermsOfUse;
+  bool? documentsCollected;
+  List<Empresa>? enterprises;
+  String? balanceOfTheMonthPdf;
+  String? urlPdfCadastralStatus;
+  bool? hasSubscription;
+  BusinessProfile? businessProfile;
 
-  Myself({this.firstName, this.lastName, this.username, this.email, this.profile, this.empresa});
+  Myself({
+    this.name,
+    this.email,
+    this.crm,
+    this.phone,
+    this.avatarUrl,
+    this.acceptedTermsOfUse,
+    this.pendingTaxes,
+    this.enterprises,
+    this.balanceOfTheMonthPdf,
+    this.userDocument,
+    this.urlPdfCadastralStatus,
+  });
 
   Myself.fromJson(Map<String, dynamic> json) {
-    firstName = StringUtils.capitalize( json['first_name']);
-    lastName = json['last_name'];
-    username = json['username'];
-    phoneNumber = json['telefone'];
-    contadorTributosPendentes = json['tributos_pendentes'].toString();
+    json['enterprises'] ??= [];
+    userId = json['id'].toString();
+    crm = json['crm'];
+    name = json['name'];
+    phone = json['phone'];
     email = json['email'];
-    profile = json['profile'] != null ? new UsuarioPerfil.fromJson(json['profile']) : null;
-    empresa = json['empresa'] != null ? new Empresa.fromJson(json['empresa']) : null;
-  }
-
-
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data =  Map<String, dynamic>();
-    data['tributos_pendentes'] = contadorTributosPendentes;
-    data['first_name'] = firstName;
-    data['last_name'] = lastName;
-    data['telefone'] = phoneNumber;
-    data['username'] = username;
-    data['email'] = email;
-    data['profile'] = profile;
-    if (empresa != null) {
-      data['empresa'] = empresa.toJson();
-    }
-    return data;
+    avatarUrl = json['avatar'];
+    pendingTaxes = json['pendingTaxes'];
+    userDocument = json['userDocument'];
+    documentsCollected = json['documentsCollected'];
+    cadastralStatus = json['enterpriseOpeningProcess'];
+    balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
+    acceptedTermsOfUse = json['acceptedTermsOfUse'];
+    hasSubscription = json['subscriptionRenewal'];
+    businessProfile = BusinessProfile
+        .values[json['businessProfile'].isEmpty ? Constants.defaultCompanyStatus : int.parse(json['businessProfile'])];
+    enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
   }
 
   @override
-  String toString() {
-    return '''Myself(firstName: $firstName,contador: $contadorTributosPendentes, lastName: $lastName, username: $username, email: $email, profile: $profile, empresa: $empresa)''';
+  Map<String, dynamic> toJson() {
+    return <String, dynamic>{
+      'crm': crm,
+      'name': name,
+      'phone': phone,
+      'email': email,
+      'avatarUrl': avatarUrl,
+      'pendingTaxes': pendingTaxes,
+      'userDocument': userDocument,
+      'acceptedTermsOfUse': acceptedTermsOfUse,
+      'enterprises': List<Map<String, dynamic>>.from(enterprises!.map((enterprise) => enterprise.toJson())),
+    };
   }
 }

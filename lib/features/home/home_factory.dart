@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+
+import '../../api/routes/billing_chart_routes.dart';
+import '../../api/routes/profile_routes.dart';
+import '../../support/utils/constants.dart';
+import '../../support/utils/localize.dart';
+import '../billing_chart/uses_case/bar_chart_use_case.dart';
+import '../billing_chart/uses_case/billing_chart_use_case.dart';
+import '../profile/uses_cases/profile_use_case.dart';
+import 'home/home_view_controller.dart';
+import 'home/home_view_model.dart';
+
+class HomeFactory {
+  static const String route = '/home';
+
+  static StatefulWidget home() {
+    final routes = ProfileRoutes();
+    final l10n = Localize.instance.l10n;
+    final pageController = PageController();
+    final billingChartRoutes = BillingChartRoutes();
+    final profileAccountUseCase = ProfileUseCase(routes: routes);
+    final barChartUseCase = BarChartUseCase(routes: billingChartRoutes);
+    final billingChartUseCase = BillingChartUseCase(routes: billingChartRoutes);
+    final viewModel = HomeViewModel(
+      l10n: l10n,
+      pageController: pageController,
+      barChartUseCase: barChartUseCase,
+      billingChartUseCase: billingChartUseCase,
+      profileAccountUseCase: profileAccountUseCase,
+    );
+
+    return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+  }
+}

@@ -1,24 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../features/services/di/service_factory.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../components/form_view.dart';
 import '../../../components/rounded_button.dart';
 import '../../../icons/caveo_icons_icons.dart';
 import '../../../models/servico_model.dart';
-import '../../../utils/app_text_styles.dart';
 import '../../../utils/currency _input_formatter.dart';
 import '../../../utils/currency_format.dart';
 import '../../../utils/date_format_utils.dart';
 import '../../../utils/string_utils.dart';
 import '../../../utils/tipo_icon_map.dart';
-import 'servico_color_form.dart';
 
 class ServicoValorForm extends StatefulWidget {
   final bool editMode;
   final Servico servico;
   final title = 'Qual o valor?';
 
-  const ServicoValorForm({Key key, this.servico, this.editMode = false}) : super(key: key);
+  const ServicoValorForm({super.key, required this.servico, this.editMode = false});
 
   @override
   ServicoValorFormState createState() => ServicoValorFormState();
@@ -64,14 +65,14 @@ class ServicoValorFormState extends State<ServicoValorForm> {
     if (widget.editMode) {
       Navigator.pop(context, tempServico.valorServico);
     } else {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoColorForm(servico: tempServico)));
+      Navigator.pushNamed(context, ServiceFactory.selectColorRoute, arguments: tempServico);
     }
   }
 
   Widget buildContinueButton(BuildContext context) {
     return Container(
       color: Colors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: RoundedButton(
         label: 'Continuar',
         onPressed: () {
@@ -94,21 +95,20 @@ class ServicoValorFormState extends State<ServicoValorForm> {
           const SizedBox(height: 12.0),
           Row(
             children: [
-              Icon(CaveoIcons.clientes, size: 18),
-              SizedBox(width: 4),
+              const Icon(CaveoIcons.clientes, size: 18),
+              const SizedBox(width: 4),
               Text(
-                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente.nome, 3),
-                style: TextStyles.subtitle2,
+                StringUtils.getTheFirstTwoWordsOfASentence(widget.servico.cliente?.name ?? '', 3),
+                style: AppFonts.golosTextRegular(15, AppColors.grey01),
               ),
               const SizedBox(width: 12.0),
               Flexible(
                 child: Text(
                   widget.servico.descricao ?? '',
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyText2
-                      .copyWith(color: Theme.of(context).textTheme.headline3.color),
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        color: Theme.of(context).textTheme.displaySmall!.color,
+                      ),
                 ),
               ),
             ],
@@ -129,13 +129,16 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         child: Row(
           children: [
             Icon(
-              TipoIcons.icon[widget.servico.tipo.descricao],
+              TipoIcons.icon[widget.servico.tipo!.description],
               size: 16.0,
               color: Theme.of(context).colorScheme.secondary,
             ),
             const SizedBox(width: 8.0),
-            Text(widget.servico.tipo.descricao,
-                style: TextStyles.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary)),
+            Text(
+              widget.servico.tipo!.description!,
+              style: AppFonts.golosTextRegular(15, AppColors.darkGrey)
+                  .copyWith(color: Theme.of(context).colorScheme.secondary),
+            ),
           ],
         ),
       ),
@@ -152,8 +155,9 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         ),
         const SizedBox(width: 8.0),
         Text(
-          DateFormatUtils.dMMMY(widget.servico.data),
-          style: TextStyles.labelTerms.copyWith(color: Theme.of(context).colorScheme.secondary),
+          DateFormatUtils.dMMMY(widget.servico.data!)!,
+          style: AppFonts.golosTextRegular(15, AppColors.darkGrey)
+              .copyWith(color: Theme.of(context).colorScheme.secondary),
         )
       ],
     );
@@ -167,7 +171,7 @@ class ServicoValorFormState extends State<ServicoValorForm> {
         child: TextFormField(
           controller: fieldController,
           inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()],
-          style: TextStyles.labelTextinput,
+          style: AppFonts.golosTextRegular(18, AppColors.grey01),
           cursorColor: Theme.of(context).primaryColor,
           decoration: InputDecoration(
             hintText: 'R\$ 0,00',
@@ -178,10 +182,10 @@ class ServicoValorFormState extends State<ServicoValorForm> {
               borderSide: BorderSide(color: Color(0xff999999)),
             ),
             errorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).errorColor),
+              borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
             ),
             focusedErrorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).errorColor),
+              borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
             ),
           ),
           textInputAction: TextInputAction.done,

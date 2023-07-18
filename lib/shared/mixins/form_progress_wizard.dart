@@ -1,9 +1,10 @@
-import 'package:caveo/shared/components/gradient_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import '../../support/styles/colors/application_colors.dart';
-import '../utils/app_text_styles.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
+import '../../support/styles/application_colors.dart';
+import '../components/gradient_button.dart';
 
 mixin FormProgressWizard {
   int _currentStep = 0;
@@ -18,12 +19,12 @@ mixin FormProgressWizard {
   }
 
   int get totalSteps {
-    List pages = getFormWizardWidgets();
+    final List? pages = getFormWizardWidgets();
     return pages?.length ?? 0;
   }
 
   double get progress {
-    return (currentStep + 1) / (totalSteps ?? 1);
+    return (currentStep + 1) / (totalSteps);
   }
 
   bool get isFirstStep {
@@ -40,7 +41,10 @@ mixin FormProgressWizard {
         child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
       );
     }
-    return const Text("Continuar", style: TextStyles.labelButtonText);
+    if (isFinalStep) {
+      return Text('Finalizar', style: AppFonts.golosTextSemiBold(16, AppColors.white));
+    }
+    return Text('Continuar', style: AppFonts.golosTextSemiBold(16, AppColors.white));
   }
 
   void _onPressBackButton(BuildContext context) {
@@ -58,17 +62,17 @@ mixin FormProgressWizard {
     return 0;
   }
 
-  void validateStep({int index}) {}
+  void validateStep({int? index}) {}
 
-  bool preventNextPage({int index, bool isFirst, bool isFinal}) {
+  bool preventNextPage({int? index, bool? isFirst, bool? isFinal}) {
     return false;
   }
 
-  Future<bool> isValidForm({int index}) async {
+  Future<bool> isValidForm({int? index}) async {
     return validResponse;
   }
 
-  List<Function(BuildContext context)> getFormWizardWidgets();
+  List<Function(BuildContext context)>? getFormWizardWidgets();
 
   void onFormSubmit(BuildContext context);
 
@@ -86,25 +90,49 @@ mixin FormProgressWizard {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: ApplicationColors.backgroundAppBarDefault,
-        title: const Text(
+        title: Text(
           'Cadastro',
-          style: TextStyles.appbarTextDark,
+          style: AppFonts.golosTextMedium(17, AppColors.grey01),
         ),
         centerTitle: true,
         elevation: 0,
         leading: BackButton(
           color: textBarColor,
           onPressed: () {
-            isFirstStep ? Navigator.pop(context) : _onPressBackButton(context);
+            isFirstStep ? Navigator.pop(context, false) : _onPressBackButton(context);
           },
         ),
         actions: [
           IconButton(
             color: textBarColor,
             icon: const Icon(Icons.close),
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(context, false),
           ),
         ],
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: Align(
+        alignment: Alignment.bottomCenter,
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          child: ButtonTheme(
+            height: 50,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 15.0),
+              child: GradientButton(
+                startColor: Theme.of(context).primaryColor,
+                endColor: Theme.of(context).colorScheme.secondary,
+                borderRadius: BorderRadius.circular(32.0),
+                child: labelButton,
+                onPressed: () {
+                  if (!loading) {
+                    _onPressNextButton(context);
+                  }
+                },
+              ),
+            ),
+          ),
+        ),
       ),
       body: Form(
         key: _formKey,
@@ -143,29 +171,6 @@ mixin FormProgressWizard {
                 ),
               ),
             ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-                child: ButtonTheme(
-                  height: 50,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 15.0),
-                    child: GradientButton(
-                      startColor: Theme.of(context).primaryColor,
-                      endColor: Theme.of(context).colorScheme.secondary,
-                      borderRadius: BorderRadius.circular(32.0),
-                      child: labelButton,
-                      onPressed: () {
-                        if (!loading) {
-                          _onPressNextButton(context);
-                        }
-                      },
-                    ),
-                  ),
-                ),
-              ),
-            )
           ],
         ),
       ),
@@ -173,19 +178,20 @@ mixin FormProgressWizard {
   }
 
   Widget _buildFormCurrentView(BuildContext context, int step) {
-    final List widgets = getFormWizardWidgets();
-    final builder = widgets[step];
+    final List? widgets = getFormWizardWidgets();
+    final builder = widgets?[step];
     if (builder != null) {
       return builder(context);
     } else {
-      const Center(child: Text("Vazio"));
+      const Center(child: Text('Vazio'));
     }
+    return Container();
   }
 
-  Future<void>  _onPressNextButton(BuildContext context) async {
+  Future<void> _onPressNextButton(BuildContext context) async {
     loading = true;
-    _formKey.currentState.validate();
-    _formKey.currentState.save();
+    _formKey.currentState!.validate();
+    _formKey.currentState!.save();
 
     validateStep(index: currentStep);
 

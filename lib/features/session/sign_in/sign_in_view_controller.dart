@@ -1,0 +1,184 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../shared/screens/auth/reset-password.dart';
+import '../../../shared/services/auth_service.dart';
+import '../../../shared/utils/input.dart';
+import '../../../shared/utils/validators.dart';
+import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/event_trigger.dart';
+import '../../../support/utils/localize.dart';
+import '../../home/home_factory.dart';
+import '../../subscription/subscription_view_controller.dart';
+import 'sign_in_view.dart';
+
+abstract class SignInProtocol extends SignInViewModelProtocol {
+  bool Function()? verifyKeyboard;
+  void Function()? onSuccessSignIn;
+  void Function()? onTapSubscription;
+  void Function()? onTapResetPassword;
+  void Function()? onTapPasswordRecovery;
+  void Function()? showLoginWithBiometry;
+  void Function(String token)? onSaveToken;
+  void Function(String message)? onFailureSignIn;
+
+  void verifySavedCredentials();
+}
+
+class SignInViewController extends StatefulWidget {
+  final SignInProtocol viewModel;
+
+  const SignInViewController({super.key, required this.viewModel});
+
+  @override
+  State<SignInViewController> createState() => _SignInViewControllerState();
+}
+
+class _SignInViewControllerState extends State<SignInViewController> {
+  final recoveryTextController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _bind();
+    widget.viewModel.verifySavedCredentials();
+  }
+
+  @override
+  void dispose() {
+    recoveryTextController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SignInView(viewModel: widget.viewModel);
+  }
+
+  void _bind() {
+    final l10n = Localize.instance.l10n;
+
+    widget.viewModel.onTapPasswordRecovery = () {
+      _showPasswordRecoveryDialog();
+    };
+
+    widget.viewModel.onTapSubscription = () {
+      Navigator.pushNamedAndRemoveUntil(context, SubscriptionViewController.route, ModalRoute.withName('/'));
+    };
+
+    widget.viewModel.onTapResetPassword = () {
+      Navigator.pushNamedAndRemoveUntil(context, ResetPassword.route, ModalRoute.withName('/'));
+    };
+
+    widget.viewModel.onFailureSignIn = (message) {
+      if (mounted) {
+        showDefaultDialog(
+          content: message,
+          headTitle: l10n.tryAgainLabel,
+        );
+      }
+    };
+
+    widget.viewModel.onSuccessSignIn = () {
+      Navigator.pushReplacementNamed(context, HomeFactory.route);
+    };
+
+    widget.viewModel.verifyKeyboard = () {
+      return MediaQuery.of(context).viewInsets.bottom != 0;
+    };
+
+    widget.viewModel.onSaveToken = (token) async {
+      await Provider.of<AuthService>(context, listen: false).saveTokens(token);
+    };
+  }
+
+  //TODO : Ajustar esse método legado
+  Future<void> sendPropertiesUserMixpanel() async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    final userData = await authService.myself();
+    String? company;
+
+    if (userData.enterprises != null) {
+      company = userData.enterprises?.first.name;
+    }
+
+    await EventTrigger.triggerEvent(event: Event.login, name: userData.name, email: userData.email, company: company);
+  }
+
+  /* TODO : Esse método sera removido quando tivermos o design da nova tela de password recovery
+   por hora deixamos esse trecho de código da parte legado que já estava funcionando */
+  void _showPasswordRecoveryDialog() {
+    final l10n = Localize.instance.l10n;
+    final recoveryFormKey = GlobalKey<FormState>();
+    EventTrigger.triggerEvent(event: Event.visualizou_recuperar_senha);
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Form(
+          key: recoveryFormKey,
+          child: AlertDialog(
+            title: Text(l10n.signInRecoveryPasswordLabel, style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 16.0),
+                ClearableInput(
+                  onCleared: () {
+                    recoveryTextController.clear();
+                  },
+                  labelText: l10n.signInTypeYourEmailLabel,
+                  controller: recoveryTextController,
+                  validator: (String? value) {
+                    if (value!.isEmpty) {
+                      return l10n.signInTypeEmailInputTitle;
+                    }
+                    if (!Validator.isEmail(value.trim())) {
+                      return l10n.signInInvalidEmaiTitleError;
+                    }
+                  },
+                )
+              ],
+            ),
+            actions: <Widget>[
+              TextButton(
+                style: TextButton.styleFrom(foregroundColor: Colors.black),
+                child: Text(l10n.signInCancelInputTitle, style: AppFonts.golosTextSemiBold(16, AppColors.grey01)),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+              TextButton(
+                style: TextButton.styleFrom(foregroundColor: Colors.black),
+                child: Text(l10n.signInIGetItInputTitle, style: AppFonts.golosTextRegular(18, AppColors.grey01)),
+                onPressed: () {
+                  if (recoveryFormKey.currentState?.validate() == true) {
+                    final authService = Provider.of<AuthService>(context, listen: false);
+                    recoveryFormKey.currentState?.save();
+                    authService.passwordReset(recoveryTextController.text.trim()).then((hasEmail) {
+                      Navigator.of(context).pop();
+
+                      if (hasEmail) {
+                        showDefaultDialog(
+                          headTitle: l10n.almostThereTitle,
+                          content: l10n.successPasswordRecoveryError,
+                        );
+                      } else {
+                        showDefaultDialog(
+                          headTitle: l10n.thereWasSomeMistakeTitle,
+                          content: l10n.failurePasswordRecoveryError,
+                        );
+                      }
+                    });
+                  }
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

@@ -4,10 +4,9 @@ import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class BankService extends HttpEntityService<BankModel> {
-  BankService({ApiClient client})
-      : super(client: client, resource: '/ferramentas/agencias-bancarias');
+  late QueryParameters params;
 
-  QueryParameters params;
+  BankService({required ApiClient client}) : super(client: client, resource: '/ferramentas/agencias-bancarias');
 
   @override
   BankModel fromJson(Map<String, dynamic> json) {
@@ -25,7 +24,7 @@ class BankService extends HttpEntityService<BankModel> {
   Future<List<BankModel>> searchBankName(String bankName) async {
     return await fetchAllBanks().then((value) {
       return value.where((element) {
-        return element.name.toLowerCase().contains(bankName.toLowerCase());
+        return element.name!.toLowerCase().contains(bankName.toLowerCase());
       }).toList();
     });
   }

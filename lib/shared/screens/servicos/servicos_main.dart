@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/services/di/service_factory.dart';
+import '../../../models/date_range.dart';
+import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
+import '../../../support/styles/application_colors.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../components/card_button.dart';
 import '../../components/empty_state.dart';
 import '../../icons/caveo_icons_icons.dart';
 import '../../models/servico_model.dart';
 import '../../services/servico_service.dart';
-import '../../utils/app_text_styles.dart';
 import '../../utils/check_function.dart';
-import '../../utils/gradients.dart';
 import '../../utils/string_utils.dart';
 import '../forms/servico/servico_review.dart';
-import '../forms/servico/servico_tipo_form.dart';
-import 'servicos_list.dart';
 
 class ServicosMain extends StatefulWidget {
-  ServicosMain({Key key}) : super(key: key);
+  const ServicosMain({super.key});
 
   @override
   ServicosMainState createState() => ServicosMainState();
@@ -25,31 +28,14 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
   @override
   void initState() {
     CheckFunctions.logoutUserIfNotAuthenticated(context);
+    EventTrigger.triggerEvent(event: Event.visualizou_servicos_listagem);
+    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 0.0, top: 12.0),
-        child: FloatingActionButton(
-          child: const Icon(Icons.add),
-          backgroundColor: Theme.of(context).primaryColor,
-          onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoTipoForm()));
-          },
-        ),
-      ),
-      appBar: AppBar(
-        centerTitle: true,
-        flexibleSpace: Container(
-          decoration: CaveoGradients.baseGradient(context),
-        ),
-        title: Text(
-          'Serviços',
-          style: TextStyles.appbarText,
-        ),
-      ),
+    return DefaultNewScaffold(
+      title: 'Serviços',
       body: Consumer<ServicoService>(builder: (_, service, child) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -59,44 +45,53 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           ],
         );
       }),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: ApplicationColors.baseBlue01,
+        onPressed: () {
+          Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute);
+        },
+        child: const Icon(Icons.add),
+      ),
     );
   }
 
   Widget listBuilder(ServicoService service) {
     return FutureBuilder<List<ServicosPorMes>>(
-        future: service.fetchPorMes(),
-        builder: (context, AsyncSnapshot<List<ServicosPorMes>> snapshot) {
-          if (snapshot.hasData) {
-            List<ServicosPorMes> items = snapshot.data;
-            if (items.isNotEmpty) {
-              return RefreshIndicator(
-                onRefresh: () async {
-                  await service.refresh();
-                },
-                child: _buildServicoButtonList(items),
-              );
-            } else {
-              return EmptyState(
-                message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
-                onRefresh: () async {
-                  await service.refresh();
-                },
-              );
-            }
-          } else if (snapshot.hasError) {
-            return const Center(
-              child: Text(
-                'Tente novamente mais tarde.',
-                style: TextStyles.label6sp,
-              ),
+      future: service.fetchPorMes(),
+      builder: (context, AsyncSnapshot<List<ServicosPorMes>> snapshot) {
+        if (snapshot.hasData) {
+          final items = snapshot.data;
+          if (items!.isNotEmpty) {
+            return RefreshIndicator(
+              onRefresh: () async {
+                service.refresh();
+              },
+              child: _buildServicoButtonList(items),
             );
           } else {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: const <Widget>[CircularProgressIndicator()],
+            return EmptyState(
+              message: 'Parece que você ainda não cadastrou nenhum serviço. Cadastre algum serviço para começar.',
+              onRefresh: () async {
+                service.refresh();
+              },
             );
           }
-        });
+        } else if (snapshot.hasError) {
+          return Center(
+            child: Text(
+              'Tente novamente mais tarde.',
+              style: AppFonts.golosTextRegular(16, AppColors.lightGrey01),
+            ),
+          );
+        } else {
+          return const Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [CircularProgressIndicator()],
+          );
+        }
+      },
+    );
   }
 
   Widget listRecentsBuilder(ServicoService service) {
@@ -104,8 +99,8 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         future: service.fetchRecentes(),
         builder: (context, AsyncSnapshot<List<Servico>> snapshot) {
           if (snapshot.hasData) {
-            List<Servico> items = snapshot.data;
-            if (items.isNotEmpty) {
+            final items = snapshot.data;
+            if (items!.isNotEmpty) {
               return _buildServicoRecentesList(items);
             }
           }
@@ -113,15 +108,15 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
         });
   }
 
-  Widget _buildListCard(BuildContext context, {String title, Widget child, bool expand = true}) {
+  Widget _buildListCard({required String title, required Widget child, bool expand = true}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16).copyWith(bottom: 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            child: Text(title, style: TextStyles.labelBody),
             margin: const EdgeInsets.only(bottom: 4),
+            child: Text(title, style: AppFonts.golosTextRegular(14, AppColors.grey01)),
           ),
           expand ? Expanded(child: child) : child
         ],
@@ -130,21 +125,26 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
   }
 
   Widget _buildServicoRecentesList(List<Servico> items) {
-    final buildItem = (Servico item) => CardButton(
+    CardButton buildItem(Servico item) => CardButton(
           icon: Icon(
             CaveoIcons.historico,
             color: Theme.of(context).colorScheme.secondary,
           ),
           labelText: item.dataFormatada,
-          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente.nome, 2),
+          subtitleText: StringUtils.getTheFirstTwoWordsOfASentence(item.cliente?.name ?? '', 2),
           onPressed: () {
             Navigator.push(
-                context, MaterialPageRoute(builder: (context) => ServicoReview(servico: item, enableSubmit: false, enableEdit: true,)));
+              context,
+              MaterialPageRoute(
+                builder: (context) {
+                  return ServicoReview(servico: item, enableEdit: true);
+                },
+              ),
+            );
           },
         );
 
     return _buildListCard(
-      context,
       title: 'Mais recente',
       expand: false,
       child: Column(
@@ -155,7 +155,6 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
 
   Widget _buildServicoButtonList(List<ServicosPorMes> items) {
     return _buildListCard(
-      context,
       title: 'Serviços',
       child: ListView.builder(
         itemCount: items.length,
@@ -164,18 +163,16 @@ class ServicosMainState extends State<ServicosMain> with TickerProviderStateMixi
           return CardButton(
             icon: Text(
               item.formattedMonthAbbr,
-              style: TextStyles.mesIcon,
+              style: AppFonts.golosTextSemiBold(14, AppColors.baseBlue02),
             ),
             labelText: item.formattedMonth,
             subtitleText: item.formattedTotal,
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ServicosList(filterParams: {
-                    'data_before': item.firstDayOfMonthFormatted,
-                    'data_after': item.lastDayOfMonthFormatted,
-                  }),
+              Navigator.of(context).pushNamed(
+                ServiceFactory.monthlyServicesRoute,
+                arguments: DateRange(
+                  firstDay: item.firstDayOfMonthFormatted,
+                  lastDay: item.lastDayOfMonthFormatted,
                 ),
               );
             },

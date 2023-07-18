@@ -10,7 +10,7 @@ import 'auth_service.dart';
 abstract class HttpEntityResponseBase<T extends Model> {
   Response originalReponse;
 
-  HttpEntityResponseBase({@required this.originalReponse});
+  HttpEntityResponseBase({required this.originalReponse});
 
   bool get ok {
     final statusCode = originalReponse.statusCode ?? 0;
@@ -24,44 +24,47 @@ abstract class HttpEntityResponseBase<T extends Model> {
 
 class HttpEntityResponse<T extends Model> extends HttpEntityResponseBase {
   T entity;
+  @override
   Response originalReponse;
 
-  HttpEntityResponse({@required this.originalReponse, @required this.entity});
+  HttpEntityResponse({required this.originalReponse, required this.entity}) : super(originalReponse: originalReponse);
 }
 
 class HttpEntityListResponse<T extends Model> extends HttpEntityResponseBase {
   List<T> entities;
+
+  @override
   Response originalReponse;
 
-  HttpEntityListResponse({@required this.originalReponse, @required this.entities});
+  HttpEntityListResponse({required this.originalReponse, required this.entities})
+      : super(originalReponse: originalReponse);
 }
 
 abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
-  ApiClient client = ApiClient();
+  QueryParameters? lastUsedParameters;
+  var client = ApiClient();
   String resource;
 
-  HttpEntityService({@required this.client, @required this.resource});
+  HttpEntityService({required this.client, required this.resource});
 
   T fromJson(Map<String, dynamic> json);
 
-  List<T> state = [];
-
-  QueryParameters lastUsedParameters;
+  var state = <T>[];
 
   dynamic tokens() async {
     final accessToken = 'Bearer ${await AuthService.accessToken()}';
     return accessToken;
   }
 
-  Future<List<T>> list({QueryParameters params}) async {
-    if (state.isEmpty || (params != null && lastUsedParameters != null && !params.equals(lastUsedParameters))) {
+  Future<List<T>> list({required QueryParameters params}) async {
+    if (state.isEmpty || (!params.equals(lastUsedParameters!))) {
       await fetch(params);
     }
     return state;
   }
 
-  void refresh({QueryParameters params}) {
-     fetch(params);
+  void refresh({QueryParameters? params}) {
+    fetch(params!);
   }
 
   void printWrapped(String text) {
@@ -69,26 +72,29 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     pattern.allMatches(text).forEach((match) => print(match.group(0)));
   }
 
-  Future<Request> prepareRequest(String resource,
-      {QueryParameters params, Map<String, String> headers, dynamic body}) async {
+  Future<Request> prepareRequest(
+    String resource, {
+    QueryParameters? params,
+    Map<String, String>? headers,
+    dynamic body,
+  }) async {
     final accessToken = await tokens();
-
-    if (params != null && params.length() > 0) {
-      lastUsedParameters = params;
-      resource += '?${params.formatted()}';
+    if (params != null) {
+      if (params.length() > 0) {
+        lastUsedParameters = params;
+        resource += '?${params.formatted()}';
+      }
     }
 
-    final _headers = <String, String>{'Authorization': accessToken};
-    _headers.addAll(headers ?? {});
+    final headers = <String, String>{'Authorization': accessToken};
+    headers.addAll(headers);
 
-    return Request(resource: resource, headers: _headers, body: body);
+    return Request(resource: resource, headers: headers, body: body);
   }
 
-  Future<List<T>> fetchData({QueryParameters params}) async {
-    final requestUrl = resource;
-    final request = await prepareRequest(requestUrl, params: params);
+  Future<List<T>> fetchData({required QueryParameters params}) async {
+    final request = await prepareRequest(resource, params: params);
     final response = await client.getAll(request);
-
     final List rawList = response['data'];
 
     state = rawList.map((item) => fromJson(item)).toList();
@@ -96,7 +102,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     return rawList.map((item) => fromJson(item)).toList();
   }
 
-  Future<List<T>> fetchLessDataBody({QueryParameters params}) async {
+  Future<List<T>> fetchLessDataBody({required QueryParameters params}) async {
     final request = await prepareRequest(resource, params: params);
     final response = await client.getAll(request);
     final List rawList = response;
@@ -158,12 +164,12 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   Future<void> update(T entity, {dynamic body}) async {
     final request = await prepareRequest(resource, body: body ?? entity.toJson());
-    return client.put(request, entity.id);
+    return client.put(request, entity.id!);
   }
 
   Future<void> patch(T entity, {dynamic body}) async {
     final request = await prepareRequest(resource, body: body ?? entity.toJson());
-    return client.patch(request, entity.id);
+    return client.patch(request, entity.id!);
   }
 
   Future<Response> delete(String id) async {

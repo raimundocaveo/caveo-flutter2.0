@@ -1,52 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'app_widget.dart';
+import '../support/utils/push_notification.dart';
+import 'caveo_app.dart';
 import 'providers/analytics_filter_provider.dart';
 import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
-import 'services/analytics_service.dart';
 import 'services/auth_service.dart';
 import 'services/bank_data_service.dart';
 import 'services/bank_service.dart';
 import 'services/cliente_service.dart';
 import 'services/empresa_service.dart';
-import 'services/fatura_service.dart';
 import 'services/ferramenta_service.dart';
 import 'services/forma_recebimento_service.dart';
 import 'services/meio_pagamento_service.dart';
-import 'services/notification/cloud_messaging_service.dart';
-import 'services/notification/notification_service.dart';
 import 'services/servico_por_status_service.dart';
 import 'services/servico_service.dart';
 import 'services/storage_service.dart';
 import 'services/subtipo_service.dart';
-import 'services/tipo_service.dart';
-import 'services/tributo_service.dart';
 
 class AppModule extends StatelessWidget {
-  const AppModule({Key key}) : super(key: key);
+  const AppModule({super.key});
+
   @override
   Widget build(context) {
     return MultiProvider(
       providers: [
         Provider<ApiClient>(create: (_) => ApiClient()),
         Provider<StorageService>(create: (_) => StorageService()),
-        Provider<NotificationService>(create: (context) => NotificationService()),
-        Provider<CloudMessagingService>(
-          create: (context) => CloudMessagingService(
-            context.read<NotificationService>(),
-          ),
-        ),
-        ChangeNotifierProvider.value(value: AnalyticsFilterProvider()),
-        ChangeNotifierProvider.value(value: HomeAppProvider()),
+        Provider<PushNotification>(create: (_) => PushNotification()),
+        ChangeNotifierProvider(create: (_) => AnalyticsFilterProvider()),
+        ChangeNotifierProvider(create: (_) => HomeAppProvider()),
         Provider<AuthService>(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return AuthService(client: client);
-        }),
-        ChangeNotifierProvider(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
-          return TipoService(client: client);
         }),
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
@@ -70,10 +57,6 @@ class AppModule extends StatelessWidget {
         }),
         ChangeNotifierProvider(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
-          return EmpresaService(client: client);
-        }),
-        ChangeNotifierProvider(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
           return SubtipoService(client: client);
         }),
         ChangeNotifierProvider(create: (context) {
@@ -84,24 +67,18 @@ class AppModule extends StatelessWidget {
           final client = Provider.of<ApiClient>(context, listen: false);
           return ServicoPorStatusService(client: client);
         }),
+        ChangeNotifierProvider<EmpresaService>(
+          create: (context) {
+            final client = Provider.of<ApiClient>(context, listen: false);
+            return EmpresaService(client: client);
+          },
+        ),
         Provider<FerramentaService>(create: (context) {
           final client = Provider.of<ApiClient>(context, listen: false);
           return FerramentaService(client: client);
         }),
-        ChangeNotifierProvider(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
-          return TributoService(client: client);
-        }),
-        ChangeNotifierProvider(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
-          return FaturaService(client: client);
-        }),
-        ChangeNotifierProvider(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
-          return AnalyticsService(client: client);
-        }),
       ],
-      child: CaveoApp(),
+      child: const CaveoApp(),
     );
   }
 }

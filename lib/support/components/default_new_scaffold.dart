@@ -1,0 +1,120 @@
+import 'package:flutter/material.dart';
+
+import '../../shared/components/previous_button.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
+import '../styles/application_colors.dart';
+import 'custom_painter/rounded_bottom_path.dart';
+
+class DefaultNewScaffold extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+  final Widget body;
+  final double? curveAppBar;
+  final double? toolbarHeight;
+  final Widget? appBarButton;
+  final List<Widget>? actions;
+  final bool? extendBodyBehindAppBar;
+  final Widget? floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final VoidCallback? onTap;
+  final bool? autoResize;
+
+  const DefaultNewScaffold({
+    super.key,
+    this.actions,
+    this.curveAppBar,
+    this.appBarButton,
+    this.toolbarHeight,
+    this.extendBodyBehindAppBar,
+    this.floatingActionButton,
+    this.floatingActionButtonLocation,
+    this.onTap,
+    this.subtitle,
+    this.autoResize,
+    required this.title,
+    required this.body,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      resizeToAvoidBottomInset: autoResize ?? true,
+      extendBodyBehindAppBar: extendBodyBehindAppBar ?? false,
+      appBar: AppBar(
+        backgroundColor: AppColors.transparent,
+        toolbarHeight: toolbarHeight ?? 92,
+        automaticallyImplyLeading: false,
+        flexibleSpace: ClipPath(
+          clipper: RoundedBottomPath(curve: curveAppBar ?? 20),
+          child: Container(
+            color: ApplicationColors.blueHight,
+            child: Stack(
+              alignment: Alignment.centerRight,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 32),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          PreviousButton(onTap: onTap),
+                          Column(
+                            children: [
+                              Text(
+                                title,
+                                style: AppFonts.golosTextMedium(16, AppColors.white),
+                              ),
+                              const SizedBox(height: 12),
+                              _subtitleWidget()
+                            ],
+                          ),
+                          const SizedBox.square(
+                            dimension: 30,
+                          )
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    appBarButton ?? const SizedBox.shrink()
+                  ],
+                ),
+                _actionWidget() ?? const SizedBox.shrink(),
+              ],
+            ),
+          ),
+        ),
+      ),
+      body: body,
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: floatingActionButton,
+      ),
+      floatingActionButtonLocation: floatingActionButtonLocation ?? FloatingActionButtonLocation.centerFloat,
+    );
+  }
+
+  Widget _subtitleWidget() {
+    final subtitleText = subtitle;
+    if (subtitleText == null) return const SizedBox.shrink();
+
+    return Text(
+      subtitleText,
+      style: AppFonts.golosTextMedium(12, AppColors.transparentWhite),
+    );
+  }
+
+  Widget? _actionWidget() {
+    final hasAction = actions?.isNotEmpty ?? false;
+
+    if (hasAction) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: actions?.first ?? const SizedBox.shrink(),
+      );
+    }
+  }
+}

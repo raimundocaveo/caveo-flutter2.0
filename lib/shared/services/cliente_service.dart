@@ -1,44 +1,47 @@
 import '../models/cliente_model.dart';
 import '../repositories/apiclient.dart';
 import '../repositories/query_parameters.dart';
-import '../repositories/request.dart';
 import 'http_entity_service.dart';
 
 class ClienteService extends HttpEntityService<Cliente> {
-  ClienteService({ApiClient client})
-      : super(client: client, resource: '/servico/clientes');
+  late QueryParameters params;
 
-  QueryParameters params;
+  ClienteService({required ApiClient client}) : super(client: client, resource: 'cliente');
 
+  @override
   Cliente fromJson(Map<String, dynamic> json) {
     return Cliente.fromJson(json);
   }
 
-  Future<List<Cliente>> fetchRecentes({QueryParameters params}) async {
-    Request request = await prepareRequest('/servico/clientes-recentes');
-    dynamic response = await client.getSimple(request);
+  @override
+  Future fetch(QueryParameters params) async {
+    state = await fetchLessDataBody(params: params);
+    if (state.isNotEmpty) notifyListeners();
+  }
 
-    List<dynamic> rawList = response.data['data'];
+  Future<List<Cliente>> fetchRecentes({QueryParameters? params}) async {
+    final request = await prepareRequest('cliente/ecentes');
+    final dynamic response = await client.getSimple(request);
+
+    final List<dynamic> rawList = response.data['data'];
     return (rawList.map((item) => fromJson(item)).toList());
   }
 
   Future<List<Cliente>> fetchAllClient() async {
-    Request request = await prepareRequest('/servico/clientes');
-    dynamic response = await client.getSimple(request);
-    List<dynamic> rawList = response.data['data'];
+    final request = await prepareRequest('cliente');
+    final dynamic response = await client.getSimple(request);
+    final List<dynamic> rawList = response.data;
 
-    return (rawList.map((item) => fromJson(item)).toList());
+    return List<Cliente>.from(rawList.map((item) => fromJson(item)));
   }
 
   Future<List<Cliente>> searchClientName(String clientName) async {
-    return fetchAllClient().then((value) => value
-        .where((element) =>
-            element.nome.toLowerCase().contains(clientName.toLowerCase()))
-        .toList());
+    return fetchAllClient().then(
+        (value) => value.where((element) => element.name!.toLowerCase().contains(clientName.toLowerCase())).toList());
   }
 
   void removeAll() {
-    state = null;
+    state = [];
     notifyListeners();
   }
 }

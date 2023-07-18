@@ -1,5 +1,9 @@
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  errors:
+    body_might_complete_normally_nullable: false
+
 linter:
   rules:
     avoid_void_async: true
@@ -16,7 +20,6 @@ linter:
     prefer_null_aware_method_calls: true
     avoid_redundant_argument_values: true
     avoid_catches_without_on_clauses: true
-    avoid_positional_boolean_parameters: true
     avoid_multiple_declarations_per_line: true
 
 # Additional information about this file can be found at

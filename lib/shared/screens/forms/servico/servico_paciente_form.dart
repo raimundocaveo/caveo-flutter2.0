@@ -1,15 +1,19 @@
-import 'package:caveo/shared/models/servico_model.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_convenio_form.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_description_form.dart';
-import 'package:caveo/shared/screens/forms/servico/servico_observacao_form.dart';
 import 'package:flutter/material.dart';
 
-class ServicoPacienteForm extends ServicoDescriptionForm {
-  final bool editMode;
-  final Servico servico;
-  final String title = "Qual o paciente?";
+import '../../../models/servico_model.dart';
+import 'servico_convenio_form.dart';
+import 'servico_description_form.dart';
+import 'servico_observacao_form.dart';
 
-  const ServicoPacienteForm({Key key, this.servico, this.editMode = false}) : super(key: key);
+class ServicoPacienteForm extends ServicoDescriptionForm {
+  @override
+  final bool editMode;
+  @override
+  final Servico? servico;
+  @override
+  final String title = 'Qual o paciente?';
+
+  const ServicoPacienteForm({super.key, this.servico, this.editMode = false});
 
   @override
   ServicoPacienteFormState createState() => ServicoPacienteFormState();
@@ -18,18 +22,15 @@ class ServicoPacienteForm extends ServicoDescriptionForm {
 class ServicoPacienteFormState extends ServicoDescriptionFormState {
   @override
   void submit() {
-    Servico tempServico = widget.servico;
-    tempServico.paciente = fieldController.text;
+    final tempServico = widget.servico;
+    tempServico!.paciente = fieldController.text;
 
-    if(widget.editMode){
+    if (widget.editMode) {
       Navigator.pop(context, fieldController.text);
-    }else{
-      switch (widget.servico.tipo.descricao) {
+    } else {
+      switch (widget.servico!.tipo!.description) {
         case 'Convênio':
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => ServicoConvenioForm(servico: tempServico)));
+          Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoConvenioForm(servico: tempServico)));
           break;
         case 'Particular':
           Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoObservacaoForm(servico: tempServico)));

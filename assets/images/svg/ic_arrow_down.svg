@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <g id="ic_arrow_down" transform="translate(0 24) rotate(-90)">
+    <path id="back" d="M21.051,7.978H3.251L7.5,12.334a.994.994,0,0,1,0,1.381.935.935,0,0,1-1.347,0L.279,7.692a.994.994,0,0,1,0-1.381L6.152.286A.935.935,0,0,1,7.5.286a.994.994,0,0,1,0,1.381L3.251,6.023h17.8a.977.977,0,0,1,0,1.953Z" transform="translate(1 4.998)" fill="#e24c4b"/>
+    <rect id="Retângulo_194" data-name="Retângulo 194" width="24" height="24" fill="none"/>
+  </g>
+</svg>

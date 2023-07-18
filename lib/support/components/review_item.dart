@@ -1,17 +1,24 @@
 import 'package:flutter/material.dart';
 
-import '../../shared/utils/app_text_styles.dart';
-import '../styles/colors/application_colors.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
+import '../styles/application_colors.dart';
 
 class ReviewItem extends StatelessWidget {
-  final String value;
-  final String title;
+  final String? value;
+  final String? title;
   final bool editMode;
-  final IconData icon;
-  final Function() onPressed;
+  final IconData? icon;
+  final Function()? onPressed;
 
-  const ReviewItem({Key key, this.title, this.value, this.icon, this.onPressed, this.editMode = false})
-      : super(key: key);
+  const ReviewItem({
+    super.key,
+    this.title,
+    this.value,
+    this.icon,
+    this.onPressed,
+    this.editMode = false,
+  });
 
   Widget get _buildRowIcon {
     if (icon != null) {
@@ -26,26 +33,26 @@ class ReviewItem extends StatelessWidget {
         width: 80,
         height: 30,
         decoration: BoxDecoration(
-          color: Color(int.parse(value)),
+          color: Color(int.parse(value!)),
           borderRadius: const BorderRadius.all(
             Radius.circular(10),
           ),
         ),
       );
     }
-    return Text(value, style: _getTextStyles);
+    return Text(value!, style: _getTextStyles);
   }
 
-  TextStyle get _getTextStyles{
-    if(editMode){
-      return TextStyles.labelPricePlantao;
+  TextStyle get _getTextStyles {
+    if (editMode) {
+      return AppFonts.golosTextSemiBold(16, AppColors.darkGrey);
     }
-    return TextStyles.labelPricePlantao.copyWith(color: ApplicationColors.iconGreyColor);
+    return AppFonts.golosTextSemiBold(16, AppColors.grey02);
   }
 
   @override
   Widget build(BuildContext context) {
-    if (value != null && value.isNotEmpty) {
+    if (value != null && value!.isNotEmpty) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         child: InkWell(
@@ -55,7 +62,7 @@ class ReviewItem extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text(title ?? '', style: TextStyles.labelReviews),
+                child: Text(title ?? '', style: AppFonts.golosTextMedium(14, AppColors.grey02)),
               ),
               Row(
                 children: [
@@ -74,10 +81,10 @@ class ReviewItem extends StatelessWidget {
     return Container();
   }
 
-  Function get _onPressed {
-    if(editMode){
+  Function()? get _onPressed {
+    if (editMode) {
       return onPressed;
     }
     return null;
-}
+  }
 }

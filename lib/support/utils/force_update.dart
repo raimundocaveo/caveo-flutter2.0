@@ -1,0 +1,52 @@
+import 'package:flutter/foundation.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+import '../../api/routes/force_update_routes.dart';
+import '../../features/force_update/use_cases/get_minimum_version_use_case.dart';
+import '../../models/minimum_version.dart';
+import 'mobile_router.dart';
+
+abstract class ForceUpdateProtocol {
+  void verifyVersion();
+}
+
+class ForceUpdate extends ForceUpdateProtocol {
+  static final ForceUpdateProtocol instance = ForceUpdate._();
+
+  ForceUpdate._();
+
+  @override
+  void verifyVersion() {
+    final ForceUpdateRoutesProtocol routes = ForceUpdateRoutes();
+    final GetMinimumVersionUseCaseProtocol getMinimumVersion = GetMinimumVersionUseCase(routes: routes);
+
+    PackageInfo.fromPlatform().then((currentVersion) {
+      getMinimumVersion.execute(
+        success: (minimumVersion) {
+          if (_isValidVersion(minimumVersion, currentVersion)) return;
+
+          MobileRouter.forceUpdate(isRequiredVersion: true);
+        },
+        failure: (serverError) {},
+      );
+    });
+  }
+
+  int _parseInt(String version) {
+    if (version.isEmpty) return 0;
+
+    return int.parse(version.replaceAll('.', ''));
+  }
+
+  bool _isValidVersion(MinimumVersion minimumVersion, PackageInfo currentVersion) {
+    final actualVersion = _currentVersion(currentVersion.version);
+
+    return _parseInt(actualVersion) >= _parseInt(minimumVersion.versionNumber);
+  }
+
+  String _currentVersion(String actualVersion) {
+    if (kDebugMode) return actualVersion.split('-').first;
+
+    return actualVersion;
+  }
+}

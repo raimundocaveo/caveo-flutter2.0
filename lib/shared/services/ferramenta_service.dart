@@ -8,12 +8,18 @@ import '../repositories/request.dart';
 class FerramentaService {
   final ApiClient client;
 
-  FerramentaService({this.client});
+  FerramentaService({required this.client});
 
   Future<CNPJInfo> consultarCNPJ(String cnpj) async {
     final request = Request(resource: 'ferramentas/consultar-cnpj/$cnpj');
-    final response = await client.getSimple(request);
-    return CNPJInfo.fromJson(response.data);
+    final Response response;
+    try {
+      response = await client.getSimple(request);
+      return CNPJInfo.fromJson(response.data);
+    } on DioError catch (e) {
+      final companyNotExist = e.response?.data['message'];
+      return CNPJInfo(nome: companyNotExist);
+    }
   }
 
   Future<CEPInfo> consultarCEP(String cep) async {
@@ -22,8 +28,8 @@ class FerramentaService {
       final request = Request(resource: 'ferramentas/consultar-cep/$value');
       final response = await client.getSimple(request);
       return CEPInfo.fromJson(response.data);
-    } on Exception catch (e) {
-      return CEPInfo(nome: 'Ausente', cep: 'xxxxx-xxx');
+    } on Exception {
+      return CEPInfo();
     }
   }
 }

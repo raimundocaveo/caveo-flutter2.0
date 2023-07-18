@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 import '../models/servicos/sugestao_servico_model.dart';
 import '../services/servico_service.dart';
-import '../utils/app_text_styles.dart';
 
 class SuggestionTagAreaWidget extends StatelessWidget {
-  final String textInput;
-  final ServicoService service;
-  final Function textFieldFunction;
-  final VoidCallback removeCheck;
+  final String? textInput;
+  final ServicoService? service;
+  final Function? textFieldFunction;
+  final VoidCallback? removeCheck;
 
-  const SuggestionTagAreaWidget({Key key, this.service, this.textInput, this.removeCheck, this.textFieldFunction})
-      : super(key: key);
+  const SuggestionTagAreaWidget({super.key, this.service, this.textInput, this.removeCheck, this.textFieldFunction});
 
   @override
   Widget build(BuildContext context) {
@@ -22,50 +22,51 @@ class SuggestionTagAreaWidget extends StatelessWidget {
     return Column(
       children: [
         Align(
-            alignment: Alignment.bottomLeft,
-            child: Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: Text(
-                'Favoritos:',
-                style: TextStyles.labelTextinput,
-              ),
+          alignment: Alignment.bottomLeft,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Text(
+              'Favoritos:',
+              style: AppFonts.golosTextRegular(18, AppColors.grey01),
             ),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 5.0),
           child: FutureBuilder<List<SugestaoServico>>(
-              future: service.fetchAllSuggestionServices(),
-              builder: (context, AsyncSnapshot<List<SugestaoServico>> snapshot) {
-                if (snapshot.hasData) {
-                  final items = snapshot.data;
-                  if (items.isNotEmpty) {
-                    return RefreshIndicator(
-                      onRefresh: () async {
-                        await service.fetchAllSuggestionServices();
-                      },
-                      child: _buildSuggestionTagList(items),
-                    );
-                  } else {
-                    return Padding(
-                      padding: const EdgeInsets.all(15),
-                      child: Text(
-                        'Vazio',
-                        style: TextStyles.labelDestaque,
-                      ),
-                    );
-                  }
-                } else if (snapshot.hasError) {
-                  return Text('Tente novamente mais tarde.');
+            future: service!.fetchAllSuggestionServices(),
+            builder: (context, AsyncSnapshot<List<SugestaoServico>> snapshot) {
+              if (snapshot.hasData) {
+                final items = snapshot.data;
+                if (items!.isNotEmpty) {
+                  return RefreshIndicator(
+                    onRefresh: () async {
+                      await service!.fetchAllSuggestionServices();
+                    },
+                    child: _buildSuggestionTagList(items),
+                  );
                 } else {
                   return Padding(
-                    padding: const EdgeInsets.all(15.0),
+                    padding: const EdgeInsets.all(15),
                     child: Text(
-                      'Carregando Favoritos..',
-                      style: TextStyles.labelDestaque,
+                      'Vazio',
+                      style: AppFonts.golosTextSemiBold(16, AppColors.baseBlue01),
                     ),
                   );
                 }
-              }),
+              } else if (snapshot.hasError) {
+                return const Text('Tente novamente mais tarde.');
+              } else {
+                return Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: Text(
+                    'Carregando Favoritos..',
+                    style: AppFonts.golosTextSemiBold(16, AppColors.baseBlue01),
+                  ),
+                );
+              }
+            },
+          ),
         ),
       ],
     );
@@ -81,7 +82,7 @@ class SuggestionTagAreaWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildTag({String name, int id}) {
+  Widget _buildTag({String? name, int? id}) {
     return FittedBox(
       fit: BoxFit.cover,
       child: Container(
@@ -94,25 +95,25 @@ class SuggestionTagAreaWidget extends StatelessWidget {
           child: Row(
             children: [
               InkWell(
-                onTap: () => textFieldFunction(name),
+                onTap: () => textFieldFunction!(name),
                 child: Text(
-                  name,
-                  style: TextStyles.subtitleLight,
+                  name!,
+                  style: AppFonts.golosTextMedium(13, AppColors.white),
                 ),
               ),
               IconButton(
-                  padding: const EdgeInsets.only(left: 10),
-                  constraints: const BoxConstraints(),
-                  onPressed: () {
-                    service.deleteSuggestionTag(id).then((value) {
-                      removeCheck();
-                    });
-                  },
-                  icon: const Icon(
-                    Icons.close_rounded,
-                    color: Colors.white,
-                    size: 20,
-                  ),
+                padding: const EdgeInsets.only(left: 10),
+                constraints: const BoxConstraints(),
+                onPressed: () {
+                  service!.deleteSuggestionTag(id!).then((value) {
+                    removeCheck!();
+                  });
+                },
+                icon: const Icon(
+                  Icons.close_rounded,
+                  color: Colors.white,
+                  size: 20,
+                ),
               ),
             ],
           ),

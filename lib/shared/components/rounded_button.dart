@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import '../utils/app_text_styles.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
+import '../../support/styles/application_colors.dart';
 import 'gradient_button.dart';
 
 class RoundedButton extends StatelessWidget {
@@ -9,49 +11,53 @@ class RoundedButton extends StatelessWidget {
   final bool disabled;
   final bool flat;
   final String label;
-  final Function onPressed;
+  final Function()? onPressed;
   final Color flatColor;
-  final Color flatTextColor;
-  final Color flatBorderColor;
-  final Icon leftIcon;
+  final Color? flatTextColor;
+  final Color? flatBorderColor;
+  final Icon? leftIcon;
+  final double? height;
+  final TextStyle? textStyle;
 
   const RoundedButton({
-    Key key,
-    @required this.label,
+    super.key,
+    required this.label,
     this.onPressed,
     this.leftIcon,
     this.loading = false,
-    this.flat = false,
+    this.flat = true,
     this.disabled = false,
-    this.flatColor = const Color(0xFFE9EEF6),
     this.flatBorderColor,
     this.flatTextColor,
-  }) : super(key: key);
+    this.flatColor = AppColors.green,
+    this.height,
+    this.textStyle,
+  });
 
   Widget buildLoading() {
-    final color = flat ? flatColor : Colors.white;
     return FittedBox(
-      child: SpinKitThreeBounce(size: 30, color: color.withAlpha(100)),
+      child: SpinKitThreeBounce(
+        size: 30,
+        color: AppColors.white.withAlpha(100),
+      ),
     );
   }
 
   Widget buildContent(BuildContext context) {
-    final textColor = flat ? (flatTextColor ?? Theme.of(context).primaryColor) : Colors.white;
-    final textWidget = Text(label, style: TextStyles.labelButtonText.copyWith(color: textColor));
+    final textWidget = Text(
+      label,
+      style: textStyle ?? AppFonts.golosTextRegular(17, flatTextColor ?? AppColors.white),
+    );
 
     final children = <Widget>[];
 
     if (leftIcon != null) {
       children.add(Icon(
-        leftIcon.icon,
-        color: textColor,
-        size: leftIcon.size,
+        leftIcon!.icon,
+        color: flatTextColor,
+        size: leftIcon!.size,
       ));
-      children.add(
-        const SizedBox(
-          width: 16,
-        ),
-      );
+      children.add(const SizedBox(width: 16));
     }
 
     children.add(textWidget);
@@ -65,14 +71,16 @@ class RoundedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GradientButton(
-        disabled: disabled,
-        flat: flat,
-        flatColor: flatColor,
-        flatBorderColor: flatBorderColor,
-        borderRadius: BorderRadius.circular(32.0),
-        child: loading ? buildLoading() : buildContent(context),
-        startColor: Theme.of(context).primaryColor,
-        endColor: Theme.of(context).colorScheme.secondary,
-        onPressed: onPressed);
+      sizeButtonHeight: height,
+      disabled: disabled,
+      flat: flat,
+      flatColor: flatColor,
+      flatBorderColor: flatBorderColor ?? ApplicationColors.transparent,
+      borderRadius: BorderRadius.circular(32.0),
+      startColor: Theme.of(context).primaryColor,
+      endColor: Theme.of(context).colorScheme.secondary,
+      onPressed: onPressed!,
+      child: loading ? buildLoading() : buildContent(context),
+    );
   }
 }

@@ -1,36 +1,37 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/colors/application_colors.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
+import '../../support/styles/application_colors.dart';
 import '../../support/styles/decorations/box_decorations.dart';
-import '../utils/app_text_styles.dart';
 
 class ActionMenu {
-  final String label;
-  final IconData icon;
-  final Function callback;
+  final String? label;
+  final IconData? icon;
+  final Function? callback;
 
   ActionMenu({this.label, this.icon, this.callback});
 }
 
 class MainActions extends StatelessWidget {
-  final List<ActionMenu> itens;
+  final List<ActionMenu>? itens;
 
-  const MainActions({Key key, this.itens}) : super(key: key);
+  const MainActions({super.key, this.itens});
 
   @override
   Widget build(BuildContext context) {
-    final listSize = itens.length * 50.0;
+    final listSize = itens!.length * 50.0;
     final containerSize = 175 + listSize;
     return Container(
       decoration: BoxDecorationApp.containerTopRounded,
       height: containerSize,
       child: Column(
         children: [
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
             child: Text(
-              "O que você deseja cadastrar?",
-              style: TextStyles.titleLogin,
+              'O que você deseja cadastrar?',
+              style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
             ),
           ),
           _buildMenu(context),
@@ -39,33 +40,31 @@ class MainActions extends StatelessWidget {
           ),
           Center(
             child: FloatingActionButton(
-              child: const Icon(
-                Icons.close,
-                color: ApplicationColors.greenMainButton02,
-              ),
               elevation: 0,
               backgroundColor: ApplicationColors.baseBlue01,
               onPressed: () {
                 Navigator.pop(context);
               },
+              child: const Icon(
+                Icons.close,
+                color: ApplicationColors.greenMainButton02,
+              ),
             ),
           ),
-
         ],
       ),
     );
   }
 
-
   Widget _buildMenu(BuildContext context) {
     return Column(
-      children: itens.map((action) => _buildMenuItem(context, action)).toList(),
+      children: itens!.map((action) => _buildMenuItem(context, action)).toList(),
     );
   }
 
   Widget _buildMenuItem(BuildContext context, ActionMenu action) {
     return TextButton(
-      style: TextButton.styleFrom(primary: Theme.of(context).primaryColor),
+      style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
       onPressed: () async {
         final callback = action.callback ?? (v) => v;
         await callback();
@@ -76,8 +75,8 @@ class MainActions extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             Text(
-              action.label,
-              style: TextStyles.labelOptionDialog,
+              action.label!,
+              style: AppFonts.golosTextRegular(16, AppColors.darkGrey),
             ),
             const SizedBox(
               width: 16,
@@ -85,7 +84,10 @@ class MainActions extends StatelessWidget {
             Container(
               width: 32,
               height: 32,
-              decoration: BoxDecoration(color: ApplicationColors.backgroundAppBarDefault, borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(
+                color: ApplicationColors.backgroundAppBarDefault,
+                borderRadius: BorderRadius.circular(8),
+              ),
               child: Center(
                 child: Icon(
                   action.icon,

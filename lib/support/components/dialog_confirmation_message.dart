@@ -1,32 +1,35 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/components/rounded_button.dart';
-import '../../shared/utils/app_text_styles.dart';
+import '../styles/app_colors.dart';
+import '../styles/app_fonts.dart';
 import '../styles/decorations/box_decorations.dart';
 
 class DialogConfirmMessage extends StatelessWidget {
-  final String image;
-  final String title;
-  final String subtitle;
-  final void Function() onPressed;
-  final String textButtonCancel;
-  final String textButtonConfirm;
+  final String? image;
+  final String? title;
+  final String? subtitle;
+  final String? textButtonCancel;
+  final String? textButtonConfirm;
+  final void Function()? onPressed;
+  final bool? isCancelButtonDisabled;
 
   const DialogConfirmMessage({
-    Key key,
+    super.key,
     this.image,
     this.title,
     this.subtitle,
     this.onPressed,
     this.textButtonCancel,
     this.textButtonConfirm,
-  }) : super(key: key);
+    this.isCancelButtonDisabled,
+  });
 
   Image get _imageIconConfirmWidget {
     if (image == null) {
       return Image.asset('assets/faturar.png');
     }
-    return Image.asset(image);
+    return Image.asset(image!);
   }
 
   @override
@@ -43,20 +46,40 @@ class DialogConfirmMessage extends StatelessWidget {
             const SizedBox(
               height: 16,
             ),
-            Text(title, style: TextStyles.titleLogin),
+            Text(
+              title ?? '',
+              style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(
               height: 5,
             ),
-            Text(subtitle ?? '', style: TextStyles.labelReviews, textAlign: TextAlign.center),
+            Text(
+              subtitle ?? '',
+              textAlign: TextAlign.center,
+              style: AppFonts.golosTextMedium(14, AppColors.grey02),
+            ),
             Column(
               children: [
-                RoundedButton(label: textButtonConfirm, onPressed: onPressed),
+                RoundedButton(label: textButtonConfirm ?? '', onPressed: onPressed),
                 const SizedBox(height: 16),
-                RoundedButton(label: textButtonCancel, flat: true, onPressed: () => Navigator.pop(context)),
+                _cancelButtonWidget(context)
               ],
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _cancelButtonWidget(BuildContext context) {
+    if (isCancelButtonDisabled ?? false) return Container();
+
+    return TextButton(
+      onPressed: () => Navigator.pop(context),
+      child: Text(
+        textButtonCancel ?? '',
+        style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
       ),
     );
   }

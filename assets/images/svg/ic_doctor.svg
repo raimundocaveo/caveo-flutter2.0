@@ -1,0 +1,12 @@
+<svg id="icon_enquadramento_do_regime_tributário" data-name="icon_enquadramento do regime tributário" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="Caminho_8338" data-name="Caminho 8338" d="M0,0H24V24H0Z" fill="none"/>
+  <g id="Layer_2" data-name="Layer 2">
+    <path id="Caminho_16064" data-name="Caminho 16064" d="M19,22.75H5A1.752,1.752,0,0,1,3.25,21V3A1.752,1.752,0,0,1,5,1.25H15.586a1.739,1.739,0,0,1,1.237.513l3.414,3.414a1.739,1.739,0,0,1,.513,1.237V21A1.752,1.752,0,0,1,19,22.75ZM5,2.75A.25.25,0,0,0,4.75,3V21a.25.25,0,0,0,.25.25H19a.25.25,0,0,0,.25-.25V6.414a.253.253,0,0,0-.073-.177L15.763,2.823a.253.253,0,0,0-.177-.073Z" fill="#aab2ba"/>
+    <path id="Caminho_16065" data-name="Caminho 16065" d="M19.97,7.25H16.5A1.752,1.752,0,0,1,14.75,5.5V2.03a.75.75,0,1,1,1.5,0V5.5a.253.253,0,0,0,.25.25h3.47a.75.75,0,0,1,0,1.5Z" fill="#aab2ba"/>
+    <path id="Caminho_16066" data-name="Caminho 16066" d="M7.5,12.25a.75.75,0,0,1-.53-1.28l5-5A.75.75,0,1,1,13.03,7.03l-5,5a.748.748,0,0,1-.53.22Z" fill="#aab2ba"/>
+    <circle id="Elipse_102" data-name="Elipse 102" cx="1" cy="1" r="1" transform="translate(7.5 5.5)" fill="#aab2ba"/>
+    <circle id="Elipse_103" data-name="Elipse 103" cx="1" cy="1" r="1" transform="translate(10.5 10.5)" fill="#aab2ba"/>
+    <path id="Caminho_16067" data-name="Caminho 16067" d="M17,16.25H7a.75.75,0,1,1,0-1.5H17a.75.75,0,1,1,0,1.5Z" fill="#aab2ba"/>
+    <path id="Caminho_16068" data-name="Caminho 16068" d="M17,19.75H7a.75.75,0,0,1,0-1.5H17a.75.75,0,0,1,0,1.5Z" fill="#aab2ba"/>
+  </g>
+</svg>

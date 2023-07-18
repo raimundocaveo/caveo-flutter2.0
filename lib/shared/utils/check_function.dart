@@ -1,8 +1,8 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../screens/auth/login.dart';
+import '../../features/session/session_factory.dart';
+import '../providers/home_app_provider.dart';
 import '../screens/bank/bank_view.dart';
 import '../services/auth_service.dart';
 import '../services/bank_data_service.dart';
@@ -11,15 +11,20 @@ class CheckFunctions {
   static Future<bool> checkHasCompany(context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
     final mySelf = await authService.myself();
-    return (mySelf?.empresa?.nome != null);
+    final enterprise = mySelf.enterprises ?? [];
+
+    return enterprise.isNotEmpty;
   }
 
   static Future<void> logoutUserIfNotAuthenticated(context) async {
     final authService = Provider.of<AuthService>(context, listen: false);
+    final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
+
     final auth = await authService.isAuthenticated();
     if (!auth) {
       await authService.logout();
-      await Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const Login()), (r) => false);
+      homeAppProvider.resetTaxesCounter();
+      await Navigator.pushNamedAndRemoveUntil(context, SessionFactory.signInRoute, (route) => false);
     }
   }
 
@@ -30,9 +35,7 @@ class CheckFunctions {
       await Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const BankView(
-            firstRegister: true,
-          ),
+          builder: (context) => const BankView(firstRegister: true),
         ),
       );
     }

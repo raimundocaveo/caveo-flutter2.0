@@ -1,24 +1,23 @@
 import 'package:flutter/material.dart';
 
-import '../utils/app_text_styles.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
 
 class SkipButton extends StatelessWidget {
-  final Function onPressed;
+  final Function()? onPressed;
   final String label;
 
-  const SkipButton({Key key, @required this.onPressed, this.label = "Pular"}) : super(key: key);
+  const SkipButton({super.key, required this.onPressed, this.label = 'Pular'});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: TextButton(
-        style: TextButton.styleFrom(
-          primary: Colors.black,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18.0)),
-        ),
-        onPressed: onPressed,
-        child: Text(label, style: TextStyles.labelDestaque),
+    return TextButton(
+      style: TextButton.styleFrom(
+        foregroundColor: Colors.black,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18.0)),
       ),
+      onPressed: onPressed,
+      child: Text(label, style: AppFonts.golosTextMedium(16, AppColors.grey)),
     );
   }
 }

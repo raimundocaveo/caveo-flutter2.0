@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
 import '../../../components/form_view.dart';
 import '../../../models/servico_model.dart';
-import '../../../utils/app_text_styles.dart';
 import 'servico_review.dart';
 
 class ServicoColorForm extends StatefulWidget {
   final bool editMode;
-  final Servico servico;
+  final Servico? servico;
 
-  const ServicoColorForm({Key key, this.servico, this.editMode = false}) : super(key: key);
+  const ServicoColorForm({super.key, this.servico, this.editMode = false});
 
   @override
   ServicoColorFormState createState() => ServicoColorFormState();
@@ -45,23 +46,21 @@ class ServicoColorFormState extends State<ServicoColorForm> {
             onTap: () => _submit(colorbank[index].values.first),
             child: Padding(
               padding: const EdgeInsets.only(left: 20.0, right: 20, top: 10),
-              child: Container(
-                child: Card(
-                  elevation: 0,
-                  color: Color(int.parse(colorbank[index].values.first)),
-                  child: Container(
-                    height: 50,
-                    child: Row(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            colorbank[index].keys.first,
-                            style: TextStyles.poppinsWhite15,
-                          ),
+              child: Card(
+                elevation: 0,
+                color: Color(int.parse(colorbank[index].values.first)),
+                child: SizedBox(
+                  height: 50,
+                  child: Row(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          colorbank[index].keys.first,
+                          style: AppFonts.golosTextMedium(15, AppColors.white),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -74,12 +73,20 @@ class ServicoColorFormState extends State<ServicoColorForm> {
 
   void _submit(String color) {
     final tempServico = widget.servico;
-    tempServico.cor = color;
+    tempServico!.cor = color;
 
     if (widget.editMode) {
       Navigator.pop(context, color);
     } else {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => ServicoReview(servico: tempServico, enableSubmit: true,)));
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ServicoReview(
+            servico: tempServico,
+            enableSubmit: true,
+          ),
+        ),
+      );
     }
   }
 }

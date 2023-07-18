@@ -1,39 +1,40 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/colors/application_colors.dart';
-import '../utils/app_text_styles.dart';
+import '../../support/styles/app_colors.dart';
+import '../../support/styles/app_fonts.dart';
+import '../../support/styles/application_colors.dart';
 import '../utils/string_utils.dart';
 
 class ClienteButton extends StatelessWidget {
   final String nome;
-  final String descricao;
-  final Function onPressed;
+  final String? descricao;
+  final Function()? onPressed;
 
-  const ClienteButton({this.nome = '', this.descricao, this.onPressed});
+  const ClienteButton({super.key, this.nome = '', this.descricao, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     return _buildClienteButton(context, nome, descricao: descricao);
   }
 
-  Container _buildClienteButton(BuildContext context, String nome, {String descricao}) {
-    return Container(
-      height: 45.0,
+  Widget _buildClienteButton(BuildContext context, String nome, {String? descricao}) {
+    return SizedBox(
+      height: 40,
       child: TextButton(
         style: TextButton.styleFrom(
-          primary: Colors.black,
+          foregroundColor: Colors.black,
           padding: EdgeInsets.zero,
         ),
         onPressed: onPressed,
         child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: 24.0,
+          padding: const EdgeInsets.symmetric(
+            horizontal: 4,
           ),
           child: Row(
             children: [
               _buildIcon(context, nome),
               Expanded(child: _buildContent(context, nome: nome, descricao: descricao)),
-              Icon(
+              const Icon(
                 Icons.chevron_right,
                 size: 24.0,
                 color: Colors.black26,
@@ -45,46 +46,46 @@ class ClienteButton extends StatelessWidget {
     );
   }
 
-  Widget _buildContent(BuildContext context, {String nome, String descricao}) {
+  Widget _buildContent(BuildContext context, {String? nome, String? descricao}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel(nome, context),
-        if (descricao != null) Spacer(),
+        _buildLabel(nome!, context),
+        if (descricao != null) const Spacer(),
         if (descricao != null) _buildSubtitle(descricao, context),
       ],
     );
   }
 
-  Padding _buildLabel(String label, BuildContext context, {TextStyle textStyle}) {
+  Padding _buildLabel(String label, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Text(
         label,
-        style: TextStyles.cardButtonLabelText,
+        style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
         overflow: TextOverflow.ellipsis,
       ),
     );
   }
 
-  Padding _buildSubtitle(String subtitle, BuildContext context, {TextStyle textStyle}) {
+  Padding _buildSubtitle(String subtitle, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(subtitle, style: TextStyles.cardButtonSubtitleText),
+      child: Text(subtitle, style: AppFonts.golosTextRegular(12, AppColors.lightGrey01)),
     );
   }
 
   Container _buildIcon(BuildContext context, String nome) {
     return Container(
-      width: 40.0,
-      height: 40.0,
+      width: 32,
+      height: 32,
+      decoration: BoxDecoration(color: ApplicationColors.backgroundColor, borderRadius: BorderRadius.circular(8.0)),
       child: Center(
         child: Text(
           StringUtils.getInitials(nome),
-          style: TextStyles.mesIcon,
+          style: AppFonts.golosTextSemiBold(14, AppColors.blueHight),
         ),
       ),
-      decoration: BoxDecoration(color: ApplicationColors.backgroundColor, borderRadius: BorderRadius.circular(8.0)),
     );
   }
 }

@@ -1,111 +1,97 @@
-import 'package:caveo/shared/models/cep_info_model.dart';
-import 'package:caveo/shared/models/cnpj_info_model.dart';
-import 'package:caveo/shared/models/pessoa_model.dart';
+import 'cep_info_model.dart';
+import 'cnpj_info_model.dart';
+import 'pessoa_model.dart';
 
 class Cliente extends Pessoa {
-  String id;
-  String createdAt;
-  String updatedAt;
-  String deletedAt;
-  String tipoPessoa;
-  String financeiroNome;
-  String financeiroEmail;
-  String financeiroTelefone;
-  String clienteEmpresa;
+  String? financialName;
+  String? financialEmail;
+  String? financialPhone;
+  String? description;
+  String? opening;
+
+  String get personKindDescription {
+    return personKind == 'JURIDICA' ? 'Pessoa Júridica' : 'Pessoa Física';
+  }
 
   Cliente();
 
-  String get tipoPessoaDescricao {
-    return tipoPessoa == 'JURIDICA' ? 'Pessoa Júridica' : 'Pessoa Física';
-  }
-
   Cliente.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    deletedAt = json['deleted_at'];
-    tipoPessoa = json['tipo_pessoa'];
-    nome = json['nome'] ?? '';
-    fantasia = json['fantasia'];
-    numeroDocumento = json['numero_documento'];
-    inscricaoMunicipal = json['inscricao_municipal'];
-    inscricaoEstadual = json['inscricao_estadual'];
-    email = json['email'];
-    telefone = json['telefone'];
-    celular = json['celular'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+    personKind = json['personKind'];
+    name = json['name'] ?? '';
+    commercialName = json['commercialName'];
+    documentNumber = json['documentNumber'];
+    municipalRegistration = json['municipalRegistration'];
+    stateRegistration = json['stateRegistration'];
+    phone = json['phone'];
     cep = json['cep'];
     uf = json['uf'];
-    logradouro = json['logradouro'];
-    numero = json['numero'];
-    bairro = json['bairro'];
-    complemento = json['complemento'];
-    municipio = json['municipio'];
-    municipioCodigoIbge = json['municipio_codigo_ibge'];
-    externalId = json['external_id'].toString();
-    financeiroNome = json['financeiro_nome'];
-    financeiroEmail = json['financeiro_email'];
-    financeiroTelefone = json['financeiro_telefone'];
-    clienteEmpresa = json['cliente_empresa'];
-
-    // clienteEmpresa = json['cliente_empresa'] != null
-    //     ? new Empresa.fromJson((json['cliente_empresa']))
-    //     : null;
+    street = json['street'];
+    number = json['number'];
+    neighborhood = json['neighborhood'];
+    complement = json['complement'];
+    city = json['city'];
+    municipalIbgeCode = json['municipalIbgeCode'];
+    financialName = json['financialName'];
+    financialEmail = json['financialEmail'];
+    financialPhone = json['financialPhone'];
+    description = json['description'];
+    opening = json['opening'];
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = id;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
-    data['deleted_at'] = deletedAt;
-    data['tipo_pessoa'] = tipoPessoa;
-    data['nome'] = nome;
-    data['fantasia'] = fantasia;
-    data['numero_documento'] = numeroDocumento;
-    data['inscricao_municipal'] = inscricaoMunicipal;
-    data['inscricao_estadual'] = inscricaoEstadual;
-    data['email'] = email;
-    data['telefone'] = telefone;
-    data['celular'] = celular;
-    data['cep'] = cep;
-    data['uf'] = uf;
-    data['logradouro'] = logradouro;
-    data['numero'] = numero;
-    data['bairro'] = bairro;
-    data['complemento'] = complemento;
-    data['municipio'] = municipio;
-    data['municipio_codigo_ibge'] = municipioCodigoIbge;
-    data['external_id'] = externalId;
-    data['financeiro_nome'] = financeiroNome;
-    data['financeiro_email'] = financeiroEmail;
-    data['financeiro_telefone'] = financeiroTelefone;
-    data['cliente_empresa'] = clienteEmpresa;
-    // if (this.clienteEmpresa != null) {
-    //   data['cliente_empresa'] = this.clienteEmpresa.toJson();
-    // }
-    return data;
+    return <String, dynamic>{
+      'id': id,
+      'createdAt': createdAt,
+      'updatedAt': updatedAt,
+      'personKind': personKind,
+      'name': name,
+      'commercialName': commercialName,
+      'documentNumber': documentNumber,
+      'municipalRegistration': municipalRegistration,
+      'stateRegistration': stateRegistration,
+      'phone': phone,
+      'cep': cep,
+      'uf': uf,
+      'street': street,
+      'number': number,
+      'neighborhood': neighborhood,
+      'complement': complement,
+      'city': city,
+      'municipalIbgeCode': municipalIbgeCode,
+      'financialName': financialName,
+      'financialEmail': financialEmail,
+      'financialPhone': financialPhone,
+      'description': description,
+      'opening': opening,
+    };
   }
 
   void importCNPJResult(CNPJInfo info) {
-    nome = info.nome;
-    fantasia = info.fantasia;
+    name = info.nome;
+    city = info.municipio;
+    uf = info.uf;
+    commercialName = info.fantasia;
   }
 
   void importCEPResult(CEPInfo info) {
-    municipioCodigoIbge = info.codigoIbge;
-    bairro = info.bairro ?? 'Ausente';
-    municipio = info.nomeLocalidade ?? 'Ausente';
-    logradouro = info.nomeLogradouro ?? 'Ausente';
-    uf = info.uf ?? 'Ausente';
-    cep = info.cep ?? 'Ausente';
+    municipalIbgeCode = info.codigoIbge;
+    neighborhood = info.bairro ?? '';
+    city = info.nomeLocalidade ?? '';
+    street = info.nomeLogradouro ?? '';
+    uf = info.uf ?? '';
+    cep = info.cep ?? '';
   }
 
-  String endereco() {
+  String address() {
     final linhas = [
-      logradouro ?? 'Ausente',
-      numero ?? 'Ausente',
-      bairro ?? 'Ausente',
-      municipio ?? 'Ausente',
+      street ?? 'Ausente',
+      number ?? 'Ausente',
+      neighborhood ?? 'Ausente',
+      '$city-$uf',
     ];
 
     return linhas.join(', ');

@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+
+import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
+import '../models/document_arguments.dart';
+import '../models/wallet_directory_arguments.dart';
+import '../models/wallet_document.dart';
+import '../wallet_factory.dart';
+import 'wallet_view.dart';
+
+abstract class WalletProtocol extends WalletViewModelProtocol {
+  void Function()? showLoadingFile;
+  void Function()? onTapShareDrive;
+  void Function()? dismissLoadingFile;
+  void Function()? onFailureOpenDocument;
+  void Function(String error)? onFailureGetDocuments;
+  void Function(String error)? onFailureDeleteDocument;
+  void Function(String error)? onFailureGetTemporaryLink;
+  void Function(WalletDocument document)? onTapDeleteDocument;
+  void Function(DocumentArguments documentArguments)? onTapAddDocument;
+  void Function(List<WalletDocument> documents)? onTapStatements;
+  void Function(List<WalletDocument> documents)? onTapPayslip;
+
+  void deleteDocument();
+  void getDocuments();
+  void includeNewDocument(WalletDocument document);
+}
+
+class WalletViewController<ViewModel extends WalletProtocol> extends StatefulWidget {
+  final ViewModel viewModel;
+  static const String route = '/wallet';
+
+  const WalletViewController({super.key, required this.viewModel});
+
+  @override
+  State<WalletViewController> createState() => _WalletViewControllerState();
+}
+
+class _WalletViewControllerState extends State<WalletViewController> {
+  final l10n = Localize.instance.l10n;
+
+  @override
+  void initState() {
+    super.initState();
+    _bind();
+    widget.viewModel.getDocuments();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return WalletView(viewModel: widget.viewModel);
+  }
+
+  void _bind() {
+    widget.viewModel.onFailureGetDocuments = (error) {
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.alertTryAgainLaterTitle,
+      );
+    };
+
+    widget.viewModel.onFailureGetTemporaryLink = (error) {
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.alertTryAgainLaterTitle,
+      );
+    };
+
+    widget.viewModel.onFailureDeleteDocument = (error) {
+      showDefaultDialog(
+        content: error,
+        headTitle: l10n.alertTryAgainLaterTitle,
+      );
+    };
+
+    widget.viewModel.onTapStatements = (documents) {
+      final arguments = WalletDirectoryArguments(pageTitle: l10n.walletStatementLabel, documents: documents);
+
+      Navigator.pushNamed(context, WalletFactory.walletDirectoryRoute, arguments: arguments);
+    };
+
+    widget.viewModel.onTapPayslip = (documents) {
+      final arguments = WalletDirectoryArguments(pageTitle: l10n.walletSendDocumentsPayslipLabel, documents: documents);
+
+      Navigator.pushNamed(context, WalletFactory.walletDirectoryRoute, arguments: arguments);
+    };
+
+    widget.viewModel.onTapAddDocument = (documentArguments) {
+      Navigator.pushNamed(context, WalletFactory.sendDocumentWalletRoute, arguments: documentArguments)
+          .then((document) {
+        if (document != null) {
+          widget.viewModel.includeNewDocument(document as WalletDocument);
+        }
+      });
+    };
+
+    widget.viewModel.onTapDeleteDocument = (document) {
+      showDefaultBottomSheet(
+        hasDeleteButton: true,
+        title: l10n.deleteFileLabel,
+        message: l10n.deleteFileMessage,
+        iconPath: Constants.icRedClosePath,
+        onTapConfirmButton: () => _confirm(),
+        onTapCancelButton: () => Navigator.pop(context),
+      );
+    };
+    widget.viewModel.onFailureOpenDocument = () {
+      showDefaultDialog(
+        content: l10n.errorToOpenDocumentLabel,
+        headTitle: l10n.alertTryAgainLaterTitle,
+      );
+    };
+
+    widget.viewModel.showLoadingFile = () {
+      showLoadingDialog();
+    };
+
+    widget.viewModel.dismissLoadingFile = () {
+      Navigator.pop(context);
+    };
+  }
+
+  void _confirm() {
+    widget.viewModel.deleteDocument();
+    Navigator.pop(context);
+  }
+}
