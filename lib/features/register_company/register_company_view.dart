@@ -201,15 +201,14 @@ class RegisterCompanyView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Flexible(
-          child: DefaultTextFormField(
-            onChange: viewModel.updateFinancialEmail,
-            errorText: viewModel.errorTextField,
-            initialText: l10n.registerCompanyFinancialEmailInputTitle,
-            initialValue: viewModel.financialEmail,
-            hintText: l10n.registerPersonEmailInputHint,
-            keyboardType: TextInputType.emailAddress,
-          ),
+        DefaultTextFormField(
+          onChange: viewModel.updateFinancialEmail,
+          errorText: viewModel.errorTextField,
+          initialText: l10n.registerCompanyFinancialEmailInputTitle,
+          initialValue: viewModel.financialEmail,
+          hintText: l10n.registerPersonEmailInputHint,
+          keyboardType: TextInputType.emailAddress,
+          fillSpace: false,
         ),
         TextButton(
           onPressed: () => {viewModel.toggleSecondaryEmail(true)},
