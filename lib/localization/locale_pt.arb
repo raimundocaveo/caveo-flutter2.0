@@ -442,7 +442,12 @@
       }
     }
   },
+  "serviceRealizedLabel": "Serviço realizado",
+  "serviceNotRealizedLabel": "Serviço não realizado",
+  "serviceRealizedInputTitle": "Realizado",
+  "serviceNotRealizedInputTitle": "Não Realizado",
   "serviceSelectColorLabel": "Escolha uma cor",
+  "servicesChangeServiceStatusLabel": "Alterar status do serviço",
   "colorBankOrangeLabel": "Laranja",
   "colorBankRedLabel": "Vermelho",
   "colorBankBlueLabel": "Azul",

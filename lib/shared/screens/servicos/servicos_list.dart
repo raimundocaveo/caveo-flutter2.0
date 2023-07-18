@@ -116,6 +116,9 @@ class ServicosListState extends State<ServicosList> with TickerProviderStateMixi
       case ServicoStatus.FATURADO:
         paramsMap = {'invoiceFinished': 1};
         break;
+      case ServicoStatus.FATURAMENTO_SOLICITADO:
+        paramsMap = {'invoiceFinished': 0};
+        break;
       case ServicoStatus.NAO_FATURADO:
         paramsMap = {'invoiceFinished': 0};
         break;

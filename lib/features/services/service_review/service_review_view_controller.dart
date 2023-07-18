@@ -1,18 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../models/client.dart';
 import '../../../models/editable_form_arguments.dart';
+import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/servico_model.dart';
+import '../../../shared/services/auth_service.dart';
+import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/utils/constants.dart';
 import '../../client_flow/client_flow_factory.dart';
 import '../../home/home_factory.dart';
 import '../di/service_factory.dart';
 import 'service_review_view.dart';
 
 abstract class ServiceReviewProtocol extends ServiceReviewViewModelProtocol {
+  Empresa? enterprise;
+
   void Function()? onCreationSucces;
   void Function(String error)? onFailure;
+  void Function({
+    required ServicoStatus status,
+    required VoidCallback onConfirm,
+  })? onChangeStatus;
 
   Future<DateTime?> Function()? onTapEditDate;
   void Function({
@@ -46,7 +58,10 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
     return ServiceReviewView(viewModel: widget.viewModel);
   }
 
-  void _bind() {
+  Future<void> _bind() async {
+    final user = await context.read<AuthService>().myself();
+
+    widget.viewModel.enterprise = user.enterprises?.firstOrNull;
     widget.viewModel.onCreationSucces = () {
       Navigator.of(context).popUntil((route) {
         final routeName = route.settings.name;
@@ -105,5 +120,22 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
 
       onColorSelected(color as String);
     });
+
+    widget.viewModel.onChangeStatus = ({required status, required onConfirm}) {
+      showModalBottomSheet(
+        context: context,
+        backgroundColor: AppColors.transparent,
+        builder: (_) => DialogConfirmMessage(
+          title: widget.viewModel.l10n.servicesChangeServiceStatusLabel,
+          image: Constants.imgPendingInvoice,
+          textButtonCancel: widget.viewModel.l10n.cancelInputTitle,
+          textButtonConfirm: widget.viewModel.l10n.confirmInputTitle,
+          onPressed: () {
+            onConfirm();
+            Navigator.of(context).pop();
+          },
+        ),
+      );
+    };
   }
 }
