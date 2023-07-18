@@ -32,7 +32,7 @@ class MonthlyServicesViewModel extends MonthlyServicesProtocol {
       MonthlyServiceListViewModel(services: _services),
     );
     final billedServicesTab = (
-      l10n.billedServiceTabLabel,
+      l10n.releaseLabel,
       MonthlyServiceListViewModel(services: _billedServices()),
     );
     final unbilledServicesTab = (

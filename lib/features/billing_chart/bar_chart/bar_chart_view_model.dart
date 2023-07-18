@@ -37,7 +37,7 @@ class BarChartViewModel extends BarChartViewModelProtocol {
     if (section == 0) {
       return l10n.dutyLabel;
     } else {
-      return l10n.billedLabel;
+      return l10n.releasesLabel;
     }
   }
 

@@ -92,7 +92,8 @@
   "notBilledLabel": "Não Faturados",
   "legalPersonLabel" : "Pessoa Jurídica",
   "naturalPersonLabel" : "Pessoa Física",
-  "billedLabel": "Emitidas",
+  "releaseLabel" : "Emitida", 
+  "releasesLabel": "Emitidas",
   "whatsAppLabel": "WhatsApp",
   "requestedLabel": "Solicitadas",
   "monthClosureTotalPayableLabel" : "Total a pagar",
@@ -175,8 +176,7 @@
   "invoiceObservationInputHelper" : "Digite as observações sobre sua nota fiscal",
   "invoiceEmptyListMessage":"Parece que você ainda não registrou nenhuma nota fiscal. Cadastre alguma nota para começar.",
 
-  "cancelRequestLabel" : "Cancelar Solicitação", 
-  "totalBillingLabel" : "Emitidas",
+  "cancelRequestLabel" : "Cancelar Solicitação",
   "dutyLabel" : "Plantão",
   "descriptionLabel" : "Descrição",
   "clientFlowDefaultObservationFieldLabel" : "Campo de observação padrão",
@@ -560,7 +560,6 @@
   
   "invoiceTabAllTitle": "Todas",
   "invoiceTabRequestedTitle": "Solicitadas",
-  "invoiceTabSuccessTitle": "Emitidas",
   "invoiceTabErrorTitle": "Erro na emissão",
   "invoiceTabCanceledTitle": "Canceladas",
   "emptyInvoiceListLabel": "Nenhuma nota fiscal encontrada",
@@ -594,7 +593,6 @@
   "invoiceDetailsScheduleInputTitle" : "Agendar Nota Fiscal",
   "invoiceDetailsDuplicateInputTitle" : "Duplicar nota fiscal",
 
-  "invoiceStatusBilledLabel" : "Emitida", 
   "invoiceStatusNotBilledLabel" : "Não emitida", 
   "invoiceStatusBillingRequestedLabel" : "Emissão solicitada", 
   "invoiceStatusCancellationRequestedLabel" : "Cancelamento solicitado", 
@@ -641,7 +639,6 @@
     "placeholders": {"caracters":{}, "totalCaracters":{} }
   },
   "allServiceTabLabel": "Todos",
-  "billedServiceTabLabel": "Emitida",
   "unbilledServiceTabLabel": "Não faturado",
   "emptyServiceListLabel": "Nenhum serviço encontrado",
 
