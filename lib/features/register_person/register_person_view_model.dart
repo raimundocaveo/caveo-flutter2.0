@@ -160,8 +160,8 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
         _nextStep();
         break;
       case 6:
-        _validateClientEmail();
-        _validateSecondaryEmail();
+        _errorText = validateEmail(email: _clientEmail);
+        _secondErrorText = validateEmail(email: _clientSecondaryEmail);
         _nextStep(isFinalStep: true);
         break;
     }
@@ -290,29 +290,15 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     _errorText = _clientName.isEmpty ? l10n.registerPersonNameClientInputError : null;
   }
 
-  void _validateClientEmail() {
-    if (_clientEmail.isEmpty) {
-      _errorText = l10n.registerPersonFillEmailClientInputError;
-    } else if (!_clientEmail.isEmail) {
-      _errorText = l10n.registerPersonTypeValidEmailInputError;
-    } else {
-      _errorText = null;
+  String? validateEmail({required String? email, bool? optional}) {
+    if (email == null) {
+      if (optional == true) return null;
+      return l10n.registerCompanyFillEmailClientInputError;
     }
-  }
 
-  void _validateSecondaryEmail() {
-    final secondEmail = _clientSecondaryEmail;
-    if (secondEmail == null) {
-      _secondErrorText = null;
-      return;
-    }
-    if (secondEmail.isEmpty) {
-      _secondErrorText = l10n.registerCompanyFillEmailClientInputError;
-    } else if (!secondEmail.isEmail) {
-      _secondErrorText = l10n.registerCompanyTypeValidEmailInputError;
-    } else {
-      _secondErrorText = null;
-    }
+    if (email.isEmpty) return l10n.registerCompanyFillEmailClientInputError;
+    if (!email.isEmail) return l10n.registerCompanyTypeValidEmailInputError;
+    return null;
   }
 
   void _validateClientPhone() {
