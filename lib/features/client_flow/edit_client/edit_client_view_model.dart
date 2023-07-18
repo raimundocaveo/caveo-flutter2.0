@@ -29,6 +29,7 @@ class EditClientViewModel extends EditClientProtocol {
   EditClientViewModel({required this.l10n, required this.client, required this.updateClienteUseCase})
       : _name = client.name,
         _email = client.financialEmail,
+        _secondaryEmail = client.extraEmails?.firstOrNull ?? '',
         _phoneNumber = client.financialPhone,
         _descriptionField = client.description ?? '';
 

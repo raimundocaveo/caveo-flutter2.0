@@ -161,6 +161,7 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
         break;
       case 6:
         _validateClientEmail();
+        _validateSecondaryEmail();
         _nextStep(isFinalStep: true);
         break;
     }
@@ -297,7 +298,9 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     } else {
       _errorText = null;
     }
+  }
 
+  void _validateSecondaryEmail() {
     final secondEmail = _clientSecondaryEmail;
     if (secondEmail == null) {
       _secondErrorText = null;

@@ -193,6 +193,7 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
           break;
         case 6:
           _validateFinancialEmail();
+          _validateSecondaryEmail();
           _nextStep(isFinalStep: true);
           break;
       }
@@ -336,7 +337,9 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
     } else {
       _errorText = null;
     }
+  }
 
+  void _validateSecondaryEmail() {
     final secondEmail = _secondaryEmail;
     if (secondEmail == null) {
       _secondErrorText = null;
