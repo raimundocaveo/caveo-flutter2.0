@@ -163,17 +163,16 @@ class RegisterPersonView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Flexible(
-          child: DefaultTextFormField(
-            onChange: viewModel.updateClientEmail,
-            errorText: viewModel.errorTextField,
-            initialText: l10n.registerPersonEmailClientInputTitle,
-            initialValue: viewModel.clientEmail,
-            hintText: l10n.registerPersonEmailInputHint,
-          ),
+        DefaultTextFormField(
+          onChange: viewModel.updateClientEmail,
+          errorText: viewModel.errorTextField,
+          initialText: l10n.registerPersonEmailClientInputTitle,
+          initialValue: viewModel.clientEmail,
+          hintText: l10n.registerPersonEmailInputHint,
+          fillSpace: false,
         ),
         TextButton(
-          onPressed: () => {viewModel.toggleSecondaryEmail(true)},
+          onPressed: () => viewModel.toggleSecondaryEmail(true),
           child: Text(
             l10n.clientAddSecondaryEmailInputTitle,
             style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
