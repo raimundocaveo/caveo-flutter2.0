@@ -205,7 +205,7 @@ class RegisterPersonView extends StatelessWidget {
           fillSpace: false,
         ),
         TextButton(
-          onPressed: () => {viewModel.toggleSecondaryEmail(false)},
+          onPressed: () => viewModel.toggleSecondaryEmail(false),
           child: Text(
             l10n.clientRemoveSecondaryEmailInputTitle,
             style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),

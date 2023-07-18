@@ -211,7 +211,7 @@ class RegisterCompanyView extends StatelessWidget {
           fillSpace: false,
         ),
         TextButton(
-          onPressed: () => {viewModel.toggleSecondaryEmail(true)},
+          onPressed: () => viewModel.toggleSecondaryEmail(true),
           child: Text(
             l10n.clientAddSecondaryEmailInputTitle,
             style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
