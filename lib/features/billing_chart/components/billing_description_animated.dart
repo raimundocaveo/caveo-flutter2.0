@@ -14,7 +14,7 @@ class BillingDescriptionAnimated extends StatelessWidget {
   BillingDescriptionAnimated({super.key, required this.amount, required this.isVisible, required this.status});
 
   String get _selectTextDescription {
-    if (status == BillingStatus.billed) return l10n.releasesLabel;
+    if (status == BillingStatus.billed) return l10n.issuedInvoicesLabel;
 
     return l10n.requestedLabel;
   }

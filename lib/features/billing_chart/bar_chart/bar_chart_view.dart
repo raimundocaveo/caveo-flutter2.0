@@ -98,7 +98,7 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
           ),
         ),
         Legend(
-          label: l10n.releasesLabel,
+          label: l10n.issuedInvoicesLabel,
           color: ApplicationColors.green,
         ),
       ],

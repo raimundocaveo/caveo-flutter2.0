@@ -90,10 +90,10 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   String get submitInvoice {
-    final issueData = invoice.issueDate?.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
+    final issueDate = invoice.issueDate?.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
     final billingDate = invoice.expectedDate?.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
 
-    if (issueData == billingDate) return l10n.invoiceDetailsBillInputTitle;
+    if (issueDate == billingDate) return l10n.invoiceDetailsBillInputTitle;
 
     return l10n.invoiceDetailsScheduleInputTitle;
   }
