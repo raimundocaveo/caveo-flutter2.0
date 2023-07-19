@@ -196,7 +196,7 @@ class InvoiceDetailsView extends StatelessWidget {
         flatColor: _colorRoundedButtonHelper,
         flatBorderColor: _colorRoundedButtonHelper,
         onPressed: viewModel.didTapCancelInvoice,
-        label: l10n.invoiceDetailsCancelSolicitationInputTitle,
+        label: l10n.cancelRequestInputTitle,
       );
     }
 

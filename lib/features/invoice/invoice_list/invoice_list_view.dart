@@ -37,7 +37,7 @@ class InvoiceListView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
     return DefaultNewScaffold(
-      title: l10n.invoiceTitle,
+      title: l10n.invoicesTitle,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -62,7 +62,6 @@ class InvoiceListView extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: RoundedButton(
-                  flat: true,
                   flatColor: AppColors.green,
                   label: l10n.invoiceInputTitle,
                   loading: viewModel.isButtonLoading,
