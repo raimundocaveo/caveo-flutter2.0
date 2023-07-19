@@ -84,7 +84,7 @@ class BillingChartView extends StatelessWidget {
                   filledColor: viewModel.isRequestedPosition ? AppColors.white : AppColors.lightGrey03,
                 ),
                 Legend(
-                  label: l10n.billedLabel,
+                  label: l10n.issuedInvoicesLabel,
                   color: AppColors.green,
                   filledColor: viewModel.isRequestedPosition ? AppColors.lightGrey03 : AppColors.white,
                 ),

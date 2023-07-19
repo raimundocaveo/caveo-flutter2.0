@@ -31,8 +31,8 @@ class MonthlyServicesViewModel extends MonthlyServicesProtocol {
       l10n.allServiceTabLabel,
       MonthlyServiceListViewModel(services: _services),
     );
-    final billedServicesTab = (
-      l10n.billedServiceTabLabel,
+    final issuedInvoiceTab = (
+      l10n.issuedInvoiceLabel,
       MonthlyServiceListViewModel(services: _billedServices()),
     );
     final unbilledServicesTab = (
@@ -42,7 +42,7 @@ class MonthlyServicesViewModel extends MonthlyServicesProtocol {
 
     return [
       allServicesTab,
-      billedServicesTab,
+      issuedInvoiceTab,
       unbilledServicesTab,
     ];
   }

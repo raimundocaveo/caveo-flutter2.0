@@ -148,7 +148,7 @@ class HomeView extends StatelessWidget {
                             ),
                             const SizedBox(width: 8),
                             MenuOutlinedButton(
-                              label: l10n.homeViewInvoicesLabel,
+                              label: l10n.invoicesTitle,
                               onTap: viewModel.didTapInvoices,
                               iconPath: Constants.icPaperMoneyPath,
                             ),

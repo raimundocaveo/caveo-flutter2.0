@@ -19,7 +19,7 @@ enum InvoiceStatus {
 
     switch (this) {
       case InvoiceStatus.billed:
-        return l10n.invoiceStatusBilledLabel;
+        return l10n.issuedInvoiceLabel;
       case InvoiceStatus.notBilled:
         return l10n.invoiceStatusNotBilledLabel;
       case InvoiceStatus.billingRequested:

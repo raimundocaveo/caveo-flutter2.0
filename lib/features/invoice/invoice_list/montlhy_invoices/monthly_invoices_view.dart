@@ -37,7 +37,7 @@ class MonthlyInvoicesView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
     return DefaultNewScaffold(
-      title: l10n.monthyInvoiceTitle,
+      title: l10n.invoicesTitle,
       subtitle: viewModel.subtitle,
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: Padding(
