@@ -634,6 +634,9 @@
   "@clientFlowTotalCaractersIndicatorLabel":{
     "placeholders": {"caracters":{}, "totalCaracters":{} }
   },
+  "clientSecondaryEmailLabel": "Email Alternativo",
+  "clientAddSecondaryEmailInputTitle": "+ Adicionar um email alternativo",
+  "clientRemoveSecondaryEmailInputTitle": "- Remover email alternativo",
   "allServiceTabLabel": "Todos",
   "unbilledServiceTabLabel": "Não faturado",
   "emptyServiceListLabel": "Nenhum serviço encontrado",

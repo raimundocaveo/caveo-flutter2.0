@@ -4,7 +4,6 @@ import '../../../models/client.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
-import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/localize.dart';
 import '../components/client_info/client_info_view.dart';
 
@@ -13,6 +12,7 @@ abstract class EditClientViewModelProtocol extends ChangeNotifier {
   bool get hasModifiedData;
   bool get isLoading;
   String? get emailErrorText;
+  String? get secondaryEmailErrorText;
   String? get nameErrorText;
   String? get phoneNumberErrorText;
   String? get caracters;
@@ -23,6 +23,7 @@ abstract class EditClientViewModelProtocol extends ChangeNotifier {
   void didTapPreviousStep();
   void updateName(String name);
   void updateEmail(String email);
+  void updateSecondaryEmail(String email);
   void updatePhone(String phone);
   void updateDescriptionField(String? description);
 }
@@ -37,6 +38,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
+      autoResize: true,
       title: l10n.clientFlowEditClientInputTitle,
       body: AnimatedBuilder(
         animation: viewModel,
@@ -47,10 +49,12 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
               viewModel: viewModel.clientInfoViewModel,
               nameErrorText: viewModel.nameErrorText,
               emailErrorText: viewModel.emailErrorText,
+              secondaryEmailErrorText: viewModel.secondaryEmailErrorText,
               phoneNumberErrorText: viewModel.phoneNumberErrorText,
               updateName: viewModel.updateName,
               updatePhone: viewModel.updatePhone,
               updateEmail: viewModel.updateEmail,
+              updateSecondaryEmail: viewModel.updateSecondaryEmail,
               updateDescription: viewModel.updateDescriptionField,
               counterText: l10n.clientFlowTotalCaractersIndicatorLabel(
                 viewModel.caracters ?? '',
@@ -65,9 +69,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
         animation: viewModel,
         builder: (_, __) {
           return RoundedButton(
-            flat: true,
             label: l10n.saveChanges,
-            flatColor: AppColors.green,
             loading: viewModel.isLoading,
             onPressed: viewModel.didTapUpdate,
           );

@@ -20,10 +20,13 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   String _financialEmail = '';
   String _financialPhone = '';
   String? _errorText;
+  String? _secondErrorText;
+  String? _secondaryEmail;
 
   bool _isFinalStep = false;
   bool _isLoading = false;
   bool _hasCompanyData = false;
+  bool _hasSecondaryEmail = false;
 
   int _currentStep = 0;
   final int _totalSteps = 8;
@@ -47,10 +50,16 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   final PageController pageController;
 
   @override
+  bool get hasSecondaryEmail => _hasSecondaryEmail;
+
+  @override
   String? get activityDescription => companyData?.activity?.description;
 
   @override
   String? get errorTextField => _errorText;
+
+  @override
+  String? get secondTextFieldError => _secondErrorText;
 
   @override
   double get progress => (_currentStep + 1) / _totalSteps;
@@ -103,6 +112,9 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   String get financialEmail => _financialEmail;
 
   @override
+  String? get secondaryEmail => _secondaryEmail;
+
+  @override
   bool get isLoading => _isLoading;
 
   @override
@@ -133,6 +145,11 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   @override
   void updateFinancialEmail(String financialEmail) {
     _financialEmail = financialEmail;
+  }
+
+  @override
+  void updateSecondaryEmail(String email) {
+    _secondaryEmail = email;
   }
 
   @override
@@ -175,7 +192,10 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
           _nextStep();
           break;
         case 6:
-          _validateFinancialEmail();
+          _errorText = validateEmail(email: _financialEmail);
+          _secondErrorText = validateEmail(email: _secondaryEmail, optional: true);
+          // _validateFinancialEmail();
+          // _validateSecondaryEmail();
           _nextStep(isFinalStep: true);
           break;
       }
@@ -211,8 +231,19 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
     }
   }
 
+  @override
+  void toggleSecondaryEmail(bool isEnabled) {
+    _hasSecondaryEmail = isEnabled;
+    if (isEnabled) {
+      _secondaryEmail = '';
+    } else {
+      _secondaryEmail = null;
+    }
+    notifyListeners();
+  }
+
   void _nextStep({bool? isFinalStep}) {
-    if (_errorText != null) return;
+    if (_errorText != null || _secondErrorText != null) return;
     _currentStep++;
     pageController.jumpToPage(_currentStep);
     _isFinalStep = isFinalStep ?? false;
@@ -252,6 +283,7 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
       number: _addressNumber,
       complement: _addressComplement,
       financialEmail: _financialEmail,
+      extraEmails: _getExtraEmails,
       financialPhone: _financialPhone.removeSpecialCharacters,
       financialName: _financialContact,
       uf: companyData?.uf,
@@ -269,6 +301,13 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
           onFailureSaveClient?.call(error.description);
           _changeLoadingStatus(false);
         });
+  }
+
+  List<String> get _getExtraEmails {
+    final email = _secondaryEmail;
+    if (email == null) return [];
+
+    return [email];
   }
 
   void _changeLoadingStatus(bool isLoading) {
@@ -292,14 +331,15 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
     _errorText = _financialContact.isEmpty ? l10n.registerCompanyFinancialContactInputError : null;
   }
 
-  void _validateFinancialEmail() {
-    if (_financialEmail.isEmpty) {
-      _errorText = l10n.registerCompanyFillEmailClientInputError;
-    } else if (!_financialEmail.isEmail) {
-      _errorText = l10n.registerCompanyTypeValidEmailInputError;
-    } else {
-      _errorText = null;
+  String? validateEmail({required String? email, bool? optional}) {
+    if (email == null) {
+      if (optional == true) return null;
+      return l10n.registerCompanyFillEmailClientInputError;
     }
+
+    if (email.isEmpty) return l10n.registerCompanyFillEmailClientInputError;
+    if (!email.isEmail) return l10n.registerCompanyTypeValidEmailInputError;
+    return null;
   }
 
   void _validateFinancialPhone() {

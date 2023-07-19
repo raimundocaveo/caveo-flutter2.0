@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/components/default_text_form_field.dart';
@@ -9,8 +10,10 @@ import '../../support/utils/localize.dart';
 import '../../support/utils/mask_formatters.dart';
 
 abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
+  bool get hasSecondaryEmail;
   PageController get pageController;
   String? get errorTextField;
+  String? get secondTextFieldError;
   String? get cpf;
   double get progress;
   String? get zipCode;
@@ -19,6 +22,7 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   String? get addressComplement;
   String? get clientName;
   String? get clientEmail;
+  String? get clientSecondaryEmail;
   bool get isFinalStep;
   bool get isLoading;
 
@@ -29,10 +33,12 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   void updateAddressComplement(String addressComplement);
   void updateClientName(String clientName);
   void updateClientEmail(String clientEmail);
+  void updateClientSecondaryEmail(String email);
   void updatePhoneNumber(String phoneNumber);
   void didTapNextQuestion();
   void didTapPreviousQuestion();
   void didTapSubmitForm();
+  void toggleSecondaryEmail(bool isEnabled);
   Future<bool> didTapCloseForm();
 }
 
@@ -115,13 +121,7 @@ class RegisterPersonView extends StatelessWidget {
                           initialValue: viewModel.clientName,
                           hintText: l10n.registerPersonClientNameInputHint,
                         ),
-                        DefaultTextFormField(
-                          onChange: viewModel.updateClientEmail,
-                          errorText: viewModel.errorTextField,
-                          initialText: l10n.registerPersonEmailClientInputTitle,
-                          initialValue: viewModel.clientEmail,
-                          hintText: l10n.registerPersonEmailInputHint,
-                        ),
+                        _buildEmailForm(),
                         DefaultTextFormField(
                           onChange: viewModel.updatePhoneNumber,
                           errorText: viewModel.errorTextField,
@@ -147,6 +147,70 @@ class RegisterPersonView extends StatelessWidget {
             },
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildEmailForm() {
+    if (viewModel.hasSecondaryEmail) return _multipleEmailsForm(l10n);
+    return _singleEmailForm(l10n);
+  }
+
+  Widget _singleEmailForm(Localization l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        DefaultTextFormField(
+          onChange: viewModel.updateClientEmail,
+          errorText: viewModel.errorTextField,
+          initialText: l10n.registerPersonEmailClientInputTitle,
+          initialValue: viewModel.clientEmail,
+          hintText: l10n.registerPersonEmailInputHint,
+          fillSpace: false,
+        ),
+        TextButton(
+          onPressed: () => viewModel.toggleSecondaryEmail(true),
+          child: Text(
+            l10n.clientAddSecondaryEmailInputTitle,
+            style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
+          ),
+        ),
+        const Spacer(flex: 2),
+      ],
+    );
+  }
+
+  Widget _multipleEmailsForm(Localization l10n) {
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          DefaultTextFormField(
+            onChange: viewModel.updateClientEmail,
+            errorText: viewModel.errorTextField,
+            initialText: l10n.registerPersonEmailClientInputTitle,
+            initialValue: viewModel.clientEmail,
+            hintText: l10n.registerPersonEmailInputHint,
+            fillSpace: false,
+          ),
+          DefaultTextFormField(
+            onChange: viewModel.updateClientSecondaryEmail,
+            errorText: viewModel.secondTextFieldError,
+            initialText: '',
+            initialValue: viewModel.clientSecondaryEmail,
+            hintText: l10n.clientSecondaryEmailLabel,
+            keyboardType: TextInputType.emailAddress,
+            fillSpace: false,
+          ),
+          TextButton(
+            onPressed: () => viewModel.toggleSecondaryEmail(false),
+            child: Text(
+              l10n.clientRemoveSecondaryEmailInputTitle,
+              style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
+            ),
+          ),
+          const Spacer(flex: 2),
+        ],
       ),
     );
   }

@@ -11,10 +11,12 @@ import '../../../profile/components/text_field_visible.dart';
 abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   String get showName;
   String get showEmail;
+  String get showSecondaryEmail;
   String get showPhone;
   String get showDescription;
   String get name;
   String get email;
+  String get secondaryEmail;
   String get address;
   String get phoneType;
   String get emailType;
@@ -24,6 +26,7 @@ abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   bool get isLegalPerson;
   bool get isEditable;
   bool get visibility;
+  bool get hasSecondaryEmail;
   String get documentType;
   String get documentNumber;
 }
@@ -32,10 +35,12 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
   final ViewModel viewModel;
 
   final String? emailErrorText;
+  final String? secondaryEmailErrorText;
   final String? nameErrorText;
   final String? phoneNumberErrorText;
   final Function(String name)? updateName;
   final Function(String email)? updateEmail;
+  final Function(String email)? updateSecondaryEmail;
   final Function(String phone)? updatePhone;
   final Function(String? description)? updateDescription;
   final String? counterText;
@@ -44,10 +49,12 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
     super.key,
     this.updateName,
     this.updateEmail,
+    this.updateSecondaryEmail,
     this.counterText,
     this.updatePhone,
     this.nameErrorText,
     this.emailErrorText,
+    this.secondaryEmailErrorText,
     this.updateDescription,
     this.phoneNumberErrorText,
     required this.viewModel,
@@ -100,6 +107,22 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
           keyboardType: TextInputType.emailAddress,
           isVisibility: viewModel.isEditable,
           onChanged: updateEmail,
+        ),
+        Visibility(
+          visible: viewModel.hasSecondaryEmail || viewModel.isEditable,
+          child: DetailRow(
+            title: l10n.clientSecondaryEmailLabel,
+            body: viewModel.showSecondaryEmail,
+            iconPath: Constants.icMailPath,
+          ),
+        ),
+        TextFieldVisible(
+          title: l10n.clientFlowNewEmailInputTitle,
+          initialTextValue: viewModel.secondaryEmail,
+          errorText: secondaryEmailErrorText,
+          keyboardType: TextInputType.emailAddress,
+          isVisibility: viewModel.isEditable,
+          onChanged: updateSecondaryEmail,
         ),
         DetailRow(
           title: viewModel.phoneType,
