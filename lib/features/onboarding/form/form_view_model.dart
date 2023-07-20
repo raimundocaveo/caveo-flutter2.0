@@ -179,10 +179,10 @@ class FormViewModel extends FormProtocol
 
   @override
   void didTapPreviousFormStep() {
+    _lastId = _currentStep.previous ?? '';
     if (_currentStep.id == _firstQuestionId) {
       onTapPreviousForm?.call();
     } else {
-      _lastId = _currentStep.previous ?? '';
       _isDisabledButton = true;
 
       _currentStep = data.form.firstWhere((element) => element.id == _lastId);
