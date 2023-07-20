@@ -179,7 +179,8 @@ class FormViewModel extends FormProtocol
 
   @override
   void didTapPreviousFormStep() {
-    _lastId = _currentStep.previous ?? '';
+    // _lastId = _currentStep.previous ?? '';
+    print('qqq prev ${_currentStep.previous}');
 
     if (_currentStep.id == _firstQuestionId) {
       onTapPreviousForm?.call();
@@ -195,6 +196,8 @@ class FormViewModel extends FormProtocol
       _stepNumber--;
       notifyListeners();
     }
+
+    data.formHeader.currentQuestion = _currentStep.id;
     _cleanAnwsers();
     _saveForm();
   }
