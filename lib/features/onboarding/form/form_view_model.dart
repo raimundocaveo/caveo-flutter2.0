@@ -180,6 +180,7 @@ class FormViewModel extends FormProtocol
   @override
   void didTapPreviousFormStep() {
     _lastId = _currentStep.previous ?? '';
+
     if (_currentStep.id == _firstQuestionId) {
       onTapPreviousForm?.call();
     } else {
