@@ -194,7 +194,7 @@ class FormViewModel extends FormProtocol
       notifyListeners();
     }
 
-    data.formHeader.currentQuestion = _currentStep.id;
+    _updateCurrentStep();
     _cleanAnwsers();
     _saveForm();
   }
@@ -275,6 +275,10 @@ class FormViewModel extends FormProtocol
   }
 
   StepForm get _firstStepForm => data.form.first;
+
+  void _updateCurrentStep() {
+    data.formHeader.currentQuestion = _currentStep.id;
+  }
 
   void _saveFile(String base64) {
     saveFileUseCase.execute(
