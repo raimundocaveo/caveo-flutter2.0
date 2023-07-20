@@ -161,7 +161,7 @@ class EditClientViewModel extends EditClientProtocol {
 
   String? _validateSecondaryEmail() {
     final email = _secondaryEmail;
-    if (email.isEmpty) return '';
+    if (email.isEmpty) return null;
     if (!email.isEmail) return l10n.invalidEmailInputError;
   }
 
