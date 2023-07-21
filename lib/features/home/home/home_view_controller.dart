@@ -5,6 +5,7 @@ import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../support/components/privacy_policy.dart';
+import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -34,6 +35,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onSuccessGetProfile;
   void Function()? onTapCompanyRegister;
   void Function()? showSubscriptionModal;
+  void Function()? onCompanyIsNotAlready;
   void Function(Myself? profile)? showDocumentCollector;
 
   void loadContent();
@@ -154,6 +156,14 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.showDocumentCollector = (profile) {
       Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: profile);
+    };
+
+    widget.viewModel.onCompanyIsNotAlready = () {
+      showDefaultDialog(
+        headTitle: 'Ops!',
+        content:
+            'Para solicitar Notas Fiscais a empresa precisa estar 100% regularizada. Veja o Status em Seu perfil  na opção Abertura de Empresa',
+      );
     };
   }
 

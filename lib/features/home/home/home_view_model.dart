@@ -225,7 +225,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   @override
   void didTapInvoices() {
-    _verifyHasCompany(onTapInvoices);
+    _verifyCompanyIsAlready();
   }
 
   @override
@@ -289,5 +289,14 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
     if (!hasSubscription) return;
     showSubscriptionModal?.call();
+  }
+
+  void _verifyCompanyIsAlready() {
+    final statusCompany = _profile?.cadastralStatus;
+    if (statusCompany == 8 || _profile?.businessProfile == BusinessProfile.accountingExchange) {
+      _verifyHasCompany(onTapInvoices);
+    } else {
+      onCompanyIsNotAlready?.call();
+    }
   }
 }
