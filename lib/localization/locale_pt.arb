@@ -661,5 +661,6 @@
       }
     },
   "selectBankTitle":"Selecione o Banco",
-  "selectBankSearchBankLabel":"Pesquise por um banco na lista abaixo"
+  "selectBankSearchBankLabel":"Pesquise por um banco na lista abaixo",
+  "alertInvoiceCompanyTitle":"Para solicitar Notas Fiscais a empresa precisa estar 100% regularizada. Veja o status em seu perfil  na opção Abertura de Empresa"
   }

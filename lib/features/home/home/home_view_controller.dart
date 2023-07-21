@@ -160,9 +160,8 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onCompanyIsNotAlready = () {
       showDefaultDialog(
-        headTitle: 'Ops!',
-        content:
-            'Para solicitar Notas Fiscais a empresa precisa estar 100% regularizada. Veja o Status em Seu perfil  na opção Abertura de Empresa',
+        headTitle: l10n.alertAttentionTitle,
+        content: l10n.alertInvoiceCompanyTitle,
       );
     };
   }
