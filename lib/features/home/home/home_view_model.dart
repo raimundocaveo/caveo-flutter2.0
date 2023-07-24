@@ -293,6 +293,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void _verifyCompanyIsAlready() {
     final statusCompany = _profile?.cadastralStatus;
+
     if (statusCompany == 8 || _profile?.businessProfile == BusinessProfile.accountingExchange) {
       _verifyHasCompany(onTapInvoices);
     } else {

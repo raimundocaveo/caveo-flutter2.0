@@ -5,7 +5,6 @@ import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../support/components/privacy_policy.dart';
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -159,9 +158,16 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.onCompanyIsNotAlready = () {
-      showDefaultDialog(
-        headTitle: l10n.alertAttentionTitle,
-        content: l10n.alertInvoiceCompanyTitle,
+      showDefaultBottomSheet(
+        height: 472,
+        title: l10n.alertAttentionTitle,
+        iconPath: Constants.icWarning,
+        message: l10n.alertInvoiceCompanyTitle,
+        fontSizeText: 14,
+        fontSizeButton: 16,
+        fontSizeTitle: 20,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
   }

@@ -17,6 +17,9 @@ class DefaultBottomSheet extends StatelessWidget {
   final bool hasDeleteButton;
   final String? confirmButtonLabel;
   final String? cancelButtonLabel;
+  final double? fontSizeButton;
+  final double? fontSizeText;
+  final double? fontSizeTitle;
 
   final void Function()? onTapConfirmButton;
   final void Function() onTapCancelButton;
@@ -28,6 +31,9 @@ class DefaultBottomSheet extends StatelessWidget {
     this.confirmButtonLabel,
     this.onTapConfirmButton,
     this.cancelButtonLabel,
+    this.fontSizeButton,
+    this.fontSizeText,
+    this.fontSizeTitle,
     required this.title,
     required this.message,
     required this.onTapCancelButton,
@@ -37,7 +43,6 @@ class DefaultBottomSheet extends StatelessWidget {
   Widget _mainButton(Localization l10n) {
     if (hasDeleteButton) {
       return RoundedButton(
-        flat: true,
         label: confirmButtonLabel ?? l10n.deleteLabel,
         onPressed: onTapConfirmButton,
         flatTextColor: ApplicationColors.white,
@@ -48,7 +53,6 @@ class DefaultBottomSheet extends StatelessWidget {
     if (onTapConfirmButton == null) return Container();
 
     return RoundedButton(
-      flat: true,
       onPressed: onTapConfirmButton,
       label: confirmButtonLabel ?? l10n.confirmInputTitle,
       flatColor: ApplicationColors.greenMainButton01,
@@ -86,7 +90,10 @@ class DefaultBottomSheet extends StatelessWidget {
                     Text(
                       title,
                       textAlign: TextAlign.center,
-                      style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+                      style: AppFonts.golosTextSemiBold(
+                        fontSizeTitle ?? 18,
+                        AppColors.darkGrey,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     Padding(
@@ -94,7 +101,10 @@ class DefaultBottomSheet extends StatelessWidget {
                       child: Text(
                         message,
                         textAlign: TextAlign.center,
-                        style: AppFonts.golosTextRegular(14, AppColors.lightGrey02),
+                        style: AppFonts.golosTextRegular(
+                          fontSizeText ?? 14,
+                          AppColors.lightGrey02,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -108,7 +118,7 @@ class DefaultBottomSheet extends StatelessWidget {
                           child: Text(
                             cancelButtonLabel ?? l10n.cancelInputTitle,
                             style: AppFonts.golosTextSemiBold(
-                              14,
+                              fontSizeButton ?? 14,
                               AppColors.lightGrey01,
                             ),
                           ),
