@@ -184,7 +184,6 @@ class FormViewModel extends FormProtocol
     if (_currentStep.id == _firstQuestionId) {
       onTapPreviousForm?.call();
     } else {
-      _lastId = _currentStep.previous ?? '';
       _isDisabledButton = true;
 
       _currentStep = data.form.firstWhere((element) => element.id == _lastId);
@@ -195,6 +194,8 @@ class FormViewModel extends FormProtocol
       _stepNumber--;
       notifyListeners();
     }
+
+    _updateCurrentStep();
     _cleanAnwsers();
     _saveForm();
   }
@@ -275,6 +276,10 @@ class FormViewModel extends FormProtocol
   }
 
   StepForm get _firstStepForm => data.form.first;
+
+  void _updateCurrentStep() {
+    data.formHeader.currentQuestion = _currentStep.id;
+  }
 
   void _saveFile(String base64) {
     saveFileUseCase.execute(
