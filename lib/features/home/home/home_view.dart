@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../shared/components/floating_button_caveo.dart';
+import '../../../shared/models/myself_model.dart';
 import '../../../support/components/custom_painter/rounded_bottom_path.dart';
 import '../../../support/components/large_button.dart';
 import '../../../support/extensions/widget_extension.dart';
@@ -25,9 +26,12 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   bool get isLoadingChart;
   bool get hasDigitalBank;
   int? get counterTaxes;
+  int get cadastralStatus;
+  BusinessProfile get businessProfile;
   PageController get pageController;
   BarChartViewModelProtocol get barChartViewModel;
   BillingChartViewModeProtocol get billingChartViewModel;
+  VoidCallback get showDialog;
 
   void didTapMenu();
   void refreshChart();
@@ -50,159 +54,167 @@ class HomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        toolbarHeight: 100,
-        backgroundColor: Colors.transparent,
-        automaticallyImplyLeading: false,
-        flexibleSpace: ClipPath(
-          clipper: RoundedBottomPath(curve: 20),
-          child: Container(
-            color: ApplicationColors.blueHight,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: AnimatedBuilder(
+    return AnimatedBuilder(
+        animation: viewModel,
+        builder: (_, __) {
+          return Scaffold(
+            appBar: AppBar(
+              elevation: 0,
+              toolbarHeight: 100,
+              backgroundColor: Colors.transparent,
+              automaticallyImplyLeading: false,
+              flexibleSpace: ClipPath(
+                clipper: RoundedBottomPath(curve: 20),
+                child: Container(
+                  color: ApplicationColors.blueHight,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const SizedBox(height: 20),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: AnimatedBuilder(
+                          animation: viewModel,
+                          builder: (_, __) {
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                UserResume(
+                                  subtitle: viewModel.crm,
+                                  onTap: viewModel.didTapMenu,
+                                  isLoading: viewModel.isLoading,
+                                  avatarLink: viewModel.avatarLink,
+                                  title: l10n.homeViewHelloLabel(viewModel.username),
+                                ),
+                                IconButton(
+                                  padding: EdgeInsets.zero,
+                                  onPressed: viewModel.didTapSecretMoney,
+                                  icon: SvgPicture.asset(
+                                    height: 16,
+                                    Constants.icOpenEyePath,
+                                    color: viewModel.isVisibleMoney ? ApplicationColors.green : ApplicationColors.white,
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            body: RefreshIndicator(
+              onRefresh: () async => viewModel.refreshChart(),
+              child: LayoutBuilder(
+                builder: (_, constraints) {
+                  return AnimatedBuilder(
                     animation: viewModel,
                     builder: (_, __) {
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      return ListView(
                         children: [
-                          UserResume(
-                            subtitle: viewModel.crm,
-                            onTap: viewModel.didTapMenu,
-                            isLoading: viewModel.isLoading,
-                            avatarLink: viewModel.avatarLink,
-                            title: l10n.homeViewHelloLabel(viewModel.username),
-                          ),
-                          IconButton(
-                            padding: EdgeInsets.zero,
-                            onPressed: viewModel.didTapSecretMoney,
-                            icon: SvgPicture.asset(
-                              height: 16,
-                              Constants.icOpenEyePath,
-                              color: viewModel.isVisibleMoney ? ApplicationColors.green : ApplicationColors.white,
+                          const SizedBox(height: 20),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 24),
+                            child: SizedBox(
+                              height: constraints.maxHeight / 2,
+                              child: AnimatedSwitcher(
+                                duration: const Duration(seconds: 1),
+                                child: _showChartWidget(chartWidth: constraints.maxWidth),
+                              ),
                             ),
                           ),
+                          const SizedBox(height: 4),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: ChartIndicator(currentChart: viewModel.currentChart),
+                          ),
+                          const SizedBox(height: 4),
+                          LargeButton(
+                            onTap: viewModel.didTapMonthClosure,
+                            label: l10n.homeViewMonthlyClosureLabel,
+                          ).visibility(viewModel.hasDigitalBank),
+                          const SizedBox(height: 16),
+                          Center(
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                children: [
+                                  viewModel.hasDigitalBank ? const SizedBox(width: 20) : const SizedBox(width: 8),
+                                  MenuOutlinedButton(
+                                    label: l10n.homeViewBankStatementLabel,
+                                    iconPath: Constants.icDolarPath,
+                                    onTap: viewModel.didTapBankStatement,
+                                  ).visibility(viewModel.hasDigitalBank),
+                                  const SizedBox(width: 8),
+                                  MenuOutlinedButton(
+                                    label: l10n.homeViewServicesLabel,
+                                    onTap: viewModel.didTapServices,
+                                    iconPath: Constants.icDocumentPath,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  MenuOutlinedButton(
+                                    label: l10n.invoicesTitle,
+                                    onTap: viewModel.didTapInvoices,
+                                    iconPath: Constants.icPaperMoneyPath,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  MenuOutlinedButton(
+                                    label: l10n.homeViewTaxesLabel,
+                                    onTap: viewModel.didTapTaxes,
+                                    iconPath: Constants.icDolarPath,
+                                    notifications: viewModel.counterTaxes,
+                                  ),
+                                  const SizedBox(width: 8),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 32),
                         ],
                       );
                     },
+                  );
+                },
+              ),
+            ),
+            floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+            floatingActionButton: FloatingButtonCaveo(
+              cadastralStatus: viewModel.cadastralStatus,
+              businessProfile: viewModel.businessProfile,
+              showDialog: viewModel.showDialog,
+            ),
+            bottomNavigationBar: BottomAppBar(
+              notchMargin: 8,
+              padding: const EdgeInsets.only(top: 16),
+              shape: const CircularNotchedRectangle(),
+              color: ApplicationColors.backgroundAppBarDefault,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      BottomAppBarItem(
+                        label: l10n.homeViewStartLabel,
+                        iconPath: Constants.icHomePath,
+                      ),
+                      BottomAppBarItem(
+                        label: l10n.homeViewShortcutLabel,
+                      ),
+                      BottomAppBarItem(
+                        label: l10n.homeViewReportLabel,
+                        iconPath: Constants.icPizzaChartPath,
+                        onTap: viewModel.didTapMonthlyReport,
+                      )
+                    ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ),
-      ),
-      body: RefreshIndicator(
-        onRefresh: () async => viewModel.refreshChart(),
-        child: LayoutBuilder(
-          builder: (_, constraints) {
-            return AnimatedBuilder(
-              animation: viewModel,
-              builder: (_, __) {
-                return ListView(
-                  children: [
-                    const SizedBox(height: 20),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: SizedBox(
-                        height: constraints.maxHeight / 2,
-                        child: AnimatedSwitcher(
-                          duration: const Duration(seconds: 1),
-                          child: _showChartWidget(chartWidth: constraints.maxWidth),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: ChartIndicator(currentChart: viewModel.currentChart),
-                    ),
-                    const SizedBox(height: 4),
-                    LargeButton(
-                      onTap: viewModel.didTapMonthClosure,
-                      label: l10n.homeViewMonthlyClosureLabel,
-                    ).visibility(viewModel.hasDigitalBank),
-                    const SizedBox(height: 16),
-                    Center(
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: [
-                            viewModel.hasDigitalBank ? const SizedBox(width: 20) : const SizedBox(width: 8),
-                            MenuOutlinedButton(
-                              label: l10n.homeViewBankStatementLabel,
-                              iconPath: Constants.icDolarPath,
-                              onTap: viewModel.didTapBankStatement,
-                            ).visibility(viewModel.hasDigitalBank),
-                            const SizedBox(width: 8),
-                            MenuOutlinedButton(
-                              label: l10n.homeViewServicesLabel,
-                              onTap: viewModel.didTapServices,
-                              iconPath: Constants.icDocumentPath,
-                            ),
-                            const SizedBox(width: 8),
-                            MenuOutlinedButton(
-                              label: l10n.invoicesTitle,
-                              onTap: viewModel.didTapInvoices,
-                              iconPath: Constants.icPaperMoneyPath,
-                            ),
-                            const SizedBox(width: 8),
-                            MenuOutlinedButton(
-                              label: l10n.homeViewTaxesLabel,
-                              onTap: viewModel.didTapTaxes,
-                              iconPath: Constants.icDolarPath,
-                              notifications: viewModel.counterTaxes,
-                            ),
-                            const SizedBox(width: 8),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 32),
-                  ],
-                );
-              },
-            );
-          },
-        ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: const FloatingButtonCaveo(),
-      bottomNavigationBar: BottomAppBar(
-        notchMargin: 8,
-        padding: const EdgeInsets.only(top: 16),
-        shape: const CircularNotchedRectangle(),
-        color: ApplicationColors.backgroundAppBarDefault,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                BottomAppBarItem(
-                  label: l10n.homeViewStartLabel,
-                  iconPath: Constants.icHomePath,
-                ),
-                BottomAppBarItem(
-                  label: l10n.homeViewShortcutLabel,
-                ),
-                BottomAppBarItem(
-                  label: l10n.homeViewReportLabel,
-                  iconPath: Constants.icPizzaChartPath,
-                  onTap: viewModel.didTapMonthlyReport,
-                )
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
+          );
+        });
   }
 
   Widget _showChartWidget({required double chartWidth}) {
