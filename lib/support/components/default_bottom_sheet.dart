@@ -17,9 +17,9 @@ class DefaultBottomSheet extends StatelessWidget {
   final bool hasDeleteButton;
   final String? confirmButtonLabel;
   final String? cancelButtonLabel;
-  final double? fontSizeButton;
-  final double? fontSizeText;
-  final double? fontSizeTitle;
+  final double buttonFontSize;
+  final double descriptionFontSize;
+  final double titleFontSize;
 
   final void Function()? onTapConfirmButton;
   final void Function() onTapCancelButton;
@@ -31,9 +31,9 @@ class DefaultBottomSheet extends StatelessWidget {
     this.confirmButtonLabel,
     this.onTapConfirmButton,
     this.cancelButtonLabel,
-    this.fontSizeButton,
-    this.fontSizeText,
-    this.fontSizeTitle,
+    required this.buttonFontSize,
+    required this.descriptionFontSize,
+    required this.titleFontSize,
     required this.title,
     required this.message,
     required this.onTapCancelButton,
@@ -91,7 +91,7 @@ class DefaultBottomSheet extends StatelessWidget {
                       title,
                       textAlign: TextAlign.center,
                       style: AppFonts.golosTextSemiBold(
-                        fontSizeTitle ?? 18,
+                        titleFontSize,
                         AppColors.darkGrey,
                       ),
                     ),
@@ -102,7 +102,7 @@ class DefaultBottomSheet extends StatelessWidget {
                         message,
                         textAlign: TextAlign.center,
                         style: AppFonts.golosTextRegular(
-                          fontSizeText ?? 14,
+                          descriptionFontSize,
                           AppColors.lightGrey02,
                         ),
                       ),
@@ -118,7 +118,7 @@ class DefaultBottomSheet extends StatelessWidget {
                           child: Text(
                             cancelButtonLabel ?? l10n.cancelInputTitle,
                             style: AppFonts.golosTextSemiBold(
-                              fontSizeButton ?? 14,
+                              buttonFontSize,
                               AppColors.lightGrey01,
                             ),
                           ),
