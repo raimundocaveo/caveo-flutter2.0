@@ -55,23 +55,35 @@ class _WalletViewControllerState extends State<WalletViewController> {
 
   void _bind() {
     widget.viewModel.onFailureGetDocuments = (error) {
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 
     widget.viewModel.onFailureGetTemporaryLink = (error) {
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 
     widget.viewModel.onFailureDeleteDocument = (error) {
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 
@@ -107,9 +119,13 @@ class _WalletViewControllerState extends State<WalletViewController> {
       );
     };
     widget.viewModel.onFailureOpenDocument = () {
-      showDefaultDialog(
-        content: l10n.errorToOpenDocumentLabel,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: l10n.errorToOpenDocumentLabel,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 

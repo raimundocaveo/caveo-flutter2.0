@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/screens/forms/servico/plantao/calendar_view.dart';
-import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import 'service_type_view.dart';
 
@@ -44,9 +45,13 @@ class _ServiceTypeViewControllerState extends State<ServiceTypeViewController> {
 
     widget.viewModel.onFailureGetTypeService = (error) {
       if (mounted) {
-        showDefaultDialog(
-          content: error,
-          headTitle: l10n.alertAttentionTitle,
+        showDefaultBottomSheet(
+          height: 440,
+          title: l10n.alertAttentionTitle,
+          iconPath: Constants.icRedClosePath,
+          message: error,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
         );
       }
     };

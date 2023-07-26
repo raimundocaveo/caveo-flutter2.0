@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../models/agency_bank.dart';
-import '../../support/extensions/dialog_extension.dart';
+import '../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import 'select_bank_view.dart';
 
@@ -42,9 +43,14 @@ class _SelectBankViewControllerState extends State<SelectBankViewController> {
     };
 
     widget.viewModel.onFailureBanks = (error) {
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        fontSizeButton: 16,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
   }
