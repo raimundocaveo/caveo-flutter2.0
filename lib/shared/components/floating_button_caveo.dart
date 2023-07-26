@@ -82,10 +82,10 @@ class FloatingButtonCaveo extends StatelessWidget {
                   icon: CaveoIcons.money,
                   callback: () async {
                     SubscriptionManage.stepPage(context);
-                    final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
+                    final hasCompanySet = await CheckFunctions.checkHasCompany(context);
                     const companyIsReady = 8;
 
-                    if (checkHasEmpresaSet == false) {
+                    if (hasCompanySet == false) {
                       await Navigator.pushReplacement(
                           context, MaterialPageRoute(builder: (context) => const CompanyForm()));
                     } else if (cadastralStatus == companyIsReady ||
