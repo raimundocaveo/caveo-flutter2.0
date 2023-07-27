@@ -1,3 +1,5 @@
+import 'package:table_calendar/table_calendar.dart';
+
 import '../../../models/editable_form_arguments.dart';
 import '../../../models/invoice.dart';
 import '../../../support/extensions/double_formatter.dart';
@@ -47,7 +49,13 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
 
   @override
   Future<void> didTapChooseDate(DateMode? dateMode) async {
-    await showDatePicker?.call().then((value) => _currentDate = value);
+    final date = await showDatePicker?.call();
+
+    if (isSameDay(date, DateTime.now()) || date == null) {
+      didTapBillingNow(DateMode.now);
+      return;
+    }
+    _currentDate = date;
     _dateMode = dateMode ?? DateMode.future;
 
     notifyListeners();

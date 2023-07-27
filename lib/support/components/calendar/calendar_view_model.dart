@@ -4,7 +4,8 @@ import '../../../shared/screens/forms/servico/plantao/calendar_controller.dart';
 import 'dafault_calendar_view.dart';
 
 class CalendarViewModel<T> extends CalendarViewModelProtocol<T> {
-  final _controller = CalendarController();
+  late final CalendarController _controller;
+  final bool disablePastDates;
 
   final void Function(DateTime selectedDay, DateTime focusedDay)? onDaySelected;
   final Widget? Function(BuildContext context, DateTime day, T data)? markerBuilder;
@@ -18,11 +19,14 @@ class CalendarViewModel<T> extends CalendarViewModelProtocol<T> {
 
   CalendarViewModel({
     required this.focusedDay,
+    this.disablePastDates = false,
     this.markerBuilder,
     this.calendarEventLoader,
     this.selectedDay,
     this.onDaySelected,
-  });
+  }) {
+    _controller = CalendarController(disablePastDays: disablePastDates);
+  }
 
   @override
   CalendarController get controller => _controller;

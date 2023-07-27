@@ -5,6 +5,11 @@ import 'package:table_calendar/table_calendar.dart';
 import '../../../../models/servico_model.dart';
 
 class CalendarController {
+  final bool disablePastDays;
+  CalendarController({this.disablePastDays = false}) {
+    if (disablePastDays) kFirstDay = kToday;
+  }
+
   LinkedHashMap convertListOfServices({List<Servico>? listServices}) {
     final kEventSource = {
       for (var item in listServices!)
@@ -30,6 +35,6 @@ class CalendarController {
   }
 
   static final kToday = DateTime.now();
-  final kFirstDay = DateTime(kToday.year, kToday.month - 3, kToday.day);
+  DateTime kFirstDay = DateTime(kToday.year, kToday.month - 3, kToday.day);
   final kLastDay = DateTime(kToday.year, kToday.month + 3, kToday.day);
 }

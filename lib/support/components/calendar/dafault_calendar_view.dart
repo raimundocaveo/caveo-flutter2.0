@@ -25,47 +25,61 @@ class DefaultCalendar<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          return TableCalendar<T>(
-            rowHeight: 44,
-            firstDay: viewModel.controller.kFirstDay,
-            lastDay: viewModel.controller.kLastDay,
-            focusedDay: viewModel.focusedDay,
-            selectedDayPredicate: (day) => isSameDay(viewModel.selectedDay, day),
-            locale: 'pt_BR',
-            eventLoader: viewModel.eventLoader,
-            startingDayOfWeek: StartingDayOfWeek.monday,
-            calendarBuilders: CalendarBuilders(singleMarkerBuilder: viewModel.singleMarkerBuilder),
-            onDaySelected: viewModel.didSelectDay,
-            onPageChanged: viewModel.onPageChanged,
-            calendarStyle: CalendarStyle(
-              defaultTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
-              todayTextStyle: AppFonts.golosTextRegular(14, AppColors.blue),
-              weekendTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
-              outsideTextStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey80),
-              disabledTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
-              weekNumberTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
-              selectedTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
-              todayDecoration: BoxDecoration(
-                color: AppColors.blue.withOpacity(0.1),
-                shape: BoxShape.circle,
-              ),
-              selectedDecoration: const BoxDecoration(
-                color: AppColors.baseBlue01,
-                shape: BoxShape.circle,
-              ),
+      animation: viewModel,
+      builder: (_, __) {
+        return TableCalendar<T>(
+          rowHeight: 44,
+          rangeStartDay: viewModel.controller.kFirstDay,
+          firstDay: viewModel.controller.kFirstDay,
+          lastDay: viewModel.controller.kLastDay,
+          focusedDay: viewModel.focusedDay,
+          selectedDayPredicate: (day) => isSameDay(viewModel.selectedDay, day),
+          locale: 'pt_BR',
+          eventLoader: viewModel.eventLoader,
+          startingDayOfWeek: StartingDayOfWeek.monday,
+          calendarBuilders: CalendarBuilders(
+            singleMarkerBuilder: viewModel.singleMarkerBuilder,
+            disabledBuilder: _disabledDateBuilder,
+          ),
+          onDaySelected: viewModel.didSelectDay,
+          onPageChanged: viewModel.onPageChanged,
+          calendarStyle: CalendarStyle(
+            defaultTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
+            todayTextStyle: AppFonts.golosTextRegular(14, AppColors.blue),
+            weekendTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
+            outsideTextStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey80),
+            disabledTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
+            weekNumberTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
+            selectedTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
+            todayDecoration: BoxDecoration(
+              color: AppColors.blue.withOpacity(0.1),
+              shape: BoxShape.circle,
             ),
-            daysOfWeekStyle: DaysOfWeekStyle(
-              weekdayStyle: AppFonts.golosTextMedium(14, AppColors.grey02),
-              weekendStyle: AppFonts.golosTextMedium(14, AppColors.grey02),
+            selectedDecoration: const BoxDecoration(
+              color: AppColors.baseBlue01,
+              shape: BoxShape.circle,
             ),
-            headerStyle: HeaderStyle(
-              titleTextStyle: AppFonts.golosTextMedium(16, AppColors.grey01),
-              titleCentered: true,
-              formatButtonVisible: false,
-            ),
-          );
-        });
+          ),
+          daysOfWeekStyle: DaysOfWeekStyle(
+            weekdayStyle: AppFonts.golosTextMedium(14, AppColors.grey02),
+            weekendStyle: AppFonts.golosTextMedium(14, AppColors.grey02),
+          ),
+          headerStyle: HeaderStyle(
+            titleTextStyle: AppFonts.golosTextMedium(16, AppColors.grey01),
+            titleCentered: true,
+            formatButtonVisible: false,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _disabledDateBuilder(BuildContext context, DateTime date, DateTime focusedDay) {
+    return Center(
+      child: Text(
+        date.day.toString(),
+        style: AppFonts.golosTextRegular(14, AppColors.lightGrey80),
+      ),
+    );
   }
 }
