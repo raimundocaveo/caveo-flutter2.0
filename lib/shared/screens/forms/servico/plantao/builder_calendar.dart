@@ -5,8 +5,8 @@ import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../../features/services/di/service_factory.dart';
 import '../../../../../models/editable_form_arguments.dart';
-import '../../../../../support/components/calendar/calendar_view.dart';
 import '../../../../../support/components/calendar/calendar_view_model.dart';
+import '../../../../../support/components/calendar/dafault_calendar_view.dart';
 import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
 import '../../../../../support/utils/localize.dart';
@@ -66,16 +66,10 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
       setState(() {
         _selectedDay = selectedDay;
         _focusedDay = focusedDay;
-        updateCalendarDate();
       });
 
       _selectedEvents.value = _getEventsForDay(selectedDay);
     }
-  }
-
-  void updateCalendarDate() {
-    calendarViewModel.selectedDay = _selectedDay;
-    calendarViewModel.focusedDay = _focusedDay;
   }
 
   Widget _buildContinueButton(BuildContext context) {
@@ -116,7 +110,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: Calendar<Servico>(viewModel: calendarViewModel),
+              child: DefaultCalendar<Servico>(viewModel: calendarViewModel),
             ),
             const SizedBox(height: 8.0),
             const Padding(

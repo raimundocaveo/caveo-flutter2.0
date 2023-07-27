@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../components/calendar/calendar_view_model.dart';
+import '../components/calendar_bottom_sheet.dart';
 import '../components/chart_filter.dart';
 import '../components/default_bottom_sheet.dart';
+import '../styles/app_colors.dart';
 import '../utils/localize.dart';
 
 extension StateBottomSheetExtension on State {
@@ -57,6 +60,21 @@ extension StateBottomSheetExtension on State {
         return ChartFilter(
           onSelectDate: onSelectDate,
         );
+      },
+    );
+  }
+
+  Future<DateTime?> showCalendarBottomSheet() {
+    final viewModel = CalendarViewModel(
+      focusedDay: DateTime.now(),
+      selectedDay: DateTime.now(),
+    );
+
+    return showModalBottomSheet<DateTime?>(
+      context: context,
+      backgroundColor: AppColors.transparent,
+      builder: (_) {
+        return CalendarBottomSheet(calendarViewModel: viewModel);
       },
     );
   }

@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:table_calendar/table_calendar.dart';
 
 import '../../../shared/screens/forms/servico/plantao/calendar_controller.dart';
-import 'calendar_view.dart';
+import 'dafault_calendar_view.dart';
 
 class CalendarViewModel<T> extends CalendarViewModelProtocol<T> {
   final _controller = CalendarController();
 
-  final Widget? Function(BuildContext context, DateTime day, T data) markerBuilder;
-  final Function(DateTime selectedDay, DateTime focusedDay)? onDaySelected;
+  final void Function(DateTime selectedDay, DateTime focusedDay)? onDaySelected;
+  final Widget? Function(BuildContext context, DateTime day, T data)? markerBuilder;
   final List<T> Function(DateTime date)? calendarEventLoader;
 
   @override
@@ -18,8 +17,8 @@ class CalendarViewModel<T> extends CalendarViewModelProtocol<T> {
   DateTime? selectedDay;
 
   CalendarViewModel({
-    required this.markerBuilder,
     required this.focusedDay,
+    this.markerBuilder,
     this.calendarEventLoader,
     this.selectedDay,
     this.onDaySelected,
@@ -33,11 +32,11 @@ class CalendarViewModel<T> extends CalendarViewModelProtocol<T> {
 
   @override
   void didSelectDay(DateTime selectedDay, DateTime focusedDay) {
-    if (!isSameDay(selectedDay, selectedDay)) {
-      selectedDay = selectedDay;
-      focusedDay = focusedDay;
-    }
+    this.selectedDay = selectedDay;
+    this.focusedDay = selectedDay;
+
     onDaySelected?.call(selectedDay, focusedDay);
+    notifyListeners();
   }
 
   @override
@@ -46,7 +45,5 @@ class CalendarViewModel<T> extends CalendarViewModelProtocol<T> {
   }
 
   @override
-  Widget? singleMarkerBuilder(BuildContext context, DateTime day, dynamic data) {
-    markerBuilder(context, day, data);
-  }
+  Widget? Function(BuildContext context, DateTime day, T data)? get singleMarkerBuilder => markerBuilder;
 }

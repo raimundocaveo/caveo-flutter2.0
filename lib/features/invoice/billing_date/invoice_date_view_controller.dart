@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/invoice.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../invoice_factory.dart';
 import 'invoice_date_view.dart';
 
@@ -38,13 +39,7 @@ class _InvoiceDateViewControllerState extends State<InvoiceDateViewController> {
     };
 
     widget.viewModel.showDatePicker = () async {
-      final date = await showDatePicker(
-        locale: const Locale('pt'),
-        context: context,
-        firstDate: DateTime.now(),
-        initialDate: DateTime.now(),
-        lastDate: DateTime.now().add(const Duration(days: 2555)),
-      );
+      final date = await showCalendarBottomSheet();
 
       return date ?? DateTime.now();
     };
