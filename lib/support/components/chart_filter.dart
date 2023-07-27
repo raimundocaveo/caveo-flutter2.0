@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../extensions/date_time_formatter.dart';
+import '../extensions/modal_bottom_sheet_extensions.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
@@ -152,11 +153,9 @@ class _ChartFilterState extends State<ChartFilter> {
   }
 
   Future<void> _selectDate({required bool isStartDate}) async {
-    final datetime = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(2020),
-      lastDate: DateTime(2030),
+    final datetime = await showCalendarBottomSheet(
+      firstDay: DateTime(2020),
+      lastDay: DateTime(2030),
     );
 
     if (datetime != null) {
