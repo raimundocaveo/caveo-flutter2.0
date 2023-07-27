@@ -69,7 +69,7 @@ class RowCardItem extends StatelessWidget {
               children: [
                 SvgViewer(
                   assetPath: iconPath,
-                  colorFilter: ColorFilter.mode(_selectIconColor, BlendMode.srcIn),
+                  color: _selectIconColor,
                 ),
                 Text(
                   title,
