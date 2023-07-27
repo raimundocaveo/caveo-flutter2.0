@@ -73,31 +73,26 @@ class HomeView extends StatelessWidget {
                       const SizedBox(height: 20),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: AnimatedBuilder(
-                          animation: viewModel,
-                          builder: (_, __) {
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                UserResume(
-                                  subtitle: viewModel.crm,
-                                  onTap: viewModel.didTapMenu,
-                                  isLoading: viewModel.isLoading,
-                                  avatarLink: viewModel.avatarLink,
-                                  title: l10n.homeViewHelloLabel(viewModel.username),
-                                ),
-                                IconButton(
-                                  padding: EdgeInsets.zero,
-                                  onPressed: viewModel.didTapSecretMoney,
-                                  icon: SvgPicture.asset(
-                                    height: 16,
-                                    Constants.icOpenEyePath,
-                                    color: viewModel.isVisibleMoney ? ApplicationColors.green : ApplicationColors.white,
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            UserResume(
+                              subtitle: viewModel.crm,
+                              onTap: viewModel.didTapMenu,
+                              isLoading: viewModel.isLoading,
+                              avatarLink: viewModel.avatarLink,
+                              title: l10n.homeViewHelloLabel(viewModel.username),
+                            ),
+                            IconButton(
+                              padding: EdgeInsets.zero,
+                              onPressed: viewModel.didTapSecretMoney,
+                              icon: SvgPicture.asset(
+                                height: 16,
+                                Constants.icOpenEyePath,
+                                color: viewModel.isVisibleMoney ? ApplicationColors.green : ApplicationColors.white,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
