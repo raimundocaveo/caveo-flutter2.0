@@ -34,6 +34,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onSuccessGetProfile;
   void Function()? onTapCompanyRegister;
   void Function()? showSubscriptionModal;
+  void Function()? onCompanyIsNotReady;
   void Function(Myself? profile)? showDocumentCollector;
 
   void loadContent();
@@ -154,6 +155,20 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.showDocumentCollector = (profile) {
       Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: profile);
+    };
+
+    widget.viewModel.onCompanyIsNotReady = () {
+      showDefaultBottomSheet(
+        height: 472,
+        title: l10n.alertAttentionTitle,
+        iconPath: Constants.icWarning,
+        message: l10n.alertInvoiceCompanyTitle,
+        descriptionFontSize: 14,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
+      );
     };
   }
 
