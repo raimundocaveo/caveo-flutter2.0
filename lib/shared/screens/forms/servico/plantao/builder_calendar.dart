@@ -5,6 +5,8 @@ import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../../features/services/di/service_factory.dart';
 import '../../../../../models/editable_form_arguments.dart';
+import '../../../../../support/components/calendar/calendar_view.dart';
+import '../../../../../support/components/calendar/calendar_view_model.dart';
 import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
 import '../../../../../support/utils/localize.dart';
@@ -32,23 +34,23 @@ class BuilderCalendar extends StatefulWidget {
 
 class _BuilderCalendarState extends State<BuilderCalendar> {
   late ValueNotifier<List<Servico>> _selectedEvents;
-  RangeSelectionMode _rangeSelectionMode = RangeSelectionMode.toggledOff;
+  late CalendarViewModel<Servico> calendarViewModel;
+
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
-  DateTime? _rangeStart;
-  DateTime? _rangeEnd;
 
   @override
   void initState() {
     super.initState();
     _selectedDay = _focusedDay;
     _selectedEvents = ValueNotifier(_getEventsForDay(_selectedDay));
-  }
-
-  @override
-  void dispose() {
-    //_selectedEvent.dispose();
-    super.dispose();
+    calendarViewModel = CalendarViewModel(
+      markerBuilder: _calendarDayBuilder,
+      focusedDay: _focusedDay,
+      selectedDay: _selectedDay,
+      calendarEventLoader: _getEventsForDay,
+      onDaySelected: _onDaySelected,
+    );
   }
 
   List<Servico> _getEventsForDay(DateTime? day) {
@@ -59,42 +61,21 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
     return events.cast<Servico>();
   }
 
-  List<Servico> _getEventsForRange(DateTime start, DateTime end) {
-    final days = widget.controller.daysInRange(start, end);
-    return [
-      for (final d in days) ..._getEventsForDay(d),
-    ];
-  }
-
   void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
     if (!isSameDay(_selectedDay, selectedDay)) {
       setState(() {
         _selectedDay = selectedDay;
         _focusedDay = focusedDay;
-        _rangeSelectionMode = RangeSelectionMode.toggledOff;
+        updateCalendarDate();
       });
 
       _selectedEvents.value = _getEventsForDay(selectedDay);
     }
   }
 
-  // TODO Marcio : Verificar documentação do package
-
-  void _onRangeSelected(DateTime start, DateTime end, DateTime focusedDay) {
-    setState(() {
-      _focusedDay = focusedDay;
-      _rangeStart = start;
-      _rangeEnd = end;
-      _rangeSelectionMode = RangeSelectionMode.toggledOn;
-    });
-
-    if (end != null) {
-      _selectedEvents.value = _getEventsForRange(start, end);
-    } else if (start != null) {
-      _selectedEvents.value = _getEventsForDay(start);
-    } else {
-      _selectedEvents.value = _getEventsForDay(end);
-    }
+  void updateCalendarDate() {
+    calendarViewModel.selectedDay = _selectedDay;
+    calendarViewModel.focusedDay = _focusedDay;
   }
 
   Widget _buildContinueButton(BuildContext context) {
@@ -135,50 +116,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: TableCalendar<Servico>(
-                rowHeight: 44,
-                firstDay: widget.controller.kFirstDay,
-                lastDay: widget.controller.kLastDay,
-                focusedDay: _focusedDay,
-                selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-                rangeStartDay: _rangeStart,
-                locale: 'pt_BR',
-                rangeEndDay: _rangeEnd,
-                rangeSelectionMode: _rangeSelectionMode,
-                eventLoader: _getEventsForDay,
-                startingDayOfWeek: StartingDayOfWeek.monday,
-                calendarBuilders: CalendarBuilders(singleMarkerBuilder: _calendarDayBuilder),
-                calendarStyle: CalendarStyle(
-                  defaultTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
-                  todayTextStyle: AppFonts.golosTextRegular(14, AppColors.blue),
-                  weekendTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
-                  outsideTextStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey80),
-                  disabledTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
-                  weekNumberTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
-                  selectedTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
-                  todayDecoration: BoxDecoration(
-                    color: AppColors.blue.withOpacity(0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  selectedDecoration: const BoxDecoration(
-                    color: AppColors.baseBlue01,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                onDaySelected: _onDaySelected,
-                daysOfWeekStyle: DaysOfWeekStyle(
-                  weekdayStyle: AppFonts.golosTextMedium(14, AppColors.grey02),
-                  weekendStyle: AppFonts.golosTextMedium(14, AppColors.grey02),
-                ),
-                headerStyle: HeaderStyle(
-                  titleTextStyle: AppFonts.golosTextMedium(16, AppColors.grey01),
-                  titleCentered: true,
-                  formatButtonVisible: false,
-                ),
-                onPageChanged: (focusedDay) {
-                  _focusedDay = focusedDay;
-                },
-              ),
+              child: Calendar<Servico>(viewModel: calendarViewModel),
             ),
             const SizedBox(height: 8.0),
             const Padding(
