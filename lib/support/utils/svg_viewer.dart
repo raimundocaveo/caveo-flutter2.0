@@ -21,13 +21,13 @@ class SvgViewer extends StatelessWidget {
   Widget build(BuildContext context) {
     return SvgPicture.asset(
       assetPath,
-      colorFilter: _colorFilter(),
+      colorFilter: _colorFilter,
       height: height,
       width: width,
     );
   }
 
-  ColorFilter? _colorFilter() {
+  ColorFilter? get _colorFilter {
     if (color != null) return ColorFilter.mode(color ?? AppColors.transparent, BlendMode.srcIn);
   }
 }
