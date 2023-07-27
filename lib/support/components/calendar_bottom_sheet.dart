@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
 import '../styles/decorations/box_decorations.dart';
+import '../utils/localize.dart';
 import 'calendar/dafault_calendar_view.dart';
 
 class CalendarBottomSheet extends StatelessWidget {
@@ -11,6 +12,7 @@ class CalendarBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
     return Container(
       decoration: BoxDecorationApp.containerTopRounded,
       child: Column(
@@ -23,7 +25,7 @@ class CalendarBottomSheet extends StatelessWidget {
               children: [
                 Expanded(
                   child: RoundedButton(
-                    label: 'Cancelar',
+                    label: l10n.cancelInputTitle,
                     flatColor: AppColors.white,
                     flatTextColor: AppColors.grey,
                     flatBorderColor: AppColors.grey,
@@ -33,7 +35,7 @@ class CalendarBottomSheet extends StatelessWidget {
                 const SizedBox(width: 20),
                 Expanded(
                   child: RoundedButton(
-                    label: 'Escolher',
+                    label: l10n.alertPickDateInputTitle,
                     onPressed: () => Navigator.of(context).pop(calendarViewModel.selectedDay),
                   ),
                 ),
