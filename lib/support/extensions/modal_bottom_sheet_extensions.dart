@@ -64,11 +64,15 @@ extension StateBottomSheetExtension on State {
     );
   }
 
-  Future<DateTime?> showCalendarBottomSheet({bool disablePastDays = false}) {
+  Future<DateTime?> showCalendarBottomSheet({
+    DateTime? firstDay,
+    DateTime? lastDay,
+  }) {
     final viewModel = CalendarViewModel(
       focusedDay: DateTime.now(),
       selectedDay: DateTime.now(),
-      disablePastDates: disablePastDays,
+      firstDay: firstDay,
+      lastDay: lastDay,
     );
 
     return showModalBottomSheet<DateTime?>(

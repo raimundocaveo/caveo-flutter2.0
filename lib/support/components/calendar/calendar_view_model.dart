@@ -5,7 +5,8 @@ import 'dafault_calendar_view.dart';
 
 class CalendarViewModel<T> extends CalendarViewModelProtocol<T> {
   late final CalendarController _controller;
-  final bool disablePastDates;
+  final DateTime? firstDay;
+  final DateTime? lastDay;
 
   final void Function(DateTime selectedDay, DateTime focusedDay)? onDaySelected;
   final Widget? Function(BuildContext context, DateTime day, T data)? markerBuilder;
@@ -19,13 +20,14 @@ class CalendarViewModel<T> extends CalendarViewModelProtocol<T> {
 
   CalendarViewModel({
     required this.focusedDay,
-    this.disablePastDates = false,
+    this.firstDay,
+    this.lastDay,
     this.markerBuilder,
     this.calendarEventLoader,
     this.selectedDay,
     this.onDaySelected,
   }) {
-    _controller = CalendarController(disablePastDays: disablePastDates);
+    _controller = CalendarController(firstDay: firstDay, lastDay: lastDay);
   }
 
   @override

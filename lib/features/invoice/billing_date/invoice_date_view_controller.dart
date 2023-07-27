@@ -39,7 +39,10 @@ class _InvoiceDateViewControllerState extends State<InvoiceDateViewController> {
     };
 
     widget.viewModel.showDatePicker = () async {
-      final date = await showCalendarBottomSheet(disablePastDays: true);
+      final date = await showCalendarBottomSheet(
+        firstDay: DateTime.now(),
+        lastDay: DateTime.now().add(const Duration(days: 2555)),
+      );
 
       return date ?? DateTime.now();
     };
