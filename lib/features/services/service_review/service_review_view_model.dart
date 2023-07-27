@@ -92,7 +92,8 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   @override
   Future<void> didTapChangeDate() async {
     final datetime = await onTapEditDate?.call();
-    _service.data = datetime?.toIso8601String();
+    if (datetime == null) return;
+    _service.data = datetime.toIso8601String();
     notifyListeners();
   }
 
