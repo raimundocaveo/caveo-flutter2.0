@@ -43,7 +43,7 @@ class InvoiceExpandedItemView extends StatelessWidget {
               SvgViewer(
                 height: 24,
                 assetPath: viewModel.iconPath,
-                colorFilter: const ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
+                color: AppColors.grey,
               ),
               const SizedBox(width: 8),
               Text(
@@ -64,7 +64,7 @@ class InvoiceExpandedItemView extends StatelessWidget {
                 ),
                 const SvgViewer(
                   assetPath: Constants.icAngleDownPath,
-                  colorFilter: ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
+                  color: AppColors.grey,
                 ),
               ],
             ),

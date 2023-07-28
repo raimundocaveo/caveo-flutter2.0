@@ -36,7 +36,7 @@ class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends Statel
           children: [
             SvgViewer(
               assetPath: Constants.icDividerPath,
-              colorFilter: ColorFilter.mode(viewModel.statusColor, BlendMode.srcIn),
+              color: viewModel.statusColor,
             ),
             const SizedBox(width: 12),
             Column(

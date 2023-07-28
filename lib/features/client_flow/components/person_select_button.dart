@@ -40,7 +40,7 @@ class PersonTypeButton extends StatelessWidget {
                   alignment: Alignment.topLeft,
                   child: SvgViewer(
                     assetPath: iconPath,
-                    colorFilter: ColorFilter.mode(_selectColor(), BlendMode.srcIn),
+                    color: _selectColor(),
                   ),
                 ),
                 const SizedBox(height: 4),
