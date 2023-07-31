@@ -48,7 +48,7 @@ class _SelectBankViewControllerState extends State<SelectBankViewController> {
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
-        fontSizeButton: 16,
+        buttonFontSize: 16,
         cancelButtonLabel: l10n.closeLabel,
         onTapCancelButton: Navigator.of(context).pop,
       );
