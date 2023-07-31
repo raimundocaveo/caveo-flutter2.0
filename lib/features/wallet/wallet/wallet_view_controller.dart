@@ -57,7 +57,7 @@ class _WalletViewControllerState extends State<WalletViewController> {
     widget.viewModel.onFailureGetDocuments = (error) {
       showDefaultBottomSheet(
         height: 440,
-        title: l10n.alertTryAgainLaterTitle,
+        title: l10n.alertOpsTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,

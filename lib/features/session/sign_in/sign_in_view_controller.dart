@@ -77,7 +77,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
       if (mounted) {
         showDefaultBottomSheet(
           height: 440,
-          title: l10n.alertAttentionTitle,
+          title: l10n.alertOpsTitle,
           iconPath: Constants.icError3d,
           message: message,
           cancelButtonLabel: l10n.closeLabel,
