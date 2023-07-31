@@ -37,7 +37,7 @@ class CalendarViewModel<T> extends CalendarViewModelProtocol<T> {
   List<T> Function(DateTime date)? get eventLoader => calendarEventLoader;
 
   @override
-  void didSelectDay(DateTime selectedDay, DateTime focusedDay) {
+  void didTapSelectDay(DateTime selectedDay, DateTime focusedDay) {
     this.selectedDay = selectedDay;
     this.focusedDay = selectedDay;
 

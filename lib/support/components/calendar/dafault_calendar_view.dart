@@ -13,7 +13,7 @@ abstract class CalendarViewModelProtocol<T> with ChangeNotifier {
   List<T> Function(DateTime date)? get eventLoader;
   Widget? Function(BuildContext context, DateTime day, T data)? get singleMarkerBuilder;
 
-  void didSelectDay(DateTime selectedDay, DateTime focusedDay);
+  void didTapSelectDay(DateTime selectedDay, DateTime focusedDay);
   void onPageChanged(focusedDay);
 }
 
@@ -41,7 +41,7 @@ class DefaultCalendar<T> extends StatelessWidget {
             singleMarkerBuilder: viewModel.singleMarkerBuilder,
             disabledBuilder: _disabledDateBuilder,
           ),
-          onDaySelected: viewModel.didSelectDay,
+          onDaySelected: viewModel.didTapSelectDay,
           onPageChanged: viewModel.onPageChanged,
           calendarStyle: CalendarStyle(
             defaultTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
