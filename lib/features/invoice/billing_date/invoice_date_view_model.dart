@@ -49,7 +49,7 @@ class InvoiceDateViewModel extends InvoiceDateProtocol {
 
   @override
   Future<void> didTapChooseDate(DateMode? dateMode) async {
-    final date = await showDatePicker?.call();
+    final date = await showCalendarBottomSheet?.call();
 
     if (isSameDay(date, DateTime.now()) || date == null) {
       didTapBillingNow(DateMode.now);
