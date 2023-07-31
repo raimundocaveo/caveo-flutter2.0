@@ -48,6 +48,7 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
   String? numero;
   String? complemento;
   String? inscricaoMunicipal;
+  String? erroCnpj;
   bool cepRequired = true;
 
   late CNPJInfo cnpjInfo;
@@ -120,35 +121,44 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
     }
   }
 
+  Future<bool> validateCEP() async {
+    try {
+      final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
+      final responseCep = await ferramentaService.consultarCEP(cep!);
+      setState(() {
+        cepInfo = responseCep;
+      });
+      return true;
+    } catch (e) {
+      _showFormErrorDialog(context, 'Erro ao validar CEP', 'Digite um CEP válido');
+      return false;
+    }
+  }
+
   @override
   Future<bool> isValidForm({int? index}) async {
-    Future<bool> validateCEP() async {
-      try {
-        final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
-        final responseCep = await ferramentaService.consultarCEP(cep!);
-        setState(() {
-          cepInfo = responseCep;
-        });
-        return true;
-      } catch (e) {
-        _showFormErrorDialog(context, 'Erro ao validar CEP', 'Digite um CEP válido');
-        return false;
-      }
-    }
-
     switch (index) {
       case 0:
+        erroCnpj = null;
         if (documento!.length == 14) {
           final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
           final responseCNPJ = await ferramentaService.consultarCNPJ(documento!);
-          setState(() {
-            cnpjInfo = responseCNPJ;
 
-            cep = responseCNPJ.cep!;
-            cepController.text = cep!;
-          });
+          try {
+            setState(() {
+              cnpjInfo = responseCNPJ;
+
+              cep = responseCNPJ.cep;
+              cepController.text = cep!;
+            });
+
+            return true;
+          } on Error {
+            erroCnpj = 'Erro ao consultar CNPJ';
+            return false;
+          }
         }
-        return true;
+        return false;
       case 1:
         if (documento!.length == 11 && cepRequired) {
           return await validateCEP();
@@ -269,6 +279,8 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
               if (value.length != 14 && !Validator.isCNPJ(value)) {
                 return 'CNPJ inválido';
               }
+
+              if (erroCnpj != null) return erroCnpj;
             },
             onSaved: (String? value) async {
               setState(() {

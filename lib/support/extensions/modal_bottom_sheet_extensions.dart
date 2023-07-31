@@ -7,9 +7,9 @@ import '../utils/localize.dart';
 extension StateBottomSheetExtension on State {
   void showDefaultBottomSheet({
     double? height,
-    double? fontSizeButton,
-    double? fontSizeText,
-    double? fontSizeTitle,
+    double buttonFontSize = 14,
+    double descriptionFontSize = 14,
+    double titleFontSize = 18,
     String? iconPath,
     String? message,
     String? confirmButtonLabel,
@@ -31,9 +31,9 @@ extension StateBottomSheetExtension on State {
       ),
       builder: (_) {
         return DefaultBottomSheet(
-          fontSizeButton: fontSizeButton,
-          fontSizeText: fontSizeText,
-          fontSizeTitle: fontSizeTitle,
+          buttonFontSize: buttonFontSize,
+          descriptionFontSize: descriptionFontSize,
+          titleFontSize: titleFontSize,
           height: height,
           hasDeleteButton: hasDeleteButton,
           iconPath: iconPath,

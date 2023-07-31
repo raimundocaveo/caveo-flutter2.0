@@ -85,7 +85,7 @@ class StepTimeline extends StatelessWidget {
 
     return SvgViewer(
       assetPath: icPath ?? '',
-      colorFilter: ColorFilter.mode(_selectColor(color), BlendMode.srcIn),
+      color: _selectColor(color),
     );
   }
 }

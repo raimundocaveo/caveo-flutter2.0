@@ -38,7 +38,7 @@ class DateRadio extends StatelessWidget {
               child: const Center(
                 child: SvgViewer(
                   assetPath: Constants.icCalendarPath,
-                  colorFilter: ColorFilter.mode(AppColors.blueHight, BlendMode.srcIn),
+                  color: AppColors.blueHight,
                 ),
               ),
             ),

@@ -73,10 +73,7 @@ class ServiceReviewItem extends StatelessWidget {
       return SvgViewer(
         height: 24,
         assetPath: icon,
-        colorFilter: const ColorFilter.mode(
-          AppColors.baseBlue01,
-          BlendMode.srcIn,
-        ),
+        color: AppColors.baseBlue01,
       );
     }
     return const SizedBox.shrink();
