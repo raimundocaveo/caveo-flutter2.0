@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/invoice.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../invoice_factory.dart';
 import 'invoice_date_view.dart';
 
 abstract class InvoiceDateProtocol extends InvoiceDateViewModelProtocol {
   void Function(Invoice invoice)? onTapNextStep;
   void Function(String date)? oTapEditView;
-  Future<DateTime> Function()? showDatePicker;
+  Future<DateTime> Function()? showCalendarBottomSheet;
 }
 
 class InvoiceDateViewController<ViewModel extends InvoiceDateProtocol> extends StatefulWidget {
@@ -37,13 +38,10 @@ class _InvoiceDateViewControllerState extends State<InvoiceDateViewController> {
       Navigator.pop(context, date);
     };
 
-    widget.viewModel.showDatePicker = () async {
-      final date = await showDatePicker(
-        locale: const Locale('pt'),
-        context: context,
-        firstDate: DateTime.now(),
-        initialDate: DateTime.now(),
-        lastDate: DateTime.now().add(const Duration(days: 2555)),
+    widget.viewModel.showCalendarBottomSheet = () async {
+      final date = await showCalendarBottomSheet(
+        firstDay: DateTime.now(),
+        lastDay: DateTime.now().add(const Duration(days: 2555)),
       );
 
       return date ?? DateTime.now();

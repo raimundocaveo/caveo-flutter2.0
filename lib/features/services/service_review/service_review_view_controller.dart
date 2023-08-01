@@ -6,9 +6,11 @@ import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/services/auth_service.dart';
+import '../../../shared/utils/datetime_util.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../client_flow/client_flow_factory.dart';
@@ -79,13 +81,9 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
     };
 
     widget.viewModel.onTapEditDate = () async {
-      final datetime = showDatePicker(
-        locale: const Locale('pt'),
-        helpText: (widget.viewModel.l10n.defaultDatePickerHint),
-        context: context,
-        initialDate: DateTime.now(),
-        firstDate: DateTime(2020),
-        lastDate: DateTime(2030),
+      final datetime = await showCalendarBottomSheet(
+        firstDay: DateTime(2020),
+        lastDay: DateTime.now().addYears(10),
       );
       return datetime;
     };
