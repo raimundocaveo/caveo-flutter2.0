@@ -24,6 +24,7 @@ class DefaultCalendar<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context);
     return AnimatedBuilder(
       animation: viewModel,
       builder: (_, __) {
@@ -34,7 +35,7 @@ class DefaultCalendar<T> extends StatelessWidget {
           lastDay: viewModel.controller.kLastDay,
           focusedDay: viewModel.focusedDay,
           selectedDayPredicate: (day) => isSameDay(viewModel.selectedDay, day),
-          locale: 'pt_BR',
+          locale: locale.toString(),
           eventLoader: viewModel.eventLoader,
           startingDayOfWeek: StartingDayOfWeek.monday,
           calendarBuilders: CalendarBuilders(

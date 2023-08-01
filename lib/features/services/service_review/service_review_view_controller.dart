@@ -6,6 +6,7 @@ import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/services/auth_service.dart';
+import '../../../shared/utils/datetime_util.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/extensions/dialog_extension.dart';
@@ -80,10 +81,9 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
     };
 
     widget.viewModel.onTapEditDate = () async {
-      final decadeFromNow = DateTime.now().year + 10;
       final datetime = await showCalendarBottomSheet(
         firstDay: DateTime(2020),
-        lastDay: DateTime(decadeFromNow),
+        lastDay: DateTime.now().addYears(10),
       );
       return datetime;
     };
