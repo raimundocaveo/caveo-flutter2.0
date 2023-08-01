@@ -32,7 +32,7 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
           children: [
             const SvgViewer(
               assetPath: Constants.icDividerPath,
-              colorFilter: ColorFilter.mode(AppColors.yellow, BlendMode.srcIn),
+              color: AppColors.yellow,
             ),
             const SizedBox(width: 12),
             Column(

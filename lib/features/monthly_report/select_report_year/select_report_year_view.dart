@@ -77,7 +77,7 @@ class SelectReportYearView<ViewModel extends SelectReportYearViewModelProtocol> 
                                 children: [
                                   const SvgViewer(
                                     assetPath: Constants.icDividerPath,
-                                    colorFilter: ColorFilter.mode(AppColors.blue, BlendMode.srcIn),
+                                    color: AppColors.blue,
                                   ),
                                   const SizedBox(width: 12),
                                   Column(
