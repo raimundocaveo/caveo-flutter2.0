@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../models/date_range.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
@@ -60,12 +59,10 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
       final serviceArguments = EditableFormArgument<Servico>(value: service, isEditable: true);
       Navigator.of(context)
           .pushNamed(
-        ServiceFactory.serviceReviewRoute,
-        arguments: serviceArguments,
-      )
-          .then((_) {
-        widget.viewModel.loadContent();
-      });
+            ServiceFactory.serviceReviewRoute,
+            arguments: serviceArguments,
+          )
+          .whenComplete(widget.viewModel.loadContent);
     };
 
     widget.viewModel.onTapService = (DateRange dateRange) {
