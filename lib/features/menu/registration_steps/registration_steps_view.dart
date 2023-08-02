@@ -8,6 +8,7 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/decorations/box_decorations.dart';
 import '../../../support/utils/localize.dart';
+import '../../home/home_factory.dart';
 import 'components/step_timeline.dart';
 import 'models/stage_registration.dart';
 
@@ -29,6 +30,9 @@ class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
+      onTap: () {
+        Navigator.pushNamed(context, HomeFactory.route);
+      },
       title: l10n.cadastralStatusTitle,
       body: Stack(
         children: [

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
 import '../utils/localize.dart';
+import '../utils/svg_viewer.dart';
 import 'custom_painter/rounded_bottom_path.dart';
 
 class DefaultBottomSheet extends StatelessWidget {
@@ -61,7 +61,9 @@ class DefaultBottomSheet extends StatelessWidget {
 
   Widget get _selectIcon {
     if (iconPath == null) return const SizedBox.shrink();
-    return SvgPicture.asset(iconPath ?? '');
+    return SvgViewer(
+      assetPath: iconPath ?? '',
+    );
   }
 
   @override

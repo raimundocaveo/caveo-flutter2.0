@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../monthly_report_factory.dart';
 import 'monthly_report_view.dart';
@@ -39,9 +40,13 @@ class _MonthlyReportViewControllerState extends State<MonthlyReportViewControlle
     widget.viewModel.onFailureGetReport = (error) {
       final l10n = Localize.instance.l10n;
 
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 

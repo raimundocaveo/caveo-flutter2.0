@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/extensions/navigation_extension.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
@@ -43,9 +43,13 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
 
   void _bind() {
     widget.viewModel.onFailureGetMonthClosure = (error) {
-      showDefaultDialog(
-        content: error,
-        headTitle: _l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: _l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: _l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 

@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../../../shared/components/toast.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/components/finished.dart';
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/utils/constants.dart';
@@ -85,18 +84,25 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       if (mounted) setState(() => _isLoading = false);
 
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 
     widget.viewModel.onFailureTimer = (error) {
       final l10n = Localize.instance.l10n;
-
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.paymentUnavailableLabel,
+      showDefaultBottomSheet(
+        height: 440,
+        title: l10n.paymentUnavailableLabel,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 
@@ -128,9 +134,13 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     widget.viewModel.onFailureUpdateTaxesStatus = (error) {
       if (mounted) setState(() => _isLoading = false);
 
-      showDefaultDialog(
-        content: error,
-        headTitle: _l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: _l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: _l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 
@@ -146,9 +156,13 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     widget.viewModel.onFailureReissueTaxBillTicket = (error) {
       if (mounted) setState(() => _isLoading = false);
 
-      showDefaultDialog(
-        content: error,
-        headTitle: _l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: _l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: _l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 

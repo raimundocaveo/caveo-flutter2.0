@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/client.dart';
-import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../client_details/client_details_view_controller.dart';
 import 'select_client_view.dart';
@@ -69,9 +70,13 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
 
     widget.viewModel.onFailureGetAllClients = (error) {
       if (mounted) {
-        showDefaultDialog(
-          content: error,
-          headTitle: l10n.alertTryAgainLaterTitle,
+        showDefaultBottomSheet(
+          height: 440,
+          title: l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: error,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
         );
       }
     };
