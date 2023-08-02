@@ -198,6 +198,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         _verifyTermsOfUse();
         _verifySubscription();
         _verifyDocuments();
+        _verifyStatusCompany();
         _changeLoading(false);
         onSuccessGetProfile?.call();
       },
@@ -282,6 +283,16 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
     if (!collected) {
       showDocumentCollector?.call(_profile);
+    }
+  }
+
+  void _verifyStatusCompany() {
+    final statusCompany = _profile?.cadastralStatus;
+    final isDocumentsCollected = _profile?.documentsCollected ?? false;
+    final isCompanyOppening = _profile?.businessProfile == BusinessProfile.companyOpening;
+    const companyReadyToUse = 8;
+    if (isDocumentsCollected && statusCompany != companyReadyToUse && isCompanyOppening) {
+      showStatusCompany?.call();
     }
   }
 
