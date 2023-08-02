@@ -73,9 +73,13 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
 
     widget.viewModel.onFailure = (error) {
       if (mounted) {
-        showDefaultDialog(
-          content: error,
-          headTitle: widget.viewModel.l10n.alertTryAgainLaterTitle,
+        showDefaultBottomSheet(
+          height: 440,
+          title: widget.viewModel.l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: error,
+          cancelButtonLabel: widget.viewModel.l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
         );
       }
     };
