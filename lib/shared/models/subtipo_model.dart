@@ -17,8 +17,12 @@ class Subtipo extends BaseType {
     switch (description) {
       case Constants.sixHoursDutyDescription:
         return Constants.icService6Hours;
+      case Constants.eigthHoursDutyDescription:
+        return Constants.icService8Hours;
       case Constants.halfDutyDescription:
         return Constants.icService12Hours;
+      case Constants.sixteenHoursDutyDescription:
+        return Constants.icService16Hours;
       case Constants.fullDutyDescription:
         return Constants.icService24Hours;
       default:
