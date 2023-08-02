@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../di/service_factory.dart';
 import 'service_medical_duty_type_view.dart';
@@ -40,9 +41,13 @@ class _ServiceDutyTypeViewControllerState extends State<ServiceDutyTypeViewContr
 
     widget.viewModel.onFailureGetTypeDutyService = (error) {
       if (mounted) {
-        showDefaultDialog(
-          content: error,
-          headTitle: l10n.alertTryAgainLaterTitle,
+        showDefaultBottomSheet(
+          height: 440,
+          title: l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: error,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
         );
       }
     };

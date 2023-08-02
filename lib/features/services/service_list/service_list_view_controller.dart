@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../models/date_range.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../di/service_factory.dart';
 import 'service_list_view.dart';
@@ -43,9 +44,13 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
 
     widget.viewModel.onFailureGetMonthlyServices = (error) {
       if (mounted) {
-        showDefaultDialog(
-          content: error,
-          headTitle: l10n.alertTryAgainLaterTitle,
+        showDefaultBottomSheet(
+          height: 440,
+          title: l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: error,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
         );
       }
     };
@@ -54,11 +59,10 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
       final serviceArguments = EditableFormArgument<Servico>(value: service, isEditable: true);
       Navigator.of(context)
           .pushNamed(
-        ServiceFactory.serviceReviewRoute,
-        arguments: serviceArguments,
-      ).then((_) {
-        widget.viewModel.loadContent();
-      });
+            ServiceFactory.serviceReviewRoute,
+            arguments: serviceArguments,
+          )
+          .whenComplete(widget.viewModel.loadContent);
     };
 
     widget.viewModel.onTapService = (DateRange dateRange) {

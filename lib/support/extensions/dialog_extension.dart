@@ -7,21 +7,6 @@ import '../components/source_file_dialog.dart';
 import '../utils/subscription_manage.dart';
 
 extension StateDialogExtension on State {
-  void showDefaultDialog({
-    required String content,
-    required String headTitle,
-  }) {
-    showDialog(
-      context: context,
-      builder: (_) {
-        return DefaultDialog(
-          headTitle: headTitle,
-          content: content,
-        );
-      },
-    );
-  }
-
   void showLoadingDialog() {
     showDialog(
       context: context,

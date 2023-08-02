@@ -5,9 +5,10 @@ import '../../../shared/screens/auth/reset-password.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/input.dart';
 import '../../../shared/utils/validators.dart';
-import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../home/home_factory.dart';
@@ -74,9 +75,13 @@ class _SignInViewControllerState extends State<SignInViewController> {
 
     widget.viewModel.onFailureSignIn = (message) {
       if (mounted) {
-        showDefaultDialog(
-          content: message,
-          headTitle: l10n.tryAgainLabel,
+        showDefaultBottomSheet(
+          height: 440,
+          title: l10n.alertOpsTitle,
+          iconPath: Constants.icError3d,
+          message: message,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
         );
       }
     };
@@ -161,14 +166,22 @@ class _SignInViewControllerState extends State<SignInViewController> {
                       Navigator.of(context).pop();
 
                       if (hasEmail) {
-                        showDefaultDialog(
-                          headTitle: l10n.almostThereTitle,
-                          content: l10n.successPasswordRecoveryError,
+                        showDefaultBottomSheet(
+                          height: 440,
+                          title: l10n.almostThereTitle,
+                          message: l10n.successPasswordRecoveryError,
+                          iconPath: Constants.icEmail,
+                          cancelButtonLabel: l10n.closeLabel,
+                          onTapCancelButton: Navigator.of(context).pop,
                         );
                       } else {
-                        showDefaultDialog(
-                          headTitle: l10n.thereWasSomeMistakeTitle,
-                          content: l10n.failurePasswordRecoveryError,
+                        showDefaultBottomSheet(
+                          height: 440,
+                          title: l10n.thereWasSomeMistakeTitle,
+                          iconPath: Constants.icWarning,
+                          message: l10n.failurePasswordRecoveryError,
+                          cancelButtonLabel: l10n.closeLabel,
+                          onTapCancelButton: Navigator.of(context).pop,
                         );
                       }
                     });

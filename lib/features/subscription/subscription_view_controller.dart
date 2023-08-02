@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/utils/launch_url.dart';
-import '../../support/extensions/dialog_extension.dart';
+import '../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import '../session/session_factory.dart';
 import 'subscription_view.dart';
@@ -45,9 +46,13 @@ class _SubscriptionViewControllerState extends State<SubscriptionViewController>
     widget.viewModel.onFailure = (error) {
       final l10n = Localize.instance.l10n;
 
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../support/components/custom_snack_bar.dart';
-import '../../support/extensions/dialog_extension.dart';
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../support/extensions/snack_bar_extension.dart';
+import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import 'register_company_view.dart';
 
@@ -70,9 +70,13 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
     };
 
     widget.viewModel.onFailureSaveClient = (error) {
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        height: 440,
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
   }

@@ -161,13 +161,17 @@ class Constants {
   static const String icBankPath = '$_svgImagesPath/ic_bank.svg';
   static const String icDotPath = '$_svgImagesPath/ic_dot.svg';
   static const String icWarning = '$_svgImagesPath/ic_warning.svg';
+  static const String icError3d = '$_svgImagesPath/ic_error_3d.svg';
+  static const String icEmail = '$_svgImagesPath/ic_email.svg';
 
   static const String icServiceOthers = '$_svgImagesPath/ic_others.svg';
   static const String icServiceParticular = '$_svgImagesPath/ic_particular.svg';
   static const String icServiceHealthInsurance = '$_svgImagesPath/ic_health_insurance.svg';
   static const String icServiceDuty = '$_svgImagesPath/ic_medical_duty.svg';
   static const String icService6Hours = '$_svgImagesPath/ic_6_hours.svg';
+  static const String icService8Hours = '$_svgImagesPath/ic_8_hours.svg';
   static const String icService12Hours = '$_svgImagesPath/ic_12_hours.svg';
+  static const String icService16Hours = '$_svgImagesPath/ic_16_hours.svg';
   static const String icService24Hours = '$_svgImagesPath/ic_24_hours.svg';
   static const String imgPendingInvoice = '$_imagesPath/png/img_pending_invoice.png';
 
@@ -206,7 +210,9 @@ class Constants {
   static const String dutyDescription = 'Plantão';
   static const String othersDescription = 'Outros';
   static const String sixHoursDutyDescription = '6 horas';
+  static const String eigthHoursDutyDescription = '8 horas';
   static const String halfDutyDescription = '12 horas';
+  static const String sixteenHoursDutyDescription = '16 horas';
   static const String fullDutyDescription = '24 horas';
 
   //INVOICES STATUS

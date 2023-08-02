@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/toast.dart';
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import 'edit_client_view.dart';
 
@@ -40,9 +40,13 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
   void _bind() {
     widget.viewModel.onFailureUpdate = (error) {
       if (mounted) {
-        showDefaultDialog(
-          content: error,
-          headTitle: l10n.alertTryAgainLaterTitle,
+        showDefaultBottomSheet(
+          height: 440,
+          title: l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: error,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
         );
       }
     };
