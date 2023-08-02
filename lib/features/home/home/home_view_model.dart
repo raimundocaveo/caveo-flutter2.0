@@ -289,7 +289,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void _verifyStatusCompany() {
     final statusCompany = _profile?.cadastralStatus;
     final collected = _profile?.documentsCollected ?? false;
-    if (collected && statusCompany != 8 && _profile?.businessProfile == BusinessProfile.companyOpening) {
+    const companyReadyToUse = 8;
+    if (collected &&
+        statusCompany != companyReadyToUse &&
+        _profile?.businessProfile == BusinessProfile.companyOpening) {
       showStatusCompany?.call();
     }
   }
