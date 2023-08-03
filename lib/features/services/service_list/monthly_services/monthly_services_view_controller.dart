@@ -3,7 +3,6 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../../models/editable_form_arguments.dart';
 import '../../../../shared/models/servico_model.dart';
-import '../../../../support/extensions/dialog_extension.dart';
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/utils/constants.dart';
 import '../../di/service_factory.dart';
@@ -54,7 +53,6 @@ class _MonthlyServices extends State<MonthlyServicesViewController> with TickerP
     widget.viewModel.onFailure = (Localization l10n, error) {
       if (mounted) {
         showDefaultBottomSheet(
-          height: 440,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

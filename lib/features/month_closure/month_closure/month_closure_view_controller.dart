@@ -44,7 +44,6 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
   void _bind() {
     widget.viewModel.onFailureGetMonthClosure = (error) {
       showDefaultBottomSheet(
-        height: 440,
         title: _l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

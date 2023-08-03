@@ -165,7 +165,6 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onCompanyIsNotReady = () {
       showDefaultBottomSheet(
-        height: 472,
         title: l10n.alertAttentionTitle,
         iconPath: Constants.icWarning,
         message: l10n.alertInvoiceCompanyTitle,

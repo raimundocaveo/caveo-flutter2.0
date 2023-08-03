@@ -85,7 +85,6 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -97,7 +96,6 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     widget.viewModel.onFailureTimer = (error) {
       final l10n = Localize.instance.l10n;
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.paymentUnavailableLabel,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -135,7 +133,6 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
-        height: 440,
         title: _l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -157,7 +154,6 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
-        height: 440,
         title: _l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

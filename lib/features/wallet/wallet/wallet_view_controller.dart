@@ -56,7 +56,6 @@ class _WalletViewControllerState extends State<WalletViewController> {
   void _bind() {
     widget.viewModel.onFailureGetDocuments = (error) {
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.alertOpsTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -67,7 +66,6 @@ class _WalletViewControllerState extends State<WalletViewController> {
 
     widget.viewModel.onFailureGetTemporaryLink = (error) {
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -78,7 +76,6 @@ class _WalletViewControllerState extends State<WalletViewController> {
 
     widget.viewModel.onFailureDeleteDocument = (error) {
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -120,7 +117,6 @@ class _WalletViewControllerState extends State<WalletViewController> {
     };
     widget.viewModel.onFailureOpenDocument = () {
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: l10n.errorToOpenDocumentLabel,

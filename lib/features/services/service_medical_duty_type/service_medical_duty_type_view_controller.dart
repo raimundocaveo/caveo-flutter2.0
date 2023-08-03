@@ -42,7 +42,6 @@ class _ServiceDutyTypeViewControllerState extends State<ServiceDutyTypeViewContr
     widget.viewModel.onFailureGetTypeDutyService = (error) {
       if (mounted) {
         showDefaultBottomSheet(
-          height: 440,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

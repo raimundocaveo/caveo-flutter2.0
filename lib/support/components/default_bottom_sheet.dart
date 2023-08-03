@@ -13,6 +13,7 @@ class DefaultBottomSheet extends StatelessWidget {
   final String title;
   final String message;
   final double? height;
+  final double? svgHeight;
   final String? iconPath;
   final bool hasDeleteButton;
   final String? confirmButtonLabel;
@@ -31,6 +32,7 @@ class DefaultBottomSheet extends StatelessWidget {
     this.confirmButtonLabel,
     this.onTapConfirmButton,
     this.cancelButtonLabel,
+    this.svgHeight,
     required this.buttonFontSize,
     required this.descriptionFontSize,
     required this.titleFontSize,
@@ -144,7 +146,7 @@ class DefaultBottomSheet extends StatelessWidget {
     return ClipPath(
       clipper: RoundedBottomPath(),
       child: Container(
-        height: 230,
+        height: svgHeight,
         width: double.maxFinite,
         color: ApplicationColors.white,
         child: Padding(

@@ -52,7 +52,6 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
     widget.viewModel.onFailure = (l10n, error) {
       if (mounted) {
         showDefaultBottomSheet(
-          height: 440,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

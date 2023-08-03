@@ -44,7 +44,6 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
 
     widget.viewModel.onFailureGetAccount = (error) {
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -56,7 +55,6 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
     widget.viewModel.onTapMoreInformations = () {
       if (mounted) {
         showDefaultBottomSheet(
-          height: 440,
           title: l10n.alertAttentionTitle,
           iconPath: Constants.icRedClosePath,
           message: l10n.disableCompanyLabel,
