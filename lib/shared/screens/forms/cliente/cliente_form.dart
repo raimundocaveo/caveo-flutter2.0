@@ -85,7 +85,6 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
       ferramentaService.consultarCNPJ(widget.documentCompany ?? '').then((companyInfo) {
         if (companyInfo.cnpj == null) {
           showDefaultBottomSheet(
-            height: 440,
             title: companyInfo.nome ?? '',
             iconPath: Constants.icRedClosePath,
             message: l10n.alertTryAgainLaterTitle,
@@ -196,7 +195,6 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
             if (responseCNPJ.cnpj == null) {
               showDefaultBottomSheet(
-                height: 440,
                 title: responseCNPJ.nome ?? '',
                 iconPath: Constants.icRedClosePath,
                 message: l10n.alertTryAgainLaterTitle,
@@ -209,7 +207,6 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
             if (!responseCNPJ.isAtivo) {
               showDefaultBottomSheet(
-                height: 440,
                 title: responseCNPJ.nome ?? '',
                 iconPath: Constants.icRedClosePath,
                 message: l10n.alertTryAgainLaterTitle,
@@ -326,7 +323,6 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
           }
         } on Exception catch (error) {
           showDefaultBottomSheet(
-            height: 440,
             title: l10n.alertTryAgainLaterTitle,
             iconPath: Constants.icRedClosePath,
             message: error.toString(),

@@ -48,7 +48,6 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
     widget.viewModel.onFailureGetMonthlyInvoices = (error) {
       if (mounted) {
         showDefaultBottomSheet(
-          height: 440,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,
@@ -61,7 +60,6 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
     widget.viewModel.onFailure = (error) {
       if (mounted) {
         showDefaultBottomSheet(
-          height: 440,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

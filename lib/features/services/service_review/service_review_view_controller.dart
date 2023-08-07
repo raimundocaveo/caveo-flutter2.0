@@ -9,7 +9,6 @@ import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/datetime_util.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/enums/nav_client_flow.dart';
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
@@ -74,7 +73,6 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
     widget.viewModel.onFailure = (error) {
       if (mounted) {
         showDefaultBottomSheet(
-          height: 440,
           title: widget.viewModel.l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

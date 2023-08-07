@@ -49,7 +49,6 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
 
     widget.viewModel.onFailureBankData = (error) {
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

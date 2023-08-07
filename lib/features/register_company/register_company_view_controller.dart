@@ -71,7 +71,6 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
 
     widget.viewModel.onFailureSaveClient = (error) {
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

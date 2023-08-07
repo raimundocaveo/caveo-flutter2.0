@@ -76,7 +76,6 @@ class _SignInViewControllerState extends State<SignInViewController> {
     widget.viewModel.onFailureSignIn = (message) {
       if (mounted) {
         showDefaultBottomSheet(
-          height: 440,
           title: l10n.alertOpsTitle,
           iconPath: Constants.icError3d,
           message: message,
@@ -167,7 +166,6 @@ class _SignInViewControllerState extends State<SignInViewController> {
 
                       if (hasEmail) {
                         showDefaultBottomSheet(
-                          height: 440,
                           title: l10n.almostThereTitle,
                           message: l10n.successPasswordRecoveryError,
                           iconPath: Constants.icEmail,
@@ -176,7 +174,6 @@ class _SignInViewControllerState extends State<SignInViewController> {
                         );
                       } else {
                         showDefaultBottomSheet(
-                          height: 440,
                           title: l10n.thereWasSomeMistakeTitle,
                           iconPath: Constants.icWarning,
                           message: l10n.failurePasswordRecoveryError,

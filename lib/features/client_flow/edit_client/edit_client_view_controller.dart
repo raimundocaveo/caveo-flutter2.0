@@ -41,7 +41,6 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
     widget.viewModel.onFailureUpdate = (error) {
       if (mounted) {
         showDefaultBottomSheet(
-          height: 440,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

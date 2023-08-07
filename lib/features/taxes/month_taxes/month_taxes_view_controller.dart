@@ -68,7 +68,6 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -83,7 +82,6 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
-        height: 440,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

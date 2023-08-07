@@ -46,7 +46,6 @@ class _ServiceTypeViewControllerState extends State<ServiceTypeViewController> {
     widget.viewModel.onFailureGetTypeService = (error) {
       if (mounted) {
         showDefaultBottomSheet(
-          height: 440,
           title: l10n.alertAttentionTitle,
           iconPath: Constants.icRedClosePath,
           message: error,
