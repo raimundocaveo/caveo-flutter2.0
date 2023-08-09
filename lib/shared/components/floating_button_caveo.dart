@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../support/styles/application_colors.dart';
 import '../../support/utils/event_trigger.dart';
-import '../../support/utils/subscription_manage.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../models/myself_model.dart';
 import '../models/servico_model.dart';
@@ -36,7 +35,7 @@ class FloatingButtonCaveo extends StatelessWidget {
           backgroundColor: ApplicationColors.transparent,
           elevation: 32,
           builder: (BuildContext bc) {
-            CheckFunctions.logoutUserIfNotAuthenticated(context);
+            // CheckFunctions.logoutUserIfNotAuthenticated(context);
             return MainActions(
               itens: [
                 ActionMenu(
@@ -46,7 +45,6 @@ class FloatingButtonCaveo extends StatelessWidget {
                     await EventTrigger.triggerEvent(event: Event.visualizou_calendario);
                     final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                     if (checkHasEmpresaSet) {
-                      SubscriptionManage.stepPage(context);
                       await Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
@@ -67,7 +65,6 @@ class FloatingButtonCaveo extends StatelessWidget {
                   label: 'Registrar serviço',
                   icon: CaveoIcons.clientes,
                   callback: () async {
-                    SubscriptionManage.stepPage(context);
                     final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
                     if (checkHasEmpresaSet) {
                       await Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute);
@@ -81,7 +78,6 @@ class FloatingButtonCaveo extends StatelessWidget {
                   label: 'Emitir nota fiscal',
                   icon: CaveoIcons.money,
                   callback: () async {
-                    SubscriptionManage.stepPage(context);
                     final hasCompanySet = await CheckFunctions.checkHasCompany(context);
                     const companyIsReady = 8;
 

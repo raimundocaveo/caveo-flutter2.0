@@ -32,8 +32,10 @@ class SplashViewModel extends SplashProtocol {
   void _verifyIfIsFirstAccess(BuildContext context) {
     final storage = context.read<StorageService>();
 
-    storage.getValue(key: Constants.isFirstAccessKeyStorage).then((isFirstAccess) {
-      if (isFirstAccess ?? true) {
+    storage.getSecureValue(key: Constants.isFirstAccessKeyStorage).then((isFirstAccess) {
+      final verification = isFirstAccess ?? 'true';
+
+      if (verification == 'true') {
         goToOnboarding?.call();
       } else {
         onHasNotSession?.call();

@@ -22,7 +22,6 @@ abstract class SignInProtocol extends SignInViewModelProtocol {
   void Function()? onTapResetPassword;
   void Function()? onTapPasswordRecovery;
   void Function()? showLoginWithBiometry;
-  void Function(String token)? onSaveToken;
   void Function(String message)? onFailureSignIn;
 
   void verifySavedCredentials();
@@ -93,9 +92,9 @@ class _SignInViewControllerState extends State<SignInViewController> {
       return MediaQuery.of(context).viewInsets.bottom != 0;
     };
 
-    widget.viewModel.onSaveToken = (token) async {
-      await Provider.of<AuthService>(context, listen: false).saveTokens(token);
-    };
+    // widget.viewModel.onSaveToken = (token) async {
+    //   // await Provider.of<AuthService>(context, listen: false).saveTokens(token);
+    // };
   }
 
   //TODO : Ajustar esse método legado

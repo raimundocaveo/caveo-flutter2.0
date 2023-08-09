@@ -25,9 +25,9 @@ class SplashViewController extends StatefulWidget {
 class _SplashViewControllerState extends State<SplashViewController> {
   @override
   void initState() {
+    super.initState();
     _bind();
     widget.viewModel.verifyIfHasSession(context);
-    super.initState();
   }
 
   @override
