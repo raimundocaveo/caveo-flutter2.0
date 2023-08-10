@@ -84,6 +84,8 @@ extension StateBottomSheetExtension on State {
     );
 
     return showModalBottomSheet<DateTime?>(
+      isScrollControlled: true,
+      constraints: BoxConstraints.loose(const Size(double.infinity, 400)),
       context: context,
       backgroundColor: AppColors.transparent,
       builder: (_) {
