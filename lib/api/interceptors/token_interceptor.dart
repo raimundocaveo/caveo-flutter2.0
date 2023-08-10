@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../support/utils/session_manager.dart';
 
@@ -19,9 +18,6 @@ class TokenExpiredInterceptor extends QueuedInterceptor {
     }
 
     if (response.statusCode == 401 && sessionManager.hasSession) {
-      const secureStorage = FlutterSecureStorage();
-
-      await secureStorage.deleteAll();
       await sessionManager.removeSession();
     }
 

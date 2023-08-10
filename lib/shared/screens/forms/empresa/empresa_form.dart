@@ -77,7 +77,6 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    // CheckFunctions.logoutUserIfNotAuthenticated(context);
     return buildFormWizardContainer(context);
   }
 
