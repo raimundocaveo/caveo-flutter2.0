@@ -9,13 +9,28 @@ import 'storage_service.dart';
 
 enum AuthenticationStatus { connected, never_connected, not_authorized, unknown }
 
-class AuthService {
+abstract class AuthServiceProtocol {
+  Future<String> whatsAppNumber();
+  Future<void> removeCredentials();
+  Future<void> saveAcceptedTermsOfUse();
+  Future<bool> verifyEmail(String email);
+  Future<bool> passwordReset(String email);
+  Future<Myself> myself({bool force = false});
+  Future<dynamic> changePassword(String password);
+  Future registerDeviceTokenFirebase(String tokenFirebase);
+  Future<String> photoUploud(String id, String imageBase64);
+  Future<void> saveCredentials(String email, String password);
+  Future<String> updateAccount({required String phoneNumber, required String crm});
+}
+
+class AuthService extends AuthServiceProtocol {
   ApiClient? client;
   Myself? _myselfCache;
   final storageService = StorageService();
 
   AuthService({this.client});
 
+  @override
   Future<dynamic> changePassword(String password) async {
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
@@ -29,6 +44,7 @@ class AuthService {
     return response;
   }
 
+  @override
   Future<String> whatsAppNumber() async {
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
@@ -38,6 +54,7 @@ class AuthService {
     return response.data['informacoes']['numero_whatsapp'];
   }
 
+  @override
   Future<bool> verifyEmail(String email) async {
     try {
       final request = Request(resource: 'auth/verify-email', body: {'email': email});
@@ -48,6 +65,7 @@ class AuthService {
     }
   }
 
+  @override
   Future<Myself> myself({bool force = false}) async {
     if (_myselfCache != null && !force) return _myselfCache!;
     final token = SessionManager.instance.user?.token;
@@ -66,6 +84,7 @@ class AuthService {
     return Myself();
   }
 
+  @override
   Future<String> photoUploud(String id, String imageBase64) async {
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
@@ -83,6 +102,7 @@ class AuthService {
     return 'error';
   }
 
+  @override
   Future<String> updateAccount({required String phoneNumber, required String crm}) async {
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
@@ -96,6 +116,7 @@ class AuthService {
     return response.data['message'];
   }
 
+  @override
   Future<bool> passwordReset(String email) async {
     try {
       final request = Request(resource: 'auth/password-reset', body: {'email': email});
@@ -106,6 +127,7 @@ class AuthService {
     }
   }
 
+  @override
   Future registerDeviceTokenFirebase(String tokenFirebase) async {
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
@@ -118,16 +140,19 @@ class AuthService {
     return await client!.post(request);
   }
 
+  @override
   Future<void> saveCredentials(String email, String password) async {
     await storageService.setSecureValue(key: Constants.emailKeyStorage, value: email);
     await storageService.setSecureValue(key: Constants.passwordKeyStorage, value: password);
   }
 
+  @override
   Future<void> removeCredentials() async {
     await storageService.deleteSecureValue(key: Constants.emailKeyStorage);
     await storageService.deleteSecureValue(key: Constants.passwordKeyStorage);
   }
 
+  @override
   Future<void> saveAcceptedTermsOfUse() async {
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
