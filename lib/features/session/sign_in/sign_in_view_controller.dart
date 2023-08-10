@@ -91,10 +91,6 @@ class _SignInViewControllerState extends State<SignInViewController> {
     widget.viewModel.verifyKeyboard = () {
       return MediaQuery.of(context).viewInsets.bottom != 0;
     };
-
-    // widget.viewModel.onSaveToken = (token) async {
-    //   // await Provider.of<AuthService>(context, listen: false).saveTokens(token);
-    // };
   }
 
   //TODO : Ajustar esse método legado

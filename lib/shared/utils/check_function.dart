@@ -10,29 +10,4 @@ class CheckFunctions {
 
     return enterprise.isNotEmpty;
   }
-
-  // static Future<void> logoutUserIfNotAuthenticated(context) async {
-  //   final authService = Provider.of<AuthService>(context, listen: false);
-  //   final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
-
-  //   final auth = await authService.isAuthenticated();
-  //   if (!auth) {
-  //     await authService.logout();
-  //     homeAppProvider.resetTaxesCounter();
-  //     await Navigator.pushNamedAndRemoveUntil(context, SessionFactory.signInRoute, (route) => false);
-  //   }
-  // }
-
-  // static Future<void> bankInitialRegister(context) async {
-  //   final serviceBankData = Provider.of<BankDataService>(context, listen: false);
-  //   final List result = await serviceBankData.fetchAllBanksAccounts();
-  //   if (result.isEmpty) {
-  //     await Navigator.pushReplacement(
-  //       context,
-  //       MaterialPageRoute(
-  //         builder: (context) => const BankView(firstRegister: true),
-  //       ),
-  //     );
-  //   }
-  // }
 }

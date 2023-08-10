@@ -35,7 +35,6 @@ class FloatingButtonCaveo extends StatelessWidget {
           backgroundColor: ApplicationColors.transparent,
           elevation: 32,
           builder: (BuildContext bc) {
-            // CheckFunctions.logoutUserIfNotAuthenticated(context);
             return MainActions(
               itens: [
                 ActionMenu(
