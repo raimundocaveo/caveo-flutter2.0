@@ -6,7 +6,6 @@ import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -125,7 +124,6 @@ class _MenuViewControllerState extends State<MenuViewController> {
         title: l10n.wantToLeaveLabel,
         confirmButtonLabel: l10n.confirmInputTitle,
         onTapConfirmButton: () {
-          context.read<AuthService>().logout();
           widget.viewModel.removeSession();
         },
         onTapCancelButton: () => Navigator.pop(context),

@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../support/utils/session_manager.dart';
 import '../models/model.dart';
 import '../repositories/apiclient.dart';
 import '../repositories/query_parameters.dart';
 import '../repositories/request.dart';
-import 'auth_service.dart';
 
 abstract class HttpEntityResponseBase<T extends Model> {
   Response originalReponse;
@@ -52,7 +52,8 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
   var state = <T>[];
 
   dynamic tokens() async {
-    final accessToken = 'Bearer ${await AuthService.accessToken()}';
+    final token = SessionManager.instance.user?.token;
+    final accessToken = 'Bearer $token';
     return accessToken;
   }
 

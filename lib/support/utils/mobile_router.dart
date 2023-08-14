@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 
 import '../../features/bank_data/di/bank_data_factory.dart';
@@ -46,7 +44,6 @@ import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
 import '../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
-import '../../shared/screens/forms/servico/servico_review.dart';
 
 class MobileRouter {
   MobileRouter._();
@@ -281,13 +278,6 @@ class MobileRouter {
     },
 
     CompanyForm.route: (_) => const CompanyForm(),
-
-    '/servico': (context) {
-      final serviceJson = ModalRoute.of(context)?.settings.arguments as String?;
-      final service = Servico.fromJson(jsonDecode(serviceJson ?? ''));
-
-      return ServicoReview(servico: service, enableEdit: true, enableSubmit: true);
-    },
 
     //Register physical person
     RegisterPersonFactory.route: (_) => RegisterPersonFactory.registerPhysicalPerson(),

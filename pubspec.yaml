@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 2.17.1+79
+version: 2.17.1+80
 description: A new Flutter project.
 
 environment:
@@ -27,7 +27,6 @@ dependencies:
   pretty_dio_logger: ^1.1.1
   # Cache
   local_auth: ^2.1.2
-  shared_preferences: ^2.0.15
   flutter_secure_storage: ^8.0.0
   # Utils
   pdfx: ^2.3.0

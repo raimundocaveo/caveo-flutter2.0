@@ -181,7 +181,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
     widget.viewModel.onFailureLetsbank = (error) {
       final storage = context.read<StorageService>();
-      storage.setValue(key: Constants.timerLabelStorage, value: DateTime.now().toString());
+      storage.setSecureValue(key: Constants.timerLabelStorage, value: DateTime.now().toString());
 
       if (mounted) {
         Navigator.pushReplacement(
@@ -201,7 +201,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
     widget.viewModel.onSavedTime = () async {
       final storage = context.read<StorageService>();
-      final dateTime = await storage.getValue(key: Constants.timerLabelStorage);
+      final dateTime = await storage.getSecureValue(key: Constants.timerLabelStorage);
 
       return dateTime ?? DateTime.now().subtract(const Duration(minutes: 6)).toString();
     };

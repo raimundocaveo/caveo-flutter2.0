@@ -124,8 +124,6 @@ class SignInViewModel extends SignInProtocol {
     required UserSession userSession,
     EnterpriseSession? enterpriseSession,
   }) {
-    onSaveToken?.call(userSession.token);
-
     if (userSession.resetPassword) {
       onTapResetPassword?.call();
     } else {
