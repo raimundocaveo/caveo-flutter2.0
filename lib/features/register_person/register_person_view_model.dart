@@ -161,7 +161,7 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
         break;
       case 6:
         _errorText = validateEmail(email: _clientEmail);
-        _secondErrorText = validateEmail(email: _clientSecondaryEmail);
+        _secondErrorText = validateEmail(email: _clientSecondaryEmail, optional: true);
         _nextStep(isFinalStep: true);
         break;
     }
