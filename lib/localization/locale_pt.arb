@@ -440,7 +440,7 @@
   "invoiceDescriptionInformDescriptionLabel": "Insira uma descrição",
   "invoiceDescriptionWriteHereInputHint": "Escreva aqui...",
   "invoiceDescriptionContinueInputTitle": "Continuar",
-  "documentSendOpenCompanyInputTitle": "Inicar abertura de empresa",
+  "documentSendOpenCompanyInputTitle": "Iniciar abertura de empresa",
   "documentSendAccountingExchangeInputTitle": "Trocar de contabilidade",
   "documentSendOpenCompanyLabel": "Verificamos que você deseja abrir sua empresa e para iniciar esse processo precisamos de algumas informações.",
   "documentSendAccountingExchangeLabel": "Verificamos que você deseja trocar de contabilidade e para facilitar esse processo precisamos de algumas informações.",

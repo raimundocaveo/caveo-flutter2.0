@@ -514,11 +514,4 @@ class FormViewModel extends FormProtocol
     _isLoadingButton = isLoading;
     notifyListeners();
   }
-
-  // List<TextSpan> _changeColorsDescription() {
-  //   _description = _currentStep.description.map((description){
-  //     description.
-  //   });
-  //   return _description;
-  // }
 }

@@ -6,7 +6,7 @@ import '../../support/placeholders/loading_placeholder.dart';
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
 import '../../support/utils/localize.dart';
-import 'bank_Item/bank_item_view.dart';
+import 'bank_item/bank_item_view.dart';
 
 abstract class SelectBankViewModelProtocol with ChangeNotifier {
   bool get isLoading;
