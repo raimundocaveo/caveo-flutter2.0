@@ -178,6 +178,11 @@ class FormViewModel extends FormProtocol
   }
 
   @override
+  void didTapNextGroupQuestion() {
+    _formVerifications();
+  }
+
+  @override
   void didTapPreviousFormStep() {
     _lastId = _currentStep.previous ?? '';
 
@@ -509,4 +514,11 @@ class FormViewModel extends FormProtocol
     _isLoadingButton = isLoading;
     notifyListeners();
   }
+
+  // List<TextSpan> _changeColorsDescription() {
+  //   _description = _currentStep.description.map((description){
+  //     description.
+  //   });
+  //   return _description;
+  // }
 }
