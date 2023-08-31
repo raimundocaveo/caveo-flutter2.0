@@ -81,9 +81,7 @@ class FormViewModel extends FormProtocol
     required this.saveFormUseCase,
   });
   @override
-  String get title {
-    return _currentStep.title;
-  }
+  String get title => _currentStep.title;
 
   @override
   String get labelButton => _buttonLabel ?? l10n.formNextlabel;
@@ -95,9 +93,7 @@ class FormViewModel extends FormProtocol
   bool get isDisabledButton => _isDisabledButton;
 
   @override
-  String get description {
-    return _currentStep.description;
-  }
+  String get description => _currentStep.description;
 
   @override
   String get kind => _currentStep.kind;
@@ -113,6 +109,9 @@ class FormViewModel extends FormProtocol
 
   @override
   String get imageLink => _currentStep.link ?? '';
+
+  @override
+  String? get bannerIconPath => _currentStep.iconPath;
 
   @override
   AnswerInputViewModelProtocol get answerInputViewModel {
@@ -166,50 +165,6 @@ class FormViewModel extends FormProtocol
     _initializeProgressCount();
   }
 
-  void _incrementProgressCount() {
-    var count = _progressCount ?? 0;
-
-    if (count < 1) {
-      if (data.formHeader.type == 0) {
-        count = count + 0.08;
-      } else if (data.formHeader.type == 1) {
-        count = count + 0.125;
-      } else {
-        count = count + 0.03;
-      }
-      _progressCount = count;
-      notifyListeners();
-    }
-  }
-
-  void _initializeProgressCount() {
-    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
-
-    if (data.formHeader.type == 0) {
-      _progressCount = 0.08;
-    } else if (data.formHeader.type == 1 && treeVersion >= 30) {
-      _progressCount = 0.125;
-    } else {
-      _progressCount = 0.03;
-    }
-  }
-
-  void _decrementProgressCount() {
-    var count = _progressCount ?? 0;
-
-    if ((count > 0.125 || count > 0.08 || count > 0.03) && count <= 1) {
-      if (data.formHeader.type == 0) {
-        count = count - 0.08;
-      } else if (data.formHeader.type == 1) {
-        count = count - 0.125;
-      } else {
-        count = count - 0.03;
-      }
-      _progressCount = count;
-    }
-    notifyListeners();
-  }
-
   @override
   void didTapNextFormStep() {
     _groupValue = '';
@@ -226,7 +181,7 @@ class FormViewModel extends FormProtocol
   void didTapNextGroupQuestion() {
     _formVerifications();
     // zerar o contador de progresso
-    _progressCount = 0.125;
+    _initializeProgressCount();
   }
 
   @override
@@ -326,6 +281,49 @@ class FormViewModel extends FormProtocol
     _controllerTextField.text = _anwser?.label ?? '';
 
     changeDropdownArea(false);
+  }
+
+  @override
+  void selectFileSource(FileSource source) {
+    switch (source) {
+      case FileSource.gallery:
+        documentPicker.getPhotoByImageSource(
+          imageSource: ImageSource.gallery,
+          success: (file) {
+            _saveFile(file.fileToBase64WithPrefix);
+            _changeLoadingUpload(true);
+          },
+          failure: (error) {
+            onFailure?.call(error);
+          },
+        );
+        break;
+      case FileSource.camera:
+        documentPicker.getPhotoByImageSource(
+          imageSource: ImageSource.camera,
+          success: (file) {
+            _saveFile(file.fileToBase64WithPrefix);
+            _changeLoadingUpload(true);
+          },
+          failure: (error) {
+            onFailure?.call(error);
+          },
+        );
+        break;
+      case FileSource.documents:
+        documentPicker.getLocalFiles(
+          success: (file) {
+            _saveFile(file.fileToBase64WithPrefix);
+            _changeLoadingUpload(true);
+          },
+          failure: (error) {
+            onFailure?.call(error);
+          },
+        );
+        break;
+    }
+
+    onTapPreviousForm?.call();
   }
 
   StepForm get _firstStepForm => data.form.first;
@@ -447,7 +445,14 @@ class FormViewModel extends FormProtocol
 
     _fillingHelper();
     _fillingAddressTextInput();
+    _fillingBannerAnswer();
     notifyListeners();
+  }
+
+  void _fillingBannerAnswer() {
+    if (_currentStep.kind == 'banner_start' || _currentStep.kind == 'banner_end') {
+      updateAnwser('');
+    }
   }
 
   void _changeCurrentFormStep() {
@@ -499,49 +504,6 @@ class FormViewModel extends FormProtocol
     updateAnwser('');
   }
 
-  @override
-  void selectFileSource(FileSource source) {
-    switch (source) {
-      case FileSource.gallery:
-        documentPicker.getPhotoByImageSource(
-          imageSource: ImageSource.gallery,
-          success: (file) {
-            _saveFile(file.fileToBase64WithPrefix);
-            _changeLoadingUpload(true);
-          },
-          failure: (error) {
-            onFailure?.call(error);
-          },
-        );
-        break;
-      case FileSource.camera:
-        documentPicker.getPhotoByImageSource(
-          imageSource: ImageSource.camera,
-          success: (file) {
-            _saveFile(file.fileToBase64WithPrefix);
-            _changeLoadingUpload(true);
-          },
-          failure: (error) {
-            onFailure?.call(error);
-          },
-        );
-        break;
-      case FileSource.documents:
-        documentPicker.getLocalFiles(
-          success: (file) {
-            _saveFile(file.fileToBase64WithPrefix);
-            _changeLoadingUpload(true);
-          },
-          failure: (error) {
-            onFailure?.call(error);
-          },
-        );
-        break;
-    }
-
-    onTapPreviousForm?.call();
-  }
-
   void _changeLoadingUpload(bool isLoading) {
     _isLoadingUploadFile = isLoading;
     notifyListeners();
@@ -560,6 +522,52 @@ class FormViewModel extends FormProtocol
 
   void _changeLoadingButton(bool isLoading) {
     _isLoadingButton = isLoading;
+    notifyListeners();
+  }
+
+  void _initializeProgressCount() {
+    const newTreeVersion = 30;
+
+    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
+
+    if (data.formHeader.type == 0) {
+      _progressCount = 0.08;
+    } else if (data.formHeader.type == 1 && treeVersion >= newTreeVersion) {
+      _progressCount = 0.125;
+    } else {
+      _progressCount = 0.03;
+    }
+  }
+
+  void _incrementProgressCount() {
+    var count = _progressCount ?? 0;
+
+    if (count < 1) {
+      if (data.formHeader.type == 0) {
+        count = count + 0.08;
+      } else if (data.formHeader.type == 1) {
+        count = count + 0.125;
+      } else {
+        count = count + 0.03;
+      }
+      _progressCount = count;
+      notifyListeners();
+    }
+  }
+
+  void _decrementProgressCount() {
+    var count = _progressCount ?? 0;
+
+    if ((count > 0.125 || count > 0.08 || count > 0.03) && count <= 1) {
+      if (data.formHeader.type == 0) {
+        count = count - 0.08;
+      } else if (data.formHeader.type == 1) {
+        count = count - 0.125;
+      } else {
+        count = count - 0.03;
+      }
+      _progressCount = count;
+    }
     notifyListeners();
   }
 }

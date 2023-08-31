@@ -11,6 +11,7 @@ import 'rounded_button.dart';
 
 class BannerView extends StatelessWidget {
   final String title;
+  final String? iconPath;
   final bool hasArcProgress;
   final String description;
   final void Function()? onTapPreviousFormStep;
@@ -19,6 +20,7 @@ class BannerView extends StatelessWidget {
   const BannerView({
     super.key,
     this.hasArcProgress = false,
+    this.iconPath,
     required this.title,
     required this.description,
     required this.onTapPreviousFormStep,
@@ -56,15 +58,11 @@ class BannerView extends StatelessWidget {
             children: [
               Container(
                 alignment: Alignment.topRight,
-                child: const SvgViewer(
-                  assetPath: Constants.icCaveoLogoPath,
-                ),
+                child: const SvgViewer(assetPath: Constants.icCaveoLogoPath),
               ),
               const SizedBox(height: 24),
               const Spacer(),
-              const SvgViewer(
-                assetPath: Constants.icCompletedPath,
-              ),
+              SvgViewer(assetPath: iconPath ?? Constants.icCompletedPath),
               const SizedBox(height: 20),
               Text(
                 title,

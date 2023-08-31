@@ -8,7 +8,7 @@ class StepForm {
   String kind;
   String label;
   String? link;
-  String iconPath;
+  String? iconPath;
   String? previous;
   String description;
   String? feedback;

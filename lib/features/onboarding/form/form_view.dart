@@ -24,6 +24,7 @@ abstract class FormViewModelProtocol with ChangeNotifier {
   bool get isZipCodeField;
   bool get isDisabledButton;
   bool get isLoadingButton;
+  String? get bannerIconPath;
   double get progressFormValue;
   ZipCodeItemViewModelProtocol get zipCodeItemViewModel;
   AnswerInputViewModelProtocol get answerInputViewModel;
@@ -48,9 +49,9 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
       builder: (_, __) {
         if (viewModel.kind == 'banner_start') {
           return BannerView(
-            hasArcProgress: true,
-            description: viewModel.description,
             title: viewModel.title,
+            description: viewModel.description,
+            iconPath: viewModel.bannerIconPath,
             onTapPreviousFormStep: viewModel.didTapPreviousFormStep,
             onTapNextGroupQuestion: viewModel.didTapNextGroupQuestion,
           );
@@ -58,6 +59,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
 
         if (viewModel.kind == 'banner_end') {
           return BannerView(
+            hasArcProgress: true,
             description: viewModel.description,
             title: viewModel.title,
             onTapPreviousFormStep: viewModel.didTapPreviousFormStep,
