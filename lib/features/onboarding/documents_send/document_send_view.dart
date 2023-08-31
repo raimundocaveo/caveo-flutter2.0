@@ -3,7 +3,6 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../shared/components/gradient_button.dart';
-import '../../../shared/utils/gradients.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
@@ -33,7 +32,16 @@ class DocumentSendView extends StatelessWidget {
 
     return Scaffold(
       body: Container(
-        decoration: CaveoGradients.gradientBlue,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topRight,
+            end: Alignment.bottomRight,
+            colors: [
+              AppColors.blue,
+              AppColors.baseBlue03,
+            ],
+          ),
+        ),
         child: SafeArea(
           child: AnimatedBuilder(
             animation: viewModel,
@@ -65,6 +73,24 @@ class DocumentSendView extends StatelessWidget {
                           style: AppFonts.golosTextSemiBold(
                             16,
                             AppColors.blueCircleAvatar,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          l10n.onboardingDescriptionFormStepsTitle,
+                          textAlign: TextAlign.left,
+                          style: AppFonts.golosTextSemiBold(
+                            16,
+                            AppColors.blueCircleAvatar,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          l10n.onboardingLetsGetItStartedTitle,
+                          textAlign: TextAlign.left,
+                          style: AppFonts.golosTextSemiBold(
+                            16,
+                            AppColors.green,
                           ),
                         ),
                         const SizedBox(height: 80),

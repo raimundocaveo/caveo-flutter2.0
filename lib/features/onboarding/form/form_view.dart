@@ -46,16 +46,27 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
     return AnimatedBuilder(
       animation: viewModel,
       builder: (_, __) {
-        if (viewModel.kind == 'multiple_choice') {
+        if (viewModel.kind == 'banner_start') {
+          return BannerView(
+            hasArcProgress: true,
+            description: viewModel.description,
+            title: viewModel.title,
+            onTapPreviousFormStep: viewModel.didTapPreviousFormStep,
+            onTapNextGroupQuestion: viewModel.didTapNextGroupQuestion,
+          );
+        }
+
+        if (viewModel.kind == 'banner_end') {
           return BannerView(
             description: viewModel.description,
-            title: viewModel.label,
-            onTapPreviousFormStep: viewModel.didTapNextFormStep,
+            title: viewModel.title,
+            onTapPreviousFormStep: viewModel.didTapPreviousFormStep,
             onTapNextGroupQuestion: viewModel.didTapNextGroupQuestion,
           );
         }
 
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: AppBar(
             leading: GestureDetector(
               onTap: viewModel.didTapPreviousFormStep,
@@ -105,6 +116,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
               ),
             ),
           ),
+          floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
           floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
           floatingActionButton: Stack(
             children: [
@@ -115,7 +127,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                     MediaQuery.of(context).size.width,
                     MediaQuery.of(context).size.height / oneQuarterHeight,
                   ),
-                  painter: CustomPainterProgressIndicator(progressPercentage: 0.33),
+                  painter: CustomPainterProgressIndicator(progressPercentage: viewModel.progressFormValue),
                 ),
               ),
               Align(

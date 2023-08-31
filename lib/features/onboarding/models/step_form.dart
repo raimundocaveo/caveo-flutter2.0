@@ -8,6 +8,7 @@ class StepForm {
   String kind;
   String label;
   String? link;
+  String iconPath;
   String? previous;
   String description;
   String? feedback;
@@ -15,6 +16,7 @@ class StepForm {
 
   StepForm.fromMap(Map<String, dynamic> map)
       : id = map['id'],
+        iconPath = map['icon'],
         title = map['title'],
         kind = map['kind'],
         link = map['link'],

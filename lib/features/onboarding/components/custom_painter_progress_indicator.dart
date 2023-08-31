@@ -6,9 +6,11 @@ import '../../../support/styles/app_colors.dart';
 
 class CustomPainterProgressIndicator extends CustomPainter {
   final double progressPercentage;
+  final Color backgroundColor;
 
   CustomPainterProgressIndicator({
     required this.progressPercentage,
+    this.backgroundColor = AppColors.blue01,
   });
 
   double _degreeToRadians(double degree) {
@@ -45,7 +47,7 @@ class CustomPainterProgressIndicator extends CustomPainter {
     const useCenter = false;
     final startAngle = _degreeToRadians(180);
     final sweepAngle = _degreeToRadians(finishAngle);
-    paint.color = AppColors.blue01;
+    paint.color = backgroundColor;
     paint.style = PaintingStyle.stroke;
     paint.strokeWidth = 10;
     canvas.drawArc(rect, startAngle, sweepAngle, useCenter, paint);
@@ -53,6 +55,6 @@ class CustomPainterProgressIndicator extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return false;
+    return true;
   }
 }

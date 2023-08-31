@@ -28,6 +28,7 @@ import 'form_view_controller.dart';
 
 class FormViewModel extends FormProtocol
     implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, ZipCodeItemViewModelDelegate {
+  double? _progressCount;
   int _stepNumber = 0;
   int _position = 0;
 
@@ -80,25 +81,23 @@ class FormViewModel extends FormProtocol
     required this.saveFormUseCase,
   });
   @override
-  String get title => _currentStep.title;
+  String get title {
+    return _currentStep.title;
+  }
 
   @override
   String get labelButton => _buttonLabel ?? l10n.formNextlabel;
 
   @override
-  double get progressFormValue {
-    final stepNumber = data.form.indexWhere((element) {
-      return element.id == data.formHeader.currentQuestion;
-    });
-
-    return stepNumber / data.form.length;
-  }
+  double get progressFormValue => _progressCount ?? 0;
 
   @override
   bool get isDisabledButton => _isDisabledButton;
 
   @override
-  String get description => _currentStep.description;
+  String get description {
+    return _currentStep.description;
+  }
 
   @override
   String get kind => _currentStep.kind;
@@ -164,6 +163,51 @@ class FormViewModel extends FormProtocol
       _currentStep = _firstStepForm;
       _firstQuestionId = _currentStep.id;
     }
+    _initializeProgressCount();
+  }
+
+  void _incrementProgressCount() {
+    var count = _progressCount ?? 0;
+
+    if (count < 1) {
+      if (data.formHeader.type == 0) {
+        count = count + 0.08;
+      } else if (data.formHeader.type == 1) {
+        count = count + 0.125;
+      } else {
+        count = count + 0.03;
+      }
+      _progressCount = count;
+      notifyListeners();
+    }
+  }
+
+  void _initializeProgressCount() {
+    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
+
+    if (data.formHeader.type == 0) {
+      _progressCount = 0.08;
+    } else if (data.formHeader.type == 1 && treeVersion >= 30) {
+      _progressCount = 0.125;
+    } else {
+      _progressCount = 0.03;
+    }
+  }
+
+  void _decrementProgressCount() {
+    var count = _progressCount ?? 0;
+
+    if ((count > 0.125 || count > 0.08 || count > 0.03) && count <= 1) {
+      if (data.formHeader.type == 0) {
+        count = count - 0.08;
+      } else if (data.formHeader.type == 1) {
+        count = count - 0.125;
+      } else {
+        count = count - 0.03;
+      }
+      _progressCount = count;
+    }
+    notifyListeners();
   }
 
   @override
@@ -175,11 +219,14 @@ class FormViewModel extends FormProtocol
     if (_isDisabledButton) return;
 
     _formVerifications();
+    _incrementProgressCount();
   }
 
   @override
   void didTapNextGroupQuestion() {
     _formVerifications();
+    // zerar o contador de progresso
+    _progressCount = 0.125;
   }
 
   @override
@@ -203,6 +250,7 @@ class FormViewModel extends FormProtocol
     _updateCurrentStep();
     _cleanAnwsers();
     _saveForm();
+    _decrementProgressCount();
   }
 
   @override
@@ -396,10 +444,10 @@ class FormViewModel extends FormProtocol
 
     _stepNumber++;
     _sendFile = false;
-    notifyListeners();
 
     _fillingHelper();
     _fillingAddressTextInput();
+    notifyListeners();
   }
 
   void _changeCurrentFormStep() {

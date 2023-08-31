@@ -125,6 +125,8 @@
   "onboardingSecondDescriptionLabel": "Veja os detalhes dos seus pagamentos e faturas mensais.",
   "onboardingThirdTitleLabel": "Bem-vindo ao Caveo",
   "onboardingThirdDescriptionLabel": "Agora você pode ter toda sua contabilidade na palma da sua mão.",
+  "onboardingDescriptionFormStepsTitle":"Esse processo possui algumas etapas, então recomendamos que reserve um tempo para responder com tranquilidade.",
+  "onboardingLetsGetItStartedTitle":" Vamos começar? :)",
   "helloSendDocumentLabel": "Olá, Dr.(a) {name}!",
   "@helloSendDocumentLabel": {
     "placeholders": {

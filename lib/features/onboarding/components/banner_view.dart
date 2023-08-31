@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/components/gradient_button.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/svg_viewer.dart';
+import 'custom_painter_progress_indicator.dart';
+import 'custom_painter_semi_circle.dart';
+import 'highlighted_text.dart';
+import 'rounded_button.dart';
 
 class BannerView extends StatelessWidget {
   final String title;
+  final bool hasArcProgress;
   final String description;
   final void Function()? onTapPreviousFormStep;
-  final void Function()? onTapNextGroupQuestion;
+  final void Function() onTapNextGroupQuestion;
 
   const BannerView({
     super.key,
+    this.hasArcProgress = false,
     required this.title,
     required this.description,
     required this.onTapPreviousFormStep,
@@ -22,6 +27,8 @@ class BannerView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const oneQuarterHeight = 4;
+
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -42,22 +49,6 @@ class BannerView extends StatelessWidget {
             icon: const SvgViewer(assetPath: Constants.icAngleLeftPath),
           ),
         ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-        floatingActionButton: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: GradientButton(
-            flat: true,
-            endColor: AppColors.green,
-            flatColor: AppColors.green,
-            startColor: AppColors.green,
-            onPressed: onTapNextGroupQuestion,
-            borderRadius: BorderRadius.circular(32),
-            child: Text(
-              'Vamos lá!',
-              style: AppFonts.golosTextSemiBold(16, AppColors.white),
-            ),
-          ),
-        ),
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
@@ -69,46 +60,72 @@ class BannerView extends StatelessWidget {
                   assetPath: Constants.icCaveoLogoPath,
                 ),
               ),
-              const SizedBox(height: 44),
+              const SizedBox(height: 24),
+              const Spacer(),
               const SvgViewer(
                 assetPath: Constants.icCompletedPath,
               ),
-              const SizedBox(height: 44),
+              const SizedBox(height: 20),
               Text(
                 title,
                 style: AppFonts.golosTextSemiBold(24, AppColors.white01),
               ),
               const SizedBox(height: 36),
-
-              // RichText(
-              //   text: const TextSpan(
-              //     children: <TextSpan>[
-              //       TextSpan(
-              //         text: "You don't have the votes.\n",
-              //         style: TextStyle(
-              //           color: Colors.brown,
-              //         ),
-              //       ),
-              //       TextSpan(
-              //         text: "You don't have the votes!\n",
-              //         style: TextStyle(color: Colors.red),
-              //       ),
-              //       TextSpan(
-              //         text: "You're gonna need congressional approval and you don't have the votes!\n",
-              //         style: TextStyle(color: Colors.green),
-              //       ),
-              //     ],
-              //   ),
-              // )
-
-              Text(
-                description,
-                style: AppFonts.golosTextRegular(16, AppColors.waterGrey),
-              ),
+              descriptionWidget,
+              const SizedBox(height: 24),
+              const Spacer(flex: 3),
             ],
           ),
         ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        floatingActionButton: Stack(
+          children: [
+            Visibility(
+              visible: hasArcProgress,
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: CustomPaint(
+                  size: Size(
+                    MediaQuery.of(context).size.width,
+                    MediaQuery.of(context).size.height / oneQuarterHeight,
+                  ),
+                  painter: CustomPainterProgressIndicator(
+                    progressPercentage: 1,
+                    backgroundColor: AppColors.lightGreen,
+                  ),
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: CustomPaint(
+                size: Size(
+                  MediaQuery.of(context).size.width,
+                  MediaQuery.of(context).size.height / oneQuarterHeight,
+                ),
+                painter: CustomPainterSemiCircle(),
+              ),
+            ),
+            Positioned(
+              left: 24,
+              right: 24,
+              bottom: 50,
+              child: RoundedButton(
+                label: 'Vamos lá!',
+                color: AppColors.green,
+                onTap: onTapNextGroupQuestion,
+                isDisabled: false,
+              ),
+            ),
+          ],
+        ),
       ),
     );
+  }
+
+  Widget get descriptionWidget {
+    if (description.isEmpty) return const SizedBox.shrink();
+
+    return HighlightedText(text: description);
   }
 }
