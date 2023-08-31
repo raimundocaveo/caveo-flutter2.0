@@ -80,6 +80,7 @@ class FormViewModel extends FormProtocol
     required this.saveFileUseCase,
     required this.saveFormUseCase,
   });
+
   @override
   String get title => _currentStep.title;
 
@@ -525,9 +526,9 @@ class FormViewModel extends FormProtocol
     notifyListeners();
   }
 
+// TODO: Mudar a lógica da progressão quando a API estiver ok
   void _initializeProgressCount() {
     const newTreeVersion = 30;
-
     final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
 
     if (data.formHeader.type == 0) {
@@ -541,11 +542,13 @@ class FormViewModel extends FormProtocol
 
   void _incrementProgressCount() {
     var count = _progressCount ?? 0;
+    const newTreeVersion = 30;
+    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
 
     if (count < 1) {
       if (data.formHeader.type == 0) {
         count = count + 0.08;
-      } else if (data.formHeader.type == 1) {
+      } else if (data.formHeader.type == 1 && treeVersion >= newTreeVersion) {
         count = count + 0.125;
       } else {
         count = count + 0.03;
@@ -557,11 +560,13 @@ class FormViewModel extends FormProtocol
 
   void _decrementProgressCount() {
     var count = _progressCount ?? 0;
+    const newTreeVersion = 30;
+    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
 
     if ((count > 0.125 || count > 0.08 || count > 0.03) && count <= 1) {
       if (data.formHeader.type == 0) {
         count = count - 0.08;
-      } else if (data.formHeader.type == 1) {
+      } else if (data.formHeader.type == 1 && treeVersion >= newTreeVersion) {
         count = count - 0.125;
       } else {
         count = count - 0.03;

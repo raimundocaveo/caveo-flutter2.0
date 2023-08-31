@@ -8,7 +8,6 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/svg_viewer.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/banner_view.dart';
-import '../components/custom_painter_progress_indicator.dart';
 import '../components/custom_painter_semi_circle.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/rounded_button.dart';
@@ -122,16 +121,17 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
           floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
           floatingActionButton: Stack(
             children: [
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: CustomPaint(
-                  size: Size(
-                    MediaQuery.of(context).size.width,
-                    MediaQuery.of(context).size.height / oneQuarterHeight,
-                  ),
-                  painter: CustomPainterProgressIndicator(progressPercentage: viewModel.progressFormValue),
-                ),
-              ),
+              // TODO: Colocar de volta quando resolver o problema da progressão
+              // Align(
+              //   alignment: Alignment.bottomCenter,
+              //   child: CustomPaint(
+              //     size: Size(
+              //       MediaQuery.of(context).size.width,
+              //       MediaQuery.of(context).size.height / oneQuarterHeight,
+              //     ),
+              //     painter: CustomPainterProgressIndicator(progressPercentage: viewModel.progressFormValue),
+              //   ),
+              // ),
               Align(
                 alignment: Alignment.bottomCenter,
                 child: CustomPaint(

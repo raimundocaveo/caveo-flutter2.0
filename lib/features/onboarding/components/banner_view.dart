@@ -4,7 +4,6 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/svg_viewer.dart';
-import 'custom_painter_progress_indicator.dart';
 import 'custom_painter_semi_circle.dart';
 import 'highlighted_text.dart';
 import 'rounded_button.dart';
@@ -78,22 +77,23 @@ class BannerView extends StatelessWidget {
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: Stack(
           children: [
-            Visibility(
-              visible: hasArcProgress,
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: CustomPaint(
-                  size: Size(
-                    MediaQuery.of(context).size.width,
-                    MediaQuery.of(context).size.height / oneQuarterHeight,
-                  ),
-                  painter: CustomPainterProgressIndicator(
-                    progressPercentage: 1,
-                    backgroundColor: AppColors.lightGreen,
-                  ),
-                ),
-              ),
-            ),
+            // TODO: Colocar de volta quando resolver o problema da progressão
+            // Visibility(
+            //   visible: hasArcProgress,
+            //   child: Align(
+            //     alignment: Alignment.bottomCenter,
+            //     child: CustomPaint(
+            //       size: Size(
+            //         MediaQuery.of(context).size.width,
+            //         MediaQuery.of(context).size.height / oneQuarterHeight,
+            //       ),
+            //       painter: CustomPainterProgressIndicator(
+            //         progressPercentage: 1,
+            //         backgroundColor: AppColors.lightGreen,
+            //       ),
+            //     ),
+            //   ),
+            // ),
             Align(
               alignment: Alignment.bottomCenter,
               child: CustomPaint(
