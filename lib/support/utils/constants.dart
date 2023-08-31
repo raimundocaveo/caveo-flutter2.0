@@ -103,6 +103,8 @@ class Constants {
   static const String icSheetPaymentPath = '$_svgImagesPath/ic_sheet_payment.svg';
 
   static const String icSheetMoneyPath = '$_svgImagesPath/ic_sheet_money.svg';
+  static const String icAddressPath = '$_svgImagesPath/ic_address.svg';
+  static const String icMoneyBagPath = '$_svgImagesPath/ic_money_bag.svg';
   static const String icSheetPercentPath = '$_svgImagesPath/ic_sheet_percent.svg';
   static const String icCaveoPath = '$_svgImagesPath/ic_caveo.svg';
   static const String icCaveoLogoPath = '$_svgImagesPath/ic_caveo_logo.svg';
@@ -127,6 +129,8 @@ class Constants {
   static const String icDocumentPath = '$_svgImagesPath/ic_document.svg';
   static const String icStrokeDocumentPath = '$_svgImagesPath/ic_stroke_document.svg';
   static const String icCameraPath = '$_svgImagesPath/ic_camera.svg';
+  static const String icCameraOnboardingPath = '$_svgImagesPath/ic_camera_onboarding.svg';
+  static const String icSuitcasePath = '$_svgImagesPath/ic_suitcase.svg';
   static const String icPersonPath = '$_svgImagesPath/ic_person.svg';
   static const String icHospitalPath = '$_svgImagesPath/ic_hospital.svg';
   static const String icDocumentMoneyPath = '$_svgImagesPath/ic_document_money.svg';
