@@ -181,7 +181,6 @@ class FormViewModel extends FormProtocol
   @override
   void didTapNextGroupQuestion() {
     _formVerifications();
-    // zerar o contador de progresso
     _initializeProgressCount();
   }
 

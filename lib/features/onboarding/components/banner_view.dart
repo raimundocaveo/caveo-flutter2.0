@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
 import 'custom_painter_semi_circle.dart';
 import 'highlighted_text.dart';
@@ -28,6 +29,7 @@ class BannerView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
     const oneQuarterHeight = 4;
 
     return Container(
@@ -109,7 +111,7 @@ class BannerView extends StatelessWidget {
               right: 24,
               bottom: 50,
               child: RoundedButton(
-                label: 'Vamos lá!',
+                label: l10n.formNextlabel,
                 color: AppColors.green,
                 onTap: onTapNextGroupQuestion,
                 isDisabled: false,

@@ -211,6 +211,8 @@ class Constants {
   static const String phoneType = 'telefone';
   static const String documentType = 'cpf';
   static const String imageHelperType = 'image_helper';
+  static const String banner_start = 'banner_start';
+  static const String banner_end = 'banner_end';
 
   static const String healthInsuranceDescription = 'Convênio';
   static const String particularDescription = 'Particular';
