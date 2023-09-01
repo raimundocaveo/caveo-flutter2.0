@@ -46,7 +46,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
     return AnimatedBuilder(
       animation: viewModel,
       builder: (_, __) {
-        if (viewModel.kind == Constants.banner_start) {
+        if (viewModel.kind == Constants.bannerStart) {
           return BannerView(
             title: viewModel.title,
             description: viewModel.description,
@@ -56,7 +56,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
           );
         }
 
-        if (viewModel.kind == Constants.banner_end) {
+        if (viewModel.kind == Constants.bannerEnd) {
           return BannerView(
             hasArcProgress: true,
             description: viewModel.description,

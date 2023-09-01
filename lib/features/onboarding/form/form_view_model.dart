@@ -450,7 +450,7 @@ class FormViewModel extends FormProtocol
   }
 
   void _fillingBannerAnswer() {
-    if (_currentStep.kind == 'banner_start' || _currentStep.kind == 'banner_end') {
+    if (_currentStep.kind == Constants.bannerStart || _currentStep.kind == Constants.bannerEnd) {
       updateAnwser('');
     }
   }
