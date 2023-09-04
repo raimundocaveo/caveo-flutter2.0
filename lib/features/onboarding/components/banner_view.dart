@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
+import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
@@ -44,7 +45,7 @@ class BannerView extends StatelessWidget {
         ),
       ),
       child: Scaffold(
-        backgroundColor: Colors.transparent,
+        backgroundColor: ApplicationColors.transparent,
         appBar: AppBar(
           backgroundColor: AppColors.transparent,
           leading: IconButton(
