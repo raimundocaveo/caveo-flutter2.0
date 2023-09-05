@@ -41,7 +41,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
 
   @override
   Widget build(BuildContext context) {
-    const oneQuarterHeight = 4;
+    final oneQuarterHeight = MediaQuery.of(context).size.height * 0.25;
 
     return AnimatedBuilder(
       animation: viewModel,
@@ -108,7 +108,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                           duration: const Duration(milliseconds: 400),
                           child: _contentFormWidget(),
                         ),
-                        const SizedBox(height: 50),
+                        const SizedBox(height: 48),
                       ],
                     ),
                   ),
@@ -126,7 +126,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
               //   child: CustomPaint(
               //     size: Size(
               //       MediaQuery.of(context).size.width,
-              //       MediaQuery.of(context).size.height / oneQuarterHeight,
+              //       oneQuarterHeight,
               //     ),
               //     painter: CustomPainterProgressIndicator(progressPercentage: viewModel.progressFormValue),
               //   ),
@@ -136,7 +136,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                 child: CustomPaint(
                   size: Size(
                     MediaQuery.of(context).size.width,
-                    MediaQuery.of(context).size.height / oneQuarterHeight,
+                    oneQuarterHeight,
                   ),
                   painter: CustomPainterSemiCircle(),
                 ),
@@ -144,7 +144,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
               Positioned(
                 left: 24,
                 right: 24,
-                bottom: 50,
+                bottom: 48,
                 child: RoundedButton(
                   isLoading: viewModel.isLoadingButton,
                   label: viewModel.labelButton,

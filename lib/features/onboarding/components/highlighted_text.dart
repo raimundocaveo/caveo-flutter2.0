@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/constants.dart';
 
 class HighlightedText extends StatelessWidget {
   final String text;
@@ -13,16 +14,14 @@ class HighlightedText extends StatelessWidget {
 
     return RichText(
       text: TextSpan(
-        children: [
-          ...sentences.map((sentence) {
-            return TextSpan(
-              text: sentence['sentence'],
-              style: sentence['decorated']
-                  ? AppFonts.golosTextSemiBold(14, AppColors.green)
-                  : AppFonts.golosTextRegular(14, AppColors.white01),
-            );
-          }),
-        ],
+        children: sentences.map((sentence) {
+          return TextSpan(
+            text: sentence[Constants.sentenceKey],
+            style: sentence[Constants.decoratedKey]
+                ? AppFonts.golosTextSemiBold(14, AppColors.green)
+                : AppFonts.golosTextRegular(14, AppColors.white01),
+          );
+        }).toList(),
       ),
     );
   }
@@ -35,14 +34,14 @@ class HighlightedText extends StatelessWidget {
     const isTextDecorated = false;
 
     if (!text.contains(textMarker)) {
-      sentences.add({'decorated': isTextDecorated, 'sentence': text});
+      sentences.add({Constants.decoratedKey: isTextDecorated, Constants.sentenceKey: text});
       return sentences;
     } else if (text.contains(breakLine)) {
       final firstSentence = text.substring(0, text.indexOf(breakLine));
       final secondSentence = text.substring(text.lastIndexOf(breakLine));
 
       sentences.addAll(_splitText(firstSentence));
-      sentences.add({'decorated': isTextDecorated, 'sentence': '$breakLine$breakLine'});
+      sentences.add({Constants.decoratedKey: isTextDecorated, Constants.sentenceKey: '$breakLine$breakLine'});
       sentences.addAll(_splitText(secondSentence));
       return sentences;
     }
@@ -64,12 +63,12 @@ class HighlightedText extends StatelessWidget {
       if (text.contains(markedText)) isDecoratedText = true;
 
       sentences.add({
-        'decorated': isDecoratedText,
-        'sentence': formattedText,
+        Constants.decoratedKey: isDecoratedText,
+        Constants.sentenceKey: formattedText,
       });
       sentences.add({
-        'decorated': false,
-        'sentence': ' ',
+        Constants.decoratedKey: false,
+        Constants.sentenceKey: ' ',
       });
     });
 

@@ -110,7 +110,7 @@ class BannerView extends StatelessWidget {
             Positioned(
               left: 24,
               right: 24,
-              bottom: 50,
+              bottom: 48,
               child: RoundedButton(
                 label: l10n.formNextlabel,
                 color: AppColors.green,
