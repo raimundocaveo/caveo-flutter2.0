@@ -6,7 +6,7 @@ import '../../../support/styles/app_colors.dart';
 
 class CustomPainterSemiCircle extends CustomPainter {
   double _degreeToRadians(num degree) {
-    return ((degree * pi) / 180);
+    return (degree * pi) / 180;
   }
 
   @override

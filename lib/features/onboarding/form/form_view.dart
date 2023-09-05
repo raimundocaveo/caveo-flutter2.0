@@ -54,7 +54,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
   }
 
   Widget _bodyWidget(BuildContext context) {
-    const oneQuarterHeight = 4;
+    final oneQuarterHeight = MediaQuery.of(context).size.height * 0.25;
 
     if (viewModel.kind.contains('banner')) {
       return _bannerWidget();
@@ -100,7 +100,6 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                     const SizedBox(height: 20),
                     _descriptionFieldWidget(),
                     _contentFormWidget(),
-                    const SizedBox(height: 50),
                   ],
                 ),
               ),
@@ -117,7 +116,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
             child: CustomPaint(
               size: Size(
                 MediaQuery.of(context).size.width,
-                MediaQuery.of(context).size.height / oneQuarterHeight,
+                oneQuarterHeight,
               ),
               painter: CustomPainterProgressIndicator(progressPercentage: viewModel.progressFormValue),
             ),
@@ -127,7 +126,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
             child: CustomPaint(
               size: Size(
                 MediaQuery.of(context).size.width,
-                MediaQuery.of(context).size.height / oneQuarterHeight,
+                oneQuarterHeight,
               ),
               painter: CustomPainterSemiCircle(),
             ),

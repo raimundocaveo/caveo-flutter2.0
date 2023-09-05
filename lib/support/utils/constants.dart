@@ -233,4 +233,8 @@ class Constants {
   static const String invoiceStatusErrorInvoice = 'ERROR_FATURAMENTO';
   static const String invoiceStatusErrorCancel = 'ERROR_CANCELAMENTO';
   static const String invoiceStatusError = 'ERROR';
+
+  // Highlighted Text View
+  static const String sentenceKey = 'sentence';
+  static const String decoratedKey = 'decorated';
 }

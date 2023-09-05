@@ -14,7 +14,7 @@ class CustomPainterProgressIndicator extends CustomPainter {
   });
 
   double _degreeToRadians(double degree) {
-    return ((degree * pi) / 180);
+    return (degree * pi) / 180;
   }
 
   @override
