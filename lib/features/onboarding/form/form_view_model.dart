@@ -94,10 +94,10 @@ class FormViewModel extends FormProtocol
   double get progressFormValue {
     var progress = 0.0;
 
-    if (_currentStep.progress == '' || _currentStep.progress.isNullOrEmpty()) {
+    if ((_currentStep.progress?.isEmpty ?? true) || _currentStep.progress.isNullOrEmpty()) {
       progress = _progressCount ?? 0;
     } else {
-      progress = double.parse(_currentStep.progress ?? '');
+      progress = double.parse(_currentStep.progress ?? '0');
     }
 
     return progress;
@@ -543,6 +543,9 @@ class FormViewModel extends FormProtocol
       _progressCount = _accountTransactionProgress;
     } else if (_isOldVersionCompanyOpeningForm) {
       _progressCount = _companyOpeningProgress;
+    } else {
+      final progress = _currentStep.progress ?? _companyOpeningProgress.toString();
+      _progressCount = double.parse(progress);
     }
   }
 
@@ -579,7 +582,7 @@ class FormViewModel extends FormProtocol
     const accountTransactionTreeVersion = 21;
     final currentTreeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
     final isAccountTransaction = data.formHeader.type == accountTransactionFormType;
-    final isFormOldVersion = currentTreeVersion <= accountTransactionTreeVersion;
+    final isFormOldVersion = currentTreeVersion < accountTransactionTreeVersion;
 
     return isAccountTransaction && isFormOldVersion;
   }
@@ -589,7 +592,7 @@ class FormViewModel extends FormProtocol
     const companyOpeningTreeVersion = 30;
     final currentTreeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
     final isCompanyOpening = data.formHeader.type == companyOpeningFormType;
-    final isFormOldVersion = currentTreeVersion <= companyOpeningTreeVersion;
+    final isFormOldVersion = currentTreeVersion < companyOpeningTreeVersion;
 
     return isCompanyOpening && isFormOldVersion;
   }

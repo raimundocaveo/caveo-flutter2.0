@@ -54,8 +54,6 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
   }
 
   Widget _bodyWidget(BuildContext context) {
-    final oneQuarterHeight = MediaQuery.of(context).size.height * 0.25;
-
     if (viewModel.kind.contains('banner')) {
       return _bannerWidget();
     }
@@ -114,21 +112,17 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
           Align(
             alignment: Alignment.bottomCenter,
             child: CustomPaint(
-              size: Size(
-                MediaQuery.of(context).size.width,
-                oneQuarterHeight,
+              size: Size(_getWidthScreen(context), _getOneQuarterHeight(context)),
+              painter: CustomPainterProgressIndicator(
+                progressPercentage: viewModel.progressFormValue,
               ),
-              painter: CustomPainterProgressIndicator(progressPercentage: viewModel.progressFormValue),
             ),
           ),
           Align(
             alignment: Alignment.bottomCenter,
             child: CustomPaint(
-              size: Size(
-                MediaQuery.of(context).size.width,
-                oneQuarterHeight,
-              ),
               painter: CustomPainterSemiCircle(),
+              size: Size(_getWidthScreen(context), _getOneQuarterHeight(context)),
             ),
           ),
           Positioned(
@@ -203,5 +197,13 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
         const SizedBox(height: 36),
       ],
     );
+  }
+
+  double _getWidthScreen(BuildContext context) {
+    return MediaQuery.of(context).size.width;
+  }
+
+  double _getOneQuarterHeight(BuildContext context) {
+    return MediaQuery.of(context).size.height * 0.25;
   }
 }

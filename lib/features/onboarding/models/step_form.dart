@@ -31,6 +31,8 @@ class StepForm {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
+      'icon': iconPath,
+      'progress': progress,
       'title': title,
       'kind': kind,
       'link': link ?? '',
