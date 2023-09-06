@@ -180,6 +180,7 @@ class FormViewModel extends FormProtocol
 
   @override
   void didTapNextGroupQuestion() {
+    _fillingBannerAnswer();
     _formVerifications();
     _initializeProgressCount();
   }
@@ -445,7 +446,6 @@ class FormViewModel extends FormProtocol
 
     _fillingHelper();
     _fillingAddressTextInput();
-    _fillingBannerAnswer();
     notifyListeners();
   }
 
