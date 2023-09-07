@@ -106,7 +106,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                         _descriptionFieldWidget(),
                         AnimatedSwitcher(
                           duration: const Duration(milliseconds: 400),
-                          child: _contentFormWidget(),
+                          child: _contentFormWidget(context),
                         ),
                         const SizedBox(height: 48),
                       ],
@@ -159,7 +159,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
     );
   }
 
-  Widget _contentFormWidget() {
+  Widget _contentFormWidget(BuildContext context) {
     const dropdownType = 'dropdown';
 
     if (viewModel.kind == dropdownType) {
@@ -171,7 +171,12 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
     }
 
     if (viewModel.kind == Constants.imageHelperType) {
-      return DefaultNetworkImage(path: viewModel.imageLink);
+      return Center(
+        child: DefaultNetworkImage(
+          path: viewModel.imageLink,
+          height: MediaQuery.of(context).size.height * 0.40,
+        ),
+      );
     }
 
     return AnswerInputView(
@@ -190,7 +195,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
           viewModel.description,
           style: AppFonts.golosTextSemiBold(14, AppColors.grey),
         ),
-        const SizedBox(height: 36),
+        const SizedBox(height: 16),
       ],
     );
   }

@@ -29,7 +29,6 @@ import 'form_view_controller.dart';
 class FormViewModel extends FormProtocol
     implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, ZipCodeItemViewModelDelegate {
   double? _progressCount;
-  int _stepNumber = 0;
   int _position = 0;
 
   bool _isDisabledButton = true;
@@ -195,8 +194,6 @@ class FormViewModel extends FormProtocol
       _controllerTextField.text = _currentStep.answer[0].response;
 
       _verifyImageHelper();
-
-      _stepNumber--;
       notifyListeners();
     }
 
@@ -438,7 +435,6 @@ class FormViewModel extends FormProtocol
     _fillingCrmTextInput();
     _fillingDropdownMenu();
 
-    _stepNumber++;
     _sendFile = false;
 
     _fillingHelper();
