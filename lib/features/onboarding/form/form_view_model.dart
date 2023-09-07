@@ -32,7 +32,6 @@ class FormViewModel extends FormProtocol
   final _companyOpeningProgress = 0.03;
   final _accountTransactionProgress = 0.10;
 
-  int _stepNumber = 0;
   int _position = 0;
 
   bool _isDisabledButton = true;
@@ -48,7 +47,6 @@ class FormViewModel extends FormProtocol
   String _groupValue = 'não';
   String? _buttonLabel;
   String? _erroTextInput;
-  String? _firstQuestionId;
 
   TextInputFormatter zipCodeMask = MaskTextInputFormatter(mask: Constants.zipCodeMask, filter: {'0': RegExp(r'[0-9]')});
 
@@ -171,10 +169,8 @@ class FormViewModel extends FormProtocol
 
     if (question.isNotEmpty) {
       _currentStep = data.form.firstWhere((element) => element.id == data.formHeader.currentQuestion);
-      _lastId = _currentStep.previous ?? '';
     } else {
       _currentStep = _firstStepForm;
-      _firstQuestionId = _currentStep.id;
     }
     _initializeProgressCount();
   }
@@ -202,7 +198,7 @@ class FormViewModel extends FormProtocol
   void didTapPreviousFormStep() {
     _lastId = _currentStep.previous ?? '';
 
-    if (_currentStep.id == _firstQuestionId) {
+    if (_currentStep.id == _firstStepForm.id) {
       onTapPreviousForm?.call();
     } else {
       _isDisabledButton = true;
@@ -211,8 +207,6 @@ class FormViewModel extends FormProtocol
       _controllerTextField.text = _currentStep.answer[0].response;
 
       _verifyImageHelper();
-
-      _stepNumber--;
       notifyListeners();
     }
 
@@ -454,7 +448,6 @@ class FormViewModel extends FormProtocol
     _fillingCrmTextInput();
     _fillingDropdownMenu();
 
-    _stepNumber++;
     _sendFile = false;
 
     _fillingHelper();

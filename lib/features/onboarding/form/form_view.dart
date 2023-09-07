@@ -97,7 +97,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                     ),
                     const SizedBox(height: 20),
                     _descriptionFieldWidget(),
-                    _contentFormWidget(),
+                    _contentFormWidget(context),
                   ],
                 ),
               ),
@@ -128,7 +128,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
           Positioned(
             left: 24,
             right: 24,
-            bottom: 50,
+            bottom: 48,
             child: RoundedButton(
               isLoading: viewModel.isLoadingButton,
               label: viewModel.labelButton,
@@ -163,7 +163,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
     }
   }
 
-  Widget _contentFormWidget() {
+  Widget _contentFormWidget(BuildContext context) {
     const dropdownType = 'dropdown';
 
     if (viewModel.kind == dropdownType) {
@@ -175,7 +175,12 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
     }
 
     if (viewModel.kind == Constants.imageHelperType) {
-      return DefaultNetworkImage(path: viewModel.imageLink);
+      return Center(
+        child: DefaultNetworkImage(
+          path: viewModel.imageLink,
+          height: MediaQuery.of(context).size.height * 0.40,
+        ),
+      );
     }
 
     return AnswerInputView(
@@ -194,7 +199,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
           viewModel.description,
           style: AppFonts.golosTextSemiBold(14, AppColors.grey),
         ),
-        const SizedBox(height: 36),
+        const SizedBox(height: 16),
       ],
     );
   }
