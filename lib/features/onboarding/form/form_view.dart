@@ -108,7 +108,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                           duration: const Duration(milliseconds: 400),
                           child: _contentFormWidget(context),
                         ),
-                        const SizedBox(height: 48),
+                        const SizedBox(height: 200),
                       ],
                     ),
                   ),
