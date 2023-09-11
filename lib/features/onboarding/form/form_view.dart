@@ -98,6 +98,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                     const SizedBox(height: 20),
                     _descriptionFieldWidget(),
                     _contentFormWidget(context),
+                    const SizedBox(height: 200),
                   ],
                 ),
               ),
