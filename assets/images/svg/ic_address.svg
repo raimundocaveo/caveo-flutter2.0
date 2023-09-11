@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64.136" height="72.972" viewBox="0 0 64.136 72.972">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#22c84b"/>
+      <stop offset="1" stop-color="#51ff7b"/>
+    </linearGradient>
+  </defs>
+  <g id="ic-endereco" transform="translate(-31)">
+    <g id="Grupo_2547" data-name="Grupo 2547" transform="translate(31)">
+      <g id="Grupo_2546" data-name="Grupo 2546">
+        <path id="Caminho_16479" data-name="Caminho 16479" d="M75.25,48.214c7.765-12.185,6.789-10.665,7.013-10.982a23.341,23.341,0,0,0,4.321-13.572A23.516,23.516,0,1,0,44,37.4l6.888,10.809C43.52,49.346,31,52.719,31,60.145c0,2.707,1.767,6.565,10.185,9.572,5.878,2.1,13.649,3.255,21.883,3.255,15.4,0,32.068-4.343,32.068-12.827C95.136,52.717,82.63,49.348,75.25,48.214ZM47.568,35.053q-.035-.055-.074-.108a19.241,19.241,0,1,1,31.3-.216c-.206.272.869-1.4-15.728,24.645ZM63.068,68.7c-16.817,0-27.792-4.943-27.792-8.551,0-2.425,5.639-6.413,18.136-7.967L61.265,64.5a2.138,2.138,0,0,0,3.606,0l7.853-12.323c12.5,1.554,18.136,5.542,18.136,7.967C90.86,63.723,79.984,68.7,63.068,68.7Z" transform="translate(-31)" fill="url(#linear-gradient)"/>
+      </g>
+    </g>
+    <g id="Grupo_2549" data-name="Grupo 2549" transform="translate(52.379 12.97)">
+      <g id="Grupo_2548" data-name="Grupo 2548">
+        <path id="Caminho_16480" data-name="Caminho 16480" d="M191.689,91a10.689,10.689,0,1,0,10.689,10.689A10.7,10.7,0,0,0,191.689,91Zm0,17.1a6.414,6.414,0,1,1,6.414-6.414A6.421,6.421,0,0,1,191.689,108.1Z" transform="translate(-181 -91)" fill="url(#linear-gradient)"/>
+      </g>
+    </g>
+  </g>
+</svg>
