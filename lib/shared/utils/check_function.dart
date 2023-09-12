@@ -1,11 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../features/session/session_factory.dart';
-import '../providers/home_app_provider.dart';
-import '../screens/bank/bank_view.dart';
 import '../services/auth_service.dart';
-import '../services/bank_data_service.dart';
 
 class CheckFunctions {
   static Future<bool> checkHasCompany(context) async {
@@ -14,30 +9,5 @@ class CheckFunctions {
     final enterprise = mySelf.enterprises ?? [];
 
     return enterprise.isNotEmpty;
-  }
-
-  static Future<void> logoutUserIfNotAuthenticated(context) async {
-    final authService = Provider.of<AuthService>(context, listen: false);
-    final homeAppProvider = Provider.of<HomeAppProvider>(context, listen: false);
-
-    final auth = await authService.isAuthenticated();
-    if (!auth) {
-      await authService.logout();
-      homeAppProvider.resetTaxesCounter();
-      await Navigator.pushNamedAndRemoveUntil(context, SessionFactory.signInRoute, (route) => false);
-    }
-  }
-
-  static Future<void> bankInitialRegister(context) async {
-    final serviceBankData = Provider.of<BankDataService>(context, listen: false);
-    final List result = await serviceBankData.fetchAllBanksAccounts();
-    if (result.isEmpty) {
-      await Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const BankView(firstRegister: true),
-        ),
-      );
-    }
   }
 }

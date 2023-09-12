@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="70.272" height="70.272" viewBox="0 0 70.272 70.272">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#22c84b"/>
+      <stop offset="1" stop-color="#51ff7b"/>
+    </linearGradient>
+  </defs>
+  <g id="ic-marca-de-selecao" transform="translate(-2.5 -2.5)">
+    <path id="Caminho_16443" data-name="Caminho 16443" d="M37.636,72.772A35.136,35.136,0,1,1,72.772,37.636,35.176,35.176,0,0,1,37.636,72.772Zm0-66.925a31.79,31.79,0,1,0,31.79,31.79A31.826,31.826,0,0,0,37.636,5.846Z" fill="url(#linear-gradient)"/>
+    <path id="Caminho_16444" data-name="Caminho 16444" d="M35.175,59.759a1.667,1.667,0,0,1-1.183-.49L22.083,47.36a1.673,1.673,0,0,1,2.366-2.366L35.175,55.72,60.762,30.133A1.673,1.673,0,1,1,63.128,32.5l-26.77,26.77a1.667,1.667,0,0,1-1.183.49Z" transform="translate(-4.97 -7.065)" fill="url(#linear-gradient)"/>
+  </g>
+</svg>

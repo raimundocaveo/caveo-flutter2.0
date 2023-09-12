@@ -103,8 +103,12 @@ class Constants {
   static const String icSheetPaymentPath = '$_svgImagesPath/ic_sheet_payment.svg';
 
   static const String icSheetMoneyPath = '$_svgImagesPath/ic_sheet_money.svg';
+  static const String icAddressPath = '$_svgImagesPath/ic_address.svg';
+  static const String icMoneyBagPath = '$_svgImagesPath/ic_money_bag.svg';
   static const String icSheetPercentPath = '$_svgImagesPath/ic_sheet_percent.svg';
   static const String icCaveoPath = '$_svgImagesPath/ic_caveo.svg';
+  static const String icCaveoLogoPath = '$_svgImagesPath/ic_caveo_logo.svg';
+  static const String icCompletedPath = '$_svgImagesPath/ic_completed.svg';
   static const String icHandBagPath = '$_svgImagesPath/ic_hand_bag.svg';
   static const String icSmilePath = '$_svgImagesPath/ic_smile.svg';
   static const String icCardPath = '$_svgImagesPath/ic_card.svg';
@@ -125,6 +129,8 @@ class Constants {
   static const String icDocumentPath = '$_svgImagesPath/ic_document.svg';
   static const String icStrokeDocumentPath = '$_svgImagesPath/ic_stroke_document.svg';
   static const String icCameraPath = '$_svgImagesPath/ic_camera.svg';
+  static const String icCameraOnboardingPath = '$_svgImagesPath/ic_camera_onboarding.svg';
+  static const String icSuitcasePath = '$_svgImagesPath/ic_suitcase.svg';
   static const String icPersonPath = '$_svgImagesPath/ic_person.svg';
   static const String icHospitalPath = '$_svgImagesPath/ic_hospital.svg';
   static const String icDocumentMoneyPath = '$_svgImagesPath/ic_document_money.svg';
@@ -160,13 +166,19 @@ class Constants {
   static const String icErrorInvoicingPath = '$_svgImagesPath/ic_error_invoicing.svg';
   static const String icBankPath = '$_svgImagesPath/ic_bank.svg';
   static const String icDotPath = '$_svgImagesPath/ic_dot.svg';
+  static const String icWarning = '$_svgImagesPath/ic_warning.svg';
+  static const String icError3d = '$_svgImagesPath/ic_error_3d.svg';
+  static const String icEmail = '$_svgImagesPath/ic_email.svg';
+  static const String icArrowBack = '$_svgImagesPath/ic_arrow_back.svg';
 
   static const String icServiceOthers = '$_svgImagesPath/ic_others.svg';
   static const String icServiceParticular = '$_svgImagesPath/ic_particular.svg';
   static const String icServiceHealthInsurance = '$_svgImagesPath/ic_health_insurance.svg';
   static const String icServiceDuty = '$_svgImagesPath/ic_medical_duty.svg';
   static const String icService6Hours = '$_svgImagesPath/ic_6_hours.svg';
+  static const String icService8Hours = '$_svgImagesPath/ic_8_hours.svg';
   static const String icService12Hours = '$_svgImagesPath/ic_12_hours.svg';
+  static const String icService16Hours = '$_svgImagesPath/ic_16_hours.svg';
   static const String icService24Hours = '$_svgImagesPath/ic_24_hours.svg';
   static const String imgPendingInvoice = '$_imagesPath/png/img_pending_invoice.png';
 
@@ -199,13 +211,17 @@ class Constants {
   static const String phoneType = 'telefone';
   static const String documentType = 'cpf';
   static const String imageHelperType = 'image_helper';
+  static const String bannerStart = 'banner_start';
+  static const String bannerEnd = 'banner_end';
 
   static const String healthInsuranceDescription = 'Convênio';
   static const String particularDescription = 'Particular';
   static const String dutyDescription = 'Plantão';
   static const String othersDescription = 'Outros';
   static const String sixHoursDutyDescription = '6 horas';
+  static const String eigthHoursDutyDescription = '8 horas';
   static const String halfDutyDescription = '12 horas';
+  static const String sixteenHoursDutyDescription = '16 horas';
   static const String fullDutyDescription = '24 horas';
 
   //INVOICES STATUS
@@ -217,4 +233,8 @@ class Constants {
   static const String invoiceStatusErrorInvoice = 'ERROR_FATURAMENTO';
   static const String invoiceStatusErrorCancel = 'ERROR_CANCELAMENTO';
   static const String invoiceStatusError = 'ERROR';
+
+  // Highlighted Text View
+  static const String sentenceKey = 'sentence';
+  static const String decoratedKey = 'decorated';
 }

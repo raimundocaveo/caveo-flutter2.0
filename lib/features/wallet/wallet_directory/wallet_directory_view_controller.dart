@@ -50,23 +50,32 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
     };
 
     widget.viewModel.onFailureOpenDocument = () {
-      showDefaultDialog(
-        content: l10n.alertTryAgainLaterTitle,
-        headTitle: l10n.alertAttentionTitle,
+      showDefaultBottomSheet(
+        title: l10n.alertOpsTitle,
+        iconPath: Constants.icRedClosePath,
+        message: l10n.alertTryAgainLaterTitle,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 
     widget.viewModel.onFailureGetTemporaryLink = (error) {
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 
     widget.viewModel.onFailureDeleteDocument = (error) {
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 

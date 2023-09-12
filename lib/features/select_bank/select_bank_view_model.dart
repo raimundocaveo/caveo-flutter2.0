@@ -1,8 +1,8 @@
 import '../../models/agency_bank.dart';
 import '../../support/extensions/string_formatter.dart';
 import '../../support/extensions/string_validations.dart';
-import 'bank_Item/bank_item_view.dart';
-import 'bank_Item/bank_item_view_model.dart';
+import 'bank_item/bank_item_view.dart';
+import 'bank_item/bank_item_view_model.dart';
 import 'select_bank_view_controller.dart';
 import 'use_cases/get_banks_use_case.dart';
 

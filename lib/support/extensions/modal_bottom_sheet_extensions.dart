@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
 
+import '../components/calendar/calendar_view_model.dart';
+import '../components/calendar_bottom_sheet.dart';
 import '../components/chart_filter.dart';
 import '../components/default_bottom_sheet.dart';
+import '../styles/app_colors.dart';
 import '../utils/localize.dart';
 
 extension StateBottomSheetExtension on State {
   void showDefaultBottomSheet({
-    double? height,
+    double? height = 380,
+    double? svgHeight = 160,
+    double buttonFontSize = 14,
+    double descriptionFontSize = 14,
+    double titleFontSize = 18,
     String? iconPath,
     String? message,
     String? confirmButtonLabel,
@@ -28,6 +35,10 @@ extension StateBottomSheetExtension on State {
       ),
       builder: (_) {
         return DefaultBottomSheet(
+          buttonFontSize: buttonFontSize,
+          descriptionFontSize: descriptionFontSize,
+          titleFontSize: titleFontSize,
+          svgHeight: svgHeight,
           height: height,
           hasDeleteButton: hasDeleteButton,
           iconPath: iconPath,
@@ -57,6 +68,28 @@ extension StateBottomSheetExtension on State {
         return ChartFilter(
           onSelectDate: onSelectDate,
         );
+      },
+    );
+  }
+
+  Future<DateTime?> showCalendarBottomSheet({
+    DateTime? firstDay,
+    DateTime? lastDay,
+  }) {
+    final viewModel = CalendarViewModel(
+      focusedDay: DateTime.now(),
+      selectedDay: DateTime.now(),
+      firstDay: firstDay,
+      lastDay: lastDay,
+    );
+
+    return showModalBottomSheet<DateTime?>(
+      isScrollControlled: true,
+      constraints: BoxConstraints.loose(const Size(double.infinity, 400)),
+      context: context,
+      backgroundColor: AppColors.transparent,
+      builder: (_) {
+        return CalendarBottomSheet(calendarViewModel: viewModel);
       },
     );
   }

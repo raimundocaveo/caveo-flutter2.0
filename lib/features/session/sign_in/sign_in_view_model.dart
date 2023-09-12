@@ -124,8 +124,7 @@ class SignInViewModel extends SignInProtocol {
     required UserSession userSession,
     EnterpriseSession? enterpriseSession,
   }) {
-    onSaveToken?.call(userSession.token);
-
+    sessionManager.saveSession(userSession);
     if (userSession.resetPassword) {
       onTapResetPassword?.call();
     } else {
@@ -136,7 +135,6 @@ class SignInViewModel extends SignInProtocol {
         company: enterpriseSession?.enterpriseName,
         userId: userSession.userId,
       );
-      sessionManager.saveSession(userSession);
     }
   }
 

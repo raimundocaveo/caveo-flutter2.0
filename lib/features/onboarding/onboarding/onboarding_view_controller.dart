@@ -47,6 +47,6 @@ class _OnboardingViewControllerState extends State<OnboardingViewController> {
 
   Future<void> _setStorageOnboarding() async {
     final storage = Provider.of<StorageService>(context, listen: false);
-    await storage.setValue(key: Constants.isFirstAccessKeyStorage, value: false);
+    await storage.setSecureValue(key: Constants.isFirstAccessKeyStorage, value: 'false');
   }
 }

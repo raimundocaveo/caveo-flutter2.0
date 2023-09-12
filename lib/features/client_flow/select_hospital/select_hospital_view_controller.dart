@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/company_data.dart';
-import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../register_company/di/register_company_factory.dart';
 import '../../register_company/models/register_arguments.dart';
@@ -41,9 +42,12 @@ class _SelectHospitalViewControllerState extends State<SelectHospitalViewControl
     widget.viewModel.onFailureGetAllHospitals = (error) {
       final l10n = Localize.instance.l10n;
 
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 

@@ -1,42 +1,39 @@
 import 'package:dio/dio.dart';
 
 import '../../support/utils/constants.dart';
+import '../../support/utils/session_manager.dart';
 import '../models/myself_model.dart';
-import '../models/usuario_model.dart';
 import '../repositories/apiclient.dart';
 import '../repositories/request.dart';
 import 'storage_service.dart';
 
 enum AuthenticationStatus { connected, never_connected, not_authorized, unknown }
 
-class AuthService {
+abstract class AuthServiceProtocol {
+  Future<String> whatsAppNumber();
+  Future<void> removeCredentials();
+  Future<void> saveAcceptedTermsOfUse();
+  Future<bool> verifyEmail(String email);
+  Future<bool> passwordReset(String email);
+  Future<Myself> myself({bool force = false});
+  Future<dynamic> changePassword(String password);
+  Future registerDeviceTokenFirebase(String tokenFirebase);
+  Future<String> photoUploud(String id, String imageBase64);
+  Future<void> saveCredentials(String email, String password);
+  Future<String> updateAccount({required String phoneNumber, required String crm});
+}
+
+class AuthService extends AuthServiceProtocol {
   ApiClient? client;
   Myself? _myselfCache;
   final storageService = StorageService();
 
   AuthService({this.client});
 
-  Future<dynamic> register(Usuario usuario) async {
-    final request = Request(resource: 'auth/register', body: usuario.toJson());
-    final Response response = await client!.post(request);
-    return response;
-  }
-
-  Future<dynamic> login(String email, String password) async {
-    final request = Request(resource: 'auth/login', body: {'email': email, 'password': password});
-    final Response response = await client!.post(request);
-
-    if (response.statusCode == 200) {
-      final String token = response.data['token'];
-      await saveTokens(token);
-      await saveCredentials(email, password);
-    }
-
-    return response;
-  }
-
+  @override
   Future<dynamic> changePassword(String password) async {
-    final accessToken = 'Bearer ${await AuthService.accessToken()}';
+    final token = SessionManager.instance.user?.token;
+    final accessToken = 'Bearer $token';
     final request = Request(
       body: {'password': password},
       resource: 'auth/change-password',
@@ -47,8 +44,9 @@ class AuthService {
     return response;
   }
 
+  @override
   Future<String> whatsAppNumber() async {
-    final token = await AuthService.accessToken();
+    final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
     final request = Request(resource: 'app-informacoes', headers: {'Authorization': accessToken});
     final response = await client!.getSimple(request);
@@ -56,6 +54,7 @@ class AuthService {
     return response.data['informacoes']['numero_whatsapp'];
   }
 
+  @override
   Future<bool> verifyEmail(String email) async {
     try {
       final request = Request(resource: 'auth/verify-email', body: {'email': email});
@@ -66,9 +65,10 @@ class AuthService {
     }
   }
 
+  @override
   Future<Myself> myself({bool force = false}) async {
     if (_myselfCache != null && !force) return _myselfCache!;
-    final token = await AuthService.accessToken();
+    final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
     final request = Request(resource: 'auth/myself', headers: {'Authorization': accessToken});
     final response = await client!.getSimple(request);
@@ -84,8 +84,9 @@ class AuthService {
     return Myself();
   }
 
+  @override
   Future<String> photoUploud(String id, String imageBase64) async {
-    final token = await AuthService.accessToken();
+    final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
 
     final request = Request(
@@ -101,13 +102,9 @@ class AuthService {
     return 'error';
   }
 
-  Future<dynamic> logout() async {
-    _myselfCache = null;
-    await clearTokens();
-  }
-
+  @override
   Future<String> updateAccount({required String phoneNumber, required String crm}) async {
-    final token = await AuthService.accessToken();
+    final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
     final request = Request(
       resource: 'auth/update',
@@ -119,6 +116,7 @@ class AuthService {
     return response.data['message'];
   }
 
+  @override
   Future<bool> passwordReset(String email) async {
     try {
       final request = Request(resource: 'auth/password-reset', body: {'email': email});
@@ -129,25 +127,9 @@ class AuthService {
     }
   }
 
-  Future<dynamic> verify({String? token}) async {
-    final newToken = token ?? await accessToken();
-    final request = Request(resource: 'auth/verify', body: {'token': newToken});
-    return client!.post(request);
-  }
-
-  Future<bool> isAuthenticated() async {
-    try {
-      final token = await accessToken();
-      if (token == null) return false;
-      final Response response = await verify(token: token);
-      return response.statusCode == 200;
-    } catch (e) {
-      return false;
-    }
-  }
-
+  @override
   Future registerDeviceTokenFirebase(String tokenFirebase) async {
-    final token = await AuthService.accessToken();
+    final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
     final request = Request(
       resource: 'device',
@@ -158,31 +140,21 @@ class AuthService {
     return await client!.post(request);
   }
 
-  static Future<String?> accessToken() async {
-    final storage = StorageService();
-    return storage.getSecureValue(key: 'access_token');
-  }
-
-  Future<void> saveTokens(String token) async {
-    await storageService.setSecureValue(key: 'access_token', value: token);
-  }
-
-  Future<void> clearTokens() async {
-    await storageService.deleteSecureValue(key: 'access_token');
-  }
-
+  @override
   Future<void> saveCredentials(String email, String password) async {
     await storageService.setSecureValue(key: Constants.emailKeyStorage, value: email);
     await storageService.setSecureValue(key: Constants.passwordKeyStorage, value: password);
   }
 
+  @override
   Future<void> removeCredentials() async {
     await storageService.deleteSecureValue(key: Constants.emailKeyStorage);
     await storageService.deleteSecureValue(key: Constants.passwordKeyStorage);
   }
 
+  @override
   Future<void> saveAcceptedTermsOfUse() async {
-    final token = await AuthService.accessToken();
+    final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
 
     final request = Request(

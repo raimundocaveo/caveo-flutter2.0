@@ -209,7 +209,6 @@ class RegisterPersonView extends StatelessWidget {
               style: AppFonts.golosTextMedium(16, AppColors.baseBlue01),
             ),
           ),
-          const Spacer(flex: 2),
         ],
       ),
     );

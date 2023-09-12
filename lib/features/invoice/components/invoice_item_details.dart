@@ -40,7 +40,7 @@ class InvoiceItemDetails extends StatelessWidget {
                   SvgViewer(
                     height: 24,
                     assetPath: iconPath,
-                    colorFilter: const ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
+                    color: AppColors.grey,
                   ),
                   const SizedBox(width: 8),
                   Text(

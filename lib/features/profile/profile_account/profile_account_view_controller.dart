@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/toast.dart';
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import 'profile_account_view.dart';
 
@@ -43,17 +43,23 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.onFailureGetAccount = (error) {
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 
     widget.viewModel.onTapMoreInformations = () {
       if (mounted) {
-        showDefaultDialog(
-          content: l10n.disableCompanyLabel,
-          headTitle: l10n.alertAttentionTitle,
+        showDefaultBottomSheet(
+          title: l10n.alertAttentionTitle,
+          iconPath: Constants.icRedClosePath,
+          message: l10n.disableCompanyLabel,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
         );
       }
     };

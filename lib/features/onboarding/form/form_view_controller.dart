@@ -45,7 +45,7 @@ class _FormViewControllerState extends State<FormViewController> {
     widget.viewModel.onTapCloseForm = (message) {
       final storage = Provider.of<StorageService>(context, listen: false);
 
-      storage.setValue(key: 'document_collected', value: true);
+      storage.setSecureValue(key: 'document_collected', value: true);
       Navigator.pushReplacementNamed(context, OnboardingFactory.finishedRoute, arguments: message);
     };
 

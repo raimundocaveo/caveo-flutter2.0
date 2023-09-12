@@ -4,6 +4,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../../support/utils/session_manager.dart';
+import '../interceptors/token_interceptor.dart';
 import 'api_host.dart';
 import 'endpoint.dart';
 
@@ -21,6 +23,8 @@ class ApiProvider {
     if (kDebugMode) {
       _dio.interceptors.add(PrettyDioLogger());
     }
+
+    _dio.interceptors.add(TokenExpiredInterceptor(sessionManager: SessionManager.instance));
   }
 
   Future<void> request({

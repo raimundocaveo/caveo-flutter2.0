@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../shared/services/auth_service.dart';
+import '../../support/utils/session_manager.dart';
 
 class ApiHost {
   static String get baseURL {
@@ -12,7 +12,8 @@ class ApiHost {
   }
 
   static Future<Map<String, dynamic>> get sessionHeaders async {
-    final accessToken = 'Bearer ${await AuthService.accessToken()}';
+    final token = SessionManager.instance.user?.token;
+    final accessToken = 'Bearer $token';
 
     return <String, dynamic>{'Authorization': accessToken};
   }

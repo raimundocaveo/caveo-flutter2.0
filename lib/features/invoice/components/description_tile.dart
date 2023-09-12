@@ -16,7 +16,7 @@ class DescriptionTile extends StatelessWidget {
       children: [
         SvgViewer(
           assetPath: iconPath,
-          colorFilter: const ColorFilter.mode(AppColors.blueHight, BlendMode.srcIn),
+          color: AppColors.blueHight,
         ),
         const SizedBox(width: 12),
         Flexible(

@@ -28,7 +28,7 @@ import 'form_view_controller.dart';
 
 class FormViewModel extends FormProtocol
     implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, ZipCodeItemViewModelDelegate {
-  int _stepNumber = 0;
+  double? _progressCount;
   int _position = 0;
 
   bool _isDisabledButton = true;
@@ -44,7 +44,6 @@ class FormViewModel extends FormProtocol
   String _groupValue = 'não';
   String? _buttonLabel;
   String? _erroTextInput;
-  String? _firstQuestionId;
 
   TextInputFormatter zipCodeMask = MaskTextInputFormatter(mask: Constants.zipCodeMask, filter: {'0': RegExp(r'[0-9]')});
 
@@ -79,6 +78,7 @@ class FormViewModel extends FormProtocol
     required this.saveFileUseCase,
     required this.saveFormUseCase,
   });
+
   @override
   String get title => _currentStep.title;
 
@@ -86,13 +86,7 @@ class FormViewModel extends FormProtocol
   String get labelButton => _buttonLabel ?? l10n.formNextlabel;
 
   @override
-  double get progressFormValue {
-    final stepNumber = data.form.indexWhere((element) {
-      return element.id == data.formHeader.currentQuestion;
-    });
-
-    return stepNumber / data.form.length;
-  }
+  double get progressFormValue => _progressCount ?? 0;
 
   @override
   bool get isDisabledButton => _isDisabledButton;
@@ -114,6 +108,9 @@ class FormViewModel extends FormProtocol
 
   @override
   String get imageLink => _currentStep.link ?? '';
+
+  @override
+  String? get bannerIconPath => _currentStep.iconPath;
 
   @override
   AnswerInputViewModelProtocol get answerInputViewModel {
@@ -159,11 +156,10 @@ class FormViewModel extends FormProtocol
 
     if (question.isNotEmpty) {
       _currentStep = data.form.firstWhere((element) => element.id == data.formHeader.currentQuestion);
-      _lastId = _currentStep.previous ?? '';
     } else {
       _currentStep = _firstStepForm;
-      _firstQuestionId = _currentStep.id;
     }
+    _initializeProgressCount();
   }
 
   @override
@@ -175,13 +171,21 @@ class FormViewModel extends FormProtocol
     if (_isDisabledButton) return;
 
     _formVerifications();
+    _incrementProgressCount();
+  }
+
+  @override
+  void didTapNextGroupQuestion() {
+    _fillingBannerAnswer();
+    _formVerifications();
+    _initializeProgressCount();
   }
 
   @override
   void didTapPreviousFormStep() {
     _lastId = _currentStep.previous ?? '';
 
-    if (_currentStep.id == _firstQuestionId) {
+    if (_currentStep.id == _firstStepForm.id) {
       onTapPreviousForm?.call();
     } else {
       _isDisabledButton = true;
@@ -190,14 +194,13 @@ class FormViewModel extends FormProtocol
       _controllerTextField.text = _currentStep.answer[0].response;
 
       _verifyImageHelper();
-
-      _stepNumber--;
       notifyListeners();
     }
 
     _updateCurrentStep();
     _cleanAnwsers();
     _saveForm();
+    _decrementProgressCount();
   }
 
   @override
@@ -273,6 +276,49 @@ class FormViewModel extends FormProtocol
     _controllerTextField.text = _anwser?.label ?? '';
 
     changeDropdownArea(false);
+  }
+
+  @override
+  void selectFileSource(FileSource source) {
+    switch (source) {
+      case FileSource.gallery:
+        documentPicker.getPhotoByImageSource(
+          imageSource: ImageSource.gallery,
+          success: (file) {
+            _saveFile(file.fileToBase64WithPrefix);
+            _changeLoadingUpload(true);
+          },
+          failure: (error) {
+            onFailure?.call(error);
+          },
+        );
+        break;
+      case FileSource.camera:
+        documentPicker.getPhotoByImageSource(
+          imageSource: ImageSource.camera,
+          success: (file) {
+            _saveFile(file.fileToBase64WithPrefix);
+            _changeLoadingUpload(true);
+          },
+          failure: (error) {
+            onFailure?.call(error);
+          },
+        );
+        break;
+      case FileSource.documents:
+        documentPicker.getLocalFiles(
+          success: (file) {
+            _saveFile(file.fileToBase64WithPrefix);
+            _changeLoadingUpload(true);
+          },
+          failure: (error) {
+            onFailure?.call(error);
+          },
+        );
+        break;
+    }
+
+    onTapPreviousForm?.call();
   }
 
   StepForm get _firstStepForm => data.form.first;
@@ -389,12 +435,17 @@ class FormViewModel extends FormProtocol
     _fillingCrmTextInput();
     _fillingDropdownMenu();
 
-    _stepNumber++;
     _sendFile = false;
-    notifyListeners();
 
     _fillingHelper();
     _fillingAddressTextInput();
+    notifyListeners();
+  }
+
+  void _fillingBannerAnswer() {
+    if (_currentStep.kind == Constants.bannerStart || _currentStep.kind == Constants.bannerEnd) {
+      updateAnwser('');
+    }
   }
 
   void _changeCurrentFormStep() {
@@ -446,49 +497,6 @@ class FormViewModel extends FormProtocol
     updateAnwser('');
   }
 
-  @override
-  void selectFileSource(FileSource source) {
-    switch (source) {
-      case FileSource.gallery:
-        documentPicker.getPhotoByImageSource(
-          imageSource: ImageSource.gallery,
-          success: (file) {
-            _saveFile(file.fileToBase64WithPrefix);
-            _changeLoadingUpload(true);
-          },
-          failure: (error) {
-            onFailure?.call(error);
-          },
-        );
-        break;
-      case FileSource.camera:
-        documentPicker.getPhotoByImageSource(
-          imageSource: ImageSource.camera,
-          success: (file) {
-            _saveFile(file.fileToBase64WithPrefix);
-            _changeLoadingUpload(true);
-          },
-          failure: (error) {
-            onFailure?.call(error);
-          },
-        );
-        break;
-      case FileSource.documents:
-        documentPicker.getLocalFiles(
-          success: (file) {
-            _saveFile(file.fileToBase64WithPrefix);
-            _changeLoadingUpload(true);
-          },
-          failure: (error) {
-            onFailure?.call(error);
-          },
-        );
-        break;
-    }
-
-    onTapPreviousForm?.call();
-  }
-
   void _changeLoadingUpload(bool isLoading) {
     _isLoadingUploadFile = isLoading;
     notifyListeners();
@@ -507,6 +515,56 @@ class FormViewModel extends FormProtocol
 
   void _changeLoadingButton(bool isLoading) {
     _isLoadingButton = isLoading;
+    notifyListeners();
+  }
+
+// TODO: Mudar a lógica da progressão quando a API estiver ok
+  void _initializeProgressCount() {
+    const newTreeVersion = 30;
+    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
+
+    if (data.formHeader.type == 0) {
+      _progressCount = 0.08;
+    } else if (data.formHeader.type == 1 && treeVersion >= newTreeVersion) {
+      _progressCount = 0.125;
+    } else {
+      _progressCount = 0.03;
+    }
+  }
+
+  void _incrementProgressCount() {
+    var count = _progressCount ?? 0;
+    const newTreeVersion = 30;
+    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
+
+    if (count < 1) {
+      if (data.formHeader.type == 0) {
+        count = count + 0.08;
+      } else if (data.formHeader.type == 1 && treeVersion >= newTreeVersion) {
+        count = count + 0.125;
+      } else {
+        count = count + 0.03;
+      }
+      _progressCount = count;
+      notifyListeners();
+    }
+  }
+
+  void _decrementProgressCount() {
+    var count = _progressCount ?? 0;
+    const newTreeVersion = 30;
+    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
+
+    if ((count > 0.125 || count > 0.08 || count > 0.03) && count <= 1) {
+      if (data.formHeader.type == 0) {
+        count = count - 0.08;
+      } else if (data.formHeader.type == 1 && treeVersion >= newTreeVersion) {
+        count = count - 0.125;
+      } else {
+        count = count - 0.03;
+      }
+      _progressCount = count;
+    }
     notifyListeners();
   }
 }

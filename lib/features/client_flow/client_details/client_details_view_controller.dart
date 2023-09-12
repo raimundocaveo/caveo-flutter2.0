@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../models/client.dart';
 import '../../../shared/components/toast.dart';
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
@@ -50,9 +49,12 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
 
     widget.viewModel.onFailureDeleteClient = (error) {
       if (mounted) {
-        showDefaultDialog(
-          content: error,
-          headTitle: l10n.alertTryAgainLaterTitle,
+        showDefaultBottomSheet(
+          title: l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: error,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
         );
       }
     };

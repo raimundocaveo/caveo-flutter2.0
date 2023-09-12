@@ -32,7 +32,6 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
     final l10n = Localize.instance.l10n;
 
     return SizedBox(
-      height: 380,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0),
         child: DefaultScrollView(

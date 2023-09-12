@@ -5,7 +5,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../features/client_flow/select_client/select_client_view_controller.dart';
-import '../../../../support/extensions/dialog_extension.dart';
+import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
@@ -84,9 +84,12 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
 
       ferramentaService.consultarCNPJ(widget.documentCompany ?? '').then((companyInfo) {
         if (companyInfo.cnpj == null) {
-          showDefaultDialog(
-            content: companyInfo.nome ?? '',
-            headTitle: l10n.alertTryAgainLaterTitle,
+          showDefaultBottomSheet(
+            title: companyInfo.nome ?? '',
+            iconPath: Constants.icRedClosePath,
+            message: l10n.alertTryAgainLaterTitle,
+            cancelButtonLabel: l10n.closeLabel,
+            onTapCancelButton: Navigator.of(context).pop,
           );
         } else {
           setState(() {
@@ -191,18 +194,26 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             final responseCNPJ = await ferramentaService.consultarCNPJ(documento);
 
             if (responseCNPJ.cnpj == null) {
-              showDefaultDialog(
-                content: responseCNPJ.nome ?? '',
-                headTitle: l10n.alertTryAgainLaterTitle,
+              showDefaultBottomSheet(
+                title: responseCNPJ.nome ?? '',
+                iconPath: Constants.icRedClosePath,
+                message: l10n.alertTryAgainLaterTitle,
+                cancelButtonLabel: l10n.closeLabel,
+                onTapCancelButton: Navigator.of(context).pop,
               );
+
               return false;
             }
 
             if (!responseCNPJ.isAtivo) {
-              showDefaultDialog(
-                content: 'Esta empresa não está ativa!',
-                headTitle: l10n.alertTryAgainLaterTitle,
+              showDefaultBottomSheet(
+                title: responseCNPJ.nome ?? '',
+                iconPath: Constants.icRedClosePath,
+                message: l10n.alertTryAgainLaterTitle,
+                cancelButtonLabel: l10n.closeLabel,
+                onTapCancelButton: Navigator.of(context).pop,
               );
+
               return false;
             }
             setState(() {
@@ -311,9 +322,12 @@ class _ClienteFormState extends State<ClienteForm> with TickerProviderStateMixin
             cepRequired = true;
           }
         } on Exception catch (error) {
-          showDefaultDialog(
-            content: error.toString(),
-            headTitle: l10n.alertTryAgainLaterTitle,
+          showDefaultBottomSheet(
+            title: l10n.alertTryAgainLaterTitle,
+            iconPath: Constants.icRedClosePath,
+            message: error.toString(),
+            cancelButtonLabel: l10n.closeLabel,
+            onTapCancelButton: Navigator.of(context).pop,
           );
         }
       } else {

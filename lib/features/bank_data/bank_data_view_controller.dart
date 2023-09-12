@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../models/agency_bank.dart';
 import '../../support/components/custom_snack_bar.dart';
-import '../../support/extensions/dialog_extension.dart';
+import '../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../support/extensions/snack_bar_extension.dart';
+import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import '../select_bank/di/select_bank_factory.dart';
 import 'bank_data_view.dart';
@@ -47,9 +48,12 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
     };
 
     widget.viewModel.onFailureBankData = (error) {
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
     widget.viewModel.onTapSelectBank = () {

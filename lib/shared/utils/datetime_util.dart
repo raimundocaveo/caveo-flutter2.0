@@ -54,6 +54,10 @@ extension DateTimeUtil on DateTime {
     return date;
   }
 
+  DateTime addYears(int years) {
+    return add(Duration(days: 365 * years));
+  }
+
   DateTime fistDayOfYear() {
     return DateTime(year);
   }

@@ -1,4 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:ui';
+
 import 'package:flutter/src/widgets/page_view.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
@@ -75,6 +77,15 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   @override
   int? get counterTaxes => _profile?.pendingTaxes;
+
+  @override
+  BusinessProfile get businessProfile => _profile?.businessProfile ?? BusinessProfile.unknown;
+
+  @override
+  int get cadastralStatus => _profile?.cadastralStatus ?? 0;
+
+  @override
+  VoidCallback get showDialog => onCompanyIsNotReady ?? () {};
 
   @override
   void loadContent() {
@@ -187,6 +198,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         _verifyTermsOfUse();
         _verifySubscription();
         _verifyDocuments();
+        _verifyStatusCompany();
         _changeLoading(false);
         onSuccessGetProfile?.call();
       },
@@ -225,7 +237,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   @override
   void didTapInvoices() {
-    _verifyHasCompany(onTapInvoices);
+    _verifyCompanyIsReady();
   }
 
   @override
@@ -274,6 +286,16 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     }
   }
 
+  void _verifyStatusCompany() {
+    final statusCompany = _profile?.cadastralStatus;
+    final isDocumentsCollected = _profile?.documentsCollected ?? false;
+    final isCompanyOppening = _profile?.businessProfile == BusinessProfile.companyOpening;
+    const companyReadyToUse = 8;
+    if (isDocumentsCollected && statusCompany != companyReadyToUse && isCompanyOppening) {
+      showStatusCompany?.call();
+    }
+  }
+
   void _changeLoading(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
@@ -289,5 +311,16 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
     if (!hasSubscription) return;
     showSubscriptionModal?.call();
+  }
+
+  void _verifyCompanyIsReady() {
+    final statusCompany = _profile?.cadastralStatus;
+    const companyIsReady = 8;
+
+    if (statusCompany == companyIsReady || _profile?.businessProfile == BusinessProfile.accountingExchange) {
+      _verifyHasCompany(onTapInvoices);
+    } else {
+      onCompanyIsNotReady?.call();
+    }
   }
 }

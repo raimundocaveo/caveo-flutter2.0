@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../home/home_factory.dart';
 import 'renewal_subscription_view.dart';
@@ -42,9 +43,12 @@ class _RenewalSubscriptionViewModelControllerState extends State<RenewalSubscrip
       final l10n = Localize.instance.l10n;
 
       Navigator.pop(context);
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
   }

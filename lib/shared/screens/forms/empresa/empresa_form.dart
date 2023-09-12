@@ -15,7 +15,6 @@ import '../../../models/cnpj_info_model.dart';
 import '../../../models/empresa_model.dart';
 import '../../../services/empresa_service.dart';
 import '../../../services/ferramenta_service.dart';
-import '../../../utils/check_function.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
@@ -78,7 +77,6 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    CheckFunctions.logoutUserIfNotAuthenticated(context);
     return buildFormWizardContainer(context);
   }
 

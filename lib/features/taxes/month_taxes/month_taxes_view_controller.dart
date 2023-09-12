@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/utils/constants.dart';
@@ -68,9 +67,12 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
 
       if (mounted) setState(() => _isLoading = false);
 
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 
@@ -79,9 +81,12 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
 
       if (mounted) setState(() => _isLoading = false);
 
-      showDefaultDialog(
-        content: error,
-        headTitle: l10n.alertTryAgainLaterTitle,
+      showDefaultBottomSheet(
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
 

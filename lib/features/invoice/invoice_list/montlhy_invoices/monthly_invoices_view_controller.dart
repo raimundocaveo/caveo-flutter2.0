@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../shared/screens/forms/fatura/faturar_form.dart';
-import '../../../../support/extensions/dialog_extension.dart';
+import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../support/utils/constants.dart';
 import '../../invoice_factory.dart';
 import 'monthly_invoices_view.dart';
 
@@ -50,9 +51,12 @@ class _MonthlyInvoicesViewController extends State<MonthlyInvoicesViewController
 
     widget.viewModel.onFailure = (l10n, error) {
       if (mounted) {
-        showDefaultDialog(
-          content: error,
-          headTitle: l10n.alertTryAgainLaterTitle,
+        showDefaultBottomSheet(
+          title: l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: error,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
         );
       }
     };

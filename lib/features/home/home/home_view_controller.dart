@@ -13,6 +13,7 @@ import '../../../support/utils/push_notification.dart';
 import '../../extract/extract_factory.dart';
 import '../../invoice/invoice_factory.dart';
 import '../../menu/menu_factory.dart';
+import '../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../month_closure/month_closure_factory.dart';
 import '../../monthly_report/monthly_report_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
@@ -34,7 +35,9 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onSuccessGetProfile;
   void Function()? onTapCompanyRegister;
   void Function()? showSubscriptionModal;
+  void Function()? onCompanyIsNotReady;
   void Function(Myself? profile)? showDocumentCollector;
+  void Function()? showStatusCompany;
 
   void loadContent();
   void updateDate(DateTime startDate, DateTime endDate);
@@ -154,6 +157,22 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.showDocumentCollector = (profile) {
       Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: profile);
+    };
+
+    widget.viewModel.showStatusCompany = () {
+      Navigator.pushNamed(context, RegistrationStepsViewController.route);
+    };
+
+    widget.viewModel.onCompanyIsNotReady = () {
+      showDefaultBottomSheet(
+        title: l10n.alertAttentionTitle,
+        iconPath: Constants.icWarning,
+        message: l10n.alertInvoiceCompanyTitle,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
+      );
     };
   }
 

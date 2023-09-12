@@ -79,7 +79,7 @@ class RoundedButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(32.0),
       startColor: Theme.of(context).primaryColor,
       endColor: Theme.of(context).colorScheme.secondary,
-      onPressed: onPressed!,
+      onPressed: onPressed,
       child: loading ? buildLoading() : buildContent(context),
     );
   }

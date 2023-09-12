@@ -1,22 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
 import '../utils/localize.dart';
+import '../utils/svg_viewer.dart';
 import 'custom_painter/rounded_bottom_path.dart';
 
 class DefaultBottomSheet extends StatelessWidget {
   final String title;
   final String message;
   final double? height;
+  final double? svgHeight;
   final String? iconPath;
   final bool hasDeleteButton;
   final String? confirmButtonLabel;
   final String? cancelButtonLabel;
+  final double buttonFontSize;
+  final double descriptionFontSize;
+  final double titleFontSize;
 
   final void Function()? onTapConfirmButton;
   final void Function() onTapCancelButton;
@@ -28,6 +32,10 @@ class DefaultBottomSheet extends StatelessWidget {
     this.confirmButtonLabel,
     this.onTapConfirmButton,
     this.cancelButtonLabel,
+    this.svgHeight,
+    required this.buttonFontSize,
+    required this.descriptionFontSize,
+    required this.titleFontSize,
     required this.title,
     required this.message,
     required this.onTapCancelButton,
@@ -37,7 +45,6 @@ class DefaultBottomSheet extends StatelessWidget {
   Widget _mainButton(Localization l10n) {
     if (hasDeleteButton) {
       return RoundedButton(
-        flat: true,
         label: confirmButtonLabel ?? l10n.deleteLabel,
         onPressed: onTapConfirmButton,
         flatTextColor: ApplicationColors.white,
@@ -48,7 +55,6 @@ class DefaultBottomSheet extends StatelessWidget {
     if (onTapConfirmButton == null) return Container();
 
     return RoundedButton(
-      flat: true,
       onPressed: onTapConfirmButton,
       label: confirmButtonLabel ?? l10n.confirmInputTitle,
       flatColor: ApplicationColors.greenMainButton01,
@@ -57,7 +63,9 @@ class DefaultBottomSheet extends StatelessWidget {
 
   Widget get _selectIcon {
     if (iconPath == null) return const SizedBox.shrink();
-    return SvgPicture.asset(iconPath ?? '');
+    return SvgViewer(
+      assetPath: iconPath ?? '',
+    );
   }
 
   @override
@@ -86,7 +94,10 @@ class DefaultBottomSheet extends StatelessWidget {
                     Text(
                       title,
                       textAlign: TextAlign.center,
-                      style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+                      style: AppFonts.golosTextSemiBold(
+                        titleFontSize,
+                        AppColors.darkGrey,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     Padding(
@@ -94,7 +105,10 @@ class DefaultBottomSheet extends StatelessWidget {
                       child: Text(
                         message,
                         textAlign: TextAlign.center,
-                        style: AppFonts.golosTextRegular(14, AppColors.lightGrey02),
+                        style: AppFonts.golosTextRegular(
+                          descriptionFontSize,
+                          AppColors.lightGrey02,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -108,7 +122,7 @@ class DefaultBottomSheet extends StatelessWidget {
                           child: Text(
                             cancelButtonLabel ?? l10n.cancelInputTitle,
                             style: AppFonts.golosTextSemiBold(
-                              14,
+                              buttonFontSize,
                               AppColors.lightGrey01,
                             ),
                           ),
@@ -132,7 +146,7 @@ class DefaultBottomSheet extends StatelessWidget {
     return ClipPath(
       clipper: RoundedBottomPath(),
       child: Container(
-        height: 230,
+        height: svgHeight,
         width: double.maxFinite,
         color: ApplicationColors.white,
         child: Padding(

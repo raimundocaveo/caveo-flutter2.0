@@ -194,8 +194,6 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
         case 6:
           _errorText = validateEmail(email: _financialEmail);
           _secondErrorText = validateEmail(email: _secondaryEmail, optional: true);
-          // _validateFinancialEmail();
-          // _validateSecondaryEmail();
           _nextStep(isFinalStep: true);
           break;
       }

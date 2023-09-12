@@ -29,10 +29,7 @@ class RecentItem extends StatelessWidget {
       ),
       icon: const SvgViewer(
         assetPath: Constants.icRecentClock,
-        colorFilter: ColorFilter.mode(
-          AppColors.baseBlue01,
-          BlendMode.srcIn,
-        ),
+        color: AppColors.baseBlue01,
       ),
     );
   }
