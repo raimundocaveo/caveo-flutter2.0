@@ -8,6 +8,7 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/svg_viewer.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/banner_view.dart';
+import '../components/custom_painter_progress_indicator.dart';
 import '../components/custom_painter_semi_circle.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/rounded_button.dart';
@@ -41,122 +42,126 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
 
   @override
   Widget build(BuildContext context) {
-    final oneQuarterHeight = MediaQuery.of(context).size.height * 0.25;
-
     return AnimatedBuilder(
       animation: viewModel,
       builder: (_, __) {
-        if (viewModel.kind == Constants.bannerStart) {
-          return BannerView(
-            title: viewModel.title,
-            description: viewModel.description,
-            iconPath: viewModel.bannerIconPath,
-            onTapPreviousFormStep: viewModel.didTapPreviousFormStep,
-            onTapNextGroupQuestion: viewModel.didTapNextGroupQuestion,
-          );
-        }
+        return AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          child: _bodyWidget(context),
+        );
+      },
+    );
+  }
 
-        if (viewModel.kind == Constants.bannerEnd) {
-          return BannerView(
-            hasArcProgress: true,
-            description: viewModel.description,
-            title: viewModel.title,
-            onTapPreviousFormStep: viewModel.didTapPreviousFormStep,
-            onTapNextGroupQuestion: viewModel.didTapNextGroupQuestion,
-          );
-        }
+  Widget _bodyWidget(BuildContext context) {
+    if (viewModel.kind.contains('banner')) {
+      return _bannerWidget();
+    }
 
-        return Scaffold(
-          resizeToAvoidBottomInset: false,
-          appBar: AppBar(
-            leading: GestureDetector(
-              onTap: viewModel.didTapPreviousFormStep,
-              child: Container(
-                height: 52,
-                width: 52,
-                margin: const EdgeInsets.only(top: 8, left: 24),
-                padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.whiteGrey,
-                ),
-                child: const SvgViewer(
-                  assetPath: Constants.icArrowBack,
-                  color: AppColors.darkGrey01,
-                ),
-              ),
+    return Scaffold(
+      key: const ValueKey('questions'),
+      resizeToAvoidBottomInset: false,
+      appBar: AppBar(
+        leading: GestureDetector(
+          onTap: viewModel.didTapPreviousFormStep,
+          child: Container(
+            height: 52,
+            width: 52,
+            margin: const EdgeInsets.only(top: 8, left: 24),
+            padding: const EdgeInsets.all(12),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.whiteGrey,
+            ),
+            child: const SvgViewer(
+              assetPath: Constants.icArrowBack,
+              color: AppColors.darkGrey01,
             ),
           ),
-          body: DefaultScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 20),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          viewModel.title,
-                          style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
-                        ),
-                        const SizedBox(height: 20),
-                        _descriptionFieldWidget(),
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 400),
-                          child: _contentFormWidget(context),
-                        ),
-                        const SizedBox(height: 200),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
-          floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-          floatingActionButton: Stack(
+        ),
+      ),
+      body: DefaultScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // TODO: Colocar de volta quando resolver o problema da progressão
-              // Align(
-              //   alignment: Alignment.bottomCenter,
-              //   child: CustomPaint(
-              //     size: Size(
-              //       MediaQuery.of(context).size.width,
-              //       oneQuarterHeight,
-              //     ),
-              //     painter: CustomPainterProgressIndicator(progressPercentage: viewModel.progressFormValue),
-              //   ),
-              // ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: CustomPaint(
-                  size: Size(
-                    MediaQuery.of(context).size.width,
-                    oneQuarterHeight,
-                  ),
-                  painter: CustomPainterSemiCircle(),
-                ),
-              ),
-              Positioned(
-                left: 24,
-                right: 24,
-                bottom: 48,
-                child: RoundedButton(
-                  isLoading: viewModel.isLoadingButton,
-                  label: viewModel.labelButton,
-                  onTap: viewModel.didTapNextFormStep,
-                  isDisabled: viewModel.isDisabledButton,
+              const SizedBox(height: 20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      viewModel.title,
+                      style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+                    ),
+                    const SizedBox(height: 20),
+                    _descriptionFieldWidget(),
+                    _contentFormWidget(context),
+                    const SizedBox(height: 200),
+                  ],
                 ),
               ),
             ],
           ),
-        );
-      },
+        ),
+      ),
+      floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: Stack(
+        children: [
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: CustomPaint(
+              size: Size(_getWidthScreen(context), _getOneQuarterHeight(context)),
+              painter: CustomPainterProgressIndicator(
+                progressPercentage: viewModel.progressFormValue,
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: CustomPaint(
+              painter: CustomPainterSemiCircle(),
+              size: Size(_getWidthScreen(context), _getOneQuarterHeight(context)),
+            ),
+          ),
+          Positioned(
+            left: 24,
+            right: 24,
+            bottom: 48,
+            child: RoundedButton(
+              isLoading: viewModel.isLoadingButton,
+              label: viewModel.labelButton,
+              onTap: viewModel.didTapNextFormStep,
+              isDisabled: viewModel.isDisabledButton,
+            ),
+          ),
+        ],
+      ),
     );
+  }
+
+  Widget _bannerWidget() {
+    if (viewModel.kind == 'banner_start') {
+      return BannerView(
+        key: const ValueKey('banner_start'),
+        title: viewModel.title,
+        description: viewModel.description,
+        iconPath: viewModel.bannerIconPath,
+        onTapPreviousFormStep: viewModel.didTapPreviousFormStep,
+        onTapNextGroupQuestion: viewModel.didTapNextGroupQuestion,
+      );
+    } else {
+      return BannerView(
+        key: const ValueKey('banner_end'),
+        hasArcProgress: true,
+        description: viewModel.description,
+        title: viewModel.title,
+        onTapPreviousFormStep: viewModel.didTapPreviousFormStep,
+        onTapNextGroupQuestion: viewModel.didTapNextGroupQuestion,
+      );
+    }
   }
 
   Widget _contentFormWidget(BuildContext context) {
@@ -198,5 +203,13 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
         const SizedBox(height: 16),
       ],
     );
+  }
+
+  double _getWidthScreen(BuildContext context) {
+    return MediaQuery.of(context).size.width;
+  }
+
+  double _getOneQuarterHeight(BuildContext context) {
+    return MediaQuery.of(context).size.height * 0.25;
   }
 }

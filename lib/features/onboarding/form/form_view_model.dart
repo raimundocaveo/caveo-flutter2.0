@@ -29,6 +29,9 @@ import 'form_view_controller.dart';
 class FormViewModel extends FormProtocol
     implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, ZipCodeItemViewModelDelegate {
   double? _progressCount;
+  final _companyOpeningProgress = 0.03;
+  final _accountTransactionProgress = 0.10;
+
   int _position = 0;
 
   bool _isDisabledButton = true;
@@ -86,7 +89,17 @@ class FormViewModel extends FormProtocol
   String get labelButton => _buttonLabel ?? l10n.formNextlabel;
 
   @override
-  double get progressFormValue => _progressCount ?? 0;
+  double get progressFormValue {
+    var progress = 0.0;
+
+    if ((_currentStep.progress?.isEmpty ?? true) || _currentStep.progress.isNullOrEmpty()) {
+      progress = _progressCount ?? 0;
+    } else {
+      progress = double.parse(_currentStep.progress ?? '0');
+    }
+
+    return progress;
+  }
 
   @override
   bool get isDisabledButton => _isDisabledButton;
@@ -518,32 +531,25 @@ class FormViewModel extends FormProtocol
     notifyListeners();
   }
 
-// TODO: Mudar a lógica da progressão quando a API estiver ok
   void _initializeProgressCount() {
-    const newTreeVersion = 30;
-    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
-
-    if (data.formHeader.type == 0) {
-      _progressCount = 0.08;
-    } else if (data.formHeader.type == 1 && treeVersion >= newTreeVersion) {
-      _progressCount = 0.125;
+    if (_isOldVersionAccountTransactionForm) {
+      _progressCount = _accountTransactionProgress;
+    } else if (_isOldVersionCompanyOpeningForm) {
+      _progressCount = _companyOpeningProgress;
     } else {
-      _progressCount = 0.03;
+      final progress = _currentStep.progress ?? _companyOpeningProgress.toString();
+      _progressCount = double.parse(progress);
     }
   }
 
   void _incrementProgressCount() {
     var count = _progressCount ?? 0;
-    const newTreeVersion = 30;
-    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
 
     if (count < 1) {
-      if (data.formHeader.type == 0) {
-        count = count + 0.08;
-      } else if (data.formHeader.type == 1 && treeVersion >= newTreeVersion) {
-        count = count + 0.125;
-      } else {
-        count = count + 0.03;
+      if (_isOldVersionAccountTransactionForm) {
+        count = count + _accountTransactionProgress;
+      } else if (_isOldVersionCompanyOpeningForm) {
+        count = count + _companyOpeningProgress;
       }
       _progressCount = count;
       notifyListeners();
@@ -552,19 +558,35 @@ class FormViewModel extends FormProtocol
 
   void _decrementProgressCount() {
     var count = _progressCount ?? 0;
-    const newTreeVersion = 30;
-    final treeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
 
-    if ((count > 0.125 || count > 0.08 || count > 0.03) && count <= 1) {
-      if (data.formHeader.type == 0) {
-        count = count - 0.08;
-      } else if (data.formHeader.type == 1 && treeVersion >= newTreeVersion) {
-        count = count - 0.125;
-      } else {
-        count = count - 0.03;
+    if ((count > _accountTransactionProgress || count > _companyOpeningProgress) && count <= 1) {
+      if (_isOldVersionAccountTransactionForm) {
+        count = count - _accountTransactionProgress;
+      } else if (_isOldVersionCompanyOpeningForm) {
+        count = count - _companyOpeningProgress;
       }
       _progressCount = count;
+      notifyListeners();
     }
-    notifyListeners();
+  }
+
+  bool get _isOldVersionAccountTransactionForm {
+    const accountTransactionFormType = 0;
+    const accountTransactionTreeVersion = 21;
+    final currentTreeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
+    final isAccountTransaction = data.formHeader.type == accountTransactionFormType;
+    final isFormOldVersion = currentTreeVersion < accountTransactionTreeVersion;
+
+    return isAccountTransaction && isFormOldVersion;
+  }
+
+  bool get _isOldVersionCompanyOpeningForm {
+    const companyOpeningFormType = 1;
+    const companyOpeningTreeVersion = 30;
+    final currentTreeVersion = int.parse(data.formHeader.version.replaceAll('.', ''));
+    final isCompanyOpening = data.formHeader.type == companyOpeningFormType;
+    final isFormOldVersion = currentTreeVersion < companyOpeningTreeVersion;
+
+    return isCompanyOpening && isFormOldVersion;
   }
 }
