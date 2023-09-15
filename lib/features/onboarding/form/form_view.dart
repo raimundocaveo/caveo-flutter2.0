@@ -80,29 +80,32 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
           ),
         ),
       ),
-      body: DefaultScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 20),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      viewModel.title,
-                      style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
-                    ),
-                    const SizedBox(height: 20),
-                    _descriptionFieldWidget(),
-                    _contentFormWidget(context),
-                    const SizedBox(height: 200),
-                  ],
+      body: GestureDetector(
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: DefaultScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 20),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        viewModel.title,
+                        style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+                      ),
+                      const SizedBox(height: 20),
+                      _descriptionFieldWidget(),
+                      _contentFormWidget(context),
+                      const SizedBox(height: 200),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
