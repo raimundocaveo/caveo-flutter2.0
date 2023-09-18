@@ -51,7 +51,7 @@ class AnswerInputView extends StatelessWidget {
     if (fieldKind == 'number') {
       return FormTextField(
         controller: viewModel.controller,
-        input: TextInputType.number,
+        input: const TextInputType.numberWithOptions(signed: true),
         hintText: viewModel.hintText,
         onChange: viewModel.updateAnwser,
         errorText: viewModel.inputErrorText,
@@ -61,7 +61,7 @@ class AnswerInputView extends StatelessWidget {
     if (fieldKind == 'crm') {
       return FormTextField(
         controller: viewModel.controller,
-        input: TextInputType.number,
+        input: const TextInputType.numberWithOptions(signed: true),
         hintText: viewModel.hintText,
         onChange: viewModel.updateAnwser,
         errorText: viewModel.inputErrorText,

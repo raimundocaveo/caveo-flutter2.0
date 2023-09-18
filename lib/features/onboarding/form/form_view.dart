@@ -201,11 +201,18 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
       children: [
         Text(
           viewModel.description,
-          style: AppFonts.golosTextSemiBold(14, AppColors.grey),
+          style: _descriptionStyle(viewModel.description),
         ),
         const SizedBox(height: 16),
       ],
     );
+  }
+
+  TextStyle _descriptionStyle(String description) {
+    if (description.contains('Apenas números!')) {
+      return AppFonts.golosTextSemiBold(14, AppColors.blueHight);
+    }
+    return AppFonts.golosTextSemiBold(14, AppColors.grey);
   }
 
   double _getWidthScreen(BuildContext context) {

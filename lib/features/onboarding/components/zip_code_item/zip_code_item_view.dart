@@ -19,8 +19,8 @@ class ZipCodeItemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FormTextField(
+      input: const TextInputType.numberWithOptions(signed: true),
       controller: viewModel.controller,
-      input: TextInputType.number,
       onChange: viewModel.updateAnwser,
       errorText: viewModel.inputErrorText,
       inputFormatters: viewModel.inputFormatters,
