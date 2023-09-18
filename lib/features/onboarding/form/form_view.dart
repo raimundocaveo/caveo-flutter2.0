@@ -80,29 +80,32 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
           ),
         ),
       ),
-      body: DefaultScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 20),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      viewModel.title,
-                      style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
-                    ),
-                    const SizedBox(height: 20),
-                    _descriptionFieldWidget(),
-                    _contentFormWidget(context),
-                    const SizedBox(height: 200),
-                  ],
+      body: GestureDetector(
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: DefaultScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 20),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        viewModel.title,
+                        style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+                      ),
+                      const SizedBox(height: 20),
+                      _descriptionFieldWidget(),
+                      _contentFormWidget(context),
+                      const SizedBox(height: 200),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -198,11 +201,21 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
       children: [
         Text(
           viewModel.description,
-          style: AppFonts.golosTextSemiBold(14, AppColors.grey),
+          style: _descriptionStyle(viewModel.description),
         ),
         const SizedBox(height: 16),
       ],
     );
+  }
+
+  TextStyle _descriptionStyle(String description) {
+    const justNumbersDescription = 'Apenas números!';
+
+    if (description.contains(justNumbersDescription)) {
+      return AppFonts.golosTextSemiBold(14, AppColors.blueHight);
+    }
+
+    return AppFonts.golosTextSemiBold(14, AppColors.grey);
   }
 
   double _getWidthScreen(BuildContext context) {
