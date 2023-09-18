@@ -209,9 +209,12 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
   }
 
   TextStyle _descriptionStyle(String description) {
-    if (description.contains('Apenas números!')) {
+    const justNumbersDescription = 'Apenas números!';
+
+    if (description.contains(justNumbersDescription)) {
       return AppFonts.golosTextSemiBold(14, AppColors.blueHight);
     }
+
     return AppFonts.golosTextSemiBold(14, AppColors.grey);
   }
 
