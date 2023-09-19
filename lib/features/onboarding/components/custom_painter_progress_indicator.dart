@@ -32,20 +32,12 @@ class CustomPainterProgressIndicator extends CustomPainter {
       bottomPosition,
     );
 
-    var finishAngle = 0.0;
-    const totalAngle = 180;
-    const progressArcOverflow = 25;
-    const percentageBreakpoint = 0.5;
-
-    if (progressPercentage < percentageBreakpoint) {
-      finishAngle = (totalAngle * progressPercentage) + progressArcOverflow;
-    } else {
-      finishAngle = (totalAngle * progressPercentage) - progressArcOverflow;
-    }
+    const totalAngle = 110;
+    final finishAngle = (totalAngle * progressPercentage);
 
     final paint = Paint();
     const useCenter = false;
-    final startAngle = _degreeToRadians(180);
+    final startAngle = _degreeToRadians(210);
     final sweepAngle = _degreeToRadians(finishAngle);
     paint.color = backgroundColor;
     paint.style = PaintingStyle.stroke;
