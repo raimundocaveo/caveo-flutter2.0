@@ -12,6 +12,7 @@ import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../client_flow/client_flow_factory.dart';
 import '../../home/home_factory.dart';
 import '../di/service_factory.dart';
@@ -20,7 +21,7 @@ import 'service_review_view.dart';
 abstract class ServiceReviewProtocol extends ServiceReviewViewModelProtocol {
   Empresa? enterprise;
 
-  void Function()? onCreationSucces;
+  void Function()? onCreationSuccess;
   void Function(String error)? onFailure;
   void Function({
     required ServicoStatus status,
@@ -51,6 +52,8 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
   @override
   void initState() {
     super.initState();
+    EventTrigger.triggerEvent(event: Event.visualizou_detalhe_servico);
+
     _bind();
   }
 
@@ -63,7 +66,8 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
     final user = await context.read<AuthService>().myself();
 
     widget.viewModel.enterprise = user.enterprises?.firstOrNull;
-    widget.viewModel.onCreationSucces = () {
+
+    widget.viewModel.onCreationSuccess = () {
       Navigator.of(context).popUntil((route) {
         final routeName = route.settings.name;
         return routeName == ServiceFactory.serviceListRoute || routeName == HomeFactory.route;

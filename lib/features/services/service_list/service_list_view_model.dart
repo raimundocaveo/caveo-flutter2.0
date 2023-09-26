@@ -3,6 +3,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../components/service_type_item/service_type_item_view_model.dart';
 import '../models/monthly_service.dart';
 import '../use_cases/get_recent_services_use_case.dart';
@@ -47,6 +48,7 @@ class ServiceListViewModel extends ServiceListProtocol {
   void loadContent() {
     _getRecentServices();
     _getServices();
+    EventTrigger.triggerEvent(event: Event.visualizou_servicos_listagem);
   }
 
   @override

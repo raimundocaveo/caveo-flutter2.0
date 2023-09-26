@@ -6,6 +6,7 @@ import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/currency_format.dart';
 import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../use_cases/create_service_use_case.dart';
 import '../use_cases/edit_service_use_case.dart';
 import 'service_review_view_controller.dart';
@@ -184,7 +185,8 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
     createServiceUseCase.execute(
       service: _service,
       success: () {
-        onCreationSucces?.call();
+        EventTrigger.triggerEvent(event: Event.adicionou_servico);
+        onCreationSuccess?.call();
       },
       failure: (error) {
         onFailure?.call(error.description);
@@ -210,6 +212,8 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
     editServiceUseCase.execute(
       service: _service,
       success: () {
+        EventTrigger.triggerEvent(event: Event.editou_servico);
+
         _editMode = false;
       },
       failure: (error) {
