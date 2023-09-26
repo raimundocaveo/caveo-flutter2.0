@@ -16,13 +16,12 @@ abstract class MonthlyReportViewModelProtocol extends ChangeNotifier {
   String get year;
   String get month;
   bool get isLoading;
-  String get dividends;
-  String get proLabore;
   String get totalInvoice;
   String get totalTaxes;
   String get historyLabel;
   String get totalExpenses;
   String get totalLiquid;
+  String get amount;
   int get listViewLength;
   Color get accentColor;
 
@@ -81,22 +80,13 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
               ).placeholder(isLoading: viewModel.isLoading),
               const SizedBox(height: 32),
               Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Expanded(
-                    child: ResumeReportItem(
-                      title: l10n.profitLabel,
-                      subtitle: viewModel.dividends,
-                      isLoading: viewModel.isLoading,
-                    ).placeholder(isLoading: viewModel.isLoading),
-                  ),
-                  const SizedBox(width: 20),
-                  Expanded(
-                    child: ResumeReportItem(
-                      title: l10n.salaryLabel,
-                      subtitle: viewModel.proLabore,
-                      isLoading: viewModel.isLoading,
-                    ).placeholder(isLoading: viewModel.isLoading),
-                  ),
+                  ResumeReportItem(
+                    title: 'Total recebido',
+                    subtitle: viewModel.amount,
+                    isLoading: viewModel.isLoading,
+                  ).placeholder(isLoading: viewModel.isLoading),
                 ],
               ),
               const SizedBox(height: 40),
