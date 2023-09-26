@@ -5,6 +5,7 @@ import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
 
 class RoundedButton extends StatelessWidget {
+  final Color? color;
   final String label;
   final bool isDisabled;
   final bool isLoading;
@@ -12,6 +13,7 @@ class RoundedButton extends StatelessWidget {
 
   const RoundedButton({
     super.key,
+    this.color = ApplicationColors.blue,
     this.isLoading = false,
     required this.label,
     required this.onTap,
@@ -26,7 +28,7 @@ class RoundedButton extends StatelessWidget {
         height: 50,
         width: double.maxFinite,
         decoration: BoxDecoration(
-          color: isDisabled ? ApplicationColors.grey03 : ApplicationColors.blue,
+          color: isDisabled ? ApplicationColors.grey03 : color,
           borderRadius: BorderRadius.circular(32),
         ),
         child: Center(child: _textWidget()),
