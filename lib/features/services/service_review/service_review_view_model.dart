@@ -185,7 +185,10 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
     createServiceUseCase.execute(
       service: _service,
       success: () {
-        EventTrigger.triggerEvent(event: Event.adicionou_servico);
+        EventTrigger.triggerEvent(
+          event: Event.adicionou_servico,
+          parameters: {'tipo_servico': _service.tipo?.description ?? ''},
+        );
         onCreationSuccess?.call();
       },
       failure: (error) {
@@ -212,8 +215,10 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
     editServiceUseCase.execute(
       service: _service,
       success: () {
-        EventTrigger.triggerEvent(event: Event.editou_servico);
-
+        EventTrigger.triggerEvent(
+          event: Event.editou_servico,
+          parameters: {'tipo_servico': _service.tipo?.description ?? ''},
+        );
         _editMode = false;
       },
       failure: (error) {
