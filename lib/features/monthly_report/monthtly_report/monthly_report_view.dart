@@ -83,7 +83,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   ResumeReportItem(
-                    title: 'Total recebido',
+                    title: l10n.monthlyReportTotalReceivedLabel,
                     subtitle: viewModel.amount,
                     isLoading: viewModel.isLoading,
                   ).placeholder(isLoading: viewModel.isLoading),

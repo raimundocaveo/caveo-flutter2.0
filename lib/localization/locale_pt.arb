@@ -180,6 +180,7 @@
   "monthlyReportHistoryTaxesTitle": "Histórico de tributos",
   "monthlyReportHistoryExpensesTitle": "Histórico de despesas",
   "monthlyReportTotalLabel": "Receita do mês",
+  "monthlyReportTotalReceivedLabel": "Total recebido",
   "monthTaxesTotalTaxesLabel": "Tributos totais",
   "monthTaxesPaidLabel": "Pago",
   "monthTaxesOpenedLabel": "Em aberto",
