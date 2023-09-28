@@ -5,8 +5,7 @@ class MonthlyReport {
   String year;
   String month;
   Revenue revenue;
-  double dividends;
-  double proLabore;
+  double? amount;
   TaxesReport taxes;
   double totalLiquid;
   double totalExpenses;
@@ -15,18 +14,16 @@ class MonthlyReport {
   MonthlyReport.mock()
       : year = '2022',
         month = '11',
-        dividends = 1000.0,
-        proLabore = 1000.0,
         totalLiquid = 400.0,
         totalExpenses = 0.0,
+        amount = 0,
         revenue = Revenue(0.0, []),
         taxes = TaxesReport(0.0, []);
 
   MonthlyReport.fromMap(Map<String, dynamic> map)
       : year = map['year'],
         month = map['month'],
-        dividends = map['dividends'].toDouble(),
-        proLabore = map['proLabore'].toDouble(),
+        amount = map['totalReceived'].toDouble(),
         totalLiquid = map['totalLiquid'].toDouble(),
         totalExpenses = map['totalExpenses'].toDouble(),
         revenue = Revenue.fromMap(map['revenue']),

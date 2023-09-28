@@ -31,13 +31,12 @@ class ResumeReportItem extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               title,
               style: AppFonts.golosTextSemiBold(12, color ?? AppColors.grey),
             ).placeholder(isLoading: isLoading),
-            isLoading ? const SizedBox(height: 8) : const SizedBox.shrink(),
+            const SizedBox(height: 8),
             FittedBox(
               child: Text(
                 subtitle,
