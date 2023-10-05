@@ -31,6 +31,7 @@ abstract class FormViewModelProtocol with ChangeNotifier {
   DropdownItemViewModelProtocol get dropdownItemViewModel;
 
   void didTapNextFormStep();
+  void didTapShowFullSizeImage();
   void didTapPreviousFormStep();
   void didTapNextGroupQuestion();
 }
@@ -180,9 +181,12 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
 
     if (viewModel.kind == Constants.imageHelperType) {
       return Center(
-        child: DefaultNetworkImage(
-          path: viewModel.imageLink,
-          height: MediaQuery.of(context).size.height * 0.40,
+        child: GestureDetector(
+          onTap: viewModel.didTapShowFullSizeImage,
+          child: DefaultNetworkImage(
+            path: viewModel.imageLink,
+            height: MediaQuery.of(context).size.height * 0.40,
+          ),
         ),
       );
     }

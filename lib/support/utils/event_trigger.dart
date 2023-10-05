@@ -53,6 +53,7 @@ enum Event {
   //Assinatura
   visualizou_assinatura,
   //Coleta de documentos
+  iniciou_coleta_documentos,
   finalizou_coleta_documentos,
   visualizou_coleta_documentos,
   //Cadastro

@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 
 import '../../../shared/components/toast.dart';
 import '../../../shared/services/storage_service.dart';
+import '../../../support/components/default_network_image.dart';
 import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/styles/app_colors.dart';
 import '../onboarding_factory.dart';
 import 'form_view.dart';
 
@@ -14,6 +16,7 @@ abstract class FormProtocol extends FormViewModelProtocol {
   void Function()? onTapPreviousForm;
   void Function(String error)? onFailure;
   void Function(String message)? onTapCloseForm;
+  void Function(String imageLink)? onTapFullSizeImage;
 
   void formSetup();
   void selectFileSource(FileSource source);
@@ -63,6 +66,24 @@ class _FormViewControllerState extends State<FormViewController> {
 
     widget.viewModel.onTapPreviousForm = () {
       Navigator.pop(context);
+    };
+
+    widget.viewModel.onTapFullSizeImage = (imageLink) {
+      showDialog(
+        context: context,
+        builder: (_) {
+          return AlertDialog(
+            backgroundColor: AppColors.white,
+            content: DefaultNetworkImage(path: imageLink),
+            icon: Align(
+              alignment: Alignment.topLeft,
+              child: CloseButton(
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ),
+          );
+        },
+      );
     };
   }
 }
