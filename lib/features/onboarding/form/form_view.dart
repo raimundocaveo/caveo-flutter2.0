@@ -185,7 +185,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
           onTap: viewModel.didTapShowFullSizeImage,
           child: DefaultNetworkImage(
             path: viewModel.imageLink,
-            height: MediaQuery.of(context).size.height * 0.40,
+            height: MediaQuery.of(context).size.height * 0.25,
           ),
         ),
       );

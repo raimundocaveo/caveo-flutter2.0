@@ -1,9 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:pdfx/pdfx.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/components/toast.dart';
 import '../../../shared/services/storage_service.dart';
-import '../../../support/components/default_network_image.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../onboarding_factory.dart';
@@ -72,13 +74,26 @@ class _FormViewControllerState extends State<FormViewController> {
       showDialog(
         context: context,
         builder: (_) {
-          return AlertDialog(
-            backgroundColor: AppColors.white,
-            content: DefaultNetworkImage(path: imageLink),
-            icon: Align(
-              alignment: Alignment.topLeft,
-              child: CloseButton(
-                onPressed: () => Navigator.of(context).pop(),
+          return BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+            child: AlertDialog(
+              elevation: 0,
+              contentPadding: EdgeInsets.zero,
+              backgroundColor: AppColors.transparent,
+              content: SizedBox(
+                width: double.maxFinite,
+                height: MediaQuery.of(context).size.height * 0.9,
+                child: PhotoView(
+                  backgroundDecoration: const BoxDecoration(color: Colors.transparent),
+                  imageProvider: NetworkImage(imageLink),
+                ),
+              ),
+              icon: Align(
+                alignment: Alignment.topRight,
+                child: CloseButton(
+                  color: AppColors.white,
+                  onPressed: () => Navigator.pop(context),
+                ),
               ),
             ),
           );
