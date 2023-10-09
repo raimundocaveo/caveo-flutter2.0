@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -104,8 +103,6 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.showSubscriptionModal = () {
-      if (kDebugMode) return;
-
       showDefaultBottomSheet(
         iconPath: Constants.imgNotificationPath,
         title: l10n.homeViewRenewalLabel,
@@ -163,8 +160,6 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.showStatusCompany = () {
-      if (kDebugMode) return;
-
       Navigator.pushNamed(context, RegistrationStepsViewController.route);
     };
 

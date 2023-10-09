@@ -92,7 +92,7 @@ class _FormViewControllerState extends State<FormViewController> {
                 alignment: Alignment.topRight,
                 child: CloseButton(
                   color: AppColors.white,
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: Navigator.of(context).pop,
                 ),
               ),
             ),

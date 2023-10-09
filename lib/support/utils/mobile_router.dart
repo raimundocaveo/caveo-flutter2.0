@@ -245,13 +245,6 @@ class MobileRouter {
       return ExtractFactory.extract();
     },
 
-    //CHARTS
-    // BillingMonthViewController.route: (context) {
-    //   final url = ModalRoute.of(context)?.settings.arguments as String;
-
-    //   return BillingMonthFactory.billing(url: url);
-    // },
-
     //PROFILE ACCOUNT
     ProfileAccountFactory.route: (_) {
       return ProfileAccountFactory.profileAccount();
