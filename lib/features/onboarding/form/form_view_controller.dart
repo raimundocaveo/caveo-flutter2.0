@@ -84,7 +84,7 @@ class _FormViewControllerState extends State<FormViewController> {
                 width: double.maxFinite,
                 height: MediaQuery.of(context).size.height * 0.9,
                 child: PhotoView(
-                  backgroundDecoration: const BoxDecoration(color: Colors.transparent),
+                  backgroundDecoration: const BoxDecoration(color: AppColors.transparent),
                   imageProvider: NetworkImage(imageLink),
                 ),
               ),
