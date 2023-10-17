@@ -12,6 +12,7 @@ import '../../../support/extensions/string_formatter.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/document_picker.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/zip_code_query.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
@@ -164,6 +165,8 @@ class FormViewModel extends FormProtocol
 
   @override
   void formSetup() {
+    EventTrigger.triggerEvent(event: Event.iniciou_coleta_documentos);
+
     final question = data.formHeader.currentQuestion;
     _lastId = _firstStepForm.id;
 
@@ -588,5 +591,10 @@ class FormViewModel extends FormProtocol
     final isFormOldVersion = currentTreeVersion < companyOpeningTreeVersion;
 
     return isCompanyOpening && isFormOldVersion;
+  }
+
+  @override
+  void didTapShowFullSizeImage() {
+    onTapFullSizeImage?.call(_currentStep.link ?? '');
   }
 }

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../features/bank_data/di/bank_data_factory.dart';
-import '../../features/billing/billing_month/billing_month_view_controller.dart';
-import '../../features/billing/blling_month_factory.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
@@ -245,13 +243,6 @@ class MobileRouter {
     //EXTRACT
     ExtractFactory.route: (_) {
       return ExtractFactory.extract();
-    },
-
-    //CHARTS
-    BillingMonthViewController.route: (context) {
-      final url = ModalRoute.of(context)?.settings.arguments as String;
-
-      return BillingMonthFactory.billing(url: url);
     },
 
     //PROFILE ACCOUNT

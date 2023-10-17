@@ -1,3 +1,4 @@
+import '../../../support/utils/event_trigger.dart';
 import 'finished_view_controller.dart';
 
 class FinishedViewModel extends FinishedProtocol {
@@ -7,6 +8,8 @@ class FinishedViewModel extends FinishedProtocol {
 
   @override
   void didTapCompletedForm() {
+    EventTrigger.triggerEvent(event: Event.finalizou_coleta_documentos);
+
     onTapCompletedForm?.call();
   }
 

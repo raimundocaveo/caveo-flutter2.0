@@ -1,9 +1,13 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:pdfx/pdfx.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/components/toast.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/dialog_extension.dart';
+import '../../../support/styles/app_colors.dart';
 import '../onboarding_factory.dart';
 import 'form_view.dart';
 
@@ -14,6 +18,7 @@ abstract class FormProtocol extends FormViewModelProtocol {
   void Function()? onTapPreviousForm;
   void Function(String error)? onFailure;
   void Function(String message)? onTapCloseForm;
+  void Function(String imageLink)? onTapFullSizeImage;
 
   void formSetup();
   void selectFileSource(FileSource source);
@@ -63,6 +68,37 @@ class _FormViewControllerState extends State<FormViewController> {
 
     widget.viewModel.onTapPreviousForm = () {
       Navigator.pop(context);
+    };
+
+    widget.viewModel.onTapFullSizeImage = (imageLink) {
+      showDialog(
+        context: context,
+        builder: (_) {
+          return BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+            child: AlertDialog(
+              elevation: 0,
+              contentPadding: EdgeInsets.zero,
+              backgroundColor: AppColors.transparent,
+              content: SizedBox(
+                width: double.maxFinite,
+                height: MediaQuery.of(context).size.height * 0.9,
+                child: PhotoView(
+                  backgroundDecoration: const BoxDecoration(color: AppColors.transparent),
+                  imageProvider: NetworkImage(imageLink),
+                ),
+              ),
+              icon: Align(
+                alignment: Alignment.topRight,
+                child: CloseButton(
+                  color: AppColors.white,
+                  onPressed: Navigator.of(context).pop,
+                ),
+              ),
+            ),
+          );
+        },
+      );
     };
   }
 }
