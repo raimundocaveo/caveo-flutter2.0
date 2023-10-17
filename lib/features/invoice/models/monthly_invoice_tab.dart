@@ -12,6 +12,7 @@ class MonthlyInvoiceTab {
     return [
       MonthlyInvoiceTab(name: l10n.invoiceTabAllTitle),
       MonthlyInvoiceTab(name: l10n.requestedLabel, status: InvoiceStatus.billingRequested),
+      MonthlyInvoiceTab(name: l10n.processingLabel, status: InvoiceStatus.processingBilling),
       MonthlyInvoiceTab(name: l10n.issuedInvoicesLabel, status: InvoiceStatus.billed),
       //TODO:Comentamos essa tab pois não tratamos essa situação, mas caso solicitem iremos reativar
       // MonthlyInvoiceTab(name: l10n.invoiceTabErrorTitle, status: InvoiceStatus.error),

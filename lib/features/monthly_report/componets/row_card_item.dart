@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/components/default_tooltip.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -14,12 +15,15 @@ class RowCardItem extends StatelessWidget {
   final Color colorValue;
   final Color accentColor;
   final bool? isLoading;
+  final String tooltipMessage;
+
   final void Function()? onTap;
 
   const RowCardItem({
     super.key,
     this.onTap,
     this.isLoading,
+    this.tooltipMessage = '',
     required this.accentColor,
     required this.title,
     required this.value,
@@ -64,27 +68,36 @@ class RowCardItem extends StatelessWidget {
           height: 115,
           child: Padding(
             padding: const EdgeInsets.all(4),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            child: Stack(
+              alignment: Alignment.center,
               children: [
-                SvgViewer(
-                  assetPath: iconPath,
-                  color: _selectIconColor,
+                DefaultTooltip(
+                  isVisible: tooltipMessage.isNotEmpty,
+                  message: tooltipMessage,
                 ),
-                Text(
-                  title,
-                  style: _selectLabelStyle,
-                  textAlign: TextAlign.center,
-                ),
-                FittedBox(
-                  fit: BoxFit.cover,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Text(
-                      value,
-                      style: AppFonts.golosTextMedium(16, _selectIconColor),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    SvgViewer(
+                      assetPath: iconPath,
+                      color: _selectIconColor,
                     ),
-                  ),
+                    Text(
+                      title,
+                      style: _selectLabelStyle,
+                      textAlign: TextAlign.center,
+                    ),
+                    FittedBox(
+                      fit: BoxFit.cover,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Text(
+                          value,
+                          style: AppFonts.golosTextMedium(16, _selectIconColor),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

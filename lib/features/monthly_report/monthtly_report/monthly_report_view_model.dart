@@ -36,7 +36,10 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   String get month => DateTime(currentDate.year, int.parse(_monthlyReport.month)).monthName().capitalized();
 
   @override
-  String get amount => _monthlyReport.amount?.toMoney() ?? '';
+  String get dividends => _monthlyReport.dividends.toMoney();
+
+  @override
+  String get proLabore => _monthlyReport.proLabore.toMoney();
 
   @override
   String get totalExpenses => _monthlyReport.totalExpenses.toMoney();

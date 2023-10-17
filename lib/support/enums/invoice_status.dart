@@ -12,6 +12,7 @@ enum InvoiceStatus {
   billingRequested,
   cancellationRequested,
   canceled,
+  processingBilling,
   error;
 
   String get statusLabel {
@@ -28,6 +29,8 @@ enum InvoiceStatus {
         return l10n.invoiceStatusCancellationRequestedLabel;
       case InvoiceStatus.canceled:
         return l10n.invoiceStatusCanceledLabel;
+      case InvoiceStatus.processingBilling:
+        return l10n.processingBillingLabel;
       case InvoiceStatus.error:
         return l10n.invoiceStatusErrorLabel;
     }
@@ -50,6 +53,13 @@ enum InvoiceStatus {
           icon: FontAwesomeIcons.solidClock,
           color: AppColors.yellow,
           statusLabel: l10n.invoiceStatusWaitingLabel,
+        );
+
+      case InvoiceStatus.processingBilling:
+        return InvoiceStyle(
+          listingIconPath: Constants.icProcessingPath,
+          icon: FontAwesomeIcons.solidClock,
+          color: AppColors.blue,
         );
 
       case InvoiceStatus.canceled:

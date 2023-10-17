@@ -84,6 +84,8 @@ class Invoice {
         return InvoiceStatus.cancellationRequested;
       case 'CANCELADO':
         return InvoiceStatus.canceled;
+      case 'PROCESSANDO_FATURAMENTO':
+        return InvoiceStatus.processingBilling;
       default:
         return InvoiceStatus.error;
     }

@@ -91,6 +91,10 @@
   "issuedInvoicesLabel": "Emitidas",
   "whatsAppLabel": "WhatsApp",
   "requestedLabel": "Solicitadas",
+  "processingLabel": "Processando",
+  "processingBillingLabel": "Processando Faturamento",
+
+
   "monthClosureTotalPayableLabel": "Total a pagar",
   "monthClosureTotalReceivableLabel": "Total a receber",
   "yearTaxesNoTributesLabel": "Sem tributos",
@@ -175,12 +179,20 @@
   "avenueLabel": "Receitas",
   "expensesLabel": "Despesas",
   "salaryLabel": "Salário",
+  
   "monthlyReportTitle": "Relatório Mensal",
   "monthlyReportHistoryAvenueTitle": "Histórico de receitas",
   "monthlyReportHistoryTaxesTitle": "Histórico de tributos",
   "monthlyReportHistoryExpensesTitle": "Histórico de despesas",
   "monthlyReportTotalLabel": "Receita do mês",
   "monthlyReportTotalReceivedLabel": "Total recebido",
+  "monthlyReportProfitLabel" : "Lucro",
+  "monthlyReportProfitMessage" : "Receita menos as depesas do CNPJ",
+  "monthlyReportWageLabel" : "Pró-labore",
+  "monthlyReportWageMessage" : "Salário mensal do sócio. Obrigatório para empresas sem funcionários",
+  "monthlyReportBillIssuedMessage" : "Notas emitidas",
+  "monthlyReportaxMessage" : "Tributos mais o valor do pró-labore retirado",
+
   "monthTaxesTotalTaxesLabel": "Tributos totais",
   "monthTaxesPaidLabel": "Pago",
   "monthTaxesOpenedLabel": "Em aberto",
@@ -605,6 +617,7 @@
       "amount": {}
     }
   },
+
   "selectBankTitle": "Selecione o Banco",
   "selectBankSearchBankLabel": "Pesquise por um banco na lista abaixo",
   "alertInvoiceCompanyTitle": "Para solicitar Notas Fiscais a empresa precisa estar 100% regularizada. Veja o status em seu perfil na opção Abertura de Empresa",
