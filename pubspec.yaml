@@ -41,7 +41,6 @@ dependencies:
   package_info_plus: ^4.1.0
   flutter_app_badger: ^1.4.0
   mask_text_input_formatter: ^2.4.0
-  flutter_inappwebview: ^5.7.2
   app_tracking_transparency: ^2.0.3
   # I/O
   open_file_safe: ^3.2.3
