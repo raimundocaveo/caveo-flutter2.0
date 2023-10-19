@@ -22,8 +22,10 @@ class WalletDocument {
         type = DocumentType.values[map['type']];
 
   static DocumentSubtype? _verifySubtype(int? subtypeNumber) {
-    if (subtypeNumber != null) {
-      return DocumentSubtype.values[subtypeNumber];
+    if (subtypeNumber == 0) {
+      return DocumentSubtype.statements;
+    } else if (subtypeNumber == 1) {
+      return DocumentSubtype.payslip;
     }
   }
 }
