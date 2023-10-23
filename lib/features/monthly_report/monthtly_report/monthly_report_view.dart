@@ -133,7 +133,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     value: viewModel.totalExpenses,
                     iconPath: Constants.icExpensesPath,
                     colorValue: ApplicationColors.lightRed,
-                    tooltipMessage: l10n.monthlyReporTaxMessage,
+                    tooltipMessage: l10n.monthlyReportTaxMessage,
                   )
                 ],
               ),

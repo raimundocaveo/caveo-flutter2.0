@@ -111,7 +111,7 @@ class MonthTaxesView extends StatelessWidget {
                           value: viewModel.totalWaitingTaxes,
                           iconPath: Constants.icExpensesPath,
                           colorValue: AppColors.baseBlue02,
-                          tooltipMessage: l10n.monthlyReporProcessingMessage,
+                          tooltipMessage: l10n.monthlyReportProcessingMessage,
                         ),
                         const SizedBox(width: 20),
                         RowCardItem(

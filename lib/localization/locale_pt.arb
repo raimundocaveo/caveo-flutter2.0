@@ -191,8 +191,8 @@
   "monthlyReportWageLabel" : "Pró-labore",
   "monthlyReportWageMessage" : "Salário mensal do sócio. Obrigatório para empresas sem funcionários",
   "monthlyReportBillIssuedMessage" : "Notas emitidas",
-  "monthlyReporTaxMessage" : "Tributos mais o valor do pró-labore retirado",
-  "monthlyReporProcessingMessage" : "Seu pagamento foi enviado para o orgão público e poderá levar até 7 dias para ser processado.",
+  "monthlyReportTaxMessage" : "Tributos mais o valor do pró-labore retirado",
+  "monthlyReportProcessingMessage" : "Seu pagamento foi enviado para o orgão público e poderá levar até 7 dias para ser processado.",
 
 
   "monthTaxesTotalTaxesLabel": "Tributos totais",
