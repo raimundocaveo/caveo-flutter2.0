@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
+import '../utils/event_trigger.dart';
 
 class DefaultTooltip extends StatelessWidget {
   final bool isVisible;
@@ -20,6 +21,7 @@ class DefaultTooltip extends StatelessWidget {
           preferBelow: true,
           verticalOffset: 20,
           textAlign: TextAlign.left,
+          onTriggered: sendEventTooltip,
           padding: const EdgeInsets.all(12),
           margin: const EdgeInsets.all(20),
           triggerMode: TooltipTriggerMode.tap,
@@ -44,5 +46,9 @@ class DefaultTooltip extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void sendEventTooltip() {
+    EventTrigger.triggerEvent(event: Event.clicou_em_tooltip, parameters: {'mensagem': message});
   }
 }
