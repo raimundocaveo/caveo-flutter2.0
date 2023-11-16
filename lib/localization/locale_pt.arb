@@ -106,6 +106,7 @@
   "defaultPatientLabel": "Paciente",
   "defaultPriceLabel": "Valor",
   "defaultDatePickerHint": "Confirme a data",
+  "defaultEmptyLabel" : "Vazio",
   "signInEmptyEmailInputError": "Informe um e-mail",
   "signInInvalidEmailInputError": "E-mail inválido",
   "signInEmptyPasswordInputError": "Informe uma senha",
@@ -619,6 +620,19 @@
       "amount": {}
     }
   },
+
+  "invoiceAddressLabel" : "Qual o local de prestação do serviço?",
+  "invoiceAddressServiceLocationLabel" : "Caso o local de prestação de serviço seja diferente do local padrão do hospital/paciente, altere para o local correto.",
+  "invoiceAddressCurrentLocationLabel" : "Local atual",
+  "invoiceAddressAddNewLocationLabel" : "Adicionar novo local",
+  "invoiceAddressNextInputTitle" : "Continuar",
+  "invoiceAddressLocalTitle" : "Emitir Nota Fiscal",
+
+  "invoiceAddressSearchTitle" : "Emitir Nota Fiscal",
+  "invoiceAddressSearchStateSelectionLabel" : "Selecionar estado",
+  "invoiceAddressSearchCitySelectionLabel" : "Selecione o munícipio",
+  "invoiceAddressSearchInputTitle" : "Pesquisar",
+  "invoiceAddressSearchListOfCitiesLabel" : "Lista de cidades",
 
   "selectBankTitle": "Selecione o Banco",
   "selectBankSearchBankLabel": "Pesquise por um banco na lista abaixo",

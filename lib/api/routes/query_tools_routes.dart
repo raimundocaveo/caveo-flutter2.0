@@ -3,7 +3,7 @@ import '../setup/endpoint.dart';
 
 abstract class QueryToolsRoutesProtocol {
   void getAddress({required String zipCode, Success? success, Failure? failure});
-  void getState({required String uf, Success? success, Failure? failure});
+  void getStates({Success? success, Failure? failure});
   void getCity({required String city, required String uf, Success? success, Failure? failure});
   void getCompanyData({required String cnpj, Success? success, Failure? failure});
 }
@@ -34,11 +34,11 @@ class QueryToolsRoutes extends QueryToolsRoutesProtocol {
   }
 
   @override
-  void getState({required String uf, Success? success, Failure? failure}) {
+  void getStates({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       version: 'v3',
       path: '/estados',
-      queryParameters: {'search': uf},
+      queryParameters: {'search': ''},
       method: Method.get,
     );
 

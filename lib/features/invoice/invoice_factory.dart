@@ -5,6 +5,7 @@ import '../../api/routes/client_routes.dart';
 import '../../api/routes/enterprise_routes.dart';
 import '../../api/routes/invoices_routes.dart';
 import '../../api/routes/profile_routes.dart';
+import '../../api/routes/query_tools_routes.dart';
 import '../../api/routes/services_routes.dart';
 import '../../models/date_range.dart';
 import '../../models/editable_form_arguments.dart';
@@ -16,6 +17,10 @@ import '../menu/use_cases/stop_billing_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import 'billing_date/invoice_date_view_controller.dart';
 import 'billing_date/invoice_date_view_model.dart';
+import 'invoice_address/invoice_address_view_controller.dart';
+import 'invoice_address/invoice_address_view_model.dart';
+import 'invoice_address_search/invoice_address_search_view_controller.dart';
+import 'invoice_address_search/invoice_address_search_view_model.dart';
 import 'invoice_amount/invoice_amount_view_controller.dart';
 import 'invoice_amount/invoice_amount_view_model.dart';
 import 'invoice_description/invoice_description_view_controller.dart';
@@ -30,10 +35,13 @@ import 'service_listing/service_listing_view_controller.dart';
 import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/create_invoice_use_case.dart';
 import 'use_cases/delete_invoice_use_case.dart';
+import 'use_cases/get_city_by_state_use_case.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';
 import 'use_cases/get_invoices_use_case.dart';
 import 'use_cases/get_recent_invoices_use_case.dart';
 import 'use_cases/get_services_use_case.dart';
+import 'use_cases/get_state_use_case.dart';
+import 'use_cases/get_states_use_case.dart';
 
 class InvoiceFactory {
   static const String invoiceListRoute = '/invoice_list';
@@ -42,6 +50,8 @@ class InvoiceFactory {
   static const String invoiceDescriptionRoute = '/invoice_desciption';
   static const String invoiceDetailsRoute = '/invoice_details';
   static const String monthlyInvoicesRoute = '/monthly_invoices';
+  static const String invoiceAddressRoute = '/invoice_address';
+  static const String invoiceAddressSearchRoute = '/invoice_address_search';
 
   static StatefulWidget selectBillingDate({required EditableFormArgument<Invoice> argumentsInvoiceDate}) {
     final viewModel = InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
@@ -132,5 +142,37 @@ class InvoiceFactory {
     );
 
     return InvoiceDetailsViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+  }
+
+  static StatefulWidget invoiceAddress({required Invoice invoice}) {
+    final l10n = Localize.instance.l10n;
+    final queryToolsRoutes = QueryToolsRoutes();
+    final getStateUseCase = GetStateUseCase(routes: queryToolsRoutes);
+    final getCityByStateUseCase = GetCityByStateUseCase(routes: queryToolsRoutes);
+
+    final viewModel = InvoiceAddressViewModel(
+      l10n: l10n,
+      invoice: invoice,
+      getStateUseCase: getStateUseCase,
+      getCityByStateUseCase: getCityByStateUseCase,
+    );
+
+    return InvoiceAddressViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+  }
+
+  static StatefulWidget invoiceAddressSearch({required Invoice invoice}) {
+    final l10n = Localize.instance.l10n;
+    final queryToolsRoutes = QueryToolsRoutes();
+    final getStatesUseCase = GetStatesUseCase(routes: queryToolsRoutes);
+    final getCityByStateUseCase = GetCityByStateUseCase(routes: queryToolsRoutes);
+
+    final viewModel = InvoiceAddressSearchViewModel(
+      l10n: l10n,
+      invoice: invoice,
+      getStatesUseCase: getStatesUseCase,
+      getCityByStateUseCase: getCityByStateUseCase,
+    );
+
+    return InvoiceAddressSearchViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }
