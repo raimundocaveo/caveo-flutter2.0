@@ -12,7 +12,7 @@ class ForceUpdateRoutes extends ForceUpdateRoutesProtocol {
   void getMinimumVersion({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/force-update',
     );
 

@@ -23,7 +23,7 @@ class BankDataRoutes extends BankDataRoutesProtocol {
   void getBankData({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/dados-bancarios/omie-cash',
     );
 
@@ -38,7 +38,7 @@ class BankDataRoutes extends BankDataRoutesProtocol {
   }) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/dados-bancarios/',
     );
 
@@ -49,7 +49,7 @@ class BankDataRoutes extends BankDataRoutesProtocol {
   void updateBankData({required BankData bankData, required int id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.put,
-      version: 'v2',
+      version: 'v3',
       path: '/dados-bancarios/$id',
       data: bankData.toMap(),
     );
@@ -61,7 +61,7 @@ class BankDataRoutes extends BankDataRoutesProtocol {
   void saveBankData({required BankData bankData, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
-      version: 'v2',
+      version: 'v3',
       path: '/dados-bancarios',
       data: bankData.toMap(),
     );
@@ -73,7 +73,7 @@ class BankDataRoutes extends BankDataRoutesProtocol {
   void getAllBanks({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/ferramentas/agencias-bancarias',
     );
 
