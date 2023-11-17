@@ -18,16 +18,16 @@ class CityItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 60,
-      margin: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.black.withOpacity(0.122)),
-      ),
-      child: InkWell(
-        onTap: viewModel.didTapCity,
+    return GestureDetector(
+      onTap: viewModel.didTapCity,
+      child: Container(
+        height: 60,
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppColors.black.withOpacity(0.122)),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: Row(

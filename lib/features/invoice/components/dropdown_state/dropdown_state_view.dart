@@ -7,7 +7,7 @@ abstract class DropdownStateViewModelProtocol {
   String get initialValue;
   List<String> get statesNames;
 
-  void updateState(String? state);
+  void updateState(String? name);
 }
 
 class DropdownStateView extends StatelessWidget {

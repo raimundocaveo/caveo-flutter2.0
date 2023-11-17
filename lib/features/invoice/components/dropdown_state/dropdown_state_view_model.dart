@@ -1,3 +1,4 @@
+import '../../../../support/utils/constants.dart';
 import '../../models/state.dart';
 import 'dropdown_state_view.dart';
 
@@ -16,14 +17,16 @@ class DropdownStateViewModel extends DropdownStateViewModelProtocol {
   });
 
   @override
-  String get initialValue => states.elementAt(23).name;
+  String get initialValue {
+    return states.elementAt(Constants.saoPauloPositionList).name;
+  }
 
   @override
   List<String> get statesNames => states.map((state) => state.name).toList();
 
   @override
-  void updateState(String? state) {
-    _state = states.firstWhere((element) => element.name == state);
+  void updateState(String? name) {
+    _state = states.firstWhere((element) => element.name == name);
     delegate.updateDropdownState(_state);
   }
 }

@@ -196,6 +196,8 @@ class Constants {
   static const particularService = 'Particular';
   static const dutyService = 'Plantão';
 
+  static const saoPauloPositionList = 23;
+
   //KEYS
   static Key? get debugUniqueKey => kDebugMode ? UniqueKey() : null;
   static const String switchWidgetKey = 'switch';

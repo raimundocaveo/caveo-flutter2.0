@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/invoice.dart';
-import '../../../support/components/custom_snack_bar.dart';
+import '../../../support/components/custom_error_snack_bar.dart';
 import '../../../support/extensions/snack_bar_extension.dart';
+import '../../../support/utils/localize.dart';
 import '../invoice_factory.dart';
 import 'invoice_address_search_view.dart';
 
@@ -24,6 +25,8 @@ class InvoiceAddressSearchViewController extends StatefulWidget {
 }
 
 class _InvoiceAddressSearchViewControllerState extends State<InvoiceAddressSearchViewController> {
+  final l10n = Localize.instance.l10n;
+
   @override
   void initState() {
     super.initState();
@@ -42,11 +45,13 @@ class _InvoiceAddressSearchViewControllerState extends State<InvoiceAddressSearc
     };
 
     widget.viewModel.onFailureGetCities = () {
-      showSnackBar(const CustomSnackBar(text: 'Falha ao obter cidades'));
+      showSnackBar(CustomErrorSnackBar(text: l10n.invoiceAddressFailedCitiesLabel));
+      Navigator.pop(context);
     };
 
     widget.viewModel.onFailureGetStates = () {
-      showSnackBar(const CustomSnackBar(text: 'Falha ao obter estados'));
+      showSnackBar(CustomErrorSnackBar(text: l10n.invoiceAddressFailedStatesLabel));
+      Navigator.pop(context);
     };
   }
 }

@@ -35,7 +35,7 @@ class _InvoiceAddressViewControllerState extends State<InvoiceAddressViewControl
 
   void _bind() {
     widget.viewModel.onFailureInvoiceAddress = (invoice) {
-      Navigator.pushNamed(context, InvoiceFactory.invoiceAddressSearchRoute, arguments: invoice);
+      Navigator.pushReplacementNamed(context, InvoiceFactory.invoiceAddressSearchRoute, arguments: invoice);
     };
 
     widget.viewModel.onTapNextStep = (invoice) {

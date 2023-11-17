@@ -1,6 +1,7 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/invoice.dart';
+import '../../../support/utils/constants.dart';
 import '../components/city_item/city_item_view.dart';
 import '../components/city_item/city_item_view_model.dart';
 import '../components/dropdown_state/dropdown_state_view.dart';
@@ -71,13 +72,15 @@ class InvoiceAddressSearchViewModel extends InvoiceAddressSearchProtocol
     _setLoading(true);
     getStatesUseCase.execute(
       success: (states) {
-        _states.clear();
+        if (_states.isNotEmpty) _states.clear();
         _states.addAll(states);
-        _state = states.elementAt(23);
+        _state = states.elementAt(Constants.saoPauloPositionList);
 
         _setLoading(false);
       },
-      failure: (_) => onFailureGetStates?.call(),
+      failure: (_) {
+        onFailureGetStates?.call();
+      },
     );
   }
 
@@ -86,11 +89,13 @@ class InvoiceAddressSearchViewModel extends InvoiceAddressSearchProtocol
       city: _city,
       uf: '${_state?.id}',
       success: (cities) {
-        _cities.clear();
+        if (_cities.isNotEmpty) _cities.clear();
         _cities.addAll(cities);
         notifyListeners();
       },
-      failure: (_) => onFailureGetCities?.call(),
+      failure: (_) {
+        onFailureGetCities?.call();
+      },
     );
   }
 

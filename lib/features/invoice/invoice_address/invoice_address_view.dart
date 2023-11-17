@@ -32,101 +32,100 @@ class InvoiceAddressView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      title: l10n.invoiceAddressSearchTitle,
+      title: l10n.defaultIssueInvoice,
       body: DefaultScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: AnimatedBuilder(
-              animation: viewModel,
-              builder: (_, __) {
-                if (viewModel.isLoading) return const LoadingPlaceholder();
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 32),
-                      child: Text(
-                        l10n.invoiceAddressLabel,
-                        style: AppFonts.golosTextSemiBold(16, AppColors.black),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: AnimatedBuilder(
+          animation: viewModel,
+          builder: (_, __) {
+            if (viewModel.isLoading) return const LoadingPlaceholder();
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 32),
+                Text(
+                  l10n.invoiceAddressLabel,
+                  style: AppFonts.golosTextSemiBold(16, AppColors.black),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    l10n.invoiceAddressServiceLocationLabel,
+                    style: AppFonts.golosTextRegular(14, AppColors.grey),
+                  ),
+                ),
+                const SizedBox(height: 32),
+                AddressRadioButton(
+                  onTap: viewModel.didTapRadioButton,
+                  radioGroup: viewModel.radioState,
+                  radioValue: AddressMode.current,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        viewModel.clientCity,
+                        style: AppFonts.golosTextMedium(14, AppColors.black),
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Text(
-                        l10n.invoiceAddressServiceLocationLabel,
-                        style: AppFonts.golosTextRegular(14, AppColors.grey),
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.invoiceAddressCurrentLocationLabel,
+                        style: AppFonts.golosTextRegular(13, AppColors.grey),
                       ),
-                    ),
-                    const SizedBox(height: 30),
-                    AddressRadioButton(
-                      onTap: viewModel.didTapRadioButton,
-                      radioGroup: viewModel.radioState,
-                      radioValue: AddressMode.current,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            viewModel.clientCity,
-                            style: AppFonts.golosTextMedium(14, AppColors.black),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                AddressRadioButton(
+                  onTap: viewModel.didTapRadioButton,
+                  radioGroup: viewModel.radioState,
+                  radioValue: AddressMode.selection,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: AppColors.blueHight.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: const Center(
+                          child: Icon(
+                            FontAwesomeIcons.plus,
+                            color: AppColors.blueHight,
+                            size: 16,
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            l10n.invoiceAddressCurrentLocationLabel,
-                            style: AppFonts.golosTextRegular(13, AppColors.grey),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 24),
-                    AddressRadioButton(
-                      onTap: viewModel.didTapRadioButton,
-                      radioGroup: viewModel.radioState,
-                      radioValue: AddressMode.selection,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: 36,
-                            height: 36,
-                            decoration: BoxDecoration(
-                              color: AppColors.blueHight.withOpacity(0.05),
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: const Center(
-                                child: Icon(
-                              FontAwesomeIcons.plus,
-                              color: AppColors.blueHight,
-                              size: 16,
-                            )),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(
-                              l10n.invoiceAddressAddNewLocationLabel,
-                              style: AppFonts.golosTextMedium(14, AppColors.black),
-                            ),
-                          ),
-                        ],
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          l10n.invoiceAddressAddNewLocationLabel,
+                          style: AppFonts.golosTextMedium(14, AppColors.black),
+                        ),
                       ),
-                    ),
-                    const Spacer(),
-                    SafeArea(
-                      child: AnimatedBuilder(
-                        animation: viewModel,
-                        builder: (_, __) {
-                          return RoundedButton(
-                            flatBorderColor: AppColors.green,
-                            disabled: viewModel.isButtonDisabled,
-                            onPressed: viewModel.didTapNextStep,
-                            label: l10n.invoiceAddressNextInputTitle,
-                          );
-                        },
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                  ],
-                );
-              }),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+                SafeArea(
+                  child: AnimatedBuilder(
+                    animation: viewModel,
+                    builder: (_, __) {
+                      return RoundedButton(
+                        flatBorderColor: AppColors.green,
+                        disabled: viewModel.isButtonDisabled,
+                        onPressed: viewModel.didTapNextStep,
+                        label: l10n.invoiceAddressNextInputTitle,
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 20),
+              ],
+            );
+          },
         ),
       ),
     );
