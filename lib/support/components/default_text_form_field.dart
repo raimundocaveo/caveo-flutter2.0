@@ -15,9 +15,10 @@ class DefaultTextFormField extends StatelessWidget {
   final Function(String) onChange;
   final TextInputType? keyboardType;
   final bool fillSpace;
+
   const DefaultTextFormField({
     super.key,
-    required this.initialText,
+    this.initialText,
     required this.hintText,
     required this.onChange,
     this.errorText,
@@ -53,7 +54,7 @@ class DefaultTextFormField extends StatelessWidget {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(28),
-              borderSide: const BorderSide(color: AppColors.blue),
+              borderSide: const BorderSide(color: AppColors.blueHight),
             ),
           ),
         ),
