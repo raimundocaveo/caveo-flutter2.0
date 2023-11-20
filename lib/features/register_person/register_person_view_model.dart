@@ -20,9 +20,9 @@ class RegisterPersonViewModel extends RegisterPersonProtocol implements AddressF
   String _street = '';
 
   String? _cityErrorText;
-  String? _neighborhoodErrorText;
   String? _streetErrorText;
   String? _stateErrorText;
+  String? _neighborhoodErrorText;
 
   String _addressNumber = '';
   String _addressComplement = '';
@@ -237,11 +237,10 @@ class RegisterPersonViewModel extends RegisterPersonProtocol implements AddressF
       zipCode: _zipCode,
       success: (zipCode) {
         _uf = zipCode.uf;
-        _city = zipCode.localName;
-        _neighborhood = zipCode.neighborhood;
-        _street = zipCode.streetName;
-
         _addressConsult = zipCode;
+        _city = zipCode.localName;
+        _street = zipCode.streetName;
+        _neighborhood = zipCode.neighborhood;
 
         _changeLoadingStatus(false);
         _nextStep();
@@ -296,18 +295,18 @@ class RegisterPersonViewModel extends RegisterPersonProtocol implements AddressF
   }
 
   bool get _isValidAddress {
-    _neighborhoodErrorText = _neighborhood.isEmpty ? 'Informe um bairro' : null;
-    _cityErrorText = _city.isEmpty ? 'Informe uma cidade' : null;
-    _streetErrorText = _street.isEmpty ? 'Informe um logradoura' : null;
-    _stateErrorText = _uf.isEmpty || _uf == 'UF' ? 'Informe um estado' : null;
+    _cityErrorText = _city.isEmpty ? l10n.invoiceAddressInformCityInputError : null;
+    _streetErrorText = _street.isEmpty ? l10n.invoiceAddressInformPlaceInputError : null;
+    _stateErrorText = _uf.isEmpty || _uf == 'UF' ? l10n.invoiceAddressInformStateInputError : null;
+    _neighborhoodErrorText = _neighborhood.isEmpty ? l10n.invoiceAddressInformNeighborhoodInputError : null;
 
     notifyListeners();
 
     final errorTexts = [
-      _neighborhoodErrorText ?? '',
       _cityErrorText ?? '',
-      _streetErrorText ?? '',
       _stateErrorText ?? '',
+      _streetErrorText ?? '',
+      _neighborhoodErrorText ?? '',
     ].join();
 
     return errorTexts.isEmpty;

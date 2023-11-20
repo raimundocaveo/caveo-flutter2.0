@@ -634,10 +634,19 @@
   "invoiceAddressSearchCitySelectionLabel" : "Selecione o município",
   "invoiceAddressSearchInputTitle" : "Pesquisar",
   "invoiceAddressSearchListOfCitiesLabel" : "Lista de cidades",
-  "invoiceAddressSearchInputTitle" : "Pesquisar",
   "invoiceAddressFailedCitiesLabel" : "Falha ao obter cidades",
   "invoiceAddressFailedStatesLabel" : "Falha ao obter estados",
-  "invoiceAddressFailedStatesLabel" : "Falha ao obter estados",
+  "invoiceAddressInformCityInputError" : "Informe uma cidade",
+  "invoiceAddressInformPlaceInputError" : "Informe um logradouro",
+  "invoiceAddressInformStateInputError" : "Informe um estado",
+  "invoiceAddressInformNeighborhoodInputError" : "Informe um bairro",
+  
+  "addressFormViewDataAddressLabel" : "Dados do endereço",
+  "addressFormViewNeighborhoodInputHint" : "Bairro",
+  "addressFormViewCityInputHint" : "Cidade",
+  "addressFormViewStateInputHint" : "Estado",
+  "addressFormViewStreetInputHint" : "Logradouro",
+
   "invoiceAddressSearchInformLocalLabel" : "Informe o local que prestou o serviço.",
 
   "selectBankTitle": "Selecione o Banco",

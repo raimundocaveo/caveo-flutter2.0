@@ -3,7 +3,7 @@ import 'address_form_view.dart';
 
 abstract class AddressFormViewModelDelegate {
   void updateCity(String? city);
-  void updateNeighborhood(String? state);
+  void updateNeighborhood(String? neighborhood);
   void updateStreet(String? street);
   void updateState(String? state);
 }
