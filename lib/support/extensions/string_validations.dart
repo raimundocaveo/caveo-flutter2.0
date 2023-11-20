@@ -28,7 +28,7 @@ extension StringValidations on String {
   }
 
   String get removeSpecialCharacters {
-    return replaceAll(RegExp(r'[^\d]+'), '');
+    return replaceAll(RegExp(r'[^A-Za-z0-9]'), '');
   }
 
   bool get isValidCpf {
