@@ -14,7 +14,7 @@ class ProfileRoutes extends ProfileRoutesProtocol {
   @override
   void getProfile({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      version: 'v2',
+      version: 'v3',
       path: '/auth/myself',
       method: Method.get,
     );
@@ -25,7 +25,7 @@ class ProfileRoutes extends ProfileRoutesProtocol {
   @override
   void updateDataUser({required String crm, required String phone, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      version: 'v2',
+      version: 'v3',
       path: '/auth/update',
       method: Method.put,
       data: {'crm': crm, 'phone': phone},
@@ -37,8 +37,8 @@ class ProfileRoutes extends ProfileRoutesProtocol {
   @override
   void signIn({required SignInRequest signInRequest, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      version: 'v2',
-      path: '/auth/temp-login',
+      version: 'v3',
+      path: '/auth/login',
       method: Method.post,
       data: signInRequest.toMap(),
     );

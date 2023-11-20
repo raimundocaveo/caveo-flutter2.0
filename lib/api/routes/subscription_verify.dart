@@ -12,7 +12,7 @@ class SubscriptionVerifyRoutes extends SubscriptionVerifyRoutesProtocol {
   @override
   void getSubscription({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      version: 'v2',
+      version: 'v3',
       path: '/auth/verificar-assinatura',
       method: Method.get,
     );
@@ -23,7 +23,7 @@ class SubscriptionVerifyRoutes extends SubscriptionVerifyRoutesProtocol {
   @override
   void getInformation({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      version: 'v2',
+      version: 'v3',
       path: '/app-informacoes',
       method: Method.get,
     );

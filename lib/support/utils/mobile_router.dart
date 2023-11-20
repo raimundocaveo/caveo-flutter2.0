@@ -192,6 +192,16 @@ class MobileRouter {
 
       return InvoiceFactory.invoiceDetails(invoice: invoice);
     },
+    InvoiceFactory.invoiceAddressRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceAddress(invoice: invoice);
+    },
+    InvoiceFactory.invoiceAddressSearchRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceAddressSearch(invoice: invoice);
+    },
 
     InvoiceFactory.monthlyInvoicesRoute: (context) {
       final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
