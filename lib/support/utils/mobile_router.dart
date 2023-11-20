@@ -50,6 +50,8 @@ class MobileRouter {
 
   static const String initialRoute = SplashFactory.route;
 
+  static final removeAllPredicate = ((Route route) => false);
+
   static final Map<String, WidgetBuilder> routes = {
     //SPLASH
     SplashFactory.route: (_) => SplashFactory.splash(),

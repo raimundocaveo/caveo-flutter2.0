@@ -7,6 +7,7 @@ import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../../home/home_factory.dart';
 import '../billing_date/invoice_date_view_controller.dart';
 import '../invoice_factory.dart';
 import 'invoice_details_view.dart';
@@ -65,7 +66,11 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
       ScaffoldMessenger.of(context).showSnackBar(
         ToastAlerts.successMessage(message: l10n.alertInvoiceDetatilsSuccessBillingMessage),
       );
-      Navigator.popUntil(context, ModalRoute.withName(InvoiceFactory.invoiceListRoute));
+
+      Navigator.of(context).popUntil((route) {
+        final routeName = route.settings.name;
+        return routeName == InvoiceFactory.invoiceListRoute || routeName == HomeFactory.route;
+      });
     };
 
     widget.viewModel.onSuccessCancelInvoice = () {
@@ -126,6 +131,7 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
         widget.viewModel.onRefresh();
       });
     };
+
     widget.viewModel.onTapBillingDate = (invoice) {
       final arguments = EditableFormArgument(value: invoice, isEditable: true);
       Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: arguments).then((_) {
