@@ -33,8 +33,8 @@ class AddressFormView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return SingleChildScrollView(
-      child: AnimatedBuilder(
-        animation: viewModel,
+      child: ListenableBuilder(
+        listenable: viewModel,
         builder: (_, __) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -46,7 +46,7 @@ class AddressFormView extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               SizedBox(
-                height: 130,
+                height: 132,
                 child: DefaultTextFormField(
                   initialValue: viewModel.neighborhood,
                   onChange: viewModel.updateNeighborhood,
@@ -55,7 +55,7 @@ class AddressFormView extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                height: 130,
+                height: 132,
                 child: DefaultTextFormField(
                   initialValue: viewModel.city,
                   onChange: viewModel.updateCity,
@@ -70,7 +70,7 @@ class AddressFormView extends StatelessWidget {
                 items: BrazilianStates.getStateAcronyms(),
               ),
               SizedBox(
-                height: 130,
+                height: 132,
                 child: DefaultTextFormField(
                   initialValue: viewModel.street,
                   onChange: viewModel.updateStreet,
