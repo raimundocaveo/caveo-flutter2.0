@@ -8,6 +8,7 @@ import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
 import '../../support/utils/localize.dart';
 import '../../support/utils/mask_formatters.dart';
+import 'address_form/address_form_view.dart';
 
 abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   bool get hasSecondaryEmail;
@@ -17,7 +18,6 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   String? get cpf;
   double get progress;
   String? get zipCode;
-  String? get address;
   String? get addressNumber;
   String? get addressComplement;
   String? get clientName;
@@ -26,9 +26,10 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
   bool get isFinalStep;
   bool get isLoading;
 
+  AddressFormViewModelProtocol get addressFormViewModel;
+
   void updateCpf(String cpf);
   void updateZipCode(String zipCode);
-  void updateAddress(String address);
   void updateAddressNumber(String addressNumber);
   void updateAddressComplement(String addressComplement);
   void updateClientName(String clientName);
@@ -90,14 +91,7 @@ class RegisterPersonView extends StatelessWidget {
                           inputFormaters: [MaskFormatters.zipCodeMask],
                           keyboardType: TextInputType.number,
                         ),
-                        DefaultTextFormField(
-                          onChange: viewModel.updateAddress,
-                          maxLength: 60,
-                          errorText: viewModel.errorTextField,
-                          initialText: l10n.registerPersonCompleteInfoAddressInputTitle,
-                          initialValue: viewModel.address,
-                          hintText: l10n.registerPersonAddressInputHint,
-                        ),
+                        AddressFormView(viewModel: viewModel.addressFormViewModel),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddressNumber,
                           maxLength: 10,
