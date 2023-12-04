@@ -18,13 +18,18 @@ class SplashViewModel extends SplashProtocol {
   void verifyIfHasSession(BuildContext context) {
     Timer(const Duration(milliseconds: 1500), () {
       sessionManager.verifySession().whenComplete(() {
-        if (sessionManager.hasSession) {
-          onHasSession?.call();
-        } else {
-          _verifyIfIsFirstAccess(context);
-        }
-
-        ForceUpdate.instance.verifyVersion();
+        ForceUpdate.instance.verifyVersion(
+          success: () {
+            if (sessionManager.hasSession) {
+              onHasSession?.call();
+            } else {
+              _verifyIfIsFirstAccess(context);
+            }
+          },
+          failure: () {
+            // TODO : Navegar para tela de falha em conexão
+          },
+        );
       });
     });
   }

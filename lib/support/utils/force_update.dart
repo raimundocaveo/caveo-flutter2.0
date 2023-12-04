@@ -7,7 +7,7 @@ import '../../models/minimum_version.dart';
 import 'mobile_router.dart';
 
 abstract class ForceUpdateProtocol {
-  void verifyVersion();
+  void verifyVersion({required void Function()? success, required void Function()? failure});
 }
 
 class ForceUpdate extends ForceUpdateProtocol {
@@ -16,18 +16,23 @@ class ForceUpdate extends ForceUpdateProtocol {
   ForceUpdate._();
 
   @override
-  void verifyVersion() {
+  void verifyVersion({required void Function()? success, required void Function()? failure}) {
     final ForceUpdateRoutesProtocol routes = ForceUpdateRoutes();
     final GetMinimumVersionUseCaseProtocol getMinimumVersion = GetMinimumVersionUseCase(routes: routes);
 
     PackageInfo.fromPlatform().then((currentVersion) {
       getMinimumVersion.execute(
         success: (minimumVersion) {
-          if (_isValidVersion(minimumVersion, currentVersion)) return;
+          if (_isValidVersion(minimumVersion, currentVersion)) {
+            success?.call();
+            return;
+          }
 
           MobileRouter.forceUpdate(isRequiredVersion: true);
         },
-        failure: (serverError) {},
+        failure: (_) {
+          failure?.call();
+        },
       );
     });
   }
