@@ -62,12 +62,12 @@ class InvoiceAddressView extends StatelessWidget {
                   radioValue: AddressMode.current,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         viewModel.clientCity,
                         style: AppFonts.golosTextMedium(14, AppColors.black),
                       ),
-                      const SizedBox(height: 4),
                       Text(
                         l10n.invoiceAddressCurrentLocationLabel,
                         style: AppFonts.golosTextRegular(13, AppColors.grey),

@@ -6,6 +6,11 @@ import 'application_colors.dart';
 
 class ApplicationThemes {
   static final theme = ThemeData(
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        splashFactory: NoSplash.splashFactory,
+      ),
+    ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         fixedSize: const Size.fromHeight(50),
@@ -34,7 +39,10 @@ class ApplicationThemes {
       backgroundColor: ApplicationColors.white,
       titleTextStyle: AppFonts.golosTextMedium(18, AppColors.white),
     ),
-    floatingActionButtonTheme: const FloatingActionButtonThemeData(elevation: 5),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      elevation: 5,
+      shape: CircleBorder(),
+    ),
     colorScheme: ColorScheme.fromSwatch()
         .copyWith(background: ApplicationColors.white)
         .copyWith(error: ApplicationColors.lightRed),

@@ -633,7 +633,7 @@
   "invoiceAddressSearchStateSelectionLabel" : "Selecionar estado",
   "invoiceAddressSearchCitySelectionLabel" : "Selecione o município",
   "invoiceAddressSearchInputTitle" : "Pesquisar",
-  "invoiceAddressSearchListOfCitiesLabel" : "Lista de cidades",
+  "invoiceAddressSearchListOfCitiesLabel" : "Lista de municípios",
   "invoiceAddressFailedCitiesLabel" : "Falha ao obter cidades",
   "invoiceAddressFailedStatesLabel" : "Falha ao obter estados",
   "invoiceAddressInformCityInputError" : "Informe uma cidade",

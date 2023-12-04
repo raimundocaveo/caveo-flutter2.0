@@ -37,42 +37,40 @@ class InvoiceAddressSearchView extends StatelessWidget {
           builder: (_, __) {
             if (viewModel.isLoading) return const LoadingPlaceholder();
 
-            return Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 32),
-                  Text(
-                    l10n.invoiceAddressSearchInformLocalLabel,
-                    style: AppFonts.golosTextSemiBold(16, AppColors.black),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 32),
+                Text(
+                  l10n.invoiceAddressSearchInformLocalLabel,
+                  style: AppFonts.golosTextSemiBold(16, AppColors.black),
+                ),
+                const SizedBox(height: 32),
+                Text(
+                  l10n.invoiceAddressSearchStateSelectionLabel,
+                  style: AppFonts.golosTextSemiBold(16, AppColors.black),
+                ),
+                const SizedBox(height: 20),
+                DropdownStateView(viewModel: viewModel.dropdownStateViewModel),
+                const SizedBox(height: 24),
+                Text(
+                  l10n.invoiceAddressSearchCitySelectionLabel,
+                  style: AppFonts.golosTextSemiBold(16, AppColors.black),
+                ),
+                const SizedBox(height: 20),
+                SearchTextInput(
+                  onChanged: viewModel.updateCity,
+                  hintText: l10n.invoiceAddressSearchInputTitle,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 20, bottom: 12),
+                  child: Text(
+                    l10n.invoiceAddressSearchListOfCitiesLabel,
+                    style: AppFonts.golosTextMedium(16, AppColors.grey),
                   ),
-                  const SizedBox(height: 32),
-                  Text(
-                    l10n.invoiceAddressSearchStateSelectionLabel,
-                    style: AppFonts.golosTextSemiBold(16, AppColors.black),
-                  ),
-                  const SizedBox(height: 28),
-                  DropdownStateView(viewModel: viewModel.dropdownStateViewModel),
-                  const SizedBox(height: 24),
-                  Text(
-                    l10n.invoiceAddressSearchCitySelectionLabel,
-                    style: AppFonts.golosTextSemiBold(16, AppColors.black),
-                  ),
-                  const SizedBox(height: 28),
-                  SearchTextInput(
-                    onChanged: viewModel.updateCity,
-                    hintText: l10n.invoiceAddressSearchInputTitle,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 32, bottom: 12),
-                    child: Text(
-                      l10n.invoiceAddressSearchListOfCitiesLabel,
-                      style: AppFonts.golosTextMedium(16, AppColors.grey),
-                    ),
-                  ),
-                  ..._selectListViewWidget(),
-                ],
-              ),
+                ),
+                ..._selectListViewWidget(),
+              ],
             );
           },
         ),
