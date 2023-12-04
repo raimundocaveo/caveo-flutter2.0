@@ -39,17 +39,19 @@ class DocumentPicker extends DocumentPickerProtocol {
   }
 
   @override
-  void getLocalFiles({Success? success, Failure? failure}) {
-    FilePicker.platform
-        .pickFiles(
-      allowedExtensions: FileExtensionsSupported.listOfExtensions,
-      type: FileType.custom,
-    )
-        .then((value) {
-      if (value != null) {
-        final file = File(value.files.single.path ?? '');
+  Future<void> getLocalFiles({Success? success, Failure? failure}) async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        allowedExtensions: FileExtensionsSupported.listOfExtensions,
+        type: FileType.custom,
+      );
+
+      if (result != null) {
+        final file = File(result.files.single.path ?? '');
         success?.call(file);
       }
-    });
+    } catch (error) {
+      failure?.call(error.toString());
+    }
   }
 }
