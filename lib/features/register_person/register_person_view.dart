@@ -46,7 +46,9 @@ abstract class RegisterPersonViewModelProtocol with ChangeNotifier {
 class RegisterPersonView extends StatelessWidget {
   final RegisterPersonViewModelProtocol viewModel;
   final l10n = Localize.instance.l10n;
+
   RegisterPersonView({super.key, required this.viewModel});
+
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(

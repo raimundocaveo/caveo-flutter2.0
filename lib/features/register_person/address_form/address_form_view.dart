@@ -44,39 +44,31 @@ class AddressFormView extends StatelessWidget {
                 l10n.addressFormViewDataAddressLabel,
                 style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
               ),
-              const SizedBox(height: 24),
-              SizedBox(
-                height: 132,
-                child: DefaultTextFormField(
-                  initialValue: viewModel.neighborhood,
-                  onChange: viewModel.updateNeighborhood,
-                  errorText: viewModel.neighborhoodErrorText,
-                  hintText: l10n.addressFormViewNeighborhoodInputHint,
-                ),
+              const SizedBox(height: 8),
+              DefaultTextFormField(
+                initialValue: viewModel.neighborhood,
+                onChange: viewModel.updateNeighborhood,
+                errorText: viewModel.neighborhoodErrorText,
+                hintText: l10n.addressFormViewNeighborhoodInputHint,
               ),
-              SizedBox(
-                height: 132,
-                child: DefaultTextFormField(
-                  initialValue: viewModel.city,
-                  onChange: viewModel.updateCity,
-                  errorText: viewModel.cityErrorText,
-                  hintText: l10n.addressFormViewCityInputHint,
-                ),
+              DefaultTextFormField(
+                initialValue: viewModel.city,
+                onChange: viewModel.updateCity,
+                errorText: viewModel.cityErrorText,
+                hintText: l10n.addressFormViewCityInputHint,
               ),
               DefaultDropdownField(
                 initialValue: viewModel.state,
                 onChanged: viewModel.updateState,
                 label: l10n.addressFormViewStateInputHint,
+                errorText: viewModel.stateErrorText,
                 items: BrazilianStates.getStateAcronyms(),
               ),
-              SizedBox(
-                height: 132,
-                child: DefaultTextFormField(
-                  initialValue: viewModel.street,
-                  onChange: viewModel.updateStreet,
-                  errorText: viewModel.streetErrorText,
-                  hintText: l10n.addressFormViewStreetInputHint,
-                ),
+              DefaultTextFormField(
+                initialValue: viewModel.street,
+                onChange: viewModel.updateStreet,
+                errorText: viewModel.streetErrorText,
+                hintText: l10n.addressFormViewStreetInputHint,
               ),
             ],
           );

@@ -57,11 +57,14 @@ class DefaultDropdownField extends StatelessWidget {
               );
             }).toList(),
           ),
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              errorText ?? '',
-              style: AppFonts.golosTextMedium(14, AppColors.red),
+          Visibility(
+            visible: errorText?.isNotEmpty ?? false,
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Text(
+                errorText ?? '',
+                style: AppFonts.golosTextMedium(14, AppColors.red),
+              ),
             ),
           )
         ],

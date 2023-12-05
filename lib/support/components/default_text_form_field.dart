@@ -49,8 +49,14 @@ class DefaultTextFormField extends StatelessWidget {
           keyboardType: keyboardType,
           decoration: InputDecoration(
             errorText: errorText,
+            contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(28),
+              borderSide: const BorderSide(color: AppColors.grey),
+            ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(28),
+              borderSide: const BorderSide(color: AppColors.lightGrey),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(28),
@@ -58,7 +64,6 @@ class DefaultTextFormField extends StatelessWidget {
             ),
           ),
         ),
-        fillSpace ? const Spacer() : const SizedBox.shrink(),
       ],
     );
   }
