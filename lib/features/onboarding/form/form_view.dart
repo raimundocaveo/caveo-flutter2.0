@@ -12,6 +12,7 @@ import '../components/custom_painter_progress_indicator.dart';
 import '../components/custom_painter_semi_circle.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/rounded_button.dart';
+import '../components/terms_of_use/terms_of_use_view.dart';
 import '../components/zip_code_item/zip_code_item_view.dart';
 
 abstract class FormViewModelProtocol with ChangeNotifier {
@@ -29,6 +30,7 @@ abstract class FormViewModelProtocol with ChangeNotifier {
   ZipCodeItemViewModelProtocol get zipCodeItemViewModel;
   AnswerInputViewModelProtocol get answerInputViewModel;
   DropdownItemViewModelProtocol get dropdownItemViewModel;
+  TermsOfUseViewModelProtocol get termsOfUseViewModel;
 
   void didTapNextFormStep();
   void didTapShowFullSizeImage();
@@ -57,6 +59,10 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
   Widget _bodyWidget(BuildContext context) {
     if (viewModel.kind.contains('banner')) {
       return _bannerWidget();
+    }
+
+    if (viewModel.kind == 'virtual_office_contract') {
+      return TermsOfUseView(viewModel: viewModel.termsOfUseViewModel);
     }
 
     return Scaffold(

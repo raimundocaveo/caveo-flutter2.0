@@ -6,6 +6,7 @@ abstract class ProfileRoutesProtocol {
   void getProfile({Success? success, Failure? failure});
   void signIn({required SignInRequest signInRequest, Success? success, Failure? failure});
   void updateDataUser({required String crm, required String phone, Success? success, Failure? failure});
+  void signDocument({required String label, Success? success, Failure? failure});
 }
 
 class ProfileRoutes extends ProfileRoutesProtocol {
@@ -41,6 +42,18 @@ class ProfileRoutes extends ProfileRoutesProtocol {
       path: '/auth/login',
       method: Method.post,
       data: signInRequest.toMap(),
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void signDocument({required String label, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      version: 'v3',
+      path: '/auth/sign-document',
+      method: Method.post,
+      //  data: signInRequest.toMap(),
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

@@ -18,6 +18,8 @@ import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/dropdown_item/dropdown_item_view_model.dart';
+import '../components/terms_of_use/terms_of_use_view.dart';
+import '../components/terms_of_use/terms_of_use_view_model.dart';
 import '../components/zip_code_item/zip_code_item_view.dart';
 import '../components/zip_code_item/zip_code_item_view_model.dart';
 import '../models/onboarding_form.dart';
@@ -25,10 +27,15 @@ import '../models/question_form.dart';
 import '../models/step_form.dart';
 import '../use_cases/save_file_use_case.dart';
 import '../use_cases/save_form_use_case.dart';
+import '../use_cases/sign_document_use_case.dart';
 import 'form_view_controller.dart';
 
 class FormViewModel extends FormProtocol
-    implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, ZipCodeItemViewModelDelegate {
+    implements
+        DropdownItemViewModelDelegate,
+        AnswerInputViewModelDelegate,
+        ZipCodeItemViewModelDelegate,
+        TermsOfUseViewModelDelegate {
   double? _progressCount;
   final _companyOpeningProgress = 0.03;
   final _accountTransactionProgress = 0.10;
@@ -65,6 +72,7 @@ class FormViewModel extends FormProtocol
   final SaveFormUseCaseProtocol saveFormUseCase;
   final SaveFileUseCaseProtocol saveFileUseCase;
   final DocumentPickerProtocol documentPicker;
+  final SignDocumentUseCaseProtocol signDocumentUseCase;
 
   final String _crmType = 'crm';
   final String _fileType = 'file';
@@ -81,6 +89,7 @@ class FormViewModel extends FormProtocol
     required this.documentPicker,
     required this.saveFileUseCase,
     required this.saveFormUseCase,
+    required this.signDocumentUseCase,
   });
 
   @override
@@ -541,7 +550,7 @@ class FormViewModel extends FormProtocol
       _progressCount = _companyOpeningProgress;
     } else {
       final progress = _currentStep.progress ?? _companyOpeningProgress.toString();
-      _progressCount = double.parse(progress);
+      _progressCount = double.tryParse(progress);
     }
   }
 
@@ -596,5 +605,25 @@ class FormViewModel extends FormProtocol
   @override
   void didTapShowFullSizeImage() {
     onTapFullSizeImage?.call(_currentStep.link ?? '');
+  }
+
+  @override
+  TermsOfUseViewModelProtocol get termsOfUseViewModel {
+    return TermsOfUseViewModel(
+      delegate: this,
+      stepForm: _currentStep,
+      signDocumentUseCase: signDocumentUseCase,
+    );
+  }
+
+  @override
+  void didTapAcceptTermsOfUse(bool? value) {
+    didTapAnwser(0);
+    didTapNextFormStep();
+  }
+
+  @override
+  void didTapPreviousTermsForm() {
+    didTapPreviousFormStep();
   }
 }
