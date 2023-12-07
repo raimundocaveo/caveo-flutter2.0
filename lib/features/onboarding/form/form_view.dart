@@ -69,6 +69,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
       key: const ValueKey('questions'),
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
+        surfaceTintColor: AppColors.transparent,
         leading: GestureDetector(
           onTap: viewModel.didTapPreviousFormStep,
           child: Container(
@@ -107,7 +108,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                       const SizedBox(height: 20),
                       _descriptionFieldWidget(),
                       _contentFormWidget(context),
-                      const SizedBox(height: 200),
+                      const SizedBox(height: 280),
                     ],
                   ),
                 ),

@@ -8,6 +8,7 @@ import '../../../models/zip_code_query_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/enums/brazilian_states.dart';
 import '../../../support/extensions/files_extension.dart';
+import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
@@ -474,6 +475,8 @@ class FormViewModel extends FormProtocol
   }
 
   void _changeCurrentFormStep() {
+    if (data.form.isNull()) return;
+
     _currentStep = data.form.firstWhere(_predicateSameQuestion);
     _currentStep.previous = _lastId;
     _lastId = _currentStep.id;

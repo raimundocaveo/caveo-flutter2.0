@@ -53,7 +53,7 @@ class ProfileRoutes extends ProfileRoutesProtocol {
       version: 'v3',
       path: '/auth/sign-document',
       method: Method.post,
-      //  data: signInRequest.toMap(),
+      data: {'type': label},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

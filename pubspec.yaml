@@ -36,7 +36,7 @@ dependencies:
   url_launcher: ^6.1.5
   share_plus: ^4.1.0
   image_picker: ^1.0.4
-  webview_flutter: ^3.0.4
+  webview_flutter: ^4.4.2
   mixpanel_flutter: ^1.6.0
   package_info_plus: ^4.1.0
   flutter_app_badger: ^1.4.0

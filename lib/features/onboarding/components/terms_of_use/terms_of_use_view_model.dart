@@ -40,7 +40,6 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
     _termsSelected = value ?? false;
 
     if (_termsSelected) {
-      _signDocument();
       _setDisabled(false);
     } else {
       _setDisabled(true);
@@ -72,9 +71,9 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
   @override
   void didTapConditions() {
     if (kDebugMode) {
-      LaunchUrl.launchInBrowser('https://admin.caveo.com.br${stepForm.link}');
-    } else {
       LaunchUrl.launchInBrowser('https://staging.caveo.jera.com.br${stepForm.link}');
+    } else {
+      LaunchUrl.launchInBrowser('https://admin.caveo.com.br${stepForm.link}');
     }
   }
 
@@ -93,6 +92,8 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
 
   @override
   void didTapNextStep() {
+    _signDocument();
+
     delegate.didTapAcceptTermsOfUse(true);
   }
 }
