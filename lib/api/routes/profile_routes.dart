@@ -6,7 +6,7 @@ abstract class ProfileRoutesProtocol {
   void getProfile({Success? success, Failure? failure});
   void signIn({required SignInRequest signInRequest, Success? success, Failure? failure});
   void updateDataUser({required String crm, required String phone, Success? success, Failure? failure});
-  void signDocument({required String label, Success? success, Failure? failure});
+  void signDocument({required String type, required bool hasUse, Success? success, Failure? failure});
 }
 
 class ProfileRoutes extends ProfileRoutesProtocol {
@@ -48,12 +48,15 @@ class ProfileRoutes extends ProfileRoutesProtocol {
   }
 
   @override
-  void signDocument({required String label, Success? success, Failure? failure}) {
+  void signDocument({required String type, required bool hasUse, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       version: 'v3',
       path: '/auth/sign-document',
       method: Method.post,
-      data: {'type': label},
+      data: {
+        'type': type,
+        'unsignVirtualOfficeContract': hasUse,
+      },
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

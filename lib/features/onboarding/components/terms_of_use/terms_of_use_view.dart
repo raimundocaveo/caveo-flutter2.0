@@ -97,8 +97,8 @@ class TermsOfUseView extends StatelessWidget {
                   ),
                 ),
               ),
-              AnimatedBuilder(
-                animation: viewModel,
+              ListenableBuilder(
+                listenable: viewModel,
                 builder: (_, __) {
                   return Column(
                     children: [

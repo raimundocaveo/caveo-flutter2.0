@@ -79,7 +79,8 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
 
   void _signDocument() {
     signDocumentUseCase.execute(
-      label: stepForm.kind.toUpperCase(),
+      type: stepForm.kind.toUpperCase(),
+      hasUse: true,
       success: () {},
       failure: (error) {},
     );

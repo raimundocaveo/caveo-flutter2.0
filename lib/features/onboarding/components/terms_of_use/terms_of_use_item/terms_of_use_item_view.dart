@@ -21,13 +21,11 @@ class TermsOfUseItemView extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 8),
-            child: Icon(
-              FontAwesomeIcons.check,
-              color: AppColors.green,
-              size: 20,
-            ),
+          const SizedBox(height: 8),
+          const Icon(
+            FontAwesomeIcons.check,
+            color: AppColors.green,
+            size: 20,
           ),
           const SizedBox(width: 16),
           Expanded(
