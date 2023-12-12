@@ -46,6 +46,7 @@ class FormViewModel extends FormProtocol
   bool _isDisabledButton = true;
   bool _isLoadingUploadFile = false;
   bool _isLoadingButton = false;
+  bool _signTerm = false;
 
   bool _sendFile = false;
 
@@ -614,19 +615,24 @@ class FormViewModel extends FormProtocol
   TermsOfUseViewModelProtocol get termsOfUseViewModel {
     return TermsOfUseViewModel(
       delegate: this,
+      signTerm: _signTerm,
       stepForm: _currentStep,
       signDocumentUseCase: signDocumentUseCase,
     );
   }
 
   @override
-  void didTapAcceptTermsOfUse(bool? value) {
+  void didTapAcceptTermsOfUse() {
+    _signTerm = true;
+
     didTapAnwser(0);
     didTapNextFormStep();
   }
 
   @override
   void didTapPreviousTermsForm() {
+    _signTerm = false;
+
     didTapPreviousFormStep();
   }
 }
