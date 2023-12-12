@@ -43,13 +43,6 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
   bool get checkboxValue => _termsSelected || signTerm;
 
   @override
-  void didTapAcceptTermsOfUse(bool? value) {
-    _termsSelected = value ?? false;
-
-    _setDisabled(!_termsSelected);
-  }
-
-  @override
   List<TermsOfUseItemViewModelProtocol> get termsItemViewModels {
     var count = 0;
     final termsList = <TermsOfUseItemViewModel>[];
@@ -67,6 +60,13 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
     }
 
     return termsList;
+  }
+
+  @override
+  void didTapAcceptTermsOfUse(bool? value) {
+    _termsSelected = value ?? false;
+
+    _setDisabled(!_termsSelected);
   }
 
   @override
