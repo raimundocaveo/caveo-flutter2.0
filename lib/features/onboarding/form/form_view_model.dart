@@ -618,6 +618,7 @@ class FormViewModel extends FormProtocol
       signTerm: _signTerm,
       stepForm: _currentStep,
       signDocumentUseCase: signDocumentUseCase,
+      onFailure: (error) => onFailure?.call(error),
     );
   }
 

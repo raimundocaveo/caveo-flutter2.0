@@ -20,6 +20,7 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
 
   final bool signTerm;
   final StepForm stepForm;
+  final void Function(String error) onFailure;
   final TermsOfUseViewModelDelegate delegate;
   final SignDocumentUseCaseProtocol signDocumentUseCase;
 
@@ -27,6 +28,7 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
     required this.signTerm,
     required this.stepForm,
     required this.delegate,
+    required this.onFailure,
     required this.signDocumentUseCase,
   });
 
@@ -102,6 +104,7 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
         onTap?.call();
       },
       failure: (error) {
+        onFailure.call(error.description);
         _setLoading(false);
       },
     );
