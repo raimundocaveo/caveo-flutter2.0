@@ -23,6 +23,7 @@ import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
 import '../../features/register_person/di/register_person_factory.dart';
 import '../../features/renewal_subscription/renewal_subscription_factory.dart';
+import '../../features/scheduling/di/scheduling_factory.dart';
 import '../../features/select_bank/di/select_bank_factory.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
@@ -265,6 +266,9 @@ class MobileRouter {
     ProfileAccountFactory.route: (_) {
       return ProfileAccountFactory.profileAccount();
     },
+
+    // SCHEDULING
+    SchedulingFactory.route: (_) => SchedulingFactory.schedulingHome(),
 
     //MENU
     MenuFactory.menuRoute: (_) => MenuFactory.menu(),
