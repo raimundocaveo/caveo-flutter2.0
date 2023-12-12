@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../connection/di/connection_factory.dart';
 import '../../home/home_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../session/session_factory.dart';
@@ -8,6 +9,8 @@ import 'splash_view.dart';
 abstract class SplashProtocol extends SplashViewModelProtocol {
   void Function()? onHasSession;
   void Function()? goToOnboarding;
+  void Function()? goToConnectionState;
+
   void Function()? onHasNotSession;
 
   void verifyIfHasSession(BuildContext context);
@@ -36,6 +39,10 @@ class _SplashViewControllerState extends State<SplashViewController> {
   }
 
   void _bind() {
+    widget.viewModel.goToConnectionState = () {
+      if (mounted) Navigator.pushReplacementNamed(context, ConnectionFactory.route);
+    };
+
     widget.viewModel.onHasSession = () {
       if (mounted) Navigator.pushReplacementNamed(context, HomeFactory.route);
     };

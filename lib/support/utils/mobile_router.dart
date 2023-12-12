@@ -5,6 +5,7 @@ import '../../features/client_flow/client_details/client_details_view_controller
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
+import '../../features/connection/di/connection_factory.dart';
 import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home_factory.dart';
@@ -76,6 +77,9 @@ class MobileRouter {
 
       return OnboardingFactory.finished(message: message);
     },
+    // CONNECTION
+    ConnectionFactory.route: (_) => ConnectionFactory.connectionState(),
+
     //HOME
     HomeFactory.route: (_) => HomeFactory.home(),
 
