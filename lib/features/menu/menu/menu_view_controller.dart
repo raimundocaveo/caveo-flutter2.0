@@ -108,7 +108,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onTapSendDocuments = (user) {
       EventTrigger.triggerEvent(event: Event.visualizou_coleta_documentos);
 
-      Navigator.pushNamed(context, SchedulingFactory.route, arguments: user);
+      Navigator.pushNamed(context, SchedulingFactory.schedulingHomeRoute, arguments: user);
     };
 
     widget.viewModel.onTapSign = () {

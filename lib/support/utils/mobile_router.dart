@@ -268,7 +268,8 @@ class MobileRouter {
     },
 
     // SCHEDULING
-    SchedulingFactory.route: (_) => SchedulingFactory.schedulingHome(),
+    SchedulingFactory.schedulingHomeRoute: (_) => SchedulingFactory.schedulingHome(),
+    SchedulingFactory.schedulingInfoRoute: (_) => SchedulingFactory.schedulingInfo(),
 
     //MENU
     MenuFactory.menuRoute: (_) => MenuFactory.menu(),
