@@ -606,6 +606,11 @@
   "clientAddSecondaryEmailInputTitle": "+ Adicionar um email alternativo",
   "clientRemoveSecondaryEmailInputTitle": "- Remover email alternativo",
   "allServiceTabLabel": "Todos",
+
+  "connectionStateErrorConnectionLabel": "Houve um problema de conexão.",
+  "connectionStateVerifyConnectionLabel": "Verifique se seu dispositivo esta conectado à internet.",
+  "connectionStateTryAgainInputTitle": "Tentar novamente",
+
   "unbilledServiceTabLabel": "Não faturado",
   "emptyServiceListLabel": "Nenhum serviço encontrado",
   "bankDataTitle": "Dados Bancários",

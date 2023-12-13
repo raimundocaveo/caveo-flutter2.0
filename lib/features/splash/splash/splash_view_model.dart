@@ -27,7 +27,7 @@ class SplashViewModel extends SplashProtocol {
             }
           },
           failure: () {
-            // TODO : Navegar para tela de falha em conexão
+            goToConnectionState?.call();
           },
         );
       });
