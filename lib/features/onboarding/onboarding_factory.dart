@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../api/routes/onboarding_routes.dart';
+import '../../api/routes/profile_routes.dart';
 import '../../api/routes/query_tools_routes.dart';
 import '../../shared/models/myself_model.dart';
 import '../../support/utils/document_picker.dart';
@@ -20,6 +21,7 @@ import 'use_cases/get_current_form_use_case.dart';
 import 'use_cases/get_new_form_use_case.dart';
 import 'use_cases/save_file_use_case.dart';
 import 'use_cases/save_form_use_case.dart';
+import 'use_cases/sign_document_use_case.dart';
 
 class OnboardingFactory {
   static const String onboardingRoute = '/onboarding';
@@ -64,12 +66,14 @@ class OnboardingFactory {
   static StatefulWidget form({required FormArguments formArguments}) {
     final l10n = Localize.instance.l10n;
     final routes = OnboardingRoutes();
+    final profileRoutes = ProfileRoutes();
     final queryToolsRoutes = QueryToolsRoutes();
 
     final documentPicker = DocumentPicker();
     final saveFormUseCase = SaveFormUseCase(routes: routes);
     final saveFileUseCase = SaveFileUseCase(routes: routes);
     final zipCodeQuery = ZipCodeQuery(routes: queryToolsRoutes);
+    final signDocumentUseCase = SignDocumentUseCase(routes: profileRoutes);
 
     final viewModel = FormViewModel(
       l10n: l10n,
@@ -79,6 +83,7 @@ class OnboardingFactory {
       profile: formArguments.profile,
       saveFileUseCase: saveFileUseCase,
       saveFormUseCase: saveFormUseCase,
+      signDocumentUseCase: signDocumentUseCase,
     );
 
     final key = kDebugMode ? UniqueKey() : null;
