@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../di/scheduling_factory.dart';
 import 'scheduling_info_view.dart';
 
-abstract class SchedulingInfoViewProtocol extends SchedulingInfoViewModelProtocol {}
+abstract class SchedulingInfoViewProtocol extends SchedulingInfoViewModelProtocol {
+  void Function()? goToSchedulingDate;
+}
 
 class SchedulingInfoViewController extends StatefulWidget {
   final SchedulingInfoViewProtocol viewModel;
@@ -25,5 +28,9 @@ class _SchedulingInfoViewControllerState extends State<SchedulingInfoViewControl
     return SchedulingInfoView(viewModel: widget.viewModel);
   }
 
-  void _bind() {}
+  void _bind() {
+    widget.viewModel.goToSchedulingDate = () {
+      Navigator.pushNamed(context, SchedulingFactory.schedulingDateRoute);
+    };
+  }
 }

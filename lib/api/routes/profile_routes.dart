@@ -1,3 +1,4 @@
+import '../../features/scheduling/models/scheduling_request.dart';
 import '../../features/session/models/sign_in_request.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
@@ -7,6 +8,7 @@ abstract class ProfileRoutesProtocol {
   void signIn({required SignInRequest signInRequest, Success? success, Failure? failure});
   void updateDataUser({required String crm, required String phone, Success? success, Failure? failure});
   void signDocument({required String type, required bool hasUse, Success? success, Failure? failure});
+  void scheduling({required SchedulingRequest schedulingRequest, Success? success, Failure? failure});
 }
 
 class ProfileRoutes extends ProfileRoutesProtocol {
@@ -57,6 +59,18 @@ class ProfileRoutes extends ProfileRoutesProtocol {
         'type': type,
         'unsignVirtualOfficeContract': hasUse,
       },
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void scheduling({required SchedulingRequest schedulingRequest, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      version: 'v3',
+      path: '/auth/schedule-digital-certificate-emission',
+      method: Method.post,
+      data: schedulingRequest.toMap(),
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

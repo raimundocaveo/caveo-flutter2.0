@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../di/scheduling_factory.dart';
 import 'scheduling_home_view.dart';
 
 abstract class SchedulingHomeProtocol extends SchedulingHomeViewModelProtocol {
@@ -30,7 +29,7 @@ class _SchedulingHomeViewControllerState extends State<SchedulingHomeViewControl
 
   void _bind() {
     widget.viewModel.goToSchedulingInfo = () {
-      Navigator.pushNamed(context, SchedulingFactory.schedulingInfoRoute);
+      Navigator.pushNamed(context, '/scheduling_info');
     };
   }
 }

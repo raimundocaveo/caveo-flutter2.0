@@ -316,6 +316,8 @@
   "homeViewDontIdentifyPaymentLabel": "Não conseguimos identificar seu pagamento. Para assinar novamente clique no botão abaixo.",
   "homeViewRenewalConfirmInputTitle": "Assinar novamente",
   "schedulingHomeAwaitingDocumentationLabel": "Enquanto realizamos a análise da documentação enviada, que tal antecipar o agendamento do seu certificado digital?",
+  "schedulingInfoLabel": "Se tiver alguma dúvida sobre o certificado digital, elaboramos um vídeo explicativo para te ajudar a entender melhor do que se trata.",
+
   "almostThereTitle": "Quase lá...",
   "thereWasSomeMistakeTitle": "E-mail não encontrado",
   "successPasswordRecoveryError": "Enviamos uma senha temporária para seu e-mail.",

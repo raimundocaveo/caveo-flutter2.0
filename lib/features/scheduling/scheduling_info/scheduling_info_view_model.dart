@@ -1,9 +1,12 @@
+import '../../../support/utils/constants.dart';
 import 'scheduling_info_view_controller.dart';
 
 class SchedulingInfoViewModel extends SchedulingInfoViewProtocol {
   @override
-  void didTapNext() {}
+  String get videoLink => Constants.schedulingVideoLink;
 
   @override
-  void didTapVideo() {}
+  void didTapNext() {
+    goToSchedulingDate?.call();
+  }
 }

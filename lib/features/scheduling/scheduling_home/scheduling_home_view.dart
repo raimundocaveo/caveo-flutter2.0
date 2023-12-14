@@ -17,7 +17,6 @@ class SchedulingHomeView extends StatelessWidget {
   final SchedulingHomeViewModelProtocol viewModel;
 
   const SchedulingHomeView({super.key, required this.viewModel});
-
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
