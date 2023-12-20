@@ -70,6 +70,9 @@ enum Event {
   visualizou_renovacao_assinatura,
   clicou_em_assinar_novamente,
   clicou_em_assinar_depois,
+  // AGENDAMENTO ASSINATURA DIGITAL
+  iniciou_agendamento_assinatura_digital,
+  finalizou_agendamento_assinatura_digital,
   //Ajuda
   clicou_em_tooltip
 }

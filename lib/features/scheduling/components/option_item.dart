@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/extensions/general_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
@@ -29,7 +30,7 @@ class OptionItem extends StatelessWidget {
             Expanded(
               flex: 5,
               child: Text(
-                label,
+                resultLabel.isNull() ? label : resultLabel ?? '',
                 style: AppFonts.golosTextMedium(
                   14,
                   AppColors.darkGrey,
@@ -53,18 +54,9 @@ class OptionItem extends StatelessWidget {
       );
     }
 
-    return Row(
-      children: [
-        Text(
-          resultLabel ?? '',
-          style: AppFonts.golosTextMedium(14, AppColors.black),
-        ),
-        const SizedBox(width: 8),
-        const Icon(
-          Icons.check_rounded,
-          color: AppColors.green,
-        )
-      ],
+    return const Icon(
+      Icons.check_rounded,
+      color: AppColors.green,
     );
   }
 }

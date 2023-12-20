@@ -271,6 +271,7 @@ class MobileRouter {
     SchedulingFactory.schedulingHomeRoute: (_) => SchedulingFactory.schedulingHome(),
     SchedulingFactory.schedulingInfoRoute: (_) => SchedulingFactory.schedulingInfo(),
     SchedulingFactory.schedulingDateRoute: (_) => SchedulingFactory.schedulingDate(),
+    SchedulingFactory.schedulingDoneRoute: (_) => SchedulingFactory.schedulingDone(),
 
     //MENU
     MenuFactory.menuRoute: (_) => MenuFactory.menu(),

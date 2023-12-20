@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../home/home_factory.dart';
+import '../../scheduling/di/scheduling_factory.dart';
 import 'finished_view.dart';
 
 abstract class FinishedProtocol extends FinishedViewModelProtocol {
@@ -30,7 +30,7 @@ class _FinishedViewControllerState extends State<FinishedViewController> {
 
   void _bind() {
     widget.viewModel.onTapCompletedForm = () {
-      Navigator.pushReplacementNamed(context, HomeFactory.route);
+      Navigator.pushReplacementNamed(context, SchedulingFactory.schedulingHomeRoute);
     };
   }
 }

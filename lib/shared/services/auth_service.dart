@@ -161,6 +161,7 @@ class AuthService extends AuthServiceProtocol {
       resource: 'auth/aceitar-termos-de-uso',
       headers: {'Authorization': accessToken},
     );
-    final response = await client!.patch(request, '');
+
+    await client?.patch(request, '');
   }
 }

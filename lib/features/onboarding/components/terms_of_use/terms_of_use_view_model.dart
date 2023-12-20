@@ -78,12 +78,12 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
       return;
     }
 
-    _signDocument(hasUse: false, onTap: delegate.didTapPreviousTermsForm);
+    _signDocument(hasUse: true, onTap: delegate.didTapPreviousTermsForm);
   }
 
   @override
   void didTapNextStep() {
-    _signDocument(hasUse: true, onTap: () => delegate.didTapAcceptTermsOfUse());
+    _signDocument(hasUse: false, onTap: () => delegate.didTapAcceptTermsOfUse());
   }
 
   @override

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../support/extensions/date_time_formatter.dart';
+import '../di/scheduling_factory.dart';
 import 'scheduling_date_view.dart';
 
 abstract class SchedulingDateProtocol extends SchedulingDateViewModelProtocol {
@@ -34,7 +35,7 @@ class _SchedulingDateViewControllerState extends State<SchedulingDateViewControl
 
   void _bind() {
     widget.viewModel.goToSchedulingDone = () {
-      Navigator.pushNamed(context, 'SchedulingFactory.schedulingDoneRoute');
+      Navigator.pushNamed(context, SchedulingFactory.schedulingDoneRoute);
     };
 
     widget.viewModel.onTapPreviousFormStep = () {
@@ -47,7 +48,6 @@ class _SchedulingDateViewControllerState extends State<SchedulingDateViewControl
       final picked = await showDatePicker(
         context: context,
         firstDate: DateTime.now(),
-        initialDate: selectedDate.add(const Duration(days: 1)),
         lastDate: DateTime.now().add(const Duration(days: 365)),
         selectableDayPredicate: _decideWhichDayToEnable,
       );

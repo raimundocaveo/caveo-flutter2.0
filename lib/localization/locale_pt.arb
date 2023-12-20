@@ -318,6 +318,15 @@
   "schedulingHomeAwaitingDocumentationLabel": "Enquanto realizamos a análise da documentação enviada, que tal antecipar o agendamento do seu certificado digital?",
   "schedulingInfoLabel": "Se tiver alguma dúvida sobre o certificado digital, elaboramos um vídeo explicativo para te ajudar a entender melhor do que se trata.",
 
+  "schedulingDoneThanksLabel" : "Obrigado",
+  "schedulingDoneAwaitingDoctorLabel" : "Agora é só aguardar, doutor(a)!\n\nEm breve a certificadora AS Digital entrará em contato por whatsapp para te auxiliar nessa etapa de emissão do seu E-CPF.",
+
+  "schedulingDateHasDigitalCertificateLabel" : "Você já possui um certificado digital?",
+  "schedulingDateBirdIdMessageLabel" : "*Importante: Certificados do tipo BIRD ID, VIDAAS, certificado digital emitido pelo CRM não funcionam para abertura de empresas",
+  "schedulingDateSelectDateLabel" : "Selecione a data e período",
+  "schedulingDateInformDateInputTitle" : "Informe uma data",
+  "schedulingDateInformPeriodInputTitle" : "Selecione um período",
+
   "almostThereTitle": "Quase lá...",
   "thereWasSomeMistakeTitle": "E-mail não encontrado",
   "successPasswordRecoveryError": "Enviamos uma senha temporária para seu e-mail.",
@@ -659,6 +668,8 @@
   "addressFormViewStreetInputHint" : "Logradouro",
 
   "invoiceAddressSearchInformLocalLabel" : "Informe o local que prestou o serviço.",
+
+  "defaultFinishedInputTitle" : "Finalizar",
 
   "selectBankTitle": "Selecione o Banco",
   "selectBankSearchBankLabel": "Pesquise por um banco na lista abaixo",
