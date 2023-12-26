@@ -9,7 +9,7 @@ import '../interceptors/token_interceptor.dart';
 import 'api_host.dart';
 import 'endpoint.dart';
 
-typedef Failure = void Function(DioError error);
+typedef Failure = void Function(DioException error);
 typedef Success = void Function(dynamic result);
 
 class ApiProvider {
@@ -44,7 +44,7 @@ class ApiProvider {
     try {
       final response = await _dio.request(endpoint.path, data: endpoint.data);
       success?.call(response.data);
-    } on DioError catch (error) {
+    } on DioException catch (error) {
       failure?.call(error);
     } finally {
       onComplete?.call();
@@ -62,7 +62,7 @@ class ApiProvider {
     try {
       final response = await _dio.get(url);
       success?.call(response.data);
-    } on DioError catch (error) {
+    } on DioException catch (error) {
       failure?.call(error);
     }
   }

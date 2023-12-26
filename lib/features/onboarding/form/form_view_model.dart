@@ -636,4 +636,12 @@ class FormViewModel extends FormProtocol
 
     didTapPreviousFormStep();
   }
+
+  @override
+  void setActiveButton() {
+    if (_currentStep.kind == Constants.imageHelperType) {
+      _isDisabledButton = false;
+      notifyListeners();
+    }
+  }
 }

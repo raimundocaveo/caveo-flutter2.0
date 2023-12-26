@@ -36,6 +36,7 @@ abstract class FormViewModelProtocol with ChangeNotifier {
   void didTapShowFullSizeImage();
   void didTapPreviousFormStep();
   void didTapNextGroupQuestion();
+  void setActiveButton();
 }
 
 class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget {
@@ -187,6 +188,8 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
     }
 
     if (viewModel.kind == Constants.imageHelperType) {
+      viewModel.setActiveButton();
+
       return Center(
         child: GestureDetector(
           onTap: viewModel.didTapShowFullSizeImage,
