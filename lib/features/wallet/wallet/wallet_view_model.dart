@@ -144,7 +144,13 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   @override
   void didTapDeleteDocument({required WalletDocument document}) {
     _currentDocument = document;
-    onTapDeleteDocument?.call(document);
+
+    if (document.canDoctorRemove) {
+      onTapDeleteDocument?.call(document);
+      return;
+    }
+
+    exclusionNotAllowed?.call();
   }
 
   @override

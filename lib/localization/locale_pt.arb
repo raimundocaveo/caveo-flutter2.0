@@ -388,6 +388,7 @@
   "termsOfUseConditionLabel" : "Entendi que preciso cumprir as condições acima para contratar o escritório virtual Caveo.",
   "walletSendDocumentsPayslipLabel": "RPA/Holerite",
   "walletSendDocumentsPersonalLabel": "Pessoal",
+  "walletViewExclusionDocumentLabel" : "Este documento não pode ser excluído.",
   "serviceListingBuildInvoiceLabel": "Emitir Nota Fiscal",
   "serviceListingServicesListingLabel": "Lista de serviços realizados dentro do período",
   "serviceListingContinueInputTitle": "Continuar",

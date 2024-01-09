@@ -15,6 +15,7 @@ abstract class WalletProtocol extends WalletViewModelProtocol {
   void Function()? onTapShareDrive;
   void Function()? dismissLoadingFile;
   void Function()? onFailureOpenDocument;
+  void Function()? exclusionNotAllowed;
   void Function(String error)? onFailureGetDocuments;
   void Function(String error)? onFailureDeleteDocument;
   void Function(String error)? onFailureGetTemporaryLink;
@@ -115,6 +116,17 @@ class _WalletViewControllerState extends State<WalletViewController> {
         onTapCancelButton: () => Navigator.pop(context),
       );
     };
+
+    widget.viewModel.exclusionNotAllowed = () {
+      showDefaultBottomSheet(
+        title: l10n.alertOpsTitle,
+        iconPath: Constants.icRedClosePath,
+        message: l10n.walletViewExclusionDocumentLabel,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
+      );
+    };
+
     widget.viewModel.onFailureOpenDocument = () {
       showDefaultBottomSheet(
         title: l10n.alertTryAgainLaterTitle,
