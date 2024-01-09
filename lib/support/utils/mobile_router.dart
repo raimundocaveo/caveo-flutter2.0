@@ -42,7 +42,6 @@ import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
-import '../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
 
 class MobileRouter {
@@ -284,12 +283,6 @@ class MobileRouter {
 
     //LEGACY
     ResetPassword.route: (_) => const ResetPassword(),
-
-    ClienteForm.route: (context) {
-      final isJuridicalPerson = ModalRoute.of(context)?.settings.arguments as bool;
-
-      return ClienteForm(isJuridicalPerson: isJuridicalPerson);
-    },
 
     CompanyForm.route: (_) => const CompanyForm(),
 

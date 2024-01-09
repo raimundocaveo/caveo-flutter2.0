@@ -51,12 +51,6 @@ class ClearableInput extends StatefulWidget {
 class _ClearableInputState extends State<ClearableInput> {
   bool showCancel = false;
 
-  BorderSide get _exceededLimit {
-    if (widget.borderSide != null) return widget.borderSide!;
-
-    return const BorderSide(color: ApplicationColors.baseBlue01);
-  }
-
   IconButton? clearContent() {
     if (!showCancel) return null;
 
@@ -68,7 +62,7 @@ class _ClearableInputState extends State<ClearableInput> {
       ),
       color: ApplicationColors.green,
       onPressed: () {
-        setState(() => {widget.controller.clear()});
+        setState(() => widget.controller.clear());
         showCancel = false;
       },
     );
@@ -91,19 +85,27 @@ class _ClearableInputState extends State<ClearableInput> {
           validator: widget.validator,
           controller: widget.controller,
           style: AppFonts.golosTextRegular(18, AppColors.grey01),
-          cursorColor: Theme.of(context).primaryColor,
           keyboardType: widget.keyboardType,
           decoration: InputDecoration(
-            contentPadding: const EdgeInsets.only(top: -5),
-            focusedBorder: UnderlineInputBorder(borderSide: _exceededLimit),
-            border: const UnderlineInputBorder(
-              borderSide: BorderSide(color: Color(0xff999999)),
+            focusedBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: AppColors.lightGrey, width: 1.5),
+              borderRadius: BorderRadius.circular(12),
             ),
-            errorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
+            border: OutlineInputBorder(
+              borderSide: const BorderSide(color: AppColors.grey, width: 1.5),
+              borderRadius: BorderRadius.circular(12),
             ),
-            focusedErrorBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Theme.of(context).colorScheme.error),
+            errorBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: AppColors.red, width: 1.5),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: AppColors.lightGrey, width: 1.5),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: AppColors.lightGrey, width: 1.5),
+              borderRadius: BorderRadius.circular(12),
             ),
             hintText: widget.hint,
             suffixIcon: clearContent(),

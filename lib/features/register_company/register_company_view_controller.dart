@@ -11,6 +11,7 @@ abstract class RegisterCompanyProtocol extends RegisterCompanyViewModelProtocol 
   void Function()? onCloseForm;
   void Function()? onFinishForm;
   void Function()? onTapBackButton;
+  void Function(String error)? onFailureGetCompanyData;
   void Function(String error)? onFailureSaveClient;
 
   void loadContent();
@@ -72,6 +73,16 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
     widget.viewModel.onFailureSaveClient = (error) {
       showDefaultBottomSheet(
         title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
+      );
+    };
+
+    widget.viewModel.onFailureGetCompanyData = (error) {
+      showDefaultBottomSheet(
+        title: l10n.alertOpsTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,

@@ -149,6 +149,8 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
 
   @override
   void updateSecondaryEmail(String email) {
+    final emailRegex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$');
+
     _secondaryEmail = email;
   }
 
@@ -250,22 +252,23 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   void _getCompanyData() {
     _changeLoadingStatus(true);
     getCompanyDataUseCase.execute(
-        companyNumberCnpj: _cnpjNumber.removeSpecialCharacters,
-        success: (companyData) {
-          this.companyData = companyData;
-          final zipCodeFormated = companyData.zipCode.formatAsCep();
-          _address = companyData.street;
-          _addressNumber = companyData.number;
-          _fullAddress =
-              '${companyData.street}, N°. ${companyData.number}, ${companyData.neighbourhood}, ${companyData.city}/${companyData.uf}, CEP: $zipCodeFormated';
+      companyNumberCnpj: _cnpjNumber.removeSpecialCharacters,
+      success: (companyData) {
+        this.companyData = companyData;
+        final zipCodeFormated = companyData.zipCode.formatAsCep();
+        _address = companyData.street;
+        _addressNumber = companyData.number;
+        _fullAddress =
+            '${companyData.street}, N°. ${companyData.number}, ${companyData.neighbourhood}, ${companyData.city}/${companyData.uf}, CEP: $zipCodeFormated';
 
-          _changeLoadingStatus(false);
-          _nextStep();
-        },
-        failure: (error) {
-          _changeLoadingStatus(false);
-          _nextStep();
-        });
+        _changeLoadingStatus(false);
+        _nextStep();
+      },
+      failure: (error) {
+        _changeLoadingStatus(false);
+        onFailureGetCompanyData?.call(error.description);
+      },
+    );
   }
 
   void _saveCompany() {
@@ -293,12 +296,13 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
     );
 
     saveCompanyUseCase.execute(
-        client: client,
-        success: onFinishForm,
-        failure: (error) {
-          onFailureSaveClient?.call(error.description);
-          _changeLoadingStatus(false);
-        });
+      client: client,
+      success: onFinishForm,
+      failure: (error) {
+        onFailureSaveClient?.call(error.description);
+        _changeLoadingStatus(false);
+      },
+    );
   }
 
   List<String> get _getExtraEmails {

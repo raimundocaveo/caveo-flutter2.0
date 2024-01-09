@@ -2,9 +2,7 @@ import '../utils/localize.dart';
 
 extension StringValidations on String {
   bool get isEmail {
-    const emailRegEx = '[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,64}';
-
-    return contains(RegExp(emailRegEx));
+    return contains(RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$'));
   }
 
   bool get isNumeric {
