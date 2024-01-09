@@ -11,7 +11,7 @@ class FerramentaService {
   FerramentaService({required this.client});
 
   Future<CNPJInfo> consultarCNPJ(String cnpj) async {
-    final request = Request(resource: 'ferramentas/consultar-cnpj/$cnpj');
+    final request = Request(resource: '/ferramentas/cnpj/consultar/$cnpj');
     final Response response;
     try {
       response = await client.getSimple(request);

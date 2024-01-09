@@ -26,7 +26,7 @@ class QueryToolsRoutes extends QueryToolsRoutesProtocol {
   void getCompanyData({required String cnpj, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       version: 'v3',
-      path: '/ferramentas/cnpj/consultar/$cnpj',
+      path: '/ferramentas/consultar-cnpj/$cnpj',
       method: Method.get,
     );
 
