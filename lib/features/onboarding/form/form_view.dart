@@ -12,6 +12,7 @@ import '../components/custom_painter_progress_indicator.dart';
 import '../components/custom_painter_semi_circle.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/rounded_button.dart';
+import '../components/terms_of_use/terms_of_use_view.dart';
 import '../components/zip_code_item/zip_code_item_view.dart';
 
 abstract class FormViewModelProtocol with ChangeNotifier {
@@ -29,10 +30,13 @@ abstract class FormViewModelProtocol with ChangeNotifier {
   ZipCodeItemViewModelProtocol get zipCodeItemViewModel;
   AnswerInputViewModelProtocol get answerInputViewModel;
   DropdownItemViewModelProtocol get dropdownItemViewModel;
+  TermsOfUseViewModelProtocol get termsOfUseViewModel;
 
   void didTapNextFormStep();
+  void didTapShowFullSizeImage();
   void didTapPreviousFormStep();
   void didTapNextGroupQuestion();
+  void setActiveButton();
 }
 
 class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget {
@@ -58,10 +62,15 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
       return _bannerWidget();
     }
 
+    if (viewModel.kind == 'virtual_office_contract') {
+      return TermsOfUseView(viewModel: viewModel.termsOfUseViewModel);
+    }
+
     return Scaffold(
       key: const ValueKey('questions'),
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
+        surfaceTintColor: AppColors.transparent,
         leading: GestureDetector(
           onTap: viewModel.didTapPreviousFormStep,
           child: Container(
@@ -100,7 +109,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                       const SizedBox(height: 20),
                       _descriptionFieldWidget(),
                       _contentFormWidget(context),
-                      const SizedBox(height: 200),
+                      const SizedBox(height: 280),
                     ],
                   ),
                 ),
@@ -179,10 +188,15 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
     }
 
     if (viewModel.kind == Constants.imageHelperType) {
+      viewModel.setActiveButton();
+
       return Center(
-        child: DefaultNetworkImage(
-          path: viewModel.imageLink,
-          height: MediaQuery.of(context).size.height * 0.40,
+        child: GestureDetector(
+          onTap: viewModel.didTapShowFullSizeImage,
+          child: DefaultNetworkImage(
+            path: viewModel.imageLink,
+            height: MediaQuery.sizeOf(context).height * 0.25,
+          ),
         ),
       );
     }

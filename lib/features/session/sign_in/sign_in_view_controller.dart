@@ -93,19 +93,6 @@ class _SignInViewControllerState extends State<SignInViewController> {
     };
   }
 
-  //TODO : Ajustar esse método legado
-  Future<void> sendPropertiesUserMixpanel() async {
-    final authService = Provider.of<AuthService>(context, listen: false);
-    final userData = await authService.myself();
-    String? company;
-
-    if (userData.enterprises != null) {
-      company = userData.enterprises?.first.name;
-    }
-
-    await EventTrigger.triggerEvent(event: Event.login, name: userData.name, email: userData.email, company: company);
-  }
-
   /* TODO : Esse método sera removido quando tivermos o design da nova tela de password recovery
    por hora deixamos esse trecho de código da parte legado que já estava funcionando */
   void _showPasswordRecoveryDialog() {

@@ -25,11 +25,14 @@ class SearchTextInput extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(32),
-          borderSide: const BorderSide(color: AppColors.blueHight),
+          borderSide: const BorderSide(color: AppColors.blueHight, width: 2),
         ),
-        contentPadding: const EdgeInsets.all(16),
+        contentPadding: const EdgeInsets.all(20),
         hintText: hintText,
-        prefixIcon: const Icon(Icons.search),
+        prefixIcon: const Icon(
+          Icons.search,
+          color: AppColors.grey,
+        ),
       ),
     );
   }

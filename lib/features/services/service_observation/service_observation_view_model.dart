@@ -6,6 +6,7 @@ import 'service_observation_view_controller.dart';
 class ServiceObservationViewModel extends ServiceObservationProtocol {
   final EditableFormArgument<Servico> serviceArguments;
   final Servico _service;
+
   ServiceObservationViewModel({required this.serviceArguments}) : _service = serviceArguments.value;
 
   @override

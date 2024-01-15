@@ -8,15 +8,19 @@ import '../../../models/zip_code_query_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/enums/brazilian_states.dart';
 import '../../../support/extensions/files_extension.dart';
+import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/document_picker.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/zip_code_query.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
 import '../components/dropdown_item/dropdown_item_view.dart';
 import '../components/dropdown_item/dropdown_item_view_model.dart';
+import '../components/terms_of_use/terms_of_use_view.dart';
+import '../components/terms_of_use/terms_of_use_view_model.dart';
 import '../components/zip_code_item/zip_code_item_view.dart';
 import '../components/zip_code_item/zip_code_item_view_model.dart';
 import '../models/onboarding_form.dart';
@@ -24,10 +28,15 @@ import '../models/question_form.dart';
 import '../models/step_form.dart';
 import '../use_cases/save_file_use_case.dart';
 import '../use_cases/save_form_use_case.dart';
+import '../use_cases/sign_document_use_case.dart';
 import 'form_view_controller.dart';
 
 class FormViewModel extends FormProtocol
-    implements DropdownItemViewModelDelegate, AnswerInputViewModelDelegate, ZipCodeItemViewModelDelegate {
+    implements
+        DropdownItemViewModelDelegate,
+        AnswerInputViewModelDelegate,
+        ZipCodeItemViewModelDelegate,
+        TermsOfUseViewModelDelegate {
   double? _progressCount;
   final _companyOpeningProgress = 0.03;
   final _accountTransactionProgress = 0.10;
@@ -37,6 +46,7 @@ class FormViewModel extends FormProtocol
   bool _isDisabledButton = true;
   bool _isLoadingUploadFile = false;
   bool _isLoadingButton = false;
+  bool _signTerm = false;
 
   bool _sendFile = false;
 
@@ -64,6 +74,7 @@ class FormViewModel extends FormProtocol
   final SaveFormUseCaseProtocol saveFormUseCase;
   final SaveFileUseCaseProtocol saveFileUseCase;
   final DocumentPickerProtocol documentPicker;
+  final SignDocumentUseCaseProtocol signDocumentUseCase;
 
   final String _crmType = 'crm';
   final String _fileType = 'file';
@@ -80,6 +91,7 @@ class FormViewModel extends FormProtocol
     required this.documentPicker,
     required this.saveFileUseCase,
     required this.saveFormUseCase,
+    required this.signDocumentUseCase,
   });
 
   @override
@@ -164,6 +176,8 @@ class FormViewModel extends FormProtocol
 
   @override
   void formSetup() {
+    EventTrigger.triggerEvent(event: Event.iniciou_coleta_documentos);
+
     final question = data.formHeader.currentQuestion;
     _lastId = _firstStepForm.id;
 
@@ -462,6 +476,8 @@ class FormViewModel extends FormProtocol
   }
 
   void _changeCurrentFormStep() {
+    if (data.form.isNull()) return;
+
     _currentStep = data.form.firstWhere(_predicateSameQuestion);
     _currentStep.previous = _lastId;
     _lastId = _currentStep.id;
@@ -538,7 +554,7 @@ class FormViewModel extends FormProtocol
       _progressCount = _companyOpeningProgress;
     } else {
       final progress = _currentStep.progress ?? _companyOpeningProgress.toString();
-      _progressCount = double.parse(progress);
+      _progressCount = double.tryParse(progress);
     }
   }
 
@@ -588,5 +604,44 @@ class FormViewModel extends FormProtocol
     final isFormOldVersion = currentTreeVersion < companyOpeningTreeVersion;
 
     return isCompanyOpening && isFormOldVersion;
+  }
+
+  @override
+  void didTapShowFullSizeImage() {
+    onTapFullSizeImage?.call(_currentStep.link ?? '');
+  }
+
+  @override
+  TermsOfUseViewModelProtocol get termsOfUseViewModel {
+    return TermsOfUseViewModel(
+      delegate: this,
+      signTerm: _signTerm,
+      stepForm: _currentStep,
+      signDocumentUseCase: signDocumentUseCase,
+      onFailure: (error) => onFailure?.call(error),
+    );
+  }
+
+  @override
+  void didTapAcceptTermsOfUse() {
+    _signTerm = true;
+
+    didTapAnwser(0);
+    didTapNextFormStep();
+  }
+
+  @override
+  void didTapPreviousTermsForm() {
+    _signTerm = false;
+
+    didTapPreviousFormStep();
+  }
+
+  @override
+  void setActiveButton() {
+    if (_currentStep.kind == Constants.imageHelperType) {
+      _isDisabledButton = false;
+      notifyListeners();
+    }
   }
 }

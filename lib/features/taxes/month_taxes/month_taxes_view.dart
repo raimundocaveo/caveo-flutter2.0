@@ -97,15 +97,6 @@ class MonthTaxesView extends StatelessWidget {
                       children: [
                         RowCardItem(
                           accentColor: accentColor,
-                          onTap: viewModel.didTapPaid,
-                          iconPath: Constants.icPaperMoneyPath,
-                          title: l10n.monthTaxesPaidLabel,
-                          value: viewModel.totalPaidTaxes,
-                          colorValue: AppColors.green,
-                        ),
-                        const SizedBox(width: 20),
-                        RowCardItem(
-                          accentColor: accentColor,
                           onTap: viewModel.didTapPending,
                           title: l10n.monthTaxesOpenedLabel,
                           value: viewModel.totalPendingTaxes,
@@ -120,6 +111,16 @@ class MonthTaxesView extends StatelessWidget {
                           value: viewModel.totalWaitingTaxes,
                           iconPath: Constants.icExpensesPath,
                           colorValue: AppColors.baseBlue02,
+                          tooltipMessage: l10n.monthlyReportProcessingMessage,
+                        ),
+                        const SizedBox(width: 20),
+                        RowCardItem(
+                          accentColor: accentColor,
+                          onTap: viewModel.didTapPaid,
+                          iconPath: Constants.icPaperMoneyPath,
+                          title: l10n.monthTaxesPaidLabel,
+                          value: viewModel.totalPaidTaxes,
+                          colorValue: AppColors.green,
                         )
                       ],
                     ),
@@ -186,7 +187,6 @@ class MonthTaxesView extends StatelessWidget {
     if (viewModel.taxesViewModels.isEmpty) return const SizedBox.shrink();
 
     return RoundedButton(
-      flat: true,
       label: _updateTaxActionLabel,
       onPressed: _updateTaxActionMethod,
       flatBorderColor: AppColors.green,

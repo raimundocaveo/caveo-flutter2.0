@@ -16,13 +16,13 @@ abstract class MonthlyReportViewModelProtocol extends ChangeNotifier {
   String get year;
   String get month;
   bool get isLoading;
-  String get dividends;
-  String get proLabore;
   String get totalInvoice;
   String get totalTaxes;
   String get historyLabel;
   String get totalExpenses;
   String get totalLiquid;
+  String get dividends;
+  String get proLabore;
   int get listViewLength;
   Color get accentColor;
 
@@ -84,17 +84,19 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                 children: [
                   Expanded(
                     child: ResumeReportItem(
-                      title: l10n.profitLabel,
+                      title: l10n.monthlyReportProfitLabel,
                       subtitle: viewModel.dividends,
                       isLoading: viewModel.isLoading,
+                      tooltipMessage: l10n.monthlyReportProfitMessage,
                     ).placeholder(isLoading: viewModel.isLoading),
                   ),
-                  const SizedBox(width: 20),
+                  const SizedBox(width: 18),
                   Expanded(
                     child: ResumeReportItem(
-                      title: l10n.salaryLabel,
+                      title: l10n.monthlyReportWageLabel,
                       subtitle: viewModel.proLabore,
                       isLoading: viewModel.isLoading,
+                      tooltipMessage: l10n.monthlyReportWageMessage,
                     ).placeholder(isLoading: viewModel.isLoading),
                   ),
                 ],
@@ -110,6 +112,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     title: l10n.avenueLabel,
                     value: viewModel.totalLiquid,
                     colorValue: ApplicationColors.green,
+                    tooltipMessage: l10n.monthlyReportBillIssuedMessage,
                   ),
                   const SizedBox(width: 20),
                   RowCardItem(
@@ -130,6 +133,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     value: viewModel.totalExpenses,
                     iconPath: Constants.icExpensesPath,
                     colorValue: ApplicationColors.lightRed,
+                    tooltipMessage: l10n.monthlyReportTaxMessage,
                   )
                 ],
               ),

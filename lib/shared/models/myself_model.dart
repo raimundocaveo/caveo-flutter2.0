@@ -25,6 +25,7 @@ class Myself extends Model {
   String? balanceOfTheMonthPdf;
   String? urlPdfCadastralStatus;
   bool? hasSubscription;
+  bool? hasScheduling;
   BusinessProfile? businessProfile;
 
   Myself({
@@ -56,6 +57,7 @@ class Myself extends Model {
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     acceptedTermsOfUse = json['acceptedTermsOfUse'];
     hasSubscription = json['subscriptionRenewal'];
+    hasScheduling = json['user_monitored_attribute']['digitalCertificateScheduling'];
     businessProfile = BusinessProfile
         .values[json['businessProfile'].isEmpty ? Constants.defaultCompanyStatus : int.parse(json['businessProfile'])];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));

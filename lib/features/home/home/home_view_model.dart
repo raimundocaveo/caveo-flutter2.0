@@ -199,6 +199,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         _verifySubscription();
         _verifyDocuments();
         _verifyStatusCompany();
+        _verifyScheduling();
         _changeLoading(false);
         onSuccessGetProfile?.call();
       },
@@ -274,6 +275,16 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     final hasTerms = _profile?.acceptedTermsOfUse ?? false;
 
     if (!hasTerms) showTermsOfUse?.call();
+  }
+
+  void _verifyScheduling() {
+    final hasScheduling = _profile?.hasScheduling ?? false;
+    final isCompanyOpeningProfile = _profile?.businessProfile == BusinessProfile.companyOpening;
+    final isDocumentsCollected = _profile?.documentsCollected ?? false;
+
+    if (isCompanyOpeningProfile && isDocumentsCollected && !hasScheduling) {
+      goToSheduling?.call();
+    }
   }
 
   void _verifyDocuments() {

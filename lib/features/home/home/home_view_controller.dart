@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -18,6 +19,7 @@ import '../../month_closure/month_closure_factory.dart';
 import '../../monthly_report/monthly_report_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../renewal_subscription/renewal_subscription_factory.dart';
+import '../../scheduling/di/scheduling_factory.dart';
 import '../../services/di/service_factory.dart';
 import '../../taxes/month_taxes/month_taxes_view_controller.dart';
 import 'home_view.dart';
@@ -36,6 +38,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapCompanyRegister;
   void Function()? showSubscriptionModal;
   void Function()? onCompanyIsNotReady;
+  void Function()? goToSheduling;
   void Function(Myself? profile)? showDocumentCollector;
   void Function()? showStatusCompany;
 
@@ -160,7 +163,12 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.showStatusCompany = () {
+      if (kDebugMode) return;
       Navigator.pushNamed(context, RegistrationStepsViewController.route);
+    };
+
+    widget.viewModel.goToSheduling = () {
+      Navigator.pushNamed(context, SchedulingFactory.schedulingHomeRoute);
     };
 
     widget.viewModel.onCompanyIsNotReady = () {

@@ -1,0 +1,4 @@
+enum AddressMode {
+  current,
+  selection;
+}

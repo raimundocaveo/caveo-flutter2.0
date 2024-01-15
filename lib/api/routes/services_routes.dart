@@ -72,7 +72,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
     final endpoint = Endpoint(
       path: '/servico',
       method: Method.post,
-      version: 'v2',
+      version: 'v3',
       queryParameters: service.toJson(),
     );
 
@@ -94,7 +94,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
     final endpoint = Endpoint(
       path: '/servico/${service.id}',
       method: Method.put,
-      version: 'v2',
+      version: 'v3',
       queryParameters: service.toJson(),
     );
 
@@ -115,7 +115,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   }) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/servico/por-status?status=PREVISTO&status=NAO_FATURADO',
       queryParameters: {'clientId': clientId, 'date': date},
     );
@@ -127,7 +127,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   void getTypeService({Success? success, Failure? failure, VoidCallback? onComplete}) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/servico/tipos-servico',
     );
 
@@ -149,7 +149,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
     final endpoint = Endpoint(
       path: '/servico/filtros',
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       queryParameters: dateRange?.asServiceParams(),
     );
 
@@ -165,7 +165,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   void getRecentService({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/servico/servicos-recentes',
     );
 
@@ -176,7 +176,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   void getAllServiceSeparatedByMonth({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/servico/por-mes',
     );
 
@@ -187,7 +187,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   void getSuggestionDescription({Success? success, Failure? failure, VoidCallback? onComplete}) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/servico/sugestoes',
     );
 
@@ -203,7 +203,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   }) {
     final endpoint = Endpoint(
       method: Method.delete,
-      version: 'v2',
+      version: 'v3',
       path: '/servico/sugestoes/$id',
     );
 
@@ -219,7 +219,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   }) {
     final endpoint = Endpoint(
       method: Method.post,
-      version: 'v2',
+      version: 'v3',
       path: '/servico/sugestoes',
       data: {'title': suggestion},
     );
@@ -236,7 +236,7 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   }) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/servico/subtipos-servico',
       queryParameters: {'type': type},
     );

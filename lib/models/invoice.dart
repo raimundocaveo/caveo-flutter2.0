@@ -8,6 +8,7 @@ class Invoice {
   int? id;
   int? clientId;
   int? enterpriseId;
+  int? cityServiceProvisionId;
   double? amount;
   Client? client;
   String? payday;
@@ -62,6 +63,7 @@ class Invoice {
     enterpriseId = int.tryParse(json['enterpriseId'].toString());
     cancellationReason = json['cancellationReason'];
     expectedDate = json['expectedDate'];
+    cityServiceProvisionId = json['cityServiceProvisionId'];
 
     if (json['services'] != null) {
       services = <Servico>[];
@@ -84,6 +86,8 @@ class Invoice {
         return InvoiceStatus.cancellationRequested;
       case 'CANCELADO':
         return InvoiceStatus.canceled;
+      case 'PROCESSANDO_FATURAMENTO':
+        return InvoiceStatus.processingBilling;
       default:
         return InvoiceStatus.error;
     }
@@ -114,6 +118,7 @@ class Invoice {
       'servicesIds': services?.map((v) => v.id).toList(),
       'clientId': client != null ? client?.id : clientId,
       'enterpriseId': enterprise != null ? enterprise?.id : enterpriseId,
+      'cityServiceProvisionId': cityServiceProvisionId,
     };
   }
 }

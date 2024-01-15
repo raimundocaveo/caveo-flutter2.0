@@ -91,6 +91,10 @@
   "issuedInvoicesLabel": "Emitidas",
   "whatsAppLabel": "WhatsApp",
   "requestedLabel": "Solicitadas",
+  "processingLabel": "Processando",
+  "processingBillingLabel": "Processando Faturamento",
+
+
   "monthClosureTotalPayableLabel": "Total a pagar",
   "monthClosureTotalReceivableLabel": "Total a receber",
   "yearTaxesNoTributesLabel": "Sem tributos",
@@ -102,6 +106,8 @@
   "defaultPatientLabel": "Paciente",
   "defaultPriceLabel": "Valor",
   "defaultDatePickerHint": "Confirme a data",
+  "defaultIssueInvoice" : "Emitir nota fiscal",
+  "defaultEmptyLabel" : "Vazio",
   "signInEmptyEmailInputError": "Informe um e-mail",
   "signInInvalidEmailInputError": "E-mail inválido",
   "signInEmptyPasswordInputError": "Informe uma senha",
@@ -175,11 +181,22 @@
   "avenueLabel": "Receitas",
   "expensesLabel": "Despesas",
   "salaryLabel": "Salário",
+  
   "monthlyReportTitle": "Relatório Mensal",
   "monthlyReportHistoryAvenueTitle": "Histórico de receitas",
   "monthlyReportHistoryTaxesTitle": "Histórico de tributos",
   "monthlyReportHistoryExpensesTitle": "Histórico de despesas",
   "monthlyReportTotalLabel": "Receita do mês",
+  "monthlyReportTotalReceivedLabel": "Total recebido",
+  "monthlyReportProfitLabel" : "Lucro",
+  "monthlyReportProfitMessage" : "Receita menos as depesas do CNPJ",
+  "monthlyReportWageLabel" : "Pró-labore",
+  "monthlyReportWageMessage" : "Salário mensal do sócio. Obrigatório para empresas sem funcionários",
+  "monthlyReportBillIssuedMessage" : "Notas emitidas",
+  "monthlyReportTaxMessage" : "Tributos mais o valor do pró-labore retirado",
+  "monthlyReportProcessingMessage" : "Seu pagamento foi enviado para o órgão público e poderá levar até 7 dias para ser processado.",
+
+
   "monthTaxesTotalTaxesLabel": "Tributos totais",
   "monthTaxesPaidLabel": "Pago",
   "monthTaxesOpenedLabel": "Em aberto",
@@ -286,10 +303,10 @@
   "homeViewStartLabel": "Início",
   "homeViewShortcutLabel": "Atalho",
   "homeViewReportLabel": "Relatório",
-  "homeViewHelloLabel": "Olá, {username}",
+  "defaultHelloLabel": "Olá, {username}!",
   "homeViewPeriodChartLabel": "Período",
   "homeViewTotalInvoiceChartLabel": "Total de Notas Fiscais emitidas",
-  "@homeViewHelloLabel": {
+  "@defaultHelloLabel": {
     "placeholders": {
       "username": {}
     }
@@ -298,6 +315,18 @@
   "homeViewRenewalLateInputTitle": "Assinar depois",
   "homeViewDontIdentifyPaymentLabel": "Não conseguimos identificar seu pagamento. Para assinar novamente clique no botão abaixo.",
   "homeViewRenewalConfirmInputTitle": "Assinar novamente",
+  "schedulingHomeAwaitingDocumentationLabel": "Enquanto realizamos a análise da documentação enviada, que tal antecipar o agendamento do seu certificado digital?",
+  "schedulingInfoLabel": "Se tiver alguma dúvida sobre o certificado digital, elaboramos um vídeo explicativo para te ajudar a entender melhor do que se trata.",
+
+  "schedulingDoneThanksLabel" : "Obrigado",
+  "schedulingDoneAwaitingDoctorLabel" : "Agora é só aguardar, doutor(a)!\n\nEm breve a certificadora AS Digital entrará em contato por whatsapp para te auxiliar nessa etapa de emissão do seu E-CPF.",
+
+  "schedulingDateHasDigitalCertificateLabel" : "Você já possui um certificado digital?",
+  "schedulingDateBirdIdMessageLabel" : "*Importante: Certificados do tipo BIRD ID, VIDAAS, certificado digital emitido pelo CRM não funcionam para abertura de empresas",
+  "schedulingDateSelectDateLabel" : "Selecione a data e período",
+  "schedulingDateInformDateInputTitle" : "Informe uma data",
+  "schedulingDateInformPeriodInputTitle" : "Selecione um período",
+
   "almostThereTitle": "Quase lá...",
   "thereWasSomeMistakeTitle": "E-mail não encontrado",
   "successPasswordRecoveryError": "Enviamos uma senha temporária para seu e-mail.",
@@ -354,8 +383,12 @@
   "socialContractTitle": "Emissão cartão CNPJ e Contrato Social",
   "digitalCertificateTitle": "Emissão de certificado digital PF",
   "walletStatementLabel": "Declarações",
+  "termsOfUseAgreeInputTitle" : "Concordar e continuar",
+  "termsOfUseSeeDetailsInputTitle" : "Ver detalhes das condições",
+  "termsOfUseConditionLabel" : "Entendi que preciso cumprir as condições acima para contratar o escritório virtual Caveo.",
   "walletSendDocumentsPayslipLabel": "RPA/Holerite",
   "walletSendDocumentsPersonalLabel": "Pessoal",
+  "walletViewExclusionDocumentLabel" : "Este documento não pode ser excluído.",
   "serviceListingBuildInvoiceLabel": "Emitir Nota Fiscal",
   "serviceListingServicesListingLabel": "Lista de serviços realizados dentro do período",
   "serviceListingContinueInputTitle": "Continuar",
@@ -586,6 +619,11 @@
   "clientAddSecondaryEmailInputTitle": "+ Adicionar um email alternativo",
   "clientRemoveSecondaryEmailInputTitle": "- Remover email alternativo",
   "allServiceTabLabel": "Todos",
+
+  "connectionStateErrorConnectionLabel": "Houve um problema de conexão.",
+  "connectionStateVerifyConnectionLabel": "Verifique se seu dispositivo esta conectado à internet.",
+  "connectionStateTryAgainInputTitle": "Tentar novamente",
+
   "unbilledServiceTabLabel": "Não faturado",
   "emptyServiceListLabel": "Nenhum serviço encontrado",
   "bankDataTitle": "Dados Bancários",
@@ -604,6 +642,36 @@
       "amount": {}
     }
   },
+
+  "invoiceAddressLabel" : "Qual o local que prestou o serviço?",
+  "invoiceAddressServiceLocationLabel" : "Caso o local de prestação de serviço seja diferente do local padrão do hospital/paciente, altere para o local correto.",
+  "invoiceAddressCurrentLocationLabel" : "Local atual",
+  "invoiceAddressAddNewLocationLabel" : "Adicionar novo local",
+  "invoiceAddressNextInputTitle" : "Continuar",
+  "invoiceAddressLocalTitle" : "Emitir Nota Fiscal",
+
+  "invoiceAddressSearchTitle" : "Emitir Nota Fiscal",
+  "invoiceAddressSearchStateSelectionLabel" : "Selecionar estado",
+  "invoiceAddressSearchCitySelectionLabel" : "Selecione o município",
+  "invoiceAddressSearchInputTitle" : "Pesquisar",
+  "invoiceAddressSearchListOfCitiesLabel" : "Lista de municípios",
+  "invoiceAddressFailedCitiesLabel" : "Falha ao obter cidades",
+  "invoiceAddressFailedStatesLabel" : "Falha ao obter estados",
+  "invoiceAddressInformCityInputError" : "Informe uma cidade",
+  "invoiceAddressInformPlaceInputError" : "Informe um logradouro",
+  "invoiceAddressInformStateInputError" : "Informe um estado",
+  "invoiceAddressInformNeighborhoodInputError" : "Informe um bairro",
+  
+  "addressFormViewDataAddressLabel" : "Dados do endereço",
+  "addressFormViewNeighborhoodInputHint" : "Bairro",
+  "addressFormViewCityInputHint" : "Cidade",
+  "addressFormViewStateInputHint" : "Estado",
+  "addressFormViewStreetInputHint" : "Logradouro",
+
+  "invoiceAddressSearchInformLocalLabel" : "Informe o local que prestou o serviço.",
+
+  "defaultFinishedInputTitle" : "Finalizar",
+
   "selectBankTitle": "Selecione o Banco",
   "selectBankSearchBankLabel": "Pesquise por um banco na lista abaixo",
   "alertInvoiceCompanyTitle": "Para solicitar Notas Fiscais a empresa precisa estar 100% regularizada. Veja o status em seu perfil na opção Abertura de Empresa",

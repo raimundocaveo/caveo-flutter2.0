@@ -25,7 +25,7 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   void getAllInvoiceSeparatedByMonth({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/fatura/por-mes',
     );
 
@@ -42,7 +42,7 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
     final endpoint = Endpoint(
       path: '/fatura',
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       queryParameters: dateRange?.asInvoiceParams(),
     );
 
@@ -57,7 +57,7 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   @override
   void getRecentInvoices({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      version: 'v2',
+      version: 'v3',
       method: Method.get,
       path: '/fatura/faturas-recentes',
     );
@@ -68,7 +68,7 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   @override
   void createInvoice({required Invoice invoice, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      version: 'v2',
+      version: 'v3',
       method: Method.post,
       path: '/fatura',
       data: invoice.toMap(),
@@ -80,7 +80,7 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   @override
   void deleteInvoice({required int id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
-      version: 'v2',
+      version: 'v3',
       method: Method.patch,
       path: '/fatura/cancelar/$id',
     );

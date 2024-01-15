@@ -12,7 +12,7 @@ class RegistrationRoutes extends RegistrationRoutesProtocol {
   void getStep({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v2',
+      version: 'v3',
       path: '/auth/abertura-empresa',
     );
 

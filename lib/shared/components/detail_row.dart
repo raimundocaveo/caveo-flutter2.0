@@ -30,11 +30,7 @@ class DetailRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      horizontalTitleGap: 0,
-      leading: Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: SvgViewer(assetPath: iconPath),
-      ),
+      leading: SvgViewer(assetPath: iconPath),
       title: Padding(
         padding: const EdgeInsets.only(bottom: 4),
         child: Text(

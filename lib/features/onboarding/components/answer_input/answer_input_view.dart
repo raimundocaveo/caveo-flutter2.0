@@ -72,6 +72,7 @@ class AnswerInputView extends StatelessWidget {
       return SizedBox(
         height: viewModel.listLenght * 65,
         child: ListView.separated(
+          physics: const NeverScrollableScrollPhysics(),
           separatorBuilder: (_, __) => const SizedBox(height: 16),
           itemCount: viewModel.listLenght,
           itemBuilder: (_, index) {
@@ -103,15 +104,15 @@ class AnswerInputView extends StatelessWidget {
   }
 
   List<TextInputFormatter>? _textFormatter(String questionLabel) {
-    if (questionLabel.contains(Constants.companyNumberType)) {
+    if (questionLabel.toLowerCase().contains(Constants.companyNumberType)) {
       return [MaskFormatters.companyNumberMask];
     }
 
-    if (questionLabel.contains(Constants.documentType)) {
+    if (questionLabel.toLowerCase().contains(Constants.documentType)) {
       return [MaskFormatters.cpfMask];
     }
 
-    if (questionLabel.contains(Constants.phoneType)) {
+    if (questionLabel.toLowerCase().contains(Constants.phoneType)) {
       return [MaskFormatters.phoneNumberMask];
     }
   }

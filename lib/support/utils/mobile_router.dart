@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../features/bank_data/di/bank_data_factory.dart';
-import '../../features/billing/billing_month/billing_month_view_controller.dart';
-import '../../features/billing/blling_month_factory.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
+import '../../features/connection/di/connection_factory.dart';
 import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home_factory.dart';
@@ -24,6 +23,7 @@ import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
 import '../../features/register_person/di/register_person_factory.dart';
 import '../../features/renewal_subscription/renewal_subscription_factory.dart';
+import '../../features/scheduling/di/scheduling_factory.dart';
 import '../../features/select_bank/di/select_bank_factory.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
@@ -42,7 +42,6 @@ import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
-import '../../shared/screens/forms/cliente/cliente_form.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
 
 class MobileRouter {
@@ -51,6 +50,8 @@ class MobileRouter {
   static final navigatorKey = GlobalKey<NavigatorState>();
 
   static const String initialRoute = SplashFactory.route;
+
+  static final removeAllPredicate = ((Route route) => false);
 
   static final Map<String, WidgetBuilder> routes = {
     //SPLASH
@@ -76,6 +77,9 @@ class MobileRouter {
 
       return OnboardingFactory.finished(message: message);
     },
+    // CONNECTION
+    ConnectionFactory.route: (_) => ConnectionFactory.connectionState(),
+
     //HOME
     HomeFactory.route: (_) => HomeFactory.home(),
 
@@ -194,6 +198,16 @@ class MobileRouter {
 
       return InvoiceFactory.invoiceDetails(invoice: invoice);
     },
+    InvoiceFactory.invoiceAddressRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceAddress(invoice: invoice);
+    },
+    InvoiceFactory.invoiceAddressSearchRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceAddressSearch(invoice: invoice);
+    },
 
     InvoiceFactory.monthlyInvoicesRoute: (context) {
       final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
@@ -247,17 +261,16 @@ class MobileRouter {
       return ExtractFactory.extract();
     },
 
-    //CHARTS
-    BillingMonthViewController.route: (context) {
-      final url = ModalRoute.of(context)?.settings.arguments as String;
-
-      return BillingMonthFactory.billing(url: url);
-    },
-
     //PROFILE ACCOUNT
     ProfileAccountFactory.route: (_) {
       return ProfileAccountFactory.profileAccount();
     },
+
+    // SCHEDULING
+    SchedulingFactory.schedulingHomeRoute: (_) => SchedulingFactory.schedulingHome(),
+    SchedulingFactory.schedulingInfoRoute: (_) => SchedulingFactory.schedulingInfo(),
+    SchedulingFactory.schedulingDateRoute: (_) => SchedulingFactory.schedulingDate(),
+    SchedulingFactory.schedulingDoneRoute: (_) => SchedulingFactory.schedulingDone(),
 
     //MENU
     MenuFactory.menuRoute: (_) => MenuFactory.menu(),
@@ -270,12 +283,6 @@ class MobileRouter {
 
     //LEGACY
     ResetPassword.route: (_) => const ResetPassword(),
-
-    ClienteForm.route: (context) {
-      final isJuridicalPerson = ModalRoute.of(context)?.settings.arguments as bool;
-
-      return ClienteForm(isJuridicalPerson: isJuridicalPerson);
-    },
 
     CompanyForm.route: (_) => const CompanyForm(),
 

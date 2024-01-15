@@ -39,6 +39,9 @@ class Constants {
   // TODO : Prepare to get from API
   static const String uxCamKey = '77o5vgty6eq9mst';
 
+  static const String schedulingVideoLink =
+      'https://jera-caveo.s3.amazonaws.com/video_agendamento_certificado_digital.mp4';
+
   static const String termsOfUse = '$linkPdf/Termos_de_Uso_CAVEO_Versao3_nov2022.pdf';
   static const String contractOfUse = 'https://admin.caveo.com.br/contrato-prestacao-servico';
 
@@ -161,6 +164,7 @@ class Constants {
   static const String icCompanyActivityPath = '$_svgImagesPath/ic_company_activity.svg';
   static const String icSheet = '$_svgImagesPath/ic_sheet.svg';
   static const String icRequestedPath = '$_svgImagesPath/ic_requested.svg';
+  static const String icProcessingPath = '$_svgImagesPath/ic_processing.svg';
   static const String icCanceledPath = '$_svgImagesPath/ic_canceled.svg';
   static const String icSuccessInvoicingPath = '$_svgImagesPath/ic_success_invoicing.svg';
   static const String icErrorInvoicingPath = '$_svgImagesPath/ic_error_invoicing.svg';
@@ -194,6 +198,8 @@ class Constants {
   static const healthInsuranceService = 'Convênio';
   static const particularService = 'Particular';
   static const dutyService = 'Plantão';
+
+  static const saoPauloPositionList = 23;
 
   //KEYS
   static Key? get debugUniqueKey => kDebugMode ? UniqueKey() : null;

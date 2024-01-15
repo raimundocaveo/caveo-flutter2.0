@@ -2,16 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../models/client.dart';
+import '../../models/zip_code.dart';
 import '../../support/extensions/string_validations.dart';
+import 'address_form/address_form_view.dart';
+import 'address_form/address_form_view_model.dart';
 import 'register_person_view_controller.dart';
 import 'use_cases/get_zip_code_use_case.dart';
 import 'use_cases/save_person_use_case.dart';
 
-class RegisterPersonViewModel extends RegisterPersonProtocol {
+class RegisterPersonViewModel extends RegisterPersonProtocol implements AddressFormViewModelDelegate {
   final String _physicalPerson = 'FISICA';
   String _cpf = '';
   String _zipCode = '';
-  String _address = '';
+  String _city = '';
+  String _uf = '';
+  String _neighborhood = '';
+  String _street = '';
+
+  String? _cityErrorText;
+  String? _streetErrorText;
+  String? _stateErrorText;
+  String? _neighborhoodErrorText;
+
   String _addressNumber = '';
   String _addressComplement = '';
   String _clientName = '';
@@ -24,6 +36,8 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
   bool? _isLoading;
   int _currentStep = 0;
   bool _hasSecondaryEmail = false;
+
+  ZipCode? _addressConsult;
 
   final int _totalSteps = 8;
 
@@ -58,9 +72,6 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
   String? get zipCode => _zipCode;
 
   @override
-  String? get address => _address;
-
-  @override
   String? get clientName => _clientName;
 
   @override
@@ -92,11 +103,6 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
   @override
   void updateZipCode(String zipCode) {
     _zipCode = zipCode;
-  }
-
-  @override
-  void updateAddress(String address) {
-    _address = address;
   }
 
   @override
@@ -143,8 +149,9 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
         }
         break;
       case 2:
-        _validateAddress();
-        _nextStep();
+        if (_isValidAddress) {
+          _nextStep();
+        }
         break;
       case 3:
         _validateAddressNumber();
@@ -229,7 +236,12 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     getZipCodeUseCase.execute(
       zipCode: _zipCode,
       success: (zipCode) {
-        _address = '${zipCode.description} ${zipCode.neighborhood}';
+        _uf = zipCode.uf;
+        _addressConsult = zipCode;
+        _city = zipCode.localName;
+        _street = zipCode.streetName;
+        _neighborhood = zipCode.neighborhood;
+
         _changeLoadingStatus(false);
         _nextStep();
       },
@@ -248,7 +260,10 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
       name: _clientName,
       documentNumber: _cpf.removeSpecialCharacters,
       zipCode: _zipCode.removeSpecialCharacters,
-      street: _address,
+      street: _street,
+      uf: _uf,
+      city: _city,
+      neighborhood: _neighborhood,
       number: _addressNumber,
       complement: _addressComplement,
       financialEmail: _clientEmail,
@@ -257,12 +272,13 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     );
 
     savePersonUseCase.execute(
-        client: client,
-        success: () => onTapBackButton?.call(isFormComplete: true),
-        failure: (error) {
-          onFailureSaveClient?.call(error.description);
-          _changeLoadingStatus(false);
-        });
+      client: client,
+      success: () => onTapBackButton?.call(isFormComplete: true),
+      failure: (error) {
+        onFailureSaveClient?.call(error.description);
+        _changeLoadingStatus(false);
+      },
+    );
   }
 
   void _changeLoadingStatus(bool isLoading) {
@@ -278,8 +294,22 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     _errorText = _zipCode.isEmpty ? l10n.registerPersonZipCodeInputError : null;
   }
 
-  void _validateAddress() {
-    _errorText = _address.isEmpty ? l10n.registerPersonAddressInputError : null;
+  bool get _isValidAddress {
+    _cityErrorText = _city.isEmpty ? l10n.invoiceAddressInformCityInputError : null;
+    _streetErrorText = _street.isEmpty ? l10n.invoiceAddressInformPlaceInputError : null;
+    _stateErrorText = _uf.isEmpty || _uf == 'UF' ? l10n.invoiceAddressInformStateInputError : null;
+    _neighborhoodErrorText = _neighborhood.isEmpty ? l10n.invoiceAddressInformNeighborhoodInputError : null;
+
+    notifyListeners();
+
+    final errorTexts = [
+      _cityErrorText ?? '',
+      _stateErrorText ?? '',
+      _streetErrorText ?? '',
+      _neighborhoodErrorText ?? '',
+    ].join();
+
+    return errorTexts.isEmpty;
   }
 
   void _validateAddressNumber() {
@@ -311,5 +341,37 @@ class RegisterPersonViewModel extends RegisterPersonProtocol {
     } else {
       _errorText = null;
     }
+  }
+
+  @override
+  AddressFormViewModelProtocol get addressFormViewModel {
+    return AddressFormViewModel(
+      delegate: this,
+      zipCode: _addressConsult,
+      cityErrorText: _cityErrorText,
+      stateErrorText: _stateErrorText,
+      streetErrorText: _streetErrorText,
+      neighborhoodErrorText: _neighborhoodErrorText,
+    );
+  }
+
+  @override
+  void updateCity(String? city) {
+    _city = city ?? '';
+  }
+
+  @override
+  void updateNeighborhood(String? neighborhood) {
+    _neighborhood = neighborhood ?? '';
+  }
+
+  @override
+  void updateState(String? state) {
+    _uf = state ?? '';
+  }
+
+  @override
+  void updateStreet(String? street) {
+    _street = street ?? '';
   }
 }

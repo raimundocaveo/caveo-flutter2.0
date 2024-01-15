@@ -81,7 +81,7 @@ class HomeView extends StatelessWidget {
                               onTap: viewModel.didTapMenu,
                               isLoading: viewModel.isLoading,
                               avatarLink: viewModel.avatarLink,
-                              title: l10n.homeViewHelloLabel(viewModel.username),
+                              title: l10n.defaultHelloLabel(viewModel.username),
                             ),
                             IconButton(
                               padding: EdgeInsets.zero,
