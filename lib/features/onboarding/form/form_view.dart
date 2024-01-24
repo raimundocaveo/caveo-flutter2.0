@@ -5,6 +5,7 @@ import '../../../support/components/default_scroll_view.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/session_manager.dart';
 import '../../../support/utils/svg_viewer.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/banner_view.dart';
@@ -178,6 +179,23 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
 
   Widget _contentFormWidget(BuildContext context) {
     const dropdownType = 'dropdown';
+
+    if (viewModel.kind == 'corporate_reason') {
+      return Container(
+        constraints: const BoxConstraints(minHeight: 52),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(4),
+          border: Border.all(color: AppColors.lightGrey80, width: 1.5),
+        ),
+        child: Center(
+          child: Text(
+            '${SessionManager.instance.user?.name?.toUpperCase()} LTDA',
+            style: AppFonts.golosTextSemiBold(14, AppColors.darkGrey),
+          ),
+        ),
+      );
+    }
 
     if (viewModel.kind == dropdownType) {
       return DropdownItemView(viewModel: viewModel.dropdownItemViewModel);

@@ -3,7 +3,7 @@ import '../../../models/server_error.dart';
 import '../models/billing_details.dart';
 
 typedef Failure = void Function(ServerError error);
-typedef Success = void Function(List<BillingDetails> listTotalBilling, List<BillingDetails> listDutyBilling);
+typedef Success = void Function(List<BillingDetails> listTotalBilling);
 
 abstract class BarCharttUseCaseProtocol {
   void execute({required String starDate, required String endDate, Success? success, Failure? failure});
@@ -22,9 +22,8 @@ class BarChartUseCase extends BarCharttUseCaseProtocol {
       success: (result) {
         try {
           final listTotalBilling = List<BillingDetails>.from(result[0].map((month) => BillingDetails.fromMap(month)));
-          final listDutyBilling = List<BillingDetails>.from(result[1].map((month) => BillingDetails.fromMap(month)));
 
-          success?.call(listTotalBilling, listDutyBilling);
+          success?.call(listTotalBilling);
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }

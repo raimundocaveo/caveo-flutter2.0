@@ -171,7 +171,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     barChartUseCase.execute(
       starDate: DateTime(date.year).yyyyMMdd(),
       endDate: date.yyyyMMdd(),
-      success: (listTotalBilling, listDutyBilling) {
+      success: (listTotalBilling) {
         _totalBarChart = 0;
 
         _barChartData = listTotalBilling.map(
@@ -260,7 +260,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   bool get _hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
 
   void _verifyHasCompany(Function()? navigation) {
-    if (_hasNotCompany) {
+    final businessProfile = _profile?.businessProfile;
+
+    if (_hasNotCompany && businessProfile == BusinessProfile.companyOpening) {
+      showStatusCompany?.call();
+    } else if (_hasNotCompany) {
       onTapCompanyRegister?.call();
     } else {
       navigation?.call();

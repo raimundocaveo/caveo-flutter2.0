@@ -49,6 +49,8 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
       await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);
     } else if (_companyCityPredicate(myself) && _clientCompanyNumberPredicate(fatura)) {
       await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);
+    } else if (_userCompanyCityPredicate(myself)) {
+      await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);
     } else {
       await Navigator.pushNamed(context, InvoiceFactory.invoiceAddressRoute, arguments: fatura);
     }
@@ -68,5 +70,11 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
     final cityName = myself.enterprises?.first.city?.toLowerCase().removeSpecialCharacters;
 
     return cityName == 'eusebio';
+  }
+
+  bool _userCompanyCityPredicate(Myself myself) {
+    final cityName = myself.enterprises?.first.city?.toLowerCase().removeSpecialCharacters;
+
+    return cityName == 'belohorizonte';
   }
 }

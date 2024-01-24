@@ -14,6 +14,7 @@ import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/document_picker.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../../support/utils/session_manager.dart';
 import '../../../support/utils/zip_code_query.dart';
 import '../components/answer_input/answer_input_view.dart';
 import '../components/answer_input/answer_input_view_model.dart';
@@ -461,12 +462,19 @@ class FormViewModel extends FormProtocol
     _fillingPasswordTextInput();
     _fillingCrmTextInput();
     _fillingDropdownMenu();
+    _fillingCompanyReason();
 
     _sendFile = false;
 
     _fillingHelper();
     _fillingAddressTextInput();
     notifyListeners();
+  }
+
+  void _fillingCompanyReason() {
+    if (_currentStep.kind == 'corporate_reason') {
+      updateAnwser('${SessionManager.instance.user?.name?.toUpperCase()} LTDA');
+    }
   }
 
   void _fillingBannerAnswer() {
