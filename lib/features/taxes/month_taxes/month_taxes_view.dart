@@ -19,6 +19,7 @@ import '../components/tax_item/tax_item_view.dart';
 abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
   String get year;
   bool get isLoading;
+  bool get hasSupportLink;
   String get monthName;
   bool get isSelectable;
   Color get statusColor;
@@ -35,6 +36,7 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
   void didTapPending();
   void didTapWaiting();
   void didTapCancel();
+  void didTapSupportLink();
   Future<void> onRefresh();
   void didTapTax(String id);
   void didTapUpdateStatus();
@@ -93,38 +95,61 @@ class MonthTaxesView extends StatelessWidget {
                       style: AppFonts.golosTextSemiBold(28, AppColors.black),
                     ),
                     const SizedBox(height: 32),
-                    Row(
+                    Column(
                       children: [
-                        RowCardItem(
-                          accentColor: accentColor,
-                          onTap: viewModel.didTapPending,
-                          title: l10n.monthTaxesOpenedLabel,
-                          value: viewModel.totalPendingTaxes,
-                          iconPath: Constants.icDocumentPath,
-                          colorValue: AppColors.yellow,
+                        Row(
+                          children: [
+                            RowCardItem(
+                              accentColor: accentColor,
+                              onTap: viewModel.didTapPending,
+                              title: l10n.monthTaxesOpenedLabel,
+                              value: viewModel.totalPendingTaxes,
+                              iconPath: Constants.icDocumentPath,
+                              colorValue: AppColors.yellow,
+                            ),
+                            const SizedBox(width: 20),
+                            RowCardItem(
+                              accentColor: accentColor,
+                              onTap: viewModel.didTapWaiting,
+                              title: l10n.monthTaxesWaitingLabel,
+                              value: viewModel.totalWaitingTaxes,
+                              iconPath: Constants.icExpensesPath,
+                              colorValue: AppColors.baseBlue02,
+                              tooltipMessage: l10n.monthlyReportProcessingMessage,
+                            ),
+                            const SizedBox(width: 20),
+                            RowCardItem(
+                              accentColor: accentColor,
+                              onTap: viewModel.didTapPaid,
+                              iconPath: Constants.icPaperMoneyPath,
+                              title: l10n.monthTaxesPaidLabel,
+                              value: viewModel.totalPaidTaxes,
+                              colorValue: AppColors.green,
+                            )
+                          ],
                         ),
-                        const SizedBox(width: 20),
-                        RowCardItem(
-                          accentColor: accentColor,
-                          onTap: viewModel.didTapWaiting,
-                          title: l10n.monthTaxesWaitingLabel,
-                          value: viewModel.totalWaitingTaxes,
-                          iconPath: Constants.icExpensesPath,
-                          colorValue: AppColors.baseBlue02,
-                          tooltipMessage: l10n.monthlyReportProcessingMessage,
-                        ),
-                        const SizedBox(width: 20),
-                        RowCardItem(
-                          accentColor: accentColor,
-                          onTap: viewModel.didTapPaid,
-                          iconPath: Constants.icPaperMoneyPath,
-                          title: l10n.monthTaxesPaidLabel,
-                          value: viewModel.totalPaidTaxes,
-                          colorValue: AppColors.green,
+                        const SizedBox(height: 16),
+                        Visibility(
+                          visible: viewModel.hasSupportLink,
+                          child: GestureDetector(
+                            onTap: viewModel.didTapSupportLink,
+                            child: Container(
+                              margin: const EdgeInsets.all(12),
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              decoration: BoxDecoration(
+                                border: Border.all(color: AppColors.blueHight),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                'Como calculo meus tributos?',
+                                style: AppFonts.golosTextRegular(12, AppColors.blueHight),
+                              ),
+                            ),
+                          ),
                         )
                       ],
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 16),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(

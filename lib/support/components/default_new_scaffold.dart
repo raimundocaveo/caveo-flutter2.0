@@ -60,6 +60,7 @@ class DefaultNewScaffold extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           PreviousButton(onTap: onTap),
                           Column(
@@ -72,9 +73,10 @@ class DefaultNewScaffold extends StatelessWidget {
                               _subtitleWidget()
                             ],
                           ),
-                          const SizedBox.square(
-                            dimension: 30,
-                          )
+                          _actionWidget() ??
+                              const SizedBox.square(
+                                dimension: 30,
+                              )
                         ],
                       ),
                     ),
@@ -82,7 +84,6 @@ class DefaultNewScaffold extends StatelessWidget {
                     appBarButton ?? const SizedBox.shrink()
                   ],
                 ),
-                _actionWidget() ?? const SizedBox.shrink(),
               ],
             ),
           ),
@@ -112,7 +113,7 @@ class DefaultNewScaffold extends StatelessWidget {
 
     if (hasAction) {
       return Padding(
-        padding: const EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.all(0),
         child: actions?.first ?? const SizedBox.shrink(),
       );
     }

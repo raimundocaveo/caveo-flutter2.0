@@ -63,7 +63,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
       return _bannerWidget();
     }
 
-    if (viewModel.kind == 'virtual_office_contract') {
+    if (viewModel.kind.contains('virtual_office_contract')) {
       return TermsOfUseView(viewModel: viewModel.termsOfUseViewModel);
     }
 

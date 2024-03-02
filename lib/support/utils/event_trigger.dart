@@ -30,6 +30,7 @@ enum Event {
   copiar_codigo,
   visualizou_impostos,
   visualizou_detalhe_imposto,
+  clicou_no_link_de_suporte_tributos,
   //Notas Fiscais
   solicitou_nota_fiscal,
   visualizou_notas_fiscais,
