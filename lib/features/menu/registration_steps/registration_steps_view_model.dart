@@ -1,15 +1,22 @@
+import 'package:flutter/material.dart';
+import 'package:scroll_to_index/scroll_to_index.dart';
+
 import '../use_cases/get_step_use_case.dart';
 import 'data_steps_timeline/timeline.dart';
-import 'models/item.dart';
 import 'models/stage_registration.dart';
+import 'models/step_registration.dart';
 import 'registration_steps_view_controller.dart';
 
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
-  int _stepNumber = 0;
+  final int _stepNumber = 0;
   bool? _isEmpty;
   bool? _isLoading;
+
+  List<StepRegistration> _steps = [];
   List<StageRegistration> stages = [];
   List<Timeline> timeline = [];
+
+  final _scrollController = AutoScrollController(axis: Axis.horizontal);
 
   final GetStepUseCaseProtocol getStepUseCase;
 
@@ -24,55 +31,63 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   @override
   List<StageRegistration> get timelineStages => stages;
 
-  void _buildTimeline() {
-    var count = 0;
+  @override
+  List<StepRegistration> get steps => _steps;
 
-    if (_stepNumber == 0) {
-      _changeEmptyState(true);
-      _changeLoadingStatus(false);
+  @override
+  AutoScrollController get scrollController => _scrollController;
 
-      return;
-    }
+  // void _buildTimeline() {
+  //   var count = 0;
 
-    for (Step step in Timeline.getData) {
-      count++;
+  //   if (_stepNumber == 0) {
+  //     _changeEmptyState(true);
+  //     _changeLoadingStatus(false);
 
-      if (count < _stepNumber) {
-        stages.add(StageRegistration(
-          title: step.title,
-          iconName: step.iconPath,
-          state: StageState.concluded,
-        ));
-      } else if (count > _stepNumber) {
-        stages.add(StageRegistration(
-          title: step.title,
-          iconName: step.iconPath,
-          state: StageState.notCompleted,
-        ));
-      } else if (count == Timeline.getData.length) {
-        stages.add(StageRegistration(
-          title: step.title,
-          iconName: step.iconPath,
-          state: StageState.concluded,
-        ));
-      } else {
-        stages.add(StageRegistration(
-          title: step.title,
-          iconName: step.iconPath,
-          state: StageState.working,
-        ));
-      }
-    }
-    _changeLoadingStatus(false);
-  }
+  //     return;
+  //   }
+
+  //   for (Step step in Timeline.getData) {
+  //     count++;
+
+  //     if (count < _stepNumber) {
+  //       stages.add(StageRegistration(
+  //         title: step.title,
+  //         iconName: step.iconPath,
+  //         state: StageState.concluded,
+  //       ));
+  //     } else if (count > _stepNumber) {
+  //       stages.add(StageRegistration(
+  //         title: step.title,
+  //         iconName: step.iconPath,
+  //         state: StageState.notCompleted,
+  //       ));
+  //     } else if (count == Timeline.getData.length) {
+  //       stages.add(StageRegistration(
+  //         title: step.title,
+  //         iconName: step.iconPath,
+  //         state: StageState.concluded,
+  //       ));
+  //     } else {
+  //       stages.add(StageRegistration(
+  //         title: step.title,
+  //         iconName: step.iconPath,
+  //         state: StageState.working,
+  //       ));
+  //     }
+  //   }
+  //   _changeLoadingStatus(false);
+  // }
 
   @override
   void getStepRegistration() {
     _changeLoadingStatus(true);
     getStepUseCase.execute(
-      success: (step) {
-        _stepNumber = step.position;
-        _buildTimeline();
+      success: (steps) {
+        _steps = steps;
+        // _stepNumber = step.position;
+        // _buildTimeline();
+        _changeLoadingStatus(false);
       },
       failure: (error) {
         onFailureGetStepRegistration?.call(error.description);

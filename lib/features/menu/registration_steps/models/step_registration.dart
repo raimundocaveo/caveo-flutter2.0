@@ -1,5 +1,68 @@
-class StepRegistration {
-  int position;
+enum RegistrationStepEnum {
+  step0,
+  step1,
+  step2,
+  step3,
+  step4,
+  step5,
+  step6,
+  step7;
 
-  StepRegistration.fromMap(Map<String, dynamic> map) : position = map['enterpriseOpeningProcess'];
+  static RegistrationStepEnum fromIndex(int index) {
+    return RegistrationStepEnum.values.elementAt(index);
+  }
+}
+
+enum RegistrationStatusEnum {
+  incomplete,
+  progress,
+  complete;
+
+  static RegistrationStatusEnum fromIndex(int index) {
+    return RegistrationStatusEnum.values.elementAt(index);
+  }
+}
+
+class StepRegistration {
+  RegistrationStepEnum registrationEnum;
+  String icon;
+  String name;
+  String title;
+  String? description;
+  RegistrationStatusEnum registrationStatus;
+  List<SubStepRegistration>? subSteps;
+
+  StepRegistration.fromMap(Map<String, dynamic> map)
+      : registrationEnum = RegistrationStepEnum.fromIndex(map['step']),
+        icon = map['icon'],
+        name = map['name'],
+        title = map['title'],
+        description = map['description'],
+        registrationStatus = RegistrationStatusEnum.fromIndex(map['status']),
+        subSteps = map['steps'] != null ? SubStepRegistration.fromMapList(map['steps']) : null;
+
+  static List<StepRegistration> fromMapList(List<dynamic> maps) {
+    return maps.map((map) => StepRegistration.fromMap(map)).toList();
+  }
+}
+
+class SubStepRegistration {
+  double registrationIndex;
+  String icon;
+  String name;
+  String title;
+  String? description;
+  RegistrationStatusEnum registrationStatus;
+
+  SubStepRegistration.fromMap(Map<String, dynamic> map)
+      : registrationIndex = map['step'],
+        icon = map['icon'],
+        name = map['name'],
+        title = map['title'],
+        description = map['description'],
+        registrationStatus = RegistrationStatusEnum.fromIndex(map['status']);
+
+  static List<SubStepRegistration> fromMapList(List<dynamic> maps) {
+    return maps.map((map) => SubStepRegistration.fromMap(map)).toList();
+  }
 }
