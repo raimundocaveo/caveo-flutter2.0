@@ -16,7 +16,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   List<StageRegistration> stages = [];
   List<Timeline> timeline = [];
 
-  final _scrollController = AutoScrollController(axis: Axis.horizontal);
+  final _indicatorScrollController = AutoScrollController(axis: Axis.horizontal);
+  final _pageScrollController = PageController();
 
   final GetStepUseCaseProtocol getStepUseCase;
 
@@ -35,7 +36,10 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   List<StepRegistration> get steps => _steps;
 
   @override
-  AutoScrollController get scrollController => _scrollController;
+  AutoScrollController get indicatorScrollController => _indicatorScrollController;
+
+  @override
+  PageController get pageScrollController => _pageScrollController;
 
   // void _buildTimeline() {
   //   var count = 0;
