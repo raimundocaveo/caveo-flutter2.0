@@ -1,3 +1,7 @@
+import 'package:flutter/material.dart';
+
+import '../../../../support/styles/app_colors.dart';
+
 enum RegistrationStepEnum {
   step0,
   step1,
@@ -20,6 +24,22 @@ enum RegistrationStatusEnum {
 
   static RegistrationStatusEnum fromIndex(int index) {
     return RegistrationStatusEnum.values.elementAt(index);
+  }
+
+  IconData get icon {
+    return switch (this) {
+      RegistrationStatusEnum.complete => Icons.check_circle,
+      RegistrationStatusEnum.progress => Icons.circle_outlined,
+      RegistrationStatusEnum.incomplete => Icons.circle_outlined,
+    };
+  }
+
+  Color get color {
+    return switch (this) {
+      RegistrationStatusEnum.complete => AppColors.green,
+      RegistrationStatusEnum.progress => AppColors.white07,
+      RegistrationStatusEnum.incomplete => AppColors.yellow,
+    };
   }
 }
 

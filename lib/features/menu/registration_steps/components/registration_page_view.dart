@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
+import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/svg_viewer.dart';
+import '../models/step_registration.dart';
+
+class RegistrationPageView extends StatefulWidget {
+  const RegistrationPageView({
+    super.key,
+    required this.step,
+  });
+
+  final StepRegistration step;
+
+  @override
+  State<RegistrationPageView> createState() => _RegistrationPageViewState();
+}
+
+class _RegistrationPageViewState extends State<RegistrationPageView> {
+  var scale = 0.0;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Durations.short4, () {
+      setState(() {
+        scale = 1.0;
+      });
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 24),
+            AnimatedScale(
+              scale: scale,
+              duration: Durations.long4,
+              curve: Curves.easeOutBack,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: AspectRatio(
+                  aspectRatio: 1 / 1,
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.blueLightGrey,
+                    ),
+                    child: const SvgViewer(assetPath: Constants.imgHandReportPath),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.step.name,
+                  style: AppFonts.golosTextMedium(16, widget.step.registrationStatus.color),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  widget.step.title,
+                  style: AppFonts.golosTextBold(20, AppColors.white),
+                ),
+                const SizedBox(height: 12),
+                Visibility(
+                  visible: widget.step.description?.isNotEmpty ?? false,
+                  child: Text(
+                    widget.step.description ?? '',
+                    style: AppFonts.golosTextRegular(16, AppColors.white07),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 32),
+          ],
+        ),
+      ),
+    );
+  }
+}
