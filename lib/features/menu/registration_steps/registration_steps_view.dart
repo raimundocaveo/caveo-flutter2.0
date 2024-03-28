@@ -108,10 +108,7 @@ class RegistrationStepsView extends StatelessWidget {
                               separatorBuilder: (_, __) {
                                 return const SizedBox(
                                   width: 56,
-                                  child: Divider(
-                                    thickness: 2,
-                                    color: AppColors.white15,
-                                  ),
+                                  child: Divider(thickness: 2, color: AppColors.white15),
                                 );
                               },
                             ),

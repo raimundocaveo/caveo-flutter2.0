@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../support/components/shadow_separator.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
+import '../../../../support/utils/localize.dart';
 import '../models/step_registration.dart';
+import 'registration_status_circle.dart';
 
 class RegistrationDrawer extends StatelessWidget {
   const RegistrationDrawer({
@@ -17,6 +19,8 @@ class RegistrationDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       color: AppColors.blue01,
@@ -37,22 +41,22 @@ class RegistrationDrawer extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Escolha uma etapa',
+              l10n.registrationStepsChoseAStepLabel,
               style: AppFonts.golosTextMedium(24, AppColors.white),
             ),
             const SizedBox(height: 12),
             Text(
-              '3/7 concluidas',
+              l10n.registrationStepsCompletesLabel(steps.countCompleteRegistrations, steps.length),
               style: AppFonts.golosTextRegular(16, AppColors.white07),
             ),
             const SizedBox(height: 24),
-            const Wrap(
+            Wrap(
               spacing: 16,
               runSpacing: 8,
               children: [
-                RegistrationStatusChip(title: 'Completo', color: AppColors.green),
-                RegistrationStatusChip(title: 'Atual', color: AppColors.white07),
-                RegistrationStatusChip(title: 'Restantes', color: AppColors.yellow),
+                RegistrationStatusChip(title: l10n.registrationStepsCompleteLabel, color: AppColors.green),
+                RegistrationStatusChip(title: l10n.registrationStepsCurrentLabel, color: AppColors.white07),
+                RegistrationStatusChip(title: l10n.registrationStepsRemainingLabel, color: AppColors.yellow),
               ],
             ),
             const SizedBox(height: 16),
@@ -77,9 +81,7 @@ class RegistrationDrawer extends StatelessWidget {
                         ),
                       );
                     },
-                    separatorBuilder: (_, __) {
-                      return const SizedBox(height: 16);
-                    },
+                    separatorBuilder: (_, __) => const SizedBox(height: 16),
                   ),
                   const ShadowSeparator(color: AppColors.blue01),
                 ],
@@ -126,7 +128,7 @@ class RegistrationDrawerItem extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Icon(step.registrationStatus.icon, size: 32, color: step.registrationStatus.color),
+            RegistrationStatusCircle(step: step),
           ],
         ),
       ),

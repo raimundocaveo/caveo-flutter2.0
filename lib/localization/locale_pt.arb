@@ -677,5 +677,18 @@
   "alertInvoiceCompanyTitle": "Para solicitar Notas Fiscais a empresa precisa estar 100% regularizada. Veja o status em seu perfil na opção Abertura de Empresa",
   "companyIsNotActiveTitle": "Esta empresa não está ativa!",
   "alertOpsTitle": "Ops!",
-  "alertPickDateInputTitle": "Escolher"
+  "alertPickDateInputTitle": "Escolher",
+  
+  "registrationStepsChoseAStepLabel": "Escolha uma etapa",
+  "registrationStepsCompletesLabel": "{completed}/{total} concluídas",
+  "@registrationStepsCompletesLabel": {
+    "placeholders": {
+      "completed": {},
+      "total": {}
+    }
+  },
+  "registrationStepsCompleteLabel": "Completo",
+  "registrationStepsCurrentLabel": "Atual",
+  "registrationStepsRemainingLabel": "Restantes"
+
 }

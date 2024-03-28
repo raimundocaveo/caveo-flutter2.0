@@ -59,7 +59,7 @@ class StepRegistration {
         title = map['title'],
         description = map['description'],
         registrationStatus = RegistrationStatusEnum.fromIndex(map['status']),
-        subSteps = map['steps'] != null ? SubStepRegistration.fromMapList(map['steps']) : null;
+        subSteps = map['substeps'] != null ? SubStepRegistration.fromMapList(map['substeps']) : null;
 
   static List<StepRegistration> fromMapList(List<dynamic> maps) {
     return maps.map((map) => StepRegistration.fromMap(map)).toList();
@@ -84,5 +84,11 @@ class SubStepRegistration {
 
   static List<SubStepRegistration> fromMapList(List<dynamic> maps) {
     return maps.map((map) => SubStepRegistration.fromMap(map)).toList();
+  }
+}
+
+extension StepRegistrations on List<StepRegistration> {
+  int get countCompleteRegistrations {
+    return where((registration) => registration.registrationStatus == RegistrationStatusEnum.complete).length;
   }
 }
