@@ -43,7 +43,9 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
       success: (result) {
         _steps = result.steps ?? [];
         _stepNumber = result.currentStep;
-        _pageScrollController = PageController(initialPage: steps.currentStepIndex ?? steps.lastStepIndex);
+        _pageScrollController = PageController(
+          initialPage: steps.currentStepIndex ?? steps.lastStepIndex,
+        );
 
         _changeLoadingStatus(false);
       },

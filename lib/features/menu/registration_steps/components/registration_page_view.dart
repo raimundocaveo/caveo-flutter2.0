@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../../support/components/image_viewer.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/localize.dart';
-import '../../../../support/utils/svg_viewer.dart';
 import '../models/step_registration.dart';
 import 'registration_steps_summary.dart';
 
@@ -49,7 +49,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
             duration: Durations.long4,
             curve: Curves.easeOutBack,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 48),
+              padding: const EdgeInsets.symmetric(horizontal: 56),
               child: AspectRatio(
                 aspectRatio: 1 / 1,
                 child: Container(
@@ -57,7 +57,10 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                     shape: BoxShape.circle,
                     color: AppColors.blueLightGrey,
                   ),
-                  child: const SvgViewer(assetPath: Constants.imgHandReportPath),
+                  child: ImageViewer(
+                    assetPath: widget.step.icon,
+                    assetErrorPath: Constants.imgCompanyRegularization,
+                  ),
                 ),
               ),
             ),
