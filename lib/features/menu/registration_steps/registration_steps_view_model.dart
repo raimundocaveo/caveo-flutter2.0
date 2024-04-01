@@ -2,35 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../use_cases/get_step_use_case.dart';
-import 'data_steps_timeline/timeline.dart';
-import 'models/stage_registration.dart';
 import 'models/step_registration.dart';
 import 'registration_steps_view_controller.dart';
 
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
-  final int _stepNumber = 0;
-  bool? _isEmpty;
   bool? _isLoading;
-
+  int _stepNumber = 0;
   List<StepRegistration> _steps = [];
-  List<StageRegistration> stages = [];
-  List<Timeline> timeline = [];
-
+  PageController? _pageScrollController;
   final _indicatorScrollController = AutoScrollController(axis: Axis.horizontal);
-  final _pageScrollController = PageController();
-
-  final GetStepUseCaseProtocol getStepUseCase;
 
   RegistrationStepsViewModel({required this.getStepUseCase});
 
+  final GetStepUseCaseProtocol getStepUseCase;
   @override
-  bool get isEmpty => _isEmpty ?? false;
+  bool get isEmpty => _steps.isEmpty;
+
+  @override
+  int get stepNumber => _stepNumber;
 
   @override
   bool get isLoading => _isLoading ?? false;
 
   @override
-  List<StageRegistration> get timelineStages => stages;
+  bool get isLastStep => stepNumber == steps.lastStepIndex;
 
   @override
   List<StepRegistration> get steps => _steps;
@@ -39,58 +34,17 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   AutoScrollController get indicatorScrollController => _indicatorScrollController;
 
   @override
-  PageController get pageScrollController => _pageScrollController;
-
-  // void _buildTimeline() {
-  //   var count = 0;
-
-  //   if (_stepNumber == 0) {
-  //     _changeEmptyState(true);
-  //     _changeLoadingStatus(false);
-
-  //     return;
-  //   }
-
-  //   for (Step step in Timeline.getData) {
-  //     count++;
-
-  //     if (count < _stepNumber) {
-  //       stages.add(StageRegistration(
-  //         title: step.title,
-  //         iconName: step.iconPath,
-  //         state: StageState.concluded,
-  //       ));
-  //     } else if (count > _stepNumber) {
-  //       stages.add(StageRegistration(
-  //         title: step.title,
-  //         iconName: step.iconPath,
-  //         state: StageState.notCompleted,
-  //       ));
-  //     } else if (count == Timeline.getData.length) {
-  //       stages.add(StageRegistration(
-  //         title: step.title,
-  //         iconName: step.iconPath,
-  //         state: StageState.concluded,
-  //       ));
-  //     } else {
-  //       stages.add(StageRegistration(
-  //         title: step.title,
-  //         iconName: step.iconPath,
-  //         state: StageState.working,
-  //       ));
-  //     }
-  //   }
-  //   _changeLoadingStatus(false);
-  // }
+  PageController? get pageScrollController => _pageScrollController;
 
   @override
   void getStepRegistration() {
     _changeLoadingStatus(true);
     getStepUseCase.execute(
-      success: (steps) {
-        _steps = steps;
-        // _stepNumber = step.position;
-        // _buildTimeline();
+      success: (result) {
+        _steps = result.steps ?? [];
+        _stepNumber = result.currentStep;
+        _pageScrollController = PageController();
+
         _changeLoadingStatus(false);
       },
       failure: (error) {
@@ -102,13 +56,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   Future<void> onRefresh() async {
-    stages.clear();
+    _steps.clear();
     getStepRegistration();
-  }
-
-  @override
-  bool checkFinalPosition(int index) {
-    return stages.length - 1 == index;
   }
 
   void _changeLoadingStatus(bool isLoading) {
@@ -116,8 +65,12 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     notifyListeners();
   }
 
-  void _changeEmptyState(bool isEmpty) {
-    _isEmpty = isEmpty;
-    notifyListeners();
+  @override
+  Future<void> setStartIndicator() async {
+    pageScrollController?.jumpToPage(steps.currentStepIndex ?? steps.lastStepIndex);
+    // await indicatorScrollController.scrollToIndex(
+    //   steps.currentStepIndex ?? steps.lastStepIndex,
+    //   preferPosition: AutoScrollPosition.middle,
+    // );
   }
 }

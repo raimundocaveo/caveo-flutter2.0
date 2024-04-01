@@ -1,35 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../support/components/shadow_separator.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
-import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/localize.dart';
 import 'components/registration_drawer.dart';
 import 'components/registration_page_view.dart';
-import 'components/registration_step_button.dart';
-import 'models/stage_registration.dart';
+import 'components/widgets/registration_step_circle_button.dart';
 import 'models/step_registration.dart';
 
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   bool get isEmpty;
   bool get isLoading;
+  bool get isLastStep;
+  int get stepNumber;
 
   AutoScrollController get indicatorScrollController;
-  PageController get pageScrollController;
+  PageController? get pageScrollController;
 
-  List<StageRegistration> get timelineStages;
   List<StepRegistration> get steps;
 
-  bool checkFinalPosition(int index);
-
+  Future<void> setStartIndicator();
   Future<void> onRefresh();
 }
 
 class RegistrationStepsView extends StatelessWidget {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
-  final int _index = 0;
 
   RegistrationStepsView({super.key, required this.viewModel});
 
@@ -39,26 +37,46 @@ class RegistrationStepsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      key: _key,
-      backgroundColor: AppColors.blue01,
-      drawer: RegistrationDrawer(
-        steps: viewModel.steps,
-        onTapStep: viewModel.pageScrollController.jumpToPage,
-      ),
-      body: SafeArea(
-        child: AnimatedBuilder(
-          animation: viewModel,
-          builder: (context, __) {
-            if (viewModel.isLoading) {
-              return const LoadingPlaceholder();
-            }
+    return ListenableBuilder(
+      listenable: viewModel,
+      builder: (context, __) {
+        if (viewModel.isLoading) {
+          return Scaffold(
+            backgroundColor: AppColors.blue01,
+            body: Center(
+              child: LoadingAnimationWidget.inkDrop(size: 40, color: AppColors.white),
+            ),
+          );
+        }
 
-            if (viewModel.isEmpty) {
-              return EmptyPlaceholder(message: l10n.youDoNotYetHaveRegistrationStatus);
-            }
+        if (viewModel.isEmpty) {
+          return Scaffold(
+            backgroundColor: AppColors.blue01,
+            body: EmptyPlaceholder(
+              textColor: AppColors.white,
+              message: l10n.registrationStepsYouDoNotYetHaveRegistration,
+            ),
+          );
+        }
 
-            return Column(
+        if (viewModel.isLastStep) {
+          return Scaffold(
+            backgroundColor: AppColors.blue01,
+            body: RegistrationPageView(step: viewModel.steps.last),
+          );
+        }
+
+        WidgetsBinding.instance.addPostFrameCallback((_) => viewModel.setStartIndicator());
+
+        return Scaffold(
+          key: _key,
+          backgroundColor: AppColors.blue01,
+          drawer: RegistrationDrawer(
+            steps: viewModel.steps,
+            onTapStep: (index) => viewModel.pageScrollController?.jumpToPage(index),
+          ),
+          body: SafeArea(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 16),
@@ -66,7 +84,7 @@ class RegistrationStepsView extends StatelessWidget {
                   children: [
                     const SizedBox(width: 8),
                     IconButton(
-                      onPressed: _key.currentState?.openDrawer,
+                      onPressed: () => _key.currentState?.openDrawer(),
                       icon: const Icon(Icons.menu, color: AppColors.white),
                     ),
                     Expanded(
@@ -92,10 +110,10 @@ class RegistrationStepsView extends StatelessWidget {
                                       left: index == 0 ? 16 : 0,
                                       right: index == (viewModel.steps.length - 1) ? 16 : 0,
                                     ),
-                                    child: RegistrationStepButton(
+                                    child: RegistrationStepCircleButton(
                                       step: step,
                                       didTap: () {
-                                        viewModel.pageScrollController.animateToPage(
+                                        viewModel.pageScrollController?.animateToPage(
                                           index,
                                           duration: const Duration(milliseconds: 250),
                                           curve: Curves.ease,
@@ -134,8 +152,8 @@ class RegistrationStepsView extends StatelessWidget {
                         controller: viewModel.pageScrollController,
                         onPageChanged: (index) {
                           viewModel.indicatorScrollController.scrollToIndex(
-                            index - 1,
-                            preferPosition: AutoScrollPosition.begin,
+                            index,
+                            preferPosition: AutoScrollPosition.middle,
                           );
                         },
                         itemBuilder: (context, index) {
@@ -149,10 +167,10 @@ class RegistrationStepsView extends StatelessWidget {
                   ),
                 ),
               ],
-            );
-          },
-        ),
-      ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

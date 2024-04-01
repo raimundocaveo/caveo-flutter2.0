@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/localize.dart';
 import '../../../../support/utils/svg_viewer.dart';
 import '../models/step_registration.dart';
+import 'registration_steps_summary.dart';
 
 class RegistrationPageView extends StatefulWidget {
   const RegistrationPageView({
@@ -33,6 +35,8 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -45,7 +49,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
               duration: Durations.long4,
               curve: Curves.easeOutBack,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: const EdgeInsets.symmetric(horizontal: 48),
                 child: AspectRatio(
                   aspectRatio: 1 / 1,
                   child: Container(
@@ -65,7 +69,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
               children: [
                 Text(
                   widget.step.name,
-                  style: AppFonts.golosTextMedium(16, widget.step.registrationStatus.color),
+                  style: AppFonts.golosTextMedium(16, widget.step.status.foregroundColor),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -83,6 +87,12 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
               ],
             ),
             const SizedBox(height: 32),
+            if (widget.step.subSteps case final List<StepRegistration> substeps) ...[
+              RegistrationStepsSummary(
+                steps: substeps,
+                title: l10n.registrationStepsToFinishLabel,
+              )
+            ],
           ],
         ),
       ),

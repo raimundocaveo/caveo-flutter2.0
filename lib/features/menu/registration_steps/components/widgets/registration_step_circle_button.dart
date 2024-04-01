@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
-import '../models/step_registration.dart';
+import '../../../../../support/styles/app_colors.dart';
+import '../../../../../support/styles/app_fonts.dart';
+import '../../models/registration_status_enum.dart';
+import '../../models/step_registration.dart';
 
-class RegistrationStepButton extends StatelessWidget {
-  const RegistrationStepButton({
+class RegistrationStepCircleButton extends StatelessWidget {
+  const RegistrationStepCircleButton({
     super.key,
     required this.step,
     this.didTap,
@@ -25,25 +26,25 @@ class RegistrationStepButton extends StatelessWidget {
           shape: const CircleBorder(),
           side: BorderSide(
             width: 2,
-            color: switch (step.registrationStatus) {
+            color: switch (step.status) {
               RegistrationStatusEnum.progress => AppColors.white,
               _ => AppColors.transparent,
             },
           ),
-          backgroundColor: switch (step.registrationStatus) {
-            RegistrationStatusEnum.complete => AppColors.white15,
+          backgroundColor: switch (step.status) {
+            RegistrationStatusEnum.complete => AppColors.green,
             RegistrationStatusEnum.incomplete => AppColors.white15,
             _ => AppColors.transparent,
           },
           foregroundColor: AppColors.transparent,
         ),
-        child: step.registrationStatus != RegistrationStatusEnum.complete
+        child: step.status != RegistrationStatusEnum.complete
             ? Text(
-                step.registrationEnum.index.toString(),
+                step.stepIndex.toString(),
                 textAlign: TextAlign.center,
                 style: AppFonts.golosTextMedium(
                   16,
-                  step.registrationStatus == RegistrationStatusEnum.progress ? AppColors.white : AppColors.blue01,
+                  step.status == RegistrationStatusEnum.progress ? AppColors.white : AppColors.blue01,
                 ),
               )
             : const Icon(Icons.check, color: AppColors.white),

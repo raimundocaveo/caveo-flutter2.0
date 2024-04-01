@@ -50,7 +50,6 @@
   "ticketCode": "Código da guia",
   "afterMarkingAPaymentYouCannotUndo": "Após marcar um pagamento, você não pode desfazer essa ação. Confirmar?",
   "cadastralStatusTitle": "Abertura de empresa",
-  "youDoNotYetHaveRegistrationStatus": "O processo de abertura da sua empresa ainda não foi atualizado.",
   "menuClientsLabel": "Clientes",
   "menuCadastralStatusLabel": "Abertura de empresa",
   "menuSignatureLabel": "Assinatura",
@@ -679,7 +678,9 @@
   "alertOpsTitle": "Ops!",
   "alertPickDateInputTitle": "Escolher",
   
+  "registrationStepsYouDoNotYetHaveRegistration": "O processo de abertura da sua empresa ainda não foi atualizado",
   "registrationStepsChoseAStepLabel": "Escolha uma etapa",
+  "registrationStepsToFinishLabel": "Passos para concluir",
   "registrationStepsCompletesLabel": "{completed}/{total} concluídas",
   "@registrationStepsCompletesLabel": {
     "placeholders": {
