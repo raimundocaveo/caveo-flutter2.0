@@ -22,7 +22,7 @@ abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
 
   List<StepRegistration> get steps;
 
-  Future<void> setStartIndicator();
+  void setStartIndicator();
   Future<void> onRefresh();
 }
 
@@ -66,7 +66,9 @@ class RegistrationStepsView extends StatelessWidget {
           );
         }
 
-        WidgetsBinding.instance.addPostFrameCallback((_) => viewModel.setStartIndicator());
+        WidgetsBinding.instance.addPostFrameCallback((duration) {
+          viewModel.setStartIndicator();
+        });
 
         return Scaffold(
           key: _key,

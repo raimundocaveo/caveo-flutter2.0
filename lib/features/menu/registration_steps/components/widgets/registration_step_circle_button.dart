@@ -19,35 +19,49 @@ class RegistrationStepCircleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return AspectRatio(
       aspectRatio: 1 / 1,
-      child: OutlinedButton(
-        onPressed: didTap,
-        style: OutlinedButton.styleFrom(
-          padding: EdgeInsets.zero,
-          shape: const CircleBorder(),
-          side: BorderSide(
-            width: 2,
-            color: switch (step.status) {
-              RegistrationStatusEnum.progress => AppColors.white,
-              _ => AppColors.transparent,
-            },
+      child: Stack(
+        alignment: Alignment.topRight,
+        children: [
+          OutlinedButton(
+            onPressed: didTap,
+            style: OutlinedButton.styleFrom(
+              padding: EdgeInsets.zero,
+              shape: const CircleBorder(),
+              side: BorderSide(
+                width: 2,
+                color: step.status == RegistrationStatusEnum.progress ? AppColors.white : AppColors.transparent,
+              ),
+              backgroundColor: switch (step.status) {
+                RegistrationStatusEnum.complete => AppColors.green,
+                RegistrationStatusEnum.incomplete => AppColors.white15,
+                RegistrationStatusEnum.progress => AppColors.transparent,
+              },
+              foregroundColor: AppColors.transparent,
+            ),
+            child: Text(
+              step.stepIndex.toString(),
+              textAlign: TextAlign.center,
+              style: AppFonts.golosTextMedium(
+                16,
+                step.status == RegistrationStatusEnum.incomplete ? AppColors.blue01 : AppColors.white,
+              ),
+            ),
           ),
-          backgroundColor: switch (step.status) {
-            RegistrationStatusEnum.complete => AppColors.green,
-            RegistrationStatusEnum.incomplete => AppColors.white15,
-            _ => AppColors.transparent,
-          },
-          foregroundColor: AppColors.transparent,
-        ),
-        child: step.status != RegistrationStatusEnum.complete
-            ? Text(
-                step.stepIndex.toString(),
-                textAlign: TextAlign.center,
-                style: AppFonts.golosTextMedium(
-                  16,
-                  step.status == RegistrationStatusEnum.progress ? AppColors.white : AppColors.blue01,
-                ),
-              )
-            : const Icon(Icons.check, color: AppColors.white),
+          Visibility(
+            visible: step.status == RegistrationStatusEnum.complete,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(100),
+                color: AppColors.white,
+              ),
+              child: const Icon(
+                Icons.check_rounded,
+                size: 16,
+                color: AppColors.green,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

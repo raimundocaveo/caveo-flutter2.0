@@ -43,7 +43,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
       success: (result) {
         _steps = result.steps ?? [];
         _stepNumber = result.currentStep;
-        _pageScrollController = PageController();
+        _pageScrollController = PageController(initialPage: steps.currentStepIndex ?? steps.lastStepIndex);
 
         _changeLoadingStatus(false);
       },
@@ -66,11 +66,10 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   }
 
   @override
-  Future<void> setStartIndicator() async {
-    pageScrollController?.jumpToPage(steps.currentStepIndex ?? steps.lastStepIndex);
-    // await indicatorScrollController.scrollToIndex(
-    //   steps.currentStepIndex ?? steps.lastStepIndex,
-    //   preferPosition: AutoScrollPosition.middle,
-    // );
+  void setStartIndicator() {
+    indicatorScrollController.scrollToIndex(
+      steps.currentStepIndex ?? steps.lastStepIndex,
+      preferPosition: AutoScrollPosition.middle,
+    );
   }
 }
