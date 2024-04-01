@@ -38,63 +38,62 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
     final l10n = Localize.instance.l10n;
 
     return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SizedBox(height: 24),
-            AnimatedScale(
-              scale: scale,
-              duration: Durations.long4,
-              curve: Curves.easeOutBack,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 48),
-                child: AspectRatio(
-                  aspectRatio: 1 / 1,
-                  child: Container(
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.blueLightGrey,
-                    ),
-                    child: const SvgViewer(assetPath: Constants.imgHandReportPath),
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 24),
+          AnimatedScale(
+            scale: scale,
+            duration: Durations.long4,
+            curve: Curves.easeOutBack,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 48),
+              child: AspectRatio(
+                aspectRatio: 1 / 1,
+                child: Container(
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.blueLightGrey,
                   ),
+                  child: const SvgViewer(assetPath: Constants.imgHandReportPath),
                 ),
               ),
             ),
-            const SizedBox(height: 24),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  widget.step.name,
-                  style: AppFonts.golosTextMedium(16, widget.step.status.foregroundColor),
+          ),
+          const SizedBox(height: 24),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                widget.step.name,
+                style: AppFonts.golosTextMedium(16, widget.step.status.foregroundColor),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                widget.step.title,
+                style: AppFonts.golosTextBold(20, AppColors.white),
+              ),
+              const SizedBox(height: 12),
+              Visibility(
+                visible: widget.step.description?.isNotEmpty ?? false,
+                child: Text(
+                  widget.step.description ?? '',
+                  style: AppFonts.golosTextRegular(16, AppColors.white07),
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  widget.step.title,
-                  style: AppFonts.golosTextBold(20, AppColors.white),
-                ),
-                const SizedBox(height: 12),
-                Visibility(
-                  visible: widget.step.description?.isNotEmpty ?? false,
-                  child: Text(
-                    widget.step.description ?? '',
-                    style: AppFonts.golosTextRegular(16, AppColors.white07),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 32),
-            if (widget.step.subSteps case final List<StepRegistration> substeps) ...[
-              RegistrationStepsSummary(
-                steps: substeps,
-                title: l10n.registrationStepsToFinishLabel,
-              )
+              ),
             ],
+          ),
+          const SizedBox(height: 32),
+          if (widget.step.subSteps case final List<StepRegistration> substeps) ...[
+            RegistrationStepsSummary(
+              steps: substeps,
+              title: l10n.registrationStepsToFinishLabel,
+            )
           ],
-        ),
+        ],
       ),
     );
   }

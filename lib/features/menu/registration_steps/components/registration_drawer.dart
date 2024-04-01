@@ -20,10 +20,11 @@ class RegistrationDrawer extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
       color: AppColors.blue01,
       child: SafeArea(
         child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
