@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/components/default_dialog.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../../scheduling/di/scheduling_factory.dart';
 import 'registration_steps_view.dart';
 
 abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProtocol {
-  void Function(String error)? onFailureGetStepRegistration;
-  void getStepRegistration();
+  void loadContent();
 
   set lottieController(AnimationController controller);
+
+  void Function(String error)? onFailureRequest;
+  void Function()? goToScheduling;
+  void Function()? showHasScheduleDialog;
 }
 
 class RegistrationStepsViewController<ViewModel extends RegistrationStepsProtocol> extends StatefulWidget {
@@ -28,7 +33,7 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
   void initState() {
     super.initState();
     _bind();
-    widget.viewModel.getStepRegistration();
+    widget.viewModel.loadContent();
     widget.viewModel.lottieController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 2),
@@ -47,7 +52,27 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
   }
 
   void _bind() {
-    widget.viewModel.onFailureGetStepRegistration = (error) {
+    final l10n = Localize.instance.l10n;
+
+    widget.viewModel.goToScheduling = () {
+      Navigator.pushNamed(context, SchedulingFactory.schedulingHomeRoute);
+    };
+
+    widget.viewModel.showHasScheduleDialog = () {
+      showDialog(
+        context: context,
+        builder: (_) {
+          return DefaultDialog(
+            title: l10n.alertStepsCertificateEmittedMessage,
+            description: l10n.alertStepsCertificateEmittedDescription,
+            textConfirm: l10n.defaultUnderstoodInputTitle,
+            onConfirm: () => Navigator.of(context).pop(),
+          );
+        },
+      );
+    };
+
+    widget.viewModel.onFailureRequest = (error) {
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(

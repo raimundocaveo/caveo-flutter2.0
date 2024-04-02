@@ -29,6 +29,7 @@ abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
 
   void setStartIndicator();
   void showConfettiAnimation();
+  void verifyScheduling();
 }
 
 class RegistrationStepsView extends StatelessWidget {
@@ -169,7 +170,10 @@ class RegistrationStepsView extends StatelessWidget {
                                 );
                               }
 
-                              return RegistrationPageView(step: step);
+                              return RegistrationPageView(
+                                step: step,
+                                onTapEmitCertificate: viewModel.verifyScheduling,
+                              );
                             },
                           ),
                           const ShadowSeparator(color: AppColors.blue01),

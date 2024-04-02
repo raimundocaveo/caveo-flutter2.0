@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/components/image_viewer.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
@@ -12,15 +13,20 @@ class RegistrationPageView extends StatefulWidget {
   const RegistrationPageView({
     super.key,
     required this.step,
+    required this.onTapEmitCertificate,
   });
 
   final StepRegistration step;
+  final VoidCallback onTapEmitCertificate;
 
   @override
   State<RegistrationPageView> createState() => _RegistrationPageViewState();
 }
 
 class _RegistrationPageViewState extends State<RegistrationPageView> {
+  static const stepOne = '1';
+  static const stepTwo = '2';
+
   var scale = 0.0;
 
   @override
@@ -87,6 +93,16 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                   style: AppFonts.golosTextRegular(16, AppColors.white07),
                 ),
               ),
+              switch (widget.step.stepIndex) {
+                stepOne || stepTwo => Padding(
+                    padding: const EdgeInsets.only(top: 32),
+                    child: RoundedButton(
+                      label: l10n.registrationStepsEmitCertificateLabel,
+                      onPressed: widget.onTapEmitCertificate,
+                    ),
+                  ),
+                _ => const SizedBox.shrink(),
+              },
             ],
           ),
           const SizedBox(height: 32),

@@ -28,7 +28,7 @@ enum RegistrationStatusEnum {
   }
 
   Color get backgroundColor {
-    return this == RegistrationStatusEnum.progress ? AppColors.blueLightGrey : AppColors.blueLight;
+    return this == RegistrationStatusEnum.progress ? AppColors.blueHighlight : AppColors.blueLight;
   }
 
   Border get border {

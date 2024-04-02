@@ -1,23 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
+import '../../../shared/models/myself_model.dart';
+import '../../profile/uses_cases/profile_use_case.dart';
 import '../use_cases/get_step_use_case.dart';
 import 'models/step_registration.dart';
 import 'registration_steps_view_controller.dart';
 
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   int _stepNumber = 0;
+
   bool _isLoading = true;
   bool _hasFinished = true;
+
+  Myself? _profile;
+
   List<StepRegistration> _steps = [];
 
   PageController? _pageScrollController;
   late AnimationController _lottieController;
   final _indicatorScrollController = AutoScrollController(axis: Axis.horizontal);
 
-  RegistrationStepsViewModel({required this.getStepUseCase});
+  RegistrationStepsViewModel({
+    required this.getStepUseCase,
+    required this.profileAccountUseCase,
+  });
 
   final GetStepUseCaseProtocol getStepUseCase;
+  final ProfileUseCaseProtocol profileAccountUseCase;
 
   @override
   int get stepNumber => _stepNumber;
@@ -53,13 +63,52 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   }
 
   @override
-  void getStepRegistration() {
+  void setStartIndicator() {
+    indicatorScrollController.scrollToIndex(
+      steps.currentStepIndex ?? steps.lastStepIndex,
+      preferPosition: AutoScrollPosition.middle,
+    );
+  }
+
+  @override
+  void loadContent() {
+    _getProfile();
+  }
+
+  @override
+  void verifyScheduling() {
+    final hasScheduling = _profile?.hasScheduling ?? false;
+    final isCompanyOpeningProfile = _profile?.businessProfile == BusinessProfile.companyOpening;
+    final isDocumentsCollected = _profile?.documentsCollected ?? false;
+
+    if (isCompanyOpeningProfile && isDocumentsCollected && !hasScheduling) {
+      goToScheduling?.call();
+    } else {
+      showHasScheduleDialog?.call();
+    }
+  }
+
+  void _getProfile() {
+    _changeLoadingStatus(true);
+    profileAccountUseCase.execute(
+      success: (profile) {
+        _profile = profile;
+        _getStepRegistration();
+      },
+      failure: (error) {
+        onFailureRequest?.call(error.description);
+        _changeLoadingStatus(false);
+      },
+    );
+  }
+
+  void _getStepRegistration() {
     _changeLoadingStatus(true);
     getStepUseCase.execute(
       success: (result) {
         _steps = result.steps ?? [];
 
-        if (result.currentStep != _steps.lastStepIndex) {
+        if (result.currentStep != _steps.lastStepIndex && !isEmpty) {
           _steps.removeLast();
           _hasFinished = false;
         }
@@ -72,17 +121,9 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _changeLoadingStatus(false);
       },
       failure: (error) {
-        onFailureGetStepRegistration?.call(error.description);
+        onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },
-    );
-  }
-
-  @override
-  void setStartIndicator() {
-    indicatorScrollController.scrollToIndex(
-      steps.currentStepIndex ?? steps.lastStepIndex,
-      preferPosition: AutoScrollPosition.middle,
     );
   }
 
