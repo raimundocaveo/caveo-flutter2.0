@@ -64,7 +64,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   void setStartIndicator() {
-    indicatorScrollController.scrollToIndex(
+    _indicatorScrollController.scrollToIndex(
       steps.currentStepIndex ?? steps.lastStepIndex,
       preferPosition: AutoScrollPosition.middle,
     );
@@ -107,16 +107,14 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     getStepUseCase.execute(
       success: (result) {
         _steps = result.steps ?? [];
+        _stepNumber = result.currentStep;
 
-        if (result.currentStep != _steps.lastStepIndex && !isEmpty) {
-          _steps.removeLast();
+        if (_steps.currentStepIndex != _steps.lastStepIndex && !isEmpty) {
           _hasFinished = false;
+          _steps.removeLast();
         }
 
-        _stepNumber = result.currentStep;
-        _pageScrollController = PageController(
-          initialPage: steps.currentStepIndex ?? 0,
-        );
+        _pageScrollController = PageController(initialPage: _steps.currentStepIndex ?? 0);
 
         _changeLoadingStatus(false);
       },

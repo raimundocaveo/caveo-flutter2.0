@@ -34,14 +34,6 @@ extension StepRegistrations on List<StepRegistration> {
   }
 
   int get lastStepIndex {
-    return indexWhere((step) => step == last) - 1;
-  }
-
-  StepRegistration? get getLastStep {
-    try {
-      return last;
-    } on StateError {
-      return null;
-    }
+    return indexWhere((step) => step == last);
   }
 }
