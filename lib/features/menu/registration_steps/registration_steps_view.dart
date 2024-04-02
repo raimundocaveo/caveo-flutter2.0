@@ -15,22 +15,20 @@ import 'components/widgets/registration_step_circle_button.dart';
 import 'models/step_registration.dart';
 
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
-  bool get isEmpty;
-  bool get isLoading;
-  bool get isLastStep;
   int get stepNumber;
 
-  AutoScrollController get indicatorScrollController;
-  PageController? get pageScrollController;
-  AnimationController get lottieController;
+  bool get isEmpty;
+  bool get isLoading;
+  bool get hasFinished;
 
   List<StepRegistration> get steps;
 
-  late List<StepRegistration> aaaaa;
+  PageController? get pageScrollController;
+  AnimationController get lottieController;
+  AutoScrollController get indicatorScrollController;
 
   void setStartIndicator();
   void showConfettiAnimation();
-  Future<void> onRefresh();
 }
 
 class RegistrationStepsView extends StatelessWidget {
@@ -164,7 +162,7 @@ class RegistrationStepsView extends StatelessWidget {
                             itemBuilder: (context, index) {
                               final step = viewModel.steps[index];
 
-                              if (index == (viewModel.steps.length - 1)) {
+                              if (index == viewModel.steps.lastStepIndex && viewModel.hasFinished) {
                                 return RegistrationCongratulations(
                                   step: step,
                                   showAnimation: viewModel.showConfettiAnimation,

@@ -6,8 +6,9 @@ import 'models/step_registration.dart';
 import 'registration_steps_view_controller.dart';
 
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
-  bool? _isLoading;
   int _stepNumber = 0;
+  bool _isLoading = true;
+  bool _hasFinished = true;
   List<StepRegistration> _steps = [];
 
   PageController? _pageScrollController;
@@ -17,18 +18,18 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   RegistrationStepsViewModel({required this.getStepUseCase});
 
   final GetStepUseCaseProtocol getStepUseCase;
-  @override
-  bool get isEmpty => _steps.isEmpty;
 
   @override
   int get stepNumber => _stepNumber;
 
   @override
-  bool get isLoading => _isLoading ?? false;
+  bool get isEmpty => _steps.isEmpty;
 
   @override
-  // TODO: Voltar para 'stepNumber == steps.lastStepIndex'
-  bool get isLastStep => true;
+  bool get isLoading => _isLoading;
+
+  @override
+  bool get hasFinished => _hasFinished;
 
   @override
   List<StepRegistration> get steps => _steps;
@@ -37,15 +38,13 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   PageController? get pageScrollController => _pageScrollController;
 
   @override
-  AutoScrollController get indicatorScrollController => _indicatorScrollController;
-
-  @override
   AnimationController get lottieController => _lottieController;
 
   @override
-  set lottieController(AnimationController controller) {
-    _lottieController = controller;
-  }
+  AutoScrollController get indicatorScrollController => _indicatorScrollController;
+
+  @override
+  set lottieController(AnimationController controller) => _lottieController = controller;
 
   @override
   void showConfettiAnimation() {
@@ -59,9 +58,15 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     getStepUseCase.execute(
       success: (result) {
         _steps = result.steps ?? [];
+
+        if (result.currentStep != _steps.lastStepIndex) {
+          _steps.removeLast();
+          _hasFinished = false;
+        }
+
         _stepNumber = result.currentStep;
         _pageScrollController = PageController(
-          initialPage: steps.currentStepIndex ?? steps.lastStepIndex,
+          initialPage: steps.currentStepIndex ?? 0,
         );
 
         _changeLoadingStatus(false);
@@ -71,12 +76,6 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _changeLoadingStatus(false);
       },
     );
-  }
-
-  @override
-  Future<void> onRefresh() async {
-    _steps.clear();
-    getStepRegistration();
   }
 
   @override

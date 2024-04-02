@@ -53,10 +53,11 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.blue01,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Container(
+        color: AppColors.blue01,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -118,11 +119,13 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
             Text(
               widget.step.name,
               style: AppFonts.golosTextMedium(16, widget.step.status.foregroundColor),
+              textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
               widget.step.title,
               style: AppFonts.golosTextBold(40, AppColors.white),
+              textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
             Visibility(
@@ -133,6 +136,7 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
                 textAlign: TextAlign.center,
               ),
             ),
+            const SizedBox(height: 32),
           ],
         ),
       ),
