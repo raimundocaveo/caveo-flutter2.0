@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:lottie/lottie.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../support/components/shadow_separator.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import 'components/registration_congratulations.dart';
 import 'components/registration_drawer.dart';
 import 'components/registration_page_view.dart';
 import 'components/widgets/registration_step_circle_button.dart';
@@ -19,10 +22,14 @@ abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
 
   AutoScrollController get indicatorScrollController;
   PageController? get pageScrollController;
+  AnimationController get lottieController;
 
   List<StepRegistration> get steps;
 
+  late List<StepRegistration> aaaaa;
+
   void setStartIndicator();
+  void showConfettiAnimation();
   Future<void> onRefresh();
 }
 
@@ -59,13 +66,6 @@ class RegistrationStepsView extends StatelessWidget {
           );
         }
 
-        if (viewModel.isLastStep) {
-          return Scaffold(
-            backgroundColor: AppColors.blue01,
-            body: RegistrationPageView(step: viewModel.steps.last),
-          );
-        }
-
         WidgetsBinding.instance.addPostFrameCallback((duration) {
           viewModel.setStartIndicator();
         });
@@ -77,99 +77,118 @@ class RegistrationStepsView extends StatelessWidget {
             steps: viewModel.steps,
             onTapStep: (index) => viewModel.pageScrollController?.jumpToPage(index),
           ),
-          body: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 16),
-                Row(
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              SafeArea(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(width: 8),
-                    IconButton(
-                      onPressed: () => _key.currentState?.openDrawer(),
-                      icon: const Icon(Icons.menu, color: AppColors.white),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        const SizedBox(width: 8),
+                        IconButton(
+                          onPressed: () => _key.currentState?.openDrawer(),
+                          icon: const Icon(Icons.menu, color: AppColors.white),
+                        ),
+                        Expanded(
+                          child: Stack(
+                            alignment: Alignment.centerLeft,
+                            children: [
+                              SizedBox(
+                                height: 40,
+                                child: ListView.separated(
+                                  controller: viewModel.indicatorScrollController,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: viewModel.steps.length,
+                                  itemBuilder: (_, index) {
+                                    final step = viewModel.steps[index];
+
+                                    return AutoScrollTag(
+                                      index: index,
+                                      key: ValueKey('indicator_index_$index'),
+                                      controller: viewModel.indicatorScrollController,
+                                      child: Padding(
+                                        padding: EdgeInsets.only(
+                                          left: index == 0 ? 16 : 0,
+                                          right: index == (viewModel.steps.length - 1) ? 16 : 0,
+                                        ),
+                                        child: RegistrationStepCircleButton(
+                                          step: step,
+                                          didTap: () {
+                                            viewModel.pageScrollController?.animateToPage(
+                                              index,
+                                              duration: const Duration(milliseconds: 250),
+                                              curve: Curves.ease,
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  separatorBuilder: (_, __) {
+                                    return const SizedBox(
+                                      width: 56,
+                                      child: Divider(thickness: 2, color: AppColors.white15),
+                                    );
+                                  },
+                                ),
+                              ),
+                              const ShadowSeparator(
+                                width: 16,
+                                height: 40,
+                                color: AppColors.blue01,
+                                vertical: true,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
+                    const SizedBox(height: 8),
                     Expanded(
                       child: Stack(
-                        alignment: Alignment.centerLeft,
                         children: [
-                          SizedBox(
-                            height: 40,
-                            child: ListView.separated(
-                              controller: viewModel.indicatorScrollController,
-                              physics: const NeverScrollableScrollPhysics(),
-                              scrollDirection: Axis.horizontal,
-                              itemCount: viewModel.steps.length,
-                              itemBuilder: (_, index) {
-                                final step = viewModel.steps[index];
+                          PageView.builder(
+                            itemCount: viewModel.steps.length,
+                            physics: const BouncingScrollPhysics(),
+                            controller: viewModel.pageScrollController,
+                            onPageChanged: (index) {
+                              viewModel.indicatorScrollController.scrollToIndex(
+                                index,
+                                preferPosition: AutoScrollPosition.middle,
+                              );
+                            },
+                            itemBuilder: (context, index) {
+                              final step = viewModel.steps[index];
 
-                                return AutoScrollTag(
-                                  index: index,
-                                  key: ValueKey('indicator_index_$index'),
-                                  controller: viewModel.indicatorScrollController,
-                                  child: Padding(
-                                    padding: EdgeInsets.only(
-                                      left: index == 0 ? 16 : 0,
-                                      right: index == (viewModel.steps.length - 1) ? 16 : 0,
-                                    ),
-                                    child: RegistrationStepCircleButton(
-                                      step: step,
-                                      didTap: () {
-                                        viewModel.pageScrollController?.animateToPage(
-                                          index,
-                                          duration: const Duration(milliseconds: 250),
-                                          curve: Curves.ease,
-                                        );
-                                      },
-                                    ),
-                                  ),
+                              if (index == (viewModel.steps.length - 1)) {
+                                return RegistrationCongratulations(
+                                  step: step,
+                                  showAnimation: viewModel.showConfettiAnimation,
                                 );
-                              },
-                              separatorBuilder: (_, __) {
-                                return const SizedBox(
-                                  width: 56,
-                                  child: Divider(thickness: 2, color: AppColors.white15),
-                                );
-                              },
-                            ),
+                              }
+
+                              return RegistrationPageView(step: step);
+                            },
                           ),
-                          const ShadowSeparator(
-                            width: 16,
-                            height: 40,
-                            color: AppColors.blue01,
-                            vertical: true,
-                          ),
+                          const ShadowSeparator(color: AppColors.blue01),
                         ],
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                Expanded(
-                  child: Stack(
-                    children: [
-                      PageView.builder(
-                        itemCount: viewModel.steps.length,
-                        physics: const BouncingScrollPhysics(),
-                        controller: viewModel.pageScrollController,
-                        onPageChanged: (index) {
-                          viewModel.indicatorScrollController.scrollToIndex(
-                            index,
-                            preferPosition: AutoScrollPosition.middle,
-                          );
-                        },
-                        itemBuilder: (context, index) {
-                          final step = viewModel.steps[index];
-
-                          return RegistrationPageView(step: step);
-                        },
-                      ),
-                      const ShadowSeparator(color: AppColors.blue01),
-                    ],
-                  ),
+              ),
+              IgnorePointer(
+                child: Lottie.asset(
+                  Constants.congratulationsOpenCompanyAnimation,
+                  controller: viewModel.lottieController,
+                  fit: BoxFit.cover,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         );
       },

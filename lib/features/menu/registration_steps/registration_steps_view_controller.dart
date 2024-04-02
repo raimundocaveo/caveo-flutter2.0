@@ -8,6 +8,8 @@ import 'registration_steps_view.dart';
 abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProtocol {
   void Function(String error)? onFailureGetStepRegistration;
   void getStepRegistration();
+
+  set lottieController(AnimationController controller);
 }
 
 class RegistrationStepsViewController<ViewModel extends RegistrationStepsProtocol> extends StatefulWidget {
@@ -20,12 +22,23 @@ class RegistrationStepsViewController<ViewModel extends RegistrationStepsProtoco
   State<RegistrationStepsViewController> createState() => _RegistrationStepsViewControllerState();
 }
 
-class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewController> {
+class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewController>
+    with SingleTickerProviderStateMixin {
   @override
   void initState() {
+    super.initState();
     _bind();
     widget.viewModel.getStepRegistration();
-    super.initState();
+    widget.viewModel.lottieController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    );
+  }
+
+  @override
+  void dispose() {
+    widget.viewModel.lottieController.dispose();
+    super.dispose();
   }
 
   @override

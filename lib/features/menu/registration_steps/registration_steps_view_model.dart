@@ -9,7 +9,9 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   bool? _isLoading;
   int _stepNumber = 0;
   List<StepRegistration> _steps = [];
+
   PageController? _pageScrollController;
+  late AnimationController _lottieController;
   final _indicatorScrollController = AutoScrollController(axis: Axis.horizontal);
 
   RegistrationStepsViewModel({required this.getStepUseCase});
@@ -25,16 +27,31 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   bool get isLoading => _isLoading ?? false;
 
   @override
-  bool get isLastStep => stepNumber == steps.lastStepIndex;
+  // TODO: Voltar para 'stepNumber == steps.lastStepIndex'
+  bool get isLastStep => true;
 
   @override
   List<StepRegistration> get steps => _steps;
 
   @override
+  PageController? get pageScrollController => _pageScrollController;
+
+  @override
   AutoScrollController get indicatorScrollController => _indicatorScrollController;
 
   @override
-  PageController? get pageScrollController => _pageScrollController;
+  AnimationController get lottieController => _lottieController;
+
+  @override
+  set lottieController(AnimationController controller) {
+    _lottieController = controller;
+  }
+
+  @override
+  void showConfettiAnimation() {
+    lottieController.reset();
+    lottieController.forward();
+  }
 
   @override
   void getStepRegistration() {
@@ -62,16 +79,16 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     getStepRegistration();
   }
 
-  void _changeLoadingStatus(bool isLoading) {
-    _isLoading = isLoading;
-    notifyListeners();
-  }
-
   @override
   void setStartIndicator() {
     indicatorScrollController.scrollToIndex(
       steps.currentStepIndex ?? steps.lastStepIndex,
       preferPosition: AutoScrollPosition.middle,
     );
+  }
+
+  void _changeLoadingStatus(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
   }
 }

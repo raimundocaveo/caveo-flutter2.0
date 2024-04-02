@@ -191,6 +191,11 @@ class Constants {
   static const String imgCompanyOpening = '$_pngImagesPath/img_company_opening.png';
   static const String imgDocumentsEmission = '$_pngImagesPath/img_documents_emission.png';
   static const String imgCompanyRegularization = '$_pngImagesPath/img_company_regularization.png';
+  static const String imgStepsFinished = '$_pngImagesPath/img_steps_finished.png';
+  static const String imgConfetti = '$_svgImagesPath/img_confetti.svg';
+
+  //Animations
+  static const String congratulationsOpenCompanyAnimation = '$_imagesPath/congratulations_open_company_animation.json';
 
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';
