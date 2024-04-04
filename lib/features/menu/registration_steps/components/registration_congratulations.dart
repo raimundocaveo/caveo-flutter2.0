@@ -22,7 +22,7 @@ class RegistrationCongratulations extends StatefulWidget {
 }
 
 class _RegistrationPageViewState extends State<RegistrationCongratulations> with SingleTickerProviderStateMixin {
-  var _imgScale = 0.0;
+  var _imageScale = 0.0;
   var _circleScale = 0.0;
   var _confettiOpacity = 0.0;
 
@@ -36,14 +36,14 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
     await Future.delayed(Durations.short1);
 
     setState(() {
-      _imgScale = 1.0;
+      _imageScale = 1.0;
       _circleScale = 0.6;
     });
 
     await Future.delayed(Durations.extralong2);
 
     setState(() {
-      _imgScale = 0.9;
+      _imageScale = 0.9;
       _circleScale = 1.0;
       _confettiOpacity = 1.0;
     });
@@ -98,16 +98,15 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
                   ),
                 ),
                 AnimatedScale(
-                  scale: _imgScale,
+                  scale: _imageScale,
                   duration: Durations.long4,
                   curve: Curves.easeOutBack,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 32),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: AspectRatio(
                       aspectRatio: 1.0,
                       child: ImageViewer(
-                        // assetPath: widget.step.icon,
-                        assetPath: Constants.imgStepsFinished,
+                        assetPath: widget.step.icon,
                         assetErrorPath: Constants.imgStepsFinished,
                       ),
                     ),

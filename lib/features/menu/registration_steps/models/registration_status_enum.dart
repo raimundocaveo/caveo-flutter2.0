@@ -28,17 +28,21 @@ enum RegistrationStatusEnum {
   }
 
   Color get backgroundColor {
-    return this == RegistrationStatusEnum.progress ? AppColors.blueHighlight : AppColors.blueLight;
+    if (this == RegistrationStatusEnum.progress) {
+      return AppColors.blueHighlight;
+    }
+    return AppColors.blueLight;
   }
 
   Border get border {
-    return this == RegistrationStatusEnum.progress
-        ? Border(
-            left: BorderSide(width: 4, color: foregroundColor),
-            top: BorderSide(color: foregroundColor),
-            bottom: BorderSide(color: foregroundColor),
-            right: BorderSide(color: foregroundColor),
-          )
-        : Border(left: BorderSide(width: 4, color: foregroundColor));
+    if (this == RegistrationStatusEnum.progress) {
+      return Border(
+        left: BorderSide(width: 4, color: foregroundColor),
+        top: BorderSide(color: foregroundColor),
+        bottom: BorderSide(color: foregroundColor),
+        right: BorderSide(color: foregroundColor),
+      );
+    }
+    return Border(left: BorderSide(width: 4, color: foregroundColor));
   }
 }
