@@ -20,11 +20,12 @@ abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProto
   void Function(String error)? onFailureRequest;
 }
 
-class RegistrationStepsViewController<ViewModel extends RegistrationStepsProtocol> extends StatefulWidget {
-  final ViewModel viewModel;
+class RegistrationStepsViewController extends StatefulWidget {
   static const String route = '/registration_steps';
 
   const RegistrationStepsViewController({super.key, required this.viewModel});
+
+  final RegistrationStepsProtocol viewModel;
 
   @override
   State<RegistrationStepsViewController> createState() => _RegistrationStepsViewControllerState();
@@ -80,9 +81,8 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
         },
       );
     };
-    widget.viewModel.onFailureRequest = (error) {
-      final l10n = Localize.instance.l10n;
 
+    widget.viewModel.onFailureRequest = (error) {
       showDefaultBottomSheet(
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
