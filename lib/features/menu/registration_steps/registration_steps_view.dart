@@ -27,7 +27,6 @@ abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   AnimationController get lottieController;
   AutoScrollController get indicatorScrollController;
 
-  void setStartIndicator();
   void showConfettiAnimation();
   void verifyScheduling();
   void didTapMyWallet();
@@ -65,10 +64,6 @@ class RegistrationStepsView extends StatelessWidget {
             ),
           );
         }
-
-        WidgetsBinding.instance.addPostFrameCallback((duration) {
-          viewModel.setStartIndicator();
-        });
 
         return Scaffold(
           key: _key,

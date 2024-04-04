@@ -63,14 +63,6 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   }
 
   @override
-  void setStartIndicator() {
-    _indicatorScrollController.scrollToIndex(
-      steps.currentStepIndex ?? steps.lastStepIndex,
-      preferPosition: AutoScrollPosition.middle,
-    );
-  }
-
-  @override
   void loadContent() {
     _getProfile();
   }
@@ -126,11 +118,19 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _pageScrollController = PageController(initialPage: _steps.currentStepIndex ?? 0);
 
         _changeLoadingStatus(false);
+        setStartIndicator();
       },
       failure: (error) {
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },
+    );
+  }
+
+  void setStartIndicator() {
+    _indicatorScrollController.scrollToIndex(
+      steps.currentStepIndex ?? steps.lastStepIndex,
+      preferPosition: AutoScrollPosition.middle,
     );
   }
 
