@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/localize.dart';
-import '../models/registration_status_enum.dart';
 import '../models/step_registration.dart';
-import 'widgets/registration_status_circle.dart';
+import 'widgets/registration_status_chip.dart';
+import 'widgets/registration_step_item.dart';
 
 class RegistrationStepsSummary extends StatelessWidget {
   const RegistrationStepsSummary({
@@ -61,75 +61,6 @@ class RegistrationStepsSummary extends StatelessWidget {
           separatorBuilder: (_, __) => const SizedBox(height: 16),
         ),
         const SizedBox(height: 24),
-      ],
-    );
-  }
-}
-
-class RegistrationStepItem extends StatelessWidget {
-  const RegistrationStepItem({
-    super.key,
-    required this.name,
-    required this.title,
-    required this.status,
-    this.onTap,
-  });
-
-  final String name;
-  final String title;
-  final RegistrationStatusEnum status;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-      decoration: BoxDecoration(
-        border: status.border,
-        color: status.backgroundColor,
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(name, style: AppFonts.golosTextMedium(14, status.foregroundColor)),
-                  const SizedBox(height: 8),
-                  Text(title, style: AppFonts.golosTextMedium(14, AppColors.white)),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            RegistrationStatusCircle(status: status),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class RegistrationStatusChip extends StatelessWidget {
-  const RegistrationStatusChip({
-    super.key,
-    required this.color,
-    required this.title,
-  });
-
-  final Color color;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(Icons.circle, size: 12, color: color),
-        const SizedBox(width: 8),
-        Text(title, style: AppFonts.golosTextMedium(12, AppColors.white)),
       ],
     );
   }
