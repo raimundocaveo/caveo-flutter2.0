@@ -118,7 +118,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _pageScrollController = PageController(initialPage: _steps.currentStepIndex ?? 0);
 
         _changeLoadingStatus(false);
-        setStartIndicator();
+        _setStartIndicator();
       },
       failure: (error) {
         onFailureRequest?.call(error.description);
@@ -127,7 +127,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     );
   }
 
-  void setStartIndicator() {
+  void _setStartIndicator() {
     _indicatorScrollController.scrollToIndex(
       steps.currentStepIndex ?? steps.lastStepIndex,
       preferPosition: AutoScrollPosition.middle,
