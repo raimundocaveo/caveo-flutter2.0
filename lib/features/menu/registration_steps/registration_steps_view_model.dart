@@ -4,6 +4,7 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../use_cases/get_step_use_case.dart';
+import '../use_cases/send_agreement_use_case.dart';
 import 'models/step_registration.dart';
 import 'registration_steps_view_controller.dart';
 
@@ -24,10 +25,12 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   RegistrationStepsViewModel({
     required this.getStepUseCase,
     required this.profileAccountUseCase,
+    required this.sendAgreementUserCase,
   });
 
   final GetStepUseCaseProtocol getStepUseCase;
   final ProfileUseCaseProtocol profileAccountUseCase;
+  final SendAgreementUseCaseProtocol sendAgreementUserCase;
 
   @override
   int get stepNumber => _stepNumber;
@@ -89,6 +92,21 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     goToMyWallet?.call(enterpriseId);
   }
 
+  @override
+  void didTapConclude() {
+    showAgreementDialog?.call();
+  }
+
+  @override
+  void didTapSupport() {
+    goToWhatsAppSupport?.call();
+  }
+
+  @override
+  void didTapAgreeWarning() {
+    _sendUserAgreement();
+  }
+
   void _getProfile() {
     _changeLoadingStatus(true);
     profileAccountUseCase.execute(
@@ -132,6 +150,24 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
       steps.currentStepIndex ?? steps.lastStepIndex,
       preferPosition: AutoScrollPosition.middle,
     );
+  }
+
+  void _sendUserAgreement() {
+    _changeLoadingStatus(true);
+    Future.delayed(const Duration(seconds: 2), () {
+      goToHome?.call();
+      // TODO: Ativar quando tiver API
+      // sendAgreementUserCase.execute(
+      //   success: () {
+      //     goToHome?.call();
+      //     _changeLoadingStatus(false);
+      //   },
+      //   failure: (error) {
+      //     onFailureRequest?.call(error.description);
+      //     _changeLoadingStatus(false);
+      //   },
+      // );
+    });
   }
 
   void _changeLoadingStatus(bool isLoading) {

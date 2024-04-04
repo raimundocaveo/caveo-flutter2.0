@@ -15,6 +15,7 @@ import 'signature/signature_view_controller.dart';
 import 'signature/signature_view_model.dart';
 import 'use_cases/get_link_signature_use_case.dart';
 import 'use_cases/get_step_use_case.dart';
+import 'use_cases/send_agreement_use_case.dart';
 import 'use_cases/stop_billing_use_case.dart';
 
 class MenuFactory {
@@ -25,9 +26,11 @@ class MenuFactory {
     final registrationRoutes = RegistrationRoutes();
     final getStepUseCase = GetStepUseCase(routes: registrationRoutes);
     final profileAccountUseCase = ProfileUseCase(routes: profileRoutes);
+    final sendAgreementUserCase = SendAgreementUseCase(routes: profileRoutes);
     final viewModel = RegistrationStepsViewModel(
       getStepUseCase: getStepUseCase,
       profileAccountUseCase: profileAccountUseCase,
+      sendAgreementUserCase: sendAgreementUserCase,
     );
 
     return RegistrationStepsViewController(viewModel: viewModel);

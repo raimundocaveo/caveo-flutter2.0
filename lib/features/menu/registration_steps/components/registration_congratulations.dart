@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/components/image_viewer.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
@@ -12,10 +13,12 @@ class RegistrationCongratulations extends StatefulWidget {
     super.key,
     required this.step,
     this.showAnimation,
+    this.didTapConclude,
   });
 
   final StepRegistration step;
   final VoidCallback? showAnimation;
+  final VoidCallback? didTapConclude;
 
   @override
   State<RegistrationCongratulations> createState() => _RegistrationPageViewState();
@@ -114,7 +117,6 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
                 ),
               ],
             ),
-            const SizedBox(height: 24),
             Text(
               widget.step.name,
               style: AppFonts.golosTextMedium(16, widget.step.status.foregroundColor),
@@ -136,6 +138,10 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
               ),
             ),
             const SizedBox(height: 32),
+            RoundedButton(
+              label: 'Concluir',
+              onPressed: widget.didTapConclude,
+            ),
           ],
         ),
       ),
