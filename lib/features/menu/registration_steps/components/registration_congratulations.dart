@@ -71,7 +71,7 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 40),
                     child: AspectRatio(
-                      aspectRatio: 1 / 1,
+                      aspectRatio: 1.0,
                       child: Container(
                         decoration: const BoxDecoration(
                           shape: BoxShape.circle,
@@ -88,7 +88,7 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: AspectRatio(
-                      aspectRatio: 1 / 1,
+                      aspectRatio: 1.0,
                       child: AnimatedOpacity(
                         opacity: _confettiOpacity,
                         duration: Durations.short4,
@@ -104,7 +104,7 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
                   child: const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 32),
                     child: AspectRatio(
-                      aspectRatio: 1 / 1,
+                      aspectRatio: 1.0,
                       child: ImageViewer(
                         // assetPath: widget.step.icon,
                         assetPath: Constants.imgStepsFinished,

@@ -60,7 +60,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 56),
               child: AspectRatio(
-                aspectRatio: 1 / 1,
+                aspectRatio: 1.0,
                 child: Container(
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
