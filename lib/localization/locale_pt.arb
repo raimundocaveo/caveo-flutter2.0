@@ -692,8 +692,13 @@
   "registrationStepsCompleteLabel": "Completo",
   "registrationStepsCurrentLabel": "Atual",
   "registrationStepsRemainingLabel": "Restantes",
-  "registrationStepsSeeDocumentsWalletLabel": "Ver Carteira de Documentos",
-  "registrationStepsEmitCertificateLabel": "Emitir Certificado Digital",
+  "registrationStepsSeeDocumentsWalletInputTitle": "Ver Carteira de Documentos",
+  "registrationStepsEmitCertificateInputTitle": "Emitir Certificado Digital",
+  "registrationStepsConcludeInputTitle": "Concluir",
   "alertStepsCertificateEmittedMessage": "Certificado emitido",
-  "alertStepsCertificateEmittedDescription": "Muito bem! Você não precisa fazer esse processo porque já está em nosso sistema"
+  "alertStepsCertificateEmittedDescription": "Muito bem! Você não precisa fazer esse processo porque já está em nosso sistema",
+  "alertStepsDocumentsLinkMessage": "Vínculo PJ no CRM",
+  "alertStepsDocumentsLinkDescription": "Olá Dr(a)! Gostaríamos de informar a importância de realizar o vinculo da sua empresa no CRM. Se ainda não realizou, nos chame no suporte que te auxiliamos.",
+  "alertIAgreeInputTitle":"Estou Ciente",
+  "alertMakeContactInputTitle":"Entrar em Contato"
 }

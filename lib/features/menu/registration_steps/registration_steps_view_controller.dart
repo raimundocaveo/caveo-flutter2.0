@@ -105,13 +105,12 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
 
     widget.viewModel.showAgreementDialog = () {
       showDefaultBottomSheet(
-        title: 'Vínculo PJ no CRM',
         height: 500,
-        message:
-            'Olá Dr(a)! Gostaríamos de informar a importância de realizar o vinculo da sua empresa no CRM. Se ainda não realizou, nos chame no suporte que te auxiliamos.',
+        title: l10n.alertStepsDocumentsLinkMessage,
+        message: l10n.alertStepsDocumentsLinkDescription,
         iconPath: Constants.imgNotificationPath,
-        confirmButtonLabel: 'Estou Ciente',
-        cancelButtonLabel: 'Entrar em Contato',
+        confirmButtonLabel: l10n.alertIAgreeInputTitle,
+        cancelButtonLabel: l10n.alertMakeContactInputTitle,
         onTapConfirmButton: () {
           Navigator.of(context).pop();
           widget.viewModel.didTapAgreeWarning();

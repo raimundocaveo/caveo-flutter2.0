@@ -100,14 +100,14 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                 stepOne || stepTwo => Padding(
                     padding: const EdgeInsets.only(top: 32),
                     child: RoundedButton(
-                      label: l10n.registrationStepsEmitCertificateLabel,
+                      label: l10n.registrationStepsEmitCertificateInputTitle,
                       onPressed: widget.onTapEmitCertificate,
                     ),
                   ),
                 stepFour => Padding(
                     padding: const EdgeInsets.only(top: 32),
                     child: RoundedButton(
-                      label: l10n.registrationStepsSeeDocumentsWalletLabel,
+                      label: l10n.registrationStepsSeeDocumentsWalletInputTitle,
                       flatColor: AppColors.white15,
                       flatTextColor: AppColors.white,
                       onPressed: widget.onTapMyWallet,

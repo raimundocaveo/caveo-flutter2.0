@@ -6,6 +6,7 @@ import '../../../../support/components/image_viewer.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/localize.dart';
 import '../models/step_registration.dart';
 
 class RegistrationCongratulations extends StatefulWidget {
@@ -56,6 +57,8 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -139,7 +142,7 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
             ),
             const SizedBox(height: 32),
             RoundedButton(
-              label: 'Concluir',
+              label: l10n.registrationStepsConcludeInputTitle,
               onPressed: widget.didTapConclude,
             ),
           ],
