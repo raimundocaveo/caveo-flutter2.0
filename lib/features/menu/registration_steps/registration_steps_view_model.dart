@@ -13,7 +13,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   bool _isLoading = true;
   bool _hasFinished = true;
 
-  Myself? _profile;
+  late Myself _profile;
 
   List<StepRegistration> _steps = [];
 
@@ -77,15 +77,24 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   void verifyScheduling() {
-    final hasScheduling = _profile?.hasScheduling ?? false;
-    final isCompanyOpeningProfile = _profile?.businessProfile == BusinessProfile.companyOpening;
-    final isDocumentsCollected = _profile?.documentsCollected ?? false;
+    final hasScheduling = _profile.hasScheduling ?? false;
+    final isCompanyOpeningProfile = _profile.businessProfile == BusinessProfile.companyOpening;
+    final isDocumentsCollected = _profile.documentsCollected ?? false;
 
     if (isCompanyOpeningProfile && isDocumentsCollected && !hasScheduling) {
       goToScheduling?.call();
     } else {
       showHasScheduleDialog?.call();
     }
+  }
+
+  @override
+  void didTapMyWallet() {
+    var enterpriseId = '';
+    if (_profile.enterprises?.isNotEmpty ?? false) {
+      enterpriseId = _profile.enterprises?.first.id ?? '';
+    }
+    goToMyWallet?.call(enterpriseId);
   }
 
   void _getProfile() {

@@ -692,6 +692,7 @@
   "registrationStepsCompleteLabel": "Completo",
   "registrationStepsCurrentLabel": "Atual",
   "registrationStepsRemainingLabel": "Restantes",
+  "registrationStepsSeeDocumentsWalletLabel": "Ver Carteira de Documentos",
   "registrationStepsEmitCertificateLabel": "Emitir Certificado Digital",
   "alertStepsCertificateEmittedMessage": "Certificado emitido",
   "alertStepsCertificateEmittedDescription": "Muito bem! Você não precisa fazer esse processo porque já está em nosso sistema"

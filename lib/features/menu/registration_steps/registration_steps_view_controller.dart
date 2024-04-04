@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../support/components/default_dialog.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../scheduling/di/scheduling_factory.dart';
+import '../../wallet/wallet/wallet_view_controller.dart';
 import 'registration_steps_view.dart';
 
 abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProtocol {
@@ -12,9 +14,10 @@ abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProto
 
   set lottieController(AnimationController controller);
 
-  void Function(String error)? onFailureRequest;
   void Function()? goToScheduling;
   void Function()? showHasScheduleDialog;
+  void Function(String document)? goToMyWallet;
+  void Function(String error)? onFailureRequest;
 }
 
 class RegistrationStepsViewController<ViewModel extends RegistrationStepsProtocol> extends StatefulWidget {
@@ -58,6 +61,12 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
       Navigator.pushNamed(context, SchedulingFactory.schedulingHomeRoute);
     };
 
+    widget.viewModel.goToMyWallet = (enterpriseId) {
+      EventTrigger.triggerEvent(event: Event.visualizou_documentos);
+
+      Navigator.pushNamed(context, WalletViewController.route, arguments: enterpriseId);
+    };
+
     widget.viewModel.showHasScheduleDialog = () {
       showDialog(
         context: context,
@@ -71,7 +80,6 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
         },
       );
     };
-
     widget.viewModel.onFailureRequest = (error) {
       final l10n = Localize.instance.l10n;
 

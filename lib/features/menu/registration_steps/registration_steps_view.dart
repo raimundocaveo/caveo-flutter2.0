@@ -30,6 +30,7 @@ abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   void setStartIndicator();
   void showConfettiAnimation();
   void verifyScheduling();
+  void didTapMyWallet();
 }
 
 class RegistrationStepsView extends StatelessWidget {
@@ -173,6 +174,7 @@ class RegistrationStepsView extends StatelessWidget {
                               return RegistrationPageView(
                                 step: step,
                                 onTapEmitCertificate: viewModel.verifyScheduling,
+                                onTapMyWallet: viewModel.didTapMyWallet,
                               );
                             },
                           ),

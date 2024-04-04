@@ -14,10 +14,12 @@ class RegistrationPageView extends StatefulWidget {
     super.key,
     required this.step,
     required this.onTapEmitCertificate,
+    required this.onTapMyWallet,
   });
 
   final StepRegistration step;
   final VoidCallback onTapEmitCertificate;
+  final VoidCallback onTapMyWallet;
 
   @override
   State<RegistrationPageView> createState() => _RegistrationPageViewState();
@@ -26,6 +28,7 @@ class RegistrationPageView extends StatefulWidget {
 class _RegistrationPageViewState extends State<RegistrationPageView> {
   static const stepOne = '1';
   static const stepTwo = '2';
+  static const stepFour = '4';
 
   var scale = 0.0;
 
@@ -99,6 +102,16 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                     child: RoundedButton(
                       label: l10n.registrationStepsEmitCertificateLabel,
                       onPressed: widget.onTapEmitCertificate,
+                    ),
+                  ),
+                stepFour => Padding(
+                    padding: const EdgeInsets.only(top: 32),
+                    child: RoundedButton(
+                      label: l10n.registrationStepsSeeDocumentsWalletLabel,
+                      flatColor: AppColors.white15,
+                      flatTextColor: AppColors.white,
+                      onPressed: widget.onTapMyWallet,
+                      leftIcon: const Icon(Icons.article_outlined),
                     ),
                   ),
                 _ => const SizedBox.shrink(),
