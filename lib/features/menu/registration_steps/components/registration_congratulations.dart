@@ -122,7 +122,7 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
             ),
             Text(
               widget.step.name,
-              style: AppFonts.golosTextMedium(16, widget.step.status.foregroundColor),
+              style: AppFonts.golosTextMedium(16, widget.step.status.color),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../support/styles/app_colors.dart';
+import '../../../../support/utils/localize.dart';
 
 enum RegistrationStatusEnum {
   incomplete,
@@ -11,38 +12,21 @@ enum RegistrationStatusEnum {
     return RegistrationStatusEnum.values.elementAt(index);
   }
 
-  IconData get icon {
+  String get title {
+    final l10n = Localize.instance.l10n;
+
     return switch (this) {
-      RegistrationStatusEnum.complete => Icons.check_circle,
-      RegistrationStatusEnum.progress => Icons.circle_outlined,
-      RegistrationStatusEnum.incomplete => Icons.circle_outlined,
+      RegistrationStatusEnum.complete => l10n.registrationStepsCompleteLabel,
+      RegistrationStatusEnum.progress => l10n.registrationStepsCurrentLabel,
+      RegistrationStatusEnum.incomplete => l10n.registrationStepsRemainingLabel,
     };
   }
 
-  Color get foregroundColor {
+  Color get color {
     return switch (this) {
       RegistrationStatusEnum.complete => AppColors.green,
       RegistrationStatusEnum.progress => AppColors.white07,
       RegistrationStatusEnum.incomplete => AppColors.yellow,
     };
-  }
-
-  Color get backgroundColor {
-    if (this == RegistrationStatusEnum.progress) {
-      return AppColors.blueHighlight;
-    }
-    return AppColors.blueLight;
-  }
-
-  Border get border {
-    if (this == RegistrationStatusEnum.progress) {
-      return Border(
-        left: BorderSide(width: 4, color: foregroundColor),
-        top: BorderSide(color: foregroundColor),
-        bottom: BorderSide(color: foregroundColor),
-        right: BorderSide(color: foregroundColor),
-      );
-    }
-    return Border(left: BorderSide(width: 4, color: foregroundColor));
   }
 }
