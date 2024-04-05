@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/localize.dart';
+import '../models/registration_status_enum.dart';
 import '../models/step_registration.dart';
 import 'widgets/registration_status_chip.dart';
 import 'widgets/registration_step_item.dart';
@@ -39,11 +40,9 @@ class RegistrationStepsSummary extends StatelessWidget {
         Wrap(
           spacing: 16,
           runSpacing: 8,
-          children: [
-            RegistrationStatusChip(title: l10n.registrationStepsCompleteLabel, color: AppColors.green),
-            RegistrationStatusChip(title: l10n.registrationStepsCurrentLabel, color: AppColors.white07),
-            RegistrationStatusChip(title: l10n.registrationStepsRemainingLabel, color: AppColors.yellow),
-          ],
+          children: RegistrationStatusEnum.values.reversed.map((status) {
+            return RegistrationStatusChip(title: status.title, color: status.color);
+          }).toList(),
         ),
         const SizedBox(height: 24),
         ListView.separated(

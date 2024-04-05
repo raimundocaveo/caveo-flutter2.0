@@ -81,7 +81,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
             children: [
               Text(
                 widget.step.name,
-                style: AppFonts.golosTextMedium(16, widget.step.status.foregroundColor),
+                style: AppFonts.golosTextMedium(16, widget.step.status.color),
               ),
               const SizedBox(height: 12),
               Text(

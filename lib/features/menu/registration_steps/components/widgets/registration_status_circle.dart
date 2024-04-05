@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../support/styles/app_colors.dart';
-import '../../models/registration_status_enum.dart';
 
 class RegistrationStatusCircle extends StatelessWidget {
+  final bool isChecked;
+  final Color backgroundColor;
+  final Color borderColor;
+
   const RegistrationStatusCircle({
     super.key,
-    required this.status,
+    required this.borderColor,
+    required this.backgroundColor,
+    this.isChecked = false,
   });
-
-  final RegistrationStatusEnum status;
 
   @override
   Widget build(BuildContext context) {
@@ -17,14 +20,14 @@ class RegistrationStatusCircle extends StatelessWidget {
       width: 40,
       height: 40,
       decoration: BoxDecoration(
-        border: Border.all(
-          width: 2,
-          color: status == RegistrationStatusEnum.complete ? AppColors.transparent : status.foregroundColor,
-        ),
+        border: Border.all(width: 2, color: borderColor),
         borderRadius: BorderRadius.circular(100),
-        color: status == RegistrationStatusEnum.complete ? AppColors.green : AppColors.transparent,
+        color: backgroundColor,
       ),
-      child: status == RegistrationStatusEnum.complete ? const Icon(Icons.check, color: AppColors.white) : null,
+      child: Visibility(
+        visible: isChecked,
+        child: const Icon(Icons.check, color: AppColors.white),
+      ),
     );
   }
 }

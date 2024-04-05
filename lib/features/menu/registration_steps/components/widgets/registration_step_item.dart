@@ -24,8 +24,8 @@ class RegistrationStepItem extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
       decoration: BoxDecoration(
-        border: status.border,
-        color: status.backgroundColor,
+        border: _border,
+        color: _backgroundColor,
         borderRadius: const BorderRadius.all(Radius.circular(8)),
       ),
       child: InkWell(
@@ -36,17 +36,40 @@ class RegistrationStepItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name, style: AppFonts.golosTextMedium(14, status.foregroundColor)),
+                  Text(name, style: AppFonts.golosTextMedium(14, status.color)),
                   const SizedBox(height: 8),
                   Text(title, style: AppFonts.golosTextMedium(14, AppColors.white)),
                 ],
               ),
             ),
             const SizedBox(width: 8),
-            RegistrationStatusCircle(status: status),
+            RegistrationStatusCircle(
+              borderColor: status == RegistrationStatusEnum.complete ? AppColors.transparent : status.color,
+              backgroundColor: status == RegistrationStatusEnum.complete ? status.color : AppColors.transparent,
+              isChecked: status == RegistrationStatusEnum.complete,
+            ),
           ],
         ),
       ),
     );
+  }
+
+  Color get _backgroundColor {
+    if (status == RegistrationStatusEnum.progress) {
+      return AppColors.blueHighlight;
+    }
+    return AppColors.blueLight;
+  }
+
+  Border get _border {
+    if (status == RegistrationStatusEnum.progress) {
+      return Border(
+        left: BorderSide(width: 4, color: status.color),
+        top: BorderSide(color: status.color),
+        bottom: BorderSide(color: status.color),
+        right: BorderSide(color: status.color),
+      );
+    }
+    return Border(left: BorderSide(width: 4, color: status.color));
   }
 }
