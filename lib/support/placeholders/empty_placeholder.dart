@@ -8,8 +8,14 @@ import '../utils/constants.dart';
 class EmptyPlaceholder extends StatelessWidget {
   final String message;
   final bool isSubscription;
+  final Color textColor;
 
-  const EmptyPlaceholder({super.key, required this.message, this.isSubscription = false});
+  const EmptyPlaceholder({
+    super.key,
+    required this.message,
+    this.isSubscription = false,
+    this.textColor = AppColors.lightGrey01,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +29,7 @@ class EmptyPlaceholder extends StatelessWidget {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: AppFonts.golosTextRegular(16, AppColors.lightGrey01),
+            style: AppFonts.golosTextRegular(16, textColor),
           ),
         ],
       ),

@@ -50,7 +50,6 @@
   "ticketCode": "Código da guia",
   "afterMarkingAPaymentYouCannotUndo": "Após marcar um pagamento, você não pode desfazer essa ação. Confirmar?",
   "cadastralStatusTitle": "Abertura de empresa",
-  "youDoNotYetHaveRegistrationStatus": "O processo de abertura da sua empresa ainda não foi atualizado.",
   "menuClientsLabel": "Clientes",
   "menuCadastralStatusLabel": "Abertura de empresa",
   "menuSignatureLabel": "Assinatura",
@@ -94,6 +93,7 @@
   "processingLabel": "Processando",
   "processingBillingLabel": "Processando Faturamento",
 
+  "defaultUnderstoodInputTitle": "Ok, entendi ;)",
 
   "monthClosureTotalPayableLabel": "Total a pagar",
   "monthClosureTotalReceivableLabel": "Total a receber",
@@ -677,5 +677,23 @@
   "alertInvoiceCompanyTitle": "Para solicitar Notas Fiscais a empresa precisa estar 100% regularizada. Veja o status em seu perfil na opção Abertura de Empresa",
   "companyIsNotActiveTitle": "Esta empresa não está ativa!",
   "alertOpsTitle": "Ops!",
-  "alertPickDateInputTitle": "Escolher"
+  "alertPickDateInputTitle": "Escolher",
+  
+  "registrationStepsYouDoNotYetHaveRegistration": "O processo de abertura da sua empresa ainda não foi atualizado",
+  "registrationStepsChoseAStepLabel": "Escolha uma etapa",
+  "registrationStepsToFinishLabel": "Passos para concluir",
+  "registrationStepsCompletesLabel": "{completed}/{total} concluídas",
+  "@registrationStepsCompletesLabel": {
+    "placeholders": {
+      "completed": {},
+      "total": {}
+    }
+  },
+  "registrationStepsCompleteLabel": "Completo",
+  "registrationStepsCurrentLabel": "Atual",
+  "registrationStepsRemainingLabel": "Restantes",
+  "registrationStepsSeeDocumentsWalletLabel": "Ver Carteira de Documentos",
+  "registrationStepsEmitCertificateLabel": "Emitir Certificado Digital",
+  "alertStepsCertificateEmittedMessage": "Certificado emitido",
+  "alertStepsCertificateEmittedDescription": "Muito bem! Você não precisa fazer esse processo porque já está em nosso sistema"
 }

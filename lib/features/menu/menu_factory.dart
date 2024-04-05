@@ -21,9 +21,14 @@ class MenuFactory {
   static const String menuRoute = '/menu';
 
   static StatefulWidget registrationSteps() {
-    final routes = RegistrationRoutes();
-    final getStepUseCase = GetStepUseCase(routes: routes);
-    final viewModel = RegistrationStepsViewModel(getStepUseCase: getStepUseCase);
+    final profileRoutes = ProfileRoutes();
+    final registrationRoutes = RegistrationRoutes();
+    final getStepUseCase = GetStepUseCase(routes: registrationRoutes);
+    final profileAccountUseCase = ProfileUseCase(routes: profileRoutes);
+    final viewModel = RegistrationStepsViewModel(
+      getStepUseCase: getStepUseCase,
+      profileAccountUseCase: profileAccountUseCase,
+    );
 
     return RegistrationStepsViewController(viewModel: viewModel);
   }
