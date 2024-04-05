@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../../../shared/services/auth_service.dart';
-import '../../../shared/utils/launch_url.dart';
 import '../../../support/components/default_dialog.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
@@ -20,11 +17,11 @@ abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProto
 
   set lottieController(AnimationController controller);
 
-  void Function()? goToHome;
-  void Function()? goToScheduling;
-  void Function()? goToWhatsAppSupport;
-  void Function()? showAgreementDialog;
-  void Function()? showHasScheduleDialog;
+  VoidCallback? goToHome;
+  VoidCallback? goToScheduling;
+  VoidCallback? onFailureLaunchUrl;
+  VoidCallback? showAgreementDialog;
+  VoidCallback? showHasScheduleDialog;
   void Function(String document)? goToMyWallet;
   void Function(String error)? onFailureRequest;
 }
@@ -81,14 +78,6 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
       Navigator.pushNamed(context, WalletViewController.route, arguments: enterpriseId);
     };
 
-    widget.viewModel.goToWhatsAppSupport = () {
-      EventTrigger.triggerEvent(event: Event.visualizou_ajuda);
-
-      // TODO : Implement UseCase for this next MR
-      final authService = Provider.of<AuthService>(context, listen: false);
-      authService.whatsAppNumber().then((link) => LaunchUrl.launchInBrowser(link));
-    };
-
     widget.viewModel.showHasScheduleDialog = () {
       showDialog(
         context: context,
@@ -115,15 +104,30 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
           Navigator.of(context).pop();
           widget.viewModel.didTapAgreeWarning();
         },
-        onTapCancelButton: widget.viewModel.didTapSupport,
+        onTapCancelButton: () {
+          Navigator.of(context).pop();
+          widget.viewModel.didTapSupport();
+        },
       );
     };
 
     widget.viewModel.onFailureRequest = (error) {
       showDefaultBottomSheet(
+        height: 400,
+        message: error,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
-        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
+      );
+    };
+
+    widget.viewModel.onFailureLaunchUrl = () {
+      showDefaultBottomSheet(
+        height: 400,
+        message: l10n.alertFailureLaunchUrlMessage,
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
         cancelButtonLabel: l10n.closeLabel,
         onTapCancelButton: Navigator.of(context).pop,
       );

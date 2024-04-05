@@ -700,5 +700,6 @@
   "alertStepsDocumentsLinkMessage": "Vínculo PJ no CRM",
   "alertStepsDocumentsLinkDescription": "Olá Dr(a)! Gostaríamos de informar a importância de realizar o vinculo da sua empresa no CRM. Se ainda não realizou, nos chame no suporte que te auxiliamos.",
   "alertIAgreeInputTitle":"Estou Ciente",
-  "alertMakeContactInputTitle":"Entrar em Contato"
+  "alertMakeContactInputTitle":"Entrar em Contato",
+  "alertFailureLaunchUrlMessage": "Não foi possível abrir o link no momento. Tente novamente mais tarde!"
 }

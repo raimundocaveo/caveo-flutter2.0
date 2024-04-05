@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../shared/models/myself_model.dart';
+import '../../../support/utils/event_trigger.dart';
+import '../../../support/utils/launch_url_provider.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../use_cases/get_step_use_case.dart';
+import '../use_cases/get_whats_app_url_use_case.dart';
 import '../use_cases/send_agreement_use_case.dart';
 import 'models/step_registration.dart';
 import 'registration_steps_view_controller.dart';
@@ -24,13 +27,17 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   RegistrationStepsViewModel({
     required this.getStepUseCase,
+    required this.launchUrlProvider,
     required this.profileAccountUseCase,
     required this.sendAgreementUserCase,
+    required this.getWhatsAppUrlUseCase,
   });
 
   final GetStepUseCaseProtocol getStepUseCase;
+  final LaunchUrlProviderProtocol launchUrlProvider;
   final ProfileUseCaseProtocol profileAccountUseCase;
   final SendAgreementUseCaseProtocol sendAgreementUserCase;
+  final GetWhatsAppUrlUseCaseProtocol getWhatsAppUrlUseCase;
 
   @override
   int get stepNumber => _stepNumber;
@@ -99,7 +106,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   void didTapSupport() {
-    goToWhatsAppSupport?.call();
+    _getWhatsAppUrl();
   }
 
   @override
@@ -168,6 +175,29 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
       //   },
       // );
     });
+  }
+
+  void _getWhatsAppUrl() {
+    _changeLoadingStatus(true);
+    getWhatsAppUrlUseCase.execute(
+      success: (url) {
+        _openUrl(url);
+        _changeLoadingStatus(false);
+      },
+      failure: (error) {
+        onFailureRequest?.call(error.description);
+        _changeLoadingStatus(false);
+      },
+    );
+  }
+
+  void _openUrl(String url) {
+    EventTrigger.triggerEvent(event: Event.visualizou_ajuda);
+
+    launchUrlProvider.redirectToExternalSite(
+      urlPath: url,
+      failure: onFailureLaunchUrl,
+    );
   }
 
   void _changeLoadingStatus(bool isLoading) {
