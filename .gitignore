@@ -60,6 +60,7 @@
 
 .fvm/flutter_sdk/
 
+**/flutter_sdk
 # Web related
 lib/generated_plugin_registrant.dart
 
