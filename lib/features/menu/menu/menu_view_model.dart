@@ -99,7 +99,7 @@ class MenuViewModel extends MenuProtocol {
 
   @override
   void didTapCompanyRegistration() {
-    onTapCompanyRegistration?.call();
+    onTapRegistrationSteps?.call();
   }
 
   @override
