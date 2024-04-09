@@ -9,6 +9,7 @@ abstract class ProfileRoutesProtocol {
   void updateDataUser({required String crm, required String phone, Success? success, Failure? failure});
   void signDocument({required String type, required bool hasUse, Success? success, Failure? failure});
   void scheduling({required SchedulingRequest schedulingRequest, Success? success, Failure? failure});
+  void getWhatsAppUrl({Success? success, Failure? failure});
 }
 
 class ProfileRoutes extends ProfileRoutesProtocol {
@@ -71,6 +72,17 @@ class ProfileRoutes extends ProfileRoutesProtocol {
       path: '/auth/schedule-digital-certificate-emission',
       method: Method.post,
       data: schedulingRequest.toMap(),
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getWhatsAppUrl({Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      version: 'v3',
+      path: '/app-informacoes',
+      method: Method.get,
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/components/image_viewer.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/localize.dart';
 import '../models/step_registration.dart';
 
 class RegistrationCongratulations extends StatefulWidget {
@@ -12,10 +14,12 @@ class RegistrationCongratulations extends StatefulWidget {
     super.key,
     required this.step,
     this.showAnimation,
+    this.didTapConclude,
   });
 
   final StepRegistration step;
   final VoidCallback? showAnimation;
+  final VoidCallback? didTapConclude;
 
   @override
   State<RegistrationCongratulations> createState() => _RegistrationPageViewState();
@@ -53,6 +57,8 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
 
   @override
   Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -114,7 +120,6 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
                 ),
               ],
             ),
-            const SizedBox(height: 24),
             Text(
               widget.step.name,
               style: AppFonts.golosTextMedium(16, widget.step.status.color),
@@ -136,6 +141,10 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
               ),
             ),
             const SizedBox(height: 32),
+            RoundedButton(
+              label: l10n.registrationStepsConcludeInputTitle,
+              onPressed: widget.didTapConclude,
+            ),
           ],
         ),
       ),
