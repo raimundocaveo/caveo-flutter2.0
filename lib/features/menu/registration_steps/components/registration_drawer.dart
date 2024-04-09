@@ -19,9 +19,9 @@ class RegistrationDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Container(
-      color: AppColors.blue01,
-      child: SafeArea(
+    return Scaffold(
+      backgroundColor: AppColors.blue01,
+      body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           padding: const EdgeInsets.symmetric(horizontal: 16),
