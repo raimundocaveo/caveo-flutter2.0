@@ -28,7 +28,7 @@ abstract class MenuProtocol extends MenuViewModelProtocol {
   void Function()? onTapCustomers;
   void Function()? onTapCompanyRegister;
   void Function()? showEmptyWalletDialog;
-  void Function()? onTapCompanyRegistration;
+  void Function()? onTapRegistrationSteps;
   void Function(String document)? onTapMyWallet;
   void Function(Myself user)? onTapSendDocuments;
   void Function(String error)? onFailureGetProfile;
@@ -69,7 +69,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
       Navigator.pushNamed(context, BankDataFactory.route);
     };
 
-    widget.viewModel.onTapCompanyRegistration = () {
+    widget.viewModel.onTapRegistrationSteps = () {
       EventTrigger.triggerEvent(event: Event.visualizou_progresso_situacao_cadastro);
 
       Navigator.pushNamed(context, RegistrationStepsViewController.route);

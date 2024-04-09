@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../home/home_factory.dart';
+import '../../../support/utils/event_trigger.dart';
+import '../../menu/registration_steps/registration_steps_view_controller.dart';
 import 'scheduling_done_view.dart';
 
 abstract class SchedulingDoneProtocol extends SchedulingDoneViewModelProtocol {
-  void Function()? goToHome;
+  void Function()? onTapRegistrationSteps;
 }
 
 class SchedulingDoneViewController extends StatefulWidget {
@@ -29,8 +30,10 @@ class _SchedulingDoneViewControllerState extends State<SchedulingDoneViewControl
   }
 
   void _bind() {
-    widget.viewModel.goToHome = () {
-      Navigator.popUntil(context, ModalRoute.withName(HomeFactory.route));
+    widget.viewModel.onTapRegistrationSteps = () {
+      EventTrigger.triggerEvent(event: Event.visualizou_progresso_situacao_cadastro);
+
+      Navigator.pushNamed(context, RegistrationStepsViewController.route);
     };
   }
 }

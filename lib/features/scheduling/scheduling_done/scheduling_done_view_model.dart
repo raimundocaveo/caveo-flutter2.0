@@ -5,6 +5,6 @@ class SchedulingDoneViewModel extends SchedulingDoneProtocol {
   @override
   void didTapFinalize() {
     EventTrigger.triggerEvent(event: Event.finalizou_agendamento_assinatura_digital);
-    goToHome?.call();
+    onTapRegistrationSteps?.call();
   }
 }
