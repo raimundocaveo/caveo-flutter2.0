@@ -15,6 +15,7 @@ class SendAgreementUseCase extends SendAgreementUseCaseProtocol {
 
   @override
   void execute({Success? success, Failure? failure}) {
+    /// TODO: Ativar quando tivermos API
     // routes.sendAgreement(
     //   success: (_) {
     //     success?.call();
