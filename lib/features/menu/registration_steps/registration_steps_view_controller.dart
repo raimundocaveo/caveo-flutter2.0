@@ -65,7 +65,7 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.goToHome = () {
-      Navigator.pushNamed(context, HomeFactory.route);
+      Navigator.popUntil(context, ModalRoute.withName(HomeFactory.route));
     };
 
     widget.viewModel.goToScheduling = () {

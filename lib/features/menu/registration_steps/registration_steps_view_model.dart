@@ -101,7 +101,10 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   void didTapConclude() {
-    showAgreementDialog?.call();
+    goToHome?.call();
+
+    /// TODO: Ativar quando tiver a API
+    // showAgreementDialog?.call();
   }
 
   @override
