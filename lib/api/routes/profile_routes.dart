@@ -10,7 +10,7 @@ abstract class ProfileRoutesProtocol {
   void signDocument({required String type, required bool hasUse, Success? success, Failure? failure});
   void scheduling({required SchedulingRequest schedulingRequest, Success? success, Failure? failure});
   void getWhatsAppUrl({Success? success, Failure? failure});
-  void sendAgreement({required DateTime dateTime, Success? success, Failure? failure});
+  void sendAgreement({required String date, Success? success, Failure? failure});
 }
 
 class ProfileRoutes extends ProfileRoutesProtocol {
@@ -90,12 +90,14 @@ class ProfileRoutes extends ProfileRoutesProtocol {
   }
 
   @override
-  void sendAgreement({required DateTime dateTime, Success? success, Failure? failure}) {
+  void sendAgreement({required String date, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       version: 'v3',
       path: '/auth/visualizou-informativo-vinculo-pj',
       method: Method.post,
-      data: {'date': dateTime},
+      data: {
+        'date': date,
+      },
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

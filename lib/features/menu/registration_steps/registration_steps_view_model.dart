@@ -162,7 +162,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   void _sendUserAgreement() {
     _changeLoadingStatus(true);
     sendAgreementUserCase.execute(
-      dateTime: DateTime.now(),
+      date: DateTime.now().toString(),
       success: () {
         goToHome?.call();
         _changeLoadingStatus(false);

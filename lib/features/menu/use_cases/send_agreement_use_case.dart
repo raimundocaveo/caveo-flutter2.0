@@ -5,7 +5,7 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function();
 
 abstract class SendAgreementUseCaseProtocol {
-  void execute({required DateTime dateTime, Success? success, Failure? failure});
+  void execute({required String date, Success? success, Failure? failure});
 }
 
 class SendAgreementUseCase extends SendAgreementUseCaseProtocol {
@@ -14,9 +14,9 @@ class SendAgreementUseCase extends SendAgreementUseCaseProtocol {
   SendAgreementUseCase({required this.routes});
 
   @override
-  void execute({required DateTime dateTime, Success? success, Failure? failure}) {
+  void execute({required String date, Success? success, Failure? failure}) {
     routes.sendAgreement(
-      dateTime: dateTime,
+      date: date,
       success: (_) {
         success?.call();
       },
