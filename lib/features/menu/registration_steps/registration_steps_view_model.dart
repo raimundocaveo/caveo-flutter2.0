@@ -101,10 +101,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   void didTapConclude() {
-    goToHome?.call();
-
-    /// TODO: Ativar quando tiver a API
-    // showAgreementDialog?.call();
+    showAgreementDialog?.call();
   }
 
   @override
@@ -164,20 +161,17 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   void _sendUserAgreement() {
     _changeLoadingStatus(true);
-    Future.delayed(const Duration(seconds: 2), () {
-      goToHome?.call();
-      // TODO: Ativar quando tiver API
-      // sendAgreementUserCase.execute(
-      //   success: () {
-      //     goToHome?.call();
-      //     _changeLoadingStatus(false);
-      //   },
-      //   failure: (error) {
-      //     onFailureRequest?.call(error.description);
-      //     _changeLoadingStatus(false);
-      //   },
-      // );
-    });
+    sendAgreementUserCase.execute(
+      dateTime: DateTime.now(),
+      success: () {
+        goToHome?.call();
+        _changeLoadingStatus(false);
+      },
+      failure: (error) {
+        onFailureRequest?.call(error.description);
+        _changeLoadingStatus(false);
+      },
+    );
   }
 
   void _getWhatsAppUrl() {
