@@ -14,7 +14,7 @@ import '../utils/check_function.dart';
 import 'main_actions.dart';
 
 class FloatingButtonCaveo extends StatelessWidget {
-  final int cadastralStatus;
+  final double cadastralStatus;
   final BusinessProfile businessProfile;
   final VoidCallback showDialog;
   const FloatingButtonCaveo({
@@ -78,7 +78,7 @@ class FloatingButtonCaveo extends StatelessWidget {
                   icon: CaveoIcons.money,
                   callback: () async {
                     final hasCompanySet = await CheckFunctions.checkHasCompany(context);
-                    const companyIsReady = 8;
+                    const companyIsReady = 6;
 
                     if (hasCompanySet == false) {
                       await Navigator.pushReplacement(

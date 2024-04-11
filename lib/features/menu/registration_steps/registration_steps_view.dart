@@ -15,8 +15,6 @@ import 'components/widgets/registration_step_circle_button.dart';
 import 'models/step_registration.dart';
 
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
-  int get stepNumber;
-
   bool get isEmpty;
   bool get isLoading;
   bool get hasFinished;

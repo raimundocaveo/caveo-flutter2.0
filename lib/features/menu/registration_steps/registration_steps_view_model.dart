@@ -13,8 +13,6 @@ import 'models/step_registration.dart';
 import 'registration_steps_view_controller.dart';
 
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
-  int _stepNumber = 0;
-
   bool _isLoading = true;
   bool _hasFinished = true;
 
@@ -39,9 +37,6 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   final ProfileUseCaseProtocol profileAccountUseCase;
   final SendAgreementUseCaseProtocol sendAgreementUserCase;
   final GetWhatsAppUrlUseCaseProtocol getWhatsAppUrlUseCase;
-
-  @override
-  int get stepNumber => _stepNumber;
 
   @override
   bool get isEmpty => _steps.isEmpty;
@@ -137,7 +132,6 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     getStepUseCase.execute(
       success: (result) {
         _steps = result.steps ?? [];
-        _stepNumber = result.currentStep;
 
         if (_steps.currentStepIndex != _steps.lastStepIndex && !isEmpty) {
           _hasFinished = false;

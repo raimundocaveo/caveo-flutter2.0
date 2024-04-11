@@ -34,7 +34,7 @@ class GetStepUseCase extends GetStepUseCaseProtocol {
 }
 
 class RegistrationResult {
-  final int currentStep;
+  final double currentStep;
   final List<StepRegistration>? steps;
 
   RegistrationResult.fromMap(Map<String, dynamic> map)

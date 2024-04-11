@@ -26,7 +26,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   bool get isLoadingChart;
   bool get hasDigitalBank;
   int? get counterTaxes;
-  int get cadastralStatus;
+  double get cadastralStatus;
   BusinessProfile get businessProfile;
   PageController get pageController;
   BarChartViewModelProtocol get barChartViewModel;

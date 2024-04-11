@@ -29,6 +29,7 @@ class RegistrationStepItem extends StatelessWidget {
         borderRadius: const BorderRadius.all(Radius.circular(8)),
       ),
       child: InkWell(
+        highlightColor: AppColors.transparent,
         onTap: onTap,
         child: Row(
           children: [

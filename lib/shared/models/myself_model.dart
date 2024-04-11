@@ -17,7 +17,7 @@ class Myself extends Model {
   String? phone;
   String? avatarUrl;
   int? pendingTaxes;
-  int? cadastralStatus;
+  double? cadastralStatus;
   String? userDocument;
   bool? acceptedTermsOfUse;
   bool? documentsCollected;
