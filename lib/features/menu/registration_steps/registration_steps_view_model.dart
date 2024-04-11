@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../shared/models/myself_model.dart';
+import '../../../support/extensions/general_extensions.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/launch_url_provider.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
@@ -50,6 +51,9 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   bool get hasFinished => _hasFinished;
+
+  @override
+  bool get hasNotViewedInformative => _profile.viewedInformativeDate?.isNull() ?? true;
 
   @override
   List<StepRegistration> get steps => _steps;

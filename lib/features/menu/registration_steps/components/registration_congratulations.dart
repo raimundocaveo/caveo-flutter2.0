@@ -13,6 +13,7 @@ class RegistrationCongratulations extends StatefulWidget {
   const RegistrationCongratulations({
     super.key,
     required this.step,
+    required this.isConcludeButtonVisible,
     this.showAnimation,
     this.didTapConclude,
   });
@@ -20,6 +21,7 @@ class RegistrationCongratulations extends StatefulWidget {
   final StepRegistration step;
   final VoidCallback? showAnimation;
   final VoidCallback? didTapConclude;
+  final bool isConcludeButtonVisible;
 
   @override
   State<RegistrationCongratulations> createState() => _RegistrationPageViewState();
@@ -140,10 +142,15 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
                 textAlign: TextAlign.center,
               ),
             ),
-            const SizedBox(height: 32),
-            RoundedButton(
-              label: l10n.registrationStepsConcludeInputTitle,
-              onPressed: widget.didTapConclude,
+            Visibility(
+              visible: widget.isConcludeButtonVisible,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 32),
+                child: RoundedButton(
+                  label: l10n.registrationStepsConcludeInputTitle,
+                  onPressed: widget.didTapConclude,
+                ),
+              ),
             ),
           ],
         ),
