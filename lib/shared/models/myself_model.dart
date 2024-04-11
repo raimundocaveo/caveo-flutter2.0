@@ -54,7 +54,7 @@ class Myself extends Model {
     pendingTaxes = json['pendingTaxes'];
     userDocument = json['userDocument'];
     documentsCollected = json['documentsCollected'];
-    cadastralStatus = json['enterpriseOpeningProcess'];
+    cadastralStatus = json['enterpriseOpeningProcess'].toDouble();
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     acceptedTermsOfUse = json['acceptedTermsOfUse'];
     hasSubscription = json['subscriptionRenewal'];

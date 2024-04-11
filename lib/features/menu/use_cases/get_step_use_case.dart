@@ -38,7 +38,7 @@ class RegistrationResult {
   final List<StepRegistration>? steps;
 
   RegistrationResult.fromMap(Map<String, dynamic> map)
-      : currentStep = map['enterpriseOpeningProcess'],
+      : currentStep = map['enterpriseOpeningProcess'].toDouble(),
         steps = map['stagesOpeningEnterpriseJson'] != null
             ? StepRegistration.fromMapList(map['stagesOpeningEnterpriseJson'])
             : null;
