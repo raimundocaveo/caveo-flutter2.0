@@ -20,6 +20,7 @@ abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   bool get isEmpty;
   bool get isLoading;
   bool get hasFinished;
+  bool get hasNotViewedInformative;
 
   List<StepRegistration> get steps;
 
@@ -163,8 +164,9 @@ class RegistrationStepsView extends StatelessWidget {
                               if (index == viewModel.steps.lastStepIndex && viewModel.hasFinished) {
                                 return RegistrationCongratulations(
                                   step: step,
-                                  showAnimation: viewModel.showConfettiAnimation,
                                   didTapConclude: viewModel.didTapConclude,
+                                  showAnimation: viewModel.showConfettiAnimation,
+                                  isConcludeButtonVisible: viewModel.hasNotViewedInformative,
                                 );
                               }
 

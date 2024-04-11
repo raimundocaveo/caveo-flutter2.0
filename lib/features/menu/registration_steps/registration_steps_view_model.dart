@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../shared/models/myself_model.dart';
+import '../../../support/extensions/general_extensions.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/launch_url_provider.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
@@ -50,6 +51,9 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   bool get hasFinished => _hasFinished;
+
+  @override
+  bool get hasNotViewedInformative => _profile.viewedInformativeDate?.isNull() ?? true;
 
   @override
   List<StepRegistration> get steps => _steps;
@@ -101,10 +105,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   void didTapConclude() {
-    goToHome?.call();
-
-    /// TODO: Ativar quando tiver a API
-    // showAgreementDialog?.call();
+    showAgreementDialog?.call();
   }
 
   @override
@@ -164,20 +165,17 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   void _sendUserAgreement() {
     _changeLoadingStatus(true);
-    Future.delayed(const Duration(seconds: 2), () {
-      goToHome?.call();
-      // TODO: Ativar quando tiver API
-      // sendAgreementUserCase.execute(
-      //   success: () {
-      //     goToHome?.call();
-      //     _changeLoadingStatus(false);
-      //   },
-      //   failure: (error) {
-      //     onFailureRequest?.call(error.description);
-      //     _changeLoadingStatus(false);
-      //   },
-      // );
-    });
+    sendAgreementUserCase.execute(
+      date: DateTime.now().toString(),
+      success: () {
+        goToHome?.call();
+        _changeLoadingStatus(false);
+      },
+      failure: (error) {
+        onFailureRequest?.call(error.description);
+        _changeLoadingStatus(false);
+      },
+    );
   }
 
   void _getWhatsAppUrl() {

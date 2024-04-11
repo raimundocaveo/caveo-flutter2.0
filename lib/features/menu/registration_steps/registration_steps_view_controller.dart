@@ -113,7 +113,7 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
 
     widget.viewModel.onFailureRequest = (error) {
       showDefaultBottomSheet(
-        height: 400,
+        height: 440,
         message: error,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
