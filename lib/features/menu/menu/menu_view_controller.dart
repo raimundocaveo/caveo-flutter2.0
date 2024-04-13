@@ -33,6 +33,7 @@ abstract class MenuProtocol extends MenuViewModelProtocol {
   void Function(Myself user)? onTapSendDocuments;
   void Function(String error)? onFailureGetProfile;
   void Function(String document)? onTapCompanyWallet;
+  void Function()? showStatusCompany;
 
   void getProfile();
   void removeSession();
@@ -85,6 +86,10 @@ class _MenuViewControllerState extends State<MenuViewController> {
       EventTrigger.triggerEvent(event: Event.visualizou_clientes);
 
       Navigator.pushNamed(context, SelectClientViewController.route);
+    };
+
+    widget.viewModel.showStatusCompany = () {
+      Navigator.pushNamed(context, RegistrationStepsViewController.route);
     };
 
     widget.viewModel.onTapHelpMe = () {

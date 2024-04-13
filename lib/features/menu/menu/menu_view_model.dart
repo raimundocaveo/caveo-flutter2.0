@@ -104,10 +104,15 @@ class MenuViewModel extends MenuProtocol {
 
   @override
   void didTapCustomers() {
-    if (_company != null) {
-      onTapCustomers?.call();
-    } else {
+    final businessProfile = _profile.businessProfile;
+    final hasNotCompany = _company == null;
+
+    if (hasNotCompany && businessProfile == BusinessProfile.companyOpening) {
+      showStatusCompany?.call();
+    } else if (hasNotCompany) {
       onTapCompanyRegister?.call();
+    } else {
+      onTapCustomers?.call();
     }
   }
 

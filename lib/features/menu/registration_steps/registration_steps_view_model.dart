@@ -132,13 +132,15 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     getStepUseCase.execute(
       success: (result) {
         _steps = result.steps ?? [];
+        final pageStep = result.currentStep.toInt() - 1;
 
         if (_steps.currentStepIndex != _steps.lastStepIndex && !isEmpty) {
           _hasFinished = false;
+
           _steps.removeLast();
         }
 
-        _pageScrollController = PageController(initialPage: _steps.currentStepIndex ?? 0);
+        _pageScrollController = PageController(initialPage: pageStep);
 
         _changeLoadingStatus(false);
         _setStartIndicator();

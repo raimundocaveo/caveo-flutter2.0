@@ -8,6 +8,7 @@ import '../../../models/graphic.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
+import '../../../support/extensions/general_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
@@ -302,13 +303,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   void _verifyStatusCompany() {
-    final statusCompany = _profile?.cadastralStatus;
-    final isDocumentsCollected = _profile?.documentsCollected ?? false;
-    final isCompanyOppening = _profile?.businessProfile == BusinessProfile.companyOpening;
-    const companyReadyToUse = 6;
-    if (isDocumentsCollected && statusCompany != companyReadyToUse && isCompanyOppening) {
-      showStatusCompany?.call();
-    }
+    final companyReadyToUse = _profile?.viewedInformativeDate?.isNull() ?? true;
+
+    if (companyReadyToUse) showStatusCompany?.call();
   }
 
   void _changeLoading(bool isLoading) {
