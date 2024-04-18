@@ -35,17 +35,17 @@ class SchedulingInfoView extends StatelessWidget {
             ),
           ),
           child: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Spacer(),
-                const SizedBox(height: 20),
-                SvgPicture.asset(Constants.icCaveoPath),
-                const Spacer(),
-                const SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Column(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Spacer(),
+                  const SizedBox(height: 20),
+                  SvgPicture.asset(Constants.icCaveoPath),
+                  const Spacer(),
+                  const SizedBox(height: 20),
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
@@ -60,18 +60,19 @@ class SchedulingInfoView extends StatelessWidget {
                           ),
                         ),
                       ),
-                      RoundedButton(
-                        flatColor: AppColors.waterGrey,
-                        onPressed: viewModel.didTapNext,
-                        label: l10n.defaultContinueInputTitle,
-                        flatTextColor: AppColors.baseBlue03,
-                        textStyle: AppFonts.golosTextSemiBold(18, AppColors.baseBlue03),
-                      ),
-                      const SizedBox(height: 20),
                     ],
                   ),
-                ),
-              ],
+                  const Spacer(),
+                  RoundedButton(
+                    flatColor: AppColors.waterGrey,
+                    onPressed: viewModel.didTapNext,
+                    label: l10n.defaultContinueInputTitle,
+                    flatTextColor: AppColors.baseBlue03,
+                    textStyle: AppFonts.golosTextSemiBold(18, AppColors.baseBlue03),
+                  ),
+                  const SizedBox(height: 20),
+                ],
+              ),
             ),
           ),
         ),

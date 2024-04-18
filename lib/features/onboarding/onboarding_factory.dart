@@ -14,6 +14,7 @@ import 'finished/finished_view_controller.dart';
 import 'finished/finished_view_model.dart';
 import 'form/form_view_controller.dart';
 import 'form/form_view_model.dart';
+import 'models/finished_form_arguments.dart';
 import 'models/form_arguments.dart';
 import 'onboarding/onboarding_view_controller.dart';
 import 'onboarding/onboarding_view_model.dart';
@@ -55,8 +56,8 @@ class OnboardingFactory {
     return DocumentSendViewController(key: key, viewModel: viewModel);
   }
 
-  static StatefulWidget finished({required String message}) {
-    final viewModel = FinishedViewModel(message: message);
+  static StatefulWidget finished({required FinishedFormArguments arguments}) {
+    final viewModel = FinishedViewModel(arguments: arguments);
 
     final key = kDebugMode ? UniqueKey() : null;
 

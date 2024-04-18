@@ -17,7 +17,7 @@ class PortraitVideoPlayer extends StatefulWidget {
 
 class _PortraitVideoPlayerState extends State<PortraitVideoPlayer> {
   bool _isLoading = true;
-  late ChewieController _chewieController;
+  ChewieController? _chewieController;
   late VideoPlayerController _videoPlayerController;
 
   @override
@@ -28,7 +28,7 @@ class _PortraitVideoPlayerState extends State<PortraitVideoPlayer> {
 
   @override
   void dispose() {
-    _chewieController.dispose();
+    _chewieController?.dispose();
     _videoPlayerController.dispose();
     super.dispose();
   }
@@ -36,6 +36,7 @@ class _PortraitVideoPlayerState extends State<PortraitVideoPlayer> {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.all(8),
@@ -59,9 +60,23 @@ class _PortraitVideoPlayerState extends State<PortraitVideoPlayer> {
       );
     }
 
-    return AspectRatio(
-      aspectRatio: _videoPlayerController.value.aspectRatio,
-      child: Chewie(controller: _chewieController),
+    return Column(
+      children: [
+        Container(
+          constraints: const BoxConstraints(minHeight: 452),
+          child: AspectRatio(
+            aspectRatio: _videoPlayerController.value.aspectRatio,
+            child: _chewieController != null
+                ? Chewie(controller: _chewieController!)
+                : const Center(
+                    child: Text(
+                      'Vídeo indisponível',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+          ),
+        ),
+      ],
     );
   }
 

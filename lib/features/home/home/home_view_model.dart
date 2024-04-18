@@ -82,6 +82,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   BusinessProfile get businessProfile => _profile?.businessProfile ?? BusinessProfile.unknown;
 
+  bool get isCompanyOpening => _profile?.businessProfile == BusinessProfile.companyOpening;
+
+  bool get isCompanyExchange => _profile?.businessProfile == BusinessProfile.accountingExchange;
+
   @override
   double get cadastralStatus => _profile?.cadastralStatus ?? 0;
 
@@ -261,10 +265,14 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   bool get _hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
 
   void _verifyHasCompany(Function()? navigation) {
-    final businessProfile = _profile?.businessProfile;
+    final isDocumentsCollected = _profile?.documentsCollected ?? false;
 
-    if (_hasNotCompany && businessProfile == BusinessProfile.companyOpening) {
+    if (_hasNotCompany && !isDocumentsCollected && isCompanyOpening) {
+      showDocumentCollector?.call(_profile);
+    } else if (_hasNotCompany && isCompanyOpening && isDocumentsCollected) {
       showStatusCompany?.call();
+    } else if (_hasNotCompany && !isDocumentsCollected && isCompanyExchange) {
+      showDocumentCollector?.call(_profile);
     } else if (_hasNotCompany) {
       onTapCompanyRegister?.call();
     } else {
@@ -284,10 +292,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void _verifyScheduling() {
     final hasScheduling = _profile?.hasScheduling ?? false;
-    final isCompanyOpeningProfile = _profile?.businessProfile == BusinessProfile.companyOpening;
     final isDocumentsCollected = _profile?.documentsCollected ?? false;
 
-    if (isCompanyOpeningProfile && isDocumentsCollected && !hasScheduling) {
+    if (isCompanyOpening && isDocumentsCollected && !hasScheduling) {
       goToSheduling?.call();
     }
   }
@@ -304,8 +311,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void _verifyStatusCompany() {
     final companyReadyToUse = _profile?.viewedInformativeDate?.isNull() ?? true;
+    final collected = _profile?.documentsCollected ?? false;
 
-    if (companyReadyToUse) showStatusCompany?.call();
+    if (isCompanyExchange) return;
+
+    if (companyReadyToUse && collected) showStatusCompany?.call();
   }
 
   void _changeLoading(bool isLoading) {
@@ -329,7 +339,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     final statusCompany = _profile?.cadastralStatus;
     const companyIsReady = 6;
 
-    if (statusCompany == companyIsReady || _profile?.businessProfile == BusinessProfile.accountingExchange) {
+    if (statusCompany == companyIsReady || isCompanyExchange) {
       _verifyHasCompany(onTapInvoices);
     } else {
       onCompanyIsNotReady?.call();

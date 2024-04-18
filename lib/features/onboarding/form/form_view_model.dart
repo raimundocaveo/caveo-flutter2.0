@@ -502,7 +502,7 @@ class FormViewModel extends FormProtocol
     data.formHeader.currentQuestion = _finalAddress;
     _saveForm();
 
-    onTapCloseForm?.call(_currentStep.feedback ?? '');
+    onTapCloseForm?.call(_currentStep.feedback ?? '', profile);
   }
 
   void _fillingCrmTextInput() {

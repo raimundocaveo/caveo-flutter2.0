@@ -40,7 +40,7 @@ class Constants {
   static const String uxCamKey = '77o5vgty6eq9mst';
 
   static const String schedulingVideoLink =
-      'https://jera-caveo.s3.amazonaws.com/video_agendamento_certificado_digital.mp4';
+      'https://caveo-production.s3.amazonaws.com/video_agendamento_certificado_digital.mp4';
 
   static const String termsOfUse = '$linkPdf/Termos_de_Uso_CAVEO_Versao3_nov2022.pdf';
   static const String contractOfUse = 'https://admin.caveo.com.br/contrato-prestacao-servico';
