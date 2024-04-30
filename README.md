@@ -5,7 +5,7 @@
 </div>
 
 ## Informações:
->
+> Importante usar o PURO (https://puro.dev/reference/manual/) a versão do flutter para esse projeto é 3.16.9 caso haja inclusão de novas features que depende de versão mais novas suguro realizar um teste de regressão em TODO APP. 
 >**iOS**
 >
 >- RVM
@@ -82,7 +82,3 @@ ___
 3. Com o AppBundle gerado basta inclui-lo manualmente na biblioteca de bundles no [console](https://play.google.com/console/u/0/developers/7672221632036842215/app-list?pli=1) do projeto. 
 
 ___
-## Preview Caveo
-<p align="center">
-  <img src=".gitlab/home_view.gif" width=25%>
-</p>
