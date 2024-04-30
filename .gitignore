@@ -57,6 +57,7 @@
 .pub/
 /build/
 
+**/flutter_sdk
 # Web related
 lib/generated_plugin_registrant.dart
 
@@ -73,3 +74,6 @@ app.*.map.json
 
 # Lockfiles
 pubspec.lock
+
+# FVM Version Cache
+.fvm/

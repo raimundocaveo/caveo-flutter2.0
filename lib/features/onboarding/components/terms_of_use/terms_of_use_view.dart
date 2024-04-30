@@ -60,6 +60,7 @@ class TermsOfUseView extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               viewModel.title,
+              textAlign: TextAlign.left,
               style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
             ),
             Container(

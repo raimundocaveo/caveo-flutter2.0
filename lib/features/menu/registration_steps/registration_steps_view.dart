@@ -1,92 +1,198 @@
 import 'package:flutter/material.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:lottie/lottie.dart';
+import 'package:scroll_to_index/scroll_to_index.dart';
 
-import '../../../support/components/custom_painter/background_paint.dart';
-import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/components/shadow_separator.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
-import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/decorations/box_decorations.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import 'components/step_timeline.dart';
-import 'models/stage_registration.dart';
+import 'components/registration_congratulations.dart';
+import 'components/registration_drawer.dart';
+import 'components/registration_page_view.dart';
+import 'components/widgets/registration_step_circle_button.dart';
+import 'models/step_registration.dart';
 
 abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   bool get isEmpty;
   bool get isLoading;
-  List<StageRegistration> get timelineStages;
-  bool checkFinalPosition(int index);
-  Future<void> onRefresh();
+  bool get hasFinished;
+  bool get hasNotViewedInformative;
+
+  List<StepRegistration> get steps;
+
+  PageController? get pageScrollController;
+  AnimationController get lottieController;
+  AutoScrollController get indicatorScrollController;
+
+  void showConfettiAnimation();
+  void verifyScheduling();
+  void didTapMyWallet();
+  void didTapConclude();
 }
 
-class RegistrationStepsView<ViewModel extends RegistrationStepsViewModelProtocol> extends StatelessWidget {
-  final ViewModel viewModel;
+class RegistrationStepsView extends StatelessWidget {
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
 
-  const RegistrationStepsView({super.key, required this.viewModel});
+  RegistrationStepsView({super.key, required this.viewModel});
+
+  final RegistrationStepsViewModelProtocol viewModel;
 
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return DefaultNewScaffold(
-      title: l10n.cadastralStatusTitle,
-      body: Stack(
-        children: [
-          Container(
-            width: double.maxFinite,
-            height: double.maxFinite,
-            decoration: BoxDecorationApp.containerTopRounded,
-            child: CustomPaint(painter: BackgroundPaint()),
+    return ListenableBuilder(
+      listenable: viewModel,
+      builder: (context, __) {
+        if (viewModel.isLoading) {
+          return Scaffold(
+            backgroundColor: AppColors.blue01,
+            body: Center(
+              child: LoadingAnimationWidget.inkDrop(size: 40, color: AppColors.white),
+            ),
+          );
+        }
+
+        if (viewModel.isEmpty) {
+          return Scaffold(
+            backgroundColor: AppColors.blue01,
+            body: EmptyPlaceholder(
+              textColor: AppColors.white,
+              message: l10n.registrationStepsYouDoNotYetHaveRegistration,
+            ),
+          );
+        }
+
+        return Scaffold(
+          key: _key,
+          backgroundColor: AppColors.blue01,
+          drawer: RegistrationDrawer(
+            steps: viewModel.steps,
+            onTapStep: (index) => viewModel.pageScrollController?.jumpToPage(index),
           ),
-          AnimatedBuilder(
-            animation: viewModel,
-            builder: (_, __) {
-              if (viewModel.isLoading) {
-                return const LoadingPlaceholder();
-              }
-
-              if (viewModel.isEmpty) {
-                return EmptyPlaceholder(message: l10n.youDoNotYetHaveRegistrationStatus);
-              }
-
-              return RefreshIndicator(
-                onRefresh: viewModel.onRefresh,
-                child: AnimatedBuilder(
-                  animation: viewModel,
-                  builder: (_, __) {
-                    return ListView(
-                      padding: const EdgeInsets.symmetric(horizontal: 32),
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              SafeArea(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 16),
+                    Row(
                       children: [
-                        const SizedBox(height: 20),
-                        Align(
-                          child: Text(
-                            l10n.companyOpeningProcessTitle,
-                            style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+                        const SizedBox(width: 8),
+                        IconButton(
+                          onPressed: () => _key.currentState?.openDrawer(),
+                          icon: const Icon(Icons.menu, color: AppColors.white),
+                        ),
+                        Expanded(
+                          child: Stack(
+                            alignment: Alignment.centerLeft,
+                            children: [
+                              SizedBox(
+                                height: 40,
+                                child: ListView.separated(
+                                  controller: viewModel.indicatorScrollController,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: viewModel.steps.length,
+                                  itemBuilder: (_, index) {
+                                    final step = viewModel.steps[index];
+
+                                    return AutoScrollTag(
+                                      index: index,
+                                      key: ValueKey('indicator_index_$index'),
+                                      controller: viewModel.indicatorScrollController,
+                                      child: Padding(
+                                        padding: EdgeInsets.only(
+                                          left: index == 0 ? 16 : 0,
+                                          right: index == (viewModel.steps.length - 1) ? 16 : 0,
+                                        ),
+                                        child: RegistrationStepCircleButton(
+                                          step: step,
+                                          didTap: () {
+                                            viewModel.pageScrollController?.animateToPage(
+                                              index,
+                                              duration: const Duration(milliseconds: 250),
+                                              curve: Curves.ease,
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  separatorBuilder: (_, __) {
+                                    return const SizedBox(
+                                      width: 56,
+                                      child: Divider(thickness: 2, color: AppColors.white15),
+                                    );
+                                  },
+                                ),
+                              ),
+                              const ShadowSeparator(
+                                width: 16,
+                                height: 40,
+                                color: AppColors.blue01,
+                                vertical: true,
+                              ),
+                            ],
                           ),
                         ),
-                        const Divider(),
-                        ListView.builder(
-                          shrinkWrap: true,
-                          itemCount: viewModel.timelineStages.length,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (_, index) {
-                            return StepTimeline(
-                              isEndTimeline: viewModel.checkFinalPosition(index),
-                              label: viewModel.timelineStages.elementAt(index).title,
-                              state: viewModel.timelineStages.elementAt(index).state,
-                              icPath: viewModel.timelineStages.elementAt(index).iconName,
-                            );
-                          },
-                        )
                       ],
-                    );
-                  },
+                    ),
+                    const SizedBox(height: 8),
+                    Expanded(
+                      child: Stack(
+                        children: [
+                          PageView.builder(
+                            itemCount: viewModel.steps.length,
+                            physics: const BouncingScrollPhysics(),
+                            controller: viewModel.pageScrollController,
+                            onPageChanged: (index) {
+                              viewModel.indicatorScrollController.scrollToIndex(
+                                index,
+                                preferPosition: AutoScrollPosition.middle,
+                              );
+                            },
+                            itemBuilder: (context, index) {
+                              final step = viewModel.steps[index];
+
+                              if (index == viewModel.steps.lastStepIndex && viewModel.hasFinished) {
+                                return RegistrationCongratulations(
+                                  step: step,
+                                  didTapConclude: viewModel.didTapConclude,
+                                  showAnimation: viewModel.showConfettiAnimation,
+                                  isConcludeButtonVisible: viewModel.hasNotViewedInformative,
+                                );
+                              }
+
+                              return RegistrationPageView(
+                                step: step,
+                                onTapEmitCertificate: viewModel.verifyScheduling,
+                                onTapMyWallet: viewModel.didTapMyWallet,
+                              );
+                            },
+                          ),
+                          const ShadowSeparator(color: AppColors.blue01),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-              );
-            },
+              ),
+              IgnorePointer(
+                child: Lottie.asset(
+                  Constants.congratulationsOpenCompanyAnimation,
+                  controller: viewModel.lottieController,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

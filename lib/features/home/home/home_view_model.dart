@@ -8,6 +8,7 @@ import '../../../models/graphic.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
+import '../../../support/extensions/general_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
@@ -81,8 +82,12 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   BusinessProfile get businessProfile => _profile?.businessProfile ?? BusinessProfile.unknown;
 
+  bool get isCompanyOpening => _profile?.businessProfile == BusinessProfile.companyOpening;
+
+  bool get isCompanyExchange => _profile?.businessProfile == BusinessProfile.accountingExchange;
+
   @override
-  int get cadastralStatus => _profile?.cadastralStatus ?? 0;
+  double get cadastralStatus => _profile?.cadastralStatus ?? 0;
 
   @override
   VoidCallback get showDialog => onCompanyIsNotReady ?? () {};
@@ -171,7 +176,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     barChartUseCase.execute(
       starDate: DateTime(date.year).yyyyMMdd(),
       endDate: date.yyyyMMdd(),
-      success: (listTotalBilling, listDutyBilling) {
+      success: (listTotalBilling) {
         _totalBarChart = 0;
 
         _barChartData = listTotalBilling.map(
@@ -260,7 +265,15 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   bool get _hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
 
   void _verifyHasCompany(Function()? navigation) {
-    if (_hasNotCompany) {
+    final isDocumentsCollected = _profile?.documentsCollected ?? false;
+
+    if (_hasNotCompany && !isDocumentsCollected && isCompanyOpening) {
+      showDocumentCollector?.call(_profile);
+    } else if (_hasNotCompany && isCompanyOpening && isDocumentsCollected) {
+      showStatusCompany?.call();
+    } else if (_hasNotCompany && !isDocumentsCollected && isCompanyExchange) {
+      showDocumentCollector?.call(_profile);
+    } else if (_hasNotCompany) {
       onTapCompanyRegister?.call();
     } else {
       navigation?.call();
@@ -279,10 +292,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void _verifyScheduling() {
     final hasScheduling = _profile?.hasScheduling ?? false;
-    final isCompanyOpeningProfile = _profile?.businessProfile == BusinessProfile.companyOpening;
     final isDocumentsCollected = _profile?.documentsCollected ?? false;
 
-    if (isCompanyOpeningProfile && isDocumentsCollected && !hasScheduling) {
+    if (isCompanyOpening && isDocumentsCollected && !hasScheduling) {
       goToSheduling?.call();
     }
   }
@@ -298,13 +310,12 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   void _verifyStatusCompany() {
-    final statusCompany = _profile?.cadastralStatus;
-    final isDocumentsCollected = _profile?.documentsCollected ?? false;
-    final isCompanyOppening = _profile?.businessProfile == BusinessProfile.companyOpening;
-    const companyReadyToUse = 8;
-    if (isDocumentsCollected && statusCompany != companyReadyToUse && isCompanyOppening) {
-      showStatusCompany?.call();
-    }
+    final companyReadyToUse = _profile?.viewedInformativeDate?.isNull() ?? true;
+    final collected = _profile?.documentsCollected ?? false;
+
+    if (isCompanyExchange) return;
+
+    if (companyReadyToUse && collected) showStatusCompany?.call();
   }
 
   void _changeLoading(bool isLoading) {
@@ -326,9 +337,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void _verifyCompanyIsReady() {
     final statusCompany = _profile?.cadastralStatus;
-    const companyIsReady = 8;
+    const companyIsReady = 6;
 
-    if (statusCompany == companyIsReady || _profile?.businessProfile == BusinessProfile.accountingExchange) {
+    if (statusCompany == companyIsReady || isCompanyExchange) {
       _verifyHasCompany(onTapInvoices);
     } else {
       onCompanyIsNotReady?.call();

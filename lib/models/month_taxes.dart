@@ -13,10 +13,12 @@ class MonthTaxes {
   double totalOverdue;
   double totalWaiting;
   MonthTaxesStatus status;
+  String supportLink;
 
   MonthTaxes.fromMap(Map<String, dynamic> map)
       : total = map['total'].toDouble(),
         totalPaid = map['paidTotal'].toDouble(),
+        supportLink = map['supportLink'] ?? '',
         totalOverdue = map['overdueTotal'].toDouble(),
         totalPending = map['pendingTotal'].toDouble(),
         totalWaiting = map['processingPaymentTotal'].toDouble(),

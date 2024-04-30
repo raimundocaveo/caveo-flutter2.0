@@ -16,6 +16,7 @@ import '../../features/menu/registration_steps/registration_steps_view_controlle
 import '../../features/menu/signature/signature_view_controller.dart';
 import '../../features/month_closure/month_closure_factory.dart';
 import '../../features/monthly_report/monthly_report_factory.dart';
+import '../../features/onboarding/models/finished_form_arguments.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/profile/profile_account_factory.dart';
@@ -73,9 +74,9 @@ class MobileRouter {
     },
 
     OnboardingFactory.finishedRoute: (context) {
-      final message = ModalRoute.of(context)?.settings.arguments as String;
+      final arguments = ModalRoute.of(context)?.settings.arguments as FinishedFormArguments;
 
-      return OnboardingFactory.finished(message: message);
+      return OnboardingFactory.finished(arguments: arguments);
     },
     // CONNECTION
     ConnectionFactory.route: (_) => ConnectionFactory.connectionState(),

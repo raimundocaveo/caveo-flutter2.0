@@ -30,6 +30,7 @@ class TermsOfUseItemView extends StatelessWidget {
           const SizedBox(width: 16),
           Expanded(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   viewModel.title,

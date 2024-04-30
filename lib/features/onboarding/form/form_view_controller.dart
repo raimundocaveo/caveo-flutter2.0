@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
+import '../../../shared/models/myself_model.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../models/finished_form_arguments.dart';
 import '../onboarding_factory.dart';
 import 'form_view.dart';
 
@@ -19,7 +21,7 @@ abstract class FormProtocol extends FormViewModelProtocol {
   void Function()? onTapSelectFile;
   void Function()? onTapPreviousForm;
   void Function(String error)? onFailure;
-  void Function(String message)? onTapCloseForm;
+  void Function(String message, Myself profile)? onTapCloseForm;
   void Function(String imageLink)? onTapFullSizeImage;
 
   void formSetup();
@@ -51,11 +53,13 @@ class _FormViewControllerState extends State<FormViewController> {
   }
 
   void _bind() {
-    widget.viewModel.onTapCloseForm = (message) {
+    widget.viewModel.onTapCloseForm = (message, profile) {
       final storage = Provider.of<StorageService>(context, listen: false);
 
+      final arguments = FinishedFormArguments(profile: profile, message: message);
+
       storage.setSecureValue(key: 'document_collected', value: 'true');
-      Navigator.pushReplacementNamed(context, OnboardingFactory.finishedRoute, arguments: message);
+      Navigator.pushReplacementNamed(context, OnboardingFactory.finishedRoute, arguments: arguments);
     };
 
     widget.viewModel.onTapSelectFile = () {

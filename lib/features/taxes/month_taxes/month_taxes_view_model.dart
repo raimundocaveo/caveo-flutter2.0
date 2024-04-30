@@ -1,5 +1,6 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../models/month_taxes.dart';
 import '../../../models/tax.dart';
@@ -61,6 +62,9 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   String get totalPaidTaxes => _monthTaxes?.totalPaid.toMoney() ?? '';
+
+  @override
+  bool get hasSupportLink => _monthTaxes?.supportLink.isNotEmpty ?? false;
 
   @override
   String get totalPendingTaxes {
@@ -177,6 +181,14 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   @override
   void didTapSaveStatusUpdate() {
     onTapSaveStatusUpdate?.call();
+  }
+
+  @override
+  void didTapSupportLink() {
+    if (!hasSupportLink) return;
+    EventTrigger.triggerEvent(event: Event.clicou_no_link_de_suporte_tributos);
+
+    launchUrlString(_monthTaxes?.supportLink ?? '', mode: LaunchMode.externalApplication);
   }
 
   @override

@@ -3,7 +3,7 @@ import '../../../models/server_error.dart';
 import '../registration_steps/models/step_registration.dart';
 
 typedef Failure = void Function(ServerError error);
-typedef Success = void Function(StepRegistration step);
+typedef Success = void Function(RegistrationResult registrationResult);
 
 abstract class GetStepUseCaseProtocol {
   void execute({Success? success, Failure? failure});
@@ -19,9 +19,9 @@ class GetStepUseCase extends GetStepUseCaseProtocol {
     routes.getStep(
       success: (result) {
         try {
-          final step = StepRegistration.fromMap(result);
+          final steps = RegistrationResult.fromMap(result);
 
-          success?.call(step);
+          success?.call(steps);
         } on Error catch (error) {
           failure?.call(error.asInternalError());
         }
@@ -31,4 +31,15 @@ class GetStepUseCase extends GetStepUseCaseProtocol {
       },
     );
   }
+}
+
+class RegistrationResult {
+  final double currentStep;
+  final List<StepRegistration>? steps;
+
+  RegistrationResult.fromMap(Map<String, dynamic> map)
+      : currentStep = map['enterpriseOpeningProcess'].toDouble(),
+        steps = map['stagesOpeningEnterpriseJson'] != null
+            ? StepRegistration.fromMapList(map['stagesOpeningEnterpriseJson'])
+            : null;
 }

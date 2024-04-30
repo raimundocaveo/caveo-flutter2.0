@@ -40,7 +40,7 @@ class Constants {
   static const String uxCamKey = '77o5vgty6eq9mst';
 
   static const String schedulingVideoLink =
-      'https://jera-caveo.s3.amazonaws.com/video_agendamento_certificado_digital.mp4';
+      'https://caveo-production.s3.amazonaws.com/video_agendamento_certificado_digital.mp4';
 
   static const String termsOfUse = '$linkPdf/Termos_de_Uso_CAVEO_Versao3_nov2022.pdf';
   static const String contractOfUse = 'https://admin.caveo.com.br/contrato-prestacao-servico';
@@ -185,6 +185,17 @@ class Constants {
   static const String icService16Hours = '$_svgImagesPath/ic_16_hours.svg';
   static const String icService24Hours = '$_svgImagesPath/ic_24_hours.svg';
   static const String imgPendingInvoice = '$_imagesPath/png/img_pending_invoice.png';
+
+  static const String imgDocumentsSent = '$_pngImagesPath/img_documents_sent.png';
+  static const String imgDocumentAnalysis = '$_pngImagesPath/img_document_analysis.png';
+  static const String imgCompanyOpening = '$_pngImagesPath/img_company_opening.png';
+  static const String imgDocumentsEmission = '$_pngImagesPath/img_documents_emission.png';
+  static const String imgCompanyRegularization = '$_pngImagesPath/img_company_regularization.png';
+  static const String imgStepsFinished = '$_pngImagesPath/img_steps_finished.png';
+  static const String imgConfetti = '$_svgImagesPath/img_confetti.svg';
+
+  //Animations
+  static const String congratulationsOpenCompanyAnimation = '$_imagesPath/congratulations_open_company_animation.json';
 
   static const String phoneMask = '(00) 00000-0000';
   static const regexPhoneNumber = r'[0-9]';

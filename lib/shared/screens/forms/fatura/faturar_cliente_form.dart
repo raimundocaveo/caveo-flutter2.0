@@ -7,6 +7,7 @@ import '../../../../models/client.dart';
 import '../../../../models/invoice.dart';
 import '../../../../support/enums/invoice_status.dart';
 import '../../../../support/enums/nav_client_flow.dart';
+import '../../../../support/extensions/string_formatter.dart';
 import '../../../../support/extensions/string_validations.dart';
 import '../../../models/myself_model.dart';
 import '../../../services/auth_service.dart';
@@ -49,6 +50,8 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
       await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);
     } else if (_companyCityPredicate(myself) && _clientCompanyNumberPredicate(fatura)) {
       await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);
+    } else if (_userCompanyCityPredicate(myself)) {
+      await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);
     } else {
       await Navigator.pushNamed(context, InvoiceFactory.invoiceAddressRoute, arguments: fatura);
     }
@@ -65,8 +68,16 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
   }
 
   bool _companyCityPredicate(Myself myself) {
-    final cityName = myself.enterprises?.first.city?.toLowerCase().removeSpecialCharacters;
+    final cityName = myself.enterprises?.first.city?.toLowerCase().accentRemoval().removeSpecialCharacters;
 
     return cityName == 'eusebio';
+  }
+
+  bool _userCompanyCityPredicate(Myself myself) {
+    final cityName = myself.enterprises?.first.city?.toLowerCase().accentRemoval().removeSpecialCharacters;
+
+    const validCities = ['belohorizonte', 'brasilia', 'dracena', 'ribeiraopreto', 'portoalegre'];
+
+    return validCities.contains(cityName);
   }
 }

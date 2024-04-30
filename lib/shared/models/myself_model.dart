@@ -17,7 +17,7 @@ class Myself extends Model {
   String? phone;
   String? avatarUrl;
   int? pendingTaxes;
-  int? cadastralStatus;
+  double? cadastralStatus;
   String? userDocument;
   bool? acceptedTermsOfUse;
   bool? documentsCollected;
@@ -26,6 +26,7 @@ class Myself extends Model {
   String? urlPdfCadastralStatus;
   bool? hasSubscription;
   bool? hasScheduling;
+  String? viewedInformativeDate;
   BusinessProfile? businessProfile;
 
   Myself({
@@ -53,11 +54,12 @@ class Myself extends Model {
     pendingTaxes = json['pendingTaxes'];
     userDocument = json['userDocument'];
     documentsCollected = json['documentsCollected'];
-    cadastralStatus = json['enterpriseOpeningProcess'];
+    cadastralStatus = json['enterpriseOpeningProcess'].toDouble();
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     acceptedTermsOfUse = json['acceptedTermsOfUse'];
     hasSubscription = json['subscriptionRenewal'];
     hasScheduling = json['user_monitored_attribute']['digitalCertificateScheduling'];
+    viewedInformativeDate = json['user_monitored_attribute']['viewedInformativePjLinkAt'];
     businessProfile = BusinessProfile
         .values[json['businessProfile'].isEmpty ? Constants.defaultCompanyStatus : int.parse(json['businessProfile'])];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
