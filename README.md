@@ -1,6 +1,6 @@
 <div align="center">
     <h1 align="center">
-        <img align="center" alt="Caveo App" title="App Template" src=".gitlab/caveo_logo.png"  width=20%/>
+        <img align="center" alt="Caveo App" title="App Template" src=".github/caveo_logo.png"  width=20%/>
     </h1>
 </div>
 
@@ -56,7 +56,7 @@ O projeto da Caveo não possui jera push para isso, normalmente é utilizado um 
 
 <div align="center">
     <h1>
-        <img  alt="Caveo App" title="App Template" src=".gitlab/push_notification_postman.png" />
+        <img  alt="Caveo App" title="App Template" src=".github/push_notification_postman.png" />
     </h1>
 </div>
 
