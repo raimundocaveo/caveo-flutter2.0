@@ -21,6 +21,9 @@ abstract class MenuViewModelProtocol with ChangeNotifier {
   String get crmNumber;
   String get cnpjNumber;
 
+  /// TODO: Remover depois que tiver pronto
+  void didTapNps();
+
   void didTapSign();
   void didTapBank();
   void didTapHelpMe();
@@ -83,6 +86,12 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Column(
                         children: [
+                          /// TODO: Remover depois que tiver pronto
+                          MenuItem(
+                            label: 'Acesso ao NPS',
+                            iconPath: Constants.icLogoutPath,
+                            onTap: viewModel.didTapNps,
+                          ),
                           MenuItem(
                             label: l10n.menuMyAccountLabel,
                             iconPath: Constants.icPersonPath,
