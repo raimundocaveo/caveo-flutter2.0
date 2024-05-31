@@ -22,6 +22,7 @@ class AppColors {
   static const Color grey = Color.fromRGBO(123, 133, 139, 1);
   static const Color grey01 = Color.fromRGBO(103, 108, 118, 1);
   static const Color grey02 = Color.fromRGBO(147, 151, 158, 1);
+  static const Color grey03 = Color.fromRGBO(103, 108, 118, 0.3);
   static const Color greyHight = Color.fromRGBO(66, 66, 66, 1);
   static const Color greyMiddle = Color.fromRGBO(102, 113, 128, 1);
   static const Color darkGrey = Color.fromRGBO(57, 64, 74, 1);

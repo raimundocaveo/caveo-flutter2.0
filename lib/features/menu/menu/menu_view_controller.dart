@@ -12,7 +12,6 @@ import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../bank_data/di/bank_data_factory.dart';
 import '../../client_flow/select_client/select_client_view_controller.dart';
-import '../../nps/nps_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../profile/profile_account_factory.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
@@ -69,29 +68,8 @@ class _MenuViewControllerState extends State<MenuViewController> {
   void _bind() {
     final l10n = Localize.instance.l10n;
 
-    /// TODO: Remover depois que tiver pronto
     widget.viewModel.onTapNps = () {
-      showDefaultBottomSheet(
-        height: 530,
-        svgHeight: 208,
-        title: 'Está curtindo nosso app?',
-        message:
-            'Faça uma avaliação da sua experiência. O seu feedback é muito importante para nós melhorarmos cada vez mais.',
-        iconPath: Constants.imgEvaluatePath,
-        confirmButtonLabel: 'Avaliar',
-        cancelButtonLabel: 'Avaliar depois',
-        onTapConfirmButton: () {
-          Navigator.of(context).pop();
-
-          /// TODO: Navegar para NPS
-          Navigator.pushNamed(context, NpsFactory.route);
-        },
-        onTapCancelButton: () {
-          Navigator.of(context).pop();
-        },
-      );
-
-      // Navigator.pushNamed(context, BankDataFactory.route);
+      showNpsDialog();
     };
 
     widget.viewModel.onTapBank = () {

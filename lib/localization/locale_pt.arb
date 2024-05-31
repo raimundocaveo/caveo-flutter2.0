@@ -701,5 +701,16 @@
   "alertStepsDocumentsLinkDescription": "Olá Dr(a)! Gostaríamos de informar a importância de realizar o vínculo da sua empresa no CRM. Se ainda não realizou, nos chame no suporte que te auxiliamos.",
   "alertIAgreeInputTitle":"Estou Ciente",
   "alertMakeContactInputTitle":"Entrar em Contato",
-  "alertFailureLaunchUrlMessage": "Não foi possível abrir o link no momento. Tente novamente mais tarde!"
+  "alertFailureLaunchUrlMessage": "Não foi possível abrir o link no momento. Tente novamente mais tarde!",
+
+  "npsEvaluateLabel":"Avaliar",
+  "npsNpsDescriptionLabel":"Em uma escala de 0 a 10, qual é a chance de você indicar a Caveo para alguém?",
+  "npsCommentDescriptionLabel":"Deixe um comentário para nós (Opcional)",
+  "npsCommentInputHint":"Escreva aqui ...",
+  "npsSendInputLabel":"Enviar",
+  
+  "alertNpsEvaluateTitleLabel":"Está curtindo nosso app?",
+  "alertNpsEvaluateDescriptionLabel":"Faça uma avaliação da sua experiência. O seu feedback é muito importante para nós melhorarmos cada vez mais.",
+  "alertNpsEvaluateInputTitle":"Avaliar",
+  "alertNpsEvaluateLaterInputTitle":"Avaliar depois"
 }
