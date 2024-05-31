@@ -707,8 +707,9 @@
   "npsNpsDescriptionLabel":"Em uma escala de 0 a 10, qual é a chance de você indicar a Caveo para alguém?",
   "npsCommentDescriptionLabel":"Deixe um comentário para nós (Opcional)",
   "npsCommentInputHint":"Escreva aqui ...",
+  "npsCommentInputError":"* Dê uma nota para a Caveo",
   "npsSendInputLabel":"Enviar",
-  
+
   "alertNpsEvaluateTitleLabel":"Está curtindo nosso app?",
   "alertNpsEvaluateDescriptionLabel":"Faça uma avaliação da sua experiência. O seu feedback é muito importante para nós melhorarmos cada vez mais.",
   "alertNpsEvaluateInputTitle":"Avaliar",

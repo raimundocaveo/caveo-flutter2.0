@@ -1,3 +1,5 @@
+import 'package:flutter_gen/gen_l10n/localization.dart';
+
 import 'model/nps_request.dart';
 import 'nps_view.dart';
 import 'use_cases/send_nps_use_case.dart';
@@ -11,9 +13,13 @@ class NpsViewModel extends NpsProtocol {
   bool _hasNotAnswered = true;
   bool _isLoading = false;
 
+  final Localization l10n;
   final SendNpsUseCaseProtocol sendNpsUseCase;
 
-  NpsViewModel({required this.sendNpsUseCase});
+  NpsViewModel({
+    required this.l10n,
+    required this.sendNpsUseCase,
+  });
 
   @override
   double get npsValue => _npsValue;
@@ -72,7 +78,7 @@ class NpsViewModel extends NpsProtocol {
 
   bool get _isNpsInvalid {
     if (_hasNotAnswered = true && _npsValue == 0) {
-      _npsErrorText = '* Dê uma nota para a Caveo';
+      _npsErrorText = l10n.npsCommentInputError;
       notifyListeners();
       return true;
     }
