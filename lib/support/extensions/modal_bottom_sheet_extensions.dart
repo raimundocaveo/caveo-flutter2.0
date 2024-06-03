@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../features/nps/nps_factory.dart';
 import '../components/calendar/calendar_view_model.dart';
 import '../components/calendar_bottom_sheet.dart';
 import '../components/chart_filter.dart';
 import '../components/default_bottom_sheet.dart';
 import '../styles/app_colors.dart';
-import '../utils/constants.dart';
 import '../utils/localize.dart';
 
 extension StateBottomSheetExtension on State {
@@ -92,27 +90,6 @@ extension StateBottomSheetExtension on State {
       backgroundColor: AppColors.transparent,
       builder: (_) {
         return CalendarBottomSheet(calendarViewModel: viewModel);
-      },
-    );
-  }
-
-  void showNpsDialog() {
-    final l10n = Localize.instance.l10n;
-
-    showDefaultBottomSheet(
-      height: 530,
-      svgHeight: 208,
-      iconPath: Constants.imgEvaluatePath,
-      title: l10n.alertNpsEvaluateTitleLabel,
-      message: l10n.alertNpsEvaluateDescriptionLabel,
-      confirmButtonLabel: l10n.alertNpsEvaluateInputTitle,
-      cancelButtonLabel: l10n.alertNpsRefuseEvaluateInputTitle,
-      onTapConfirmButton: () {
-        Navigator.of(context).pop();
-        Navigator.pushNamed(context, NpsFactory.route);
-      },
-      onTapCancelButton: () {
-        Navigator.of(context).pop();
       },
     );
   }

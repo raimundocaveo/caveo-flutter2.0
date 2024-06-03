@@ -43,13 +43,15 @@ class NpsInfoView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                l10n.alertNpsEvaluateTitleLabel,
-                style: AppFonts.golosTextSemiBold(15, AppColors.grey),
+                l10n.npsInfoEvaluateTitleLabel,
+                style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey01),
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
               Text(
-                l10n.npsNpsDescriptionLabel,
+                l10n.npsInfoDescriptionLabel,
                 style: AppFonts.golosTextRegular(15, AppColors.grey),
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
               FilledButton(
@@ -60,7 +62,7 @@ class NpsInfoView extends StatelessWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
                 ),
                 child: Text(
-                  l10n.alertNpsEvaluateInputTitle,
+                  l10n.npsInfoEvaluateInputTitle,
                   style: AppFonts.golosTextSemiBold(16, AppColors.white),
                 ),
               ),

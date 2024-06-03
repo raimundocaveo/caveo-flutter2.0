@@ -43,6 +43,18 @@ class NpsViewModel extends NpsProtocol {
   PageController? get pageScrollController => _pageScrollController;
 
   @override
+  void didTapBack() {
+    if (_pageScrollController.page != 0) {
+      _pageScrollController.previousPage(
+        duration: Durations.medium2,
+        curve: Curves.easeInOut,
+      );
+    } else {
+      onBackStack?.call();
+    }
+  }
+
+  @override
   void onNpsChanged(double value) {
     _npsValue = value;
     _hasNotAnswered = false;
@@ -71,9 +83,9 @@ class NpsViewModel extends NpsProtocol {
     _setLoading(true);
 
     final npsRequest = NpsRequest(
-      id: nps.id ?? 0,
+      id: nps.id,
+      npsType: nps.event,
       hasAnswered: false,
-      npsType: nps.event ?? '',
     );
 
     _sendNps(npsRequest);
@@ -87,9 +99,9 @@ class NpsViewModel extends NpsProtocol {
     _setLoading(true);
 
     final npsRequest = NpsRequest(
-      id: nps.id ?? 0,
+      id: nps.id,
+      npsType: nps.event,
       hasAnswered: true,
-      npsType: nps.event ?? '',
       comment: _comment,
       value: _npsValue.toInt(),
     );
@@ -123,17 +135,5 @@ class NpsViewModel extends NpsProtocol {
       return true;
     }
     return false;
-  }
-
-  @override
-  void didTapBack() {
-    if (_pageScrollController.page != 0) {
-      _pageScrollController.previousPage(
-        duration: Durations.medium2,
-        curve: Curves.easeInOut,
-      );
-    } else {
-      onBackStack?.call();
-    }
   }
 }

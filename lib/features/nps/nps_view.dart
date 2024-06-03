@@ -53,139 +53,145 @@ class _NpsViewState extends State<NpsView> {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return Scaffold(
-      backgroundColor: AppColors.lightGrey03,
-      appBar: AppBar(
-        surfaceTintColor: AppColors.transparent,
-        title: Text(
-          l10n.npsEvaluateLabel,
-          style: AppFonts.golosTextMedium(16, AppColors.black),
-        ),
-        centerTitle: true,
-        leading: GestureDetector(
-          onTap: widget.viewModel.didTapBack,
-          child: Container(
-            height: 52,
-            width: 52,
-            margin: const EdgeInsets.only(top: 8, left: 24),
-            padding: const EdgeInsets.all(12),
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.whiteGrey,
-            ),
-            child: const SvgViewer(
-              assetPath: Constants.icArrowBack,
-              color: AppColors.darkGrey01,
+    return WillPopScope(
+      onWillPop: () async {
+        widget.viewModel.didTapBack();
+        return false;
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.lightGrey03,
+        appBar: AppBar(
+          surfaceTintColor: AppColors.transparent,
+          title: Text(
+            l10n.npsEvaluateLabel,
+            style: AppFonts.golosTextMedium(16, AppColors.black),
+          ),
+          centerTitle: true,
+          leading: GestureDetector(
+            onTap: widget.viewModel.didTapBack,
+            child: Container(
+              height: 52,
+              width: 52,
+              margin: const EdgeInsets.only(top: 8, left: 24),
+              padding: const EdgeInsets.all(12),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.whiteGrey,
+              ),
+              child: const SvgViewer(
+                assetPath: Constants.icArrowBack,
+                color: AppColors.darkGrey01,
+              ),
             ),
           ),
         ),
-      ),
-      body: ListenableBuilder(
-        listenable: widget.viewModel,
-        builder: (_, __) {
-          return PageView(
-            physics: const NeverScrollableScrollPhysics(),
-            controller: widget.viewModel.pageScrollController,
-            children: [
-              NpsInfoView(
-                didTapAccept: widget.viewModel.didTapAccept,
-                didTapRefuse: widget.viewModel.didTapRefuse,
-                isLoading: widget.viewModel.isLoading,
-              ),
-              DefaultScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ClipPath(
-                      clipper: RoundedBottomPath(),
-                      child: Container(
-                        height: 304,
-                        color: AppColors.white,
-                        padding: const EdgeInsets.all(16),
-                        child: const SvgViewer(assetPath: Constants.imgEvaluatePath),
-                      ),
-                    ),
-                    const SizedBox(height: 32),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            l10n.npsNpsDescriptionLabel,
-                            style: AppFonts.golosTextRegular(15, AppColors.grey),
-                          ),
-                          const SizedBox(height: 16),
-                          Slider(
-                            max: 10,
-                            divisions: 10,
-                            activeColor: AppColors.blueHight,
-                            inactiveColor: AppColors.lightGrey80,
-                            value: widget.viewModel.npsValue,
-                            onChanged: widget.viewModel.onNpsChanged,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: List.generate(11, (index) => Text('$index')),
-                            ),
-                          ),
-                          Visibility(
-                            visible: widget.viewModel.npsErrorText.isNotEmpty,
-                            child: Padding(
-                              padding: const EdgeInsets.only(top: 16, left: 16),
-                              child: Text(
-                                widget.viewModel.npsErrorText,
-                                style: AppFonts.golosTextRegular(15, AppColors.red),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 24),
-                          const Divider(color: AppColors.lightGrey80),
-                          const SizedBox(height: 16),
-                          Text(
-                            l10n.npsCommentDescriptionLabel,
-                            style: AppFonts.golosTextRegular(15, AppColors.grey),
-                          ),
-                          const SizedBox(height: 16),
-                          TextFormField(
-                            maxLines: 3,
-                            onChanged: widget.viewModel.onCommentChanged,
-                            decoration: InputDecoration(
-                              hintText: l10n.npsCommentInputHint,
-                              contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(color: AppColors.grey),
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(color: AppColors.lightGrey),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(color: AppColors.blueHight),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 24),
-                          RequestButton(
-                            label: l10n.npsSendInputLabel,
-                            onPressed: widget.viewModel.didTapSend,
-                            isLoading: widget.viewModel.isLoading,
-                            backgroundColor: widget.viewModel.hasNotAnswered ? AppColors.grey03 : AppColors.blue,
-                          ),
-                          const SizedBox(height: 24),
-                        ],
-                      ),
-                    )
-                  ],
+        body: ListenableBuilder(
+          listenable: widget.viewModel,
+          builder: (_, __) {
+            return PageView(
+              physics: const NeverScrollableScrollPhysics(),
+              controller: widget.viewModel.pageScrollController,
+              children: [
+                NpsInfoView(
+                  didTapAccept: widget.viewModel.didTapAccept,
+                  didTapRefuse: _showConfirmRefuseDialog,
+                  isLoading: widget.viewModel.isLoading,
                 ),
-              ),
-            ],
-          );
-        },
+                DefaultScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ClipPath(
+                        clipper: RoundedBottomPath(),
+                        child: Container(
+                          height: 304,
+                          color: AppColors.white,
+                          padding: const EdgeInsets.all(16),
+                          child: const SvgViewer(assetPath: Constants.imgEvaluatePath),
+                        ),
+                      ),
+                      const SizedBox(height: 32),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              l10n.npsNpsDescriptionLabel,
+                              style: AppFonts.golosTextRegular(15, AppColors.grey),
+                            ),
+                            const SizedBox(height: 16),
+                            Slider(
+                              max: 10,
+                              divisions: 10,
+                              activeColor: AppColors.blueHight,
+                              inactiveColor: AppColors.lightGrey80,
+                              value: widget.viewModel.npsValue,
+                              onChanged: widget.viewModel.onNpsChanged,
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: List.generate(11, (index) => Text('$index')),
+                              ),
+                            ),
+                            Visibility(
+                              visible: widget.viewModel.npsErrorText.isNotEmpty,
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 16, left: 16),
+                                child: Text(
+                                  widget.viewModel.npsErrorText,
+                                  style: AppFonts.golosTextRegular(15, AppColors.red),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                            const Divider(color: AppColors.lightGrey80),
+                            const SizedBox(height: 16),
+                            Text(
+                              l10n.npsCommentDescriptionLabel,
+                              style: AppFonts.golosTextRegular(15, AppColors.grey),
+                            ),
+                            const SizedBox(height: 16),
+                            TextFormField(
+                              maxLines: 3,
+                              onChanged: widget.viewModel.onCommentChanged,
+                              decoration: InputDecoration(
+                                hintText: l10n.npsCommentInputHint,
+                                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: const BorderSide(color: AppColors.grey),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: const BorderSide(color: AppColors.lightGrey),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: const BorderSide(color: AppColors.blueHight),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                            RequestButton(
+                              label: l10n.npsSendInputLabel,
+                              onPressed: widget.viewModel.didTapSend,
+                              isLoading: widget.viewModel.isLoading,
+                              backgroundColor: widget.viewModel.hasNotAnswered ? AppColors.grey03 : AppColors.blue,
+                            ),
+                            const SizedBox(height: 24),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -205,5 +211,27 @@ class _NpsViewState extends State<NpsView> {
     };
 
     widget.viewModel.onBackStack = () => Navigator.pop(context);
+  }
+
+  void _showConfirmRefuseDialog() {
+    final l10n = Localize.instance.l10n;
+
+    showDefaultBottomSheet(
+      height: 480,
+      svgHeight: 216,
+      hasDeleteButton: true,
+      iconPath: Constants.imgHandPhonePath,
+      title: l10n.alertNpsConfirmRefuseTitleLabel,
+      message: l10n.alertNpsConfirmRefuseDescriptionLabel,
+      confirmButtonLabel: l10n.alertNpsRefuseEvaluateInputTitle,
+      cancelButtonLabel: l10n.comeBackLabel,
+      onTapConfirmButton: () {
+        Navigator.of(context).pop();
+        widget.viewModel.didTapRefuse();
+      },
+      onTapCancelButton: () {
+        Navigator.of(context).pop();
+      },
+    );
   }
 }

@@ -78,9 +78,6 @@ class _MenuViewControllerState extends State<MenuViewController> {
       );
 
       Navigator.pushNamed(context, NpsFactory.route, arguments: nps);
-
-      /// TODO: Remover
-      // showNpsDialog();
     };
 
     widget.viewModel.onTapBank = () {
