@@ -205,6 +205,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         _verifyDocuments();
         _verifyStatusCompany();
         _verifyScheduling();
+
+        /// TODO: funciona?
+        _verifyNextNps();
+
         _changeLoading(false);
         onSuccessGetProfile?.call();
       },
@@ -344,5 +348,15 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     } else {
       onCompanyIsNotReady?.call();
     }
+  }
+
+  void _verifyNextNps() {
+    final nps = _profile?.nps;
+
+    /// TODO: descobrir como mostrar nps só se terminar todas as outras validações
+    if (nps == null) return;
+    if (nps.show == false) return;
+
+    showNps?.call(nps);
   }
 }

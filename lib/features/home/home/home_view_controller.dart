@@ -16,6 +16,8 @@ import '../../menu/menu_factory.dart';
 import '../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../month_closure/month_closure_factory.dart';
 import '../../monthly_report/monthly_report_factory.dart';
+import '../../nps/model/nps.dart';
+import '../../nps/nps_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../renewal_subscription/renewal_subscription_factory.dart';
 import '../../scheduling/di/scheduling_factory.dart';
@@ -40,7 +42,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function(Myself? profile)? showDocumentCollector;
 
   void Function()? showStatusCompany;
-  void Function()? showNpsDialog;
+  void Function(Nps nps)? showNps;
   void Function()? showSubscriptionModal;
 
   void loadContent();
@@ -74,8 +76,8 @@ class _HomeViewControllerState extends State<HomeViewController> {
   void _bind() {
     final l10n = Localize.instance.l10n;
 
-    widget.viewModel.showNpsDialog = () {
-      showNpsDialog();
+    widget.viewModel.showNps = (nps) {
+      Navigator.pushNamed(context, NpsFactory.route, arguments: nps);
     };
 
     widget.viewModel.onTapMenu = () {

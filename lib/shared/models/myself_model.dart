@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import '../../features/nps/model/nps.dart';
 import '../../support/utils/constants.dart';
 import 'empresa_model.dart';
 import 'model.dart';
@@ -28,6 +29,7 @@ class Myself extends Model {
   bool? hasScheduling;
   String? viewedInformativeDate;
   BusinessProfile? businessProfile;
+  Nps? nps;
 
   Myself({
     this.name,
@@ -63,6 +65,7 @@ class Myself extends Model {
     businessProfile = BusinessProfile
         .values[json['businessProfile'].isEmpty ? Constants.defaultCompanyStatus : int.parse(json['businessProfile'])];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
+    nps = json['nextNps'] != null ? Nps.fromMap(json['nextNps']) : null;
   }
 
   @override

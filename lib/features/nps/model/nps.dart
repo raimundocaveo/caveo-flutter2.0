@@ -1,11 +1,11 @@
 class Nps {
-  final int? id;
-  final String? event;
+  final int id;
+  final String event;
   final bool show;
 
   Nps({
-    this.id,
-    this.event,
+    required this.id,
+    required this.event,
     required this.show,
   });
 
