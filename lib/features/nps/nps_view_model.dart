@@ -11,6 +11,7 @@ class NpsViewModel extends NpsProtocol {
   double _npsValue = 0;
 
   bool _hasNotAnswered = true;
+  bool _hasAccepted = true;
   bool _isLoading = false;
 
   final Localization l10n;
@@ -26,6 +27,9 @@ class NpsViewModel extends NpsProtocol {
 
   @override
   String get npsErrorText => _npsErrorText;
+
+  @override
+  bool get hasAccepted => _hasAccepted;
 
   @override
   bool get isLoading => _isLoading;
@@ -54,8 +58,10 @@ class NpsViewModel extends NpsProtocol {
     _setLoading(true);
 
     final npsRequest = NpsRequest(
-      value: _npsValue.toInt(),
+      hasAnswered: true,
       comment: _comment,
+      value: _npsValue.toInt(),
+      npsType: '',
     );
 
     sendNpsUseCase.execute(
@@ -83,5 +89,11 @@ class NpsViewModel extends NpsProtocol {
       return true;
     }
     return false;
+  }
+
+  @override
+  void didTapAccept() {
+    _hasAccepted = false;
+    notifyListeners();
   }
 }

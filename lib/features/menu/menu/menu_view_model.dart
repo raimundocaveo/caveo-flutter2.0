@@ -147,6 +147,6 @@ class MenuViewModel extends MenuProtocol {
   /// TODO: Remover depois que tiver pronto
   @override
   void didTapNps() {
-    onTapNps?.call();
+    showNpsDialog?.call();
   }
 }

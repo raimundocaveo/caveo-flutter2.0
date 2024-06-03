@@ -35,11 +35,13 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapMonthlyReport;
   void Function()? onSuccessGetProfile;
   void Function()? onTapCompanyRegister;
-  void Function()? showSubscriptionModal;
   void Function()? onCompanyIsNotReady;
   void Function()? goToSheduling;
   void Function(Myself? profile)? showDocumentCollector;
+
   void Function()? showStatusCompany;
+  void Function()? showNpsDialog;
+  void Function()? showSubscriptionModal;
 
   void loadContent();
   void updateDate(DateTime startDate, DateTime endDate);
@@ -71,6 +73,10 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
   void _bind() {
     final l10n = Localize.instance.l10n;
+
+    widget.viewModel.showNpsDialog = () {
+      showNpsDialog();
+    };
 
     widget.viewModel.onTapMenu = () {
       Navigator.pushNamed(context, MenuFactory.menuRoute);

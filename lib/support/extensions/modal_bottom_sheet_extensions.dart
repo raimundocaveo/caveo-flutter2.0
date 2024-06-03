@@ -106,7 +106,7 @@ extension StateBottomSheetExtension on State {
       title: l10n.alertNpsEvaluateTitleLabel,
       message: l10n.alertNpsEvaluateDescriptionLabel,
       confirmButtonLabel: l10n.alertNpsEvaluateInputTitle,
-      cancelButtonLabel: l10n.alertNpsEvaluateLaterInputTitle,
+      cancelButtonLabel: l10n.alertNpsRefuseEvaluateInputTitle,
       onTapConfirmButton: () {
         Navigator.of(context).pop();
         Navigator.pushNamed(context, NpsFactory.route);

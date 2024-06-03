@@ -713,5 +713,5 @@
   "alertNpsEvaluateTitleLabel":"Está curtindo nosso app?",
   "alertNpsEvaluateDescriptionLabel":"Faça uma avaliação da sua experiência. O seu feedback é muito importante para nós melhorarmos cada vez mais.",
   "alertNpsEvaluateInputTitle":"Avaliar",
-  "alertNpsEvaluateLaterInputTitle":"Avaliar depois"
+  "alertNpsRefuseEvaluateInputTitle":"Não avaliar"
 }

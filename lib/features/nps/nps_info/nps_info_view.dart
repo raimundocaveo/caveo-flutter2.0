@@ -1,0 +1,81 @@
+import 'package:flutter/material.dart';
+
+import '../../../support/components/custom_painter/rounded_bottom_path.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
+import '../../../support/utils/svg_viewer.dart';
+import '../components/request_button.dart';
+
+class NpsInfoView extends StatelessWidget {
+  final VoidCallback didTapConfirm;
+  final VoidCallback didTapRefuse;
+  final bool isLoading;
+
+  const NpsInfoView({
+    super.key,
+    required this.didTapConfirm,
+    required this.didTapRefuse,
+    required this.isLoading,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ClipPath(
+          clipper: RoundedBottomPath(),
+          child: Container(
+            height: 304,
+            color: AppColors.white,
+            padding: const EdgeInsets.all(16),
+            child: const SvgViewer(assetPath: Constants.imgEvaluatePath),
+          ),
+        ),
+        const SizedBox(height: 32),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.alertNpsEvaluateTitleLabel,
+                style: AppFonts.golosTextSemiBold(15, AppColors.grey),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                l10n.npsNpsDescriptionLabel,
+                style: AppFonts.golosTextRegular(15, AppColors.grey),
+              ),
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: didTapConfirm,
+                style: FilledButton.styleFrom(
+                  fixedSize: const Size.fromHeight(48),
+                  backgroundColor: AppColors.green,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
+                ),
+                child: Text(
+                  l10n.alertNpsEvaluateInputTitle,
+                  style: AppFonts.golosTextSemiBold(18, isLoading ? AppColors.darkGrey : AppColors.white),
+                ),
+              ),
+              const SizedBox(height: 16),
+              RequestButton(
+                label: l10n.alertNpsRefuseEvaluateInputTitle,
+                onPressed: didTapRefuse,
+                isLoading: isLoading,
+                backgroundColor: AppColors.lightRed,
+              ),
+              const SizedBox(height: 24),
+            ],
+          ),
+        )
+      ],
+    );
+  }
+}

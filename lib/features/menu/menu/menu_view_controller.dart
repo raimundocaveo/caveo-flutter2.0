@@ -21,7 +21,7 @@ import 'menu_view.dart';
 
 abstract class MenuProtocol extends MenuViewModelProtocol {
   /// TODO: Remover depois que tiver pronto
-  void Function()? onTapNps;
+  void Function()? showNpsDialog;
 
   void Function()? onTapBank;
   void Function()? onTapSign;
@@ -68,7 +68,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
   void _bind() {
     final l10n = Localize.instance.l10n;
 
-    widget.viewModel.onTapNps = () {
+    widget.viewModel.showNpsDialog = () {
       showNpsDialog();
     };
 
