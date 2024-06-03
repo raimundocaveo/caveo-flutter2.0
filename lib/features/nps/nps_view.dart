@@ -21,13 +21,15 @@ abstract class NpsProtocol with ChangeNotifier {
 
   PageController? get pageScrollController;
 
-  void onNpsChanged(double value);
-  void onCommentChanged(String comment);
+  void didTapBack();
   void didTapSend();
   void didTapAccept();
   void didTapRefuse();
 
-  VoidCallback? onSuccess;
+  void onNpsChanged(double value);
+  void onCommentChanged(String comment);
+
+  VoidCallback? onBackStack;
   void Function(String error)? onFailure;
 }
 
@@ -61,7 +63,7 @@ class _NpsViewState extends State<NpsView> {
         ),
         centerTitle: true,
         leading: GestureDetector(
-          onTap: () => Navigator.pop(context),
+          onTap: widget.viewModel.didTapBack,
           child: Container(
             height: 52,
             width: 52,
@@ -202,6 +204,6 @@ class _NpsViewState extends State<NpsView> {
       );
     };
 
-    widget.viewModel.onSuccess = () => Navigator.pop(context);
+    widget.viewModel.onBackStack = () => Navigator.pop(context);
   }
 }

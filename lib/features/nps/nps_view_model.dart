@@ -96,7 +96,7 @@ class NpsViewModel extends NpsProtocol {
     sendNpsUseCase.execute(
       npsRequest: npsRequest,
       success: () {
-        onSuccess?.call();
+        onBackStack?.call();
         _setLoading(false);
       },
       failure: (error) {
@@ -118,5 +118,17 @@ class NpsViewModel extends NpsProtocol {
       return true;
     }
     return false;
+  }
+
+  @override
+  void didTapBack() {
+    if (_pageScrollController.page != 0) {
+      _pageScrollController.previousPage(
+        duration: Durations.medium2,
+        curve: Curves.easeInOut,
+      );
+    } else {
+      onBackStack?.call();
+    }
   }
 }
