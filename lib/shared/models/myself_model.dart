@@ -65,7 +65,7 @@ class Myself extends Model {
     businessProfile = BusinessProfile
         .values[json['businessProfile'].isEmpty ? Constants.defaultCompanyStatus : int.parse(json['businessProfile'])];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
-    nps = json['nextNps'] != null ? Nps.fromMap(json['nextNps']) : null;
+    nps = json['nps'] != null ? Nps.fromMap(json['nps']) : null;
   }
 
   @override
