@@ -12,6 +12,7 @@ import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../bank_data/di/bank_data_factory.dart';
 import '../../client_flow/select_client/select_client_view_controller.dart';
+import '../../nps/model/nps.dart';
 import '../../nps/nps_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../profile/profile_account_factory.dart';
@@ -70,7 +71,15 @@ class _MenuViewControllerState extends State<MenuViewController> {
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.showNpsDialog = () {
-      Navigator.pushNamed(context, NpsFactory.route);
+      final nps = Nps(
+        id: 0,
+        show: true,
+        event: 'bill',
+      );
+
+      Navigator.pushNamed(context, NpsFactory.route, arguments: nps);
+
+      /// TODO: Remover
       // showNpsDialog();
     };
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import 'model/nps.dart';
 import 'model/nps_request.dart';
 import 'nps_view.dart';
 import 'use_cases/send_nps_use_case.dart';
@@ -18,8 +19,10 @@ class NpsViewModel extends NpsProtocol {
 
   final Localization l10n;
   final SendNpsUseCaseProtocol sendNpsUseCase;
+  final Nps nps;
 
   NpsViewModel({
+    required this.nps,
     required this.l10n,
     required this.sendNpsUseCase,
   });
@@ -68,8 +71,9 @@ class NpsViewModel extends NpsProtocol {
     _setLoading(true);
 
     final npsRequest = NpsRequest(
+      id: nps.id ?? 0,
       hasAnswered: false,
-      npsType: '',
+      npsType: nps.event ?? '',
     );
 
     _sendNps(npsRequest);
@@ -83,10 +87,11 @@ class NpsViewModel extends NpsProtocol {
     _setLoading(true);
 
     final npsRequest = NpsRequest(
+      id: nps.id ?? 0,
       hasAnswered: true,
+      npsType: nps.event ?? '',
       comment: _comment,
       value: _npsValue.toInt(),
-      npsType: '',
     );
 
     _sendNps(npsRequest);

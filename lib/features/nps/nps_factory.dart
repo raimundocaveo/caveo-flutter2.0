@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../api/routes/profile_routes.dart';
 import '../../support/utils/localize.dart';
+import 'model/nps.dart';
 import 'nps_view.dart';
 import 'nps_view_model.dart';
 import 'use_cases/send_nps_use_case.dart';
@@ -9,11 +10,12 @@ import 'use_cases/send_nps_use_case.dart';
 class NpsFactory {
   static const String route = '/nps';
 
-  static StatefulWidget nps() {
+  static StatefulWidget nps({required Nps nps}) {
     final profileRoutes = ProfileRoutes();
     final sendNpsUseCase = SendNpsUseCase(routes: profileRoutes);
     final l10n = Localize.instance.l10n;
     final viewModel = NpsViewModel(
+      nps: nps,
       l10n: l10n,
       sendNpsUseCase: sendNpsUseCase,
     );
