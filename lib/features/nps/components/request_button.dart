@@ -9,12 +9,14 @@ class RequestButton extends StatelessWidget {
     required this.label,
     required this.isLoading,
     required this.onPressed,
+    this.foregroundColor = AppColors.white,
     this.backgroundColor = AppColors.blue,
   });
 
   final String label;
   final bool isLoading;
   final Color backgroundColor;
+  final Color foregroundColor;
   final VoidCallback onPressed;
 
   @override
@@ -27,19 +29,13 @@ class RequestButton extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
       ),
       child: isLoading
-          ? const Padding(
-              padding: EdgeInsets.all(8),
+          ? Padding(
+              padding: const EdgeInsets.all(8),
               child: FittedBox(
-                child: CircularProgressIndicator(
-                  color: AppColors.white,
-                  strokeWidth: 5,
-                ),
+                child: CircularProgressIndicator(color: foregroundColor, strokeWidth: 5),
               ),
             )
-          : Text(
-              label,
-              style: AppFonts.golosTextSemiBold(18, isLoading ? AppColors.darkGrey : AppColors.white),
-            ),
+          : Text(label, style: AppFonts.golosTextSemiBold(16, foregroundColor)),
     );
   }
 }

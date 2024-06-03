@@ -12,6 +12,7 @@ import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../bank_data/di/bank_data_factory.dart';
 import '../../client_flow/select_client/select_client_view_controller.dart';
+import '../../nps/nps_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../profile/profile_account_factory.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
@@ -69,7 +70,8 @@ class _MenuViewControllerState extends State<MenuViewController> {
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.showNpsDialog = () {
-      showNpsDialog();
+      Navigator.pushNamed(context, NpsFactory.route);
+      // showNpsDialog();
     };
 
     widget.viewModel.onTapBank = () {

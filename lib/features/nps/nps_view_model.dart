@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import 'model/nps_request.dart';
@@ -11,8 +12,9 @@ class NpsViewModel extends NpsProtocol {
   double _npsValue = 0;
 
   bool _hasNotAnswered = true;
-  bool _hasAccepted = true;
   bool _isLoading = false;
+
+  final _pageScrollController = PageController();
 
   final Localization l10n;
   final SendNpsUseCaseProtocol sendNpsUseCase;
@@ -29,13 +31,13 @@ class NpsViewModel extends NpsProtocol {
   String get npsErrorText => _npsErrorText;
 
   @override
-  bool get hasAccepted => _hasAccepted;
-
-  @override
   bool get isLoading => _isLoading;
 
   @override
   bool get hasNotAnswered => _hasNotAnswered;
+
+  @override
+  PageController? get pageScrollController => _pageScrollController;
 
   @override
   void onNpsChanged(double value) {
@@ -48,6 +50,29 @@ class NpsViewModel extends NpsProtocol {
   @override
   void onCommentChanged(String comment) {
     _comment = comment;
+  }
+
+  @override
+  void didTapAccept() {
+    _pageScrollController.nextPage(
+      duration: Durations.medium2,
+      curve: Curves.easeInOut,
+    );
+    notifyListeners();
+  }
+
+  @override
+  void didTapRefuse() {
+    if (_isLoading) return;
+
+    _setLoading(true);
+
+    final npsRequest = NpsRequest(
+      hasAnswered: false,
+      npsType: '',
+    );
+
+    _sendNps(npsRequest);
   }
 
   @override
@@ -64,6 +89,10 @@ class NpsViewModel extends NpsProtocol {
       npsType: '',
     );
 
+    _sendNps(npsRequest);
+  }
+
+  void _sendNps(NpsRequest npsRequest) {
     sendNpsUseCase.execute(
       npsRequest: npsRequest,
       success: () {
@@ -89,11 +118,5 @@ class NpsViewModel extends NpsProtocol {
       return true;
     }
     return false;
-  }
-
-  @override
-  void didTapAccept() {
-    _hasAccepted = false;
-    notifyListeners();
   }
 }

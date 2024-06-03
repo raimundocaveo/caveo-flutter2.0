@@ -6,16 +6,16 @@ import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
-import '../components/request_button.dart';
+import 'request_button.dart';
 
 class NpsInfoView extends StatelessWidget {
-  final VoidCallback didTapConfirm;
+  final VoidCallback didTapAccept;
   final VoidCallback didTapRefuse;
   final bool isLoading;
 
   const NpsInfoView({
     super.key,
-    required this.didTapConfirm,
+    required this.didTapAccept,
     required this.didTapRefuse,
     required this.isLoading,
   });
@@ -53,7 +53,7 @@ class NpsInfoView extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: didTapConfirm,
+                onPressed: didTapAccept,
                 style: FilledButton.styleFrom(
                   fixedSize: const Size.fromHeight(48),
                   backgroundColor: AppColors.green,
@@ -61,7 +61,7 @@ class NpsInfoView extends StatelessWidget {
                 ),
                 child: Text(
                   l10n.alertNpsEvaluateInputTitle,
-                  style: AppFonts.golosTextSemiBold(18, isLoading ? AppColors.darkGrey : AppColors.white),
+                  style: AppFonts.golosTextSemiBold(16, AppColors.white),
                 ),
               ),
               const SizedBox(height: 16),
@@ -69,7 +69,8 @@ class NpsInfoView extends StatelessWidget {
                 label: l10n.alertNpsRefuseEvaluateInputTitle,
                 onPressed: didTapRefuse,
                 isLoading: isLoading,
-                backgroundColor: AppColors.lightRed,
+                backgroundColor: AppColors.white,
+                foregroundColor: AppColors.lightGrey01,
               ),
               const SizedBox(height: 24),
             ],

@@ -5,9 +5,9 @@ class NpsRequest {
   final bool hasAnswered;
 
   NpsRequest({
-    required this.value,
     required this.npsType,
     required this.hasAnswered,
+    this.value,
     this.comment,
   });
 
