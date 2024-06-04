@@ -1,7 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:ui';
-
-import 'package:flutter/src/widgets/page_view.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/graphic.dart';
@@ -9,6 +7,7 @@ import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
+import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
@@ -17,6 +16,7 @@ import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
 import '../../billing_chart/models/bar_chart_billing.dart';
 import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
+import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import 'home_view_controller.dart';
 
@@ -352,11 +352,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void _verifyNextNps() {
     final nps = _profile?.nps;
+    final userId = _profile?.userId?.toInteger();
 
-    /// TODO: descobrir como mostrar nps só se terminar todas as outras validações
-    if (nps == null) return;
-    if (nps.show == false) return;
+    if (nps == null || userId == null || !nps.show || userId == -1) return;
 
-    showNps?.call(nps);
+    final npsArguments = NpsArguments(nps: nps, userId: userId);
+    showNps?.call(npsArguments);
   }
 }
