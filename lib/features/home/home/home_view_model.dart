@@ -205,8 +205,6 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         _verifyDocuments();
         _verifyStatusCompany();
         _verifyScheduling();
-
-        /// TODO: funciona?
         _verifyNextNps();
 
         _changeLoading(false);
