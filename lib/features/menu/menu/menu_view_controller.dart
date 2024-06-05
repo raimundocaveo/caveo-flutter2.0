@@ -75,7 +75,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
       final nps = Nps(
         id: 0,
         show: true,
-        event: 'bill',
+        type: 'bill',
       );
       final npsArguments = NpsArguments(nps: nps, userId: 0);
 

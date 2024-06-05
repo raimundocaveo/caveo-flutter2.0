@@ -86,7 +86,7 @@ class NpsViewModel extends NpsProtocol {
       hasAnswered: false,
       id: npsArguments.nps.id,
       userId: npsArguments.userId,
-      npsType: npsArguments.nps.event,
+      type: npsArguments.nps.type,
     );
 
     _sendNps(npsRequest);
@@ -103,7 +103,7 @@ class NpsViewModel extends NpsProtocol {
       hasAnswered: true,
       id: npsArguments.nps.id,
       userId: npsArguments.userId,
-      npsType: npsArguments.nps.event,
+      type: npsArguments.nps.type,
       comment: _comment,
       value: _npsValue.toInt(),
     );
