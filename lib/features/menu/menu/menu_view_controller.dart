@@ -12,9 +12,6 @@ import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../bank_data/di/bank_data_factory.dart';
 import '../../client_flow/select_client/select_client_view_controller.dart';
-import '../../nps/model/nps.dart';
-import '../../nps/model/nps_arguments.dart';
-import '../../nps/nps_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../profile/profile_account_factory.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
@@ -23,9 +20,6 @@ import '../signature/signature_view_controller.dart';
 import 'menu_view.dart';
 
 abstract class MenuProtocol extends MenuViewModelProtocol {
-  /// TODO: Remover depois que tiver pronto
-  void Function()? showNpsDialog;
-
   void Function()? onTapBank;
   void Function()? onTapSign;
   void Function()? onTapHelpMe;
@@ -70,17 +64,6 @@ class _MenuViewControllerState extends State<MenuViewController> {
   //TODO :  Por hora os trigger dos eventos ficaram aqui, futuramente serão colocados nos initStates de cada view.
   void _bind() {
     final l10n = Localize.instance.l10n;
-
-    widget.viewModel.showNpsDialog = () {
-      final nps = Nps(
-        id: 0,
-        show: true,
-        type: 'bill',
-      );
-      final npsArguments = NpsArguments(nps: nps, userId: 0);
-
-      Navigator.pushNamed(context, NpsFactory.route, arguments: npsArguments);
-    };
 
     widget.viewModel.onTapBank = () {
       EventTrigger.triggerEvent(event: Event.visualizou_dados_bancarios);

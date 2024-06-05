@@ -143,10 +143,4 @@ class MenuViewModel extends MenuProtocol {
     _isLoading = isLoading;
     notifyListeners();
   }
-
-  /// TODO: Remover depois que tiver pronto
-  @override
-  void didTapNps() {
-    showNpsDialog?.call();
-  }
 }
