@@ -352,7 +352,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     final nps = _profile?.nps;
     final userId = _profile?.userId?.toInteger();
 
-    if (nps == null || userId == null || nps.show == false || userId == -1) return;
+    if (nps == null || userId == null || nps.show == true || userId == -1) return;
 
     final npsArguments = NpsArguments(nps: nps, userId: userId);
     showNps?.call(npsArguments);

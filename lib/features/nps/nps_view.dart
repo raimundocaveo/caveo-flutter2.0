@@ -18,6 +18,7 @@ abstract class NpsProtocol with ChangeNotifier {
 
   bool get isLoading;
   bool get hasNotAnswered;
+  bool get isNotFirstPage;
 
   PageController? get pageScrollController;
 
@@ -30,6 +31,7 @@ abstract class NpsProtocol with ChangeNotifier {
   void onCommentChanged(String comment);
 
   VoidCallback? onBackStack;
+  VoidCallback? onSuccess;
   void Function(String error)? onFailure;
 }
 
@@ -58,37 +60,39 @@ class _NpsViewState extends State<NpsView> {
         widget.viewModel.didTapBack();
         return false;
       },
-      child: Scaffold(
-        backgroundColor: AppColors.lightGrey03,
-        appBar: AppBar(
-          surfaceTintColor: AppColors.transparent,
-          title: Text(
-            l10n.npsEvaluateLabel,
-            style: AppFonts.golosTextMedium(16, AppColors.black),
-          ),
-          centerTitle: true,
-          leading: GestureDetector(
-            onTap: widget.viewModel.didTapBack,
-            child: Container(
-              height: 52,
-              width: 52,
-              margin: const EdgeInsets.only(top: 8, left: 24),
-              padding: const EdgeInsets.all(12),
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.whiteGrey,
+      child: ListenableBuilder(
+        listenable: widget.viewModel,
+        builder: (_, __) {
+          return Scaffold(
+            backgroundColor: AppColors.lightGrey03,
+            appBar: AppBar(
+              centerTitle: true,
+              surfaceTintColor: AppColors.transparent,
+              title: Text(
+                l10n.npsEvaluateLabel,
+                style: AppFonts.golosTextMedium(16, AppColors.black),
               ),
-              child: const SvgViewer(
-                assetPath: Constants.icArrowBack,
-                color: AppColors.darkGrey01,
-              ),
+              leading: widget.viewModel.isNotFirstPage
+                  ? GestureDetector(
+                      onTap: widget.viewModel.didTapBack,
+                      child: Container(
+                        height: 52,
+                        width: 52,
+                        margin: const EdgeInsets.only(top: 8, left: 24),
+                        padding: const EdgeInsets.all(12),
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.whiteGrey,
+                        ),
+                        child: const SvgViewer(
+                          assetPath: Constants.icArrowBack,
+                          color: AppColors.darkGrey01,
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
             ),
-          ),
-        ),
-        body: ListenableBuilder(
-          listenable: widget.viewModel,
-          builder: (_, __) {
-            return PageView(
+            body: PageView(
               physics: const NeverScrollableScrollPhysics(),
               controller: widget.viewModel.pageScrollController,
               children: [
@@ -189,9 +193,9 @@ class _NpsViewState extends State<NpsView> {
                   ),
                 ),
               ],
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -204,9 +208,22 @@ class _NpsViewState extends State<NpsView> {
         height: 440,
         message: error,
         title: l10n.alertTryAgainLaterTitle,
-        iconPath: Constants.icRedClosePath,
+        iconPath: Constants.icErrorInvoicingPath,
         cancelButtonLabel: l10n.closeLabel,
         onTapCancelButton: Navigator.of(context).pop,
+      );
+    };
+
+    widget.viewModel.onSuccess = () {
+      showDefaultBottomSheet(
+        height: 320,
+        title: 'Feedback enviado com sucesso!',
+        iconPath: Constants.icSuccessInvoicingPath,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: () {
+          Navigator.pop(context);
+          Navigator.pop(context);
+        },
       );
     };
 

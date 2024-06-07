@@ -14,6 +14,7 @@ class NpsViewModel extends NpsProtocol {
 
   bool _hasNotAnswered = true;
   bool _isLoading = false;
+  bool _isNotFirstPage = false;
 
   final _pageScrollController = PageController();
 
@@ -40,17 +41,20 @@ class NpsViewModel extends NpsProtocol {
   bool get hasNotAnswered => _hasNotAnswered;
 
   @override
+  bool get isNotFirstPage => _isNotFirstPage;
+
+  @override
   PageController? get pageScrollController => _pageScrollController;
 
   @override
   void didTapBack() {
-    if (_pageScrollController.page != 0) {
+    if (_isNotFirstPage) {
+      _isNotFirstPage = false;
       _pageScrollController.previousPage(
         duration: Durations.medium2,
         curve: Curves.easeInOut,
       );
-    } else {
-      onBackStack?.call();
+      notifyListeners();
     }
   }
 
@@ -69,6 +73,7 @@ class NpsViewModel extends NpsProtocol {
 
   @override
   void didTapAccept() {
+    _isNotFirstPage = true;
     _pageScrollController.nextPage(
       duration: Durations.medium2,
       curve: Curves.easeInOut,
@@ -115,7 +120,7 @@ class NpsViewModel extends NpsProtocol {
     sendNpsUseCase.execute(
       npsRequest: npsRequest,
       success: () {
-        onBackStack?.call();
+        onSuccess?.call();
         _setLoading(false);
       },
       failure: (error) {
@@ -131,7 +136,7 @@ class NpsViewModel extends NpsProtocol {
   }
 
   bool get _isNpsInvalid {
-    if (_hasNotAnswered = true && _npsValue == 0) {
+    if (_hasNotAnswered == true) {
       _npsErrorText = l10n.npsCommentInputError;
       notifyListeners();
       return true;
