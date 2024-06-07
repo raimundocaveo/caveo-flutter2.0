@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../support/utils/event_trigger.dart';
 import 'model/nps_arguments.dart';
 import 'model/nps_request.dart';
 import 'nps_view.dart';
@@ -26,7 +27,9 @@ class NpsViewModel extends NpsProtocol {
     required this.l10n,
     required this.npsArguments,
     required this.sendNpsUseCase,
-  });
+  }) {
+    _sendNpsEvent(Event.visualizou_solicitacao_nps);
+  }
 
   @override
   double get npsValue => _npsValue;
@@ -78,12 +81,17 @@ class NpsViewModel extends NpsProtocol {
       duration: Durations.medium2,
       curve: Curves.easeInOut,
     );
+
+    _sendNpsEvent(Event.visualizou_formulario_nps);
+
     notifyListeners();
   }
 
   @override
   void didTapRefuse() {
     if (_isLoading) return;
+
+    _sendNpsEvent(Event.ciclou_nao_avaliar_nps);
 
     _setLoading(true);
 
@@ -101,6 +109,8 @@ class NpsViewModel extends NpsProtocol {
   void didTapSend() {
     if (_isLoading) return;
     if (_isNpsInvalid) return;
+
+    _sendNpsEvent(Event.enviou_resposta_nps);
 
     _setLoading(true);
 
@@ -142,5 +152,14 @@ class NpsViewModel extends NpsProtocol {
       return true;
     }
     return false;
+  }
+
+  void _sendNpsEvent(Event event) {
+    EventTrigger.triggerEvent(
+      event: event,
+      parameters: {
+        'tipo': npsArguments.nps.type,
+      },
+    );
   }
 }

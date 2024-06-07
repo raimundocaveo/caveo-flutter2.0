@@ -75,7 +75,12 @@ enum Event {
   iniciou_agendamento_assinatura_digital,
   finalizou_agendamento_assinatura_digital,
   //Ajuda
-  clicou_em_tooltip
+  clicou_em_tooltip,
+  //NPS
+  visualizou_solicitacao_nps,
+  ciclou_nao_avaliar_nps,
+  visualizou_formulario_nps,
+  enviou_resposta_nps,
 }
 
 class EventTrigger {
