@@ -11,7 +11,7 @@ import 'custom_painter/rounded_bottom_path.dart';
 
 class DefaultBottomSheet extends StatelessWidget {
   final String title;
-  final String message;
+  final String? message;
   final double? height;
   final double? svgHeight;
   final String? iconPath;
@@ -23,50 +23,24 @@ class DefaultBottomSheet extends StatelessWidget {
   final double titleFontSize;
 
   final void Function()? onTapConfirmButton;
-  final void Function() onTapCancelButton;
+  final void Function()? onTapCancelButton;
 
   const DefaultBottomSheet({
     super.key,
     this.height,
+    this.message,
     this.iconPath,
     this.confirmButtonLabel,
     this.onTapConfirmButton,
     this.cancelButtonLabel,
+    this.onTapCancelButton,
     this.svgHeight,
     required this.buttonFontSize,
     required this.descriptionFontSize,
     required this.titleFontSize,
     required this.title,
-    required this.message,
-    required this.onTapCancelButton,
     required this.hasDeleteButton,
   });
-
-  Widget _mainButton(Localization l10n) {
-    if (hasDeleteButton) {
-      return RoundedButton(
-        label: confirmButtonLabel ?? l10n.deleteLabel,
-        onPressed: onTapConfirmButton,
-        flatTextColor: ApplicationColors.white,
-        flatBorderColor: ApplicationColors.activeCancelButtonColor,
-        flatColor: ApplicationColors.activeCancelButtonColor,
-      );
-    }
-    if (onTapConfirmButton == null) return Container();
-
-    return RoundedButton(
-      onPressed: onTapConfirmButton,
-      label: confirmButtonLabel ?? l10n.confirmInputTitle,
-      flatColor: ApplicationColors.greenMainButton01,
-    );
-  }
-
-  Widget get _selectIcon {
-    if (iconPath == null) return const SizedBox.shrink();
-    return SvgViewer(
-      assetPath: iconPath ?? '',
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -99,41 +73,79 @@ class DefaultBottomSheet extends StatelessWidget {
                         AppColors.darkGrey,
                       ),
                     ),
-                    const SizedBox(height: 16),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Text(
-                        message,
-                        textAlign: TextAlign.center,
-                        style: AppFonts.golosTextRegular(
-                          descriptionFontSize,
-                          AppColors.lightGrey02,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
+                    _messageText,
                     _mainButton(l10n),
-                    const SizedBox(height: 16),
-                    InkWell(
-                      onTap: onTapCancelButton,
-                      child: SizedBox(
-                        height: 52,
-                        child: Center(
-                          child: Text(
-                            cancelButtonLabel ?? l10n.cancelInputTitle,
-                            style: AppFonts.golosTextSemiBold(
-                              buttonFontSize,
-                              AppColors.lightGrey01,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                    _cancelButton(l10n),
                     const SizedBox(height: 24),
                   ],
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget get _messageText {
+    if (message == null) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 16, left: 24, right: 24),
+      child: Text(
+        message ?? '',
+        textAlign: TextAlign.center,
+        style: AppFonts.golosTextRegular(
+          descriptionFontSize,
+          AppColors.lightGrey02,
+        ),
+      ),
+    );
+  }
+
+  Widget _mainButton(Localization l10n) {
+    if (onTapConfirmButton == null) return Container();
+
+    if (hasDeleteButton) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: RoundedButton(
+          label: confirmButtonLabel ?? l10n.deleteLabel,
+          onPressed: onTapConfirmButton,
+          flatTextColor: ApplicationColors.white,
+          flatBorderColor: ApplicationColors.activeCancelButtonColor,
+          flatColor: ApplicationColors.activeCancelButtonColor,
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: RoundedButton(
+        onPressed: onTapConfirmButton,
+        label: confirmButtonLabel ?? l10n.confirmInputTitle,
+        flatColor: ApplicationColors.greenMainButton01,
+      ),
+    );
+  }
+
+  Widget _cancelButton(Localization l10n) {
+    if (onTapCancelButton == null) return Container();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: InkWell(
+        onTap: onTapCancelButton,
+        child: SizedBox(
+          height: 52,
+          child: Center(
+            child: Text(
+              cancelButtonLabel ?? l10n.cancelInputTitle,
+              style: AppFonts.golosTextSemiBold(
+                buttonFontSize,
+                AppColors.lightGrey01,
+              ),
+            ),
           ),
         ),
       ),
@@ -154,6 +166,13 @@ class DefaultBottomSheet extends StatelessWidget {
           child: _selectIcon,
         ),
       ),
+    );
+  }
+
+  Widget get _selectIcon {
+    if (iconPath == null) return const SizedBox.shrink();
+    return SvgViewer(
+      assetPath: iconPath ?? '',
     );
   }
 }
