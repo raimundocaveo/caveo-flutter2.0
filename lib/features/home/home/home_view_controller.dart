@@ -35,7 +35,6 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapMonthClosure;
   void Function()? onTapBankStatement;
   void Function()? onTapMonthlyReport;
-  void Function()? onSuccessGetProfile;
   void Function()? onTapCompanyRegister;
   void Function()? onCompanyIsNotReady;
   void Function()? goToSheduling;

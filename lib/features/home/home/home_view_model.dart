@@ -200,20 +200,22 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       success: (profile) {
         _profile = profile;
 
-        _verifyTermsOfUse();
-        _verifySubscription();
-        _verifyDocuments();
-        _verifyStatusCompany();
-        _verifyScheduling();
-        _verifyNextNps();
-
+        _onSuccessGetProfile();
         _changeLoading(false);
-        onSuccessGetProfile?.call();
       },
       failure: (error) {
         _changeLoading(false);
       },
     );
+  }
+
+  void _onSuccessGetProfile() {
+    if (_verifyTermsOfUse()) return;
+    if (_verifySubscription()) return;
+    if (_verifyDocuments()) return;
+    if (_verifyStatusCompany()) return;
+    if (_verifyScheduling()) return;
+    if (_verifyNextNps()) return;
   }
 
   @override
@@ -286,38 +288,55 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     if (_profile?.enterprises?.isNotEmpty ?? false) return _profile?.enterprises?.first;
   }
 
-  void _verifyTermsOfUse() {
+  bool _verifyTermsOfUse() {
     final hasTerms = _profile?.acceptedTermsOfUse ?? false;
 
-    if (!hasTerms) showTermsOfUse?.call();
+    if (!hasTerms) {
+      showTermsOfUse?.call();
+      return true;
+    }
+
+    return false;
   }
 
-  void _verifyScheduling() {
+  bool _verifyScheduling() {
     final hasScheduling = _profile?.hasScheduling ?? false;
     final isDocumentsCollected = _profile?.documentsCollected ?? false;
 
     if (isCompanyOpening && isDocumentsCollected && !hasScheduling) {
       goToSheduling?.call();
+      return true;
     }
+
+    return false;
   }
 
-  void _verifyDocuments() {
+  bool _verifyDocuments() {
     final collected = _profile?.documentsCollected ?? false;
     final businessProfile = _profile?.businessProfile;
-    if (businessProfile == BusinessProfile.unknown) return;
+
+    if (businessProfile == BusinessProfile.unknown) return false;
 
     if (!collected) {
       showDocumentCollector?.call(_profile);
+      return true;
     }
+
+    return false;
   }
 
-  void _verifyStatusCompany() {
+  bool _verifyStatusCompany() {
     final companyReadyToUse = _profile?.viewedInformativeDate?.isNull() ?? true;
     final collected = _profile?.documentsCollected ?? false;
 
-    if (isCompanyExchange) return;
+    if (isCompanyExchange) return false;
 
-    if (companyReadyToUse && collected) showStatusCompany?.call();
+    if (companyReadyToUse && collected) {
+      showStatusCompany?.call();
+      return true;
+    }
+
+    return false;
   }
 
   void _changeLoading(bool isLoading) {
@@ -330,11 +349,13 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     notifyListeners();
   }
 
-  void _verifySubscription() {
+  bool _verifySubscription() {
     final hasSubscription = _profile?.hasSubscription ?? false;
 
-    if (!hasSubscription) return;
+    if (!hasSubscription) return false;
+
     showSubscriptionModal?.call();
+    return true;
   }
 
   void _verifyCompanyIsReady() {
@@ -348,13 +369,14 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     }
   }
 
-  void _verifyNextNps() {
+  bool _verifyNextNps() {
     final nps = _profile?.nps;
     final userId = _profile?.userId?.toInteger();
 
-    if (nps == null || userId == null || nps.show == true || userId == -1) return;
+    if (nps == null || userId == null || nps.show == false || userId == -1) return false;
 
     final npsArguments = NpsArguments(nps: nps, userId: userId);
     showNps?.call(npsArguments);
+    return true;
   }
 }
