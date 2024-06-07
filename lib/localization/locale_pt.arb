@@ -716,5 +716,6 @@
   
   "alertNpsConfirmRefuseTitleLabel":"Sua opinião é importante!",
   "alertNpsConfirmRefuseDescriptionLabel":"Você realmente gostaria de não avaliar?",
-  "alertNpsRefuseEvaluateInputTitle":"Não avaliar"
+  "alertNpsRefuseEvaluateInputTitle":"Não avaliar",
+  "alertNpsSuccessTitleLabel":"Feedback enviado com sucesso!"
 }

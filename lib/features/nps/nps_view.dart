@@ -217,7 +217,7 @@ class _NpsViewState extends State<NpsView> {
     widget.viewModel.onSuccess = () {
       showDefaultBottomSheet(
         height: 328,
-        title: 'Feedback enviado com sucesso!',
+        title: l10n.alertNpsSuccessTitleLabel,
         iconPath: Constants.icSuccessInvoicingPath,
         onTapConfirmButton: () {
           Navigator.pop(context);
