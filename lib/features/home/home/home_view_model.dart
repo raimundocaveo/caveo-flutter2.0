@@ -215,7 +215,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     if (_verifyDocuments()) return;
     if (_verifyStatusCompany()) return;
     if (_verifyScheduling()) return;
-    if (_verifyNextNps()) return;
+    if (verifyNextNps()) return;
   }
 
   @override
@@ -263,6 +263,18 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   void didTapTaxes() {
     _verifyHasCompany(onTapTaxes);
+  }
+
+  @override
+  bool verifyNextNps() {
+    final nps = _profile?.nps;
+    final userId = _profile?.userId?.toInteger();
+
+    if (nps == null || userId == null || nps.show == false || userId == -1) return false;
+
+    final npsArguments = NpsArguments(nps: nps, userId: userId);
+    showNps?.call(npsArguments);
+    return true;
   }
 
   //Private Methods
@@ -367,16 +379,5 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     } else {
       onCompanyIsNotReady?.call();
     }
-  }
-
-  bool _verifyNextNps() {
-    final nps = _profile?.nps;
-    final userId = _profile?.userId?.toInteger();
-
-    if (nps == null || userId == null || nps.show == false || userId == -1) return false;
-
-    final npsArguments = NpsArguments(nps: nps, userId: userId);
-    showNps?.call(npsArguments);
-    return true;
   }
 }

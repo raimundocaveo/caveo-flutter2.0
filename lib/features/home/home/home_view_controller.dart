@@ -45,6 +45,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? showSubscriptionModal;
 
   void loadContent();
+  void verifyNextNps();
   void updateDate(DateTime startDate, DateTime endDate);
 }
 
@@ -169,7 +170,9 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.showStatusCompany = () {
-      Navigator.pushNamed(context, RegistrationStepsViewController.route);
+      Navigator.pushNamed(context, RegistrationStepsViewController.route).then((_) {
+        widget.viewModel.verifyNextNps();
+      });
     };
 
     widget.viewModel.goToSheduling = () {
