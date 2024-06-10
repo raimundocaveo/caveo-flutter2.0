@@ -78,7 +78,7 @@ enum Event {
   clicou_em_tooltip,
   //NPS
   visualizou_solicitacao_nps,
-  ciclou_nao_avaliar_nps,
+  clicou_nao_avaliar_nps,
   visualizou_formulario_nps,
   enviou_resposta_nps,
 }
