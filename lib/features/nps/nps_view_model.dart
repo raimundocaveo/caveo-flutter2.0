@@ -91,7 +91,7 @@ class NpsViewModel extends NpsProtocol {
   void didTapRefuse() {
     if (_isLoading) return;
 
-    _sendNpsEvent(Event.ciclou_nao_avaliar_nps);
+    _sendNpsEvent(Event.clicou_em_tooltip);
 
     _setLoading(true);
 
