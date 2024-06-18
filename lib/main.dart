@@ -18,7 +18,7 @@ void main() async {
     if (kDebugMode) await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false);
 
     String id = await FirebaseInstallations.instance.getId();
-    if (kDebugMode) print("Firebase Installation ID: \($id)");
+    debugPrint("Firebase Installation ID: \($id)");
 
     runApp(const AppModule());
   }, (error, stack) {
