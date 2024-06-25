@@ -15,7 +15,8 @@ void main() async {
     await Firebase.initializeApp(name: 'caveo', options: DefaultFirebaseOptions.currentPlatform);
 
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-    if (kDebugMode) await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false);
+
+    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(kReleaseMode);
 
     String id = await FirebaseInstallations.instance.getId();
     debugPrint("Firebase Installation ID: \($id)");

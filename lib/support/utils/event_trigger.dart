@@ -1,4 +1,5 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_in_app_messaging/firebase_in_app_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 
@@ -106,6 +107,7 @@ class EventTrigger {
 
       mixpanel.track(event.name, properties: parameters);
       await FirebaseAnalytics.instance.logEvent(name: event.name, parameters: parameters);
+      await FirebaseInAppMessaging.instance.triggerEvent(event.name);
     }
   }
 }
