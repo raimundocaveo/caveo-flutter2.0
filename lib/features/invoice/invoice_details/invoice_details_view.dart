@@ -135,7 +135,7 @@ class InvoiceDetailsView extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 120),
+              const SizedBox(height: 144),
             ],
           ),
           floatingActionButton: Padding(
@@ -191,7 +191,7 @@ class InvoiceDetailsView extends StatelessWidget {
       );
     }
 
-    if (viewModel.isSolicitationStatus) {
+    if (viewModel.isSolicitationStatus || viewModel.isBillingStatus) {
       return RoundedButton(
         flatColor: _colorRoundedButtonHelper,
         flatBorderColor: _colorRoundedButtonHelper,
