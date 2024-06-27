@@ -699,6 +699,7 @@
   "alertStepsCertificateEmittedDescription": "Muito bem! Você não precisa fazer esse processo porque já está em nosso sistema",
   "alertStepsDocumentsLinkMessage": "Vínculo PJ no CRM",
   "alertStepsDocumentsLinkDescription": "Olá Dr(a)! Gostaríamos de informar a importância de realizar o vínculo da sua empresa no CRM. Se ainda não realizou, nos chame no suporte que te auxiliamos.",
+  "alertSelectedCitiesDocumentsLinkDescription": "Se você já tem o seu CRM Pessoa Física, agora pode vincular sua empresa ao CRM. O vínculo é obrigatório por lei, e necessário em maior parte dos locais de trabalho.\n\nSe você ainda não estiver usando sua PJ, podemos fazer isso posteriormente. Entre em contato com nossa equipe!", 
   "alertIAgreeInputTitle":"Estou Ciente",
   "alertMakeContactInputTitle":"Entrar em Contato",
   "alertFailureLaunchUrlMessage": "Não foi possível abrir o link no momento. Tente novamente mais tarde!",

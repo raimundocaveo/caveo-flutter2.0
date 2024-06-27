@@ -60,7 +60,7 @@ class DefaultBottomSheet extends StatelessWidget {
             children: [
               _selectIconWidget(),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

@@ -15,6 +15,7 @@ import 'registration_steps_view_controller.dart';
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   bool _isLoading = true;
   bool _hasFinished = true;
+  bool _isFromSelectedCities = true;
 
   late Myself _profile;
 
@@ -100,6 +101,11 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   void didTapConclude() {
+    if (_isFromSelectedCities) {
+      goToHome?.call();
+      return;
+    }
+
     showAgreementDialog?.call();
   }
 
@@ -144,6 +150,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
         _changeLoadingStatus(false);
         _setStartIndicator();
+
+        _showAgreementDialogByCity();
       },
       failure: (error) {
         onFailureRequest?.call(error.description);
@@ -164,7 +172,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     sendAgreementUserCase.execute(
       date: DateTime.now().toString(),
       success: () {
-        goToHome?.call();
+        if (_isFromSelectedCities == false) goToHome?.call();
+
         _changeLoadingStatus(false);
       },
       failure: (error) {
@@ -200,5 +209,19 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
+  }
+
+  void _showAgreementDialogByCity() {
+    // TODO: Adicionar valor no hasNotViewedInformative pela API
+
+    if (hasNotViewedInformative == false) return;
+
+    const stepFour = 4;
+    final currentStep = steps.currentStepIndex ?? steps.lastStepIndex;
+
+    if (_isFromSelectedCities && currentStep >= stepFour) {
+      _isFromSelectedCities = true;
+      showSelectedCitiesAgreementDialog?.call();
+    }
   }
 }

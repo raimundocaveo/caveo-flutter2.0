@@ -338,12 +338,16 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   bool _verifyStatusCompany() {
-    final companyReadyToUse = _profile?.viewedInformativeDate?.isNull() ?? true;
     final collected = _profile?.documentsCollected ?? false;
+    final hasNotViewedInformative = _profile?.viewedInformativeDate?.isNull() ?? true;
+    final isCompanyOpening = _profile?.businessProfile == BusinessProfile.companyOpening;
+
+    const companyReadyToUse = 6;
+    final statusCompany = _profile?.cadastralStatus;
 
     if (isCompanyExchange) return false;
 
-    if (companyReadyToUse && collected) {
+    if (collected && isCompanyOpening && (hasNotViewedInformative || statusCompany != companyReadyToUse)) {
       showStatusCompany?.call();
       return true;
     }
