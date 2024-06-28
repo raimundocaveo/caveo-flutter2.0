@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/extensions/date_time_formatter.dart';
 import '../di/scheduling_factory.dart';
 import 'scheduling_date_view.dart';
 
@@ -9,7 +8,7 @@ abstract class SchedulingDateProtocol extends SchedulingDateViewModelProtocol {
   void Function()? onTapPreviousFormStep;
   void Function()? onTapDatePicker;
 
-  void setDateOption(String date);
+  void setDateOption(DateTime date);
 }
 
 class SchedulingDateViewController extends StatefulWidget {
@@ -43,16 +42,16 @@ class _SchedulingDateViewControllerState extends State<SchedulingDateViewControl
     };
 
     widget.viewModel.onTapDatePicker = () async {
-      final selectedDate = DateTime.now();
+      final selectedDate = DateTime.now().toUtc().subtract(const Duration(hours: 3));
 
       final picked = await showDatePicker(
         context: context,
-        firstDate: DateTime.now(),
+        firstDate: DateTime.now().add(const Duration(days: 1)),
         lastDate: DateTime.now().add(const Duration(days: 365)),
-        selectableDayPredicate: _decideWhichDayToEnable,
+        // selectableDayPredicate: _decideWhichDayToEnable,
       );
       if (picked != null && picked != selectedDate) {
-        widget.viewModel.setDateOption(picked.toFormattedString(DateFormatType.shortDisplay));
+        widget.viewModel.setDateOption(picked);
       }
     };
   }
