@@ -17,7 +17,6 @@ abstract class SchedulingDateViewModelProtocol extends ChangeNotifier {
   bool get firstStep;
   String get groupValue;
 
-  String get errorText;
   List<String> get periodList;
 
   String? get date;

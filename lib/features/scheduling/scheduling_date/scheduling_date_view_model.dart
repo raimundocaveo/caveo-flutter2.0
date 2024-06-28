@@ -15,7 +15,6 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
   DateTime? _selectedDate;
 
   String _groupValue = '';
-  final String _errorText = '';
 
   final SaveSchedulingUseCaseProtocol saveSchedulingUseCase;
   final Localization l10n;
@@ -39,9 +38,6 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
 
   @override
   String get buttonLabel => l10n.continueLabel;
-
-  @override
-  String get errorText => _errorText;
 
   @override
   bool get isDisabled {
@@ -109,17 +105,19 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
     notifyListeners();
   }
 
+  @override
+  List<String> get periodList {
+    return [
+      if (!_scheduledTomorrowAfterEndTime()) 'Matutino',
+      'Vespertino',
+    ];
+  }
+
   void _verifyPeriod() {
     final date = _selectedDate;
     final period = _selectedPeriod;
 
     if (date == null || period == null) return;
-
-    // if (_scheduledTomorrowAfterEndTime()) {
-    //   _errorText = 'Agendamentos para o dia seguinte no período matutino não são mais permitidos';
-    //   notifyListeners();
-    //   return;
-    // }
 
     final scheduling = SchedulingRequest(date: _date, period: _selectedPeriod, hasScheduling: false);
 
@@ -140,20 +138,6 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
     return isTomorrow && isAfterEndTime;
   }
 
-  // bool _scheduledTomorrowAfterEndTime() {
-  //   final date = _selectedDate;
-  //   final period = _selectedPeriod;
-
-  //   if (date == null || period == null) return false;
-
-  //   final now = DateTime.now().toUtc().subtract(const Duration(hours: 3));
-  //   final tomorrow = now.add(const Duration(days: 1));
-
-  //   final isMorningPeriod = period == 'Matutino';
-
-  //   return date.isAtSameMomentAs(tomorrow) && now.hour >= 13 && isMorningPeriod;
-  // }
-
   void _saveScheduling({required SchedulingRequest scheduling}) {
     _setLoading(true);
 
@@ -167,13 +151,5 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
         _setLoading(false);
       },
     );
-  }
-
-  @override
-  List<String> get periodList {
-    return [
-      if (!_scheduledTomorrowAfterEndTime()) 'Matutino',
-      'Vespertino',
-    ];
   }
 }
