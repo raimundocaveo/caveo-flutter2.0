@@ -171,7 +171,6 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     final currentStep = steps.currentStepIndex ?? steps.lastStepIndex;
 
     if (_isFromSelectedCities && currentStep >= stepFour) {
-      _isFromSelectedCities = true;
       showSelectedCitiesAgreementDialog?.call();
     }
   }
