@@ -133,7 +133,7 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
     final tomorrow = now.add(const Duration(days: 1));
 
     final isTomorrow = date.isAtSameMomentAs(DateTime(tomorrow.year, tomorrow.month, tomorrow.day));
-    final isAfterEndTime = now.hour >= 13;
+    final isAfterEndTime = now.hour >= 16;
 
     return isTomorrow && isAfterEndTime;
   }

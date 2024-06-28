@@ -46,9 +46,9 @@ class _SchedulingDateViewControllerState extends State<SchedulingDateViewControl
 
       final picked = await showDatePicker(
         context: context,
-        firstDate: DateTime.now().add(const Duration(days: 1)),
+        firstDate: DateTime.now(),
         lastDate: DateTime.now().add(const Duration(days: 365)),
-        // selectableDayPredicate: _decideWhichDayToEnable,
+        selectableDayPredicate: _decideWhichDayToEnable,
       );
       if (picked != null && picked != selectedDate) {
         widget.viewModel.setDateOption(picked);
