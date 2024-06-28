@@ -108,7 +108,7 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
   @override
   List<String> get periodList {
     return [
-      if (!_scheduledTomorrowAfterEndTime()) 'Matutino',
+      if (!_scheduledTomorrowAfterEndTime() && !_scheduledWeekend()) 'Matutino',
       'Vespertino',
     ];
   }
@@ -132,10 +132,23 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
     final now = DateTime.now().toUtc().subtract(const Duration(hours: 3));
     final tomorrow = now.add(const Duration(days: 1));
 
-    final isTomorrow = date.isAtSameMomentAs(DateTime(tomorrow.year, tomorrow.month, tomorrow.day));
+    final isScheduleTomorrow = date.isAtSameMomentAs(DateTime(tomorrow.year, tomorrow.month, tomorrow.day));
     final isAfterEndTime = now.hour >= 16;
 
-    return isTomorrow && isAfterEndTime;
+    return isScheduleTomorrow && isAfterEndTime;
+  }
+
+  bool _scheduledWeekend() {
+    final date = _selectedDate;
+
+    if (date == null) return false;
+
+    final now = DateTime.now().toUtc().subtract(const Duration(hours: 3));
+    final isWeekend = now.weekday == DateTime.saturday || now.weekday == DateTime.sunday;
+
+    final isScheduleMonday = date.weekday == DateTime.monday;
+
+    return isWeekend && isScheduleMonday;
   }
 
   void _saveScheduling({required SchedulingRequest scheduling}) {
