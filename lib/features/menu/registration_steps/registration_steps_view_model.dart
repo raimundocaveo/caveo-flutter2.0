@@ -151,13 +151,29 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _changeLoadingStatus(false);
         _setStartIndicator();
 
-        _showAgreementDialogByCity();
+        // TODO: Receber isSelectedCities from API
+        _showAgreementDialogByCity(isSelectedCities: true);
       },
       failure: (error) {
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },
     );
+  }
+
+  void _showAgreementDialogByCity({required bool isSelectedCities}) {
+    // TODO: Adicionar valor no _isFromSelectedCities pela API
+    _isFromSelectedCities = isSelectedCities;
+
+    if (hasNotViewedInformative == false) return;
+
+    const stepFour = 4;
+    final currentStep = steps.currentStepIndex ?? steps.lastStepIndex;
+
+    if (_isFromSelectedCities && currentStep >= stepFour) {
+      _isFromSelectedCities = true;
+      showSelectedCitiesAgreementDialog?.call();
+    }
   }
 
   void _setStartIndicator() {
@@ -209,19 +225,5 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
-  }
-
-  void _showAgreementDialogByCity() {
-    // TODO: Adicionar valor no hasNotViewedInformative pela API
-
-    if (hasNotViewedInformative == false) return;
-
-    const stepFour = 4;
-    final currentStep = steps.currentStepIndex ?? steps.lastStepIndex;
-
-    if (_isFromSelectedCities && currentStep >= stepFour) {
-      _isFromSelectedCities = true;
-      showSelectedCitiesAgreementDialog?.call();
-    }
   }
 }
