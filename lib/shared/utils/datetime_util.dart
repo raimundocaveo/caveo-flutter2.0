@@ -108,18 +108,19 @@ extension DateTimeUtil on DateTime {
     return isAtSameMomentAs(DateTime(date.year, date.month, date.day));
   }
 
-  DateTime nowBrt() {
-    return DateTime.now().toUtc().subtract(const Duration(hours: 3));
+  DateTime toBrt() {
+    return toUtc().subtract(const Duration(hours: 3));
   }
 
   bool isMondaySelectedFromWeekend() {
-    final currentBrt = nowBrt();
+    final currentBrt = DateTime.now().toBrt();
 
-    return currentBrt.isWeekend() && isMonday();
+    return isMonday() && currentBrt.isWeekend();
   }
 
   bool isTomorrowAfterEndTime({required int endTime}) {
-    final currentBrt = nowBrt();
+    final currentBrt = DateTime.now().toBrt();
+
     final isAfterEndTime = currentBrt.hour >= endTime;
 
     final tomorrow = currentBrt.getNextDay();

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/datetime_util.dart';
 import '../di/scheduling_factory.dart';
 import 'scheduling_date_view.dart';
 
@@ -42,7 +43,7 @@ class _SchedulingDateViewControllerState extends State<SchedulingDateViewControl
     };
 
     widget.viewModel.onTapDatePicker = () async {
-      final currentDateBRT = DateTime.now().toUtc().subtract(const Duration(hours: 3));
+      final currentBrt = DateTime.now().toBrt();
 
       final picked = await showDatePicker(
         context: context,
@@ -50,7 +51,7 @@ class _SchedulingDateViewControllerState extends State<SchedulingDateViewControl
         lastDate: DateTime.now().add(const Duration(days: 365)),
         selectableDayPredicate: _decideWhichDayToEnable,
       );
-      if (picked != null && picked != currentDateBRT) {
+      if (picked != null && picked != currentBrt) {
         widget.viewModel.setDateOption(picked);
       }
     };
