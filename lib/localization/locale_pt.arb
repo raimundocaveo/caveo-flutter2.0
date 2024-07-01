@@ -326,6 +326,8 @@
   "schedulingDateSelectDateLabel" : "Selecione a data e período",
   "schedulingDateInformDateInputTitle" : "Informe uma data",
   "schedulingDateInformPeriodInputTitle" : "Selecione um período",
+  "schedulingDateMorningLabel":"Matutino",
+  "schedulingDateAfternoonLabel":"Vespertino",
 
   "almostThereTitle": "Quase lá...",
   "thereWasSomeMistakeTitle": "E-mail não encontrado",

@@ -1,5 +1,6 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../shared/utils/datetime_util.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../models/scheduling_request.dart';
@@ -50,17 +51,16 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
   }
 
   @override
-  void didTapNextStep() {
-    if (_groupValue == 'Sim') {
-      final scheduling = SchedulingRequest(date: '', period: '', hasScheduling: true);
-      _saveScheduling(scheduling: scheduling);
-    } else {
-      _step = false;
+  List<String> get periodList {
+    final isTomorrowAfterEndTime = _selectedDate?.isTomorrowAfterEndTime(endTime: 16) ?? false;
+    final isMondaySelectedFromWeekend = _selectedDate?.isMondaySelectedFromWeekend() ?? false;
 
-      notifyListeners();
+    final isMorningAllowed = !isTomorrowAfterEndTime && !isMondaySelectedFromWeekend;
 
-      _verifyPeriod();
-    }
+    return [
+      if (isMorningAllowed) l10n.schedulingDateMorningLabel,
+      l10n.schedulingDateAfternoonLabel,
+    ];
   }
 
   @override
@@ -68,14 +68,21 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
     onTapPreviousFormStep?.call();
   }
 
-  void _setLoading(bool loading) {
-    _isLoading = loading;
-    notifyListeners();
-  }
-
   @override
   void didTapDatePicker() {
     onTapDatePicker?.call();
+  }
+
+  @override
+  bool selectBoolean(String radioValue) {
+    return radioValue == groupValue;
+  }
+
+  @override
+  void radioChange(String? value) {
+    _groupValue = value ?? '';
+
+    notifyListeners();
   }
 
   @override
@@ -94,23 +101,17 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
   }
 
   @override
-  bool selectBoolean(String radioValue) {
-    return radioValue == groupValue;
-  }
+  void didTapNextStep() {
+    if (_groupValue == 'Sim') {
+      final scheduling = SchedulingRequest(date: '', period: '', hasScheduling: true);
+      _saveScheduling(scheduling: scheduling);
+    } else {
+      _step = false;
 
-  @override
-  void radioChange(String? value) {
-    _groupValue = value ?? '';
+      notifyListeners();
 
-    notifyListeners();
-  }
-
-  @override
-  List<String> get periodList {
-    return [
-      if (!_scheduledTomorrowAfterEndTime() && !_scheduledWeekend()) 'Matutino',
-      'Vespertino',
-    ];
+      _verifyPeriod();
+    }
   }
 
   void _verifyPeriod() {
@@ -122,33 +123,6 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
     final scheduling = SchedulingRequest(date: _date, period: _selectedPeriod, hasScheduling: false);
 
     _saveScheduling(scheduling: scheduling);
-  }
-
-  bool _scheduledTomorrowAfterEndTime() {
-    final date = _selectedDate;
-
-    if (date == null) return false;
-
-    final now = DateTime.now().toUtc().subtract(const Duration(hours: 3));
-    final tomorrow = now.add(const Duration(days: 1));
-
-    final isScheduleTomorrow = date.isAtSameMomentAs(DateTime(tomorrow.year, tomorrow.month, tomorrow.day));
-    final isAfterEndTime = now.hour >= 16;
-
-    return isScheduleTomorrow && isAfterEndTime;
-  }
-
-  bool _scheduledWeekend() {
-    final date = _selectedDate;
-
-    if (date == null) return false;
-
-    final now = DateTime.now().toUtc().subtract(const Duration(hours: 3));
-    final isWeekend = now.weekday == DateTime.saturday || now.weekday == DateTime.sunday;
-
-    final isScheduleMonday = date.weekday == DateTime.monday;
-
-    return isWeekend && isScheduleMonday;
   }
 
   void _saveScheduling({required SchedulingRequest scheduling}) {
@@ -164,5 +138,10 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
         _setLoading(false);
       },
     );
+  }
+
+  void _setLoading(bool loading) {
+    _isLoading = loading;
+    notifyListeners();
   }
 }

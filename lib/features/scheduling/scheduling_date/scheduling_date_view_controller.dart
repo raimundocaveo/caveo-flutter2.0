@@ -42,7 +42,7 @@ class _SchedulingDateViewControllerState extends State<SchedulingDateViewControl
     };
 
     widget.viewModel.onTapDatePicker = () async {
-      final selectedDate = DateTime.now().toUtc().subtract(const Duration(hours: 3));
+      final currentDateBRT = DateTime.now().toUtc().subtract(const Duration(hours: 3));
 
       final picked = await showDatePicker(
         context: context,
@@ -50,7 +50,7 @@ class _SchedulingDateViewControllerState extends State<SchedulingDateViewControl
         lastDate: DateTime.now().add(const Duration(days: 365)),
         selectableDayPredicate: _decideWhichDayToEnable,
       );
-      if (picked != null && picked != selectedDate) {
+      if (picked != null && picked != currentDateBRT) {
         widget.viewModel.setDateOption(picked);
       }
     };
