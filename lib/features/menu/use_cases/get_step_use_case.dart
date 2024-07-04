@@ -36,9 +36,11 @@ class GetStepUseCase extends GetStepUseCaseProtocol {
 class RegistrationResult {
   final double currentStep;
   final List<StepRegistration>? steps;
+  final bool isFromSaoPaulo;
 
   RegistrationResult.fromMap(Map<String, dynamic> map)
       : currentStep = map['enterpriseOpeningProcess'].toDouble(),
+        isFromSaoPaulo = map['isFromSaoPaulo'] ?? false,
         steps = map['stagesOpeningEnterpriseJson'] != null
             ? StepRegistration.fromMapList(map['stagesOpeningEnterpriseJson'])
             : null;

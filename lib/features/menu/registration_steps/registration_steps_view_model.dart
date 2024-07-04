@@ -151,8 +151,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _changeLoadingStatus(false);
         _setStartIndicator();
 
-        // TODO: Receber isSelectedCities from API
-        _showAgreementDialogByCity(isSelectedCities: true);
+        _showAgreementDialogByCity(isSelectedCities: result.isFromSaoPaulo);
       },
       failure: (error) {
         onFailureRequest?.call(error.description);
@@ -162,7 +161,6 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   }
 
   void _showAgreementDialogByCity({required bool isSelectedCities}) {
-    // TODO: Adicionar valor no _isFromSelectedCities pela API
     _isFromSelectedCities = isSelectedCities;
 
     if (hasNotViewedInformative == false) return;
