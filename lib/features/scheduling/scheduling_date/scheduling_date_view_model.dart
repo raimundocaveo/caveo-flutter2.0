@@ -8,7 +8,7 @@ import '../use_cases/save_scheduling_use_case.dart';
 import 'scheduling_date_view_controller.dart';
 
 class SchedulingDateViewModel extends SchedulingDateProtocol {
-  bool _step = true;
+  bool _step = false;
   bool _isLoading = false;
 
   String? _date;
