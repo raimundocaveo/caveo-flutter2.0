@@ -124,6 +124,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     profileAccountUseCase.execute(
       success: (profile) {
         _profile = profile;
+        _isFromSelectedCities = profile.isFromSaoPaulo ?? false;
         _getStepRegistration();
       },
       failure: (error) {
@@ -151,7 +152,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _changeLoadingStatus(false);
         _setStartIndicator();
 
-        _showAgreementDialogByCity(isSelectedCities: result.isFromSaoPaulo);
+        _showAgreementDialogByCity();
       },
       failure: (error) {
         onFailureRequest?.call(error.description);
@@ -160,9 +161,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     );
   }
 
-  void _showAgreementDialogByCity({required bool isSelectedCities}) {
-    _isFromSelectedCities = isSelectedCities;
-
+  void _showAgreementDialogByCity() {
     if (hasNotViewedInformative == false) return;
 
     const stepFour = 4;

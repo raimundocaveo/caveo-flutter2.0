@@ -30,6 +30,7 @@ class Myself extends Model {
   String? viewedInformativeDate;
   BusinessProfile? businessProfile;
   Nps? nps;
+  bool? isFromSaoPaulo;
 
   Myself({
     this.name,
@@ -43,6 +44,7 @@ class Myself extends Model {
     this.balanceOfTheMonthPdf,
     this.userDocument,
     this.urlPdfCadastralStatus,
+    this.isFromSaoPaulo,
   });
 
   Myself.fromJson(Map<String, dynamic> json) {
@@ -66,6 +68,7 @@ class Myself extends Model {
         .values[json['businessProfile'].isEmpty ? Constants.defaultCompanyStatus : int.parse(json['businessProfile'])];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
     nps = json['nps'] != null ? Nps.fromMap(json['nps']) : null;
+    isFromSaoPaulo = json['isFromSaoPaulo'];
   }
 
   @override
