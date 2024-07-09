@@ -21,6 +21,7 @@ abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProto
   VoidCallback? goToScheduling;
   VoidCallback? onFailureLaunchUrl;
   VoidCallback? showAgreementDialog;
+  VoidCallback? showSelectedCitiesAgreementDialog;
   VoidCallback? showHasScheduleDialog;
   void Function(String document)? goToMyWallet;
   void Function(String error)? onFailureRequest;
@@ -106,6 +107,24 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
         },
         onTapCancelButton: () {
           Navigator.of(context).pop();
+          widget.viewModel.didTapSupport();
+        },
+      );
+    };
+
+    widget.viewModel.showSelectedCitiesAgreementDialog = () {
+      showDefaultBottomSheet(
+        height: 584,
+        title: l10n.alertStepsDocumentsLinkMessage,
+        message: l10n.alertSelectedCitiesDocumentsLinkDescription,
+        iconPath: Constants.imgNotificationPath,
+        confirmButtonLabel: l10n.alertIAgreeInputTitle,
+        cancelButtonLabel: l10n.alertMakeContactInputTitle,
+        onTapConfirmButton: () {
+          Navigator.of(context).pop();
+          widget.viewModel.didTapAgreeWarning();
+        },
+        onTapCancelButton: () {
           widget.viewModel.didTapSupport();
         },
       );

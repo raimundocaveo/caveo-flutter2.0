@@ -9,6 +9,7 @@ import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
@@ -202,10 +203,21 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
         _onSuccessGetProfile();
         _changeLoading(false);
+        _sendHomeEvent();
       },
       failure: (error) {
         _changeLoading(false);
       },
+    );
+  }
+
+  void _sendHomeEvent() {
+    EventTrigger.triggerEvent(
+      event: Event.inicio,
+      id: _profile?.userId,
+      name: _profile?.name,
+      email: _profile?.email,
+      company: _company?.name,
     );
   }
 
@@ -338,12 +350,16 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   bool _verifyStatusCompany() {
-    final companyReadyToUse = _profile?.viewedInformativeDate?.isNull() ?? true;
     final collected = _profile?.documentsCollected ?? false;
+    final hasNotViewedInformative = _profile?.viewedInformativeDate?.isNull() ?? true;
+    final isCompanyOpening = _profile?.businessProfile == BusinessProfile.companyOpening;
+
+    const companyReadyToUse = 6;
+    final statusCompany = _profile?.cadastralStatus;
 
     if (isCompanyExchange) return false;
 
-    if (companyReadyToUse && collected) {
+    if (collected && isCompanyOpening && (hasNotViewedInformative || statusCompany != companyReadyToUse)) {
       showStatusCompany?.call();
       return true;
     }

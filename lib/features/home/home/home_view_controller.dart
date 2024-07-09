@@ -62,7 +62,6 @@ class _HomeViewControllerState extends State<HomeViewController> {
   @override
   void initState() {
     super.initState();
-    EventTrigger.triggerEvent(event: Event.inicio);
     _initializeFirebaseMessaging();
     _bind();
     widget.viewModel.loadContent();
