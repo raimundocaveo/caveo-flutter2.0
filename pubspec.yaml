@@ -65,6 +65,7 @@ dependencies:
   # Push notification
   flutter_local_notifications: ^9.9.1
   firebase_app_installations: ^0.2.4+17
+  onesignal_flutter: ^5.2.2
 
 dependency_overrides:
   ffi: 2.0.1
