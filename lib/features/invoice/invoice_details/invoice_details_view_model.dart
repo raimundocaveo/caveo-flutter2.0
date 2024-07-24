@@ -1,8 +1,7 @@
-import 'package:flutter/src/widgets/scroll_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/invoice.dart';
-import '../../../shared/utils/date_format_utils.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/enums/invoice_status.dart';
 import '../../../support/extensions/date_time_formatter.dart';
@@ -65,7 +64,20 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   bool get isNotBillingStatus => invoice.status == InvoiceStatus.notBilled;
 
   @override
-  bool get isExpired => DateFormatUtils.month(invoice.issueDate!) != DateFormatUtils.month(DateTime.now().toString());
+  bool get isExpired {
+    try {
+      final issueDate = invoice.issueDate;
+      if (issueDate == null) return false;
+
+      final date = DateTime.parse(issueDate);
+      final now = DateTime.now();
+
+      return date.month != now.month || date.year != now.year;
+    } on FormatException catch (e) {
+      debugPrint('Error converting date: $e');
+      return false;
+    }
+  }
 
   @override
   String get billingDate {

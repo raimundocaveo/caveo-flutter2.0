@@ -117,11 +117,11 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
 
     widget.viewModel.showModalExpiredInvoice = () {
       showDefaultBottomSheet(
-        height: 300,
+        height: 224,
         title: l10n.invoiceDetailsAttentionLabel,
         message: l10n.invoiceDetailsCancellationDaysLabel,
-        cancelButtonLabel: l10n.invoiceDetailsOkInputTitle,
-        onTapCancelButton: Navigator.of(context).pop,
+        confirmButtonLabel: l10n.invoiceDetailsOkInputTitle,
+        onTapConfirmButton: Navigator.of(context).pop,
       );
     };
 
