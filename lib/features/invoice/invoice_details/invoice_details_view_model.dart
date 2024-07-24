@@ -146,7 +146,12 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapPdfFile() {
-    _downloadFile(invoice.pdfFile ?? '');
+    final pdfFile = invoice.pdfFile;
+    if (pdfFile == null || pdfFile.isEmpty) {
+      onFailureDownloadDocument?.call();
+      return;
+    }
+    _downloadFile(pdfFile);
   }
 
   @override
@@ -156,7 +161,12 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapXmlFile() {
-    _downloadFile(invoice.xmlFile ?? '');
+    final xmlFile = invoice.xmlFile;
+    if (xmlFile == null || xmlFile.isEmpty) {
+      onFailureDownloadDocument?.call();
+      return;
+    }
+    _downloadFile(xmlFile);
   }
 
   @override
