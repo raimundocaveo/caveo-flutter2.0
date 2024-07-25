@@ -66,10 +66,10 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   @override
   bool get isExpired {
     try {
-      final issueDate = invoice.issueDate;
-      if (issueDate == null) return false;
+      final processedDate = invoice.processedAt;
+      if (processedDate == null) return false;
 
-      final date = DateTime.parse(issueDate);
+      final date = DateTime.parse(processedDate);
       final now = DateTime.now();
 
       return date.month != now.month || date.year != now.year;
