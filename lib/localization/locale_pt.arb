@@ -558,7 +558,7 @@
   "alertInvoiceDetailsFailureDownloadDocumentMessage": "Nota fiscal criada com sucesso",
   "invoiceDetailsConfirmInputTitle": "Confirmar",
   "invoiceDetailsAttentionLabel": "Atenção",
-  "invoiceDetailsCancellationDaysLabel": "O cancelamento só pode ser solicidado até o último dia do mês da emissão da nota fiscal.",
+  "invoiceDetailsCancellationDaysLabel": "Cancelamentos de notas fiscais só podem ser solicitados até o último dia do mês de sua emissão.",
   "invoiceDetailsOkInputTitle": "Ok!",
   "invoiceDetailsInvoiceCancelLabel": "Cancelar Nota Fiscal",
   "invoiceDetailsIWantInputTitle": "Sim, desejo",
