@@ -191,14 +191,15 @@ class InvoiceDetailsView extends StatelessWidget {
       );
     }
 
-    if (viewModel.isSolicitationStatus || viewModel.isBillingStatus) {
-      return RoundedButton(
-        flatColor: _colorRoundedButtonHelper,
-        flatBorderColor: _colorRoundedButtonHelper,
-        onPressed: viewModel.didTapCancelInvoice,
-        label: l10n.cancelRequestInputTitle,
-      );
-    }
+    // TODO: Adicionar no Remote Config
+    // if (viewModel.isSolicitationStatus || viewModel.isBillingStatus) {
+    //   return RoundedButton(
+    //     flatColor: _colorRoundedButtonHelper,
+    //     flatBorderColor: _colorRoundedButtonHelper,
+    //     onPressed: viewModel.didTapCancelInvoice,
+    //     label: l10n.cancelRequestInputTitle,
+    //   );
+    // }
 
     return const SizedBox.shrink();
   }
