@@ -191,14 +191,15 @@ class InvoiceDetailsView extends StatelessWidget {
       );
     }
 
-    if (viewModel.isSolicitationStatus || viewModel.isBillingStatus) {
-      return RoundedButton(
-        flatColor: _colorRoundedButtonHelper,
-        flatBorderColor: _colorRoundedButtonHelper,
-        onPressed: viewModel.didTapCancelInvoice,
-        label: l10n.cancelRequestInputTitle,
-      );
-    }
+    // TODO: Adicionar no Remote Config
+    // if (viewModel.isSolicitationStatus || viewModel.isBillingStatus) {
+    //   return RoundedButton(
+    //     flatColor: _colorRoundedButtonHelper,
+    //     flatBorderColor: _colorRoundedButtonHelper,
+    //     onPressed: viewModel.didTapCancelInvoice,
+    //     label: l10n.cancelRequestInputTitle,
+    //   );
+    // }
 
     return const SizedBox.shrink();
   }
@@ -221,7 +222,7 @@ class InvoiceDetailsView extends StatelessWidget {
   }
 
   Color get _colorRoundedButtonHelper {
-    return viewModel.isExpired ? AppColors.lightGrey : AppColors.lightRed;
+    return viewModel.isExpired && viewModel.isBillingStatus ? AppColors.lightGrey : AppColors.lightRed;
   }
 
   double get _opacity => viewModel.isDuplicate ? 0.4 : 1;
