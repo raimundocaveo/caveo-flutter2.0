@@ -148,7 +148,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapCancelInvoice() {
-    if (isExpired) {
+    if (isExpired && isBillingStatus) {
       showModalExpiredInvoice?.call();
     } else {
       onTapCancelInvoice?.call();
