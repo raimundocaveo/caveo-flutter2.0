@@ -67,7 +67,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   bool get isExpired {
     try {
       final processedDate = invoice.processedAt;
-      if (processedDate == null) return false;
+      if (processedDate == null) return true;
 
       final date = DateTime.parse(processedDate);
       final now = DateTime.now();

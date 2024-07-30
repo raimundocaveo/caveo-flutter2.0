@@ -3,7 +3,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
-import '../../support/styles/application_colors.dart';
 
 class ToastAlerts {
   static SnackBar failureMessage({required String message}) {
@@ -14,11 +13,11 @@ class ToastAlerts {
             children: [
               Icon(
                 Icons.circle,
-                color: Color(0xffffffff),
+                color: AppColors.white,
               ),
               Icon(
                 FontAwesomeIcons.circleExclamation,
-                color: ApplicationColors.error,
+                color: AppColors.error,
               ),
             ],
           ),
@@ -33,7 +32,7 @@ class ToastAlerts {
         ],
       ),
       behavior: SnackBarBehavior.fixed,
-      backgroundColor: ApplicationColors.darkGrey,
+      backgroundColor: AppColors.darkGrey,
       duration: const Duration(seconds: 3),
     );
   }
@@ -46,11 +45,11 @@ class ToastAlerts {
             children: [
               Icon(
                 Icons.circle,
-                color: Color(0xffffffff),
+                color: AppColors.white,
               ),
               Icon(
                 Icons.check_circle,
-                color: Color(0xff12C869),
+                color: AppColors.green,
               ),
             ],
           ),
@@ -65,7 +64,7 @@ class ToastAlerts {
         ],
       ),
       behavior: SnackBarBehavior.fixed,
-      backgroundColor: ApplicationColors.darkGrey,
+      backgroundColor: AppColors.darkGrey,
       duration: const Duration(seconds: 3),
     );
   }
@@ -92,7 +91,7 @@ class ToastAlerts {
         ),
       ),
       behavior: SnackBarBehavior.fixed,
-      backgroundColor: ApplicationColors.darkGrey,
+      backgroundColor: AppColors.darkGrey,
       duration: const Duration(seconds: 3),
     );
   }
@@ -103,11 +102,11 @@ class ToastAlerts {
         children: [
           Icon(
             Icons.circle,
-            color: Color(0xffffffff),
+            color: AppColors.white,
           ),
           Icon(
             Icons.info,
-            color: Color(0xffff713c),
+            color: AppColors.orange,
           ),
         ],
       );
