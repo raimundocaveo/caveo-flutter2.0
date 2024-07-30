@@ -21,6 +21,7 @@ class Invoice {
   Empresa? enterprise;
   String? updatedAt;
   String? expectedDate;
+  String? processedAt;
   InvoiceStatus? status;
   String? cancellationReason;
   List<Servico>? services;
@@ -41,6 +42,7 @@ class Invoice {
     this.enterprise,
     this.updatedAt,
     this.expectedDate,
+    this.processedAt,
     this.cancellationReason,
     this.services,
   });
@@ -57,12 +59,13 @@ class Invoice {
     xmlFile = json['xmlFile'];
     pdfFile = json['pdfFile'];
     issueDate = json['issueDate'];
+    expectedDate = json['expectedDate'];
+    processedAt = json['processedAt'];
     payday = json['payday'];
     observation = json['observation'];
     clientId = json['clientId'];
     enterpriseId = int.tryParse(json['enterpriseId'].toString());
     cancellationReason = json['cancellationReason'];
-    expectedDate = json['expectedDate'];
     cityServiceProvisionId = json['cityServiceProvisionId'];
 
     if (json['services'] != null) {
@@ -114,6 +117,7 @@ class Invoice {
       'enterprise': enterprise?.toJson(),
       'updatedAt': updatedAt,
       'expectedDate': expectedDate,
+      'processedAt': processedAt,
       'cancellationReason': cancellationReason,
       'servicesIds': services?.map((v) => v.id).toList(),
       'clientId': client != null ? client?.id : clientId,
