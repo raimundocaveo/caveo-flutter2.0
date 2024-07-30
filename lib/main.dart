@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import 'firebase_options.dart';
 import 'shared/app_module.dart';
+import 'support/remote_config/remote_config_provider.dart';
 
 void main() async {
   await runZonedGuarded<Future<void>>(() async {
@@ -20,6 +21,9 @@ void main() async {
 
     String id = await FirebaseInstallations.instance.getId();
     debugPrint("Firebase Installation ID: \($id)");
+
+    final remoteConfig = RemoteConfigProvider.instance;
+    await remoteConfig.initialize();
 
     runApp(const AppModule());
   }, (error, stack) {
