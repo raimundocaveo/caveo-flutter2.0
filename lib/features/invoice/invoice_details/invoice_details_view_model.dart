@@ -75,7 +75,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
       return date.month != now.month || date.year != now.year;
     } on FormatException catch (e) {
       debugPrint('Error converting date: $e');
-      return false;
+      return true;
     }
   }
 
