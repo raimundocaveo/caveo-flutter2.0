@@ -222,7 +222,7 @@ class InvoiceDetailsView extends StatelessWidget {
   }
 
   Color get _colorRoundedButtonHelper {
-    return viewModel.isExpired && isBillingStatus ? AppColors.lightGrey : AppColors.lightRed;
+    return viewModel.isExpired && viewModel.isBillingStatus ? AppColors.lightGrey : AppColors.lightRed;
   }
 
   double get _opacity => viewModel.isDuplicate ? 0.4 : 1;
