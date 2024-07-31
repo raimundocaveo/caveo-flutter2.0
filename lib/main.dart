@@ -10,6 +10,7 @@ import 'package:onesignal_flutter/onesignal_flutter.dart';
 
 import 'firebase_options.dart';
 import 'shared/app_module.dart';
+import 'support/remote_config/remote_config_provider.dart';
 import 'support/utils/constants.dart';
 
 void main() async {
@@ -32,6 +33,10 @@ void main() async {
     // OneSignal Setup
     if (kDebugMode) await OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
     OneSignal.initialize(Constants.oneSignalToken);
+
+    // Remote Config
+    final remoteConfig = RemoteConfigProvider.instance;
+    await remoteConfig.initialize();
 
     runApp(const AppModule());
   }, (error, stack) {

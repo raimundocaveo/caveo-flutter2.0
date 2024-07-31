@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 2.21.3+105
+version: 2.21.4+106
 description: A new Flutter project.
 
 environment:
@@ -60,6 +60,7 @@ dependencies:
   firebase_crashlytics: ^3.3.3
   flutter_native_timezone: ^2.0.0
   firebase_in_app_messaging: ^0.7.4+17
+  firebase_remote_config: ^4.3.17
   # State management
   provider: ^6.0.3
   # Push notification
