@@ -22,16 +22,21 @@ void main() async {
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
     await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(kReleaseMode);
 
-    // In App Message Id
-    final id = await FirebaseInstallations.instance.getId();
-    debugPrint('Firebase Installation ID: ($id)');
+    if(kDebugMode){
+      // In App Message Id
+      final id = await FirebaseInstallations.instance.getId();
+      debugPrint('Firebase Installation ID: ($id)');
 
-    // Push Notification Token
-    final fcmToken = await FirebaseMessaging.instance.getToken();
-    debugPrint('Firebase FCM Token: ($fcmToken)');
+      // Push Notification Token
+      await Future.delayed(const Duration(seconds: 1));
+      final fcmToken = await FirebaseMessaging.instance.getToken();
+      debugPrint('Firebase FCM Token: ($fcmToken)');
 
+      // One Signal Debug Log
+      await OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
+    }
+    
     // OneSignal Setup
-    if (kDebugMode) await OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
     OneSignal.initialize(Constants.oneSignalToken);
 
     // Remote Config
