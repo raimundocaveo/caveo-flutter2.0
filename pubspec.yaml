@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 2.20.6+100
+version: 2.21.5+107
 description: A new Flutter project.
 
 environment:
@@ -54,16 +54,19 @@ dependencies:
   video_player: ^2.8.1
 
   # Firebase
-  firebase_core: ^2.14.0
-  firebase_analytics: ^10.0.1
+  firebase_core: ^2.27.0
+  firebase_analytics: ^10.8.9
   firebase_messaging: ^14.6.3
   firebase_crashlytics: ^3.3.3
   flutter_native_timezone: ^2.0.0
-  firebase_in_app_messaging: ^0.7.3+3
+  firebase_in_app_messaging: ^0.7.4+17
+  firebase_remote_config: ^4.3.17
   # State management
   provider: ^6.0.3
   # Push notification
   flutter_local_notifications: ^9.9.1
+  firebase_app_installations: ^0.2.4+17
+  onesignal_flutter: ^5.2.2
 
 dependency_overrides:
   ffi: 2.0.1

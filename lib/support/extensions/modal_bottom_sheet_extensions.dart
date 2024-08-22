@@ -21,7 +21,7 @@ extension StateBottomSheetExtension on State {
     bool hasDeleteButton = false,
     required String title,
     void Function()? onTapConfirmButton,
-    required void Function() onTapCancelButton,
+    void Function()? onTapCancelButton,
   }) {
     showModalBottomSheet(
       context: context,
@@ -42,7 +42,7 @@ extension StateBottomSheetExtension on State {
           height: height,
           hasDeleteButton: hasDeleteButton,
           iconPath: iconPath,
-          message: message ?? '',
+          message: message,
           cancelButtonLabel: cancelButtonLabel,
           confirmButtonLabel: confirmButtonLabel ?? Localize.instance.l10n.confirmInputTitle,
           onTapCancelButton: onTapCancelButton,

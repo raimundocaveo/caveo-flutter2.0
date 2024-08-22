@@ -16,6 +16,8 @@ import '../../menu/menu_factory.dart';
 import '../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../month_closure/month_closure_factory.dart';
 import '../../monthly_report/monthly_report_factory.dart';
+import '../../nps/model/nps_arguments.dart';
+import '../../nps/nps_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../renewal_subscription/renewal_subscription_factory.dart';
 import '../../scheduling/di/scheduling_factory.dart';
@@ -33,15 +35,17 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapMonthClosure;
   void Function()? onTapBankStatement;
   void Function()? onTapMonthlyReport;
-  void Function()? onSuccessGetProfile;
   void Function()? onTapCompanyRegister;
-  void Function()? showSubscriptionModal;
   void Function()? onCompanyIsNotReady;
   void Function()? goToSheduling;
   void Function(Myself? profile)? showDocumentCollector;
+
   void Function()? showStatusCompany;
+  void Function(NpsArguments npsArguments)? showNps;
+  void Function()? showSubscriptionModal;
 
   void loadContent();
+  void verifyNextNps();
   void updateDate(DateTime startDate, DateTime endDate);
 }
 
@@ -58,7 +62,6 @@ class _HomeViewControllerState extends State<HomeViewController> {
   @override
   void initState() {
     super.initState();
-    EventTrigger.triggerEvent(event: Event.inicio);
     _initializeFirebaseMessaging();
     _bind();
     widget.viewModel.loadContent();
@@ -71,6 +74,10 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
   void _bind() {
     final l10n = Localize.instance.l10n;
+
+    widget.viewModel.showNps = (npsArguments) {
+      Navigator.pushNamed(context, NpsFactory.route, arguments: npsArguments);
+    };
 
     widget.viewModel.onTapMenu = () {
       Navigator.pushNamed(context, MenuFactory.menuRoute);
@@ -162,7 +169,9 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.showStatusCompany = () {
-      Navigator.pushNamed(context, RegistrationStepsViewController.route);
+      Navigator.pushNamed(context, RegistrationStepsViewController.route).then((_) {
+        widget.viewModel.verifyNextNps();
+      });
     };
 
     widget.viewModel.goToSheduling = () {

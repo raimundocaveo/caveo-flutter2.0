@@ -36,6 +36,7 @@ class Constants {
   static const String pathCaveoAdmin = 'https://admin.caveo.com.br';
 
   static const String mixPanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
+  static const String oneSignalToken = '99c838c0-4cfc-4036-8b18-6b731ad24f71';
   // TODO : Prepare to get from API
   static const String uxCamKey = '77o5vgty6eq9mst';
 
@@ -67,6 +68,7 @@ class Constants {
   static const String imgDoctorPath = '$_svgImagesPath/medico.svg';
   static const String imgNotificationPath = '$_svgImagesPath/img_notification.svg';
   static const String imgHandDocumentPath = '$_svgImagesPath/img_hand_document.svg';
+  static const String imgEvaluatePath = '$_svgImagesPath/img_evaluate.svg';
 
   static const String imgStatusPaymentPath = '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmptyListPath = 'assets/servico-empty.png';

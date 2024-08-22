@@ -1,15 +1,20 @@
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../shared/utils/datetime_util.dart';
+import '../../../support/extensions/date_time_formatter.dart';
+import '../../../support/extensions/general_extensions.dart';
 import '../models/scheduling_request.dart';
 import '../use_cases/save_scheduling_use_case.dart';
 import 'scheduling_date_view_controller.dart';
 
 class SchedulingDateViewModel extends SchedulingDateProtocol {
-  bool _step = true;
+  bool _step = false;
   bool _isLoading = false;
 
   String? _date;
-  String? _period;
+  String? _selectedPeriod;
+  DateTime? _selectedDate;
+
   String _groupValue = '';
 
   final SaveSchedulingUseCaseProtocol saveSchedulingUseCase;
@@ -21,7 +26,7 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
   bool get isLoading => _isLoading;
 
   @override
-  String? get period => _period;
+  String? get period => _selectedPeriod;
 
   @override
   String? get date => _date;
@@ -37,33 +42,25 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
 
   @override
   bool get isDisabled {
-    final date = _date?.isEmpty ?? true;
-    final period = _period?.isEmpty ?? true;
+    final isDateEmpty = _selectedDate.isNull();
+    final isPeriodEmpty = _selectedPeriod?.isEmpty ?? true;
 
     if (firstStep == true) return _groupValue.isEmpty;
 
-    return date || period;
+    return isDateEmpty || isPeriodEmpty;
   }
 
   @override
-  void didTapNextStep() {
-    if (_groupValue == 'Sim') {
-      final scheduling = SchedulingRequest(date: '', period: '', hasScheduling: true);
-      _saveScheduling(scheduling: scheduling);
-    } else {
-      _step = false;
+  List<String> get periodList {
+    final isTomorrowAfterEndTime = _selectedDate?.isTomorrowAfterEndTime(endTime: 16) ?? false;
+    final isMondaySelectedFromWeekend = _selectedDate?.isMondaySelectedFromWeekend() ?? false;
 
-      notifyListeners();
+    final isMorningAllowed = !isTomorrowAfterEndTime && !isMondaySelectedFromWeekend;
 
-      final date = _date?.isEmpty ?? true;
-      final period = _period?.isEmpty ?? true;
-
-      if (!date && !period) {
-        final scheduling = SchedulingRequest(date: _date, period: _period, hasScheduling: false);
-
-        _saveScheduling(scheduling: scheduling);
-      }
-    }
+    return [
+      if (isMorningAllowed) l10n.schedulingDateMorningLabel,
+      l10n.schedulingDateAfternoonLabel,
+    ];
   }
 
   @override
@@ -71,27 +68,9 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
     onTapPreviousFormStep?.call();
   }
 
-  void _setLoading(bool loading) {
-    _isLoading = loading;
-    notifyListeners();
-  }
-
   @override
   void didTapDatePicker() {
     onTapDatePicker?.call();
-  }
-
-  @override
-  void setDateOption(String date) {
-    _date = date;
-
-    notifyListeners();
-  }
-
-  @override
-  void didTapPeriodPicker(String? value) {
-    _period = value;
-    notifyListeners();
   }
 
   @override
@@ -104,6 +83,46 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
     _groupValue = value ?? '';
 
     notifyListeners();
+  }
+
+  @override
+  void setDateOption(DateTime date) {
+    _selectedDate = date;
+    _date = date.toFormattedString(DateFormatType.shortDisplay);
+    _selectedPeriod = null;
+
+    notifyListeners();
+  }
+
+  @override
+  void didTapPeriodPicker(String? value) {
+    _selectedPeriod = value;
+    notifyListeners();
+  }
+
+  @override
+  void didTapNextStep() {
+    if (_groupValue == 'Sim') {
+      final scheduling = SchedulingRequest(date: '', period: '', hasScheduling: true);
+      _saveScheduling(scheduling: scheduling);
+    } else {
+      _step = false;
+
+      notifyListeners();
+
+      _verifyPeriod();
+    }
+  }
+
+  void _verifyPeriod() {
+    final date = _selectedDate;
+    final period = _selectedPeriod;
+
+    if (date == null || period == null) return;
+
+    final scheduling = SchedulingRequest(date: _date, period: _selectedPeriod, hasScheduling: false);
+
+    _saveScheduling(scheduling: scheduling);
   }
 
   void _saveScheduling({required SchedulingRequest scheduling}) {
@@ -119,5 +138,10 @@ class SchedulingDateViewModel extends SchedulingDateProtocol {
         _setLoading(false);
       },
     );
+  }
+
+  void _setLoading(bool loading) {
+    _isLoading = loading;
+    notifyListeners();
   }
 }

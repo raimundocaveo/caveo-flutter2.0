@@ -10,6 +10,7 @@ import '../../api/routes/services_routes.dart';
 import '../../models/date_range.dart';
 import '../../models/editable_form_arguments.dart';
 import '../../models/invoice.dart';
+import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import '../client_flow/use_cases/update_client_use_case.dart';
@@ -131,11 +132,13 @@ class InvoiceFactory {
     final l10n = Localize.instance.l10n;
     final invoiceRoutes = InvoicesRoutes();
     final scrollController = ScrollController();
+    final remoteConfig = RemoteConfigProvider.instance;
     final createInvoiceUseCase = CreateInvoiceUseCase(routes: invoiceRoutes);
     final deleteInvoiceUseCase = DeleteInvoiceUseCase(routes: invoiceRoutes);
     final viewModel = InvoiceDetailsViewModel(
       l10n: l10n,
       invoice: invoice,
+      remoteConfig: remoteConfig,
       scrollController: scrollController,
       deleteInvoiceUseCase: deleteInvoiceUseCase,
       createInvoiceUseCase: createInvoiceUseCase,

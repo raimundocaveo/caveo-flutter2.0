@@ -326,6 +326,8 @@
   "schedulingDateSelectDateLabel" : "Selecione a data e período",
   "schedulingDateInformDateInputTitle" : "Informe uma data",
   "schedulingDateInformPeriodInputTitle" : "Selecione um período",
+  "schedulingDateMorningLabel":"Matutino",
+  "schedulingDateAfternoonLabel":"Vespertino",
 
   "almostThereTitle": "Quase lá...",
   "thereWasSomeMistakeTitle": "E-mail não encontrado",
@@ -553,9 +555,10 @@
   "registerCompanyAddressTitle": "Endereço",
   "invoiceDetailsConfirmBillingLabel": "Criar Nota Fiscal",
   "invoiceDetailsQuestionAboutCancellationLabel": "Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em contato com o nosso suporte.",
+  "alertInvoiceDetailsFailureDownloadDocumentMessage": "Nota fiscal criada com sucesso",
   "invoiceDetailsConfirmInputTitle": "Confirmar",
   "invoiceDetailsAttentionLabel": "Atenção",
-  "invoiceDetailsCancellationDaysLabel": "O cancelamento só pode ser solicidado até o último dia do mês da emissão da nota fiscal.",
+  "invoiceDetailsCancellationDaysLabel": "Cancelamentos de notas fiscais só podem ser solicitados até o último dia do mês de sua emissão.",
   "invoiceDetailsOkInputTitle": "Ok!",
   "invoiceDetailsInvoiceCancelLabel": "Cancelar Nota Fiscal",
   "invoiceDetailsIWantInputTitle": "Sim, desejo",
@@ -699,7 +702,24 @@
   "alertStepsCertificateEmittedDescription": "Muito bem! Você não precisa fazer esse processo porque já está em nosso sistema",
   "alertStepsDocumentsLinkMessage": "Vínculo PJ no CRM",
   "alertStepsDocumentsLinkDescription": "Olá Dr(a)! Gostaríamos de informar a importância de realizar o vínculo da sua empresa no CRM. Se ainda não realizou, nos chame no suporte que te auxiliamos.",
+  "alertSelectedCitiesDocumentsLinkDescription": "Se você já tem o seu CRM Pessoa Física, agora pode vincular sua empresa ao CRM. O vínculo é obrigatório por lei, e necessário em maior parte dos locais de trabalho.\n\nSe você ainda não estiver usando sua PJ, podemos fazer isso posteriormente. Entre em contato com nossa equipe!", 
   "alertIAgreeInputTitle":"Estou Ciente",
   "alertMakeContactInputTitle":"Entrar em Contato",
-  "alertFailureLaunchUrlMessage": "Não foi possível abrir o link no momento. Tente novamente mais tarde!"
+  "alertFailureLaunchUrlMessage": "Não foi possível abrir o link no momento. Tente novamente mais tarde!",
+
+  "npsEvaluateLabel":"Avaliar",
+  "npsNpsDescriptionLabel":"Em uma escala de 0 a 10, qual é a chance de você indicar a Caveo para alguém?",
+  "npsCommentDescriptionLabel":"Deixe um comentário para nós (Opcional)",
+  "npsCommentInputHint":"Escreva aqui ...",
+  "npsCommentInputError":"* Dê uma nota para a Caveo",
+  "npsSendInputLabel":"Enviar",
+
+  "npsInfoEvaluateInputTitle":"Avaliar",
+  "npsInfoEvaluateTitleLabel":"Está curtindo nosso app?",
+  "npsInfoDescriptionLabel":"Faça uma avaliação da sua experiência. O seu feedback é muito importante para nós melhorarmos cada vez mais!",
+  
+  "alertNpsConfirmRefuseTitleLabel":"Sua opinião é importante!",
+  "alertNpsConfirmRefuseDescriptionLabel":"Você realmente gostaria de não avaliar?",
+  "alertNpsRefuseEvaluateInputTitle":"Não avaliar",
+  "alertNpsSuccessTitleLabel":"Feedback enviado com sucesso!"
 }

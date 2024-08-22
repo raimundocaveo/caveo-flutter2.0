@@ -16,6 +16,8 @@ import '../../features/menu/registration_steps/registration_steps_view_controlle
 import '../../features/menu/signature/signature_view_controller.dart';
 import '../../features/month_closure/month_closure_factory.dart';
 import '../../features/monthly_report/monthly_report_factory.dart';
+import '../../features/nps/model/nps_arguments.dart';
+import '../../features/nps/nps_factory.dart';
 import '../../features/onboarding/models/finished_form_arguments.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
@@ -301,6 +303,13 @@ class MobileRouter {
 
     //Select Bank
     SelectBankFactory.route: (_) => SelectBankFactory.selectBank(),
+
+    //NPS
+    NpsFactory.route: (context) {
+      final npsArguments = ModalRoute.of(context)?.settings.arguments as NpsArguments;
+
+      return NpsFactory.nps(npsArguments: npsArguments);
+    },
   };
 
   static void redirectToAuthentication() {

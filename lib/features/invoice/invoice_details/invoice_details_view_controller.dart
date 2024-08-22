@@ -22,6 +22,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void Function()? showModalExpiredInvoice;
   void Function(String error)? onFailureCreateInvoice;
   void Function(String error)? onFailureCancelInvoice;
+  void Function()? onFailureDownloadDocument;
 
   void createInvoice();
   void deleteInvoice();
@@ -116,11 +117,11 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
 
     widget.viewModel.showModalExpiredInvoice = () {
       showDefaultBottomSheet(
-        height: 300,
+        height: 224,
         title: l10n.invoiceDetailsAttentionLabel,
         message: l10n.invoiceDetailsCancellationDaysLabel,
-        cancelButtonLabel: l10n.invoiceDetailsOkInputTitle,
-        onTapCancelButton: Navigator.of(context).pop,
+        confirmButtonLabel: l10n.invoiceDetailsOkInputTitle,
+        onTapConfirmButton: Navigator.of(context).pop,
       );
     };
 
@@ -137,6 +138,12 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
       Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: arguments).then((_) {
         widget.viewModel.onRefresh();
       });
+    };
+
+    widget.viewModel.onFailureDownloadDocument = () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts.failureMessage(message: l10n.alertInvoiceDetailsFailureDownloadDocumentMessage),
+      );
     };
   }
 }
