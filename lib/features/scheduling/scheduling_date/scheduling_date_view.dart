@@ -17,6 +17,8 @@ abstract class SchedulingDateViewModelProtocol extends ChangeNotifier {
   bool get firstStep;
   String get groupValue;
 
+  List<String> get periodList;
+
   String? get date;
   String? get period;
   String get buttonLabel;
@@ -188,7 +190,7 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
                             ),
                       onChanged: widget.viewModel.didTapPeriodPicker,
                       focusNode: meuFocusNode,
-                      items: <String>['Matutino', 'Vespertino'].map<DropdownMenuItem<String>>((String value) {
+                      items: widget.viewModel.periodList.map<DropdownMenuItem<String>>((String value) {
                         return DropdownMenuItem<String>(
                           value: value,
                           alignment: Alignment.centerLeft,

@@ -94,4 +94,38 @@ extension DateTimeUtil on DateTime {
     final mm = _twoDigits(minute);
     return '$hh:$mm';
   }
+
+  // Scheduling
+  bool isWeekend() {
+    return weekday == DateTime.saturday || weekday == DateTime.sunday;
+  }
+
+  bool isMonday() {
+    return weekday == DateTime.monday;
+  }
+
+  bool isSameDayAs(DateTime date) {
+    return isAtSameMomentAs(DateTime(date.year, date.month, date.day));
+  }
+
+  DateTime toBrt() {
+    return toUtc().subtract(const Duration(hours: 3));
+  }
+
+  bool isMondaySelectedFromWeekend() {
+    final currentBrt = DateTime.now().toBrt();
+
+    return isMonday() && currentBrt.isWeekend();
+  }
+
+  bool isTomorrowAfterEndTime({required int endTime}) {
+    final currentBrt = DateTime.now().toBrt();
+
+    final isAfterEndTime = currentBrt.hour >= endTime;
+
+    final tomorrow = currentBrt.getNextDay();
+    final isTomorrow = isSameDayAs(tomorrow);
+
+    return isTomorrow && isAfterEndTime;
+  }
 }

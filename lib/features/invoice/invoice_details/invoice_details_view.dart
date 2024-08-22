@@ -22,6 +22,7 @@ abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
   String get billingDate;
   String get invoiceDescription;
   String get submitInvoice;
+
   bool get isLoadingButton;
   bool get isBillingStatus;
   bool get isNotBillingStatus;
@@ -29,6 +30,8 @@ abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
   bool get isExpired;
   bool get isDuplicate;
   bool get hasService;
+  bool get cancelInvoiceVisible;
+
   ScrollController get scrollController;
   InvoiceStatusItemViewModelProtocol get invoiceStatusViewModel;
   InvoiceExpandedItemViewModelProtocol get selectedServicesViewModel;
@@ -135,7 +138,7 @@ class InvoiceDetailsView extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 120),
+              const SizedBox(height: 144),
             ],
           ),
           floatingActionButton: Padding(
@@ -191,13 +194,13 @@ class InvoiceDetailsView extends StatelessWidget {
       );
     }
 
-    if (viewModel.isSolicitationStatus) {
+    if (viewModel.isSolicitationStatus || viewModel.isBillingStatus) {
       return RoundedButton(
         flatColor: _colorRoundedButtonHelper,
         flatBorderColor: _colorRoundedButtonHelper,
         onPressed: viewModel.didTapCancelInvoice,
         label: l10n.cancelRequestInputTitle,
-      );
+      ).visibility(viewModel.cancelInvoiceVisible);
     }
 
     return const SizedBox.shrink();
@@ -221,7 +224,7 @@ class InvoiceDetailsView extends StatelessWidget {
   }
 
   Color get _colorRoundedButtonHelper {
-    return viewModel.isExpired ? AppColors.lightGrey : AppColors.lightRed;
+    return viewModel.isExpired && viewModel.isBillingStatus ? AppColors.lightGrey : AppColors.lightRed;
   }
 
   double get _opacity => viewModel.isDuplicate ? 0.4 : 1;

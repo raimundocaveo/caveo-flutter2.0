@@ -1,7 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:ui';
-
-import 'package:flutter/src/widgets/page_view.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/graphic.dart';
@@ -9,7 +7,9 @@ import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
+import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
@@ -17,6 +17,7 @@ import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
 import '../../billing_chart/models/bar_chart_billing.dart';
 import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
+import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import 'home_view_controller.dart';
 
@@ -200,18 +201,33 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       success: (profile) {
         _profile = profile;
 
-        _verifyTermsOfUse();
-        _verifySubscription();
-        _verifyDocuments();
-        _verifyStatusCompany();
-        _verifyScheduling();
+        _onSuccessGetProfile();
         _changeLoading(false);
-        onSuccessGetProfile?.call();
+        _sendHomeEvent();
       },
       failure: (error) {
         _changeLoading(false);
       },
     );
+  }
+
+  void _sendHomeEvent() {
+    EventTrigger.triggerEvent(
+      event: Event.inicio,
+      id: _profile?.userId,
+      name: _profile?.name,
+      email: _profile?.email,
+      company: _company?.name,
+    );
+  }
+
+  void _onSuccessGetProfile() {
+    if (_verifyTermsOfUse()) return;
+    if (_verifySubscription()) return;
+    if (_verifyDocuments()) return;
+    if (_verifyStatusCompany()) return;
+    if (_verifyScheduling()) return;
+    if (verifyNextNps()) return;
   }
 
   @override
@@ -261,6 +277,18 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     _verifyHasCompany(onTapTaxes);
   }
 
+  @override
+  bool verifyNextNps() {
+    final nps = _profile?.nps;
+    final userId = _profile?.userId?.toInteger();
+
+    if (nps == null || userId == null || nps.show == false || userId == -1) return false;
+
+    final npsArguments = NpsArguments(nps: nps, userId: userId);
+    showNps?.call(npsArguments);
+    return true;
+  }
+
   //Private Methods
   bool get _hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
 
@@ -284,38 +312,59 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     if (_profile?.enterprises?.isNotEmpty ?? false) return _profile?.enterprises?.first;
   }
 
-  void _verifyTermsOfUse() {
+  bool _verifyTermsOfUse() {
     final hasTerms = _profile?.acceptedTermsOfUse ?? false;
 
-    if (!hasTerms) showTermsOfUse?.call();
+    if (!hasTerms) {
+      showTermsOfUse?.call();
+      return true;
+    }
+
+    return false;
   }
 
-  void _verifyScheduling() {
+  bool _verifyScheduling() {
     final hasScheduling = _profile?.hasScheduling ?? false;
     final isDocumentsCollected = _profile?.documentsCollected ?? false;
 
     if (isCompanyOpening && isDocumentsCollected && !hasScheduling) {
       goToSheduling?.call();
+      return true;
     }
+
+    return false;
   }
 
-  void _verifyDocuments() {
+  bool _verifyDocuments() {
     final collected = _profile?.documentsCollected ?? false;
     final businessProfile = _profile?.businessProfile;
-    if (businessProfile == BusinessProfile.unknown) return;
+
+    if (businessProfile == BusinessProfile.unknown) return false;
 
     if (!collected) {
       showDocumentCollector?.call(_profile);
+      return true;
     }
+
+    return false;
   }
 
-  void _verifyStatusCompany() {
-    final companyReadyToUse = _profile?.viewedInformativeDate?.isNull() ?? true;
+  bool _verifyStatusCompany() {
     final collected = _profile?.documentsCollected ?? false;
+    final hasNotViewedInformative = _profile?.viewedInformativeDate?.isNull() ?? true;
+    final isCompanyOpening = _profile?.businessProfile == BusinessProfile.companyOpening;
 
-    if (isCompanyExchange) return;
+    const companyReadyToUse = 6;
+    final statusCompany = _profile?.cadastralStatus;
 
-    if (companyReadyToUse && collected) showStatusCompany?.call();
+    if (isCompanyExchange) return false;
+
+    if (collected && isCompanyOpening && (hasNotViewedInformative || statusCompany != companyReadyToUse)) {
+      showStatusCompany?.call();
+      return true;
+    }
+
+    return false;
   }
 
   void _changeLoading(bool isLoading) {
@@ -328,11 +377,13 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     notifyListeners();
   }
 
-  void _verifySubscription() {
+  bool _verifySubscription() {
     final hasSubscription = _profile?.hasSubscription ?? false;
 
-    if (!hasSubscription) return;
+    if (!hasSubscription) return false;
+
     showSubscriptionModal?.call();
+    return true;
   }
 
   void _verifyCompanyIsReady() {

@@ -16,11 +16,12 @@ import 'tax_details_view_controller.dart';
 
 class TaxDetailsViewModel extends TaxDetailsProtocol {
   late Tax _tax;
-  bool? _isLoading;
-  bool? _isLoadingButton;
-  int _triedToPay = 0;
-  int timerMinutes = 0;
 
+  bool _isLoading = true;
+  int _triedToPay = 0;
+  int _timerMinutes = 0;
+
+  @override
   final Localization l10n;
   final String? idTax;
   final PayWithLetsbankUseCase payWithLetsbankUseCase;
@@ -38,19 +39,16 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   });
 
   @override
-  Tax get tax => _tax;
-
-  @override
   bool get reissue => _tax.reissue;
 
   @override
   String get issuer => _tax.issuer;
 
   @override
-  String get price => tax.value.toMoney();
+  String get price => _tax.value.toMoney();
 
   @override
-  String get billCode => tax.billCode;
+  String get billCode => _tax.billCode;
 
   @override
   String get deadline => _tax.deadline.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
@@ -65,10 +63,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   String get statusName => _tax.statusName;
 
   @override
-  bool get isLoading => _isLoading ?? true;
-
-  @override
-  bool get isLoadingButton => _isLoadingButton ?? false;
+  bool get isLoading => _isLoading;
 
   @override
   bool get hasOmieCash => _tax.enterprise?.hasBank ?? false;
@@ -86,7 +81,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
 
   @override
   void didTapCopyBillCode() {
-    ClipboardUtils.copy(tax.billCode);
+    ClipboardUtils.copy(_tax.billCode);
     EventTrigger.triggerEvent(event: Event.copiar_codigo);
     onTapCopyBillCode?.call();
   }
@@ -129,7 +124,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   void didTapConfirmPayTax() {
     onStartUpdateTaxesStatus?.call();
     updateTaxesStatusUseCase.execute(
-      taxesIds: [tax.id],
+      taxesIds: [_tax.id],
       success: () {
         onSuccessUpdateTaxesStatus?.call();
       },
@@ -143,7 +138,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   void didTapConfirmReissueTaxBillTicket() {
     onStartUpdateTaxesStatus?.call();
     reissueTaxBillTicketUseCase.execute(
-      taxId: tax.id,
+      taxId: _tax.id,
       success: () {
         onSuccessReissueTaxBillTicket?.call();
       },
@@ -164,7 +159,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
           _payWithLetsbank();
         }
       } else {
-        onFailureTimer?.call(l10n.alertTimerErrorMessage(Constants.maxMinutesTimer - timerMinutes));
+        onFailureTimer?.call(l10n.alertTimerErrorMessage(Constants.maxMinutesTimer - _timerMinutes));
       }
     });
   }
@@ -187,9 +182,9 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
     final oldDate = DateTime.parse(value);
     final newDate = DateTime.now();
 
-    timerMinutes = newDate.difference(oldDate).inMinutes;
+    _timerMinutes = newDate.difference(oldDate).inMinutes;
 
-    return timerMinutes;
+    return _timerMinutes;
   }
 
   Future<bool> _isReadyForNewRequest() async {
