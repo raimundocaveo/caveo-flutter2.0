@@ -46,6 +46,7 @@ class RoundedButton extends StatelessWidget {
   Widget buildContent(BuildContext context) {
     final textWidget = Text(
       label,
+      overflow: TextOverflow.ellipsis,
       style: textStyle ?? AppFonts.golosTextRegular(17, flatTextColor ?? AppColors.white),
     );
 
@@ -60,7 +61,9 @@ class RoundedButton extends StatelessWidget {
       children.add(const SizedBox(width: 16));
     }
 
-    children.add(textWidget);
+    children.add(
+      Flexible(child: textWidget),
+    );
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,

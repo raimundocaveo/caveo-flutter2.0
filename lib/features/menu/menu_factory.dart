@@ -5,6 +5,7 @@ import '../../api/routes/enterprise_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../api/routes/registration_routes.dart';
 import '../../api/routes/signature_routes.dart';
+import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/launch_url_provider.dart';
 import '../../support/utils/session_manager.dart';
 import '../profile/uses_cases/profile_use_case.dart';
@@ -28,12 +29,14 @@ class MenuFactory {
     final registrationRoutes = RegistrationRoutes();
 
     final launchUrlProvider = LaunchUrlProvider();
+    final remoteConfig = RemoteConfigProvider.instance;
     final getStepUseCase = GetStepUseCase(routes: registrationRoutes);
     final profileAccountUseCase = ProfileUseCase(routes: profileRoutes);
     final sendAgreementUserCase = SendAgreementUseCase(routes: profileRoutes);
     final getWhatsAppUrlUseCase = GetWhatsAppUrlUseCase(routes: profileRoutes);
 
     final viewModel = RegistrationStepsViewModel(
+      remoteConfig: remoteConfig,
       getStepUseCase: getStepUseCase,
       launchUrlProvider: launchUrlProvider,
       profileAccountUseCase: profileAccountUseCase,

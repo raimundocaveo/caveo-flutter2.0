@@ -3,6 +3,8 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/general_extensions.dart';
+import '../../../support/remote_config/remote_config_provider.dart';
+import '../../../support/remote_config/remote_config_values.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/launch_url_provider.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
@@ -26,6 +28,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   final _indicatorScrollController = AutoScrollController(axis: Axis.horizontal);
 
   RegistrationStepsViewModel({
+    required this.remoteConfig,
     required this.getStepUseCase,
     required this.launchUrlProvider,
     required this.profileAccountUseCase,
@@ -34,6 +37,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   });
 
   final GetStepUseCaseProtocol getStepUseCase;
+  final RemoteConfigProviderProtocol remoteConfig;
   final LaunchUrlProviderProtocol launchUrlProvider;
   final ProfileUseCaseProtocol profileAccountUseCase;
   final SendAgreementUseCaseProtocol sendAgreementUserCase;
@@ -65,6 +69,17 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   set lottieController(AnimationController controller) => _lottieController = controller;
+
+  @override
+  String get stepFourCustomButtonLabel {
+    return remoteConfig.getString(RemoteConfigValues.registerStepFourButtonLabel.valueKey);
+  }
+
+  @override
+  void didTapStepFourCustomButton() {
+    final link = remoteConfig.getString(RemoteConfigValues.registerStepFourButtonLink.valueKey);
+    goToExternalLink?.call(link);
+  }
 
   @override
   void showConfettiAnimation() {

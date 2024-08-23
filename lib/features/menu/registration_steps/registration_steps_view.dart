@@ -19,6 +19,7 @@ abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   bool get isLoading;
   bool get hasFinished;
   bool get hasNotViewedInformative;
+  String get stepFourCustomButtonLabel;
 
   List<StepRegistration> get steps;
 
@@ -30,6 +31,7 @@ abstract class RegistrationStepsViewModelProtocol extends ChangeNotifier {
   void verifyScheduling();
   void didTapMyWallet();
   void didTapConclude();
+  void didTapStepFourCustomButton();
 }
 
 class RegistrationStepsView extends StatelessWidget {
@@ -172,6 +174,8 @@ class RegistrationStepsView extends StatelessWidget {
                                 step: step,
                                 onTapEmitCertificate: viewModel.verifyScheduling,
                                 onTapMyWallet: viewModel.didTapMyWallet,
+                                stepFourCustomButtonLabel: viewModel.stepFourCustomButtonLabel,
+                                onTapStepFourCustomButton: viewModel.didTapStepFourCustomButton,
                               );
                             },
                           ),
