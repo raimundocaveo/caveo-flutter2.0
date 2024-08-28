@@ -15,11 +15,15 @@ class RegistrationPageView extends StatefulWidget {
     required this.step,
     required this.onTapEmitCertificate,
     required this.onTapMyWallet,
+    required this.stepFourCustomButtonLabel,
+    required this.onTapStepFourCustomButton,
   });
 
   final StepRegistration step;
   final VoidCallback onTapEmitCertificate;
   final VoidCallback onTapMyWallet;
+  final String stepFourCustomButtonLabel;
+  final VoidCallback onTapStepFourCustomButton;
 
   @override
   State<RegistrationPageView> createState() => _RegistrationPageViewState();
@@ -104,15 +108,29 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                       onPressed: widget.onTapEmitCertificate,
                     ),
                   ),
-                stepFour => Padding(
-                    padding: const EdgeInsets.only(top: 32),
-                    child: RoundedButton(
-                      label: l10n.registrationStepsSeeDocumentsWalletInputTitle,
-                      flatColor: AppColors.white15,
-                      flatTextColor: AppColors.white,
-                      onPressed: widget.onTapMyWallet,
-                      leftIcon: const Icon(Icons.article_outlined),
-                    ),
+                stepFour => Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 32),
+                        child: RoundedButton(
+                          label: l10n.registrationStepsSeeDocumentsWalletInputTitle,
+                          flatColor: AppColors.white15,
+                          flatTextColor: AppColors.white,
+                          onPressed: widget.onTapMyWallet,
+                          leftIcon: const Icon(Icons.article_outlined),
+                        ),
+                      ),
+                      Visibility(
+                        visible: widget.stepFourCustomButtonLabel.isNotEmpty,
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 20),
+                          child: RoundedButton(
+                            label: widget.stepFourCustomButtonLabel,
+                            onPressed: widget.onTapStepFourCustomButton,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 _ => const SizedBox.shrink(),
               },

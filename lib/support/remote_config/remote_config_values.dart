@@ -4,6 +4,14 @@ enum RemoteConfigValues {
   cancelInvoice(
     'mobile_cancel_invoice_enable',
     true,
+  ),
+  registerStepFourButtonLabel(
+    'mobile_register_step_four_button_label',
+    'Emitir Certificado Digital',
+  ),
+  registerStepFourButtonLink(
+    'mobile_register_step_four_button_link',
+    'https://wa.me/551135396735',
   );
 
   final String key;
