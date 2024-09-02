@@ -19,6 +19,12 @@ abstract class ServicesRoutesProtocol {
     Failure? failure,
     VoidCallback? onComplete,
   });
+  void deleteService({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  });
   void getServices({
     DateRange? dateRange,
     Success? success,
@@ -33,7 +39,8 @@ abstract class ServicesRoutesProtocol {
   });
   void getRecentService({Success? success, Failure? failure});
   void getAllServiceSeparatedByMonth({Success? success, Failure? failure});
-  void getTypeService({Success? success, Failure? failure, VoidCallback? onComplete});
+  void getTypeService(
+      {Success? success, Failure? failure, VoidCallback? onComplete});
   void getSuggestionDescription({
     Success? success,
     Failure? failure,
@@ -124,7 +131,8 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   }
 
   @override
-  void getTypeService({Success? success, Failure? failure, VoidCallback? onComplete}) {
+  void getTypeService(
+      {Success? success, Failure? failure, VoidCallback? onComplete}) {
     final endpoint = Endpoint(
       method: Method.get,
       version: 'v3',
@@ -184,14 +192,19 @@ class ServicesRoutes extends ServicesRoutesProtocol {
   }
 
   @override
-  void getSuggestionDescription({Success? success, Failure? failure, VoidCallback? onComplete}) {
+  void getSuggestionDescription(
+      {Success? success, Failure? failure, VoidCallback? onComplete}) {
     final endpoint = Endpoint(
       method: Method.get,
       version: 'v3',
       path: '/servico/sugestoes',
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure, onComplete: onComplete);
+    _provider.request(
+        endpoint: endpoint,
+        success: success,
+        failure: failure,
+        onComplete: onComplete);
   }
 
   @override
@@ -241,6 +254,27 @@ class ServicesRoutes extends ServicesRoutesProtocol {
       queryParameters: {'type': type},
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure, onComplete: onComplete);
+    _provider.request(
+        endpoint: endpoint,
+        success: success,
+        failure: failure,
+        onComplete: onComplete);
+  }
+
+  @override
+  void deleteService({
+    required Servico service,
+    Success? success,
+    Failure? failure,
+    VoidCallback? onComplete,
+  }) {
+    final endpoint = Endpoint(
+        method: Method.delete, version: 'v3', path: '/servico/${service.id}');
+
+    _provider.request(
+        endpoint: endpoint,
+        success: success,
+        failure: failure,
+        onComplete: onComplete);
   }
 }

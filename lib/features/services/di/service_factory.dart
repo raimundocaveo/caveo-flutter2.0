@@ -1,3 +1,4 @@
+import 'package:caveo/features/services/use_cases/delete_service_use_case.dart';
 import 'package:flutter/material.dart';
 
 import '../../../api/routes/services_routes.dart';
@@ -55,7 +56,8 @@ class ServiceFactory {
   static StatefulWidget serviceList() {
     final serviceRoutes = ServicesRoutes();
     final l10n = Localize.instance.l10n;
-    final getRecentServiceUseCase = GetRecentServiceUseCase(routes: serviceRoutes);
+    final getRecentServiceUseCase =
+        GetRecentServiceUseCase(routes: serviceRoutes);
 
     final getServicesUseCase = GetServiceByMonthUseCase(routes: serviceRoutes);
 
@@ -75,15 +77,19 @@ class ServiceFactory {
       getTypeServiceUseCase: getTypeServiceUseCase,
     );
 
-    return ServiceTypeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return ServiceTypeViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
   static StatefulWidget serviceDescription({required Servico service}) {
     final serviceRoutes = ServicesRoutes();
     final textEditingController = TextEditingController();
-    final getServiceDescriptionsUseCase = GetSuggestionsDescriptionUseCase(routes: serviceRoutes);
-    final createSuggestionDescriptionUseCase = CreateSuggetionDescriptionUseCase(routes: serviceRoutes);
-    final deleteSuggestionDescriptionsUseCase = DeleteSuggestionsDescriptionUseCase(routes: serviceRoutes);
+    final getServiceDescriptionsUseCase =
+        GetSuggestionsDescriptionUseCase(routes: serviceRoutes);
+    final createSuggestionDescriptionUseCase =
+        CreateSuggetionDescriptionUseCase(routes: serviceRoutes);
+    final deleteSuggestionDescriptionsUseCase =
+        DeleteSuggestionsDescriptionUseCase(routes: serviceRoutes);
     final viewModel = ServiceDescriptionViewModel(
       service: service,
       textEditingController: textEditingController,
@@ -92,10 +98,12 @@ class ServiceFactory {
       deleteSuggestionsDescriptionUseCase: deleteSuggestionDescriptionsUseCase,
     );
 
-    return ServiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return ServiceDescriptionViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget servicePrice({required EditableFormArgument<Servico> serviceArguments}) {
+  static StatefulWidget servicePrice(
+      {required EditableFormArgument<Servico> serviceArguments}) {
     final viewModel = ServicePriceViewModel(serviceArguments: serviceArguments);
     return ServicePriceViewController(viewModel: viewModel);
   }
@@ -115,8 +123,10 @@ class ServiceFactory {
     );
   }
 
-  static StatefulWidget serviceObservation(EditableFormArgument<Servico> serviceArguments) {
-    final viewModel = ServiceObservationViewModel(serviceArguments: serviceArguments);
+  static StatefulWidget serviceObservation(
+      EditableFormArgument<Servico> serviceArguments) {
+    final viewModel =
+        ServiceObservationViewModel(serviceArguments: serviceArguments);
     return ServiceObservationViewController(viewModel: viewModel);
   }
 
@@ -133,7 +143,8 @@ class ServiceFactory {
     return MonthlyServicesViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget selectColorMedicalDuty({required EditableFormArgument<Servico> service}) {
+  static StatefulWidget selectColorMedicalDuty(
+      {required EditableFormArgument<Servico> service}) {
     final l10n = Localize.instance.l10n;
 
     final viewModel = SelectColorMedicalDutyViewModel(
@@ -147,17 +158,19 @@ class ServiceFactory {
     );
   }
 
-  static StatefulWidget serviceReview({required EditableFormArgument<Servico> service}) {
+  static StatefulWidget serviceReview(
+      {required EditableFormArgument<Servico> service}) {
     final l10n = Localize.instance.l10n;
     final routes = ServicesRoutes();
     final createServiceUseCase = CreateServiceUseCase(routes: routes);
     final editServiceUseCase = EditServiceUseCase(routes: routes);
+    final deleteServiceUseCase = DeleteServiceUseCase(routes: routes);
     final viewModel = ServiceReviewViewModel(
-      l10n: l10n,
-      service: service,
-      createServiceUseCase: createServiceUseCase,
-      editServiceUseCase: editServiceUseCase,
-    );
+        l10n: l10n,
+        service: service,
+        createServiceUseCase: createServiceUseCase,
+        editServiceUseCase: editServiceUseCase,
+        deleteServiceUseCase: deleteServiceUseCase);
 
     return ServiceReviewViewController(viewModel: viewModel);
   }
@@ -170,12 +183,14 @@ class ServiceFactory {
 
   static StatefulWidget insurance({required Servico service}) {
     final serviceRoutes = ServicesRoutes();
-    final getSubtypeServiceUseCase = GetSubtypeServiceUseCase(routes: serviceRoutes);
+    final getSubtypeServiceUseCase =
+        GetSubtypeServiceUseCase(routes: serviceRoutes);
     final viewModel = InsuranceViewModel(
       service: service,
       getSubtypeServiceUseCase: getSubtypeServiceUseCase,
     );
 
-    return InsuranceViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return InsuranceViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

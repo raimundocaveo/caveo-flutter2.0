@@ -8,6 +8,7 @@ import '../../../shared/utils/date_format_utils.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../use_cases/create_service_use_case.dart';
+import '../use_cases/delete_service_use_case.dart';
 import '../use_cases/edit_service_use_case.dart';
 import 'service_review_view_controller.dart';
 
@@ -17,20 +18,26 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   final EditableFormArgument<Servico> service;
   final CreateServiceUseCaseProtocol createServiceUseCase;
   final EditServiceUseCaseProtocol editServiceUseCase;
+  final DeleteServiceUseCaseProtocol deleteServiceUseCase;
   final Servico _service;
 
   bool _editMode = false;
   bool _isLoading = false;
+  bool _isDeleteLoading = false;
 
   ServiceReviewViewModel({
     required this.service,
     required this.l10n,
     required this.createServiceUseCase,
     required this.editServiceUseCase,
+    required this.deleteServiceUseCase,
   }) : _service = service.value;
 
   @override
   bool get isLoading => _isLoading;
+
+  @override
+  bool get isDeleteLoading => _isDeleteLoading;
 
   @override
   bool get isEditable => service.isEditable;
@@ -81,7 +88,8 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   @override
   String get statusLabel {
     if (status == ServicoStatus.PREVISTO.name) return l10n.pending;
-    if (status == ServicoStatus.NAO_PRESTADO.name) return l10n.serviceNotRealizedLabel;
+    if (status == ServicoStatus.NAO_PRESTADO.name)
+      return l10n.serviceNotRealizedLabel;
     if (status == ServicoStatus.FATURAMENTO_SOLICITADO.name ||
         status == ServicoStatus.NAO_FATURADO.name ||
         status == ServicoStatus.FATURADO.name) {
@@ -137,15 +145,6 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
       serviceArguments: service,
       onColorSelected: _updateServiceColor,
     );
-  }
-
-  @override
-  void registerService() {
-    if (_editMode) {
-      _updateService();
-    } else {
-      _createService();
-    }
   }
 
   @override
@@ -210,6 +209,26 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
     _service.empresa = enterprise;
   }
 
+  @override
+  void deleteService() {
+    _setDeleteLoading(true);
+
+    deleteServiceUseCase.execute(
+      service: _service,
+      success: () {
+        EventTrigger.triggerEvent(
+          event: Event.excluiu_servico,
+          parameters: {'tipo_servico': _service.tipo?.description ?? ''},
+        );
+        onDeleteSuccess?.call();
+      },
+      failure: (error) {
+        onFailure?.call(error.description);
+      },
+      onComplete: () => _setDeleteLoading(false),
+    );
+  }
+
   void _updateService() {
     _setLoading(true);
     editServiceUseCase.execute(
@@ -228,8 +247,22 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
     );
   }
 
+  @override
+  void registerService() {
+    if (_editMode) {
+      _updateService();
+    } else {
+      _createService();
+    }
+  }
+
   void _setLoading(bool loadingStatus) {
     _isLoading = loadingStatus;
+    notifyListeners();
+  }
+
+  void _setDeleteLoading(bool loadingStatus) {
+    _isDeleteLoading = loadingStatus;
     notifyListeners();
   }
 }

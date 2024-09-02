@@ -22,6 +22,7 @@ abstract class ServiceReviewProtocol extends ServiceReviewViewModelProtocol {
   Empresa? enterprise;
 
   void Function()? onCreationSuccess;
+  void Function()? onDeleteSuccess;
   void Function(String error)? onFailure;
   void Function({
     required ServicoStatus status,
@@ -70,7 +71,16 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
     widget.viewModel.onCreationSuccess = () {
       Navigator.of(context).popUntil((route) {
         final routeName = route.settings.name;
-        return routeName == ServiceFactory.serviceListRoute || routeName == HomeFactory.route;
+        return routeName == ServiceFactory.serviceListRoute ||
+            routeName == HomeFactory.route;
+      });
+    };
+
+    widget.viewModel.onDeleteSuccess = () {
+      // we should go back two routes
+      Navigator.of(context).popUntil((route) {
+        final routeName = route.settings.name;
+        return routeName == ServiceFactory.serviceListRoute;
       });
     };
 

@@ -431,6 +431,7 @@
     }
   },
   "serviceEditInputTitle": "Editar serviço",
+  "serviceDeleteInputTitle": "Deletar serviço",
   "totalOfServicesLabel": "Total de serviços ({count})",
   "@totalOfServicesLabel": {
     "placeholders": {
@@ -498,6 +499,7 @@
   "myAccountCrmUfInputError": "Selecione \no estado",
   "continueButtonContinueInputTitle": "Continuar",
   "continueButtonRegisterInputTitle": "Registrar",
+  "deleteButtonInputTitle": "Deletar",
   "signInCancelInputTitle": " CANCELAR",
   "signInIGetItInputTitle": " OK",
   "signInRecoveryPasswordLabel": "Recuperar Senha",
