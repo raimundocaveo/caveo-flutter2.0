@@ -14,6 +14,7 @@ abstract class ServiceReviewViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isDeleteLoading;
   bool get isEditable;
+  bool get isDeletable;
   bool get editMode;
   bool get hasInvoice;
   String get date;
@@ -190,7 +191,7 @@ class ServiceReviewView extends StatelessWidget {
   }
 
   Widget get _deleteButton {
-    if (viewModel.hasInvoice || viewModel.editMode || !viewModel.isEditable) {
+    if (!viewModel.isDeletable) {
       return const SizedBox.shrink();
     }
 

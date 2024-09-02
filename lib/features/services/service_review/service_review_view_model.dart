@@ -43,6 +43,9 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
   bool get isEditable => service.isEditable;
 
   @override
+  bool get isDeletable => service.isEditable && !hasInvoice && !_editMode;
+
+  @override
   bool get editMode => _editMode;
 
   @override
