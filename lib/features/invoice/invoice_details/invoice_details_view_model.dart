@@ -1,12 +1,13 @@
-import 'package:flutter/src/widgets/scroll_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/invoice.dart';
-import '../../../shared/utils/date_format_utils.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/enums/invoice_status.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../../support/remote_config/remote_config_provider.dart';
+import '../../../support/remote_config/remote_config_values.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../components/invoice_expanded_item/invoice_expanded_item_view.dart';
@@ -26,6 +27,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   final Invoice invoice;
   final Localization l10n;
   final ScrollController _scrollController;
+  final RemoteConfigProviderProtocol remoteConfig;
   final CreateInvoiceUseCaseProtocol createInvoiceUseCase;
   final DeleteInvoiceUseCaseProtocol deleteInvoiceUseCase;
 
@@ -33,6 +35,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     required scrollController,
     required this.l10n,
     required this.invoice,
+    required this.remoteConfig,
     required this.deleteInvoiceUseCase,
     required this.createInvoiceUseCase,
   }) : _scrollController = scrollController;
@@ -65,7 +68,25 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   bool get isNotBillingStatus => invoice.status == InvoiceStatus.notBilled;
 
   @override
-  bool get isExpired => DateFormatUtils.month(invoice.issueDate!) != DateFormatUtils.month(DateTime.now().toString());
+  bool get cancelInvoiceVisible {
+    return remoteConfig.getBoolean(RemoteConfigValues.cancelInvoice.valueKey);
+  }
+
+  @override
+  bool get isExpired {
+    try {
+      final processedDate = invoice.processedAt;
+      if (processedDate == null) return true;
+
+      final date = DateTime.parse(processedDate);
+      final now = DateTime.now();
+
+      return date.month != now.month || date.year != now.year;
+    } on FormatException catch (e) {
+      debugPrint('Error converting date: $e');
+      return true;
+    }
+  }
 
   @override
   String get billingDate {
@@ -136,7 +157,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapCancelInvoice() {
-    if (isExpired) {
+    if (isExpired && isBillingStatus) {
       showModalExpiredInvoice?.call();
     } else {
       onTapCancelInvoice?.call();
@@ -146,7 +167,12 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapPdfFile() {
-    _downloadFile(invoice.pdfFile ?? '');
+    final pdfFile = invoice.pdfFile;
+    if (pdfFile == null || pdfFile.isEmpty) {
+      onFailureDownloadDocument?.call();
+      return;
+    }
+    _downloadFile(pdfFile);
   }
 
   @override
@@ -156,7 +182,12 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapXmlFile() {
-    _downloadFile(invoice.xmlFile ?? '');
+    final xmlFile = invoice.xmlFile;
+    if (xmlFile == null || xmlFile.isEmpty) {
+      onFailureDownloadDocument?.call();
+      return;
+    }
+    _downloadFile(xmlFile);
   }
 
   @override

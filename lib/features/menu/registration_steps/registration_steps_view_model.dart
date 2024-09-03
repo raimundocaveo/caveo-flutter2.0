@@ -3,6 +3,8 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/general_extensions.dart';
+import '../../../support/remote_config/remote_config_provider.dart';
+import '../../../support/remote_config/remote_config_values.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/launch_url_provider.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
@@ -15,6 +17,7 @@ import 'registration_steps_view_controller.dart';
 class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   bool _isLoading = true;
   bool _hasFinished = true;
+  bool _isFromSelectedCities = true;
 
   late Myself _profile;
 
@@ -25,6 +28,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   final _indicatorScrollController = AutoScrollController(axis: Axis.horizontal);
 
   RegistrationStepsViewModel({
+    required this.remoteConfig,
     required this.getStepUseCase,
     required this.launchUrlProvider,
     required this.profileAccountUseCase,
@@ -33,6 +37,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   });
 
   final GetStepUseCaseProtocol getStepUseCase;
+  final RemoteConfigProviderProtocol remoteConfig;
   final LaunchUrlProviderProtocol launchUrlProvider;
   final ProfileUseCaseProtocol profileAccountUseCase;
   final SendAgreementUseCaseProtocol sendAgreementUserCase;
@@ -64,6 +69,17 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   set lottieController(AnimationController controller) => _lottieController = controller;
+
+  @override
+  String get stepFourCustomButtonLabel {
+    return remoteConfig.getString(RemoteConfigValues.registerStepFourButtonLabel.valueKey);
+  }
+
+  @override
+  void didTapStepFourCustomButton() {
+    final link = remoteConfig.getString(RemoteConfigValues.registerStepFourButtonLink.valueKey);
+    goToExternalLink?.call(link);
+  }
 
   @override
   void showConfettiAnimation() {
@@ -100,6 +116,11 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   @override
   void didTapConclude() {
+    if (_isFromSelectedCities) {
+      goToHome?.call();
+      return;
+    }
+
     showAgreementDialog?.call();
   }
 
@@ -118,6 +139,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     profileAccountUseCase.execute(
       success: (profile) {
         _profile = profile;
+        _isFromSelectedCities = profile.isFromSaoPaulo ?? false;
         _getStepRegistration();
       },
       failure: (error) {
@@ -144,12 +166,25 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
         _changeLoadingStatus(false);
         _setStartIndicator();
+
+        _showAgreementDialogByCity();
       },
       failure: (error) {
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },
     );
+  }
+
+  void _showAgreementDialogByCity() {
+    if (hasNotViewedInformative == false) return;
+
+    const stepFour = 4;
+    final currentStep = steps.currentStepIndex ?? steps.lastStepIndex;
+
+    if (_isFromSelectedCities && currentStep >= stepFour) {
+      showSelectedCitiesAgreementDialog?.call();
+    }
   }
 
   void _setStartIndicator() {
@@ -164,7 +199,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
     sendAgreementUserCase.execute(
       date: DateTime.now().toString(),
       success: () {
-        goToHome?.call();
+        if (_isFromSelectedCities == false) goToHome?.call();
+
         _changeLoadingStatus(false);
       },
       failure: (error) {

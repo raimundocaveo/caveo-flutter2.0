@@ -79,4 +79,8 @@ extension StringFormatter on String {
 
     return '${date.day} DE ${date.shortMonthName.toUpperCase()} ${date.year}';
   }
+
+  int toInteger() {
+    return int.tryParse(this) ?? -1;
+  }
 }

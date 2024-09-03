@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import '../../features/nps/model/nps.dart';
 import '../../support/utils/constants.dart';
 import 'empresa_model.dart';
 import 'model.dart';
@@ -28,6 +29,8 @@ class Myself extends Model {
   bool? hasScheduling;
   String? viewedInformativeDate;
   BusinessProfile? businessProfile;
+  Nps? nps;
+  bool? isFromSaoPaulo;
 
   Myself({
     this.name,
@@ -41,6 +44,7 @@ class Myself extends Model {
     this.balanceOfTheMonthPdf,
     this.userDocument,
     this.urlPdfCadastralStatus,
+    this.isFromSaoPaulo,
   });
 
   Myself.fromJson(Map<String, dynamic> json) {
@@ -63,6 +67,8 @@ class Myself extends Model {
     businessProfile = BusinessProfile
         .values[json['businessProfile'].isEmpty ? Constants.defaultCompanyStatus : int.parse(json['businessProfile'])];
     enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
+    nps = json['nps'] != null ? Nps.fromMap(json['nps']) : null;
+    isFromSaoPaulo = json['isFromSaoPaulo'];
   }
 
   @override

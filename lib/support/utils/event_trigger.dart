@@ -1,4 +1,5 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_in_app_messaging/firebase_in_app_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 
@@ -75,7 +76,12 @@ enum Event {
   iniciou_agendamento_assinatura_digital,
   finalizou_agendamento_assinatura_digital,
   //Ajuda
-  clicou_em_tooltip
+  clicou_em_tooltip,
+  //NPS
+  visualizou_solicitacao_nps,
+  clicou_nao_avaliar_nps,
+  visualizou_formulario_nps,
+  enviou_resposta_nps,
 }
 
 class EventTrigger {
@@ -101,6 +107,7 @@ class EventTrigger {
 
       mixpanel.track(event.name, properties: parameters);
       await FirebaseAnalytics.instance.logEvent(name: event.name, parameters: parameters);
+      await FirebaseInAppMessaging.instance.triggerEvent(event.name);
     }
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/launch_url.dart';
 import '../../../support/components/default_dialog.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
@@ -21,9 +22,12 @@ abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProto
   VoidCallback? goToScheduling;
   VoidCallback? onFailureLaunchUrl;
   VoidCallback? showAgreementDialog;
+  VoidCallback? showSelectedCitiesAgreementDialog;
   VoidCallback? showHasScheduleDialog;
+
   void Function(String document)? goToMyWallet;
   void Function(String error)? onFailureRequest;
+  void Function(String link)? goToExternalLink;
 }
 
 class RegistrationStepsViewController extends StatefulWidget {
@@ -78,6 +82,10 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
       Navigator.pushNamed(context, WalletViewController.route, arguments: enterpriseId);
     };
 
+    widget.viewModel.goToExternalLink = (link) {
+      LaunchUrl.launchInBrowser(link);
+    };
+
     widget.viewModel.showHasScheduleDialog = () {
       showDialog(
         context: context,
@@ -106,6 +114,24 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
         },
         onTapCancelButton: () {
           Navigator.of(context).pop();
+          widget.viewModel.didTapSupport();
+        },
+      );
+    };
+
+    widget.viewModel.showSelectedCitiesAgreementDialog = () {
+      showDefaultBottomSheet(
+        height: 584,
+        title: l10n.alertStepsDocumentsLinkMessage,
+        message: l10n.alertSelectedCitiesDocumentsLinkDescription,
+        iconPath: Constants.imgNotificationPath,
+        confirmButtonLabel: l10n.alertIAgreeInputTitle,
+        cancelButtonLabel: l10n.alertMakeContactInputTitle,
+        onTapConfirmButton: () {
+          Navigator.of(context).pop();
+          widget.viewModel.didTapAgreeWarning();
+        },
+        onTapCancelButton: () {
           widget.viewModel.didTapSupport();
         },
       );

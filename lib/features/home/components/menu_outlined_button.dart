@@ -58,7 +58,8 @@ class MenuOutlinedButton extends StatelessWidget {
   }
 
   Widget _selectBadgeWidget() {
-    if (notifications == null) return const SizedBox.shrink();
+    final quantity = notifications;
+    if (quantity == null || quantity == 0) return const SizedBox.shrink();
 
     return Container(
       width: 24,
@@ -69,7 +70,7 @@ class MenuOutlinedButton extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          notifications.toString(),
+          quantity.toString(),
           style: AppFonts.golosTextMedium(14, AppColors.white),
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/components/dots_separator.dart';
@@ -9,7 +10,6 @@ import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
-import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
 
 abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
@@ -23,9 +23,10 @@ abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   String get statusName;
   Color get statusColor;
   Color get statusNameColor;
-  bool get isLoadingButton;
   bool get isPending;
   bool get isExpired;
+
+  Localization get l10n;
 
   void didTapPayTax();
   void didTapLetsbank();
@@ -35,16 +36,15 @@ abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   bool taxStatus(TaxStatus status);
 }
 
-class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends StatelessWidget {
-  final ViewModel viewModel;
+class TaxDetailsView extends StatelessWidget {
+  final TaxDetailsViewModelProtocol viewModel;
 
-  TaxDetailsView({super.key, required this.viewModel});
+  const TaxDetailsView({super.key, required this.viewModel});
 
-  final l10n = Localize.instance.l10n;
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
-      title: l10n.ticketCode,
+      title: viewModel.l10n.ticketCode,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -91,7 +91,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
               const SvgViewer(assetPath: Constants.icCoinValuePath, height: 24),
               const SizedBox(width: 8),
               Text(
-                l10n.value,
+                viewModel.l10n.value,
                 style: AppFonts.golosTextRegular(14, AppColors.grey),
               ),
               const Spacer(),
@@ -110,7 +110,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
               const SvgViewer(assetPath: Constants.icPaymentPath, height: 24),
               const SizedBox(width: 8),
               Text(
-                l10n.payment,
+                viewModel.l10n.payment,
                 style: AppFonts.golosTextRegular(14, AppColors.grey),
               ),
               const Spacer(),
@@ -136,7 +136,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
               const SvgViewer(assetPath: Constants.icIssuerPath, height: 24),
               const SizedBox(width: 8),
               Text(
-                l10n.issuer,
+                viewModel.l10n.issuer,
                 style: AppFonts.golosTextRegular(14, AppColors.grey),
               ),
               const Spacer(),
@@ -155,7 +155,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
               const SvgViewer(assetPath: Constants.icCalendarPath, height: 24),
               const SizedBox(width: 8),
               Text(
-                l10n.dueDate,
+                viewModel.l10n.dueDate,
                 style: AppFonts.golosTextRegular(14, AppColors.grey),
               ),
               const Spacer(),
@@ -182,7 +182,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
         ),
         onPressed: viewModel.didTapLetsbank,
         child: Text(
-          l10n.taxPayLetsbankLabel,
+          viewModel.l10n.taxPayLetsbankLabel,
           style: AppFonts.golosTextMedium(16, AppColors.white),
         ),
       ),
@@ -199,7 +199,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
         ),
         onPressed: viewModel.didTapPayTax,
         child: Text(
-          l10n.taxConfirmPaymentLabel,
+          viewModel.l10n.taxConfirmPaymentLabel,
           style: AppFonts.golosTextMedium(16, AppColors.green),
         ),
       ),
@@ -214,7 +214,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
         TextButton(
           onPressed: viewModel.didTapGenerateBillTicket,
           child: Text(
-            l10n.taxDownloadLabel,
+            viewModel.l10n.taxDownloadLabel,
             style: AppFonts.golosTextMedium(16, AppColors.green),
           ),
         )
@@ -232,7 +232,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
               const SvgViewer(assetPath: Constants.icCodePaymentPath),
               const SizedBox(width: 8),
               Text(
-                l10n.ticketCode,
+                viewModel.l10n.ticketCode,
                 style: AppFonts.golosTextRegular(14, AppColors.grey),
               ),
             ],
@@ -265,7 +265,7 @@ class TaxDetailsView<ViewModel extends TaxDetailsViewModelProtocol> extends Stat
         ),
         onPressed: viewModel.reissue ? null : viewModel.didTapReissueBillTicket,
         child: Text(
-          viewModel.reissue ? l10n.secondTicketSolicited : l10n.requestNewTicket,
+          viewModel.reissue ? viewModel.l10n.secondTicketSolicited : viewModel.l10n.requestNewTicket,
           style: AppFonts.golosTextRegular(16, AppColors.white),
         ),
       ),
