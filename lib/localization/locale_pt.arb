@@ -557,7 +557,7 @@
   "registerCompanyAddressTitle": "Endereço",
   "invoiceDetailsConfirmBillingLabel": "Criar Nota Fiscal",
   "invoiceDetailsQuestionAboutCancellationLabel": "Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em contato com o nosso suporte.",
-  "alertInvoiceDetailsFailureDownloadDocumentMessage": "Nota fiscal criada com sucesso",
+  "alertInvoiceDetailsFailureDownloadDocumentMessage": "Não foi possível baixar documento",
   "invoiceDetailsConfirmInputTitle": "Confirmar",
   "invoiceDetailsAttentionLabel": "Atenção",
   "invoiceDetailsCancellationDaysLabel": "Cancelamentos de notas fiscais só podem ser solicitados até o último dia do mês de sua emissão.",
