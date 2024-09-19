@@ -14,6 +14,8 @@ extension StateBottomSheetExtension on State {
     double buttonFontSize = 14,
     double descriptionFontSize = 14,
     double titleFontSize = 18,
+    double actionSpacingTop = 0,
+    double actionSpacingBottom = 0,
     String? iconPath,
     String? message,
     String? confirmButtonLabel,
@@ -48,6 +50,8 @@ extension StateBottomSheetExtension on State {
           onTapCancelButton: onTapCancelButton,
           onTapConfirmButton: onTapConfirmButton,
           title: title,
+          actionSpacingTop: actionSpacingTop,
+          actionSpacingBottom: actionSpacingBottom,
         );
       },
     );

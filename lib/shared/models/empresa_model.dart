@@ -7,6 +7,7 @@ class Empresa extends Pessoa {
   String? opening;
   bool? hasBank;
   bool? isProducing;
+  String? digitalCertificateDeadline;
 
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
@@ -32,6 +33,7 @@ class Empresa extends Pessoa {
     enterpriseDocument = json['enterpriseDocument'];
     opening = json['opening'];
     isProducing = json['isProducing'];
+    digitalCertificateDeadline = json['digitalCertificateDeadline'];
   }
 
   @override
@@ -59,6 +61,7 @@ class Empresa extends Pessoa {
       'natureza_operacao': 1,
       'enterpriseDocument': enterpriseDocument,
       'opening': opening,
+      'digitalCertificateDeadline': digitalCertificateDeadline,
     };
   }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
@@ -39,6 +40,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onCompanyIsNotReady;
   void Function()? goToSheduling;
   void Function(Myself? profile)? showDocumentCollector;
+  void Function()? onDigitalCertificateExpiring;
+  void Function()? onDigitalCertificateExpired;
 
   void Function()? showStatusCompany;
   void Function(NpsArguments npsArguments)? showNps;
@@ -59,6 +62,8 @@ class HomeViewController extends StatefulWidget {
 }
 
 class _HomeViewControllerState extends State<HomeViewController> {
+  final l10n = Localize.instance.l10n;
+
   @override
   void initState() {
     super.initState();
@@ -189,6 +194,66 @@ class _HomeViewControllerState extends State<HomeViewController> {
         onTapCancelButton: Navigator.of(context).pop,
       );
     };
+
+    widget.viewModel.onDigitalCertificateExpiring = () {
+      showDefaultBottomSheet(
+        iconPath: Constants.icAttention,
+        title: l10n.alertAttentionTitle,
+        message: l10n.homeViewDigitalCertificateMessage,
+        confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        onTapConfirmButton: _onTapIssueDigitalCertificate,
+        height: 425,
+        actionSpacingTop: 8,
+        actionSpacingBottom: 16
+      );
+    };
+
+    widget.viewModel.onDigitalCertificateExpired = () {
+      showDefaultBottomSheet(
+        iconPath: Constants.icAttention,
+        title: l10n.alertAttentionTitle,
+        message: l10n.homeViewDigitalCertificateExpiredMessage,
+        confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        onTapConfirmButton: _onTapIssueDigitalCertificate,
+        height: 425,
+        actionSpacingTop: 8,
+        actionSpacingBottom: 16
+      );
+    };
+  }
+
+  Future<void> _onTapIssueDigitalCertificate() async {
+    const whatsappUrl = 'https://wa.me/${Constants.whatsappNumber}';
+
+    final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
+
+    await EventTrigger.triggerEvent(event: Event.clicou_em_emitir_certificado_digital);
+
+    if(!mounted) {
+      return;
+    }
+
+    if (!canLaunchWhatsapp) {
+      Navigator.of(context).pop();
+
+      showDefaultBottomSheet(
+          title: l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: l10n.alertTryAgainLaterTitle,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
+        );
+
+      return;
+    } 
+
+    Navigator.of(context).pop();
+
+    await launchUrl(Uri.parse(whatsappUrl));
   }
 
   void _initializeFirebaseMessaging() {

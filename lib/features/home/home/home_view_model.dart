@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
@@ -8,6 +9,7 @@ import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
@@ -228,6 +230,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     if (_verifyStatusCompany()) return;
     if (_verifyScheduling()) return;
     if (verifyNextNps()) return;
+
+    _verifyCompanyDigitalCertificate();
   }
 
   @override
@@ -260,6 +264,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   void didTapInvoices() {
     _verifyCompanyIsReady();
+  }
+  
+  void verifyCompanyDigitalCertificate() {
+    _verifyCompanyDigitalCertificate();
   }
 
   @override
@@ -395,5 +403,29 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     } else {
       onCompanyIsNotReady?.call();
     }
+  }
+
+  void _verifyCompanyDigitalCertificate() {
+    final digitalCertificateDeadline = _profile?.enterprises?.first.digitalCertificateDeadline;
+
+    final date = DateTime.parse(digitalCertificateDeadline!);
+    final difference = date.difference(DateTime.now()).inDays;
+
+    final isExpired = difference < 0;
+    final isExpiring = difference <= 30 && difference >= 0;
+
+    if(digitalCertificateDeadline.isNullOrEmpty()) {
+      return;
+    }
+    
+    if (isExpiring) {
+      onDigitalCertificateExpiring?.call();
+    }
+
+    if (isExpired) {
+      onDigitalCertificateExpired?.call();
+    }    
+
+    notifyListeners();
   }
 }

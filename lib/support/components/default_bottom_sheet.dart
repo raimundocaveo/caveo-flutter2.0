@@ -21,6 +21,8 @@ class DefaultBottomSheet extends StatelessWidget {
   final double buttonFontSize;
   final double descriptionFontSize;
   final double titleFontSize;
+  final double actionSpacingTop;
+  final double actionSpacingBottom;
 
   final void Function()? onTapConfirmButton;
   final void Function()? onTapCancelButton;
@@ -40,6 +42,8 @@ class DefaultBottomSheet extends StatelessWidget {
     required this.titleFontSize,
     required this.title,
     required this.hasDeleteButton,
+    required this.actionSpacingTop,
+    required this.actionSpacingBottom,
   });
 
   @override
@@ -74,9 +78,10 @@ class DefaultBottomSheet extends StatelessWidget {
                       ),
                     ),
                     _messageText,
+                    SizedBox(height: actionSpacingTop),
                     _mainButton(l10n),
                     _cancelButton(l10n),
-                    const SizedBox(height: 24),
+                    SizedBox(height: 24 + actionSpacingBottom),
                   ],
                 ),
               ),
