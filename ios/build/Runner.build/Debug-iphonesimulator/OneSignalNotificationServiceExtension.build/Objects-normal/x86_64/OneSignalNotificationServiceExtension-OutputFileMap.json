@@ -1,0 +1,18 @@
+{
+  "" : {
+    "diagnostics" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/OneSignalNotificationServiceExtension-master.dia",
+    "emit-module-dependencies" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/OneSignalNotificationServiceExtension-master-emit-module.d",
+    "emit-module-diagnostics" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/OneSignalNotificationServiceExtension-master-emit-module.dia",
+    "swift-dependencies" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/OneSignalNotificationServiceExtension-master.swiftdeps"
+  },
+  "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/OneSignalNotificationServiceExtension/NotificationService.swift" : {
+    "const-values" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/NotificationService.swiftconstvalues",
+    "dependencies" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/NotificationService.d",
+    "diagnostics" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/NotificationService.dia",
+    "index-unit-output-path" : "/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/NotificationService.o",
+    "llvm-bc" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/NotificationService.bc",
+    "object" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/NotificationService.o",
+    "swift-dependencies" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/NotificationService.swiftdeps",
+    "swiftmodule" : "/Users/josefelbez/Documents/projects/client/mobile/caveo-flutter/ios/build/Runner.build/Debug-iphonesimulator/OneSignalNotificationServiceExtension.build/Objects-normal/x86_64/NotificationService~partial.swiftmodule"
+  }
+}
