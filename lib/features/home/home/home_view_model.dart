@@ -1,5 +1,4 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
@@ -412,7 +411,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     final difference = date.difference(DateTime.now()).inDays;
 
     final isExpired = difference < 0;
-    final isExpiring = difference <= 30 && difference >= 0;
+    final isExpiring = difference <= 30 && difference > 0;
 
     if(digitalCertificateDeadline.isNullOrEmpty()) {
       return;

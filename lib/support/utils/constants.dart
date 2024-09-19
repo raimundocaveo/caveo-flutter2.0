@@ -186,7 +186,6 @@ class Constants {
   static const String icService12Hours = '$_svgImagesPath/ic_12_hours.svg';
   static const String icService16Hours = '$_svgImagesPath/ic_16_hours.svg';
   static const String icService24Hours = '$_svgImagesPath/ic_24_hours.svg';
-  static const String icAttention = '$_svgImagesPath/ic_attention.svg';
   static const String imgPendingInvoice = '$_imagesPath/png/img_pending_invoice.png';
 
   static const String imgDocumentsSent = '$_pngImagesPath/img_documents_sent.png';
@@ -258,6 +257,6 @@ class Constants {
   static const String sentenceKey = 'sentence';
   static const String decoratedKey = 'decorated';
 
-  // Whatsapp Number
-  static const String whatsappNumber = '551135396735';
+  // Whatsapp 
+  static const String whatsappDigigitalCertificateIssuer = '551135396735';
 }

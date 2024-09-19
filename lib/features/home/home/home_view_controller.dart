@@ -197,7 +197,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onDigitalCertificateExpiring = () {
       showDefaultBottomSheet(
-        iconPath: Constants.icAttention,
+        iconPath: Constants.icWarning,
         title: l10n.alertAttentionTitle,
         message: l10n.homeViewDigitalCertificateMessage,
         confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
@@ -212,7 +212,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
-        iconPath: Constants.icAttention,
+        iconPath: Constants.icWarning,
         title: l10n.alertAttentionTitle,
         message: l10n.homeViewDigitalCertificateExpiredMessage,
         confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
@@ -227,7 +227,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
   }
 
   Future<void> _onTapIssueDigitalCertificate() async {
-    const whatsappUrl = 'https://wa.me/${Constants.whatsappNumber}';
+    const whatsappUrl = 'https://wa.me/${Constants.whatsappDigigitalCertificateIssuer}';
 
     final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
 

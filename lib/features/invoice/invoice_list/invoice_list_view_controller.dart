@@ -110,7 +110,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
 
      widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
-        iconPath: Constants.icAttention,
+        iconPath: Constants.icWarning,
         title: l10n.alertAttentionTitle,
         message: l10n.homeViewDigitalCertificateExpiredMessage,
         confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
@@ -125,7 +125,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
   }
 
   Future<void> _onTapIssueDigitalCertificate() async {
-    const whatsappUrl = 'https://wa.me/${Constants.whatsappNumber}';
+    const whatsappUrl = 'https://wa.me/${Constants.whatsappDigigitalCertificateIssuer}';
 
     final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
 
