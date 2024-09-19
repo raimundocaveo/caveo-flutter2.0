@@ -12,7 +12,9 @@ import 'components/service_review_item.dart';
 
 abstract class ServiceReviewViewModelProtocol with ChangeNotifier {
   bool get isLoading;
+  bool get isDeleteLoading;
   bool get isEditable;
+  bool get isDeletable;
   bool get editMode;
   bool get hasInvoice;
   String get date;
@@ -37,6 +39,7 @@ abstract class ServiceReviewViewModelProtocol with ChangeNotifier {
   void didTapChangeColor();
   void enableEditMode();
   void registerService();
+  void deleteService();
 }
 
 class ServiceReviewView extends StatelessWidget {
@@ -57,6 +60,8 @@ class ServiceReviewView extends StatelessWidget {
               _statusButtons,
               const SizedBox(height: 8),
               _confirmButton,
+              const SizedBox(height: 8),
+              _deleteButton,
             ],
           ),
           body: Padding(
@@ -185,8 +190,26 @@ class ServiceReviewView extends StatelessWidget {
     );
   }
 
+  Widget get _deleteButton {
+    if (!viewModel.isDeletable) {
+      return const SizedBox.shrink();
+    }
+
+    return RoundedButton(
+      loading: viewModel.isDeleteLoading,
+      label: viewModel.l10n.serviceDeleteInputTitle,
+      flatColor: AppColors.lightRed,
+      flatBorderColor: AppColors.lightRed,
+      flatTextColor: AppColors.white,
+      onPressed: viewModel.deleteService,
+    );
+  }
+
   Widget get _statusButtons {
-    if (viewModel.status != ServicoStatus.PREVISTO.name) return const SizedBox.shrink();
+    if (viewModel.status != ServicoStatus.PREVISTO.name) {
+      return const SizedBox.shrink();
+    }
+
     final l10n = viewModel.l10n;
     return Row(
       children: [
