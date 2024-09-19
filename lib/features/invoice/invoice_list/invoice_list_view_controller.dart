@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../models/date_range.dart';
 import '../../../models/invoice.dart';
 import '../../../shared/screens/forms/fatura/faturar_form.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../invoice_factory.dart';
 import 'invoice_list_view.dart';
@@ -17,6 +19,7 @@ abstract class InvoiceListProtocol extends InvoiceListViewModelProtocol {
   void Function(String error)? onFailure;
   void Function(String error)? onFailureGetMonthlyInvoices;
   void Function(DateRange dateRange)? onTapInvoiceItem;
+  void Function()? onDigitalCertificateExpired;
 }
 
 class InvoiceListViewControlle<ViewModel extends InvoiceListProtocol> extends StatefulWidget {
@@ -29,6 +32,8 @@ class InvoiceListViewControlle<ViewModel extends InvoiceListProtocol> extends St
 }
 
 class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
+  final l10n = Localize.instance.l10n;
+
   @override
   void initState() {
     super.initState();
@@ -102,5 +107,51 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
         onTapConfirmButton: widget.viewModel.didTapActivation,
       );
     };
+
+     widget.viewModel.onDigitalCertificateExpired = () {
+      showDefaultBottomSheet(
+        iconPath: Constants.icAttention,
+        title: l10n.alertAttentionTitle,
+        message: l10n.homeViewDigitalCertificateExpiredMessage,
+        confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        onTapConfirmButton: _onTapIssueDigitalCertificate,
+        height: 425,
+        actionSpacingTop: 8,
+        actionSpacingBottom: 16
+      );
+    };
   }
+
+  Future<void> _onTapIssueDigitalCertificate() async {
+    const whatsappUrl = 'https://wa.me/${Constants.whatsappNumber}';
+
+    final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
+
+    await EventTrigger.triggerEvent(event: Event.clicou_em_emitir_certificado_digital);
+
+    if(!mounted) {
+      return;
+    }
+
+    if (!canLaunchWhatsapp) {
+      Navigator.of(context).pop();
+
+      showDefaultBottomSheet(
+          title: l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: l10n.alertTryAgainLaterTitle,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
+        );
+
+      return;
+    } 
+
+    Navigator.of(context).pop();
+
+    await launchUrl(Uri.parse(whatsappUrl));
+  }
+
 }

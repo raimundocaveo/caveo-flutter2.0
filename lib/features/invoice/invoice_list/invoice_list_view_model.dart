@@ -2,6 +2,7 @@ import '../../../models/date_range.dart';
 import '../../../models/invoice.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
+import '../../../support/extensions/string_validations.dart';
 import '../../menu/use_cases/stop_billing_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../components/invoice_item_view_model.dart';
@@ -140,12 +141,32 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   }
 
   void _verifyBilling() {
-    final isBilling = _profile?.enterprises?.first.isProducing ?? true;
+    final isBilling = _profile?.enterprises?.first.isProducing ?? true;   
+    final isDigitalCertificateValid = _verifyDigitalCertificateValid();
 
-    if (isBilling) {
-      onTapRegisterInvoice?.call();
-    } else {
-      showActivationModal?.call();
+    if (!isBilling) {
+      return showActivationModal?.call();
+    } 
+
+    if (!isDigitalCertificateValid) {
+      return onDigitalCertificateExpired?.call();
     }
+    
+    onTapRegisterInvoice?.call();
+  }
+
+  bool _verifyDigitalCertificateValid() {
+    final digitalCertificateDeadline = _profile?.enterprises?.first.digitalCertificateDeadline;
+
+    // as we have a lot of users that don't have a digital certificate, we need to check if it's null,
+    // if it's null, we can return true, because it's not expired
+    if(digitalCertificateDeadline.isNullOrEmpty()){ 
+      return true;
+    }
+
+    final date = DateTime.parse(digitalCertificateDeadline!);
+    final difference = date.difference(DateTime.now()).inDays;
+
+    return difference > 0;
   }
 }
