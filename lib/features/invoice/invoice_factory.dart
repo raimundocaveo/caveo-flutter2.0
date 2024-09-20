@@ -130,11 +130,14 @@ class InvoiceFactory {
 
   static StatefulWidget invoiceDetails({required Invoice invoice}) {
     final l10n = Localize.instance.l10n;
+    final profileRoutes = ProfileRoutes();
+    final profileUseCase = ProfileUseCase(routes: profileRoutes);
     final invoiceRoutes = InvoicesRoutes();
     final scrollController = ScrollController();
     final remoteConfig = RemoteConfigProvider.instance;
     final createInvoiceUseCase = CreateInvoiceUseCase(routes: invoiceRoutes);
     final deleteInvoiceUseCase = DeleteInvoiceUseCase(routes: invoiceRoutes);
+    
     final viewModel = InvoiceDetailsViewModel(
       l10n: l10n,
       invoice: invoice,
@@ -142,6 +145,7 @@ class InvoiceFactory {
       scrollController: scrollController,
       deleteInvoiceUseCase: deleteInvoiceUseCase,
       createInvoiceUseCase: createInvoiceUseCase,
+      profileUseCase: profileUseCase,
     );
 
     return InvoiceDetailsViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
