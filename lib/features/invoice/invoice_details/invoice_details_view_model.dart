@@ -204,7 +204,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
         final digitalCertificateDeadline = profile.enterprises?.first.digitalCertificateDeadline;
         final digitalCertificateStatus = validateDigitalCertificateUseCase.getDigitalCertificateStatus(digitalCertificateDeadline);
 
-        if (digitalCertificateStatus == CertificateStatus.expired) {
+        if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
           return onDigitalCertificateExpired?.call();
         }
 

@@ -412,11 +412,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
     final digitalCertificateStatus = validateDigitalCertificateUseCase.getDigitalCertificateStatus(digitalCertificateDeadline);
     
-    if (digitalCertificateStatus == CertificateStatus.expired) {
+    if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
       onDigitalCertificateExpired?.call();
     }
 
-    if (digitalCertificateStatus == CertificateStatus.expiring) {
+    if (digitalCertificateStatus == DigitalCertificateStatus.expiring) {
       onDigitalCertificateExpiring?.call();
     } 
 

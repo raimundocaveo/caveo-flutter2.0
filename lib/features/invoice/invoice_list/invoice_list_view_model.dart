@@ -153,7 +153,7 @@ class InvoiceListViewModel extends InvoiceListProtocol {
       return showActivationModal?.call();
     } 
 
-    if (digitalCertificateStatus == CertificateStatus.expired) {
+    if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
       return onDigitalCertificateExpired?.call();
     }
     

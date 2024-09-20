@@ -1,4 +1,4 @@
-enum CertificateStatus {
+enum DigitalCertificateStatus {
   notFound,
   expired,
   expiring,
