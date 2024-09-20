@@ -8,7 +8,6 @@ import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
-import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
@@ -18,6 +17,8 @@ import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
 import '../../billing_chart/models/bar_chart_billing.dart';
 import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
+import '../../digital_certificate/models/digital_certificate_models.dart';
+import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import 'home_view_controller.dart';
@@ -42,6 +43,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   final BarCharttUseCaseProtocol barChartUseCase;
   final ProfileUseCaseProtocol profileAccountUseCase;
   final BillingChartUseCaseProtocol billingChartUseCase;
+  final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
 
   HomeViewModel({
     required this.l10n,
@@ -49,6 +51,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     required this.barChartUseCase,
     required this.billingChartUseCase,
     required this.profileAccountUseCase,
+    required this.validateDigitalCertificateUseCase,
   });
 
   @override
@@ -407,23 +410,15 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void _verifyCompanyDigitalCertificate() {
     final digitalCertificateDeadline = _profile?.enterprises?.first.digitalCertificateDeadline;
 
-    final date = DateTime.parse(digitalCertificateDeadline!);
-    final difference = date.difference(DateTime.now()).inDays;
-
-    final isExpired = difference < 0;
-    final isExpiring = difference <= 30 && difference > 0;
-
-    if(digitalCertificateDeadline.isNullOrEmpty()) {
-      return;
-    }
+    final digitalCertificateStatus = validateDigitalCertificateUseCase.getDigitalCertificateStatus(digitalCertificateDeadline);
     
-    if (isExpiring) {
-      onDigitalCertificateExpiring?.call();
+    if (digitalCertificateStatus == CertificateStatus.expired) {
+      onDigitalCertificateExpired?.call();
     }
 
-    if (isExpired) {
-      onDigitalCertificateExpired?.call();
-    }    
+    if (digitalCertificateStatus == CertificateStatus.expiring) {
+      onDigitalCertificateExpiring?.call();
+    } 
 
     notifyListeners();
   }

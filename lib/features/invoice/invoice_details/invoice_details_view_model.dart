@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/invoice.dart';
-import '../../../shared/models/myself_model.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/enums/invoice_status.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
-import '../../../support/extensions/string_validations.dart';
 import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../digital_certificate/models/digital_certificate_models.dart';
+import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../components/invoice_expanded_item/invoice_expanded_item_view.dart';
 import '../components/invoice_expanded_item/invoice_expanded_item_view_model.dart';
@@ -26,7 +26,6 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   double _opacity = 1.0;
   bool _isLoadingButton = false;
   bool _isDuplicate = false;
-  Myself? _profile;
 
   final Invoice invoice;
   final Localization l10n;
@@ -35,6 +34,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   final CreateInvoiceUseCaseProtocol createInvoiceUseCase;
   final DeleteInvoiceUseCaseProtocol deleteInvoiceUseCase;
   final ProfileUseCaseProtocol profileUseCase;
+  final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
 
   InvoiceDetailsViewModel({
     required scrollController,
@@ -44,6 +44,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     required this.deleteInvoiceUseCase,
     required this.createInvoiceUseCase,
     required this.profileUseCase,
+    required this.validateDigitalCertificateUseCase,
   }) : _scrollController = scrollController;
 
   @override
@@ -200,7 +201,13 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   void didTapDuplicateInvoice() {
     profileUseCase.execute(
       success: (profile) {
-        _profile = profile;
+        final digitalCertificateDeadline = profile.enterprises?.first.digitalCertificateDeadline;
+        final digitalCertificateStatus = validateDigitalCertificateUseCase.getDigitalCertificateStatus(digitalCertificateDeadline);
+
+        if (digitalCertificateStatus == CertificateStatus.expired) {
+          return onDigitalCertificateExpired?.call();
+        }
+
         duplicateInvoice();
       },
       failure: (error) {
@@ -210,32 +217,11 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   }
 
   void duplicateInvoice() {
-    final isDigitalCertificateValid = _verifyDigitalCertificateValid();
-
-    if (!isDigitalCertificateValid) {
-      return onDigitalCertificateExpired?.call();
-    }
-
     _isDuplicate = !_isDuplicate;
     invoice.services = [];
     invoice.expectedDate = DateTime.now().toIso8601String();
     invoice.issueDate = DateTime.now().toIso8601String();
     notifyListeners();
-  }
-
-  bool _verifyDigitalCertificateValid() {
-    final digitalCertificateDeadline = _profile?.enterprises?.first.digitalCertificateDeadline;
-
-    // as we have a lot of users that don't have a digital certificate, we need to check if it's null,
-    // if it's null, we can return true, because it's not expired
-    if(digitalCertificateDeadline.isNullOrEmpty()){ 
-      return true;
-    }
-
-    final date = DateTime.parse(digitalCertificateDeadline!);
-    final difference = date.difference(DateTime.now()).inDays;
-
-    return difference > 0;
   }
 
   @override

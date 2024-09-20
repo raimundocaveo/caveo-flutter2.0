@@ -6,6 +6,7 @@ import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import '../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../billing_chart/uses_case/billing_chart_use_case.dart';
+import '../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import 'home/home_view_controller.dart';
 import 'home/home_view_model.dart';
@@ -21,12 +22,15 @@ class HomeFactory {
     final profileAccountUseCase = ProfileUseCase(routes: routes);
     final barChartUseCase = BarChartUseCase(routes: billingChartRoutes);
     final billingChartUseCase = BillingChartUseCase(routes: billingChartRoutes);
+    final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase();
+
     final viewModel = HomeViewModel(
       l10n: l10n,
       pageController: pageController,
       barChartUseCase: barChartUseCase,
       billingChartUseCase: billingChartUseCase,
       profileAccountUseCase: profileAccountUseCase,
+      validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
     );
 
     return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);

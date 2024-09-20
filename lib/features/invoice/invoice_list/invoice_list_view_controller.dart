@@ -110,7 +110,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
 
      widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
-        iconPath: Constants.icWarning,
+        iconPath: Constants.icAttention,
         title: l10n.alertAttentionTitle,
         message: l10n.homeViewDigitalCertificateExpiredMessage,
         confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,

@@ -14,6 +14,7 @@ import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import '../client_flow/use_cases/update_client_use_case.dart';
+import '../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../menu/use_cases/stop_billing_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import 'billing_date/invoice_date_view_controller.dart';
@@ -68,12 +69,14 @@ class InvoiceFactory {
     final getInvoicesUseCase = GetInvoicesByMonthUseCase(routes: invoiceRoutes);
     final stopBillingUseCase = StopBillingUserUseCase(routes: enterpriseRoutes);
     final getRecentInvoicesUseCase = GetRecentInvoicesUseCase(routes: invoiceRoutes);
+    final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase();
 
     final viewModel = InvoiceListViewModel(
       invoiceByMonthUseCase: getInvoicesUseCase,
       stopBillingUseCase: stopBillingUseCase,
       profileUserCase: profileUseCase,
       getRecentInvoicesUseCase: getRecentInvoicesUseCase,
+      validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
     );
 
     final key = kDebugMode ? UniqueKey() : null;
@@ -137,6 +140,7 @@ class InvoiceFactory {
     final remoteConfig = RemoteConfigProvider.instance;
     final createInvoiceUseCase = CreateInvoiceUseCase(routes: invoiceRoutes);
     final deleteInvoiceUseCase = DeleteInvoiceUseCase(routes: invoiceRoutes);
+    final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase();
     
     final viewModel = InvoiceDetailsViewModel(
       l10n: l10n,
@@ -146,6 +150,7 @@ class InvoiceFactory {
       deleteInvoiceUseCase: deleteInvoiceUseCase,
       createInvoiceUseCase: createInvoiceUseCase,
       profileUseCase: profileUseCase,
+      validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
     );
 
     return InvoiceDetailsViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
