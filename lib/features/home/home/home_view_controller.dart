@@ -197,7 +197,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onDigitalCertificateExpiring = () {
       showDefaultBottomSheet(
-        iconPath: Constants.icWarning,
+        iconPath: Constants.icCalendar3d,
         title: l10n.alertAttentionTitle,
         message: l10n.homeViewDigitalCertificateMessage,
         confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
@@ -212,8 +212,8 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
-        iconPath: Constants.icWarning,
-        title: l10n.alertAttentionTitle,
+        iconPath: Constants.icAttention,
+        title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
         message: l10n.homeViewDigitalCertificateExpiredMessage,
         confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
         buttonFontSize: 16,
