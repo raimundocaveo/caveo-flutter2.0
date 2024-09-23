@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../models/editable_form_arguments.dart';
 import '../../../models/invoice.dart';
@@ -23,6 +24,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void Function(String error)? onFailureCreateInvoice;
   void Function(String error)? onFailureCancelInvoice;
   void Function()? onFailureDownloadDocument;
+  void Function()? onDigitalCertificateExpired;
 
   void createInvoice();
   void deleteInvoice();
@@ -41,6 +43,8 @@ class InvoiceDetailsViewController extends StatefulWidget {
 }
 
 class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewController> {
+  final l10n = Localize.instance.l10n;
+
   @override
   void initState() {
     super.initState();
@@ -145,5 +149,50 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
         ToastAlerts.failureMessage(message: l10n.alertInvoiceDetailsFailureDownloadDocumentMessage),
       );
     };
+
+    widget.viewModel.onDigitalCertificateExpired = () {
+      showDefaultBottomSheet(
+        iconPath: Constants.icAttention,
+        title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
+        message: l10n.homeViewDigitalCertificateExpiredMessage,
+        confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        onTapConfirmButton: _onTapIssueDigitalCertificate,
+        height: 425,
+        actionSpacingTop: 8,
+        actionSpacingBottom: 16
+      );
+    };
+  }
+
+  Future<void> _onTapIssueDigitalCertificate() async {
+    const whatsappUrl = 'https://wa.me/${Constants.whatsappDigigitalCertificateIssuer}';
+
+    final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
+
+    await EventTrigger.triggerEvent(event: Event.clicou_em_emitir_certificado_digital);
+
+    if(!mounted) {
+      return;
+    }
+
+    if (!canLaunchWhatsapp) {
+      Navigator.of(context).pop();
+
+      showDefaultBottomSheet(
+          title: l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: l10n.alertTryAgainLaterTitle,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
+        );
+
+      return;
+    } 
+
+    Navigator.of(context).pop();
+
+    await launchUrl(Uri.parse(whatsappUrl));
   }
 }

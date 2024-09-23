@@ -723,5 +723,10 @@
   "alertNpsConfirmRefuseTitleLabel":"Sua opinião é importante!",
   "alertNpsConfirmRefuseDescriptionLabel":"Você realmente gostaria de não avaliar?",
   "alertNpsRefuseEvaluateInputTitle":"Não avaliar",
-  "alertNpsSuccessTitleLabel":"Feedback enviado com sucesso!"
+  "alertNpsSuccessTitleLabel":"Feedback enviado com sucesso!",
+
+  "homeViewDigitalCertificateMessage": "Ei! Seu certificado digital está quase vencendo. Para evitar qualquer interrupção na emissão de suas notas, clique no botão abaixo e agende a renovação. 😊",
+  "homeViewDigitalCertificateConfirm": "Agendar Minha Renovação",
+  "homeViewDigitalCertificateExpiredMessage": "Seu certificado digital expirou, e a emissão de notas fiscais foi bloqueada. Para resolver isso rapidamente, clique no botão abaixo e faça a renovação agora.",
+  "homeViewDigitalCertificateExpiredAlertTitle": "Certificado Digital Vencido!"
 }

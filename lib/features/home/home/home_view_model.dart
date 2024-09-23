@@ -17,6 +17,8 @@ import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
 import '../../billing_chart/models/bar_chart_billing.dart';
 import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
+import '../../digital_certificate/models/digital_certificate_models.dart';
+import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import 'home_view_controller.dart';
@@ -41,6 +43,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   final BarCharttUseCaseProtocol barChartUseCase;
   final ProfileUseCaseProtocol profileAccountUseCase;
   final BillingChartUseCaseProtocol billingChartUseCase;
+  final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
 
   HomeViewModel({
     required this.l10n,
@@ -48,6 +51,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     required this.barChartUseCase,
     required this.billingChartUseCase,
     required this.profileAccountUseCase,
+    required this.validateDigitalCertificateUseCase,
   });
 
   @override
@@ -228,6 +232,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     if (_verifyStatusCompany()) return;
     if (_verifyScheduling()) return;
     if (verifyNextNps()) return;
+
+    _verifyCompanyDigitalCertificate();
   }
 
   @override
@@ -260,6 +266,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   void didTapInvoices() {
     _verifyCompanyIsReady();
+  }
+  
+  void verifyCompanyDigitalCertificate() {
+    _verifyCompanyDigitalCertificate();
   }
 
   @override
@@ -395,5 +405,21 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     } else {
       onCompanyIsNotReady?.call();
     }
+  }
+
+  void _verifyCompanyDigitalCertificate() {
+    final digitalCertificateDeadline = _profile?.enterprises?.first.digitalCertificateDeadline;
+
+    final digitalCertificateStatus = validateDigitalCertificateUseCase.getDigitalCertificateStatus(digitalCertificateDeadline);
+    
+    if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
+      onDigitalCertificateExpired?.call();
+    }
+
+    if (digitalCertificateStatus == DigitalCertificateStatus.expiring) {
+      onDigitalCertificateExpiring?.call();
+    } 
+
+    notifyListeners();
   }
 }

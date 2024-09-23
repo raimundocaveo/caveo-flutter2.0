@@ -10,6 +10,9 @@ import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../digital_certificate/models/digital_certificate_models.dart';
+import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
+import '../../profile/uses_cases/profile_use_case.dart';
 import '../components/invoice_expanded_item/invoice_expanded_item_view.dart';
 import '../components/invoice_expanded_item/invoice_expanded_item_view_model.dart';
 import '../components/invoice_status_item/invoice_status_item_view.dart';
@@ -30,6 +33,8 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   final RemoteConfigProviderProtocol remoteConfig;
   final CreateInvoiceUseCaseProtocol createInvoiceUseCase;
   final DeleteInvoiceUseCaseProtocol deleteInvoiceUseCase;
+  final ProfileUseCaseProtocol profileUseCase;
+  final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
 
   InvoiceDetailsViewModel({
     required scrollController,
@@ -38,6 +43,8 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     required this.remoteConfig,
     required this.deleteInvoiceUseCase,
     required this.createInvoiceUseCase,
+    required this.profileUseCase,
+    required this.validateDigitalCertificateUseCase,
   }) : _scrollController = scrollController;
 
   @override
@@ -192,11 +199,28 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapDuplicateInvoice() {
+    profileUseCase.execute(
+      success: (profile) {
+        final digitalCertificateDeadline = profile.enterprises?.first.digitalCertificateDeadline;
+        final digitalCertificateStatus = validateDigitalCertificateUseCase.getDigitalCertificateStatus(digitalCertificateDeadline);
+
+        if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
+          return onDigitalCertificateExpired?.call();
+        }
+
+        duplicateInvoice();
+      },
+      failure: (error) {
+        onFailureCreateInvoice?.call(error.description);
+      },
+    );
+  }
+
+  void duplicateInvoice() {
     _isDuplicate = !_isDuplicate;
     invoice.services = [];
     invoice.expectedDate = DateTime.now().toIso8601String();
     invoice.issueDate = DateTime.now().toIso8601String();
-    EventTrigger.triggerEvent(event: Event.tentou_duplicar_fatura);
     notifyListeners();
   }
 

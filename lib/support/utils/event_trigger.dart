@@ -82,6 +82,8 @@ enum Event {
   clicou_nao_avaliar_nps,
   visualizou_formulario_nps,
   enviou_resposta_nps,
+  // CERTIFICADO DIGITAL
+  clicou_em_emitir_certificado_digital,
 }
 
 class EventTrigger {

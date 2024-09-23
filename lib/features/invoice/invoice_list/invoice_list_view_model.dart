@@ -2,6 +2,8 @@ import '../../../models/date_range.dart';
 import '../../../models/invoice.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
+import '../../digital_certificate/models/digital_certificate_models.dart';
+import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../menu/use_cases/stop_billing_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../components/invoice_item_view_model.dart';
@@ -22,12 +24,14 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   final StopBillingUseCaseProtocol stopBillingUseCase;
   final GetInvoicesByMonthUseCaseProtocol invoiceByMonthUseCase;
   final GetRecentInvoicesUseCaseProtocol getRecentInvoicesUseCase;
+  final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
 
   InvoiceListViewModel({
     required this.stopBillingUseCase,
     required this.invoiceByMonthUseCase,
     required this.profileUserCase,
     required this.getRecentInvoicesUseCase,
+    required this.validateDigitalCertificateUseCase,
   });
 
   @override
@@ -140,12 +144,19 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   }
 
   void _verifyBilling() {
-    final isBilling = _profile?.enterprises?.first.isProducing ?? true;
+    final isBilling = _profile?.enterprises?.first.isProducing ?? true;   
 
-    if (isBilling) {
-      onTapRegisterInvoice?.call();
-    } else {
-      showActivationModal?.call();
+    final digitalCertificateDeadline = _profile?.enterprises?.first.digitalCertificateDeadline;
+    final digitalCertificateStatus = validateDigitalCertificateUseCase.getDigitalCertificateStatus(digitalCertificateDeadline);
+
+    if (!isBilling) {
+      return showActivationModal?.call();
+    } 
+
+    if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
+      return onDigitalCertificateExpired?.call();
     }
+    
+    onTapRegisterInvoice?.call();
   }
 }

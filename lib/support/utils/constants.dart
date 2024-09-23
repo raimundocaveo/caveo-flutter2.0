@@ -176,6 +176,8 @@ class Constants {
   static const String icError3d = '$_svgImagesPath/ic_error_3d.svg';
   static const String icEmail = '$_svgImagesPath/ic_email.svg';
   static const String icArrowBack = '$_svgImagesPath/ic_arrow_back.svg';
+  static const String icCalendar3d = '$_svgImagesPath/ic_calendar_3d.svg';
+  static const String icAttention = '$_svgImagesPath/ic_attention.svg';
 
   static const String icServiceOthers = '$_svgImagesPath/ic_others.svg';
   static const String icServiceParticular = '$_svgImagesPath/ic_particular.svg';
@@ -256,4 +258,7 @@ class Constants {
   // Highlighted Text View
   static const String sentenceKey = 'sentence';
   static const String decoratedKey = 'decorated';
+
+  // Whatsapp 
+  static const String whatsappDigigitalCertificateIssuer = '551135396735';
 }
