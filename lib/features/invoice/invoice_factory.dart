@@ -141,6 +141,7 @@ class InvoiceFactory {
     final createInvoiceUseCase = CreateInvoiceUseCase(routes: invoiceRoutes);
     final deleteInvoiceUseCase = DeleteInvoiceUseCase(routes: invoiceRoutes);
     final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase();
+    final invoicesUseCase = GetInvoicesUseCase(routes: invoiceRoutes);
     
     final viewModel = InvoiceDetailsViewModel(
       l10n: l10n,
@@ -151,6 +152,7 @@ class InvoiceFactory {
       createInvoiceUseCase: createInvoiceUseCase,
       profileUseCase: profileUseCase,
       validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
+      invoicesUseCase: invoicesUseCase,
     );
 
     return InvoiceDetailsViewController(key: Constants.debugUniqueKey, viewModel: viewModel);

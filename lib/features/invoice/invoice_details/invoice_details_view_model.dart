@@ -21,14 +21,16 @@ import '../components/invoice_status_item/invoice_status_item_view_model.dart';
 import '../models/expanded_item.dart';
 import '../use_cases/create_invoice_use_case.dart';
 import '../use_cases/delete_invoice_use_case.dart';
+import '../use_cases/get_invoices_use_case.dart';
 import 'invoice_details_view_controller.dart';
 
 class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   double _opacity = 1.0;
   bool _isLoadingButton = false;
   bool _isDuplicate = false;
+  bool _isFirstInvoiceIssued = false;
 
-  final Invoice invoice;
+  final Invoice invoice;  
   final Localization l10n;
   final ScrollController _scrollController;
   final RemoteConfigProviderProtocol remoteConfig;
@@ -36,6 +38,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   final DeleteInvoiceUseCaseProtocol deleteInvoiceUseCase;
   final ProfileUseCaseProtocol profileUseCase;
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
+  final GetInvoicesUseCaseProtocol invoicesUseCase;
 
   InvoiceDetailsViewModel({
     required scrollController,
@@ -46,6 +49,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     required this.createInvoiceUseCase,
     required this.profileUseCase,
     required this.validateDigitalCertificateUseCase,
+    required this.invoicesUseCase,
   }) : _scrollController = scrollController;
 
   @override
@@ -74,6 +78,9 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   bool get isNotBillingStatus => invoice.status == InvoiceStatus.notBilled;
+
+  @override
+  bool get isFirstInvoiceIssued => _isFirstInvoiceIssued;
 
   @override
   bool get cancelInvoiceVisible {
@@ -286,6 +293,18 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   @override
   void didTapBillingDate() {
     onTapBillingDate?.call(invoice);
+  }
+
+  @override
+  void getInvoices() {
+    invoicesUseCase.execute(
+      success: (invoices) {
+        _isFirstInvoiceIssued = invoices.isEmpty;
+      },
+      failure: (error) {
+        onFailureLoadInvoices?.call(error.description);
+      },
+    );
   }
 
   @override

@@ -25,12 +25,15 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void Function(String error)? onFailureCancelInvoice;
   void Function()? onFailureDownloadDocument;
   void Function()? onDigitalCertificateExpired;
+  void Function()? showModalTributeAlert;
+  void Function(String error)? onFailureLoadInvoices;
 
   void createInvoice();
   void deleteInvoice();
   void disposeListener();
   void addScrollListener();
   void onRefresh();
+  void getInvoices();
 }
 
 class InvoiceDetailsViewController extends StatefulWidget {
@@ -51,6 +54,7 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
     _bind();
     EventTrigger.triggerEvent(event: Event.visualizou_detalhe_nota_fiscal);
     widget.viewModel.addScrollListener();
+    widget.viewModel.getInvoices();
   }
 
   @override
@@ -67,6 +71,23 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
   void _bind() {
     final l10n = Localize.instance.l10n;
 
+    widget.viewModel.showModalTributeAlert = () {
+      const approximateTributeValue = 'XXX,XX'; // TODO: Get the tribute value from the API
+
+      showDefaultBottomSheet(
+        iconPath: Constants.imgHandMoney,
+        title: l10n.alertFirstInvoiceIssuedTitle,
+        message: l10n.alertFirstInvoiceIssuedMessage(approximateTributeValue),
+        confirmButtonLabel: l10n.invoiceDetailsOkInputTitle,
+        onTapConfirmButton: Navigator.of(context).pop,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        height: 425,
+        actionSpacingTop: 8,
+        actionSpacingBottom: 16,
+      );
+    };
+
     widget.viewModel.onSuccessCreateInvoice = () {
       ScaffoldMessenger.of(context).showSnackBar(
         ToastAlerts.successMessage(message: l10n.alertInvoiceDetatilsSuccessBillingMessage),
@@ -76,8 +97,17 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
         final routeName = route.settings.name;
         return routeName == InvoiceFactory.invoiceListRoute || routeName == HomeFactory.route;
       });
-    };
 
+      // Show tribute alert only if it is the first invoice issued
+      if(!widget.viewModel.isFirstInvoiceIssued) {
+        return;
+      }
+
+      widget.viewModel.onRefresh();
+
+      widget.viewModel.showModalTributeAlert?.call();
+    };
+    
     widget.viewModel.onSuccessCancelInvoice = () {
       Navigator.pop(context);
     };
@@ -88,6 +118,16 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
 
     widget.viewModel.onFailureCancelInvoice = (error) {
       ScaffoldMessenger.of(context).showSnackBar(ToastAlerts.failureMessage(message: error));
+    };
+
+    widget.viewModel.onFailureLoadInvoices = (error) {
+      showDefaultBottomSheet(
+          title: l10n.alertTryAgainLaterTitle,
+          iconPath: Constants.icRedClosePath,
+          message: error,
+          cancelButtonLabel: l10n.closeLabel,
+          onTapCancelButton: Navigator.of(context).pop,
+        );
     };
 
     widget.viewModel.onTapCreateInvoice = () {
