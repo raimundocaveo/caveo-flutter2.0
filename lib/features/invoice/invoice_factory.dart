@@ -40,6 +40,7 @@ import 'use_cases/delete_invoice_use_case.dart';
 import 'use_cases/get_city_by_state_use_case.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';
 import 'use_cases/get_invoices_use_case.dart';
+import 'use_cases/get_provisioned_invoice_use_case.dart';
 import 'use_cases/get_recent_invoices_use_case.dart';
 import 'use_cases/get_services_use_case.dart';
 import 'use_cases/get_state_use_case.dart';
@@ -142,6 +143,7 @@ class InvoiceFactory {
     final deleteInvoiceUseCase = DeleteInvoiceUseCase(routes: invoiceRoutes);
     final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase();
     final invoicesUseCase = GetInvoicesUseCase(routes: invoiceRoutes);
+    final getProvisionedInvoiceTributesUseCase = GetProvisionedInvoiceTributesUseCase(routes: invoiceRoutes);
     
     final viewModel = InvoiceDetailsViewModel(
       l10n: l10n,
@@ -153,6 +155,7 @@ class InvoiceFactory {
       profileUseCase: profileUseCase,
       validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
       invoicesUseCase: invoicesUseCase,
+      getProvisionedInvoiceTributesUseCase: getProvisionedInvoiceTributesUseCase,
     );
 
     return InvoiceDetailsViewController(key: Constants.debugUniqueKey, viewModel: viewModel);

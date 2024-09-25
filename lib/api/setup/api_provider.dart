@@ -20,9 +20,9 @@ class ApiProvider {
 
     _dio = dio ?? Dio(baseOptions);
 
-    if (kDebugMode) {
-      _dio.interceptors.add(PrettyDioLogger(requestBody: true, requestHeader: true));
-    }
+    // if (kDebugMode) {
+    //   _dio.interceptors.add(PrettyDioLogger(requestBody: true, requestHeader: true));
+    // }
 
     _dio.interceptors.add(TokenExpiredInterceptor(sessionManager: SessionManager.instance));
   }

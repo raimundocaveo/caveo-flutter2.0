@@ -27,6 +27,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void Function()? onDigitalCertificateExpired;
   void Function()? showModalTributeAlert;
   void Function(String error)? onFailureLoadInvoices;
+  void Function(String error)? onFailureLoadProvisionedInvoiceTribute;
 
   void createInvoice();
   void deleteInvoice();
@@ -34,6 +35,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void addScrollListener();
   void onRefresh();
   void getInvoices();
+  void getProvisionedInvoiceTribute(double value);
 }
 
 class InvoiceDetailsViewController extends StatefulWidget {
@@ -72,7 +74,7 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.showModalTributeAlert = () {
-      const approximateTributeValue = 'XXX,XX'; // TODO: Get the tribute value from the API
+      final approximateTributeValue = widget.viewModel.totalProvisionedTribute;
 
       showDefaultBottomSheet(
         iconPath: Constants.imgHandMoney,
@@ -98,7 +100,6 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
         return routeName == InvoiceFactory.invoiceListRoute || routeName == HomeFactory.route;
       });
 
-      // Show tribute alert only if it is the first invoice issued
       if(!widget.viewModel.isFirstInvoiceIssued) {
         return;
       }
@@ -117,6 +118,10 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
     };
 
     widget.viewModel.onFailureCancelInvoice = (error) {
+      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts.failureMessage(message: error));
+    };
+
+    widget.viewModel.onFailureLoadProvisionedInvoiceTribute = (error) {
       ScaffoldMessenger.of(context).showSnackBar(ToastAlerts.failureMessage(message: error));
     };
 

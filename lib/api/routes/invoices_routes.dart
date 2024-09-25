@@ -16,6 +16,7 @@ abstract class InvoicesRoutesProtocol {
   void getRecentInvoices({Success? success, Failure? failure});
   void createInvoice({required Invoice invoice, Success? success, Failure? failure});
   void deleteInvoice({required int id, Success? success, Failure? failure});
+  void getProvisionedInvoiceTributes({ required double value, Success? success, Failure? failure, VoidCallback? onComplete });
 }
 
 class InvoicesRoutes extends InvoicesRoutesProtocol {
@@ -86,5 +87,19 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void getProvisionedInvoiceTributes({ required double value, Success? success, Failure? failure, VoidCallback? onComplete }) {
+    final endpoint = Endpoint(
+      version: 'v3',
+      method: Method.get,
+      path: '/pagamentos/provisionado',
+      queryParameters: {
+        'value': value.toString(),
+      },
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure, onComplete: onComplete);
   }
 }
