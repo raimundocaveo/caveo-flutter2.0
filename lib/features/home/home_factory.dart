@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../api/routes/billing_chart_routes.dart';
+import '../../api/routes/payment_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
@@ -9,6 +10,7 @@ import '../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
+import '../tributes/use_cases/get_overdue_statements_use_case.dart';
 import 'home/home_view_controller.dart';
 import 'home/home_view_model.dart';
 
@@ -17,6 +19,7 @@ class HomeFactory {
 
   static StatefulWidget home() {
     final routes = ProfileRoutes();
+    final paymentRoutes = PaymentRoutes();
     final l10n = Localize.instance.l10n;
     final pageController = PageController();
     final billingChartRoutes = BillingChartRoutes();
@@ -25,6 +28,7 @@ class HomeFactory {
     final billingChartUseCase = BillingChartUseCase(routes: billingChartRoutes);
     final remoteConfig = RemoteConfigProvider.instance;
     final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase(remoteConfig);
+    final getOverdueStatementsUseCase = GetOverdueStatementsUseCase(routes: paymentRoutes);
 
     final viewModel = HomeViewModel(
       l10n: l10n,
@@ -33,6 +37,7 @@ class HomeFactory {
       billingChartUseCase: billingChartUseCase,
       profileAccountUseCase: profileAccountUseCase,
       validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
+      getOverdueStatementsUseCase: getOverdueStatementsUseCase,
     );
 
     return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);

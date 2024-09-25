@@ -21,6 +21,7 @@ import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
+import '../../tributes/use_cases/get_overdue_statements_use_case.dart';
 import 'home_view_controller.dart';
 
 class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegate {
@@ -33,6 +34,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   bool? _isLoading;
   bool? _isLoadingChart;
 
+  late String _expirationInvoiceLabel;
+
   Myself? _profile;
 
   List<BillingChart>? _graphicMonth;
@@ -44,6 +47,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   final ProfileUseCaseProtocol profileAccountUseCase;
   final BillingChartUseCaseProtocol billingChartUseCase;
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
+  final GetOverdueStatementsUseCase getOverdueStatementsUseCase;
 
   HomeViewModel({
     required this.l10n,
@@ -52,6 +56,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     required this.billingChartUseCase,
     required this.profileAccountUseCase,
     required this.validateDigitalCertificateUseCase,
+    required this.getOverdueStatementsUseCase,
   });
 
   @override
@@ -83,6 +88,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   @override
   int? get counterTaxes => _profile?.pendingTaxes;
+
+  @override
+  String get expirationInvoiceLabel => _expirationInvoiceLabel;
 
   @override
   BusinessProfile get businessProfile => _profile?.businessProfile ?? BusinessProfile.unknown;
@@ -234,6 +242,26 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     if (verifyNextNps()) return;
 
     _verifyCompanyDigitalCertificate();
+    veryfyOverdueTributes();
+  }
+
+  void veryfyOverdueTributes() {
+    getOverdueStatementsUseCase.execute(
+      success: (overdueTributes) {
+        print('OverdueTributes: ${overdueTributes.first.updatedAt}');
+
+        overdueTributes.sort((a, b) => a.id.compareTo(b.id));
+
+        final lastOverdueTributeExpiredAt = overdueTributes.first.createdAt;
+
+        final isExpired = DateTime.now().isAfter(lastOverdueTributeExpiredAt);
+
+        print('isExpired: $isExpired');     
+      },
+      failure: (error) {
+        debugPrint('Error: ${error.description}');
+      },
+    );
   }
 
   @override
