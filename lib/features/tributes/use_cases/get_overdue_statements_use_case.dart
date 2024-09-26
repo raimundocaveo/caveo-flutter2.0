@@ -18,7 +18,7 @@ class GetOverdueStatementsUseCase extends GetOverdueStatementsUseCaseProtocol {
 void execute({Success? success, Failure? failure}) {
   routes.getOverdueStatements(
     success: (result) {
-      try {        
+      try {  
         final overdueTributes = (result as List)
         .map((json) => OverdueTributes.fromMap(json))
         .toList();

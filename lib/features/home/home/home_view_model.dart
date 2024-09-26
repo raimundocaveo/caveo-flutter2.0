@@ -248,9 +248,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void veryfyOverdueTributes() {
     getOverdueStatementsUseCase.execute(
       success: (overdueTributes) {
-        overdueTributes.sort((a, b) => a.expiresAt.compareTo(b.expiresAt));
+        overdueTributes.sort((a, b) => a.deadline.compareTo(b.deadline));
 
-        final lastOverdueTributeExpiresAt = overdueTributes.first.expiresAt;
+        final lastOverdueTributeExpiresAt = overdueTributes.first.deadline;
 
         final differenceInDays = DateTime.now().difference(lastOverdueTributeExpiresAt).inDays;
 
@@ -259,8 +259,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         final isExpiring = differenceInDays >= -6 && differenceInDays <= 0;
         
         if (isExpired) {
-          // 20/10
-          _expirationInvoiceDate = '${lastOverdueTributeExpiresAt.day}/${lastOverdueTributeExpiresAt.month}';
+          final dayOfExpiration = lastOverdueTributeExpiresAt.day.toString().padLeft(2, '0');
+          final monthOfExpiration = lastOverdueTributeExpiresAt.month.toString().padLeft(2, '0');
+
+          _expirationInvoiceDate = '$dayOfExpiration/$monthOfExpiration';
 
           onOverdueTributesExpired?.call();
         }
