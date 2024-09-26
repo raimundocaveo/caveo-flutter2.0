@@ -13,7 +13,6 @@ abstract class ProfileRoutesProtocol {
   void getWhatsAppUrl({Success? success, Failure? failure});
   void sendAgreement({required String date, Success? success, Failure? failure});
   void sendNps({required NpsRequest npsRequest, Success? success, Failure? failure});
-  void getOverdueStatements({Success? success, Failure? failure});
 }
 
 class ProfileRoutes extends ProfileRoutesProtocol {
@@ -113,17 +112,6 @@ class ProfileRoutes extends ProfileRoutesProtocol {
       path: '/auth/nps',
       method: Method.post,
       data: npsRequest.toMap(),
-    );
-
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
-  }
-
-  @override
-  void getOverdueStatements({Success? success, Failure? failure}) {
-    final endpoint = Endpoint(
-      version: 'v3',
-      path: '/auth/overdue-statements',
-      method: Method.get,
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

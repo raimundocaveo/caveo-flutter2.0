@@ -12,7 +12,7 @@ class PaymentRoutes extends PaymentRoutesProtocol {
   void getOverdueStatements({Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       version: 'v3',
-      path: '/auth/overdue-statements',
+      path: '/pagamentos/inadimplencia',
       method: Method.get,
     );
 

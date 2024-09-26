@@ -19,7 +19,7 @@ void execute({Success? success, Failure? failure}) {
   routes.getOverdueStatements(
     success: (result) {
       try {        
-        final overdueTributes = (result['message'] as List)
+        final overdueTributes = result
         .map((json) => OverdueTributes.fromMap(json))
         .toList();
 

@@ -7,6 +7,7 @@ import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../support/components/privacy_policy.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/extensions/popup_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
@@ -42,6 +43,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function(Myself? profile)? showDocumentCollector;
   void Function()? onDigitalCertificateExpiring;
   void Function()? onDigitalCertificateExpired;
+  void Function()? onOverdueTributesExpired;
+  void Function()? onOverdueTributesExpiring;
 
   void Function()? showStatusCompany;
   void Function(NpsArguments npsArguments)? showNps;
@@ -222,6 +225,19 @@ class _HomeViewControllerState extends State<HomeViewController> {
         height: 425,
         actionSpacingTop: 8,
         actionSpacingBottom: 16
+      );
+    };
+
+    widget.viewModel.onOverdueTributesExpiring = () {
+      showDefaultPopUp(
+        iconPath: Constants.icCalendar3d,
+        message: 'Lembre-se de voltar até dia 20 para realizar o pagamento dos seus impostos',
+        confirmButtonLabel: 'Ok!',
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        onTapConfirmButton: () {
+          Navigator.pushNamed(context, MonthTaxesViewController.route);
+        },
       );
     };
   }

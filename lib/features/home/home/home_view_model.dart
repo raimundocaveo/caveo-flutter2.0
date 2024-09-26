@@ -248,15 +248,23 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void veryfyOverdueTributes() {
     getOverdueStatementsUseCase.execute(
       success: (overdueTributes) {
-        print('OverdueTributes: ${overdueTributes.first.updatedAt}');
+        overdueTributes.sort((a, b) => a.expiresAt.compareTo(b.expiresAt));
 
-        overdueTributes.sort((a, b) => a.id.compareTo(b.id));
+        final lastOverdueTributeExpiresAt = overdueTributes.first.expiresAt;
 
-        final lastOverdueTributeExpiredAt = overdueTributes.first.createdAt;
+        final differenceInDays = DateTime.now().difference(lastOverdueTributeExpiresAt).inDays;
 
-        final isExpired = DateTime.now().isAfter(lastOverdueTributeExpiredAt);
+        final isExpired = differenceInDays > 0;
 
-        print('isExpired: $isExpired');     
+        final isExpiring = differenceInDays >= -6 && differenceInDays <= 0;
+        
+        if (isExpired) {
+          onOverdueTributesExpired?.call();
+        }
+
+        if (isExpiring) {
+          onOverdueTributesExpiring?.call();
+        }
       },
       failure: (error) {
         debugPrint('Error: ${error.description}');
