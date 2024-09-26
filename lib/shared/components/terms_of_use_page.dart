@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../.env.dart' as env;
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
 
@@ -32,7 +33,7 @@ class _TermsOfUsePageState extends State<TermsOfUsePage> {
         ),
       ),
       body: WebView(
-        initialUrl: 'https://admin.caveo.com.br/terms',
+        initialUrl: '${env.BASE_ADMIN_URL_PRODUCTION}/terms',
         javascriptMode: JavascriptMode.unrestricted,
         onPageStarted: (url) {},
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../../.env.dart' as env;
 
 class Constants {
   static const String playStore = 'market://details?id=br.com.caveo.app';
@@ -31,10 +32,6 @@ class Constants {
   static const String _pngImagesPath = 'assets/images/png';
   static const String _svgImagesPath = 'assets/images/svg';
 
-  //utils
-  static const String pathStaging = 'https://staging.caveo.jera.com.br';
-  static const String pathCaveoAdmin = 'https://admin.caveo.com.br';
-
   static const String mixPanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
   static const String oneSignalToken = '99c838c0-4cfc-4036-8b18-6b731ad24f71';
   // TODO : Prepare to get from API
@@ -46,7 +43,7 @@ class Constants {
   static const String termsOfUse = '$linkPdf/Termos_de_Uso_CAVEO_Versao3_nov2022.pdf';
   static const String contractOfUse = 'https://admin.caveo.com.br/contrato-prestacao-servico';
 
-  static const String linkPdf = 'https://staging.caveo.jera.com.br/termsOfUseAndPrivacyPolicies';
+  static const String linkPdf = '${env.BASE_API_URL_STAGING}/termsOfUseAndPrivacyPolicies';
   static const String privacyPolicy = '$linkPdf/Politica_de_Privacidade_CAVEO_Versao3_nov2022.pdf';
   static const String stripeSuccessParam = '/successful-subscription-renewal';
 

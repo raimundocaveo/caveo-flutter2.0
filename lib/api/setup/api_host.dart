@@ -1,14 +1,15 @@
 import 'package:flutter/foundation.dart';
 
+import '../../.env.dart' as env;
 import '../../support/utils/session_manager.dart';
 
 class ApiHost {
   static String get baseURL {
     if (kDebugMode) {
-      return 'https://staging.caveo.jera.com.br/api';
-    } else {
-      return 'https://api.caveo.jera.com.br/api';
-    }
+      return '${env.BASE_API_URL_STAGING}/api';
+    } 
+    
+    return '${env.BASE_API_URL_PRODUCTION}/api';
   }
 
   static Future<Map<String, dynamic>> get sessionHeaders async {
