@@ -731,5 +731,5 @@
   "homeViewDigitalCertificateExpiredAlertTitle": "Certificado Digital Vencido!",
 
   "alertFirstInvoiceIssuedTitle": "Fique Atento aos Impostos!",
-  "alertFirstInvoiceIssuedMessage": "A emissão dessa nota vai gerar {total_estimated_tribute} em imposto que deverão ser pagos no dia 20 do mês seguinte a emissão"
+  "alertFirstInvoiceIssuedMessage": "A emissão dessa nota vai gerar até {total_estimated_tribute} em imposto que deverão ser pagos no dia 20 do mês seguinte a emissão"
 }
