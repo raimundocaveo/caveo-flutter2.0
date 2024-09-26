@@ -6,6 +6,7 @@ import '../../../shared/utils/launch_url.dart';
 import '../../../support/enums/invoice_status.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../../support/extensions/general_extensions.dart';
 import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
 import '../../../support/utils/constants.dart';
@@ -76,7 +77,19 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   bool get cancelInvoiceVisible {
-    return remoteConfig.getBoolean(RemoteConfigValues.cancelInvoice.valueKey);
+    final firebaseRemoteConfig = remoteConfig.getBoolean(RemoteConfigValues.cancelInvoice.valueKey);
+
+    final invoiceIssueDate = invoice.issueDate?.toDate();
+
+    final now = DateTime.now();
+
+    final isInvoiceFromCurrentMonth = invoiceIssueDate?.month == now.month && invoiceIssueDate?.year == now.year;
+
+    if (invoiceIssueDate.isNull() || !isInvoiceFromCurrentMonth) {
+      return false;
+    }
+
+   return firebaseRemoteConfig;
   }
 
   @override
