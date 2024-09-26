@@ -728,5 +728,8 @@
   "homeViewDigitalCertificateMessage": "Ei! Seu certificado digital está quase vencendo. Para evitar qualquer interrupção na emissão de suas notas, clique no botão abaixo e agende a renovação. 😊",
   "homeViewDigitalCertificateConfirm": "Agendar Minha Renovação",
   "homeViewDigitalCertificateExpiredMessage": "Seu certificado digital expirou, e a emissão de notas fiscais foi bloqueada. Para resolver isso rapidamente, clique no botão abaixo e faça a renovação agora.",
-  "homeViewDigitalCertificateExpiredAlertTitle": "Certificado Digital Vencido!"
+  "homeViewDigitalCertificateExpiredAlertTitle": "Certificado Digital Vencido!",
+
+  "alertFirstInvoiceIssuedTitle": "Fique Atento aos Impostos!",
+  "alertFirstInvoiceIssuedMessage": "A emissão dessa nota vai gerar {total_estimated_tribute} em imposto que deverão ser pagos no dia 20 do mês seguinte a emissão"
 }

@@ -21,14 +21,18 @@ import '../components/invoice_status_item/invoice_status_item_view_model.dart';
 import '../models/expanded_item.dart';
 import '../use_cases/create_invoice_use_case.dart';
 import '../use_cases/delete_invoice_use_case.dart';
+import '../use_cases/get_invoices_use_case.dart';
+import '../use_cases/get_provisioned_invoice_use_case.dart';
 import 'invoice_details_view_controller.dart';
 
 class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   double _opacity = 1.0;
   bool _isLoadingButton = false;
   bool _isDuplicate = false;
+  bool _isFirstInvoiceIssued = false;
+  String _totalProvisionedTribute = 'R\$ 0,00';
 
-  final Invoice invoice;
+  final Invoice invoice;  
   final Localization l10n;
   final ScrollController _scrollController;
   final RemoteConfigProviderProtocol remoteConfig;
@@ -36,6 +40,8 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   final DeleteInvoiceUseCaseProtocol deleteInvoiceUseCase;
   final ProfileUseCaseProtocol profileUseCase;
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
+  final GetInvoicesUseCaseProtocol invoicesUseCase;
+  final GetProvisionedInvoiceTributesUseCaseProtocol getProvisionedInvoiceTributesUseCase;
 
   InvoiceDetailsViewModel({
     required scrollController,
@@ -46,6 +52,8 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     required this.createInvoiceUseCase,
     required this.profileUseCase,
     required this.validateDigitalCertificateUseCase,
+    required this.invoicesUseCase,
+    required this.getProvisionedInvoiceTributesUseCase,
   }) : _scrollController = scrollController;
 
   @override
@@ -74,6 +82,12 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   bool get isNotBillingStatus => invoice.status == InvoiceStatus.notBilled;
+
+  @override
+  bool get isFirstInvoiceIssued => _isFirstInvoiceIssued;
+
+  @override
+  String get totalProvisionedTribute => _totalProvisionedTribute;
 
   @override
   bool get cancelInvoiceVisible {
@@ -245,13 +259,15 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
       success: (invoice) {
         _changeLoadingButton(false);
         EventTrigger.triggerEvent(event: Event.solicitou_nota_fiscal);
-        onSuccessCreateInvoice?.call();
+
+        getProvisionedInvoiceTribute(invoice.amount ?? 0.0);
       },
       failure: (error) {
         onFailureCreateInvoice?.call(error.description);
       },
     );
   }
+
 
   @override
   void deleteInvoice() {
@@ -286,6 +302,35 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   @override
   void didTapBillingDate() {
     onTapBillingDate?.call(invoice);
+  }
+
+  @override
+  void getInvoices() {
+    invoicesUseCase.execute(
+      success: (invoices) {
+        _isFirstInvoiceIssued = invoices.isEmpty; 
+      },
+      failure: (error) {
+        onFailureLoadInvoices?.call(error.description);
+      },
+    );
+  }
+
+  @override
+  void getProvisionedInvoiceTribute(double value) {
+    getProvisionedInvoiceTributesUseCase.execute(
+      value: value,
+      success: (tribute) {
+        _totalProvisionedTribute = tribute.total.toMoney();
+
+        notifyListeners();
+            
+        onSuccessCreateInvoice?.call();
+      },
+      failure: (error) {
+        onFailureLoadProvisionedInvoiceTribute?.call(error.description);
+      },
+    );
   }
 
   @override
