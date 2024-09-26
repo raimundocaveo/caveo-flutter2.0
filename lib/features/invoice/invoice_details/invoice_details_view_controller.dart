@@ -142,6 +142,8 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
         message: l10n.invoiceDetailsQuestionAboutCancellationLabel,
         confirmButtonLabel: l10n.invoiceDetailsConfirmInputTitle,
         onTapCancelButton: Navigator.of(context).pop,
+        height: 470,
+        actionSpacingTop: 16,
         onTapConfirmButton: () {
           widget.viewModel.createInvoice();
           Navigator.pop(context);
