@@ -230,11 +230,25 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onOverdueTributesExpiring = () {
       showDefaultPopUp(
-        iconPath: Constants.icCalendar3d,
+        iconPath: Constants.icCalendar3dYellow,
         message: 'Lembre-se de voltar até dia 20 para realizar o pagamento dos seus impostos',
         confirmButtonLabel: 'Ok!',
         buttonFontSize: 16,
-        titleFontSize: 20,
+        onTapConfirmButton: () {
+          Navigator.pushNamed(context, MonthTaxesViewController.route);
+        },
+      );
+    };
+
+    widget.viewModel.onOverdueTributesExpired = () {
+      final expirationDate = widget.viewModel.expirationInvoiceDate;
+
+      showDefaultPopUp(
+        iconPath: Constants.icAttention3dYellow,
+        message: 'Ei! Você esqueceu de pagar seus impostos e eles venceram no dia $expirationDate Você pode recalcular e pagar agora!',
+        confirmButtonLabel: 'Recalcular meus Impostos',
+        buttonFontSize: 16,
+        messageFontSize: 13,
         onTapConfirmButton: () {
           Navigator.pushNamed(context, MonthTaxesViewController.route);
         },

@@ -34,7 +34,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   bool? _isLoading;
   bool? _isLoadingChart;
 
-  late String _expirationInvoiceLabel;
+  late String _expirationInvoiceDate;
 
   Myself? _profile;
 
@@ -90,7 +90,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   int? get counterTaxes => _profile?.pendingTaxes;
 
   @override
-  String get expirationInvoiceLabel => _expirationInvoiceLabel;
+  String get expirationInvoiceDate => _expirationInvoiceDate;
 
   @override
   BusinessProfile get businessProfile => _profile?.businessProfile ?? BusinessProfile.unknown;
@@ -259,6 +259,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         final isExpiring = differenceInDays >= -6 && differenceInDays <= 0;
         
         if (isExpired) {
+          // 20/10
+          _expirationInvoiceDate = '${lastOverdueTributeExpiresAt.day}/${lastOverdueTributeExpiresAt.month}';
+
           onOverdueTributesExpired?.call();
         }
 
