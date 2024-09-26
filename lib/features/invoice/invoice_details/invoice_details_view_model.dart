@@ -258,6 +258,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
       invoice: invoice,
       success: (invoice) {
         _changeLoadingButton(false);
+        
         EventTrigger.triggerEvent(event: Event.solicitou_nota_fiscal);
 
         getProvisionedInvoiceTribute(invoice.amount ?? 0.0);
