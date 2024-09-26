@@ -322,7 +322,12 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     getProvisionedInvoiceTributesUseCase.execute(
       value: value,
       success: (tribute) {
-        _totalProvisionedTribute = tribute.total.toMoney();
+        final tributeValue = tribute.total;
+
+        // we add 15% of the original value so in case of a higher value we can cover it
+        final totalTribute = tributeValue + tributeValue * 0.15;
+
+        _totalProvisionedTribute = totalTribute.toMoney();
 
         notifyListeners();
             
