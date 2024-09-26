@@ -13,10 +13,10 @@ class ApiClient {
 
   static String get baseURL {
     if (kDebugMode) {
-      return env.API_URL_STAGING;
-    } else {
-      return env.API_URL_PRODUCTION;
-    }
+      return '${env.BASE_API_URL_STAGING}/api/v3';
+    } 
+    
+    return '${env.BASE_API_URL_PRODUCTION}/api/v3';
   }
 
   ApiClient({httpClient, baseUrl}) {
