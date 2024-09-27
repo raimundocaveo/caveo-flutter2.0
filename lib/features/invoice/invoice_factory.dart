@@ -144,7 +144,10 @@ class InvoiceFactory {
     final deleteInvoiceUseCase = DeleteInvoiceUseCase(routes: invoiceRoutes);
     final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase(remoteConfig);
     final invoicesUseCase = GetInvoicesUseCase(routes: invoiceRoutes);
-    final getProvisionedInvoiceTributesUseCase = GetProvisionedInvoiceTributesUseCase(routes: invoiceRoutes);
+    final getProvisionedInvoiceTributesUseCase = GetProvisionedInvoiceTributesUseCase(
+      routes: invoiceRoutes,
+      remoteConfig: remoteConfig,
+    );
     
     final viewModel = InvoiceDetailsViewModel(
       l10n: l10n,

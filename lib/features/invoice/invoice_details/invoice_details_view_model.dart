@@ -315,6 +315,14 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
         notifyListeners();
             
         onSuccessCreateInvoice?.call();
+
+        final isDigitalCertificateFeatureEnabled = getProvisionedInvoiceTributesUseCase.enabled();
+
+        if(!isDigitalCertificateFeatureEnabled) {
+          return;
+        }
+
+        showModalTributeAlert?.call();
       },
       failure: (error) {
         onFailureLoadProvisionedInvoiceTribute?.call(error.description);

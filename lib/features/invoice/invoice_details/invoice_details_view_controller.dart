@@ -99,8 +99,6 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
       });
 
       widget.viewModel.onRefresh();
-
-      widget.viewModel.showModalTributeAlert?.call();
     };
     
     widget.viewModel.onSuccessCancelInvoice = () {
