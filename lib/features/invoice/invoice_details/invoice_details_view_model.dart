@@ -29,7 +29,6 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   double _opacity = 1.0;
   bool _isLoadingButton = false;
   bool _isDuplicate = false;
-  bool _isFirstInvoiceIssued = false;
   String _totalProvisionedTribute = 'R\$ 0,00';
 
   final Invoice invoice;  
@@ -82,9 +81,6 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   bool get isNotBillingStatus => invoice.status == InvoiceStatus.notBilled;
-
-  @override
-  bool get isFirstInvoiceIssued => _isFirstInvoiceIssued;
 
   @override
   String get totalProvisionedTribute => _totalProvisionedTribute;
@@ -261,7 +257,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
         
         EventTrigger.triggerEvent(event: Event.solicitou_nota_fiscal);
 
-        getProvisionedInvoiceTribute(invoice.amount ?? 0.0);
+        getProvisionedInvoiceTribute();
       },
       failure: (error) {
         onFailureCreateInvoice?.call(error.description);
@@ -306,21 +302,8 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   }
 
   @override
-  void getInvoices() {
-    invoicesUseCase.execute(
-      success: (invoices) {
-        _isFirstInvoiceIssued = invoices.isEmpty; 
-      },
-      failure: (error) {
-        onFailureLoadInvoices?.call(error.description);
-      },
-    );
-  }
-
-  @override
-  void getProvisionedInvoiceTribute(double value) {
+  void getProvisionedInvoiceTribute() {
     getProvisionedInvoiceTributesUseCase.execute(
-      value: value,
       success: (tribute) {
         final tributeValue = tribute.total;
 

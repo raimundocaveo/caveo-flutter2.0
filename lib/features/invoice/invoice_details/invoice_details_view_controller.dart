@@ -34,8 +34,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void disposeListener();
   void addScrollListener();
   void onRefresh();
-  void getInvoices();
-  void getProvisionedInvoiceTribute(double value);
+  void getProvisionedInvoiceTribute();
 }
 
 class InvoiceDetailsViewController extends StatefulWidget {
@@ -56,7 +55,6 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
     _bind();
     EventTrigger.triggerEvent(event: Event.visualizou_detalhe_nota_fiscal);
     widget.viewModel.addScrollListener();
-    widget.viewModel.getInvoices();
   }
 
   @override
@@ -99,10 +97,6 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
         final routeName = route.settings.name;
         return routeName == InvoiceFactory.invoiceListRoute || routeName == HomeFactory.route;
       });
-
-      if(!widget.viewModel.isFirstInvoiceIssued) {
-        return;
-      }
 
       widget.viewModel.onRefresh();
 

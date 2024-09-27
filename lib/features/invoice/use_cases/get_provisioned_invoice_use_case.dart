@@ -8,7 +8,7 @@ typedef Success = void Function(ProvisionedInvoiceTributes provisionedInvoiceTri
 typedef Failure = void Function(ServerError error);
 
 abstract class GetProvisionedInvoiceTributesUseCaseProtocol {
-  void execute({ required double value, Success? success, Failure? failure, VoidCallback? onComplete, });
+  void execute({ Success? success, Failure? failure, VoidCallback? onComplete, });
 }
 
 class GetProvisionedInvoiceTributesUseCase extends GetProvisionedInvoiceTributesUseCaseProtocol {
@@ -17,9 +17,8 @@ class GetProvisionedInvoiceTributesUseCase extends GetProvisionedInvoiceTributes
   GetProvisionedInvoiceTributesUseCase({required this.routes});
 
   @override
-  void execute({ required double value, Success? success, Failure? failure, VoidCallback? onComplete }) {
+  void execute({ Success? success, Failure? failure, VoidCallback? onComplete }) {
     routes.getProvisionedInvoiceTributes(
-      value: value,
       success: (result) {
         try {
           final provisionedInvoiceTributes = ProvisionedInvoiceTributes.fromMap(result);
