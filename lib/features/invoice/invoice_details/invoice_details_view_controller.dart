@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../models/editable_form_arguments.dart';
@@ -74,10 +75,16 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
     widget.viewModel.showModalTributeAlert = () {
       final approximateTributeValue = widget.viewModel.totalProvisionedTribute;
 
+      final formatMonth = DateFormat('MMMM', 'pt_BR').format(DateTime.now());
+
+      String capitalize(String s) => s[0].toUpperCase() + s.substring(1);
+
+      final currentMonth = capitalize(formatMonth);
+
       showDefaultBottomSheet(
         iconPath: Constants.imgHandMoney,
         title: l10n.alertFirstInvoiceIssuedTitle,
-        message: l10n.alertFirstInvoiceIssuedMessage(approximateTributeValue),
+        message: l10n.alertFirstInvoiceIssuedMessage(currentMonth, approximateTributeValue),
         confirmButtonLabel: l10n.invoiceDetailsOkInputTitle,
         onTapConfirmButton: Navigator.of(context).pop,
         buttonFontSize: 16,

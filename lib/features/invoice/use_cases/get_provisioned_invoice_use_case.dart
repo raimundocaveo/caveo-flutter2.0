@@ -44,6 +44,6 @@ class GetProvisionedInvoiceTributesUseCase extends GetProvisionedInvoiceTributes
 
   @override
   bool enabled() {
-    return remoteConfig.getBoolean(RemoteConfigValues.alertDigitalCertificateDeadline.valueKey);
+    return remoteConfig.getBoolean(RemoteConfigValues.alertProvisionedInvoiceTributes.valueKey);
   }
 }

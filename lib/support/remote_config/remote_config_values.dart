@@ -15,7 +15,11 @@ enum RemoteConfigValues {
   ),
   alertDigitalCertificateDeadline(
     'mobile_alert_digital_certificate_deadline',
-    '2021-12-31',
+    true,
+  ),
+  alertProvisionedInvoiceTributes(
+    'mobile_alert_provisioned_invoice_tributes',
+    true,
   );
 
   final String key;
