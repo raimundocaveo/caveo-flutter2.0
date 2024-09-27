@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../models/editable_form_arguments.dart';
@@ -34,8 +35,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void disposeListener();
   void addScrollListener();
   void onRefresh();
-  void getInvoices();
-  void getProvisionedInvoiceTribute(double value);
+  void getProvisionedInvoiceTribute();
 }
 
 class InvoiceDetailsViewController extends StatefulWidget {
@@ -56,7 +56,6 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
     _bind();
     EventTrigger.triggerEvent(event: Event.visualizou_detalhe_nota_fiscal);
     widget.viewModel.addScrollListener();
-    widget.viewModel.getInvoices();
   }
 
   @override
@@ -76,10 +75,16 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
     widget.viewModel.showModalTributeAlert = () {
       final approximateTributeValue = widget.viewModel.totalProvisionedTribute;
 
+      final formatMonth = DateFormat('MMMM', 'pt_BR').format(DateTime.now());
+
+      String capitalize(String s) => s[0].toUpperCase() + s.substring(1);
+
+      final currentMonth = capitalize(formatMonth);
+
       showDefaultBottomSheet(
         iconPath: Constants.imgHandMoney,
         title: l10n.alertFirstInvoiceIssuedTitle,
-        message: l10n.alertFirstInvoiceIssuedMessage(approximateTributeValue),
+        message: l10n.alertFirstInvoiceIssuedMessage(currentMonth, approximateTributeValue),
         confirmButtonLabel: l10n.invoiceDetailsOkInputTitle,
         onTapConfirmButton: Navigator.of(context).pop,
         buttonFontSize: 16,
@@ -100,13 +105,7 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
         return routeName == InvoiceFactory.invoiceListRoute || routeName == HomeFactory.route;
       });
 
-      if(!widget.viewModel.isFirstInvoiceIssued) {
-        return;
-      }
-
       widget.viewModel.onRefresh();
-
-      widget.viewModel.showModalTributeAlert?.call();
     };
     
     widget.viewModel.onSuccessCancelInvoice = () {

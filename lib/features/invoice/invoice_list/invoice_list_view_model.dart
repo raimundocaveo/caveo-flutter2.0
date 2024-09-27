@@ -156,7 +156,6 @@ class InvoiceListViewModel extends InvoiceListProtocol {
       return showActivationModal?.call();
     } 
 
-    // remote config dictates if the alert should be shown
     if (isDigitalCertificateFeatureEnabled && digitalCertificateStatus == DigitalCertificateStatus.expired) {
       return onDigitalCertificateExpired?.call();
     }
