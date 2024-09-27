@@ -2,6 +2,8 @@ import '../../../models/date_range.dart';
 import '../../../models/invoice.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
+import '../../../support/remote_config/remote_config_provider.dart';
+import '../../../support/remote_config/remote_config_values.dart';
 import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../menu/use_cases/stop_billing_use_case.dart';
@@ -25,6 +27,7 @@ class InvoiceListViewModel extends InvoiceListProtocol {
   final GetInvoicesByMonthUseCaseProtocol invoiceByMonthUseCase;
   final GetRecentInvoicesUseCaseProtocol getRecentInvoicesUseCase;
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
+  final RemoteConfigProviderProtocol remoteConfig;
 
   InvoiceListViewModel({
     required this.stopBillingUseCase,
@@ -32,6 +35,7 @@ class InvoiceListViewModel extends InvoiceListProtocol {
     required this.profileUserCase,
     required this.getRecentInvoicesUseCase,
     required this.validateDigitalCertificateUseCase,
+    required this.remoteConfig,
   });
 
   @override
@@ -57,6 +61,10 @@ class InvoiceListViewModel extends InvoiceListProtocol {
 
   @override
   String get recentInvoiceTitle => DateFormatUtils.yMMMMd(_mostRecentInvoice?.updatedAt ?? '') ?? '';
+
+  bool get shouldShowDigitalCertificateAlert {
+    return remoteConfig.getBoolean(RemoteConfigValues.alertDigitalCertificateDeadline.valueKey);
+  }
 
   @override
   void getInvoices() {
@@ -153,7 +161,8 @@ class InvoiceListViewModel extends InvoiceListProtocol {
       return showActivationModal?.call();
     } 
 
-    if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
+    // remote config dictates if the alert should be shown
+    if (shouldShowDigitalCertificateAlert && digitalCertificateStatus == DigitalCertificateStatus.expired) {
       return onDigitalCertificateExpired?.call();
     }
     

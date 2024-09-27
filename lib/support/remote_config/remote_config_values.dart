@@ -12,6 +12,10 @@ enum RemoteConfigValues {
   registerStepFourButtonLink(
     'mobile_register_step_four_button_link',
     'https://wa.me/551135396735',
+  ),
+  alertDigitalCertificateDeadline(
+    'mobile_alert_digital_certificate_deadline',
+    '2021-12-31',
   );
 
   final String key;

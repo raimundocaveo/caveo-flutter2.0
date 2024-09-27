@@ -71,6 +71,7 @@ class InvoiceFactory {
     final stopBillingUseCase = StopBillingUserUseCase(routes: enterpriseRoutes);
     final getRecentInvoicesUseCase = GetRecentInvoicesUseCase(routes: invoiceRoutes);
     final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase();
+    final remoteConfig = RemoteConfigProvider.instance;
 
     final viewModel = InvoiceListViewModel(
       invoiceByMonthUseCase: getInvoicesUseCase,
@@ -78,6 +79,7 @@ class InvoiceFactory {
       profileUserCase: profileUseCase,
       getRecentInvoicesUseCase: getRecentInvoicesUseCase,
       validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
+      remoteConfig: remoteConfig,
     );
 
     final key = kDebugMode ? UniqueKey() : null;

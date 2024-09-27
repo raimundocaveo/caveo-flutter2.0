@@ -8,6 +8,8 @@ import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../../support/remote_config/remote_config_provider.dart';
+import '../../../support/remote_config/remote_config_values.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
@@ -44,8 +46,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   final ProfileUseCaseProtocol profileAccountUseCase;
   final BillingChartUseCaseProtocol billingChartUseCase;
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
+  final RemoteConfigProviderProtocol remoteConfig;
 
   HomeViewModel({
+    required this.remoteConfig,
     required this.l10n,
     required this.pageController,
     required this.barChartUseCase,
@@ -96,6 +100,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   @override
   VoidCallback get showDialog => onCompanyIsNotReady ?? () {};
+
+  bool get shouldShowDigitalCertificateAlert {
+    return remoteConfig.getBoolean(RemoteConfigValues.alertDigitalCertificateDeadline.valueKey);
+  }
 
   @override
   void loadContent() {
@@ -408,6 +416,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   void _verifyCompanyDigitalCertificate() {
+    // remote config dictates if the alert should be shown
+    if(!shouldShowDigitalCertificateAlert) return;
+
     final digitalCertificateDeadline = _profile?.enterprises?.first.digitalCertificateDeadline;
 
     final digitalCertificateStatus = validateDigitalCertificateUseCase.getDigitalCertificateStatus(digitalCertificateDeadline);
