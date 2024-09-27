@@ -23,8 +23,8 @@ class HomeFactory {
     final profileAccountUseCase = ProfileUseCase(routes: routes);
     final barChartUseCase = BarChartUseCase(routes: billingChartRoutes);
     final billingChartUseCase = BillingChartUseCase(routes: billingChartRoutes);
-    final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase();
     final remoteConfig = RemoteConfigProvider.instance;
+    final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase(remoteConfig);
 
     final viewModel = HomeViewModel(
       l10n: l10n,
@@ -33,7 +33,6 @@ class HomeFactory {
       billingChartUseCase: billingChartUseCase,
       profileAccountUseCase: profileAccountUseCase,
       validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
-      remoteConfig: remoteConfig,
     );
 
     return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
