@@ -43,8 +43,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function(Myself? profile)? showDocumentCollector;
   void Function()? onDigitalCertificateExpiring;
   void Function()? onDigitalCertificateExpired;
-  void Function()? onOverdueTributesExpired;
-  void Function()? onOverdueTributesExpiring;
+  void Function()? onOverdueTaxesExpired;
+  void Function()? onOverdueTaxesExpiring;
 
   void Function()? showStatusCompany;
   void Function(NpsArguments npsArguments)? showNps;
@@ -228,7 +228,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
       );
     };
 
-    widget.viewModel.onOverdueTributesExpiring = () {
+    widget.viewModel.onOverdueTaxesExpiring = () {
       showDefaultPopUp(
         iconPath: Constants.icCalendar3dYellow,
         message: 'Lembre-se de voltar até dia 20 para realizar o pagamento dos seus impostos',
@@ -240,7 +240,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
       );
     };
 
-    widget.viewModel.onOverdueTributesExpired = () {
+    widget.viewModel.onOverdueTaxesExpired = () {
       final expirationDate = widget.viewModel.expirationInvoiceDate;
 
       showDefaultPopUp(

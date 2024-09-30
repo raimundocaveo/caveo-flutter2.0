@@ -20,6 +20,10 @@ enum RemoteConfigValues {
   alertProvisionedInvoiceTributes(
     'mobile_alert_provisioned_invoice_tributes',
     true,
+  ),
+  alert_overdue_taxes(
+    'mobile_alert_overdue_taxes',
+    true,
   );
 
   final String key;

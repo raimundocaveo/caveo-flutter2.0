@@ -28,7 +28,10 @@ class HomeFactory {
     final billingChartUseCase = BillingChartUseCase(routes: billingChartRoutes);
     final remoteConfig = RemoteConfigProvider.instance;
     final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase(remoteConfig);
-    final getOverdueStatementsUseCase = GetOverdueStatementsUseCase(routes: paymentRoutes);
+    final getOverdueTaxesUseCase = GetOverdueTaxesUseCase(
+      routes: paymentRoutes,
+      remoteConfig: remoteConfig,
+    );
 
     final viewModel = HomeViewModel(
       l10n: l10n,
@@ -37,7 +40,7 @@ class HomeFactory {
       billingChartUseCase: billingChartUseCase,
       profileAccountUseCase: profileAccountUseCase,
       validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
-      getOverdueStatementsUseCase: getOverdueStatementsUseCase,
+      getOverdueTaxesUseCase: getOverdueTaxesUseCase,
     );
 
     return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
