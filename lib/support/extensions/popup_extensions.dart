@@ -13,9 +13,12 @@ extension PopUpExtension on State {
     String confirmButtonLabel = 'Ok',
     double buttonFontSize = 14,
     double messageFontSize = 14,
+    double iconBackContainerSize = 36,
+    double iconBackSize = 16,
     Color containerBackgroundColor = Colors.white,
     Color iconColor = const Color(0xFF2151C1),
     double radius = 23,
+    double imgIze = 168,
     void Function()? onTapConfirmButton,
   }) {
     showDialog(
@@ -32,19 +35,18 @@ extension PopUpExtension on State {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Back button
                     Align(
                       alignment: Alignment.topLeft,
                       child: Container(
-                        width: 36,
-                        height: 36,
+                        width: iconBackContainerSize,
+                        height: iconBackContainerSize,
                         decoration: BoxDecoration(
-                          border: Border.all(color: iconColor.withOpacity(0.25)), // Outline color and width
-                          borderRadius: BorderRadius.circular(100), // Optional: adjust border radius
+                          border: Border.all(color: iconColor.withOpacity(0.25)),
+                          borderRadius: BorderRadius.circular(100),
                         ),
                         child: IconButton(
                           icon: const Icon(Icons.chevron_left),
-                          iconSize: 16,
+                          iconSize: iconBackSize,
                           color: iconColor,
                           onPressed: () {
                             Navigator.pop(context);
@@ -54,20 +56,18 @@ extension PopUpExtension on State {
                     ),
 
                     const SizedBox(height: 10),
-
-                    // Icon
+                    
                     if (iconPath.isNotEmpty)
                       SizedBox(
-                        width: 168,
-                        height: 168,
+                        width: imgIze,
+                        height: imgIze,
                         child: SvgViewer(
                           assetPath: iconPath,
                         ),
                       ),
 
                     const SizedBox(height: 20),
-
-                    // Message
+                    
                     Padding(
                       padding: const EdgeInsets.only(left: 8, right: 8),
                       child: Text(
@@ -81,8 +81,7 @@ extension PopUpExtension on State {
                     ),
 
                     const SizedBox(height: 20),
-
-                    // Confirm Button
+                    
                     Padding(
                       padding: const EdgeInsets.only(top: 16),
                       child: RoundedButton(
