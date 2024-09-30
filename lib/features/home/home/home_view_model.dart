@@ -21,8 +21,8 @@ import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
-import '../../tributes/models/overdue_taxes.dart';
-import '../../tributes/use_cases/get_overdue_statements_use_case.dart';
+import '../../taxes/models/overdue_taxes.dart';
+import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'home_view_controller.dart';
 
 class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegate {

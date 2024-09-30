@@ -10,7 +10,7 @@ import '../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
-import '../tributes/use_cases/get_overdue_statements_use_case.dart';
+import '../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'home/home_view_controller.dart';
 import 'home/home_view_model.dart';
 
