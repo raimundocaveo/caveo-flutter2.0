@@ -730,6 +730,9 @@
   "homeViewDigitalCertificateExpiredMessage": "Seu certificado digital expirou, e a emissão de notas fiscais foi bloqueada. Para resolver isso rapidamente, clique no botão abaixo e faça a renovação agora.",
   "homeViewDigitalCertificateExpiredAlertTitle": "Certificado Digital Vencido!",
 
+  "overdueTaxesExpiringMessage": "Lembre-se de voltar até dia 20 para realizar o pagamento dos seus impostos",
+  "overdueTaxesExpiredMessage": "Ei! Você esqueceu de pagar seus impostos e eles venceram no dia {date} Você pode recalcular e pagar agora!",
+
   "alertFirstInvoiceIssuedTitle": "Fique Atento aos Impostos!",
   "alertFirstInvoiceIssuedMessage": "Até o momento você possui {total_estimated_tribute} de impostos que deverão ser pagos no dia 20 de {current_month}."
 }

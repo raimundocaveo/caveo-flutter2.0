@@ -231,7 +231,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
     widget.viewModel.onOverdueTaxesExpiring = () {
       showDefaultPopUp(
         iconPath: Constants.icCalendar3dYellow,
-        message: 'Lembre-se de voltar até dia 20 para realizar o pagamento dos seus impostos',
+        message: l10n.overdueTaxesExpiringMessage,
         confirmButtonLabel: 'Ok!',
         buttonFontSize: 16,
         onTapConfirmButton: () {
@@ -245,7 +245,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
       showDefaultPopUp(
         iconPath: Constants.icAttention3dYellow,
-        message: 'Ei! Você esqueceu de pagar seus impostos e eles venceram no dia $expirationDate Você pode recalcular e pagar agora!',
+        message: l10n.overdueTaxesExpiredMessage(expirationDate),
         confirmButtonLabel: 'Recalcular meus Impostos',
         buttonFontSize: 16,
         messageFontSize: 13,
