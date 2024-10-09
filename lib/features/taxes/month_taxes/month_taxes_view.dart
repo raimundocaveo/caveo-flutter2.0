@@ -43,6 +43,7 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
   void didTapMonthSelector();
   void didSelectTax(int taxId);
   void didTapSaveStatusUpdate();
+  void recalculateTaxes();
   bool verifyCurrentStatus(TaxStatus taxstatus);
 }
 
@@ -200,20 +201,16 @@ class MonthTaxesView extends StatelessWidget {
     return Localize.instance.l10n.saveChanges;
   }
 
-  void Function() get _updateTaxActionMethod {
-    if (!viewModel.isSelectable) return viewModel.didTapUpdateStatus;
-
-    if (viewModel.anyTaxHaveBeenSelected) return viewModel.didTapCancel;
-
-    return viewModel.didTapSaveStatusUpdate;
+  void Function() get _recalculateTributes {
+    return viewModel.recalculateTaxes;
   }
 
   Widget get _buttonTaxAction {
     if (viewModel.taxesViewModels.isEmpty) return const SizedBox.shrink();
 
     return RoundedButton(
-      label: _updateTaxActionLabel,
-      onPressed: _updateTaxActionMethod,
+      label: 'Recalcular tributos',
+      onPressed: _recalculateTributes,
       flatBorderColor: AppColors.green,
       flatColor: viewModel.isSelectable ? AppColors.white : AppColors.green,
       flatTextColor: viewModel.isSelectable ? AppColors.green : AppColors.white,

@@ -13,6 +13,7 @@ import '../components/selectable_tax_item/selectable_tax_item_view_model.dart';
 import '../components/tax_item/tax_item_view.dart';
 import '../components/tax_item/tax_item_view_model.dart';
 import '../use_cases/get_taxes_by_month_use_case.dart';
+import '../use_cases/reissue_tax_bill_ticket_use_case.dart';
 import '../use_cases/update_taxes_status_use_case.dart';
 import 'month_taxes_view_controller.dart';
 
@@ -29,11 +30,13 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   final Localization l10n;
   final GetTaxesByMonthUseCaseProtocol getTaxesByMonthUseCase;
   final UpdateTaxesStatusUseCaseProtocol updateTaxesStatusUseCase;
+  final ReissueTaxBillTicketUseCaseProtocol reissueTaxBillTicketUseCase;
 
   MonthTaxesViewModel({
     required this.l10n,
     required this.getTaxesByMonthUseCase,
     required this.updateTaxesStatusUseCase,
+    required this.reissueTaxBillTicketUseCase,
   });
 
   @override
@@ -226,6 +229,22 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
       taxesIds: _selectedTaxesIds,
       failure: (error) {
         onFailureUpdateTaxesStatus?.call(error.description);
+        _changeLoadingStatus(false);
+      },
+    );
+  }
+
+  @override
+  void recalculateTaxes() {
+    _changeLoadingStatus(true);
+
+    reissueTaxBillTicketUseCase.execute(
+      taxId: 608,
+      success: () {
+        getMonthTaxes();
+      },
+      failure: (error) {
+        onFailureGetMonthTaxes?.call(error.description);
         _changeLoadingStatus(false);
       },
     );

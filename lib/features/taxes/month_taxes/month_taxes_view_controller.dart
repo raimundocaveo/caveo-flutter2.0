@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -45,13 +46,24 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
   Widget build(BuildContext context) {
     if (_isLoading) return const LoadingPlaceholder();
 
+    final arguments = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+
+    final expirationDateString = arguments?['expirationDate'] as String?;
+
+    final fallbackExpiration = DateFormat('dd/MM/yyyy').format(DateTime.now());
+
+    final expirationDate = DateFormat('dd/MM/yyyy').parse(expirationDateString ?? fallbackExpiration);
+    
+    if(mounted) {
+      widget.viewModel.updateMonth(expirationDate);
+    }
+
     return MonthTaxesView(viewModel: widget.viewModel);
   }
 
   void _bind() {
     widget.viewModel.onTapTax = (id) {
       Navigator.pushNamed(context, TaxDetailsViewController.route, arguments: id).then((haveChanged) {
-        // if (haveChanged) widget.viewModel.getMonthTaxes();
         widget.viewModel.getMonthTaxes();
       });
     };

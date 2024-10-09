@@ -253,7 +253,12 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       case TaxesStatus.settled:
         return;
       case TaxesStatus.expired:
-        _expirationInvoiceDate = getOverdueTaxesUseCase.formatTaxDate(overdueTaxes.deadline);
+        final deadlineDay = overdueTaxes.deadline.day.toString().padLeft(2, '0');
+        final deadlineMonth = overdueTaxes.deadline.month.toString().padLeft(2, '0');
+        final overdueDate = '$deadlineDay/$deadlineMonth/${overdueTaxes.deadline.year}';
+
+        _expirationInvoiceDate = overdueDate;
+
         onOverdueTaxesExpired?.call();
         break;
       case TaxesStatus.expiring:

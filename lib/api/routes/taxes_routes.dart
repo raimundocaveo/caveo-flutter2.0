@@ -11,6 +11,7 @@ abstract class TaxesRoutesProtocol {
   void codeVerification({required String id, required String code, Success? success, Failure? failure});
   void getMonthClosure({required String id, Success? success, Failure? failure});
   void payAllTaxes({required String id, Success? success, Failure? failure});
+  void recalculateTaxes({Success? success, Failure? failure});
 }
 
 class TaxesRoutes extends TaxesRoutesProtocol {
@@ -115,6 +116,17 @@ class TaxesRoutes extends TaxesRoutesProtocol {
       version: 'v3',
       path: '/tributos/fechamento-mes/pagar',
       data: {'enterpriseId': id},
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void recalculateTaxes({Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.post,
+      version: 'v3',
+      path: '/tributos/recalcular',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
