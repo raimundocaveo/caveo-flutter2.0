@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../support/enums/address_mode.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 
 class AddressRadioButton extends StatelessWidget {
@@ -8,6 +9,7 @@ class AddressRadioButton extends StatelessWidget {
   final AddressMode radioValue;
   final AddressMode radioGroup;
   final void Function(AddressMode? addressMode) onTap;
+  final bool disabled;
 
   const AddressRadioButton({
     super.key,
@@ -15,17 +17,19 @@ class AddressRadioButton extends StatelessWidget {
     required this.radioGroup,
     required this.onTap,
     required this.radioValue,
+    this.disabled = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => onTap(radioValue),
+      onTap: disabled ? null : () => onTap(radioValue),
       child: Container(
         height: 60,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          border: Border.all(color: _borderColor),
+          color: disabled ? AppColors.lightGrey.withOpacity(0.1) : Colors.transparent,
+          border: disabled ? null : Border.all(color: _borderColor),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
@@ -35,8 +39,9 @@ class AddressRadioButton extends StatelessWidget {
             Radio<AddressMode>(
               value: radioValue,
               groupValue: radioGroup,
-              onChanged: onTap,
-            )
+              onChanged: disabled ? null : onTap,
+              activeColor: disabled ? AppColors.lightGrey : AppColors.blue,
+            ).visibility(!disabled),
           ],
         ),
       ),
@@ -44,8 +49,10 @@ class AddressRadioButton extends StatelessWidget {
   }
 
   Color get _borderColor {
-    if (radioValue == radioGroup) return AppColors.blue.withOpacity(0.7);
-
-    return AppColors.lightGrey.withOpacity(0.3);
+    if (disabled) return AppColors.lightGrey.withOpacity(0.3);
+    
+    return radioValue == radioGroup
+        ? AppColors.blue.withOpacity(0.7)
+        : AppColors.lightGrey.withOpacity(0.3);
   }
 }
