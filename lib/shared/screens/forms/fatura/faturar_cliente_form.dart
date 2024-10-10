@@ -7,20 +7,14 @@ import '../../../../models/client.dart';
 import '../../../../models/invoice.dart';
 import '../../../../support/enums/invoice_status.dart';
 import '../../../../support/enums/nav_client_flow.dart';
-import '../../../../support/extensions/string_formatter.dart';
-import '../../../../support/extensions/string_validations.dart';
-import '../../../models/myself_model.dart';
+import '../../../models/empresa_model.dart';
 import '../../../services/auth_service.dart';
 
 class FaturaClienteForm extends StatefulWidget {
   final Invoice? fatura;
   final String? tipoPessoa;
 
-  const FaturaClienteForm({
-    super.key,
-    this.fatura,
-    this.tipoPessoa,
-  });
+  const FaturaClienteForm({ super.key, this.fatura, this.tipoPessoa });
 
   @override
   FaturaClienteFormState createState() => FaturaClienteFormState();
@@ -40,44 +34,22 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
     final authService = Provider.of<AuthService>(context, listen: false);
     final myself = await authService.myself();
 
-    final fatura = widget.fatura ?? Invoice();
-    fatura.enterprise = myself.enterprises!.first;
-    fatura.client = cliente;
+    final enterprise = myself.enterprises?.first;
+
+    final fatura = _formatInvoice( widget.fatura ?? Invoice(), cliente, enterprise );
+
+    if(!mounted) return;
+    
+    await Navigator.pushNamed(context, InvoiceFactory.invoiceAddressRoute, arguments: fatura);
+  }
+
+  Invoice _formatInvoice(Invoice fatura, Client client, Empresa? enterprise) {
+    if(enterprise != null) fatura.enterprise = enterprise;
+
+    fatura.client = client;
     fatura.status = InvoiceStatus.notBilled;
     fatura.issueDate = DateTime.now().toIso8601String();
 
-    if (_clientCityPredicate(fatura)) {
-      await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);
-    } else if (_companyCityPredicate(myself) && _clientCompanyNumberPredicate(fatura)) {
-      await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);
-    } else if (_userCompanyCityPredicate(myself)) {
-      await Navigator.pushNamed(context, InvoiceFactory.serviceListingRoute, arguments: fatura);
-    } else {
-      await Navigator.pushNamed(context, InvoiceFactory.invoiceAddressRoute, arguments: fatura);
-    }
-  }
-
-  //TODO : Por hora definimos as regras nesse trecho, futuramente vamos trabalhar com outra forma de criar restrições
-
-  bool _clientCityPredicate(Invoice invoice) {
-    return invoice.client?.city?.toLowerCase() == 'londrina';
-  }
-
-  bool _clientCompanyNumberPredicate(Invoice invoice) {
-    return invoice.client?.documentNumber == '23488224000190';
-  }
-
-  bool _companyCityPredicate(Myself myself) {
-    final cityName = myself.enterprises?.first.city?.toLowerCase().accentRemoval().removeSpecialCharacters;
-
-    return cityName == 'eusebio';
-  }
-
-  bool _userCompanyCityPredicate(Myself myself) {
-    final cityName = myself.enterprises?.first.city?.toLowerCase().accentRemoval().removeSpecialCharacters;
-
-    const validCities = ['belohorizonte', 'brasilia', 'dracena', 'ribeiraopreto', 'portoalegre'];
-
-    return validCities.contains(cityName);
+    return fatura;
   }
 }

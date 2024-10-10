@@ -5,6 +5,7 @@ import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/enums/address_mode.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -17,6 +18,7 @@ abstract class InvoiceAddressViewModelProtocol extends ChangeNotifier {
   String get clientName;
   String get clientCity;
   AddressMode get radioState;
+  bool get isForbiddenToChangeInvoiceAddress;
 
   void didTapNextStep();
   void didTapRadioButton(AddressMode? mode);
@@ -60,28 +62,8 @@ class InvoiceAddressView extends StatelessWidget {
                   onTap: viewModel.didTapRadioButton,
                   radioGroup: viewModel.radioState,
                   radioValue: AddressMode.current,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        viewModel.clientCity,
-                        style: AppFonts.golosTextMedium(14, AppColors.black),
-                      ),
-                      Text(
-                        l10n.invoiceAddressCurrentLocationLabel,
-                        style: AppFonts.golosTextRegular(13, AppColors.grey),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 24),
-                AddressRadioButton(
-                  onTap: viewModel.didTapRadioButton,
-                  radioGroup: viewModel.radioState,
-                  radioValue: AddressMode.selection,
                   child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Container(
                         width: 36,
@@ -92,8 +74,53 @@ class InvoiceAddressView extends StatelessWidget {
                         ),
                         child: const Center(
                           child: Icon(
-                            FontAwesomeIcons.plus,
+                            FontAwesomeIcons.locationDot,
                             color: AppColors.blueHight,
+                            size: 16,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            viewModel.clientCity,
+                            style: AppFonts.golosTextMedium(14, AppColors.black),
+                          ),
+                          Text(
+                            l10n.invoiceAddressCurrentLocationLabel,
+                            style: AppFonts.golosTextRegular(13, AppColors.grey),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                AddressRadioButton(
+                  disabled: viewModel.isForbiddenToChangeInvoiceAddress,
+                  onTap: viewModel.didTapRadioButton,
+                  radioGroup: viewModel.radioState,
+                  radioValue: AddressMode.selection,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: viewModel.isForbiddenToChangeInvoiceAddress
+                              ? AppColors.lightGrey04
+                              : AppColors.blueHight.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Center(
+                          child: Icon(
+                            FontAwesomeIcons.plus,
+                            color: viewModel.isForbiddenToChangeInvoiceAddress
+                                ? AppColors.white
+                                : AppColors.blueHight,
                             size: 16,
                           ),
                         ),
@@ -102,12 +129,21 @@ class InvoiceAddressView extends StatelessWidget {
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
                           l10n.invoiceAddressAddNewLocationLabel,
-                          style: AppFonts.golosTextMedium(14, AppColors.black),
+                          style: AppFonts.golosTextRegular(
+                              14,
+                              viewModel.isForbiddenToChangeInvoiceAddress
+                                  ? AppColors.lightGrey
+                                  : AppColors.black),
                         ),
                       ),
                     ],
                   ),
                 ),
+                const SizedBox(height: 24),
+                Text(
+                  l10n.forbiddenToChangeAddressMessage,
+                  style: AppFonts.golosTextRegular(12, AppColors.grey),
+                ).visibility(viewModel.isForbiddenToChangeInvoiceAddress),
                 const Spacer(),
                 SafeArea(
                   child: AnimatedBuilder(

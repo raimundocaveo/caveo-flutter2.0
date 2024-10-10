@@ -2,6 +2,8 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/invoice.dart';
 import '../../../support/enums/address_mode.dart';
+import '../../../support/extensions/string_formatter.dart';
+import '../../../support/extensions/string_validations.dart';
 import '../use_cases/get_city_by_state_use_case.dart';
 import '../use_cases/get_state_use_case.dart';
 import 'invoice_address_view_controller.dart';
@@ -38,6 +40,9 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
 
   @override
   AddressMode get radioState => _addressMode;
+
+  @override
+  bool get isForbiddenToChangeInvoiceAddress => _isForbiddenToChangeInvoiceAddress(_city, invoice.enterprise?.documentNumber);
 
   @override
   void didTapNextStep() {
@@ -98,5 +103,17 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
   void didTapRadioButton(AddressMode? mode) {
     _addressMode = mode ?? AddressMode.current;
     notifyListeners();
+  }
+
+  bool _isForbiddenToChangeInvoiceAddress(String? enterpriseCity, String? enterpriseDocumentNumber) {
+    final formatedCity = enterpriseCity?.toLowerCase().accentRemoval().removeSpecialCharacters;
+    
+    const cities = ['belohorizonte', 'brasilia', 'dracena', 'ribeiraopreto', 'portoalegre', 'florianopolis', 'vitoria', 'cuiaba'];
+
+    const blockedDocumentNumbers = ['23488224000190'];
+
+    final condition = blockedDocumentNumbers.contains(enterpriseDocumentNumber) || cities.contains(formatedCity);
+
+    return condition;
   }
 }

@@ -737,5 +737,7 @@
   "alertFirstInvoiceIssuedMessage": "Até o momento você possui {total_estimated_tribute} de impostos que deverão ser pagos no dia 20 de {current_month}.",
   "alertTaxesRecalculatedTitle": "Impostos Recalculados",
   "alertTaxesRecalculatedMessage": "Muito bem! Seus impostos foram recalculados e já estão prontos para pagamento novamente",
-  "okLabel": "Ok ;)"
+  "okLabel": "Ok ;)",
+
+  "forbiddenToChangeAddressMessage": "Não é possível alterar o local do serviço no seu município devido às regras da prefeitura. \n\n Se precisar informar um endereço diferente, inclua-o na descrição da Nota Fiscal."
 }
