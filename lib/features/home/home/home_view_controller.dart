@@ -7,6 +7,7 @@ import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../support/components/privacy_policy.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/extensions/popup_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
@@ -42,6 +43,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function(Myself? profile)? showDocumentCollector;
   void Function()? onDigitalCertificateExpiring;
   void Function()? onDigitalCertificateExpired;
+  void Function()? onOverdueTaxesExpired;
+  void Function()? onOverdueTaxesExpiring;
 
   void Function()? showStatusCompany;
   void Function(NpsArguments npsArguments)? showNps;
@@ -222,6 +225,37 @@ class _HomeViewControllerState extends State<HomeViewController> {
         height: 425,
         actionSpacingTop: 8,
         actionSpacingBottom: 16
+      );
+    };
+
+    widget.viewModel.onOverdueTaxesExpiring = () {
+      showDefaultPopUp(
+        iconPath: Constants.icCalendar3dYellow,
+        message: l10n.overdueTaxesExpiringMessage,
+        confirmButtonLabel: 'Ok!',
+        buttonFontSize: 16,
+        onTapConfirmButton: () {
+          Navigator.pushNamed(context, MonthTaxesViewController.route);
+        },
+      );
+    };
+
+    widget.viewModel.onOverdueTaxesExpired = () {
+      final expirationDate = widget.viewModel.expirationInvoiceDate;
+
+      final expirationDateWithoutYear = expirationDate.substring(0, expirationDate.length - 5);
+
+      showDefaultPopUp(
+        iconPath: Constants.icAttention3dYellow,
+        message: l10n.overdueTaxesExpiredMessage(expirationDateWithoutYear),
+        confirmButtonLabel: 'Recalcular meus Impostos',
+        buttonFontSize: 16,
+        messageFontSize: 13,
+        onTapConfirmButton: () {
+          Navigator.pushNamed(context, MonthTaxesViewController.route, arguments: {
+            'expirationDate': expirationDate,
+          });
+        },
       );
     };
   }

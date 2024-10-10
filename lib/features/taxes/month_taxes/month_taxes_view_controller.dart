@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -16,6 +17,7 @@ abstract class MonthTaxesProtocol extends MonthTaxesViewModelProtocol {
   void Function(String error)? onFailureGetMonthTaxes;
   void Function(String error)? onFailureUpdateTaxesStatus;
   void Function(bool isSubscriptionActive)? verifySubscription;
+  void Function()? onShowRecalculatedTaxesAlert;
   void getMonthTaxes();
   void updateTaxesStatus();
   void updateMonth(DateTime month);
@@ -45,13 +47,24 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
   Widget build(BuildContext context) {
     if (_isLoading) return const LoadingPlaceholder();
 
+    final arguments = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+
+    final expirationDateString = arguments?['expirationDate'] as String?;
+
+    final fallbackExpiration = DateFormat('dd/MM/yyyy').format(DateTime.now());
+
+    final expirationDate = DateFormat('dd/MM/yyyy').parse(expirationDateString ?? fallbackExpiration);
+    
+    if(mounted) {
+      widget.viewModel.updateMonth(expirationDate);
+    }
+
     return MonthTaxesView(viewModel: widget.viewModel);
   }
 
   void _bind() {
     widget.viewModel.onTapTax = (id) {
       Navigator.pushNamed(context, TaxDetailsViewController.route, arguments: id).then((haveChanged) {
-        // if (haveChanged) widget.viewModel.getMonthTaxes();
         widget.viewModel.getMonthTaxes();
       });
     };
@@ -60,6 +73,24 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
       Navigator.pushNamed(context, YearTaxesViewController.route, arguments: month).then((month) {
         if (month != null) widget.viewModel.updateMonth(month as DateTime);
       });
+    };
+
+    widget.viewModel.onShowRecalculatedTaxesAlert = () {
+      final l10n = Localize.instance.l10n;
+
+      showDefaultBottomSheet(
+        title: l10n.alertTaxesRecalculatedTitle,
+        iconPath: Constants.icHandCoin,
+        message: l10n.alertTaxesRecalculatedMessage,
+        confirmButtonLabel: l10n.okLabel,
+        onTapConfirmButton: _confirmAlert,
+        height: 545,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        actionSpacingTop: 8,
+        actionSpacingBottom: 16,
+        svgHeight: 250
+      );
     };
 
     widget.viewModel.onFailureGetMonthTaxes = (error) {
@@ -116,5 +147,10 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
   void _confirmStatusUpdate() {
     Navigator.pop(context);
     widget.viewModel.updateTaxesStatus();
+  }
+
+  void _confirmAlert() {
+    Navigator.pop(context);
+    widget.viewModel.getMonthTaxes();
   }
 }

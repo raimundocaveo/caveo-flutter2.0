@@ -30,11 +30,12 @@ class TaxesFactory {
     final l10n = Localize.instance.l10n;
     final getTaxesByMonthUseCase = GetTaxesByMonthUseCase(routes: routes);
     final updateTaxesStatusUseCase = UpdateTaxesStatusUseCase(routes: routes);
-
+    final reissueTaxBillTicketUseCase = ReissueTaxBillTicketUseCase(routes: routes);
     final viewModel = MonthTaxesViewModel(
       l10n: l10n,
       getTaxesByMonthUseCase: getTaxesByMonthUseCase,
       updateTaxesStatusUseCase: updateTaxesStatusUseCase,
+      reissueTaxBillTicketUseCase: reissueTaxBillTicketUseCase,
     );
 
     return MonthTaxesViewController(key: ValueKey(viewModel), viewModel: viewModel);

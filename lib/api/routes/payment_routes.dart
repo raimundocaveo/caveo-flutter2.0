@@ -1,0 +1,21 @@
+import '../setup/api_provider.dart';
+import '../setup/endpoint.dart';
+
+abstract class PaymentRoutesProtocol {
+  void getOverdueTaxes({Success? success, Failure? failure});
+}
+
+class PaymentRoutes extends PaymentRoutesProtocol {
+  final ApiProvider _provider = ApiProvider();
+
+  @override
+  void getOverdueTaxes({Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      version: 'v4',
+      path: '/taxas/inadimplencia',
+      method: Method.get,
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+}

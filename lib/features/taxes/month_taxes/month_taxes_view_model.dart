@@ -13,6 +13,7 @@ import '../components/selectable_tax_item/selectable_tax_item_view_model.dart';
 import '../components/tax_item/tax_item_view.dart';
 import '../components/tax_item/tax_item_view_model.dart';
 import '../use_cases/get_taxes_by_month_use_case.dart';
+import '../use_cases/reissue_tax_bill_ticket_use_case.dart';
 import '../use_cases/update_taxes_status_use_case.dart';
 import 'month_taxes_view_controller.dart';
 
@@ -22,6 +23,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   MonthTaxes? _monthTaxes;
   DateTime _month = DateTime.now();
   TaxStatus _currentTaxStatus = TaxStatus.pending;
+  bool _isTaxRecalculating = false;
 
   final List<Tax> _currentTaxList = [];
   final List<int> _selectedTaxesIds = [];
@@ -29,11 +31,13 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   final Localization l10n;
   final GetTaxesByMonthUseCaseProtocol getTaxesByMonthUseCase;
   final UpdateTaxesStatusUseCaseProtocol updateTaxesStatusUseCase;
+  final ReissueTaxBillTicketUseCaseProtocol reissueTaxBillTicketUseCase;
 
   MonthTaxesViewModel({
     required this.l10n,
     required this.getTaxesByMonthUseCase,
     required this.updateTaxesStatusUseCase,
+    required this.reissueTaxBillTicketUseCase,
   });
 
   @override
@@ -53,6 +57,9 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   bool get anyTaxHaveBeenSelected => _selectedTaxesIds.isEmpty;
+
+  @override
+  bool get isTaxRecalculating => _isTaxRecalculating;
 
   @override
   DateTime get month => _month;
@@ -232,6 +239,24 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   }
 
   @override
+  void recalculateTaxes() {
+    _changeRecalculatingStatus(true);
+
+    reissueTaxBillTicketUseCase.execute(
+      taxId: 608,
+      success: () {
+        _changeRecalculatingStatus(false);
+        _showRecalculatedTaxesAlert();
+      },
+      failure: (error) {
+        onFailureGetMonthTaxes?.call(error.description);
+        _changeRecalculatingStatus(false);
+      },
+    );
+    
+  }
+
+  @override
   bool verifyCurrentStatus(TaxStatus taxstatus) {
     return _currentTaxStatus == taxstatus;
   }
@@ -262,5 +287,14 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   bool _selectableTaxPredicate(Tax tax) {
     return tax.status == TaxStatus.pending;
+  }
+
+  void _changeRecalculatingStatus(bool isRecalculating) {
+    _isTaxRecalculating = isRecalculating;
+    notifyListeners();
+  }
+
+  void _showRecalculatedTaxesAlert() {
+    onShowRecalculatedTaxesAlert?.call();
   }
 }

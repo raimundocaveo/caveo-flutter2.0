@@ -32,6 +32,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   BarChartViewModelProtocol get barChartViewModel;
   BillingChartViewModeProtocol get billingChartViewModel;
   VoidCallback get showDialog;
+  String get expirationInvoiceDate;
 
   void didTapMenu();
   void refreshChart();

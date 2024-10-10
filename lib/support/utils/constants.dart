@@ -155,6 +155,7 @@ class Constants {
   static const String icCopyCodePath = '$_svgImagesPath/ic_copy_code.svg';
   static const String icCodePaymentPath = '$_svgImagesPath/ic_code_payment.svg';
   static const String icCoinValuePath = '$_svgImagesPath/ic_coin_value.svg';
+  static const String icHandCoin = '$_svgImagesPath/ic_hand_coin.svg';
   static const String icPaymentPath = '$_svgImagesPath/ic_payment.svg';
   static const String icDividerPath = '$_svgImagesPath/ic_divider.svg';
   static const String icMessagePath = '$_svgImagesPath/ic_message.svg';
@@ -175,6 +176,8 @@ class Constants {
   static const String icEmail = '$_svgImagesPath/ic_email.svg';
   static const String icArrowBack = '$_svgImagesPath/ic_arrow_back.svg';
   static const String icCalendar3d = '$_svgImagesPath/ic_calendar_3d.svg';
+  static const String icCalendar3dYellow = '$_svgImagesPath/ic_calendar_3d_yellow.svg';
+  static const String icAttention3dYellow = '$_svgImagesPath/ic_attention_yellow.svg';
   static const String icAttention = '$_svgImagesPath/ic_attention.svg';
 
   static const String icServiceOthers = '$_svgImagesPath/ic_others.svg';

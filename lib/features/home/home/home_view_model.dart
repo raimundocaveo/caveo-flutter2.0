@@ -21,6 +21,8 @@ import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
+import '../../taxes/models/overdue_taxes.dart';
+import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'home_view_controller.dart';
 
 class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegate {
@@ -33,6 +35,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   bool? _isLoading;
   bool? _isLoadingChart;
 
+  late String _expirationInvoiceDate;
+
   Myself? _profile;
 
   List<BillingChart>? _graphicMonth;
@@ -44,6 +48,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   final ProfileUseCaseProtocol profileAccountUseCase;
   final BillingChartUseCaseProtocol billingChartUseCase;
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
+  final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
 
   HomeViewModel({
     required this.l10n,
@@ -52,6 +57,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     required this.billingChartUseCase,
     required this.profileAccountUseCase,
     required this.validateDigitalCertificateUseCase,
+    required this.getOverdueTaxesUseCase,
   });
 
   @override
@@ -83,6 +89,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   @override
   int? get counterTaxes => _profile?.pendingTaxes;
+
+  @override
+  String get expirationInvoiceDate => _expirationInvoiceDate;
 
   @override
   BusinessProfile get businessProfile => _profile?.businessProfile ?? BusinessProfile.unknown;
@@ -234,6 +243,43 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     if (verifyNextNps()) return;
 
     _verifyCompanyDigitalCertificate();
+    verifyOverdueTaxes();
+  }
+
+  void handleOverdueTaxes(OverdueTaxes overdueTaxes) {
+    final status = getOverdueTaxesUseCase.getOverdueTaxStatus(overdueTaxes.deadline);
+
+    switch (status) {
+      case TaxesStatus.settled:
+        return;
+      case TaxesStatus.expired:
+        final deadlineDay = overdueTaxes.deadline.day.toString().padLeft(2, '0');
+        final deadlineMonth = overdueTaxes.deadline.month.toString().padLeft(2, '0');
+        final overdueDate = '$deadlineDay/$deadlineMonth/${overdueTaxes.deadline.year}';
+
+        _expirationInvoiceDate = overdueDate;
+
+        onOverdueTaxesExpired?.call();
+        break;
+      case TaxesStatus.expiring:
+        onOverdueTaxesExpiring?.call();
+        break;
+    }
+  }
+
+  void verifyOverdueTaxes() {
+    getOverdueTaxesUseCase.execute(
+      success: (overdueTaxes) {
+        if (!getOverdueTaxesUseCase.enabled() || overdueTaxes.isEmpty) return;
+
+        overdueTaxes.sort((a, b) => a.deadline.compareTo(b.deadline));
+       
+        handleOverdueTaxes(overdueTaxes.first);
+      },
+      failure: (error) {
+        debugPrint('Error: ${error.description}');
+      },
+    );
   }
 
   @override
