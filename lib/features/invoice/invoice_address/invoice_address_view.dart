@@ -27,7 +27,7 @@ abstract class InvoiceAddressViewModelProtocol extends ChangeNotifier {
 class InvoiceAddressView extends StatelessWidget {
   final InvoiceAddressViewModelProtocol viewModel;
 
-  const InvoiceAddressView({ super.key, required this.viewModel });
+  const InvoiceAddressView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -62,18 +62,38 @@ class InvoiceAddressView extends StatelessWidget {
                   onTap: viewModel.didTapRadioButton,
                   radioGroup: viewModel.radioState,
                   radioValue: AddressMode.current,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        viewModel.clientCity,
-                        style: AppFonts.golosTextMedium(14, AppColors.black),
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: AppColors.blueHight.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: const Center(
+                          child: Icon(
+                            FontAwesomeIcons.locationDot,
+                            color: AppColors.blueHight,
+                            size: 16,
+                          ),
+                        ),
                       ),
-                      Text(
-                        l10n.invoiceAddressCurrentLocationLabel,
-                        style: AppFonts.golosTextRegular(13, AppColors.grey),
-                      ),
+                      const SizedBox(width: 12),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            viewModel.clientCity,
+                            style: AppFonts.golosTextMedium(14, AppColors.black),
+                          ),
+                          Text(
+                            l10n.invoiceAddressCurrentLocationLabel,
+                            style: AppFonts.golosTextRegular(13, AppColors.grey),
+                          ),
+                        ],
+                      )
                     ],
                   ),
                 ),
@@ -90,13 +110,17 @@ class InvoiceAddressView extends StatelessWidget {
                         width: 36,
                         height: 36,
                         decoration: BoxDecoration(
-                          color: viewModel.isForbiddenToChangeInvoiceAddress ? AppColors.lightGrey04 : AppColors.blueHight.withOpacity(0.05),
+                          color: viewModel.isForbiddenToChangeInvoiceAddress
+                              ? AppColors.lightGrey04
+                              : AppColors.blueHight.withOpacity(0.05),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Center(
                           child: Icon(
                             FontAwesomeIcons.plus,
-                            color: viewModel.isForbiddenToChangeInvoiceAddress ? AppColors.white : AppColors.blueHight,
+                            color: viewModel.isForbiddenToChangeInvoiceAddress
+                                ? AppColors.white
+                                : AppColors.blueHight,
                             size: 16,
                           ),
                         ),
@@ -105,7 +129,11 @@ class InvoiceAddressView extends StatelessWidget {
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
                           l10n.invoiceAddressAddNewLocationLabel,
-                          style: AppFonts.golosTextMedium(14, AppColors.black),
+                          style: AppFonts.golosTextRegular(
+                              14,
+                              viewModel.isForbiddenToChangeInvoiceAddress
+                                  ? AppColors.lightGrey
+                                  : AppColors.black),
                         ),
                       ),
                     ],
