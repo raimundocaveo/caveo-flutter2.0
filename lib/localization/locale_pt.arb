@@ -734,5 +734,8 @@
   "overdueTaxesExpiredMessage": "Ei! Você esqueceu de pagar seus impostos e eles venceram no dia {date} Você pode recalcular e pagar agora!",
 
   "alertFirstInvoiceIssuedTitle": "Fique Atento aos Impostos!",
-  "alertFirstInvoiceIssuedMessage": "Até o momento você possui {total_estimated_tribute} de impostos que deverão ser pagos no dia 20 de {current_month}."
+  "alertFirstInvoiceIssuedMessage": "Até o momento você possui {total_estimated_tribute} de impostos que deverão ser pagos no dia 20 de {current_month}.",
+  "alertTaxesRecalculatedTitle": "Impostos Recalculados",
+  "alertTaxesRecalculatedMessage": "Muito bem! Seus impostos foram recalculados e já estão prontos para pagamento novamente",
+  "okLabel": "Ok ;)"
 }

@@ -29,6 +29,7 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
   String get totalPendingTaxes;
   String get totalWaitingTaxes;
   String get taxListTitle;
+  bool get isTaxRecalculating;
   List<TaxItemViewModelProtocol> get taxesViewModels;
   List<SelectableTaxItemViewModelProtocol> get selectableTaxesViewModels;
 
@@ -193,14 +194,6 @@ class MonthTaxesView extends StatelessWidget {
     return viewModel.taxesViewModels.length;
   }
 
-  String get _updateTaxActionLabel {
-    if (!viewModel.isSelectable) return Localize.instance.l10n.updatePaymentStatus;
-
-    if (viewModel.anyTaxHaveBeenSelected) return Localize.instance.l10n.cancelInputTitle;
-
-    return Localize.instance.l10n.saveChanges;
-  }
-
   void Function() get _recalculateTributes {
     return viewModel.recalculateTaxes;
   }
@@ -209,11 +202,13 @@ class MonthTaxesView extends StatelessWidget {
     if (viewModel.taxesViewModels.isEmpty) return const SizedBox.shrink();
 
     return RoundedButton(
-      label: 'Recalcular tributos',
+      label: 'Recalcular Boletos Vencidos',
       onPressed: _recalculateTributes,
       flatBorderColor: AppColors.green,
       flatColor: viewModel.isSelectable ? AppColors.white : AppColors.green,
       flatTextColor: viewModel.isSelectable ? AppColors.green : AppColors.white,
+      loading: viewModel.isTaxRecalculating,
+      disabled: viewModel.isTaxRecalculating,
     );
   }
 

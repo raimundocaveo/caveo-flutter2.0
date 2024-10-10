@@ -23,6 +23,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   MonthTaxes? _monthTaxes;
   DateTime _month = DateTime.now();
   TaxStatus _currentTaxStatus = TaxStatus.pending;
+  bool _isTaxRecalculating = false;
 
   final List<Tax> _currentTaxList = [];
   final List<int> _selectedTaxesIds = [];
@@ -56,6 +57,9 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   bool get anyTaxHaveBeenSelected => _selectedTaxesIds.isEmpty;
+
+  @override
+  bool get isTaxRecalculating => _isTaxRecalculating;
 
   @override
   DateTime get month => _month;
@@ -236,18 +240,20 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   void recalculateTaxes() {
-    _changeLoadingStatus(true);
+    _changeRecalculatingStatus(true);
 
     reissueTaxBillTicketUseCase.execute(
       taxId: 608,
       success: () {
-        getMonthTaxes();
+        _changeRecalculatingStatus(false);
+        _showRecalculatedTaxesAlert();
       },
       failure: (error) {
         onFailureGetMonthTaxes?.call(error.description);
-        _changeLoadingStatus(false);
+        _changeRecalculatingStatus(false);
       },
     );
+    
   }
 
   @override
@@ -281,5 +287,14 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   bool _selectableTaxPredicate(Tax tax) {
     return tax.status == TaxStatus.pending;
+  }
+
+  void _changeRecalculatingStatus(bool isRecalculating) {
+    _isTaxRecalculating = isRecalculating;
+    notifyListeners();
+  }
+
+  void _showRecalculatedTaxesAlert() {
+    onShowRecalculatedTaxesAlert?.call();
   }
 }
