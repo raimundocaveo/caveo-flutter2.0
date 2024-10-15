@@ -84,12 +84,11 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
         message: l10n.alertTaxesRecalculatedMessage,
         confirmButtonLabel: l10n.okLabel,
         onTapConfirmButton: _confirmAlert,
-        height: 545,
         buttonFontSize: 16,
         titleFontSize: 20,
         actionSpacingTop: 8,
         actionSpacingBottom: 16,
-        svgHeight: 250
+        descriptionFontSize: 12,
       );
     };
 

@@ -86,6 +86,11 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   String get totalProvisionedTribute => _totalProvisionedTribute;
 
   @override
+  bool get isFirstInvoice {
+    return false;
+  }
+
+  @override 
   bool get cancelInvoiceVisible {
     final firebaseRemoteConfig = remoteConfig.getBoolean(RemoteConfigValues.cancelInvoice.valueKey);
 

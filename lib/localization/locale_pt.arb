@@ -733,8 +733,11 @@
   "overdueTaxesExpiringMessage": "Lembre-se de voltar até dia 20 para realizar o pagamento dos seus impostos",
   "overdueTaxesExpiredMessage": "Ei! Você esqueceu de pagar seus impostos e eles venceram no dia {date} Você pode recalcular e pagar agora!",
 
-  "alertFirstInvoiceIssuedTitle": "Fique Atento aos Impostos!",
-  "alertFirstInvoiceIssuedMessage": "Até o momento você possui {total_estimated_tribute} de impostos que deverão ser pagos no dia 20 de {current_month}.",
+  "alertFirstInvoiceIssuedTitle": "Parabéns pela sua \nprimeira Nota Fiscal 🎉  ",
+  "alertInvoiceIssuedMessage": "Até o momento, você tem cerca de {total_estimated_tribute} em impostos a serem pagos no próximo mês.\n\nAs guias com os valores totais estarão disponíveis na aba Impostos até o dia 20 de {current_month} para você pagar de forma simples e rápida.",
+  
+  "concurrentFirstInvoiceIssueTitle": "Sua Nota Fiscal foi \nsolicitada! 🎉",
+
   "alertTaxesRecalculatedTitle": "Impostos Recalculados",
   "alertTaxesRecalculatedMessage": "Muito bem! Seus impostos foram recalculados e já estão prontos para pagamento novamente",
   "okLabel": "Ok ;)",

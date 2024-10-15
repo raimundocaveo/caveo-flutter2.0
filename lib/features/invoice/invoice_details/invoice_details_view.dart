@@ -32,6 +32,7 @@ abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
   bool get hasService;
   bool get cancelInvoiceVisible;
   String get totalProvisionedTribute;
+  bool get isFirstInvoice;
 
   ScrollController get scrollController;
   InvoiceStatusItemViewModelProtocol get invoiceStatusViewModel;

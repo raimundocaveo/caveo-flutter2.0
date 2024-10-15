@@ -81,17 +81,26 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
 
       final currentMonth = capitalize(formatMonth);
 
+      final isFirstInvoice = widget.viewModel.isFirstInvoice;
+
+      final title = isFirstInvoice ? 
+        l10n.alertFirstInvoiceIssuedTitle
+        : 
+        l10n.concurrentFirstInvoiceIssueTitle;
+
       showDefaultBottomSheet(
         iconPath: Constants.imgHandMoney,
-        title: l10n.alertFirstInvoiceIssuedTitle,
-        message: l10n.alertFirstInvoiceIssuedMessage(currentMonth, approximateTributeValue),
+        title: title,
+        message: l10n.alertInvoiceIssuedMessage(currentMonth, approximateTributeValue),
         confirmButtonLabel: l10n.invoiceDetailsOkInputTitle,
         onTapConfirmButton: Navigator.of(context).pop,
         buttonFontSize: 16,
         titleFontSize: 20,
-        height: 425,
+        height: 515,
         actionSpacingTop: 8,
         actionSpacingBottom: 16,
+        descriptionFontSize: 12,
+        svgHeight: 204
       );
     };
 
