@@ -50,8 +50,9 @@ class OverdueTaxesViewModel extends OverdueTaxesProcol {
 
         _taxes = overdueTaxes;
 
-        final total = response['total'] as int;
+        final total = response['total'] as num;
         _totalOverdueTaxes = total.toDouble().toMoney();
+
         setLoading(false);
       },
       failure: (error) {

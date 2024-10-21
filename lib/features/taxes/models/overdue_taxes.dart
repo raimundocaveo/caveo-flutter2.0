@@ -3,7 +3,7 @@ class OverdueTaxes {
   final String category;
   final DateTime deadline;
   final String status;
-  final int value;
+  final num value;
 
   OverdueTaxes({
     required this.id,
