@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/tax.dart';
+import '../../../shared/components/alert_message.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
@@ -32,6 +33,7 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
   bool get isTaxRecalculating;
   List<TaxItemViewModelProtocol> get taxesViewModels;
   List<SelectableTaxItemViewModelProtocol> get selectableTaxesViewModels;
+  bool get hasExpiredTaxes;
 
   void didTapPaid();
   void didTapPending();
@@ -46,6 +48,7 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
   void didTapSaveStatusUpdate();
   void recalculateTaxes();
   bool verifyCurrentStatus(TaxStatus taxstatus);
+  void tapExpiredTaxes();
 }
 
 class MonthTaxesView extends StatelessWidget {
@@ -86,15 +89,26 @@ class MonthTaxesView extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    const SizedBox(height: 20).visibility(
+                      viewModel.hasExpiredTaxes,
+                    ),
+                    AlertMessage(
+                      title: 'Atenção',
+                      message: 'Você possui pagamentos pendentes! Clique aqui para ver suas pendências e recalcular os impostos vencidos.',
+                      onTap: viewModel.tapExpiredTaxes,
+                    ).visibility(
+                      viewModel.hasExpiredTaxes,
+                    ),
                     const SizedBox(height: 20),
                     Text(
                       l10n.monthTaxesTotalTaxesLabel,
-                      style: AppFonts.golosTextRegular(12, AppColors.lightGrey02),
+                      style:
+                          AppFonts.golosTextRegular(12, AppColors.lightGrey02),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       viewModel.totalTaxes,
-                      style: AppFonts.golosTextSemiBold(28, AppColors.black),
+                      style: AppFonts.golosTextRegular(28, AppColors.black),
                     ),
                     const SizedBox(height: 32),
                     Column(
@@ -117,7 +131,8 @@ class MonthTaxesView extends StatelessWidget {
                               value: viewModel.totalWaitingTaxes,
                               iconPath: Constants.icExpensesPath,
                               colorValue: AppColors.baseBlue02,
-                              tooltipMessage: l10n.monthlyReportProcessingMessage,
+                              tooltipMessage:
+                                  l10n.monthlyReportProcessingMessage,
                             ),
                             const SizedBox(width: 20),
                             RowCardItem(
@@ -137,14 +152,16 @@ class MonthTaxesView extends StatelessWidget {
                             onTap: viewModel.didTapSupportLink,
                             child: Container(
                               margin: const EdgeInsets.all(12),
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 8),
                               decoration: BoxDecoration(
                                 border: Border.all(color: AppColors.blueHight),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Text(
                                 'Como calculo meus tributos?',
-                                style: AppFonts.golosTextRegular(12, AppColors.blueHight),
+                                style: AppFonts.golosTextRegular(
+                                    12, AppColors.blueHight),
                               ),
                             ),
                           ),
@@ -189,7 +206,8 @@ class MonthTaxesView extends StatelessWidget {
   }
 
   int get _taxItemCount {
-    if (viewModel.isSelectable) return viewModel.selectableTaxesViewModels.length;
+    if (viewModel.isSelectable)
+      return viewModel.selectableTaxesViewModels.length;
 
     return viewModel.taxesViewModels.length;
   }
@@ -239,7 +257,8 @@ class MonthTaxesView extends StatelessWidget {
   Widget _taxItemBuilder(BuildContext context, int index) {
     if (viewModel.isSelectable) {
       final taxViewModel = viewModel.selectableTaxesViewModels.elementAt(index);
-      return SelectableTaxItemView(viewModel: taxViewModel, onPressed: viewModel.didSelectTax);
+      return SelectableTaxItemView(
+          viewModel: taxViewModel, onPressed: viewModel.didSelectTax);
     }
 
     final taxViewModel = viewModel.taxesViewModels.elementAt(index);

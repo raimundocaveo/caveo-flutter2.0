@@ -6,6 +6,7 @@ import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../subscription/subscription_view_controller.dart';
+import '../overdue_taxes/overdue_taxes_view_controller.dart';
 import '../taxes_factory.dart';
 import 'month_taxes_view.dart';
 
@@ -17,6 +18,7 @@ abstract class MonthTaxesProtocol extends MonthTaxesViewModelProtocol {
   void Function(String error)? onFailureGetMonthTaxes;
   void Function(String error)? onFailureUpdateTaxesStatus;
   void Function(bool isSubscriptionActive)? verifySubscription;
+  void Function()? onTapExpiredTaxes;
   void Function()? onShowRecalculatedTaxesAlert;
   void getMonthTaxes();
   void updateTaxesStatus();
@@ -135,6 +137,10 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
     widget.viewModel.verifySubscription = (isSubscriptionActive) {
       final predicate = ModalRoute.withName('/');
       Navigator.pushNamedAndRemoveUntil(context, SubscriptionViewController.route, predicate);
+    };
+
+    widget.viewModel.onTapExpiredTaxes  = () {
+      Navigator.pushNamed(context, OverdueTaxesViewController.route);
     };
   }
 

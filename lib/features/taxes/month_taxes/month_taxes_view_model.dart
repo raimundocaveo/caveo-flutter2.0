@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -24,6 +25,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   DateTime _month = DateTime.now();
   TaxStatus _currentTaxStatus = TaxStatus.pending;
   bool _isTaxRecalculating = false;
+  bool _hasExpiredTaxes = false;
 
   final List<Tax> _currentTaxList = [];
   final List<int> _selectedTaxesIds = [];
@@ -51,6 +53,9 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   bool get isSelectable => _isSelectable ?? false;
+
+  @override
+  bool get hasExpiredTaxes => _hasExpiredTaxes;
 
   @override
   Color get statusColor => _monthTaxes!.statusColor;
@@ -93,8 +98,10 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   List<SelectableTaxItemViewModelProtocol> get selectableTaxesViewModels {
-    final viewModels = _monthTaxes?.taxes.where(_selectableTaxPredicate).map((tax) {
-      return SelectableTaxItemViewModel(tax: tax, isSelected: _selectedTaxesIds.contains(tax.id));
+    final viewModels =
+        _monthTaxes?.taxes.where(_selectableTaxPredicate).map((tax) {
+      return SelectableTaxItemViewModel(
+          tax: tax, isSelected: _selectedTaxesIds.contains(tax.id));
     }).toList();
 
     return viewModels ?? [];
@@ -141,10 +148,12 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
     final filteredList = <Tax>[];
 
     if (_currentTaxStatus == TaxStatus.pending) {
-      final pendingMonthTaxes = _monthTaxes?.taxes.where(_pendingTaxPredicate).toList() ?? [];
+      final pendingMonthTaxes =
+          _monthTaxes?.taxes.where(_pendingTaxPredicate).toList() ?? [];
       filteredList.addAll(pendingMonthTaxes);
     } else {
-      final monthTaxes = _monthTaxes?.taxes.where(_taxStatusPredicate).toList() ?? [];
+      final monthTaxes =
+          _monthTaxes?.taxes.where(_taxStatusPredicate).toList() ?? [];
       filteredList.addAll(monthTaxes);
     }
 
@@ -195,7 +204,8 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
     if (!hasSupportLink) return;
     EventTrigger.triggerEvent(event: Event.clicou_no_link_de_suporte_tributos);
 
-    launchUrlString(_monthTaxes?.supportLink ?? '', mode: LaunchMode.externalApplication);
+    launchUrlString(_monthTaxes?.supportLink ?? '',
+        mode: LaunchMode.externalApplication);
   }
 
   @override
@@ -206,6 +216,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
       month: _month.month.toString(),
       success: (monthTaxes) {
         _monthTaxes = monthTaxes;
+        _hasExpiredTaxes = monthTaxes.totalOverdue > 0;
         _currentTaxStatus = TaxStatus.pending;
         _filterByTaxStatus();
         EventTrigger.triggerEvent(event: Event.visualizou_impostos);
@@ -243,7 +254,6 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
     _changeRecalculatingStatus(true);
 
     reissueTaxBillTicketUseCase.execute(
-      taxId: 608,
       success: () {
         _changeRecalculatingStatus(false);
         _showRecalculatedTaxesAlert();
@@ -253,7 +263,6 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
         _changeRecalculatingStatus(false);
       },
     );
-    
   }
 
   @override
@@ -296,5 +305,10 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   void _showRecalculatedTaxesAlert() {
     onShowRecalculatedTaxesAlert?.call();
+  }
+  
+  @override
+  void tapExpiredTaxes() {
+    onTapExpiredTaxes?.call();
   }
 }

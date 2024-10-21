@@ -51,7 +51,9 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   String get billCode => _tax.billCode;
 
   @override
-  String get deadline => _tax.deadline.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
+  String get deadline =>
+      _tax.deadline.toDate()?.toFormattedString(DateFormatType.shortDisplay) ??
+      '';
 
   @override
   Color get statusColor => _tax.statusColor;
@@ -138,7 +140,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   void didTapConfirmReissueTaxBillTicket() {
     onStartUpdateTaxesStatus?.call();
     reissueTaxBillTicketUseCase.execute(
-      taxId: _tax.id,
+      taxesIds: [_tax.id],
       success: () {
         onSuccessReissueTaxBillTicket?.call();
       },
@@ -159,7 +161,8 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
           _payWithLetsbank();
         }
       } else {
-        onFailureTimer?.call(l10n.alertTimerErrorMessage(Constants.maxMinutesTimer - _timerMinutes));
+        onFailureTimer?.call(l10n
+            .alertTimerErrorMessage(Constants.maxMinutesTimer - _timerMinutes));
       }
     });
   }
