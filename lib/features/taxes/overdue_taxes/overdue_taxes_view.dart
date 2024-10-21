@@ -1,21 +1,19 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/components/tax_item_card.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
-import '../../../support/extensions/date_time_formatter.dart';
-import '../../../support/extensions/double_formatter.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
-import '../models/overdue_taxes.dart';
+import '../components/overdue_tax_item/overdue_tax_item_view.dart';
 
 abstract class OverdueTaxesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   String get totalOverdueTaxes;
   Future<void> onRefresh();
-  List<OverdueTaxes> get taxes;
+  List<OverdueTaxItemViewModelProtocol> get taxes;
+  void didTapTax(String id);
 }
 
 class OverdueTaxesView extends StatelessWidget {
@@ -91,12 +89,7 @@ class OverdueTaxesView extends StatelessWidget {
   Widget _taxItemBuilder(BuildContext context, int index) {
     final tax = viewModel.taxes[index];
 
-    return TaxItemCard(
-      title: tax.category,
-      value: tax.value.toDouble().toMoney(),
-      status: tax.status,
-      deadline: tax.deadline.toFormattedString(DateFormatType.shortDisplay),
-    );
+    return OverdueTaxItemView(viewModel: tax, onPressed: viewModel.didTapTax);
   }
 
   Widget get _taxesListWidget {

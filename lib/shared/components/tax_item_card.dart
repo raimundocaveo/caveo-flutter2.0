@@ -5,7 +5,8 @@ import '../../support/styles/app_fonts.dart';
 
 class TaxColorMap {
   static const Map<String, Color> statusColor = {
-    'VENCIDO': AppColors.secondaryError,
+    'Vencido': AppColors.secondaryError,
+    'Pago': AppColors.green
   };
 }
 
@@ -14,6 +15,7 @@ class TaxItemCard extends StatelessWidget {
   final String value;
   final String status;
   final String deadline;
+  final Color statusColor;
 
   const TaxItemCard({
     super.key,
@@ -21,6 +23,7 @@ class TaxItemCard extends StatelessWidget {
     required this.value,
     required this.status,
     required this.deadline,
+    required this.statusColor,
   });
 
   @override
@@ -29,7 +32,7 @@ class TaxItemCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(
           left: BorderSide(
-            color: TaxColorMap.statusColor[status] ?? Colors.transparent,
+            color: statusColor,
             width: 2,
           ),
         ),

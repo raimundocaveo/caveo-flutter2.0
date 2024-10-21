@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../support/extensions/double_formatter.dart';
+import '../components/overdue_tax_item/overdue_tax_item_view.dart';
+import '../components/overdue_tax_item/overdue_tax_item_view_model.dart';
 import '../models/overdue_taxes.dart';
 import '../use_cases/get_overdue_statements_use_case.dart';
 import 'overdue_taxes_view_controller.dart';
@@ -28,7 +30,11 @@ class OverdueTaxesViewModel extends OverdueTaxesProcol {
   String get totalOverdueTaxes => _totalOverdueTaxes;
 
   @override
-  List<OverdueTaxes> get taxes => _taxes;
+  List<OverdueTaxItemViewModelProtocol> get taxes {
+    return _taxes.map((tax) {
+      return OverdueTaxItemViewModel(tax: tax);
+    }).toList();
+  }
 
   @override
   Future<void> onRefresh() async {
@@ -60,5 +66,10 @@ class OverdueTaxesViewModel extends OverdueTaxesProcol {
         setLoading(false);
       },
     );
+  }
+
+  @override
+  void didTapTax(String id) {
+    onTapTax?.call(id);
   }
 }

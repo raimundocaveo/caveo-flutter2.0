@@ -38,6 +38,7 @@ class TaxesFactory {
     final viewModel = OverdueTaxesViewModel(l10n: l10n, getOverdueTaxesUseCase: getOverdueTaxesUseCase);
 
     return OverdueTaxesViewController(
+      key: ValueKey(viewModel),
       viewModel: viewModel,
     );
   }
