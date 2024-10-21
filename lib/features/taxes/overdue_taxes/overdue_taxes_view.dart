@@ -3,15 +3,19 @@ import 'package:flutter/material.dart';
 import '../../../shared/components/tax_item_card.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
+import '../../../support/extensions/date_time_formatter.dart';
+import '../../../support/extensions/double_formatter.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
+import '../models/overdue_taxes.dart';
 
 abstract class OverdueTaxesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   String get totalOverdueTaxes;
   Future<void> onRefresh();
+  List<OverdueTaxes> get taxes;
 }
 
 class OverdueTaxesView extends StatelessWidget {
@@ -43,7 +47,7 @@ class OverdueTaxesView extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      'Tributos Vencidos',
+                      l10n.expiredTaxesLabel,
                       style:
                           AppFonts.golosTextRegular(12, AppColors.lightGrey02),
                     ),
@@ -55,31 +59,23 @@ class OverdueTaxesView extends StatelessWidget {
                     const SizedBox(height: 40),
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Tributos Vencidos',
-                              style: AppFonts.golosTextRegular(
-                                  12, AppColors.darkGrey04)),
-                          const SizedBox(height: 24),
-                          const TaxItemCard(
-                              title: 'INSS 12/2024',
-                              value: 'R\$ 868,56',
-                              status: 'Vencido',
-                              deadline: '17/04/2023'),
-                          const SizedBox(height: 12),
-                          const TaxItemCard(
-                              title: 'INSS 12/2024',
-                              value: 'R\$ 868,56',
-                              status: 'Vencido',
-                              deadline: '17/04/2023'),
-                          const SizedBox(height: 12),
-                          const TaxItemCard(
-                              title: 'INSS 12/2024',
-                              value: 'R\$ 868,56',
-                              status: 'Vencido',
-                              deadline: '17/04/2023'),
-                        ],
+                      child: Text(
+                        l10n.expiredTaxesLabel,
+                        style: AppFonts.golosTextRegular(
+                            12, AppColors.lightGrey02),
+                      ),
+                    ),
+                    Expanded(
+                      child: Scrollbar(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: 24),
+                              _taxesListWidget,
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -89,6 +85,27 @@ class OverdueTaxesView extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _taxItemBuilder(BuildContext context, int index) {
+    final tax = viewModel.taxes[index];
+
+    return TaxItemCard(
+      title: tax.category,
+      value: tax.value.toDouble().toMoney(),
+      status: tax.status,
+      deadline: tax.deadline.toFormattedString(DateFormatType.shortDisplay),
+    );
+  }
+
+  Widget get _taxesListWidget {
+    return ListView.separated(
+      itemCount: viewModel.taxes.length,
+      itemBuilder: _taxItemBuilder,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      separatorBuilder: _taxItemSeparatorBuilder,
     );
   }
 

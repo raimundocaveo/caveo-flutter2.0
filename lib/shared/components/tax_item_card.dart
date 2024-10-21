@@ -5,7 +5,7 @@ import '../../support/styles/app_fonts.dart';
 
 class TaxColorMap {
   static const Map<String, Color> statusColor = {
-    'Vencido': AppColors.secondaryError,  
+    'VENCIDO': AppColors.secondaryError,
   };
 }
 
@@ -24,12 +24,12 @@ class TaxItemCard extends StatelessWidget {
   });
 
   @override
-   Widget build(BuildContext context) {
+  Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         border: Border(
           left: BorderSide(
-            color: TaxColorMap.statusColor[status] ?? Colors.transparent, 
+            color: TaxColorMap.statusColor[status] ?? Colors.transparent,
             width: 2,
           ),
         ),
