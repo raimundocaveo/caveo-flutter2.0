@@ -32,10 +32,12 @@ class TaxesFactory {
 
   static StatefulWidget overdueTaxes() {
     final l10n = Localize.instance.l10n;
-    final routes = PaymentRoutes();
+    final paymentRoutes = PaymentRoutes();
+    final taxesRoutes = TaxesRoutes();
     final remoteConfig = RemoteConfigProvider.instance;
-    final getOverdueTaxesUseCase = GetOverdueTaxesUseCase(routes: routes, remoteConfig: remoteConfig);
-    final viewModel = OverdueTaxesViewModel(l10n: l10n, getOverdueTaxesUseCase: getOverdueTaxesUseCase);
+    final getOverdueTaxesUseCase = GetOverdueTaxesUseCase(routes: paymentRoutes, remoteConfig: remoteConfig);
+    final reissueTaxBillTicketUseCase = ReissueTaxBillTicketUseCase(routes: taxesRoutes);
+    final viewModel = OverdueTaxesViewModel(l10n: l10n, getOverdueTaxesUseCase: getOverdueTaxesUseCase, reissueTaxBillTicketUseCase: reissueTaxBillTicketUseCase);
 
     return OverdueTaxesViewController(
       key: ValueKey(viewModel),

@@ -24,7 +24,6 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   MonthTaxes? _monthTaxes;
   DateTime _month = DateTime.now();
   TaxStatus _currentTaxStatus = TaxStatus.pending;
-  bool _isTaxRecalculating = false;
   bool _hasExpiredTaxes = false;
 
   final List<Tax> _currentTaxList = [];
@@ -64,9 +63,6 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   bool get anyTaxHaveBeenSelected => _selectedTaxesIds.isEmpty;
 
   @override
-  bool get isTaxRecalculating => _isTaxRecalculating;
-
-  @override
   DateTime get month => _month;
 
   @override
@@ -81,9 +77,8 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   @override
   String get totalPendingTaxes {
     final totalPending = _monthTaxes?.totalPending ?? 0.0;
-    final totalOverdue = _monthTaxes?.totalOverdue ?? 0.0;
 
-    return (totalPending + totalOverdue).toMoney();
+    return totalPending.toMoney();
   }
 
   @override
@@ -93,7 +88,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   List<TaxItemViewModelProtocol> get taxesViewModels {
     return _currentTaxList.map((tax) {
       return TaxItemViewModel(tax: tax);
-    }).toList();
+    }).toList().where((element) => element.status != 'Vencido').toList();
   }
 
   @override
@@ -250,22 +245,6 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   }
 
   @override
-  void recalculateTaxes() {
-    _changeRecalculatingStatus(true);
-
-    reissueTaxBillTicketUseCase.execute(
-      success: () {
-        _changeRecalculatingStatus(false);
-        _showRecalculatedTaxesAlert();
-      },
-      failure: (error) {
-        onFailureGetMonthTaxes?.call(error.description);
-        _changeRecalculatingStatus(false);
-      },
-    );
-  }
-
-  @override
   bool verifyCurrentStatus(TaxStatus taxstatus) {
     return _currentTaxStatus == taxstatus;
   }
@@ -296,15 +275,6 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   bool _selectableTaxPredicate(Tax tax) {
     return tax.status == TaxStatus.pending;
-  }
-
-  void _changeRecalculatingStatus(bool isRecalculating) {
-    _isTaxRecalculating = isRecalculating;
-    notifyListeners();
-  }
-
-  void _showRecalculatedTaxesAlert() {
-    onShowRecalculatedTaxesAlert?.call();
   }
   
   @override

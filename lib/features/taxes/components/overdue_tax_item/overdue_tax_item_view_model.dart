@@ -61,6 +61,8 @@ Color getStatusColor(String status) {
       return AppColors.error;
     case 'PAGO':
       return AppColors.green;
+    case 'PENDENTE':
+      return AppColors.yellow;
     default:
       return AppColors.greyHight;
   }

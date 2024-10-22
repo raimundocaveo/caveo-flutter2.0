@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/components/alert_message.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/components/month_selector.dart';
@@ -30,7 +29,6 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
   String get totalPendingTaxes;
   String get totalWaitingTaxes;
   String get taxListTitle;
-  bool get isTaxRecalculating;
   List<TaxItemViewModelProtocol> get taxesViewModels;
   List<SelectableTaxItemViewModelProtocol> get selectableTaxesViewModels;
   bool get hasExpiredTaxes;
@@ -46,7 +44,6 @@ abstract class MonthTaxesViewModelProtocol with ChangeNotifier {
   void didTapMonthSelector();
   void didSelectTax(int taxId);
   void didTapSaveStatusUpdate();
-  void recalculateTaxes();
   bool verifyCurrentStatus(TaxStatus taxstatus);
   void tapExpiredTaxes();
 }
@@ -178,10 +175,6 @@ class MonthTaxesView extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     Expanded(child: _taxesListWidget),
-                    const SizedBox(height: 16),
-                    _buttonTaxAction.visibility(
-                      viewModel.verifyCurrentStatus(TaxStatus.pending),
-                    ),
                     const SizedBox(height: 24),
                   ],
                 ),
@@ -210,24 +203,6 @@ class MonthTaxesView extends StatelessWidget {
       return viewModel.selectableTaxesViewModels.length;
 
     return viewModel.taxesViewModels.length;
-  }
-
-  void Function() get _recalculateTributes {
-    return viewModel.recalculateTaxes;
-  }
-
-  Widget get _buttonTaxAction {
-    if (viewModel.taxesViewModels.isEmpty) return const SizedBox.shrink();
-
-    return RoundedButton(
-      label: 'Recalcular Boletos Vencidos',
-      onPressed: _recalculateTributes,
-      flatBorderColor: AppColors.green,
-      flatColor: viewModel.isSelectable ? AppColors.white : AppColors.green,
-      flatTextColor: viewModel.isSelectable ? AppColors.green : AppColors.white,
-      loading: viewModel.isTaxRecalculating,
-      disabled: viewModel.isTaxRecalculating,
-    );
   }
 
   Widget get _taxesListWidget {

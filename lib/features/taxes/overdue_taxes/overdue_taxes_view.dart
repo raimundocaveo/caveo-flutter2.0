@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -11,7 +13,9 @@ import '../components/overdue_tax_item/overdue_tax_item_view.dart';
 abstract class OverdueTaxesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   String get totalOverdueTaxes;
+  bool get isRecalculatingTaxes;
   Future<void> onRefresh();
+  void recalculateTaxes();
   List<OverdueTaxItemViewModelProtocol> get taxes;
   void didTapTax(String id);
 }
@@ -76,6 +80,7 @@ class OverdueTaxesView extends StatelessWidget {
                         ),
                       ),
                     ),
+                    _buttonTaxAction(),
                   ],
                 ),
               );
@@ -104,5 +109,15 @@ class OverdueTaxesView extends StatelessWidget {
 
   Widget _taxItemSeparatorBuilder(context, index) {
     return const Divider();
+  }
+
+   Widget _buttonTaxAction() {
+    return RoundedButton(
+      label: 'Recalcular Boleto',
+      onPressed: viewModel.recalculateTaxes,
+      flatBorderColor: AppColors.green,
+      flatTextColor: AppColors.white,
+      loading: viewModel.isRecalculatingTaxes
+    ).visibility(viewModel.taxes.isNotEmpty);
   }
 }

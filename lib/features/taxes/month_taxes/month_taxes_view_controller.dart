@@ -19,7 +19,6 @@ abstract class MonthTaxesProtocol extends MonthTaxesViewModelProtocol {
   void Function(String error)? onFailureUpdateTaxesStatus;
   void Function(bool isSubscriptionActive)? verifySubscription;
   void Function()? onTapExpiredTaxes;
-  void Function()? onShowRecalculatedTaxesAlert;
   void getMonthTaxes();
   void updateTaxesStatus();
   void updateMonth(DateTime month);
@@ -75,23 +74,6 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
       Navigator.pushNamed(context, YearTaxesViewController.route, arguments: month).then((month) {
         if (month != null) widget.viewModel.updateMonth(month as DateTime);
       });
-    };
-
-    widget.viewModel.onShowRecalculatedTaxesAlert = () {
-      final l10n = Localize.instance.l10n;
-
-      showDefaultBottomSheet(
-        title: l10n.alertTaxesRecalculatedTitle,
-        iconPath: Constants.icHandCoin,
-        message: l10n.alertTaxesRecalculatedMessage,
-        confirmButtonLabel: l10n.okLabel,
-        onTapConfirmButton: _confirmAlert,
-        buttonFontSize: 16,
-        titleFontSize: 20,
-        actionSpacingTop: 8,
-        actionSpacingBottom: 16,
-        descriptionFontSize: 12,
-      );
     };
 
     widget.viewModel.onFailureGetMonthTaxes = (error) {
