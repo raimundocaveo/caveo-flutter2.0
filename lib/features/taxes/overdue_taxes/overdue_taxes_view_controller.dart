@@ -54,11 +54,12 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
-        title: l10n.alertTaxesRecalculatedTitle,
-        iconPath: Constants.icHandCoin,
-        message: l10n.alertTaxesRecalculatedMessage,
+        title: 'Seu Impostos Foram\nRecalculados!',
+        iconPath: Constants.icRecalculatedTax,
+        message: 'Seus impostos foram recalculados e estão disponíveis para pagamento novamente\n\nAtenção: Os impostos recalculados tem a data de vencimento no mesmo dia da solicitação.',
         confirmButtonLabel: l10n.okLabel,
         onTapConfirmButton: _confirmAlert,
+        height: 450,
         buttonFontSize: 16,
         titleFontSize: 20,
         actionSpacingTop: 8,

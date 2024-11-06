@@ -9,6 +9,7 @@ import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../../client_flow/select_client/select_client_view_controller.dart';
 import '../../home/home_factory.dart';
 import '../billing_date/invoice_date_view_controller.dart';
 import '../invoice_factory.dart';
@@ -18,6 +19,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void Function()? onTapCreateInvoice;
   void Function()? onTapCancelInvoice;
   void Function(Invoice invoice)? onTapAmount;
+  void Function (Invoice invoice)? onTapDescription;
   void Function(Invoice invoice)? onTapBillingDate;
   void Function()? onSuccessCreateInvoice;
   void Function()? onSuccessCancelInvoice;
@@ -29,6 +31,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void Function()? showModalTributeAlert;
   void Function(String error)? onFailureLoadInvoices;
   void Function(String error)? onFailureLoadProvisionedInvoiceTribute;
+  void Function(Invoice invoice)? onTapClient;
 
   void createInvoice();
   void deleteInvoice();
@@ -188,6 +191,18 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
       final arguments = EditableFormArgument<Invoice>(value: invoice, isEditable: true);
 
       Navigator.pushNamed(context, InvoiceFactory.invoiceAmountRoute, arguments: arguments).then((_) {
+        widget.viewModel.onRefresh();
+      });
+    };
+
+    widget.viewModel.onTapClient = (invoice) {
+      Navigator.pushNamed(context, SelectClientViewController.route);
+    };
+
+    widget.viewModel.onTapDescription = (invoice) {
+      final arguments = EditableFormArgument<Invoice>(value: invoice, isEditable: true);
+
+      Navigator.pushNamed(context, InvoiceFactory.invoiceDescriptionEditRoute, arguments: arguments).then((_) {
         widget.viewModel.onRefresh();
       });
     };

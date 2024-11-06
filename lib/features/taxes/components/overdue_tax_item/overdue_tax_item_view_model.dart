@@ -52,13 +52,15 @@ String getTitle(String title, String deadline) {
   final day = deadline.split('/').first;
   final month = deadline.split('/').last;
 
+  print('$title $day/$month');
+
   return '$title $day/$month';
 }
 
 Color getStatusColor(String status) {
   switch (status) {
     case 'VENCIDO':
-      return AppColors.error;
+      return AppColors.secondaryError;
     case 'PAGO':
       return AppColors.green;
     case 'PENDENTE':

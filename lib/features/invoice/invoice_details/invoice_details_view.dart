@@ -44,9 +44,11 @@ abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
   void didTapDuplicateInvoice();
   void didTapResendInvoice();
   void didTapAmount();
+  void didTapDescription();
   void didTapBillingDate();
   void didTapPdfFile();
   void didTapXmlFile();
+  void didTapClient();
 }
 
 class InvoiceDetailsView extends StatelessWidget {
@@ -84,6 +86,7 @@ class InvoiceDetailsView extends StatelessWidget {
                 subtitle: viewModel.clientName,
                 iconPath: Constants.icHospitalPath,
                 opacity: _opacity,
+                onTap: viewModel.didTapClient,
               ),
               const Divider(),
               InvoiceExpandedItemView(
@@ -117,7 +120,7 @@ class InvoiceDetailsView extends StatelessWidget {
                 subtitle: viewModel.billingDate,
                 iconPath: Constants.icCalendarPath,
                 onTap: viewModel.didTapBillingDate,
-                isDuplicate: viewModel.isDuplicate,
+                isDuplicate: true,
               ),
               const Divider(),
               InvoiceItemDetails(
@@ -136,7 +139,12 @@ class InvoiceDetailsView extends StatelessWidget {
                       color: AppColors.lightBlue,
                       borderRadius: BorderRadius.all(Radius.circular(4)),
                     ),
-                    child: Text(viewModel.invoiceDescription),
+                    child: InkWell(
+                      onTap: viewModel.didTapDescription,
+                      child: Text(
+                        viewModel.invoiceDescription,
+                      ),
+                    ),
                   ),
                 ),
               ),

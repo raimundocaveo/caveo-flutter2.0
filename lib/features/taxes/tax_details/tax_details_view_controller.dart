@@ -211,9 +211,9 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
-        title: l10n.alertTaxesRecalculatedTitle,
-        iconPath: Constants.icHandCoin,
-        message: l10n.alertTaxesRecalculatedMessage,
+        title: 'Seu Imposto Foi Recalculado!',
+        iconPath: Constants.icRecalculatedTax,
+        message: 'Seu imposto foi recalculado e está disponível para pagamento novamente.\n\nAtenção: Os impostos recalculados tem a data de vencimento no mesmo dia da solicitação.',
         confirmButtonLabel: l10n.okLabel,
         onTapConfirmButton: _confirmAlert,
         buttonFontSize: 16,
@@ -221,6 +221,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
         actionSpacingTop: 8,
         actionSpacingBottom: 16,
         descriptionFontSize: 12,
+        height: 425
       );
     };
   }

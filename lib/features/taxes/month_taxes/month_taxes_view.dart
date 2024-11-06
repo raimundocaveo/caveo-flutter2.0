@@ -91,7 +91,7 @@ class MonthTaxesView extends StatelessWidget {
                     ),
                     AlertMessage(
                       title: 'Atenção',
-                      message: 'Você possui pagamentos pendentes! Clique aqui para ver suas pendências e recalcular os impostos vencidos.',
+                      message: 'Você possui pagamentos pendentes! Clique aqui para ver suas pendências\ne recalcular os impostos vencidos.',
                       onTap: viewModel.tapExpiredTaxes,
                     ).visibility(
                       viewModel.hasExpiredTaxes,

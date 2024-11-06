@@ -34,7 +34,7 @@ class AlertMessage extends StatelessWidget {
     required this.onTap,
     this.titleSize = 14,
     this.titleColor = AppColors.secondaryError,
-    this.messageSize = 10,
+    this.messageSize = 12,
     this.messageColor = AppColors.grey,
     this.icon = Icons.chevron_right,
     this.iconColor = AppColors.secondaryError,

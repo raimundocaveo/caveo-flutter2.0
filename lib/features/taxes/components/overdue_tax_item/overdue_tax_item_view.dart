@@ -38,6 +38,7 @@ class OverdueTaxItemView<ViewModel extends OverdueTaxItemViewModelProtocol> exte
               children: [
                 Text(
                   viewModel.title,
+                  textAlign: TextAlign.left,
                   style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                 ),
                 const SizedBox(height: 4),
@@ -49,14 +50,17 @@ class OverdueTaxItemView<ViewModel extends OverdueTaxItemViewModelProtocol> exte
             ),
             const Spacer(),
             Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
                   viewModel.value,
+                  textAlign: TextAlign.right,
                   style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   viewModel.deadline,
+                  textAlign: TextAlign.right,
                   style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
                 ),
               ],

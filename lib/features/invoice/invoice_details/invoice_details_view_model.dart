@@ -302,6 +302,16 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   }
 
   @override
+  void didTapClient() {
+    onTapClient?.call(invoice);
+  }
+
+  @override
+  void didTapDescription() {
+    onTapDescription?.call(invoice);
+  }
+
+  @override
   void didTapBillingDate() {
     onTapBillingDate?.call(invoice);
   }

@@ -94,6 +94,9 @@ class OverdueTaxesView extends StatelessWidget {
   Widget _taxItemBuilder(BuildContext context, int index) {
     final tax = viewModel.taxes[index];
 
+    // if tax is not vencido, return null
+    if (tax.status != 'Vencido') return const SizedBox.shrink();
+
     return OverdueTaxItemView(viewModel: tax, onPressed: viewModel.didTapTax);
   }
 
@@ -113,7 +116,7 @@ class OverdueTaxesView extends StatelessWidget {
 
    Widget _buttonTaxAction() {
     return RoundedButton(
-      label: 'Recalcular Boleto',
+      label: 'Recalcular Boletos',
       onPressed: viewModel.recalculateTaxes,
       flatBorderColor: AppColors.green,
       flatTextColor: AppColors.white,
