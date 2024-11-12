@@ -18,10 +18,12 @@ class SchedulingDateViewController extends StatefulWidget {
   const SchedulingDateViewController({super.key, required this.viewModel});
 
   @override
-  State<SchedulingDateViewController> createState() => _SchedulingDateViewControllerState();
+  State<SchedulingDateViewController> createState() =>
+      _SchedulingDateViewControllerState();
 }
 
-class _SchedulingDateViewControllerState extends State<SchedulingDateViewController> {
+class _SchedulingDateViewControllerState
+    extends State<SchedulingDateViewController> {
   @override
   void initState() {
     super.initState();
@@ -62,9 +64,12 @@ class _SchedulingDateViewControllerState extends State<SchedulingDateViewControl
 
     final isSaturday = day.weekday == DateTime.saturday;
     final isSunday = day.weekday == DateTime.sunday;
-    final isSameDay = day.isAtSameMomentAs(DateTime(today.year, today.month, today.day));
+    final isSameDay =
+        day.isAtSameMomentAs(DateTime(today.year, today.month, today.day));
+    final novemberHoliday = day.isAtSameMomentAs(DateTime(2024, 11, 15)) ||
+        day.isAtSameMomentAs(DateTime(2024, 11, 20));
 
-    if (isSameDay || isSaturday || isSunday) return false;
+    if (isSameDay || isSaturday || isSunday || novemberHoliday) return false;
 
     return true;
   }
