@@ -10,14 +10,16 @@ class TermsCheckbox extends StatelessWidget {
   final String title;
   final String subtitle;
   final void Function(bool? state)? onChange;
+  final String link;
 
-  const TermsCheckbox({
-    Key? key,
-    this.onChange,
-    this.checkValue = false,
-    required this.title,
-    required this.subtitle,
-  }) : super(key: key);
+  const TermsCheckbox(
+      {Key? key,
+      this.onChange,
+      this.checkValue = false,
+      required this.title,
+      required this.subtitle,
+      required this.link})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +38,7 @@ class TermsCheckbox extends StatelessWidget {
               children: [
                 WidgetSpan(
                   child: InkWell(
-                    onTap: () => _openTermOfUser(Constants.contractOfUse),
+                    onTap: () => _openTermOfUser(link),
                     child: Text(
                       subtitle,
                       style: AppFonts.golosTextSemiBold(
