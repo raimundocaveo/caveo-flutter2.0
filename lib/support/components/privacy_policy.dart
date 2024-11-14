@@ -4,6 +4,7 @@ import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
+import '../utils/constants.dart';
 import '../utils/localize.dart';
 import 'default_scroll_view.dart';
 import 'terms_checkbox.dart';
@@ -52,18 +53,21 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                 subtitle: l10n.termsOfUseMessage,
                 onChange: _updateCheckboxTermsOfuse,
                 checkValue: checkboxTermsOfUse,
+                link: Constants.termsOfUse,
               ),
               TermsCheckbox(
                 title: l10n.readAndAgreeLabel,
                 subtitle: l10n.privacyPolicyLabel,
                 onChange: _updateCheckboxPrivacyPolicy,
                 checkValue: checkboxPrivacyPolicy,
+                link: Constants.privacyPolicy,
               ),
               TermsCheckbox(
                 title: l10n.readAndAgreeLabel,
                 subtitle: l10n.contractTermLabel,
                 checkValue: checkboxContract,
                 onChange: _updateCheckboxContract,
+                link: Constants.contractOfUse,
               ),
               const SizedBox(height: 16),
               SafeArea(

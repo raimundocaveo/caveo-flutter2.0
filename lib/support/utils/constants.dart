@@ -40,11 +40,11 @@ class Constants {
   static const String schedulingVideoLink =
       'https://caveo-production.s3.amazonaws.com/video_agendamento_certificado_digital.mp4';
 
-  static const String termsOfUse = '$linkPdf/Termos_de_Uso_CAVEO_Versao3_nov2022.pdf';
+  static const String termsOfUse = '$linkPdf/Termos_de_Uso_Caveo_Versao6_12-11-2024.pdf';
   static const String contractOfUse = 'https://admin.caveo.com.br/contrato-prestacao-servico';
 
   static const String linkPdf = '${env.BASE_API_URL_STAGING}/termsOfUseAndPrivacyPolicies';
-  static const String privacyPolicy = '$linkPdf/Politica_de_Privacidade_CAVEO_Versao3_nov2022.pdf';
+  static const String privacyPolicy = '$linkPdf/Politica_de_Privacidade_CAVEO_Versao4_12-11-2024.pdf';
   static const String stripeSuccessParam = '/successful-subscription-renewal';
 
   static const String urlDrive = 'https://drive.google.com/drive/mobile/folders/1QKoN1z7QfZLCpdpxWzrcxaDlBczQzkiF';
