@@ -23,12 +23,13 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
   }
 
   @override
-  void saveForm({required String form, Success? success, Failure? failure}) {
+  void saveForm({required String form, required String idempotencyKey, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
       version: 'v3',
       path: '/coleta-de-documentos/salvar-formulario',
       data: {'form': form},
+      headers: {'x-idempotency-key': idempotencyKey},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
