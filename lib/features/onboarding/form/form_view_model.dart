@@ -38,6 +38,7 @@ class FormViewModel extends FormProtocol
         AnswerInputViewModelDelegate,
         ZipCodeItemViewModelDelegate,
         TermsOfUseViewModelDelegate {
+  String _idempotencyKey;
   double? _progressCount;
   final _companyOpeningProgress = 0.03;
   final _accountTransactionProgress = 0.10;
@@ -93,7 +94,11 @@ class FormViewModel extends FormProtocol
     required this.saveFileUseCase,
     required this.saveFormUseCase,
     required this.signDocumentUseCase,
-  });
+  }) : _idempotencyKey = _generateIdempotencyKey();
+
+  static String _generateIdempotencyKey() {
+    return DateTime.now().millisecondsSinceEpoch.toString();
+  }
 
   @override
   String get title => _currentStep.title;
@@ -372,10 +377,13 @@ class FormViewModel extends FormProtocol
   }
 
   void _saveForm() {
-    if (!_isDisabledButton) {
-      _isDisabledButton = true;
-      saveFormUseCase.execute(form: data.toJson());
-    }
+    if (_isDisabledButton) return;
+
+    _isDisabledButton = true;
+    saveFormUseCase.execute(
+      idempotencyKey: _idempotencyKey,
+      form: data.toJson(),
+    );
   }
 
   void _getAddress() {

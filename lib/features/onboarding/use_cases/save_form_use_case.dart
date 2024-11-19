@@ -14,9 +14,10 @@ class SaveFormUseCase extends SaveFormUseCaseProtocol {
   SaveFormUseCase({required this.routes});
 
   @override
-  void execute({required String form, Success? success, Failure? failure}) {
+  void execute({required String form, required String idempotencyKey, Success? success, Failure? failure}) {
     routes.saveForm(
       form: form,
+      idempotencyKey: idempotencyKey,
       success: (result) {
         success?.call();
       },
