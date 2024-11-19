@@ -372,10 +372,10 @@ class FormViewModel extends FormProtocol
   }
 
   void _saveForm() {
-    _isDisabledButton = true;
-
-    if (!_isDisabledButton)
+    if (!_isDisabledButton) {
+      _isDisabledButton = true;
       saveFormUseCase.execute(form: data.toJson());
+    }
   }
 
   void _getAddress() {
