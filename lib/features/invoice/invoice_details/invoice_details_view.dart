@@ -86,7 +86,6 @@ class InvoiceDetailsView extends StatelessWidget {
                 subtitle: viewModel.clientName,
                 iconPath: Constants.icHospitalPath,
                 opacity: _opacity,
-                onTap: viewModel.didTapClient,
               ),
               const Divider(),
               InvoiceExpandedItemView(
@@ -219,7 +218,8 @@ class InvoiceDetailsView extends StatelessWidget {
   Widget _selectCopyInvoiceWidget(Localization l10n) {
     if (viewModel.isDuplicate) return const SizedBox.shrink();
 
-    if (!viewModel.isBillingStatus && !viewModel.isSolicitationStatus) return const SizedBox.shrink();
+    if (!viewModel.isBillingStatus && !viewModel.isSolicitationStatus)
+      return const SizedBox.shrink();
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -234,7 +234,9 @@ class InvoiceDetailsView extends StatelessWidget {
   }
 
   Color get _colorRoundedButtonHelper {
-    return viewModel.isExpired && viewModel.isBillingStatus ? AppColors.lightGrey : AppColors.lightRed;
+    return viewModel.isExpired && viewModel.isBillingStatus
+        ? AppColors.lightGrey
+        : AppColors.lightRed;
   }
 
   double get _opacity => viewModel.isDuplicate ? 0.4 : 1;
