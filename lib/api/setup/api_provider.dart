@@ -29,9 +29,15 @@ class ApiProvider {
     Success? success,
     Failure? failure,
     VoidCallback? onComplete,
+    Map<String, dynamic>? headers,
   }) async {
     _dio.options.method = endpoint.method.name;
-    _dio.options.headers = await ApiHost.sessionHeaders;
+
+    _dio.options.headers = {
+      ...await ApiHost.sessionHeaders,
+      if (headers != null) ...headers,
+    };
+
     _dio.options.queryParameters = endpoint.queryParameters ?? {};
     _dio.options.baseUrl = ApiHost.baseURL;
     _dio.options.contentType = endpoint.contentType ?? ContentType.json.value;

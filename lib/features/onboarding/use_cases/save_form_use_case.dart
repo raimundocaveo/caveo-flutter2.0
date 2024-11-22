@@ -5,7 +5,7 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function();
 
 abstract class SaveFormUseCaseProtocol {
-  void execute({required String form, Success? success, Failure? failure});
+  void execute({required String form, required String idempotencyKey, Success? success, Failure? failure});
 }
 
 class SaveFormUseCase extends SaveFormUseCaseProtocol {
