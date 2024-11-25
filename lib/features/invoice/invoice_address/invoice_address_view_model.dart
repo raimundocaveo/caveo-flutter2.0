@@ -108,7 +108,7 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
   bool _isForbiddenToChangeInvoiceAddress(String? enterpriseCity, String? enterpriseDocumentNumber) {
     final formatedCity = enterpriseCity?.toLowerCase().accentRemoval().removeSpecialCharacters;
     
-    const cities = ['belohorizonte', 'brasilia', 'dracena', 'ribeiraopreto', 'portoalegre', 'florianopolis', 'vitoria', 'cuiaba', 'joinville'];
+    const cities = ['belohorizonte', 'brasilia', 'dracena', 'ribeiraopreto', 'portoalegre', 'florianopolis', 'vitoria', 'cuiaba', 'joinville', 'juizdefora'];
 
     const blockedDocumentNumbers = ['23488224000190'];
 
