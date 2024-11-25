@@ -9,6 +9,9 @@ import 'invoice_description_view_controller.dart';
 class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
   String _description = '';
   String? _errorText;
+  final bool _isEditing = true;
+
+  bool isLoadingEditDescription = false;
 
   final Invoice invoice;
   final Localization l10n;
@@ -30,6 +33,8 @@ class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
   @override
   String? get errorText => _errorText;
 
+  @override
+  bool get isEditing => _isEditing;
   @override
   String get descriptionCounter => '${_description.length}/${Constants.maxCharacterTextField}';
 
@@ -71,6 +76,28 @@ class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
 
     invoice.client?.description = _description;
     updateClientUseCase.execute(client: invoice.client, id: invoice.client?.id);
+  }
+
+  @override
+  void updateNSFE(String? observation) {
+    setIsLoadingEditDescription(true);
+
+    invoice.observation = observation;
+
+    updateClientUseCase.executeUpdateInvoice(
+      invoice: invoice,
+      success: (response) => {
+        setIsLoadingEditDescription(false)
+      },
+      failure: (error) => {
+        setIsLoadingEditDescription(false)
+      },
+    );
+  }
+
+  void setIsLoadingEditDescription(bool isLoading) {
+    isLoadingEditDescription = isLoading;
+    notifyListeners();
   }
 
   bool get _hasMaxCharacter => _description.length > Constants.maxCharacterTextField;

@@ -18,6 +18,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   late Tax _tax;
 
   bool _isLoading = true;
+  bool _isRecalculating = false;
   int _triedToPay = 0;
   int _timerMinutes = 0;
 
@@ -39,6 +40,9 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   });
 
   @override
+  Tax get tax => _tax;
+
+  @override
   bool get reissue => _tax.reissue;
 
   @override
@@ -51,7 +55,9 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   String get billCode => _tax.billCode;
 
   @override
-  String get deadline => _tax.deadline.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
+  String get deadline =>
+      _tax.deadline.toDate()?.toFormattedString(DateFormatType.shortDisplay) ??
+      '';
 
   @override
   Color get statusColor => _tax.statusColor;
@@ -64,6 +70,9 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
 
   @override
   bool get isLoading => _isLoading;
+
+  @override
+  bool get isRecalculating => _isRecalculating;
 
   @override
   bool get hasOmieCash => _tax.enterprise?.hasBank ?? false;
@@ -138,7 +147,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   void didTapConfirmReissueTaxBillTicket() {
     onStartUpdateTaxesStatus?.call();
     reissueTaxBillTicketUseCase.execute(
-      taxId: _tax.id,
+      taxesIds: [_tax.id],
       success: () {
         onSuccessReissueTaxBillTicket?.call();
       },
@@ -159,7 +168,8 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
           _payWithLetsbank();
         }
       } else {
-        onFailureTimer?.call(l10n.alertTimerErrorMessage(Constants.maxMinutesTimer - _timerMinutes));
+        onFailureTimer?.call(l10n
+            .alertTimerErrorMessage(Constants.maxMinutesTimer - _timerMinutes));
       }
     });
   }
@@ -196,5 +206,31 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
+  }
+
+  void _changeRecalculatingStatus(bool isRecalculating) {
+    _isRecalculating = isRecalculating;
+    notifyListeners();
+  }
+
+  @override
+  void recalculateTaxes(int id) {
+    _changeRecalculatingStatus(true);
+
+    reissueTaxBillTicketUseCase.execute(
+      taxesIds: [id],
+      success: () {
+        _changeRecalculatingStatus(false);
+        _showRecalculatedTaxesAlert();
+      },
+      failure: (error) {
+        onFailureReissueTaxBillTicket?.call(error.description);
+        _changeRecalculatingStatus(false);
+      },
+    );
+  }
+
+  void _showRecalculatedTaxesAlert() {
+    onShowRecalculatedTaxesAlert?.call();
   }
 }

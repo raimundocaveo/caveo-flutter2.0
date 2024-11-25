@@ -42,7 +42,9 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
   AddressMode get radioState => _addressMode;
 
   @override
-  bool get isForbiddenToChangeInvoiceAddress => _isForbiddenToChangeInvoiceAddress(_city, invoice.enterprise?.documentNumber);
+  bool get isForbiddenToChangeInvoiceAddress =>
+      _isForbiddenToChangeInvoiceAddress(
+          _city, invoice.enterprise?.documentNumber);
 
   @override
   void didTapNextStep() {
@@ -105,14 +107,27 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
     notifyListeners();
   }
 
-  bool _isForbiddenToChangeInvoiceAddress(String? enterpriseCity, String? enterpriseDocumentNumber) {
-    final formatedCity = enterpriseCity?.toLowerCase().accentRemoval().removeSpecialCharacters;
-    
-    const cities = ['belohorizonte', 'brasilia', 'dracena', 'ribeiraopreto', 'portoalegre', 'florianopolis', 'vitoria', 'cuiaba'];
+  bool _isForbiddenToChangeInvoiceAddress(
+      String? enterpriseCity, String? enterpriseDocumentNumber) {
+    final formatedCity =
+        enterpriseCity?.toLowerCase().accentRemoval().removeSpecialCharacters;
+
+    const cities = [
+      'belohorizonte',
+      'brasilia',
+      'dracena',
+      'ribeiraopreto',
+      'portoalegre',
+      'florianopolis',
+      'vitoria',
+      'cuiaba'
+    ];
 
     const blockedDocumentNumbers = ['23488224000190'];
 
-    final condition = blockedDocumentNumbers.contains(enterpriseDocumentNumber) || cities.contains(formatedCity);
+    final condition =
+        blockedDocumentNumbers.contains(enterpriseDocumentNumber) ||
+            cities.contains(formatedCity);
 
     return condition;
   }

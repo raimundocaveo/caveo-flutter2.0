@@ -1,6 +1,7 @@
 import '../../../models/invoice.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../client_flow/use_cases/update_client_use_case.dart';
 import 'invoice_amount_view_controller.dart';
 
 class InvoiceAmountViewModel extends InvoiceAmountProtocol {
@@ -8,8 +9,9 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
 
   final Invoice invoice;
   final bool isEditable;
+  final UpdateClientUseCaseProtocol updateClientUseCase;
 
-  InvoiceAmountViewModel({required this.invoice, required this.isEditable});
+  InvoiceAmountViewModel({required this.invoice, required this.isEditable, required this.updateClientUseCase});
 
   @override
   String get clientName => invoice.client?.name ?? '';
@@ -21,11 +23,30 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   void didTapNextStep() {
     invoice.amount = _invoiceAmount;
 
+    updateNSFE(_invoiceAmount);
+
     if (isEditable) {
       onPopWithResult?.call(invoice);
     } else {
       onTapNextStep?.call(invoice);
     }
+  }
+
+
+
+  @override
+  void updateNSFE(double? amount) {
+    invoice.amount = amount;
+
+    updateClientUseCase.executeUpdateInvoice(
+      invoice: invoice,
+      success: (response) => {
+        print('Success'),
+      },
+      failure: (error) => {
+        print('Error'),
+      },
+    );
   }
 
   @override

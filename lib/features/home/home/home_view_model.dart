@@ -269,7 +269,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void verifyOverdueTaxes() {
     getOverdueTaxesUseCase.execute(
-      success: (overdueTaxes) {
+      success: (response) {
+        final overdueTaxes = response['data'] as List<OverdueTaxes>;
+        
         if (!getOverdueTaxesUseCase.enabled() || overdueTaxes.isEmpty) return;
 
         overdueTaxes.sort((a, b) => a.deadline.compareTo(b.deadline));

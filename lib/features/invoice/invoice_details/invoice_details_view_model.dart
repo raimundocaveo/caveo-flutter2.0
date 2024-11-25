@@ -86,6 +86,11 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   String get totalProvisionedTribute => _totalProvisionedTribute;
 
   @override
+  bool get isFirstInvoice {
+    return false;
+  }
+
+  @override 
   bool get cancelInvoiceVisible {
     final firebaseRemoteConfig = remoteConfig.getBoolean(RemoteConfigValues.cancelInvoice.valueKey);
 
@@ -294,6 +299,16 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   @override
   void didTapAmount() {
     onTapAmount?.call(invoice);
+  }
+
+  @override
+  void didTapClient() {
+    onTapClient?.call(invoice);
+  }
+
+  @override
+  void didTapDescription() {
+    onTapDescription?.call(invoice);
   }
 
   @override

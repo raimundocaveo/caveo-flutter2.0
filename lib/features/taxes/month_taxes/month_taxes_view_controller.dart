@@ -6,6 +6,7 @@ import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../subscription/subscription_view_controller.dart';
+import '../overdue_taxes/overdue_taxes_view_controller.dart';
 import '../taxes_factory.dart';
 import 'month_taxes_view.dart';
 
@@ -17,7 +18,7 @@ abstract class MonthTaxesProtocol extends MonthTaxesViewModelProtocol {
   void Function(String error)? onFailureGetMonthTaxes;
   void Function(String error)? onFailureUpdateTaxesStatus;
   void Function(bool isSubscriptionActive)? verifySubscription;
-  void Function()? onShowRecalculatedTaxesAlert;
+  void Function()? onTapExpiredTaxes;
   void getMonthTaxes();
   void updateTaxesStatus();
   void updateMonth(DateTime month);
@@ -75,24 +76,6 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
       });
     };
 
-    widget.viewModel.onShowRecalculatedTaxesAlert = () {
-      final l10n = Localize.instance.l10n;
-
-      showDefaultBottomSheet(
-        title: l10n.alertTaxesRecalculatedTitle,
-        iconPath: Constants.icHandCoin,
-        message: l10n.alertTaxesRecalculatedMessage,
-        confirmButtonLabel: l10n.okLabel,
-        onTapConfirmButton: _confirmAlert,
-        height: 545,
-        buttonFontSize: 16,
-        titleFontSize: 20,
-        actionSpacingTop: 8,
-        actionSpacingBottom: 16,
-        svgHeight: 250
-      );
-    };
-
     widget.viewModel.onFailureGetMonthTaxes = (error) {
       final l10n = Localize.instance.l10n;
 
@@ -136,6 +119,10 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
     widget.viewModel.verifySubscription = (isSubscriptionActive) {
       final predicate = ModalRoute.withName('/');
       Navigator.pushNamedAndRemoveUntil(context, SubscriptionViewController.route, predicate);
+    };
+
+    widget.viewModel.onTapExpiredTaxes  = () {
+      Navigator.pushNamed(context, OverdueTaxesViewController.route);
     };
   }
 

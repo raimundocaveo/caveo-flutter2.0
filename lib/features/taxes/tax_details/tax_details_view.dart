@@ -3,6 +3,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/components/dots_separator.dart';
+import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/copy_code_area.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/widget_extension.dart';
@@ -14,6 +15,7 @@ import '../../../support/utils/svg_viewer.dart';
 
 abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   bool get reissue;
+  Tax get tax;
   String get price;
   String get issuer;
   bool get isLoading;
@@ -25,6 +27,7 @@ abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   Color get statusNameColor;
   bool get isPending;
   bool get isExpired;
+  bool get isRecalculating;
 
   Localization get l10n;
 
@@ -33,6 +36,7 @@ abstract class TaxDetailsViewModelProtocol with ChangeNotifier {
   void didTapCopyBillCode();
   void didTapReissueBillTicket();
   void didTapGenerateBillTicket();
+  void recalculateTaxes(int id);
   bool taxStatus(TaxStatus status);
 }
 
@@ -69,7 +73,7 @@ class TaxDetailsView extends StatelessWidget {
                     const Spacer(),
                     _ticketDownload(),
                     const Spacer(),
-                    _reissueBillTicketWidget(),
+                    _buttonTaxAction(),
                     const SizedBox(height: 16),
                   ],
                 ),
@@ -255,20 +259,15 @@ class TaxDetailsView extends StatelessWidget {
     return const SizedBox.shrink();
   }
 
-  Widget _reissueBillTicketWidget() {
+  Widget _buttonTaxAction() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          backgroundColor: viewModel.reissue ? AppColors.grey01.withOpacity(0.3) : AppColors.green,
-          side: BorderSide(color: viewModel.reissue ? AppColors.grey01.withOpacity(0.3) : AppColors.green),
-        ),
-        onPressed: viewModel.reissue ? null : viewModel.didTapReissueBillTicket,
-        child: Text(
-          viewModel.reissue ? viewModel.l10n.secondTicketSolicited : viewModel.l10n.requestNewTicket,
-          style: AppFonts.golosTextRegular(16, AppColors.white),
-        ),
-      ),
-    ).visibility(viewModel.isExpired);
+      child: RoundedButton(
+      label: 'Recalcular Boleto',
+      onPressed: () => viewModel.recalculateTaxes(viewModel.tax.id),
+      flatBorderColor: AppColors.green,
+      flatTextColor: AppColors.white,
+      loading: viewModel.isRecalculating
+    ).visibility(viewModel.isExpired));
   }
 }

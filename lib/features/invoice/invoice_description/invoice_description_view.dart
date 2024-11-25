@@ -17,9 +17,11 @@ abstract class InvoiceDescriptionViewModelProtocol with ChangeNotifier {
   String get descriptionCounter;
   String? get errorText;
   bool get isDisabledButton;
+  bool get isEditing;
 
   void didTapNextStep();
   void updateDescription(String? description);
+  void updateNSFE(String? description);
 }
 
 class InvoiceDescriptionView extends StatelessWidget {
@@ -32,7 +34,7 @@ class InvoiceDescriptionView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      title: l10n.invoiceDescriptionBuildInvoiceTitle,
+      title: viewModel.isEditing ? l10n.invoiceDescriptionBuildInvoiceEditTitle : l10n.invoiceDescriptionBuildInvoiceTitle,
       body: DefaultScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: AnimatedBuilder(

@@ -32,6 +32,7 @@ abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
   bool get hasService;
   bool get cancelInvoiceVisible;
   String get totalProvisionedTribute;
+  bool get isFirstInvoice;
 
   ScrollController get scrollController;
   InvoiceStatusItemViewModelProtocol get invoiceStatusViewModel;
@@ -43,9 +44,11 @@ abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
   void didTapDuplicateInvoice();
   void didTapResendInvoice();
   void didTapAmount();
+  void didTapDescription();
   void didTapBillingDate();
   void didTapPdfFile();
   void didTapXmlFile();
+  void didTapClient();
 }
 
 class InvoiceDetailsView extends StatelessWidget {
@@ -116,7 +119,7 @@ class InvoiceDetailsView extends StatelessWidget {
                 subtitle: viewModel.billingDate,
                 iconPath: Constants.icCalendarPath,
                 onTap: viewModel.didTapBillingDate,
-                isDuplicate: viewModel.isDuplicate,
+                isDuplicate: true,
               ),
               const Divider(),
               InvoiceItemDetails(
@@ -135,7 +138,12 @@ class InvoiceDetailsView extends StatelessWidget {
                       color: AppColors.lightBlue,
                       borderRadius: BorderRadius.all(Radius.circular(4)),
                     ),
-                    child: Text(viewModel.invoiceDescription),
+                    child: InkWell(
+                      onTap: viewModel.didTapDescription,
+                      child: Text(
+                        viewModel.invoiceDescription,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -210,7 +218,8 @@ class InvoiceDetailsView extends StatelessWidget {
   Widget _selectCopyInvoiceWidget(Localization l10n) {
     if (viewModel.isDuplicate) return const SizedBox.shrink();
 
-    if (!viewModel.isBillingStatus && !viewModel.isSolicitationStatus) return const SizedBox.shrink();
+    if (!viewModel.isBillingStatus && !viewModel.isSolicitationStatus)
+      return const SizedBox.shrink();
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -225,7 +234,9 @@ class InvoiceDetailsView extends StatelessWidget {
   }
 
   Color get _colorRoundedButtonHelper {
-    return viewModel.isExpired && viewModel.isBillingStatus ? AppColors.lightGrey : AppColors.lightRed;
+    return viewModel.isExpired && viewModel.isBillingStatus
+        ? AppColors.lightGrey
+        : AppColors.lightRed;
   }
 
   double get _opacity => viewModel.isDuplicate ? 0.4 : 1;

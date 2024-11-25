@@ -51,6 +51,7 @@ class InvoiceFactory {
   static const String serviceListingRoute = '/service_listing';
   static const String invoiceAmountRoute = '/invoice_amount';
   static const String invoiceDescriptionRoute = '/invoice_desciption';
+  static const String invoiceDescriptionEditRoute = '/invoice_desciption_edit';
   static const String invoiceDetailsRoute = '/invoice_details';
   static const String monthlyInvoicesRoute = '/monthly_invoices';
   static const String invoiceAddressRoute = '/invoice_address';
@@ -95,9 +96,15 @@ class InvoiceFactory {
   }
 
   static StatefulWidget invoiceAmount({required EditableFormArgument<Invoice> arguments}) {
+
+    final clientRoutes = ClientRoutes();
+
+    final updateClientUseCase = UpdateClientUseCase(routes: clientRoutes);
+
     final viewModel = InvoiceAmountViewModel(
       invoice: arguments.value,
       isEditable: arguments.isEditable,
+      updateClientUseCase: updateClientUseCase,
     );
 
     return InvoiceAmountViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
@@ -133,6 +140,21 @@ class InvoiceFactory {
     return InvoiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
+  static StatefulWidget invoiceDescriptionEdit({required EditableFormArgument<Invoice> arguments}) {
+    final clientRoutes = ClientRoutes();
+    final l10n = Localize.instance.l10n;
+
+    final updateClientUseCase = UpdateClientUseCase(routes: clientRoutes);
+
+    final viewModel = InvoiceDescriptionViewModel(
+      l10n: l10n,
+      invoice: arguments.value,
+      updateClientUseCase: updateClientUseCase,
+    );
+
+    return InvoiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+  }
+
   static StatefulWidget invoiceDetails({required Invoice invoice}) {
     final l10n = Localize.instance.l10n;
     final profileRoutes = ProfileRoutes();
@@ -144,10 +166,12 @@ class InvoiceFactory {
     final deleteInvoiceUseCase = DeleteInvoiceUseCase(routes: invoiceRoutes);
     final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase(remoteConfig);
     final invoicesUseCase = GetInvoicesUseCase(routes: invoiceRoutes);
+    
     final getProvisionedInvoiceTributesUseCase = GetProvisionedInvoiceTributesUseCase(
       routes: invoiceRoutes,
       remoteConfig: remoteConfig,
     );
+
     
     final viewModel = InvoiceDetailsViewModel(
       l10n: l10n,
