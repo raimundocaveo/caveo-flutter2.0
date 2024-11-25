@@ -2,23 +2,38 @@ import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
 abstract class TaxesRoutesProtocol {
-  void getTaxesByYear({required String year, Success? success, Failure? failure});
-  void reissueTaxBillTicket({required int taxId, Success? success, Failure? failure});
-  void updateTaxesStatus({required List<int> taxesIds, Success? success, Failure? failure});
-  void getTaxesByMonth({required String year, required String month, Success? success, Failure? failure});
+  void getTaxesByYear(
+      {required String year, Success? success, Failure? failure});
+  // taxesIds
+  void reissueTaxBillTicket(
+      {List<int>? taxesIds, Success? success, Failure? failure});
+  void updateTaxesStatus(
+      {required List<int> taxesIds, Success? success, Failure? failure});
+  void getTaxesByMonth(
+      {required String year,
+      required String month,
+      Success? success,
+      Failure? failure});
   void getTaxesById({required String id, Success? success, Failure? failure});
   void putLetsBank({required String id, Success? success, Failure? failure});
-  void codeVerification({required String id, required String code, Success? success, Failure? failure});
-  void getMonthClosure({required String id, Success? success, Failure? failure});
+  void codeVerification(
+      {required String id,
+      required String code,
+      Success? success,
+      Failure? failure});
+  void getMonthClosure(
+      {required String id, Success? success, Failure? failure});
   void payAllTaxes({required String id, Success? success, Failure? failure});
   void recalculateTaxes({Success? success, Failure? failure});
+  void reissueAllTaxes({required Success success, Failure failure});
 }
 
 class TaxesRoutes extends TaxesRoutesProtocol {
   final ApiProvider _provider = ApiProvider();
 
   @override
-  void getTaxesByYear({required String year, Success? success, Failure? failure}) {
+  void getTaxesByYear(
+      {required String year, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
       version: 'v3',
@@ -30,18 +45,21 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void reissueTaxBillTicket({required int taxId, Success? success, Failure? failure}) {
+  void reissueTaxBillTicket(
+      {List<int>? taxesIds, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
       version: 'v3',
-      path: '/tributos/segunda-via/$taxId',
+      path: '/tributos/segunda-via',
+      data: {'taxesIds': taxesIds},
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 
   @override
-  void updateTaxesStatus({required List<int> taxesIds, Success? success, Failure? failure}) {
+  void updateTaxesStatus(
+      {required List<int> taxesIds, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.put,
       version: 'v3',
@@ -53,7 +71,11 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void getTaxesByMonth({required String year, required String month, Success? success, Failure? failure}) {
+  void getTaxesByMonth(
+      {required String year,
+      required String month,
+      Success? success,
+      Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
       version: 'v3',
@@ -87,7 +109,11 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void codeVerification({required String id, required String code, Success? success, Failure? failure}) {
+  void codeVerification(
+      {required String id,
+      required String code,
+      Success? success,
+      Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.patch,
       version: 'v3',
@@ -99,7 +125,8 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void getMonthClosure({required String id, Success? success, Failure? failure}) {
+  void getMonthClosure(
+      {required String id, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.get,
       version: 'v3',
@@ -127,6 +154,17 @@ class TaxesRoutes extends TaxesRoutesProtocol {
       method: Method.post,
       version: 'v3',
       path: '/tributos/recalcular',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void reissueAllTaxes({required Success success, Failure? failure}) {
+    final endpoint = Endpoint(
+      method: Method.post,
+      version: 'v3',
+      path: '/tributos/segunda-via',
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

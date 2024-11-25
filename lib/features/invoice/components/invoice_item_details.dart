@@ -52,7 +52,7 @@ class InvoiceItemDetails extends StatelessWidget {
             ),
             Expanded(
               child: InkWell(
-                onTap: isDuplicate ? onTap : null,
+                onTap: onTap,
                 child: Text(
                   subtitle ?? '',
                   maxLines: 2,

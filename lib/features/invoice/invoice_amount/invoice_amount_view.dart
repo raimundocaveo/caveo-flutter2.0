@@ -18,6 +18,7 @@ abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
 
   void didTapNextStep();
   void updateInvoiceAmount(String amount);
+  void updateNSFE(double amount);
 }
 
 class InvoiceAmountView extends StatelessWidget {

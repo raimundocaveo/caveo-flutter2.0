@@ -1,4 +1,5 @@
 import '../../models/client.dart';
+import '../../models/invoice.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
@@ -8,6 +9,7 @@ abstract class ClientRoutesProtocol {
   void deleteClient({required int id, Success? success, Failure? failure});
   void updateClient({Client? client, int? id, Success? success, Failure? failure});
   void createClient({required Client client, Success? success, Failure? failure});
+  void updateFocus({Invoice? invoice, Success? success, Failure? failure});
 }
 
 class ClientRoutes extends ClientRoutesProtocol {
@@ -66,6 +68,18 @@ class ClientRoutes extends ClientRoutesProtocol {
       method: Method.post,
       data: client.toMap(),
     );
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  void updateFocus({Invoice? invoice, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      version: 'v3',
+      path: '/fatura/atualizar/${invoice?.id}',
+      method: Method.put,
+      data: invoice?.toMap(),
+    );
+
     _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 }

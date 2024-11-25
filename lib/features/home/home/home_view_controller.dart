@@ -25,6 +25,7 @@ import '../../renewal_subscription/renewal_subscription_factory.dart';
 import '../../scheduling/di/scheduling_factory.dart';
 import '../../services/di/service_factory.dart';
 import '../../taxes/month_taxes/month_taxes_view_controller.dart';
+import '../../taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import 'home_view.dart';
 
 abstract class HomeProtocol extends HomeViewModelProtocol {
@@ -251,10 +252,14 @@ class _HomeViewControllerState extends State<HomeViewController> {
         confirmButtonLabel: 'Recalcular meus Impostos',
         buttonFontSize: 16,
         messageFontSize: 13,
-        onTapConfirmButton: () {
-          Navigator.pushNamed(context, MonthTaxesViewController.route, arguments: {
+        onTapConfirmButton: () async {
+          await Navigator.pushNamed(context, OverdueTaxesViewController.route, arguments: {
             'expirationDate': expirationDate,
           });
+
+          if(mounted) {
+            Navigator.pop(context);
+          }
         },
       );
     };

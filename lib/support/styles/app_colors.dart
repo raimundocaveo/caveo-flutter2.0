@@ -49,6 +49,8 @@ class AppColors {
 
   static const Color yellow = Color.fromRGBO(243, 186, 64, 1);
 
+  static const Color secondaryError = Color.fromRGBO(243, 99, 99, 1);
+
   static const Color orange = Color.fromRGBO(255, 153, 0, 1);
 
   static const Color green = Color.fromRGBO(89, 190, 114, 1);
@@ -61,5 +63,6 @@ class AppColors {
   static const Color red = Color.fromRGBO(239, 42, 42, 1);
   static const Color error = Color.fromRGBO(160, 19, 19, 1);
   static const Color lightRed = Color.fromRGBO(223, 80, 96, 1);
-  static const Color disabledCancelButtonColor = Color.fromRGBO(232, 142, 151, 1);
+  static const Color disabledCancelButtonColor =
+      Color.fromRGBO(232, 142, 151, 1);
 }

@@ -31,6 +31,14 @@ class _InvoiceDescriptionViewControllerState extends State<InvoiceDescriptionVie
 
   void _bind() {
     widget.viewModel.onTapNextStep = (invoice) {
+      final isEditted = invoice.description != widget.viewModel.invoiceDescription;
+
+      if (isEditted) {
+        widget.viewModel.updateNSFE(widget.viewModel.invoiceDescription);
+        Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: invoice);
+        return;
+      }
+
       Navigator.pushNamed(context, InvoiceFactory.invoiceDetailsRoute, arguments: invoice);
     };
   }

@@ -5,7 +5,8 @@ typedef Success = void Function();
 typedef Failure = void Function(ServerError error);
 
 abstract class ReissueTaxBillTicketUseCaseProtocol {
-  void execute({required int taxId, Success success, Failure failure});
+  void execute({List<int>? taxesIds, Success success, Failure failure});
+  void executeAll({required Success success, Failure failure});
 }
 
 class ReissueTaxBillTicketUseCase extends ReissueTaxBillTicketUseCaseProtocol {
@@ -14,11 +15,23 @@ class ReissueTaxBillTicketUseCase extends ReissueTaxBillTicketUseCaseProtocol {
   ReissueTaxBillTicketUseCase({required this.routes});
 
   @override
-  void execute({required int taxId, Success? success, Failure? failure}) {
+  void execute({List<int>? taxesIds, Success? success, Failure? failure}) {
     routes.reissueTaxBillTicket(
-      taxId: taxId,
+      taxesIds: taxesIds,
       success: (result) {
         success?.call();
+      },
+      failure: (error) {
+        failure?.call(error.asServerError());
+      },
+    );
+  }
+
+  @override
+  void executeAll({required Success success, Failure? failure}) {
+    routes.reissueAllTaxes(
+      success: (result) {
+        success();
       },
       failure: (error) {
         failure?.call(error.asServerError());

@@ -27,6 +27,7 @@ abstract class TaxDetailsProtocol extends TaxDetailsViewModelProtocol {
   void Function(String error)? onFailureUpdateTaxesStatus;
   void Function(String error)? onFailureReissueTaxBillTicket;
   void Function(String error)? onFailureTimer;
+  void Function()? onShowRecalculatedTaxesAlert;
   Future<String> Function()? onSavedTime;
 
   void getTaxesById();
@@ -205,6 +206,24 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
       return dateTime ?? DateTime.now().subtract(const Duration(minutes: 6)).toString();
     };
+
+    widget.viewModel.onShowRecalculatedTaxesAlert = () {
+      final l10n = Localize.instance.l10n;
+
+      showDefaultBottomSheet(
+        title: 'Seu Imposto Foi Recalculado!',
+        iconPath: Constants.icRecalculatedTax,
+        message: 'Seu imposto foi recalculado e está disponível para pagamento novamente.\n\nAtenção: Os impostos recalculados tem a data de vencimento no mesmo dia da solicitação.',
+        confirmButtonLabel: l10n.okLabel,
+        onTapConfirmButton: _confirmAlert,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        actionSpacingTop: 8,
+        actionSpacingBottom: 16,
+        descriptionFontSize: 12,
+        height: 425
+      );
+    };
   }
 
   void _popUntil() {
@@ -226,5 +245,9 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
   void _confirmReissueBillTicket() {
     Navigator.pop(context);
     widget.viewModel.didTapConfirmReissueTaxBillTicket();
+  }
+
+  void _confirmAlert() {
+    Navigator.pop(context);
   }
 }

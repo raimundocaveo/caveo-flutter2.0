@@ -72,7 +72,7 @@ class DefaultBottomSheet extends StatelessWidget {
                     Text(
                       title,
                       textAlign: TextAlign.center,
-                      style: AppFonts.golosTextSemiBold(
+                      style: AppFonts.golosTextRegular(
                         titleFontSize,
                         AppColors.darkGrey,
                       ),
