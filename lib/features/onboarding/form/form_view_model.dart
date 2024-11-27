@@ -97,7 +97,7 @@ class FormViewModel extends FormProtocol
   }) : _idempotencyKey = _generateIdempotencyKey();
 
   static String _generateIdempotencyKey() {
-    return DateTime.now().millisecondsSinceEpoch.toString();
+    return this.profile.userId + DateTime.now().millisecondsSinceEpoch.toString();
   }
 
   @override
