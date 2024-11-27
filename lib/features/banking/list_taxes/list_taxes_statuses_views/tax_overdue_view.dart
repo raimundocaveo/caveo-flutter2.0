@@ -1,0 +1,95 @@
+import 'package:flutter/material.dart';
+import '../../../../support/styles/app_colors.dart';
+import '../../../../support/styles/app_fonts.dart';
+import '../list_taxes_components/tax_item.dart';
+
+class TaxOverdueView extends StatelessWidget {
+  const TaxOverdueView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Saldo disponível
+          RichText(
+            text: TextSpan(
+              style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+              children: [
+                const TextSpan(
+                  text: 'Saldo disponível de',
+                ),
+                TextSpan(
+                  text: ' R\$0,00',
+                  style: AppFonts.golosTextMedium(12, AppColors.greyHight),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12.0),
+
+          // Impostos vencidos
+          RichText(
+            text: TextSpan(
+              style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
+              children: [
+                const TextSpan(
+                  text: 'Existem ',
+                ),
+                TextSpan(
+                  text: 'R\$350,00',
+                  style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
+                ),
+                const TextSpan(
+                  text: ' em impostos\nvencidos prontos para recalcular',
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12.0),
+
+          // Pagamentos já realizados
+          RichText(
+            text: TextSpan(
+              style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+              children: [
+                const TextSpan(
+                  text: 'Você já pagou ',
+                ),
+                TextSpan(
+                  text: 'R\$0,00',
+                  style: AppFonts.golosTextMedium(12, AppColors.greyHight),
+                ),
+                const TextSpan(
+                  text: ' de ',
+                ),
+                TextSpan(
+                  text: 'R\$750,00',
+                  style: AppFonts.golosTextMedium(12, AppColors.greyHight),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 28.0),
+
+          // Tax items
+          TaxItem(
+            title: 'INSS',
+            deadline: DateTime(2024, 4, 20),
+            value: 150.00,
+            status: TaxStatus.vencido,
+          ),
+          const SizedBox(height: 8.0),
+          TaxItem(
+            title: 'IRRF',
+            deadline: DateTime(2024, 4, 30),
+            value: 200.00,
+            status: TaxStatus.vencido,
+          ),
+        ],
+      ),
+    );
+  }
+}

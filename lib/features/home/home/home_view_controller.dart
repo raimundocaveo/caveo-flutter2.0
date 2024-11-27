@@ -12,6 +12,7 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/push_notification.dart';
+import '../../banking/banking_factory.dart';
 import '../../extract/extract_factory.dart';
 import '../../invoice/invoice_factory.dart';
 import '../../menu/menu_factory.dart';
@@ -109,7 +110,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.onTapTaxes = () {
-      Navigator.pushNamed(context, MonthTaxesViewController.route);
+      Navigator.pushNamed(context, BankingFactory.listTaxesRoute);
     };
 
     widget.viewModel.onTapMonthlyReport = () {
