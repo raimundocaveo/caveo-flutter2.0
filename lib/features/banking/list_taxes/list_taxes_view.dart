@@ -29,7 +29,11 @@ extension TaxesListEnumExtension on TaxesListEnum {
 
 abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
+  bool get isRecalculatingTaxes;
+  bool get isPayingTaxes;
   Future<void> reloadData();
+  void onPressRecalculatingTaxes();
+  void onPressPayingTaxes();
 
   TaxesListEnum get selectedSegment;
   void setSelectedSegment(TaxesListEnum value);
@@ -43,9 +47,13 @@ class ListTaxesView extends StatelessWidget {
   Widget _buildSegmentContent(TaxesListEnum segment) {
     switch (segment) {
       case TaxesListEnum.vencidos:
-        return const TaxOverdueView();
+        return TaxOverdueView(
+            loading: viewModel.isRecalculatingTaxes,
+            onPress: viewModel.onPressRecalculatingTaxes);
       case TaxesListEnum.mesAtual:
-        return const TaxCurrentMonthView();
+        return TaxCurrentMonthView(
+            loading: viewModel.isPayingTaxes,
+            onPress: viewModel.onPressPayingTaxes);
       case TaxesListEnum.previstos:
         return const TaxFutureView();
       default:
@@ -66,14 +74,12 @@ class ListTaxesView extends StatelessWidget {
               return AnimatedBuilder(
                 animation: viewModel,
                 builder: (_, __) {
-                  // Check if loading and return placeholder
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return Consumer<ListTaxesViewModelProtocol>(
                     builder: (context, viewModel, _) {
                       return ListView(
                         children: [
-                          // Segmented Control for selecting different tax views
                           Center(
                             child: SegmentedControl<TaxesListEnum>(
                               groupValue: viewModel.selectedSegment,
@@ -92,7 +98,6 @@ class ListTaxesView extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 16.0),
-                          // Content for the selected segment
                           _buildSegmentContent(viewModel.selectedSegment),
                         ],
                       );

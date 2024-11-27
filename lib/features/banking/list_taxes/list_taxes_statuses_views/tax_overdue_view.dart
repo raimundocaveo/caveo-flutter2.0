@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../list_taxes_components/tax_item.dart';
 
 class TaxOverdueView extends StatelessWidget {
-  const TaxOverdueView({super.key});
+  final bool loading;
+  final VoidCallback onPress;
+
+  const TaxOverdueView(
+      {super.key, this.loading = false, required this.onPress});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +18,6 @@ class TaxOverdueView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Saldo disponível
           RichText(
             text: TextSpan(
               style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
@@ -29,8 +33,6 @@ class TaxOverdueView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12.0),
-
-          // Impostos vencidos
           RichText(
             text: TextSpan(
               style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
@@ -49,8 +51,6 @@ class TaxOverdueView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12.0),
-
-          // Pagamentos já realizados
           RichText(
             text: TextSpan(
               style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
@@ -73,8 +73,6 @@ class TaxOverdueView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28.0),
-
-          // Tax items
           TaxItem(
             title: 'INSS',
             deadline: DateTime(2024, 4, 20),
@@ -87,6 +85,15 @@ class TaxOverdueView extends StatelessWidget {
             deadline: DateTime(2024, 4, 30),
             value: 200.00,
             status: TaxStatus.vencido,
+          ),
+          const SizedBox(height: 28.0), // Add spacing before the button
+          Center(
+            child: RoundedButton(
+              onPressed: onPress, // Use the callback function here
+              label: 'Recalcular impostos',
+              loading: loading,
+              disabled: loading,
+            ),
           ),
         ],
       ),
