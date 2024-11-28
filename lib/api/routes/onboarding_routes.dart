@@ -4,7 +4,7 @@ import '../setup/endpoint.dart';
 abstract class OnboardingRoutesProtocol {
   void getNewForm({Success? success, Failure? failure});
   void getCurrentForm({Success? success, Failure? failure});
-  void saveForm({required String form, required String idempotencyKey, Success? success, Failure? failure});
+  void saveForm({required String form, Success? success, Failure? failure});
   void saveFile({required String base64, required String nameFile, Success? success, Failure? failure});
 }
 
@@ -23,7 +23,7 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
   }
 
   @override
-  void saveForm({required String form, required String idempotencyKey, Success? success, Failure? failure}) {
+  void saveForm({required String form, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       method: Method.post,
       version: 'v3',
@@ -31,7 +31,7 @@ class OnboardingRoutes extends OnboardingRoutesProtocol {
       data: {'form': form},
     );
 
-    _provider.request(endpoint: endpoint, headers: {'x-idempotency-key': idempotencyKey}, success: success, failure: failure);
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 
   @override
