@@ -5,7 +5,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   TaxesListEnum _selectedSegment = TaxesListEnum.mesAtual;
   bool _isLoading = false;
   bool _isRecalculatingTaxes = false;
-  bool _isPayingTaxes = false;
+
+  ListTaxexsViewModel();
 
   @override
   TaxesListEnum get selectedSegment => _selectedSegment;
@@ -15,9 +16,6 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   @override
   bool get isRecalculatingTaxes => _isRecalculatingTaxes;
-
-  @override
-  bool get isPayingTaxes => _isPayingTaxes;
 
   @override
   void setSelectedSegment(TaxesListEnum value) {
@@ -32,11 +30,6 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   void setIsRecalculatingTaxes(bool isRecalculatingTaxes) {
     _isRecalculatingTaxes = isRecalculatingTaxes;
-    notifyListeners();
-  }
-
-  void setIsPayingTaxes(bool isPayingTaxes) {
-    _isPayingTaxes = isPayingTaxes;
     notifyListeners();
   }
 
@@ -55,11 +48,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   }
 
   @override
-  Future<void> onPressPayingTaxes() async {
-    setIsPayingTaxes(true);
-    await Future.delayed(const Duration(seconds: 2));
-    setIsPayingTaxes(false);
+  void onPressPayingTaxes() {
+    onTapTaxes?.call();
   }
-
-  ListTaxexsViewModel();
 }

@@ -30,7 +30,6 @@ extension TaxesListEnumExtension on TaxesListEnum {
 abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isRecalculatingTaxes;
-  bool get isPayingTaxes;
   Future<void> reloadData();
   void onPressRecalculatingTaxes();
   void onPressPayingTaxes();
@@ -51,9 +50,7 @@ class ListTaxesView extends StatelessWidget {
             loading: viewModel.isRecalculatingTaxes,
             onPress: viewModel.onPressRecalculatingTaxes);
       case TaxesListEnum.mesAtual:
-        return TaxCurrentMonthView(
-            loading: viewModel.isPayingTaxes,
-            onPress: viewModel.onPressPayingTaxes);
+        return TaxCurrentMonthView(onPress: viewModel.onPressPayingTaxes);
       case TaxesListEnum.previstos:
         return const TaxFutureView();
       default:

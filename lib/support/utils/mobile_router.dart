@@ -72,13 +72,15 @@ class MobileRouter {
     },
 
     OnboardingFactory.formRoute: (context) {
-      final formArguments = ModalRoute.of(context)?.settings.arguments as FormArguments;
+      final formArguments =
+          ModalRoute.of(context)?.settings.arguments as FormArguments;
 
       return OnboardingFactory.form(formArguments: formArguments);
     },
 
     OnboardingFactory.finishedRoute: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments as FinishedFormArguments;
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as FinishedFormArguments;
 
       return OnboardingFactory.finished(arguments: arguments);
     },
@@ -102,12 +104,14 @@ class MobileRouter {
       return ServiceFactory.serviceDescription(service: service);
     },
     ServiceFactory.serviceObservationRoute: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+      final arguments = ModalRoute.of(context)?.settings.arguments
+          as EditableFormArgument<Servico>;
 
       return ServiceFactory.serviceObservation(arguments);
     },
     ServiceFactory.servicePriceRoute: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+      final arguments = ModalRoute.of(context)?.settings.arguments
+          as EditableFormArgument<Servico>;
       return ServiceFactory.servicePrice(serviceArguments: arguments);
     },
     ServiceFactory.patientRoute: (context) {
@@ -125,13 +129,15 @@ class MobileRouter {
       return ServiceFactory.insurance(service: service);
     },
     ServiceFactory.selectColorRoute: (context) {
-      final service = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+      final service = ModalRoute.of(context)?.settings.arguments
+          as EditableFormArgument<Servico>;
 
       return ServiceFactory.selectColorMedicalDuty(service: service);
     },
 
     ServiceFactory.serviceReviewRoute: (context) {
-      final serviceArguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Servico>;
+      final serviceArguments = ModalRoute.of(context)?.settings.arguments
+          as EditableFormArgument<Servico>;
 
       return ServiceFactory.serviceReview(service: serviceArguments);
     },
@@ -161,7 +167,8 @@ class MobileRouter {
     //CLIENT
     SelectClientViewController.route: (_) => ClientFlowFactory.selectClient(),
 
-    ClientFlowFactory.selectHospitalRoute: (_) => ClientFlowFactory.selectHospital(),
+    ClientFlowFactory.selectHospitalRoute: (_) =>
+        ClientFlowFactory.selectHospital(),
 
     ClientDetailsViewController.route: (context) {
       final client = ModalRoute.of(context)?.settings.arguments as Client;
@@ -177,7 +184,8 @@ class MobileRouter {
 
     //INVOICE
     InvoiceDateViewController.route: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
+      final arguments = ModalRoute.of(context)?.settings.arguments
+          as EditableFormArgument<Invoice>;
 
       return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: arguments);
     },
@@ -188,7 +196,8 @@ class MobileRouter {
     },
 
     InvoiceFactory.invoiceAmountRoute: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;
+      final arguments = ModalRoute.of(context)?.settings.arguments
+          as EditableFormArgument<Invoice>;
 
       return InvoiceFactory.invoiceAmount(arguments: arguments);
     },
@@ -200,7 +209,9 @@ class MobileRouter {
     },
 
     InvoiceFactory.invoiceDescriptionEditRoute: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments as EditableFormArgument<Invoice>;;
+      final arguments = ModalRoute.of(context)?.settings.arguments
+          as EditableFormArgument<Invoice>;
+      ;
 
       return InvoiceFactory.invoiceDescriptionEdit(arguments: arguments);
     },
@@ -232,10 +243,12 @@ class MobileRouter {
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
 
-    RenewalSubscriptionFactory.route: (_) => RenewalSubscriptionFactory.renewalSubscription(),
+    RenewalSubscriptionFactory.route: (_) =>
+        RenewalSubscriptionFactory.renewalSubscription(),
 
     //REGISTRATION
-    RegistrationStepsViewController.route: (context) => MenuFactory.registrationSteps(),
+    RegistrationStepsViewController.route: (context) =>
+        MenuFactory.registrationSteps(),
 
     //WALLET
     WalletViewController.route: (context) {
@@ -245,21 +258,25 @@ class MobileRouter {
     },
 
     WalletFactory.sendDocumentWalletRoute: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments as DocumentArguments;
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as DocumentArguments;
 
       return WalletFactory.sendDocument(arguments: arguments);
     },
 
     WalletFactory.walletDirectoryRoute: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments as WalletDirectoryArguments;
+      final arguments = ModalRoute.of(context)?.settings.arguments
+          as WalletDirectoryArguments;
 
       return WalletFactory.walletDirectory(arguments: arguments);
     },
 
     //REPORT
-    MonthlyReportFactory.monthlyReportRoute: (_) => MonthlyReportFactory.monthlyReport(),
+    MonthlyReportFactory.monthlyReportRoute: (_) =>
+        MonthlyReportFactory.monthlyReport(),
 
-    MonthlyReportFactory.selectReportRoute: (_) => MonthlyReportFactory.selectReportYear(),
+    MonthlyReportFactory.selectReportRoute: (_) =>
+        MonthlyReportFactory.selectReportYear(),
 
     //SUBSCRIPTION
     SubscriptionViewController.route: (context) {
@@ -279,10 +296,14 @@ class MobileRouter {
     },
 
     // SCHEDULING
-    SchedulingFactory.schedulingHomeRoute: (_) => SchedulingFactory.schedulingHome(),
-    SchedulingFactory.schedulingInfoRoute: (_) => SchedulingFactory.schedulingInfo(),
-    SchedulingFactory.schedulingDateRoute: (_) => SchedulingFactory.schedulingDate(),
-    SchedulingFactory.schedulingDoneRoute: (_) => SchedulingFactory.schedulingDone(),
+    SchedulingFactory.schedulingHomeRoute: (_) =>
+        SchedulingFactory.schedulingHome(),
+    SchedulingFactory.schedulingInfoRoute: (_) =>
+        SchedulingFactory.schedulingInfo(),
+    SchedulingFactory.schedulingDateRoute: (_) =>
+        SchedulingFactory.schedulingDate(),
+    SchedulingFactory.schedulingDoneRoute: (_) =>
+        SchedulingFactory.schedulingDone(),
 
     //MENU
     MenuFactory.menuRoute: (_) => MenuFactory.menu(),
@@ -299,13 +320,16 @@ class MobileRouter {
     CompanyForm.route: (_) => const CompanyForm(),
 
     //Register physical person
-    RegisterPersonFactory.route: (_) => RegisterPersonFactory.registerPhysicalPerson(),
+    RegisterPersonFactory.route: (_) =>
+        RegisterPersonFactory.registerPhysicalPerson(),
 
     //Register company
     RegisterCompanyFactory.route: (context) {
-      final registerArguments = ModalRoute.of(context)?.settings.arguments as RegisterArguments;
+      final registerArguments =
+          ModalRoute.of(context)?.settings.arguments as RegisterArguments;
 
-      return RegisterCompanyFactory.registerCompany(registerArguments: registerArguments);
+      return RegisterCompanyFactory.registerCompany(
+          registerArguments: registerArguments);
     },
     //Bank Data
     BankDataFactory.route: (_) => BankDataFactory.bankData(),
@@ -315,13 +339,15 @@ class MobileRouter {
 
     //NPS
     NpsFactory.route: (context) {
-      final npsArguments = ModalRoute.of(context)?.settings.arguments as NpsArguments;
+      final npsArguments =
+          ModalRoute.of(context)?.settings.arguments as NpsArguments;
 
       return NpsFactory.nps(npsArguments: npsArguments);
     },
 
     // Banking Routes
     BankingFactory.listTaxesRoute: (_) => BankingFactory.taxesList(),
+    BankingFactory.payTaxesRoute: (_) => BankingFactory.payTaxes(),
   };
 
   static void redirectToAuthentication() {
