@@ -12,6 +12,7 @@ import '../../../support/utils/constants.dart';
 abstract class PayTaxesConfirmationViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   Future<void> reloadData();
+  void onTapNext();
 }
 
 class PayTaxesConfirmationView extends StatelessWidget {
@@ -137,7 +138,7 @@ class PayTaxesConfirmationView extends StatelessWidget {
                             left: 16.0,
                             right: 16.0,
                             child: RoundedButton(
-                              onPressed: () {},
+                              onPressed: viewModel.onTapNext,
                               label: 'Ok!',
                             ),
                           ),

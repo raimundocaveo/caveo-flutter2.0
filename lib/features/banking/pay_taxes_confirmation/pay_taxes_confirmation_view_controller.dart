@@ -1,9 +1,12 @@
 import 'package:flutter/widgets.dart';
 
+import '../banking_factory.dart';
 import 'pay_taxes_confirmation_view.dart';
 
 abstract class PayTaxesConfirmationProtocol
-    extends PayTaxesConfirmationViewModelProtocol {}
+    extends PayTaxesConfirmationViewModelProtocol {
+  void Function()? onTapContinue;
+}
 
 class PayTaxesConfirmationViewController<
     ViewModel extends PayTaxesConfirmationProtocol> extends StatefulWidget {
@@ -30,5 +33,12 @@ class _PayTaxesConfirmationViewControllerState
     return PayTaxesConfirmationView(viewModel: widget.viewModel);
   }
 
-  void _bind() {}
+  void _bind() {
+    widget.viewModel.onTapContinue = () {
+      Navigator.popUntil(
+        context,
+        ModalRoute.withName(BankingFactory.listTaxesRoute),
+      );
+    };
+  }
 }

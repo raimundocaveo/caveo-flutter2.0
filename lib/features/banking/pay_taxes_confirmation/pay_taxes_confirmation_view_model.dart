@@ -19,4 +19,9 @@ class PayTaxesConfirmationViewModel extends PayTaxesConfirmationProtocol {
     await Future.delayed(const Duration(seconds: 2));
     setLoadingState(false);
   }
+
+  @override
+  void onTapNext() {
+    onTapContinue?.call();
+  }
 }
