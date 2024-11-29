@@ -15,6 +15,7 @@ dependencies:
   fl_chart: ^0.61.0
   expandable: ^5.0.1
   flutter_svg: ^2.0.4
+  flutter_svg_icons: any
   table_calendar: ^3.0.7
   flutter_spinkit: ^5.1.0
   font_awesome_flutter: ^10.2.1

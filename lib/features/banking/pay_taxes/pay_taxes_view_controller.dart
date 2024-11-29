@@ -1,8 +1,11 @@
 import 'package:flutter/widgets.dart';
 
+import '../banking_factory.dart';
 import 'pay_taxes_view.dart';
 
-abstract class PayTaxesProtocol extends PayTaxesViewModelProtocol {}
+abstract class PayTaxesProtocol extends PayTaxesViewModelProtocol {
+  void Function()? onTapContinue;
+}
 
 class PayTaxesViewController<ViewModel extends PayTaxesProtocol>
     extends StatefulWidget {
@@ -26,5 +29,9 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController> {
     return PayTaxesView(viewModel: widget.viewModel);
   }
 
-  void _bind() {}
+  void _bind() {
+    widget.viewModel.onTapContinue = () {
+      Navigator.pushNamed(context, BankingFactory.payTaxesConfirmationRoute);
+    };
+  }
 }
