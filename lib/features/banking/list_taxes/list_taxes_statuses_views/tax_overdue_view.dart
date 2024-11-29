@@ -86,10 +86,10 @@ class TaxOverdueView extends StatelessWidget {
             value: 200.00,
             status: TaxStatus.vencido,
           ),
-          const SizedBox(height: 28.0), // Add spacing before the button
+          const SizedBox(height: 28.0),
           Center(
             child: RoundedButton(
-              onPressed: onPress, // Use the callback function here
+              onPressed: onPress,
               label: 'Recalcular impostos',
               loading: loading,
               disabled: loading,
