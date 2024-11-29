@@ -75,7 +75,7 @@ class ListTaxesView extends StatelessWidget {
 
                   return Consumer<ListTaxesViewModelProtocol>(
                     builder: (context, viewModel, _) {
-                      return ListView(
+                      return Column(
                         children: [
                           Center(
                             child: SegmentedControl<TaxesListEnum>(
@@ -95,7 +95,11 @@ class ListTaxesView extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 16.0),
-                          _buildSegmentContent(viewModel.selectedSegment),
+                          // Use a single child scroll view to allow scrollable content
+                          Expanded(
+                            child:
+                                _buildSegmentContent(viewModel.selectedSegment),
+                          ),
                         ],
                       );
                     },

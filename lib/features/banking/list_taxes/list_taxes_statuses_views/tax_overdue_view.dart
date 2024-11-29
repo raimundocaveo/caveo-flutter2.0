@@ -73,21 +73,77 @@ class TaxOverdueView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28.0),
-          TaxItem(
-            title: 'INSS',
-            deadline: DateTime(2024, 4, 20),
-            value: 150.00,
-            status: TaxStatus.vencido,
-          ),
-          const SizedBox(height: 8.0),
-          TaxItem(
-            title: 'IRRF',
-            deadline: DateTime(2024, 4, 30),
-            value: 200.00,
-            status: TaxStatus.vencido,
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  TaxItem(
+                    title: 'INSS',
+                    deadline: DateTime(2024, 4, 20),
+                    value: 150.00,
+                    status: TaxStatus.vencido,
+                  ),
+                  const SizedBox(height: 8.0),
+                  TaxItem(
+                    title: 'IRRF',
+                    deadline: DateTime(2024, 4, 30),
+                    value: 200.00,
+                    status: TaxStatus.vencido,
+                  ),
+                  TaxItem(
+                    title: 'IRRF',
+                    deadline: DateTime(2024, 4, 30),
+                    value: 200.00,
+                    status: TaxStatus.vencido,
+                  ),
+                  TaxItem(
+                    title: 'IRRF',
+                    deadline: DateTime(2024, 4, 30),
+                    value: 200.00,
+                    status: TaxStatus.vencido,
+                  ),
+                  TaxItem(
+                    title: 'IRRF',
+                    deadline: DateTime(2024, 4, 30),
+                    value: 200.00,
+                    status: TaxStatus.vencido,
+                  ),
+                  TaxItem(
+                    title: 'IRRF',
+                    deadline: DateTime(2024, 4, 30),
+                    value: 200.00,
+                    status: TaxStatus.vencido,
+                  ),
+                  TaxItem(
+                    title: 'IRRF',
+                    deadline: DateTime(2024, 4, 30),
+                    value: 200.00,
+                    status: TaxStatus.vencido,
+                  ),
+                  TaxItem(
+                    title: 'IRRF',
+                    deadline: DateTime(2024, 4, 30),
+                    value: 200.00,
+                    status: TaxStatus.vencido,
+                  ),
+                  TaxItem(
+                    title: 'IRRF',
+                    deadline: DateTime(2024, 4, 30),
+                    value: 200.00,
+                    status: TaxStatus.vencido,
+                  ),
+                  TaxItem(
+                    title: 'IRRF',
+                    deadline: DateTime(2024, 4, 30),
+                    value: 200.00,
+                    status: TaxStatus.vencido,
+                  ),
+                ],
+              ),
+            ),
           ),
           const SizedBox(height: 28.0),
-          Center(
+          SafeArea(
             child: RoundedButton(
               onPressed: onPress,
               label: 'Recalcular impostos',
