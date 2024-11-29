@@ -17,6 +17,7 @@ class SaveFormUseCase extends SaveFormUseCaseProtocol {
   void execute({required String form, required String idempotencyKey, Success? success, Failure? failure}) {
     routes.saveForm(
       form: form,
+      idempotencyKey: idempotencyKey,
       success: (result) {
         success?.call();
       },
