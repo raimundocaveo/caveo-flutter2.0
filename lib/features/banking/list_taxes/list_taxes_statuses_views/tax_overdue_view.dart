@@ -83,7 +83,6 @@ class TaxOverdueView extends StatelessWidget {
                     value: 150.00,
                     status: TaxStatus.vencido,
                   ),
-                  const SizedBox(height: 8.0),
                   TaxItem(
                     title: 'IRRF',
                     deadline: DateTime(2024, 4, 30),

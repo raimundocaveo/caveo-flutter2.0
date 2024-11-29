@@ -32,6 +32,7 @@ class PayTaxesViewModel extends PayTaxesProtocol {
   @override
   Future<void> confirmPayment() async {
     setConfirmingPaymentState(true);
+    await Future.delayed(const Duration(seconds: 2));
     onTapContinue?.call();
     setConfirmingPaymentState(false);
   }
