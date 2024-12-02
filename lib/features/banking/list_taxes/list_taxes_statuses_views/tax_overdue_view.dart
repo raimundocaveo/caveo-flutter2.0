@@ -7,9 +7,13 @@ import '../list_taxes_components/tax_item.dart';
 class TaxOverdueView extends StatelessWidget {
   final bool loading;
   final VoidCallback onPress;
+  final VoidCallback? onTaxPress;
 
   const TaxOverdueView(
-      {super.key, this.loading = false, required this.onPress});
+      {super.key,
+      this.loading = false,
+      required this.onPress,
+      this.onTaxPress});
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +86,7 @@ class TaxOverdueView extends StatelessWidget {
                     deadline: DateTime(2024, 4, 20),
                     value: 150.00,
                     status: TaxStatus.vencido,
+                    onPressed: onTaxPress,
                   ),
                   TaxItem(
                     title: 'IRRF',

@@ -51,4 +51,9 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   void onPressPayingTaxes() {
     onTapTaxes?.call();
   }
+
+  @override
+  void onPressTax() {
+    onTapTax?.call();
+  }
 }

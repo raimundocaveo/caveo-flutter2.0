@@ -350,6 +350,7 @@ class MobileRouter {
     BankingFactory.payTaxesRoute: (_) => BankingFactory.payTaxes(),
     BankingFactory.payTaxesConfirmationRoute: (_) =>
         BankingFactory.payTaxesConfirmation(),
+    BankingFactory.taxDetailRoute: (_) => BankingFactory.taxDetail(),
   };
 
   static void redirectToAuthentication() {

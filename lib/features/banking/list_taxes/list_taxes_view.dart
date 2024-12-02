@@ -33,6 +33,7 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   Future<void> reloadData();
   void onPressRecalculatingTaxes();
   void onPressPayingTaxes();
+  void onPressTax();
 
   TaxesListEnum get selectedSegment;
   void setSelectedSegment(TaxesListEnum value);
@@ -47,8 +48,10 @@ class ListTaxesView extends StatelessWidget {
     switch (segment) {
       case TaxesListEnum.vencidos:
         return TaxOverdueView(
-            loading: viewModel.isRecalculatingTaxes,
-            onPress: viewModel.onPressRecalculatingTaxes);
+          loading: viewModel.isRecalculatingTaxes,
+          onPress: viewModel.onPressRecalculatingTaxes,
+          onTaxPress: viewModel.onPressTax,
+        );
       case TaxesListEnum.mesAtual:
         return TaxCurrentMonthView(onPress: viewModel.onPressPayingTaxes);
       case TaxesListEnum.previstos:
