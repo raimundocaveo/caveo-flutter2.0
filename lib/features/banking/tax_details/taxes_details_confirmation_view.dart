@@ -1,9 +1,14 @@
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/styles/app_colors.dart';
+import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/constants.dart';
+import '../../../support/utils/svg_viewer.dart';
 
 abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   bool get isLoading;
@@ -46,23 +51,35 @@ class TaxDetailView extends StatelessWidget {
                                 const EdgeInsets.only(bottom: 80.0, top: 22.0),
                             children: [
                               _buildDetailRow(
-                                icon: Icons.attach_money,
+                                icon: Constants.icBankMoneyPath,
                                 label: 'Valor',
                                 value: viewModel.amount,
                               ),
-                              const Divider(),
+                              const Divider(
+                                height: 32.0,
+                                thickness: 1.0,
+                                color: AppColors.baseGrayWithOpactity,
+                              ),
                               _buildDetailRow(
-                                icon: Icons.account_balance,
+                                icon: Constants.icBankOutline,
                                 label: 'Emissor',
                                 value: viewModel.issuer,
                               ),
-                              const Divider(),
+                              const Divider(
+                                height: 32.0,
+                                thickness: 1.0,
+                                color: AppColors.baseGrayWithOpactity,
+                              ),
                               _buildDetailRow(
-                                icon: Icons.calendar_today,
+                                icon: Constants.icCalendarPath,
                                 label: 'Vencimento',
                                 value: viewModel.dueDate,
                               ),
-                              const Divider(),
+                              const Divider(
+                                height: 32.0,
+                                thickness: 1.0,
+                                color: AppColors.baseGrayWithOpactity,
+                              ),
                               _buildBarcodeRow(viewModel),
                             ],
                           ),
@@ -89,7 +106,7 @@ class TaxDetailView extends StatelessWidget {
   }
 
   Widget _buildDetailRow({
-    required IconData icon,
+    required String icon,
     required String label,
     required String value,
   }) {
@@ -97,11 +114,18 @@ class TaxDetailView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Row(
         children: [
-          Icon(icon, color: Colors.grey),
+          SvgViewer(
+            height: 24,
+            assetPath: icon,
+            color: AppColors.grey,
+          ),
           const SizedBox(width: 12.0),
-          Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
+          Text(label,
+              style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle)),
           const Spacer(),
-          Text(value, style: const TextStyle(color: Colors.black54)),
+          Text(value,
+              style: AppFonts.golosTextMedium(
+                  14, AppColors.baseGrayDarkerSubtitle)),
         ],
       ),
     );
@@ -110,42 +134,42 @@ class TaxDetailView extends StatelessWidget {
   Widget _buildBarcodeRow(TaxDetailViewModelProtocol viewModel) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Código de Barras',
-            style: TextStyle(fontWeight: FontWeight.bold),
+      child: DottedBorder(
+        color: AppColors.blue01,
+        borderType: BorderType.RRect,
+        radius: const Radius.circular(8.0),
+        padding: EdgeInsets.zero,
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.blue01.withOpacity(0.051),
+            borderRadius: const BorderRadius.all(Radius.circular(8.0)),
           ),
-          const SizedBox(height: 8.0),
-          Container(
-            padding: const EdgeInsets.all(12.0),
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.blue, width: 1.0),
-              borderRadius: BorderRadius.circular(8.0),
-              color: Colors.blue[50],
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    viewModel.barcode,
-                    style: const TextStyle(color: Colors.blue),
-                  ),
+          padding: const EdgeInsets.all(16.0),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      viewModel.barcode,
+                      style: AppFonts.golosTextMedium(14, AppColors.blue01),
+                    ),
+                    const SizedBox(height: 4.0),
+                    Text(
+                      '*Copie aqui e pague no seu banco.',
+                      style: AppFonts.golosTextRegular(10, AppColors.blue01),
+                    ),
+                  ],
                 ),
-                IconButton(
-                  icon: const Icon(Icons.copy, color: Colors.blue),
-                  onPressed: viewModel.copyBarcodeToClipboard,
-                ),
-              ],
-            ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.copy, color: AppColors.blue01),
+                onPressed: viewModel.copyBarcodeToClipboard,
+              ),
+            ],
           ),
-          const SizedBox(height: 8.0),
-          const Text(
-            '*Copie aqui e pague no seu banco.',
-            style: TextStyle(fontSize: 12.0, color: Colors.grey),
-          ),
-        ],
+        ),
       ),
     );
   }
