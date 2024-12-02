@@ -8,6 +8,7 @@ class Empresa extends Pessoa {
   bool? hasBank;
   bool? isProducing;
   String? digitalCertificateDeadline;
+  int? cityId;
 
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
@@ -29,6 +30,7 @@ class Empresa extends Pessoa {
     neighborhood = json['neighborhood'];
     complement = json['complement'];
     city = json['city'];
+    cityId = json['cityId'];
     municipalIbgeCode = json['municipalIbgeCode'];
     enterpriseDocument = json['enterpriseDocument'];
     opening = json['opening'];
@@ -57,6 +59,7 @@ class Empresa extends Pessoa {
       'neighborhood': neighborhood,
       'complement': complement,
       'city': city,
+      'cityId': cityId,
       'municipalIbgeCode': municipalIbgeCode,
       'natureza_operacao': 1,
       'enterpriseDocument': enterpriseDocument,
