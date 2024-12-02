@@ -38,6 +38,7 @@ import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/create_invoice_use_case.dart';
 import 'use_cases/delete_invoice_use_case.dart';
 import 'use_cases/get_city_by_state_use_case.dart';
+import 'use_cases/get_city_id_use_case.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';
 import 'use_cases/get_invoices_use_case.dart';
 import 'use_cases/get_provisioned_invoice_use_case.dart';
@@ -193,13 +194,16 @@ class InvoiceFactory {
     final l10n = Localize.instance.l10n;
     final queryToolsRoutes = QueryToolsRoutes();
     final getStateUseCase = GetStateUseCase(routes: queryToolsRoutes);
-    final getCityByStateUseCase = GetCityByStateUseCase(routes: queryToolsRoutes);
+    final getCityByStateUseCase =
+        GetCityByStateUseCase(routes: queryToolsRoutes);
+    final getCityByIdUseCase = GetCityByIdUseCase(routes: queryToolsRoutes);
 
     final viewModel = InvoiceAddressViewModel(
       l10n: l10n,
       invoice: invoice,
       getStateUseCase: getStateUseCase,
       getCityByStateUseCase: getCityByStateUseCase,
+      getCityByIdUseCase: getCityByIdUseCase,
     );
 
     return InvoiceAddressViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
