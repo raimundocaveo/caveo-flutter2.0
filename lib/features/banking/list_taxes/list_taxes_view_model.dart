@@ -1,3 +1,4 @@
+import '../../../models/tax.dart';
 import 'list_taxes_view.dart';
 import 'list_taxes_view_controller.dart';
 
@@ -5,6 +6,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   TaxesListEnum _selectedSegment = TaxesListEnum.mesAtual;
   bool _isLoading = false;
   bool _isRecalculatingTaxes = false;
+
+  List<Tax>? overdueTaxes = [];
 
   ListTaxexsViewModel();
 

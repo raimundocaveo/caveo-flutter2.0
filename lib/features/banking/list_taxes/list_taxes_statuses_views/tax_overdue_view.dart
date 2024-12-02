@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
-import '../list_taxes_components/tax_item.dart';
 
 class TaxOverdueView extends StatelessWidget {
   final bool loading;
@@ -77,72 +76,10 @@ class TaxOverdueView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28.0),
-          Expanded(
+          const Expanded(
             child: SingleChildScrollView(
               child: Column(
-                children: [
-                  TaxItem(
-                    title: 'INSS',
-                    deadline: DateTime(2024, 4, 20),
-                    value: 150.00,
-                    status: TaxStatus.vencido,
-                    onPressed: onTaxPress,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.vencido,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.vencido,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.vencido,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.vencido,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.vencido,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.vencido,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.vencido,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.vencido,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.vencido,
-                  ),
-                ],
+                children: [],
               ),
             ),
           ),

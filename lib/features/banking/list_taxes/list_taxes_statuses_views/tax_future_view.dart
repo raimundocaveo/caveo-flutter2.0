@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../../models/tax.dart';
+import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../list_taxes_components/tax_item.dart';
 
 class TaxFutureView extends StatelessWidget {
-  const TaxFutureView({super.key});
+  final List<Tax> taxes;
+
+  const TaxFutureView({super.key, required this.taxes});
 
   @override
   Widget build(BuildContext context) {
@@ -14,196 +18,159 @@ class TaxFutureView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RichText(
-            text: TextSpan(
-              style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-              children: [
-                const TextSpan(
-                  text: 'Saldo disponível de ',
-                ),
-                TextSpan(
-                  text: 'R\$1.000,00',
-                  style: AppFonts.golosTextMedium(12, AppColors.greyHight),
-                ),
-              ],
-            ),
-          ),
+          const _AvailableBalanceWidget(),
           const SizedBox(height: 12.0),
-          RichText(
-            text: TextSpan(
-              style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
-              children: [
-                const TextSpan(
-                  text: 'Já existem ',
-                ),
-                TextSpan(
-                  text: 'R\$300,00',
-                  style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
-                ),
-                const TextSpan(
-                  text: ' em impostos previstos para pagamento no dia ',
-                ),
-                TextSpan(
-                  text: '20/XX',
-                  style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12.0),
-          RichText(
-            text: TextSpan(
-              style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-              children: [
-                const TextSpan(
-                  text: 'Você já pagou ',
-                ),
-                TextSpan(
-                  text: 'R\$100,00',
-                  style: AppFonts.golosTextMedium(12, AppColors.greyHight),
-                ),
-                const TextSpan(
-                  text: ' de ',
-                ),
-                TextSpan(
-                  text: 'R\$300,00',
-                  style: AppFonts.golosTextMedium(12, AppColors.greyHight),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 28.0),
           Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  TaxItem(
-                    title: 'INSS',
-                    deadline: DateTime(2024, 4, 20),
-                    value: 150.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'INSS',
-                    deadline: DateTime(2024, 4, 20),
-                    value: 150.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'INSS',
-                    deadline: DateTime(2024, 4, 20),
-                    value: 150.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'INSS',
-                    deadline: DateTime(2024, 4, 20),
-                    value: 150.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'INSS',
-                    deadline: DateTime(2024, 4, 20),
-                    value: 150.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                  TaxItem(
-                    title: 'IRRF',
-                    deadline: DateTime(2024, 4, 30),
-                    value: 200.00,
-                    status: TaxStatus.pendente,
-                  ),
-                ],
-              ),
-            ),
+            child: taxes.isNotEmpty
+                ? TaxListView(taxes: taxes)
+                : const EmptyTaxView(),
           ),
-          const SizedBox(height: 28.0),
         ],
       ),
+    );
+  }
+}
+
+class _AvailableBalanceWidget extends StatelessWidget {
+  const _AvailableBalanceWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return RichText(
+      text: TextSpan(
+        style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+        children: [
+          const TextSpan(
+            text: 'Saldo disponível de ',
+          ),
+          TextSpan(
+            text: 'R\$0,00',
+            style: AppFonts.golosTextMedium(12, AppColors.greyHight),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class TaxListView extends StatelessWidget {
+  final List<Tax> taxes;
+
+  const TaxListView({super.key, required this.taxes});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        RichText(
+          text: TextSpan(
+            style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
+            children: [
+              const TextSpan(
+                text: 'Já existem ',
+              ),
+              TextSpan(
+                text: 'R\$400,00',
+                style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
+              ),
+              const TextSpan(
+                text: ' em impostos previstos para pagamento no dia ',
+              ),
+              TextSpan(
+                text: '20/XX',
+                style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12.0),
+        RichText(
+          text: TextSpan(
+            style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+            children: [
+              const TextSpan(
+                text: 'Você já pagou ',
+              ),
+              TextSpan(
+                text: 'R\$50,00',
+                style: AppFonts.golosTextMedium(12, AppColors.greyHight),
+              ),
+              const TextSpan(
+                text: ' de ',
+              ),
+              TextSpan(
+                text: 'R\$750,00',
+                style: AppFonts.golosTextMedium(12, AppColors.greyHight),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 28.0),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              children: taxes.map((tax) {
+                return TaxItem(tax: tax, onPressed: () {});
+              }).toList(),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class EmptyTaxView extends StatelessWidget {
+  const EmptyTaxView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        RichText(
+          text: TextSpan(
+            style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
+            children: [
+              const TextSpan(
+                text:
+                    'No momento não existem impostos previstos para o próximo mês.',
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12.0),
+        RichText(
+          text: TextSpan(
+            style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+            children: [
+              const TextSpan(
+                text: 'Você já pagou ',
+              ),
+              TextSpan(
+                text: 'R\$50,00',
+                style: AppFonts.golosTextMedium(12, AppColors.greyHight),
+              ),
+              const TextSpan(
+                text: ' de ',
+              ),
+              TextSpan(
+                text: 'R\$750,00',
+                style: AppFonts.golosTextMedium(12, AppColors.greyHight),
+              ),
+            ],
+          ),
+        ),
+        const Spacer(),
+        const SizedBox(height: 28.0),
+        SafeArea(
+          child: RoundedButton(
+            onPressed: () {},
+            label: 'Voltar',
+          ),
+        ),
+      ],
     );
   }
 }
