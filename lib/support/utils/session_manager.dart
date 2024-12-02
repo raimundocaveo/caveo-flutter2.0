@@ -1,3 +1,4 @@
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../models/user_session.dart';
@@ -15,7 +16,11 @@ abstract class SessionManagerProtocol {
 class SessionManager extends SessionManagerProtocol {
   UserSession? _user;
   static final SessionManagerProtocol instance = SessionManager._();
-  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
+  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage(
+    aOptions: AndroidOptions(
+      encryptedSharedPreferences: true,
+    ),
+  );
 
   SessionManager._();
 
@@ -27,18 +32,25 @@ class SessionManager extends SessionManagerProtocol {
 
   @override
   Future<void> verifySession() async {
-    final map = await _secureStorage.readAll();
+    try {
+      final map = await _secureStorage.readAll();
 
-    if (map['token'] == null) return;
+      if (map['token'] == null) return;
 
-    _user = UserSession.fromMap({
-      'name': map['name'],
-      'email': map['email'],
-      'token': map['token'],
-      'crm': map['crm'],
-      'avatar': map['avatar'],
-    });
+      _user = UserSession.fromMap({
+        'name': map['name'],
+        'email': map['email'],
+        'token': map['token'],
+        'crm': map['crm'],
+        'avatar': map['avatar'],
+      });
+    } on Exception catch (exception, stack) {
+      await FirebaseCrashlytics.instance.recordError(exception, stack);
+      await _secureStorage.deleteAll();
+      _user = null;
+    }
   }
+
 
   @override
   Future<void> removeSession() async {
