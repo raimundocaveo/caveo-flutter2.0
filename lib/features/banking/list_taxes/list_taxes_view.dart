@@ -4,6 +4,7 @@ import '../../../support/components/cupertino_sliding_segemented_control.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
+import '../../taxes/models/overdue_taxes.dart';
 import 'list_taxes_statuses_views/tax_current_month_view.dart';
 import 'list_taxes_statuses_views/tax_future_view.dart';
 import 'list_taxes_statuses_views/tax_overdue_view.dart';
@@ -37,6 +38,8 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
 
   TaxesListEnum get selectedSegment;
   void setSelectedSegment(TaxesListEnum value);
+
+  List<OverdueTaxes>? get overdueTaxes;
 }
 
 class ListTaxesView extends StatelessWidget {
@@ -51,6 +54,7 @@ class ListTaxesView extends StatelessWidget {
           loading: viewModel.isRecalculatingTaxes,
           onPress: viewModel.onPressRecalculatingTaxes,
           onTaxPress: viewModel.onPressTax,
+          taxes: viewModel.overdueTaxes ?? [],
         );
       case TaxesListEnum.mesAtual:
         return TaxCurrentMonthView(onPress: viewModel.onPressPayingTaxes);

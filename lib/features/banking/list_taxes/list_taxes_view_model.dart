@@ -1,4 +1,5 @@
-import '../../../models/tax.dart';
+import '../../taxes/models/overdue_taxes.dart';
+import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'list_taxes_view.dart';
 import 'list_taxes_view_controller.dart';
 
@@ -7,9 +8,13 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   bool _isLoading = false;
   bool _isRecalculatingTaxes = false;
 
-  List<Tax>? overdueTaxes = [];
+  List<OverdueTaxes>? _overdueTaxes = [];
 
-  ListTaxexsViewModel();
+  final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
+
+  ListTaxexsViewModel({
+    required this.getOverdueTaxesUseCase,
+  });
 
   @override
   TaxesListEnum get selectedSegment => _selectedSegment;
@@ -19,6 +24,9 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   @override
   bool get isRecalculatingTaxes => _isRecalculatingTaxes;
+
+  @override
+  List<OverdueTaxes>? get overdueTaxes => _overdueTaxes;
 
   @override
   void setSelectedSegment(TaxesListEnum value) {
@@ -58,5 +66,25 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   @override
   void onPressTax() {
     onTapTax?.call();
+  }
+
+  void getTaxList() {
+    getOverdueTaxesUseCase.execute(
+      success: (invoices) {
+        _overdueTaxes = invoices['data'] as List<OverdueTaxes>;
+
+        print('Overdue Taxes: $_overdueTaxes');
+
+        notifyListeners();
+      },
+      failure: (error) {
+        print('Error: $error');
+      },
+    );
+  }
+
+  @override
+  void loadContent() {
+    getTaxList();
   }
 }
