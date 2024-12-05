@@ -138,7 +138,6 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
       'ribeiraopreto',
       'portoalegre',
       'florianopolis',
-      'vitoria',
       'cuiaba',
       'joinville',
       'juizdefora',
