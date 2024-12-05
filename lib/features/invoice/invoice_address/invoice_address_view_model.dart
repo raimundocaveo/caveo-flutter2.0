@@ -141,7 +141,12 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
       'vitoria',
       'cuiaba',
       'joinville',
-      'juizdefora'
+      'juizdefora',
+      'gravatai',
+      'carapicuiba',
+      'leme',
+      'santabarbaradoeste',
+      'araguaina',
     ];
 
     const blockedDocumentNumbers = ['23488224000190'];
