@@ -40,6 +40,7 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   void setSelectedSegment(TaxesListEnum value);
 
   List<OverdueTaxes>? get overdueTaxes;
+  List<OverdueTaxes>? get pendingTaxes;
 }
 
 class ListTaxesView extends StatelessWidget {
@@ -57,7 +58,9 @@ class ListTaxesView extends StatelessWidget {
           taxes: viewModel.overdueTaxes ?? [],
         );
       case TaxesListEnum.mesAtual:
-        return TaxCurrentMonthView(onPress: viewModel.onPressPayingTaxes);
+        return TaxCurrentMonthView(
+            onPress: viewModel.onPressPayingTaxes,
+            taxes: viewModel.pendingTaxes ?? []);
       case TaxesListEnum.previstos:
         return const TaxFutureView(taxes: []);
       default:

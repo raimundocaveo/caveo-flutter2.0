@@ -1,5 +1,8 @@
+import 'package:flutter/foundation.dart';
+
 import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
+import '../../taxes/use_cases/get_taxes_by_status_use_case.dart';
 import 'list_taxes_view.dart';
 import 'list_taxes_view_controller.dart';
 
@@ -9,11 +12,14 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   bool _isRecalculatingTaxes = false;
 
   List<OverdueTaxes>? _overdueTaxes = [];
+  List<OverdueTaxes>? _pendingTaxes = [];
 
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
+  final GetTaxesByStatusUseCase getTaxesByStatusUseCase;
 
   ListTaxexsViewModel({
     required this.getOverdueTaxesUseCase,
+    required this.getTaxesByStatusUseCase,
   });
 
   @override
@@ -27,6 +33,9 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   @override
   List<OverdueTaxes>? get overdueTaxes => _overdueTaxes;
+
+  @override
+  List<OverdueTaxes>? get pendingTaxes => _pendingTaxes;
 
   @override
   void setSelectedSegment(TaxesListEnum value) {
@@ -47,7 +56,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   @override
   Future<void> reloadData() async {
     setLoadingState(true);
-    await Future.delayed(const Duration(seconds: 2));
+    getTaxList();
     setLoadingState(false);
   }
 
@@ -69,22 +78,28 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   }
 
   void getTaxList() {
-    getOverdueTaxesUseCase.execute(
+    getTaxesByStatusUseCase.execute(
       success: (invoices) {
-        _overdueTaxes = invoices['data'] as List<OverdueTaxes>;
+        final taxes = invoices['data'] as List<OverdueTaxes>;
 
-        print('Overdue Taxes: $_overdueTaxes');
+        _overdueTaxes =
+            taxes.where((element) => element.status == 'VENCIDO').toList();
 
-        notifyListeners();
+        _pendingTaxes =
+            taxes.where((element) => element.status == 'PENDENTE').toList();
+
+        setLoadingState(false);
       },
       failure: (error) {
-        print('Error: $error');
+        setLoadingState(false);
+        debugPrint('Error: $error');
       },
     );
   }
 
   @override
-  void loadContent() {
+  Future<void> loadContent() async {
+    setLoadingState(true);
     getTaxList();
   }
 }

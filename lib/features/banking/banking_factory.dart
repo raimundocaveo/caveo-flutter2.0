@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../api/routes/payment_routes.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../taxes/use_cases/get_overdue_statements_use_case.dart';
+import '../taxes/use_cases/get_taxes_by_status_use_case.dart';
 import 'list_taxes/list_taxes_view_controller.dart';
 import 'list_taxes/list_taxes_view_model.dart';
 import 'pay_taxes/pay_taxes_view_controller.dart';
@@ -23,9 +24,12 @@ class BankingFactory {
     final remoteConfig = RemoteConfigProvider.instance;
     final getOverdueTaxesUseCase = GetOverdueTaxesUseCase(
         routes: paymentRoutes, remoteConfig: remoteConfig);
+    final getTaxesByStatusUseCase =
+        GetTaxesByStatusUseCase(routes: paymentRoutes);
 
     final viewModel = ListTaxexsViewModel(
       getOverdueTaxesUseCase: getOverdueTaxesUseCase,
+      getTaxesByStatusUseCase: getTaxesByStatusUseCase,
     );
 
     return ListTaxesViewController(viewModel: viewModel);

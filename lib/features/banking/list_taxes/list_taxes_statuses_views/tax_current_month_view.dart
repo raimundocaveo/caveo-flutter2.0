@@ -2,13 +2,19 @@ import 'package:flutter/material.dart';
 import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
+import '../../../taxes/models/overdue_taxes.dart';
+import '../list_taxes_components/pending_tax_item.dart';
 
 class TaxCurrentMonthView extends StatelessWidget {
   final bool loading;
   final VoidCallback onPress;
+  final List<OverdueTaxes> taxes;
 
   const TaxCurrentMonthView(
-      {super.key, this.loading = false, required this.onPress});
+      {super.key,
+      this.loading = false,
+      required this.taxes,
+      required this.onPress});
 
   @override
   Widget build(BuildContext context) {
@@ -72,11 +78,15 @@ class TaxCurrentMonthView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28.0),
-          const Expanded(
+          Expanded(
             child: SingleChildScrollView(
-              child: Column(
-                children: [],
-              ),
+              child: Column(children: [
+                for (var tax in taxes)
+                  PendingTaxItem(
+                    tax: tax,
+                    onPressed: () {},
+                  ),
+              ]),
             ),
           ),
           const SizedBox(height: 28.0),
