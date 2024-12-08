@@ -65,6 +65,7 @@ class ListTaxesView extends StatelessWidget {
       case TaxesListEnum.mesAtual:
         return TaxCurrentMonthView(
             onPress: viewModel.onPressPayingTaxes,
+            onTaxPress: viewModel.onPressTax,
             taxes: viewModel.pendingTaxes ?? []);
       case TaxesListEnum.previstos:
         return TaxFutureView(
