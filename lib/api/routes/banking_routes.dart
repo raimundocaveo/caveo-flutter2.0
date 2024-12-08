@@ -46,7 +46,7 @@ class BankingRoutes extends BankingRoutesProtocol {
       {Success? success, Failure? failure, VoidCallback? onComplete}) {
     final endpoint = Endpoint(
       version: 'v4',
-      path: '/banco/current-month-provisioned',
+      path: '/banco/next-month-provisioned',
       method: Method.get,
     );
 

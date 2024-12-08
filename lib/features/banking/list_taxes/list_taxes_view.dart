@@ -5,6 +5,7 @@ import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../taxes/models/overdue_taxes.dart';
+import '../models/provisioned_taxes.dart';
 import 'list_taxes_statuses_views/tax_current_month_view.dart';
 import 'list_taxes_statuses_views/tax_future_view.dart';
 import 'list_taxes_statuses_views/tax_overdue_view.dart';
@@ -41,6 +42,10 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
 
   List<OverdueTaxes>? get overdueTaxes;
   List<OverdueTaxes>? get pendingTaxes;
+
+  List<ProvisionedTaxes>? get provisionedTaxes;
+
+  String get totalProvisionedTaxes;
 }
 
 class ListTaxesView extends StatelessWidget {
@@ -62,7 +67,9 @@ class ListTaxesView extends StatelessWidget {
             onPress: viewModel.onPressPayingTaxes,
             taxes: viewModel.pendingTaxes ?? []);
       case TaxesListEnum.previstos:
-        return const TaxFutureView(taxes: []);
+        return TaxFutureView(
+            taxes: viewModel.provisionedTaxes ?? [],
+            totalProvisionedTaxes: viewModel.totalProvisionedTaxes);
       default:
         return const SizedBox.shrink();
     }

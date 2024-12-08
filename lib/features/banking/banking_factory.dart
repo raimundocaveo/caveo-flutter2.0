@@ -15,6 +15,7 @@ import 'tax_details/taxes_details_confirmation_view_controller.dart';
 import 'tax_details/taxes_details_confirmation_view_model.dart';
 import 'use_cases/get_paid_payments_summary_use_case.dart';
 import 'use_cases/get_payment_summary_use_case.dart';
+import 'use_cases/get_provisioned_taxes_total_use_case.dart';
 
 class BankingFactory {
   static const String listTaxesRoute = '/list_taxes';
@@ -24,15 +25,19 @@ class BankingFactory {
 
   static StatefulWidget taxesList() {
     final paymentRoutes = PaymentRoutes();
+    final bankingRoutes = BankingRoutes();
     final remoteConfig = RemoteConfigProvider.instance;
     final getOverdueTaxesUseCase = GetOverdueTaxesUseCase(
         routes: paymentRoutes, remoteConfig: remoteConfig);
     final getTaxesByStatusUseCase =
         GetTaxesByStatusUseCase(routes: paymentRoutes);
+    final getProvisionedTaxesTotalUseCase =
+        GetProvisionedTaxesTotalUseCase(routes: bankingRoutes);
 
     final viewModel = ListTaxexsViewModel(
       getOverdueTaxesUseCase: getOverdueTaxesUseCase,
       getTaxesByStatusUseCase: getTaxesByStatusUseCase,
+      getProvisionedTaxesTotalUseCase: getProvisionedTaxesTotalUseCase,
     );
 
     return ListTaxesViewController(viewModel: viewModel);

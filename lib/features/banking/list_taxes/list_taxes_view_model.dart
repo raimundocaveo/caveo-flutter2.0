@@ -1,8 +1,11 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../support/extensions/double_formatter.dart';
 import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
 import '../../taxes/use_cases/get_taxes_by_status_use_case.dart';
+import '../models/provisioned_taxes.dart';
+import '../use_cases/get_provisioned_taxes_total_use_case.dart';
 import 'list_taxes_view.dart';
 import 'list_taxes_view_controller.dart';
 
@@ -10,17 +13,24 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   TaxesListEnum _selectedSegment = TaxesListEnum.mesAtual;
   bool _isLoading = false;
   bool _isRecalculatingTaxes = false;
+  String _totalProvisionedTaxes = 'R\$0,00';
 
   List<OverdueTaxes>? _overdueTaxes = [];
   List<OverdueTaxes>? _pendingTaxes = [];
+  List<ProvisionedTaxes>? _provisionedTaxes = [];
 
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
   final GetTaxesByStatusUseCase getTaxesByStatusUseCase;
+  final GetProvisionedTaxesTotalUseCase getProvisionedTaxesTotalUseCase;
 
   ListTaxexsViewModel({
     required this.getOverdueTaxesUseCase,
     required this.getTaxesByStatusUseCase,
+    required this.getProvisionedTaxesTotalUseCase,
   });
+
+  @override
+  String get totalProvisionedTaxes => _totalProvisionedTaxes;
 
   @override
   TaxesListEnum get selectedSegment => _selectedSegment;
@@ -36,6 +46,9 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   @override
   List<OverdueTaxes>? get pendingTaxes => _pendingTaxes;
+
+  @override
+  List<ProvisionedTaxes>? get provisionedTaxes => _provisionedTaxes;
 
   @override
   void setSelectedSegment(TaxesListEnum value) {
@@ -78,6 +91,21 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   }
 
   void getTaxList() {
+    getProvisionedTaxesTotalUseCase.execute(
+      success: (response) {
+        final taxes = (response['data'] as List<dynamic>)
+            .map((item) => ProvisionedTaxes.fromMap(item))
+            .toList();
+
+        _provisionedTaxes = taxes;
+
+        _totalProvisionedTaxes = (response['total'] as double).toMoney();
+      },
+      failure: (error) {
+        debugPrint('Error: $error');
+      },
+    );
+
     getTaxesByStatusUseCase.execute(
       success: (invoices) {
         final taxes = invoices['data'] as List<OverdueTaxes>;

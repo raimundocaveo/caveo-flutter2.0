@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../../../../models/tax.dart';
 import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
-import '../list_taxes_components/tax_item.dart';
+import '../../models/provisioned_taxes.dart';
+import '../list_taxes_components/provisioned_tax_item.dart';
 
 class TaxFutureView extends StatelessWidget {
-  final List<Tax> taxes;
+  final List<ProvisionedTaxes> taxes;
+  final String totalProvisionedTaxes;
 
-  const TaxFutureView({super.key, required this.taxes});
+  const TaxFutureView(
+      {super.key, required this.taxes, required this.totalProvisionedTaxes});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +24,10 @@ class TaxFutureView extends StatelessWidget {
           const SizedBox(height: 12.0),
           Expanded(
             child: taxes.isNotEmpty
-                ? TaxListView(taxes: taxes)
+                ? TaxListView(
+                    taxes: taxes,
+                    totalProvisionedTaxes: totalProvisionedTaxes,
+                  )
                 : const EmptyTaxView(),
           ),
         ],
@@ -54,9 +59,11 @@ class _AvailableBalanceWidget extends StatelessWidget {
 }
 
 class TaxListView extends StatelessWidget {
-  final List<Tax> taxes;
+  final List<ProvisionedTaxes> taxes;
+  final String totalProvisionedTaxes;
 
-  const TaxListView({super.key, required this.taxes});
+  const TaxListView(
+      {super.key, required this.taxes, required this.totalProvisionedTaxes});
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +78,7 @@ class TaxListView extends StatelessWidget {
                 text: 'Já existem ',
               ),
               TextSpan(
-                text: 'R\$400,00',
+                text: totalProvisionedTaxes,
                 style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
               ),
               const TextSpan(
@@ -111,7 +118,7 @@ class TaxListView extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: taxes.map((tax) {
-                return TaxItem(tax: tax, onPressed: () {});
+                return ProvisionedTaxItem(tax: tax, onPressed: () {});
               }).toList(),
             ),
           ),
@@ -132,8 +139,8 @@ class EmptyTaxView extends StatelessWidget {
         RichText(
           text: TextSpan(
             style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
-            children: [
-              const TextSpan(
+            children: const [
+              TextSpan(
                 text:
                     'No momento não existem impostos previstos para o próximo mês.',
               ),
