@@ -67,12 +67,10 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController>
     };
 
     widget.viewModel.onTapTax = (int taxId) {
-      print('Tax ID: $taxId');
-
       Navigator.pushNamed(
         context,
         BankingFactory.taxDetailRoute,
-        arguments: {'taxId': taxId},
+        arguments: {'taxId': taxId.toString()},
       );
     };
 

@@ -1,4 +1,4 @@
-import '../../../api/routes/payment_routes.dart';
+import '../../../api/routes/banking_routes.dart';
 import '../../../models/server_error.dart';
 import '../../../models/tax.dart';
 import '../models/overdue_taxes.dart';
@@ -9,20 +9,21 @@ typedef Success = void Function(
 
 typedef Failure = void Function(ServerError error);
 
-abstract class GetTaxesByStatusUseCaseProtocol {
+abstract class GetCurrentMonthTaxesByStatusProtocol {
   void execute({Success? success, Failure? failure, TaxStatus? status});
 }
 
-class GetTaxesByStatusUseCase extends GetTaxesByStatusUseCaseProtocol {
-  final PaymentRoutesProtocol routes;
+class GetCurrentMonthTaxesByStatusUseCase
+    extends GetCurrentMonthTaxesByStatusProtocol {
+  final BankingRoutesProtocol routes;
 
-  GetTaxesByStatusUseCase({
+  GetCurrentMonthTaxesByStatusUseCase({
     required this.routes,
   });
 
   @override
   void execute({Success? success, Failure? failure, TaxStatus? status}) {
-    routes.getTaxesByStatus(
+    routes.getCurrentMonthTaxes(
       status: status,
       success: (result) {
         try {

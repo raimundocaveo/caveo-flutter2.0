@@ -350,7 +350,15 @@ class MobileRouter {
     BankingFactory.payTaxesRoute: (_) => BankingFactory.payTaxes(),
     BankingFactory.payTaxesConfirmationRoute: (_) =>
         BankingFactory.payTaxesConfirmation(),
-    BankingFactory.taxDetailRoute: (_) => BankingFactory.taxDetail(),
+
+    BankingFactory.taxDetailRoute: (context) {
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+
+      final taxId = args['taxId'] as String;
+
+      return BankingFactory.taxDetail(taxId);
+    },
   };
 
   static void redirectToAuthentication() {

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import '../../../api/routes/taxes_routes.dart';
 import '../../../models/server_error.dart';
 import '../../../models/tax.dart';
@@ -6,7 +8,12 @@ typedef Failure = void Function(ServerError error);
 typedef Success = void Function(Tax tax);
 
 abstract class GetTaxesByIdUseCaseProtocol {
-  void execute({required String id, Success success, Failure failure});
+  void execute({
+    required String id,
+    Success success,
+    Failure failure,
+    VoidCallback? onComplete,
+  });
 }
 
 class GetTaxesByIdUseCase extends GetTaxesByIdUseCaseProtocol {
@@ -15,7 +22,11 @@ class GetTaxesByIdUseCase extends GetTaxesByIdUseCaseProtocol {
   GetTaxesByIdUseCase({required this.routes});
 
   @override
-  void execute({required String id, Success? success, Failure? failure}) {
+  void execute(
+      {required String id,
+      Success? success,
+      Failure? failure,
+      VoidCallback? onComplete}) {
     routes.getTaxesById(
       id: id,
       success: (result) {
@@ -29,6 +40,9 @@ class GetTaxesByIdUseCase extends GetTaxesByIdUseCaseProtocol {
       },
       failure: (error) {
         failure?.call(error.asServerError());
+      },
+      onComplete: () {
+        onComplete?.call();
       },
     );
   }

@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../models/tax.dart';
+import '../../support/extensions/general_extensions.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
@@ -9,6 +11,11 @@ abstract class BankingRoutesProtocol {
       {Success? success, Failure? failure, VoidCallback? onComplete});
   void getProvisionedTaxesTotal(
       {Success? success, Failure? failure, VoidCallback? onComplete});
+  void getCurrentMonthTaxes(
+      {Success? success,
+      Failure? failure,
+      TaxStatus? status,
+      VoidCallback? onComplete});
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -49,6 +56,27 @@ class BankingRoutes extends BankingRoutesProtocol {
       path: '/banco/next-month-provisioned',
       method: Method.get,
     );
+
+    _provider.request(
+        endpoint: endpoint,
+        success: success,
+        failure: failure,
+        onComplete: onComplete);
+  }
+
+  @override
+  void getCurrentMonthTaxes(
+      {Success? success,
+      Failure? failure,
+      TaxStatus? status,
+      VoidCallback? onComplete}) {
+    final endpoint = Endpoint(
+        version: 'v4',
+        path: '/taxas/status',
+        method: Method.get,
+        queryParameters: {
+          'status': status.isNotNull() ? getStatusText(status) : null
+        });
 
     _provider.request(
         endpoint: endpoint,

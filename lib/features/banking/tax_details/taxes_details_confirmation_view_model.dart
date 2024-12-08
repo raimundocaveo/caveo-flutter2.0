@@ -1,27 +1,44 @@
+import 'package:flutter/widgets.dart';
+
+import '../../../support/extensions/double_formatter.dart';
+import '../../taxes/use_cases/get_taxes_by_id_use_case.dart';
 import 'taxes_details_confirmation_view_controller.dart';
 
 class TaxDetailViewModel extends TaxDetailProtocol {
-  @override
-  bool isLoading = false;
+  late final String _taxId;
+
+  GetTaxesByIdUseCase getTaxesByIdUseCase;
+
+  bool _isLoading = false;
 
   @override
-  String amount = 'R\$ 350,00';
+  bool get isLoading => _isLoading;
 
   @override
-  String issuer = 'INSS/2023';
+  String amount = 'R\$ 00,00';
 
   @override
-  String dueDate = '17/12/2023';
+  String issuer = '';
 
   @override
-  String barcode = '23793.38128 60041.981444 48000 609205 1 84140000184832';
+  String dueDate = '';
+
+  @override
+  String barcode = '';
+
+  TaxDetailViewModel(this._taxId, this.getTaxesByIdUseCase);
+
+  void setLoadingState(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
 
   @override
   Future<void> reloadData() async {
-    isLoading = true;
+    _isLoading = true;
     notifyListeners();
     await Future.delayed(const Duration(seconds: 1));
-    isLoading = false;
+    _isLoading = false;
     notifyListeners();
   }
 
@@ -30,4 +47,25 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
   @override
   void copyBarcodeToClipboard() {}
+
+  @override
+  Future<void> loadContent() async {
+    setLoadingState(true);
+
+    getTaxesByIdUseCase.execute(
+      id: _taxId,
+      success: (tax) => {
+        amount = tax.value.toMoney(),
+        issuer = tax.issuer,
+        dueDate = tax.deadline,
+        barcode = tax.billCode,
+      },
+      failure: (error) => {
+        debugPrint('Error: $error'),
+      },
+      onComplete: () {
+        setLoadingState(false);
+      },
+    );
+  }
 }

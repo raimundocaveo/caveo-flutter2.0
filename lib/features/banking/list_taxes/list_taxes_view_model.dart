@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 
 import '../../../support/extensions/double_formatter.dart';
 import '../../taxes/models/overdue_taxes.dart';
+import '../../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
-import '../../taxes/use_cases/get_taxes_by_status_use_case.dart';
 import '../models/provisioned_taxes.dart';
 import '../use_cases/get_provisioned_taxes_total_use_case.dart';
 import 'list_taxes_view.dart';
@@ -20,12 +20,12 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   List<ProvisionedTaxes>? _provisionedTaxes = [];
 
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
-  final GetTaxesByStatusUseCase getTaxesByStatusUseCase;
+  final GetCurrentMonthTaxesByStatusUseCase getCurrentMonthTaxesUseCase;
   final GetProvisionedTaxesTotalUseCase getProvisionedTaxesTotalUseCase;
 
   ListTaxexsViewModel({
     required this.getOverdueTaxesUseCase,
-    required this.getTaxesByStatusUseCase,
+    required this.getCurrentMonthTaxesUseCase,
     required this.getProvisionedTaxesTotalUseCase,
   });
 
@@ -106,7 +106,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       },
     );
 
-    getTaxesByStatusUseCase.execute(
+    getCurrentMonthTaxesUseCase.execute(
       success: (invoices) {
         final taxes = invoices['data'] as List<OverdueTaxes>;
 
