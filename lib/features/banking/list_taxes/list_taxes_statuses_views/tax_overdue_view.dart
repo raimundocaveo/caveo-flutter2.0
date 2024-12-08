@@ -20,27 +20,29 @@ class TaxOverdueView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          RichText(
-            text: TextSpan(
-              style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-              children: [
-                const TextSpan(
-                  text: 'Saldo disponível de',
-                ),
-                TextSpan(
-                  text: ' R\$0,00',
-                  style: AppFonts.golosTextMedium(12, AppColors.greyHight),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12.0),
-          RichText(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: RichText(
+              text: TextSpan(
+                style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+                children: [
+                  const TextSpan(
+                    text: 'Saldo disponível de',
+                  ),
+                  TextSpan(
+                    text: ' R\$0,00',
+                    style: AppFonts.golosTextMedium(12, AppColors.greyHight),
+                  ),
+                ],
+              ),
+            )),
+        const SizedBox(height: 12.0),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: RichText(
             text: TextSpan(
               style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
               children: [
@@ -57,8 +59,11 @@ class TaxOverdueView extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12.0),
-          RichText(
+        ),
+        const SizedBox(height: 12.0),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: RichText(
             text: TextSpan(
               style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
               children: [
@@ -79,20 +84,23 @@ class TaxOverdueView extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 28.0),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(children: [
-                for (var tax in taxes)
-                  OverdueTaxItem(
-                    tax: tax,
-                    onPressed: onTaxPress,
-                  ),
-              ]),
-            ),
+        ),
+        const SizedBox(height: 28.0),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(children: [
+              for (var tax in taxes)
+                OverdueTaxItem(
+                  tax: tax,
+                  onPressed: onTaxPress,
+                ),
+            ]),
           ),
-          const SizedBox(height: 28.0),
-          SafeArea(
+        ),
+        const SizedBox(height: 28.0),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: SafeArea(
             child: RoundedButton(
               onPressed: onPress,
               label: 'Recalcular impostos',
@@ -100,8 +108,8 @@ class TaxOverdueView extends StatelessWidget {
               disabled: loading,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

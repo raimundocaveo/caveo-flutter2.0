@@ -20,12 +20,12 @@ class TaxCurrentMonthView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          RichText(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: RichText(
             text: TextSpan(
               style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
               children: [
@@ -39,8 +39,11 @@ class TaxCurrentMonthView extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12.0),
-          RichText(
+        ),
+        const SizedBox(height: 12.0),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: RichText(
             text: TextSpan(
               style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
               children: [
@@ -57,8 +60,11 @@ class TaxCurrentMonthView extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12.0),
-          RichText(
+        ),
+        const SizedBox(height: 12.0),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: RichText(
             text: TextSpan(
               style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
               children: [
@@ -79,20 +85,23 @@ class TaxCurrentMonthView extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 28.0),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(children: [
-                for (var tax in taxes)
-                  PendingTaxItem(
-                    tax: tax,
-                    onPressed: onTaxPress,
-                  ),
-              ]),
-            ),
+        ),
+        const SizedBox(height: 28.0),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(children: [
+              for (var tax in taxes)
+                PendingTaxItem(
+                  tax: tax,
+                  onPressed: onTaxPress,
+                ),
+            ]),
           ),
-          const SizedBox(height: 28.0),
-          SafeArea(
+        ),
+        const SizedBox(height: 28.0),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: SafeArea(
             child: RoundedButton(
               onPressed: onPress,
               label: 'Pagar Todos Impostos',
@@ -100,8 +109,8 @@ class TaxCurrentMonthView extends StatelessWidget {
               disabled: loading,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
