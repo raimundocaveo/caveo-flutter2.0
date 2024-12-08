@@ -40,6 +40,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapBankStatement;
   void Function()? onTapMonthlyReport;
   void Function()? onTapCompanyRegister;
+  void Function()? onTapTransfers;
   void Function()? onCompanyIsNotReady;
   void Function()? goToSheduling;
   void Function(Myself? profile)? showDocumentCollector;
@@ -121,6 +122,10 @@ class _HomeViewControllerState extends State<HomeViewController> {
       Navigator.pushNamed(context, CompanyForm.route);
     };
 
+    widget.viewModel.onTapTransfers = () {
+      Navigator.pushNamed(context, BankingFactory.transferRoute);
+    };
+
     widget.viewModel.showSubscriptionModal = () {
       showDefaultBottomSheet(
         iconPath: Constants.imgNotificationPath,
@@ -169,17 +174,20 @@ class _HomeViewControllerState extends State<HomeViewController> {
                 ),
               );
             }).whenComplete(() {
-          Provider.of<AuthService>(context, listen: false).saveAcceptedTermsOfUse();
+          Provider.of<AuthService>(context, listen: false)
+              .saveAcceptedTermsOfUse();
         });
       });
     };
 
     widget.viewModel.showDocumentCollector = (profile) {
-      Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: profile);
+      Navigator.pushNamed(context, OnboardingFactory.documentSendRoute,
+          arguments: profile);
     };
 
     widget.viewModel.showStatusCompany = () {
-      Navigator.pushNamed(context, RegistrationStepsViewController.route).then((_) {
+      Navigator.pushNamed(context, RegistrationStepsViewController.route)
+          .then((_) {
         widget.viewModel.verifyNextNps();
       });
     };
@@ -202,32 +210,30 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onDigitalCertificateExpiring = () {
       showDefaultBottomSheet(
-        iconPath: Constants.icCalendar3d,
-        title: l10n.alertAttentionTitle,
-        message: l10n.homeViewDigitalCertificateMessage,
-        confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
-        buttonFontSize: 16,
-        titleFontSize: 20,
-        onTapConfirmButton: _onTapIssueDigitalCertificate,
-        height: 425,
-        actionSpacingTop: 8,
-        actionSpacingBottom: 16
-      );
+          iconPath: Constants.icCalendar3d,
+          title: l10n.alertAttentionTitle,
+          message: l10n.homeViewDigitalCertificateMessage,
+          confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
+          buttonFontSize: 16,
+          titleFontSize: 20,
+          onTapConfirmButton: _onTapIssueDigitalCertificate,
+          height: 425,
+          actionSpacingTop: 8,
+          actionSpacingBottom: 16);
     };
 
     widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
-        iconPath: Constants.icAttention,
-        title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
-        message: l10n.homeViewDigitalCertificateExpiredMessage,
-        confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
-        buttonFontSize: 16,
-        titleFontSize: 20,
-        onTapConfirmButton: _onTapIssueDigitalCertificate,
-        height: 425,
-        actionSpacingTop: 8,
-        actionSpacingBottom: 16
-      );
+          iconPath: Constants.icAttention,
+          title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
+          message: l10n.homeViewDigitalCertificateExpiredMessage,
+          confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
+          buttonFontSize: 16,
+          titleFontSize: 20,
+          onTapConfirmButton: _onTapIssueDigitalCertificate,
+          height: 425,
+          actionSpacingTop: 8,
+          actionSpacingBottom: 16);
     };
 
     widget.viewModel.onOverdueTaxesExpiring = () {
@@ -245,7 +251,8 @@ class _HomeViewControllerState extends State<HomeViewController> {
     widget.viewModel.onOverdueTaxesExpired = () {
       final expirationDate = widget.viewModel.expirationInvoiceDate;
 
-      final expirationDateWithoutYear = expirationDate.substring(0, expirationDate.length - 5);
+      final expirationDateWithoutYear =
+          expirationDate.substring(0, expirationDate.length - 5);
 
       showDefaultPopUp(
         iconPath: Constants.icAttention3dYellow,
@@ -254,11 +261,12 @@ class _HomeViewControllerState extends State<HomeViewController> {
         buttonFontSize: 16,
         messageFontSize: 13,
         onTapConfirmButton: () async {
-          await Navigator.pushNamed(context, OverdueTaxesViewController.route, arguments: {
-            'expirationDate': expirationDate,
-          });
+          await Navigator.pushNamed(context, OverdueTaxesViewController.route,
+              arguments: {
+                'expirationDate': expirationDate,
+              });
 
-          if(mounted) {
+          if (mounted) {
             Navigator.pop(context);
           }
         },
@@ -267,13 +275,15 @@ class _HomeViewControllerState extends State<HomeViewController> {
   }
 
   Future<void> _onTapIssueDigitalCertificate() async {
-    const whatsappUrl = 'https://wa.me/${Constants.whatsappDigigitalCertificateIssuer}';
+    const whatsappUrl =
+        'https://wa.me/${Constants.whatsappDigigitalCertificateIssuer}';
 
     final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
 
-    await EventTrigger.triggerEvent(event: Event.clicou_em_emitir_certificado_digital);
+    await EventTrigger.triggerEvent(
+        event: Event.clicou_em_emitir_certificado_digital);
 
-    if(!mounted) {
+    if (!mounted) {
       return;
     }
 
@@ -281,15 +291,15 @@ class _HomeViewControllerState extends State<HomeViewController> {
       Navigator.of(context).pop();
 
       showDefaultBottomSheet(
-          title: l10n.alertTryAgainLaterTitle,
-          iconPath: Constants.icRedClosePath,
-          message: l10n.alertTryAgainLaterTitle,
-          cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
-        );
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: l10n.alertTryAgainLaterTitle,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
+      );
 
       return;
-    } 
+    }
 
     Navigator.of(context).pop();
 

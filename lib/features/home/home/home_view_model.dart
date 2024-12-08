@@ -315,6 +315,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void didTapInvoices() {
     _verifyCompanyIsReady();
   }
+
+  @override
+  void didTapTransfers() {
+    _verifyHasCompany(onTapTransfers);
+  }
   
   void verifyCompanyDigitalCertificate() {
     _verifyCompanyDigitalCertificate();

@@ -39,6 +39,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   void didTapTaxes();
   void didTapServices();
   void didTapInvoices();
+  void didTapTransfers();
   void didTapSecretMoney();
   void didTapMonthClosure();
   void didTapMonthlyReport();
@@ -153,6 +154,12 @@ class HomeView extends StatelessWidget {
                                   MenuOutlinedButton(
                                     label: l10n.invoicesTitle,
                                     onTap: viewModel.didTapInvoices,
+                                    iconPath: Constants.icPaperMoneyPath,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  MenuOutlinedButton(
+                                    label: 'Transferências',
+                                    onTap: viewModel.didTapTransfers,
                                     iconPath: Constants.icPaperMoneyPath,
                                   ),
                                   const SizedBox(width: 8),
