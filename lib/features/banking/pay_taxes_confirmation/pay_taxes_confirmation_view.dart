@@ -11,6 +11,7 @@ import '../../../support/utils/constants.dart';
 
 abstract class PayTaxesConfirmationViewModelProtocol with ChangeNotifier {
   bool get isLoading;
+  String get totalPaid;
   Future<void> reloadData();
   void onTapNext();
 }
@@ -82,7 +83,7 @@ class PayTaxesConfirmationView extends StatelessWidget {
                                               text: 'Você pagou um total de ',
                                             ),
                                             TextSpan(
-                                              text: 'R\$2.500,00',
+                                              text: viewModel.totalPaid,
                                               style: AppFonts.golosTextMedium(
                                                   14, AppColors.greyHight),
                                             ),
@@ -95,30 +96,6 @@ class PayTaxesConfirmationView extends StatelessWidget {
                                     ),
                                     const SizedBox(width: 8.0),
                                   ],
-                                ),
-                              ),
-                              const SizedBox(height: 20.0),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 22.0),
-                                child: RichText(
-                                  text: TextSpan(
-                                    style: AppFonts.golosTextRegular(
-                                        12, AppColors.baseGrey),
-                                    children: [
-                                      const TextSpan(
-                                        text: 'Ainda faltam ',
-                                      ),
-                                      TextSpan(
-                                        text: 'R\$2.500,00',
-                                        style: AppFonts.golosTextMedium(
-                                            12, AppColors.greyHight),
-                                      ),
-                                      const TextSpan(
-                                        text: ' para receber até dia 20/07.',
-                                      ),
-                                    ],
-                                  ),
                                 ),
                               ),
                               const SizedBox(height: 20.0),

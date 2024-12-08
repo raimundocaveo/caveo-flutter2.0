@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../api/routes/banking_routes.dart';
 import '../../api/routes/payment_routes.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../taxes/use_cases/get_overdue_statements_use_case.dart';
@@ -12,6 +13,8 @@ import 'pay_taxes_confirmation/pay_taxes_confirmation_view_controller.dart';
 import 'pay_taxes_confirmation/pay_taxes_confirmation_view_model.dart';
 import 'tax_details/taxes_details_confirmation_view_controller.dart';
 import 'tax_details/taxes_details_confirmation_view_model.dart';
+import 'use_cases/get_paid_payments_summary_use_case.dart';
+import 'use_cases/get_payment_summary_use_case.dart';
 
 class BankingFactory {
   static const String listTaxesRoute = '/list_taxes';
@@ -36,13 +39,26 @@ class BankingFactory {
   }
 
   static StatefulWidget payTaxes() {
-    final viewModel = PayTaxesViewModel();
+    final bankingRoutes = BankingRoutes();
+
+    final getPaymentSummaryUseCase =
+        GetPaymentSummaryUseCase(routes: bankingRoutes);
+
+    final viewModel = PayTaxesViewModel(
+      getPaymentSummaryUseCase: getPaymentSummaryUseCase,
+    );
 
     return PayTaxesViewController(viewModel: viewModel);
   }
 
   static StatefulWidget payTaxesConfirmation() {
-    final viewModel = PayTaxesConfirmationViewModel();
+    final bankingRoutes = BankingRoutes();
+
+    final getPaidPaymentsSummaryUseCase =
+        GetPaidPaymentsSummaryUseCase(routes: bankingRoutes);
+
+    final viewModel = PayTaxesConfirmationViewModel(
+        getPaidPaymentsSummaryUseCase: getPaidPaymentsSummaryUseCase);
 
     return PayTaxesConfirmationViewController(viewModel: viewModel);
   }
