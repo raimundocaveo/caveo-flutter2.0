@@ -15,8 +15,8 @@ import 'pay_taxes_confirmation/pay_taxes_confirmation_view_controller.dart';
 import 'pay_taxes_confirmation/pay_taxes_confirmation_view_model.dart';
 import 'tax_details/taxes_details_confirmation_view_controller.dart';
 import 'tax_details/taxes_details_confirmation_view_model.dart';
-import 'transfer/transfer_view_controller.dart';
-import 'transfer/transfer_view_model.dart';
+import 'transfer_request/transfer_request_view_controller.dart';
+import 'transfer_request/transfer_request_view_model.dart';
 import 'use_cases/get_paid_payments_summary_use_case.dart';
 import 'use_cases/get_payment_summary_use_case.dart';
 import 'use_cases/get_provisioned_taxes_total_use_case.dart';
@@ -83,9 +83,9 @@ class BankingFactory {
     return TaxDetailViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget transfer() {
-    final viewModel = TransferViewModel();
+  static StatefulWidget transferRequest() {
+    final viewModel = TransferRequestViewModel();
 
-    return TransferViewController(viewModel: viewModel);
+    return TransferRequestViewController(viewModel: viewModel);
   }
 }

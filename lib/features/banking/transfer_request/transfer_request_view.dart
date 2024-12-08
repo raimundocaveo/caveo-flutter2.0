@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 import '../../../support/components/default_new_scaffold.dart';
 
-abstract class TransferViewModelProtocol with ChangeNotifier {}
+abstract class TransferRequestViewModelProtocol with ChangeNotifier {}
 
-class TransferView extends StatelessWidget {
-  final TransferViewModelProtocol viewModel;
+class TransferRequestView extends StatelessWidget {
+  final TransferRequestViewModelProtocol viewModel;
 
-  const TransferView({super.key, required this.viewModel});
+  const TransferRequestView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {

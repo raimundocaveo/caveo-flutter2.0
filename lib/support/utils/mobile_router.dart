@@ -359,7 +359,7 @@ class MobileRouter {
 
       return BankingFactory.taxDetail(taxId);
     },
-    BankingFactory.transferRoute: (_) => BankingFactory.transfer(),
+    BankingFactory.transferRoute: (_) => BankingFactory.transferRequest(),
   };
 
   static void redirectToAuthentication() {
