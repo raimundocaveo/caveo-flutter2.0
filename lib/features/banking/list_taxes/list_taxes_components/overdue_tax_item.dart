@@ -6,7 +6,7 @@ import '../../../taxes/models/overdue_taxes.dart';
 
 class OverdueTaxItem extends StatelessWidget {
   final OverdueTaxes tax;
-  final VoidCallback? onPressed;
+  final void Function(int taxId)? onPressed;
 
   const OverdueTaxItem({
     super.key,
@@ -17,7 +17,7 @@ class OverdueTaxItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onPressed,
+      onTap: () => onPressed?.call(tax.id),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8.0),
         child: Row(

@@ -8,7 +8,7 @@ import '../list_taxes_components/pending_tax_item.dart';
 class TaxCurrentMonthView extends StatelessWidget {
   final bool loading;
   final VoidCallback onPress;
-  final VoidCallback onTaxPress;
+  final void Function(int taxId)? onTaxPress;
   final List<OverdueTaxes> taxes;
 
   const TaxCurrentMonthView(

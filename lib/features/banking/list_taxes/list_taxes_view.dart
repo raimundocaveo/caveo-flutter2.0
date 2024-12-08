@@ -35,7 +35,7 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   Future<void> reloadData();
   void onPressRecalculatingTaxes();
   void onPressPayingTaxes();
-  void onPressTax();
+  void onPressTax(int taxId);
 
   TaxesListEnum get selectedSegment;
   void setSelectedSegment(TaxesListEnum value);

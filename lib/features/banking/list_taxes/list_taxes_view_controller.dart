@@ -6,7 +6,7 @@ import 'list_taxes_view.dart';
 
 abstract class ListTaxesProtocol extends ListTaxesViewModelProtocol {
   void Function()? onTapTaxes;
-  void Function()? onTapTax;
+  void Function(int taxId)? onTapTax;
 
   void loadContent();
 }
@@ -66,8 +66,14 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController>
       Navigator.pushNamed(context, BankingFactory.payTaxesRoute);
     };
 
-    widget.viewModel.onTapTax = () {
-      Navigator.pushNamed(context, BankingFactory.taxDetailRoute);
+    widget.viewModel.onTapTax = (int taxId) {
+      print('Tax ID: $taxId');
+
+      Navigator.pushNamed(
+        context,
+        BankingFactory.taxDetailRoute,
+        arguments: {'taxId': taxId},
+      );
     };
 
     widget.viewModel.loadContent();

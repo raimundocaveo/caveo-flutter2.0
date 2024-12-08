@@ -8,7 +8,7 @@ import '../list_taxes_components/overdue_tax_item.dart';
 class TaxOverdueView extends StatelessWidget {
   final bool loading;
   final VoidCallback onPress;
-  final VoidCallback? onTaxPress;
+  final void Function(int taxId)? onTaxPress;
   final List<OverdueTaxes> taxes;
 
   const TaxOverdueView(
