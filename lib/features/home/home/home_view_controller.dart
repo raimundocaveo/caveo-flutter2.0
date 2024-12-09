@@ -123,7 +123,7 @@ class _HomeViewControllerState extends State<HomeViewController> {
     };
 
     widget.viewModel.onTapTransfers = () {
-      Navigator.pushNamed(context, BankingFactory.transferRoute);
+      Navigator.pushNamed(context, BankingFactory.transferRequestKeyRoute);
     };
 
     widget.viewModel.showSubscriptionModal = () {

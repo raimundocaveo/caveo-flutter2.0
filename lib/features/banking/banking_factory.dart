@@ -15,8 +15,12 @@ import 'pay_taxes_confirmation/pay_taxes_confirmation_view_controller.dart';
 import 'pay_taxes_confirmation/pay_taxes_confirmation_view_model.dart';
 import 'tax_details/taxes_details_confirmation_view_controller.dart';
 import 'tax_details/taxes_details_confirmation_view_model.dart';
-import 'transfer_request/transfer_request_view_controller.dart';
-import 'transfer_request/transfer_request_view_model.dart';
+import 'transfer_request/transfer_request_amount/transfer_request_amount_view_controller.dart';
+import 'transfer_request/transfer_request_amount/transfer_request_amount_view_model.dart';
+import 'transfer_request/transfer_request_confirmation/transfer_request_confirmation_view_controller.dart';
+import 'transfer_request/transfer_request_confirmation/transfer_request_confirmation_view_model.dart';
+import 'transfer_request/transfer_request_key/transfer_request_key_view_controller.dart';
+import 'transfer_request/transfer_request_key/transfer_request_key_view_model.dart';
 import 'use_cases/get_paid_payments_summary_use_case.dart';
 import 'use_cases/get_payment_summary_use_case.dart';
 import 'use_cases/get_provisioned_taxes_total_use_case.dart';
@@ -26,7 +30,10 @@ class BankingFactory {
   static const String payTaxesRoute = '/pay_taxes';
   static const String payTaxesConfirmationRoute = '/pay_taxes_confirmation';
   static const String taxDetailRoute = '/tax_detail';
-  static const String transferRoute = '/transfer';
+  static const String transferRequestKeyRoute = '/transfer-key';
+  static const String transferRequestAmountRoute = '/transfer-request-amount';
+  static const String transferRequestConfirmationRoute =
+      '/transfer-request-confirmation';
 
   static StatefulWidget taxesList() {
     final paymentRoutes = PaymentRoutes();
@@ -83,9 +90,21 @@ class BankingFactory {
     return TaxDetailViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget transferRequest() {
-    final viewModel = TransferRequestViewModel();
+  static StatefulWidget transferRequestKey() {
+    final viewModel = TransferRequestKeyViewModel();
 
-    return TransferRequestViewController(viewModel: viewModel);
+    return TransferRequestKeyViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget transferRequestAmount() {
+    final viewModel = TransferRequestAmountViewModel();
+
+    return TransferRequestAmountViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget transferRequestConfirmation() {
+    final viewModel = TransferRequestConfirmationViewModel();
+
+    return TransferRequestConfirmationViewController(viewModel: viewModel);
   }
 }
