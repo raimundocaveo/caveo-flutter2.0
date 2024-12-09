@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../shared/components/rounded_button.dart';
-import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../taxes/models/overdue_taxes.dart';
@@ -49,7 +48,7 @@ class TaxOverdueView extends StatelessWidget {
               children: taxes.isEmpty
                   ? [
                       const TextSpan(
-                        text: 'Sem impostos vencidos para recalcular',
+                        text: 'Não existem impostos vencidos\nno momento',
                       ),
                     ]
                   : [

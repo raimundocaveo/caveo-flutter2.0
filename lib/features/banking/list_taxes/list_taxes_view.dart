@@ -22,7 +22,7 @@ extension TaxesListEnumExtension on TaxesListEnum {
       case TaxesListEnum.vencidos:
         return 'Vencidos';
       case TaxesListEnum.mesAtual:
-        return 'Mês Atual';
+        return 'Em Aberto';
       case TaxesListEnum.previstos:
         return 'Previstos';
     }

@@ -1,11 +1,12 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../support/extensions/double_formatter.dart';
 import '../use_cases/get_paid_payments_summary_use_case.dart';
 import 'pay_taxes_confirmation_view_controller.dart';
 
 class PayTaxesConfirmationViewModel extends PayTaxesConfirmationProtocol {
   bool _isLoading = false;
-  String _totalPaid = 'R\$ 0,00';
+  num _totalPaid = 0;
 
   final GetPaidPaymentsSummaryUseCase getPaidPaymentsSummaryUseCase;
 
@@ -17,7 +18,7 @@ class PayTaxesConfirmationViewModel extends PayTaxesConfirmationProtocol {
   bool get isLoading => _isLoading;
 
   @override
-  String get totalPaid => _totalPaid;
+  String get totalPaid => _totalPaid.toDouble().toMoney();
 
   void setLoadingState(bool isLoading) {
     _isLoading = isLoading;

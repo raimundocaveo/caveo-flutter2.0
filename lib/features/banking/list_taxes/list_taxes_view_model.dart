@@ -130,7 +130,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
     getTaxesTotalUseCase.execute(
       success: (response) {
-        final total = response['total'] as double;
+        final total = response['total'];
 
         _totalPendingTaxesThisMonth = total.toInt();
 
