@@ -365,6 +365,8 @@ class MobileRouter {
         BankingFactory.transferRequestAmount(),
     BankingFactory.transferRequestConfirmationRoute: (_) =>
         BankingFactory.transferRequestConfirmation(),
+    BankingFactory.transferRequestResponseRoute: (_) =>
+        BankingFactory.transferRequestResponse(),
   };
 
   static void redirectToAuthentication() {

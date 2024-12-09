@@ -46,7 +46,7 @@ class _TransferRequestConfirmationViewControllerState
 
   void _bind() {
     widget.viewModel.didTapNext = () {
-      Navigator.pushNamed(context, BankingFactory.transferRequestAmountRoute);
+      Navigator.pushNamed(context, BankingFactory.transferRequestResponseRoute);
     };
   }
 }

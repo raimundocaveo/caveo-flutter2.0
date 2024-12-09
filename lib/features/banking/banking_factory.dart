@@ -21,6 +21,8 @@ import 'transfer_request/transfer_request_confirmation/transfer_request_confirma
 import 'transfer_request/transfer_request_confirmation/transfer_request_confirmation_view_model.dart';
 import 'transfer_request/transfer_request_key/transfer_request_key_view_controller.dart';
 import 'transfer_request/transfer_request_key/transfer_request_key_view_model.dart';
+import 'transfer_request/transfer_request_response/transfer_request_response_view_controller.dart';
+import 'transfer_request/transfer_request_response/transfer_request_response_view_model.dart';
 import 'use_cases/get_paid_payments_summary_use_case.dart';
 import 'use_cases/get_payment_summary_use_case.dart';
 import 'use_cases/get_provisioned_taxes_total_use_case.dart';
@@ -34,6 +36,8 @@ class BankingFactory {
   static const String transferRequestAmountRoute = '/transfer-request-amount';
   static const String transferRequestConfirmationRoute =
       '/transfer-request-confirmation';
+  static const String transferRequestResponseRoute =
+      '/transfer-request-response';
 
   static StatefulWidget taxesList() {
     final paymentRoutes = PaymentRoutes();
@@ -106,5 +110,11 @@ class BankingFactory {
     final viewModel = TransferRequestConfirmationViewModel();
 
     return TransferRequestConfirmationViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget transferRequestResponse() {
+    final viewModel = TransferRequestResponseViewModel();
+
+    return TransferRequestResponseViewController(viewModel: viewModel);
   }
 }
