@@ -72,4 +72,6 @@ class AppColors {
   static const Color lightRed = Color.fromRGBO(223, 80, 96, 1);
   static const Color disabledCancelButtonColor =
       Color.fromRGBO(232, 142, 151, 1);
+
+  static const Color blueBorder = Color.fromRGBO(223, 234, 242, 1);
 }

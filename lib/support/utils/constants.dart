@@ -213,6 +213,8 @@ class Constants {
   static const String icAttention3dYellow =
       '$_svgImagesPath/ic_attention_yellow.svg';
   static const String icAttention = '$_svgImagesPath/ic_attention.svg';
+  static const String icTransfer = '$_svgImagesPath/ic_transfer.svg';
+  static const String icReceipt = '$_svgImagesPath/ic_receipt.svg';
 
   static const String icServiceOthers = '$_svgImagesPath/ic_others.svg';
   static const String icServiceParticular = '$_svgImagesPath/ic_particular.svg';
