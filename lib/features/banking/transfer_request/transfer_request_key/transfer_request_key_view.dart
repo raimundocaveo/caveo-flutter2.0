@@ -44,7 +44,7 @@ class TransferRequestKeyView extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: TextField(
-                    onChanged: viewModel.updateInputValue, // Bind to ViewModel
+                    onChanged: viewModel.updateInputValue,
                     decoration: const InputDecoration(
                       hintStyle: TextStyle(
                         color: AppColors.baseGrey,
@@ -89,12 +89,12 @@ class TransferRequestKeyView extends StatelessWidget {
                   right: 24,
                   child: FloatingActionButton(
                     disabledElevation: 0,
-                    onPressed: viewModel.isButtonDisabled
-                        ? null // Disable button if no input
-                        : viewModel.onTapNext, // Bind to ViewModel
+                    elevation: 0,
+                    onPressed:
+                        viewModel.isButtonDisabled ? null : viewModel.onTapNext,
                     backgroundColor: viewModel.isButtonDisabled
-                        ? AppColors.baseGrey
-                        : AppColors.green, // Update button color based on state
+                        ? AppColors.baseGrayWithOpactity
+                        : AppColors.green,
                     child: const Icon(Icons.arrow_forward, color: Colors.white),
                   ),
                 );

@@ -103,11 +103,13 @@ class TransferRequestAmountView extends StatelessWidget {
                   bottom: 36,
                   right: 24,
                   child: FloatingActionButton(
+                    disabledElevation: 0,
+                    elevation: 0,
                     onPressed: viewModel.isButtonDisabled
                         ? null
                         : viewModel.onPressSuggestedAmount,
                     backgroundColor: viewModel.isButtonDisabled
-                        ? AppColors.baseGrey
+                        ? AppColors.baseGrayWithOpactity
                         : AppColors.green,
                     child: const Icon(Icons.arrow_forward, color: Colors.white),
                   ),
