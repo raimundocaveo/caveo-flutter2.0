@@ -46,6 +46,9 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   List<ProvisionedTaxes>? get provisionedTaxes;
 
   String get totalProvisionedTaxes;
+  String get totalPaidTaxesThisMonth;
+  String get totalPendingTaxesThisMonth;
+  String get missingToPay;
 }
 
 class ListTaxesView extends StatelessWidget {
@@ -66,7 +69,10 @@ class ListTaxesView extends StatelessWidget {
         return TaxCurrentMonthView(
             onPress: viewModel.onPressPayingTaxes,
             onTaxPress: viewModel.onPressTax,
-            taxes: viewModel.pendingTaxes ?? []);
+            taxes: viewModel.pendingTaxes ?? [],
+            totalPaid: viewModel.totalPaidTaxesThisMonth,
+            totalPending: viewModel.totalPendingTaxesThisMonth,
+            missingToPay: viewModel.missingToPay);
       case TaxesListEnum.previstos:
         return TaxFutureView(
             taxes: viewModel.provisionedTaxes ?? [],

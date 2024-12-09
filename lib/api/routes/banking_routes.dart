@@ -16,6 +16,8 @@ abstract class BankingRoutesProtocol {
       Failure? failure,
       TaxStatus? status,
       VoidCallback? onComplete});
+  void getTaxesTotal(
+      {Success? success, Failure? failure, VoidCallback? onComplete});
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -77,6 +79,21 @@ class BankingRoutes extends BankingRoutesProtocol {
         queryParameters: {
           'status': status.isNotNull() ? getStatusText(status) : null
         });
+
+    _provider.request(
+        endpoint: endpoint,
+        success: success,
+        failure: failure,
+        onComplete: onComplete);
+  }
+
+  @override
+  void getTaxesTotal(
+      {Success? success, Failure? failure, VoidCallback? onComplete}) {
+    final endpoint = Endpoint(
+        version: 'v4',
+        path: '/banco/current-month-taxes-total',
+        method: Method.get);
 
     _provider.request(
         endpoint: endpoint,

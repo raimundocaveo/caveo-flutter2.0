@@ -82,33 +82,7 @@ class TaxListView extends StatelessWidget {
                 style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
               ),
               const TextSpan(
-                text: ' em impostos previstos para pagamento no dia ',
-              ),
-              TextSpan(
-                text: '20/XX',
-                style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12.0),
-        RichText(
-          text: TextSpan(
-            style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-            children: [
-              const TextSpan(
-                text: 'Você já pagou ',
-              ),
-              TextSpan(
-                text: 'R\$50,00',
-                style: AppFonts.golosTextMedium(12, AppColors.greyHight),
-              ),
-              const TextSpan(
-                text: ' de ',
-              ),
-              TextSpan(
-                text: 'R\$750,00',
-                style: AppFonts.golosTextMedium(12, AppColors.greyHight),
+                text: ' em impostos previstos para pagamento',
               ),
             ],
           ),

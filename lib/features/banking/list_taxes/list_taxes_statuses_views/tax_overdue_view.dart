@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../shared/components/rounded_button.dart';
+import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../taxes/models/overdue_taxes.dart';
@@ -45,43 +46,24 @@ class TaxOverdueView extends StatelessWidget {
           child: RichText(
             text: TextSpan(
               style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
-              children: [
-                const TextSpan(
-                  text: 'Existem ',
-                ),
-                TextSpan(
-                  text: 'R\$350,00',
-                  style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
-                ),
-                const TextSpan(
-                  text: ' em impostos\nvencidos prontos para recalcular',
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 12.0),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: RichText(
-            text: TextSpan(
-              style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-              children: [
-                const TextSpan(
-                  text: 'Você já pagou ',
-                ),
-                TextSpan(
-                  text: 'R\$0,00',
-                  style: AppFonts.golosTextMedium(12, AppColors.greyHight),
-                ),
-                const TextSpan(
-                  text: ' de ',
-                ),
-                TextSpan(
-                  text: 'R\$750,00',
-                  style: AppFonts.golosTextMedium(12, AppColors.greyHight),
-                ),
-              ],
+              children: taxes.isEmpty
+                  ? [
+                      const TextSpan(
+                        text: 'Sem impostos vencidos para recalcular',
+                      ),
+                    ]
+                  : [
+                      const TextSpan(
+                        text: 'Existem ',
+                      ),
+                      TextSpan(
+                        text: 'R\$350,00',
+                        style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
+                      ),
+                      const TextSpan(
+                        text: ' em impostos\nvencidos prontos para recalcular',
+                      ),
+                    ],
             ),
           ),
         ),
@@ -101,13 +83,12 @@ class TaxOverdueView extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: SafeArea(
-            child: RoundedButton(
-              onPressed: onPress,
-              label: 'Recalcular impostos',
-              loading: loading,
-              disabled: loading,
-            ),
-          ),
+              child: RoundedButton(
+            onPressed: onPress,
+            label: 'Recalcular impostos',
+            loading: loading,
+            disabled: loading || taxes.isEmpty,
+          )),
         ),
       ],
     );

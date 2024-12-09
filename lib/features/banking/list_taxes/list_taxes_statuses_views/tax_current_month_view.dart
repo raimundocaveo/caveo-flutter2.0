@@ -10,13 +10,19 @@ class TaxCurrentMonthView extends StatelessWidget {
   final VoidCallback onPress;
   final void Function(int taxId)? onTaxPress;
   final List<OverdueTaxes> taxes;
+  final String totalPaid;
+  final String totalPending;
+  final String missingToPay;
 
   const TaxCurrentMonthView(
       {super.key,
       this.loading = false,
       required this.taxes,
       required this.onPress,
-      required this.onTaxPress});
+      required this.onTaxPress,
+      required this.totalPaid,
+      required this.totalPending,
+      required this.missingToPay});
 
   @override
   Widget build(BuildContext context) {
@@ -48,14 +54,14 @@ class TaxCurrentMonthView extends StatelessWidget {
               style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
               children: [
                 const TextSpan(
-                  text: 'Existem ',
+                  text: 'Ainda falta pagar ',
                 ),
                 TextSpan(
-                  text: 'R\$400,00',
+                  text: missingToPay,
                   style: AppFonts.golosTextMedium(17, AppColors.baseGrey),
                 ),
                 const TextSpan(
-                  text: ' em impostos vencidos prontos para recalcular',
+                  text: ' em impostos neste mês',
                 ),
               ],
             ),
@@ -72,14 +78,14 @@ class TaxCurrentMonthView extends StatelessWidget {
                   text: 'Você já pagou ',
                 ),
                 TextSpan(
-                  text: 'R\$250,00',
+                  text: totalPaid,
                   style: AppFonts.golosTextMedium(12, AppColors.greyHight),
                 ),
                 const TextSpan(
                   text: ' de ',
                 ),
                 TextSpan(
-                  text: 'R\$500,00',
+                  text: totalPending,
                   style: AppFonts.golosTextMedium(12, AppColors.greyHight),
                 ),
               ],
