@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../models/tax.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../../support/styles/app_colors.dart';
 import '../../taxes/use_cases/get_taxes_by_id_use_case.dart';
 import 'taxes_details_confirmation_view_controller.dart';
 
@@ -25,6 +27,9 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
   @override
   String barcode = '';
+
+  @override
+  TaxStatus status = TaxStatus.waiting;
 
   TaxDetailViewModel(this._taxId, this.getTaxesByIdUseCase);
 
@@ -59,6 +64,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
         issuer = tax.issuer,
         dueDate = tax.deadline,
         barcode = tax.billCode,
+        status = tax.status
       },
       failure: (error) => {
         debugPrint('Error: $error'),
@@ -67,5 +73,110 @@ class TaxDetailViewModel extends TaxDetailProtocol {
         setLoadingState(false);
       },
     );
+  }
+
+  @override
+  bool shouldDisplayAction() {
+    return status == TaxStatus.expired || status == TaxStatus.pending;
+  }
+
+  @override
+  bool shouldDisplayBarcode() {
+    return status == TaxStatus.pending;
+  }
+
+  @override
+  void actionByStatus() {
+    switch (status) {
+      case TaxStatus.expired:
+        debugPrint('Expired');
+        break;
+      case TaxStatus.pending:
+        debugPrint('Pending');
+        break;
+      default:
+        break;
+    }
+  }
+
+  @override
+  String actionTextByStatus() {
+    var actionButtonText = '';
+
+    switch (status) {
+      case TaxStatus.expired:
+        actionButtonText = 'Recalcular Imposto';
+        break;
+      case TaxStatus.pending:
+        actionButtonText = 'Pagar com Saldo da Conta';
+        break;
+      default:
+        break;
+    }
+
+    return actionButtonText;
+  }
+
+  @override
+  String badgeStatus() {
+    var badgeText = '';
+
+    switch (status) {
+      case TaxStatus.expired:
+        badgeText = 'Vencido';
+        break;
+      case TaxStatus.pending:
+        badgeText = 'Pendente';
+        break;
+      case TaxStatus.paid:
+        badgeText = 'Pago';
+        break;
+      default:
+        break;
+    }
+
+    return badgeText;
+  }
+
+  @override
+  Color badgeColor() {
+    var badgeColor = AppColors.baseGrayWithOpactity;
+
+    switch (status) {
+      case TaxStatus.expired:
+        badgeColor = AppColors.red.withAlpha(30);
+        break;
+      case TaxStatus.pending:
+        badgeColor = AppColors.orange.withAlpha(5);
+        break;
+      case TaxStatus.paid:
+        badgeColor = AppColors.green;
+        break;
+      default:
+        break;
+    }
+
+    return badgeColor;
+  }
+
+  @override
+  Color badgeTextColor() {
+    var badgeTextColor = AppColors.baseGrayWithOpactity;
+
+    switch (status) {
+      case TaxStatus.expired:
+        badgeTextColor = AppColors.red;
+        break;
+      case TaxStatus.pending:
+        badgeTextColor = AppColors.orange;
+        break;
+      case TaxStatus.paid:
+        badgeTextColor = AppColors.orange;
+        break;
+      default:
+        break;
+    }
+
+    return badgeTextColor;
   }
 }

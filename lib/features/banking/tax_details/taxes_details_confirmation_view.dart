@@ -2,8 +2,10 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../models/tax.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -16,10 +18,18 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   String get issuer;
   String get dueDate;
   String get barcode;
+  TaxStatus get status;
+  Color badgeColor();
+  Color badgeTextColor();
 
   Future<void> reloadData();
   void onTapNext();
   void copyBarcodeToClipboard();
+  bool shouldDisplayAction();
+  bool shouldDisplayBarcode();
+  void actionByStatus();
+  String actionTextByStatus();
+  String badgeStatus();
 }
 
 class TaxDetailView extends StatelessWidget {
@@ -80,7 +90,16 @@ class TaxDetailView extends StatelessWidget {
                                 thickness: 1.0,
                                 color: AppColors.baseGrayWithOpactity,
                               ),
-                              _buildBarcodeRow(viewModel),
+                              _buildStatusRow(
+                                icon: Constants.icPaperMoneyPath,
+                                label: 'Pagamento',
+                                value: viewModel.dueDate,
+                              ),
+                              const Divider(
+                                height: 32.0,
+                              ),
+                              _buildBarcodeRow(viewModel)
+                                  .visibility(viewModel.shouldDisplayBarcode()),
                             ],
                           ),
                           Positioned(
@@ -88,9 +107,9 @@ class TaxDetailView extends StatelessWidget {
                             left: 16.0,
                             right: 16.0,
                             child: RoundedButton(
-                              onPressed: viewModel.onTapNext,
-                              label: 'Pagar com Saldo da Conta',
-                            ),
+                              onPressed: viewModel.actionByStatus,
+                              label: viewModel.actionTextByStatus(),
+                            ).visibility(viewModel.shouldDisplayAction()),
                           ),
                         ],
                       );
@@ -131,6 +150,42 @@ class TaxDetailView extends StatelessWidget {
     );
   }
 
+  Widget _buildStatusRow({
+    required String icon,
+    required String label,
+    required String value,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      child: Row(
+        children: [
+          SvgViewer(
+            height: 24,
+            assetPath: icon,
+            color: AppColors.grey,
+          ),
+          const SizedBox(width: 12.0),
+          Text(label,
+              style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle)),
+          const Spacer(),
+          // badge of status
+          Container(
+            padding:
+                const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+            decoration: BoxDecoration(
+              color: viewModel.badgeColor(),
+              borderRadius: const BorderRadius.all(Radius.circular(100.0)),
+            ),
+            child: Text(
+              viewModel.badgeStatus(),
+              style: AppFonts.golosTextMedium(14, viewModel.badgeTextColor()),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildBarcodeRow(TaxDetailViewModelProtocol viewModel) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
@@ -154,11 +209,6 @@ class TaxDetailView extends StatelessWidget {
                     Text(
                       viewModel.barcode,
                       style: AppFonts.golosTextMedium(14, AppColors.blue01),
-                    ),
-                    const SizedBox(height: 4.0),
-                    Text(
-                      '*Copie aqui e pague no seu banco.',
-                      style: AppFonts.golosTextRegular(10, AppColors.blue01),
                     ),
                   ],
                 ),
