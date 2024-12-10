@@ -165,16 +165,16 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
         _updateMissingToPay();
       },
       failure: (error) {
-        setLoadingState(false);
         debugPrint('Error: $error');
+      },
+      onComplete: () {
+        setLoadingState(false);
       },
     );
   }
 
   void _updateMissingToPay() {
     _missingToPay = _totalPendingTaxesThisMonth - _totalPaidTaxesThisMonth;
-
-    setLoadingState(false);
   }
 
   @override

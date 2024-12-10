@@ -20,6 +20,11 @@ abstract class BankingRoutesProtocol {
       {Success? success, Failure? failure, VoidCallback? onComplete});
   void getStatements(
       {Success? success, Failure? failure, VoidCallback? onComplete});
+  void getStatementById(
+      {required String statementId,
+      Success? success,
+      Failure? failure,
+      VoidCallback? onComplete});
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -109,6 +114,25 @@ class BankingRoutes extends BankingRoutesProtocol {
       {Success? success, Failure? failure, VoidCallback? onComplete}) {
     final endpoint = Endpoint(
         version: 'v4', path: '/banco/transactions', method: Method.get);
+
+    _provider.request(
+        endpoint: endpoint,
+        success: success,
+        failure: failure,
+        onComplete: onComplete);
+  }
+
+  @override
+  void getStatementById(
+      {Success? success,
+      Failure? failure,
+      VoidCallback? onComplete,
+      required String statementId}) {
+    final endpoint = Endpoint(
+        version: 'v4',
+        path: '/banco/transactions/$statementId',
+        method: Method.get,
+        queryParameters: {'id': statementId});
 
     _provider.request(
         endpoint: endpoint,

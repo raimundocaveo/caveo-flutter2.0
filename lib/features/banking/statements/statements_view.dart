@@ -14,7 +14,8 @@ abstract class StatementsViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   Future<void> reloadData();
   List<Statement> get statements;
-  void filterStatements(String query); // Add this method to your ViewModel
+  void filterStatements(String query);
+  void didTapTax(String statementId);
 }
 
 class StatementsView extends StatelessWidget {
@@ -77,10 +78,8 @@ class StatementsView extends StatelessWidget {
                                           statement.color.withOpacity(0.2),
                                       highlightColor:
                                           statement.color.withOpacity(0.1),
-                                      onTap: () {
-                                        print(
-                                            'Tapped on ${statement.description}');
-                                      },
+                                      onTap: () =>
+                                          viewModel.didTapTax(statement.id),
                                       child: ListTile(
                                         titleAlignment:
                                             ListTileTitleAlignment.center,
@@ -101,7 +100,7 @@ class StatementsView extends StatelessWidget {
                                           ),
                                         ),
                                         title: Text(
-                                          statement.description,
+                                          statement.type.descriptionPtBr,
                                           style: AppFonts.golosTextMedium(
                                               16, AppColors.baseGrey),
                                         ),
@@ -109,7 +108,9 @@ class StatementsView extends StatelessWidget {
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            Text(statement.recepient,
+                                            Text(
+                                                statement
+                                                    .beneficiaryOrPayerName,
                                                 style:
                                                     AppFonts.golosTextRegular(
                                                         12,
@@ -117,8 +118,9 @@ class StatementsView extends StatelessWidget {
                                                             .baseGrayTitle)),
                                             const SizedBox(height: 4),
                                             Text(
-                                              _formatValue(
-                                                  statement.value.toDouble()),
+                                              _formatValue(statement
+                                                  .transactionAmount
+                                                  .toDouble()),
                                               style: AppFonts.golosTextRegular(
                                                   12, AppColors.baseGrey),
                                             ),

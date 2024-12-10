@@ -15,12 +15,9 @@ class StatementsViewModel extends StatementsProtocol {
 
   @override
   List<Statement> get statements =>
-      _filteredStatements.isEmpty && _filterQuery.isEmpty
-          ? _statements
-          : _filteredStatements;
+      _filterQuery.isEmpty ? _statements : _filteredStatements;
 
   final GetStatementsUseCase getStatementsUseCase;
-
   String _filterQuery = '';
 
   StatementsViewModel({
@@ -36,6 +33,7 @@ class StatementsViewModel extends StatementsProtocol {
   Future<void> reloadData() async {
     setLoadingState(true);
     await Future.delayed(const Duration(seconds: 1));
+    await loadContent();
     setLoadingState(false);
   }
 
@@ -48,14 +46,12 @@ class StatementsViewModel extends StatementsProtocol {
         _statements = (response as List<dynamic>)
             .map((item) => Statement.fromMap(item as Map<String, dynamic>))
             .toList();
-
         _filteredStatements = _statements;
 
         setLoadingState(false);
       },
       failure: (error) {
         debugPrint('Failed to load statements: $error');
-
         setLoadingState(false);
       },
     );
@@ -67,17 +63,21 @@ class StatementsViewModel extends StatementsProtocol {
     if (_filterQuery.isEmpty) {
       _filteredStatements = _statements;
     } else {
-      _filteredStatements = _statements
-          .where((statement) =>
-              statement.description.toLowerCase().contains(_filterQuery) ||
-              statement.recepient.toLowerCase().contains(_filterQuery) ||
-              statement.confirmedAt
-                  .toString()
-                  .toLowerCase()
-                  .contains(_filterQuery))
-          .toList();
+      _filteredStatements = _statements.where((statement) {
+        return statement.description.toLowerCase().contains(_filterQuery) ||
+            statement.type.value.toLowerCase().contains(_filterQuery) ||
+            statement.transactedAt
+                .toIso8601String()
+                .toLowerCase()
+                .contains(_filterQuery);
+      }).toList();
     }
 
     notifyListeners();
+  }
+
+  @override
+  void didTapTax(String statementId) {
+    onTapTax?.call(statementId);
   }
 }

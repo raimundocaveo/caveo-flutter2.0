@@ -350,6 +350,11 @@ class MobileRouter {
     BankingFactory.payTaxesRoute: (_) => BankingFactory.payTaxes(),
     BankingFactory.payTaxesConfirmationRoute: (_) =>
         BankingFactory.payTaxesConfirmation(),
+    BankingFactory.statementDetailsRoute: (context) {
+      final statementId = ModalRoute.of(context)?.settings.arguments as String;
+
+      return BankingFactory.statementDetails(statementId);
+    },
 
     BankingFactory.taxDetailRoute: (context) {
       final args =

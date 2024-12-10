@@ -5,8 +5,7 @@ import '../banking_factory.dart';
 import 'statements_view.dart';
 
 abstract class StatementsProtocol extends StatementsViewModelProtocol {
-  void Function()? onTapContinue;
-
+  void Function(String statementId)? onTapTax;
   void loadContent();
 }
 
@@ -61,13 +60,14 @@ class _StatementsViewControllerState extends State<StatementsViewController>
   }
 
   void _bind() {
-    widget.viewModel.onTapContinue = () {
-      Navigator.popUntil(
+    widget.viewModel.loadContent();
+
+    widget.viewModel.onTapTax = (String statementId) {
+      Navigator.pushNamed(
         context,
-        ModalRoute.withName(BankingFactory.listTaxesRoute),
+        BankingFactory.statementDetailsRoute,
+        arguments: statementId,
       );
     };
-
-    widget.viewModel.loadContent();
   }
 }

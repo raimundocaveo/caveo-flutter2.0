@@ -60,16 +60,15 @@ class DefaultNewScaffold extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           PreviousButton(onTap: onTap),
                           Column(
                             children: [
                               Text(
                                 title,
-                                style: AppFonts.golosTextMedium(16, AppColors.white),
+                                style: AppFonts.golosTextMedium(
+                                    16, AppColors.white),
                               ),
-                              const SizedBox(height: 12),
                               _subtitleWidget()
                             ],
                           ),
@@ -94,7 +93,8 @@ class DefaultNewScaffold extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: floatingActionButton,
       ),
-      floatingActionButtonLocation: floatingActionButtonLocation ?? FloatingActionButtonLocation.centerFloat,
+      floatingActionButtonLocation: floatingActionButtonLocation ??
+          FloatingActionButtonLocation.centerFloat,
     );
   }
 
