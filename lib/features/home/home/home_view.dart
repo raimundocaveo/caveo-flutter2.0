@@ -37,6 +37,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   void didTapMenu();
   void refreshChart();
   void didTapTaxes();
+  void didTapStatements();
   void didTapServices();
   void didTapInvoices();
   void didTapTransfers();
@@ -172,7 +173,7 @@ class HomeView extends StatelessWidget {
                                   const SizedBox(width: 20),
                                   MenuButton(
                                     label: l10n.homeViewExtratosLabel,
-                                    onTap: viewModel.didTapServices,
+                                    onTap: viewModel.didTapStatements,
                                     iconPath: Constants.icReceipt,
                                   ),
                                   const SizedBox(width: 20),

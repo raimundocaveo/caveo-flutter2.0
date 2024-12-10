@@ -41,6 +41,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapMonthlyReport;
   void Function()? onTapCompanyRegister;
   void Function()? onTapTransfers;
+  void Function()? onTapStatements;
   void Function()? onCompanyIsNotReady;
   void Function()? goToSheduling;
   void Function(Myself? profile)? showDocumentCollector;
@@ -271,6 +272,10 @@ class _HomeViewControllerState extends State<HomeViewController> {
           }
         },
       );
+    };
+
+    widget.viewModel.onTapStatements = () {
+      Navigator.pushNamed(context, BankingFactory.statementsRoute);
     };
   }
 

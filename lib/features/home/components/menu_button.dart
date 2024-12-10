@@ -24,8 +24,7 @@ class MenuButton extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding:
-              const EdgeInsets.only(top: 6), // Extra space for notification
+          padding: const EdgeInsets.only(top: 6),
           child: Stack(
             clipBehavior: Clip.none,
             children: [
@@ -48,8 +47,7 @@ class MenuButton extends StatelessWidget {
                     ),
                     child: Center(
                       child: SvgViewer(
-                        assetPath:
-                            iconPath, // Corrected to use provided iconPath
+                        assetPath: iconPath,
                         height: 24,
                         color: AppColors.baseGrey,
                       ),
@@ -59,11 +57,11 @@ class MenuButton extends StatelessWidget {
               ),
               if (notifications.isNotNull() && notifications! > 0)
                 Positioned(
-                  top: -6, // Adjusted positioning
-                  right: -6, // Adjusted positioning
+                  top: -6,
+                  right: -6,
                   child: Container(
-                    width: 24, // Increased size for better visibility
-                    height: 24, // Increased size for better visibility
+                    width: 24,
+                    height: 24,
                     decoration: const BoxDecoration(
                       color: Colors.red,
                       shape: BoxShape.circle,
@@ -81,7 +79,7 @@ class MenuButton extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         SizedBox(
-          width: 75, // Set maximum width to match the icon container
+          width: 75,
           child: Text(
             label,
             style: AppFonts.golosTextRegular(10, AppColors.baseGrey),
