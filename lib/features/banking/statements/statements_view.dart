@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/components/search_text_input.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -13,6 +14,7 @@ abstract class StatementsViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   Future<void> reloadData();
   List<Statement> get statements;
+  void filterStatements(String query); // Add this method to your ViewModel
 }
 
 class StatementsView extends StatelessWidget {
@@ -53,64 +55,96 @@ class StatementsView extends StatelessWidget {
 
                   return Consumer<StatementsViewModelProtocol>(
                     builder: (context, viewModel, _) {
-                      return ListView.builder(
-                        padding: const EdgeInsets.only(bottom: 80.0, top: 20.0),
-                        itemCount: viewModel.statements.length,
-                        itemBuilder: (_, index) {
-                          final statement = viewModel.statements[index];
-                          return InkWell(
-                            splashColor: statement.color.withOpacity(0.2),
-                            highlightColor: statement.color.withOpacity(0.1),
-                            onTap: () {
-                              // Define the action to take when an item is tapped
-                              print('Tapped on ${statement.description}');
-                              // You can navigate or call a function here
-                            },
-                            child: ListTile(
-                              titleAlignment: ListTileTitleAlignment.center,
-                              leading: Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: statement.color.withOpacity(0.1),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Center(
-                                  child: SvgViewer(
-                                    assetPath: statement.icon,
-                                    height: 20,
-                                    color: statement.color,
-                                  ),
-                                ),
-                              ),
-                              title: Text(
-                                statement.description,
-                                style: AppFonts.golosTextMedium(
-                                    16, AppColors.baseGrey),
-                              ),
-                              subtitle: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(statement.recepient,
-                                      style: AppFonts.golosTextRegular(
-                                          12, AppColors.baseGrayTitle)),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    _formatValue(statement.value.toDouble()),
-                                    style: AppFonts.golosTextRegular(
-                                        12, AppColors.baseGrey),
-                                  ),
-                                ],
-                              ),
-                              trailing: Text(
-                                _formatDate(statement.createdAt),
-                                style: const TextStyle(color: Colors.grey),
-                              ),
-                              isThreeLine: true,
-                              dense: true,
+                      return Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(22.0),
+                            child: SearchTextInput(
+                              onChanged: viewModel.filterStatements,
+                              hintText: 'Pesquisar transações',
                             ),
-                          );
-                        },
+                          ),
+                          Expanded(
+                            child: ListView.builder(
+                              padding: const EdgeInsets.only(bottom: 80.0),
+                              itemCount: viewModel.statements.length,
+                              itemBuilder: (_, index) {
+                                final statement = viewModel.statements[index];
+                                return Column(
+                                  children: [
+                                    InkWell(
+                                      splashColor:
+                                          statement.color.withOpacity(0.2),
+                                      highlightColor:
+                                          statement.color.withOpacity(0.1),
+                                      onTap: () {
+                                        print(
+                                            'Tapped on ${statement.description}');
+                                      },
+                                      child: ListTile(
+                                        titleAlignment:
+                                            ListTileTitleAlignment.center,
+                                        leading: Container(
+                                          width: 40,
+                                          height: 40,
+                                          decoration: BoxDecoration(
+                                            color: statement.color
+                                                .withOpacity(0.1),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: Center(
+                                            child: SvgViewer(
+                                              assetPath: statement.icon,
+                                              height: 20,
+                                              color: statement.color,
+                                            ),
+                                          ),
+                                        ),
+                                        title: Text(
+                                          statement.description,
+                                          style: AppFonts.golosTextMedium(
+                                              16, AppColors.baseGrey),
+                                        ),
+                                        subtitle: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(statement.recepient,
+                                                style:
+                                                    AppFonts.golosTextRegular(
+                                                        12,
+                                                        AppColors
+                                                            .baseGrayTitle)),
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              _formatValue(
+                                                  statement.value.toDouble()),
+                                              style: AppFonts.golosTextRegular(
+                                                  12, AppColors.baseGrey),
+                                            ),
+                                          ],
+                                        ),
+                                        trailing: Text(
+                                          _formatDate(statement.createdAt),
+                                          style: const TextStyle(
+                                              color: Colors.grey),
+                                        ),
+                                        isThreeLine: true,
+                                        dense: true,
+                                      ),
+                                    ),
+                                    Divider(
+                                      color:
+                                          AppColors.baseGrey.withOpacity(0.1),
+                                      thickness: 1,
+                                      height: 1,
+                                    )
+                                  ],
+                                );
+                              },
+                            ),
+                          ),
+                        ],
                       );
                     },
                   );

@@ -11,11 +11,17 @@ class StatementsViewModel extends StatementsProtocol {
   bool get isLoading => _isLoading;
 
   List<Statement> _statements = [];
+  List<Statement> _filteredStatements = [];
 
   @override
-  List<Statement> get statements => _statements;
+  List<Statement> get statements =>
+      _filteredStatements.isEmpty && _filterQuery.isEmpty
+          ? _statements
+          : _filteredStatements;
 
   final GetStatementsUseCase getStatementsUseCase;
+
+  String _filterQuery = '';
 
   StatementsViewModel({
     required this.getStatementsUseCase,
@@ -28,11 +34,9 @@ class StatementsViewModel extends StatementsProtocol {
 
   @override
   Future<void> reloadData() async {
-    _isLoading = true;
-    notifyListeners();
+    setLoadingState(true);
     await Future.delayed(const Duration(seconds: 1));
-    _isLoading = false;
-    notifyListeners();
+    setLoadingState(false);
   }
 
   @override
@@ -45,7 +49,7 @@ class StatementsViewModel extends StatementsProtocol {
             .map((item) => Statement.fromMap(item as Map<String, dynamic>))
             .toList();
 
-        debugPrint('Statements loaded: $statements');
+        _filteredStatements = _statements;
 
         setLoadingState(false);
       },
@@ -55,5 +59,25 @@ class StatementsViewModel extends StatementsProtocol {
         setLoadingState(false);
       },
     );
+  }
+
+  @override
+  void filterStatements(String query) {
+    _filterQuery = query.toLowerCase();
+    if (_filterQuery.isEmpty) {
+      _filteredStatements = _statements;
+    } else {
+      _filteredStatements = _statements
+          .where((statement) =>
+              statement.description.toLowerCase().contains(_filterQuery) ||
+              statement.recepient.toLowerCase().contains(_filterQuery) ||
+              statement.confirmedAt
+                  .toString()
+                  .toLowerCase()
+                  .contains(_filterQuery))
+          .toList();
+    }
+
+    notifyListeners();
   }
 }
