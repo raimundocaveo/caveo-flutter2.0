@@ -127,7 +127,13 @@ class BankingFactory {
   }
 
   static StatefulWidget transferRequestResponse() {
-    final viewModel = TransferRequestResponseViewModel();
+    final bankingRoutes = BankingRoutes();
+
+    final getCurrentMonthTaxesUseCase =
+        GetCurrentMonthTaxesByStatusUseCase(routes: bankingRoutes);
+
+    final viewModel = TransferRequestResponseViewModel(
+        getCurrentMonthTaxesUseCase: getCurrentMonthTaxesUseCase);
 
     return TransferRequestResponseViewController(viewModel: viewModel);
   }

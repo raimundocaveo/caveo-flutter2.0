@@ -5,7 +5,6 @@ import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
-import '../components/transfer_request_balance_card.dart';
 
 abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   String get inputValue;
@@ -87,13 +86,6 @@ class TransferRequestAmountView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                TransferRequestBalanceCard(
-                  title: 'Valor Indicado',
-                  balance: 'R\$ 4.650,00',
-                  description:
-                      'O valor indicado é correspondente ao seu saldo atual já descontando os impostos referentes as notas recebidas!',
-                  onButtonPressed: viewModel.onPressSuggestedAmount,
-                )
               ],
             ),
             AnimatedBuilder(

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../shared/caveo_app.dart';
-import '../banking_factory.dart';
+import '../../home/home_factory.dart';
 import 'pay_taxes_confirmation_view.dart';
 
 abstract class PayTaxesConfirmationProtocol
@@ -67,7 +67,7 @@ class _PayTaxesConfirmationViewControllerState
     widget.viewModel.onTapContinue = () {
       Navigator.popUntil(
         context,
-        ModalRoute.withName(BankingFactory.listTaxesRoute),
+        ModalRoute.withName(HomeFactory.route),
       );
     };
 

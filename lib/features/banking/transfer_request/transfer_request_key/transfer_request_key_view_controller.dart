@@ -5,7 +5,7 @@ import 'transfer_request_key_view.dart';
 
 abstract class TransferRequestKeyProtocol
     extends TransferRequestKeyViewModelProtocol {
-  void Function()? didTapNext;
+  void Function(String pixKey)? didTapNext;
 }
 
 class TransferRequestKeyViewController<
@@ -43,7 +43,7 @@ class _TransferRequestKeyViewControllerState
   }
 
   void _bind() {
-    widget.viewModel.didTapNext = () {
+    widget.viewModel.didTapNext = (String pixKey) {
       Navigator.pushNamed(context, BankingFactory.transferRequestAmountRoute);
     };
   }

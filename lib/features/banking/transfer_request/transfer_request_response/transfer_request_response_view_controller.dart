@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../../home/home_factory.dart';
 import '../../banking_factory.dart';
 import 'transfer_request_response_view.dart';
 
 abstract class TransferRequestResponseProtocol
     extends TransferRequestResponseViewModelProtocol {
   void Function()? didTapNext;
+  void Function()? didTapViewInvoices;
+
+  void loadContent();
 }
 
 class TransferRequestResponseViewController<
@@ -44,11 +48,17 @@ class _TransferRequestResponseViewControllerState
   }
 
   void _bind() {
+    widget.viewModel.loadContent();
+
     widget.viewModel.didTapNext = () {
       Navigator.popUntil(
         context,
-        ModalRoute.withName(BankingFactory.transferRequestKeyRoute),
+        ModalRoute.withName(HomeFactory.route),
       );
+    };
+
+    widget.viewModel.didTapViewInvoices = () {
+      Navigator.pushNamed(context, BankingFactory.listTaxesRoute);
     };
   }
 }

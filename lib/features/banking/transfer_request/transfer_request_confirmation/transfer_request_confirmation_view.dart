@@ -70,6 +70,12 @@ class TransferRequestConfirmationView extends StatelessWidget {
                   thickness: 1,
                   color: AppColors.baseGrayWithOpactity,
                 ),
+                _buildText('Banco', 'Banco 260 - Nu Pagamentos S.A.'),
+                const Divider(
+                  height: 32,
+                  thickness: 1,
+                  color: AppColors.baseGrayWithOpactity,
+                ),
               ],
             ),
             Column(

@@ -6,7 +6,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   @override
   final TextEditingController textController = TextEditingController();
 
-  String _inputValue = 'R\$ 124,00';
+  String _inputValue = 'R\$ 0,00';
 
   bool _isButtonDisabled = true;
 
