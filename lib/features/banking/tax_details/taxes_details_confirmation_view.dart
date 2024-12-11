@@ -18,6 +18,7 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   String get issuer;
   String get dueDate;
   String get barcode;
+  String? get paymentDate;
   TaxStatus get status;
   Color badgeColor();
   Color badgeTextColor();
@@ -95,6 +96,18 @@ class TaxDetailView extends StatelessWidget {
                                 label: 'Pagamento',
                                 value: viewModel.dueDate,
                               ),
+                              if (viewModel.status == TaxStatus.paid) ...[
+                                const Divider(
+                                  height: 32.0,
+                                  thickness: 1.0,
+                                  color: AppColors.baseGrayWithOpactity,
+                                ).visibility(viewModel.paymentDate != 'null'),
+                                _buildDetailRow(
+                                        icon: Constants.icCalendarPath,
+                                        label: 'Pago em',
+                                        value: viewModel.paymentDate!)
+                                    .visibility(viewModel.paymentDate != 'null')
+                              ],
                               const Divider(
                                 height: 32.0,
                               ),

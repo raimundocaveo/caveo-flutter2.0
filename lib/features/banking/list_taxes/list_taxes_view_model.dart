@@ -1,12 +1,13 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../models/tax.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
-import '../models/provisioned_taxes.dart';
 import '../use_cases/get_paid_payments_summary_use_case.dart';
 import '../use_cases/get_provisioned_taxes_total_use_case.dart';
+import '../use_cases/get_taxes_by_status_use_case.dart';
 import '../use_cases/get_taxes_total_use_case.dart';
 import 'list_taxes_view.dart';
 import 'list_taxes_view_controller.dart';
@@ -15,20 +16,20 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   TaxesListEnum _selectedSegment = TaxesListEnum.mesAtual;
   bool _isLoading = false;
   bool _isRecalculatingTaxes = false;
-  int _totalProvisionedTaxes = 0;
   int _totalPaidTaxesThisMonth = 0;
   int _totalPendingTaxesThisMonth = 0;
   int _missingToPay = 0;
 
   List<OverdueTaxes>? _overdueTaxes = [];
   List<OverdueTaxes>? _pendingTaxes = [];
-  List<ProvisionedTaxes>? _provisionedTaxes = [];
+  List<OverdueTaxes>? _paidTaxes = [];
 
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
   final GetCurrentMonthTaxesByStatusUseCase getCurrentMonthTaxesUseCase;
   final GetProvisionedTaxesTotalUseCase getProvisionedTaxesTotalUseCase;
   final GetPaidPaymentsSummaryUseCase getPaidPaymentsSummaryUseCase;
   final GetTaxesTotalUseCase getTaxesTotalUseCase;
+  final GetTaxesByStatusUseCase getTaxesByStatusUseCase;
 
   ListTaxexsViewModel({
     required this.getOverdueTaxesUseCase,
@@ -36,11 +37,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     required this.getProvisionedTaxesTotalUseCase,
     required this.getPaidPaymentsSummaryUseCase,
     required this.getTaxesTotalUseCase,
+    required this.getTaxesByStatusUseCase,
   });
-
-  @override
-  String get totalProvisionedTaxes =>
-      _totalProvisionedTaxes.toDouble().toMoney();
 
   @override
   String get totalPaidTaxesThisMonth =>
@@ -69,7 +67,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   List<OverdueTaxes>? get pendingTaxes => _pendingTaxes;
 
   @override
-  List<ProvisionedTaxes>? get provisionedTaxes => _provisionedTaxes;
+  List<OverdueTaxes>? get paidTaxes => _paidTaxes;
 
   @override
   void setSelectedSegment(TaxesListEnum value) {
@@ -112,15 +110,16 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   }
 
   void getTaxList() {
-    getProvisionedTaxesTotalUseCase.execute(
+    getTaxesByStatusUseCase.execute(
+      status: TaxStatus.paid,
       success: (response) {
-        final taxes = (response['data'] as List<dynamic>)
-            .map((item) => ProvisionedTaxes.fromMap(item))
-            .toList();
+        final taxes = response['data'] as List<OverdueTaxes>;
 
-        _provisionedTaxes = taxes;
+        _paidTaxes = taxes;
 
-        _totalProvisionedTaxes = (response['total'] as double).toInt();
+        debugPrint('Paid taxes: $taxes');
+
+        notifyListeners();
       },
       failure: (error) {
         setLoadingState(false);
@@ -135,6 +134,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
         _totalPendingTaxesThisMonth = total.toInt();
 
         _updateMissingToPay();
+
+        notifyListeners();
       },
       failure: (error) {
         setLoadingState(false);
@@ -151,6 +152,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
         _pendingTaxes =
             taxes.where((element) => element.status == 'PENDENTE').toList();
+
+        notifyListeners();
       },
       failure: (error) {
         setLoadingState(false);
@@ -163,6 +166,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
         _totalPaidTaxesThisMonth = (response['total'] ?? 0).toDouble().toInt();
 
         _updateMissingToPay();
+
+        notifyListeners();
       },
       failure: (error) {
         debugPrint('Error: $error');

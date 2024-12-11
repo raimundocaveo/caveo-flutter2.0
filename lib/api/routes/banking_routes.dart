@@ -25,6 +25,11 @@ abstract class BankingRoutesProtocol {
       Success? success,
       Failure? failure,
       VoidCallback? onComplete});
+  void getTaxesByStatus(
+      {required TaxStatus status,
+      Success? success,
+      Failure? failure,
+      VoidCallback? onComplete});
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -81,7 +86,7 @@ class BankingRoutes extends BankingRoutesProtocol {
       VoidCallback? onComplete}) {
     final endpoint = Endpoint(
         version: 'v4',
-        path: '/taxas/status',
+        path: '/taxas/status-mes',
         method: Method.get,
         queryParameters: {
           'status': status.isNotNull() ? getStatusText(status) : null
@@ -133,6 +138,27 @@ class BankingRoutes extends BankingRoutesProtocol {
         path: '/banco/transactions/$statementId',
         method: Method.get,
         queryParameters: {'id': statementId});
+
+    _provider.request(
+        endpoint: endpoint,
+        success: success,
+        failure: failure,
+        onComplete: onComplete);
+  }
+
+  @override
+  void getTaxesByStatus(
+      {required TaxStatus status,
+      Success? success,
+      Failure? failure,
+      VoidCallback? onComplete}) {
+    final endpoint = Endpoint(
+        version: 'v4',
+        path: '/taxas/status',
+        method: Method.get,
+        queryParameters: {
+          'status': status.isNotNull() ? getStatusText(status) : null
+        });
 
     _provider.request(
         endpoint: endpoint,

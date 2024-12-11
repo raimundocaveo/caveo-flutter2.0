@@ -29,6 +29,9 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   String barcode = '';
 
   @override
+  String paymentDate = '';
+
+  @override
   TaxStatus status = TaxStatus.waiting;
 
   TaxDetailViewModel(this._taxId, this.getTaxesByIdUseCase);
@@ -64,7 +67,8 @@ class TaxDetailViewModel extends TaxDetailProtocol {
         issuer = tax.issuer,
         dueDate = tax.deadline,
         barcode = tax.billCode,
-        status = tax.status
+        status = tax.status,
+        paymentDate = tax.paymentDate.toString(),
       },
       failure: (error) => {
         debugPrint('Error: $error'),
@@ -150,7 +154,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
         badgeColor = AppColors.orange.withAlpha(5);
         break;
       case TaxStatus.paid:
-        badgeColor = AppColors.green;
+        badgeColor = AppColors.green.withAlpha(30);
         break;
       default:
         break;
@@ -171,7 +175,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
         badgeTextColor = AppColors.orange;
         break;
       case TaxStatus.paid:
-        badgeTextColor = AppColors.orange;
+        badgeTextColor = AppColors.green;
         break;
       default:
         break;

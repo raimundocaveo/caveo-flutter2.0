@@ -39,6 +39,7 @@ class Tax {
   bool accountantPaymentVerified;
   Empresa? enterprise;
   String type;
+  DateTime? paymentDate;
 
   Tax.fromMap(Map<String, dynamic> map)
       : id = map['id'],
@@ -59,7 +60,10 @@ class Tax {
         enterprisePaymentVerified =
             map['enterprisePaymentVerified'] == 0 ? false : true,
         accountantPaymentVerified =
-            map['accountantPaymentVerified'] == 0 ? false : true;
+            map['accountantPaymentVerified'] == 0 ? false : true,
+        paymentDate = map['paymentDate'] == null
+            ? null
+            : DateTime.parse(map['paymentDate']);
 
   String get statusName {
     final l10n = Localize.instance.l10n;

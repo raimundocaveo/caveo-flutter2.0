@@ -32,6 +32,7 @@ import 'use_cases/get_payment_summary_use_case.dart';
 import 'use_cases/get_provisioned_taxes_total_use_case.dart';
 import 'use_cases/get_statement_by_id_use_case.dart';
 import 'use_cases/get_statements_use_case.dart';
+import 'use_cases/get_taxes_by_status_use_case.dart';
 import 'use_cases/get_taxes_total_use_case.dart';
 
 class BankingFactory {
@@ -61,6 +62,8 @@ class BankingFactory {
     final getPaidPaymentsSummaryUseCase =
         GetPaidPaymentsSummaryUseCase(routes: bankingRoutes);
     final getTaxesTotalUseCase = GetTaxesTotalUseCase(routes: bankingRoutes);
+    final getTaxesByStatusUseCase =
+        GetTaxesByStatusUseCase(routes: bankingRoutes);
 
     final viewModel = ListTaxexsViewModel(
       getOverdueTaxesUseCase: getOverdueTaxesUseCase,
@@ -68,6 +71,7 @@ class BankingFactory {
       getProvisionedTaxesTotalUseCase: getProvisionedTaxesTotalUseCase,
       getPaidPaymentsSummaryUseCase: getPaidPaymentsSummaryUseCase,
       getTaxesTotalUseCase: getTaxesTotalUseCase,
+      getTaxesByStatusUseCase: getTaxesByStatusUseCase,
     );
 
     return ListTaxesViewController(viewModel: viewModel);

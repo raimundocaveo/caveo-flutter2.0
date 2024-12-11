@@ -5,15 +5,14 @@ import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../taxes/models/overdue_taxes.dart';
-import '../models/provisioned_taxes.dart';
 import 'list_taxes_statuses_views/tax_current_month_view.dart';
-import 'list_taxes_statuses_views/tax_future_view.dart';
 import 'list_taxes_statuses_views/tax_overdue_view.dart';
+import 'list_taxes_statuses_views/tax_paid_view.dart';
 
 enum TaxesListEnum {
   vencidos,
   mesAtual,
-  previstos,
+  pagos,
 }
 
 extension TaxesListEnumExtension on TaxesListEnum {
@@ -23,8 +22,8 @@ extension TaxesListEnumExtension on TaxesListEnum {
         return 'Vencidos';
       case TaxesListEnum.mesAtual:
         return 'Em Aberto';
-      case TaxesListEnum.previstos:
-        return 'Previstos';
+      case TaxesListEnum.pagos:
+        return 'Pagos';
     }
   }
 }
@@ -42,10 +41,8 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
 
   List<OverdueTaxes>? get overdueTaxes;
   List<OverdueTaxes>? get pendingTaxes;
+  List<OverdueTaxes>? get paidTaxes;
 
-  List<ProvisionedTaxes>? get provisionedTaxes;
-
-  String get totalProvisionedTaxes;
   String get totalPaidTaxesThisMonth;
   String get totalPendingTaxesThisMonth;
   String get missingToPay;
@@ -73,10 +70,11 @@ class ListTaxesView extends StatelessWidget {
             totalPaid: viewModel.totalPaidTaxesThisMonth,
             totalPending: viewModel.totalPendingTaxesThisMonth,
             missingToPay: viewModel.missingToPay);
-      case TaxesListEnum.previstos:
-        return TaxFutureView(
-            taxes: viewModel.provisionedTaxes ?? [],
-            totalProvisionedTaxes: viewModel.totalProvisionedTaxes);
+      case TaxesListEnum.pagos:
+        return TaxPaidView(
+            taxes: viewModel.paidTaxes ?? [],
+            onTaxPress: viewModel.onPressTax,
+            totalPaidTaxes: 'R\$ 0,00');
       default:
         return const SizedBox.shrink();
     }
@@ -119,7 +117,6 @@ class ListTaxesView extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 16.0),
-                          // Use a single child scroll view to allow scrollable content
                           Expanded(
                             child:
                                 _buildSegmentContent(viewModel.selectedSegment),
