@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/caveo_app.dart';
+import '../../taxes/year_taxes/year_taxes_view_controller.dart';
 import '../banking_factory.dart';
 import 'list_taxes_view.dart';
 
@@ -8,7 +9,9 @@ abstract class ListTaxesProtocol extends ListTaxesViewModelProtocol {
   void Function()? onTapTaxes;
   void Function(int taxId)? onTapTax;
 
+  void Function(DateTime month)? onTapMonthSelector;
   void loadContent();
+  void updateMonth(DateTime month);
 }
 
 class ListTaxesViewController<ViewModel extends ListTaxesProtocol>
@@ -75,5 +78,13 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController>
     };
 
     widget.viewModel.loadContent();
+
+    widget.viewModel.onTapMonthSelector = (DateTime month) {
+      Navigator.pushNamed(context, YearTaxesViewController.route,
+              arguments: month)
+          .then((month) {
+        if (month != null) widget.viewModel.updateMonth(month as DateTime);
+      });
+    };
   }
 }

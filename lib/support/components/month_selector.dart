@@ -8,33 +8,45 @@ import '../utils/svg_viewer.dart';
 class MonthSelector extends StatelessWidget {
   final String monthName;
   final VoidCallback onTap;
+  final Color? backgroundColor;
+  final Color? outlineColor;
+  final Color? labelColor;
 
-  const MonthSelector({super.key, required this.monthName, required this.onTap});
+  const MonthSelector({
+    super.key,
+    required this.monthName,
+    required this.onTap,
+    this.backgroundColor,
+    this.outlineColor,
+    this.labelColor,
+  });
 
   @override
   Widget build(BuildContext context) {
     return OutlinedButton(
       onPressed: onTap,
       style: OutlinedButton.styleFrom(
-        backgroundColor: Colors.transparent,
-        side: const BorderSide(color: AppColors.whiteGrey12),
+        backgroundColor: backgroundColor ?? AppColors.transparent,
+        side: BorderSide(color: outlineColor ?? AppColors.whiteGrey12),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const SvgViewer(
+          SvgViewer(
             height: 16,
             assetPath: Constants.icCalendarPath,
-            color: AppColors.white,
+            color: labelColor ?? AppColors.white,
           ),
           const SizedBox(width: 8),
           Text(
             monthName,
             overflow: TextOverflow.ellipsis,
-            style: AppFonts.golosTextMedium(10, AppColors.white),
+            style: AppFonts.golosTextMedium(10, labelColor ?? AppColors.white),
           ),
           const SizedBox(width: 8),
-          const SvgViewer(assetPath: Constants.icAngleDownPath),
+          SvgViewer(
+              assetPath: Constants.icAngleDownPath,
+              color: labelColor ?? AppColors.white),
         ],
       ),
     );

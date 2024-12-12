@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/rounded_button.dart';
+import '../../../../support/components/month_selector.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../taxes/models/overdue_taxes.dart';
@@ -10,12 +11,16 @@ class TaxPaidView extends StatelessWidget {
   final List<OverdueTaxes> taxes;
   final String totalPaidTaxes;
   final void Function(int taxId)? onTaxPress;
+  final void Function() onTapSelectMonth;
+  final String monthName;
 
   const TaxPaidView(
       {super.key,
       required this.taxes,
       required this.totalPaidTaxes,
-      this.onTaxPress});
+      required this.onTapSelectMonth,
+      this.onTaxPress,
+      required this.monthName});
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +33,8 @@ class TaxPaidView extends StatelessWidget {
                   taxes: taxes,
                   totalPaidTaxes: totalPaidTaxes,
                   onPress: onTaxPress,
+                  onTapSelectMonth: onTapSelectMonth,
+                  monthName: monthName,
                 )
               : const EmptyTaxView(),
         ),
@@ -40,11 +47,15 @@ class TaxListView extends StatelessWidget {
   final List<OverdueTaxes> taxes;
   final String totalPaidTaxes;
   final void Function(int taxId)? onPress;
+  final void Function() onTapSelectMonth;
+  final String monthName;
 
   const TaxListView(
       {super.key,
       required this.taxes,
       required this.totalPaidTaxes,
+      required this.onTapSelectMonth,
+      required this.monthName,
       this.onPress});
 
   @override
@@ -52,6 +63,14 @@ class TaxListView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Center(
+            child: MonthSelector(
+          monthName: monthName,
+          onTap: onTapSelectMonth,
+          labelColor: AppColors.baseGrayTitle,
+          outlineColor: AppColors.baseGreySubtitle,
+        )),
+        const SizedBox(height: 24.0),
         Expanded(
           child: SingleChildScrollView(
             child: Column(

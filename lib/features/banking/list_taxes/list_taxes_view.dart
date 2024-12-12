@@ -31,10 +31,12 @@ extension TaxesListEnumExtension on TaxesListEnum {
 abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isRecalculatingTaxes;
+  String get monthName;
   Future<void> reloadData();
   void onPressRecalculatingTaxes();
   void onPressPayingTaxes();
   void onPressTax(int taxId);
+  void onTapSelectMonth();
 
   TaxesListEnum get selectedSegment;
   void setSelectedSegment(TaxesListEnum value);
@@ -74,6 +76,8 @@ class ListTaxesView extends StatelessWidget {
         return TaxPaidView(
             taxes: viewModel.paidTaxes ?? [],
             onTaxPress: viewModel.onPressTax,
+            onTapSelectMonth: viewModel.onTapSelectMonth,
+            monthName: viewModel.monthName,
             totalPaidTaxes: 'R\$ 0,00');
       default:
         return const SizedBox.shrink();

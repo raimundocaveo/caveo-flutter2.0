@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../models/tax.dart';
+import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../../support/extensions/string_formatter.dart';
 import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
@@ -18,11 +20,15 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   bool _isRecalculatingTaxes = false;
   int _totalPaidTaxesThisMonth = 0;
   int _totalPendingTaxesThisMonth = 0;
+  DateTime _month = DateTime.now();
   int _missingToPay = 0;
 
   List<OverdueTaxes>? _overdueTaxes = [];
   List<OverdueTaxes>? _pendingTaxes = [];
   List<OverdueTaxes>? _paidTaxes = [];
+
+  @override
+  String get monthName => _month.monthName().capitalized();
 
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
   final GetCurrentMonthTaxesByStatusUseCase getCurrentMonthTaxesUseCase;
@@ -109,6 +115,11 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     onTapTax?.call(taxId);
   }
 
+  @override
+  void onTapSelectMonth() {
+    onTapMonthSelector?.call(_month);
+  }
+
   void getTaxList() {
     getTaxesByStatusUseCase.execute(
       status: TaxStatus.paid,
@@ -180,6 +191,11 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   void _updateMissingToPay() {
     _missingToPay = _totalPendingTaxesThisMonth - _totalPaidTaxesThisMonth;
+  }
+
+  @override
+  void updateMonth(DateTime month) {
+    _month = month;
   }
 
   @override
