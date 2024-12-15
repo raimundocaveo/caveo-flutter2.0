@@ -12,6 +12,14 @@ class ApiHost {
     return '${env.BASE_API_URL_PRODUCTION}/api';
   }
 
+  static String get bankingAccountsBaseURL {
+    if (kDebugMode) {
+      return env.BASE_API_BANKING_ACCOUNTS_STAGING;
+    } 
+    
+    return env.BASE_API_BANKING_ACCOUNTS_PRODUCTION;
+  }
+
   static Future<Map<String, dynamic>> get sessionHeaders async {
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';

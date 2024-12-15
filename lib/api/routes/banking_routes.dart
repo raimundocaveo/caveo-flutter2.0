@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../models/tax.dart';
 import '../../support/extensions/general_extensions.dart';
+import '../setup/api_host.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
@@ -116,9 +117,9 @@ class BankingRoutes extends BankingRoutesProtocol {
   @override
   Future<Map<String, dynamic>> getBankDetails() async {
     final endpoint = Endpoint(
-      version: 'v4',
-      path: '/banco/details',
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/me',
       method: Method.get,
+      external: true
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
