@@ -73,7 +73,7 @@ class PayTaxesViewModel extends PayTaxesProtocol {
     await fetchPaymentSummary();
 
     _totalBalanceAfterPayment = _balance - _totalPayment;
-    
+
     setLoadingState(false);
   }
 
@@ -93,7 +93,7 @@ class PayTaxesViewModel extends PayTaxesProtocol {
       _inssTotal = paymentSummary.inss;
       _totalPayment = _dasTotal + _inssTotal;
     } on Exception catch (e) {
-      debugPrint('Error Payment Summary: $e'); // #TODO: Handle error for fetching balances
+      debugPrint('Error Payment Summary: $e'); // #TODO: Handle error for fetching payment summary
     }
   }
 }

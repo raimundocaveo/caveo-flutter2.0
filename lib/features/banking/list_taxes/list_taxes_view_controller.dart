@@ -38,6 +38,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     routeObserver.unsubscribe(this);
+    widget.viewModel.dispose();
     super.dispose();
   }
 

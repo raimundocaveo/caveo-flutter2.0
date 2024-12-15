@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../../models/tax.dart';
@@ -16,6 +18,8 @@ import 'list_taxes_view.dart';
 import 'list_taxes_view_controller.dart';
 
 class ListTaxexsViewModel extends ListTaxesProtocol {
+  Timer? _bankDetailsPollingTimer;
+
   TaxesListEnum _selectedSegment = TaxesListEnum.mesAtual;
   bool _isLoading = false;
   bool _isRecalculatingTaxes = false;
@@ -131,7 +135,32 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   }
 
   @override
+  void dispose() {
+    _bankDetailsPollingTimer?.cancel();
+    super.dispose();
+  }
+
+  void startBankDetailsPolling() {
+    _bankDetailsPollingTimer?.cancel();
+    _bankDetailsPollingTimer = Timer.periodic(
+      const Duration(seconds: 20),
+      (Timer timer) async {
+        debugPrint('Polling Bank Details');
+        await fetchBankDetails();
+        notifyListeners();
+      },
+    );
+  }
+
+  void stopBankDetailsPolling() {
+    _bankDetailsPollingTimer?.cancel();
+    _bankDetailsPollingTimer = null;
+  }
+
+  @override
   Future<void> loadContent() async {
+    startBankDetailsPolling();
+
     setLoadingState(true);
 
     await fetchBankDetails();
