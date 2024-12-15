@@ -86,8 +86,11 @@ class BankingFactory {
     final getPaymentSummaryUseCase =
         GetPaymentSummaryUseCase(routes: bankingRoutes);
 
+    final getBankDetailsUseCase = GetBankAccountUseCase(routes: bankingRoutes);
+
     final viewModel = PayTaxesViewModel(
       getPaymentSummaryUseCase: getPaymentSummaryUseCase,
+      getBankDetailsUseCase: getBankDetailsUseCase,
     );
 
     return PayTaxesViewController(viewModel: viewModel);

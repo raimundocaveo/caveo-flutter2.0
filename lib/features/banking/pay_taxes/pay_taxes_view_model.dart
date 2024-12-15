@@ -1,12 +1,14 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../support/extensions/double_formatter.dart';
+import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_payment_summary_use_case.dart';
 import 'pay_taxes_view_controller.dart';
 
 class PayTaxesViewModel extends PayTaxesProtocol {
   bool _isLoading = false;
   bool _isConfirmingPayment = false;
+  num _balance = 0;
 
   num _dasTotal = 0;
   num _inssTotal = 0;
@@ -14,9 +16,11 @@ class PayTaxesViewModel extends PayTaxesProtocol {
   num _totalBalanceAfterPayment = 0;
 
   final GetPaymentSummaryUseCase getPaymentSummaryUseCase;
+  final GetBankAccountUseCase getBankDetailsUseCase;
 
   PayTaxesViewModel({
     required this.getPaymentSummaryUseCase,
+    required this.getBankDetailsUseCase,
   });
 
   @override
@@ -50,9 +54,7 @@ class PayTaxesViewModel extends PayTaxesProtocol {
 
   @override
   Future<void> reloadData() async {
-    setLoadingState(true);
-    await Future.delayed(const Duration(seconds: 2));
-    setLoadingState(false);
+    await loadContent();
   }
 
   @override
@@ -63,28 +65,35 @@ class PayTaxesViewModel extends PayTaxesProtocol {
     setConfirmingPaymentState(false);
   }
 
-  void getPaymentSummary() {
-    setLoadingState(true);
-
-    getPaymentSummaryUseCase.execute(
-      success: (paymentSummary) {
-        _dasTotal = paymentSummary['das'] as num;
-        _inssTotal = paymentSummary['inss'] as num;
-        _totalPayment = paymentSummary['total'] as num;
-        _totalBalanceAfterPayment = paymentSummary['totalBalance'] as num;
-
-        setLoadingState(false);
-      },
-      failure: (error) {
-        debugPrint('Error: $error');
-
-        setLoadingState(false);
-      },
-    );
-  }
-
   @override
   Future<void> loadContent() async {
-    getPaymentSummary();
+    setLoadingState(true);
+
+    await fetchBalance();
+    await fetchPaymentSummary();
+
+    _totalBalanceAfterPayment = _balance - _totalPayment;
+    
+    setLoadingState(false);
+  }
+
+  Future<void> fetchBalance() async {
+    try {
+      final bankInfo = await getBankDetailsUseCase.execute();
+      _balance = bankInfo?.balance ?? 0;
+    } on Exception catch (e) {
+      debugPrint('Error Bank Info: $e'); // #TODO: Handle error for fetching balances
+    }
+  }
+
+  Future<void> fetchPaymentSummary() async {
+    try {
+      final paymentSummary = await getPaymentSummaryUseCase.execute();
+      _dasTotal = paymentSummary.das;
+      _inssTotal = paymentSummary.inss;
+      _totalPayment = _dasTotal + _inssTotal;
+    } on Exception catch (e) {
+      debugPrint('Error Payment Summary: $e'); // #TODO: Handle error for fetching balances
+    }
   }
 }
