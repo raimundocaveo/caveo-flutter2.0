@@ -104,6 +104,7 @@ class PayTaxesViewModel extends PayTaxesProtocol {
 
   Future<void> payTaxes() async {
     try {
+      // #TODO: Implement the payment in batch for multiple taxes
       onTapContinue?.call();
     } on DioException catch (e) {
       debugPrint('Error Paying Taxes: ${e.response}'); // #TODO: Handle error for paying taxes

@@ -92,9 +92,12 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController>
         inputLength: 6,
         iconPath: Constants.icMessagePath,
         onComplete: (code) async {
-          // await widget.viewModel.confirmTwoFaTaxes(code, paymentKey, accountId);
-          Navigator.pop(context);
-          widget.viewModel.onTwoFaCompleted?.call();
+          await widget.viewModel.confirmTwoFaTaxes(code, paymentKey, accountId);
+          
+          if(mounted) {
+            Navigator.pop(context);
+            widget.viewModel.onTwoFaCompleted?.call();
+          }
         },
       );
     };
