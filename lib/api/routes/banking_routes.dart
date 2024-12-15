@@ -30,6 +30,7 @@ abstract class BankingRoutesProtocol {
       Success? success,
       Failure? failure,
       VoidCallback? onComplete});
+  Future<Map<String, dynamic>> getBankDetails();
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -165,5 +166,16 @@ class BankingRoutes extends BankingRoutesProtocol {
         success: success,
         failure: failure,
         onComplete: onComplete);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getBankDetails() async {
+    final endpoint = Endpoint(
+      version: 'v4',
+      path: '/banco/details',
+      method: Method.get,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
   }
 }

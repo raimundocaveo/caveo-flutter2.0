@@ -62,4 +62,22 @@ class ApiProvider {
       failure?.call(error);
     }
   }
+
+  Future<Map<String, dynamic>> requestAsync({
+    required Endpoint endpoint,
+  }) async {
+    _dio.options.method = endpoint.method.name;
+    _dio.options.headers = await ApiHost.sessionHeaders;
+    _dio.options.queryParameters = endpoint.queryParameters ?? {};
+    _dio.options.baseUrl = ApiHost.baseURL;
+    _dio.options.contentType = endpoint.contentType ?? ContentType.json.value;
+    _dio.options.responseType = ResponseType.json;
+
+    try {
+      final response = await _dio.request(endpoint.path, data: endpoint.data);
+      return response.data;
+    } on DioException {
+      rethrow;
+    }
+  }
 }

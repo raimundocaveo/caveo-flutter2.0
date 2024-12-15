@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../api/routes/banking_routes.dart';
 import '../../../models/tax.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
@@ -7,6 +8,7 @@ import '../../../support/extensions/string_formatter.dart';
 import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
+import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_paid_payments_summary_use_case.dart';
 import '../use_cases/get_provisioned_taxes_total_use_case.dart';
 import '../use_cases/get_taxes_by_status_use_case.dart';
@@ -201,6 +203,27 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   @override
   Future<void> loadContent() async {
     setLoadingState(true);
+    await fetchBankDetails();
     getTaxList();
   }
+
+  Future<void> fetchBankDetails() async {
+    final bankingRoutes = BankingRoutes();
+    final getBankDetailsUseCase = GetBankAccountUseCase(routes: bankingRoutes);
+
+    try {
+      final bankInfo = await getBankDetailsUseCase.execute();
+      debugPrint('Balance: ${bankInfo?.balance}');
+    } on Exception catch (e) {
+      debugPrint('Errodr: $e'); // #TODO: Handle error for fetching balances
+    }
+  }
+
+  Future<void> fetchPaidTaxes() async {}
+
+  Future<void> fetchMontlyPendingTaxesTotal() async {}
+
+  Future<void> fetchMontlyTaxes() async {}
+
+  Future<void> fetchPaidTaxesTotal() async {}
 }
