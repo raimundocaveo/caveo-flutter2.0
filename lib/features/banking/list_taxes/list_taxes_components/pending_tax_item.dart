@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
-import '../../../taxes/models/overdue_taxes.dart';
+import '../../models/taxes.dart';
 
 class PendingTaxItem extends StatelessWidget {
-  final OverdueTaxes tax;
+  final BankingTaxes tax;
   final void Function(int taxId)? onPressed;
 
   const PendingTaxItem({

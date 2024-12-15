@@ -63,7 +63,7 @@ class ApiProvider {
     }
   }
 
-  Future<Map<String, dynamic>> requestAsync({
+  Future<dynamic> requestAsync({
     required Endpoint endpoint,
   }) async {
     _dio.options.method = endpoint.method.name;

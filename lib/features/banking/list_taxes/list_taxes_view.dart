@@ -4,7 +4,7 @@ import '../../../support/components/cupertino_sliding_segemented_control.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
-import '../../taxes/models/overdue_taxes.dart';
+import '../models/taxes.dart';
 import 'list_taxes_statuses_views/tax_current_month_view.dart';
 import 'list_taxes_statuses_views/tax_overdue_view.dart';
 import 'list_taxes_statuses_views/tax_paid_view.dart';
@@ -32,6 +32,7 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isRecalculatingTaxes;
   String get monthName;
+  String get balance;
   Future<void> reloadData();
   void onPressRecalculatingTaxes();
   void onPressPayingTaxes();
@@ -41,9 +42,9 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   TaxesListEnum get selectedSegment;
   void setSelectedSegment(TaxesListEnum value);
 
-  List<OverdueTaxes>? get overdueTaxes;
-  List<OverdueTaxes>? get pendingTaxes;
-  List<OverdueTaxes>? get paidTaxes;
+  List<BankingTaxes>? get overdueTaxes;
+  List<BankingTaxes>? get pendingTaxes;
+  List<BankingTaxes>? get paidTaxes;
 
   String get totalPaidTaxesThisMonth;
   String get totalPendingTaxesThisMonth;
@@ -63,6 +64,7 @@ class ListTaxesView extends StatelessWidget {
           onPress: viewModel.onPressRecalculatingTaxes,
           onTaxPress: viewModel.onPressTax,
           taxes: viewModel.overdueTaxes ?? [],
+          balance: viewModel.balance
         );
       case TaxesListEnum.mesAtual:
         return TaxCurrentMonthView(
@@ -71,7 +73,8 @@ class ListTaxesView extends StatelessWidget {
             taxes: viewModel.pendingTaxes ?? [],
             totalPaid: viewModel.totalPaidTaxesThisMonth,
             totalPending: viewModel.totalPendingTaxesThisMonth,
-            missingToPay: viewModel.missingToPay);
+            missingToPay: viewModel.missingToPay,
+            balance: viewModel.balance);
       case TaxesListEnum.pagos:
         return TaxPaidView(
             taxes: viewModel.paidTaxes ?? [],

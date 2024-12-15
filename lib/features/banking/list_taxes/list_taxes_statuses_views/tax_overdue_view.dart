@@ -2,21 +2,23 @@ import 'package:flutter/material.dart';
 import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
-import '../../../taxes/models/overdue_taxes.dart';
+import '../../models/taxes.dart';
 import '../list_taxes_components/overdue_tax_item.dart';
 
 class TaxOverdueView extends StatelessWidget {
   final bool loading;
   final VoidCallback onPress;
   final void Function(int taxId)? onTaxPress;
-  final List<OverdueTaxes> taxes;
+  final List<BankingTaxes> taxes;
+  final String balance;
 
   const TaxOverdueView(
       {super.key,
       this.loading = false,
       required this.onPress,
       required this.taxes,
-      this.onTaxPress});
+      this.onTaxPress,
+      required this.balance});
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +32,10 @@ class TaxOverdueView extends StatelessWidget {
                 style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
                 children: [
                   const TextSpan(
-                    text: 'Saldo disponível de',
+                    text: 'Saldo disponível de ',
                   ),
                   TextSpan(
-                    text: ' R\$0,00',
+                    text: balance,
                     style: AppFonts.golosTextMedium(12, AppColors.greyHight),
                   ),
                 ],

@@ -1,5 +1,3 @@
-import 'package:flutter/widgets.dart';
-
 import '../../../support/extensions/double_formatter.dart';
 import '../use_cases/get_paid_payments_summary_use_case.dart';
 import 'pay_taxes_confirmation_view_controller.dart';
@@ -27,7 +25,7 @@ class PayTaxesConfirmationViewModel extends PayTaxesConfirmationProtocol {
 
   @override
   Future<void> reloadData() async {
-    getPaidPaymentsSummary();
+    await loadContent();
   }
 
   @override
@@ -35,22 +33,15 @@ class PayTaxesConfirmationViewModel extends PayTaxesConfirmationProtocol {
     onTapContinue?.call();
   }
 
-  void getPaidPaymentsSummary() {
-    setLoadingState(true);
-
-    getPaidPaymentsSummaryUseCase.execute(
-      success: (paymentSummary) {
-        _totalPaid = paymentSummary['total'];
-      },
-      failure: (error) {
-        debugPrint('Error: $error');
-      },
-      onComplete: () => setLoadingState(false),
-    );
+  Future<void> getPaidPaymentsSummary() async {
+    final response = await getPaidPaymentsSummaryUseCase.execute();
+    _totalPaid = response.toInt();
   }
 
   @override
   Future<void> loadContent() async {
-    getPaidPaymentsSummary();
+    setLoadingState(true);
+    await getPaidPaymentsSummary();
+    setLoadingState(false);
   }
 }

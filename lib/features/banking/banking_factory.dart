@@ -27,6 +27,7 @@ import 'transfer_request/transfer_request_key/transfer_request_key_view_controll
 import 'transfer_request/transfer_request_key/transfer_request_key_view_model.dart';
 import 'transfer_request/transfer_request_response/transfer_request_response_view_controller.dart';
 import 'transfer_request/transfer_request_response/transfer_request_response_view_model.dart';
+import 'use_cases/get_bank_account_use_case.dart';
 import 'use_cases/get_paid_payments_summary_use_case.dart';
 import 'use_cases/get_payment_summary_use_case.dart';
 import 'use_cases/get_provisioned_taxes_total_use_case.dart';
@@ -64,6 +65,7 @@ class BankingFactory {
     final getTaxesTotalUseCase = GetTaxesTotalUseCase(routes: bankingRoutes);
     final getTaxesByStatusUseCase =
         GetTaxesByStatusUseCase(routes: bankingRoutes);
+    final getBankDetailsUseCase = GetBankAccountUseCase(routes: bankingRoutes);
 
     final viewModel = ListTaxexsViewModel(
       getOverdueTaxesUseCase: getOverdueTaxesUseCase,
@@ -72,6 +74,7 @@ class BankingFactory {
       getPaidPaymentsSummaryUseCase: getPaidPaymentsSummaryUseCase,
       getTaxesTotalUseCase: getTaxesTotalUseCase,
       getTaxesByStatusUseCase: getTaxesByStatusUseCase,
+      getBankDetailsUseCase: getBankDetailsUseCase,
     );
 
     return ListTaxesViewController(viewModel: viewModel);

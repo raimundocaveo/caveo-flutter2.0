@@ -4,17 +4,18 @@ import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
-import '../../../taxes/models/overdue_taxes.dart';
+import '../../models/taxes.dart';
 import '../list_taxes_components/pending_tax_item.dart';
 
 class TaxCurrentMonthView extends StatelessWidget {
   final bool loading;
   final VoidCallback onPress;
   final void Function(int taxId)? onTaxPress;
-  final List<OverdueTaxes> taxes;
+  final List<BankingTaxes> taxes;
   final String totalPaid;
   final String totalPending;
   final String missingToPay;
+  final String balance;
 
   const TaxCurrentMonthView(
       {super.key,
@@ -24,7 +25,8 @@ class TaxCurrentMonthView extends StatelessWidget {
       required this.onTaxPress,
       required this.totalPaid,
       required this.totalPending,
-      required this.missingToPay});
+      required this.missingToPay,
+      required this.balance});
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +43,7 @@ class TaxCurrentMonthView extends StatelessWidget {
                   text: 'Saldo disponível de ',
                 ),
                 TextSpan(
-                  text: 'R\$500,00',
+                  text: balance,
                   style: AppFonts.golosTextMedium(12, AppColors.greyHight),
                 ),
               ],

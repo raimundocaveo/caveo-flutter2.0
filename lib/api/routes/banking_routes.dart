@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import '../../models/tax.dart';
@@ -7,8 +9,6 @@ import '../setup/endpoint.dart';
 
 abstract class BankingRoutesProtocol {
   void getPaymentSummary({Success? success, Failure? failure});
-  void getPaidPaymentsSummary(
-      {Success? success, Failure? failure, VoidCallback? onComplete});
   void getProvisionedTaxesTotal(
       {Success? success, Failure? failure, VoidCallback? onComplete});
   void getCurrentMonthTaxes(
@@ -16,8 +16,6 @@ abstract class BankingRoutesProtocol {
       Failure? failure,
       TaxStatus? status,
       VoidCallback? onComplete});
-  void getTaxesTotal(
-      {Success? success, Failure? failure, VoidCallback? onComplete});
   void getStatements(
       {Success? success, Failure? failure, VoidCallback? onComplete});
   void getStatementById(
@@ -30,7 +28,10 @@ abstract class BankingRoutesProtocol {
       Success? success,
       Failure? failure,
       VoidCallback? onComplete});
+  FutureOr<num> getTaxesTotal();
+  Future<Map<String, dynamic>> getTaxesByStatusAsync({required TaxStatus status});
   Future<Map<String, dynamic>> getBankDetails();
+  FutureOr<num> getPaidPaymentsSummary();
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -45,22 +46,6 @@ class BankingRoutes extends BankingRoutesProtocol {
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
-  }
-
-  @override
-  void getPaidPaymentsSummary(
-      {Success? success, Failure? failure, VoidCallback? onComplete}) {
-    final endpoint = Endpoint(
-      version: 'v4',
-      path: '/banco/current-month-payments-summary',
-      method: Method.get,
-    );
-
-    _provider.request(
-        endpoint: endpoint,
-        success: success,
-        failure: failure,
-        onComplete: onComplete);
   }
 
   @override
@@ -92,21 +77,6 @@ class BankingRoutes extends BankingRoutesProtocol {
         queryParameters: {
           'status': status.isNotNull() ? getStatusText(status) : null
         });
-
-    _provider.request(
-        endpoint: endpoint,
-        success: success,
-        failure: failure,
-        onComplete: onComplete);
-  }
-
-  @override
-  void getTaxesTotal(
-      {Success? success, Failure? failure, VoidCallback? onComplete}) {
-    final endpoint = Endpoint(
-        version: 'v4',
-        path: '/banco/current-month-taxes-total',
-        method: Method.get);
 
     _provider.request(
         endpoint: endpoint,
@@ -173,6 +143,42 @@ class BankingRoutes extends BankingRoutesProtocol {
     final endpoint = Endpoint(
       version: 'v4',
       path: '/banco/details',
+      method: Method.get,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getTaxesByStatusAsync({ required TaxStatus status }) async {
+    final endpoint = Endpoint(
+      version: 'v4',
+      path: '/taxas/status',
+      method: Method.get,
+      queryParameters: {
+        'status': status.isNotNull() ? getStatusText(status) : null
+      },
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  FutureOr<num> getTaxesTotal() async {
+    final endpoint = Endpoint(
+      version: 'v4',
+      path: '/banco/current-month-taxes-total',
+      method: Method.get,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  FutureOr<num> getPaidPaymentsSummary() async {
+    final endpoint = Endpoint(
+      version: 'v4',
+      path: '/banco/current-month-payments-summary',
       method: Method.get,
     );
 

@@ -4,11 +4,11 @@ import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/components/month_selector.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
-import '../../../taxes/models/overdue_taxes.dart';
+import '../../models/taxes.dart';
 import '../list_taxes_components/paid_tax_item.dart';
 
 class TaxPaidView extends StatelessWidget {
-  final List<OverdueTaxes> taxes;
+  final List<BankingTaxes> taxes;
   final String totalPaidTaxes;
   final void Function(int taxId)? onTaxPress;
   final void Function() onTapSelectMonth;
@@ -44,7 +44,7 @@ class TaxPaidView extends StatelessWidget {
 }
 
 class TaxListView extends StatelessWidget {
-  final List<OverdueTaxes> taxes;
+  final List<BankingTaxes> taxes;
   final String totalPaidTaxes;
   final void Function(int taxId)? onPress;
   final void Function() onTapSelectMonth;
@@ -97,22 +97,28 @@ class EmptyTaxView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        RichText(
-          text: TextSpan(
-            style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
-            children: const [
-              TextSpan(
-                text: 'Nenhum imposto foi pago neste mês.',
-              ),
-            ],
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: RichText(
+            text: TextSpan(
+              style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
+              children: const [
+                TextSpan(
+                  text: 'Nenhum imposto foi pago neste mês.',
+                ),
+              ],
+            ),
           ),
         ),
         const Spacer(),
         const SizedBox(height: 28.0),
-        SafeArea(
-          child: RoundedButton(
-            onPressed: () {},
-            label: 'Voltar',
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0), 
+          child: SafeArea(
+            child: RoundedButton(
+              onPressed: () {},
+              label: 'Voltar',
+            ),
           ),
         ),
       ],
