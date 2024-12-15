@@ -14,6 +14,7 @@ import '../../../support/utils/svg_viewer.dart';
 
 abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   bool get isLoading;
+  bool get isConfirmingPayment;
   String get amount;
   String get issuer;
   String get dueDate;
@@ -23,7 +24,7 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   Color badgeColor();
   Color badgeTextColor();
 
-  Future<void> reloadData();
+  Future<void> loadContent();
   void onTapNext();
   void copyBarcodeToClipboard();
   bool shouldDisplayAction();
@@ -45,7 +46,7 @@ class TaxDetailView extends StatelessWidget {
       child: DefaultNewScaffold(
         title: 'Detalhes Do Impostos',
         body: RefreshIndicator(
-          onRefresh: () => viewModel.reloadData(),
+          onRefresh: () => viewModel.loadContent(),
           child: LayoutBuilder(
             builder: (_, constraints) {
               return AnimatedBuilder(
@@ -122,6 +123,8 @@ class TaxDetailView extends StatelessWidget {
                             child: RoundedButton(
                               onPressed: viewModel.actionByStatus,
                               label: viewModel.actionTextByStatus(),
+                              loading: viewModel.isConfirmingPayment,
+                              disabled: viewModel.isConfirmingPayment,
                             ).visibility(viewModel.shouldDisplayAction()),
                           ),
                         ],

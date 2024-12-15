@@ -1,8 +1,10 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../support/extensions/double_formatter.dart';
 import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_payment_summary_use_case.dart';
+import '../use_cases/pay_banking_taxes_use_case.dart';
 import 'pay_taxes_view_controller.dart';
 
 class PayTaxesViewModel extends PayTaxesProtocol {
@@ -17,10 +19,12 @@ class PayTaxesViewModel extends PayTaxesProtocol {
 
   final GetPaymentSummaryUseCase getPaymentSummaryUseCase;
   final GetBankAccountUseCase getBankDetailsUseCase;
+  final PayBankingTaxesUseCase payBankingTaxesUseCase;
 
   PayTaxesViewModel({
     required this.getPaymentSummaryUseCase,
     required this.getBankDetailsUseCase,
+    required this.payBankingTaxesUseCase,
   });
 
   @override
@@ -60,8 +64,9 @@ class PayTaxesViewModel extends PayTaxesProtocol {
   @override
   Future<void> confirmPayment() async {
     setConfirmingPaymentState(true);
-    await Future.delayed(const Duration(seconds: 2));
-    onTapContinue?.call();
+    
+    await payTaxes();
+
     setConfirmingPaymentState(false);
   }
 
@@ -94,6 +99,14 @@ class PayTaxesViewModel extends PayTaxesProtocol {
       _totalPayment = _dasTotal + _inssTotal;
     } on Exception catch (e) {
       debugPrint('Error Payment Summary: $e'); // #TODO: Handle error for fetching payment summary
+    }
+  }
+
+  Future<void> payTaxes() async {
+    try {
+      onTapContinue?.call();
+    } on DioException catch (e) {
+      debugPrint('Error Paying Taxes: ${e.response}'); // #TODO: Handle error for paying taxes
     }
   }
 }

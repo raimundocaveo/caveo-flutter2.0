@@ -1,13 +1,20 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../shared/caveo_app.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../banking_factory.dart';
 import 'taxes_details_confirmation_view.dart';
 
 abstract class TaxDetailProtocol extends TaxDetailViewModelProtocol {
   void Function()? onTapContinue;
+  void Function()? onTwoFaCompleted;
+  void Function(String paymentKey, String accountId)? onTwoFaRequested;
+  void Function()? onPaymentCompleted;
 
-  void loadContent();
+  void setLoadingState(bool isLoading);
+
+  Future<void> confirmTwoFaTaxes(String code, String paymentKey, String accountId);
 }
 
 class TaxDetailViewController<ViewModel extends TaxDetailProtocol>
@@ -38,9 +45,9 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController>
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
+  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
     if (state == AppLifecycleState.resumed) {
-      widget.viewModel.loadContent();
+      await widget.viewModel.loadContent();
     }
   }
 
@@ -60,7 +67,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController>
     return TaxDetailView(viewModel: widget.viewModel);
   }
 
-  void _bind() {
+  Future<void> _bind() async {
     widget.viewModel.onTapContinue = () {
       Navigator.popUntil(
         context,
@@ -68,6 +75,44 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController>
       );
     };
 
-    widget.viewModel.loadContent();
+    widget.viewModel.onPaymentCompleted = () {
+      // navigate till sucess
+      Navigator.pushNamed(
+        context,
+        BankingFactory.payTaxesConfirmationRoute,
+        arguments: {
+          'IsMultiple': false,
+        },
+      );
+    };
+
+    widget.viewModel.onTwoFaRequested = (String paymentKey, String accountId) {
+      showOTPBottomSheet(
+        title: 'Insira o código de verificação\nde 6 dígitos enviado por E-mail',
+        inputLength: 6,
+        iconPath: Constants.icMessagePath,
+        onComplete: (code) async {
+          // await widget.viewModel.confirmTwoFaTaxes(code, paymentKey, accountId);
+          Navigator.pop(context);
+          widget.viewModel.onTwoFaCompleted?.call();
+        },
+      );
+    };
+
+    widget.viewModel.onTwoFaCompleted = () {
+      showDefaultBottomSheet(
+        title: 'Pagamento efetuado com sucesso',
+        message: 'O pagamento foi efetuado com sucesso',
+        iconPath: Constants.icSuccessInvoicingPath,
+        confirmButtonLabel: 'Continuar',
+        onTapConfirmButton: () => widget.viewModel.onPaymentCompleted?.call(),
+        actionSpacingTop: 16,
+        actionSpacingBottom: 16,
+      );
+    };
+
+    widget.viewModel.setLoadingState(true);
+    await widget.viewModel.loadContent();
+    widget.viewModel.setLoadingState(false);
   }
 }

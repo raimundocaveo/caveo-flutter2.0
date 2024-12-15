@@ -32,6 +32,9 @@ abstract class BankingRoutesProtocol {
   FutureOr<num> getPaidPaymentsSummary();
   Future<Map<String, dynamic>> getPaymentSummary();
   Future<dynamic> getStatements();
+  Future<dynamic> payTaxes(int taxId);
+  Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId);
+  Future<dynamic> getTaxesById({required String id});
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -179,6 +182,43 @@ class BankingRoutes extends BankingRoutesProtocol {
       version: 'v4', 
       path: '/banco/transactions', 
       method: Method.get
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+   @override
+  Future<dynamic> payTaxes(int taxId) async {
+    final endpoint = Endpoint(
+      version: 'v4',
+      path: '/banco/pagamentos/tributo/$taxId/',
+      method: Method.post
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId) async {
+    final endpoint = Endpoint(
+      version: 'v4',
+      path: '/banco/pagamentos/2fa/$paymentKey/',
+      method: Method.post,
+      data: {
+        'code': code,
+        'account_id': accountId
+      }
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getTaxesById({required String id}) async {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v3',
+      path: '/tributos/$id',
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

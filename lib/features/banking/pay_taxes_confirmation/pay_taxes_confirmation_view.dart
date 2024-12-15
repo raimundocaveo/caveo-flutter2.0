@@ -14,6 +14,7 @@ abstract class PayTaxesConfirmationViewModelProtocol with ChangeNotifier {
   String get totalPaid;
   Future<void> reloadData();
   void onTapNext();
+  bool get isMultiple;
 }
 
 class PayTaxesConfirmationView extends StatelessWidget {
@@ -48,7 +49,9 @@ class PayTaxesConfirmationView extends StatelessWidget {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 22.0),
                                 child: Text(
-                                  'Parabéns, todos seus impostos foram pagos com sucesso 🎉',
+                                  viewModel.isMultiple
+                                      ? 'Parabéns, todos seus impostos foram pagos com sucesso 🎉'
+                                      : 'Parabéns, seu pagamento foi realizado com sucesso 🎉',
                                   style: AppFonts.golosTextMedium(
                                       18, AppColors.baseGrey),
                                 ),

@@ -1,20 +1,29 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../models/tax.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/styles/app_colors.dart';
-import '../../taxes/use_cases/get_taxes_by_id_use_case.dart';
+import '../use_cases/confirm_2fa_taxes_use_case.dart';
+import '../use_cases/get_banking_tax_by_id.dart';
+import '../use_cases/pay_banking_taxes_use_case.dart';
 import 'taxes_details_confirmation_view_controller.dart';
 
 class TaxDetailViewModel extends TaxDetailProtocol {
   late final String _taxId;
 
   GetTaxesByIdUseCase getTaxesByIdUseCase;
+  PayBankingTaxesUseCase payBankingTaxesUseCase;
+  Confirm2faTaxPaymentUseCase confirm2faTaxPaymentUseCase;
 
   bool _isLoading = false;
+  bool _isConfirmingPayment = false;
 
   @override
   bool get isLoading => _isLoading;
+
+  @override
+  bool get isConfirmingPayment => _isConfirmingPayment;
 
   @override
   String amount = 'R\$ 00,00';
@@ -34,19 +43,16 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   @override
   TaxStatus status = TaxStatus.waiting;
 
-  TaxDetailViewModel(this._taxId, this.getTaxesByIdUseCase);
+  TaxDetailViewModel(this._taxId, this.getTaxesByIdUseCase, this.payBankingTaxesUseCase, this.confirm2faTaxPaymentUseCase);
 
+  @override
   void setLoadingState(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
   }
 
-  @override
-  Future<void> reloadData() async {
-    _isLoading = true;
-    notifyListeners();
-    await Future.delayed(const Duration(seconds: 1));
-    _isLoading = false;
+  void setConfirmingPaymentState(bool isConfirmingPayment) {
+    _isConfirmingPayment = isConfirmingPayment;
     notifyListeners();
   }
 
@@ -58,25 +64,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
   @override
   Future<void> loadContent() async {
-    setLoadingState(true);
-
-    getTaxesByIdUseCase.execute(
-      id: _taxId,
-      success: (tax) => {
-        amount = tax.value.toMoney(),
-        issuer = tax.issuer,
-        dueDate = tax.deadline,
-        barcode = tax.billCode,
-        status = tax.status,
-        paymentDate = tax.paymentDate.toString(),
-      },
-      failure: (error) => {
-        debugPrint('Error: $error'),
-      },
-      onComplete: () {
-        setLoadingState(false);
-      },
-    );
+    await getTaxesById(_taxId);
   }
 
   @override
@@ -90,17 +78,21 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   }
 
   @override
-  void actionByStatus() {
+  Future<void> actionByStatus() async {
+    setConfirmingPaymentState(true);
+
     switch (status) {
       case TaxStatus.expired:
         debugPrint('Expired');
         break;
       case TaxStatus.pending:
-        debugPrint('Pending');
+        await payTaxes(int.parse(_taxId));
         break;
       default:
         break;
     }
+
+    setConfirmingPaymentState(false);
   }
 
   @override
@@ -182,5 +174,41 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     }
 
     return badgeTextColor;
+  }
+
+  Future<void> payTaxes(int taxId) async {
+    try {
+      final response = await payBankingTaxesUseCase.execute(taxId);
+
+      if(response.paymentStatus == 'pending_2fa_approval') {
+        final paymentKey = response.paymentKey;
+  
+        if (paymentKey == null || paymentKey.isEmpty) {
+          throw Exception('Payment key is null');
+        }
+
+        onTwoFaRequested?.call(paymentKey, 'a5c47c3c-7371-4ec7-9b64-bb5d11866cfa');
+      } else {
+        onTapContinue?.call();
+      }
+    } on DioException catch (e) {
+      debugPrint('Error Paying Taxes: ${e.response}'); // #TODO: Handle error for paying taxes
+    }
+  }
+
+  @override
+  Future<void> confirmTwoFaTaxes(String code, String paymentKey, String accountId) async {
+    await confirm2faTaxPaymentUseCase.execute(code, paymentKey, accountId);
+  }
+
+  Future<void> getTaxesById(String id) async {
+    final tax = await getTaxesByIdUseCase.execute(id);
+
+    amount = tax.value.toMoney();
+    issuer = tax.issuer;
+    dueDate = tax.deadline;
+    barcode = tax.billCode;
+    status = tax.status;
+    paymentDate = tax.paymentDate.toString();
   }
 }

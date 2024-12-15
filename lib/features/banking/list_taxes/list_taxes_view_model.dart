@@ -145,7 +145,6 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     _bankDetailsPollingTimer = Timer.periodic(
       const Duration(seconds: 20),
       (Timer timer) async {
-        debugPrint('Polling Bank Details');
         await fetchBankDetails();
         notifyListeners();
       },

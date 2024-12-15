@@ -61,7 +61,13 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
 
   void _bind() {
     widget.viewModel.onTapContinue = () {
-      Navigator.pushNamed(context, BankingFactory.payTaxesConfirmationRoute);
+      Navigator.pushNamed(
+        context, 
+        BankingFactory.payTaxesConfirmationRoute,
+        arguments: {
+          'IsMultiple': true,
+        },
+      );
     };
 
     widget.viewModel.loadContent();

@@ -348,8 +348,14 @@ class MobileRouter {
     // Banking Routes
     BankingFactory.listTaxesRoute: (_) => BankingFactory.taxesList(),
     BankingFactory.payTaxesRoute: (_) => BankingFactory.payTaxes(),
-    BankingFactory.payTaxesConfirmationRoute: (_) =>
-        BankingFactory.payTaxesConfirmation(),
+    BankingFactory.payTaxesConfirmationRoute: (context) {
+      final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+
+      final isMultiple = args['IsMultiple'] as bool;
+
+      return BankingFactory.payTaxesConfirmation(isMultiple);
+    },
+
     BankingFactory.statementDetailsRoute: (context) {
       final statementId = ModalRoute.of(context)?.settings.arguments as String;
 

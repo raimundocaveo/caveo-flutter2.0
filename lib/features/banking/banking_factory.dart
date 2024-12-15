@@ -2,11 +2,9 @@ import 'package:flutter/widgets.dart';
 
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/payment_routes.dart';
-import '../../api/routes/taxes_routes.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
 import '../taxes/use_cases/get_overdue_statements_use_case.dart';
-import '../taxes/use_cases/get_taxes_by_id_use_case.dart';
 import 'list_taxes/list_taxes_view_controller.dart';
 import 'list_taxes/list_taxes_view_model.dart';
 import 'pay_taxes/pay_taxes_view_controller.dart';
@@ -27,7 +25,9 @@ import 'transfer_request/transfer_request_key/transfer_request_key_view_controll
 import 'transfer_request/transfer_request_key/transfer_request_key_view_model.dart';
 import 'transfer_request/transfer_request_response/transfer_request_response_view_controller.dart';
 import 'transfer_request/transfer_request_response/transfer_request_response_view_model.dart';
+import 'use_cases/confirm_2fa_taxes_use_case.dart';
 import 'use_cases/get_bank_account_use_case.dart';
+import 'use_cases/get_banking_tax_by_id.dart';
 import 'use_cases/get_paid_payments_summary_use_case.dart';
 import 'use_cases/get_payment_summary_use_case.dart';
 import 'use_cases/get_provisioned_taxes_total_use_case.dart';
@@ -35,6 +35,7 @@ import 'use_cases/get_statement_by_id_use_case.dart';
 import 'use_cases/get_statements_use_case.dart';
 import 'use_cases/get_taxes_by_status_use_case.dart';
 import 'use_cases/get_taxes_total_use_case.dart';
+import 'use_cases/pay_banking_taxes_use_case.dart';
 
 class BankingFactory {
   static const String listTaxesRoute = '/list_taxes';
@@ -88,32 +89,41 @@ class BankingFactory {
 
     final getBankDetailsUseCase = GetBankAccountUseCase(routes: bankingRoutes);
 
+    final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: bankingRoutes);
+
     final viewModel = PayTaxesViewModel(
       getPaymentSummaryUseCase: getPaymentSummaryUseCase,
       getBankDetailsUseCase: getBankDetailsUseCase,
+      payBankingTaxesUseCase: payBankingTaxesUseCase,
     );
 
     return PayTaxesViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget payTaxesConfirmation() {
+  static StatefulWidget payTaxesConfirmation(bool isMultiple) {
     final bankingRoutes = BankingRoutes();
 
     final getPaidPaymentsSummaryUseCase =
         GetPaidPaymentsSummaryUseCase(routes: bankingRoutes);
 
     final viewModel = PayTaxesConfirmationViewModel(
-        getPaidPaymentsSummaryUseCase: getPaidPaymentsSummaryUseCase);
+      getPaidPaymentsSummaryUseCase: getPaidPaymentsSummaryUseCase,
+      isMultiple: isMultiple
+    );
 
     return PayTaxesConfirmationViewController(viewModel: viewModel);
   }
 
   static StatefulWidget taxDetail(String taxId) {
-    final taxesRoutes = TaxesRoutes();
+    final bankingRoutes = BankingRoutes();
 
-    final getTaxesByIdUseCase = GetTaxesByIdUseCase(routes: taxesRoutes);
+    final getTaxesByIdUseCase = GetTaxesByIdUseCase(routes: bankingRoutes);
 
-    final viewModel = TaxDetailViewModel(taxId, getTaxesByIdUseCase);
+    final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: bankingRoutes);
+
+    final confirm2faTaxPaymentUseCase = Confirm2faTaxPaymentUseCase(routes: bankingRoutes);
+
+    final viewModel = TaxDetailViewModel(taxId, getTaxesByIdUseCase, payBankingTaxesUseCase, confirm2faTaxPaymentUseCase);
 
     return TaxDetailViewController(viewModel: viewModel);
   }
