@@ -15,8 +15,6 @@ abstract class BankingRoutesProtocol {
       Failure? failure,
       TaxStatus? status,
       VoidCallback? onComplete});
-  void getStatements(
-      {Success? success, Failure? failure, VoidCallback? onComplete});
   void getStatementById(
       {required String statementId,
       Success? success,
@@ -32,6 +30,7 @@ abstract class BankingRoutesProtocol {
   Future<Map<String, dynamic>> getBankDetails();
   FutureOr<num> getPaidPaymentsSummary();
   Future<Map<String, dynamic>> getPaymentSummary();
+  Future<dynamic> getStatements();
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -66,19 +65,6 @@ class BankingRoutes extends BankingRoutesProtocol {
         queryParameters: {
           'status': status.isNotNull() ? getStatusText(status) : null
         });
-
-    _provider.request(
-        endpoint: endpoint,
-        success: success,
-        failure: failure,
-        onComplete: onComplete);
-  }
-
-  @override
-  void getStatements(
-      {Success? success, Failure? failure, VoidCallback? onComplete}) {
-    final endpoint = Endpoint(
-        version: 'v4', path: '/banco/transactions', method: Method.get);
 
     _provider.request(
         endpoint: endpoint,
@@ -180,6 +166,18 @@ class BankingRoutes extends BankingRoutesProtocol {
       version: 'v4',
       path: '/banco/payment-summary',
       method: Method.get,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+
+  @override
+  Future<dynamic> getStatements() async {
+    final endpoint = Endpoint(
+      version: 'v4', 
+      path: '/banco/transactions', 
+      method: Method.get
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

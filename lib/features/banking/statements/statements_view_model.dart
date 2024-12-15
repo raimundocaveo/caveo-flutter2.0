@@ -31,30 +31,16 @@ class StatementsViewModel extends StatementsProtocol {
 
   @override
   Future<void> reloadData() async {
-    setLoadingState(true);
-    await Future.delayed(const Duration(seconds: 1));
     await loadContent();
-    setLoadingState(false);
   }
 
   @override
   Future<void> loadContent() async {
     setLoadingState(true);
 
-    getStatementsUseCase.execute(
-      success: (response) {
-        _statements = (response as List<dynamic>)
-            .map((item) => Statement.fromMap(item as Map<String, dynamic>))
-            .toList();
-        _filteredStatements = _statements;
+    await fetchStatements();
 
-        setLoadingState(false);
-      },
-      failure: (error) {
-        debugPrint('Failed to load statements: $error');
-        setLoadingState(false);
-      },
-    );
+    setLoadingState(false);
   }
 
   @override
@@ -79,5 +65,14 @@ class StatementsViewModel extends StatementsProtocol {
   @override
   void didTapTax(String statementId) {
     onTapTax?.call(statementId);
+  }
+
+  Future<void> fetchStatements() async {
+    try {
+      final taxes = await getStatementsUseCase.execute();
+      _statements = taxes;
+    } on Exception catch (e) {
+      debugPrint('Error Pending: $e'); // #TODO: Handle error for fetching statements
+    }
   }
 }
