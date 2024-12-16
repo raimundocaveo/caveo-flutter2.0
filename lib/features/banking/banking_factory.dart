@@ -123,14 +123,20 @@ class BankingFactory {
 
     final getTaxesByIdUseCase = GetTaxesByIdUseCase(routes: bankingRoutes);
 
+    final getBankAccountUseCase = GetBankAccountUseCase(routes: bankingRoutes);
+
     final payBankingTaxesUseCase =
         PayBankingTaxesUseCase(routes: bankingRoutes);
 
     final confirm2faTaxPaymentUseCase =
         Confirm2faTaxPaymentUseCase(routes: bankingRoutes);
 
-    final viewModel = TaxDetailViewModel(taxId, getTaxesByIdUseCase,
-        payBankingTaxesUseCase, confirm2faTaxPaymentUseCase);
+    final viewModel = TaxDetailViewModel(
+        taxId,
+        getTaxesByIdUseCase,
+        payBankingTaxesUseCase,
+        confirm2faTaxPaymentUseCase,
+        getBankAccountUseCase);
 
     return TaxDetailViewController(viewModel: viewModel);
   }

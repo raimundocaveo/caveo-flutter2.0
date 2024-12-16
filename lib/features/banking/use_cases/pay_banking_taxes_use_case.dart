@@ -41,7 +41,9 @@ class PayBankingTax {
       transactionKey: json['transaction_key'] ?? '',
       transactionRevertKey: json['transaction_revert_key'] ?? '',
       paidAmount: json['paid_amount'] ?? '',
-      paymentDate: json['payment_date'] != null ? DateTime.parse(json['payment_date']) : null,
+      paymentDate: json['payment_date'] != null
+          ? DateTime.parse(json['payment_date'])
+          : null,
       paymentType: json['payment_type'] ?? '',
       collectionSlip: json['collection_slip'] ?? '',
       paymentStatus: json['payment_status'] ?? '',
@@ -50,7 +52,7 @@ class PayBankingTax {
 }
 
 abstract class PayBankingTaxesUseCaseProtocol {
-  Future<PayBankingTax> execute(int taxId);
+  Future<PayBankingTax> execute(int taxId, String documentNumber);
 }
 
 class PayBankingTaxesUseCase extends PayBankingTaxesUseCaseProtocol {
@@ -59,8 +61,8 @@ class PayBankingTaxesUseCase extends PayBankingTaxesUseCaseProtocol {
   PayBankingTaxesUseCase({required this.routes});
 
   @override
-  Future<PayBankingTax> execute(int taxId) async {
-    final response = await routes.payTaxes(taxId);
+  Future<PayBankingTax> execute(int taxId, String documentNumber) async {
+    final response = await routes.payTaxes(taxId, documentNumber);
     return PayBankingTax.fromJson(response);
   }
 }

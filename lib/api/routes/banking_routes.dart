@@ -33,7 +33,7 @@ abstract class BankingRoutesProtocol {
   FutureOr<num> getPaidPaymentsSummary();
   Future<Map<String, dynamic>> getPaymentSummary();
   Future<dynamic> getStatements();
-  Future<dynamic> payTaxes(int taxId);
+  Future<dynamic> payTaxes(int taxId, String documentNumber);
   Future<dynamic> confirm2faTaxesPayment(
       String code, String paymentKey, String accountId);
   Future<dynamic> getTaxesById({required String id});
@@ -198,11 +198,12 @@ class BankingRoutes extends BankingRoutesProtocol {
   }
 
   @override
-  Future<dynamic> payTaxes(int taxId) async {
+  Future<dynamic> payTaxes(int taxId, String documentNumber) async {
     final endpoint = Endpoint(
         version: 'v4',
         path: '/banco/pagamentos/tributo/$taxId/',
-        method: Method.post);
+        method: Method.post,
+        data: {'document_number': documentNumber});
 
     return await _provider.requestAsync(endpoint: endpoint);
   }

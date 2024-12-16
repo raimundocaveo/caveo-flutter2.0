@@ -4,7 +4,9 @@ import 'package:flutter/widgets.dart';
 import '../../../models/tax.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/styles/app_colors.dart';
+import '../models/bank_info.dart';
 import '../use_cases/confirm_2fa_taxes_use_case.dart';
+import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_banking_tax_by_id.dart';
 import '../use_cases/pay_banking_taxes_use_case.dart';
 import 'taxes_details_confirmation_view_controller.dart';
@@ -15,6 +17,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   GetTaxesByIdUseCase getTaxesByIdUseCase;
   PayBankingTaxesUseCase payBankingTaxesUseCase;
   Confirm2faTaxPaymentUseCase confirm2faTaxPaymentUseCase;
+  GetBankAccountUseCase getBankAccountUseCase;
 
   bool _isLoading = false;
   bool _isConfirmingPayment = false;
@@ -43,7 +46,12 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   @override
   TaxStatus status = TaxStatus.waiting;
 
-  TaxDetailViewModel(this._taxId, this.getTaxesByIdUseCase, this.payBankingTaxesUseCase, this.confirm2faTaxPaymentUseCase);
+  TaxDetailViewModel(
+      this._taxId,
+      this.getTaxesByIdUseCase,
+      this.payBankingTaxesUseCase,
+      this.confirm2faTaxPaymentUseCase,
+      this.getBankAccountUseCase);
 
   @override
   void setLoadingState(bool isLoading) {
@@ -178,26 +186,36 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
   Future<void> payTaxes(int taxId) async {
     try {
-      final response = await payBankingTaxesUseCase.execute(taxId);
+      final bankInfo = await getBankAccount();
 
-      if(response.paymentStatus == 'pending_2fa_approval') {
+      if (bankInfo == null) {
+        throw Exception('Bank info is null');
+      }
+
+      final response = await payBankingTaxesUseCase.execute(
+          taxId, bankInfo.ownerDocumentNumber);
+
+      if (response.paymentStatus == 'pending_2fa_approval') {
         final paymentKey = response.paymentKey;
-  
+
         if (paymentKey == null || paymentKey.isEmpty) {
           throw Exception('Payment key is null');
         }
 
-        onTwoFaRequested?.call(paymentKey, 'a5c47c3c-7371-4ec7-9b64-bb5d11866cfa');
+        onTwoFaRequested?.call(
+            paymentKey, 'a5c47c3c-7371-4ec7-9b64-bb5d11866cfa');
       } else {
         onTapContinue?.call();
       }
     } on DioException catch (e) {
-      debugPrint('Error Paying Taxes: ${e.response}'); // #TODO: Handle error for paying taxes
+      debugPrint(
+          'Error Paying Taxes: ${e.response}'); // #TODO: Handle error for paying taxes
     }
   }
 
   @override
-  Future<void> confirmTwoFaTaxes(String code, String paymentKey, String accountId) async {
+  Future<void> confirmTwoFaTaxes(
+      String code, String paymentKey, String accountId) async {
     await confirm2faTaxPaymentUseCase.execute(code, paymentKey, accountId);
   }
 
@@ -210,5 +228,9 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     barcode = tax.billCode;
     status = tax.status;
     paymentDate = tax.paymentDate.toString();
+  }
+
+  Future<BankInfo?> getBankAccount() async {
+    return await getBankAccountUseCase.execute();
   }
 }
