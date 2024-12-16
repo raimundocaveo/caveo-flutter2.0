@@ -1,5 +1,5 @@
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sentry/sentry.dart';
 
 import '../../models/user_session.dart';
 import 'mobile_router.dart';
@@ -44,8 +44,8 @@ class SessionManager extends SessionManagerProtocol {
         'crm': map['crm'],
         'avatar': map['avatar'],
       });
-    } on Exception catch (exception, stack) {
-      await FirebaseCrashlytics.instance.recordError(exception, stack);
+    } on Exception catch (exception, stackTrace) {
+      await Sentry.captureException(exception, stackTrace: stackTrace);
       await _secureStorage.deleteAll();
       _user = null;
     }
