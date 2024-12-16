@@ -61,15 +61,26 @@ class _SchedulingDateViewControllerState
 
   bool _decideWhichDayToEnable(DateTime day) {
     final today = DateTime.now();
-
     final isSaturday = day.weekday == DateTime.saturday;
     final isSunday = day.weekday == DateTime.sunday;
     final isSameDay =
         day.isAtSameMomentAs(DateTime(today.year, today.month, today.day));
-    final novemberHoliday = day.isAtSameMomentAs(DateTime(2024, 11, 15)) ||
-        day.isAtSameMomentAs(DateTime(2024, 11, 20));
 
-    if (isSameDay || isSaturday || isSunday || novemberHoliday) return false;
+    final blockedDates = [
+      DateTime(2024, 11, 15),
+      DateTime(2024, 11, 20),
+      DateTime(2024, 12, 24),
+      DateTime(2024, 12, 25),
+      DateTime(2024, 12, 31),
+      DateTime(2025),
+    ];
+
+    final isBlockedDate =
+        blockedDates.any((blockedDate) => day.isAtSameMomentAs(blockedDate));
+
+    if (isSameDay || isSaturday || isSunday || isBlockedDate) {
+      return false;
+    }
 
     return true;
   }
