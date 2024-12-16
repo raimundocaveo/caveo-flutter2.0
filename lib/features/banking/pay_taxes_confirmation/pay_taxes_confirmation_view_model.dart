@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import '../../../support/extensions/double_formatter.dart';
 import '../use_cases/get_paid_payments_summary_use_case.dart';
 import 'pay_taxes_confirmation_view_controller.dart';
@@ -7,6 +5,8 @@ import 'pay_taxes_confirmation_view_controller.dart';
 class PayTaxesConfirmationViewModel extends PayTaxesConfirmationProtocol {
   bool _isLoading = false;
   num _totalPaid = 0;
+
+  @override
   late final bool isMultiple;
 
   final GetPaidPaymentsSummaryUseCase getPaidPaymentsSummaryUseCase;
@@ -30,7 +30,6 @@ class PayTaxesConfirmationViewModel extends PayTaxesConfirmationProtocol {
   @override
   Future<void> reloadData() async {
     await loadContent();
-    debugPrint('Reloaded, $isMultiple');
   }
 
   @override

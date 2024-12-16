@@ -349,7 +349,8 @@ class MobileRouter {
     BankingFactory.listTaxesRoute: (_) => BankingFactory.taxesList(),
     BankingFactory.payTaxesRoute: (_) => BankingFactory.payTaxes(),
     BankingFactory.payTaxesConfirmationRoute: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
 
       final isMultiple = args['IsMultiple'] as bool;
 
@@ -372,12 +373,31 @@ class MobileRouter {
     },
     BankingFactory.transferRequestKeyRoute: (_) =>
         BankingFactory.transferRequestKey(),
-    BankingFactory.transferRequestAmountRoute: (_) =>
-        BankingFactory.transferRequestAmount(),
-    BankingFactory.transferRequestConfirmationRoute: (_) =>
-        BankingFactory.transferRequestConfirmation(),
-    BankingFactory.transferRequestResponseRoute: (_) =>
-        BankingFactory.transferRequestResponse(),
+    BankingFactory.transferRequestAmountRoute: (context) {
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+
+      final pixKey = args['pixKey'] as String;
+      final documentNumber = args['documentNumber'] as String;
+
+      return BankingFactory.transferRequestAmount(pixKey, documentNumber);
+    },
+    BankingFactory.transferRequestConfirmationRoute: (context) {
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+
+      final amount = args['amount'] as double;
+      final documentNumber = args['documentNumber'] as String;
+      final pixKey = args['pixKey'] as String;
+
+      return BankingFactory.transferRequestConfirmation(
+          amount, pixKey, documentNumber);
+    },
+    BankingFactory.transferRequestResponseRoute: (context) {
+      final totalValue = ModalRoute.of(context)?.settings.arguments as num;
+
+      return BankingFactory.transferRequestResponse(totalValue);
+    },
     BankingFactory.statementsRoute: (_) => BankingFactory.statements(),
   };
 

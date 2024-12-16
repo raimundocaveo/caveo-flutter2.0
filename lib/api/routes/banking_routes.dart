@@ -27,14 +27,28 @@ abstract class BankingRoutesProtocol {
       Failure? failure,
       VoidCallback? onComplete});
   FutureOr<num> getTaxesTotal();
-  Future<Map<String, dynamic>> getTaxesByStatusAsync({required TaxStatus status});
+  Future<Map<String, dynamic>> getTaxesByStatusAsync(
+      {required TaxStatus status});
   Future<Map<String, dynamic>> getBankDetails();
   FutureOr<num> getPaidPaymentsSummary();
   Future<Map<String, dynamic>> getPaymentSummary();
   Future<dynamic> getStatements();
   Future<dynamic> payTaxes(int taxId);
-  Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId);
+  Future<dynamic> confirm2faTaxesPayment(
+      String code, String paymentKey, String accountId);
   Future<dynamic> getTaxesById({required String id});
+  Future<dynamic> getPixKey();
+  Future<dynamic> getPixKeyInfo(String pixKey, String documentNumber);
+  Future<dynamic> getPixKeyOptions();
+  Future<dynamic> transferPix(
+    String requestControlKey,
+    String pixTransferType,
+    String targetPixKey,
+    num transactionAmount,
+    String endToEndId,
+    String pixMessage,
+    Map<String, dynamic> tfaInfo,
+  );
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -120,16 +134,16 @@ class BankingRoutes extends BankingRoutesProtocol {
   @override
   Future<Map<String, dynamic>> getBankDetails() async {
     final endpoint = Endpoint(
-      path: '${ApiHost.bankingAccountsBaseURL}/accounts/me',
-      method: Method.get,
-      external: true
-    );
+        path: '${ApiHost.bankingAccountsBaseURL}/accounts/me',
+        method: Method.get,
+        external: true);
 
     return await _provider.requestAsync(endpoint: endpoint);
   }
 
   @override
-  Future<Map<String, dynamic>> getTaxesByStatusAsync({ required TaxStatus status }) async {
+  Future<Map<String, dynamic>> getTaxesByStatusAsync(
+      {required TaxStatus status}) async {
     final endpoint = Endpoint(
       version: 'v4',
       path: '/taxas/status',
@@ -175,40 +189,32 @@ class BankingRoutes extends BankingRoutesProtocol {
     return await _provider.requestAsync(endpoint: endpoint);
   }
 
-
   @override
   Future<dynamic> getStatements() async {
     final endpoint = Endpoint(
-      version: 'v4', 
-      path: '/banco/transactions', 
-      method: Method.get
-    );
-
-    return await _provider.requestAsync(endpoint: endpoint);
-  }
-
-   @override
-  Future<dynamic> payTaxes(int taxId) async {
-    final endpoint = Endpoint(
-      version: 'v4',
-      path: '/banco/pagamentos/tributo/$taxId/',
-      method: Method.post
-    );
+        version: 'v4', path: '/banco/transactions', method: Method.get);
 
     return await _provider.requestAsync(endpoint: endpoint);
   }
 
   @override
-  Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId) async {
+  Future<dynamic> payTaxes(int taxId) async {
     final endpoint = Endpoint(
-      version: 'v4',
-      path: '/banco/pagamentos/2fa/$paymentKey/',
-      method: Method.post,
-      data: {
-        'code': code,
-        'account_id': accountId
-      }
-    );
+        version: 'v4',
+        path: '/banco/pagamentos/tributo/$taxId/',
+        method: Method.post);
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> confirm2faTaxesPayment(
+      String code, String paymentKey, String accountId) async {
+    final endpoint = Endpoint(
+        version: 'v4',
+        path: '/banco/pagamentos/2fa/$paymentKey/',
+        method: Method.post,
+        data: {'code': code, 'account_id': accountId});
 
     return await _provider.requestAsync(endpoint: endpoint);
   }
@@ -219,6 +225,71 @@ class BankingRoutes extends BankingRoutesProtocol {
       method: Method.get,
       version: 'v3',
       path: '/tributos/$id',
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getPixKey() async {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v4',
+      path: '/banco/pix-key',
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getPixKeyInfo(String pixKey, String documentNumber) async {
+    final endpoint = Endpoint(
+        method: Method.get,
+        path:
+            '${ApiHost.bankingTransfesBaseURL}/transfers/consult_pix_key/$pixKey',
+        external: true,
+        queryParameters: {'document_number': documentNumber});
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getPixKeyOptions() async {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v4',
+      path: '/banco/pix-key/options',
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> transferPix(
+    String requestControlKey,
+    String pixTransferType,
+    String targetPixKey,
+    num transactionAmount,
+    String endToEndId,
+    String pixMessage,
+    Map<String, dynamic> tfaInfo,
+  ) async {
+    final endpoint = Endpoint(
+      method: Method.post,
+      path: '${ApiHost.bankingTransfesBaseURL}/transfers/pix_transfer',
+      external: true,
+      data: {
+        'request_control_key': requestControlKey,
+        'pix_transfer_type': pixTransferType,
+        'target_pix_key': targetPixKey,
+        'transaction_amount': transactionAmount,
+        'end_to_end_id': endToEndId,
+        'pix_message': pixMessage,
+        'tfa_info': {
+          'approver_document_number': tfaInfo['approver_document_number'],
+          'contact_type': 'email',
+        },
+      },
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

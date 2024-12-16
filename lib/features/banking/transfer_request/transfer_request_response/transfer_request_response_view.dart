@@ -15,6 +15,7 @@ abstract class TransferRequestResponseViewModelProtocol with ChangeNotifier {
   Future<void> reloadData();
   bool get isLoading;
   bool get hasPendingInvoices;
+  String get formattedTotalValue;
 }
 
 class TransferRequestResponseView extends StatelessWidget {
@@ -76,7 +77,7 @@ class TransferRequestResponseView extends StatelessWidget {
                                         text: 'Você transferiu ',
                                       ),
                                       TextSpan(
-                                        text: 'R\$ 6.950,00',
+                                        text: viewModel.formattedTotalValue,
                                         style: AppFonts.golosTextMedium(
                                             14, AppColors.greyHight),
                                       ),
