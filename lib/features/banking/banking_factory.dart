@@ -25,6 +25,7 @@ import 'transfer_request/transfer_request_key/transfer_request_key_view_controll
 import 'transfer_request/transfer_request_key/transfer_request_key_view_model.dart';
 import 'transfer_request/transfer_request_response/transfer_request_response_view_controller.dart';
 import 'transfer_request/transfer_request_response/transfer_request_response_view_model.dart';
+import 'use_cases/confirm_2fa_pix_use_case.dart';
 import 'use_cases/confirm_2fa_taxes_use_case.dart';
 import 'use_cases/get_bank_account_use_case.dart';
 import 'use_cases/get_banking_tax_by_id.dart';
@@ -180,8 +181,8 @@ class BankingFactory {
 
     final transferPixUseCase = TransferPixUseCase(routes: bankingRoutes);
 
-    final confirm2faTaxPaymentUseCase =
-        Confirm2faTaxPaymentUseCase(routes: bankingRoutes);
+    final confirm2faPixPaymentUseCase =
+        Confirm2faPixPaymentUseCase(routes: bankingRoutes);
 
     final viewModel = TransferRequestConfirmationViewModel(
         inputValue: value,
@@ -189,7 +190,7 @@ class BankingFactory {
         documentNumber: documentNumber,
         transferPixUseCase: transferPixUseCase,
         pixKey: pixKey,
-        confirm2faTaxPaymentUseCase: confirm2faTaxPaymentUseCase);
+        confirm2faPixPaymentUseCase: confirm2faPixPaymentUseCase);
 
     return TransferRequestConfirmationViewController(viewModel: viewModel);
   }

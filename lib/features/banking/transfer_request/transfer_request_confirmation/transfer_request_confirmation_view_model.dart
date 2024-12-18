@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../support/extensions/double_formatter.dart';
-import '../../use_cases/confirm_2fa_taxes_use_case.dart';
+import '../../use_cases/confirm_2fa_pix_use_case.dart';
 import '../../use_cases/get_pix_key_info_use_case.dart';
 import '../../use_cases/transfer_pix_use_case.dart';
 import 'transfer_request_confirmation_view_controller.dart';
@@ -25,7 +25,7 @@ class TransferRequestConfirmationViewModel
 
   final GetPixKeyInfoUseCase getPixKeyInfoUseCase;
   final TransferPixUseCase transferPixUseCase;
-  final Confirm2faTaxPaymentUseCase confirm2faTaxPaymentUseCase;
+  final Confirm2faPixPaymentUseCase confirm2faPixPaymentUseCase;
 
   TransferRequestConfirmationViewModel(
       {required this.inputValue,
@@ -33,7 +33,7 @@ class TransferRequestConfirmationViewModel
       required this.transferPixUseCase,
       required this.pixKey,
       required this.documentNumber,
-      required this.confirm2faTaxPaymentUseCase});
+      required this.confirm2faPixPaymentUseCase});
 
   @override
   String get inputValueFormatted => inputValue.toDouble().toMoney();
@@ -104,14 +104,16 @@ class TransferRequestConfirmationViewModel
         pixKeyInfo.endToEndId ?? '',
         'Transferência PIX',
         {
-          'approver_document_number': '49240417000110',
+          'approver_document_number': '41432357816',
           'contact_type': 'email',
         },
       );
 
+      debugPrint('Response Transfer Pix: $response');
+
       if (response.pixTransferStatus == 'pending_2fa_approval') {
         onTwoFaRequested!(
-            response.pixTransferKey!, 'a5c47c3c-7371-4ec7-9b64-bb5d11866cfa');
+            'a5c47c3c-7371-4ec7-9b64-bb5d11866cfa', response.pixTransferKey!);
       } else {
         didTapNext!();
       }
@@ -122,7 +124,8 @@ class TransferRequestConfirmationViewModel
 
   @override
   Future<void> confirmTwoFaTaxes(
-      String code, String paymentKey, String accountId) async {
-    await confirm2faTaxPaymentUseCase.execute(code, paymentKey, accountId);
+      String accountKey, String pixTransferKey, String token) async {
+    await confirm2faPixPaymentUseCase.execute(
+        accountKey, pixTransferKey, token);
   }
 }

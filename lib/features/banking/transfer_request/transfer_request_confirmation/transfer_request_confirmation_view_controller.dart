@@ -11,12 +11,12 @@ abstract class TransferRequestConfirmationProtocol
 
   void Function(num totalValue)? onTransferCompleted;
   void Function()? onTwoFaCompleted;
-  void Function(String paymentKey, String accountId)? onTwoFaRequested;
+  void Function(String accountKey, String pixTransferKey)? onTwoFaRequested;
 
   num get inputValue;
 
   Future<void> confirmTwoFaTaxes(
-      String code, String paymentKey, String accountId);
+      String accountKey, String pixTransferKey, String token);
 }
 
 class TransferRequestConfirmationViewController<
@@ -64,14 +64,16 @@ class _TransferRequestConfirmationViewControllerState
     await widget.viewModel.loadContent();
     widget.viewModel.setLoadingState(false);
 
-    widget.viewModel.onTwoFaRequested = (String paymentKey, String accountId) {
+    widget.viewModel.onTwoFaRequested =
+        (String accountKey, String pixTransferKey) {
       showOTPBottomSheet(
         title:
             'Insira o código de verificação\nde 6 dígitos enviado por E-mail',
         inputLength: 6,
         iconPath: Constants.icMessagePath,
-        onComplete: (code) async {
-          await widget.viewModel.confirmTwoFaTaxes(code, paymentKey, accountId);
+        onComplete: (token) async {
+          await widget.viewModel
+              .confirmTwoFaTaxes(accountKey, pixTransferKey, token);
 
           if (mounted) {
             Navigator.pop(context);

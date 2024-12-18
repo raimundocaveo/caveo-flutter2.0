@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-
 import '../../../api/routes/banking_routes.dart';
 
 class TransferPixResponse {
@@ -71,8 +69,6 @@ class TransferPixUseCase extends TransferPixUseCaseProtocol {
       pixMessage,
       tfaInfo,
     );
-
-    debugPrint('TransferPixResponse: $response');
 
     return TransferPixResponse.fromJson(response);
   }

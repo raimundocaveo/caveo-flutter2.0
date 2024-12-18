@@ -36,6 +36,8 @@ abstract class BankingRoutesProtocol {
   Future<dynamic> payTaxes(int taxId, String documentNumber);
   Future<dynamic> confirm2faTaxesPayment(
       String code, String paymentKey, String accountId);
+  Future<dynamic> confirm2faPixPayment(
+      String accountKey, String pixTransferKey, String token);
   Future<dynamic> getTaxesById({required String id});
   Future<dynamic> getPixKey();
   Future<dynamic> getPixKeyInfo(String pixKey, String documentNumber);
@@ -291,6 +293,23 @@ class BankingRoutes extends BankingRoutesProtocol {
           'contact_type': 'email',
         },
       },
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> confirm2faPixPayment(
+      String accountKey, String pixTransferKey, String token) async {
+    final endpoint = Endpoint(
+      method: Method.put,
+      path: '${ApiHost.bankingTransfesBaseURL}/transfers/pix_transfer/2fa',
+      external: true,
+      queryParameters: {
+        'account_key': accountKey,
+        'pix_transfer_key': pixTransferKey,
+      },
+      data: {'token': token}, // Add the token to the request body
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

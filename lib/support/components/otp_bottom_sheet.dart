@@ -73,9 +73,12 @@ class OTPBottomSheetState extends State<OTPBottomSheet> {
         await widget.onComplete(_controller.text);
       } on DioException catch (e) {
         final errorResponse = e.response?.data;
+
+        debugPrint('Error OTP: $errorResponse');
+
         final errorResponseMessage = errorResponse?['message'];
 
-        if(errorResponseMessage == 'Código inválido') {
+        if (errorResponseMessage == 'Código inválido') {
           setState(() {
             hasError = true;
             errorMessage = 'Código inválido, tente novamente';
@@ -89,12 +92,12 @@ class OTPBottomSheetState extends State<OTPBottomSheet> {
           });
         }
       }
-      
-      setState(() { isLoading = false; });
+
+      setState(() {
+        isLoading = false;
+      });
     }
   }
-
-
 
   @override
   void initState() {
@@ -124,17 +127,14 @@ class OTPBottomSheetState extends State<OTPBottomSheet> {
             mainAxisSize: MainAxisSize.min,
             children: [
               _selectIconWidget(),
-
               const SizedBox(height: 20),
-
               Text(
                 widget.title,
-                style: AppFonts.golosTextRegular(widget.titleFontSize, AppColors.darkGrey),
+                style: AppFonts.golosTextRegular(
+                    widget.titleFontSize, AppColors.darkGrey),
                 textAlign: TextAlign.center,
               ),
-
               const SizedBox(height: 24),
-
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Stack(
@@ -152,19 +152,25 @@ class OTPBottomSheetState extends State<OTPBottomSheet> {
                             counterText: '',
                             enabledBorder: OutlineInputBorder(
                               borderSide: BorderSide(
-                                color: hasError ? Colors.red : AppColors.baseGrayWithOpactity,
+                                color: hasError
+                                    ? Colors.red
+                                    : AppColors.baseGrayWithOpactity,
                                 width: 2,
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderSide: BorderSide(
-                                color: hasError ? Colors.red : AppColors.baseGrayWithOpactity,
+                                color: hasError
+                                    ? Colors.red
+                                    : AppColors.baseGrayWithOpactity,
                                 width: 2,
                               ),
                             ),
                             border: OutlineInputBorder(
                               borderSide: BorderSide(
-                                color: hasError ? Colors.red : AppColors.baseGrayWithOpactity,
+                                color: hasError
+                                    ? Colors.red
+                                    : AppColors.baseGrayWithOpactity,
                                 width: 2,
                               ),
                             ),
