@@ -24,6 +24,7 @@ import 'transfer_request/transfer_request_response/transfer_request_response_vie
 import 'transfer_request/transfer_request_response/transfer_request_response_view_model.dart';
 import 'use_cases/confirm_2fa_pix_use_case.dart';
 import 'use_cases/confirm_2fa_taxes_use_case.dart';
+import 'use_cases/create_outgoing_pix_use_case.dart';
 import 'use_cases/get_all_taxes_use_case.dart';
 import 'use_cases/get_bank_account_use_case.dart';
 import 'use_cases/get_banking_tax_by_id.dart';
@@ -153,24 +154,27 @@ class BankingFactory {
     return TransferRequestAmountViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget transferRequestConfirmation(
-      num value, String pixKey, String documentNumber) {
+  static StatefulWidget transferRequestConfirmation(num value, String pixKey, String documentNumber) {
     final bankingRoutes = BankingRoutes();
 
     final getPixKeyInfoUseCase = GetPixKeyInfoUseCase(routes: bankingRoutes);
-
     final transferPixUseCase = TransferPixUseCase(routes: bankingRoutes);
-
-    final confirm2faPixPaymentUseCase =
-        Confirm2faPixPaymentUseCase(routes: bankingRoutes);
+    final confirm2faPixPaymentUseCase = Confirm2faPixPaymentUseCase(routes: bankingRoutes);
+    final getBankAccountUseCase = GetBankAccountUseCase(routes: bankingRoutes);
+    final createOutgoingPixUseCase = CreateOutgoingPixUseCase(routes: bankingRoutes);
+    final getPixKeyUseCase = GetPixKeyUseCase(routes: bankingRoutes);
 
     final viewModel = TransferRequestConfirmationViewModel(
-        inputValue: value,
-        getPixKeyInfoUseCase: getPixKeyInfoUseCase,
-        documentNumber: documentNumber,
-        transferPixUseCase: transferPixUseCase,
-        pixKey: pixKey,
-        confirm2faPixPaymentUseCase: confirm2faPixPaymentUseCase);
+      inputValue: value,
+      getPixKeyInfoUseCase: getPixKeyInfoUseCase,
+      documentNumber: documentNumber,
+      transferPixUseCase: transferPixUseCase,
+      pixKey: pixKey,
+      confirm2faPixPaymentUseCase: confirm2faPixPaymentUseCase,
+      getBankAccountUseCase: getBankAccountUseCase,
+      createOutgoingPixUseCase: createOutgoingPixUseCase,
+      getPixKeyUseCase: getPixKeyUseCase,
+    );
 
     return TransferRequestConfirmationViewController(viewModel: viewModel);
   }

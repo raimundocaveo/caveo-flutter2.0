@@ -118,7 +118,6 @@ class TransferRequestKeyView extends StatelessWidget {
     );
   }
 
-  /// Builds the title text based on `hasPixKey`
   Widget _buildTitle() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -136,7 +135,6 @@ class TransferRequestKeyView extends StatelessWidget {
     );
   }
 
-  /// Builds the content based on `hasPixKey`
   Widget _buildContent() {
     if (viewModel.hasPixKey) {
       return _buildPixKeyBox();
@@ -145,7 +143,6 @@ class TransferRequestKeyView extends StatelessWidget {
     }
   }
 
-  /// Box showing the registered Pix key
   Widget _buildPixKeyBox() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -159,9 +156,15 @@ class TransferRequestKeyView extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              viewModel.pixKey, // The Pix key value
-              style: AppFonts.golosTextMedium(16, AppColors.baseGrey),
+            Expanded(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Text(
+                  viewModel.pixKey,
+                  style: AppFonts.golosTextMedium(16, AppColors.baseGrey),
+                  overflow: TextOverflow.visible,
+                ),
+              ),
             ),
           ],
         ),
@@ -169,7 +172,6 @@ class TransferRequestKeyView extends StatelessWidget {
     );
   }
 
-  /// Radio buttons and input field for choosing a Pix key
   Widget _buildKeyOptions() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,7 +221,6 @@ class TransferRequestKeyView extends StatelessWidget {
     );
   }
 
-  /// Floating action button
   Widget _buildFloatingButton() {
     return AnimatedBuilder(
       animation: viewModel,
@@ -252,7 +253,6 @@ class TransferRequestKeyView extends StatelessWidget {
     );
   }
 
-  /// Footer text below the main content
   Widget _buildFooterText() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),

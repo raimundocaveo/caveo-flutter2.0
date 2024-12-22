@@ -3,13 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/extensions/general_extensions.dart';
 import '../../use_cases/confirm_2fa_pix_use_case.dart';
+import '../../use_cases/create_outgoing_pix_use_case.dart';
+import '../../use_cases/get_bank_account_use_case.dart';
 import '../../use_cases/get_pix_key_info_use_case.dart';
+import '../../use_cases/get_pix_key_use_case.dart';
 import '../../use_cases/transfer_pix_use_case.dart';
 import 'transfer_request_confirmation_view_controller.dart';
 
-class TransferRequestConfirmationViewModel
-    extends TransferRequestConfirmationProtocol {
+class TransferRequestConfirmationViewModel extends TransferRequestConfirmationProtocol {
   @override
   late final num inputValue;
 
@@ -26,14 +29,21 @@ class TransferRequestConfirmationViewModel
   final GetPixKeyInfoUseCase getPixKeyInfoUseCase;
   final TransferPixUseCase transferPixUseCase;
   final Confirm2faPixPaymentUseCase confirm2faPixPaymentUseCase;
+  final GetBankAccountUseCase getBankAccountUseCase;
+  final CreateOutgoingPixUseCase createOutgoingPixUseCase;
+  final GetPixKeyUseCase getPixKeyUseCase;
 
-  TransferRequestConfirmationViewModel(
-      {required this.inputValue,
-      required this.getPixKeyInfoUseCase,
-      required this.transferPixUseCase,
-      required this.pixKey,
-      required this.documentNumber,
-      required this.confirm2faPixPaymentUseCase});
+  TransferRequestConfirmationViewModel({
+    required this.inputValue,
+    required this.getPixKeyInfoUseCase,
+    required this.transferPixUseCase,
+    required this.pixKey,
+    required this.documentNumber,
+    required this.confirm2faPixPaymentUseCase,
+    required this.getBankAccountUseCase,
+    required this.createOutgoingPixUseCase,
+    required this.getPixKeyUseCase,
+  });
 
   @override
   String get inputValueFormatted => inputValue.toDouble().toMoney();
@@ -71,16 +81,13 @@ class TransferRequestConfirmationViewModel
   @override
   Future<void> loadContent() async {
     setLoadingState(true);
-
     await fetchPixInfo();
-
     setLoadingState(false);
   }
 
   Future<void> fetchPixInfo() async {
     try {
-      final response =
-          await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
+      final response = await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
 
       _bankName = response.financialInstitution ?? '';
       _ownerName = response.ownerName ?? '';
@@ -92,40 +99,58 @@ class TransferRequestConfirmationViewModel
   Future<void> transferPix() async {
     try {
       const uuid = Uuid();
+      final pixKeyInfo = await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
+      final bankInfo = await getBankAccountUseCase.execute();
 
-      final pixKeyInfo =
-          await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
+      if(bankInfo == null) {
+        throw Exception('Bank account not found');
+      }
 
       final response = await transferPixUseCase.execute(
         uuid.v4(),
         'key',
         pixKey,
         inputValue,
-        pixKeyInfo.endToEndId ?? '',
+        pixKeyInfo.endToEndId!,
         'Transferência PIX',
         {
-          'approver_document_number': '41432357816',
+          'approver_document_number': documentNumber,
           'contact_type': 'email',
         },
       );
 
-      debugPrint('Response Transfer Pix: $response');
+      if(response.pixTransferKey == null) {
+        throw Exception('Pix transfer key not found');
+      }
 
       if (response.pixTransferStatus == 'pending_2fa_approval') {
-        onTwoFaRequested!(
-            'a5c47c3c-7371-4ec7-9b64-bb5d11866cfa', response.pixTransferKey!);
-      } else {
-        didTapNext!();
-      }
+        return onTwoFaRequested?.call(pixTransferKey: response.pixTransferKey!, accountKey: bankInfo.accountKey);
+      } 
+      
+      didTapNext?.call();
     } on DioException catch (e) {
       debugPrint('Error Transfer Pix: ${e.response}');
     }
   }
 
   @override
-  Future<void> confirmTwoFaTaxes(
-      String accountKey, String pixTransferKey, String token) async {
-    await confirm2faPixPaymentUseCase.execute(
-        accountKey, pixTransferKey, token);
+  Future<void> confirmTwoFaTransfer(String accountKey, String pixTransferKey, String token) async {
+    try {
+      await confirm2faPixPaymentUseCase.execute(accountKey, pixTransferKey, token);
+      
+      final response = await getPixKeyUseCase.execute();
+      
+      if(response.isNull() || response.key.isNull()) {
+        await createOutgoingPixUseCase.execute(pixTransferKey);
+      }     
+    } on Exception catch (e) {
+      final error = e as DioException;
+
+      final errorResponse = error.response?.data;
+      
+      final message = errorResponse != null ? errorResponse['message'] : 'Erro ao confirmar transferência PIX';
+
+      throw Exception(message);
+    }
   }
 }

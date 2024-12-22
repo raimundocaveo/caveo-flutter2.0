@@ -8,7 +8,7 @@ class PixKeyResponse {
   PixKeyResponse({this.key});
 
   factory PixKeyResponse.fromJson(Map<String, dynamic> json) {
-    return PixKeyResponse(key: json['pixKey']);
+    return PixKeyResponse(key: json['outgoing_pix_key']);
   }
 }
 

@@ -186,9 +186,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   @override
   Future<void> confirm2faCode({ required String code, required String paymentKey, required String accountId }) async {
     try {
-      final response = await confirm2faTaxPaymentUseCase.execute(code, paymentKey, accountId);
-
-      debugPrint(response.toString());
+      await confirm2faTaxPaymentUseCase.execute(code, paymentKey, accountId);
     } on Exception catch (e) {
       final error = e as DioException;
 

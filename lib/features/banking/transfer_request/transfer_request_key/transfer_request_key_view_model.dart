@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 
 import '../../../../support/extensions/general_extensions.dart';
 import '../../models/transfer_keys.dart';
@@ -61,7 +60,6 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
   @override
   bool get isValidatingKey => _isValidatingKey;
 
-  @override
   void setLoadingState(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
@@ -114,15 +112,42 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
 
   @override
   Future<void> loadContent() async {
+    setLoadingState(true);
     await fetchPixKey();
     await fetchPixKeyOptions();
+    setLoadingState(false);
   }
 
   Future<void> fetchPixKey() async {
-    final response = await getPixKeyUseCase.execute();
-    _hasPixKey = response.key.isNotNull();
-    _pixKey = response.key ?? '';
-    updateInputValue(_pixKey);
+    try {
+      final response = await getPixKeyUseCase.execute();
+
+      if(response.isNull() || response.key.isNull()) {
+        throw Exception('Pix Key is null');
+      }
+      
+      _hasPixKey = true;
+      _pixKey = response.key!;
+      _inputValue = _pixKey;
+      _isButtonDisabled = false;
+      notifyListeners();
+    } on DioException catch (e) {
+      final errorResponse = e.response?.data;
+
+      final statusCode = e.response?.statusCode;
+
+      if (statusCode == 404) {
+        _hasPixKey = false;
+        return;
+      }
+
+      if (errorResponse == null) {
+        showErrorMessage?.call('Erro ao carregar chave Pix');
+        return;
+      }
+    } on Exception {
+      showErrorMessage?.call('Erro inesperado ao carregar chave Pix');
+    }
   }
 
   Future<void> fetchPixKeyOptions() async {
@@ -135,11 +160,8 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
   Future<void> fetchPixKeyInfo(String key) async {
     try {
       final response = await getPixKeyInfoUseCase.execute(key, pixCPFOption!);
-
-      debugPrint('Pix Key Info: ${response.financialInstitution}');
-
-      // TODO: Implement this logic when the API is ready
-      if (response.isPixKeyOwner.isNull()) {
+      
+      if (response.isPixKeyOwner.isNotNull() && response.isPixKeyOwner!) {
         didTapNext?.call(key, pixCPFOption!);
         return;
       }
@@ -158,14 +180,14 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
     final error = errorResponse?['message'];
     final translationError = errorResponseMessage?['translation'];
 
-    if (errorResponseMessage == null) {
-      showErrorMessage?.call('Erro ao validar chave Pix');
+      // if error contains  == 'Validation Error'
+    if (error.toString() == 'Validation Error') {
+      showErrorMessage?.call('Chave Pix inválida, sua chave precisa ser um CPF, e-mail ou telefone');
       return;
     }
 
-    if (error == 'Validation Error') {
-      showErrorMessage?.call(
-          'Chave Pix inválida, sua chave precisa ser um CPF, e-mail ou telefone');
+    if (errorResponseMessage == null) {
+      showErrorMessage?.call('Erro ao validar chave Pix');
       return;
     }
 

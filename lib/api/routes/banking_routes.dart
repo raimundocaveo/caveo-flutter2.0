@@ -36,12 +36,11 @@ abstract class BankingRoutesProtocol {
   Future<Map<String, dynamic>> getPaymentSummary();
   Future<dynamic> getStatements();
   Future<dynamic> payTaxes(int taxId, String documentNumber);
-  Future<dynamic> confirm2faTaxesPayment(
-      String code, String paymentKey, String accountId);
-  Future<dynamic> confirm2faPixPayment(
-      String accountKey, String pixTransferKey, String token);
+  Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId);
+  Future<dynamic> confirm2faPixPayment(String accountKey, String pixTransferKey, String token);
   Future<dynamic> getTaxesById({required String id});
   Future<dynamic> getPixKey();
+  Future<void> createOutgoingPix(String key);
   Future<dynamic> getPixKeyInfo(String pixKey, String documentNumber);
   Future<dynamic> getPixKeyOptions();
   Future<dynamic> transferPix(
@@ -215,22 +214,23 @@ class BankingRoutes extends BankingRoutesProtocol {
   @override
   Future<dynamic> payTaxes(int taxId, String documentNumber) async {
     final endpoint = Endpoint(
-        version: 'v4',
-        path: '/banco/pagamentos/tributo/$taxId/',
-        method: Method.post,
-        data: {'document_number': documentNumber});
+      version: 'v4',
+      path: '/banco/pagamentos/tributo/$taxId/',
+      method: Method.post,
+      data: {'document_number': documentNumber},
+    );
 
     return await _provider.requestAsync(endpoint: endpoint);
   }
 
   @override
-  Future<dynamic> confirm2faTaxesPayment(
-      String code, String paymentKey, String accountId) async {
+  Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId) async {
     final endpoint = Endpoint(
-        version: 'v4',
-        path: '/banco/pagamentos/2fa/$paymentKey/',
-        method: Method.post,
-        data: {'code': code, 'account_id': accountId});
+      path: '${ApiHost.bankingTransfesBaseURL}/payments/collection_slip/$paymentKey/validate_token',
+      method: Method.patch,
+      external: true,
+      data: {'token': code, 'account_id': accountId},
+    );
 
     return await _provider.requestAsync(endpoint: endpoint);
   }
@@ -250,12 +250,24 @@ class BankingRoutes extends BankingRoutesProtocol {
   Future<dynamic> getPixKey() async {
     final endpoint = Endpoint(
       method: Method.get,
-      version: 'v4',
-      path: '/banco/pix-key',
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/outgoing_pix_key',
+      external: true
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
   }
+
+  @override
+  Future<dynamic> createOutgoingPix(String key) async {
+    final endpoint = Endpoint(
+      method: Method.post,
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/outgoing_pix_key',
+      external: true,
+      data: {'outgoing_pix_key': key}
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }  
 
   @override
   Future<dynamic> getPixKeyInfo(String pixKey, String documentNumber) async {
@@ -312,8 +324,7 @@ class BankingRoutes extends BankingRoutesProtocol {
   }
 
   @override
-  Future<dynamic> confirm2faPixPayment(
-      String accountKey, String pixTransferKey, String token) async {
+  Future<dynamic> confirm2faPixPayment(String accountKey, String pixTransferKey, String token) async {
     final endpoint = Endpoint(
       method: Method.put,
       path: '${ApiHost.bankingTransfesBaseURL}/transfers/pix_transfer/2fa',
@@ -322,7 +333,7 @@ class BankingRoutes extends BankingRoutesProtocol {
         'account_key': accountKey,
         'pix_transfer_key': pixTransferKey,
       },
-      data: {'token': token}, // Add the token to the request body
+      data: {'token': token},
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

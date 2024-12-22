@@ -5,26 +5,21 @@ import '../../../../support/utils/constants.dart';
 import '../../banking_factory.dart';
 import 'transfer_request_key_view.dart';
 
-abstract class TransferRequestKeyProtocol
-    extends TransferRequestKeyViewModelProtocol {
+abstract class TransferRequestKeyProtocol extends TransferRequestKeyViewModelProtocol {
   void Function(String pixKey, String documentNumber)? didTapNext;
-  void setLoadingState(bool isLoading);
   void Function(String description)? showErrorMessage;
 }
 
-class TransferRequestKeyViewController<
-    ViewModel extends TransferRequestKeyProtocol> extends StatefulWidget {
+class TransferRequestKeyViewController<ViewModel extends TransferRequestKeyProtocol> extends StatefulWidget {
   final ViewModel viewModel;
 
   const TransferRequestKeyViewController({super.key, required this.viewModel});
 
   @override
-  State<TransferRequestKeyViewController> createState() =>
-      _TransferRequestKeyViewControllerState();
+  State<TransferRequestKeyViewController> createState() => _TransferRequestKeyViewControllerState();
 }
 
-class _TransferRequestKeyViewControllerState
-    extends State<TransferRequestKeyViewController> {
+class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyViewController> {
   @override
   void initState() {
     super.initState();
@@ -58,18 +53,17 @@ class _TransferRequestKeyViewControllerState
       );
     };
 
-    widget.viewModel.setLoadingState(true);
-    await widget.viewModel.loadContent();
-    widget.viewModel.setLoadingState(false);
-
     widget.viewModel.showErrorMessage = (String description) {
       showDefaultBottomSheet(
-          title: 'Erro ao validar chave PIX',
-          iconPath: Constants.icRedClosePath,
-          message: description,
-          cancelButtonLabel: 'Fechar',
-          onTapCancelButton: Navigator.of(context).pop,
-          height: 350);
+        title: 'Erro ao validar chave PIX',
+        iconPath: Constants.icRedClosePath,
+        message: description,
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350
+      );
     };
+
+    await widget.viewModel.loadContent();
   }
 }

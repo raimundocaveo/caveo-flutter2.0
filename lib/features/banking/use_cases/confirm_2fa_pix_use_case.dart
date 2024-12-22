@@ -3,8 +3,7 @@ import 'dart:async';
 import '../../../api/routes/banking_routes.dart';
 
 abstract class Confirm2faPixPaymentUseCaseProtocol {
-  Future<dynamic> execute(
-      String accountKey, String pixTransferKey, String token);
+  Future<dynamic> execute(String accountKey, String pixTransferKey, String token);
 }
 
 class Confirm2faPixPaymentUseCase extends Confirm2faPixPaymentUseCaseProtocol {
@@ -13,8 +12,7 @@ class Confirm2faPixPaymentUseCase extends Confirm2faPixPaymentUseCaseProtocol {
   Confirm2faPixPaymentUseCase({required this.routes});
 
   @override
-  Future<dynamic> execute(
-      String accountKey, String pixTransferKey, String token) async {
+  Future<dynamic> execute(String accountKey, String pixTransferKey, String token) async {
     return await routes.confirm2faPixPayment(accountKey, pixTransferKey, token);
   }
 }
