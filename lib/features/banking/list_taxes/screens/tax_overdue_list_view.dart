@@ -30,7 +30,7 @@ class TaxOverdueListView extends StatelessWidget {
         final tax = viewModel.overdueTaxes[index];
 
         if(tax is BankingTaxes) {
-          return BankingTaxItem(tax: tax);
+          return BankingTaxItem(tax: tax, onPressed: (taxId) => viewModel.onPressTax(taxId));
         }
 
         return const SizedBox();

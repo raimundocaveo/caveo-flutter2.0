@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../models/taxes.dart';
@@ -20,8 +21,8 @@ class BankingTaxItem extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: () => onPressed?.call(tax.id),
-        splashColor: AppColors.green.withOpacity(0.1),
-        highlightColor: AppColors.green.withOpacity(0.05),
+        splashColor: _renderStatusColor().withOpacity(0.1),
+        highlightColor: _renderStatusColor().withOpacity(0.05),
         borderRadius: BorderRadius.circular(4),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 24.0),
@@ -32,7 +33,7 @@ class BankingTaxItem extends StatelessWidget {
                 height: 35,
                 margin: const EdgeInsets.only(right: 8.0),
                 decoration: BoxDecoration(
-                  color: AppColors.green,
+                  color: _renderStatusColor(),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -45,28 +46,17 @@ class BankingTaxItem extends StatelessWidget {
                       children: [
                         Text(
                           tax.category.toUpperCase(),
-                          style: AppFonts.golosTextMedium(
-                              14, AppColors.baseGrayTitle),
+                          style: AppFonts.golosTextMedium(14, AppColors.baseGrayTitle),
                         ),
                         const SizedBox(height: 4),
-                        tax.paymentDate != null &&
-                                tax.paymentDate.toString().isNotEmpty
-                            ? Text(
-                                'Pago em ${DateFormat('dd/MM/yyyy').format(tax.paymentDate!)}',
-                                style: AppFonts.golosTextRegular(
-                                  12,
-                                  AppColors.baseGreySubtitle,
-                                ),
-                              )
-                            : const SizedBox.shrink(),
+                        Text(
+                          _renderDescriptionText(),
+                          style: AppFonts.golosTextRegular(12, AppColors.baseGrayTitle),
+                        ),
                       ],
                     ),
                     const Spacer(),
-                    Text(
-                      'R\$ ${tax.value.toStringAsFixed(2)}',
-                      style: AppFonts.golosTextRegular(
-                          14, AppColors.baseGrayTitle),
-                    ),
+                    _renderRight(),
                   ],
                 ),
               ),
@@ -75,5 +65,42 @@ class BankingTaxItem extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _renderDescriptionText() {
+    switch (tax.status) {    
+      case BankingTaxStatus.paid:
+        return 'Pago em ${tax.paymentDate != null ? DateFormat('dd/MM/yyyy').format(tax.paymentDate!) : ''}';
+      case BankingTaxStatus.pending:
+        return 'Vencimento em ${DateFormat('dd/MM/yyyy').format(tax.deadline)}';
+      case BankingTaxStatus.expired:
+        return 'Vencido em ${DateFormat('dd/MM/yyyy').format(tax.deadline)}';
+      default:
+        return 'Vencimento em ${DateFormat('dd/MM/yyyy').format(tax.deadline)}';
+    }
+  }
+
+  Widget _renderRight() {
+    if (tax.status == BankingTaxStatus.expired) {
+      return const SizedBox();
+    }
+
+    return Text(
+      tax.value.toDouble().toMoney(),
+      style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle),
+    );
+  }
+
+  Color _renderStatusColor() {
+    switch (tax.status) {
+      case BankingTaxStatus.paid:
+        return AppColors.green;
+      case BankingTaxStatus.pending:
+        return AppColors.blueHight;
+      case BankingTaxStatus.expired:
+        return AppColors.red;
+      default:
+        return AppColors.green;
+    }
   }
 }

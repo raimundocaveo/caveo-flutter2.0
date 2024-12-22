@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
+import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../../support/extensions/string_formatter.dart';
 import '../models/taxes.dart';
 import '../use_cases/get_all_taxes_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
@@ -10,6 +12,8 @@ import 'list_taxes_view_controller.dart';
 
 class ListTaxexsViewModel extends ListTaxesProtocol {
   bool _isLoading = false;
+
+  DateTime _month = DateTime.now();
 
   num _totalTaxesPaid = 0.00;
 
@@ -37,6 +41,9 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   @override
   bool get isLoading => _isLoading;
+
+  @override
+  String get monthName => _month.monthName().capitalized();
 
   @override
   String get totalTaxesPaid => _totalTaxesPaid.toDouble().toMoney();
@@ -72,6 +79,21 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   void setSelectedSegment(TaxesListEnum value) {
     _selectedSegment = value;
     notifyListeners();
+  }
+
+  @override
+  void onTapSelectMonth() {
+    onTapMonthSelector?.call(_month);
+  }
+
+  @override
+  void updateMonth(DateTime month) {
+    _month = month;
+  }
+
+  @override
+  void onPressTax(int taxId) {
+    onTapTax?.call(taxId);
   }
 
   @override

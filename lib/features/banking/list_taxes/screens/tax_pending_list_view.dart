@@ -48,18 +48,72 @@ class TaxPendingListView extends StatelessWidget {
       return _renderEmptyList();
     }
 
-    return ListView.builder(
-      shrinkWrap: true,
-      itemCount: viewModel.pendingTaxes.length,
-      itemBuilder: (_, index) {
-        final tax = viewModel.pendingTaxes[index];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24), 
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              RichText(
+                text: TextSpan(
+                  text: 'Você ainda deve pagar ',
+                  style: AppFonts.golosTextRegular(16, AppColors.baseGrey),
+                  children: [
+                    TextSpan(
+                      text: viewModel.totalTaxesPending,
+                      style: AppFonts.golosTextMedium(16, AppColors.baseGrey),
+                    ),
+                    TextSpan(
+                      text: ' em impostos neste mês',
+                      style: AppFonts.golosTextRegular(16, AppColors.baseGrey),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              RichText(
+                text: TextSpan(
+                  text: 'Você já pagou ',
+                  style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+                  children: [
+                    TextSpan(
+                      text: viewModel.totalTaxesPaid,
+                      style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
+                    ),
+                    TextSpan(
+                      text: ' de ',
+                      style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+                    ),
+                    TextSpan(
+                      text: viewModel.totalTaxesPaidAndPending,
+                      style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
+                    ),
+                  ],
+                ),
+              )
+            ],
+          )
+        ),
 
-        if(tax is BankingTaxes) {
-          return BankingTaxItem(tax: tax);
-        }
+        const SizedBox(height: 24),
 
-        return const SizedBox();
-      },
+        ListView.builder(
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: viewModel.pendingTaxes.length,
+          itemBuilder: (_, index) {
+            final tax = viewModel.pendingTaxes[index];
+
+            if(tax is BankingTaxes) {
+              return BankingTaxItem(tax: tax, onPressed: (taxId) => viewModel.onPressTax(taxId));
+            }
+
+            return const SizedBox();
+          },
+        ),
+      ],
     );
   }
 

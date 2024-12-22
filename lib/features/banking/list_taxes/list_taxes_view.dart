@@ -9,6 +9,7 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../models/taxes.dart';
 import 'screens/tax_overdue_list_view.dart';
+import 'screens/tax_paid_list_view.dart';
 import 'screens/tax_pending_list_view.dart';
 
 enum TaxesListEnum {
@@ -35,11 +36,17 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   TaxesListEnum get selectedSegment;
   List<BankingTaxes?> get overdueTaxes;
   List<BankingTaxes?> get pendingTaxes;
+  List<BankingTaxes?> get paidTaxes;
   String get totalBalance;
   String get totalTaxesPaid;
+  String get totalTaxesPending;
+  String get totalTaxesPaidAndPending;
+  String get monthName;
 
   void setLoadingState(bool isLoading);
   void setSelectedSegment(TaxesListEnum value);
+  void onTapSelectMonth();
+  void onPressTax(int taxId);
   Future<void> loadData();
 }
 
@@ -50,7 +57,7 @@ class ListTaxesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
+    return ChangeNotifierProvider<ListTaxesViewModelProtocol>.value(
       value: viewModel,
       child: DefaultNewScaffold(
         title: 'Pagamento de Impostos',
@@ -63,16 +70,27 @@ class ListTaxesView extends StatelessWidget {
 
               return Consumer<ListTaxesViewModelProtocol>(
                 builder: (context, viewModel, _) {
-                  return ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
+                  return Column(
                     children: [
                       SegmentedControls(viewModel: viewModel),
-
-                      const SizedBox(height: 16),
-
-                      _renderContent(viewModel.selectedSegment),
                       
-                      _renderAction().visibility(actionVisibility(viewModel.selectedSegment)),
+                      const SizedBox(height: 16).visibility(viewModel.selectedSegment != TaxesListEnum.vencidos),
+
+                      Expanded(
+                        child: ListView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          children: [
+                            _renderContent(viewModel.selectedSegment),                     
+                          ],
+                        ),
+                      ),
+                      
+                      SafeArea(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: _renderAction(),
+                        )
+                      ).visibility(actionVisibility(viewModel.selectedSegment)),
                     ],
                   );
                 },
@@ -85,15 +103,15 @@ class ListTaxesView extends StatelessWidget {
   }
 
   Widget _renderAction() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16), 
-      child: SafeArea(
-        child: RoundedButton(
+    switch (viewModel.selectedSegment) {
+      case TaxesListEnum.vencidos:
+        return RoundedButton(
           onPressed: () {},
           label: 'Recalcular impostos',
-        ),
-      ),
-    );
+        );
+      default:
+        return const SizedBox();
+    }
   }
 
   StatelessWidget _renderContent(selectedSegment) {
@@ -103,7 +121,7 @@ class ListTaxesView extends StatelessWidget {
       case TaxesListEnum.mesAtual:
         return TaxPendingListView(viewModel: viewModel);
       case TaxesListEnum.pagos:
-        return TaxOverdueListView(viewModel: viewModel);
+        return TaxPaidListView(viewModel: viewModel);
       default:
         throw Exception('Invalid segment');
     }
@@ -121,6 +139,7 @@ class ListTaxesView extends StatelessWidget {
         throw Exception('Invalid segment');    
     }
   }
+  
 }
 
 class SegmentedControls extends StatelessWidget {
