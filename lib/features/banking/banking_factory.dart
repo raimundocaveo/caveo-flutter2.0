@@ -1,10 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../api/routes/banking_routes.dart';
-import '../../api/routes/payment_routes.dart';
-import '../../support/remote_config/remote_config_provider.dart';
 import '../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
-import '../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'list_taxes/list_taxes_view_controller.dart';
 import 'list_taxes/list_taxes_view_model.dart';
 import 'pay_taxes/pay_taxes_view_controller.dart';
@@ -27,6 +24,7 @@ import 'transfer_request/transfer_request_response/transfer_request_response_vie
 import 'transfer_request/transfer_request_response/transfer_request_response_view_model.dart';
 import 'use_cases/confirm_2fa_pix_use_case.dart';
 import 'use_cases/confirm_2fa_taxes_use_case.dart';
+import 'use_cases/get_all_taxes_use_case.dart';
 import 'use_cases/get_bank_account_use_case.dart';
 import 'use_cases/get_banking_tax_by_id.dart';
 import 'use_cases/get_paid_payments_summary_use_case.dart';
@@ -34,11 +32,8 @@ import 'use_cases/get_payment_summary_use_case.dart';
 import 'use_cases/get_pix_key_info_use_case.dart';
 import 'use_cases/get_pix_key_options_use_case.dart';
 import 'use_cases/get_pix_key_use_case.dart';
-import 'use_cases/get_provisioned_taxes_total_use_case.dart';
 import 'use_cases/get_statement_by_id_use_case.dart';
 import 'use_cases/get_statements_use_case.dart';
-import 'use_cases/get_taxes_by_status_use_case.dart';
-import 'use_cases/get_taxes_total_use_case.dart';
 import 'use_cases/pay_banking_taxes_use_case.dart';
 import 'use_cases/transfer_pix_use_case.dart';
 
@@ -57,30 +52,14 @@ class BankingFactory {
   static const String statementDetailsRoute = '/statement-details';
 
   static StatefulWidget taxesList() {
-    final paymentRoutes = PaymentRoutes();
-    final bankingRoutes = BankingRoutes();
-    final remoteConfig = RemoteConfigProvider.instance;
-    final getOverdueTaxesUseCase = GetOverdueTaxesUseCase(
-        routes: paymentRoutes, remoteConfig: remoteConfig);
-    final getCurrentMonthTaxesUseCase =
-        GetCurrentMonthTaxesByStatusUseCase(routes: bankingRoutes);
-    final getProvisionedTaxesTotalUseCase =
-        GetProvisionedTaxesTotalUseCase(routes: bankingRoutes);
-    final getPaidPaymentsSummaryUseCase =
-        GetPaidPaymentsSummaryUseCase(routes: bankingRoutes);
-    final getTaxesTotalUseCase = GetTaxesTotalUseCase(routes: bankingRoutes);
-    final getTaxesByStatusUseCase =
-        GetTaxesByStatusUseCase(routes: bankingRoutes);
-    final getBankDetailsUseCase = GetBankAccountUseCase(routes: bankingRoutes);
+    final routes = BankingRoutes();
+
+    final getTaxesUseCase = GetAllTaxesUseCase(routes: routes);
+    final getBankAccountUseCase = GetBankAccountUseCase(routes: routes);
 
     final viewModel = ListTaxexsViewModel(
-      getOverdueTaxesUseCase: getOverdueTaxesUseCase,
-      getCurrentMonthTaxesUseCase: getCurrentMonthTaxesUseCase,
-      getProvisionedTaxesTotalUseCase: getProvisionedTaxesTotalUseCase,
-      getPaidPaymentsSummaryUseCase: getPaidPaymentsSummaryUseCase,
-      getTaxesTotalUseCase: getTaxesTotalUseCase,
-      getTaxesByStatusUseCase: getTaxesByStatusUseCase,
-      getBankDetailsUseCase: getBankDetailsUseCase,
+      getTaxesUseCase: getTaxesUseCase,
+      getBankAccountUseCase: getBankAccountUseCase,
     );
 
     return ListTaxesViewController(viewModel: viewModel);

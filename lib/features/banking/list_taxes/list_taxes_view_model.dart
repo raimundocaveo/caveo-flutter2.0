@@ -1,90 +1,72 @@
-import 'dart:async';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 
-import 'package:flutter/foundation.dart';
-
-import '../../../models/tax.dart';
-import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
-import '../../../support/extensions/string_formatter.dart';
-import '../../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
-import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
 import '../models/taxes.dart';
+import '../use_cases/get_all_taxes_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
-import '../use_cases/get_paid_payments_summary_use_case.dart';
-import '../use_cases/get_provisioned_taxes_total_use_case.dart';
-import '../use_cases/get_taxes_by_status_use_case.dart';
-import '../use_cases/get_taxes_total_use_case.dart';
 import 'list_taxes_view.dart';
 import 'list_taxes_view_controller.dart';
 
 class ListTaxexsViewModel extends ListTaxesProtocol {
-  Timer? _bankDetailsPollingTimer;
+  bool _isLoading = false;
+
+  num _totalTaxesPaid = 0.00;
+
+  num _totalTaxesPending = 0.00;
+
+  num _totalTaxesPaidAndPending = 0.00;
+
+  num _totalBalance = 0.00;
 
   TaxesListEnum _selectedSegment = TaxesListEnum.mesAtual;
-  bool _isLoading = false;
-  bool _isRecalculatingTaxes = false;
-  int _totalPaidTaxesThisMonth = 0;
-  int _totalPendingTaxesThisMonth = 0;
-  DateTime _month = DateTime.now();
-  int _missingToPay = 0;
-  num _balance = 0;
 
-  List<BankingTaxes>? _overdueTaxes = [];
-  List<BankingTaxes>? _pendingTaxes = [];
-  List<BankingTaxes>? _paidTaxes = [];
+  List<BankingTaxes?> _pendingTaxes = [];
 
-  @override
-  String get monthName => _month.monthName().capitalized();
+  List<BankingTaxes?> _overdueTaxes = [];
 
-  @override
-  String get balance => _balance.toDouble().toMoney();
+  List<BankingTaxes?> _paidTaxes = [];
 
-  final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
-  final GetCurrentMonthTaxesByStatusUseCase getCurrentMonthTaxesUseCase;
-  final GetProvisionedTaxesTotalUseCase getProvisionedTaxesTotalUseCase;
-  final GetPaidPaymentsSummaryUseCase getPaidPaymentsSummaryUseCase;
-  final GetTaxesTotalUseCase getTaxesTotalUseCase;
-  final GetTaxesByStatusUseCase getTaxesByStatusUseCase;
-  final GetBankAccountUseCase getBankDetailsUseCase;
+  final GetAllTaxesUseCase getTaxesUseCase;
+  final GetBankAccountUseCase getBankAccountUseCase;
 
   ListTaxexsViewModel({
-    required this.getOverdueTaxesUseCase,
-    required this.getCurrentMonthTaxesUseCase,
-    required this.getProvisionedTaxesTotalUseCase,
-    required this.getPaidPaymentsSummaryUseCase,
-    required this.getTaxesTotalUseCase,
-    required this.getTaxesByStatusUseCase,
-    required this.getBankDetailsUseCase,
+    required this.getTaxesUseCase,
+    required this.getBankAccountUseCase,
   });
-
-  @override
-  String get totalPaidTaxesThisMonth =>
-      _totalPaidTaxesThisMonth.toDouble().toMoney();
-
-  @override
-  String get totalPendingTaxesThisMonth =>
-      _totalPendingTaxesThisMonth.toDouble().toMoney();
-
-  @override
-  String get missingToPay => _missingToPay.toDouble().toMoney();
-
-  @override
-  TaxesListEnum get selectedSegment => _selectedSegment;
 
   @override
   bool get isLoading => _isLoading;
 
   @override
-  bool get isRecalculatingTaxes => _isRecalculatingTaxes;
+  String get totalTaxesPaid => _totalTaxesPaid.toDouble().toMoney();
 
   @override
-  List<BankingTaxes>? get overdueTaxes => _overdueTaxes;
+  String get totalTaxesPending => _totalTaxesPending.toDouble().toMoney();
 
   @override
-  List<BankingTaxes>? get pendingTaxes => _pendingTaxes;
+  String get totalTaxesPaidAndPending => (_totalTaxesPaid + _totalTaxesPending).toDouble().toMoney();
 
   @override
-  List<BankingTaxes>? get paidTaxes => _paidTaxes;
+  String get totalBalance => _totalBalance.toDouble().toMoney();
+
+  @override
+  TaxesListEnum get selectedSegment => _selectedSegment;
+
+  @override
+  List<BankingTaxes?> get pendingTaxes => _pendingTaxes;
+
+  @override
+  List<BankingTaxes?> get overdueTaxes => _overdueTaxes;
+
+  @override
+  List<BankingTaxes?> get paidTaxes => _paidTaxes;
+
+  @override
+  void setLoadingState(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
 
   @override
   void setSelectedSegment(TaxesListEnum value) {
@@ -92,145 +74,49 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     notifyListeners();
   }
 
-  void setLoadingState(bool isLoading) {
-    _isLoading = isLoading;
-    notifyListeners();
-  }
-
-  void setIsRecalculatingTaxes(bool isRecalculatingTaxes) {
-    _isRecalculatingTaxes = isRecalculatingTaxes;
-    notifyListeners();
-  }
-
   @override
-  Future<void> reloadData() async {
-    await loadContent();
-  }
-
-  @override
-  Future<void> onPressRecalculatingTaxes() async {
-    setIsRecalculatingTaxes(true);
-    await Future.delayed(const Duration(seconds: 2));
-    setIsRecalculatingTaxes(false);
-  }
-
-  @override
-  void onPressPayingTaxes() {
-    onTapTaxes?.call();
-  }
-
-  @override
-  void onPressTax(int taxId) {
-    onTapTax?.call(taxId);
-  }
-
-  @override
-  void onTapSelectMonth() {
-    onTapMonthSelector?.call(_month);
-  }
-
-  @override
-  void updateMonth(DateTime month) {
-    _month = month;
-  }
-
-  @override
-  void dispose() {
-    _bankDetailsPollingTimer?.cancel();
-    super.dispose();
-  }
-
-  void startBankDetailsPolling() {
-    _bankDetailsPollingTimer?.cancel();
-    _bankDetailsPollingTimer = Timer.periodic(
-      const Duration(seconds: 20),
-      (Timer timer) async {
-        await fetchBankDetails();
-        notifyListeners();
-      },
-    );
-  }
-
-  void stopBankDetailsPolling() {
-    _bankDetailsPollingTimer?.cancel();
-    _bankDetailsPollingTimer = null;
-  }
-
-  @override
-  Future<void> loadContent() async {
-    startBankDetailsPolling();
-
+  Future<void> loadData() async {
     setLoadingState(true);
-
-    await fetchBankDetails();
-    await fetchPaidTaxes();
-    await fetchPendingTaxes();
-    await fetchOverdueTaxes();
-    await fetchMontlyPendingTaxesTotal();
-    await fetchPaidTaxesTotal();
     
-    _missingToPay = _totalPendingTaxesThisMonth - _totalPaidTaxesThisMonth;
-
-    if (_overdueTaxes?.isNotEmpty == true) {
-      setSelectedSegment(TaxesListEnum.vencidos);
-    } else {
-      setSelectedSegment(TaxesListEnum.mesAtual);
-    }
-
-    setLoadingState(false);
-  }
-
-  Future<void> fetchBankDetails() async {
     try {
-      final bankInfo = await getBankDetailsUseCase.execute();
-      _balance = bankInfo?.balance ?? 0;
-    } on Exception catch (e) {
-      debugPrint('Error Bank Info: $e'); // #TODO: Handle error for fetching balances
+      await getBalance();
+      await getTaxes();
+    } on DioException catch (e) {
+      debugPrint(e.message);      
+    } finally {
+      setLoadingState(false);
     }
   }
 
-  Future<void> fetchPaidTaxes() async {
-    try {
-      final taxes = await getTaxesByStatusUseCase.execute(status: TaxStatus.paid);
-      _paidTaxes = taxes;
-    } on Exception catch (e) {
-      debugPrint('Error Paid: $e'); // #TODO: Handle error for fetching paid taxes
-    }
+  Future<void> getBalance() async {
+    final bankInfo = await getBankAccountUseCase.execute();
+    _totalBalance = bankInfo?.balance ?? 0;
   }
 
-  Future<void> fetchPendingTaxes() async {
-    try {
-      final taxes = await getTaxesByStatusUseCase.execute(status: TaxStatus.pending);
-      _pendingTaxes = taxes;
-    } on Exception catch (e) {
-      debugPrint('Error Pending: $e'); // #TODO: Handle error for fetching pending taxes
-    }
+  Future<void> getTaxes() async {
+    final response = await getTaxesUseCase.execute();
+
+    _pendingTaxes = _filterTaxesByStatus(response, BankingTaxStatus.pending);
+    _overdueTaxes = _filterTaxesByStatus(response, BankingTaxStatus.expired);
+    _paidTaxes = _filterTaxesByStatus(response, BankingTaxStatus.paid);
+
+    _totalTaxesPaid = _paidTaxes.fold(0, (previousValue, tax) => previousValue + tax!.value);
+    _totalTaxesPending = _pendingTaxes.fold(0, (previousValue, tax) => previousValue + tax!.value);
+    _totalTaxesPaidAndPending = _totalTaxesPaid + _totalTaxesPending;
+
+    notifyListeners();
+
+    debugPrint('Taxes loaded');
+    debugPrint('Pending taxes: ${_pendingTaxes.length}');
+    debugPrint('Overdue taxes: ${_overdueTaxes.length}');
+
+    debugPrint('Total taxes paid: $_totalTaxesPaid');
+    debugPrint('Total taxes pending: $_totalTaxesPending');
+
+    debugPrint('Você já pagou $_totalTaxesPaidAndPending em impostos de R\$ $_totalTaxesPaidAndPending');
   }
 
-  Future<void> fetchOverdueTaxes() async {
-    try {
-      final taxes = await getTaxesByStatusUseCase.execute(status: TaxStatus.expired);
-      _overdueTaxes = taxes;
-    } on Exception catch (e) {
-      debugPrint('Error Overdue: $e'); // #TODO: Handle error for fetching overdue taxes
-    }
-  }
-
-  Future<void> fetchMontlyPendingTaxesTotal() async {
-    try {
-      final response = await getTaxesTotalUseCase.execute();
-      _totalPendingTaxesThisMonth = response.toInt();
-    } on Exception catch (e) {
-      debugPrint('Error Total Pending: $e'); // #TODO: Handle error for fetching pending taxes
-    }
-  }
-
-  Future<void> fetchPaidTaxesTotal() async {
-    try {
-      final response = await getPaidPaymentsSummaryUseCase.execute();
-      _totalPaidTaxesThisMonth = response.toInt();
-    } on Exception catch (e) {
-      debugPrint('Error Total Paid Monthly: $e'); // #TODO: Handle error for fetching paid taxes total
-    }
+  List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, BankingTaxStatus status) {
+    return taxes.where((tax) => tax.status == status).toList();
   }
 }

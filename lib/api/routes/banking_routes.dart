@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import '../../features/banking/models/taxes.dart';
 import '../../models/tax.dart';
 import '../../support/extensions/general_extensions.dart';
 import '../setup/api_host.dart';
@@ -28,7 +29,8 @@ abstract class BankingRoutesProtocol {
       VoidCallback? onComplete});
   FutureOr<num> getTaxesTotal();
   Future<Map<String, dynamic>> getTaxesByStatusAsync(
-      {required TaxStatus status});
+      {required BankingTaxStatus status});
+  Future<Map<String, dynamic>> getTaxes();
   Future<Map<String, dynamic>> getBankDetails();
   FutureOr<num> getPaidPaymentsSummary();
   Future<Map<String, dynamic>> getPaymentSummary();
@@ -144,15 +146,25 @@ class BankingRoutes extends BankingRoutesProtocol {
   }
 
   @override
-  Future<Map<String, dynamic>> getTaxesByStatusAsync(
-      {required TaxStatus status}) async {
+  Future<Map<String, dynamic>> getTaxesByStatusAsync({required BankingTaxStatus status}) async {
     final endpoint = Endpoint(
       version: 'v4',
       path: '/taxas/status',
       method: Method.get,
       queryParameters: {
-        'status': status.isNotNull() ? getStatusText(status) : null
+        'status': status.isNotNull() ? getBankingStatusText(status) : null
       },
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getTaxes() async {
+    final endpoint = Endpoint(
+      version: 'v4',
+      path: '/taxas',
+      method: Method.get,
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

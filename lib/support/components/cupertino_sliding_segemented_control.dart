@@ -50,19 +50,16 @@ class SegmentedControl<T> extends StatelessWidget {
                 key,
                 Container(
                   alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      DefaultTextStyle(
-                        style: TextStyle(
-                          color: groupValue == key
-                              ? activeTextColor
-                              : defaultTextColor,
-                        ),
-                        child: child,
+                  padding: const EdgeInsets.symmetric(horizontal: 15),
+                  child: Center(
+                    child: DefaultTextStyle(
+                      style: TextStyle(
+                        color: groupValue == key
+                            ? activeTextColor
+                            : defaultTextColor,
                       ),
-                    ],
+                      child: child,
+                    ),
                   ),
                 ),
               );

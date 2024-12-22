@@ -3,11 +3,10 @@
 import 'dart:async';
 
 import '../../../api/routes/banking_routes.dart';
-import '../../../models/tax.dart';
 import '../models/taxes.dart';
 
 abstract class GetTaxesByStatusUseCaseProtocol {
-  FutureOr<List<BankingTaxes>> execute({required TaxStatus status});
+  Future<List<BankingTaxes>> execute({required BankingTaxStatus status});
 }
 
 class GetTaxesByStatusUseCase extends GetTaxesByStatusUseCaseProtocol {
@@ -16,10 +15,11 @@ class GetTaxesByStatusUseCase extends GetTaxesByStatusUseCaseProtocol {
   GetTaxesByStatusUseCase({required this.routes});
 
   @override
-  FutureOr<List<BankingTaxes>> execute({required TaxStatus status}) async {
+  Future<List<BankingTaxes>> execute({required BankingTaxStatus status}) async {
     final response = await routes.getTaxesByStatusAsync(status: status);
     
     final List<dynamic> data = response['data'];
+
     return data.map((item) => BankingTaxes.fromMap(item)).toList();
   }
 }

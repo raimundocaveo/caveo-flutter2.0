@@ -1,18 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/caveo_app.dart';
-import '../../taxes/year_taxes/year_taxes_view_controller.dart';
-import '../banking_factory.dart';
 import 'list_taxes_view.dart';
 
-abstract class ListTaxesProtocol extends ListTaxesViewModelProtocol {
-  void Function()? onTapTaxes;
-  void Function(int taxId)? onTapTax;
-
-  void Function(DateTime month)? onTapMonthSelector;
-  void loadContent();
-  void updateMonth(DateTime month);
-}
+abstract class ListTaxesProtocol extends ListTaxesViewModelProtocol {}
 
 class ListTaxesViewController<ViewModel extends ListTaxesProtocol>
     extends StatefulWidget {
@@ -45,7 +36,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      widget.viewModel.loadContent();
+      widget.viewModel.loadData();
     }
   }
 
@@ -56,36 +47,14 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController>
   }
 
   @override
-  void didPopNext() {
-    widget.viewModel.loadContent();
-  }
+  void didPopNext() {}
 
   @override
   Widget build(BuildContext context) {
     return ListTaxesView(viewModel: widget.viewModel);
   }
 
-  void _bind() {
-    widget.viewModel.onTapTaxes = () {
-      Navigator.pushNamed(context, BankingFactory.payTaxesRoute);
-    };
-
-    widget.viewModel.onTapTax = (int taxId) {
-      Navigator.pushNamed(
-        context,
-        BankingFactory.taxDetailRoute,
-        arguments: {'taxId': taxId.toString()},
-      );
-    };
-
-    widget.viewModel.loadContent();
-
-    widget.viewModel.onTapMonthSelector = (DateTime month) {
-      Navigator.pushNamed(context, YearTaxesViewController.route,
-              arguments: month)
-          .then((month) {
-        if (month != null) widget.viewModel.updateMonth(month as DateTime);
-      });
-    };
+  Future<void> _bind() async {
+    await widget.viewModel.loadData();
   }
 }
