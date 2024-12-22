@@ -4,9 +4,9 @@ import '../components/calendar/calendar_view_model.dart';
 import '../components/calendar_bottom_sheet.dart';
 import '../components/chart_filter.dart';
 import '../components/default_bottom_sheet.dart';
+import '../components/otp_bottom_sheet.dart';
 import '../styles/app_colors.dart';
 import '../utils/localize.dart';
-import '../components/otp_bottom_sheet.dart';
 
 extension StateBottomSheetExtension on State {
   void showDefaultBottomSheet({
@@ -113,9 +113,11 @@ extension StateBottomSheetExtension on State {
     String? confirmButtonLabel,
     String? cancelButtonLabel,
     bool hasDeleteButton = false,
+    bool hasResendButton = false,
     required String title,
     void Function()? onTapConfirmButton,
     void Function()? onTapCancelButton,
+    Future<void> Function()? onTapResendButton,
     required int inputLength,
     required Future<void> Function(String code) onComplete,
   }) {
@@ -139,9 +141,11 @@ extension StateBottomSheetExtension on State {
           buttonFontSize: buttonFontSize,
           titleFontSize: titleFontSize,
           hasDeleteButton: hasDeleteButton,
+          hasResendButton: hasResendButton,
           cancelButtonLabel: cancelButtonLabel,
           confirmButtonLabel: confirmButtonLabel ?? Localize.instance.l10n.confirmInputTitle,
           onTapCancelButton: onTapCancelButton,
+          onTapResendButton: onTapResendButton,
           actionSpacingTop: actionSpacingTop,
           actionSpacingBottom: actionSpacingBottom,
           svgHeight: svgHeight,

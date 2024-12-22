@@ -6,6 +6,7 @@ class BankInfo {
   final String accountStatus;
   final DateTime createdAt;
   final String ownerDocumentNumber;
+  final String accountKey;
 
   BankInfo({
     required this.accountBranch,
@@ -15,6 +16,7 @@ class BankInfo {
     required this.accountStatus,
     required this.createdAt,
     required this.ownerDocumentNumber,
+    required this.accountKey,
   });
 
   factory BankInfo.fromMap(Map<String, dynamic> map) {
@@ -28,6 +30,7 @@ class BankInfo {
           ? DateTime.parse(map['created_at'])
           : DateTime.now(),
       ownerDocumentNumber: map['owner_document_number'] ?? '',
+      accountKey: map['account_key'] ?? '',
     );
   }
 }

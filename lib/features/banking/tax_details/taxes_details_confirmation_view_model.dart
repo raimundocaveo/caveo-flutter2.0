@@ -1,200 +1,165 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 
 import '../../../models/tax.dart';
 import '../../../support/extensions/double_formatter.dart';
-import '../../../support/styles/app_colors.dart';
-import '../models/bank_info.dart';
+import '../../../support/extensions/string_formatter.dart';
 import '../use_cases/confirm_2fa_taxes_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_banking_tax_by_id.dart';
 import '../use_cases/pay_banking_taxes_use_case.dart';
+import '../use_cases/reissue_taxes_use_case.dart';
 import 'taxes_details_confirmation_view_controller.dart';
 
 class TaxDetailViewModel extends TaxDetailProtocol {
   late final String _taxId;
 
-  GetTaxesByIdUseCase getTaxesByIdUseCase;
-  PayBankingTaxesUseCase payBankingTaxesUseCase;
-  Confirm2faTaxPaymentUseCase confirm2faTaxPaymentUseCase;
-  GetBankAccountUseCase getBankAccountUseCase;
-
   bool _isLoading = false;
-  bool _isConfirmingPayment = false;
+
+  bool _isRecalculatingTaxes = false;
+
+  bool _isPayingTax = false;
+
+  num _amount = 0.00;
+
+  String _issuer = '';
+
+  DateTime? _dueDate = DateTime.now();
+
+  String _barcode = '';
+
+  DateTime? _paymentDate = DateTime.now();
+
+  TaxStatus _status = TaxStatus.waiting;
 
   @override
   bool get isLoading => _isLoading;
 
   @override
-  bool get isConfirmingPayment => _isConfirmingPayment;
+  bool get isRecalculatingTaxes => _isRecalculatingTaxes;
 
   @override
-  String amount = 'R\$ 00,00';
+  bool get isPayingTax => _isPayingTax;
 
   @override
-  String issuer = '';
+  String get amount => _amount.toDouble().toMoney();
 
   @override
-  String dueDate = '';
+  String get issuer => _issuer;
 
   @override
-  String barcode = '';
+  String get dueDate => DateFormat('dd/MM/yyyy').format(_dueDate ?? DateTime.now());
 
   @override
-  String paymentDate = '';
+  String get barcode => _barcode;
 
   @override
-  TaxStatus status = TaxStatus.waiting;
-
-  TaxDetailViewModel(
-      this._taxId,
-      this.getTaxesByIdUseCase,
-      this.payBankingTaxesUseCase,
-      this.confirm2faTaxPaymentUseCase,
-      this.getBankAccountUseCase);
+  String get paymentDate => DateFormat('dd/MM/yyyy').format(_paymentDate ?? DateTime.now());
 
   @override
+  bool get isBillcodeVisible => barcode.isNotEmpty && status == TaxStatus.pending;
+
+  @override
+  bool get isPaymentDateAvailable => paymentDate.isNotEmpty && status == TaxStatus.paid;
+
+  @override
+  TaxStatus get status => _status;
+
+  final GetTaxesByIdUseCase getTaxesByIdUseCase;
+  final ReissueTaxesUseCase reissueTaxesUseCase;
+  final PayBankingTaxesUseCase payBankingTaxesUseCase;
+  final GetBankAccountUseCase getBankAccountUseCase;
+  final Confirm2faTaxPaymentUseCase confirm2faTaxPaymentUseCase;
+
+  TaxDetailViewModel({ 
+    required String taxId,
+    required this.getTaxesByIdUseCase,
+    required this.reissueTaxesUseCase,
+    required this.payBankingTaxesUseCase,
+    required this.getBankAccountUseCase,
+    required this.confirm2faTaxPaymentUseCase
+  }) {
+    _taxId = taxId;
+  }
+
   void setLoadingState(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
   }
 
-  void setConfirmingPaymentState(bool isConfirmingPayment) {
-    _isConfirmingPayment = isConfirmingPayment;
+  void setRecalculatingTaxesLoadingState(bool isRecalculatingTaxes) {
+    _isRecalculatingTaxes = isRecalculatingTaxes;
+    notifyListeners();
+  }
+
+  void setPayingTaxLoadingState(bool isPayingTax) {
+    _isPayingTax = isPayingTax;
     notifyListeners();
   }
 
   @override
-  void onTapNext() {}
-
-  @override
-  void copyBarcodeToClipboard() {}
-
-  @override
-  Future<void> loadContent() async {
-    await getTaxesById(_taxId);
-  }
-
-  @override
-  bool shouldDisplayAction() {
-    return status == TaxStatus.expired || status == TaxStatus.pending;
-  }
-
-  @override
-  bool shouldDisplayBarcode() {
-    return status == TaxStatus.pending;
-  }
-
-  @override
-  Future<void> actionByStatus() async {
-    setConfirmingPaymentState(true);
-
-    switch (status) {
-      case TaxStatus.expired:
-        debugPrint('Expired');
-        break;
-      case TaxStatus.pending:
-        await payTaxes(int.parse(_taxId));
-        break;
-      default:
-        break;
-    }
-
-    setConfirmingPaymentState(false);
-  }
-
-  @override
-  String actionTextByStatus() {
-    var actionButtonText = '';
-
-    switch (status) {
-      case TaxStatus.expired:
-        actionButtonText = 'Recalcular Imposto';
-        break;
-      case TaxStatus.pending:
-        actionButtonText = 'Pagar com Saldo da Conta';
-        break;
-      default:
-        break;
-    }
-
-    return actionButtonText;
-  }
-
-  @override
-  String badgeStatus() {
-    var badgeText = '';
-
-    switch (status) {
-      case TaxStatus.expired:
-        badgeText = 'Vencido';
-        break;
-      case TaxStatus.pending:
-        badgeText = 'Pendente';
-        break;
-      case TaxStatus.paid:
-        badgeText = 'Pago';
-        break;
-      default:
-        break;
-    }
-
-    return badgeText;
-  }
-
-  @override
-  Color badgeColor() {
-    var badgeColor = AppColors.baseGrayWithOpactity;
-
-    switch (status) {
-      case TaxStatus.expired:
-        badgeColor = AppColors.red.withAlpha(30);
-        break;
-      case TaxStatus.pending:
-        badgeColor = AppColors.orange.withAlpha(5);
-        break;
-      case TaxStatus.paid:
-        badgeColor = AppColors.green.withAlpha(30);
-        break;
-      default:
-        break;
-    }
-
-    return badgeColor;
-  }
-
-  @override
-  Color badgeTextColor() {
-    var badgeTextColor = AppColors.baseGrayWithOpactity;
-
-    switch (status) {
-      case TaxStatus.expired:
-        badgeTextColor = AppColors.red;
-        break;
-      case TaxStatus.pending:
-        badgeTextColor = AppColors.orange;
-        break;
-      case TaxStatus.paid:
-        badgeTextColor = AppColors.green;
-        break;
-      default:
-        break;
-    }
-
-    return badgeTextColor;
-  }
-
-  Future<void> payTaxes(int taxId) async {
+  Future<void> loadData() async {
+    setLoadingState(true);
+    
     try {
-      final bankInfo = await getBankAccount();
+      await getTaxDetails();
+      setLoadingState(false);
+    } on Exception {
+      onFailToLoadData?.call();
+    }
+  }
+  
+  Future<void> getTaxDetails() async {
+    final response = await getTaxesByIdUseCase.execute(_taxId);
+    
+    _amount = response.value;
+    _issuer = response.issuer;
+    _dueDate = response.paymentDeadline;
+    _barcode = response.billCode;
+    _paymentDate = response.paymentDate;
+    _status = response.status;
+  }
 
-      if (bankInfo == null) {
-        throw Exception('Bank info is null');
+  @override
+  Future<void> copyBarcodeToClipboard() async {
+    try {
+      await Clipboard.setData(ClipboardData(text: barcode));
+      onTapCopyToClipboard?.call();
+    } on Exception {
+      onFailToTapCopyToClipboard?.call();
+    }
+  }
+
+  @override
+  Future<void> recalculateTax() async {
+    setRecalculatingTaxesLoadingState(true);
+
+    try {
+      await reissueTaxesUseCase.execute(taxesIds: [_taxId.toInteger()]);
+    } on DioException catch (e) {
+      debugPrint(e.message);
+    } on Exception catch (e) {
+      debugPrint(e.toString());
+    } finally {
+      setRecalculatingTaxesLoadingState(false);
+    }
+  }
+
+  @override
+  Future<void> payTax() async {
+    setPayingTaxLoadingState(true);
+
+    try {
+      final bankAccountInfo = await getBankAccountUseCase.execute();
+
+      if(bankAccountInfo == null) {
+        throw Exception('Bank account not found');
       }
 
-      final response = await payBankingTaxesUseCase.execute(
-          taxId, bankInfo.ownerDocumentNumber);
-
+      final response = await payBankingTaxesUseCase.execute(_taxId.toInteger(), bankAccountInfo.ownerDocumentNumber);
+      
       if (response.paymentStatus == 'pending_2fa_approval') {
         final paymentKey = response.paymentKey;
 
@@ -202,35 +167,36 @@ class TaxDetailViewModel extends TaxDetailProtocol {
           throw Exception('Payment key is null');
         }
 
-        onTwoFaRequested?.call(
-            paymentKey, 'a5c47c3c-7371-4ec7-9b64-bb5d11866cfa');
-      } else {
-        onTapContinue?.call();
+        onTwoFaRequested?.call(paymentKey: paymentKey, accountId: bankAccountInfo.accountKey);
       }
     } on DioException catch (e) {
-      debugPrint(
-          'Error Paying Taxes: ${e.response}'); // #TODO: Handle error for paying taxes
+      debugPrint(e.message);
+    } on Exception catch (e) {
+      debugPrint(e.toString());
+    } finally {
+      setPayingTaxLoadingState(false);
     }
   }
 
   @override
-  Future<void> confirmTwoFaTaxes(
-      String code, String paymentKey, String accountId) async {
-    await confirm2faTaxPaymentUseCase.execute(code, paymentKey, accountId);
+  Future<void> resendCode() async {
+    await Future.delayed(const Duration(seconds: 3));
   }
 
-  Future<void> getTaxesById(String id) async {
-    final tax = await getTaxesByIdUseCase.execute(id);
+  @override
+  Future<void> confirm2faCode({ required String code, required String paymentKey, required String accountId }) async {
+    try {
+      final response = await confirm2faTaxPaymentUseCase.execute(code, paymentKey, accountId);
 
-    amount = tax.value.toMoney();
-    issuer = tax.issuer;
-    dueDate = tax.deadline;
-    barcode = tax.billCode;
-    status = tax.status;
-    paymentDate = tax.paymentDate.toString();
-  }
+      debugPrint(response.toString());
+    } on Exception catch (e) {
+      final error = e as DioException;
 
-  Future<BankInfo?> getBankAccount() async {
-    return await getBankAccountUseCase.execute();
+      final errorResponse = error.response?.data;
+
+      final message = errorResponse != null ? errorResponse['message'] : 'Erro ao confirmar pagamento';
+
+      throw Exception(message);
+    }
   }
 }

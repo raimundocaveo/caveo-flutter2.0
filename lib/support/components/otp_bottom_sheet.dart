@@ -1,6 +1,7 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
+import '../../shared/components/rounded_button.dart';
+import '../extensions/widget_extension.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
@@ -14,6 +15,8 @@ class OTPBottomSheet extends StatefulWidget {
   final double? svgHeight;
   final String? iconPath;
   final bool hasDeleteButton;
+  final bool hasResendButton;
+  final bool isResending;
   final String? confirmButtonLabel;
   final String? cancelButtonLabel;
   final double buttonFontSize;
@@ -22,6 +25,7 @@ class OTPBottomSheet extends StatefulWidget {
   final double actionSpacingBottom;
   final Future<void> Function(String code) onComplete;
   final void Function()? onTapCancelButton;
+  final Future<void> Function()? onTapResendButton;
 
   const OTPBottomSheet({
     super.key,
@@ -34,11 +38,14 @@ class OTPBottomSheet extends StatefulWidget {
     this.confirmButtonLabel,
     this.cancelButtonLabel,
     this.hasDeleteButton = false,
+    this.hasResendButton = false,
+    this.isResending = false,
     required this.buttonFontSize,
     required this.titleFontSize,
     required this.actionSpacingTop,
     required this.actionSpacingBottom,
     this.onTapCancelButton,
+    this.onTapResendButton,
   });
 
   @override
@@ -49,6 +56,7 @@ class OTPBottomSheetState extends State<OTPBottomSheet> {
   final TextEditingController _controller = TextEditingController();
   bool isLoading = false;
   bool hasError = false;
+  bool isResendLoading = false;
 
   String? errorMessage;
 
@@ -57,7 +65,7 @@ class OTPBottomSheetState extends State<OTPBottomSheet> {
       if (hasError) {
         setState(() {
           hasError = false;
-          errorMessage = null; // Remove the error message when typing
+          errorMessage = null;
         });
       }
     }
@@ -71,14 +79,10 @@ class OTPBottomSheetState extends State<OTPBottomSheet> {
 
       try {
         await widget.onComplete(_controller.text);
-      } on DioException catch (e) {
-        final errorResponse = e.response?.data;
+      } on Exception catch (e) {
+        final errorResponseMessage = e.toString();
 
-        debugPrint('Error OTP: $errorResponse');
-
-        final errorResponseMessage = errorResponse?['message'];
-
-        if (errorResponseMessage == 'Código inválido') {
+        if (errorResponseMessage == 'Exception: Código inválido') {
           setState(() {
             hasError = true;
             errorMessage = 'Código inválido, tente novamente';
@@ -96,6 +100,22 @@ class OTPBottomSheetState extends State<OTPBottomSheet> {
       setState(() {
         isLoading = false;
       });
+    }
+  }
+
+  Future<void> _handleResend() async {
+    if (widget.onTapResendButton != null) {
+      setState(() {
+        isResendLoading = true;
+      });
+
+      try {
+        await widget.onTapResendButton?.call();
+      } finally {
+        setState(() {
+          isResendLoading = false;
+        });
+      }
     }
   }
 
@@ -119,89 +139,110 @@ class OTPBottomSheetState extends State<OTPBottomSheet> {
         topLeft: Radius.circular(16),
         topRight: Radius.circular(16),
       ),
-      child: SingleChildScrollView(
-        child: Container(
-          height: widget.height,
-          color: ApplicationColors.lightGrey03,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _selectIconWidget(),
-              const SizedBox(height: 20),
-              Text(
-                widget.title,
-                style: AppFonts.golosTextRegular(
-                    widget.titleFontSize, AppColors.darkGrey),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 24),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Stack(
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        TextField(
-                          controller: _controller,
-                          keyboardType: TextInputType.number,
-                          maxLength: widget.inputLength,
-                          textAlign: TextAlign.center,
-                          decoration: InputDecoration(
-                            hintText: '',
-                            counterText: '',
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: hasError
-                                    ? Colors.red
-                                    : AppColors.baseGrayWithOpactity,
-                                width: 2,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: hasError
-                                    ? Colors.red
-                                    : AppColors.baseGrayWithOpactity,
-                                width: 2,
-                              ),
-                            ),
-                            border: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: hasError
-                                    ? Colors.red
-                                    : AppColors.baseGrayWithOpactity,
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                        ),
-                        if (hasError && errorMessage != null) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            errorMessage!,
-                            style: const TextStyle(
-                              color: Colors.red,
-                              fontSize: 14,
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ],
-                    ),
-                    if (isLoading)
-                      Positioned.fill(
-                        child: Container(
-                          color: Colors.white.withOpacity(0.7),
-                          child: const Center(
-                            child: CircularProgressIndicator(),
-                          ),
-                        ),
-                      ),
-                  ],
+      child: SafeArea(
+        child: SingleChildScrollView(
+          child: Container(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+            ),
+            color: ApplicationColors.lightGrey03,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _selectIconWidget(),
+                const SizedBox(height: 20),
+                Text(
+                  widget.title,
+                  style: AppFonts.golosTextRegular(
+                      widget.titleFontSize, AppColors.darkGrey),
+                  textAlign: TextAlign.center,
                 ),
-              ),
-            ],
+                const SizedBox(height: 24),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Stack(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SizedBox(
+                            height: 48,
+                            child: TextField(
+                              controller: _controller,
+                              keyboardType: TextInputType.number,
+                              maxLength: widget.inputLength,
+                              textAlign: TextAlign.center,
+                              decoration: InputDecoration(
+                                hintText: '',
+                                counterText: '',
+                                contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: hasError
+                                        ? Colors.red
+                                        : AppColors.baseGrayWithOpactity,
+                                    width: 2,
+                                  ),
+                                  borderRadius: BorderRadius.circular(100),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: hasError
+                                        ? Colors.red
+                                        : AppColors.baseGrayWithOpactity,
+                                    width: 2,
+                                  ),
+                                  borderRadius: BorderRadius.circular(100),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(100),
+                                  borderSide: BorderSide(
+                                    color: hasError
+                                        ? Colors.red
+                                        : AppColors.baseGrayWithOpactity,
+                                    width: 2,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          if (hasError && errorMessage != null) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              errorMessage!,
+                              style: const TextStyle(
+                                color: Colors.red,
+                                fontSize: 14,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ],
+                      ),
+                      if (isLoading)
+                        Positioned.fill(
+                          child: Container(
+                            color: Colors.white.withOpacity(0.7),
+                            child: const Center(
+                              child: CircularProgressIndicator(),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: RoundedButton(
+                    label: 'Reenviar código',
+                    onPressed: isResendLoading ? null : _handleResend,
+                    loading: isResendLoading,
+                    disabled: isResendLoading,
+                  ).visibility(widget.hasResendButton),
+                ),
+              ],
+            ),
           ),
         ),
       ),

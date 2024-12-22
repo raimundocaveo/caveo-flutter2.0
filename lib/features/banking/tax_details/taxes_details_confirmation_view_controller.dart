@@ -1,65 +1,37 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
-import '../../../shared/caveo_app.dart';
+import '../../../shared/components/toast.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
-import '../banking_factory.dart';
 import 'taxes_details_confirmation_view.dart';
 
 abstract class TaxDetailProtocol extends TaxDetailViewModelProtocol {
-  void Function()? onTapContinue;
-  void Function()? onTwoFaCompleted;
-  void Function(String paymentKey, String accountId)? onTwoFaRequested;
-  void Function()? onPaymentCompleted;
-
-  void setLoadingState(bool isLoading);
-
-  Future<void> confirmTwoFaTaxes(String code, String paymentKey, String accountId);
+  void Function()? onTapCopyToClipboard;
+  void Function()? onFailToTapCopyToClipboard;
+  void Function()? onFailToLoadData;
+  void Function({ required String paymentKey, required String accountId })? onTwoFaRequested;
+  void Function()? onPaymentSuccessful;
 }
 
-class TaxDetailViewController<ViewModel extends TaxDetailProtocol>
-    extends StatefulWidget {
+class TaxDetailViewController<ViewModel extends TaxDetailProtocol> extends StatefulWidget {
   final ViewModel viewModel;
 
   const TaxDetailViewController({super.key, required this.viewModel});
 
   @override
-  State<TaxDetailViewController> createState() =>
-      _TaxDetailViewControllerState();
+  State<TaxDetailViewController> createState() => _TaxDetailViewControllerState();
 }
 
-class _TaxDetailViewControllerState extends State<TaxDetailViewController>
-    with WidgetsBindingObserver, RouteAware {
+class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
     _bind();
   }
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    routeObserver.unsubscribe(this);
     super.dispose();
-  }
-
-  @override
-  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
-    if (state == AppLifecycleState.resumed) {
-      await widget.viewModel.loadContent();
-    }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    routeObserver.subscribe(this, ModalRoute.of(context)!);
-  }
-
-  @override
-  void didPopNext() {
-    widget.viewModel.loadContent();
   }
 
   @override
@@ -67,55 +39,59 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController>
     return TaxDetailView(viewModel: widget.viewModel);
   }
 
-  Future<void> _bind() async {
-    widget.viewModel.onTapContinue = () {
-      Navigator.popUntil(
-        context,
-        ModalRoute.withName(BankingFactory.listTaxesRoute),
+  void _bind() {
+    widget.viewModel.loadData();
+
+    widget.viewModel.onTapCopyToClipboard = () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts.successMessage(message: 'Código de barras copiado com sucesso!'),
       );
     };
 
-    widget.viewModel.onPaymentCompleted = () {
-      // navigate till sucess
-      Navigator.pushNamed(
-        context,
-        BankingFactory.payTaxesConfirmationRoute,
-        arguments: {
-          'IsMultiple': false,
-        },
+    widget.viewModel.onFailToTapCopyToClipboard = () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        ToastAlerts.failureMessage(message: 'Falha ao copiar o código de barras!'),
       );
     };
 
-    widget.viewModel.onTwoFaRequested = (String paymentKey, String accountId) {
+    widget.viewModel.onFailToLoadData = () {
+      showDefaultBottomSheet(
+        title: 'Erro ao carregar dados',
+        iconPath: Constants.icRedClosePath,
+        message: 'Ocorreu um erro ao carregar os dados do imposto. Por favor, tente novamente.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
+      );
+    };
+
+    widget.viewModel.onPaymentSuccessful = () {
+      showDefaultBottomSheet(
+        title: 'Pagamento efetuado com sucesso',
+        iconPath: Constants.icSuccessInvoicingPath,
+        message: 'O pagamento do imposto foi efetuado com sucesso!',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+      );
+    };
+
+    widget.viewModel.onTwoFaRequested = ({ required String paymentKey, required String accountId }) {
       showOTPBottomSheet(
-        title: 'Insira o código de verificação\nde 6 dígitos enviado por E-mail',
+        title: 'Digite o código enviado por email para aprovar sua movimentação',
         inputLength: 6,
         iconPath: Constants.icMessagePath,
+        hasResendButton: true,
+        height: 410,
+        onTapResendButton: widget.viewModel.resendCode,
         onComplete: (code) async {
-          await widget.viewModel.confirmTwoFaTaxes(code, paymentKey, accountId);
-          
+          await widget.viewModel.confirm2faCode(code: code, paymentKey: paymentKey, accountId: accountId);
+
           if(mounted) {
             Navigator.pop(context);
-            widget.viewModel.onTwoFaCompleted?.call();
+            widget.viewModel.onPaymentSuccessful?.call();       
           }
         },
       );
     };
-
-    widget.viewModel.onTwoFaCompleted = () {
-      showDefaultBottomSheet(
-        title: 'Pagamento efetuado com sucesso',
-        message: 'O pagamento foi efetuado com sucesso',
-        iconPath: Constants.icSuccessInvoicingPath,
-        confirmButtonLabel: 'Continuar',
-        onTapConfirmButton: () => widget.viewModel.onPaymentCompleted?.call(),
-        actionSpacingTop: 16,
-        actionSpacingBottom: 16,
-      );
-    };
-
-    widget.viewModel.setLoadingState(true);
-    await widget.viewModel.loadContent();
-    widget.viewModel.setLoadingState(false);
   }
 }

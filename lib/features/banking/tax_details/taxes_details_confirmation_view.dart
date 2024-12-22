@@ -14,24 +14,24 @@ import '../../../support/utils/svg_viewer.dart';
 
 abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   bool get isLoading;
-  bool get isConfirmingPayment;
+  bool get isRecalculatingTaxes;
+  bool get isPayingTax;
+  bool get isBillcodeVisible;
+  bool get isPaymentDateAvailable;
+
   String get amount;
   String get issuer;
   String get dueDate;
   String get barcode;
-  String? get paymentDate;
+  String get paymentDate;
   TaxStatus get status;
-  Color badgeColor();
-  Color badgeTextColor();
 
-  Future<void> loadContent();
-  void onTapNext();
+  Future<void> loadData();
   void copyBarcodeToClipboard();
-  bool shouldDisplayAction();
-  bool shouldDisplayBarcode();
-  void actionByStatus();
-  String actionTextByStatus();
-  String badgeStatus();
+  void recalculateTax();
+  void payTax();
+  Future<void> resendCode();
+  Future<void> confirm2faCode({ required String code, required String paymentKey, required String accountId });
 }
 
 class TaxDetailView extends StatelessWidget {
@@ -46,7 +46,7 @@ class TaxDetailView extends StatelessWidget {
       child: DefaultNewScaffold(
         title: 'Detalhes Do Impostos',
         body: RefreshIndicator(
-          onRefresh: () => viewModel.loadContent(),
+          onRefresh: () => viewModel.loadData(),
           child: LayoutBuilder(
             builder: (_, constraints) {
               return AnimatedBuilder(
@@ -59,73 +59,42 @@ class TaxDetailView extends StatelessWidget {
                       return Stack(
                         children: [
                           ListView(
-                            padding:
-                                const EdgeInsets.only(bottom: 80.0, top: 22.0),
+                            padding: const EdgeInsets.only(bottom: 80.0, top: 22.0),
                             children: [
-                              _buildDetailRow(
-                                icon: Constants.icBankMoneyPath,
-                                label: 'Valor',
-                                value: viewModel.amount,
+                              _renderRow(
+                                title: 'Valor', 
+                                value: viewModel.amount, 
+                                icon: Constants.icBankMoneyPath
                               ),
-                              const Divider(
-                                height: 32.0,
-                                thickness: 1.0,
-                                color: AppColors.baseGrayWithOpactity,
+                              _renderRow(
+                                title: 'Emissor', 
+                                value: viewModel.issuer, 
+                                icon: Constants.icBankOutline
                               ),
-                              _buildDetailRow(
-                                icon: Constants.icBankOutline,
-                                label: 'Emissor',
-                                value: viewModel.issuer,
+                              _renderRow(
+                                title: 'Vencimento',
+                                value: viewModel.dueDate, 
+                                icon: Constants.icCalendarPath
                               ),
-                              const Divider(
-                                height: 32.0,
-                                thickness: 1.0,
-                                color: AppColors.baseGrayWithOpactity,
+                              _renderStatus(
+                                title: 'Pagamento', 
+                                status: viewModel.status, 
+                                value: badgeStatus(),
+                                icon: Constants.icPaperMoneyPath, 
                               ),
-                              _buildDetailRow(
-                                icon: Constants.icCalendarPath,
-                                label: 'Vencimento',
-                                value: viewModel.dueDate,
-                              ),
-                              const Divider(
-                                height: 32.0,
-                                thickness: 1.0,
-                                color: AppColors.baseGrayWithOpactity,
-                              ),
-                              _buildStatusRow(
-                                icon: Constants.icPaperMoneyPath,
-                                label: 'Pagamento',
-                                value: viewModel.dueDate,
-                              ),
-                              if (viewModel.status == TaxStatus.paid) ...[
-                                const Divider(
-                                  height: 32.0,
-                                  thickness: 1.0,
-                                  color: AppColors.baseGrayWithOpactity,
-                                ).visibility(viewModel.paymentDate != 'null'),
-                                _buildDetailRow(
-                                        icon: Constants.icCalendarPath,
-                                        label: 'Pago em',
-                                        value: viewModel.paymentDate!)
-                                    .visibility(viewModel.paymentDate != 'null')
-                              ],
-                              const Divider(
-                                height: 32.0,
-                              ),
-                              _buildBarcodeRow(viewModel)
-                                  .visibility(viewModel.shouldDisplayBarcode()),
+                              _renderRow(
+                                title: 'Data de Pagamento',
+                                value: viewModel.paymentDate,
+                                icon: Constants.icCalendarPath
+                              ).visibility(viewModel.isPaymentDateAvailable),
+                              _renderBillcodeRow().visibility(viewModel.isBillcodeVisible),
                             ],
                           ),
                           Positioned(
                             bottom: 32.0,
                             left: 16.0,
                             right: 16.0,
-                            child: RoundedButton(
-                              onPressed: viewModel.actionByStatus,
-                              label: viewModel.actionTextByStatus(),
-                              loading: viewModel.isConfirmingPayment,
-                              disabled: viewModel.isConfirmingPayment,
-                            ).visibility(viewModel.shouldDisplayAction()),
+                            child: _renderAction(),
                           ),
                         ],
                       );
@@ -140,71 +109,97 @@ class TaxDetailView extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailRow({
-    required String icon,
-    required String label,
+  Widget _renderRow({
+    required String title,
     required String value,
+    required String icon,
   }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      child: Row(
-        children: [
-          SvgViewer(
-            height: 24,
-            assetPath: icon,
-            color: AppColors.grey,
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 40,
+                  child: SvgViewer(
+                  height: 24,
+                  assetPath: icon,
+                  color: AppColors.grey,
+                ),
+              ),
+              const SizedBox(width: 12.0),
+              Text(
+                title,
+                style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle),
+              ),
+              const Spacer(),
+              Text(
+                value,
+                style: AppFonts.golosTextMedium(14, AppColors.baseGrayDarkerSubtitle),
+              ),
+            ],
           ),
-          const SizedBox(width: 12.0),
-          Text(label,
-              style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle)),
-          const Spacer(),
-          Text(value,
-              style: AppFonts.golosTextMedium(
-                  14, AppColors.baseGrayDarkerSubtitle)),
-        ],
-      ),
+        ),
+        const Divider(
+          thickness: 1.0,
+          color: AppColors.baseGrayWithOpactity,
+        ),
+      ],
     );
   }
 
-  Widget _buildStatusRow({
-    required String icon,
-    required String label,
+  Widget _renderStatus({
+    required String title,
+    required TaxStatus status,
     required String value,
+    required String icon,
   }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      child: Row(
-        children: [
-          SvgViewer(
-            height: 24,
-            assetPath: icon,
-            color: AppColors.grey,
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 40,
+                child: SvgViewer(
+                  height: 24,
+                  assetPath: icon,
+                  color: AppColors.grey,
+                ),
+              ),
+              const SizedBox(width: 12.0),
+              Text(
+                title,
+                style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle),
+              ),
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+                decoration: BoxDecoration(
+                  color: _badgeColor().withAlpha(30),
+                  borderRadius: const BorderRadius.all(Radius.circular(100.0)),
+                ),
+                child: Text(
+                  value,
+                  style: AppFonts.golosTextMedium(14, _badgeColor()),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 12.0),
-          Text(label,
-              style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle)),
-          const Spacer(),
-          // badge of status
-          Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
-            decoration: BoxDecoration(
-              color: viewModel.badgeColor(),
-              borderRadius: const BorderRadius.all(Radius.circular(100.0)),
-            ),
-            child: Text(
-              viewModel.badgeStatus(),
-              style: AppFonts.golosTextMedium(14, viewModel.badgeTextColor()),
-            ),
-          ),
-        ],
-      ),
+        ),
+        const Divider(
+          thickness: 1.0,
+          color: AppColors.baseGrayWithOpactity,
+        ),
+      ],
     );
   }
 
-  Widget _buildBarcodeRow(TaxDetailViewModelProtocol viewModel) {
+  Widget _renderBillcodeRow() {
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.all(24.0),
       child: DottedBorder(
         color: AppColors.blue01,
         borderType: BorderType.RRect,
@@ -238,5 +233,52 @@ class TaxDetailView extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Color _badgeColor() {
+    switch (viewModel.status) {
+      case TaxStatus.expired:
+        return AppColors.red;
+      case TaxStatus.pending:
+        return AppColors.orange;
+      case TaxStatus.paid:
+        return AppColors.green;
+      default:
+        return AppColors.grey;
+    }
+  }
+
+  String badgeStatus() {
+    switch (viewModel.status) {
+      case TaxStatus.expired:
+        return 'Vencido';
+      case TaxStatus.pending:
+        return 'Pendente';
+      case TaxStatus.paid:
+        return 'Pago';
+      default:
+        return '';
+    }
+  }
+
+  Widget _renderAction() {
+    switch (viewModel.status) {
+      case TaxStatus.expired:
+        return RoundedButton(
+          onPressed: viewModel.recalculateTax,
+          label: 'Recalcular imposto',
+          disabled: viewModel.isRecalculatingTaxes,
+          loading: viewModel.isRecalculatingTaxes,
+        );
+      case TaxStatus.pending:
+        return RoundedButton(
+          onPressed: viewModel.payTax,
+          label: 'Pagar com saldo da conta',
+          disabled: viewModel.isPayingTax,
+          loading: viewModel.isPayingTax,
+        );
+      default:
+        return const SizedBox();
+    }
   }
 }

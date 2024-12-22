@@ -33,6 +33,7 @@ class Tax {
   String issuer;
   String billCode;
   String deadline;
+  DateTime? paymentDeadline;
   TaxStatus status;
   int enterpriseId;
   bool enterprisePaymentVerified;
@@ -49,6 +50,9 @@ class Tax {
         issuer = map['issuer'],
         billCode = map['billCode'],
         deadline = map['deadline'],
+        paymentDeadline = map['deadline'] == null
+            ? null
+            : DateTime.parse(map['deadline']),
         value = (map['value'] ?? 0).toDouble(),
         enterpriseId = map['enterpriseId'],
         type = map['documentType'],
