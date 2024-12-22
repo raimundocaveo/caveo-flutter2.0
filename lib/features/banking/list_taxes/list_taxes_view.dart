@@ -33,6 +33,7 @@ extension TaxesListEnumExtension on TaxesListEnum {
 
 abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
+  bool get isRecalculatingTaxes;
   TaxesListEnum get selectedSegment;
   List<BankingTaxes?> get overdueTaxes;
   List<BankingTaxes?> get pendingTaxes;
@@ -48,6 +49,7 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   void onTapSelectMonth();
   void onPressTax(int taxId);
   Future<void> loadData();
+  Future<void> recalculateTaxes();
 }
 
 class ListTaxesView extends StatelessWidget {
@@ -106,8 +108,10 @@ class ListTaxesView extends StatelessWidget {
     switch (viewModel.selectedSegment) {
       case TaxesListEnum.vencidos:
         return RoundedButton(
-          onPressed: () {},
+          onPressed: viewModel.recalculateTaxes,
           label: 'Recalcular impostos',
+          loading: viewModel.isRecalculatingTaxes,
+          disabled: viewModel.isRecalculatingTaxes,
         );
       default:
         return const SizedBox();

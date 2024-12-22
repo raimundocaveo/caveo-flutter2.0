@@ -7,11 +7,14 @@ import '../../../support/extensions/string_formatter.dart';
 import '../models/taxes.dart';
 import '../use_cases/get_all_taxes_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
+import '../use_cases/reissue_taxes_use_case.dart';
 import 'list_taxes_view.dart';
 import 'list_taxes_view_controller.dart';
 
 class ListTaxexsViewModel extends ListTaxesProtocol {
   bool _isLoading = false;
+
+  bool _isRecalculatingTaxes = false;
 
   DateTime _month = DateTime.now();
 
@@ -33,14 +36,19 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   final GetAllTaxesUseCase getTaxesUseCase;
   final GetBankAccountUseCase getBankAccountUseCase;
+  final ReissueTaxesUseCase reissueTaxesUseCase;
 
   ListTaxexsViewModel({
     required this.getTaxesUseCase,
     required this.getBankAccountUseCase,
+    required this.reissueTaxesUseCase,
   });
 
   @override
   bool get isLoading => _isLoading;
+
+  @override
+  bool get isRecalculatingTaxes => _isRecalculatingTaxes;
 
   @override
   String get monthName => _month.monthName().capitalized();
@@ -52,7 +60,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   String get totalTaxesPending => _totalTaxesPending.toDouble().toMoney();
 
   @override
-  String get totalTaxesPaidAndPending => (_totalTaxesPaid + _totalTaxesPending).toDouble().toMoney();
+  String get totalTaxesPaidAndPending => _totalTaxesPaidAndPending.toDouble().toMoney();
 
   @override
   String get totalBalance => _totalBalance.toDouble().toMoney();
@@ -72,6 +80,11 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   @override
   void setLoadingState(bool isLoading) {
     _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void setRecalculatingTaxesLoadingState(bool isRecalculatingTaxes) {
+    _isRecalculatingTaxes = isRecalculatingTaxes;
     notifyListeners();
   }
 
@@ -127,15 +140,19 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     _totalTaxesPaidAndPending = _totalTaxesPaid + _totalTaxesPending;
 
     notifyListeners();
+  }
 
-    debugPrint('Taxes loaded');
-    debugPrint('Pending taxes: ${_pendingTaxes.length}');
-    debugPrint('Overdue taxes: ${_overdueTaxes.length}');
+  @override
+  Future<void> recalculateTaxes() async {
+    setRecalculatingTaxesLoadingState(true);
 
-    debugPrint('Total taxes paid: $_totalTaxesPaid');
-    debugPrint('Total taxes pending: $_totalTaxesPending');
-
-    debugPrint('Você já pagou $_totalTaxesPaidAndPending em impostos de R\$ $_totalTaxesPaidAndPending');
+    try {
+      await reissueTaxesUseCase.execute();
+    } on DioException catch (e) {
+      debugPrint(e.message);
+    } finally {
+      setRecalculatingTaxesLoadingState(false);
+    }
   }
 
   List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, BankingTaxStatus status) {

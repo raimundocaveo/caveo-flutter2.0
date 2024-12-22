@@ -35,6 +35,7 @@ import 'use_cases/get_pix_key_use_case.dart';
 import 'use_cases/get_statement_by_id_use_case.dart';
 import 'use_cases/get_statements_use_case.dart';
 import 'use_cases/pay_banking_taxes_use_case.dart';
+import 'use_cases/reissue_taxes_use_case.dart';
 import 'use_cases/transfer_pix_use_case.dart';
 
 class BankingFactory {
@@ -56,10 +57,12 @@ class BankingFactory {
 
     final getTaxesUseCase = GetAllTaxesUseCase(routes: routes);
     final getBankAccountUseCase = GetBankAccountUseCase(routes: routes);
+    final reissueTaxesUseCAse = ReissueTaxesUseCase(routes: routes);
 
     final viewModel = ListTaxexsViewModel(
       getTaxesUseCase: getTaxesUseCase,
       getBankAccountUseCase: getBankAccountUseCase,
+      reissueTaxesUseCase: reissueTaxesUseCAse,
     );
 
     return ListTaxesViewController(viewModel: viewModel);

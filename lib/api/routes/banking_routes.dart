@@ -53,6 +53,7 @@ abstract class BankingRoutesProtocol {
     String pixMessage,
     Map<String, dynamic> tfaInfo,
   );
+  Future<void> reissueTaxes({List<int>? taxesIds});
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -322,6 +323,18 @@ class BankingRoutes extends BankingRoutesProtocol {
         'pix_transfer_key': pixTransferKey,
       },
       data: {'token': token}, // Add the token to the request body
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<void> reissueTaxes({List<int>? taxesIds}) async {
+    final endpoint = Endpoint(
+      method: Method.post,
+      version: 'v3',
+      path: '/tributos/segunda-via',
+      data: {'taxesIds': taxesIds},
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
