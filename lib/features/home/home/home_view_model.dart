@@ -1,9 +1,13 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../models/graphic.dart';
@@ -15,6 +19,8 @@ import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
+import '../../banking/use_cases/get_user_profile_use_case.dart';
+import '../../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
@@ -56,6 +62,8 @@ class HomeViewModel extends HomeProtocol
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
+  final SendFaceRecognitionKeysUseCase sendFaceRecognitionKeysUseCase;
+  final GetUserProfileUseCase getProfileUseCase;  
 
   HomeViewModel({
     required this.l10n,
@@ -66,6 +74,8 @@ class HomeViewModel extends HomeProtocol
     required this.validateDigitalCertificateUseCase,
     required this.getOverdueTaxesUseCase,
     required this.getBankAccountStatusUseCase,
+    required this.sendFaceRecognitionKeysUseCase,
+    required this.getProfileUseCase,
   });
 
   @override
@@ -127,40 +137,62 @@ class HomeViewModel extends HomeProtocol
   }
 
   Future<void> verifyIfFaceReconIsNeeded() async {
-    final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+    try {
+      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
 
-    final sessionId = const Uuid().v4();
+      final sessionId = const Uuid().v4();
 
-    await qitechDeviceScanPlugin.startDeviceScan(
-      mobileToken: '46e0cdba-1b34-4821-966a-0b022a24cabb',
-      environment: device_scan.CaaSEnvironment.sandbox, // #Todo: Change to production when needed
-      sessionId: sessionId,
-      eventType: 'DEVICE_SCAN',
-      eventId: sessionId,
-      documentNumber: '41432357816'
-    );    
+      final user = await getProfileUseCase.execute();
 
-    final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+      if(user.cpf.isNull() || user.cpf == null) {
+        throw Exception('CPF is null');
+      }
 
-    if (accountStatusResponse.status != 'pending_face_recognition') {
-      return;
-    }    
+      await qitechDeviceScanPlugin.startDeviceScan(
+        mobileToken: '46e0cdba-1b34-4821-966a-0b022a24cabb',
+        environment: device_scan.CaaSEnvironment.sandbox, // #Todo: Change to production when needed
+        sessionId: sessionId,
+        eventType: 'DEVICE_SCAN',
+        eventId: sessionId,
+        documentNumber: user.cpf
+      );    
 
-    final kycPlugin = kyc.FlutterKycQitech();
+      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
 
-    await kycPlugin.startFaceRecon(
-      '95ffca18-9345-41c6-b6b8-f4eb7f4d37c5',
-      sessionId,
-      '#00000',
-      '#fffff',
-      kyc.CaaSEnvironment.sandbox,
-      kyc.FaceReconAudioConfiguration.enable,
-      true,
-      true,
-      true,
-      false,
-      '41432357816',
-    );
+      if (accountStatusResponse.status != 'pending_face_recognition') {
+        return;
+      }    
+
+      final kycPlugin = kyc.FlutterKycQitech();
+
+      final rawResponse = await kycPlugin.startFaceRecon(
+        '95ffca18-9345-41c6-b6b8-f4eb7f4d37c5',
+        sessionId,
+        '#00000',
+        '#fffff',
+        kyc.CaaSEnvironment.sandbox,
+        kyc.FaceReconAudioConfiguration.enable,
+        true,
+        true,
+        true,
+        false,
+        user.cpf!,
+      );
+
+      if(rawResponse == null) {
+        throw Exception('Face recon response is null');
+      }
+
+      final response = json.decode(rawResponse) as Map<String, dynamic>;
+
+      final imageKey = response['image_key'] as String;
+
+      await sendFaceRecognitionKeysUseCase.execute(faceRecognitionKey: imageKey);
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data['message'];
+
+      await Sentry.captureException(errorMessage ?? 'Error on face recon');
+    }
   }
 
   @override

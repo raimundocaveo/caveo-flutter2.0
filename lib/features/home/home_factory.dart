@@ -8,6 +8,8 @@ import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import '../banking/use_cases/get_bank_account_status_use_case.dart';
+import '../banking/use_cases/get_user_profile_use_case.dart';
+import '../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
@@ -37,6 +39,8 @@ class HomeFactory {
     );
 
     final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
+    final sendFaceRecognitionKeysUseCase = SendFaceRecognitionKeysUseCase(routes: bankingRoutes);
+    final getProfileUseCase = GetUserProfileUseCase(routes: routes);
 
     final viewModel = HomeViewModel(
       l10n: l10n,
@@ -47,6 +51,8 @@ class HomeFactory {
       validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
       getOverdueTaxesUseCase: getOverdueTaxesUseCase,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+      sendFaceRecognitionKeysUseCase: sendFaceRecognitionKeysUseCase,
+      getProfileUseCase: getProfileUseCase,
     );
 
     return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);

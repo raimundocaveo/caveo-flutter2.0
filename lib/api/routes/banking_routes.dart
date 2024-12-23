@@ -54,6 +54,7 @@ abstract class BankingRoutesProtocol {
     Map<String, dynamic> tfaInfo,
   );
   Future<void> reissueTaxes({List<int>? taxesIds});
+  Future<void> sendFaceRecognitionKey(String key);
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -358,6 +359,18 @@ class BankingRoutes extends BankingRoutesProtocol {
       version: 'v3',
       path: '/tributos/segunda-via',
       data: {'taxesIds': taxesIds},
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<void> sendFaceRecognitionKey(String key) async {
+    final endpoint = Endpoint(
+      method: Method.post,
+      external: true,
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/face-recognition',
+      data: {'image_ocr_key': key},
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
