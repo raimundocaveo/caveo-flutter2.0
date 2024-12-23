@@ -1,6 +1,10 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
+import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
+import 'package:uuid/uuid.dart';
 
 import '../../../models/graphic.dart';
 import '../../../shared/models/empresa_model.dart';
@@ -10,6 +14,7 @@ import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
@@ -50,6 +55,7 @@ class HomeViewModel extends HomeProtocol
   final BillingChartUseCaseProtocol billingChartUseCase;
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
+  final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
 
   HomeViewModel({
     required this.l10n,
@@ -59,6 +65,7 @@ class HomeViewModel extends HomeProtocol
     required this.profileAccountUseCase,
     required this.validateDigitalCertificateUseCase,
     required this.getOverdueTaxesUseCase,
+    required this.getBankAccountStatusUseCase,
   });
 
   @override
@@ -116,6 +123,44 @@ class HomeViewModel extends HomeProtocol
     getProfile();
     getInvoicing();
     getBarChartData();
+    verifyIfFaceReconIsNeeded();
+  }
+
+  Future<void> verifyIfFaceReconIsNeeded() async {
+    final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+
+    final sessionId = const Uuid().v4();
+
+    await qitechDeviceScanPlugin.startDeviceScan(
+      mobileToken: '46e0cdba-1b34-4821-966a-0b022a24cabb',
+      environment: device_scan.CaaSEnvironment.sandbox, // #Todo: Change to production when needed
+      sessionId: sessionId,
+      eventType: 'DEVICE_SCAN',
+      eventId: sessionId,
+      documentNumber: '41432357816'
+    );    
+
+    final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+
+    if (accountStatusResponse.status != 'pending_face_recognition') {
+      return;
+    }    
+
+    final kycPlugin = kyc.FlutterKycQitech();
+
+    await kycPlugin.startFaceRecon(
+      '95ffca18-9345-41c6-b6b8-f4eb7f4d37c5',
+      sessionId,
+      '#00000',
+      '#fffff',
+      kyc.CaaSEnvironment.sandbox,
+      kyc.FaceReconAudioConfiguration.enable,
+      true,
+      true,
+      true,
+      false,
+      '41432357816',
+    );
   }
 
   @override
@@ -185,7 +230,7 @@ class HomeViewModel extends HomeProtocol
         _changeChartLoading(false);
       },
       failure: (error) {
-        // TODO Implementar caso de falha
+        debugPrint('Error: ${error.description}');
       },
     );
   }
@@ -209,7 +254,7 @@ class HomeViewModel extends HomeProtocol
         ).toList();
       },
       failure: (error) {
-        // TODO Implementar caso de falha
+        debugPrint('Error: ${error.description}');
       },
     );
   }

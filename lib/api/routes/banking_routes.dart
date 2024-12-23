@@ -32,6 +32,7 @@ abstract class BankingRoutesProtocol {
       {required BankingTaxStatus status});
   Future<Map<String, dynamic>> getTaxes();
   Future<Map<String, dynamic>> getBankDetails();
+  Future<Map<String, dynamic>> getBankAccountStatus();
   FutureOr<num> getPaidPaymentsSummary();
   Future<Map<String, dynamic>> getPaymentSummary();
   Future<dynamic> getStatements();
@@ -141,6 +142,17 @@ class BankingRoutes extends BankingRoutesProtocol {
         path: '${ApiHost.bankingAccountsBaseURL}/accounts/me',
         method: Method.get,
         external: true);
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getBankAccountStatus() async {
+    final endpoint = Endpoint(
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/status',
+      method: Method.get,
+      external: true,
+    );
 
     return await _provider.requestAsync(endpoint: endpoint);
   }
