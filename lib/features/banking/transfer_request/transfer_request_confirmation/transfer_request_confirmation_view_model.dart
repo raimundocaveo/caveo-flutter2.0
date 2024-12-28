@@ -138,10 +138,14 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
     try {
       await confirm2faPixPaymentUseCase.execute(accountKey, pixTransferKey, token);
       
-      final response = await getPixKeyUseCase.execute();
+      try {
+        final response = await getPixKeyUseCase.execute();
       
-      if(response.isNull() || response.key.isNull()) {
-        await createOutgoingPixUseCase.execute(pixTransferKey);
+        if(response.isNull() || response.key.isNull()) {
+          await createOutgoingPixUseCase.execute(pixKey);
+        }
+      } on DioException catch (e) {
+        debugPrint('Error Create Outgoing Pix: $e');
       }     
     } on Exception catch (e) {
       final error = e as DioException;

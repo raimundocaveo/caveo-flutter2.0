@@ -5,7 +5,7 @@ typedef Success = void Function();
 typedef Failure = void Function(ServerError error);
 
 abstract class SendFaceRecognitionKeysUseCaseProtocol {
-  void execute({required String faceRecognitionKey});
+  void execute({required String faceRecognitionKey, required String sessionId});
 }
 
 class SendFaceRecognitionKeysUseCase extends SendFaceRecognitionKeysUseCaseProtocol {
@@ -14,7 +14,7 @@ class SendFaceRecognitionKeysUseCase extends SendFaceRecognitionKeysUseCaseProto
   SendFaceRecognitionKeysUseCase({required this.routes});
 
   @override
-  Future<void> execute({required String faceRecognitionKey}) async {
-    return await routes.sendFaceRecognitionKey(faceRecognitionKey);
+  Future<void> execute({required String faceRecognitionKey, required String sessionId}) async {
+    return await routes.sendFaceRecognitionKey(faceRecognitionKey, sessionId);
   }
 }

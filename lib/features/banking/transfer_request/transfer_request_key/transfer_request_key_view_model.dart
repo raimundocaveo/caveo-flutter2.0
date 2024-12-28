@@ -121,13 +121,8 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
   Future<void> fetchPixKey() async {
     try {
       final response = await getPixKeyUseCase.execute();
-
-      if(response.isNull() || response.key.isNull()) {
-        throw Exception('Pix Key is null');
-      }
-      
-      _hasPixKey = true;
-      _pixKey = response.key!;
+      _hasPixKey = response.key.isNotNull();
+      _pixKey = response.key ?? '';
       _inputValue = _pixKey;
       _isButtonDisabled = false;
       notifyListeners();

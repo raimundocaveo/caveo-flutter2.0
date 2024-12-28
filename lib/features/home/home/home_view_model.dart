@@ -187,7 +187,7 @@ class HomeViewModel extends HomeProtocol
 
       final imageKey = response['image_key'] as String;
 
-      await sendFaceRecognitionKeysUseCase.execute(faceRecognitionKey: imageKey);
+      await sendFaceRecognitionKeysUseCase.execute(faceRecognitionKey: imageKey, sessionId: sessionId);
     } on DioException catch (e) {
       final errorMessage = e.response?.data['message'];
 
