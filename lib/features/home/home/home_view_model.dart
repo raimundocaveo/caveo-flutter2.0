@@ -2,6 +2,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
@@ -11,6 +12,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../models/graphic.dart';
+import '../../../qitech_keys.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
@@ -149,8 +151,8 @@ class HomeViewModel extends HomeProtocol
       }
 
       await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: '46e0cdba-1b34-4821-966a-0b022a24cabb',
-        environment: device_scan.CaaSEnvironment.sandbox, // #Todo: Change to production when needed
+        mobileToken: QitechApiKeys.deviceScanKey,
+        environment: kReleaseMode ? device_scan.CaaSEnvironment.production : device_scan.CaaSEnvironment.sandbox,
         sessionId: sessionId,
         eventType: 'DEVICE_SCAN',
         eventId: sessionId,
@@ -166,11 +168,11 @@ class HomeViewModel extends HomeProtocol
       final kycPlugin = kyc.FlutterKycQitech();
 
       final rawResponse = await kycPlugin.startFaceRecon(
-        '95ffca18-9345-41c6-b6b8-f4eb7f4d37c5',
+        QitechApiKeys.faceReconKey,
         sessionId,
         '#00000',
         '#fffff',
-        kyc.CaaSEnvironment.sandbox,
+        kReleaseMode ? kyc.CaaSEnvironment.production : kyc.CaaSEnvironment.sandbox,
         kyc.FaceReconAudioConfiguration.enable,
         true,
         true,
