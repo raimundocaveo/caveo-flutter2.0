@@ -146,6 +146,7 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
       'leme',
       'santabarbaradoeste',
       'araguaina',
+      'coronelfabriciano'
     ];
 
     const blockedDocumentNumbers = ['23488224000190'];
