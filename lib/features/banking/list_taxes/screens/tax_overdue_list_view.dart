@@ -19,22 +19,18 @@ class TaxOverdueListView extends StatelessWidget {
         child: Text(
           'Não existem impostos vencidos para exibir.',
           style: AppFonts.golosTextRegular(17, AppColors.baseGrey),
-        )
+        ),
       );
     }
 
-    return ListView.builder(
-      shrinkWrap: true,
-      itemCount: viewModel.overdueTaxes.length,
-      itemBuilder: (_, index) {
-        final tax = viewModel.overdueTaxes[index];
-
-        if(tax is BankingTaxes) {
-          return BankingTaxItem(tax: tax, onPressed: (taxId) => viewModel.onPressTax(taxId));
-        }
-
-        return const SizedBox();
-      },
+    return Column(
+      children: viewModel.overdueTaxes
+        .whereType<BankingTaxes>()
+        .map((tax) => BankingTaxItem(
+          tax: tax,
+          onPressed: (taxId) => viewModel.onPressTax(taxId),
+        ))
+        .toList(),
     );
   }
 }

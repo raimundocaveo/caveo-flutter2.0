@@ -99,19 +99,14 @@ class TaxPendingListView extends StatelessWidget {
 
         const SizedBox(height: 24),
 
-        ListView.builder(
-          physics: const NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          itemCount: viewModel.pendingTaxes.length,
-          itemBuilder: (_, index) {
-            final tax = viewModel.pendingTaxes[index];
-
-            if(tax is BankingTaxes) {
-              return BankingTaxItem(tax: tax, onPressed: (taxId) => viewModel.onPressTax(taxId));
-            }
-
-            return const SizedBox();
-          },
+        Column(
+          children: viewModel.pendingTaxes
+            .whereType<BankingTaxes>()
+            .map((tax) => BankingTaxItem(
+              tax: tax,
+              onPressed: (taxId) => viewModel.onPressTax(taxId),
+            ))
+            .toList(),
         ),
       ],
     );

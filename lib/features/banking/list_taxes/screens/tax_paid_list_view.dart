@@ -43,20 +43,15 @@ class TaxPaidListView extends StatelessWidget {
         )
       );
     }
-
-    return ListView.builder(
-      physics: const NeverScrollableScrollPhysics(),
-      shrinkWrap: true,
-      itemCount: viewModel.paidTaxes.length,
-      itemBuilder: (_, index) {
-        final tax = viewModel.paidTaxes[index];
-
-        if(tax is BankingTaxes) {
-          return BankingTaxItem(tax: tax, onPressed: (taxId) => viewModel.onPressTax(taxId));
-        }
-
-        return const SizedBox();
-      },
+        
+    return Column(
+      children: viewModel.paidTaxes
+        .whereType<BankingTaxes>()
+        .map((tax) => BankingTaxItem(
+          tax: tax,
+          onPressed: (taxId) => viewModel.onPressTax(taxId),
+        ))
+        .toList(),
     );
   }
 }
