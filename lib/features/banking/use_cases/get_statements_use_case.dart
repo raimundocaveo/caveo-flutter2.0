@@ -14,7 +14,10 @@ class GetStatementsUseCase extends GetStatementsUseCaseProtocol {
 
   @override
   FutureOr<List<Statement>> execute() async {
-    final List<dynamic> response = await routes.getStatements();
-    return response.map((item) => Statement.fromMap(item)).toList();
+    final response = await routes.getStatements();
+    
+    final data = response['data'] as List<dynamic>;
+
+    return data.map((item) => Statement.fromMap(item)).toList();
   }
 }

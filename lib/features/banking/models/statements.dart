@@ -4,8 +4,8 @@ import '../../../support/utils/constants.dart';
 
 enum StatementType {
   slipPayment,
-  incomingPixTransfer,
-  outgoingPixTransfer,
+  pixDeposit,
+  pixWithdrawal,
 }
 
 extension StatementTypeExtension on StatementType {
@@ -13,10 +13,10 @@ extension StatementTypeExtension on StatementType {
     switch (this) {
       case StatementType.slipPayment:
         return 'slip_payment';
-      case StatementType.incomingPixTransfer:
-        return 'incoming_pix_transfer';
-      case StatementType.outgoingPixTransfer:
-        return 'outgoing_pix_transfer';
+      case StatementType.pixDeposit:
+        return 'pix_deposit';
+      case StatementType.pixWithdrawal:
+        return 'pix_withdrawal';
     }
   }
 
@@ -24,10 +24,10 @@ extension StatementTypeExtension on StatementType {
     switch (type) {
       case 'slip_payment':
         return StatementType.slipPayment;
-      case 'incoming_pix_transfer':
-        return StatementType.incomingPixTransfer;
-      case 'outgoing_pix_transfer':
-        return StatementType.outgoingPixTransfer;
+      case 'pix_deposit':
+        return StatementType.pixDeposit;
+      case 'pix_withdrawal':
+        return StatementType.pixWithdrawal;
       default:
         throw ArgumentError('Unknown StatementType: $type');
     }
@@ -35,11 +35,12 @@ extension StatementTypeExtension on StatementType {
 
   Color get iconColor {
     switch (this) {
-      case StatementType.incomingPixTransfer:
+      case StatementType.pixDeposit:
         return AppColors.green;
-      case StatementType.outgoingPixTransfer:
+      case StatementType.pixWithdrawal:
         return AppColors.red;
       case StatementType.slipPayment:
+        return AppColors.blue;
       default:
         return AppColors.baseGrey;
     }
@@ -47,8 +48,8 @@ extension StatementTypeExtension on StatementType {
 
   String get icon {
     switch (this) {
-      case StatementType.incomingPixTransfer:
-      case StatementType.outgoingPixTransfer:
+      case StatementType.pixDeposit:
+      case StatementType.pixWithdrawal:
         return Constants.icTransfer;
       case StatementType.slipPayment:
       default:
@@ -58,52 +59,48 @@ extension StatementTypeExtension on StatementType {
 
   String get descriptionPtBr {
     switch (this) {
-      case StatementType.incomingPixTransfer:
-        return 'Transferência Recebida';
-      case StatementType.outgoingPixTransfer:
-        return 'Transferência Enviada';
       case StatementType.slipPayment:
         return 'Pagamento de Boleto';
+      case StatementType.pixDeposit:
+        return 'Transferência Recebida';
+      case StatementType.pixWithdrawal:
+        return 'Transferência Enviada';
     }
   }
 
   String get transferTypePtBr {
     switch (this) {
-      case StatementType.incomingPixTransfer:
-        return 'Pix';
-      case StatementType.outgoingPixTransfer:
-        return 'Pix';
       case StatementType.slipPayment:
         return 'Pagamento de tributo';
+      case StatementType.pixDeposit:
+        return 'Pix';
+      case StatementType.pixWithdrawal:
+        return 'Pix';
     }
   }
 }
 
 class StatementTransactionDetails {
+  final String endToEndId;
   final String payerAccountBranch;
   final String payerAccountDigit;
   final String payerAccountNumber;
   final String payerDocumentNumber;
   final String payerIspb;
   final String payerName;
-  final String receiverAccountBranch;
-  final String receiverAccountDigit;
-  final String receiverAccountNumber;
   final String receiverConciliationId;
   final String receiverDocumentNumber;
   final String receiverIspb;
   final String receiverName;
 
   StatementTransactionDetails({
+    required this.endToEndId,
     required this.payerAccountBranch,
     required this.payerAccountDigit,
     required this.payerAccountNumber,
     required this.payerDocumentNumber,
     required this.payerIspb,
     required this.payerName,
-    required this.receiverAccountBranch,
-    required this.receiverAccountDigit,
-    required this.receiverAccountNumber,
     required this.receiverConciliationId,
     required this.receiverDocumentNumber,
     required this.receiverIspb,
@@ -112,15 +109,13 @@ class StatementTransactionDetails {
 
   factory StatementTransactionDetails.fromMap(Map<String, dynamic> map) {
     return StatementTransactionDetails(
+      endToEndId: map['end_to_end_id'] ?? '',
       payerAccountBranch: map['payer_account_branch'] ?? '',
       payerAccountDigit: map['payer_account_digit'] ?? '',
       payerAccountNumber: map['payer_account_number'] ?? '',
       payerDocumentNumber: map['payer_document_number'] ?? '',
       payerIspb: map['payer_ispb'] ?? '',
       payerName: map['payer_name'] ?? 'Unknown',
-      receiverAccountBranch: map['receiver_account_branch'] ?? '',
-      receiverAccountDigit: map['receiver_account_digit'] ?? '',
-      receiverAccountNumber: map['receiver_account_number'] ?? '',
       receiverConciliationId: map['receiver_conciliation_id'] ?? '',
       receiverDocumentNumber: map['receiver_document_number'] ?? '',
       receiverIspb: map['receiver_ispb'] ?? '',
@@ -130,15 +125,13 @@ class StatementTransactionDetails {
 
   Map<String, dynamic> toMap() {
     return {
+      'end_to_end_id': endToEndId,
       'payer_account_branch': payerAccountBranch,
       'payer_account_digit': payerAccountDigit,
       'payer_account_number': payerAccountNumber,
       'payer_document_number': payerDocumentNumber,
       'payer_ispb': payerIspb,
       'payer_name': payerName,
-      'receiver_account_branch': receiverAccountBranch,
-      'receiver_account_digit': receiverAccountDigit,
-      'receiver_account_number': receiverAccountNumber,
       'receiver_conciliation_id': receiverConciliationId,
       'receiver_document_number': receiverDocumentNumber,
       'receiver_ispb': receiverIspb,
@@ -176,11 +169,10 @@ class Statement {
         icon = type.icon;
 
   factory Statement.fromMap(Map<String, dynamic> map) {
-    final transactionDetails =
-        map['transaction_details'] as Map<String, dynamic>;
+    final transactionDetails = map['transaction_details'] ?? {};
 
     return Statement(
-      id: map['id'],
+      id: map['transaction_key'] ?? '',
       createdAt: DateTime.parse(map['created_at']),
       transactedAt: DateTime.parse(map['transacted_at']),
       transactionAmount: map['transaction_amount'],
@@ -188,9 +180,9 @@ class Statement {
           map['source_subtype']['enumerator']),
       description: map['source_subtype']['translation_ptbr'],
       beneficiaryOrPayerName:
-          transactionDetails.containsKey('beneficiary_legal_name')
-              ? transactionDetails['beneficiary_legal_name']
-              : transactionDetails['payer_name'],
+          transactionDetails.containsKey('payer_name')
+              ? transactionDetails['payer_name']
+              : 'Unknown',
       barcode: transactionDetails['barcode'],
       digitableLine: transactionDetails['digitable_line'],
       transactionDetails: transactionDetails.isNotEmpty
@@ -201,7 +193,7 @@ class Statement {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
+      'transaction_key': id,
       'created_at': createdAt.toIso8601String(),
       'transacted_at': transactedAt.toIso8601String(),
       'transaction_amount': transactionAmount,

@@ -219,7 +219,10 @@ class BankingRoutes extends BankingRoutesProtocol {
   @override
   Future<dynamic> getStatements() async {
     final endpoint = Endpoint(
-        version: 'v4', path: '/banco/transactions', method: Method.get);
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/me/transactions',
+      method: Method.get,
+      external: true,    
+    );
 
     return await _provider.requestAsync(endpoint: endpoint);
   }
