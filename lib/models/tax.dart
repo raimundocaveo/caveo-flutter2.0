@@ -6,6 +6,23 @@ import '../support/utils/localize.dart';
 
 enum TaxStatus { paid, waiting, pending, expired, processing }
 
+String getStatusText(TaxStatus? status) {
+  switch (status) {
+    case TaxStatus.pending:
+      return 'PENDENTE';
+    case TaxStatus.expired:
+      return 'VENCIDO';
+    case TaxStatus.waiting:
+      return 'AGUARDANDO_APROVACAO';
+    case TaxStatus.paid:
+      return 'PAGO';
+    case TaxStatus.processing:
+      return 'PROCESSANDO';
+    default:
+      return 'Desconhecido';
+  }
+}
+
 class Tax {
   int id;
   String year;
@@ -16,12 +33,14 @@ class Tax {
   String issuer;
   String billCode;
   String deadline;
+  DateTime? paymentDeadline;
   TaxStatus status;
   int enterpriseId;
   bool enterprisePaymentVerified;
   bool accountantPaymentVerified;
   Empresa? enterprise;
   String type;
+  DateTime? paymentDate;
 
   Tax.fromMap(Map<String, dynamic> map)
       : id = map['id'],
@@ -31,14 +50,24 @@ class Tax {
         issuer = map['issuer'],
         billCode = map['billCode'],
         deadline = map['deadline'],
+        paymentDeadline = map['deadline'] == null
+            ? null
+            : DateTime.parse(map['deadline']),
         value = (map['value'] ?? 0).toDouble(),
         enterpriseId = map['enterpriseId'],
         type = map['documentType'],
         status = TaxStatus.values[map['status']],
-        enterprise = map['enterprise'] == null ? map['enterprise'] : Empresa.fromJson(map['enterprise']),
+        enterprise = map['enterprise'] == null
+            ? map['enterprise']
+            : Empresa.fromJson(map['enterprise']),
         reissue = map['reissue'] == 0 ? false : true,
-        enterprisePaymentVerified = map['enterprisePaymentVerified'] == 0 ? false : true,
-        accountantPaymentVerified = map['accountantPaymentVerified'] == 0 ? false : true;
+        enterprisePaymentVerified =
+            map['enterprisePaymentVerified'] == 0 ? false : true,
+        accountantPaymentVerified =
+            map['accountantPaymentVerified'] == 0 ? false : true,
+        paymentDate = map['paymentDate'] == null
+            ? null
+            : DateTime.parse(map['paymentDate']);
 
   String get statusName {
     final l10n = Localize.instance.l10n;

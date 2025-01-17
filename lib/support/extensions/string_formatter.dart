@@ -14,6 +14,12 @@ extension StringFormatter on String {
     return formatter.format(dateTime);
   }
 
+  String fromMoney() {
+    final formatter = NumberFormat.currency(locale: 'pt_BR', symbol: 'R\$');
+
+    return formatter.format(moneyToDouble());
+  }
+
   String monthFromDateFormatted() {
     final dateTime = DateTime.parse(this);
     final month = dateTime.monthName();
@@ -34,7 +40,8 @@ extension StringFormatter on String {
     const withoutAccents = 'aaaaaaooooooeeeeeciiiiuuuunsyyz';
 
     for (var i = 0; i < withAccents.length; i++) {
-      letter = letter.toLowerCase().replaceAll(withAccents[i], withoutAccents[i]);
+      letter =
+          letter.toLowerCase().replaceAll(withAccents[i], withoutAccents[i]);
     }
 
     return letter;

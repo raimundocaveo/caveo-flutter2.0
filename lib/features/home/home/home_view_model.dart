@@ -1,8 +1,18 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
+import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
+import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../models/graphic.dart';
+import '../../../qitech_keys.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
@@ -10,6 +20,9 @@ import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../banking/use_cases/get_bank_account_status_use_case.dart';
+import '../../banking/use_cases/get_user_profile_use_case.dart';
+import '../../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
@@ -25,7 +38,8 @@ import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'home_view_controller.dart';
 
-class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegate {
+class HomeViewModel extends HomeProtocol
+    implements BillingChartViewModelDelegate {
   int _currentChart = 0;
   double _totalBarChart = 0;
   int _currentSectionBillingChart = 0;
@@ -49,6 +63,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   final BillingChartUseCaseProtocol billingChartUseCase;
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
+  final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
+  final SendFaceRecognitionKeysUseCase sendFaceRecognitionKeysUseCase;
+  final GetUserProfileUseCase getProfileUseCase;  
 
   HomeViewModel({
     required this.l10n,
@@ -58,6 +75,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     required this.profileAccountUseCase,
     required this.validateDigitalCertificateUseCase,
     required this.getOverdueTaxesUseCase,
+    required this.getBankAccountStatusUseCase,
+    required this.sendFaceRecognitionKeysUseCase,
+    required this.getProfileUseCase,
   });
 
   @override
@@ -73,7 +93,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   String get crm => _profile?.crm ?? Constants.loadingWidgetKey;
 
   @override
-  String get username => _profile?.name?.split(' ').first ?? Constants.loadingWidgetKey;
+  String get username =>
+      _profile?.name?.split(' ').first ?? Constants.loadingWidgetKey;
 
   @override
   bool get isLoading => _isLoading ?? true;
@@ -94,11 +115,14 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   String get expirationInvoiceDate => _expirationInvoiceDate;
 
   @override
-  BusinessProfile get businessProfile => _profile?.businessProfile ?? BusinessProfile.unknown;
+  BusinessProfile get businessProfile =>
+      _profile?.businessProfile ?? BusinessProfile.unknown;
 
-  bool get isCompanyOpening => _profile?.businessProfile == BusinessProfile.companyOpening;
+  bool get isCompanyOpening =>
+      _profile?.businessProfile == BusinessProfile.companyOpening;
 
-  bool get isCompanyExchange => _profile?.businessProfile == BusinessProfile.accountingExchange;
+  bool get isCompanyExchange =>
+      _profile?.businessProfile == BusinessProfile.accountingExchange;
 
   @override
   double get cadastralStatus => _profile?.cadastralStatus ?? 0;
@@ -111,6 +135,66 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     getProfile();
     getInvoicing();
     getBarChartData();
+    verifyIfFaceReconIsNeeded();
+  }
+
+  Future<void> verifyIfFaceReconIsNeeded() async {
+    try {
+      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+
+      final sessionId = const Uuid().v4();
+
+      final user = await getProfileUseCase.execute();
+
+      if(user.cpf.isNull() || user.cpf == null) {
+        throw Exception('CPF is null');
+      }
+
+      await qitechDeviceScanPlugin.startDeviceScan(
+        mobileToken: QitechApiKeys.deviceScanKey,
+        environment: kReleaseMode ? device_scan.CaaSEnvironment.production : device_scan.CaaSEnvironment.sandbox,
+        sessionId: sessionId,
+        eventType: 'DEVICE_SCAN',
+        eventId: sessionId,
+        documentNumber: user.cpf
+      );    
+
+      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+
+      if (accountStatusResponse.status != 'pending_face_recognition') {
+        return;
+      }    
+
+      final kycPlugin = kyc.FlutterKycQitech();
+
+      final rawResponse = await kycPlugin.startFaceRecon(
+        QitechApiKeys.faceReconKey,
+        sessionId,
+        '#00000',
+        '#fffff',
+        kReleaseMode ? kyc.CaaSEnvironment.production : kyc.CaaSEnvironment.sandbox,
+        kyc.FaceReconAudioConfiguration.enable,
+        true,
+        true,
+        true,
+        false,
+        user.cpf!,
+      );
+
+      if(rawResponse == null) {
+        throw Exception('Face recon response is null');
+      }
+
+      final response = json.decode(rawResponse) as Map<String, dynamic>;
+
+      final imageKey = response['image_key'] as String;
+
+      await sendFaceRecognitionKeysUseCase.execute(faceRecognitionKey: imageKey, sessionId: sessionId);
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data['message'];
+
+      await Sentry.captureException(errorMessage ?? 'Error on face recon');
+    }
   }
 
   @override
@@ -168,7 +252,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void getInvoicing({DateTime? startDateInvoice, DateTime? endDateInvoice}) {
     startDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month);
-    endDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
+    endDateInvoice ??=
+        DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
 
     _changeChartLoading(true);
     billingChartUseCase.execute(
@@ -179,7 +264,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         _changeChartLoading(false);
       },
       failure: (error) {
-        // TODO Implementar caso de falha
+        debugPrint('Error: ${error.description}');
       },
     );
   }
@@ -197,12 +282,13 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
           (amount) {
             _totalBarChart += amount.amount;
 
-            return BarChartBilling(day: 1, duty: 0, billing: amount.amount, month: amount.month);
+            return BarChartBilling(
+                day: 1, duty: 0, billing: amount.amount, month: amount.month);
           },
         ).toList();
       },
       failure: (error) {
-        // TODO Implementar caso de falha
+        debugPrint('Error: ${error.description}');
       },
     );
   }
@@ -247,15 +333,19 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   void handleOverdueTaxes(OverdueTaxes overdueTaxes) {
-    final status = getOverdueTaxesUseCase.getOverdueTaxStatus(overdueTaxes.deadline);
+    final status =
+        getOverdueTaxesUseCase.getOverdueTaxStatus(overdueTaxes.deadline);
 
     switch (status) {
       case TaxesStatus.settled:
         return;
       case TaxesStatus.expired:
-        final deadlineDay = overdueTaxes.deadline.day.toString().padLeft(2, '0');
-        final deadlineMonth = overdueTaxes.deadline.month.toString().padLeft(2, '0');
-        final overdueDate = '$deadlineDay/$deadlineMonth/${overdueTaxes.deadline.year}';
+        final deadlineDay =
+            overdueTaxes.deadline.day.toString().padLeft(2, '0');
+        final deadlineMonth =
+            overdueTaxes.deadline.month.toString().padLeft(2, '0');
+        final overdueDate =
+            '$deadlineDay/$deadlineMonth/${overdueTaxes.deadline.year}';
 
         _expirationInvoiceDate = overdueDate;
 
@@ -271,11 +361,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     getOverdueTaxesUseCase.execute(
       success: (response) {
         final overdueTaxes = response['data'] as List<OverdueTaxes>;
-        
+
         if (!getOverdueTaxesUseCase.enabled() || overdueTaxes.isEmpty) return;
 
         overdueTaxes.sort((a, b) => a.deadline.compareTo(b.deadline));
-       
+
         handleOverdueTaxes(overdueTaxes.first);
       },
       failure: (error) {
@@ -315,7 +405,12 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void didTapInvoices() {
     _verifyCompanyIsReady();
   }
-  
+
+  @override
+  void didTapTransfers() {
+    _verifyHasCompany(onTapTransfers);
+  }
+
   void verifyCompanyDigitalCertificate() {
     _verifyCompanyDigitalCertificate();
   }
@@ -340,7 +435,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     final nps = _profile?.nps;
     final userId = _profile?.userId?.toInteger();
 
-    if (nps == null || userId == null || nps.show == false || userId == -1) return false;
+    if (nps == null || userId == null || nps.show == false || userId == -1)
+      return false;
 
     final npsArguments = NpsArguments(nps: nps, userId: userId);
     showNps?.call(npsArguments);
@@ -367,7 +463,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   Empresa? get _company {
-    if (_profile?.enterprises?.isNotEmpty ?? false) return _profile?.enterprises?.first;
+    if (_profile?.enterprises?.isNotEmpty ?? false)
+      return _profile?.enterprises?.first;
   }
 
   bool _verifyTermsOfUse() {
@@ -409,15 +506,19 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   bool _verifyStatusCompany() {
     final collected = _profile?.documentsCollected ?? false;
-    final hasNotViewedInformative = _profile?.viewedInformativeDate?.isNull() ?? true;
-    final isCompanyOpening = _profile?.businessProfile == BusinessProfile.companyOpening;
+    final hasNotViewedInformative =
+        _profile?.viewedInformativeDate?.isNull() ?? true;
+    final isCompanyOpening =
+        _profile?.businessProfile == BusinessProfile.companyOpening;
 
     const companyReadyToUse = 6;
     final statusCompany = _profile?.cadastralStatus;
 
     if (isCompanyExchange) return false;
 
-    if (collected && isCompanyOpening && (hasNotViewedInformative || statusCompany != companyReadyToUse)) {
+    if (collected &&
+        isCompanyOpening &&
+        (hasNotViewedInformative || statusCompany != companyReadyToUse)) {
       showStatusCompany?.call();
       return true;
     }
@@ -456,22 +557,30 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   void _verifyCompanyDigitalCertificate() {
-    final isDigitalCertificateFeatureEnabled = validateDigitalCertificateUseCase.enabled();
+    final isDigitalCertificateFeatureEnabled =
+        validateDigitalCertificateUseCase.enabled();
 
-    if(!isDigitalCertificateFeatureEnabled) return;
+    if (!isDigitalCertificateFeatureEnabled) return;
 
-    final digitalCertificateDeadline = _profile?.enterprises?.first.digitalCertificateDeadline;
+    final digitalCertificateDeadline =
+        _profile?.enterprises?.first.digitalCertificateDeadline;
 
-    final digitalCertificateStatus = validateDigitalCertificateUseCase.getDigitalCertificateStatus(digitalCertificateDeadline);
-    
+    final digitalCertificateStatus = validateDigitalCertificateUseCase
+        .getDigitalCertificateStatus(digitalCertificateDeadline);
+
     if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
       onDigitalCertificateExpired?.call();
     }
 
     if (digitalCertificateStatus == DigitalCertificateStatus.expiring) {
       onDigitalCertificateExpiring?.call();
-    } 
+    }
 
     notifyListeners();
+  }
+
+  @override
+  void didTapStatements() {
+    _verifyHasCompany(onTapStatements);
   }
 }

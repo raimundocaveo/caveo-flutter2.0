@@ -13,6 +13,7 @@ enum BusinessProfile {
 class Myself extends Model {
   String? userId;
   String? name;
+  String? cpf;
   String? email;
   String? crm;
   String? phone;
@@ -34,6 +35,7 @@ class Myself extends Model {
 
   Myself({
     this.name,
+    this.cpf,
     this.email,
     this.crm,
     this.phone,
@@ -52,6 +54,7 @@ class Myself extends Model {
     userId = json['id'].toString();
     crm = json['crm'];
     name = json['name'];
+    cpf = json['cpf'];
     phone = json['phone'];
     email = json['email'];
     avatarUrl = json['avatar'];

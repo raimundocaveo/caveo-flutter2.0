@@ -1,0 +1,160 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:uuid/uuid.dart';
+
+import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/extensions/general_extensions.dart';
+import '../../use_cases/confirm_2fa_pix_use_case.dart';
+import '../../use_cases/create_outgoing_pix_use_case.dart';
+import '../../use_cases/get_bank_account_use_case.dart';
+import '../../use_cases/get_pix_key_info_use_case.dart';
+import '../../use_cases/get_pix_key_use_case.dart';
+import '../../use_cases/transfer_pix_use_case.dart';
+import 'transfer_request_confirmation_view_controller.dart';
+
+class TransferRequestConfirmationViewModel extends TransferRequestConfirmationProtocol {
+  @override
+  late final num inputValue;
+
+  @override
+  late final String pixKey;
+  late final String documentNumber;
+
+  String _ownerName = '';
+  String _bankName = '';
+
+  bool _isLoading = false;
+  bool _isTransferingPix = false;
+
+  final GetPixKeyInfoUseCase getPixKeyInfoUseCase;
+  final TransferPixUseCase transferPixUseCase;
+  final Confirm2faPixPaymentUseCase confirm2faPixPaymentUseCase;
+  final GetBankAccountUseCase getBankAccountUseCase;
+  final CreateOutgoingPixUseCase createOutgoingPixUseCase;
+  final GetPixKeyUseCase getPixKeyUseCase;
+
+  TransferRequestConfirmationViewModel({
+    required this.inputValue,
+    required this.getPixKeyInfoUseCase,
+    required this.transferPixUseCase,
+    required this.pixKey,
+    required this.documentNumber,
+    required this.confirm2faPixPaymentUseCase,
+    required this.getBankAccountUseCase,
+    required this.createOutgoingPixUseCase,
+    required this.getPixKeyUseCase,
+  });
+
+  @override
+  String get inputValueFormatted => inputValue.toDouble().toMoney();
+
+  @override
+  bool get isLoading => _isLoading;
+
+  @override
+  bool get isTransferingPix => _isTransferingPix;
+
+  @override
+  String get ownerName => _ownerName;
+
+  @override
+  String get bankName => _bankName;
+
+  @override
+  void setLoadingState(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void setTransferingPixState(bool isTransferingPix) {
+    _isTransferingPix = isTransferingPix;
+    notifyListeners();
+  }
+
+  @override
+  Future<void> onTapNext() async {
+    setTransferingPixState(true);
+    await transferPix();
+    setTransferingPixState(false);
+  }
+
+  @override
+  Future<void> loadContent() async {
+    setLoadingState(true);
+    await fetchPixInfo();
+    setLoadingState(false);
+  }
+
+  Future<void> fetchPixInfo() async {
+    try {
+      final response = await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
+
+      _bankName = response.financialInstitution ?? '';
+      _ownerName = response.ownerName ?? '';
+    } on Exception catch (e) {
+      debugPrint('Error Bank Info: $e');
+    }
+  }
+
+  Future<void> transferPix() async {
+    try {
+      const uuid = Uuid();
+      final pixKeyInfo = await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
+      final bankInfo = await getBankAccountUseCase.execute();
+
+      if(bankInfo == null) {
+        throw Exception('Bank account not found');
+      }
+
+      final response = await transferPixUseCase.execute(
+        uuid.v4(),
+        'key',
+        pixKey,
+        inputValue,
+        pixKeyInfo.endToEndId!,
+        'Transferência PIX',
+        {
+          'approver_document_number': documentNumber,
+          'contact_type': 'email',
+        },
+      );
+
+      if(response.pixTransferKey == null) {
+        throw Exception('Pix transfer key not found');
+      }
+
+      if (response.pixTransferStatus == 'pending_2fa_approval') {
+        return onTwoFaRequested?.call(pixTransferKey: response.pixTransferKey!, accountKey: bankInfo.accountKey);
+      } 
+      
+      didTapNext?.call();
+    } on DioException catch (e) {
+      debugPrint('Error Transfer Pix: ${e.response}');
+    }
+  }
+
+  @override
+  Future<void> confirmTwoFaTransfer(String accountKey, String pixTransferKey, String token) async {
+    try {
+      await confirm2faPixPaymentUseCase.execute(accountKey, pixTransferKey, token);
+      
+      try {
+        final response = await getPixKeyUseCase.execute();
+      
+        if(response.isNull() || response.key.isNull()) {
+          await createOutgoingPixUseCase.execute(pixKey);
+        }
+      } on DioException catch (e) {
+        debugPrint('Error Create Outgoing Pix: $e');
+      }     
+    } on Exception catch (e) {
+      final error = e as DioException;
+
+      final errorResponse = error.response?.data;
+      
+      final message = errorResponse != null ? errorResponse['message'] : 'Erro ao confirmar transferência PIX';
+
+      throw Exception(message);
+    }
+  }
+}

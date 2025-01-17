@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../api/routes/banking_routes.dart';
 import '../../api/routes/billing_chart_routes.dart';
 import '../../api/routes/payment_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
+import '../banking/use_cases/get_bank_account_status_use_case.dart';
+import '../banking/use_cases/get_user_profile_use_case.dart';
+import '../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
@@ -19,6 +23,7 @@ class HomeFactory {
 
   static StatefulWidget home() {
     final routes = ProfileRoutes();
+    final bankingRoutes = BankingRoutes();
     final paymentRoutes = PaymentRoutes();
     final l10n = Localize.instance.l10n;
     final pageController = PageController();
@@ -33,6 +38,10 @@ class HomeFactory {
       remoteConfig: remoteConfig,
     );
 
+    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
+    final sendFaceRecognitionKeysUseCase = SendFaceRecognitionKeysUseCase(routes: bankingRoutes);
+    final getProfileUseCase = GetUserProfileUseCase(routes: routes);
+
     final viewModel = HomeViewModel(
       l10n: l10n,
       pageController: pageController,
@@ -41,6 +50,9 @@ class HomeFactory {
       profileAccountUseCase: profileAccountUseCase,
       validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
       getOverdueTaxesUseCase: getOverdueTaxesUseCase,
+      getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+      sendFaceRecognitionKeysUseCase: sendFaceRecognitionKeysUseCase,
+      getProfileUseCase: getProfileUseCase,
     );
 
     return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);

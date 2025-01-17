@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
@@ -14,7 +16,11 @@ abstract class TaxesRoutesProtocol {
       required String month,
       Success? success,
       Failure? failure});
-  void getTaxesById({required String id, Success? success, Failure? failure});
+  void getTaxesById(
+      {required String id,
+      Success? success,
+      Failure? failure,
+      VoidCallback? onComplete});
   void putLetsBank({required String id, Success? success, Failure? failure});
   void codeVerification(
       {required String id,
@@ -87,14 +93,22 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }
 
   @override
-  void getTaxesById({required String id, Success? success, Failure? failure}) {
+  void getTaxesById(
+      {required String id,
+      Success? success,
+      Failure? failure,
+      VoidCallback? onComplete}) {
     final endpoint = Endpoint(
       method: Method.get,
       version: 'v3',
       path: '/tributos/$id',
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
+    _provider.request(
+        endpoint: endpoint,
+        success: success,
+        failure: failure,
+        onComplete: onComplete);
   }
 
   @override

@@ -6,6 +6,9 @@ import '../support/styles/application_themes.dart';
 import '../support/utils/localize.dart';
 import '../support/utils/mobile_router.dart';
 
+final RouteObserver<ModalRoute<dynamic>> routeObserver =
+    RouteObserver<ModalRoute<dynamic>>();
+
 class CaveoApp extends StatelessWidget {
   const CaveoApp({super.key});
 
@@ -20,6 +23,7 @@ class CaveoApp extends StatelessWidget {
       supportedLocales: Localization.supportedLocales,
       localizationsDelegates: Localization.localizationsDelegates,
       onGenerateTitle: (context) => Localize.instance.of(context).appTitle,
+      navigatorObservers: [routeObserver],
     );
   }
 }
