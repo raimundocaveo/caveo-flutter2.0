@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../features/banking/models/taxes.dart';
 import '../../models/tax.dart';
@@ -36,7 +37,11 @@ abstract class BankingRoutesProtocol {
   FutureOr<num> getPaidPaymentsSummary();
   Future<Map<String, dynamic>> getPaymentSummary();
   Future<dynamic> getStatements();
-  Future<dynamic> payTaxes(int taxId, String documentNumber);
+  Future<dynamic> payTaxes({
+    required digitableLine,
+    required paymentAmount,
+    required approverDocumentNumber,
+  });
   Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId);
   Future<dynamic> confirm2faPixPayment(String accountKey, String pixTransferKey, String token);
   Future<dynamic> getTaxesById({required String id});
@@ -228,12 +233,27 @@ class BankingRoutes extends BankingRoutesProtocol {
   }
 
   @override
-  Future<dynamic> payTaxes(int taxId, String documentNumber) async {
+  Future<dynamic> payTaxes({
+    required digitableLine,
+    required paymentAmount,
+    required approverDocumentNumber,
+  }) async {
+    final requestControlKey = const Uuid().v4();
+    const contactType = 'email';
+
     final endpoint = Endpoint(
-      version: 'v4',
-      path: '/banco/pagamentos/tributo/$taxId/',
+      external: true,
+      path: '${ApiHost.bankingTransfesBaseURL}/payments/collection_slip',
       method: Method.post,
-      data: {'document_number': documentNumber},
+      data: {
+        'request_control_key': requestControlKey,
+        'digitable_line': digitableLine,
+        'payment_amount': paymentAmount,
+        'tfa_info': {
+          'approver_document_number': approverDocumentNumber,
+          'contact_type': contactType,
+        },
+      },
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

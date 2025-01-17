@@ -52,7 +52,11 @@ class PayBankingTax {
 }
 
 abstract class PayBankingTaxesUseCaseProtocol {
-  Future<PayBankingTax> execute(int taxId, String documentNumber);
+  Future<PayBankingTax> execute({
+    required digitableLine,
+    required paymentAmount,
+    required approverDocumentNumber,
+  });
 }
 
 class PayBankingTaxesUseCase extends PayBankingTaxesUseCaseProtocol {
@@ -61,8 +65,17 @@ class PayBankingTaxesUseCase extends PayBankingTaxesUseCaseProtocol {
   PayBankingTaxesUseCase({required this.routes});
 
   @override
-  Future<PayBankingTax> execute(int taxId, String documentNumber) async {
-    final response = await routes.payTaxes(taxId, documentNumber);
+  Future<PayBankingTax> execute({
+    required digitableLine,
+    required paymentAmount,
+    required approverDocumentNumber,
+  }) async {
+    final response = await routes.payTaxes(
+      digitableLine: digitableLine,
+      paymentAmount: paymentAmount,
+      approverDocumentNumber: approverDocumentNumber,
+    );
+    
     return PayBankingTax.fromJson(response);
   }
 }

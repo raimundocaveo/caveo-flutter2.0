@@ -158,7 +158,11 @@ class TaxDetailViewModel extends TaxDetailProtocol {
         throw Exception('Bank account not found');
       }
 
-      final response = await payBankingTaxesUseCase.execute(_taxId.toInteger(), bankAccountInfo.ownerDocumentNumber);
+      final response = await payBankingTaxesUseCase.execute(
+        digitableLine: barcode,
+        paymentAmount: _amount,
+        approverDocumentNumber: bankAccountInfo.ownerDocumentNumber
+      );
       
       if (response.paymentStatus == 'pending_2fa_approval') {
         final paymentKey = response.paymentKey;
