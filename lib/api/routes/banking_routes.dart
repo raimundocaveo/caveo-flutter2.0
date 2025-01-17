@@ -365,11 +365,11 @@ class BankingRoutes extends BankingRoutesProtocol {
       method: Method.put,
       path: '${ApiHost.bankingTransfesBaseURL}/transfers/pix_transfer/2fa',
       external: true,
-      queryParameters: {
+      data: {
+        'token': token,
         'account_key': accountKey,
         'pix_transfer_key': pixTransferKey,
       },
-      data: {'token': token},
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

@@ -80,9 +80,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         title: 'Digite o código enviado por email para aprovar sua movimentação',
         inputLength: 6,
         iconPath: Constants.icMessagePath,
-        hasResendButton: true,
         height: 410,
-        onTapResendButton: widget.viewModel.resendCode,
         onComplete: (code) async {
           await widget.viewModel.confirm2faCode(code: code, paymentKey: paymentKey, accountId: accountId);
 
