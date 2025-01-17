@@ -53,7 +53,7 @@ class StatementDetailsViewModel extends StatementDetailsProtocol {
 
   @override
   String get getTitle {
-    if (statement?.type == StatementType.slipPayment) {
+    if (statement?.type == StatementType.bankSlipCovenantPayment) {
       return 'Comprovante de pagamento';
     }
 

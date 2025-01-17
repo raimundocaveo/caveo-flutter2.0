@@ -3,31 +3,31 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
 
 enum StatementType {
-  slipPayment,
   pixDeposit,
   pixWithdrawal,
+  bankSlipCovenantPayment,
 }
 
 extension StatementTypeExtension on StatementType {
   String get value {
     switch (this) {
-      case StatementType.slipPayment:
-        return 'slip_payment';
       case StatementType.pixDeposit:
         return 'pix_deposit';
       case StatementType.pixWithdrawal:
         return 'pix_withdrawal';
+      case StatementType.bankSlipCovenantPayment:
+        return 'bank_slip_covenant_payment';
     }
   }
 
   static StatementType fromString(String type) {
     switch (type) {
-      case 'slip_payment':
-        return StatementType.slipPayment;
       case 'pix_deposit':
         return StatementType.pixDeposit;
       case 'pix_withdrawal':
         return StatementType.pixWithdrawal;
+      case 'bank_slip_covenant_payment':
+        return StatementType.bankSlipCovenantPayment;
       default:
         throw ArgumentError('Unknown StatementType: $type');
     }
@@ -39,7 +39,7 @@ extension StatementTypeExtension on StatementType {
         return AppColors.green;
       case StatementType.pixWithdrawal:
         return AppColors.red;
-      case StatementType.slipPayment:
+      case StatementType.bankSlipCovenantPayment:
         return AppColors.blue;
       default:
         return AppColors.baseGrey;
@@ -51,7 +51,8 @@ extension StatementTypeExtension on StatementType {
       case StatementType.pixDeposit:
       case StatementType.pixWithdrawal:
         return Constants.icTransfer;
-      case StatementType.slipPayment:
+      case StatementType.bankSlipCovenantPayment:
+        return Constants.icCoin;
       default:
         return Constants.icCoin;
     }
@@ -59,18 +60,19 @@ extension StatementTypeExtension on StatementType {
 
   String get descriptionPtBr {
     switch (this) {
-      case StatementType.slipPayment:
+      case StatementType.bankSlipCovenantPayment:
         return 'Pagamento de Boleto';
       case StatementType.pixDeposit:
         return 'Transferência Recebida';
       case StatementType.pixWithdrawal:
         return 'Transferência Enviada';
+        
     }
   }
 
   String get transferTypePtBr {
     switch (this) {
-      case StatementType.slipPayment:
+      case StatementType.bankSlipCovenantPayment:
         return 'Pagamento de tributo';
       case StatementType.pixDeposit:
         return 'Pix';
@@ -182,7 +184,7 @@ class Statement {
       beneficiaryOrPayerName:
           transactionDetails.containsKey('payer_name')
               ? transactionDetails['payer_name']
-              : 'Unknown',
+              : transactionDetails['collection_name'],
       barcode: transactionDetails['barcode'],
       digitableLine: transactionDetails['digitable_line'],
       transactionDetails: transactionDetails.isNotEmpty

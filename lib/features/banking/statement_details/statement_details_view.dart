@@ -97,13 +97,13 @@ class StatementsView extends StatelessWidget {
                                 .transactionDetails?.receiverDocumentNumber ??
                             '',
                         bankAccountDigit: statement
-                                .transactionDetails?.receiverAccountDigit ??
+                                .transactionDetails?.receiverDocumentNumber ??
                             '',
                         bankAccountBranch: statement
-                                .transactionDetails?.receiverAccountBranch ??
+                                .transactionDetails?.receiverDocumentNumber ??
                             '',
                         bankAccountNumber: statement
-                                .transactionDetails?.receiverAccountNumber ??
+                                .transactionDetails?.receiverDocumentNumber ??
                             '',
                       ),
                       const Divider(
