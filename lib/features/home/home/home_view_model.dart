@@ -1,18 +1,18 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:convert';
+// import 'dart:convert';
 
-import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
+// import 'package:dio/dio.dart';
+// import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
-import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
-import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
-import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:uuid/uuid.dart';
+// import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
+// import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
+// import 'package:sentry_flutter/sentry_flutter.dart';
+// import 'package:uuid/uuid.dart';
 
 import '../../../models/graphic.dart';
-import '../../../qitech_keys.dart';
+// import '../../../qitech_keys.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
@@ -135,67 +135,67 @@ class HomeViewModel extends HomeProtocol
     getProfile();
     getInvoicing();
     getBarChartData();
-    verifyIfFaceReconIsNeeded();
+    // verifyIfFaceReconIsNeeded();
   }
 
-  Future<void> verifyIfFaceReconIsNeeded() async {
-    try {
-      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+  // Future<void> verifyIfFaceReconIsNeeded() async {
+  //   try {
+  //     final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
 
-      final sessionId = const Uuid().v4();
+  //     final sessionId = const Uuid().v4();
 
-      final user = await getProfileUseCase.execute();
+  //     final user = await getProfileUseCase.execute();
 
-      if(user.cpf.isNull() || user.cpf == null) {
-        throw Exception('CPF is null');
-      }
+  //     if(user.cpf.isNull() || user.cpf == null) {
+  //       throw Exception('CPF is null');
+  //     }
 
-      await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: QitechApiKeys.deviceScanKey,
-        environment: kReleaseMode ? device_scan.CaaSEnvironment.production : device_scan.CaaSEnvironment.sandbox,
-        sessionId: sessionId,
-        eventType: 'DEVICE_SCAN',
-        eventId: sessionId,
-        documentNumber: user.cpf
-      );    
+  //     await qitechDeviceScanPlugin.startDeviceScan(
+  //       mobileToken: QitechApiKeys.deviceScanKey,
+  //       environment: kReleaseMode ? device_scan.CaaSEnvironment.production : device_scan.CaaSEnvironment.sandbox,
+  //       sessionId: sessionId,
+  //       eventType: 'DEVICE_SCAN',
+  //       eventId: sessionId,
+  //       documentNumber: user.cpf
+  //     );    
 
-      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+  //     final accountStatusResponse = await getBankAccountStatusUseCase.execute();
 
-      if (accountStatusResponse.status != 'pending_face_recognition') {
-        return;
-      }    
+  //     if (accountStatusResponse.status != 'pending_face_recognition') {
+  //       return;
+  //     }    
 
-      final kycPlugin = kyc.FlutterKycQitech();
+  //     final kycPlugin = kyc.FlutterKycQitech();
 
-      final rawResponse = await kycPlugin.startFaceRecon(
-        QitechApiKeys.faceReconKey,
-        sessionId,
-        '#00000',
-        '#fffff',
-        kReleaseMode ? kyc.CaaSEnvironment.production : kyc.CaaSEnvironment.sandbox,
-        kyc.FaceReconAudioConfiguration.enable,
-        true,
-        true,
-        true,
-        false,
-        user.cpf!,
-      );
+  //     final rawResponse = await kycPlugin.startFaceRecon(
+  //       QitechApiKeys.faceReconKey,
+  //       sessionId,
+  //       '#00000',
+  //       '#fffff',
+  //       kReleaseMode ? kyc.CaaSEnvironment.production : kyc.CaaSEnvironment.sandbox,
+  //       kyc.FaceReconAudioConfiguration.enable,
+  //       true,
+  //       true,
+  //       true,
+  //       false,
+  //       user.cpf!,
+  //     );
 
-      if(rawResponse == null) {
-        throw Exception('Face recon response is null');
-      }
+  //     if(rawResponse == null) {
+  //       throw Exception('Face recon response is null');
+  //     }
 
-      final response = json.decode(rawResponse) as Map<String, dynamic>;
+  //     final response = json.decode(rawResponse) as Map<String, dynamic>;
 
-      final imageKey = response['image_key'] as String;
+  //     final imageKey = response['image_key'] as String;
 
-      await sendFaceRecognitionKeysUseCase.execute(faceRecognitionKey: imageKey, sessionId: sessionId);
-    } on DioException catch (e) {
-      final errorMessage = e.response?.data['message'];
+  //     await sendFaceRecognitionKeysUseCase.execute(faceRecognitionKey: imageKey, sessionId: sessionId);
+  //   } on DioException catch (e) {
+  //     final errorMessage = e.response?.data['message'];
 
-      await Sentry.captureException(errorMessage ?? 'Error on face recon');
-    }
-  }
+  //     await Sentry.captureException(errorMessage ?? 'Error on face recon');
+  //   }
+  // }
 
   @override
   BillingChartViewModeProtocol get billingChartViewModel {
