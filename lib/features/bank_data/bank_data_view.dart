@@ -1,31 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:provider/provider.dart';
 
-import '../../shared/components/rounded_button.dart';
-import '../../support/components/default_form.dart';
 import '../../support/components/default_new_scaffold.dart';
-import '../../support/extensions/widget_extension.dart';
 import '../../support/placeholders/loading_placeholder.dart';
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
 import '../../support/utils/localize.dart';
 
 abstract class BankDataViewModelProtocol with ChangeNotifier {
-  String get bankName;
-  String? get agencyNumber;
-  String? get accountNumber;
-  String? get agencyErrorText;
-  String? get accountErrorText;
-  String get registerOrUpdate;
-  bool get bankError;
   bool get isLoading;
-  bool get isChangeData;
+  String get pixKey;
+  String get agency;
+  String get account;
+  String get accountDigit;
 
-  void didTapSelectBank();
-  void didTapSaveBank();
-  void updateAgency(String agency);
-  void updateAccountNumber(String accountNumber);
+  String get sameOwnershipDayLimit;
+  String get thirdPartyDayLimit;
+  String get sameOwnershipNightLimit;
+  String get thirdPartyNightLimit;
+
+  Future<void> loadContent();
 }
 
 class BankDataView extends StatelessWidget {
@@ -37,90 +31,164 @@ class BankDataView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return AnimatedBuilder(
+    return ChangeNotifierProvider<BankDataViewModelProtocol>.value(
+      value: viewModel,
+      child: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
           return DefaultNewScaffold(
-            floatingActionButton: RoundedButton(
-              flat: true,
-              flatColor: AppColors.green,
-              label: viewModel.registerOrUpdate,
-              disabled: !viewModel.isChangeData,
-              onPressed: viewModel.didTapSaveBank,
-            ).visibility(!viewModel.isLoading),
             title: l10n.bankDataTitle,
-            body: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-              child: _buildDataView(l10n),
+            body: RefreshIndicator(
+              onRefresh: viewModel.loadContent,
+              child: AnimatedBuilder(
+                animation: viewModel,
+                builder: (_, __) {
+                  if (viewModel.isLoading) return const LoadingPlaceholder();
+
+                  return Consumer<BankDataViewModelProtocol>(
+                    builder: (context, viewModel, _) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 30),
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: ListView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                                    child: Text(
+                                      'Dados Bancários',
+                                      style: AppFonts.golosTextSemiBold(20, AppColors.baseGrayTitle),
+                                    ),
+                                  ),
+
+                                  const SizedBox(height: 40),
+
+                                  _buildDataCardWithCopy(context, 'Chave Pix', viewModel.pixKey),
+
+                                  const Divider(
+                                    height: 40, 
+                                    thickness: 0.4,
+                                    color: AppColors.baseGrayWithOpactity,
+                                  ),
+
+                                  _buildDataCard('Agência', viewModel.agency),
+
+                                  const Divider(
+                                    height: 40, 
+                                    thickness: 0.4,
+                                    color: AppColors.baseGrayWithOpactity,
+                                  ),
+
+                                  _buildDataCard('Conta', '${viewModel.account}-${viewModel.accountDigit}'),
+
+                                  const SizedBox(height: 40),
+
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                                    child: Text(
+                                      'Limites de transferências',
+                                      style: AppFonts.golosTextSemiBold(20, AppColors.baseGrayTitle),
+                                    ),
+                                  ),
+
+                                  const Divider(
+                                    height: 40, 
+                                    thickness: 0.4,
+                                    color: AppColors.baseGrayWithOpactity,
+                                  ),
+
+                                  _buildDataCard('Mesma titularidade diurno', viewModel.sameOwnershipDayLimit),
+
+                                  const Divider(
+                                    height: 40, 
+                                    thickness: 0.4,
+                                    color: AppColors.baseGrayWithOpactity,
+                                  ),
+
+                                  _buildDataCard('Terceiros diurno', viewModel.thirdPartyDayLimit),
+
+                                  const Divider(
+                                    height: 40, 
+                                    thickness: 0.4,
+                                    color: AppColors.baseGrayWithOpactity,
+                                  ),
+
+                                  _buildDataCard('Mesma titularidade noturno', viewModel.sameOwnershipNightLimit),
+
+                                  const Divider(
+                                    height: 40, 
+                                    thickness: 0.4,
+                                    color: AppColors.baseGrayWithOpactity,
+                                  ),
+
+                                  _buildDataCard('Terceiros noturno', viewModel.thirdPartyNightLimit),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
             ),
           );
-        });
+        },
+      ),
+    );
   }
 
-  Widget _buildDataView(Localization l10n) {
-    if (viewModel.isLoading) return const LoadingPlaceholder();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          l10n.bankLabel,
-          style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
-        ),
-        const SizedBox(height: 12),
-        ElevatedButton(
-          onPressed: viewModel.didTapSelectBank,
-          style: ElevatedButton.styleFrom(
-            minimumSize: const Size(20, 56),
-            elevation: 0,
-            backgroundColor: AppColors.white,
-            shape: const StadiumBorder(),
-            side: BorderSide(
-              color: AppColors.lightGrey04.withOpacity(0.5),
-            ),
+  Widget _buildDataCard(String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: AppFonts.golosTextMedium(14, AppColors.grey01),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          const SizedBox(height: 8),
+          Text(
+            value,
+            overflow: TextOverflow.ellipsis,
+            style: AppFonts.golosTextRegular(16, AppColors.baseGrayTitle),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDataCardWithCopy(BuildContext context, String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: AppFonts.golosTextMedium(14, AppColors.grey01),
+          ),
+          Row(
             children: [
-              Text(
-                viewModel.bankName,
-                style: AppFonts.golosTextRegular(14, AppColors.grey),
+              Expanded(
+                child: Text(
+                  value,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppFonts.golosTextRegular(16, AppColors.baseGrayTitle),
+                ),
               ),
-              const Icon(
-                Icons.keyboard_arrow_down,
-                color: AppColors.lightGrey02,
+              IconButton(
+                icon: const Icon(Icons.copy, size: 20, color: AppColors.blue),
+                onPressed: () {},
               ),
             ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: Text(
-            l10n.bankDataBankInputError,
-            style: AppFonts.golosTextMedium(14, AppColors.red),
-          ),
-        ).visibility(viewModel.bankError),
-        const SizedBox(height: 24),
-        DefaultForm(
-          labelText: l10n.agencyLabel,
-          hintText: l10n.bankDataAccountExampleInputLabel,
-          initialValue: viewModel.agencyNumber,
-          onChanged: viewModel.updateAgency,
-          errorText: viewModel.agencyErrorText,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        ),
-        const SizedBox(height: 24),
-        DefaultForm(
-          labelText: l10n.accountLabel,
-          hintText: l10n.bankDataAccountExampleInputLabel,
-          initialValue: viewModel.accountNumber,
-          onChanged: viewModel.updateAccountNumber,
-          errorText: viewModel.accountErrorText,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        ),
-      ],
+          )
+        ],
+      ),
     );
   }
 }

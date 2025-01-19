@@ -60,6 +60,7 @@ abstract class BankingRoutesProtocol {
   );
   Future<void> reissueTaxes({List<int>? taxesIds});
   Future<void> sendFaceRecognitionKey(String faceRecognitionKey, String sessionId);
+  Future<Map<String, dynamic>> getTransactionsLimits();
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -394,6 +395,17 @@ class BankingRoutes extends BankingRoutesProtocol {
       external: true,
       path: '${ApiHost.bankingAccountsBaseURL}/accounts/face-recognition',
       data: {'image_ocr_key': faceRecognitionKey, 'session_id': sessionId},
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getTransactionsLimits() async {
+    final endpoint = Endpoint(
+      method: Method.get,
+      external: true,
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/me/transactions/limits',
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
