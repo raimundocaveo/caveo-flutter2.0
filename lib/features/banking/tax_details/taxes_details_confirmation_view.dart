@@ -31,7 +31,7 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   void recalculateTax();
   void payTax();
   Future<void> resendCode();
-  Future<void> confirm2faCode({ required String code, required String paymentKey, required String accountId });
+  Future<void> confirm2faCode({ required String code, required String paymentKey, required String accountId, required String billCode });
 }
 
 class TaxDetailView extends StatelessWidget {
@@ -241,6 +241,8 @@ class TaxDetailView extends StatelessWidget {
         return AppColors.red;
       case TaxStatus.pending:
         return AppColors.orange;
+      case TaxStatus.waiting:
+        return AppColors.blueHight;
       case TaxStatus.paid:
         return AppColors.green;
       default:
@@ -254,6 +256,8 @@ class TaxDetailView extends StatelessWidget {
         return 'Vencido';
       case TaxStatus.pending:
         return 'Pendente';
+      case TaxStatus.waiting:
+        return 'Agendado';
       case TaxStatus.paid:
         return 'Pago';
       default:

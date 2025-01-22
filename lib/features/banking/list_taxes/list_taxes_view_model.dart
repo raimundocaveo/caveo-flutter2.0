@@ -131,9 +131,9 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   Future<void> getTaxes() async {
     final response = await getTaxesUseCase.execute();
 
-    _pendingTaxes = _filterTaxesByStatus(response, BankingTaxStatus.pending);
-    _overdueTaxes = _filterTaxesByStatus(response, BankingTaxStatus.expired);
-    _paidTaxes = _filterTaxesByStatus(response, BankingTaxStatus.paid);
+    _pendingTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.pending, BankingTaxStatus.waiting]);
+    _overdueTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.expired]);
+    _paidTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.paid]);
 
     _totalTaxesPaid = _paidTaxes.fold(0, (previousValue, tax) => previousValue + tax!.value);
     _totalTaxesPending = _pendingTaxes.fold(0, (previousValue, tax) => previousValue + tax!.value);
@@ -155,7 +155,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     }
   }
 
-  List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, BankingTaxStatus status) {
-    return taxes.where((tax) => tax.status == status).toList();
+  List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, List<BankingTaxStatus> status) {
+    return taxes.where((tax) => status.contains(tax.status)).toList();
   }
 }

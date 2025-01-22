@@ -105,9 +105,10 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     
     try {
       await getTaxDetails();
-      setLoadingState(false);
     } on Exception {
       onFailToLoadData?.call();
+    } finally {
+      setLoadingState(false);
     }
   }
   
@@ -171,7 +172,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
           throw Exception('Payment key is null');
         }
 
-        onTwoFaRequested?.call(paymentKey: paymentKey, accountId: bankAccountInfo.accountKey);
+        onTwoFaRequested?.call(paymentKey: paymentKey, accountId: bankAccountInfo.accountKey, billCode: barcode);
       }
     } on DioException catch (e) {
       debugPrint(e.message);
@@ -188,9 +189,16 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   }
 
   @override
-  Future<void> confirm2faCode({ required String code, required String paymentKey, required String accountId }) async {
+  Future<void> confirm2faCode({ required String code, required String paymentKey, required String accountId, required String billCode }) async {
     try {
-      await confirm2faTaxPaymentUseCase.execute(code, paymentKey, accountId);
+      await confirm2faTaxPaymentUseCase.execute(
+        code: code,
+        paymentKey: paymentKey,
+        accountId: accountId,
+        billCode: billCode
+      );
+
+      await loadData();
     } on Exception catch (e) {
       final error = e as DioException;
 

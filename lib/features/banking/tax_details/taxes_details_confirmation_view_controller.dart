@@ -9,7 +9,7 @@ abstract class TaxDetailProtocol extends TaxDetailViewModelProtocol {
   void Function()? onTapCopyToClipboard;
   void Function()? onFailToTapCopyToClipboard;
   void Function()? onFailToLoadData;
-  void Function({ required String paymentKey, required String accountId })? onTwoFaRequested;
+  void Function({ required String paymentKey, required String accountId, required String billCode })? onTwoFaRequested;
   void Function()? onPaymentSuccessful;
 }
 
@@ -75,14 +75,14 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
       );
     };
 
-    widget.viewModel.onTwoFaRequested = ({ required String paymentKey, required String accountId }) {
+    widget.viewModel.onTwoFaRequested = ({ required String paymentKey, required String accountId, required String billCode }) {
       showOTPBottomSheet(
         title: 'Digite o código enviado por email para aprovar sua movimentação',
         inputLength: 6,
         iconPath: Constants.icMessagePath,
         height: 410,
         onComplete: (code) async {
-          await widget.viewModel.confirm2faCode(code: code, paymentKey: paymentKey, accountId: accountId);
+          await widget.viewModel.confirm2faCode(code: code, paymentKey: paymentKey, accountId: accountId, billCode: billCode);
 
           if(mounted) {
             Navigator.pop(context);

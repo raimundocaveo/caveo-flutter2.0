@@ -42,7 +42,7 @@ abstract class BankingRoutesProtocol {
     required paymentAmount,
     required approverDocumentNumber,
   });
-  Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId);
+  Future<dynamic> confirm2faTaxesPayment({ required String code, required String paymentKey, required String accountId, required String billCode });
   Future<dynamic> confirm2faPixPayment(String accountKey, String pixTransferKey, String token);
   Future<dynamic> getTaxesById({required String id});
   Future<dynamic> getPixKey();
@@ -261,12 +261,12 @@ class BankingRoutes extends BankingRoutesProtocol {
   }
 
   @override
-  Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId) async {
+  Future<dynamic> confirm2faTaxesPayment({ required String code, required String paymentKey, required String accountId, required String billCode }) async {
     final endpoint = Endpoint(
       path: '${ApiHost.bankingTransfesBaseURL}/payments/collection_slip/$paymentKey/validate_token',
       method: Method.patch,
       external: true,
-      data: {'token': code, 'account_id': accountId},
+      data: {'token': code, 'account_id': accountId, 'digitable_line': billCode },
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
