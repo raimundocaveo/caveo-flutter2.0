@@ -36,23 +36,26 @@ class BillingChartView extends StatelessWidget {
       ];
     }
 
-    if (viewModel.balance + viewModel.totalIssuedInvoices == 0) return null;
+    final total = viewModel.balance + viewModel.totalIssuedInvoices;
+
+    if (total == 0) return null;
 
     return [
       PieChartSectionData(
-        value: viewModel.balance, 
+        value: viewModel.isRequestedPosition ? 1 : 0,
         radius: viewModel.isRequestedPosition ? 12 : 10,
         showTitle: false,
         color: AppColors.chartGreen,
       ),
       PieChartSectionData(
-        value: viewModel.totalIssuedInvoices,
+        value: viewModel.isRequestedPosition ? 0 : 1,
         radius: viewModel.isRequestedPosition ? 10 : 12,
         showTitle: false,
         color: AppColors.chartYellow,
       ),
     ];
   }
+
 
 
   @override
