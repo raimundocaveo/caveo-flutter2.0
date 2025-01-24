@@ -33,7 +33,7 @@ import 'use_cases/get_payment_summary_use_case.dart';
 import 'use_cases/get_pix_key_info_use_case.dart';
 import 'use_cases/get_pix_key_options_use_case.dart';
 import 'use_cases/get_pix_key_use_case.dart';
-import 'use_cases/get_statement_by_id_use_case.dart';
+import 'use_cases/get_statement_by_transaction_key_use_case.dart';
 import 'use_cases/get_statements_use_case.dart';
 import 'use_cases/pay_banking_taxes_use_case.dart';
 import 'use_cases/reissue_taxes_use_case.dart';
@@ -203,12 +203,15 @@ class BankingFactory {
     return StatementsViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget statementDetails(String statementId) {
+  static StatefulWidget statementDetails(String transactionKey) {
     final bankingRoutes = BankingRoutes();
 
-    final getStatementById = GetStatementByIdUseCase(routes: bankingRoutes);
+    final getStatementByTranscationKey = GetStatementByTransactionKeyUseCase(routes: bankingRoutes);
 
-    final viewModel = StatementDetailsViewModel(statementId, getStatementById);
+    final viewModel = StatementDetailsViewModel(
+      transactionKey: transactionKey, 
+      getStatementByTranscationKey: getStatementByTranscationKey
+    );
 
     return StatementDetailsViewController(viewModel: viewModel);
   }

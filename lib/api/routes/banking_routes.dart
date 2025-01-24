@@ -18,11 +18,6 @@ abstract class BankingRoutesProtocol {
       Failure? failure,
       TaxStatus? status,
       VoidCallback? onComplete});
-  void getStatementById(
-      {required String statementId,
-      Success? success,
-      Failure? failure,
-      VoidCallback? onComplete});
   void getTaxesByStatus(
       {required TaxStatus status,
       Success? success,
@@ -62,6 +57,7 @@ abstract class BankingRoutesProtocol {
   Future<void> sendFaceRecognitionKey(String faceRecognitionKey, String sessionId);
   Future<Map<String, dynamic>> getTransactionsLimits();
   Future<dynamic> getMontlyInvoicesData();
+  Future<dynamic> getStatementByTransactionKey({required String transactionKey});
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -96,25 +92,6 @@ class BankingRoutes extends BankingRoutesProtocol {
         queryParameters: {
           'status': status.isNotNull() ? getStatusText(status) : null
         });
-
-    _provider.request(
-        endpoint: endpoint,
-        success: success,
-        failure: failure,
-        onComplete: onComplete);
-  }
-
-  @override
-  void getStatementById(
-      {Success? success,
-      Failure? failure,
-      VoidCallback? onComplete,
-      required String statementId}) {
-    final endpoint = Endpoint(
-        version: 'v4',
-        path: '/banco/transactions/$statementId',
-        method: Method.get,
-        queryParameters: {'id': statementId});
 
     _provider.request(
         endpoint: endpoint,
@@ -418,6 +395,20 @@ class BankingRoutes extends BankingRoutesProtocol {
       method: Method.get,
       version: 'v3',
       path: '/fatura/por-mes',
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+
+
+  @override
+  Future<dynamic> getStatementByTransactionKey({required String transactionKey}) async {
+    final endpoint = Endpoint(
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/me/transactions/$transactionKey/',
+      method: Method.get,
+      external: true,
+      queryParameters: {'id': transactionKey}
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

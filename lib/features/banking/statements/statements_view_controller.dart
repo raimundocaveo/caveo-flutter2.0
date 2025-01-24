@@ -5,7 +5,7 @@ import '../banking_factory.dart';
 import 'statements_view.dart';
 
 abstract class StatementsProtocol extends StatementsViewModelProtocol {
-  void Function(String statementId)? onTapTax;
+  void Function(String transactionKey)? onTapTax;
   void loadContent();
 }
 
@@ -62,11 +62,11 @@ class _StatementsViewControllerState extends State<StatementsViewController>
   void _bind() {
     widget.viewModel.loadContent();
 
-    widget.viewModel.onTapTax = (String statementId) {
+    widget.viewModel.onTapTax = (String transactionKey) {
       Navigator.pushNamed(
         context,
         BankingFactory.statementDetailsRoute,
-        arguments: statementId,
+        arguments: transactionKey,
       );
     };
   }

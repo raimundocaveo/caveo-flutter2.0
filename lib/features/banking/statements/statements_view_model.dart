@@ -63,8 +63,8 @@ class StatementsViewModel extends StatementsProtocol {
   }
 
   @override
-  void didTapTax(String statementId) {
-    onTapTax?.call(statementId);
+  void didTapTax(String transactionKey) {
+    onTapTax?.call(transactionKey);
   }
 
   Future<void> fetchStatements() async {
