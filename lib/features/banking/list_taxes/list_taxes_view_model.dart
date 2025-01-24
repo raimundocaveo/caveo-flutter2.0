@@ -102,6 +102,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   @override
   void updateMonth(DateTime month) {
     _month = month;
+    notifyListeners();
   }
 
   @override

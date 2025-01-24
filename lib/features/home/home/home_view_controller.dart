@@ -35,7 +35,6 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapServices;
   void Function()? onTapInvoices;
   void Function()? showTermsOfUse;
-  void Function()? onTapDataPicker;
   void Function()? onTapMonthClosure;
   void Function()? onTapBankStatement;
   void Function()? onTapMonthlyReport;
@@ -54,9 +53,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function(NpsArguments npsArguments)? showNps;
   void Function()? showSubscriptionModal;
 
-  void loadContent();
+  Future<void> loadContent();
   void verifyNextNps();
-  void updateDate(DateTime startDate, DateTime endDate);
 }
 
 class HomeViewController extends StatefulWidget {
@@ -140,15 +138,6 @@ class _HomeViewControllerState extends State<HomeViewController> {
         },
         onTapCancelButton: () {
           EventTrigger.triggerEvent(event: Event.clicou_em_assinar_depois);
-          Navigator.pop(context);
-        },
-      );
-    };
-
-    widget.viewModel.onTapDataPicker = () {
-      showFilterBottomSheet(
-        onSelectDate: (startDate, endDate) {
-          widget.viewModel.updateDate(startDate, endDate);
           Navigator.pop(context);
         },
       );

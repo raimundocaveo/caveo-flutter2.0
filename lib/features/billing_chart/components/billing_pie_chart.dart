@@ -15,6 +15,7 @@ class BillingPieChart extends StatelessWidget {
           pieTouchData: PieTouchData(),
           sectionsSpace: 8,
           sections: sections,
+          centerSpaceRadius: 110
         ),
       ),
     );

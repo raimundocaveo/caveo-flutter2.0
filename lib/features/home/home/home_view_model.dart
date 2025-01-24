@@ -2,10 +2,11 @@
 // import 'dart:convert';
 
 // import 'package:dio/dio.dart';
-// import 'package:flutter/foundation.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 // import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 // import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 // import 'package:sentry_flutter/sentry_flutter.dart';
@@ -18,16 +19,18 @@ import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
+// import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
+import '../../banking/use_cases/get_bank_account_use_case.dart';
+import '../../banking/use_cases/get_montly_invoices_data_use_case.dart';
 import '../../banking/use_cases/get_user_profile_use_case.dart';
 import '../../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
-import '../../billing_chart/models/bar_chart_billing.dart';
 import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../../digital_certificate/models/digital_certificate_models.dart';
@@ -38,10 +41,8 @@ import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'home_view_controller.dart';
 
-class HomeViewModel extends HomeProtocol
-    implements BillingChartViewModelDelegate {
+class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegate {
   int _currentChart = 0;
-  double _totalBarChart = 0;
   int _currentSectionBillingChart = 0;
   List<bool> _isSelectedCharts = [true, false];
 
@@ -49,12 +50,14 @@ class HomeViewModel extends HomeProtocol
   bool? _isLoading;
   bool? _isLoadingChart;
 
+  num _balance = 0;
+  num _totalIssuedInvoices = 0;
+
   late String _expirationInvoiceDate;
 
   Myself? _profile;
 
   List<BillingChart>? _graphicMonth;
-  List<BarChartBilling>? _barChartData;
   BillingChart? _currentDataBillingChart;
 
   final Localization l10n;
@@ -64,8 +67,10 @@ class HomeViewModel extends HomeProtocol
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
+  final GetBankAccountUseCase getBankAccountUseCase;
   final SendFaceRecognitionKeysUseCase sendFaceRecognitionKeysUseCase;
-  final GetUserProfileUseCase getProfileUseCase;  
+  final GetUserProfileUseCase getProfileUseCase;
+  final GetMontlyInvoicesDatayUseCase getMontlyInvoicesDatayUseCase;
 
   HomeViewModel({
     required this.l10n,
@@ -78,6 +83,8 @@ class HomeViewModel extends HomeProtocol
     required this.getBankAccountStatusUseCase,
     required this.sendFaceRecognitionKeysUseCase,
     required this.getProfileUseCase,
+    required this.getBankAccountUseCase,
+    required this.getMontlyInvoicesDatayUseCase,
   });
 
   @override
@@ -130,12 +137,29 @@ class HomeViewModel extends HomeProtocol
   @override
   VoidCallback get showDialog => onCompanyIsNotReady ?? () {};
 
+  double get balance => _balance.toDouble();
+
+  double get totalIssuedInvoices => _totalIssuedInvoices.toDouble();
+
   @override
-  void loadContent() {
+  Future<void> loadContent() async {
     getProfile();
     getInvoicing();
-    getBarChartData();
-    // verifyIfFaceReconIsNeeded();
+    await loadChartData();
+    // await verifyIfFaceReconIsNeeded();
+  }
+
+  Future<void> loadChartData() async {
+    _changeChartLoading(true);
+
+    try {
+      await getAccountBalance();
+      await getMontlyInvoicesData();
+    } on DioException catch (e) {
+      await Sentry.captureException(e.response?.data ?? e.message);
+    } finally {
+      _changeChartLoading(false);
+    }
   }
 
   // Future<void> verifyIfFaceReconIsNeeded() async {
@@ -152,7 +176,7 @@ class HomeViewModel extends HomeProtocol
 
   //     await qitechDeviceScanPlugin.startDeviceScan(
   //       mobileToken: QitechApiKeys.deviceScanKey,
-  //       environment: kReleaseMode ? device_scan.CaaSEnvironment.production : device_scan.CaaSEnvironment.sandbox,
+  //       environment: QiTechEnvironmentKeys.deviceScanEnvironment,
   //       sessionId: sessionId,
   //       eventType: 'DEVICE_SCAN',
   //       eventId: sessionId,
@@ -170,10 +194,10 @@ class HomeViewModel extends HomeProtocol
   //     final rawResponse = await kycPlugin.startFaceRecon(
   //       QitechApiKeys.faceReconKey,
   //       sessionId,
-  //       '#00000',
-  //       '#fffff',
-  //       kReleaseMode ? kyc.CaaSEnvironment.production : kyc.CaaSEnvironment.sandbox,
-  //       kyc.FaceReconAudioConfiguration.enable,
+  //       '#FFFFFF',
+  //       '#0052CC',
+  //       QiTechEnvironmentKeys.faceReconEnvironment,
+  //       kyc.FaceReconAudioConfiguration.disable,
   //       true,
   //       true,
   //       true,
@@ -204,8 +228,9 @@ class HomeViewModel extends HomeProtocol
       selectedCharts: _isSelectedCharts,
       isVisible: isVisibleMoney,
       billingViewModelDelegate: this,
-      graphicMonth: _graphicMonth ?? [],
       currentSection: _currentSectionBillingChart,
+      balance: balance,
+      totalIssuedInvoices: totalIssuedInvoices
     );
   }
 
@@ -222,70 +247,33 @@ class HomeViewModel extends HomeProtocol
   }
 
   @override
-  void didTapDataPicker() {
-    onTapDataPicker?.call();
-  }
-
-  @override
-  void updateDate(DateTime startDate, DateTime endDate) {
-    getInvoicing(startDateInvoice: startDate, endDateInvoice: endDate);
-  }
-
-  @override
-  void refreshChart() {
-    if (_currentChart == 0) {
-      getInvoicing();
-    } else {
-      getBarChartData();
-    }
+  Future<void> refreshChart() async {
+    await getAccountBalance();
+    await getMontlyInvoicesData();
   }
 
   @override
   BarChartViewModelProtocol get barChartViewModel {
     return BarChartViewModel(
       l10n: l10n,
-      total: _totalBarChart,
+      total: balance + totalIssuedInvoices,
       isVisible: isVisibleMoney,
-      barInformation: _barChartData ?? [],
+      barInformation: [],
     );
   }
 
   void getInvoicing({DateTime? startDateInvoice, DateTime? endDateInvoice}) {
     startDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month);
-    endDateInvoice ??=
-        DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
+    endDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
 
     _changeChartLoading(true);
+    
     billingChartUseCase.execute(
       endDate: endDateInvoice.yyyyMMdd(),
       startDate: startDateInvoice.yyyyMMdd(),
       success: (graphic) {
         _graphicMonth = graphic;
         _changeChartLoading(false);
-      },
-      failure: (error) {
-        debugPrint('Error: ${error.description}');
-      },
-    );
-  }
-
-  void getBarChartData() {
-    final date = DateTime.now();
-
-    barChartUseCase.execute(
-      starDate: DateTime(date.year).yyyyMMdd(),
-      endDate: date.yyyyMMdd(),
-      success: (listTotalBilling) {
-        _totalBarChart = 0;
-
-        _barChartData = listTotalBilling.map(
-          (amount) {
-            _totalBarChart += amount.amount;
-
-            return BarChartBilling(
-                day: 1, duty: 0, billing: amount.amount, month: amount.month);
-          },
-        ).toList();
       },
       failure: (error) {
         debugPrint('Error: ${error.description}');
@@ -435,11 +423,14 @@ class HomeViewModel extends HomeProtocol
     final nps = _profile?.nps;
     final userId = _profile?.userId?.toInteger();
 
-    if (nps == null || userId == null || nps.show == false || userId == -1)
+    if (nps == null || userId == null || nps.show == false || userId == -1) {
       return false;
+    }
 
     final npsArguments = NpsArguments(nps: nps, userId: userId);
+
     showNps?.call(npsArguments);
+    
     return true;
   }
 
@@ -463,8 +454,9 @@ class HomeViewModel extends HomeProtocol
   }
 
   Empresa? get _company {
-    if (_profile?.enterprises?.isNotEmpty ?? false)
+    if (_profile?.enterprises?.isNotEmpty ?? false) {
       return _profile?.enterprises?.first;
+    }
   }
 
   bool _verifyTermsOfUse() {
@@ -582,5 +574,35 @@ class HomeViewModel extends HomeProtocol
   @override
   void didTapStatements() {
     _verifyHasCompany(onTapStatements);
+  }
+
+  Future<void> getAccountBalance() async {
+    final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+
+    if (accountStatusResponse.status != 'active') {
+      return;
+    } 
+
+    final account = await getBankAccountUseCase.execute();
+
+    if(account == null) {
+      return;
+    }
+
+    final balance = account.balance;
+
+    _balance = balance;
+  } 
+
+  Future<void> getMontlyInvoicesData() async {
+    final invoices = await getMontlyInvoicesDatayUseCase.execute();
+
+    if(invoices.faturado.isEmpty) {
+      return;
+    }
+
+    final total = invoices.faturado.map((e) => e.valor).reduce((value, element) => value + element);
+
+    _totalIssuedInvoices = total;
   }
 }
