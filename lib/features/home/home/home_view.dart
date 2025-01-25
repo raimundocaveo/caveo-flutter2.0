@@ -32,6 +32,8 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   BillingChartViewModeProtocol get billingChartViewModel;
   VoidCallback get showDialog;
   String get expirationInvoiceDate;
+  bool get userHasBankingAccount;
+  bool get userHasActiveBankingAccount;
 
   void didTapMenu();
   void refreshChart();
@@ -137,12 +139,12 @@ class HomeView extends StatelessWidget {
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const SizedBox(width: 20),
+                                  const SizedBox(width: 20).visibility(viewModel.userHasBankingAccount),
                                   MenuButton(
                                     label: 'Transferências',
                                     onTap: viewModel.didTapTransfers,
                                     iconPath: Constants.icTransfer,
-                                  ),
+                                  ).visibility(viewModel.userHasBankingAccount),
                                   const SizedBox(width: 20),
                                   MenuButton(
                                     label: l10n.invoicesTitle,
@@ -168,8 +170,8 @@ class HomeView extends StatelessWidget {
                                     label: l10n.homeViewExtratosLabel,
                                     onTap: viewModel.didTapStatements,
                                     iconPath: Constants.icReceipt,
-                                  ),
-                                  const SizedBox(width: 20),
+                                  ).visibility(viewModel.userHasBankingAccount),
+                                  const SizedBox(width: 20).visibility(viewModel.userHasBankingAccount),
                                   MenuButton(
                                     label: l10n.homeViewServicesLabel,
                                     onTap: viewModel.didTapServices,

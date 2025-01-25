@@ -71,7 +71,7 @@ class StatementsView extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        formatDate(transaction.transactedAt),
+                        formatDate(transaction.transactedAtBr),
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       const SizedBox(height: 16),

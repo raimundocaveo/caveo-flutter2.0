@@ -53,6 +53,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function(NpsArguments npsArguments)? showNps;
   void Function()? showSubscriptionModal;
 
+  void Function()? onTapBankAccountOpening;
+
   Future<void> loadContent();
   void verifyNextNps();
 }
@@ -123,6 +125,10 @@ class _HomeViewControllerState extends State<HomeViewController> {
 
     widget.viewModel.onTapTransfers = () {
       Navigator.pushNamed(context, BankingFactory.transferRequestKeyRoute);
+    };
+
+    widget.viewModel.onTapBankAccountOpening = () {
+      Navigator.pushNamed(context, BankingFactory.accountOpeningRoute);
     };
 
     widget.viewModel.showSubscriptionModal = () {
