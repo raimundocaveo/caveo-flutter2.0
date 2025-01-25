@@ -1,4 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -140,24 +142,73 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   bool get userHasActiveBankingAccount => _userHasActiveBankingAccount;
 
+  Timer? _pollingTimerAccountStatus;
+  final int _poolingIntervalForAccountStatus = 60; // #TODO: Get it from a websocket
+
+  Timer? _pollingTimerChartData;
+  final int _poolingIntervalForChartData = 60; // #TODO: Get it from a websocket
+
   @override
-  Future<void> loadContent() async {
-    await verifyIfUserHasBankingAccount();
-    getProfile();
-    await loadChartData();
-  }
-
-  Future<void> loadChartData() async {
-    _changeChartLoading(true);
-
+  Future<void> loadInitialContent() async {
     try {
-      await getAccountBalance();
-      await getMontlyInvoicesData();
+      await verifyIfUserHasBankingAccount();
+
+      await loadChartData();
+
+      await startPollingForAccountStatus();
+
+      await startPollingForChartData();
+
+      getProfile();
     } on DioException catch (e) {
-      await Sentry.captureException(e.response?.data ?? e.message);
+      final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
+      await Sentry.captureException(message);
     } finally {
       _changeChartLoading(false);
     }
+  }
+
+  @override
+  Future<void> loadContent() async {
+    try {
+      await verifyIfUserHasBankingAccount();
+
+      await loadChartData();
+
+      await startPollingForAccountStatus();
+
+      await startPollingForChartData();
+      
+    } on DioException catch (e) {
+      final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
+      await Sentry.captureException(message);
+    } finally {
+      _changeChartLoading(false);
+    }
+  }
+
+  Future<void> startPollingForAccountStatus() async {
+    _pollingTimerAccountStatus = Timer.periodic(Duration(seconds: _poolingIntervalForAccountStatus), (timer) async {
+      await verifyIfUserHasBankingAccount();
+
+      notifyListeners();
+
+      if (_userHasBankingAccount && _userHasActiveBankingAccount) {
+        timer.cancel();
+      }
+    });
+  }
+
+  Future<void> startPollingForChartData() async {
+    _pollingTimerChartData = Timer.periodic(Duration(seconds: _poolingIntervalForChartData), (timer) async {
+      await loadChartData();
+      notifyListeners();
+    });
+  }
+
+  Future<void> loadChartData() async {
+    await getAccountBalance();
+    await getMontlyInvoicesData();
   }
 
   @override
@@ -458,7 +509,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     notifyListeners();
   }
 
-  bool _verifySubscription() {
+  bool _verifySubscription() {  
     final hasSubscription = _profile?.hasSubscription ?? false;
 
     if (!hasSubscription) return false;
@@ -563,5 +614,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void navigateToBankAccountOpening() {
     onTapBankAccountOpening?.call();
+  }
+
+  @override
+  void cancelPolling() {
+    _pollingTimerAccountStatus?.cancel();
+    _pollingTimerChartData?.cancel();
   }
 }

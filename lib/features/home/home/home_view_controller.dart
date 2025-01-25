@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
@@ -56,7 +57,9 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapBankAccountOpening;
 
   Future<void> loadContent();
+  Future<void> loadInitialContent();
   void verifyNextNps();
+  void cancelPolling();
 }
 
 class HomeViewController extends StatefulWidget {
@@ -68,14 +71,44 @@ class HomeViewController extends StatefulWidget {
   State<HomeViewController> createState() => _HomeViewControllerState();
 }
 
-class _HomeViewControllerState extends State<HomeViewController> {
+class _HomeViewControllerState extends State<HomeViewController> with WidgetsBindingObserver, RouteAware {
   final l10n = Localize.instance.l10n;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _initializeFirebaseMessaging();
     _bind();
+    widget.viewModel.loadInitialContent();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    routeObserver.unsubscribe(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // Reload content when the app comes back to the foreground
+      widget.viewModel.loadContent();
+    } else if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+      // Cancel polling when the app goes into the background
+      widget.viewModel.cancelPolling();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    routeObserver.subscribe(this, ModalRoute.of(context)!);
+  }
+
+  @override
+  void didPopNext() {
     widget.viewModel.loadContent();
   }
 
