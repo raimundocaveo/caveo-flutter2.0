@@ -43,25 +43,25 @@ class BankDataViewModel extends BankDataProtocol {
   @override
   String get accountDigit => _accountDigit;
 
-  String _sameOwnershipDayLimit = 'N/A';
+  String _thirdPartyOwnershipDayLimit = 'N/A';
 
   @override
-  String get sameOwnershipDayLimit => _sameOwnershipDayLimit;
+  String get thirdPartyOwnershipDayLimit => _thirdPartyOwnershipDayLimit;
 
-  String _thirdPartyDayLimit = 'N/A';
-
-  @override
-  String get thirdPartyDayLimit => _thirdPartyDayLimit;
-
-  String _sameOwnershipNightLimit = 'N/A';
+  String _thirdPartyOwnershipDayLimitAvailable = 'N/A';
 
   @override
-  String get sameOwnershipNightLimit => _sameOwnershipNightLimit;
+  String get thirdPartyOwnershipDayLimitAvailable => _thirdPartyOwnershipDayLimitAvailable;
 
-  String _thirdPartyNightLimit = 'N/A';
+  String _thirdPartyOwnershipNightLimit = 'N/A';
 
   @override
-  String get thirdPartyNightLimit => _thirdPartyNightLimit;
+  String get thirdPartyOwnershipNightLimit => _thirdPartyOwnershipNightLimit;
+
+  String _thirdPartyOwnershipNightLimitAvailable = 'N/A';
+
+  @override
+  String get thirdPartyOwnershipNightLimitAvailable => _thirdPartyOwnershipNightLimitAvailable;
 
   void setLoadingState (bool isLoading) {
     _isLoading = isLoading;
@@ -93,9 +93,9 @@ class BankDataViewModel extends BankDataProtocol {
 
   Future<void> getTransactionsLimits() async {
     final response = await getTransactionsLimitsUseCase.execute();
-    _sameOwnershipDayLimit = response.selfDailyAmountLimit?.toMoney() ?? 'N/A';
-    _thirdPartyDayLimit = response.dailyAmountLimit?.toMoney() ?? 'N/A';
-    _sameOwnershipNightLimit = response.selfNightlyAmountLimit?.toMoney() ?? 'N/A';
-    _thirdPartyNightLimit = response.nightlyAmountLimit?.toMoney() ?? 'N/A';
+    _thirdPartyOwnershipDayLimit = response.dailyAmountLimit?.toMoney() ?? 'N/A';
+    _thirdPartyOwnershipNightLimit = response.nightlyAmountLimit?.toMoney() ?? 'N/A';
+    _thirdPartyOwnershipDayLimitAvailable = ((response.dailyAmountLimit ?? 0) - (response.dailyAmountUsed ?? 0)).toMoney();
+    _thirdPartyOwnershipNightLimitAvailable = ((response.nightlyAmountLimit ?? 0) - (response.nightlyAmountUsed ?? 0)).toMoney();
   }
 }

@@ -18,6 +18,7 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   bool get isPayingTax;
   bool get isBillcodeVisible;
   bool get isPaymentDateAvailable;
+  bool get userHasActiveBankingAccount;
 
   String get amount;
   String get issuer;
@@ -280,7 +281,7 @@ class TaxDetailView extends StatelessWidget {
           label: 'Pagar com saldo da conta',
           disabled: viewModel.isPayingTax,
           loading: viewModel.isPayingTax,
-        );
+        ).visibility(viewModel.userHasActiveBankingAccount);
       default:
         return const SizedBox();
     }

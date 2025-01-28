@@ -16,6 +16,7 @@ import '../../../support/utils/event_trigger.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../banking/use_cases/get_bank_account_use_case.dart';
 import '../../banking/use_cases/get_montly_invoices_data_use_case.dart';
+import '../../banking/use_cases/get_pix_key_use_case.dart';
 import '../../banking/use_cases/get_user_profile_use_case.dart';
 import '../../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
@@ -66,6 +67,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   final SendFaceRecognitionKeysUseCase sendFaceRecognitionKeysUseCase;
   final GetUserProfileUseCase getProfileUseCase;
   final GetMontlyInvoicesDatayUseCase getMontlyInvoicesDatayUseCase;
+  final GetPixKeyUseCase getPixKeyUseCase;
 
   HomeViewModel({
     required this.l10n,
@@ -80,6 +82,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     required this.getProfileUseCase,
     required this.getBankAccountUseCase,
     required this.getMontlyInvoicesDatayUseCase,
+    required this.getPixKeyUseCase,
   });
 
   @override
@@ -148,9 +151,20 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   Timer? _pollingTimerChartData;
   final int _poolingIntervalForChartData = 60; // #TODO: Get it from a websocket
 
+  bool _hasPixKey = false;
+
+  @override
+  bool get hasPixKey => _hasPixKey;
+
+  String _pixKey = '';
+
+  String get pixKey => _pixKey;
+
   @override
   Future<void> loadInitialContent() async {
     try {
+      await fetchPixKey();
+
       await verifyIfUserHasBankingAccount();
 
       await loadChartData();
@@ -375,7 +389,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
           return navigateToBankAccountOpening();
         }
 
-        onTapTransfers?.call();
+        onTapTransfers?.call(
+          pixKey: pixKey,
+          documentNumber: _profile?.cpf ?? '',
+        );
       },
     );
   }
@@ -566,21 +583,31 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   Future<void> getAccountBalance() async {
-    final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+    try {
+      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
 
-    if (accountStatusResponse.status != BankAccountStatusEnum.active) {
-      return;
-    } 
+      if (accountStatusResponse.status != BankAccountStatusEnum.active) {
+        return;
+      } 
 
-    final account = await getBankAccountUseCase.execute();
+      final account = await getBankAccountUseCase.execute();
 
-    if(account == null) {
-      return;
+      if(account == null) {
+        return;
+      }
+
+      final balance = account.balance;
+
+      _balance = balance;
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data['message'];
+
+      if(errorMessage == 'Account not found') {
+        return;
+      }
+
+      await Sentry.captureException(errorMessage ?? 'Error getting bank account status');
     }
-
-    final balance = account.balance;
-
-    _balance = balance;
   } 
 
   Future<void> getMontlyInvoicesData() async {
@@ -620,5 +647,31 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void cancelPolling() {
     _pollingTimerAccountStatus?.cancel();
     _pollingTimerChartData?.cancel();
+  }
+
+  Future<void> fetchPixKey() async {
+    try {
+      final response = await getPixKeyUseCase.execute();
+      _hasPixKey = response.key.isNotNull();
+      _pixKey = response.key ?? '';
+
+      notifyListeners();
+    } on DioException catch (e) {
+      final errorResponse = e.response?.data;
+
+      final statusCode = e.response?.statusCode;
+
+      if (statusCode == 404) {
+        _hasPixKey = false;
+        return;
+      }
+
+      if (errorResponse == null) {
+        showErrorMessage?.call('Erro ao carregar chave Pix');
+        return;
+      }
+    } on Exception {
+      showErrorMessage?.call('Erro inesperado ao carregar chave Pix');
+    }
   }
 }

@@ -14,10 +14,10 @@ abstract class BankDataViewModelProtocol with ChangeNotifier {
   String get account;
   String get accountDigit;
 
-  String get sameOwnershipDayLimit;
-  String get thirdPartyDayLimit;
-  String get sameOwnershipNightLimit;
-  String get thirdPartyNightLimit;
+  String get thirdPartyOwnershipDayLimit;
+  String get thirdPartyOwnershipDayLimitAvailable;
+  String get thirdPartyOwnershipNightLimit;
+  String get thirdPartyOwnershipNightLimitAvailable;
 
   Future<void> loadContent();
 }
@@ -99,7 +99,7 @@ class BankDataView extends StatelessWidget {
                                     color: AppColors.baseGrayWithOpactity,
                                   ),
 
-                                  _buildDataCard('Mesma titularidade diurno', viewModel.sameOwnershipDayLimit),
+                                  _buildDataCard('Diurno', viewModel.thirdPartyOwnershipDayLimit),
 
                                   const Divider(
                                     height: 40, 
@@ -107,7 +107,7 @@ class BankDataView extends StatelessWidget {
                                     color: AppColors.baseGrayWithOpactity,
                                   ),
 
-                                  _buildDataCard('Terceiros diurno', viewModel.thirdPartyDayLimit),
+                                  _buildDataCard('Diurno disponível', viewModel.thirdPartyOwnershipDayLimitAvailable),
 
                                   const Divider(
                                     height: 40, 
@@ -115,7 +115,7 @@ class BankDataView extends StatelessWidget {
                                     color: AppColors.baseGrayWithOpactity,
                                   ),
 
-                                  _buildDataCard('Mesma titularidade noturno', viewModel.sameOwnershipNightLimit),
+                                  _buildDataCard('Noturno', viewModel.thirdPartyOwnershipNightLimit),
 
                                   const Divider(
                                     height: 40, 
@@ -123,7 +123,7 @@ class BankDataView extends StatelessWidget {
                                     color: AppColors.baseGrayWithOpactity,
                                   ),
 
-                                  _buildDataCard('Terceiros noturno', viewModel.thirdPartyNightLimit),
+                                  _buildDataCard('Noturno disponível', viewModel.thirdPartyOwnershipNightLimitAvailable),
                                 ],
                               ),
                             ),

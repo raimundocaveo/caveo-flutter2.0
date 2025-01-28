@@ -40,7 +40,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapBankStatement;
   void Function()? onTapMonthlyReport;
   void Function()? onTapCompanyRegister;
-  void Function()? onTapTransfers;
+  void Function({ required String pixKey, required String documentNumber })? onTapTransfers;
   void Function()? onTapStatements;
   void Function()? onCompanyIsNotReady;
   void Function()? goToSheduling;
@@ -48,6 +48,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onDigitalCertificateExpiring;
   void Function()? onDigitalCertificateExpired;
   void Function()? onOverdueTaxesExpired;
+  void Function(String description)? showErrorMessage;
   void Function()? onOverdueTaxesExpiring;
 
   void Function()? showStatusCompany;
@@ -60,6 +61,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   Future<void> loadInitialContent();
   void verifyNextNps();
   void cancelPolling();
+
+  bool get hasPixKey;
 }
 
 class HomeViewController extends StatefulWidget {
@@ -87,6 +90,7 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     routeObserver.unsubscribe(this);
+    widget.viewModel.cancelPolling();
     super.dispose();
   }
 
@@ -156,8 +160,21 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
       Navigator.pushNamed(context, CompanyForm.route);
     };
 
-    widget.viewModel.onTapTransfers = () {
-      Navigator.pushNamed(context, BankingFactory.transferRequestKeyRoute);
+    widget.viewModel.onTapTransfers = ({ required String pixKey, required String documentNumber }) async {
+      if (widget.viewModel.hasPixKey) {
+        await Navigator.pushNamed(
+          context,
+          BankingFactory.transferRequestAmountRoute,
+          arguments: {
+            'pixKey': pixKey,
+            'documentNumber': documentNumber,
+          },
+        );
+
+        return;
+      }
+
+      await Navigator.pushNamed(context, BankingFactory.transferRequestKeyRoute);
     };
 
     widget.viewModel.onTapBankAccountOpening = () {
@@ -304,6 +321,17 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
 
     widget.viewModel.onTapStatements = () {
       Navigator.pushNamed(context, BankingFactory.statementsRoute);
+    };
+
+    widget.viewModel.showErrorMessage = (String description) {
+      showDefaultBottomSheet(
+        title: 'Erro ao validar chave PIX',
+        iconPath: Constants.icRedClosePath,
+        message: description,
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350
+      );
     };
   }
 

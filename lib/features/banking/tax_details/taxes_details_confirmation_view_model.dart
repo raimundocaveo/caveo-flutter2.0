@@ -2,11 +2,13 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../models/tax.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../use_cases/confirm_2fa_taxes_use_case.dart';
+import '../use_cases/get_bank_account_status_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_banking_tax_by_id.dart';
 import '../use_cases/pay_banking_taxes_use_case.dart';
@@ -67,11 +69,17 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   @override
   TaxStatus get status => _status;
 
+  bool _userHasActiveBankingAccount = false;
+
+  @override
+  bool get userHasActiveBankingAccount => _userHasActiveBankingAccount;
+
   final GetTaxesByIdUseCase getTaxesByIdUseCase;
   final ReissueTaxesUseCase reissueTaxesUseCase;
   final PayBankingTaxesUseCase payBankingTaxesUseCase;
   final GetBankAccountUseCase getBankAccountUseCase;
   final Confirm2faTaxPaymentUseCase confirm2faTaxPaymentUseCase;
+  final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
 
   TaxDetailViewModel({ 
     required String taxId,
@@ -79,7 +87,8 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     required this.reissueTaxesUseCase,
     required this.payBankingTaxesUseCase,
     required this.getBankAccountUseCase,
-    required this.confirm2faTaxPaymentUseCase
+    required this.confirm2faTaxPaymentUseCase,
+    required this.getBankAccountStatusUseCase
   }) {
     _taxId = taxId;
   }
@@ -104,6 +113,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     setLoadingState(true);
     
     try {
+      await verifyIfUserHasBankingAccount();
       await getTaxDetails();
     } on Exception {
       onFailToLoadData?.call();
@@ -139,6 +149,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
     try {
       await reissueTaxesUseCase.execute(taxesIds: [_taxId.toInteger()]);
+      await loadData();
     } on DioException catch (e) {
       debugPrint(e.message);
     } on Exception catch (e) {
@@ -208,5 +219,20 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
       throw Exception(message);
     }
+  }
+
+  Future<void> verifyIfUserHasBankingAccount() async {
+    try {
+      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+      _userHasActiveBankingAccount = accountStatusResponse.status == BankAccountStatusEnum.active;
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data['message'];
+
+      if(errorMessage == 'Account not found') {
+        return;
+      }
+
+      await Sentry.captureException(errorMessage ?? 'Error getting bank account status');
+    } 
   }
 }

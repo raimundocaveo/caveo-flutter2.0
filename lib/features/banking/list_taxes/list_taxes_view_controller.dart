@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/caveo_app.dart';
 import '../../taxes/year_taxes/year_taxes_view_controller.dart';
 import '../banking_factory.dart';
 import 'list_taxes_view.dart';
@@ -16,21 +17,41 @@ class ListTaxesViewController<ViewModel extends ListTaxesProtocol> extends State
   const ListTaxesViewController({super.key, required this.viewModel});
 
   @override
-  State<ListTaxesViewController> createState() =>
-      _ListTaxesViewControllerState();
+  State<ListTaxesViewController> createState() => _ListTaxesViewControllerState();
 }
 
-class _ListTaxesViewControllerState extends State<ListTaxesViewController> {
+class _ListTaxesViewControllerState extends State<ListTaxesViewController> with WidgetsBindingObserver, RouteAware {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _bind();
   }
 
   @override
   void dispose() {
-    widget.viewModel.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    routeObserver.unsubscribe(this);
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // Reload content when the app comes back to the foreground
+      widget.viewModel.loadData();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    routeObserver.subscribe(this, ModalRoute.of(context)!);
+  }
+
+  @override
+  void didPopNext() {
+    widget.viewModel.loadData();
   }
 
   @override

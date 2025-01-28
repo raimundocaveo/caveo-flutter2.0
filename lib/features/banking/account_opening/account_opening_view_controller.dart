@@ -31,6 +31,7 @@ class _AccountOpeningViewControllerState extends State<AccountOpeningViewControl
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     routeObserver.unsubscribe(this);
+    widget.viewModel.cancelPolling();
     super.dispose();
   }
 

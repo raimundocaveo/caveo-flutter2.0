@@ -66,12 +66,14 @@ class BankingFactory {
 
     final getTaxesUseCase = GetAllTaxesUseCase(routes: routes);
     final getBankAccountUseCase = GetBankAccountUseCase(routes: routes);
-    final reissueTaxesUseCAse = ReissueTaxesUseCase(routes: routes);
+    final reissueTaxesUseCase = ReissueTaxesUseCase(routes: routes);
+    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: routes);
 
     final viewModel = ListTaxexsViewModel(
       getTaxesUseCase: getTaxesUseCase,
       getBankAccountUseCase: getBankAccountUseCase,
-      reissueTaxesUseCase: reissueTaxesUseCAse,
+      reissueTaxesUseCase: reissueTaxesUseCase,
+      getBankAccountStatusUseCase: getBankAccountStatusUseCase,
     );
 
     return ListTaxesViewController(viewModel: viewModel);
@@ -116,6 +118,7 @@ class BankingFactory {
     final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: bankingRoutes);
     final getBankAccountUseCase = GetBankAccountUseCase(routes: bankingRoutes);
     final confirm2faTaxPaymentUseCase = Confirm2faTaxPaymentUseCase(routes: bankingRoutes);
+    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
 
     final viewModel = TaxDetailViewModel(
       taxId: taxId,
@@ -124,6 +127,7 @@ class BankingFactory {
       payBankingTaxesUseCase: payBankingTaxesUseCase,
       getBankAccountUseCase: getBankAccountUseCase,
       confirm2faTaxPaymentUseCase: confirm2faTaxPaymentUseCase,
+      getBankAccountStatusUseCase: getBankAccountStatusUseCase,
     );
 
     return TaxDetailViewController(viewModel: viewModel);

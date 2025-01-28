@@ -6,6 +6,7 @@ import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../models/taxes.dart';
 import '../use_cases/get_all_taxes_use_case.dart';
+import '../use_cases/get_bank_account_status_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/reissue_taxes_use_case.dart';
 import 'list_taxes_view.dart';
@@ -37,11 +38,13 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   final GetAllTaxesUseCase getTaxesUseCase;
   final GetBankAccountUseCase getBankAccountUseCase;
   final ReissueTaxesUseCase reissueTaxesUseCase;
+  final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
 
   ListTaxexsViewModel({
     required this.getTaxesUseCase,
     required this.getBankAccountUseCase,
     required this.reissueTaxesUseCase,
+    required this.getBankAccountStatusUseCase,
   });
 
   @override
@@ -115,18 +118,22 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     setLoadingState(true);
     
     try {
-      await getBalance();
       await getTaxes();
+
+      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+
+      if(accountStatusResponse.status != BankAccountStatusEnum.active) {
+        return;
+      }
+
+      final bankInfo = await getBankAccountUseCase.execute();
+
+      _totalBalance = bankInfo?.balance ?? 0;
     } on DioException catch (e) {
       debugPrint(e.message);      
     } finally {
       setLoadingState(false);
     }
-  }
-
-  Future<void> getBalance() async {
-    final bankInfo = await getBankAccountUseCase.execute();
-    _totalBalance = bankInfo?.balance ?? 0;
   }
 
   Future<void> getTaxes() async {
