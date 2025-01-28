@@ -1,14 +1,14 @@
 import 'dart:async';
-import 'dart:convert';
+// import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
-import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
+// import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
+// import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:uuid/uuid.dart';
+// import 'package:uuid/uuid.dart';
 
-import '../../../qitech_keys.dart';
+// import '../../../qitech_keys.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
@@ -88,7 +88,7 @@ class AccountOpeningViewModel extends AccountOpeningProtocol {
     loadingNotifier.setLoadingState('face_recognition_loader', true);
 
     try {
-      final sessionId = const Uuid().v4();
+      // final sessionId = const Uuid().v4();
 
       final user = await getProfileUseCase.execute();
 
@@ -96,45 +96,45 @@ class AccountOpeningViewModel extends AccountOpeningProtocol {
         throw Exception('CPF is null');
       }
 
-      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+      // final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
 
-      await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: QitechApiKeys.deviceScanKey,
-        environment: QiTechEnvironmentKeys.deviceScanEnvironment,
-        sessionId: sessionId,
-        eventType: 'DEVICE_SCAN',
-        eventId: sessionId,
-        documentNumber: user.cpf,
-      );
+      // await qitechDeviceScanPlugin.startDeviceScan(
+      //   mobileToken: QitechApiKeys.deviceScanKey,
+      //   environment: QiTechEnvironmentKeys.deviceScanEnvironment,
+      //   sessionId: sessionId,
+      //   eventType: 'DEVICE_SCAN',
+      //   eventId: sessionId,
+      //   documentNumber: user.cpf,
+      // );
 
-      final kycPlugin = kyc.FlutterKycQitech();
+      // final kycPlugin = kyc.FlutterKycQitech();
 
-      final rawResponse = await kycPlugin.startFaceRecon(
-        QitechApiKeys.faceReconKey,
-        sessionId,
-        '#FFFFFF',
-        '#0052CC',
-        QiTechEnvironmentKeys.faceReconEnvironment,
-        kyc.FaceReconAudioConfiguration.disable,
-        true,
-        true,
-        true,
-        false,
-        user.cpf!,
-      );
+      // final rawResponse = await kycPlugin.startFaceRecon(
+      //   QitechApiKeys.faceReconKey,
+      //   sessionId,
+      //   '#FFFFFF',
+      //   '#0052CC',
+      //   QiTechEnvironmentKeys.faceReconEnvironment,
+      //   kyc.FaceReconAudioConfiguration.disable,
+      //   true,
+      //   true,
+      //   true,
+      //   false,
+      //   user.cpf!,
+      // );
 
-      if (rawResponse == null) {
-        throw Exception('Face recon response is null');
-      }
+      // if (rawResponse == null) {
+      //   throw Exception('Face recon response is null');
+      // }
 
-      final response = json.decode(rawResponse) as Map<String, dynamic>;
+      // final response = json.decode(rawResponse) as Map<String, dynamic>;
 
-      final imageKey = response['image_key'] as String;
+      // final imageKey = response['image_key'] as String;
 
-      await sendFaceRecognitionKeysUseCase.execute(
-        faceRecognitionKey: imageKey,
-        sessionId: sessionId,
-      );
+      // await sendFaceRecognitionKeysUseCase.execute(
+      //   faceRecognitionKey: imageKey,
+      //   sessionId: sessionId,
+      // );
 
       // set status to pending
       _accountStatus = BankAccountStatusEnum.pending;
