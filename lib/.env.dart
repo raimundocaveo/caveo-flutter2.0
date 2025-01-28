@@ -1,4 +1,4 @@
-const BASE_API_URL_STAGING = 'https://4516-2804-1b3-a781-3cae-c4a1-5d03-ad12-97ae.ngrok-free.app';
+const BASE_API_URL_STAGING = 'https://caveo-api-prod.dev.caveo.com.br';
 
 const BASE_API_URL_PRODUCTION = 'https://api.caveo.jera.com.br';
 
