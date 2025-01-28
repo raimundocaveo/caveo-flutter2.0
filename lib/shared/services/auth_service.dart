@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 
 import '../../api/setup/api_host.dart';
 import '../../api/setup/api_provider.dart';
@@ -16,6 +17,7 @@ abstract class AuthServiceProtocol {
   Future<String> whatsAppNumber();
   Future<void> removeCredentials();
   Future<void> saveAcceptedTermsOfUse();
+  Future<void> saveAcceptedTermsOfServiceBanking();
   Future<bool> verifyEmail(String email);
   Future<bool> passwordReset(String email);
   Future<Myself> myself({bool force = false});
@@ -168,6 +170,17 @@ class AuthService extends AuthServiceProtocol {
     );
 
     await client?.patch(request, '');
+  }
+
+  @override
+  Future<void> saveAcceptedTermsOfServiceBanking() async {
+    final endpoint = Endpoint(
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/signed-contract',
+      method: Method.post,
+      external: true,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
   }
 
   @override

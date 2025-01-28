@@ -5,6 +5,7 @@ import '../../../api/routes/banking_routes.dart';
 enum BankAccountStatusEnum {
   pendingLegalVerification,
   pendingOcr,
+  pendingContractSign,
   pendingFaceRecognition,
   pendingAccountOpening,
   pendingAccountOpeningConfirmation,
@@ -29,6 +30,8 @@ class BankAccountStatus {
 
   static BankAccountStatusEnum _parseStatus(String? status) {
     switch (status) {
+      case 'pending_contract_sign':
+        return BankAccountStatusEnum.pendingContractSign;
       case 'pending_legal_verification':
         return BankAccountStatusEnum.pendingLegalVerification;
       case 'pending_ocr':

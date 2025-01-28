@@ -8,12 +8,14 @@ import '../use_cases/get_bank_account_status_use_case.dart';
 import 'account_opening_statuses_views/account_active_view.dart';
 import 'account_opening_statuses_views/account_error_view.dart';
 import 'account_opening_statuses_views/account_not_found_view.dart';
+import 'account_opening_statuses_views/account_pending_contract_sign_view.dart';
 import 'account_opening_statuses_views/account_pending_face_recogniton_view.dart';
 import 'account_opening_statuses_views/account_pending_view.dart';
 
 abstract class AccountOpeningViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isFaceRecognitionLoading;
+  bool get isTermsOfServiceLoading;
 
   BankAccountStatusEnum get accountStatus;
   LoadingNotifier get loadingNotifier;
@@ -22,6 +24,7 @@ abstract class AccountOpeningViewModelProtocol with ChangeNotifier {
   Future<void> doFaceRecognition();
 
   void doActiveAccount();
+  void doSignContract();
 }
 
 class AccountOpeningView extends StatelessWidget {
@@ -80,6 +83,8 @@ class AccountOpeningView extends StatelessWidget {
         return AccountNotFoundView(viewModel: viewModel);
       case BankAccountStatusEnum.pendingFaceRecognition:
         return AccountPendingFaceRecognitionView(viewModel: viewModel);
+      case BankAccountStatusEnum.pendingContractSign:
+        return AccountPendingContractSignView(viewModel: viewModel);
       case BankAccountStatusEnum.active:
         return AccountActiveView(viewModel: viewModel);
       case BankAccountStatusEnum.rejected:
@@ -103,6 +108,13 @@ class AccountOpeningView extends StatelessWidget {
         return RoundedButton(
           onPressed: viewModel.doActiveAccount,
           label: 'Voltar para o início',
+        );
+      case BankAccountStatusEnum.pendingContractSign:
+        return RoundedButton(
+          onPressed: viewModel.doSignContract,
+          label: 'Assinar contrato',
+          loading: viewModel.isTermsOfServiceLoading,
+          disabled: viewModel.isTermsOfServiceLoading,
         );
       default:
         return const SizedBox();

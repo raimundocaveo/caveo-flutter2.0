@@ -611,15 +611,21 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   } 
 
   Future<void> getMontlyInvoicesData() async {
-    final invoices = await getMontlyInvoicesDatayUseCase.execute();
+    try {
+      final invoices = await getMontlyInvoicesDatayUseCase.execute();
 
-    if(invoices.faturado.isEmpty) {
-      return;
+      if(invoices.faturado.isEmpty) {
+        return;
+      }
+
+      final total = invoices.faturado.map((e) => e.valor).reduce((value, element) => value + element);
+
+      _totalIssuedInvoices = total;
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data['message'];
+
+      await Sentry.captureException(errorMessage ?? 'Error getting monthly invoices data');
     }
-
-    final total = invoices.faturado.map((e) => e.valor).reduce((value, element) => value + element);
-
-    _totalIssuedInvoices = total;
   }
 
   Future<void> verifyIfUserHasBankingAccount() async {
@@ -630,6 +636,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       _userHasActiveBankingAccount = accountStatusResponse.status == BankAccountStatusEnum.active;
     } on DioException catch (e) {
       final errorMessage = e.response?.data['message'];
+
+      debugPrint('Error getting bank account status: $errorMessage');
 
       if(errorMessage == 'Account not found') {
         return;

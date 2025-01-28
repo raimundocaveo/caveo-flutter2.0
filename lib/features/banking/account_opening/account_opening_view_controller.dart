@@ -1,13 +1,27 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:provider/provider.dart';
 
 import '../../../shared/caveo_app.dart';
+import '../../../shared/services/auth_service.dart';
+import '../../../shared/utils/loading_notifier.dart';
+import '../../../support/components/privacy_policy.dart';
+import '../../../support/utils/localize.dart';
 import '../../home/home_factory.dart';
 import 'account_opening_view.dart';
 
 abstract class AccountOpeningProtocol extends AccountOpeningViewModelProtocol {
   void loadContent();
   void cancelPolling();
+
   void Function()? onActiveAccount;
+  void Function()? onSignContract;
+  
+  // Future<void> showTermsOfServiceModal(BuildContext context);
+  // Future<void> acceptTermsOfService(BuildContext context);
+  
+  @override
+  LoadingNotifier get loadingNotifier;
 }
 
 class AccountOpeningViewController<ViewModel extends AccountOpeningProtocol> extends StatefulWidget {
@@ -68,5 +82,41 @@ class _AccountOpeningViewControllerState extends State<AccountOpeningViewControl
     widget.viewModel.onActiveAccount = () {
       Navigator.of(context).popUntil(ModalRoute.withName(HomeFactory.route));
     };
+
+    widget.viewModel.onSignContract = () async {
+      widget.viewModel.loadingNotifier.setLoadingState('terms_of_service_loader', true);
+
+      await showTermsOfServiceModal(context).whenComplete(() async {
+        await acceptTermsOfService(context);
+        widget.viewModel.loadingNotifier.setLoadingState('terms_of_service_loader', false);
+        widget.viewModel.loadContent();
+      });
+    };
+  }
+
+  Future<void> showTermsOfServiceModal(BuildContext context) {
+    return showModalBottomSheet(
+      context: context,
+      enableDrag: false,
+      isDismissible: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
+        ),
+      ),
+      builder: (_) => PopScope(
+        onPopInvoked: (didPop) {},
+        child: PrivacyPolicy(
+          icon: Icons.verified_user,
+          title: Localize.instance.l10n.termsOfUsePrivacyPolicyTitle,
+        ),
+      ),
+    );
+  }
+
+  Future<void> acceptTermsOfService(BuildContext context) async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    await authService.saveAcceptedTermsOfServiceBanking();
   }
 }
