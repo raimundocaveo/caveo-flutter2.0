@@ -1,6 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../shared/caveo_app.dart';
 import '../../../shared/services/auth_service.dart';
@@ -16,9 +17,6 @@ abstract class AccountOpeningProtocol extends AccountOpeningViewModelProtocol {
 
   void Function()? onActiveAccount;
   void Function()? onSignContract;
-  
-  // Future<void> showTermsOfServiceModal(BuildContext context);
-  // Future<void> acceptTermsOfService(BuildContext context);
   
   @override
   LoadingNotifier get loadingNotifier;
@@ -86,11 +84,7 @@ class _AccountOpeningViewControllerState extends State<AccountOpeningViewControl
     widget.viewModel.onSignContract = () async {
       widget.viewModel.loadingNotifier.setLoadingState('terms_of_service_loader', true);
 
-      await showTermsOfServiceModal(context).whenComplete(() async {
-        await acceptTermsOfService(context);
-        widget.viewModel.loadingNotifier.setLoadingState('terms_of_service_loader', false);
-        widget.viewModel.loadContent();
-      });
+      await showTermsOfServiceModal(context);
     };
   }
 
@@ -105,18 +99,32 @@ class _AccountOpeningViewControllerState extends State<AccountOpeningViewControl
           topRight: Radius.circular(16),
         ),
       ),
-      builder: (_) => PopScope(
+      builder: (ctx) => PopScope(
         onPopInvoked: (didPop) {},
         child: PrivacyPolicy(
           icon: Icons.verified_user,
           title: Localize.instance.l10n.termsOfUsePrivacyPolicyTitle,
+          onComplete: () async {
+            await acceptTermsOfService(context);
+            widget.viewModel.loadingNotifier.setLoadingState('terms_of_service_loader', false);
+            widget.viewModel.loadContent();
+          },
         ),
       ),
     );
   }
 
   Future<void> acceptTermsOfService(BuildContext context) async {
-    final authService = Provider.of<AuthService>(context, listen: false);
-    await authService.saveAcceptedTermsOfServiceBanking();
+    try {
+      final authService = Provider.of<AuthService>(context, listen: false);
+      await authService.saveAcceptedTermsOfServiceBanking();
+    } on DioException catch (e) {
+      final message = e.response?.data['message'];
+
+      await Sentry.captureException(
+        message,
+        stackTrace: e.stackTrace,
+      );
+    }
   }
 }

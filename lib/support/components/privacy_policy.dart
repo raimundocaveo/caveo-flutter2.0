@@ -12,11 +12,13 @@ import 'terms_checkbox.dart';
 class PrivacyPolicy extends StatefulWidget {
   final String title;
   final IconData icon;
+  final Function()? onComplete;
 
   const PrivacyPolicy({
     super.key,
     required this.icon,
     required this.title,
+    this.onComplete,
   });
 
   @override
@@ -27,6 +29,8 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
   bool checkboxTermsOfUse = false;
   bool checkboxPrivacyPolicy = false;
   bool checkboxContract = false;
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +78,15 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                 child: RoundedButton(
                   label: l10n.toAcceptLabel,
                   disabled: !_validateCheckBox(),
-                  onPressed: () => Navigator.pop(context, true),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+
+                    if(!_validateCheckBox()) {
+                      return;
+                    }
+
+                    widget.onComplete?.call();
+                  },
                 ),
               ),
               const SizedBox(height: 8)

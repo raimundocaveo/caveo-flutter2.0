@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:network_info_plus/network_info_plus.dart';
 
 import '../../api/setup/api_host.dart';
 import '../../api/setup/api_provider.dart';
@@ -174,10 +174,15 @@ class AuthService extends AuthServiceProtocol {
 
   @override
   Future<void> saveAcceptedTermsOfServiceBanking() async {
+    final ipAddress = await NetworkInfo().getWifiIPv6();
+
     final endpoint = Endpoint(
       path: '${ApiHost.bankingAccountsBaseURL}/accounts/signed-contract',
       method: Method.post,
       external: true,
+      data: {
+        'ip_address': ipAddress
+      }
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
