@@ -166,6 +166,13 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     try {
       final bankAccountInfo = await getBankAccountUseCase.execute();
 
+      final balance = bankAccountInfo?.balance;
+
+      if(balance != null && balance < _amount) {
+        showBalanceError?.call();
+        return;
+      }
+
       if(bankAccountInfo == null) {
         throw Exception('Bank account not found');
       }
