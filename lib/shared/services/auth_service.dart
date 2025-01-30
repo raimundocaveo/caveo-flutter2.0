@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:network_info_plus/network_info_plus.dart';
+import 'package:flutter/services.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../api/setup/api_host.dart';
 import '../../api/setup/api_provider.dart';
@@ -174,7 +175,19 @@ class AuthService extends AuthServiceProtocol {
 
   @override
   Future<void> saveAcceptedTermsOfServiceBanking() async {
-    final ipAddress = await NetworkInfo().getWifiIPv6();
+    var ipAddress = '';
+
+    try {
+      final response = await Dio().get('https://ipinfo.io/json');
+      ipAddress = response.data['ip'];
+    } on DioException catch (e) {
+      final message = e.response?.data['message'] ?? 'Erro ao obter o IP';
+      await Sentry.captureMessage(message);
+    }
+
+    if(ipAddress.isEmpty) {
+      throw PlatformException(code: 'IP_ADDRESS_NOT_FOUND', message: 'IP address not found');
+    }
 
     final endpoint = Endpoint(
       path: '${ApiHost.bankingAccountsBaseURL}/accounts/signed-contract',

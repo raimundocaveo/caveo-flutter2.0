@@ -82,8 +82,6 @@ class _AccountOpeningViewControllerState extends State<AccountOpeningViewControl
     };
 
     widget.viewModel.onSignContract = () async {
-      widget.viewModel.loadingNotifier.setLoadingState('terms_of_service_loader', true);
-
       await showTermsOfServiceModal(context);
     };
   }
@@ -106,7 +104,6 @@ class _AccountOpeningViewControllerState extends State<AccountOpeningViewControl
           title: Localize.instance.l10n.termsOfUsePrivacyPolicyTitle,
           onComplete: () async {
             await acceptTermsOfService(context);
-            widget.viewModel.loadingNotifier.setLoadingState('terms_of_service_loader', false);
             widget.viewModel.loadContent();
           },
         ),
@@ -115,6 +112,8 @@ class _AccountOpeningViewControllerState extends State<AccountOpeningViewControl
   }
 
   Future<void> acceptTermsOfService(BuildContext context) async {
+    widget.viewModel.loadingNotifier.setLoadingState('terms_of_service_loader', true);
+
     try {
       final authService = Provider.of<AuthService>(context, listen: false);
       await authService.saveAcceptedTermsOfServiceBanking();
@@ -125,6 +124,8 @@ class _AccountOpeningViewControllerState extends State<AccountOpeningViewControl
         message,
         stackTrace: e.stackTrace,
       );
+    } finally {
+      widget.viewModel.loadingNotifier.setLoadingState('terms_of_service_loader', false);
     }
   }
 }
