@@ -19,3 +19,7 @@ const API_KEY_FACE_RECON_PRODUCTION = 'b59dba62-7cc1-4275-9352-37846dd0b129';
 const API_KEY_DEVICE_SCAN_STAGING = '46e0cdba-1b34-4821-966a-0b022a24cabb';
 
 const API_KEY_DEVICE_SCAN_PRODUCTION = '3fc70265-bf4f-43b8-86c8-1bf1f5baec5e';
+
+const BASE_API_COMMUNICATION_SERVICE_STAGING = 'https://api.dev.caveo.com.br/communication-service';
+
+const BASE_API_COMMUNICATION_SERVICE_PRODUCTION = 'https://api.caveo.com.br/communication-service';

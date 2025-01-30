@@ -18,11 +18,6 @@ abstract class BankingRoutesProtocol {
       Failure? failure,
       TaxStatus? status,
       VoidCallback? onComplete});
-  void getStatementById(
-      {required String statementId,
-      Success? success,
-      Failure? failure,
-      VoidCallback? onComplete});
   void getTaxesByStatus(
       {required TaxStatus status,
       Success? success,
@@ -33,7 +28,7 @@ abstract class BankingRoutesProtocol {
       {required BankingTaxStatus status});
   Future<Map<String, dynamic>> getTaxes();
   Future<Map<String, dynamic>> getBankDetails();
-  Future<Map<String, dynamic>> getBankAccountStatus();
+  Future<dynamic> getBankAccountStatus();
   FutureOr<num> getPaidPaymentsSummary();
   Future<Map<String, dynamic>> getPaymentSummary();
   Future<dynamic> getStatements();
@@ -42,7 +37,7 @@ abstract class BankingRoutesProtocol {
     required paymentAmount,
     required approverDocumentNumber,
   });
-  Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId);
+  Future<dynamic> confirm2faTaxesPayment({ required String code, required String paymentKey, required String accountId, required String billCode });
   Future<dynamic> confirm2faPixPayment(String accountKey, String pixTransferKey, String token);
   Future<dynamic> getTaxesById({required String id});
   Future<dynamic> getPixKey();
@@ -60,6 +55,9 @@ abstract class BankingRoutesProtocol {
   );
   Future<void> reissueTaxes({List<int>? taxesIds});
   Future<void> sendFaceRecognitionKey(String faceRecognitionKey, String sessionId);
+  Future<Map<String, dynamic>> getTransactionsLimits();
+  Future<dynamic> getMontlyInvoicesData();
+  Future<dynamic> getStatementByTransactionKey({required String transactionKey});
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -103,25 +101,6 @@ class BankingRoutes extends BankingRoutesProtocol {
   }
 
   @override
-  void getStatementById(
-      {Success? success,
-      Failure? failure,
-      VoidCallback? onComplete,
-      required String statementId}) {
-    final endpoint = Endpoint(
-        version: 'v4',
-        path: '/banco/transactions/$statementId',
-        method: Method.get,
-        queryParameters: {'id': statementId});
-
-    _provider.request(
-        endpoint: endpoint,
-        success: success,
-        failure: failure,
-        onComplete: onComplete);
-  }
-
-  @override
   void getTaxesByStatus(
       {required TaxStatus status,
       Success? success,
@@ -153,7 +132,7 @@ class BankingRoutes extends BankingRoutesProtocol {
   }
 
   @override
-  Future<Map<String, dynamic>> getBankAccountStatus() async {
+  Future<dynamic> getBankAccountStatus() async {
     final endpoint = Endpoint(
       path: '${ApiHost.bankingAccountsBaseURL}/accounts/status',
       method: Method.get,
@@ -260,12 +239,12 @@ class BankingRoutes extends BankingRoutesProtocol {
   }
 
   @override
-  Future<dynamic> confirm2faTaxesPayment(String code, String paymentKey, String accountId) async {
+  Future<dynamic> confirm2faTaxesPayment({ required String code, required String paymentKey, required String accountId, required String billCode }) async {
     final endpoint = Endpoint(
       path: '${ApiHost.bankingTransfesBaseURL}/payments/collection_slip/$paymentKey/validate_token',
       method: Method.patch,
       external: true,
-      data: {'token': code, 'account_id': accountId},
+      data: {'token': code, 'account_id': accountId, 'digitable_line': billCode },
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
@@ -394,6 +373,42 @@ class BankingRoutes extends BankingRoutesProtocol {
       external: true,
       path: '${ApiHost.bankingAccountsBaseURL}/accounts/face-recognition',
       data: {'image_ocr_key': faceRecognitionKey, 'session_id': sessionId},
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getTransactionsLimits() async {
+    final endpoint = Endpoint(
+      method: Method.get,
+      external: true,
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/me/transactions/limits',
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getMontlyInvoicesData() async {
+    final endpoint = Endpoint(
+      method: Method.get,
+      version: 'v3',
+      path: '/fatura/por-mes',
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+
+
+  @override
+  Future<dynamic> getStatementByTransactionKey({required String transactionKey}) async {
+    final endpoint = Endpoint(
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/me/transactions/$transactionKey/',
+      method: Method.get,
+      external: true,
+      queryParameters: {'id': transactionKey}
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

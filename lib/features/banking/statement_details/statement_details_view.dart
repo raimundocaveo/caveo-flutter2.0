@@ -7,11 +7,11 @@ import '../../../support/extensions/double_formatter.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../models/statements.dart';
+import '../models/statament.dart';
 
 abstract class StatementDetailsViewModelProtocol with ChangeNotifier {
   bool get isLoading;
-  Statement? get statement;
+  BaseTransaction? get statement;
   Future<void> reloadData();
   String get getTitle;
 }
@@ -30,13 +30,11 @@ class StatementsView extends StatelessWidget {
 
   String formatCpfCnpj(String documentNumber) {
     if (documentNumber.length == 11) {
-      // CPF Format: XXX.XXX.XXX-XX
       return '${documentNumber.substring(0, 3)}.${documentNumber.substring(3, 6)}.${documentNumber.substring(6, 9)}-${documentNumber.substring(9, 11)}';
     } else if (documentNumber.length == 14) {
-      // CNPJ Format: XX.XXX.XXX/XXXX-XX
       return '${documentNumber.substring(0, 2)}.${documentNumber.substring(2, 5)}.${documentNumber.substring(5, 8)}/${documentNumber.substring(8, 12)}-${documentNumber.substring(12, 14)}';
     }
-    return documentNumber; // Return as is if length doesn't match
+    return documentNumber;
   }
 
   @override
@@ -56,15 +54,16 @@ class StatementsView extends StatelessWidget {
                     return const LoadingPlaceholder();
                   }
 
-                  final statement = viewModel.statement;
+                  final transaction = viewModel.statement;
 
-                  if (statement == null) {
+                  if (transaction == null) {
                     return const Center(
-                        child: Text('Detalhes do extrato indisponíveis.'));
+                      child: Text('Detalhes do extrato indisponíveis.'),
+                    );
                   }
 
                   return ListView(
-                    padding: const EdgeInsets.all(16.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
                     children: [
                       Text(
                         viewModel.getTitle,
@@ -72,61 +71,83 @@ class StatementsView extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        formatDate(statement.transactedAt),
+                        formatDate(transaction.transactedAtBr),
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       const SizedBox(height: 16),
                       _buildSection(
                         title: 'Valor',
                         content:
-                            statement.transactionAmount.toDouble().toMoney(),
+                            transaction.transactionAmount.toDouble().toMoney(),
                       ),
-                      _buildSection(
-                        title: 'Tipo de transferência',
-                        content: statement.type.transferTypePtBr,
-                      ),
-                      const Divider(
-                        color: AppColors.baseGrayWithOpactity,
-                        thickness: 0.3,
-                      ),
-                      const SizedBox(height: 4),
-                      _buildTransferDetails(
-                        title: 'Destino',
-                        name: statement.transactionDetails?.receiverName ?? '',
-                        documentNumber: statement
-                                .transactionDetails?.receiverDocumentNumber ??
-                            '',
-                        bankAccountDigit: statement
-                                .transactionDetails?.receiverDocumentNumber ??
-                            '',
-                        bankAccountBranch: statement
-                                .transactionDetails?.receiverDocumentNumber ??
-                            '',
-                        bankAccountNumber: statement
-                                .transactionDetails?.receiverDocumentNumber ??
-                            '',
-                      ),
-                      const Divider(
-                        color: AppColors.baseGrayWithOpactity,
-                        thickness: 0.3,
-                      ),
-                      const SizedBox(height: 4),
-                      _buildTransferDetails(
-                        title: 'Origem',
-                        name: statement.transactionDetails?.payerName ?? '',
-                        documentNumber:
-                            statement.transactionDetails?.payerDocumentNumber ??
-                                '',
-                        bankAccountDigit:
-                            statement.transactionDetails?.payerAccountDigit ??
-                                '',
-                        bankAccountBranch:
-                            statement.transactionDetails?.payerAccountBranch ??
-                                '',
-                        bankAccountNumber:
-                            statement.transactionDetails?.payerAccountNumber ??
-                                '',
-                      ),
+                      if (transaction is Statement) ...[
+                        _buildSection(
+                          title: 'Tipo de transferência',
+                          content: transaction.sourceSubtypeTranslationPtBr
+                        ),
+                        const Divider(
+                          color: AppColors.baseGrayWithOpactity,
+                          thickness: 0.3,
+                          height: 32
+                        ),
+                        _buildTransferDetails(
+                          title: 'Destino',
+                          name: transaction.targetAccount.ownerName,
+                          documentNumber:
+                              transaction.targetAccount.ownerDocumentNumber,
+                          bankAccountDigit:
+                              transaction.targetAccount.accountDigit,
+                          bankAccountBranch:
+                              transaction.targetAccount.accountBranch,
+                          bankAccountNumber:
+                              transaction.targetAccount.accountNumber,
+                        ),
+                        const Divider(
+                          color: AppColors.baseGrayWithOpactity,
+                          thickness: 0.3,
+                          height: 32
+                        ),
+                        _buildTransferDetails(
+                          title: 'Origem',
+                          name: transaction.sourceAccount.ownerName,
+                          documentNumber:
+                              transaction.sourceAccount.ownerDocumentNumber,
+                          bankAccountDigit:
+                              transaction.sourceAccount.accountDigit,
+                          bankAccountBranch:
+                              transaction.sourceAccount.accountBranch,
+                          bankAccountNumber:
+                              transaction.sourceAccount.accountNumber,
+                        ),
+                      ] else if (transaction is PayTaxes) ...[
+                        _buildSection(
+                          title: 'Beneficiário',
+                          content: transaction.bankSlip.beneficiary.name,
+                        ),
+                        _buildSection(
+                          title: 'CPF / CNPJ Beneficiário',
+                          content: formatCpfCnpj(
+                              transaction.bankSlip.beneficiary.documentNumber),
+                        ),
+                        _buildBarCode(
+                          title: 'Linha digitável',
+                          content: transaction.bankSlip.digitableLine,
+                        ),
+                        const Divider(
+                          color: AppColors.baseGrayWithOpactity,
+                          thickness: 0.3,
+                          height: 32
+                        ),
+                        _buildSection(
+                          title: 'Pagador',
+                          content: transaction.bankSlip.payer.name,
+                        ),
+                        _buildSection(
+                          title: 'CPF / CNPJ Pagador',
+                          content: formatCpfCnpj(
+                              transaction.bankSlip.payer.documentNumber),
+                        ),
+                      ],
                       const SizedBox(height: 24),
                     ],
                   );
@@ -150,7 +171,7 @@ class StatementsView extends StatelessWidget {
         children: [
           Text(
             title,
-            style: AppFonts.golosTextMedium(12, AppColors.baseGrayTitle),
+            style: AppFonts.golosTextSemiBold(12, AppColors.baseGrayTitle),
           ),
           Flexible(
             child: Text(
@@ -164,13 +185,37 @@ class StatementsView extends StatelessWidget {
     );
   }
 
-  Widget _buildTransferDetails(
-      {required String title,
-      required String name,
-      required String documentNumber,
-      required String bankAccountDigit,
-      required String bankAccountBranch,
-      required String bankAccountNumber}) {
+   Widget _buildBarCode({
+    required String title,
+    required String content,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: AppFonts.golosTextSemiBold(12, AppColors.baseGrayTitle),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            content,
+            style: AppFonts.golosTextRegular(12, AppColors.baseGrayTitle),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTransferDetails({
+    required String title,
+    required String name,
+    required String documentNumber,
+    required String bankAccountDigit,
+    required String bankAccountBranch,
+    required String bankAccountNumber,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -185,7 +230,9 @@ class StatementsView extends StatelessWidget {
           content: formatCpfCnpj(documentNumber),
         ),
         _buildSection(
-            title: 'Agência', content: '$bankAccountBranch-$bankAccountDigit'),
+          title: 'Agência',
+          content: '$bankAccountBranch-$bankAccountDigit',
+        ),
         _buildSection(title: 'Conta', content: bankAccountNumber),
       ],
     );

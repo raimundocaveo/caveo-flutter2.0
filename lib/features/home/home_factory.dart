@@ -8,6 +8,9 @@ import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import '../banking/use_cases/get_bank_account_status_use_case.dart';
+import '../banking/use_cases/get_bank_account_use_case.dart';
+import '../banking/use_cases/get_montly_invoices_data_use_case.dart';
+import '../banking/use_cases/get_pix_key_use_case.dart';
 import '../banking/use_cases/get_user_profile_use_case.dart';
 import '../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../billing_chart/uses_case/bar_chart_use_case.dart';
@@ -41,6 +44,9 @@ class HomeFactory {
     final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
     final sendFaceRecognitionKeysUseCase = SendFaceRecognitionKeysUseCase(routes: bankingRoutes);
     final getProfileUseCase = GetUserProfileUseCase(routes: routes);
+    final getBankAccountUseCase = GetBankAccountUseCase(routes: bankingRoutes);
+    final getMontlyInvoicesDatayUseCase = GetMontlyInvoicesDatayUseCase(routes: bankingRoutes);
+    final getPixKeyUseCase = GetPixKeyUseCase(routes: bankingRoutes);
 
     final viewModel = HomeViewModel(
       l10n: l10n,
@@ -53,6 +59,9 @@ class HomeFactory {
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
       sendFaceRecognitionKeysUseCase: sendFaceRecognitionKeysUseCase,
       getProfileUseCase: getProfileUseCase,
+      getBankAccountUseCase: getBankAccountUseCase,
+      getMontlyInvoicesDatayUseCase: getMontlyInvoicesDatayUseCase,
+      getPixKeyUseCase: getPixKeyUseCase,
     );
 
     return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);

@@ -74,4 +74,9 @@ class AppColors {
       Color.fromRGBO(232, 142, 151, 1);
 
   static const Color blueBorder = Color.fromRGBO(223, 234, 242, 1);
+
+  static const Color chartGreen = Color.fromRGBO(132, 217, 133, 1);
+  static const Color chartYellow = Color.fromRGBO(234, 179, 8, 1);
+  static const Color chartGrey = Color.fromRGBO(107, 114, 128, 1);
+  static const Color chartGreySubtitle = Color.fromRGBO(156, 163, 175, 1);
 }

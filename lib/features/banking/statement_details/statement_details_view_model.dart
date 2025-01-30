@@ -1,7 +1,8 @@
-import 'package:flutter/widgets.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 
-import '../models/statements.dart';
-import '../use_cases/get_statement_by_id_use_case.dart';
+import '../models/statament.dart';
+import '../use_cases/get_statement_by_transaction_key_use_case.dart';
 import 'statement_details_view_controller.dart';
 
 class StatementDetailsViewModel extends StatementDetailsProtocol {
@@ -10,15 +11,18 @@ class StatementDetailsViewModel extends StatementDetailsProtocol {
   @override
   bool get isLoading => _isLoading;
 
-  late final String _statementId;
-  Statement? _statement;
+  BaseTransaction? _statement;
 
   @override
-  Statement? get statement => _statement;
+  BaseTransaction? get statement => _statement;
 
-  final GetStatementByIdUseCase getStatementByIdUseCase;
+  final String transactionKey;
+  final GetStatementByTransactionKeyUseCase getStatementByTranscationKey;
 
-  StatementDetailsViewModel(this._statementId, this.getStatementByIdUseCase);
+  StatementDetailsViewModel({
+    required this.transactionKey, 
+    required this.getStatementByTranscationKey
+  });
 
   void setLoadingState(bool isLoading) {
     _isLoading = isLoading;
@@ -28,32 +32,30 @@ class StatementDetailsViewModel extends StatementDetailsProtocol {
   @override
   Future<void> reloadData() async {
     setLoadingState(true);
-    await Future.delayed(const Duration(seconds: 1));
     await loadContent();
     setLoadingState(false);
   }
 
   @override
   Future<void> loadContent() async {
-    setLoadingState(true);
+    try {
+      setLoadingState(true);
 
-    getStatementByIdUseCase.execute(
-      statementId: _statementId,
-      success: (response) {
-        _statement = Statement.fromMap(response);
-      },
-      failure: (error) {
-        debugPrint('Failed to load statement: $error');
-      },
-      onComplete: () {
-        setLoadingState(false);
-      },
-    );
+      final response = await getStatementByTranscationKey.execute(transactionKey: transactionKey);
+
+      debugPrint('Response: $response');
+
+      _statement = response;
+    } on DioException catch (e) {
+      debugPrint('Error: ${e.response?.data ?? e.response ?? e.message}');
+    } finally {
+      setLoadingState(false);
+    }
   }
 
   @override
   String get getTitle {
-    if (statement?.type == StatementType.bankSlipCovenantPayment) {
+    if (_statement is PayTaxes) {
       return 'Comprovante de pagamento';
     }
 

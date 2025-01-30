@@ -155,6 +155,7 @@ class Statement {
   final Color color;
   final String icon;
   final StatementTransactionDetails? transactionDetails;
+  final String transactionKey;
 
   Statement({
     required this.id,
@@ -164,6 +165,7 @@ class Statement {
     required this.type,
     required this.description,
     required this.beneficiaryOrPayerName,
+    required this.transactionKey,
     this.transactionDetails,
     this.barcode,
     this.digitableLine,
@@ -190,6 +192,7 @@ class Statement {
       transactionDetails: transactionDetails.isNotEmpty
           ? StatementTransactionDetails.fromMap(transactionDetails)
           : null,
+      transactionKey: map['transaction_key'],
     );
   }
 

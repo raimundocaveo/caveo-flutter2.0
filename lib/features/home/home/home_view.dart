@@ -12,7 +12,6 @@ import '../../../support/utils/localize.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
 import '../components/bottom_app_bar_item.dart';
-import '../components/chart_indicator.dart';
 import '../components/menu_button.dart';
 import '../components/user_resume.dart';
 
@@ -33,6 +32,8 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   BillingChartViewModeProtocol get billingChartViewModel;
   VoidCallback get showDialog;
   String get expirationInvoiceDate;
+  bool get userHasBankingAccount;
+  bool get userHasActiveBankingAccount;
 
   void didTapMenu();
   void refreshChart();
@@ -127,12 +128,6 @@ class HomeView extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            child: ChartIndicator(
-                                currentChart: viewModel.currentChart),
-                          ),
-                          const SizedBox(height: 4),
                           LargeButton(
                             onTap: viewModel.didTapMonthClosure,
                             label: l10n.homeViewMonthlyClosureLabel,
@@ -144,12 +139,12 @@ class HomeView extends StatelessWidget {
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const SizedBox(width: 20),
+                                  const SizedBox(width: 20).visibility(viewModel.userHasBankingAccount),
                                   MenuButton(
                                     label: 'Transferências',
                                     onTap: viewModel.didTapTransfers,
                                     iconPath: Constants.icTransfer,
-                                  ),
+                                  ).visibility(viewModel.userHasBankingAccount),
                                   const SizedBox(width: 20),
                                   MenuButton(
                                     label: l10n.invoicesTitle,
@@ -175,8 +170,8 @@ class HomeView extends StatelessWidget {
                                     label: l10n.homeViewExtratosLabel,
                                     onTap: viewModel.didTapStatements,
                                     iconPath: Constants.icReceipt,
-                                  ),
-                                  const SizedBox(width: 20),
+                                  ).visibility(viewModel.userHasBankingAccount),
+                                  const SizedBox(width: 20).visibility(viewModel.userHasBankingAccount),
                                   MenuButton(
                                     label: l10n.homeViewServicesLabel,
                                     onTap: viewModel.didTapServices,
@@ -237,20 +232,14 @@ class HomeView extends StatelessWidget {
   Widget _showChartWidget({required double chartWidth}) {
     if (viewModel.isLoadingChart) {
       return const SizedBox.square(
-        dimension: 200,
+        dimension: 230,
         child: CircularProgressIndicator(
           strokeWidth: 8,
           color: ApplicationColors.lightGrey80,
         ),
       );
     }
-    return PageView(
-      controller: viewModel.pageController,
-      onPageChanged: viewModel.onChartChange,
-      children: [
-        BillingChartView(viewModel: viewModel.billingChartViewModel),
-        BarChartView(viewModel: viewModel.barChartViewModel),
-      ],
-    );
+
+    return BillingChartView(viewModel: viewModel.billingChartViewModel);
   }
 }

@@ -96,6 +96,7 @@ class BankingTaxItem extends StatelessWidget {
       case BankingTaxStatus.paid:
         return AppColors.green;
       case BankingTaxStatus.pending:
+      case BankingTaxStatus.waiting:
         return AppColors.blueHight;
       case BankingTaxStatus.expired:
         return AppColors.red;

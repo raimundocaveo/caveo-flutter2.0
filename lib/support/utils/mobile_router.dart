@@ -399,6 +399,7 @@ class MobileRouter {
       return BankingFactory.transferRequestResponse(totalValue);
     },
     BankingFactory.statementsRoute: (_) => BankingFactory.statements(),
+    BankingFactory.accountOpeningRoute: (_) => BankingFactory.accountOpening(),
   };
 
   static void redirectToAuthentication() {

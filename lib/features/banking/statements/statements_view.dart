@@ -15,7 +15,7 @@ abstract class StatementsViewModelProtocol with ChangeNotifier {
   Future<void> reloadData();
   List<Statement> get statements;
   void filterStatements(String query);
-  void didTapTax(String statementId);
+  void didTapTax(String transactionKey);
 }
 
 class StatementsView extends StatelessWidget {
@@ -79,7 +79,7 @@ class StatementsView extends StatelessWidget {
                                       highlightColor:
                                           statement.color.withOpacity(0.1),
                                       onTap: () =>
-                                          viewModel.didTapTax(statement.id),
+                                          viewModel.didTapTax(statement.transactionKey),
                                       child: ListTile(
                                         titleAlignment:
                                             ListTileTitleAlignment.center,

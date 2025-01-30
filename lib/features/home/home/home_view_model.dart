@@ -1,33 +1,28 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:convert';
+import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
-import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
-import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:uuid/uuid.dart';
-
 import '../../../models/graphic.dart';
-import '../../../qitech_keys.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
-import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
+import '../../banking/use_cases/get_bank_account_use_case.dart';
+import '../../banking/use_cases/get_montly_invoices_data_use_case.dart';
+import '../../banking/use_cases/get_pix_key_use_case.dart';
 import '../../banking/use_cases/get_user_profile_use_case.dart';
 import '../../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
-import '../../billing_chart/models/bar_chart_billing.dart';
 import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../../digital_certificate/models/digital_certificate_models.dart';
@@ -38,10 +33,8 @@ import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'home_view_controller.dart';
 
-class HomeViewModel extends HomeProtocol
-    implements BillingChartViewModelDelegate {
+class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegate {
   int _currentChart = 0;
-  double _totalBarChart = 0;
   int _currentSectionBillingChart = 0;
   List<bool> _isSelectedCharts = [true, false];
 
@@ -49,12 +42,18 @@ class HomeViewModel extends HomeProtocol
   bool? _isLoading;
   bool? _isLoadingChart;
 
+  num _balance = 0;
+  num _totalIssuedInvoices = 0;
+
+  bool _userHasBankingAccount = false;
+
+  bool _userHasActiveBankingAccount = false;
+
   late String _expirationInvoiceDate;
 
   Myself? _profile;
 
   List<BillingChart>? _graphicMonth;
-  List<BarChartBilling>? _barChartData;
   BillingChart? _currentDataBillingChart;
 
   final Localization l10n;
@@ -64,8 +63,11 @@ class HomeViewModel extends HomeProtocol
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
+  final GetBankAccountUseCase getBankAccountUseCase;
   final SendFaceRecognitionKeysUseCase sendFaceRecognitionKeysUseCase;
-  final GetUserProfileUseCase getProfileUseCase;  
+  final GetUserProfileUseCase getProfileUseCase;
+  final GetMontlyInvoicesDatayUseCase getMontlyInvoicesDatayUseCase;
+  final GetPixKeyUseCase getPixKeyUseCase;
 
   HomeViewModel({
     required this.l10n,
@@ -78,6 +80,9 @@ class HomeViewModel extends HomeProtocol
     required this.getBankAccountStatusUseCase,
     required this.sendFaceRecognitionKeysUseCase,
     required this.getProfileUseCase,
+    required this.getBankAccountUseCase,
+    required this.getMontlyInvoicesDatayUseCase,
+    required this.getPixKeyUseCase,
   });
 
   @override
@@ -130,71 +135,94 @@ class HomeViewModel extends HomeProtocol
   @override
   VoidCallback get showDialog => onCompanyIsNotReady ?? () {};
 
+  double get balance => _balance.toDouble();
+
+  double get totalIssuedInvoices => _totalIssuedInvoices.toDouble();
+
   @override
-  void loadContent() {
-    getProfile();
-    getInvoicing();
-    getBarChartData();
-    verifyIfFaceReconIsNeeded();
+  bool get userHasBankingAccount => _userHasBankingAccount;
+
+  @override
+  bool get userHasActiveBankingAccount => _userHasActiveBankingAccount;
+
+  Timer? _pollingTimerAccountStatus;
+  final int _poolingIntervalForAccountStatus = 60; // #TODO: Get it from a websocket
+
+  Timer? _pollingTimerChartData;
+  final int _poolingIntervalForChartData = 60; // #TODO: Get it from a websocket
+
+  bool _hasPixKey = false;
+
+  @override
+  bool get hasPixKey => _hasPixKey;
+
+  String _pixKey = '';
+
+  String get pixKey => _pixKey;
+
+  @override
+  Future<void> loadInitialContent() async {
+    try {
+      await fetchPixKey();
+
+      await verifyIfUserHasBankingAccount();
+
+      await loadChartData();
+
+      await startPollingForAccountStatus();
+
+      await startPollingForChartData();
+
+      getProfile();
+    } on DioException catch (e) {
+      final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
+      await Sentry.captureException(message);
+    } finally {
+      _changeChartLoading(false);
+    }
   }
 
-  Future<void> verifyIfFaceReconIsNeeded() async {
+  @override
+  Future<void> loadContent() async {
     try {
-      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+      await verifyIfUserHasBankingAccount();
 
-      final sessionId = const Uuid().v4();
+      await loadChartData();
 
-      final user = await getProfileUseCase.execute();
+      await startPollingForAccountStatus();
 
-      if(user.cpf.isNull() || user.cpf == null) {
-        throw Exception('CPF is null');
-      }
-
-      await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: QitechApiKeys.deviceScanKey,
-        environment: kReleaseMode ? device_scan.CaaSEnvironment.production : device_scan.CaaSEnvironment.sandbox,
-        sessionId: sessionId,
-        eventType: 'DEVICE_SCAN',
-        eventId: sessionId,
-        documentNumber: user.cpf
-      );    
-
-      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
-
-      if (accountStatusResponse.status != 'pending_face_recognition') {
-        return;
-      }    
-
-      final kycPlugin = kyc.FlutterKycQitech();
-
-      final rawResponse = await kycPlugin.startFaceRecon(
-        QitechApiKeys.faceReconKey,
-        sessionId,
-        '#00000',
-        '#fffff',
-        kReleaseMode ? kyc.CaaSEnvironment.production : kyc.CaaSEnvironment.sandbox,
-        kyc.FaceReconAudioConfiguration.enable,
-        true,
-        true,
-        true,
-        false,
-        user.cpf!,
-      );
-
-      if(rawResponse == null) {
-        throw Exception('Face recon response is null');
-      }
-
-      final response = json.decode(rawResponse) as Map<String, dynamic>;
-
-      final imageKey = response['image_key'] as String;
-
-      await sendFaceRecognitionKeysUseCase.execute(faceRecognitionKey: imageKey, sessionId: sessionId);
+      await startPollingForChartData();
+      
     } on DioException catch (e) {
-      final errorMessage = e.response?.data['message'];
-
-      await Sentry.captureException(errorMessage ?? 'Error on face recon');
+      final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
+      await Sentry.captureException(message);
+    } finally {
+      _changeChartLoading(false);
     }
+  }
+
+  Future<void> startPollingForAccountStatus() async {
+    _pollingTimerAccountStatus = Timer.periodic(Duration(seconds: _poolingIntervalForAccountStatus), (timer) async {
+      await verifyIfUserHasBankingAccount();
+
+      notifyListeners();
+
+      if (_userHasBankingAccount && _userHasActiveBankingAccount) {
+        timer.cancel();
+      }
+    });
+  }
+
+  Future<void> startPollingForChartData() async {
+    _pollingTimerChartData = Timer.periodic(Duration(seconds: _poolingIntervalForChartData), (timer) async {
+      await loadChartData();
+      notifyListeners();
+    });
+  }
+
+  Future<void> loadChartData() async {
+    await getAccountBalance();
+    await getMontlyInvoicesData();
   }
 
   @override
@@ -204,8 +232,9 @@ class HomeViewModel extends HomeProtocol
       selectedCharts: _isSelectedCharts,
       isVisible: isVisibleMoney,
       billingViewModelDelegate: this,
-      graphicMonth: _graphicMonth ?? [],
       currentSection: _currentSectionBillingChart,
+      balance: balance,
+      totalIssuedInvoices: totalIssuedInvoices
     );
   }
 
@@ -222,74 +251,18 @@ class HomeViewModel extends HomeProtocol
   }
 
   @override
-  void didTapDataPicker() {
-    onTapDataPicker?.call();
-  }
-
-  @override
-  void updateDate(DateTime startDate, DateTime endDate) {
-    getInvoicing(startDateInvoice: startDate, endDateInvoice: endDate);
-  }
-
-  @override
-  void refreshChart() {
-    if (_currentChart == 0) {
-      getInvoicing();
-    } else {
-      getBarChartData();
-    }
+  Future<void> refreshChart() async {
+    await getAccountBalance();
+    await getMontlyInvoicesData();
   }
 
   @override
   BarChartViewModelProtocol get barChartViewModel {
     return BarChartViewModel(
       l10n: l10n,
-      total: _totalBarChart,
+      total: balance + totalIssuedInvoices,
       isVisible: isVisibleMoney,
-      barInformation: _barChartData ?? [],
-    );
-  }
-
-  void getInvoicing({DateTime? startDateInvoice, DateTime? endDateInvoice}) {
-    startDateInvoice ??= DateTime(DateTime.now().year, DateTime.now().month);
-    endDateInvoice ??=
-        DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
-
-    _changeChartLoading(true);
-    billingChartUseCase.execute(
-      endDate: endDateInvoice.yyyyMMdd(),
-      startDate: startDateInvoice.yyyyMMdd(),
-      success: (graphic) {
-        _graphicMonth = graphic;
-        _changeChartLoading(false);
-      },
-      failure: (error) {
-        debugPrint('Error: ${error.description}');
-      },
-    );
-  }
-
-  void getBarChartData() {
-    final date = DateTime.now();
-
-    barChartUseCase.execute(
-      starDate: DateTime(date.year).yyyyMMdd(),
-      endDate: date.yyyyMMdd(),
-      success: (listTotalBilling) {
-        _totalBarChart = 0;
-
-        _barChartData = listTotalBilling.map(
-          (amount) {
-            _totalBarChart += amount.amount;
-
-            return BarChartBilling(
-                day: 1, duty: 0, billing: amount.amount, month: amount.month);
-          },
-        ).toList();
-      },
-      failure: (error) {
-        debugPrint('Error: ${error.description}');
-      },
+      barInformation: [],
     );
   }
 
@@ -408,7 +381,20 @@ class HomeViewModel extends HomeProtocol
 
   @override
   void didTapTransfers() {
-    _verifyHasCompany(onTapTransfers);
+    _verifyHasCompany(
+      () {
+        debugPrint('User has banking account: $userHasActiveBankingAccount');
+
+        if(!userHasActiveBankingAccount) {
+          return navigateToBankAccountOpening();
+        }
+
+        onTapTransfers?.call(
+          pixKey: pixKey,
+          documentNumber: _profile?.cpf ?? '',
+        );
+      },
+    );
   }
 
   void verifyCompanyDigitalCertificate() {
@@ -435,11 +421,14 @@ class HomeViewModel extends HomeProtocol
     final nps = _profile?.nps;
     final userId = _profile?.userId?.toInteger();
 
-    if (nps == null || userId == null || nps.show == false || userId == -1)
+    if (nps == null || userId == null || nps.show == false || userId == -1) {
       return false;
+    }
 
     final npsArguments = NpsArguments(nps: nps, userId: userId);
+
     showNps?.call(npsArguments);
+    
     return true;
   }
 
@@ -463,8 +452,9 @@ class HomeViewModel extends HomeProtocol
   }
 
   Empresa? get _company {
-    if (_profile?.enterprises?.isNotEmpty ?? false)
+    if (_profile?.enterprises?.isNotEmpty ?? false) {
       return _profile?.enterprises?.first;
+    }
   }
 
   bool _verifyTermsOfUse() {
@@ -536,7 +526,7 @@ class HomeViewModel extends HomeProtocol
     notifyListeners();
   }
 
-  bool _verifySubscription() {
+  bool _verifySubscription() {  
     final hasSubscription = _profile?.hasSubscription ?? false;
 
     if (!hasSubscription) return false;
@@ -581,6 +571,115 @@ class HomeViewModel extends HomeProtocol
 
   @override
   void didTapStatements() {
-    _verifyHasCompany(onTapStatements);
+    _verifyHasCompany(
+      () {
+        if(!userHasActiveBankingAccount) {
+          return navigateToBankAccountOpening();
+        }
+
+        onTapStatements?.call();
+      },
+    );
+  }
+
+  Future<void> getAccountBalance() async {
+    try {
+      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+
+      if (accountStatusResponse.status != BankAccountStatusEnum.active) {
+        return;
+      } 
+
+      final account = await getBankAccountUseCase.execute();
+
+      if(account == null) {
+        return;
+      }
+
+      final balance = account.balance;
+
+      _balance = balance;
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data['message'];
+
+      if(errorMessage == 'Account not found') {
+        return;
+      }
+
+      await Sentry.captureException(errorMessage ?? 'Error getting bank account status');
+    }
+  } 
+
+  Future<void> getMontlyInvoicesData() async {
+    try {
+      final invoices = await getMontlyInvoicesDatayUseCase.execute();
+
+      if(invoices.faturado.isEmpty) {
+        return;
+      }
+
+      final total = invoices.faturado.map((e) => e.valor).reduce((value, element) => value + element);
+
+      _totalIssuedInvoices = total;
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data['message'];
+
+      await Sentry.captureException(errorMessage ?? 'Error getting monthly invoices data');
+    }
+  }
+
+  Future<void> verifyIfUserHasBankingAccount() async {
+    try {
+      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+
+      _userHasBankingAccount = true;
+      _userHasActiveBankingAccount = accountStatusResponse.status == BankAccountStatusEnum.active;
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data['message'];
+
+      debugPrint('Error getting bank account status: $errorMessage');
+
+      if(errorMessage == 'Account not found') {
+        return;
+      }
+
+      await Sentry.captureException(errorMessage ?? 'Error getting bank account status');
+    } 
+  }
+
+  void navigateToBankAccountOpening() {
+    onTapBankAccountOpening?.call();
+  }
+
+  @override
+  void cancelPolling() {
+    _pollingTimerAccountStatus?.cancel();
+    _pollingTimerChartData?.cancel();
+  }
+
+  Future<void> fetchPixKey() async {
+    try {
+      final response = await getPixKeyUseCase.execute();
+      _hasPixKey = response.key.isNotNull();
+      _pixKey = response.key ?? '';
+
+      notifyListeners();
+    } on DioException catch (e) {
+      final errorResponse = e.response?.data;
+
+      final statusCode = e.response?.statusCode;
+
+      if (statusCode == 404) {
+        _hasPixKey = false;
+        return;
+      }
+
+      if (errorResponse == null) {
+        showErrorMessage?.call('Erro ao carregar chave Pix');
+        return;
+      }
+    } on Exception {
+      showErrorMessage?.call('Erro inesperado ao carregar chave Pix');
+    }
   }
 }

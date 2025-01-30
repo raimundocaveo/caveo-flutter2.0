@@ -6,6 +6,7 @@ import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../models/taxes.dart';
 import '../use_cases/get_all_taxes_use_case.dart';
+import '../use_cases/get_bank_account_status_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/reissue_taxes_use_case.dart';
 import 'list_taxes_view.dart';
@@ -37,11 +38,13 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   final GetAllTaxesUseCase getTaxesUseCase;
   final GetBankAccountUseCase getBankAccountUseCase;
   final ReissueTaxesUseCase reissueTaxesUseCase;
+  final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
 
   ListTaxexsViewModel({
     required this.getTaxesUseCase,
     required this.getBankAccountUseCase,
     required this.reissueTaxesUseCase,
+    required this.getBankAccountStatusUseCase,
   });
 
   @override
@@ -102,6 +105,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   @override
   void updateMonth(DateTime month) {
     _month = month;
+    notifyListeners();
   }
 
   @override
@@ -114,8 +118,17 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     setLoadingState(true);
     
     try {
-      await getBalance();
       await getTaxes();
+
+      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
+
+      if(accountStatusResponse.status != BankAccountStatusEnum.active) {
+        return;
+      }
+
+      final bankInfo = await getBankAccountUseCase.execute();
+
+      _totalBalance = bankInfo?.balance ?? 0;
     } on DioException catch (e) {
       debugPrint(e.message);      
     } finally {
@@ -123,17 +136,12 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     }
   }
 
-  Future<void> getBalance() async {
-    final bankInfo = await getBankAccountUseCase.execute();
-    _totalBalance = bankInfo?.balance ?? 0;
-  }
-
   Future<void> getTaxes() async {
     final response = await getTaxesUseCase.execute();
 
-    _pendingTaxes = _filterTaxesByStatus(response, BankingTaxStatus.pending);
-    _overdueTaxes = _filterTaxesByStatus(response, BankingTaxStatus.expired);
-    _paidTaxes = _filterTaxesByStatus(response, BankingTaxStatus.paid);
+    _pendingTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.pending, BankingTaxStatus.waiting]);
+    _overdueTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.expired]);
+    _paidTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.paid]);
 
     _totalTaxesPaid = _paidTaxes.fold(0, (previousValue, tax) => previousValue + tax!.value);
     _totalTaxesPending = _pendingTaxes.fold(0, (previousValue, tax) => previousValue + tax!.value);
@@ -155,7 +163,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     }
   }
 
-  List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, BankingTaxStatus status) {
-    return taxes.where((tax) => tax.status == status).toList();
+  List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, List<BankingTaxStatus> status) {
+    return taxes.where((tax) => status.contains(tax.status)).toList();
   }
 }
