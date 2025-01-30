@@ -147,6 +147,9 @@ class AccountOpeningViewModel extends AccountOpeningProtocol {
       // stop polling
       _pollingTimer?.cancel();
 
+      // stop loading
+      loadingNotifier.setLoadingState('face_recognition_loader', false);
+
       // await 60 seconds
       await Future.delayed(const Duration(seconds: 60));
 
