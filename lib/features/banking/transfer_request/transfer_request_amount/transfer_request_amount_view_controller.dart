@@ -50,8 +50,7 @@ class _TransferRequestAmountViewControllerState
   }
 
   Future<void> _bind() async {
-    widget.viewModel.didTapNext =
-        (num inputValue, String pixKey, String documentNumber) async {
+    widget.viewModel.didTapNext = (num inputValue, String pixKey, String documentNumber) async {
       await Navigator.pushNamed(
         context,
         BankingFactory.transferRequestConfirmationRoute,

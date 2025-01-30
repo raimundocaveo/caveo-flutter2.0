@@ -126,8 +126,10 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
       if (response.pixTransferStatus == 'pending_2fa_approval') {
         return onTwoFaRequested?.call(pixTransferKey: response.pixTransferKey!, accountKey: bankInfo.accountKey);
       } 
+
+      final totalValue = inputValue.toDouble();
       
-      didTapNext?.call();
+      onTransferCompleted?.call(totalValue);
     } on DioException catch (e) {
       debugPrint('Error Transfer Pix: ${e.response}');
     }

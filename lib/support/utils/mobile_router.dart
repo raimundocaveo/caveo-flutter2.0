@@ -394,9 +394,9 @@ class MobileRouter {
           amount, pixKey, documentNumber);
     },
     BankingFactory.transferRequestResponseRoute: (context) {
-      final totalValue = ModalRoute.of(context)?.settings.arguments as num;
+      final totalValue = ModalRoute.of(context)?.settings.arguments;
 
-      return BankingFactory.transferRequestResponse(totalValue);
+      return BankingFactory.transferRequestResponse(totalValue as num);
     },
     BankingFactory.statementsRoute: (_) => BankingFactory.statements(),
     BankingFactory.accountOpeningRoute: (_) => BankingFactory.accountOpening(),
