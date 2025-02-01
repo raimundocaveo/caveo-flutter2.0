@@ -164,7 +164,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   Future<void> loadInitialContent() async {
     try {
-      // await fetchPixKey();
+      await fetchPixKey();
 
       await verifyIfUserHasBankingAccount();
 
@@ -657,7 +657,6 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       }
 
       if (errorMessage == 'Account not found') {
-        debugPrint('User does not have a banking account');
         return;
       }
 
