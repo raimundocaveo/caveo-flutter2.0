@@ -635,16 +635,22 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       _userHasBankingAccount = true;
       _userHasActiveBankingAccount = accountStatusResponse.status == BankAccountStatusEnum.active;
     } on DioException catch (e) {
-      final errorMessage = e.response?.data['message'];
+      final responseData = e.response?.data;
 
-      debugPrint('Error getting bank account status: $errorMessage');
+      String? errorMessage;
+      
+      if (responseData is Map<String, dynamic> && responseData.containsKey('message')) {
+        errorMessage = responseData['message'];
+      } else {
+        errorMessage = 'Unknown error occurred';
+      }
 
-      if(errorMessage == 'Account not found') {
+      if (errorMessage == 'Account not found') {
         return;
       }
 
-      await Sentry.captureException(errorMessage ?? 'Error getting bank account status');
-    } 
+      await Sentry.captureException(errorMessage);
+    }
   }
 
   void navigateToBankAccountOpening() {
