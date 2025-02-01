@@ -70,6 +70,6 @@
             android:value="false" />
         <meta-data
     android:name="com.google.android.gms.ads.APPLICATION_ID"
-    android:value="ca-app-pub-3438594716010419/2511496776"/>
+    android:value="ca-app-pub-3438594716010419~8507959295"/>
     </application>
 </manifest>
