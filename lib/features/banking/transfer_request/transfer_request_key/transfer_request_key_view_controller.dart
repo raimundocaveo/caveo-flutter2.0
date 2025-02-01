@@ -8,6 +8,7 @@ import 'transfer_request_key_view.dart';
 abstract class TransferRequestKeyProtocol extends TransferRequestKeyViewModelProtocol {
   void Function(String pixKey, String documentNumber)? didTapNext;
   void Function(String description)? showErrorMessage;
+  void Function({ required String pixKey })? onRegisterNewPixKey;
 }
 
 class TransferRequestKeyViewController<ViewModel extends TransferRequestKeyProtocol> extends StatefulWidget {
@@ -61,6 +62,19 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
         height: 350
+      );
+    };
+
+    widget.viewModel.onRegisterNewPixKey = ({ required String pixKey }) async {
+      showDefaultBottomSheet(
+        title: 'Chave PIX destino não cadastrada',
+        iconPath: Constants.icRedClosePath,
+        message: 'Para realizar uma transferência, é necessário cadastrar a chave PIX destino como uma conta autorizada.',
+        cancelButtonLabel: 'Cancelar',
+        onTapCancelButton: Navigator.of(context).pop,
+        confirmButtonLabel: 'Cadastrar',
+        onTapConfirmButton: () async {},
+        height: 450
       );
     };
 

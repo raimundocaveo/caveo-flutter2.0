@@ -58,6 +58,7 @@ abstract class BankingRoutesProtocol {
   Future<Map<String, dynamic>> getTransactionsLimits();
   Future<dynamic> getMontlyInvoicesData();
   Future<dynamic> getStatementByTransactionKey({required String transactionKey});
+  Future<dynamic> getPixKeyIsAuthorized({required String pixKey});
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -409,6 +410,18 @@ class BankingRoutes extends BankingRoutesProtocol {
       method: Method.get,
       external: true,
       queryParameters: {'id': transactionKey}
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getPixKeyIsAuthorized({required String pixKey}) async {
+    final endpoint = Endpoint(
+      method: Method.post,
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/authorized-accounts/check',
+      external: true,
+      data: {'pix_key': pixKey}
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

@@ -25,6 +25,7 @@ import 'transfer_request/transfer_request_key/transfer_request_key_view_controll
 import 'transfer_request/transfer_request_key/transfer_request_key_view_model.dart';
 import 'transfer_request/transfer_request_response/transfer_request_response_view_controller.dart';
 import 'transfer_request/transfer_request_response/transfer_request_response_view_model.dart';
+import 'use_cases/check_authorized_pix_key_use_case.dart';
 import 'use_cases/confirm_2fa_pix_use_case.dart';
 import 'use_cases/confirm_2fa_taxes_use_case.dart';
 import 'use_cases/create_outgoing_pix_use_case.dart';
@@ -137,12 +138,14 @@ class BankingFactory {
     final bankingRoutes = BankingRoutes();
     final getPixKeyUseCase = GetPixKeyUseCase(routes: bankingRoutes);
     final getPixKeyInfoUseCase = GetPixKeyInfoUseCase(routes: bankingRoutes);
-    final getPixKeyOptionsUseCase = GetPixKeyOptionsUseCase(routes: bankingRoutes);
+    final getPixKeyOptionsUseCase = GetPixKeyOptionsUseCase(routes: bankingRoutes);   
+    final getPixKeyIsAuthorizedUseCase = GetPixKeyIsAuthorizedUseCase(routes: bankingRoutes);
 
     final viewModel = TransferRequestKeyViewModel(
       getPixKeyUseCase: getPixKeyUseCase,
       getPixKeyInfoUseCase: getPixKeyInfoUseCase,
       getPixKeyOptionsUseCase: getPixKeyOptionsUseCase,
+      getPixKeyIsAuthorizedUseCase: getPixKeyIsAuthorizedUseCase,
     );
 
     return TransferRequestKeyViewController(viewModel: viewModel);

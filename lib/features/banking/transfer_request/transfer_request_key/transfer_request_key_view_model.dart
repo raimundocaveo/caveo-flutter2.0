@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 
 import '../../../../support/extensions/general_extensions.dart';
 import '../../models/transfer_keys.dart';
+import '../../use_cases/check_authorized_pix_key_use_case.dart';
 import '../../use_cases/get_pix_key_info_use_case.dart';
 import '../../use_cases/get_pix_key_options_use_case.dart';
 import '../../use_cases/get_pix_key_use_case.dart';
@@ -23,11 +24,13 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
   final GetPixKeyUseCase getPixKeyUseCase;
   final GetPixKeyInfoUseCase getPixKeyInfoUseCase;
   final GetPixKeyOptionsUseCase getPixKeyOptionsUseCase;
+  final GetPixKeyIsAuthorizedUseCase getPixKeyIsAuthorizedUseCase;
 
   TransferRequestKeyViewModel({
     required this.getPixKeyUseCase,
     required this.getPixKeyInfoUseCase,
     required this.getPixKeyOptionsUseCase,
+    required this.getPixKeyIsAuthorizedUseCase,
   });
 
   @override
@@ -97,9 +100,20 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
       pixKey = inputValue;
     }
 
-    setValidatingKeyState(true);
-    await fetchPixKeyInfo(pixKey);
-    setValidatingKeyState(false);
+    final isPixKeyValid = await validatePixKey(pixKey);
+
+    if (!isPixKeyValid) {
+      return;
+    }
+
+    final isKeyAuthorized = await registerAuthorizedKey();
+
+    if(!isKeyAuthorized) {
+      onRegisterNewPixKey?.call(pixKey: pixKey);
+      return;
+    }
+
+    didTapNext?.call(pixKey, pixCPFOption!);
   }
 
   @override
@@ -127,8 +141,6 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
       _isButtonDisabled = false;
       notifyListeners();
     } on DioException catch (e) {
-      final errorResponse = e.response?.data;
-
       final statusCode = e.response?.statusCode;
 
       if (statusCode == 404) {
@@ -136,10 +148,7 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
         return;
       }
 
-      if (errorResponse == null) {
-        showErrorMessage?.call('Erro ao carregar chave Pix');
-        return;
-      }
+      showErrorMessage?.call('Erro ao carregar chave Pix');
     } on Exception {
       showErrorMessage?.call('Erro inesperado ao carregar chave Pix');
     }
@@ -152,21 +161,27 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
     _pixPhoneOption = response.phone;
   }
 
-  Future<void> fetchPixKeyInfo(String key) async {
+  Future<bool> validatePixKey(String key) async {
+    setValidatingKeyState(true);
+
     try {
       final response = await getPixKeyInfoUseCase.execute(key, pixCPFOption!);
       
-      if (response.isPixKeyOwner.isNotNull() && response.isPixKeyOwner!) {
-        didTapNext?.call(key, pixCPFOption!);
-        return;
+      if (response.isPixKeyOwner == true) {
+        return true;
       }
 
       showErrorMessage?.call('Chave Pix não pertence ao usuário');
+      return false;
     } on DioException catch (e) {
       _handlePixInfoDioError(e, key);
     } on Exception {
       showErrorMessage?.call('Erro inesperado ao validar chave Pix');
+    } finally {
+      setValidatingKeyState(false);
     }
+
+    return false;
   }
 
   void _handlePixInfoDioError(DioException e, String key) {
@@ -175,9 +190,8 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
     final error = errorResponse?['message'];
     final translationError = errorResponseMessage?['translation'];
 
-      // if error contains  == 'Validation Error'
     if (error.toString() == 'Validation Error') {
-      showErrorMessage?.call('Chave Pix inválida, sua chave precisa ser um CPF, e-mail ou telefone');
+      showErrorMessage?.call('Chave Pix inválida, sua chave precisa ser um CPF, e-mail, telefone ou chave aleatória');
       return;
     }
 
@@ -186,14 +200,20 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
       return;
     }
 
-    if (translationError != null) {
-      if (translationError == 'A chave pix $key nao esta sendo utilizada.') {
-        showErrorMessage?.call('Chave Pix não encontrada');
-        return;
-      } else {
-        showErrorMessage?.call('Erro ao validar chave Pix');
-        return;
-      }
-    }
+    if (translationError != null && translationError == 'A chave pix $key nao esta sendo utilizada.') {
+      showErrorMessage?.call('Chave Pix não encontrada');
+      return;
+    } 
+    
+    showErrorMessage?.call('Erro ao validar chave Pix');
+  }
+
+  Future<bool> registerAuthorizedKey() async {
+    final response = await getPixKeyIsAuthorizedUseCase.execute(pixKey: pixKey);
+    return response.isAuthorized;
+  }
+
+  Future<void> retreiveAuthorizedKey() {
+    return Future.value();
   }
 }

@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
@@ -163,7 +164,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   Future<void> loadInitialContent() async {
     try {
-      await fetchPixKey();
+      // await fetchPixKey();
 
       await verifyIfUserHasBankingAccount();
 
@@ -176,6 +177,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       getProfile();
     } on DioException catch (e) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
+      showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
       await Sentry.captureException(message);
     } finally {
       _changeChartLoading(false);
@@ -664,28 +666,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   Future<void> fetchPixKey() async {
-    try {
-      final response = await getPixKeyUseCase.execute();
-      _hasPixKey = response.key.isNotNull();
-      _pixKey = response.key ?? '';
-
-      notifyListeners();
-    } on DioException catch (e) {
-      final errorResponse = e.response?.data;
-
-      final statusCode = e.response?.statusCode;
-
-      if (statusCode == 404) {
-        _hasPixKey = false;
-        return;
-      }
-
-      if (errorResponse == null) {
-        showErrorMessage?.call('Erro ao carregar chave Pix');
-        return;
-      }
-    } on Exception {
-      showErrorMessage?.call('Erro inesperado ao carregar chave Pix');
-    }
+    final response = await getPixKeyUseCase.execute();
+    _hasPixKey = response.key.isNotNull();
+    _pixKey = response.key ?? '';
+    notifyListeners();
   }
 }
