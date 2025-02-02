@@ -16,6 +16,7 @@ class GradientButton extends StatelessWidget {
   final Function()? onPressed;
   final ShapeBorder? shape;
   final BorderRadiusGeometry? borderRadius;
+  final EdgeInsetsGeometry? innerPadding;
 
   const GradientButton({
     super.key,
@@ -30,6 +31,7 @@ class GradientButton extends StatelessWidget {
     this.disabled = false,
     this.shape,
     this.sizeButtonHeight,
+    this.innerPadding,
   });
 
   @override
@@ -66,6 +68,10 @@ class GradientButton extends StatelessWidget {
                         ),
                 ),
                 child: Container(
+                  padding: innerPadding ?? const EdgeInsets.symmetric(
+                  vertical: 12, 
+                  horizontal: 24, 
+                ),
                   alignment: Alignment.center,
                   child: child,
                 ),
