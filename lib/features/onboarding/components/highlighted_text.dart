@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
