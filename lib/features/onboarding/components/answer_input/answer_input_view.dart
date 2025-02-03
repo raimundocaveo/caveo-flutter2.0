@@ -69,8 +69,14 @@ class AnswerInputView extends StatelessWidget {
     }
 
     if (fieldKind == 'multiple_choice') {
+      double textScaleFactor = MediaQuery.of(context).textScaleFactor;
+      double height = viewModel.listLenght * 65.0;
+      if (textScaleFactor > 1) {
+        height *= textScaleFactor * 1.3; 
+      }
+
       return SizedBox(
-        height: viewModel.listLenght * 65,
+        height: height,
         child: ListView.separated(
           physics: const NeverScrollableScrollPhysics(),
           separatorBuilder: (_, __) => const SizedBox(height: 16),

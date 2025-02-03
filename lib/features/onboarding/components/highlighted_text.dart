@@ -14,8 +14,6 @@ class HighlightedText extends StatelessWidget {
     final textScaleFactor = MediaQuery.of(context).textScaleFactor;
     final paddingBottom = textScaleFactor > 1.0 ? 56.0 * textScaleFactor : 0.0;
 
-
-
     return Padding(
       padding: EdgeInsets.only(bottom: paddingBottom),
       child: RichText(
