@@ -20,6 +20,14 @@ class QitechApiKeys {
 
     return env.API_KEY_FACE_RECON_PRODUCTION;
   }
+
+  static String get faceReconKeyAccountAuthorization {
+    if(kDebugMode) {
+      return env.API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_STAGING;
+    }
+
+    return env.API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_PRODUCTION;
+  }
 }
 
 class QiTechEnvironmentKeys {

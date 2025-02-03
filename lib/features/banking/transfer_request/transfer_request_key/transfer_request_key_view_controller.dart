@@ -73,7 +73,19 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
         cancelButtonLabel: 'Cancelar',
         onTapCancelButton: Navigator.of(context).pop,
         confirmButtonLabel: 'Cadastrar',
-        onTapConfirmButton: () async {},
+        onTapConfirmButton: () async {
+          await Navigator.pushNamed(
+            context,
+            BankingFactory.pixKeyRegistrationRoute,
+            arguments: pixKey
+          );
+          
+          if(!mounted) {
+            return;
+          }
+
+          Navigator.of(context).pop();
+        },
         height: 450
       );
     };

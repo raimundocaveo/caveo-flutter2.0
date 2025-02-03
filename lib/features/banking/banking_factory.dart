@@ -11,6 +11,8 @@ import 'pay_taxes/pay_taxes_view_controller.dart';
 import 'pay_taxes/pay_taxes_view_model.dart';
 import 'pay_taxes_confirmation/pay_taxes_confirmation_view_controller.dart';
 import 'pay_taxes_confirmation/pay_taxes_confirmation_view_model.dart';
+import 'pix_key_registration/pix_key_registration_view_controller.dart';
+import 'pix_key_registration/pix_key_registration_view_model.dart';
 import 'statement_details/statement_details_view_controller.dart';
 import 'statement_details/statement_details_view_model.dart';
 import 'statements/statements_view_controller.dart';
@@ -60,7 +62,7 @@ class BankingFactory {
   static const String statementsRoute = '/statements';
   static const String statementDetailsRoute = '/statement-details';
   static const String accountOpeningRoute = '/account-opening';
-
+  static const String pixKeyRegistrationRoute = '/pix-key-registration';
 
   static StatefulWidget taxesList() {
     final routes = BankingRoutes();
@@ -241,5 +243,16 @@ class BankingFactory {
     );
 
     return AccountOpeningViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget pixKeyRegistration(String pixKey) {
+    final getProfileUseCase = GetUserProfileUseCase(routes: ProfileRoutes());
+
+    final viewModel = PixKeyRegistrationViewModel(
+      pixKey: pixKey,
+      getProfileUseCase: getProfileUseCase,
+    );
+
+    return PixKeyRegistrationViewController(viewModel: viewModel);
   }
 }
