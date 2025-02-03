@@ -187,8 +187,8 @@ double calculateButtonHeight(
   )..layout(
       maxWidth: maxWidth); // 📏 Define largura máxima para quebra de linha
 
-  final textHeight = textPainter.height; // 📐 Altura ajustada do texto
-  const paddingVertical = 16.0; // 🎨 Adiciona padding extra
+  final textHeight = textPainter.height;
+  const paddingVertical = 16.0;
 
   return textHeight + paddingVertical;
 }
