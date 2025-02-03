@@ -56,26 +56,29 @@ class BannerView extends StatelessWidget {
         ),
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                alignment: Alignment.topRight,
-                child: const SvgViewer(assetPath: Constants.icCaveoLogoPath),
-              ),
-              const SizedBox(height: 24),
-              const Spacer(),
-              SvgViewer(assetPath: iconPath ?? Constants.icCompletedPath),
-              const SizedBox(height: 20),
-              Text(
-                title,
-                style: AppFonts.golosTextSemiBold(24, AppColors.white01),
-              ),
-              const SizedBox(height: 36),
-              descriptionWidget,
-              const SizedBox(height: 24),
-              const Spacer(flex: 3),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  alignment: Alignment.topRight,
+                  child: const SvgViewer(assetPath: Constants.icCaveoLogoPath),
+                ),
+                const SizedBox(height: 24),
+                SvgViewer(assetPath: iconPath ?? Constants.icCompletedPath),
+                const SizedBox(height: 20),
+                Text(
+                  title,
+                  style: AppFonts.golosTextSemiBold(24, AppColors.white01),
+                ),
+                const SizedBox(height: 36),
+                description.isEmpty
+                    ? const SizedBox.shrink()
+                    : HighlightedText(text: description),
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -122,11 +125,5 @@ class BannerView extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Widget get descriptionWidget {
-    if (description.isEmpty) return const SizedBox.shrink();
-
-    return HighlightedText(text: description);
   }
 }

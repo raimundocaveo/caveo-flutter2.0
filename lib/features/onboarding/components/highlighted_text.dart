@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 
+import 'package:flutter/material.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
@@ -11,18 +11,26 @@ class HighlightedText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sentences = _checkText(text);
+    final textScaleFactor = MediaQuery.of(context).textScaleFactor;
+    final paddingBottom = textScaleFactor > 1.0 ? 56.0 * textScaleFactor : 0.0;
 
-    return RichText(
-      text: TextSpan(
-        children: sentences.map((sentence) {
-          return TextSpan(
-            text: sentence[Constants.sentenceKey],
-            style: sentence[Constants.decoratedKey]
-                ? AppFonts.golosTextSemiBold(14, AppColors.green)
-                : AppFonts.golosTextRegular(14, AppColors.white01),
-          );
-        }).toList(),
-      ),
+
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: paddingBottom),
+      child: RichText(
+      textScaleFactor: MediaQuery.of(context).textScaleFactor,
+        text: TextSpan(
+          children: sentences.map((sentence) {
+            return TextSpan(
+              text: sentence[Constants.sentenceKey],
+              style: sentence[Constants.decoratedKey]
+                  ? AppFonts.golosTextSemiBold(14, AppColors.green)
+                  : AppFonts.golosTextRegular(14, AppColors.white01),
+            );
+          }).toList(),
+        ),
+      )
     );
   }
 
