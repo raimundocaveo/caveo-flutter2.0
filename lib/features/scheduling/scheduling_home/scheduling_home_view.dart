@@ -20,6 +20,7 @@ class SchedulingHomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
+    final textScale = MediaQuery.of(context).textScaleFactor;
 
     return Scaffold(
       body: DefaultScrollView(
@@ -43,7 +44,8 @@ class SchedulingHomeView extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.schedule, size: 52, color: AppColors.green),
+                      const Icon(Icons.schedule,
+                          size: 52, color: AppColors.green),
                       const SizedBox(height: 32),
                       Text(
                         l10n.defaultHelloLabel(viewModel.username),
@@ -53,7 +55,8 @@ class SchedulingHomeView extends StatelessWidget {
                       Text(
                         l10n.schedulingHomeAwaitingDocumentationLabel,
                         textAlign: TextAlign.left,
-                        style: AppFonts.golosTextSemiBold(16, AppColors.blueCircleAvatar),
+                        style: AppFonts.golosTextSemiBold(
+                            16, AppColors.blueCircleAvatar),
                       ),
                       const SizedBox(height: 100),
                       RoundedButton(
@@ -61,7 +64,9 @@ class SchedulingHomeView extends StatelessWidget {
                         onPressed: viewModel.didTapNext,
                         label: l10n.defaultContinueInputTitle,
                         flatTextColor: AppColors.baseBlue03,
-                        textStyle: AppFonts.golosTextSemiBold(18, AppColors.baseBlue03),
+                        textStyle: AppFonts.golosTextSemiBold(
+                            18, AppColors.baseBlue03),
+                        height: textScale > 1 ? textScale * 65 : null,
                       ),
                       const SizedBox(height: 80),
                     ],
