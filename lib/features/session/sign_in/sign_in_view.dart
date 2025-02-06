@@ -117,7 +117,7 @@ class SignInView extends StatelessWidget {
                             InkWell(
                               onTap: viewModel.didTapSignIn,
                               child: Container(
-                                height: 52,
+                                constraints: const BoxConstraints(minHeight: 52),
                                 width: double.maxFinite,
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(

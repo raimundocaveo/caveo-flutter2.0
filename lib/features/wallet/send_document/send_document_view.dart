@@ -35,9 +35,11 @@ class SendDocumentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
+    final textScale = MediaQuery.of(context).textScaleFactor;
 
     return DefaultNewScaffold(
       title: l10n.addDocumentLabel,
+      toolbarHeight: textScale > 1.3 ? 250 : 92,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -75,15 +77,18 @@ class SendDocumentView extends StatelessWidget {
                   groupValue: viewModel.groupValue,
                   label: l10n.personalDocumentLabel,
                   radioValue: l10n.personalDocumentLabel,
-                  selectBoolean: viewModel.selectBoolean(l10n.personalDocumentLabel),
+                  selectBoolean:
+                      viewModel.selectBoolean(l10n.personalDocumentLabel),
                 ),
-                const SizedBox(height: 16).visibility(viewModel.hasEnablePayslip),
+                const SizedBox(height: 16)
+                    .visibility(viewModel.hasEnablePayslip),
                 SelectableAnwser(
                   onChange: viewModel.radioChange,
                   label: l10n.walletSendDocumentsPayslipLabel,
                   groupValue: viewModel.groupValue,
                   radioValue: l10n.walletSendDocumentsPayslipLabel,
-                  selectBoolean: viewModel.selectBoolean(l10n.walletSendDocumentsPayslipLabel),
+                  selectBoolean: viewModel
+                      .selectBoolean(l10n.walletSendDocumentsPayslipLabel),
                 ).visibility(viewModel.hasEnablePayslip),
                 const SizedBox(height: 16),
                 SelectableAnwser(
@@ -91,18 +96,19 @@ class SendDocumentView extends StatelessWidget {
                   label: l10n.companyDocumentLabel,
                   groupValue: viewModel.groupValue,
                   radioValue: l10n.companyDocumentLabel,
-                  selectBoolean: viewModel.selectBoolean(l10n.companyDocumentLabel),
+                  selectBoolean:
+                      viewModel.selectBoolean(l10n.companyDocumentLabel),
                 ),
                 const SizedBox(height: 20),
                 SafeArea(
                   child: GradientButton(
-                    onPressed: viewModel.didTapAddDocument,
-                    borderRadius: BorderRadius.circular(32),
-                    startColor: ApplicationColors.baseBlue01,
-                    endColor: ApplicationColors.baseBlue02,
-                    disabled: viewModel.isDisabledButton,
-                    child: _selectChildWidget(),
-                  ),
+                      onPressed: viewModel.didTapAddDocument,
+                      borderRadius: BorderRadius.circular(32),
+                      startColor: ApplicationColors.baseBlue01,
+                      endColor: ApplicationColors.baseBlue02,
+                      disabled: viewModel.isDisabledButton,
+                      child: _selectChildWidget(),
+                      height: textScale > 1 ? 100 : 48),
                 ),
                 const SizedBox(height: 16),
               ],
@@ -116,7 +122,8 @@ class SendDocumentView extends StatelessWidget {
   Widget _selectChildWidget() {
     if (viewModel.isLoadingButton) {
       return FittedBox(
-        child: SpinKitThreeBounce(size: 28, color: ApplicationColors.white.withAlpha(100)),
+        child: SpinKitThreeBounce(
+            size: 28, color: ApplicationColors.white.withAlpha(100)),
       );
     }
 

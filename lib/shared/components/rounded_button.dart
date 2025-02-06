@@ -44,10 +44,14 @@ class RoundedButton extends StatelessWidget {
   }
 
   Widget buildContent(BuildContext context) {
+    final textScale = MediaQuery.textScaleFactorOf(context);
+
     final textWidget = Text(
       label,
-      overflow: TextOverflow.ellipsis,
-      style: textStyle ?? AppFonts.golosTextRegular(17, flatTextColor ?? AppColors.white),
+      overflow: textScale > 1 ? null : TextOverflow.ellipsis,
+      style: textStyle ??
+          AppFonts.golosTextRegular(17, flatTextColor ?? AppColors.white),
+      softWrap: textScale > 1,
     );
 
     final children = <Widget>[];
@@ -73,8 +77,10 @@ class RoundedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textScale = MediaQuery.of(context).textScaleFactor;
+
     return GradientButton(
-      sizeButtonHeight: height,
+      height: textScale > 1 ? (height ?? 50) * textScale : (height ?? 50),
       disabled: disabled,
       flat: flat,
       flatColor: flatColor,
