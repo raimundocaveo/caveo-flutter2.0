@@ -46,6 +46,8 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
 
   @override
   Widget build(BuildContext context) {
+    final textScale = MediaQuery.of(context).textScaleFactor;
+
     return Scaffold(
       appBar: AppBar(
         surfaceTintColor: AppColors.transparent,
@@ -74,7 +76,9 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
           builder: (_, __) {
             return AnimatedSwitcher(
               duration: const Duration(milliseconds: 500),
-              child: widget.viewModel.firstStep ? _verifyWidget : _dateSelectionWidget,
+              child: widget.viewModel.firstStep
+                  ? _verifyWidget
+                  : _dateSelectionWidget,
             );
           },
         ),
@@ -92,6 +96,7 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
               disabled: widget.viewModel.isDisabled,
               onPressed: widget.viewModel.didTapNextStep,
               textStyle: AppFonts.golosTextSemiBold(18, AppColors.white),
+              height: textScale > 1 ? textScale * 65 : null,
             );
           },
         ),
@@ -138,77 +143,92 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
 
   Widget get _dateSelectionWidget {
     final l10n = Localize.instance.l10n;
+    final textScale = MediaQuery.of(context).textScaleFactor;
 
-    return Column(
-      key: const Key('date'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(height: 20),
-        Text(
-          l10n.schedulingDateSelectDateLabel,
-          style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
-        ),
-        const SizedBox(height: 24),
-        OptionItem(
-          label: l10n.schedulingDateInformDateInputTitle,
-          resultLabel: widget.viewModel.date,
-          onTap: widget.viewModel.didTapDatePicker,
-        ),
-        const SizedBox(height: 24),
-        InkWell(
-          onTap: () {},
-          child: Container(
-            height: 50,
-            width: double.maxFinite,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4),
-              color: ApplicationColors.lightBlue,
+    return Padding(
+        padding: EdgeInsets.only(bottom: textScale > 1 ? 230 : 0),
+        child: Column(
+          key: const Key('date'),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 20),
+            Text(
+              l10n.schedulingDateSelectDateLabel,
+              style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
             ),
-            child: Row(
-              children: [
-                const SizedBox(width: 20),
-                Expanded(
-                  flex: 5,
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<String>(
-                      value: widget.viewModel.period,
-                      hint: Text(
-                        l10n.schedulingDateInformPeriodInputTitle,
-                        style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
-                      ),
-                      icon: widget.viewModel.period.isNull()
-                          ? const Icon(
-                              Icons.arrow_forward_ios_rounded,
-                              size: 18,
-                            )
-                          : const Padding(
-                              padding: EdgeInsets.only(left: 4),
-                              child: Icon(
-                                Icons.check_rounded,
-                                color: AppColors.green,
-                              ),
-                            ),
-                      onChanged: widget.viewModel.didTapPeriodPicker,
-                      focusNode: meuFocusNode,
-                      items: widget.viewModel.periodList.map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            value,
-                            style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  ),
+            const SizedBox(height: 24),
+            OptionItem(
+              label: l10n.schedulingDateInformDateInputTitle,
+              resultLabel: widget.viewModel.date,
+              onTap: widget.viewModel.didTapDatePicker,
+              height: textScale > 1 ? textScale * 65 : 50,
+            ),
+            const SizedBox(height: 24),
+            InkWell(
+              onTap: () {},
+              child: Container(
+                height: textScale > 1 ? textScale * 80 : 50,
+                width: double.maxFinite,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(4),
+                  color: ApplicationColors.lightBlue,
                 ),
-                const SizedBox(width: 16),
-              ],
+                child: Row(
+                  children: [
+                    const SizedBox(width: 20),
+                    Expanded(
+                      flex: 5,
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton<String>(
+                          isExpanded: true,
+                          value: widget.viewModel.period,
+                          hint: SizedBox(
+                            width: double.infinity,
+                            child: Text(
+                              l10n.schedulingDateInformPeriodInputTitle,
+                              style: AppFonts.golosTextMedium(
+                                  14, AppColors.darkGrey),
+                              softWrap: true,
+                              overflow: TextOverflow.visible,
+                            ),
+                          ),
+                          icon: widget.viewModel.period.isNull()
+                              ? const Icon(
+                                  Icons.arrow_forward_ios_rounded,
+                                  size: 18,
+                                )
+                              : const Padding(
+                                  padding: EdgeInsets.only(left: 4),
+                                  child: Icon(
+                                    Icons.check_rounded,
+                                    color: AppColors.green,
+                                  ),
+                                ),
+                          onChanged: widget.viewModel.didTapPeriodPicker,
+                          focusNode: meuFocusNode,
+                          items: widget.viewModel.periodList
+                              .map<DropdownMenuItem<String>>((String value) {
+                            return DropdownMenuItem<String>(
+                              value: value,
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                value,
+                                style: AppFonts.golosTextMedium(
+                                    14, AppColors.darkGrey),
+                                softWrap: true,
+                                maxLines: 3,
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ),
-      ],
-    );
+          ],
+        ));
   }
 }
