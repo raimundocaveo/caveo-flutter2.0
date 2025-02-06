@@ -62,17 +62,23 @@ class DefaultNewScaffold extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           PreviousButton(onTap: onTap),
-                          Column(
-                            children: [
-                              title is String 
+                          Container(
+                            constraints: BoxConstraints(
+                                maxWidth:
+                                    MediaQuery.of(context).size.width * 0.78),
+                            child: title is String
                                 ? Text(
-                                  title as String,
-                                  style: AppFonts.golosTextMedium(16, AppColors.white),
-                                )
+                                    title as String,
+                                    softWrap: true,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppFonts.golosTextMedium(
+                                        16, AppColors.white),
+                                  )
                                 : title as Widget,
-                              _subtitleWidget()
-                            ],
                           ),
+                          const SizedBox(height: 12),
+                          _subtitleWidget(),
                           _actionWidget() ??
                               const SizedBox.square(
                                 dimension: 30,
