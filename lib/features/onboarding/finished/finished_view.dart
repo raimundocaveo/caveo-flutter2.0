@@ -23,17 +23,21 @@ class FinishedView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
+    final textScale = MediaQuery.of(context).textScaleFactor;
 
     return Scaffold(
-      body: Container(
-        decoration: CaveoGradients.gradientBlue,
-        child: SafeArea(
+        body: Container(
+      decoration: CaveoGradients.gradientBlue,
+      child: SafeArea(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Spacer(),
+              const SizedBox(height: 30),
               SvgPicture.asset(Constants.icCaveoPath),
-              const Spacer(flex: 3),
+              const SizedBox(height: 30),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Column(
@@ -69,16 +73,17 @@ class FinishedView extends StatelessWidget {
                           AppColors.baseBlue01,
                         ),
                       ),
+                      height: textScale > 1 ? textScale * 65 : null,
                     ),
                     const SizedBox(height: 20),
                   ],
                 ),
               ),
-              const Spacer(),
+              const SizedBox(height: 30),
             ],
           ),
         ),
       ),
-    );
+    ));
   }
 }
