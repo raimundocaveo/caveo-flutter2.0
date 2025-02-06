@@ -63,16 +63,21 @@ class DefaultNewScaffold extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           PreviousButton(onTap: onTap),
-                          Column(
-                            children: [
-                              Text(
-                                title,
-                                style: AppFonts.golosTextMedium(16, AppColors.white),
-                              ),
-                              const SizedBox(height: 12),
-                              _subtitleWidget()
-                            ],
+                          Container(
+                            constraints: BoxConstraints(
+                                maxWidth:
+                                    MediaQuery.of(context).size.width * 0.78),
+                            child: Text(
+                              title,
+                              softWrap: true,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style:
+                                  AppFonts.golosTextMedium(16, AppColors.white),
+                            ),
                           ),
+                          const SizedBox(height: 12),
+                          _subtitleWidget(),
                           _actionWidget() ??
                               const SizedBox.square(
                                 dimension: 30,
@@ -94,7 +99,8 @@ class DefaultNewScaffold extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: floatingActionButton,
       ),
-      floatingActionButtonLocation: floatingActionButtonLocation ?? FloatingActionButtonLocation.centerFloat,
+      floatingActionButtonLocation: floatingActionButtonLocation ??
+          FloatingActionButtonLocation.centerFloat,
     );
   }
 

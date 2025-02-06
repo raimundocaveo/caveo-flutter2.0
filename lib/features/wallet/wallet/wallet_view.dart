@@ -25,7 +25,8 @@ abstract class WalletViewModelProtocol with ChangeNotifier {
   void didTapPayslip();
 }
 
-class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWidget {
+class WalletView<ViewModel extends WalletViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
   final l10n = Localize.instance.l10n;
 
@@ -33,6 +34,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
 
   @override
   Widget build(BuildContext context) {
+    final textScale = MediaQuery.of(context).textScaleFactor;
     return DefaultNewScaffold(
       title: l10n.myFilesTitle,
       floatingActionButton: FloatingActionButton(
@@ -41,6 +43,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
         child: const Icon(Icons.add),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      toolbarHeight: textScale > 1.3 ? 250 : 92,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -61,7 +64,8 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
                     onTap: viewModel.didTapStatements,
                   ).visibility(viewModel.hasStatements),
                 ),
-                _documentListWidget(viewModels: viewModel.companyDocumentsViewModels),
+                _documentListWidget(
+                    viewModels: viewModel.companyDocumentsViewModels),
                 SliverToBoxAdapter(
                   child: DocumentSection(title: l10n.personalDocumentLabel),
                 ),
@@ -71,7 +75,8 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
                     onTap: viewModel.didTapPayslip,
                   ).visibility(viewModel.hasPayslip),
                 ),
-                _documentListWidget(viewModels: viewModel.personalDocumentsViewModels),
+                _documentListWidget(
+                    viewModels: viewModel.personalDocumentsViewModels),
                 const SliverToBoxAdapter(child: SizedBox(height: 90)),
               ],
             ),
@@ -81,7 +86,8 @@ class WalletView<ViewModel extends WalletViewModelProtocol> extends StatelessWid
     );
   }
 
-  Widget _documentListWidget({required List<DocumentItemViewModelProtocol> viewModels}) {
+  Widget _documentListWidget(
+      {required List<DocumentItemViewModelProtocol> viewModels}) {
     if (viewModels.isEmpty) {
       return SliverToBoxAdapter(
         child: Center(
