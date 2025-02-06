@@ -27,7 +27,11 @@ class AnswerInputView extends StatelessWidget {
   final String label;
   final AnswerInputViewModelProtocol viewModel;
 
-  const AnswerInputView({super.key, required this.viewModel, required this.fieldKind, required this.label});
+  const AnswerInputView(
+      {super.key,
+      required this.viewModel,
+      required this.fieldKind,
+      required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -69,24 +73,24 @@ class AnswerInputView extends StatelessWidget {
     }
 
     if (fieldKind == 'multiple_choice') {
-      return SizedBox(
-        height: viewModel.listLenght * 65,
-        child: ListView.separated(
-          physics: const NeverScrollableScrollPhysics(),
-          separatorBuilder: (_, __) => const SizedBox(height: 16),
-          itemCount: viewModel.listLenght,
-          itemBuilder: (_, index) {
-            return SelectableAnwser(
-              label: viewModel.questionLabel(index),
-              radioValue: viewModel.questionLabel(index),
-              groupValue: viewModel.groupValue,
-              selectBoolean: viewModel.questionLabel(index) == viewModel.groupValue,
-              onChange: (response) {
-                viewModel.radioChange(response);
-                viewModel.didTapAnwser(index);
-                viewModel.updateAnwser(viewModel.questionLabel(index));
-              },
-            );
+      return Column(
+        children: List.generate(
+          viewModel.listLenght,
+          (index) {
+            return Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: SelectableAnwser(
+                  label: viewModel.questionLabel(index),
+                  radioValue: viewModel.questionLabel(index),
+                  groupValue: viewModel.groupValue,
+                  selectBoolean:
+                      viewModel.questionLabel(index) == viewModel.groupValue,
+                  onChange: (response) {
+                    viewModel.radioChange(response);
+                    viewModel.didTapAnwser(index);
+                    viewModel.updateAnwser(viewModel.questionLabel(index));
+                  },
+                ));
           },
         ),
       );

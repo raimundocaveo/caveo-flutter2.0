@@ -90,9 +90,11 @@ class TermsOfUseView extends StatelessWidget {
                       size: 16,
                     ),
                     const SizedBox(width: 12),
-                    Text(
-                      l10n.termsOfUseSeeDetailsInputTitle,
-                      style: AppFonts.golosTextBold(13, AppColors.blueHight),
+                    Flexible(
+                      child: Text(
+                        l10n.termsOfUseSeeDetailsInputTitle,
+                        style: AppFonts.golosTextBold(13, AppColors.blueHight),
+                      ),
                     ),
                   ],
                 ),
@@ -101,6 +103,8 @@ class TermsOfUseView extends StatelessWidget {
             ListenableBuilder(
               listenable: viewModel,
               builder: (_, __) {
+                final textScale = MediaQuery.textScaleFactorOf(_);
+
                 return Column(
                   children: [
                     CheckboxListTile(
@@ -120,6 +124,7 @@ class TermsOfUseView extends StatelessWidget {
                       disabled: viewModel.isDisabled,
                       onPressed: viewModel.didTapNextStep,
                       label: l10n.termsOfUseAgreeInputTitle,
+                      height: textScale > 1 ? 75 * textScale : null,
                     ),
                     const SizedBox(height: 40),
                   ],

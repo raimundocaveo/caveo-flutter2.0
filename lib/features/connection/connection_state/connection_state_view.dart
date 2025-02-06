@@ -20,6 +20,7 @@ class ConnectionStateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
+    final textScale = MediaQuery.textScaleFactorOf(context);
 
     return Scaffold(
       body: DefaultScrollView(
@@ -43,7 +44,8 @@ class ConnectionStateView extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.wifi_off, size: 52, color: AppColors.green),
+                      const Icon(Icons.wifi_off,
+                          size: 52, color: AppColors.green),
                       const SizedBox(height: 32),
                       Text(
                         l10n.connectionStateErrorConnectionLabel,
@@ -64,6 +66,7 @@ class ConnectionStateView extends StatelessWidget {
                         flatColor: AppColors.waterGrey,
                         onPressed: viewModel.didTapTryAgain,
                         flatTextColor: AppColors.baseBlue03,
+                        height: textScale > 1 ? 75 * textScale : null,
                       ),
                       const SizedBox(height: 80),
                     ],
