@@ -35,6 +35,8 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Precisamos da sua permissão para personalizar a sua experiência.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Para atualizar sua foto de perfil, conceda o acesso a sua câmera.</string>
 	<key>NSFaceIDUsageDescription</key>
