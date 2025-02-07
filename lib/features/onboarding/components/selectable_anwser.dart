@@ -25,12 +25,18 @@ class SelectableAnwser extends StatelessWidget {
     return InkWell(
       onTap: () => onChange(radioValue),
       child: Container(
-        height: 50,
+        height: MediaQuery.of(context).textScaleFactor != 1.0
+            ? 50 * MediaQuery.of(context).textScaleFactor * 1.6
+            : 50,
         width: double.maxFinite,
+        padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(4),
-          border: selectBoolean ? Border.all(color: ApplicationColors.blue) : null,
-          color: selectBoolean ? ApplicationColors.blue.withOpacity(0.1) : ApplicationColors.lightBlue,
+          border:
+              selectBoolean ? Border.all(color: ApplicationColors.blue) : null,
+          color: selectBoolean
+              ? ApplicationColors.blue.withOpacity(0.1)
+              : ApplicationColors.lightBlue,
         ),
         child: Row(
           children: [

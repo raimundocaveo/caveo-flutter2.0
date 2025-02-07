@@ -27,7 +27,11 @@ class AnswerInputView extends StatelessWidget {
   final String label;
   final AnswerInputViewModelProtocol viewModel;
 
-  const AnswerInputView({super.key, required this.viewModel, required this.fieldKind, required this.label});
+  const AnswerInputView(
+      {super.key,
+      required this.viewModel,
+      required this.fieldKind,
+      required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -69,8 +73,14 @@ class AnswerInputView extends StatelessWidget {
     }
 
     if (fieldKind == 'multiple_choice') {
+      double textScaleFactor = MediaQuery.of(context).textScaleFactor;
+      double height = viewModel.listLenght * 65.0;
+      if (textScaleFactor > 1) {
+        height *= textScaleFactor * 1.3;
+      }
+
       return SizedBox(
-        height: viewModel.listLenght * 65,
+        height: height,
         child: ListView.separated(
           physics: const NeverScrollableScrollPhysics(),
           separatorBuilder: (_, __) => const SizedBox(height: 16),
@@ -80,7 +90,8 @@ class AnswerInputView extends StatelessWidget {
               label: viewModel.questionLabel(index),
               radioValue: viewModel.questionLabel(index),
               groupValue: viewModel.groupValue,
-              selectBoolean: viewModel.questionLabel(index) == viewModel.groupValue,
+              selectBoolean:
+                  viewModel.questionLabel(index) == viewModel.groupValue,
               onChange: (response) {
                 viewModel.radioChange(response);
                 viewModel.didTapAnwser(index);

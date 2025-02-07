@@ -16,6 +16,7 @@ class GradientButton extends StatelessWidget {
   final Function()? onPressed;
   final ShapeBorder? shape;
   final BorderRadiusGeometry? borderRadius;
+  final EdgeInsetsGeometry? innerPadding;
 
   const GradientButton({
     super.key,
@@ -30,6 +31,7 @@ class GradientButton extends StatelessWidget {
     this.disabled = false,
     this.shape,
     this.sizeButtonHeight,
+    this.innerPadding,
   });
 
   @override
@@ -54,7 +56,9 @@ class GradientButton extends StatelessWidget {
               child: Ink(
                 decoration: BoxDecoration(
                   color: disabled ? disabledColor : (flat ? flatColor : null),
-                  border: flat ? Border.all(color: flatBorderColor ?? startColor) : null,
+                  border: flat
+                      ? Border.all(color: flatBorderColor ?? startColor)
+                      : null,
                   borderRadius: borderRadius ?? BorderRadius.circular(0.0),
                   gradient: (disabled || flat)
                       ? null
@@ -66,6 +70,11 @@ class GradientButton extends StatelessWidget {
                         ),
                 ),
                 child: Container(
+                  padding: innerPadding ??
+                      const EdgeInsets.symmetric(
+                        vertical: 12,
+                        horizontal: 24,
+                      ),
                   alignment: Alignment.center,
                   child: child,
                 ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
@@ -11,19 +10,24 @@ class HighlightedText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sentences = _checkText(text);
+    final textScale = MediaQuery.of(context).textScaleFactor;
 
-    return RichText(
-      text: TextSpan(
-        children: sentences.map((sentence) {
-          return TextSpan(
-            text: sentence[Constants.sentenceKey],
-            style: sentence[Constants.decoratedKey]
-                ? AppFonts.golosTextSemiBold(14, AppColors.green)
-                : AppFonts.golosTextRegular(14, AppColors.white01),
-          );
-        }).toList(),
-      ),
-    );
+    return Padding(
+        padding:
+            EdgeInsets.only(bottom: textScale > 1.0 ? 56.0 * textScale : 0.0),
+        child: RichText(
+          textScaleFactor: textScale,
+          text: TextSpan(
+            children: sentences.map((sentence) {
+              return TextSpan(
+                text: sentence[Constants.sentenceKey],
+                style: sentence[Constants.decoratedKey]
+                    ? AppFonts.golosTextSemiBold(14, AppColors.green)
+                    : AppFonts.golosTextRegular(14, AppColors.white01),
+              );
+            }).toList(),
+          ),
+        ));
   }
 
   List<Map<String, dynamic>> _checkText(String text) {
@@ -34,14 +38,20 @@ class HighlightedText extends StatelessWidget {
     const isTextDecorated = false;
 
     if (!text.contains(textMarker)) {
-      sentences.add({Constants.decoratedKey: isTextDecorated, Constants.sentenceKey: text});
+      sentences.add({
+        Constants.decoratedKey: isTextDecorated,
+        Constants.sentenceKey: text
+      });
       return sentences;
     } else if (text.contains(breakLine)) {
       final firstSentence = text.substring(0, text.indexOf(breakLine));
       final secondSentence = text.substring(text.lastIndexOf(breakLine));
 
       sentences.addAll(_splitText(firstSentence));
-      sentences.add({Constants.decoratedKey: isTextDecorated, Constants.sentenceKey: '$breakLine$breakLine'});
+      sentences.add({
+        Constants.decoratedKey: isTextDecorated,
+        Constants.sentenceKey: '$breakLine$breakLine'
+      });
       sentences.addAll(_splitText(secondSentence));
       return sentences;
     }

@@ -15,7 +15,7 @@ class FlatButton extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        height: 50,
+        height: MediaQuery.of(context).textScaleFactor * 50,
         decoration: BoxDecoration(
           color: ApplicationColors.blue.withOpacity(0.1),
           borderRadius: const BorderRadius.all(

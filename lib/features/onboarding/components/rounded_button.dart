@@ -25,7 +25,7 @@ class RoundedButton extends StatelessWidget {
     return InkWell(
       onTap: isDisabled ? null : onTap,
       child: Container(
-        height: 50,
+        height: 35 * MediaQuery.of(context).textScaleFactor,
         width: double.maxFinite,
         decoration: BoxDecoration(
           color: isDisabled ? ApplicationColors.grey03 : color,
