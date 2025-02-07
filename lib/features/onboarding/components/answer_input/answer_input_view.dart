@@ -73,30 +73,10 @@ class AnswerInputView extends StatelessWidget {
     }
 
     if (fieldKind == 'multiple_choice') {
-<<<<<<< HEAD
-      return Column(
-        children: List.generate(
-          viewModel.listLenght,
-          (index) {
-            return Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: SelectableAnwser(
-                  label: viewModel.questionLabel(index),
-                  radioValue: viewModel.questionLabel(index),
-                  groupValue: viewModel.groupValue,
-                  selectBoolean:
-                      viewModel.questionLabel(index) == viewModel.groupValue,
-                  onChange: (response) {
-                    viewModel.radioChange(response);
-                    viewModel.didTapAnwser(index);
-                    viewModel.updateAnwser(viewModel.questionLabel(index));
-                  },
-                ));
-=======
       double textScaleFactor = MediaQuery.of(context).textScaleFactor;
       double height = viewModel.listLenght * 65.0;
       if (textScaleFactor > 1) {
-        height *= textScaleFactor * 1.3; 
+        height *= textScaleFactor * 1.3;
       }
 
       return SizedBox(
@@ -110,14 +90,14 @@ class AnswerInputView extends StatelessWidget {
               label: viewModel.questionLabel(index),
               radioValue: viewModel.questionLabel(index),
               groupValue: viewModel.groupValue,
-              selectBoolean: viewModel.questionLabel(index) == viewModel.groupValue,
+              selectBoolean:
+                  viewModel.questionLabel(index) == viewModel.groupValue,
               onChange: (response) {
                 viewModel.radioChange(response);
                 viewModel.didTapAnwser(index);
                 viewModel.updateAnwser(viewModel.questionLabel(index));
               },
             );
->>>>>>> 96fa0d84115f1f76a4dbc3c8bd9aac42af074fd4
           },
         ),
       );

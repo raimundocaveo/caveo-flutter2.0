@@ -108,7 +108,7 @@ class SendDocumentView extends StatelessWidget {
                       endColor: ApplicationColors.baseBlue02,
                       disabled: viewModel.isDisabledButton,
                       child: _selectChildWidget(),
-                      height: textScale > 1 ? 100 : 48),
+                      sizeButtonHeight: textScale > 1 ? 100 : 48),
                 ),
                 const SizedBox(height: 16),
               ],

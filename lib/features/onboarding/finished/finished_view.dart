@@ -73,7 +73,7 @@ class FinishedView extends StatelessWidget {
                           AppColors.baseBlue01,
                         ),
                       ),
-                      height: textScale > 1 ? textScale * 65 : null,
+                      sizeButtonHeight: textScale > 1 ? textScale * 65 : null,
                     ),
                     const SizedBox(height: 20),
                   ],
