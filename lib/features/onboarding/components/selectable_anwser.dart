@@ -25,9 +25,6 @@ class SelectableAnwser extends StatelessWidget {
     return InkWell(
       onTap: () => onChange(radioValue),
       child: Container(
-        height: MediaQuery.of(context).textScaleFactor != 1.0
-            ? 50 * MediaQuery.of(context).textScaleFactor * 1.6
-            : 50,
         width: double.maxFinite,
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
