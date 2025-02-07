@@ -1,18 +1,19 @@
 import 'dart:async';
 
 import '../../../api/routes/banking_routes.dart';
-
+import '../models/pix_key_authorization_status.dart';
+  
 class PixKeyAuthorizationResponse {
-  final bool isAuthorized;
+  final PixKeyAuthorizationStatus status;
 
-  PixKeyAuthorizationResponse({required this.isAuthorized});
+  PixKeyAuthorizationResponse({required this.status});
 
   factory PixKeyAuthorizationResponse.fromJson(Map<String, dynamic> json) {
-    return PixKeyAuthorizationResponse(isAuthorized: json['isAuthorized'] as bool);
+    return PixKeyAuthorizationResponse(status: PixKeyAuthorizationStatusExtension.fromString(json['status'] as String));
   }
 
   Map<String, dynamic> toJson() {
-    return {'isAuthorized': isAuthorized};
+    return {'status': status.name};
   }
 }
 

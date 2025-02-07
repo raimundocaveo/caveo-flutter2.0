@@ -244,6 +244,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       }
 
       if (errorMessage == 'Account not found') {
+        debugPrint('User does not have a banking account');
         return;
       }
 

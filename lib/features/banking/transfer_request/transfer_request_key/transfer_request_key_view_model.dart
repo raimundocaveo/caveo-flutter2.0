@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../../../../support/extensions/general_extensions.dart';
+import '../../models/pix_key_authorization_status.dart';
 import '../../models/transfer_keys.dart';
 import '../../use_cases/check_authorized_pix_key_use_case.dart';
 import '../../use_cases/get_pix_key_info_use_case.dart';
@@ -100,16 +101,21 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
       pixKey = inputValue;
     }
 
+    notifyListeners();
+
     final isPixKeyValid = await validatePixKey(pixKey);
 
     if (!isPixKeyValid) {
       return;
     }
 
-    final isKeyAuthorized = await registerAuthorizedKey();
+    final isKeyAuthorized = await registerAuthorizedKey(pixKey);
 
     if(!isKeyAuthorized) {
-      onRegisterNewPixKey?.call(pixKey: pixKey);
+      onRegisterNewPixKey?.call(
+        pixKey: pixKey,
+        documentNumber: pixCPFOption!,
+      );
       return;
     }
 
@@ -208,12 +214,8 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
     showErrorMessage?.call('Erro ao validar chave Pix');
   }
 
-  Future<bool> registerAuthorizedKey() async {
+  Future<bool> registerAuthorizedKey(String pixKey) async {
     final response = await getPixKeyIsAuthorizedUseCase.execute(pixKey: pixKey);
-    return response.isAuthorized;
-  }
-
-  Future<void> retreiveAuthorizedKey() {
-    return Future.value();
+    return response.status == PixKeyAuthorizationStatus.authorized;
   }
 }

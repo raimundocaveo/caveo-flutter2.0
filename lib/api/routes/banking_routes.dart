@@ -55,10 +55,16 @@ abstract class BankingRoutesProtocol {
   );
   Future<void> reissueTaxes({List<int>? taxesIds});
   Future<void> sendFaceRecognitionKey(String faceRecognitionKey, String sessionId);
+  Future<dynamic> sendFaceRecognitionKeyAuthorizedAccounts({
+    required String faceRecognitionKey,
+    required String sessionId,
+    required String targetPixKey,
+  });
   Future<Map<String, dynamic>> getTransactionsLimits();
   Future<dynamic> getMontlyInvoicesData();
   Future<dynamic> getStatementByTransactionKey({required String transactionKey});
   Future<dynamic> getPixKeyIsAuthorized({required String pixKey});
+  Future<dynamic> getKycProcessStatus({required String id});
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -380,6 +386,26 @@ class BankingRoutes extends BankingRoutesProtocol {
   }
 
   @override
+  Future<dynamic> sendFaceRecognitionKeyAuthorizedAccounts({
+    required String faceRecognitionKey,
+    required String sessionId,
+    required String targetPixKey,
+  }) async {
+    final endpoint = Endpoint(
+      method: Method.post,
+      external: true,
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/authorized-accounts/face-recognition',
+      data: {
+        'image_ocr_key': faceRecognitionKey, 
+        'session_id': sessionId,
+        'target_pix_key': targetPixKey,
+      },
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
   Future<Map<String, dynamic>> getTransactionsLimits() async {
     final endpoint = Endpoint(
       method: Method.get,
@@ -422,6 +448,18 @@ class BankingRoutes extends BankingRoutesProtocol {
       path: '${ApiHost.bankingAccountsBaseURL}/accounts/authorized-accounts/check',
       external: true,
       data: {'pix_key': pixKey}
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getKycProcessStatus({required String id}) async {
+    final endpoint = Endpoint(
+      method: Method.get,
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/kycProcess/$id/',
+      external: true,
+      queryParameters: {'id': id}
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

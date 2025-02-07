@@ -8,7 +8,7 @@ import 'transfer_request_key_view.dart';
 abstract class TransferRequestKeyProtocol extends TransferRequestKeyViewModelProtocol {
   void Function(String pixKey, String documentNumber)? didTapNext;
   void Function(String description)? showErrorMessage;
-  void Function({ required String pixKey })? onRegisterNewPixKey;
+  void Function({ required String pixKey, required String documentNumber })? onRegisterNewPixKey;
 }
 
 class TransferRequestKeyViewController<ViewModel extends TransferRequestKeyProtocol> extends StatefulWidget {
@@ -65,7 +65,7 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
       );
     };
 
-    widget.viewModel.onRegisterNewPixKey = ({ required String pixKey }) async {
+    widget.viewModel.onRegisterNewPixKey = ({ required String pixKey, required String documentNumber }) async {
       showDefaultBottomSheet(
         title: 'Chave PIX destino não cadastrada',
         iconPath: Constants.icRedClosePath,
@@ -77,7 +77,10 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
           await Navigator.pushNamed(
             context,
             BankingFactory.pixKeyRegistrationRoute,
-            arguments: pixKey
+            arguments: {
+              'pixKey': pixKey,
+              'documentNumber': documentNumber,
+            },
           );
           
           if(!mounted) {

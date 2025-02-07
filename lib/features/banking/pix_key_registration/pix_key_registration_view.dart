@@ -4,21 +4,24 @@ import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
-import '../../../support/utils/constants.dart';
-import '../../../support/utils/svg_viewer.dart';
+import '../models/pix_key_authorization_status.dart';
+import 'pix_key_registration_statuses_views/pix_key_registration_authorized_view.dart';
+import 'pix_key_registration_statuses_views/pix_key_registration_not_authorized.dart';
+import 'pix_key_registration_statuses_views/pix_key_registration_pending_view.dart';
 
 abstract class PixKeyRegistrationViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isFaceRecognitionLoading;
 
   String get pixKey;
+  PixKeyAuthorizationStatus get pixKeyAuthorizationStatus;
 
   LoadingNotifier get loadingNotifier;
 
   Future<void> reloadData();
   Future<void> doFaceRecognition();
+  
+  void didTapApprovedAccountAction();
 }
 
 class PixKeyRegistrationView extends StatelessWidget {
@@ -45,52 +48,18 @@ class PixKeyRegistrationView extends StatelessWidget {
                     builder: (context, viewModel, _) {
                       return Stack(
                         children: [
-                          ListView(
+                         ListView(
                             padding: const EdgeInsets.symmetric(vertical: 120.0),
                             physics: const AlwaysScrollableScrollPhysics(),
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    const SvgViewer(
-                                      assetPath: Constants.icCheckPagePath,
-                                      width: 124,
-                                      height: 124,
-                                      color: AppColors.blueHight,
-                                    ),
-
-                                    const SizedBox(height: 32.0),
-
-                                    Text(
-                                      'Registro da chave PIX',
-                                      textAlign: TextAlign.center,
-                                      style: AppFonts.golosTextSemiBold(14, AppColors.baseGrey),
-                                    ),
-
-                                    const SizedBox(height: 12.0),
-
-                                    Text(
-                                      'Precisamos registrar a chave PIX ${viewModel.pixKey} para que você possa realizar transferências e pagamentos.',
-                                      textAlign: TextAlign.center,
-                                      style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-                                    ),
-                                  ],
-                                ),
-                              )
+                              _renderContent(),                     
                             ],
                           ),
                           Positioned(
                             bottom: 32.0,
                             left: 16.0,
                             right: 16.0,
-                            child: RoundedButton(
-                              onPressed: viewModel.doFaceRecognition,
-                              label: 'Realizar reconhecimento facial',
-                              loading: viewModel.isFaceRecognitionLoading,
-                              disabled: viewModel.isFaceRecognitionLoading,
-                            ),
+                            child: _renderAction(),
                           ),
                         ],
                       );
@@ -103,5 +72,37 @@ class PixKeyRegistrationView extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  StatelessWidget _renderContent() {
+    debugPrint('viewModel.pixKeyAuthorizationStatus: ${viewModel.pixKeyAuthorizationStatus}');
+
+    switch (viewModel.pixKeyAuthorizationStatus) {
+      case PixKeyAuthorizationStatus.authorized:
+        return PixKeyRegistrationAuthorizedView(viewModel: viewModel);
+      case PixKeyAuthorizationStatus.notAuthorized:
+        return PixKeyRegistrationNotAuthorizedView(viewModel: viewModel);
+      default:        
+        return PixKeyRegistrationPendingView(viewModel: viewModel);
+    }
+  }
+
+  Widget _renderAction() {
+    switch (viewModel.pixKeyAuthorizationStatus) {
+      case PixKeyAuthorizationStatus.notAuthorized:
+        return RoundedButton(
+          onPressed: viewModel.doFaceRecognition,
+          label: 'Iniciar verificação facial',
+          loading: viewModel.isFaceRecognitionLoading,
+          disabled: viewModel.isFaceRecognitionLoading,
+        );
+      case PixKeyAuthorizationStatus.authorized:
+        return RoundedButton(
+          onPressed: viewModel.didTapApprovedAccountAction,
+          label: 'Prosseguir com sua transferência',
+        );
+      default:
+        return const SizedBox();
+    }
   }
 }

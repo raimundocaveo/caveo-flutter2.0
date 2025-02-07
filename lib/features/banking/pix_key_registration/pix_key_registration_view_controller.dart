@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/caveo_app.dart';
 import '../../../shared/utils/loading_notifier.dart';
+import '../banking_factory.dart';
 import 'pix_key_registration_view.dart';
 
 abstract class PixKeyRegistrationProtocol extends PixKeyRegistrationViewModelProtocol {
   void loadContent();
+  void cancelPolling();
   
   @override
   LoadingNotifier get loadingNotifier;
+
+  void Function({ required String pixKey, required String documentNumber })? onAuthorizedPress;
 }
 
 class PixKeyRegistrationViewController<ViewModel extends PixKeyRegistrationProtocol> extends StatefulWidget {
@@ -31,6 +35,7 @@ class _PixKeyRegistrationViewControllerState extends State<PixKeyRegistrationVie
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.viewModel.cancelPolling();
     routeObserver.unsubscribe(this);
     super.dispose();
   }
@@ -39,6 +44,9 @@ class _PixKeyRegistrationViewControllerState extends State<PixKeyRegistrationVie
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       widget.viewModel.loadContent();
+    } else if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+      // Cancel polling when the app goes into the background
+      widget.viewModel.cancelPolling();
     }
   }
 
@@ -60,5 +68,16 @@ class _PixKeyRegistrationViewControllerState extends State<PixKeyRegistrationVie
 
   void _bind() {
     widget.viewModel.loadContent();
+
+    widget.viewModel.onAuthorizedPress = ({ required String pixKey, required String documentNumber }) async {
+      await Navigator.pushNamed(
+        context,
+        BankingFactory.transferRequestAmountRoute,
+        arguments: {
+          'pixKey': pixKey,
+          'documentNumber': documentNumber,
+        },
+      );
+    };
   }
 }
