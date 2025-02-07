@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../shared/caveo_app.dart';
+import '../../../shared/utils/loading_notifier.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../../taxes/year_taxes/year_taxes_view_controller.dart';
 import '../banking_factory.dart';
 import 'list_taxes_view.dart';
@@ -8,7 +11,12 @@ import 'list_taxes_view.dart';
 abstract class ListTaxesProtocol extends ListTaxesViewModelProtocol {
   void Function(DateTime month)? onTapMonthSelector;
   void Function(int taxId)? onTapTax;
+  void Function()? onPaymentsSuccessful;
+  void Function()? onPartialPaymentSuccessful;
   void updateMonth(DateTime month);
+
+  @override
+  LoadingNotifier get loadingNotifier;
 }
 
 class ListTaxesViewController<ViewModel extends ListTaxesProtocol> extends StatefulWidget {
@@ -77,6 +85,26 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         context,
         BankingFactory.taxDetailRoute,
         arguments: {'taxId': taxId.toString()},
+      );
+    };
+
+     widget.viewModel.onPaymentsSuccessful = () {
+      showDefaultBottomSheet(
+        title: 'Pagamentos efetuados com sucessos',
+        iconPath: Constants.icSuccessInvoicingPath,
+        message: 'Os pagamentos foram efetuados com sucesso.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+      );
+    };
+
+    widget.viewModel.onPartialPaymentSuccessful = () {
+      showDefaultBottomSheet(
+        title: 'Pagamento parcial realizado',
+        iconPath: Constants.icSuccessInvoicingPath,
+        message: 'Alguns pagamentos foram efetuados com sucesso. Verifique os restantes.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
       );
     };
   }

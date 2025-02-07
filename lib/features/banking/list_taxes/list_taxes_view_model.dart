@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
@@ -8,12 +9,20 @@ import '../models/taxes.dart';
 import '../use_cases/get_all_taxes_use_case.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
+import '../use_cases/pay_banking_taxes_use_case.dart';
 import '../use_cases/reissue_taxes_use_case.dart';
 import 'list_taxes_view.dart';
 import 'list_taxes_view_controller.dart';
 
 class ListTaxexsViewModel extends ListTaxesProtocol {
-  bool _isLoading = false;
+  @override
+  bool get isLoading => loadingNotifier.getLoadingState('page_loader');
+
+  @override
+  bool get isPayingTaxes => loadingNotifier.getLoadingState('paying_taxes');
+
+  @override
+  final LoadingNotifier loadingNotifier = LoadingNotifier();
 
   bool _isRecalculatingTaxes = false;
 
@@ -35,6 +44,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   List<BankingTaxes?> _paidTaxes = [];
 
+  final PayBankingTaxesUseCase payBankingTaxesUseCase;
   final GetAllTaxesUseCase getTaxesUseCase;
   final GetBankAccountUseCase getBankAccountUseCase;
   final ReissueTaxesUseCase reissueTaxesUseCase;
@@ -45,10 +55,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     required this.getBankAccountUseCase,
     required this.reissueTaxesUseCase,
     required this.getBankAccountStatusUseCase,
+    required this.payBankingTaxesUseCase
   });
-
-  @override
-  bool get isLoading => _isLoading;
 
   @override
   bool get isRecalculatingTaxes => _isRecalculatingTaxes;
@@ -80,12 +88,6 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   @override
   List<BankingTaxes?> get paidTaxes => _paidTaxes;
 
-  @override
-  void setLoadingState(bool isLoading) {
-    _isLoading = isLoading;
-    notifyListeners();
-  }
-
   void setRecalculatingTaxesLoadingState(bool isRecalculatingTaxes) {
     _isRecalculatingTaxes = isRecalculatingTaxes;
     notifyListeners();
@@ -115,7 +117,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   @override
   Future<void> loadData() async {
-    setLoadingState(true);
+    loadingNotifier.setLoadingState('page_loader', true);
     
     try {
       await getTaxes();
@@ -132,7 +134,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     } on DioException catch (e) {
       debugPrint(e.message);      
     } finally {
-      setLoadingState(false);
+      loadingNotifier.setLoadingState('page_loader', false);
     }
   }
 
@@ -165,5 +167,30 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, List<BankingTaxStatus> status) {
     return taxes.where((tax) => status.contains(tax.status)).toList();
+  }
+
+  @override
+  Future<void> payPendingTaxes() async {
+    final pendingTaxesIds = _pendingTaxes.map((tax) => tax!.id).toList();
+
+    loadingNotifier.setLoadingState('paying_taxes', true);
+
+    try {
+      final response = await payBankingTaxesUseCase.executeMultiple(taxIds: pendingTaxesIds);
+
+      final allPaymentsSuccessful = response.every((element) => element.paymentStatus != 'error');
+
+      if(allPaymentsSuccessful) {
+        onPaymentsSuccessful?.call();
+      } else {
+        onPartialPaymentSuccessful?.call();
+      }
+
+      await loadData();
+    } on DioException catch (e) {
+      debugPrint(e.message);
+    } finally {
+      loadingNotifier.setLoadingState('paying_taxes', false);
+    }
   }
 }

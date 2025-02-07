@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../../api/routes/banking_routes.dart';
+import '../models/multiple_payments_response.dart';
 
 class PayBankingTax {
   final String? paymentKey;
@@ -57,6 +58,9 @@ abstract class PayBankingTaxesUseCaseProtocol {
     required paymentAmount,
     required approverDocumentNumber,
   });
+  Future<List<MultiplePaymentsResponse>> executeMultiple({
+    required List<int> taxIds,
+  });
 }
 
 class PayBankingTaxesUseCase extends PayBankingTaxesUseCaseProtocol {
@@ -77,5 +81,16 @@ class PayBankingTaxesUseCase extends PayBankingTaxesUseCaseProtocol {
     );
     
     return PayBankingTax.fromJson(response);
+  }
+
+  @override
+  Future<List<MultiplePaymentsResponse>> executeMultiple({
+    required List<int> taxIds,
+  }) async {
+    final response = await routes.payMultipleTaxes(taxIds: taxIds);
+
+    return response.map<MultiplePaymentsResponse>(
+      (json) => MultiplePaymentsResponse.fromJson(json),
+    ).toList();
   }
 }

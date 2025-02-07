@@ -192,6 +192,11 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
         onTwoFaRequested?.call(paymentKey: paymentKey, accountId: bankAccountInfo.accountKey, billCode: barcode);
       }
+
+      if(response.paymentStatus == 'executed') {
+        onPaymentSuccessful?.call();
+        await loadData();
+      }
     } on DioException catch (e) {
       debugPrint(e.message);
     } on Exception catch (e) {

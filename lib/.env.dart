@@ -4,11 +4,11 @@ const BASE_API_URL_PRODUCTION = 'https://api.caveo.jera.com.br';
 
 const BASE_ADMIN_URL_PRODUCTION = 'https://admin.caveo.com.br';
 
-const BASE_API_BANKING_ACCOUNTS_STAGING = 'https://5595-2804-1b3-a781-ddad-500c-c2c9-194f-431c.ngrok-free.app';
+const BASE_API_BANKING_ACCOUNTS_STAGING = 'http://api.dev.caveo.com.br/caveo-banking-accounts';
 
-const BASE_API_BANKING_ACCOUNTS_PRODUCTION = 'https://api.caveo.com.br/caveo-banking-accounts';
+const BASE_API_BANKING_ACCOUNTS_PRODUCTION = 'http://api.caveo.com.br/caveo-banking-accounts';
 
-const BASE_API_BANKING_TRANSFERS_STAGING = 'https://adb9-2804-1b3-a781-ddad-500c-c2c9-194f-431c.ngrok-free.app';
+const BASE_API_BANKING_TRANSFERS_STAGING = 'https://api.dev.caveo.com.br/caveo-banking-transactions';
 
 const BASE_API_BANKING_TRANSFERS_PRODUCTION = 'https://api.caveo.com.br/caveo-banking-transactions';
 

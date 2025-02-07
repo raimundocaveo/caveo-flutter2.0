@@ -72,12 +72,14 @@ class BankingFactory {
     final getBankAccountUseCase = GetBankAccountUseCase(routes: routes);
     final reissueTaxesUseCase = ReissueTaxesUseCase(routes: routes);
     final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: routes);
+    final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: routes);
 
     final viewModel = ListTaxexsViewModel(
       getTaxesUseCase: getTaxesUseCase,
       getBankAccountUseCase: getBankAccountUseCase,
       reissueTaxesUseCase: reissueTaxesUseCase,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+      payBankingTaxesUseCase: payBankingTaxesUseCase,
     );
 
     return ListTaxesViewController(viewModel: viewModel);

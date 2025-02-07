@@ -65,6 +65,9 @@ abstract class BankingRoutesProtocol {
   Future<dynamic> getStatementByTransactionKey({required String transactionKey});
   Future<dynamic> getPixKeyIsAuthorized({required String pixKey});
   Future<dynamic> getKycProcessStatus({required String id});
+  Future<dynamic> payMultipleTaxes({
+    required List<int> taxIds,
+  });
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -460,6 +463,22 @@ class BankingRoutes extends BankingRoutesProtocol {
       path: '${ApiHost.bankingAccountsBaseURL}/accounts/kycProcess/$id/',
       external: true,
       queryParameters: {'id': id}
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> payMultipleTaxes({
+    required taxIds,
+  }) async {
+    final endpoint = Endpoint(
+      external: true,
+      path: '${ApiHost.bankingTransfesBaseURL}/payments/collection_slip/multiple',
+      method: Method.post,
+      data: {
+        'tax_ids': taxIds,
+      },
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
