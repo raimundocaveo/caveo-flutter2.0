@@ -97,7 +97,8 @@ class DocumentSendView extends StatelessWidget {
                           const SizedBox(height: 80),
                           GradientButton(
                             onPressed: viewModel.didTapNewForm,
-                            height: textScale > 1 ? textScale * 90 : null,
+                            sizeButtonHeight:
+                                textScale > 1 ? textScale * 90 : null,
                             endColor: ApplicationColors.white,
                             startColor: ApplicationColors.white,
                             innerPadding: const EdgeInsets.symmetric(
