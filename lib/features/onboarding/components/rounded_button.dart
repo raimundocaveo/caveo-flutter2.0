@@ -22,10 +22,12 @@ class RoundedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textScale = MediaQuery.of(context).textScaleFactor;
+
     return InkWell(
       onTap: isDisabled ? null : onTap,
       child: Container(
-        height: 35 * MediaQuery.of(context).textScaleFactor,
+        height: textScale > 1 ? 30 * textScale : 50,
         width: double.maxFinite,
         decoration: BoxDecoration(
           color: isDisabled ? ApplicationColors.grey03 : color,
