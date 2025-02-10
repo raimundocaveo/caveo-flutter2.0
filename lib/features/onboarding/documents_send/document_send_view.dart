@@ -169,25 +169,3 @@ class DocumentSendView extends StatelessWidget {
     );
   }
 }
-
-double calculateButtonHeight(
-    BuildContext context, String text, double maxWidth) {
-  final textStyle =
-      AppFonts.golosTextSemiBold(18, ApplicationColors.baseBlue01);
-
-  final textScaler = MediaQuery.of(context).textScaler;
-  final adjustedFontSize = textStyle.fontSize! * textScaler.scale(1.0);
-
-  final textSpan = TextSpan(
-      text: text, style: textStyle.copyWith(fontSize: adjustedFontSize));
-  final textPainter = TextPainter(
-    text: textSpan,
-    textDirection: TextDirection.ltr,
-    maxLines: null,
-  )..layout(maxWidth: maxWidth);
-
-  final textHeight = textPainter.height;
-  const paddingVertical = 16.0;
-
-  return textHeight + paddingVertical;
-}
