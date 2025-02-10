@@ -167,7 +167,7 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
             InkWell(
               onTap: () {},
               child: Container(
-                height: textScale > 1 ? textScale * 80 : 50,
+                height: textScale > 1 ? textScale * 20 : 50,
                 width: double.maxFinite,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),

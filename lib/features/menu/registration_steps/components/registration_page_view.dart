@@ -120,7 +120,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                           flatTextColor: AppColors.white,
                           onPressed: widget.onTapMyWallet,
                           leftIcon: const Icon(Icons.article_outlined),
-                          height: textScale * 32,
+                          height: textScale > 1 ? textScale * 32 : 60,
                         ),
                       ),
                       Visibility(
@@ -130,7 +130,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                           child: RoundedButton(
                               label: widget.stepFourCustomButtonLabel,
                               onPressed: widget.onTapStepFourCustomButton,
-                              height: textScale * 32),
+                              height: textScale > 1 ? textScale * 32 : 60),
                         ),
                       ),
                     ],
