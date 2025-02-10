@@ -71,7 +71,7 @@ class SchedulingInfoView extends StatelessWidget {
                     flatTextColor: AppColors.baseBlue03,
                     textStyle:
                         AppFonts.golosTextSemiBold(18, AppColors.baseBlue03),
-                    height: textScale > 1 ? textScale * 65 : null,
+                    height: textScale > 1 ? textScale * 20 : null,
                   ),
                   const SizedBox(height: 20),
                 ],
