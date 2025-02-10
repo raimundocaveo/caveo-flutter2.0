@@ -124,7 +124,7 @@ class TermsOfUseView extends StatelessWidget {
                       disabled: viewModel.isDisabled,
                       onPressed: viewModel.didTapNextStep,
                       label: l10n.termsOfUseAgreeInputTitle,
-                      height: textScale > 1 ? 75 * textScale : null,
+                      height: textScale > 1 ? 20 * textScale : null,
                     ),
                     const SizedBox(height: 40),
                   ],

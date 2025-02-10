@@ -96,7 +96,7 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
               disabled: widget.viewModel.isDisabled,
               onPressed: widget.viewModel.didTapNextStep,
               textStyle: AppFonts.golosTextSemiBold(18, AppColors.white),
-              height: textScale > 1 ? textScale * 65 : null,
+              height: textScale > 1 ? textScale * 15 : null,
             );
           },
         ),
@@ -167,7 +167,7 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
             InkWell(
               onTap: () {},
               child: Container(
-                height: textScale > 1 ? textScale * 20 : 50,
+                height: textScale > 1 ? textScale * 70 : 50,
                 width: double.maxFinite,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),
@@ -178,49 +178,47 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
                     const SizedBox(width: 20),
                     Expanded(
                       flex: 5,
-                      child: DropdownButtonHideUnderline(
-                        child: DropdownButton<String>(
-                          isExpanded: true,
-                          value: widget.viewModel.period,
-                          hint: SizedBox(
-                            width: double.infinity,
-                            child: Text(
-                              l10n.schedulingDateInformPeriodInputTitle,
-                              style: AppFonts.golosTextMedium(
-                                  14, AppColors.darkGrey),
-                              softWrap: true,
-                              overflow: TextOverflow.visible,
-                            ),
+                      child: DropdownButton<String>(
+                        isExpanded: true,
+                        value: widget.viewModel.period,
+                        hint: SizedBox(
+                          width: double.infinity,
+                          child: Text(
+                            l10n.schedulingDateInformPeriodInputTitle,
+                            style: AppFonts.golosTextMedium(
+                                14, AppColors.darkGrey),
+                            softWrap: true,
+                            overflow: TextOverflow.visible,
                           ),
-                          icon: widget.viewModel.period.isNull()
-                              ? const Icon(
-                                  Icons.arrow_forward_ios_rounded,
-                                  size: 18,
-                                )
-                              : const Padding(
-                                  padding: EdgeInsets.only(left: 4),
-                                  child: Icon(
-                                    Icons.check_rounded,
-                                    color: AppColors.green,
-                                  ),
+                        ),
+                        icon: widget.viewModel.period.isNull()
+                            ? const Icon(
+                                Icons.arrow_forward_ios_rounded,
+                                size: 18,
+                              )
+                            : const Padding(
+                                padding: EdgeInsets.only(left: 4),
+                                child: Icon(
+                                  Icons.check_rounded,
+                                  color: AppColors.green,
                                 ),
-                          onChanged: widget.viewModel.didTapPeriodPicker,
-                          focusNode: meuFocusNode,
-                          items: widget.viewModel.periodList
-                              .map<DropdownMenuItem<String>>((String value) {
-                            return DropdownMenuItem<String>(
+                              ),
+                        onChanged: widget.viewModel.didTapPeriodPicker,
+                        focusNode: meuFocusNode,
+                        items: widget.viewModel.periodList
+                            .map<DropdownMenuItem<String>>((String value) {
+                          return DropdownMenuItem<String>(
                               value: value,
                               alignment: Alignment.centerLeft,
-                              child: Text(
-                                value,
-                                style: AppFonts.golosTextMedium(
-                                    14, AppColors.darkGrey),
-                                softWrap: true,
-                                maxLines: 3,
-                              ),
-                            );
-                          }).toList(),
-                        ),
+                              child: Expanded(
+                                child: Text(
+                                  value,
+                                  style: AppFonts.golosTextMedium(
+                                      14, AppColors.darkGrey),
+                                  softWrap: true,
+                                ),
+                              ));
+                        }).toList(),
                       ),
                     ),
                     const SizedBox(width: 16),

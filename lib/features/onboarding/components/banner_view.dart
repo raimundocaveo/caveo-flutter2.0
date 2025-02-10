@@ -76,7 +76,7 @@ class BannerView extends StatelessWidget {
                 description.isEmpty
                     ? const SizedBox.shrink()
                     : HighlightedText(text: description),
-                const SizedBox(height: 24),
+                const SizedBox(height: 100),
               ],
             ),
           ),
