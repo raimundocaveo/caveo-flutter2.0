@@ -583,6 +583,7 @@
   "invoiceStatusBillingRequestedLabel": "Emissão solicitada",
   "invoiceStatusCancellationRequestedLabel": "Cancelamento solicitado",
   "invoiceStatusCanceledLabel": "Cancelado",
+  "invoiceResendEmail": "Email reenviado com sucesso",
   "invoiceStatusErrorLabel": "Erro",
   "invoiceStatusWaitingLabel": "Aguardando Prefeitura",
   "invoiceStatusCanceledOperationLabel": "Cancelamento realizado pelo usuário",
