@@ -14,9 +14,12 @@ abstract class InvoicesRoutesProtocol {
     DateRange? dateRange,
   });
   void getRecentInvoices({Success? success, Failure? failure});
-  void createInvoice({required Invoice invoice, Success? success, Failure? failure});
+  void createInvoice(
+      {required Invoice invoice, Success? success, Failure? failure});
   void deleteInvoice({required int id, Success? success, Failure? failure});
-  void getProvisionedInvoiceTributes({ Success? success, Failure? failure, VoidCallback? onComplete });
+  void getProvisionedInvoiceTributes(
+      {Success? success, Failure? failure, VoidCallback? onComplete});
+  void resendEmail({required int id, Success? success, Failure? failure});
 }
 
 class InvoicesRoutes extends InvoicesRoutesProtocol {
@@ -67,7 +70,8 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   }
 
   @override
-  void createInvoice({required Invoice invoice, Success? success, Failure? failure}) {
+  void createInvoice(
+      {required Invoice invoice, Success? success, Failure? failure}) {
     final endpoint = Endpoint(
       version: 'v3',
       method: Method.post,
@@ -90,13 +94,29 @@ class InvoicesRoutes extends InvoicesRoutesProtocol {
   }
 
   @override
-  void getProvisionedInvoiceTributes({ Success? success, Failure? failure, VoidCallback? onComplete }) {
+  void getProvisionedInvoiceTributes(
+      {Success? success, Failure? failure, VoidCallback? onComplete}) {
     final endpoint = Endpoint(
       version: 'v4',
       method: Method.get,
       path: '/taxas/provisionado',
     );
 
-    _provider.request(endpoint: endpoint, success: success, failure: failure, onComplete: onComplete);
+    _provider.request(
+        endpoint: endpoint,
+        success: success,
+        failure: failure,
+        onComplete: onComplete);
+  }
+
+  @override
+  void resendEmail({required int id, Success? success, Failure? failure}) {
+    final endpoint = Endpoint(
+      version: 'v3',
+      method: Method.post,
+      path: '/fatura/reenviar/$id/',
+    );
+
+    _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 }
