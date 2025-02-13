@@ -179,7 +179,7 @@ class InvoiceDetailsView extends StatelessWidget {
             label: l10n.defaultPdfLabel,
           ),
           AttachmentItemView(
-            onTap: viewModel.didTapPdfFile,
+            onTap: viewModel.didTapXmlFile,
             iconPath: Constants.icXmlPath,
             label: l10n.defaultXmlLabel,
           ),
