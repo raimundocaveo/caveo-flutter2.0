@@ -235,8 +235,8 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
   Future<void> verifyIfUserHasBankingAccount() async {
     try {
-      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
-      _userHasActiveBankingAccount = accountStatusResponse.status == BankAccountStatusEnum.active;
+      final accountStatusResponse = await getBankAccountStatusUseCase.getBankAccountStatus();
+      _userHasActiveBankingAccount = accountStatusResponse == BankAccountStatusEnum.active;
     } on DioException catch (e) {
       final responseData = e.response?.data;
 
@@ -246,10 +246,6 @@ class TaxDetailViewModel extends TaxDetailProtocol {
         errorMessage = responseData['message'];
       } else {
         errorMessage = 'Unknown error occurred';
-      }
-
-      if (errorMessage == 'Account not found') {
-        return;
       }
 
       await Sentry.captureException(errorMessage);

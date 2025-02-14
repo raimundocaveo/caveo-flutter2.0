@@ -94,10 +94,13 @@ class BankingFactory {
 
     final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: bankingRoutes);
 
+    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
+
     final viewModel = PayTaxesViewModel(
       getPaymentSummaryUseCase: getPaymentSummaryUseCase,
       getBankDetailsUseCase: getBankDetailsUseCase,
       payBankingTaxesUseCase: payBankingTaxesUseCase,
+      getBankAccountStatusUseCase: getBankAccountStatusUseCase,
     );
 
     return PayTaxesViewController(viewModel: viewModel);
@@ -160,11 +163,13 @@ class BankingFactory {
     final bankingRoutes = BankingRoutes();
 
     final getBankDetailsUseCase = GetBankAccountUseCase(routes: bankingRoutes);
+    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
 
     final viewModel = TransferRequestAmountViewModel(
       getBankDetailsUseCase: getBankDetailsUseCase,
       pixKey: pixKey,
       documentNumber: documentNumber,
+      getBankAccountStatusUseCase: getBankAccountStatusUseCase,
     );
 
     return TransferRequestAmountViewController(viewModel: viewModel);

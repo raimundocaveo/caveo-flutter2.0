@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:provider/provider.dart';
@@ -28,9 +27,11 @@ class PushNotification {
   }
 
   Future<void> saveToken(BuildContext context) async {
+    final authService = Provider.of<AuthService>(context, listen: false);
+
     final isAuthorized = await requestAuthentication();
 
-    if(!isAuthorized || kDebugMode) return;
+    if(!isAuthorized) return;
 
     final token = await messaging.getToken();
 
@@ -43,11 +44,11 @@ class PushNotification {
     await authService.saveFirebasePushNotificationToken(token);
 
     messaging.onTokenRefresh.listen((newToken) { 
-      Provider.of<AuthService>(context, listen: false).registerDeviceTokenFirebase(newToken);
+      authService.registerDeviceTokenFirebase(newToken);
     });
 
     messaging.onTokenRefresh.listen((newToken) { 
-      Provider.of<AuthService>(context, listen: false).saveFirebasePushNotificationToken(newToken);
+      authService.saveFirebasePushNotificationToken(newToken);
     });
   }
 

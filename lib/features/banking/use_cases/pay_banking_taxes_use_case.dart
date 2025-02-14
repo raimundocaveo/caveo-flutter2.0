@@ -11,7 +11,7 @@ class PayBankingTax {
   final String? sourceAccountKey;
   final String? transactionKey;
   final String? transactionRevertKey;
-  final double? paidAmount;
+  final num? paidAmount;
   final DateTime? paymentDate;
   final String? paymentType;
   final Map<String, dynamic>? collectionSlip;

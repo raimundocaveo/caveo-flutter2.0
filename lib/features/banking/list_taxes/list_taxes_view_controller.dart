@@ -15,6 +15,8 @@ abstract class ListTaxesProtocol extends ListTaxesViewModelProtocol {
   void Function()? onPartialPaymentSuccessful;
   void updateMonth(DateTime month);
 
+  void cancelPolling();
+
   @override
   LoadingNotifier get loadingNotifier;
 }
@@ -40,6 +42,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     routeObserver.unsubscribe(this);
+    widget.viewModel.cancelPolling();
     super.dispose();
   }
 
@@ -48,6 +51,9 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
     if (state == AppLifecycleState.resumed) {
       // Reload content when the app comes back to the foreground
       widget.viewModel.loadData();
+    } else if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+      // Cancel polling when the app goes into the background
+      widget.viewModel.cancelPolling();
     }
   }
 

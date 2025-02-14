@@ -15,7 +15,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(
-      name: 'caveo', options: DefaultFirebaseOptions.currentPlatform);
+    name: 'caveo', 
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   await FirebaseCrashlytics.instance

@@ -141,14 +141,16 @@ class AccountOpeningViewModel extends AccountOpeningProtocol {
       //   sessionId: sessionId,
       // );
 
-      // set status to pending
-      _accountStatus = BankAccountStatusEnum.pending;
-
       // stop polling
       _pollingTimer?.cancel();
 
       // stop loading
       loadingNotifier.setLoadingState('face_recognition_loader', false);
+
+      // set status to pending
+      _accountStatus = BankAccountStatusEnum.pending;
+
+      notifyListeners();
 
       // await 60 seconds
       await Future.delayed(const Duration(seconds: 60));

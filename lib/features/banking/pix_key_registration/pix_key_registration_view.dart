@@ -75,8 +75,6 @@ class PixKeyRegistrationView extends StatelessWidget {
   }
 
   StatelessWidget _renderContent() {
-    debugPrint('viewModel.pixKeyAuthorizationStatus: ${viewModel.pixKeyAuthorizationStatus}');
-
     switch (viewModel.pixKeyAuthorizationStatus) {
       case PixKeyAuthorizationStatus.authorized:
         return PixKeyRegistrationAuthorizedView(viewModel: viewModel);

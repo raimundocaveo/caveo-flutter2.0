@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/date_time_formatter.dart';
@@ -36,6 +39,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   num _totalBalance = 0.00;
 
+  bool _userHasActiveBankingAccount = false;
+
   TaxesListEnum _selectedSegment = TaxesListEnum.mesAtual;
 
   List<BankingTaxes?> _pendingTaxes = [];
@@ -43,6 +48,12 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   List<BankingTaxes?> _overdueTaxes = [];
 
   List<BankingTaxes?> _paidTaxes = [];
+
+  Timer? _pollingTimerAccountStatus;
+  final int _poolingIntervalForAccountStatus = 60; // #TODO: Get it from a websocket
+
+  @override
+  bool get userHasActiveBankingAccount => _userHasActiveBankingAccount;
 
   final PayBankingTaxesUseCase payBankingTaxesUseCase;
   final GetAllTaxesUseCase getTaxesUseCase;
@@ -121,16 +132,9 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     
     try {
       await getTaxes();
-
-      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
-
-      if(accountStatusResponse.status != BankAccountStatusEnum.active) {
-        return;
-      }
-
-      final bankInfo = await getBankAccountUseCase.execute();
-
-      _totalBalance = bankInfo?.balance ?? 0;
+      await getAccountBalance();
+      await verifyIfUserHasBankingAccount();
+      await startPollingForAccountStatus();
     } on DioException catch (e) {
       debugPrint(e.message);      
     } finally {
@@ -152,6 +156,20 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     notifyListeners();
   }
 
+  Future<void> getAccountBalance() async {
+    try {
+      final balance = await getBankAccountStatusUseCase.getAccountBalance();
+      _totalBalance = balance;
+      notifyListeners();
+    } on Error catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    } on DioException catch (e, stackTrace) {
+      final errorMessage = e.response?.data['message'];
+
+      await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
+    }
+  }
+
   @override
   Future<void> recalculateTaxes() async {
     setRecalculatingTaxesLoadingState(true);
@@ -164,6 +182,23 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       setRecalculatingTaxesLoadingState(false);
     }
   }
+
+  Future<void> verifyIfUserHasBankingAccount() async {
+    try {
+      final bankAccountStatus = await getBankAccountStatusUseCase.getBankAccountStatus();
+      
+      if(bankAccountStatus == BankAccountStatusEnum.notFound) {
+        return;
+      }
+
+      _userHasActiveBankingAccount = bankAccountStatus == BankAccountStatusEnum.active;  
+    } on Error catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    } on DioException catch (e) {
+      debugPrint('Error: ${e.response?.data['message']}');
+    }
+  }
+
 
   List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, List<BankingTaxStatus> status) {
     return taxes.where((tax) => status.contains(tax.status)).toList();
@@ -192,5 +227,22 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     } finally {
       loadingNotifier.setLoadingState('paying_taxes', false);
     }
+  }
+
+  Future<void> startPollingForAccountStatus() async {
+    _pollingTimerAccountStatus = Timer.periodic(Duration(seconds: _poolingIntervalForAccountStatus), (timer) async {
+      await verifyIfUserHasBankingAccount();
+
+      notifyListeners();
+
+      if (_userHasActiveBankingAccount) {
+        timer.cancel();
+      }
+    });
+  }
+
+  @override
+  void cancelPolling() {
+    _pollingTimerAccountStatus?.cancel();
   }
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -62,6 +63,7 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
 
     try {
       final response = await getPixKeyIsAuthorizedUseCase.execute(pixKey: pixKey);
+
       _pixKeyAuthorizationStatus = response.status;
       
     } on DioException catch (e, stackTrace) {
@@ -125,8 +127,6 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
         sessionId: sessionId,
         targetPixKey: pixKey,
       );
-
-      _pixKeyAuthorizationStatus = PixKeyAuthorizationStatus.pending;
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao realizar o reconhecimento facial';
       await Sentry.captureException(message, stackTrace: stackTrace);
@@ -149,6 +149,20 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
         targetPixKey: targetPixKey
       );
 
+       // stop polling
+      _poolingTimerKycProcessStatus?.cancel();
+
+      loadingNotifier.setLoadingState('face_recognition', false);
+
+      _pixKeyAuthorizationStatus = PixKeyAuthorizationStatus.pending;
+
+      debugPrint('PixKeyAuthorizationStatus.pending $_pixKeyAuthorizationStatus');
+
+      notifyListeners();
+
+      // await 60 seconds
+      await Future.delayed(const Duration(seconds: 60));
+
       await startPoolingForKycProccessId(kycProcessId: response.id);
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao enviar a chave de reconhecimento facial';
@@ -163,6 +177,7 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
   }) async {
     _poolingTimerKycProcessStatus = Timer.periodic(Duration(seconds: _poolingIntervalForKycProcessStatus), (timer) async {
       final response = await getPixKeyIsAuthorizedUseCase.execute(pixKey: pixKey);
+
       _pixKeyAuthorizationStatus = response.status;
 
       notifyListeners();

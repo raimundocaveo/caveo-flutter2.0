@@ -2,7 +2,6 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
@@ -36,7 +35,7 @@ import 'home_view_controller.dart';
 
 class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegate {
   int _currentChart = 0;
-  int _currentSectionBillingChart = 0;
+  late int _currentSectionBillingChart;
   List<bool> _isSelectedCharts = [true, false];
 
   bool? _isVisibleMoney;
@@ -84,7 +83,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     required this.getBankAccountUseCase,
     required this.getMontlyInvoicesDatayUseCase,
     required this.getPixKeyUseCase,
-  });
+  }) {
+    _currentSectionBillingChart = userHasBankingAccount ? 0 : 1;
+  }
 
   @override
   final PageController pageController;
@@ -177,6 +178,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       getProfile();
     } on DioException catch (e) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
+      debugPrint('Error: $message');
       showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
       await Sentry.captureException(message);
     } finally {
@@ -236,7 +238,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       billingViewModelDelegate: this,
       currentSection: _currentSectionBillingChart,
       balance: balance,
-      totalIssuedInvoices: totalIssuedInvoices
+      totalIssuedInvoices: totalIssuedInvoices,
+      userHasActiveBankingAccount: userHasActiveBankingAccount,
     );
   }
 
@@ -586,38 +589,14 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   Future<void> getAccountBalance() async {
     try {
-      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
-
-      if (accountStatusResponse.status != BankAccountStatusEnum.active) {
-        return;
-      } 
-
-      final account = await getBankAccountUseCase.execute();
-
-      if(account == null) {
-        return;
-      }
-
-      final balance = account.balance;
-
+      final balance = await getBankAccountStatusUseCase.getAccountBalance();
       _balance = balance;
-    } on DioException catch (e) {
-      final responseData = e.response?.data;
+    } on Error catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    } on DioException catch (e, stackTrace) {
+      final errorMessage = e.response?.data['message'];
 
-      String? errorMessage;
-      
-      if (responseData is Map<String, dynamic> && responseData.containsKey('message')) {
-        errorMessage = responseData['message'];
-      } else {
-        errorMessage = 'Unknown error occurred';
-      }
-
-      if (errorMessage == 'Account not found') {
-        debugPrint('User does not have a banking account');
-        return;
-      }
-
-      await Sentry.captureException(errorMessage);
+      await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
     }
   } 
 
@@ -641,26 +620,18 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   Future<void> verifyIfUserHasBankingAccount() async {
     try {
-      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
-
-      _userHasBankingAccount = true;
-      _userHasActiveBankingAccount = accountStatusResponse.status == BankAccountStatusEnum.active;
-    } on DioException catch (e) {
-      final responseData = e.response?.data;
-
-      String? errorMessage;
+      final bankAccountStatus = await getBankAccountStatusUseCase.getBankAccountStatus();
       
-      if (responseData is Map<String, dynamic> && responseData.containsKey('message')) {
-        errorMessage = responseData['message'];
-      } else {
-        errorMessage = 'Unknown error occurred';
-      }
-
-      if (errorMessage == 'Account not found') {
+      if(bankAccountStatus == BankAccountStatusEnum.notFound) {
         return;
       }
 
-      await Sentry.captureException(errorMessage);
+      _userHasBankingAccount = true;
+      _userHasActiveBankingAccount = bankAccountStatus == BankAccountStatusEnum.active;  
+    } on Error catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    } on DioException catch (e) {
+      debugPrint('Error: ${e.response?.data['message']}');
     }
   }
 

@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
+
 import '../../../api/routes/banking_routes.dart';
+import '../models/bank_info.dart';
 
 enum BankAccountStatusEnum {
   pendingLegalVerification,
@@ -62,6 +65,9 @@ class BankAccountStatus {
 
 abstract class GetBankAccountStatusUseCaseProtocol {
   Future<BankAccountStatus> execute();
+  Future<BankAccountStatusEnum> getBankAccountStatus();
+  Future<BankInfo?> getBankAccount();
+  Future<num?> getAccountBalance();
 }
 
 class GetBankAccountStatusUseCase extends GetBankAccountStatusUseCaseProtocol {
@@ -73,5 +79,42 @@ class GetBankAccountStatusUseCase extends GetBankAccountStatusUseCaseProtocol {
   Future<BankAccountStatus> execute() async {
     final response = await routes.getBankAccountStatus();
     return BankAccountStatus.fromMap(response);
+  }
+
+  @override
+  Future<BankAccountStatusEnum> getBankAccountStatus() async {
+    final response = await routes.getBankAccountStatus();
+
+    if(response is DioException && response.response?.statusMessage == 'Account not found') {
+      return BankAccountStatusEnum.notFound;
+    }
+
+    return BankAccountStatus.fromMap(response).status;
+  }
+
+  @override
+  Future<BankInfo?> getBankAccount() async {
+    final status = await getBankAccountStatus();
+
+    if (status != BankAccountStatusEnum.active) {
+      return null;
+    }
+
+    final response = await routes.getBankDetails();
+
+    return BankInfo.fromMap(response);
+  }
+
+  @override
+  Future<num> getAccountBalance() async {
+    final status = await getBankAccountStatus();
+
+    if (status != BankAccountStatusEnum.active) {
+      return 0;
+    }
+
+    final response = await routes.getBankDetails();
+
+    return BankInfo.fromMap(response).balance;
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg_icons/flutter_svg_icons.dart';
 
+import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
@@ -18,7 +19,7 @@ class TaxPendingListView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _renderInfo(),
+        _renderInfo().visibility(viewModel.userHasActiveBankingAccount),
         const SizedBox(height: 8),
         _renderList(),
       ],

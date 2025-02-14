@@ -46,6 +46,7 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   String get totalTaxesPending;
   String get totalTaxesPaidAndPending;
   String get monthName;
+  bool get userHasActiveBankingAccount;
 
   LoadingNotifier get loadingNotifier;
 
@@ -55,6 +56,7 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   Future<void> loadData();
   Future<void> recalculateTaxes();
   Future<void> payPendingTaxes();
+  
 }
 
 class ListTaxesView extends StatelessWidget {
@@ -124,7 +126,7 @@ class ListTaxesView extends StatelessWidget {
           label: 'Pagar impostos',
           loading: viewModel.isPayingTaxes,
           disabled: viewModel.isPayingTaxes,
-        );
+        ).visibility(viewModel.userHasActiveBankingAccount);
       default:
         return const SizedBox();
     }
