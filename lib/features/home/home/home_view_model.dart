@@ -178,7 +178,6 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       getProfile();
     } on DioException catch (e) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
-      debugPrint('Error: $message');
       showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
       await Sentry.captureException(message);
     } finally {
@@ -347,7 +346,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         handleOverdueTaxes(overdueTaxes.first);
       },
       failure: (error) {
-        debugPrint('Error: ${error.description}');
+        showErrorMessage?.call('Erro ao verificar pendências');
       },
     );
   }
@@ -388,8 +387,6 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void didTapTransfers() {
     _verifyHasCompany(
       () {
-        debugPrint('User has banking account: $userHasActiveBankingAccount');
-
         if(!userHasActiveBankingAccount) {
           return navigateToBankAccountOpening();
         }
@@ -630,8 +627,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       _userHasActiveBankingAccount = bankAccountStatus == BankAccountStatusEnum.active;  
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
-    } on DioException catch (e) {
-      debugPrint('Error: ${e.response?.data['message']}');
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 

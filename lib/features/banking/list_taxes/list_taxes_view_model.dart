@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../shared/utils/loading_notifier.dart';
@@ -135,8 +135,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       await getAccountBalance();
       await verifyIfUserHasBankingAccount();
       await startPollingForAccountStatus();
-    } on DioException catch (e) {
-      debugPrint(e.message);      
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     } finally {
       loadingNotifier.setLoadingState('page_loader', false);
     }
@@ -176,8 +176,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
     try {
       await reissueTaxesUseCase.execute();
-    } on DioException catch (e) {
-      debugPrint(e.message);
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     } finally {
       setRecalculatingTaxesLoadingState(false);
     }
@@ -194,8 +194,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       _userHasActiveBankingAccount = bankAccountStatus == BankAccountStatusEnum.active;  
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
-    } on DioException catch (e) {
-      debugPrint('Error: ${e.response?.data['message']}');
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     }
   }
 
@@ -222,8 +222,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       }
 
       await loadData();
-    } on DioException catch (e) {
-      debugPrint(e.message);
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     } finally {
       loadingNotifier.setLoadingState('paying_taxes', false);
     }

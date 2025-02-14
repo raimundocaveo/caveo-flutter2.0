@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../support/extensions/double_formatter.dart';
@@ -91,8 +91,8 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
 
       _bankName = response.financialInstitution ?? '';
       _ownerName = response.ownerName ?? '';
-    } on Exception catch (e) {
-      debugPrint('Error Bank Info: $e');
+    }  on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 
@@ -130,8 +130,8 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
       final totalValue = inputValue.toDouble();
       
       onTransferCompleted?.call(totalValue);
-    } on DioException catch (e) {
-      debugPrint('Error Transfer Pix: ${e.response}');
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 
@@ -146,9 +146,9 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
         if(response.isNull() || response.key.isNull()) {
           await createOutgoingPixUseCase.execute(pixKey);
         }
-      } on DioException catch (e) {
-        debugPrint('Error Create Outgoing Pix: $e');
-      }     
+      }  on DioException catch (e, stackTrace) {
+        await Sentry.captureException(e, stackTrace: stackTrace);
+      }   
     } on Exception catch (e) {
       final error = e as DioException;
 

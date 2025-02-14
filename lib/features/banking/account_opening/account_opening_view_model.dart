@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -85,7 +84,6 @@ class AccountOpeningViewModel extends AccountOpeningProtocol {
   Future<void> getAccountOpeningStatus() async {
     final result = await getBankAccountStatusUseCase.execute();
     _accountStatus = result.status;
-    debugPrint('Account status: $_accountStatus');
   }
 
   @override

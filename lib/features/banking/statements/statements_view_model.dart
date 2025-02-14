@@ -1,4 +1,5 @@
-import 'package:flutter/widgets.dart';
+import 'package:dio/dio.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../models/statements.dart';
 import '../use_cases/get_statements_use_case.dart';
@@ -71,8 +72,8 @@ class StatementsViewModel extends StatementsProtocol {
     try {
       final taxes = await getStatementsUseCase.execute();
       _statements = taxes;
-    } on Exception catch (e) {
-      debugPrint('Error Pending: $e'); // #TODO: Handle error for fetching statements
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     }
   }
 }

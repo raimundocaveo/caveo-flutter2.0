@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
-
 import '../../../api/routes/banking_routes.dart';
 
 class PaymentSummary {
@@ -29,9 +27,6 @@ class GetPaymentSummaryUseCase extends GetPaymentSummaryUseCaseProtocol {
   FutureOr<PaymentSummary> execute() async {
     // Fetch the response from the API
     final response = await routes.getPaymentSummary();
-
-    // Log the response for debugging
-    debugPrint('data: $response');
     
     return PaymentSummary(
       das: response['das'],

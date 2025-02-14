@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -150,10 +149,10 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     try {
       await reissueTaxesUseCase.execute(taxesIds: [_taxId.toInteger()]);
       await loadData();
-    } on DioException catch (e) {
-      debugPrint(e.message);
-    } on Exception catch (e) {
-      debugPrint(e.toString());
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     } finally {
       setRecalculatingTaxesLoadingState(false);
     }
@@ -197,10 +196,10 @@ class TaxDetailViewModel extends TaxDetailProtocol {
         onPaymentSuccessful?.call();
         await loadData();
       }
-    } on DioException catch (e) {
-      debugPrint(e.message);
-    } on Exception catch (e) {
-      debugPrint(e.toString());
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     } finally {
       setPayingTaxLoadingState(false);
     }

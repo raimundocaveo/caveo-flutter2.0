@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../models/statament.dart';
 import '../use_cases/get_statement_by_transaction_key_use_case.dart';
@@ -43,11 +43,9 @@ class StatementDetailsViewModel extends StatementDetailsProtocol {
 
       final response = await getStatementByTranscationKey.execute(transactionKey: transactionKey);
 
-      debugPrint('Response: $response');
-
       _statement = response;
-    } on DioException catch (e) {
-      debugPrint('Error: ${e.response?.data ?? e.response ?? e.message}');
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     } finally {
       setLoadingState(false);
     }

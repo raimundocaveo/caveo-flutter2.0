@@ -117,8 +117,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
       final now = DateTime.now();
 
       return date.month != now.month || date.year != now.year;
-    } on FormatException catch (e) {
-      debugPrint('Error converting date: $e');
+    } on FormatException catch (_) {
       return true;
     }
   }

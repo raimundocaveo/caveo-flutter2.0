@@ -1,5 +1,3 @@
-import 'package:flutter/widgets.dart';
-
 import '../../../../models/tax.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
@@ -49,14 +47,11 @@ class TransferRequestResponseViewModel extends TransferRequestResponseProtocol {
     getCurrentMonthTaxesUseCase.execute(
       status: TaxStatus.pending,
       success: (response) {
-        debugPrint('response: $response');
-
         _hasPendingInvoices = response['data'].isNotEmpty;
 
         setLoadingState(false);
       },
       failure: (error) {
-        debugPrint('Error: $error');
         setLoadingState(false);
       },
     );

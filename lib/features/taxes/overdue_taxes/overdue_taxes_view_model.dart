@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../support/extensions/double_formatter.dart';
@@ -74,7 +73,6 @@ class OverdueTaxesViewModel extends OverdueTaxesProcol {
         setLoading(false);
       },
       failure: (error) {
-        debugPrint('Error: $error');
         setLoading(false);
       },
     );
