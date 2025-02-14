@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -155,8 +154,6 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
       loadingNotifier.setLoadingState('face_recognition', false);
 
       _pixKeyAuthorizationStatus = PixKeyAuthorizationStatus.pending;
-
-      debugPrint('PixKeyAuthorizationStatus.pending $_pixKeyAuthorizationStatus');
 
       notifyListeners();
 
