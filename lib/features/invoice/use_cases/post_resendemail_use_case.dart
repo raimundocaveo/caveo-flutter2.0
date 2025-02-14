@@ -20,8 +20,6 @@ class ResendEmailUseCase extends ResendEmailUseCaseProtocol {
     routes.resendEmail(
       id: id,
       success: (data) {
-        debugPrint('Resend email success $data');
-
         success?.call();
       },
       failure: (error) {
