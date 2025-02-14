@@ -14,6 +14,9 @@ class BillingChartViewModel extends BillingChartViewModeProtocol {
   final BillingChartViewModelDelegate billingViewModelDelegate;
 
   @override
+  final bool userHasActiveBankingAccount;
+
+  @override
   final double balance;
 
   @override
@@ -27,6 +30,7 @@ class BillingChartViewModel extends BillingChartViewModeProtocol {
     required this.billingViewModelDelegate,
     required this.balance,
     required this.totalIssuedInvoices,
+    required this.userHasActiveBankingAccount
   });
 
   @override

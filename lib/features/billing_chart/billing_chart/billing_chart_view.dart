@@ -17,6 +17,8 @@ abstract class BillingChartViewModeProtocol {
   double get balance;
   double get totalIssuedInvoices;
 
+  bool get userHasActiveBankingAccount;
+
   void didTapSelectChart(int chartPosition);
 }
 
@@ -42,16 +44,10 @@ class BillingChartView extends StatelessWidget {
 
     return [
       PieChartSectionData(
-        value: viewModel.isRequestedPosition ? 1 : 0,
-        radius: viewModel.isRequestedPosition ? 12 : 10,
+        value: 1,
+        radius: 10,
         showTitle: false,
-        color: AppColors.chartGreen,
-      ),
-      PieChartSectionData(
-        value: viewModel.isRequestedPosition ? 0 : 1,
-        radius: viewModel.isRequestedPosition ? 10 : 12,
-        showTitle: false,
-        color: AppColors.chartYellow,
+        color: viewModel.isRequestedPosition ? AppColors.chartGreen : AppColors.chartYellow,
       ),
     ];
   }
@@ -70,7 +66,7 @@ class BillingChartView extends StatelessWidget {
           ),
           child: Padding(
             padding: const EdgeInsets.all(4),
-            child: ToggleButtons(
+            child: viewModel.userHasActiveBankingAccount ? ToggleButtons(
               fillColor: AppColors.transparent,
               borderColor: AppColors.transparent,
               splashColor: AppColors.transparent,
@@ -95,7 +91,19 @@ class BillingChartView extends StatelessWidget {
                       ? AppColors.lightGrey03
                       : AppColors.white,
                 ),
+                
               ],
+            ) : Container(
+              width: 140,
+              alignment: Alignment.center,
+              child: BankingLegend(
+                  circleRadius: 12,
+                  label: 'Notas Fiscais',
+                  color: AppColors.chartYellow,
+                  filledColor: viewModel.isRequestedPosition
+                      ? AppColors.lightGrey03
+                      : AppColors.white,
+                ),
             ),
           ),
         ),

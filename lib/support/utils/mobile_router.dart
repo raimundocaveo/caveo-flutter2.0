@@ -400,6 +400,15 @@ class MobileRouter {
     },
     BankingFactory.statementsRoute: (_) => BankingFactory.statements(),
     BankingFactory.accountOpeningRoute: (_) => BankingFactory.accountOpening(),
+    BankingFactory.pixKeyRegistrationRoute: (context) {
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+          
+      final pixKey = args['pixKey'] as String;
+      final documentNumber = args['documentNumber'] as String;
+
+      return BankingFactory.pixKeyRegistration(pixKey, documentNumber);
+    }
   };
 
   static void redirectToAuthentication() {

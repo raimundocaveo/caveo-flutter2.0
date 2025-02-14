@@ -1,8 +1,11 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../../support/extensions/double_formatter.dart';
+import '../../use_cases/get_bank_account_status_use_case.dart';
 import '../../use_cases/get_bank_account_use_case.dart';
 import 'transfer_request_amount_view_controller.dart';
 
@@ -13,11 +16,13 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   late final String documentNumber;
 
   final GetBankAccountUseCase getBankDetailsUseCase;
+  final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
 
   TransferRequestAmountViewModel({
     required this.getBankDetailsUseCase,
     required this.pixKey,
     required this.documentNumber,
+    required this.getBankAccountStatusUseCase,
   });
 
   bool _isLoading = false;
@@ -110,10 +115,14 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
 
   Future<void> fetchBankDetails() async {
     try {
-      final bankInfo = await getBankDetailsUseCase.execute();
-      _balance = bankInfo?.balance ?? 0;
-    } on Exception catch (e) {
-      debugPrint('Error Bank Info: $e');
+     final balance = await getBankAccountStatusUseCase.getAccountBalance();
+      _balance = balance;
+    } on Error catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    } on DioException catch (e, stackTrace) {
+      final errorMessage = e.response?.data['message'];
+
+      await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
     }
   }
 }

@@ -154,18 +154,23 @@ class MenuViewModel extends MenuProtocol {
     notifyListeners();
   }
 
+  @override
   Future<void> verifyIfUserHasBankingAccount() async {
     try {
-      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
-      _userHasActiveBankingAccount = accountStatusResponse.status == BankAccountStatusEnum.active;
-    } on DioException catch (e) {
-      final errorMessage = e.response?.data['message'];
+      final accountStatusResponse = await getBankAccountStatusUseCase.getBankAccountStatus();
+      _userHasActiveBankingAccount = accountStatusResponse == BankAccountStatusEnum.active;
+    } on DioException catch (e, stackTrace) {
+      final responseData = e.response?.data;
 
-      if(errorMessage == 'Account not found') {
-        return;
+      String? errorMessage;
+      
+      if (responseData is Map<String, dynamic> && responseData.containsKey('message')) {
+        errorMessage = responseData['message'];
+      } else {
+        errorMessage = 'Unknown error occurred';
       }
 
-      await Sentry.captureException(errorMessage ?? 'Error getting bank account status');
-    } 
+      await Sentry.captureException(errorMessage, stackTrace: stackTrace);
+    }
   }
 }

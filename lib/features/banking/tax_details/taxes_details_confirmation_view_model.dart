@@ -192,6 +192,11 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
         onTwoFaRequested?.call(paymentKey: paymentKey, accountId: bankAccountInfo.accountKey, billCode: barcode);
       }
+
+      if(response.paymentStatus == 'executed') {
+        onPaymentSuccessful?.call();
+        await loadData();
+      }
     } on DioException catch (e) {
       debugPrint(e.message);
     } on Exception catch (e) {
@@ -230,16 +235,20 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
   Future<void> verifyIfUserHasBankingAccount() async {
     try {
-      final accountStatusResponse = await getBankAccountStatusUseCase.execute();
-      _userHasActiveBankingAccount = accountStatusResponse.status == BankAccountStatusEnum.active;
+      final accountStatusResponse = await getBankAccountStatusUseCase.getBankAccountStatus();
+      _userHasActiveBankingAccount = accountStatusResponse == BankAccountStatusEnum.active;
     } on DioException catch (e) {
-      final errorMessage = e.response?.data['message'];
+      final responseData = e.response?.data;
 
-      if(errorMessage == 'Account not found') {
-        return;
+      String? errorMessage;
+      
+      if (responseData is Map<String, dynamic> && responseData.containsKey('message')) {
+        errorMessage = responseData['message'];
+      } else {
+        errorMessage = 'Unknown error occurred';
       }
 
-      await Sentry.captureException(errorMessage ?? 'Error getting bank account status');
-    } 
+      await Sentry.captureException(errorMessage);
+    }
   }
 }

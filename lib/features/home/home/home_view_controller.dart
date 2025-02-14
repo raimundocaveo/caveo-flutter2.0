@@ -325,12 +325,12 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
 
     widget.viewModel.showErrorMessage = (String description) {
       showDefaultBottomSheet(
-        title: 'Erro ao validar chave PIX',
+        title: 'Erro',
         iconPath: Constants.icRedClosePath,
         message: description,
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
-        height: 350
+        height: 370
       );
     };
   }

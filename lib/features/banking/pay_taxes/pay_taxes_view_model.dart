@@ -1,7 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../support/extensions/double_formatter.dart';
+import '../use_cases/get_bank_account_status_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_payment_summary_use_case.dart';
 import '../use_cases/pay_banking_taxes_use_case.dart';
@@ -20,11 +21,13 @@ class PayTaxesViewModel extends PayTaxesProtocol {
   final GetPaymentSummaryUseCase getPaymentSummaryUseCase;
   final GetBankAccountUseCase getBankDetailsUseCase;
   final PayBankingTaxesUseCase payBankingTaxesUseCase;
+  final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
 
   PayTaxesViewModel({
     required this.getPaymentSummaryUseCase,
     required this.getBankDetailsUseCase,
     required this.payBankingTaxesUseCase,
+    required this.getBankAccountStatusUseCase,
   });
 
   @override
@@ -74,7 +77,7 @@ class PayTaxesViewModel extends PayTaxesProtocol {
   Future<void> loadContent() async {
     setLoadingState(true);
 
-    await fetchBalance();
+    await getAccountBalance();
     await fetchPaymentSummary();
 
     _totalBalanceAfterPayment = _balance - _totalPayment;
@@ -82,12 +85,16 @@ class PayTaxesViewModel extends PayTaxesProtocol {
     setLoadingState(false);
   }
 
-  Future<void> fetchBalance() async {
+  Future<void> getAccountBalance() async {
     try {
-      final bankInfo = await getBankDetailsUseCase.execute();
-      _balance = bankInfo?.balance ?? 0;
-    } on Exception catch (e) {
-      debugPrint('Error Bank Info: $e'); // #TODO: Handle error for fetching balances
+      final balance = await getBankAccountStatusUseCase.getAccountBalance();
+      _balance = balance;
+    } on Error catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    } on DioException catch (e, stackTrace) {
+      final errorMessage = e.response?.data['message'];
+
+      await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
     }
   }
 
@@ -97,17 +104,16 @@ class PayTaxesViewModel extends PayTaxesProtocol {
       _dasTotal = paymentSummary.das;
       _inssTotal = paymentSummary.inss;
       _totalPayment = _dasTotal + _inssTotal;
-    } on Exception catch (e) {
-      debugPrint('Error Payment Summary: $e'); // #TODO: Handle error for fetching payment summary
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 
   Future<void> payTaxes() async {
     try {
-      // #TODO: Implement the payment in batch for multiple taxes
       onTapContinue?.call();
-    } on DioException catch (e) {
-      debugPrint('Error Paying Taxes: ${e.response}'); // #TODO: Handle error for paying taxes
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 }

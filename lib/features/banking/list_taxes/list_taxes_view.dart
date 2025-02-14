@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../../shared/components/rounded_button.dart';
+import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/components/cupertino_sliding_segemented_control.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/widget_extension.dart';
@@ -33,6 +35,7 @@ extension TaxesListEnumExtension on TaxesListEnum {
 
 abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
+  bool get isPayingTaxes;
   bool get isRecalculatingTaxes;
   TaxesListEnum get selectedSegment;
   List<BankingTaxes?> get overdueTaxes;
@@ -43,13 +46,17 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   String get totalTaxesPending;
   String get totalTaxesPaidAndPending;
   String get monthName;
+  bool get userHasActiveBankingAccount;
 
-  void setLoadingState(bool isLoading);
+  LoadingNotifier get loadingNotifier;
+
   void setSelectedSegment(TaxesListEnum value);
   void onTapSelectMonth();
   void onPressTax(int taxId);
   Future<void> loadData();
   Future<void> recalculateTaxes();
+  Future<void> payPendingTaxes();
+  
 }
 
 class ListTaxesView extends StatelessWidget {
@@ -66,7 +73,7 @@ class ListTaxesView extends StatelessWidget {
         body: RefreshIndicator(
           onRefresh: viewModel.loadData,
           child: AnimatedBuilder(
-            animation: viewModel,
+            animation: viewModel.loadingNotifier,
             builder: (_, __) {
               if (viewModel.isLoading) return const LoadingPlaceholder();
 
@@ -113,6 +120,13 @@ class ListTaxesView extends StatelessWidget {
           loading: viewModel.isRecalculatingTaxes,
           disabled: viewModel.isRecalculatingTaxes,
         );
+      case TaxesListEnum.mesAtual:
+        return RoundedButton(
+          onPressed: viewModel.payPendingTaxes,
+          label: 'Pagar impostos',
+          loading: viewModel.isPayingTaxes,
+          disabled: viewModel.isPayingTaxes,
+        ).visibility(viewModel.userHasActiveBankingAccount);
       default:
         return const SizedBox();
     }
