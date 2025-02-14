@@ -237,24 +237,30 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     final pdfFile = invoice.pdfFile;
     final xmlFile = invoice.xmlFile;
 
-    if (pdfFile == null ||
-        pdfFile.isEmpty ||
-        xmlFile == null ||
-        xmlFile.isEmpty) {
+    final isEmptyPDFFile = pdfFile == null || pdfFile.isEmpty;
+    final isEmptyXMLFile = xmlFile == null || xmlFile.isEmpty;
+
+    final hasntFiles = isEmptyPDFFile || isEmptyXMLFile;
+
+    if (hasntFiles) {
       onFailureDownloadDocument?.call();
       return;
     }
 
-    resendEmailUseCase.execute(
-      id: invoice.id ?? -1,
-      success: () {
-        debugPrint('Email resent successfully');
+    final id = invoice.id;
+    final invalidId = id == null || id <= 0;
 
+    if (invalidId) {
+      onFailureResendEmail?.call('Invalid invoice ID');
+      return;
+    }
+
+    resendEmailUseCase.execute(
+      id: id,
+      success: () {
         onSuccessResendEmail?.call();
       },
       failure: (error) {
-        debugPrint('Error resending email: ${error.description}');
-
         onFailureResendEmail?.call(error.description);
       },
     );
