@@ -12,7 +12,7 @@ import '../../../support/utils/localize.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
 import '../components/bottom_app_bar_item.dart';
-import '../components/menu_button.dart';
+import '../components/menu_outlined_button.dart';
 import '../components/user_resume.dart';
 
 abstract class HomeViewModelProtocol with ChangeNotifier {
@@ -132,57 +132,57 @@ class HomeView extends StatelessWidget {
                             onTap: viewModel.didTapMonthClosure,
                             label: l10n.homeViewMonthlyClosureLabel,
                           ).visibility(viewModel.hasDigitalBank),
-                          const SizedBox(height: 34),
+                          const SizedBox(height: 28),
                           Center(
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const SizedBox(width: 20).visibility(viewModel.userHasBankingAccount),
-                                  MenuButton(
+                                  const SizedBox(width: 16).visibility(viewModel.userHasBankingAccount),
+                                  MenuOutlinedButton(
                                     label: 'Transferências',
                                     onTap: viewModel.didTapTransfers,
                                     iconPath: Constants.icTransfer,
                                   ).visibility(viewModel.userHasBankingAccount),
-                                  const SizedBox(width: 20),
-                                  MenuButton(
+                                  const SizedBox(width: 8),
+                                  MenuOutlinedButton(
                                     label: l10n.invoicesTitle,
                                     onTap: viewModel.didTapInvoices,
                                     iconPath: Constants.icPaperMoneyPath,
                                   ),
-                                  const SizedBox(width: 20)
+                                  const SizedBox(width: 8)
                                       .visibility(viewModel.hasDigitalBank),
-                                  MenuButton(
+                                  MenuOutlinedButton(
                                     label: l10n.homeViewBankStatementLabel,
                                     iconPath: Constants.icDolarPath,
                                     onTap: viewModel.didTapBankStatement,
                                   ).visibility(viewModel.hasDigitalBank),
-                                  const SizedBox(width: 20),
-                                  MenuButton(
+                                  const SizedBox(width: 8),
+                                  MenuOutlinedButton(
                                     label: l10n.homeViewTaxesLabel,
                                     onTap: viewModel.didTapTaxes,
                                     iconPath: Constants.icDolarPath,
                                     notifications: viewModel.counterTaxes,
                                   ),
-                                  const SizedBox(width: 20),
-                                  MenuButton(
+                                  const SizedBox(width: 8),
+                                  MenuOutlinedButton(
                                     label: l10n.homeViewExtratosLabel,
                                     onTap: viewModel.didTapStatements,
                                     iconPath: Constants.icReceipt,
                                   ).visibility(viewModel.userHasBankingAccount),
-                                  const SizedBox(width: 20).visibility(viewModel.userHasBankingAccount),
-                                  MenuButton(
+                                  const SizedBox(width: 8).visibility(viewModel.userHasBankingAccount),
+                                  MenuOutlinedButton(
                                     label: l10n.homeViewServicesLabel,
                                     onTap: viewModel.didTapServices,
                                     iconPath: Constants.icDocumentPath,
                                   ),
-                                  const SizedBox(width: 20),
+                                  const SizedBox(width: 8),
                                 ],
                               ),
                             ),
                           ),
-                          const SizedBox(height: 32),
+                          const SizedBox(height: 24),
                         ],
                       );
                     },
