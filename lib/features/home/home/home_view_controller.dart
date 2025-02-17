@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../shared/caveo_app.dart';
@@ -369,6 +370,8 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
 
   void _initializeFirebaseMessaging() {
     Provider.of<PushNotification>(context, listen: false).init();
-    Provider.of<PushNotification>(context, listen: false).saveToken(context);
+    Provider.of<PushNotification>(context, listen: false).saveToken(context).catchError((error) async {
+      await Sentry.captureMessage('Error saving token: $error');
+    });
   }
 }
