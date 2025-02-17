@@ -35,7 +35,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void Function(String error)? onFailureLoadProvisionedInvoiceTribute;
   void Function(Invoice invoice)? onTapClient;
 
-  void createInvoice();
+  Future<void> createInvoice();
   void deleteInvoice();
   void disposeListener();
   void addScrollListener();
@@ -165,7 +165,7 @@ class _InvoiceDetailsViewControllerState
       );
     };
 
-    widget.viewModel.onTapCreateInvoice = () {
+    widget.viewModel.onTapCreateInvoice = () async {
       showDefaultBottomSheet(
         iconPath: Constants.imgHandDocumentPath,
         title: l10n.invoiceDetailsConfirmBillingLabel,
@@ -174,10 +174,10 @@ class _InvoiceDetailsViewControllerState
         onTapCancelButton: Navigator.of(context).pop,
         height: 470,
         actionSpacingTop: 16,
-        onTapConfirmButton: () {
-          widget.viewModel.createInvoice();
+        onTapConfirmButton: () async {
           Navigator.pop(context);
-        },
+          await widget.viewModel.createInvoice();
+        },      
       );
     };
 
