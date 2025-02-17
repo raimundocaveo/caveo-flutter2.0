@@ -306,7 +306,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   }
 
   @override
-  void createInvoice() {
+  Future<void> createInvoice() async {
     _changeLoadingButton(true);
     createInvoiceUseCase.execute(
       invoice: invoice,
