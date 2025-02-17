@@ -23,6 +23,7 @@ class SchedulingInfoView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
+    final textScale = MediaQuery.of(context).textScaleFactor;
 
     return Scaffold(
       body: DefaultScrollView(
@@ -68,7 +69,9 @@ class SchedulingInfoView extends StatelessWidget {
                     onPressed: viewModel.didTapNext,
                     label: l10n.defaultContinueInputTitle,
                     flatTextColor: AppColors.baseBlue03,
-                    textStyle: AppFonts.golosTextSemiBold(18, AppColors.baseBlue03),
+                    textStyle:
+                        AppFonts.golosTextSemiBold(18, AppColors.baseBlue03),
+                    height: textScale > 1 ? textScale * 20 : null,
                   ),
                   const SizedBox(height: 20),
                 ],

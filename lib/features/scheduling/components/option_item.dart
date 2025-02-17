@@ -10,15 +10,23 @@ class OptionItem extends StatelessWidget {
   final VoidCallback? onTap;
   final String? resultLabel;
   final Widget? child;
+  final double height;
 
-  const OptionItem({super.key, required this.label, this.resultLabel, this.onTap, this.child});
+  const OptionItem({
+    super.key,
+    required this.label,
+    this.resultLabel,
+    this.onTap,
+    this.child,
+    this.height = 50,
+  });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
       child: Container(
-        height: 50,
+        height: height,
         width: double.maxFinite,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(4),

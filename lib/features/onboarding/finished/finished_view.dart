@@ -23,6 +23,7 @@ class FinishedView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
+    final textScale = MediaQuery.of(context).textScaleFactor;
 
     return Scaffold(
       body: Container(
@@ -31,50 +32,52 @@ class FinishedView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Spacer(),
+              const SizedBox(height: 30),
               SvgPicture.asset(Constants.icCaveoPath),
-              const Spacer(flex: 3),
+              const SizedBox(height: 30),
+              const Spacer(),
+              Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SvgPicture.asset(Constants.icSmilePath),
+                        const SizedBox(height: 32),
+                        Text(
+                          l10n.concludeLabel,
+                          style: AppFonts.golosTextSemiBold(
+                            24,
+                            AppColors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          viewModel.finishedMessage,
+                          style: AppFonts.golosTextSemiBold(
+                            16,
+                            AppColors.blueCircleAvatar,
+                          ),
+                        ),
+                      ])),
+              const Spacer(),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SvgPicture.asset(Constants.icSmilePath),
-                    const SizedBox(height: 32),
-                    Text(
-                      l10n.concludeLabel,
-                      style: AppFonts.golosTextSemiBold(
-                        24,
-                        AppColors.white,
-                      ),
+                child: GradientButton(
+                  onPressed: viewModel.didTapCompletedForm,
+                  endColor: ApplicationColors.white,
+                  borderRadius: BorderRadius.circular(32.0),
+                  startColor: ApplicationColors.white,
+                  child: Text(
+                    l10n.iGotItEmojiLabel,
+                    style: AppFonts.golosTextSemiBold(
+                      18,
+                      AppColors.baseBlue01,
                     ),
-                    const SizedBox(height: 20),
-                    Text(
-                      viewModel.finishedMessage,
-                      style: AppFonts.golosTextSemiBold(
-                        16,
-                        AppColors.blueCircleAvatar,
-                      ),
-                    ),
-                    const SizedBox(height: 80),
-                    GradientButton(
-                      onPressed: viewModel.didTapCompletedForm,
-                      endColor: ApplicationColors.white,
-                      borderRadius: BorderRadius.circular(32.0),
-                      startColor: ApplicationColors.white,
-                      child: Text(
-                        l10n.iGotItEmojiLabel,
-                        style: AppFonts.golosTextSemiBold(
-                          18,
-                          AppColors.baseBlue01,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                  ],
+                  ),
+                  sizeButtonHeight: textScale > 1 ? textScale * 65 : null,
                 ),
               ),
-              const Spacer(),
+              const SizedBox(height: 20),
             ],
           ),
         ),
