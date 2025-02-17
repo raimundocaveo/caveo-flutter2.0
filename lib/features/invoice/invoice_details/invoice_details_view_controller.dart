@@ -19,13 +19,15 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void Function()? onTapCreateInvoice;
   void Function()? onTapCancelInvoice;
   void Function(Invoice invoice)? onTapAmount;
-  void Function (Invoice invoice)? onTapDescription;
+  void Function(Invoice invoice)? onTapDescription;
   void Function(Invoice invoice)? onTapBillingDate;
   void Function()? onSuccessCreateInvoice;
   void Function()? onSuccessCancelInvoice;
+  void Function()? onSuccessResendEmail;
   void Function()? showModalExpiredInvoice;
   void Function(String error)? onFailureCreateInvoice;
   void Function(String error)? onFailureCancelInvoice;
+  void Function(String error)? onFailureResendEmail;
   void Function()? onFailureDownloadDocument;
   void Function()? onDigitalCertificateExpired;
   void Function()? showModalTributeAlert;
@@ -39,6 +41,7 @@ abstract class InvoiceDetailsProtocol extends InvoiceDetailsViewModelProtocol {
   void addScrollListener();
   void onRefresh();
   void getProvisionedInvoiceTribute();
+  void resendEmail();
 }
 
 class InvoiceDetailsViewController extends StatefulWidget {
@@ -47,10 +50,12 @@ class InvoiceDetailsViewController extends StatefulWidget {
   const InvoiceDetailsViewController({super.key, required this.viewModel});
 
   @override
-  State<InvoiceDetailsViewController> createState() => _InvoiceDetailsViewControllerState();
+  State<InvoiceDetailsViewController> createState() =>
+      _InvoiceDetailsViewControllerState();
 }
 
-class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewController> {
+class _InvoiceDetailsViewControllerState
+    extends State<InvoiceDetailsViewController> {
   final l10n = Localize.instance.l10n;
 
   @override
@@ -86,64 +91,78 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
 
       final isFirstInvoice = widget.viewModel.isFirstInvoice;
 
-      final title = isFirstInvoice ? 
-        l10n.alertFirstInvoiceIssuedTitle
-        : 
-        l10n.concurrentFirstInvoiceIssueTitle;
+      final title = isFirstInvoice
+          ? l10n.alertFirstInvoiceIssuedTitle
+          : l10n.concurrentFirstInvoiceIssueTitle;
 
       showDefaultBottomSheet(
-        iconPath: Constants.imgHandMoney,
-        title: title,
-        message: l10n.alertInvoiceIssuedMessage(currentMonth, approximateTributeValue),
-        confirmButtonLabel: l10n.invoiceDetailsOkInputTitle,
-        onTapConfirmButton: Navigator.of(context).pop,
-        buttonFontSize: 16,
-        titleFontSize: 20,
-        height: 515,
-        actionSpacingTop: 8,
-        actionSpacingBottom: 16,
-        descriptionFontSize: 12,
-        svgHeight: 204
-      );
+          iconPath: Constants.imgHandMoney,
+          title: title,
+          message: l10n.alertInvoiceIssuedMessage(
+              currentMonth, approximateTributeValue),
+          confirmButtonLabel: l10n.invoiceDetailsOkInputTitle,
+          onTapConfirmButton: Navigator.of(context).pop,
+          buttonFontSize: 16,
+          titleFontSize: 20,
+          height: 515,
+          actionSpacingTop: 8,
+          actionSpacingBottom: 16,
+          descriptionFontSize: 12,
+          svgHeight: 204);
     };
 
     widget.viewModel.onSuccessCreateInvoice = () {
       ScaffoldMessenger.of(context).showSnackBar(
-        ToastAlerts.successMessage(message: l10n.alertInvoiceDetatilsSuccessBillingMessage),
+        ToastAlerts.successMessage(
+            message: l10n.alertInvoiceDetatilsSuccessBillingMessage),
       );
 
       Navigator.of(context).popUntil((route) {
         final routeName = route.settings.name;
-        return routeName == InvoiceFactory.invoiceListRoute || routeName == HomeFactory.route;
+        return routeName == InvoiceFactory.invoiceListRoute ||
+            routeName == HomeFactory.route;
       });
 
       widget.viewModel.onRefresh();
     };
-    
+
     widget.viewModel.onSuccessCancelInvoice = () {
       Navigator.pop(context);
     };
 
+    widget.viewModel.onSuccessResendEmail = () {
+      ScaffoldMessenger.of(context).showSnackBar(
+          ToastAlerts.successMessage(message: l10n.invoiceResendEmail));
+    };
+
     widget.viewModel.onFailureCreateInvoice = (error) {
-      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts.failureMessage(message: error));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(ToastAlerts.failureMessage(message: error));
     };
 
     widget.viewModel.onFailureCancelInvoice = (error) {
-      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts.failureMessage(message: error));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(ToastAlerts.failureMessage(message: error));
+    };
+
+    widget.viewModel.onFailureResendEmail = (error) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(ToastAlerts.failureMessage(message: error));
     };
 
     widget.viewModel.onFailureLoadProvisionedInvoiceTribute = (error) {
-      ScaffoldMessenger.of(context).showSnackBar(ToastAlerts.failureMessage(message: error));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(ToastAlerts.failureMessage(message: error));
     };
 
     widget.viewModel.onFailureLoadInvoices = (error) {
       showDefaultBottomSheet(
-          title: l10n.alertTryAgainLaterTitle,
-          iconPath: Constants.icRedClosePath,
-          message: error,
-          cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
-        );
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: error,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
+      );
     };
 
     widget.viewModel.onTapCreateInvoice = () {
@@ -188,9 +207,12 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
     };
 
     widget.viewModel.onTapAmount = (invoice) {
-      final arguments = EditableFormArgument<Invoice>(value: invoice, isEditable: true);
+      final arguments =
+          EditableFormArgument<Invoice>(value: invoice, isEditable: true);
 
-      Navigator.pushNamed(context, InvoiceFactory.invoiceAmountRoute, arguments: arguments).then((_) {
+      Navigator.pushNamed(context, InvoiceFactory.invoiceAmountRoute,
+              arguments: arguments)
+          .then((_) {
         widget.viewModel.onRefresh();
       });
     };
@@ -200,50 +222,57 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
     };
 
     widget.viewModel.onTapDescription = (invoice) {
-      final arguments = EditableFormArgument<Invoice>(value: invoice, isEditable: true);
+      final arguments =
+          EditableFormArgument<Invoice>(value: invoice, isEditable: true);
 
-      Navigator.pushNamed(context, InvoiceFactory.invoiceDescriptionEditRoute, arguments: arguments).then((_) {
+      Navigator.pushNamed(context, InvoiceFactory.invoiceDescriptionEditRoute,
+              arguments: arguments)
+          .then((_) {
         widget.viewModel.onRefresh();
       });
     };
 
     widget.viewModel.onTapBillingDate = (invoice) {
       final arguments = EditableFormArgument(value: invoice, isEditable: true);
-      Navigator.pushNamed(context, InvoiceDateViewController.route, arguments: arguments).then((_) {
+      Navigator.pushNamed(context, InvoiceDateViewController.route,
+              arguments: arguments)
+          .then((_) {
         widget.viewModel.onRefresh();
       });
     };
 
     widget.viewModel.onFailureDownloadDocument = () {
       ScaffoldMessenger.of(context).showSnackBar(
-        ToastAlerts.failureMessage(message: l10n.alertInvoiceDetailsFailureDownloadDocumentMessage),
+        ToastAlerts.failureMessage(
+            message: l10n.alertInvoiceDetailsFailureDownloadDocumentMessage),
       );
     };
 
     widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
-        iconPath: Constants.icAttention,
-        title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
-        message: l10n.homeViewDigitalCertificateExpiredMessage,
-        confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
-        buttonFontSize: 16,
-        titleFontSize: 20,
-        onTapConfirmButton: _onTapIssueDigitalCertificate,
-        height: 425,
-        actionSpacingTop: 8,
-        actionSpacingBottom: 16
-      );
+          iconPath: Constants.icAttention,
+          title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
+          message: l10n.homeViewDigitalCertificateExpiredMessage,
+          confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
+          buttonFontSize: 16,
+          titleFontSize: 20,
+          onTapConfirmButton: _onTapIssueDigitalCertificate,
+          height: 425,
+          actionSpacingTop: 8,
+          actionSpacingBottom: 16);
     };
   }
 
   Future<void> _onTapIssueDigitalCertificate() async {
-    const whatsappUrl = 'https://wa.me/${Constants.whatsappDigigitalCertificateIssuer}';
+    const whatsappUrl =
+        'https://wa.me/${Constants.whatsappDigigitalCertificateIssuer}';
 
     final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
 
-    await EventTrigger.triggerEvent(event: Event.clicou_em_emitir_certificado_digital);
+    await EventTrigger.triggerEvent(
+        event: Event.clicou_em_emitir_certificado_digital);
 
-    if(!mounted) {
+    if (!mounted) {
       return;
     }
 
@@ -251,15 +280,15 @@ class _InvoiceDetailsViewControllerState extends State<InvoiceDetailsViewControl
       Navigator.of(context).pop();
 
       showDefaultBottomSheet(
-          title: l10n.alertTryAgainLaterTitle,
-          iconPath: Constants.icRedClosePath,
-          message: l10n.alertTryAgainLaterTitle,
-          cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
-        );
+        title: l10n.alertTryAgainLaterTitle,
+        iconPath: Constants.icRedClosePath,
+        message: l10n.alertTryAgainLaterTitle,
+        cancelButtonLabel: l10n.closeLabel,
+        onTapCancelButton: Navigator.of(context).pop,
+      );
 
       return;
-    } 
+    }
 
     Navigator.of(context).pop();
 
