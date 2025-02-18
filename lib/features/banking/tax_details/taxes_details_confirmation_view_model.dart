@@ -177,7 +177,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       }
 
       final response = await payBankingTaxesUseCase.execute(
-        digitableLine: barcode.replaceAll(' ', ''),
+        taxId: _taxId,
         paymentAmount: _amount,
         approverDocumentNumber: bankAccountInfo.ownerDocumentNumber
       );

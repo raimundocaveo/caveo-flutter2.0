@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../features/banking/models/taxes.dart';
 import '../../models/tax.dart';
@@ -33,7 +32,7 @@ abstract class BankingRoutesProtocol {
   Future<Map<String, dynamic>> getPaymentSummary();
   Future<dynamic> getStatements();
   Future<dynamic> payTaxes({
-    required digitableLine,
+    required taxId,
     required paymentAmount,
     required approverDocumentNumber,
   });
@@ -223,25 +222,17 @@ class BankingRoutes extends BankingRoutesProtocol {
 
   @override
   Future<dynamic> payTaxes({
-    required digitableLine,
+    required taxId,
     required paymentAmount,
     required approverDocumentNumber,
   }) async {
-    final requestControlKey = const Uuid().v4();
-    const contactType = 'email';
-
     final endpoint = Endpoint(
       external: true,
       path: '${ApiHost.bankingTransfesBaseURL}/payments/collection_slip',
       method: Method.post,
       data: {
-        'request_control_key': requestControlKey,
-        'digitable_line': digitableLine,
-        'payment_amount': paymentAmount,
-        'tfa_info': {
-          'approver_document_number': approverDocumentNumber,
-          'contact_type': contactType,
-        },
+        'taxId': taxId,
+        'paymentAmount': paymentAmount,
       },
     );
 
