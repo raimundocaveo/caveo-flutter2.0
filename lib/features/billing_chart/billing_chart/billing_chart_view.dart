@@ -107,32 +107,33 @@ class BillingChartView extends StatelessWidget {
                       ),
               ),
             ),
-            const SizedBox(height: 24),
 
             // Pie Chart with Dynamic Height
-            SizedBox(
-              height: constraints.maxHeight, // Adjusts dynamically
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  BillingPieChart(sections: _sectionsChart),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        viewModel.getAmount,
-                        style: AppFonts.golosTextMedium(22, AppColors.chartGrey),
-                      ).placeholder(isLoading: viewModel.isVisible),
-                      const SizedBox(height: 4),
-                      Text(
-                        viewModel.isRequestedPosition ? 'Saldo da conta' : 'Notas emitidas',
-                        style: AppFonts.golosTextMedium(12, AppColors.chartGreySubtitle),
-                      ),
-                    ],
-                  ),
-                ],
+            Expanded(
+              child: SizedBox(
+                height: constraints.maxHeight, // Adjusts dynamically
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    BillingPieChart(sections: _sectionsChart),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          viewModel.getAmount,
+                          style: AppFonts.golosTextMedium(22, AppColors.chartGrey),
+                        ).placeholder(isLoading: viewModel.isVisible),
+                        const SizedBox(height: 4),
+                        Text(
+                          viewModel.isRequestedPosition ? 'Saldo da conta' : 'Notas emitidas',
+                          style: AppFonts.golosTextMedium(12, AppColors.chartGreySubtitle),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
+            )
           ],
         );
       },
