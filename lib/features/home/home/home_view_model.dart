@@ -605,9 +605,16 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         return;
       }
 
-      final total = invoices.faturado.map((e) => e.valor).reduce((value, element) => value + element);
+      final thisMonth = DateTime.now().month;
 
-      _totalIssuedInvoices = total;
+      final thisYear = DateTime.now().year;
+
+      final montlyTotal = invoices.faturado
+          .where((element) => element.mes == thisMonth && element.ano == thisYear)
+          .map((e) => e.valor)
+          .reduce((value, element) => value + element);
+
+      _totalIssuedInvoices = montlyTotal;
     } on DioException catch (e) {
       final errorMessage = e.response?.data['message'];
 
