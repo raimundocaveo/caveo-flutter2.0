@@ -159,6 +159,7 @@ class MenuViewModel extends MenuProtocol {
     try {
       final accountStatusResponse = await getBankAccountStatusUseCase.getBankAccountStatus();
       _userHasActiveBankingAccount = accountStatusResponse == BankAccountStatusEnum.active;
+      notifyListeners();
     } on DioException catch (e, stackTrace) {
       final responseData = e.response?.data;
 

@@ -39,7 +39,6 @@ class BillingChartView extends StatelessWidget {
     }
 
     final total = viewModel.balance + viewModel.totalIssuedInvoices;
-
     if (total == 0) return null;
 
     return [
@@ -52,89 +51,91 @@ class BillingChartView extends StatelessWidget {
     ];
   }
 
-
-
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          height: 48,
-          decoration: BoxDecoration(
-            color: AppColors.lightGrey03,
-            borderRadius: BorderRadius.circular(25),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(4),
-            child: viewModel.userHasActiveBankingAccount ? ToggleButtons(
-              fillColor: AppColors.transparent,
-              borderColor: AppColors.transparent,
-              splashColor: AppColors.transparent,
-              selectedBorderColor: AppColors.transparent,
-              isSelected: viewModel.isSelectedCharts,
-              borderRadius: BorderRadius.circular(25),
-              onPressed: viewModel.didTapSelectChart,
-              children: [
-                BankingLegend(
-                  circleRadius: 12,
-                  label: 'Saldo Total',
-                  color: viewModel.isRequestedPosition ? AppColors.chartGreen : AppColors.lightGrey04,
-                  filledColor: viewModel.isRequestedPosition
-                      ? AppColors.white
-                      : AppColors.lightGrey03,
-                ),
-                BankingLegend(
-                  circleRadius: 12,
-                  label: 'Notas Fiscais',
-                  color: viewModel.isRequestedPosition ? AppColors.lightGrey04 : AppColors.chartYellow,
-                  filledColor: viewModel.isRequestedPosition
-                      ? AppColors.lightGrey03
-                      : AppColors.white,
-                ),
-                
-              ],
-            ) : Container(
-              width: 140,
-              alignment: Alignment.center,
-              child: BankingLegend(
-                  circleRadius: 12,
-                  label: 'Notas Fiscais',
-                  color: AppColors.chartYellow,
-                  filledColor: viewModel.isRequestedPosition
-                      ? AppColors.lightGrey03
-                      : AppColors.white,
-                ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Column(
+          children: [
+            Container(
+              height: 48,
+              decoration: BoxDecoration(
+                color: AppColors.lightGrey03,
+                borderRadius: BorderRadius.circular(25),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: viewModel.userHasActiveBankingAccount
+                    ? ToggleButtons(
+                        fillColor: AppColors.transparent,
+                        borderColor: AppColors.transparent,
+                        splashColor: AppColors.transparent,
+                        selectedBorderColor: AppColors.transparent,
+                        isSelected: viewModel.isSelectedCharts,
+                        borderRadius: BorderRadius.circular(25),
+                        onPressed: viewModel.didTapSelectChart,
+                        children: [
+                          BankingLegend(
+                            circleRadius: 12,
+                            label: 'Saldo Total',
+                            color: viewModel.isRequestedPosition ? AppColors.chartGreen : AppColors.lightGrey04,
+                            filledColor: viewModel.isRequestedPosition
+                                ? AppColors.white
+                                : AppColors.lightGrey03,
+                          ),
+                          BankingLegend(
+                            circleRadius: 12,
+                            label: 'Notas Fiscais',
+                            color: viewModel.isRequestedPosition ? AppColors.lightGrey04 : AppColors.chartYellow,
+                            filledColor: viewModel.isRequestedPosition
+                                ? AppColors.lightGrey03
+                                : AppColors.white,
+                          ),
+                        ],
+                      )
+                    : Container(
+                        width: 140,
+                        alignment: Alignment.center,
+                        child: BankingLegend(
+                          circleRadius: 12,
+                          label: 'Notas Fiscais',
+                          color: AppColors.chartYellow,
+                          filledColor: viewModel.isRequestedPosition
+                              ? AppColors.lightGrey03
+                              : AppColors.white,
+                        ),
+                      ),
+              ),
             ),
-          ),
-        ),
-        const SizedBox(height: 36),
-        const Spacer(),
-        // Pie Chart with Dynamic Sections
-        Expanded(
-          flex: 28,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              BillingPieChart(sections: _sectionsChart), // Chart sections.
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+            const SizedBox(height: 24),
+
+            // Pie Chart with Dynamic Height
+            SizedBox(
+              height: constraints.maxHeight, // Adjusts dynamically
+              child: Stack(
+                alignment: Alignment.center,
                 children: [
-                  Text(
-                    viewModel.getAmount, // Dynamic amount text.
-                    style: AppFonts.golosTextMedium(22, AppColors.chartGrey),
-                  ).placeholder(isLoading: viewModel.isVisible),
-                  const SizedBox(height: 4),
-                  Text(
-                    viewModel.isRequestedPosition ? 'Saldo da conta' : 'Notas emitidas',
-                    style: AppFonts.golosTextMedium(12, AppColors.chartGreySubtitle),
+                  BillingPieChart(sections: _sectionsChart),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        viewModel.getAmount,
+                        style: AppFonts.golosTextMedium(22, AppColors.chartGrey),
+                      ).placeholder(isLoading: viewModel.isVisible),
+                      const SizedBox(height: 4),
+                      Text(
+                        viewModel.isRequestedPosition ? 'Saldo da conta' : 'Notas emitidas',
+                        style: AppFonts.golosTextMedium(12, AppColors.chartGreySubtitle),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
-        ),
-        const Spacer(),
-      ],
+            ),
+          ],
+        );
+      },
     );
   }
 }

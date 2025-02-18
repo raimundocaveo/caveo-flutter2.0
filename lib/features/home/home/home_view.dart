@@ -240,12 +240,18 @@ class HomeView extends StatelessWidget {
       );
     }
 
-    return PageView(
-      controller: viewModel.pageController,
-      onPageChanged: viewModel.onChartChange,
+    return Column(
       children: [
-        BillingChartView(viewModel: viewModel.billingChartViewModel),
-        BarChartView(viewModel: viewModel.barChartViewModel),
+        Expanded(
+          child: PageView(
+            controller: viewModel.pageController,
+            onPageChanged: viewModel.onChartChange,
+            children: [
+              BillingChartView(viewModel: viewModel.billingChartViewModel),
+              BarChartView(viewModel: viewModel.barChartViewModel),
+            ],
+          )
+        )
       ],
     );
   }
