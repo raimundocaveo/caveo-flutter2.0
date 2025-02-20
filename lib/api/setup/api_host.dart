@@ -36,6 +36,14 @@ class ApiHost {
     return env.BASE_API_COMMUNICATION_SERVICE_PRODUCTION;
   }
 
+  static String get painelAdminApiBaseUrl {
+    if (kDebugMode) {
+      return env.BASE_API_PAINEL_ADMIN_API_STAGING;
+    }
+
+    return env.BASE_API_PAINEL_ADMIN_API_PRODUCTION;
+  }
+
   static Future<Map<String, dynamic>> get sessionHeaders async {
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';

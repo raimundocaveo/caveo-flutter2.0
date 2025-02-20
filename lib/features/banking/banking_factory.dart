@@ -35,7 +35,9 @@ import 'use_cases/get_all_taxes_use_case.dart';
 import 'use_cases/get_bank_account_status_use_case.dart';
 import 'use_cases/get_bank_account_use_case.dart';
 import 'use_cases/get_banking_tax_by_id.dart';
+import 'use_cases/get_paid_early_taxes_use_case.dart';
 import 'use_cases/get_paid_payments_summary_use_case.dart';
+import 'use_cases/get_paid_taxes_montly_use_case.dart';
 import 'use_cases/get_payment_summary_use_case.dart';
 import 'use_cases/get_pix_key_info_use_case.dart';
 import 'use_cases/get_pix_key_options_use_case.dart';
@@ -73,6 +75,8 @@ class BankingFactory {
     final reissueTaxesUseCase = ReissueTaxesUseCase(routes: routes);
     final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: routes);
     final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: routes);
+    final getYearlyTaxesUseCase = GetPaidYearlyTaxesUseCase(routes: routes);
+    final getPaidMontlyTaxesUseCase = GetPaidMontlyTaxesUseCase(routes: routes);
 
     final viewModel = ListTaxexsViewModel(
       getTaxesUseCase: getTaxesUseCase,
@@ -80,6 +84,8 @@ class BankingFactory {
       reissueTaxesUseCase: reissueTaxesUseCase,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
       payBankingTaxesUseCase: payBankingTaxesUseCase,
+      getYearlyTaxesUseCase: getYearlyTaxesUseCase,
+      getPaidMontlyTaxesUseCase: getPaidMontlyTaxesUseCase,
     );
 
     return ListTaxesViewController(viewModel: viewModel);

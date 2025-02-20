@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../shared/utils/loading_notifier.dart';
@@ -12,6 +11,8 @@ import '../models/taxes.dart';
 import '../use_cases/get_all_taxes_use_case.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
+import '../use_cases/get_paid_early_taxes_use_case.dart';
+import '../use_cases/get_paid_taxes_montly_use_case.dart';
 import '../use_cases/pay_banking_taxes_use_case.dart';
 import '../use_cases/reissue_taxes_use_case.dart';
 import 'list_taxes_view.dart';
@@ -60,13 +61,17 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   final GetBankAccountUseCase getBankAccountUseCase;
   final ReissueTaxesUseCase reissueTaxesUseCase;
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
+  final GetPaidYearlyTaxesUseCase getYearlyTaxesUseCase;
+  final GetPaidMontlyTaxesUseCase getPaidMontlyTaxesUseCase;
 
   ListTaxexsViewModel({
     required this.getTaxesUseCase,
     required this.getBankAccountUseCase,
     required this.reissueTaxesUseCase,
     required this.getBankAccountStatusUseCase,
-    required this.payBankingTaxesUseCase
+    required this.payBankingTaxesUseCase,
+    required this.getYearlyTaxesUseCase,
+    required this.getPaidMontlyTaxesUseCase,
   });
 
   @override
@@ -119,6 +124,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   void updateMonth(DateTime month) {
     _month = month;
     notifyListeners();
+    getYearlyTaxes();
   }
 
   @override
@@ -132,6 +138,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     
     try {
       await getTaxes();
+      await getYearlyTaxes();
       await getAccountBalance();
       await verifyIfUserHasBankingAccount();
       await startPollingForAccountStatus();
@@ -145,13 +152,24 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   Future<void> getTaxes() async {
     final response = await getTaxesUseCase.execute();
 
+    final currentlyMonthPaid = await getPaidMontlyTaxesUseCase.execute();
+
     _pendingTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.pending, BankingTaxStatus.waiting]);
     _overdueTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.expired]);
-    _paidTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.paid]);
 
-    _totalTaxesPaid = _paidTaxes.fold(0, (previousValue, tax) => previousValue + tax!.value);
+    _totalTaxesPaid = currentlyMonthPaid
+    .fold(0, (previousValue, tax) => previousValue + tax.value);
     _totalTaxesPending = _pendingTaxes.fold(0, (previousValue, tax) => previousValue + tax!.value);
+
     _totalTaxesPaidAndPending = _totalTaxesPaid + _totalTaxesPending;
+
+    notifyListeners();
+  }
+
+  Future<void> getYearlyTaxes() async {
+    final response = await getYearlyTaxesUseCase.execute(paymentDate: _month.toString());
+
+    _paidTaxes = response;
 
     notifyListeners();
   }

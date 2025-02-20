@@ -26,6 +26,7 @@ abstract class BankingRoutesProtocol {
   Future<Map<String, dynamic>> getTaxesByStatusAsync(
       {required BankingTaxStatus status});
   Future<Map<String, dynamic>> getTaxes();
+  Future<Map<String, dynamic>> getTaxesYearly({ required String year, required String month, required String status });
   Future<Map<String, dynamic>> getBankDetails();
   Future<dynamic> getBankAccountStatus();
   FutureOr<num> getPaidPaymentsSummary();
@@ -67,6 +68,8 @@ abstract class BankingRoutesProtocol {
   Future<dynamic> payMultipleTaxes({
     required List<int> taxIds,
   });
+  Future<dynamic> getPaidYearlyTaxes({ required String paymentDate });
+  Future<dynamic> getPaidTaxesMontly();
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -171,6 +174,21 @@ class BankingRoutes extends BankingRoutesProtocol {
       version: 'v4',
       path: '/taxas',
       method: Method.get,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getTaxesYearly({ required String year, required String month, required String status }) async {
+    final endpoint = Endpoint(
+      version: 'v4',
+      path: '/taxas/yearly/PAGO',
+      method: Method.get,
+      queryParameters: {
+        'year': year,
+        'month': month,
+      },
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
@@ -470,6 +488,29 @@ class BankingRoutes extends BankingRoutesProtocol {
       data: {
         'tax_ids': taxIds,
       },
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getPaidYearlyTaxes({ required String paymentDate }) async {
+    final endpoint = Endpoint(
+      external: true,
+      path: '${ApiHost.painelAdminApiBaseUrl}/banco/tributos/pagos-anual',
+      method: Method.get,
+      queryParameters: {'paymentDate': paymentDate},
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getPaidTaxesMontly() async {
+    final endpoint = Endpoint(
+      external: true,
+      path: '${ApiHost.painelAdminApiBaseUrl}/banco/tributos/pagos-mensal',
+      method: Method.get,
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

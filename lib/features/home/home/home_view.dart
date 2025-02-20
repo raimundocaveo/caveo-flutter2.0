@@ -116,14 +116,16 @@ class HomeView extends StatelessWidget {
                       return ListView(
                         children: [
                           const SizedBox(height: 36),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 24),
-                            child: SizedBox(
-                              height: constraints.maxHeight / 2,
+                          DecoratedBox(
+                              decoration: const BoxDecoration(
+                                color: ApplicationColors.transparent
+                              ),
+                              child: SizedBox(
+                              height: constraints.maxWidth - (24 * 4),
+                              width: constraints.maxWidth - (24 * 4),
                               child: AnimatedSwitcher(
                                 duration: const Duration(seconds: 1),
-                                child: _showChartWidget(
-                                    chartWidth: constraints.maxWidth),
+                                child: _showChartWidget(chartWidth: constraints.maxWidth - (24 * 4)),
                               ),
                             ),
                           ),
@@ -231,9 +233,9 @@ class HomeView extends StatelessWidget {
 
   Widget _showChartWidget({required double chartWidth}) {
     if (viewModel.isLoadingChart) {
-      return const SizedBox.square(
-        dimension: 230,
-        child: CircularProgressIndicator(
+      return SizedBox.square(
+        dimension: chartWidth,
+        child: const CircularProgressIndicator(
           strokeWidth: 8,
           color: ApplicationColors.lightGrey80,
         ),

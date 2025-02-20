@@ -165,6 +165,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   Future<void> loadInitialContent() async {
     try {
+      getProfile();
+
       await fetchPixKey();
 
       await verifyIfUserHasBankingAccount();
@@ -174,10 +176,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       await startPollingForAccountStatus();
 
       await startPollingForChartData();
-
-      getProfile();
     } on DioException catch (e) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
+      debugPrint('Error: $e');
       showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
       await Sentry.captureException(message);
     } finally {
@@ -195,10 +196,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       await startPollingForAccountStatus();
 
       await startPollingForChartData();
-      
     } on DioException catch (e) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
       await Sentry.captureException(message);
+      debugPrint('Error: $message');
     } finally {
       _changeChartLoading(false);
     }
@@ -282,6 +283,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         _sendHomeEvent();
       },
       failure: (error) {
+        debugPrint('Error: $error');
+
         _changeLoading(false);
       },
     );
