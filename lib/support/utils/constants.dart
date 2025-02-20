@@ -27,6 +27,7 @@ class Constants {
   static const String zipCodeMask = '00000-000';
   static const String cnpjMask = '00.000.000/0000-00';
   static const String phoneNumberMask = '(00) 0 0000-0000';
+  static const String landlinePhoneMask = '(00) 0000-0000';
 
   static const String _imagesPath = 'assets/images';
   static const String _pngImagesPath = 'assets/images/png';
