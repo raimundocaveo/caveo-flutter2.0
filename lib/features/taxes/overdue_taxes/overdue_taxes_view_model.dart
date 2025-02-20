@@ -91,6 +91,7 @@ class OverdueTaxesViewModel extends OverdueTaxesProcol {
       success: () {
         setIsRecalculatingTaxes(false);
         _showRecalculatedTaxesAlert();
+        //onFailureRecalculateTaxes?.call('teste error');
       },
       failure: (error) {
         onFailureRecalculateTaxes?.call(error.description);
