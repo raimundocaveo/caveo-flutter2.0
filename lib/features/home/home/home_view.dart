@@ -121,7 +121,7 @@ class HomeView extends StatelessWidget {
                                 color: ApplicationColors.transparent
                               ),
                               child: SizedBox(
-                              height: constraints.maxWidth - (24 * 4),
+                              height: constraints.maxWidth - (20 * 4),
                               width: constraints.maxWidth - (24 * 4),
                               child: AnimatedSwitcher(
                                 duration: const Duration(seconds: 1),

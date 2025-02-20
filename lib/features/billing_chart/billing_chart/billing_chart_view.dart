@@ -108,6 +108,8 @@ class BillingChartView extends StatelessWidget {
               ),
             ),
 
+            const SizedBox(height: 16),
+
             Flexible(
                 child: LayoutBuilder(
                   builder: (context, constraints) {
