@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
@@ -7,6 +8,7 @@ import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/overdue_tax_item/overdue_tax_item_view.dart';
 
@@ -80,7 +82,7 @@ class OverdueTaxesView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    _buttonTaxAction(),
+                    _buttonTaxAction(context),
                   ],
                 ),
               );
@@ -114,13 +116,66 @@ class OverdueTaxesView extends StatelessWidget {
     return const Divider();
   }
 
-   Widget _buttonTaxAction() {
+  Widget _buttonTaxAction(context) {
     return RoundedButton(
       label: 'Recalcular Boletos',
-      onPressed: viewModel.recalculateTaxes,
+            onPressed: () => _showConfirmationBottomSheet(context),
       flatBorderColor: AppColors.green,
       flatTextColor: AppColors.white,
       loading: viewModel.isRecalculatingTaxes
     ).visibility(viewModel.taxes.isNotEmpty);
+  }
+
+  void _showConfirmationBottomSheet(BuildContext context) {
+    final l10n = Localize.instance.l10n;
+
+    showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return Container(
+          height: 600,
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    iconSize: 24,
+                    color: AppColors.grey01,
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                ],
+              ),
+              SizedBox(
+                width: 140,
+                height: 140,
+                child: SvgPicture.asset(
+                  Constants.icAttention3dYellow,
+                ),
+              ),
+              Text(l10n.confirmTaxesRecalculationTitle,
+                  style: AppFonts.golosTextRegular(16, AppColors.black),
+                  textAlign: TextAlign.center),
+              Text(
+                l10n.confirmTaxesRecalculationMessage,
+                style: AppFonts.golosTextRegular(14, AppColors.lightGrey02),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 24),
+              RoundedButton(
+                label: l10n.confirmTaxesRecalculationButton,
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  viewModel.recalculateTaxes();
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }

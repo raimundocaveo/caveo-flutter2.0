@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../../shared/services/auth_service.dart';
+import '../../../shared/utils/launch_url.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/utils/constants.dart';
@@ -54,10 +57,10 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
-        title: 'Seu Impostos Foram\nRecalculados!',
+        title: l10n.alertTaxesRecalculatedTitle,
         iconPath: Constants.icRecalculatedTax,
-        message: 'Seus impostos foram recalculados e estão disponíveis para pagamento novamente\n\nAtenção: Os impostos recalculados tem a data de vencimento no mesmo dia da solicitação.',
-        confirmButtonLabel: l10n.okLabel,
+        message: l10n.alertTaxesRecalculatedMessage,
+        confirmButtonLabel: l10n.viewRecalculatedTaxes,
         onTapConfirmButton: _confirmAlert,
         height: 450,
         buttonFontSize: 16,
@@ -74,11 +77,17 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
-        title: l10n.alertTryAgainLaterTitle,
+        title: l10n.taxesRecalculatedErrorTitle,
         iconPath: Constants.icRedClosePath,
-        message: error,
-        cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        message: l10n.taxesRecalculatedErrorMessage,
+        cancelButtonLabel: l10n.taxesRecalculatedErrorButton,
+        onTapCancelButton: () async {
+          Navigator.of(context).pop();
+          final suporte = Provider.of<AuthService>(context, listen: false);
+          await suporte
+              .whatsAppNumber()
+              .then((res) => LaunchUrl.launchInBrowser(res));
+        },
       );
     };
   }
