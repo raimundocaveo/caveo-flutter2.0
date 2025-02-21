@@ -13,6 +13,7 @@ import '../../../support/utils/localize.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
 import '../components/bottom_app_bar_item.dart';
+import '../components/chart_indicator.dart';
 import '../components/menu_outlined_button.dart';
 import '../components/user_resume.dart';
 
@@ -153,11 +154,15 @@ class HomeView extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 4),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: ChartIndicator(currentChart: viewModel.currentChart),
+                          ),
+                          const SizedBox(height: 4),
                           LargeButton(
                             onTap: viewModel.didTapMonthClosure,
                             label: l10n.homeViewMonthlyClosureLabel,
                           ).visibility(viewModel.hasDigitalBank),
-                          const SizedBox(height: 28),
                           Center(
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,

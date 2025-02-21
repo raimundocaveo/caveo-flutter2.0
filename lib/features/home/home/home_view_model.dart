@@ -9,6 +9,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import '../../../models/graphic.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
@@ -23,6 +24,7 @@ import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
+import '../../billing_chart/models/bar_chart_billing.dart';
 import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../../digital_certificate/models/digital_certificate_models.dart';
@@ -59,8 +61,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   Myself? _profile;
 
+  double _totalBarChart = 0;
+
   List<BillingChart>? _graphicMonth;
   BillingChart? _currentDataBillingChart;
+  List<BarChartBilling>? _barChartData;
 
   final Localization l10n;
   final BarCharttUseCaseProtocol barChartUseCase;
@@ -187,6 +192,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
       await getNotificationsCount();
     } on DioException catch (e) {
+      debugPrint('Error: $e');
       final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
       debugPrint('Error: $e');
       showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
@@ -277,9 +283,9 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   BarChartViewModelProtocol get barChartViewModel {
     return BarChartViewModel(
       l10n: l10n,
-      total: balance + totalIssuedInvoices,
+      total: _totalBarChart,
       isVisible: isVisibleMoney,
-      barInformation: [],
+      barInformation: _barChartData ?? [],
     );
   }
 
@@ -633,8 +639,32 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
           .reduce((value, element) => value + element);
 
       _totalIssuedInvoices = montlyTotal;
-    } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+
+      _totalBarChart = 0;
+
+      final date = DateTime.now();
+
+      barChartUseCase.execute(
+        starDate: DateTime(date.year).yyyyMMdd(),
+        endDate: date.yyyyMMdd(),
+        success: (listTotalBilling) {
+          _totalBarChart = 0;
+
+          _barChartData = listTotalBilling.map(
+            (amount) {
+              _totalBarChart += amount.amount;
+
+              return BarChartBilling(day: 1, duty: 0, billing: amount.amount, month: amount.month);
+            },
+          ).toList();
+        },
+        failure: (error) async {
+          await Sentry.captureException(error);
+        },
+      );
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'];
+      await Sentry.captureException(errorMessage ?? 'Error getting monthly invoices data');
     }
   }
 
