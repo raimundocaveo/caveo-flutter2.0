@@ -116,13 +116,13 @@ class OverdueTaxesView extends StatelessWidget {
     return const Divider();
   }
 
-  Widget _buttonTaxAction(context) {
+  Widget _buttonTaxAction(BuildContext context) {
     return RoundedButton(
       label: 'Recalcular Boletos',
-            onPressed: () => _showConfirmationBottomSheet(context),
+      onPressed: () => _showConfirmationBottomSheet(context),
       flatBorderColor: AppColors.green,
       flatTextColor: AppColors.white,
-      loading: viewModel.isRecalculatingTaxes
+      loading: viewModel.isRecalculatingTaxes,
     ).visibility(viewModel.taxes.isNotEmpty);
   }
 
@@ -134,20 +134,18 @@ class OverdueTaxesView extends StatelessWidget {
       builder: (BuildContext context) {
         return Container(
           height: 600,
-          padding: const EdgeInsets.all(32),
+          padding: const EdgeInsets.all(16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    iconSize: 24,
-                    color: AppColors.grey01,
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
+              Align(
+                alignment: Alignment.topRight,
+                child: IconButton(
+                  icon: const Icon(Icons.close),
+                  iconSize: 24,
+                  color: AppColors.grey01,
+                  onPressed: () => Navigator.pop(context),
+                ),
               ),
               SizedBox(
                 width: 140,
@@ -156,9 +154,11 @@ class OverdueTaxesView extends StatelessWidget {
                   Constants.icAttention3dYellow,
                 ),
               ),
+              const SizedBox(height: 22),
               Text(l10n.confirmTaxesRecalculationTitle,
                   style: AppFonts.golosTextRegular(16, AppColors.black),
                   textAlign: TextAlign.center),
+              const SizedBox(height: 22),
               Text(
                 l10n.confirmTaxesRecalculationMessage,
                 style: AppFonts.golosTextRegular(14, AppColors.lightGrey02),

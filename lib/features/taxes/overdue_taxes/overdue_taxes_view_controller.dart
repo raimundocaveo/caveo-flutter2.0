@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../shared/components/toast.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -71,8 +72,10 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
       );
     };
 
-    widget.viewModel.onFailureRecalculateTaxes = (error) {
+    widget.viewModel.onFailureRecalculateTaxes = (error) async {
       final l10n = Localize.instance.l10n;
+      final suporte = Provider.of<AuthService>(context, listen: false);
+      final whatsappUrl = await suporte.whatsAppNumber();
 
       if (mounted) setState(() => _isLoading = false);
 
@@ -80,13 +83,17 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
         title: l10n.taxesRecalculatedErrorTitle,
         iconPath: Constants.icRedClosePath,
         message: l10n.taxesRecalculatedErrorMessage,
-        cancelButtonLabel: l10n.taxesRecalculatedErrorButton,
-        onTapCancelButton: () async {
+        confirmButtonLabel: l10n.taxesRecalculatedErrorButton,
+        onTapConfirmButton: () async {
           Navigator.of(context).pop();
-          final suporte = Provider.of<AuthService>(context, listen: false);
-          await suporte
-              .whatsAppNumber()
-              .then((res) => LaunchUrl.launchInBrowser(res));
+          try {
+            await LaunchUrl.launchInBrowser(whatsappUrl);
+          } catch (e) {
+            debugPrint('Error launching whatsapp url: $error');
+            ScaffoldMessenger.of(context).showSnackBar(
+                ToastAlerts.failureMessage(
+                    message: 'Erro ao obter link do whatsapp: $error'));
+          }
         },
       );
     };
