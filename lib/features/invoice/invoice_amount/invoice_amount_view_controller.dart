@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 
 import '../../../models/editable_form_arguments.dart';
 import '../../../models/invoice.dart';
-import '../../../support/extensions/string_formatter.dart';
 import '../billing_date/invoice_date_view_controller.dart';
 import 'invoice_amount_view.dart';
 

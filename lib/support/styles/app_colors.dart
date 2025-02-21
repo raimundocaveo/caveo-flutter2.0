@@ -35,6 +35,7 @@ class AppColors {
   static const Color transparent = Color.fromRGBO(0, 0, 0, 0);
   static const Color baseGrey = Color.fromRGBO(96, 96, 96, 1);
   static const Color baseGrayWithOpactity = Color.fromRGBO(96, 96, 96, 0.3);
+  static const Color baseDivider = Color.fromRGBO(229, 231, 235, 0.5);
   static const Color baseGrayTitle = Color.fromRGBO(123, 133, 139, 1);
   static const Color baseGreySubtitle = Color.fromRGBO(166, 173, 178, 1);
   static const Color baseGrayTitle02 = Color.fromRGBO(107, 107, 107, 1);
@@ -79,4 +80,8 @@ class AppColors {
   static const Color chartYellow = Color.fromRGBO(234, 179, 8, 1);
   static const Color chartGrey = Color.fromRGBO(107, 114, 128, 1);
   static const Color chartGreySubtitle = Color.fromRGBO(156, 163, 175, 1);
+
+  static const Color notificationText = Color.fromRGBO(107, 114, 128, 1);
+  static const Color notificationIcon = Color.fromRGBO(156, 163, 175, 1);
+  static const Color notificationBubble = Color.fromRGBO(238, 238, 238, 1);
 }

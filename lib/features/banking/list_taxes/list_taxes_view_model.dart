@@ -183,7 +183,6 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
       final errorMessage = e.response?.data['message'];
-
       await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
     }
   }

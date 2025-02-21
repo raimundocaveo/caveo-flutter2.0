@@ -7,7 +7,7 @@ import '../styles/application_colors.dart';
 import 'custom_painter/rounded_bottom_path.dart';
 
 class DefaultNewScaffold extends StatelessWidget {
-  final String title;
+  final Object title;
   final String? subtitle;
   final Widget body;
   final double? curveAppBar;
@@ -64,11 +64,12 @@ class DefaultNewScaffold extends StatelessWidget {
                           PreviousButton(onTap: onTap),
                           Column(
                             children: [
-                              Text(
-                                title,
-                                style: AppFonts.golosTextMedium(
-                                    16, AppColors.white),
-                              ),
+                              title is String 
+                                ? Text(
+                                  title as String,
+                                  style: AppFonts.golosTextMedium(16, AppColors.white),
+                                )
+                                : title as Widget,
                               _subtitleWidget()
                             ],
                           ),
