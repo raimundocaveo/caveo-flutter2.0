@@ -98,4 +98,9 @@ class BankDataViewModel extends BankDataProtocol {
     _thirdPartyOwnershipDayLimitAvailable = ((response.dailyAmountLimit ?? 0) - (response.dailyAmountUsed ?? 0)).toMoney();
     _thirdPartyOwnershipNightLimitAvailable = ((response.nightlyAmountLimit ?? 0) - (response.nightlyAmountUsed ?? 0)).toMoney();
   }
+
+  @override
+  void didTapCopyToClipboard(String text) {
+    onCopyToClipboard?.call(text);
+  }
 }

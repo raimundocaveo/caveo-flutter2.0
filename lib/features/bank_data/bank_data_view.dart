@@ -20,6 +20,8 @@ abstract class BankDataViewModelProtocol with ChangeNotifier {
   String get thirdPartyOwnershipNightLimitAvailable;
 
   Future<void> loadContent();
+
+  void didTapCopyToClipboard(String text);
 }
 
 class BankDataView extends StatelessWidget {
@@ -183,7 +185,7 @@ class BankDataView extends StatelessWidget {
               ),
               IconButton(
                 icon: const Icon(Icons.copy, size: 20, color: AppColors.blue),
-                onPressed: () {},
+                onPressed: () => viewModel.didTapCopyToClipboard(value),
               ),
             ],
           )
