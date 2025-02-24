@@ -208,10 +208,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       await startPollingForChartData();
 
       await getNotificationsCount();
-    } on DioException catch (e) {
-      final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
-      await Sentry.captureException(message);
-      debugPrint('Error: $message');
+    } on DioException catch (e, stackTrace) {
+      final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar o status da conta';
+      debugPrint('Error while loading content: $message');
+      await Sentry.captureException(message, stackTrace: stackTrace);
     } finally {
       _changeChartLoading(false);
     }
@@ -611,9 +611,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
-      final errorMessage = e.response?.data['message'];
-
-      await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   } 
 
@@ -635,10 +633,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
           .reduce((value, element) => value + element);
 
       _totalIssuedInvoices = montlyTotal;
-    } on DioException catch (e) {
-      final errorMessage = e.response?.data['message'];
-
-      await Sentry.captureException(errorMessage ?? 'Error getting monthly invoices data');
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 

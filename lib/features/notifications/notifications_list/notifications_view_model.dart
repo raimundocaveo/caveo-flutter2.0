@@ -6,43 +6,37 @@ import '../../../shared/utils/loading_notifier.dart';
 import '../use_cases/get_notifications_use_case.dart';
 import '../use_cases/read_notifications_use_case.dart';
 import 'models/notification_item_model.dart';
-import 'notifications_view.dart';
 
-class NotificationsViewModel extends NotificationsProtocol {
-  final GetNotificationsUseCase getNotificationsUseCase;
-  final ReadNotificationsUseCase readNotificationsUseCase;
+class NotificationsViewModel extends ChangeNotifier {
+  final GetNotificationsUseCase _getNotificationsUseCase;
+  final ReadNotificationsUseCase _readNotificationsUseCase;
 
-  @override
   final LoadingNotifier loadingNotifier = LoadingNotifier();
 
   NotificationsViewModel({
-    required this.getNotificationsUseCase,
-    required this.readNotificationsUseCase,
-  });
+    required GetNotificationsUseCase getNotificationsUseCase,
+    required ReadNotificationsUseCase readNotificationsUseCase,
+  }) : _getNotificationsUseCase = getNotificationsUseCase,
+       _readNotificationsUseCase = readNotificationsUseCase;
 
   final List<NotificationItemModel> _notifications = [];
 
-  @override
   List<NotificationItemModel> get notifications => _notifications;
 
-  @override
   bool get isLoading => loadingNotifier.getLoadingState('page_loader');
 
-  @override
   bool get isUpdatingNotificationsRead => loadingNotifier.getLoadingState('updating_notifications_read');
 
-  @override
   void toggleSelection(int index) {
     _notifications[index].toggleSelection();
     notifyListeners();
   }
 
-  @override
   Future<void> fetchNotifications() async {
     loadingNotifier.setLoadingState('page_loader', true);
 
     try {
-      final fetchedNotifications = await getNotificationsUseCase.execute();
+      final fetchedNotifications = await _getNotificationsUseCase.execute();
 
       _notifications
         ..clear()
@@ -58,7 +52,6 @@ class NotificationsViewModel extends NotificationsProtocol {
     }
   }
 
-  @override
   Future<void> readNotifications() async {
     loadingNotifier.setLoadingState('updating_notifications_read', true);
 
@@ -75,7 +68,7 @@ class NotificationsViewModel extends NotificationsProtocol {
         return notification;
       }).toList();
 
-      await readNotificationsUseCase.execute(
+      await _readNotificationsUseCase.execute(
         _notifications.where((notification) => notification.isSelected).map((notification) => notification.id).toList(),
       );
 
@@ -90,7 +83,6 @@ class NotificationsViewModel extends NotificationsProtocol {
     }
   }
 
-  @override
   Future<void> onPageRefresh() async {
     await fetchNotifications();
   }

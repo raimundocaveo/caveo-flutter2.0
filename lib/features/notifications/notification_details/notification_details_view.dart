@@ -1,28 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../api/routes/notification_routes.dart';
 import '../../../shared/components/rounded_button.dart';
-import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../models/notification.dart' as notification_item;
+import '../use_cases/get_notification_by_id_use_case.dart';
+import '../use_cases/read_notification_by_id_use_case.dart';
 import 'components/notification_bubble.dart';
-
-abstract class NotificationDetailsProtocol extends ChangeNotifier {
-  Future<void> fetchNotification(String notificationId);
-  notification_item.Notification? get notification;
-  LoadingNotifier get loadingNotifier;
-  bool get isLoading;
-  void Function()? goBack;
-}
+import 'notification_details_view_model.dart';
 
 class NotificationDetailsView extends StatefulWidget {
-  final NotificationDetailsProtocol viewModel;
   final String notificationId;
 
   const NotificationDetailsView({
     super.key,
-    required this.viewModel,
     required this.notificationId,
   });
 
@@ -31,6 +23,13 @@ class NotificationDetailsView extends StatefulWidget {
 }
 
 class _NotificationDetailsViewState extends State<NotificationDetailsView> {
+  static final NotificationRoutes notificationRoutes = NotificationRoutes();
+
+  final viewModel = NotificationDetailsViewModel(
+    getNotificationByIdUseCase: GetNotificationByIdUseCase(routes: notificationRoutes),
+    readNotificationByIdUseCase: ReadNotificationByIdUseCase(routes: notificationRoutes),
+  );
+
   @override
   void initState() {
     super.initState();
@@ -43,18 +42,14 @@ class _NotificationDetailsViewState extends State<NotificationDetailsView> {
   }
 
   void _bind() {
-    widget.viewModel.fetchNotification(widget.notificationId);
-
-    widget.viewModel.goBack = () {
-      Navigator.of(context).pop();
-    };
+    viewModel.fetchNotification(widget.notificationId);
   }
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
-      value: widget.viewModel,
-      child: Consumer<NotificationDetailsProtocol>(
+      value: viewModel,
+      child: Consumer<NotificationDetailsViewModel>(
         builder: (context, viewModel, child) {
           final notification = viewModel.notification;
 
@@ -91,7 +86,7 @@ class _NotificationDetailsViewState extends State<NotificationDetailsView> {
                                 SizedBox(
                                   width: double.infinity,
                                   child: RoundedButton(
-                                    onPressed: viewModel.goBack,
+                                    onPressed: () => Navigator.of(context).pop(),
                                     label: 'Voltar',
                                   ),
                                 )

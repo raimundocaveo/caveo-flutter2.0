@@ -1,43 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../api/routes/notification_routes.dart';
 import '../../../shared/caveo_app.dart';
 import '../../../shared/components/rounded_button.dart';
-import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../notifications_factory.dart';
+import '../use_cases/get_notifications_use_case.dart';
+import '../use_cases/read_notifications_use_case.dart';
 import 'components/notifications_list_item.dart';
-import 'models/notification_item_model.dart';
-
-abstract class NotificationsProtocol extends ChangeNotifier {
-  List<NotificationItemModel> get notifications;
-  void toggleSelection(int index);
-  Future<void> fetchNotifications();
-  void Function({ required String notificationId })? onTapNotification;
-  LoadingNotifier get loadingNotifier;
-  bool get isLoading;
-  bool get isUpdatingNotificationsRead;
-  Future<void> onPageRefresh();
-  Future<void> readNotifications();
-}
+import 'notifications_view_model.dart';
 
 class NotificationsView extends StatefulWidget {
-  final NotificationsProtocol viewModel;
-
-  const NotificationsView({super.key, required this.viewModel});
+  const NotificationsView({super.key});
 
   @override
   State<NotificationsView> createState() => _NotificationsViewState();
 }
 
 class _NotificationsViewState extends State<NotificationsView> with WidgetsBindingObserver, RouteAware {
+  static final NotificationRoutes notificationRoutes = NotificationRoutes();
+
+  final viewModel = NotificationsViewModel(
+    getNotificationsUseCase: GetNotificationsUseCase(routes: notificationRoutes), 
+    readNotificationsUseCase: ReadNotificationsUseCase(routes: notificationRoutes)
+  );
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    widget.viewModel.fetchNotifications();
+    viewModel.fetchNotifications();
     _bind();
   }
 
@@ -52,7 +47,7 @@ class _NotificationsViewState extends State<NotificationsView> with WidgetsBindi
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       // Reload content when the app comes back to the foreground
-      widget.viewModel.fetchNotifications();
+      viewModel.fetchNotifications();
     }
   }
 
@@ -64,27 +59,23 @@ class _NotificationsViewState extends State<NotificationsView> with WidgetsBindi
 
   @override
   void didPopNext() {
-    widget.viewModel.fetchNotifications();
+    viewModel.fetchNotifications();
   }
 
-  void _bind() {
-    widget.viewModel.onTapNotification = ({ required String notificationId }) async {
-      await Navigator.of(context).pushNamed(NotificationsFactory.notificationDetailsRoute, arguments: notificationId);
-    };
-  }
+  void _bind() {}
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
-      value: widget.viewModel,
-      child: Consumer<NotificationsProtocol>(
+      value: viewModel,
+      child: Consumer<NotificationsViewModel>(
         builder: (context, viewModel, child) {
           return DefaultNewScaffold(
             title: 'Notificações',
             body: RefreshIndicator(
               onRefresh: viewModel.onPageRefresh,
               child: AnimatedBuilder(
-                animation: widget.viewModel.loadingNotifier,
+                animation: viewModel.loadingNotifier,
                 builder: (_, __) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
@@ -103,7 +94,7 @@ class _NotificationsViewState extends State<NotificationsView> with WidgetsBindi
                                     title: notification.title,
                                     createdAt: notification.createdAt,
                                     description: notification.description,
-                                    onTap: () => widget.viewModel.onTapNotification?.call(notificationId: notification.id),
+                                    onTap: () async => await Navigator.of(context).pushNamed(NotificationsFactory.notificationDetailsRoute, arguments: notification.id),
                                     isSelected: notification.isSelected,
                                     onCheckboxChanged: (value) => viewModel.toggleSelection(index),
                                     isRead: notification.read,

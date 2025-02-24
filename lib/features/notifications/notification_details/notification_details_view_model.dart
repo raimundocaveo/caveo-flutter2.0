@@ -1,17 +1,16 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../shared/utils/loading_notifier.dart';
 import '../models/notification.dart' as notification_item;
 import '../use_cases/get_notification_by_id_use_case.dart';
 import '../use_cases/read_notification_by_id_use_case.dart';
-import 'notification_details_view.dart';
 
-class NotificationDetailsViewModel extends NotificationDetailsProtocol {
+class NotificationDetailsViewModel extends ChangeNotifier {
   final GetNotificationByIdUseCase getNotificationByIdUseCase;
   final ReadNotificationByIdUseCase readNotificationByIdUseCase;
 
-  @override
   final LoadingNotifier loadingNotifier = LoadingNotifier();
 
   NotificationDetailsViewModel({
@@ -21,13 +20,10 @@ class NotificationDetailsViewModel extends NotificationDetailsProtocol {
 
   notification_item.Notification? _notification;
 
-  @override
   notification_item.Notification? get notification => _notification;
 
-  @override
   bool get isLoading => loadingNotifier.getLoadingState('page_loader');
 
-  @override
   Future<void> fetchNotification(String notificationId) async {
     loadingNotifier.setLoadingState('page_loader', true);
 
