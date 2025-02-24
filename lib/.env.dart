@@ -1,4 +1,4 @@
-const BASE_API_URL_STAGING = 'https://caveo-api-prod.dev.caveo.com.br';
+const BASE_API_URL_STAGING = 'http://localhost:3010';
 
 const BASE_API_URL_PRODUCTION = 'https://api.caveo.jera.com.br';
 
@@ -20,11 +20,11 @@ const API_KEY_DEVICE_SCAN_STAGING = '46e0cdba-1b34-4821-966a-0b022a24cabb';
 
 const API_KEY_DEVICE_SCAN_PRODUCTION = '3fc70265-bf4f-43b8-86c8-1bf1f5baec5e';
 
-const BASE_API_COMMUNICATION_SERVICE_STAGING = 'https://api.dev.caveo.com.br/communication-service';
+const BASE_API_COMMUNICATION_SERVICE_STAGING = 'http://localhost:3002';
 
 const BASE_API_COMMUNICATION_SERVICE_PRODUCTION = 'https://api.caveo.com.br/communication-service';
 
-const BASE_API_PAINEL_ADMIN_API_STAGING = 'https://api.dev.caveo.com.br/painel-admin-api/api';
+const BASE_API_PAINEL_ADMIN_API_STAGING = 'http://localhost:3001/api';
 
 const BASE_API_PAINEL_ADMIN_API_PRODUCTION = 'https://api.caveo.com.br/painel-admin-api/api';
 

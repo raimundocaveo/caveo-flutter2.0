@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../support/utils/constants.dart';
@@ -8,6 +9,7 @@ import 'bank_data_view.dart';
 abstract class BankDataProtocol extends BankDataViewModelProtocol {
   Future<void> loadContent();
   Function(String error)? onFailureGetBankData;
+  Function(String text)? onCopyToClipboard;
 }
 
 class BankDataViewController extends StatefulWidget {
@@ -40,6 +42,18 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
         title: 'Erro ao carregar dados bancários',
         iconPath: Constants.icRedClosePath,
         message: error,
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350
+      );
+    };
+
+    widget.viewModel.onCopyToClipboard = (text) {
+      Clipboard.setData(ClipboardData(text: text));
+      showDefaultBottomSheet(
+        title: 'Dados copiados',
+        iconPath: Constants.icCheckPagePath,
+        message: 'Os dados foram copiados para a área de transferência',
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
         height: 350
