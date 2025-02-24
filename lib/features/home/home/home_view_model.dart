@@ -29,6 +29,7 @@ import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
+import '../../notifications/use_cases/get_notifications_count_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../../taxes/models/overdue_taxes.dart';
@@ -46,6 +47,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   num _balance = 0;
   num _totalIssuedInvoices = 0;
+
+  num _totalNotificationsUnread = 0;
+
+  @override
+  num get totalNotificationsUnread => _totalNotificationsUnread;
 
   bool _userHasBankingAccount = false;
 
@@ -73,6 +79,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   final GetUserProfileUseCase getProfileUseCase;
   final GetMontlyInvoicesDatayUseCase getMontlyInvoicesDatayUseCase;
   final GetPixKeyUseCase getPixKeyUseCase;
+  final GetNotificationsCountUseCaseProtocol getNotificationsCountUseCase;
 
   HomeViewModel({
     required this.l10n,
@@ -88,6 +95,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     required this.getBankAccountUseCase,
     required this.getMontlyInvoicesDatayUseCase,
     required this.getPixKeyUseCase,
+    required this.getNotificationsCountUseCase,
   }) {
     _currentSectionBillingChart = userHasBankingAccount ? 0 : 1;
   }
@@ -181,6 +189,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       await startPollingForAccountStatus();
 
       await startPollingForChartData();
+
+      await getNotificationsCount();
     } on DioException catch (e) {
       debugPrint('Error: $e');
       final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
@@ -202,11 +212,12 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       await startPollingForAccountStatus();
 
       await startPollingForChartData();
-    } on DioException catch (e) {
-      debugPrint('Error: $e');
+
+      await getNotificationsCount();
+    } on DioException catch (e, stackTrace) {
       final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar o status da conta';
-      await Sentry.captureException(message);
-      debugPrint('Error: $message');
+      debugPrint('Error while loading content: $message');
+      await Sentry.captureException(message, stackTrace: stackTrace);
     } finally {
       _changeChartLoading(false);
     }
@@ -429,6 +440,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   @override
+  void didTapNotifactions() {
+    onTapNotifications?.call();
+  }
+
+  @override
   bool verifyNextNps() {
     final nps = _profile?.nps;
     final userId = _profile?.userId?.toInteger();
@@ -601,9 +617,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
-      final errorMessage = e.response?.data['message'];
-
-      await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   } 
 
@@ -685,6 +699,12 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     final response = await getPixKeyUseCase.execute();
     _hasPixKey = response.key.isNotNull();
     _pixKey = response.key ?? '';
+    notifyListeners();
+  }
+
+  Future<void> getNotificationsCount() async {
+    final count = await getNotificationsCountUseCase.execute();
+    _totalNotificationsUnread = count;
     notifyListeners();
   }
 }

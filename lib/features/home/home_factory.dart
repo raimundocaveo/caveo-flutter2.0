@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/billing_chart_routes.dart';
+import '../../api/routes/notification_routes.dart';
 import '../../api/routes/payment_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../support/remote_config/remote_config_provider.dart';
@@ -16,6 +17,7 @@ import '../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
+import '../notifications/use_cases/get_notifications_count_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import '../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'home/home_view_controller.dart';
@@ -27,6 +29,7 @@ class HomeFactory {
   static StatefulWidget home() {
     final routes = ProfileRoutes();
     final bankingRoutes = BankingRoutes();
+    final notificationRoutes = NotificationRoutes();
     final paymentRoutes = PaymentRoutes();
     final l10n = Localize.instance.l10n;
     final pageController = PageController();
@@ -47,6 +50,7 @@ class HomeFactory {
     final getBankAccountUseCase = GetBankAccountUseCase(routes: bankingRoutes);
     final getMontlyInvoicesDatayUseCase = GetMontlyInvoicesDatayUseCase(routes: bankingRoutes);
     final getPixKeyUseCase = GetPixKeyUseCase(routes: bankingRoutes);
+    final getNotificationsCountUseCase = GetNotificationsCountUseCase(routes: notificationRoutes);
 
     final viewModel = HomeViewModel(
       l10n: l10n,
@@ -62,6 +66,7 @@ class HomeFactory {
       getBankAccountUseCase: getBankAccountUseCase,
       getMontlyInvoicesDatayUseCase: getMontlyInvoicesDatayUseCase,
       getPixKeyUseCase: getPixKeyUseCase,
+      getNotificationsCountUseCase: getNotificationsCountUseCase
     );
 
     return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);

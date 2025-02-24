@@ -21,6 +21,7 @@ import '../../menu/menu_factory.dart';
 import '../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../month_closure/month_closure_factory.dart';
 import '../../monthly_report/monthly_report_factory.dart';
+import '../../notifications/notifications_factory.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../nps/nps_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
@@ -57,6 +58,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? showSubscriptionModal;
 
   void Function()? onTapBankAccountOpening;
+
+  void Function()? onTapNotifications;
 
   Future<void> loadContent();
   Future<void> loadInitialContent();
@@ -333,6 +336,10 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
         onTapCancelButton: Navigator.of(context).pop,
         height: 370
       );
+    };
+
+    widget.viewModel.onTapNotifications = () {
+      Navigator.pushNamed(context, NotificationsFactory.notificationsListRoute);
     };
   }
 

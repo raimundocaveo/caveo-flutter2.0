@@ -1,3 +1,4 @@
+import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -25,6 +26,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   bool get isVisibleMoney;
   bool get isLoadingChart;
   bool get hasDigitalBank;
+  num get totalNotificationsUnread;
   int? get counterTaxes;
   double get cadastralStatus;
   BusinessProfile get businessProfile;
@@ -48,6 +50,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   void didTapMonthlyReport();
   void didTapBankStatement();
   void onChartChange(int page);
+  void didTapNotifactions();
 }
 
 class HomeView extends StatelessWidget {
@@ -88,17 +91,37 @@ class HomeView extends StatelessWidget {
                               avatarLink: viewModel.avatarLink,
                               title: l10n.defaultHelloLabel(viewModel.username),
                             ),
-                            IconButton(
-                              padding: EdgeInsets.zero,
-                              onPressed: viewModel.didTapSecretMoney,
-                              icon: SvgPicture.asset(
-                                height: 16,
-                                Constants.icOpenEyePath,
-                                color: viewModel.isVisibleMoney
-                                    ? ApplicationColors.green
-                                    : ApplicationColors.white,
-                              ),
-                            ),
+                            Row(
+                              children: [
+                                IconButton(
+                                  padding: EdgeInsets.zero,
+                                  onPressed: viewModel.didTapSecretMoney,
+                                  icon: SvgPicture.asset(
+                                    height: 16,
+                                    Constants.icOpenEyePath,
+                                  ),
+                                ),
+                                badges.Badge(
+                                  showBadge: viewModel.totalNotificationsUnread > 0,
+                                  position: badges.BadgePosition.topEnd(top: 2, end: 6),
+                                  badgeContent: Text(
+                                    viewModel.totalNotificationsUnread.toString(),
+                                    style: const TextStyle(
+                                      color: ApplicationColors.white,
+                                      fontSize: 10,
+                                    ),
+                                  ),
+                                  child: IconButton(
+                                    padding: EdgeInsets.zero,
+                                    onPressed: viewModel.didTapNotifactions,
+                                    icon: SvgPicture.asset(
+                                      height: 20,
+                                      Constants.icBellPath,
+                                    ),
+                                  ),
+                                )
+                              ],
+                            )
                           ],
                         ),
                       ),

@@ -17,6 +17,7 @@ import '../../features/menu/registration_steps/registration_steps_view_controlle
 import '../../features/menu/signature/signature_view_controller.dart';
 import '../../features/month_closure/month_closure_factory.dart';
 import '../../features/monthly_report/monthly_report_factory.dart';
+import '../../features/notifications/notifications_factory.dart';
 import '../../features/nps/model/nps_arguments.dart';
 import '../../features/nps/nps_factory.dart';
 import '../../features/onboarding/models/finished_form_arguments.dart';
@@ -408,7 +409,13 @@ class MobileRouter {
       final documentNumber = args['documentNumber'] as String;
 
       return BankingFactory.pixKeyRegistration(pixKey, documentNumber);
-    }
+    },
+    NotificationsFactory.notificationsListRoute: (_) => NotificationsFactory.notificationsList(),
+    NotificationsFactory.notificationDetailsRoute: (context) {
+      final notificationId = ModalRoute.of(context)?.settings.arguments as String;
+
+      return NotificationsFactory.notificationDetails(notificationId);
+    },
   };
 
   static void redirectToAuthentication() {
