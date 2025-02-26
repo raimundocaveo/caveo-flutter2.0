@@ -640,16 +640,12 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
       _totalIssuedInvoices = montlyTotal;
 
-      _totalBarChart = 0;
-
       final date = DateTime.now();
 
       barChartUseCase.execute(
         starDate: DateTime(date.year).yyyyMMdd(),
         endDate: date.yyyyMMdd(),
         success: (listTotalBilling) {
-          _totalBarChart = 0;
-
           _barChartData = listTotalBilling.map(
             (amount) {
               _totalBarChart += amount.amount;
