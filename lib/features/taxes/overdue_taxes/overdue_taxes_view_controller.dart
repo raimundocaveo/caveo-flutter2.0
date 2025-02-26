@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../../shared/components/toast.dart';
+import '../../../shared/services/auth_service.dart';
+import '../../../shared/utils/launch_url.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/utils/constants.dart';
@@ -54,10 +58,10 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
-        title: 'Seu Impostos Foram\nRecalculados!',
+        title: l10n.alertTaxesRecalculatedTitle,
         iconPath: Constants.icRecalculatedTax,
-        message: 'Seus impostos foram recalculados e estão disponíveis para pagamento novamente\n\nAtenção: Os impostos recalculados tem a data de vencimento no mesmo dia da solicitação.',
-        confirmButtonLabel: l10n.okLabel,
+        message: l10n.alertTaxesRecalculatedMessage,
+        confirmButtonLabel: l10n.viewRecalculatedTaxes,
         onTapConfirmButton: _confirmAlert,
         height: 450,
         buttonFontSize: 16,
@@ -68,17 +72,29 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
       );
     };
 
-    widget.viewModel.onFailureRecalculateTaxes = (error) {
+    widget.viewModel.onFailureRecalculateTaxes = (error) async {
       final l10n = Localize.instance.l10n;
+      final suporte = Provider.of<AuthService>(context, listen: false);
+      final whatsappUrl = await suporte.whatsAppNumber();
 
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
-        title: l10n.alertTryAgainLaterTitle,
+        title: l10n.taxesRecalculatedErrorTitle,
         iconPath: Constants.icRedClosePath,
-        message: error,
-        cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        message: l10n.taxesRecalculatedErrorMessage,
+        confirmButtonLabel: l10n.taxesRecalculatedErrorButton,
+        onTapConfirmButton: () async {
+          Navigator.of(context).pop();
+          try {
+            await LaunchUrl.launchInBrowser(whatsappUrl);
+          } catch (e) {
+            debugPrint('Error launching whatsapp url: $error');
+            ScaffoldMessenger.of(context).showSnackBar(
+                ToastAlerts.failureMessage(
+                    message: 'Erro ao obter link do whatsapp: $error'));
+          }
+        },
       );
     };
   }

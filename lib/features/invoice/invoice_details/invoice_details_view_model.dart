@@ -23,6 +23,7 @@ import '../use_cases/create_invoice_use_case.dart';
 import '../use_cases/delete_invoice_use_case.dart';
 import '../use_cases/get_invoices_use_case.dart';
 import '../use_cases/get_provisioned_invoice_use_case.dart';
+import '../use_cases/post_resendemail_use_case.dart';
 import 'invoice_details_view_controller.dart';
 
 class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
@@ -31,7 +32,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   bool _isDuplicate = false;
   String _totalProvisionedTribute = 'R\$ 0,00';
 
-  final Invoice invoice;  
+  final Invoice invoice;
   final Localization l10n;
   final ScrollController _scrollController;
   final RemoteConfigProviderProtocol remoteConfig;
@@ -40,7 +41,9 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   final ProfileUseCaseProtocol profileUseCase;
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
   final GetInvoicesUseCaseProtocol invoicesUseCase;
-  final GetProvisionedInvoiceTributesUseCaseProtocol getProvisionedInvoiceTributesUseCase;
+  final GetProvisionedInvoiceTributesUseCaseProtocol
+      getProvisionedInvoiceTributesUseCase;
+  final ResendEmailUseCaseProtocol resendEmailUseCase;
 
   InvoiceDetailsViewModel({
     required scrollController,
@@ -53,6 +56,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     required this.validateDigitalCertificateUseCase,
     required this.invoicesUseCase,
     required this.getProvisionedInvoiceTributesUseCase,
+    required this.resendEmailUseCase,
   }) : _scrollController = scrollController;
 
   @override
@@ -77,7 +81,8 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   bool get isBillingStatus => invoice.status == InvoiceStatus.billed;
 
   @override
-  bool get isSolicitationStatus => invoice.status == InvoiceStatus.billingRequested;
+  bool get isSolicitationStatus =>
+      invoice.status == InvoiceStatus.billingRequested;
 
   @override
   bool get isNotBillingStatus => invoice.status == InvoiceStatus.notBilled;
@@ -90,21 +95,23 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     return false;
   }
 
-  @override 
+  @override
   bool get cancelInvoiceVisible {
-    final firebaseRemoteConfig = remoteConfig.getBoolean(RemoteConfigValues.cancelInvoice.valueKey);
+    final firebaseRemoteConfig =
+        remoteConfig.getBoolean(RemoteConfigValues.cancelInvoice.valueKey);
 
     final invoiceIssueDate = invoice.issueDate?.toDate();
 
     final now = DateTime.now();
 
-    final isInvoiceFromCurrentMonth = invoiceIssueDate?.month == now.month && invoiceIssueDate?.year == now.year;
+    final isInvoiceFromCurrentMonth = invoiceIssueDate?.month == now.month &&
+        invoiceIssueDate?.year == now.year;
 
     if (invoiceIssueDate.isNull() || !isInvoiceFromCurrentMonth) {
       return false;
     }
 
-   return firebaseRemoteConfig;
+    return firebaseRemoteConfig;
   }
 
   @override
@@ -126,7 +133,10 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   String get billingDate {
     final billingDate = invoice.expectedDate ?? '';
 
-    return billingDate.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
+    return billingDate
+            .toDate()
+            ?.toFormattedString(DateFormatType.shortDisplay) ??
+        '';
   }
 
   @override
@@ -140,13 +150,20 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   String get issueDate {
     final issueData = invoice.issueDate ?? '';
 
-    return issueData.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
+    return issueData.toDate()?.toFormattedString(DateFormatType.shortDisplay) ??
+        '';
   }
 
   @override
   String get submitInvoice {
-    final issueDate = invoice.issueDate?.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
-    final billingDate = invoice.expectedDate?.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '';
+    final issueDate = invoice.issueDate
+            ?.toDate()
+            ?.toFormattedString(DateFormatType.shortDisplay) ??
+        '';
+    final billingDate = invoice.expectedDate
+            ?.toDate()
+            ?.toFormattedString(DateFormatType.shortDisplay) ??
+        '';
 
     if (issueDate == billingDate) return l10n.invoiceDetailsBillInputTitle;
 
@@ -211,7 +228,41 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapResendInvoice() {
-    //TODO : Implementar o reenvio de fatura
+    resendEmail();
+  }
+
+  @override
+  void resendEmail() {
+    final pdfFile = invoice.pdfFile;
+    final xmlFile = invoice.xmlFile;
+
+    final isEmptyPDFFile = pdfFile == null || pdfFile.isEmpty;
+    final isEmptyXMLFile = xmlFile == null || xmlFile.isEmpty;
+
+    final hasntFiles = isEmptyPDFFile || isEmptyXMLFile;
+
+    if (hasntFiles) {
+      onFailureDownloadDocument?.call();
+      return;
+    }
+
+    final id = invoice.id;
+    final invalidId = id == null || id <= 0;
+
+    if (invalidId) {
+      onFailureResendEmail?.call('Invalid invoice ID');
+      return;
+    }
+
+    resendEmailUseCase.execute(
+      id: id,
+      success: () {
+        onSuccessResendEmail?.call();
+      },
+      failure: (error) {
+        onFailureResendEmail?.call(error.description);
+      },
+    );
   }
 
   @override
@@ -228,8 +279,10 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   void didTapDuplicateInvoice() {
     profileUseCase.execute(
       success: (profile) {
-        final digitalCertificateDeadline = profile.enterprises?.first.digitalCertificateDeadline;
-        final digitalCertificateStatus = validateDigitalCertificateUseCase.getDigitalCertificateStatus(digitalCertificateDeadline);
+        final digitalCertificateDeadline =
+            profile.enterprises?.first.digitalCertificateDeadline;
+        final digitalCertificateStatus = validateDigitalCertificateUseCase
+            .getDigitalCertificateStatus(digitalCertificateDeadline);
 
         if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
           return onDigitalCertificateExpired?.call();
@@ -252,13 +305,13 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   }
 
   @override
-  void createInvoice() {
+  Future<void> createInvoice() async {
     _changeLoadingButton(true);
     createInvoiceUseCase.execute(
       invoice: invoice,
       success: (invoice) {
         _changeLoadingButton(false);
-        
+
         EventTrigger.triggerEvent(event: Event.solicitou_nota_fiscal);
 
         getProvisionedInvoiceTribute();
@@ -269,14 +322,14 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     );
   }
 
-
   @override
   void deleteInvoice() {
     deleteInvoiceUseCase.execute(
       id: invoice.id ?? -1,
       success: () {
         onSuccessCancelInvoice?.call();
-        EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
+        EventTrigger.triggerEvent(
+            event: Event.cancelou_solicitacao_nota_fiscal);
       },
       failure: (error) {
         onFailureCancelInvoice?.call(error.description);
@@ -327,12 +380,13 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
         _totalProvisionedTribute = totalTribute.toMoney();
 
         notifyListeners();
-            
+
         onSuccessCreateInvoice?.call();
 
-        final isDigitalCertificateFeatureEnabled = getProvisionedInvoiceTributesUseCase.enabled();
+        final isDigitalCertificateFeatureEnabled =
+            getProvisionedInvoiceTributesUseCase.enabled();
 
-        if(!isDigitalCertificateFeatureEnabled) {
+        if (!isDigitalCertificateFeatureEnabled) {
           return;
         }
 
@@ -363,7 +417,10 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
       return ExpandedItem(
         title: service.observacoes ?? '',
-        subtitle: serviceDate.toDate()?.toFormattedString(DateFormatType.shortDisplay) ?? '',
+        subtitle: serviceDate
+                .toDate()
+                ?.toFormattedString(DateFormatType.shortDisplay) ??
+            '',
       );
     }).toList();
   }

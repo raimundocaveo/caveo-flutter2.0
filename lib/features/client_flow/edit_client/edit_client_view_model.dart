@@ -175,7 +175,7 @@ class EditClientViewModel extends EditClientProtocol {
     final phoneNumber = _phoneNumber;
 
     if (phoneNumber.isEmpty) return l10n.informNumberInputError;
-    if (phoneNumber.length < 11) return l10n.informValidNumberInputError;
+    if (phoneNumber.length < 10) return l10n.informValidNumberInputError;
   }
 
   void _validateForm() {

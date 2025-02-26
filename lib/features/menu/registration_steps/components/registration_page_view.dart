@@ -49,6 +49,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
+    final textScale = MediaQuery.of(context).textScaleFactor;
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -113,11 +114,13 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                       Padding(
                         padding: const EdgeInsets.only(top: 32),
                         child: RoundedButton(
-                          label: l10n.registrationStepsSeeDocumentsWalletInputTitle,
+                          label: l10n
+                              .registrationStepsSeeDocumentsWalletInputTitle,
                           flatColor: AppColors.white15,
                           flatTextColor: AppColors.white,
                           onPressed: widget.onTapMyWallet,
                           leftIcon: const Icon(Icons.article_outlined),
+                          height: textScale > 1 ? textScale * 32 : 60,
                         ),
                       ),
                       Visibility(
@@ -125,9 +128,9 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                         child: Padding(
                           padding: const EdgeInsets.only(top: 20),
                           child: RoundedButton(
-                            label: widget.stepFourCustomButtonLabel,
-                            onPressed: widget.onTapStepFourCustomButton,
-                          ),
+                              label: widget.stepFourCustomButtonLabel,
+                              onPressed: widget.onTapStepFourCustomButton,
+                              height: textScale > 1 ? textScale * 32 : 60),
                         ),
                       ),
                     ],
@@ -137,7 +140,8 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
             ],
           ),
           const SizedBox(height: 32),
-          if (widget.step.subSteps case final List<StepRegistration> substeps) ...[
+          if (widget.step.subSteps
+              case final List<StepRegistration> substeps) ...[
             RegistrationStepsSummary(
               steps: substeps,
               title: l10n.registrationStepsToFinishLabel,

@@ -38,6 +38,7 @@ import 'service_listing/service_listing_view_model.dart';
 import 'use_cases/create_invoice_use_case.dart';
 import 'use_cases/delete_invoice_use_case.dart';
 import 'use_cases/get_city_by_state_use_case.dart';
+import 'use_cases/get_city_id_use_case.dart';
 import 'use_cases/get_invoices_by_month_use_case.dart';
 import 'use_cases/get_invoices_use_case.dart';
 import 'use_cases/get_provisioned_invoice_use_case.dart';
@@ -45,6 +46,7 @@ import 'use_cases/get_recent_invoices_use_case.dart';
 import 'use_cases/get_services_use_case.dart';
 import 'use_cases/get_state_use_case.dart';
 import 'use_cases/get_states_use_case.dart';
+import 'use_cases/post_resendemail_use_case.dart';
 
 class InvoiceFactory {
   static const String invoiceListRoute = '/invoice_list';
@@ -57,8 +59,10 @@ class InvoiceFactory {
   static const String invoiceAddressRoute = '/invoice_address';
   static const String invoiceAddressSearchRoute = '/invoice_address_search';
 
-  static StatefulWidget selectBillingDate({required EditableFormArgument<Invoice> argumentsInvoiceDate}) {
-    final viewModel = InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
+  static StatefulWidget selectBillingDate(
+      {required EditableFormArgument<Invoice> argumentsInvoiceDate}) {
+    final viewModel =
+        InvoiceDateViewModel(argumentsInvoiceDate: argumentsInvoiceDate);
 
     return InvoiceDateViewController(viewModel: viewModel);
   }
@@ -70,9 +74,11 @@ class InvoiceFactory {
     final profileUseCase = ProfileUseCase(routes: profileRoutes);
     final getInvoicesUseCase = GetInvoicesByMonthUseCase(routes: invoiceRoutes);
     final stopBillingUseCase = StopBillingUserUseCase(routes: enterpriseRoutes);
-    final getRecentInvoicesUseCase = GetRecentInvoicesUseCase(routes: invoiceRoutes);
+    final getRecentInvoicesUseCase =
+        GetRecentInvoicesUseCase(routes: invoiceRoutes);
     final remoteConfig = RemoteConfigProvider.instance;
-    final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase(remoteConfig);
+    final validateDigitalCertificateUseCase =
+        ValidateDigitalCertificateUseCase(remoteConfig);
 
     final viewModel = InvoiceListViewModel(
       invoiceByMonthUseCase: getInvoicesUseCase,
@@ -90,13 +96,15 @@ class InvoiceFactory {
   static StatefulWidget serviceListing({required Invoice invoice}) {
     final servicesRoutes = ServicesRoutes();
     final getServicesUseCase = GetServicesUseCase(routes: servicesRoutes);
-    final viewModel = ServiceListingViewModel(invoice: invoice, getServicesUseCase: getServicesUseCase);
+    final viewModel = ServiceListingViewModel(
+        invoice: invoice, getServicesUseCase: getServicesUseCase);
 
-    return ServiceListingViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return ServiceListingViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget invoiceAmount({required EditableFormArgument<Invoice> arguments}) {
-
+  static StatefulWidget invoiceAmount(
+      {required EditableFormArgument<Invoice> arguments}) {
     final clientRoutes = ClientRoutes();
 
     final updateClientUseCase = UpdateClientUseCase(routes: clientRoutes);
@@ -107,7 +115,8 @@ class InvoiceFactory {
       updateClientUseCase: updateClientUseCase,
     );
 
-    return InvoiceAmountViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return InvoiceAmountViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
   static StatefulWidget monthlyInvoices({required DateRange dateRange}) {
@@ -137,10 +146,12 @@ class InvoiceFactory {
       updateClientUseCase: updateClientUseCase,
     );
 
-    return InvoiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return InvoiceDescriptionViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
-  static StatefulWidget invoiceDescriptionEdit({required EditableFormArgument<Invoice> arguments}) {
+  static StatefulWidget invoiceDescriptionEdit(
+      {required EditableFormArgument<Invoice> arguments}) {
     final clientRoutes = ClientRoutes();
     final l10n = Localize.instance.l10n;
 
@@ -152,7 +163,8 @@ class InvoiceFactory {
       updateClientUseCase: updateClientUseCase,
     );
 
-    return InvoiceDescriptionViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return InvoiceDescriptionViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
   static StatefulWidget invoiceDetails({required Invoice invoice}) {
@@ -164,52 +176,60 @@ class InvoiceFactory {
     final remoteConfig = RemoteConfigProvider.instance;
     final createInvoiceUseCase = CreateInvoiceUseCase(routes: invoiceRoutes);
     final deleteInvoiceUseCase = DeleteInvoiceUseCase(routes: invoiceRoutes);
-    final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase(remoteConfig);
+    final validateDigitalCertificateUseCase =
+        ValidateDigitalCertificateUseCase(remoteConfig);
     final invoicesUseCase = GetInvoicesUseCase(routes: invoiceRoutes);
-    
-    final getProvisionedInvoiceTributesUseCase = GetProvisionedInvoiceTributesUseCase(
+
+    final getProvisionedInvoiceTributesUseCase =
+        GetProvisionedInvoiceTributesUseCase(
       routes: invoiceRoutes,
       remoteConfig: remoteConfig,
     );
 
-    
     final viewModel = InvoiceDetailsViewModel(
-      l10n: l10n,
-      invoice: invoice,
-      remoteConfig: remoteConfig,
-      scrollController: scrollController,
-      deleteInvoiceUseCase: deleteInvoiceUseCase,
-      createInvoiceUseCase: createInvoiceUseCase,
-      profileUseCase: profileUseCase,
-      validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
-      invoicesUseCase: invoicesUseCase,
-      getProvisionedInvoiceTributesUseCase: getProvisionedInvoiceTributesUseCase,
-    );
+        l10n: l10n,
+        invoice: invoice,
+        remoteConfig: remoteConfig,
+        scrollController: scrollController,
+        deleteInvoiceUseCase: deleteInvoiceUseCase,
+        createInvoiceUseCase: createInvoiceUseCase,
+        profileUseCase: profileUseCase,
+        validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
+        invoicesUseCase: invoicesUseCase,
+        getProvisionedInvoiceTributesUseCase:
+            getProvisionedInvoiceTributesUseCase,
+        resendEmailUseCase: ResendEmailUseCase(routes: invoiceRoutes));
 
-    return InvoiceDetailsViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return InvoiceDetailsViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
   static StatefulWidget invoiceAddress({required Invoice invoice}) {
     final l10n = Localize.instance.l10n;
     final queryToolsRoutes = QueryToolsRoutes();
     final getStateUseCase = GetStateUseCase(routes: queryToolsRoutes);
-    final getCityByStateUseCase = GetCityByStateUseCase(routes: queryToolsRoutes);
+    final getCityByStateUseCase =
+        GetCityByStateUseCase(routes: queryToolsRoutes);
+    final getCityByIdUseCase = GetCityByIdUseCase(routes: queryToolsRoutes);
 
     final viewModel = InvoiceAddressViewModel(
       l10n: l10n,
       invoice: invoice,
       getStateUseCase: getStateUseCase,
       getCityByStateUseCase: getCityByStateUseCase,
+      getCityByIdUseCase: getCityByIdUseCase,
     );
 
-    return InvoiceAddressViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return InvoiceAddressViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 
   static StatefulWidget invoiceAddressSearch({required Invoice invoice}) {
     final l10n = Localize.instance.l10n;
     final queryToolsRoutes = QueryToolsRoutes();
     final getStatesUseCase = GetStatesUseCase(routes: queryToolsRoutes);
-    final getCityByStateUseCase = GetCityByStateUseCase(routes: queryToolsRoutes);
+    final getCityByStateUseCase =
+        GetCityByStateUseCase(routes: queryToolsRoutes);
 
     final viewModel = InvoiceAddressSearchViewModel(
       l10n: l10n,
@@ -218,6 +238,7 @@ class InvoiceFactory {
       getCityByStateUseCase: getCityByStateUseCase,
     );
 
-    return InvoiceAddressSearchViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return InvoiceAddressSearchViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

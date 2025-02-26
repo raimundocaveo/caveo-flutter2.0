@@ -1,6 +1,6 @@
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
+import 'package:sentry/sentry.dart';
 
 import 'remote_config_values.dart';
 
@@ -27,8 +27,8 @@ class RemoteConfigProvider extends RemoteConfigProviderProtocol {
         minimumFetchInterval: const Duration(minutes: kDebugMode ? 1 : 120),
       ));
       await _remoteConfig.fetchAndActivate();
-    } on Exception catch (exception, stack) {
-      await FirebaseCrashlytics.instance.recordError(exception, stack);
+    } on Exception catch (exception, stackTrace) {
+      await Sentry.captureException(exception, stackTrace: stackTrace);
     }
   }
 

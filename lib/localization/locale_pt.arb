@@ -583,6 +583,7 @@
   "invoiceStatusBillingRequestedLabel": "Emissão solicitada",
   "invoiceStatusCancellationRequestedLabel": "Cancelamento solicitado",
   "invoiceStatusCanceledLabel": "Cancelado",
+  "invoiceResendEmail": "Email reenviado com sucesso",
   "invoiceStatusErrorLabel": "Erro",
   "invoiceStatusWaitingLabel": "Aguardando Prefeitura",
   "invoiceStatusCanceledOperationLabel": "Cancelamento realizado pelo usuário",
@@ -740,9 +741,16 @@
   
   "concurrentFirstInvoiceIssueTitle": "Sua Nota Fiscal foi \nsolicitada! 🎉",
 
-  "alertTaxesRecalculatedTitle": "Impostos Recalculados",
-  "alertTaxesRecalculatedMessage": "Muito bem! Seus impostos foram recalculados e já estão prontos para pagamento novamente",
+  "alertTaxesRecalculatedTitle": "Seus tributos foram recalculados com sucesso!",
+  "alertTaxesRecalculatedMessage": "Muito bem! Seus impostos foram recalculados e já estão prontos para pagamento novamente.",
   "okLabel": "Ok ;)",
+  "viewRecalculatedTaxes":"Ver tributos",
+  "confirmTaxesRecalculationTitle":"Você tem certeza que deseja recalcular os seus tributos?",
+  "confirmTaxesRecalculationMessage":"Essa ação não pode ser desfeita e, se você já tiver pago uma dessas guias, uma cobrança em duplicidade poderá ser gerada.",
+  "confirmTaxesRecalculationButton":"Sim, recalcular tributos",
+  "taxesRecalculatedErrorTitle":"Não foi possível recalcular os seus tributos!",
+  "taxesRecalculatedErrorMessage":"Por favor, entre em contato com o nosso time de atendimento.",
+  "taxesRecalculatedErrorButton":"Ir para WhatsApp",
 
   "forbiddenToChangeAddressMessage": "Não é possível alterar o local do serviço no seu município devido às regras da prefeitura. \n\n Se precisar informar um endereço diferente, inclua-o na descrição da Nota Fiscal.",
   "expiredTaxesLabel": "Tributos Vencidos"

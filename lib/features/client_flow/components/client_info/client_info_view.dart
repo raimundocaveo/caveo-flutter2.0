@@ -5,8 +5,8 @@ import '../../../../support/components/default_text_area.dart';
 import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/localize.dart';
-import '../../../../support/utils/mask_formatters.dart';
 import '../../../profile/components/text_field_visible.dart';
+import '../../../../shared/utils/phone_number_mask.dart';
 
 abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   String get showName;
@@ -31,7 +31,8 @@ abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   String get documentNumber;
 }
 
-class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends StatelessWidget {
+class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   final String? emailErrorText;
@@ -135,7 +136,7 @@ class ClientInfoView<ViewModel extends ClientInfoViewModelProtocol> extends Stat
           initialTextValue: viewModel.phoneNumber,
           errorText: phoneNumberErrorText,
           keyboardType: TextInputType.number,
-          formatter: [MaskFormatters.phoneNumberMask],
+          formatter: [PhoneNumberMaskTextInputFormatter()],
           isVisibility: viewModel.isEditable,
         ),
         DetailRow(

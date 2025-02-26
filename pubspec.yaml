@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 2.40.3+143
+version: 2.40.4+144
 description: A new Flutter project.
 
 environment:
@@ -85,6 +85,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^2.0.1
   flutter_launcher_icons: ^0.13.1
+  sentry_flutter: ^8.11.0
 
 flutter_launcher_icons:
   android: "ic_launcher"

@@ -5,6 +5,7 @@ import '../../../support/enums/address_mode.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../use_cases/get_city_by_state_use_case.dart';
+import '../use_cases/get_city_id_use_case.dart';
 import '../use_cases/get_state_use_case.dart';
 import 'invoice_address_view_controller.dart';
 
@@ -18,12 +19,14 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
   final Localization l10n;
   final GetStateUseCaseProtocol getStateUseCase;
   final GetCityByStateUseCaseProtocol getCityByStateUseCase;
+  final GetCityByIdUseCaseProtocol getCityByIdUseCase;
 
   InvoiceAddressViewModel({
     required this.invoice,
     required this.l10n,
     required this.getStateUseCase,
     required this.getCityByStateUseCase,
+    required this.getCityByIdUseCase,
   });
 
   @override
@@ -44,7 +47,7 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
   @override
   bool get isForbiddenToChangeInvoiceAddress =>
       _isForbiddenToChangeInvoiceAddress(
-          _city, invoice.enterprise?.documentNumber);
+          invoice.enterprise?.city, invoice.enterprise?.documentNumber);
 
   @override
   void didTapNextStep() {
@@ -58,7 +61,7 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
   @override
   void loadContent() {
     _setLoading(true);
-    _getState();
+    isForbiddenToChangeInvoiceAddress ? _getEnterpriseCity() : _getState();
   }
 
   String get _clientUf => invoice.client?.uf ?? '';
@@ -96,6 +99,22 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
     );
   }
 
+  void _getEnterpriseCity() {
+    getCityByIdUseCase.execute(
+      cityId: invoice.enterprise?.cityId.toString() ?? '',
+      success: (city) {
+        _city = city.name;
+        _state = city.uf;
+        invoice.cityServiceProvisionId = city.id;
+
+        _setLoading(false);
+      },
+      failure: (error) {
+        onFailureInvoiceAddress?.call(invoice);
+      },
+    );
+  }
+
   void _setLoading(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
@@ -119,10 +138,15 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
       'ribeiraopreto',
       'portoalegre',
       'florianopolis',
-      'vitoria',
       'cuiaba',
       'joinville',
-      'juizdefora'
+      'juizdefora',
+      'gravatai',
+      'carapicuiba',
+      'leme',
+      'santabarbaradoeste',
+      'araguaina',
+      'coronelfabriciano'
     ];
 
     const blockedDocumentNumbers = ['23488224000190'];

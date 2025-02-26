@@ -41,6 +41,7 @@ class FormViewModel extends FormProtocol
   double? _progressCount;
   final _companyOpeningProgress = 0.03;
   final _accountTransactionProgress = 0.10;
+  late String _idempotencyKey;
 
   int _position = 0;
 
@@ -93,7 +94,15 @@ class FormViewModel extends FormProtocol
     required this.saveFileUseCase,
     required this.saveFormUseCase,
     required this.signDocumentUseCase,
-  });
+  }) {
+    _idempotencyKey = _generateIdempotencyKey();
+  }
+
+  String _generateIdempotencyKey() {
+    final userId = profile.userId ?? 'unknown';
+    final timestamp = DateTime.now().millisecondsSinceEpoch.toString();
+    return userId + timestamp;
+  }
 
   @override
   String get title => _currentStep.title;
@@ -372,8 +381,13 @@ class FormViewModel extends FormProtocol
   }
 
   void _saveForm() {
+    if (_isDisabledButton) return;
+
     _isDisabledButton = true;
-    saveFormUseCase.execute(form: data.toJson());
+    saveFormUseCase.execute(
+      form: data.toJson(),
+      idempotencyKey: _idempotencyKey,
+    );
   }
 
   void _getAddress() {
