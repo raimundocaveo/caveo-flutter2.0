@@ -15,6 +15,7 @@ import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/push_notification.dart';
 import '../../banking/banking_factory.dart';
+import '../../banking/onboarding_banking/onboarding_banking_factory.dart';
 import '../../extract/extract_factory.dart';
 import '../../invoice/invoice_factory.dart';
 import '../../menu/menu_factory.dart';
@@ -182,7 +183,7 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
     };
 
     widget.viewModel.onTapBankAccountOpening = () {
-      Navigator.pushNamed(context, BankingFactory.accountOpeningRoute);
+      Navigator.pushNamed(context, OnboardingBankingFactory.onboardingBankingRoute);
     };
 
     widget.viewModel.showSubscriptionModal = () {
