@@ -80,8 +80,7 @@ class RoundedButton extends StatelessWidget {
     final textScale = MediaQuery.of(context).textScaleFactor;
 
     return GradientButton(
-      sizeButtonHeight:
-          textScale > 1 ? (height ?? 50) * textScale : (height ?? 50),
+      height: textScale > 1 ? (height ?? 50) * textScale : (height ?? 50),
       disabled: disabled,
       flat: flat,
       flatColor: flatColor,
