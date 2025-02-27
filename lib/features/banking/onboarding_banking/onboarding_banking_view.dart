@@ -67,6 +67,11 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
       case BankAccountStatusEnum.pendingFaceRecognition:
         return AccountPendingUser(viewModel: viewModel);
       case BankAccountStatusEnum.pending:
+      case BankAccountStatusEnum.pendingAccountOpening:
+      case BankAccountStatusEnum.pendingAccountOpeningConfirmation:
+      case BankAccountStatusEnum.pendingOcr:
+      case BankAccountStatusEnum.pendingLegalVerification:
+      case BankAccountStatusEnum.pendingDocuments:
         return AccountPending(viewModel: viewModel);
       case BankAccountStatusEnum.active:
         return AccountActive(viewModel: viewModel);
