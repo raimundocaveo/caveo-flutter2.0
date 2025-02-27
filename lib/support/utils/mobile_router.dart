@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/banking/banking_factory.dart';
-import '../../features/banking/onboarding_banking/onboarding_banking_factory.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
@@ -417,7 +416,9 @@ class MobileRouter {
 
       return NotificationsFactory.notificationDetails(notificationId);
     },
-    OnboardingBankingFactory.onboardingBankingRoute: (_) => OnboardingBankingFactory.onboardingBanking(),
+    BankingFactory.onboardingBankingRoute: (_) => BankingFactory.onboardingBanking(),
+    BankingFactory.accountDetailsRoute: (_) => BankingFactory.accountDetails(),
+    BankingFactory.pixClaimRoute: (_) => BankingFactory.pixClaim(),
   };
 
   static void redirectToAuthentication() {

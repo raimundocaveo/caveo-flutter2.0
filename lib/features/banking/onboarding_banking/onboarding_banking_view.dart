@@ -5,6 +5,10 @@ import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
 import 'onboarding_banking_view_model.dart';
+import 'screens/account_active.dart';
+import 'screens/account_error.dart';
+import 'screens/account_pending.dart';
+import 'screens/account_pending_user.dart';
 
 class OnboardingBankingView extends StatefulWidget {
   const OnboardingBankingView({ super.key });
@@ -27,7 +31,9 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
     super.dispose();
   }
 
-  void _bind() {}
+  Future<void> _bind() async {
+    await viewModel.loadContent();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,39 +42,15 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
       child: Consumer<OnboardingBankingViewModel>(
         builder: (context, viewModel, child) {
           return DefaultNewScaffold(
-            title: 'Abertura de conta',
+            title: 'Abra sua conta',
             body: RefreshIndicator(
-              onRefresh: () async {},
+              onRefresh: viewModel.loadContent,
               child: AnimatedBuilder(
                 animation: viewModel.loadingNotifier,
                 builder: (_, __) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
-                  return Padding(
-                    padding: const EdgeInsets.only(top: 20.0),
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: ListView(
-                            children: [],
-                          ),
-                        ),
-                        SafeArea(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Column(
-                              children: [
-                                SizedBox(
-                                  width: double.infinity,
-                                  child: _renderAction(),
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
+                  return _renderContent();
                 },
               ),
             ),
@@ -78,12 +60,20 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
     );
   }
 
-  Widget _renderAction() {
+  Widget _renderContent() {
     switch (viewModel.bankingAccountStatus) {
-      case BankAccountStatusEnum.notFound:
-        return const SizedBox();
+      case BankAccountStatusEnum.pendingContractSign:
+        return AccountPendingUser(viewModel: viewModel);
+      case BankAccountStatusEnum.pendingFaceRecognition:
+        return AccountPendingUser(viewModel: viewModel);
+      case BankAccountStatusEnum.pending:
+        return AccountPending(viewModel: viewModel);
+      case BankAccountStatusEnum.active:
+        return AccountActive(viewModel: viewModel);
+      case BankAccountStatusEnum.error:
+        return AccountError(viewModel: viewModel);
       default:
         return const SizedBox();
     }
   }
-} 
+}

@@ -3,14 +3,17 @@ import 'package:flutter/widgets.dart';
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
+import 'account_details/account_details_view.dart';
 import 'account_opening/account_opening_view_controller.dart';
 import 'account_opening/account_opening_view_model.dart';
 import 'list_taxes/list_taxes_view_controller.dart';
 import 'list_taxes/list_taxes_view_model.dart';
+import 'onboarding_banking/onboarding_banking_view.dart';
 import 'pay_taxes/pay_taxes_view_controller.dart';
 import 'pay_taxes/pay_taxes_view_model.dart';
 import 'pay_taxes_confirmation/pay_taxes_confirmation_view_controller.dart';
 import 'pay_taxes_confirmation/pay_taxes_confirmation_view_model.dart';
+import 'pix_claim/pix_claim_view.dart';
 import 'pix_key_registration/pix_key_registration_view_controller.dart';
 import 'pix_key_registration/pix_key_registration_view_model.dart';
 import 'statement_details/statement_details_view_controller.dart';
@@ -58,14 +61,15 @@ class BankingFactory {
   static const String taxDetailRoute = '/tax_detail';
   static const String transferRequestKeyRoute = '/transfer-key';
   static const String transferRequestAmountRoute = '/transfer-request-amount';
-  static const String transferRequestConfirmationRoute =
-      '/transfer-request-confirmation';
-  static const String transferRequestResponseRoute =
-      '/transfer-request-response';
+  static const String transferRequestConfirmationRoute = '/transfer-request-confirmation';
+  static const String transferRequestResponseRoute = '/transfer-request-response';
   static const String statementsRoute = '/statements';
   static const String statementDetailsRoute = '/statement-details';
   static const String accountOpeningRoute = '/account-opening';
   static const String pixKeyRegistrationRoute = '/pix-key-registration';
+  static const String onboardingBankingRoute = '/onboarding-banking';
+  static const String accountDetailsRoute = '/account-details';
+  static const String pixClaimRoute = '/pix-claim';
 
   static StatefulWidget taxesList() {
     final routes = BankingRoutes();
@@ -273,5 +277,17 @@ class BankingFactory {
     );
 
     return PixKeyRegistrationViewController(viewModel: viewModel);
+  }
+
+  static StatefulWidget onboardingBanking() {
+    return const OnboardingBankingView();
+  }
+
+  static StatefulWidget accountDetails() {
+    return const AccountDetailsView();
+  }
+
+  static StatefulWidget pixClaim() {
+    return const PixClaimView();
   }
 }
