@@ -105,6 +105,12 @@ class OnboardingBankingViewModel extends ChangeNotifier {
 
   Future<void> confirmFaceRecognition() async {
     debugPrint('User confirmed face recognition');
+
+    _bankingAccountStatus = BankAccountStatusEnum.pending;
+    notifyListeners();
+    
+    await Future.delayed(const Duration(seconds: 5));
+
     _bankingAccountStatus = BankAccountStatusEnum.active;
     notifyListeners();
   }
