@@ -88,4 +88,8 @@ class AppColors {
   static const Color notificationBubble = Color.fromRGBO(238, 238, 238, 1);
 
   static const Color greenLight = Color.fromRGBO(74, 222, 128, 1);
+
+  static const Color checkboxBlue = Color.fromRGBO(96, 165, 250, 1);
+
+  static const Color checkboxContainerBlue = Color.fromRGBO(0, 99, 200, 1);
 }

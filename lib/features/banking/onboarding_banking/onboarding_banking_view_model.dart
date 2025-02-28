@@ -15,9 +15,9 @@ import '../../../api/routes/profile_routes.dart';
 import '../../../qitech_keys.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
-import '../../../support/components/privacy_policy.dart';
+import '../../../support/components/privacy_policy_v2.dart';
 import '../../../support/extensions/general_extensions.dart';
-import '../../../support/utils/localize.dart';
+import '../../../support/utils/constants.dart';
 import '../../home/home_factory.dart';
 import '../banking_factory.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
@@ -85,22 +85,27 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   Future<void> showTermsOfServiceModal(BuildContext context, AsyncCallback onComplete) async {
     return await showModalBottomSheet(
       context: context,
-      enableDrag: false,
+      enableDrag: true,
       isDismissible: true,
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(16),
           topRight: Radius.circular(16),
         ),
       ),
-      builder: (ctx) => PopScope(
+      builder: (context) => PopScope(
         onPopInvoked: (didPop) {
           loadingNotifier.setLoadingState('account_opening_loader', false);
         },
-        child: PrivacyPolicy(
-          icon: Icons.verified_user,
-          title: Localize.instance.l10n.termsOfUsePrivacyPolicyTitle,
-          onComplete: onComplete,
+        child: Wrap(
+          children: [
+            PrivacyPolicyV2(
+              title: 'Termos de uso e\npolíticade privacidade',
+              iconPath: Constants.icTerms,
+              onComplete: onComplete,
+            )
+          ],
         ),
       ),
     );
