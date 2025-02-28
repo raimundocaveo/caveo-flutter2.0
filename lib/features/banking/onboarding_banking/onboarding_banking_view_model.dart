@@ -21,7 +21,6 @@ import '../../../support/utils/localize.dart';
 import '../../home/home_factory.dart';
 import '../banking_factory.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
-import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_user_profile_use_case.dart';
 import '../use_cases/send_face_recognition_key_use_case.dart';
 
@@ -95,7 +94,9 @@ class OnboardingBankingViewModel extends ChangeNotifier {
         ),
       ),
       builder: (ctx) => PopScope(
-        onPopInvoked: (didPop) {},
+        onPopInvoked: (didPop) {
+          loadingNotifier.setLoadingState('account_opening_loader', false);
+        },
         child: PrivacyPolicy(
           icon: Icons.verified_user,
           title: Localize.instance.l10n.termsOfUsePrivacyPolicyTitle,
@@ -106,10 +107,14 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   }
 
   Future<void> confirmContractSign(BuildContext context) async {
+    loadingNotifier.setLoadingState('account_opening_loader', true);
+
     try {
       final authService = Provider.of<AuthService>(context, listen: false);
 
       await authService.saveAcceptedTermsOfServiceBanking();
+
+      _bankingAccountStatus = BankAccountStatusEnum.pendingFaceRecognition;
       
       if(!context.mounted) return;
 
@@ -128,7 +133,7 @@ class OnboardingBankingViewModel extends ChangeNotifier {
     _bankingAccountStatus = BankAccountStatusEnum.pending;
     notifyListeners();
     
-    await Future.delayed(const Duration(seconds: 60));
+    await Future.delayed(const Duration(seconds: 120));
 
     final accountStatus = await getBankAccountStatus();
     _bankingAccountStatus = accountStatus;
@@ -199,34 +204,6 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   }
 
   Future<void> onActiveAccountPressed(BuildContext context) async {
-    final bankAccount = await GetBankAccountUseCase(routes: BankingRoutes()).execute();
-
-    if (bankAccount == null) {
-      return;
-    }
-
-    final uuidRegex = RegExp(
-      r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}$', 
-      caseSensitive: false
-    );
-
-    final isRandomKey = uuidRegex.hasMatch(bankAccount.accountPixKey);
-
-    if(!context.mounted) return;
-
-    // TODO - Implement the following code when claim pix is done
-    // if(isRandomKey) {
-    //   await Navigator.of(context).pushNamedAndRemoveUntil(
-    //     BankingFactory.pixClaimRoute,
-    //     (route) => HomeFactory.route == route.settings.name, 
-    //   );
-    // } else {
-    //   await Navigator.of(context).pushNamedAndRemoveUntil(
-    //     BankingFactory.accountDetailsRoute,
-    //     (route) => HomeFactory.route == route.settings.name, 
-    //   );
-    // }
-
     await Navigator.of(context).pushNamedAndRemoveUntil(
       BankingFactory.accountDetailsRoute,
       (route) => HomeFactory.route == route.settings.name, 

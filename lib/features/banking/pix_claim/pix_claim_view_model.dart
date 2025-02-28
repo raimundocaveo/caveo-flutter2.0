@@ -10,7 +10,6 @@ import '../banking_factory.dart';
 import '../models/pix_claim_status.dart';
 import '../use_cases/get_pix_claim_status_use_case.dart';
 import '../use_cases/get_user_profile_use_case.dart';
-import '../use_cases/start_pix_claim_use_case.dart';
 
 class PixClaimViewModel extends ChangeNotifier {
   PixClaimViewModel();
