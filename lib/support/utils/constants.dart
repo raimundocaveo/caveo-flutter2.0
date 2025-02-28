@@ -14,6 +14,7 @@ class Constants {
   static const String documentCollectedKeyStorage = 'document_collected';
   static const String emailKeyStorage = 'email_storage';
   static const String passwordKeyStorage = 'password_storage';
+  static const String activeBankingAccountStorage = 'active_banking_account';
 
   static const String plusSignalLabel = '+';
   static const String smallerSignalLabel = '-';

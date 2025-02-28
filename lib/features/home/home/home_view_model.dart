@@ -407,14 +407,21 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   void didTapTransfers() {
     _verifyHasCompany(
-      () {
+      () async {
         if(!userHasActiveBankingAccount) {
           return navigateToBankAccountOpening();
         }
 
-        onTapTransfers?.call(
-          pixKey: pixKey,
-          documentNumber: _profile?.cpf ?? '',
+        await verifyIfUserHasSeenActiveAccount?.call(
+          () {
+            onTapTransfers?.call(
+              pixKey: pixKey,
+              documentNumber: _profile?.cpf ?? '',
+            );
+          }, 
+          () {
+            navigateToBankingAccountOnboarding();
+          }
         );
       },
     );
@@ -600,12 +607,19 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   void didTapStatements() {
     _verifyHasCompany(
-      () {
+      () async {
         if(!userHasActiveBankingAccount) {
           return navigateToBankAccountOpening();
         }
 
-        onTapStatements?.call();
+        await verifyIfUserHasSeenActiveAccount?.call(
+          () {
+            onTapStatements?.call();
+          }, 
+          () {
+            navigateToBankingAccountOnboarding();
+          }
+        );
       },
     );
   }
@@ -683,6 +697,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void navigateToBankAccountOpening() {
     onTapBankAccountOpening?.call();
+  }
+
+  void navigateToBankingAccountOnboarding() {
+    onNavigateToBankingAccountOnboarding?.call();
   }
 
   @override

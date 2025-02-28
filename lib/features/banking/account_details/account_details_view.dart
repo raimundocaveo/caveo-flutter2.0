@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/components/rounded_button.dart';
+import '../../../shared/services/storage_service.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
@@ -31,8 +32,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     super.dispose();
   }
 
+  Future<void> setStorageActiveBankingAccount() async {
+    final storage = Provider.of<StorageService>(context, listen: false);
+    await storage.setSecureValue(key: Constants.activeBankingAccountStorage, value: 'true');
+  }
+
   Future<void> _bind() async {
     await viewModel.loadContent();
+    await setStorageActiveBankingAccount();
   }
 
   @override

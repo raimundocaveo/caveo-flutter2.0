@@ -7,6 +7,7 @@ import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
+import '../../../shared/services/storage_service.dart';
 import '../../../support/components/privacy_policy.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/extensions/popup_extensions.dart';
@@ -52,6 +53,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onOverdueTaxesExpired;
   void Function(String description)? showErrorMessage;
   void Function()? onOverdueTaxesExpiring;
+  Future<void> Function(void Function()? onCompleted, void Function()? onFalse)? verifyIfUserHasSeenActiveAccount;
+  void Function()? onNavigateToBankingAccountOnboarding;
 
   void Function()? showStatusCompany;
   void Function(NpsArguments npsArguments)? showNps;
@@ -182,6 +185,23 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
     };
 
     widget.viewModel.onTapBankAccountOpening = () {
+      Navigator.pushNamed(context, BankingFactory.onboardingBankingRoute);
+    };
+
+    widget.viewModel.verifyIfUserHasSeenActiveAccount = (void Function()? onCompleted, void Function()? onFalse) async {
+      final storage = context.read<StorageService>();
+
+      final verification = await storage.getSecureValue(key: Constants.activeBankingAccountStorage); // TODO: save this on database
+
+      if (verification == 'true' && verification != null) {
+        onCompleted?.call();
+        return;
+      }
+
+      onFalse?.call();
+    };
+
+    widget.viewModel.onNavigateToBankingAccountOnboarding = () {
       Navigator.pushNamed(context, BankingFactory.onboardingBankingRoute);
     };
 
