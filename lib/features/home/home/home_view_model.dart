@@ -647,6 +647,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         success: (listTotalBilling) {
           _barChartData = listTotalBilling.map(
             (amount) {
+
               _totalBarChart = amount.amount;
 
               return BarChartBilling(day: 1, duty: 0, billing: amount.amount, month: amount.month);

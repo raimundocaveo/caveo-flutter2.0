@@ -89,8 +89,8 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
     try {
       final response = await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
 
-      _bankName = response.financialInstitution ?? '';
-      _ownerName = response.ownerName ?? '';
+      _bankName = response?.financialInstitution ?? '';
+      _ownerName = response?.ownerName ?? '';
     }  on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
@@ -111,7 +111,7 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
         'key',
         pixKey,
         inputValue,
-        pixKeyInfo.endToEndId!,
+        pixKeyInfo!.endToEndId!,
         'Transferência PIX',
         {
           'approver_document_number': documentNumber,

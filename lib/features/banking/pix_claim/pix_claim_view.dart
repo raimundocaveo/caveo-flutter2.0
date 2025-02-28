@@ -60,7 +60,7 @@ class _PixClaimViewState extends State<PixClaimView> {
 
   Widget _renderContent() {
     switch (viewModel.pixClaimStatus) {
-      case PixClaimStatusEnum.pending:
+      case PixClaimStatusEnum.pending_confirmation:
         return PixClaimPending(viewModel: viewModel);
       default:
         return PixClaimNotInitialized(viewModel: viewModel, mainScreenContext: context);

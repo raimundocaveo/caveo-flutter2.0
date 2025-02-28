@@ -74,7 +74,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
                             AccountDetailsListItem(
                               title: 'Chave Pix',
-                              description: '12.420.245/0001-57',
+                              description: viewModel.bankInfo?.accountPixKey ?? 'Chave Pix não encontrada',
                               icon: Constants.icCopyPix,
                               borderColor: AppColors.blueHight,
                               iconStyle: const TextStyle(fontSize: 24),
@@ -83,25 +83,25 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
                             const SizedBox(height: 24),
 
-                            const AccountDetailsListItem(
+                            AccountDetailsListItem(
                               title: 'Número da Conta',
-                              description: '12345-1',
+                              description: viewModel.bankInfo?.accountNumber ?? '000000000',
                               borderColor: AppColors.blueHight,
                             ),
 
                             const SizedBox(height: 24),
 
-                            const AccountDetailsListItem(
+                            AccountDetailsListItem(
                               title: 'Agência',
-                              description: '0001',
+                              description: viewModel.bankInfo?.accountBranch ?? '0000',
                               borderColor: AppColors.blueHight,
                             ),
 
                             const SizedBox(height: 24),
 
-                            const AccountDetailsListItem(
+                            AccountDetailsListItem(
                               title: 'Nome do Banco',
-                              description: 'Nome da instituição',
+                              description: viewModel.bankName ?? 'Banco não encontrado',
                               borderColor: AppColors.blueHight,
                             ),
                           ],

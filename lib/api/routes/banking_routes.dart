@@ -23,8 +23,7 @@ abstract class BankingRoutesProtocol {
       Failure? failure,
       VoidCallback? onComplete});
   FutureOr<num> getTaxesTotal();
-  Future<Map<String, dynamic>> getTaxesByStatusAsync(
-      {required BankingTaxStatus status});
+  Future<Map<String, dynamic>> getTaxesByStatusAsync({required BankingTaxStatus status});
   Future<Map<String, dynamic>> getTaxes();
   Future<Map<String, dynamic>> getTaxesYearly({ required String year, required String month, required String status });
   Future<Map<String, dynamic>> getBankDetails();
@@ -70,6 +69,8 @@ abstract class BankingRoutesProtocol {
   });
   Future<dynamic> getPaidYearlyTaxes({ required String paymentDate });
   Future<dynamic> getPaidTaxesMontly();
+  Future<dynamic> getPixClaimStatus();
+  Future<dynamic> startCnpjPixClaim({ required String pixCnpjKey });
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -147,6 +148,17 @@ class BankingRoutes extends BankingRoutesProtocol {
   Future<dynamic> getBankAccountStatus() async {
     final endpoint = Endpoint(
       path: '${ApiHost.bankingAccountsBaseURL}/accounts/status',
+      method: Method.get,
+      external: true,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getPixClaimStatus() async {
+    final endpoint = Endpoint(
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/pix-claim-status',
       method: Method.get,
       external: true,
     );
@@ -306,11 +318,11 @@ class BankingRoutes extends BankingRoutesProtocol {
   @override
   Future<dynamic> getPixKeyInfo(String pixKey, String documentNumber) async {
     final endpoint = Endpoint(
-        method: Method.get,
-        path:
-            '${ApiHost.bankingTransfesBaseURL}/transfers/consult_pix_key/$pixKey',
-        external: true,
-        queryParameters: {'document_number': documentNumber});
+      method: Method.get,
+      path: '${ApiHost.bankingTransfesBaseURL}/transfers/consult_pix_key/$pixKey',
+      external: true,
+      queryParameters: {'document_number': documentNumber},
+    );
 
     return await _provider.requestAsync(endpoint: endpoint);
   }
@@ -511,6 +523,21 @@ class BankingRoutes extends BankingRoutesProtocol {
       external: true,
       path: '${ApiHost.painelAdminApiBaseUrl}/banco/tributos/pagos-mensal',
       method: Method.get,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+  
+  @override
+  Future<dynamic> startCnpjPixClaim({ required String pixCnpjKey }) async {
+    final endpoint = Endpoint(
+      method: Method.post,
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/claim-pix-key',
+      external: true,
+      data: {
+        'pix_key': pixCnpjKey,
+        'pix_key_type': 'cnpj',
+      }
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

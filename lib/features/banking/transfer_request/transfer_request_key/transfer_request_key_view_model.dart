@@ -173,7 +173,7 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
     try {
       final response = await getPixKeyInfoUseCase.execute(key, pixCPFOption!);
       
-      if (response.isPixKeyOwner == true) {
+      if (response?.isPixKeyOwner == true) {
         return true;
       }
 

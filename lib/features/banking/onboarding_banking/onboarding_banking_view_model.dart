@@ -214,16 +214,22 @@ class OnboardingBankingViewModel extends ChangeNotifier {
 
     if(!context.mounted) return;
 
-    if(isRandomKey) {
-      await Navigator.of(context).pushNamedAndRemoveUntil(
-        BankingFactory.pixClaimRoute,
-        (route) => HomeFactory.route == route.settings.name, 
-      );
-    } else {
-      await Navigator.of(context).pushNamedAndRemoveUntil(
-        BankingFactory.accountDetailsRoute,
-        (route) => HomeFactory.route == route.settings.name, 
-      );
-    }
+    // TODO - Implement the following code when claim pix is done
+    // if(isRandomKey) {
+    //   await Navigator.of(context).pushNamedAndRemoveUntil(
+    //     BankingFactory.pixClaimRoute,
+    //     (route) => HomeFactory.route == route.settings.name, 
+    //   );
+    // } else {
+    //   await Navigator.of(context).pushNamedAndRemoveUntil(
+    //     BankingFactory.accountDetailsRoute,
+    //     (route) => HomeFactory.route == route.settings.name, 
+    //   );
+    // }
+
+    await Navigator.of(context).pushNamedAndRemoveUntil(
+      BankingFactory.accountDetailsRoute,
+      (route) => HomeFactory.route == route.settings.name, 
+    );
   }
 }
