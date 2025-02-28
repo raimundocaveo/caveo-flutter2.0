@@ -45,16 +45,12 @@ class AccountDetailsViewModel extends ChangeNotifier {
 
     final documentNumber = await getDocumentNumber();
 
-    debugPrint('Document number: $documentNumber');
-
     if(documentNumber == null) {
       debugPrint('Error while getting document number');
       await Sentry.captureException(Exception('Error while getting document number'), stackTrace: StackTrace.current);
       loadingNotifier.setLoadingState('page_loader', false);
       return;
     }
-
-    debugPrint('Pix key: ${response.accountPixKey}');
 
     try {
       final pixKeyInfo = await GetPixKeyInfoUseCase(routes: BankingRoutes()).execute(response.accountPixKey, documentNumber);
