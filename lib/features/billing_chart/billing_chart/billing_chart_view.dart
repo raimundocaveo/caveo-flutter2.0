@@ -127,7 +127,7 @@ class BillingChartView extends StatelessWidget {
                             ).placeholder(isLoading: viewModel.isVisible),
                             const SizedBox(height: 4),
                             Text(
-                              viewModel.isRequestedPosition ? 'Saldo da conta' : 'Notas emitidas',
+                              viewModel.isRequestedPosition ? 'Saldo da conta' : 'Notas emitidas no mês',
                               style: AppFonts.golosTextMedium(12, AppColors.chartGreySubtitle),
                             ),
                           ],
