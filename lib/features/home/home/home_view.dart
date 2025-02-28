@@ -171,9 +171,9 @@ class HomeView extends StatelessWidget {
                                 children: [
                                   const SizedBox(width: 16).visibility(viewModel.userHasBankingAccount),
                                   MenuOutlinedButton(
-                                    label: 'Transferências',
+                                    label: 'Pix',
                                     onTap: viewModel.didTapTransfers,
-                                    iconPath: Constants.icTransfer,
+                                    iconPath: Constants.icPix,
                                   ).visibility(viewModel.userHasBankingAccount),
                                   const SizedBox(width: 8),
                                   MenuOutlinedButton(

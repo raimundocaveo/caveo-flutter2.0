@@ -183,6 +183,8 @@ class Constants {
   static const String icDownloadPath = '$_svgImagesPath/ic_download.svg';
   static const String icCopyCodePath = '$_svgImagesPath/ic_copy_code.svg';
   static const String icCopyPix = '$_svgImagesPath/ic_copy_pix.svg';
+  static const String icPix = '$_svgImagesPath/ic_pix.svg';
+
   static const String icCodePaymentPath = '$_svgImagesPath/ic_code_payment.svg';
   static const String icCoinValuePath = '$_svgImagesPath/ic_coin_value.svg';
   static const String icHandCoin = '$_svgImagesPath/ic_hand_coin.svg';
