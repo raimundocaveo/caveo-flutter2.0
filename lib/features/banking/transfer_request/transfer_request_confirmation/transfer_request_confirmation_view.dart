@@ -77,14 +77,14 @@ class TransferRequestConfirmationView extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 24),
-                              _buildText(
-                                  'Valor', viewModel.inputValueFormatted),
+                              _buildText('Banco', viewModel.bankName),
                               const Divider(
                                 height: 32,
                                 thickness: 1,
                                 color: AppColors.baseGrayWithOpactity,
                               ),
-                              _buildText('Chave PIX', viewModel.pixKey),
+                              _buildText(
+                                  'Valor', viewModel.inputValueFormatted),
                               const Divider(
                                 height: 32,
                                 thickness: 1,
@@ -96,7 +96,7 @@ class TransferRequestConfirmationView extends StatelessWidget {
                                 thickness: 1,
                                 color: AppColors.baseGrayWithOpactity,
                               ),
-                              _buildText('Banco', viewModel.bankName),
+                              _buildText('Chave PIX', viewModel.pixKey),
                               const Divider(
                                 height: 32,
                                 thickness: 1,
