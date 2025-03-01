@@ -306,7 +306,7 @@
   "homeViewReportLabel": "Relatório",
   "defaultHelloLabel": "Olá, {username}!",
   "homeViewPeriodChartLabel": "Período",
-  "homeViewTotalInvoiceChartLabel": "Total de Notas Fiscais emitidas no mês",
+  "homeViewTotalInvoiceChartLabel": "Total de Notas Fiscais emitidas no ano",
   "@defaultHelloLabel": {
     "placeholders": {
       "username": {}

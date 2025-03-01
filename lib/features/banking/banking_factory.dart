@@ -47,6 +47,7 @@ import 'use_cases/get_pix_key_options_use_case.dart';
 import 'use_cases/get_pix_key_use_case.dart';
 import 'use_cases/get_statement_by_transaction_key_use_case.dart';
 import 'use_cases/get_statements_use_case.dart';
+import 'use_cases/get_transactions_limits_use_case.dart';
 import 'use_cases/get_user_profile_use_case.dart';
 import 'use_cases/pay_banking_taxes_use_case.dart';
 import 'use_cases/reissue_taxes_use_case.dart';
@@ -194,6 +195,7 @@ class BankingFactory {
     final getBankAccountUseCase = GetBankAccountUseCase(routes: bankingRoutes);
     final createOutgoingPixUseCase = CreateOutgoingPixUseCase(routes: bankingRoutes);
     final getPixKeyUseCase = GetPixKeyUseCase(routes: bankingRoutes);
+    final getTransactionsLimitsUseCase = GetTransactionsLimitsUseCase(routes: bankingRoutes);
 
     final viewModel = TransferRequestConfirmationViewModel(
       inputValue: value,
@@ -205,6 +207,7 @@ class BankingFactory {
       getBankAccountUseCase: getBankAccountUseCase,
       createOutgoingPixUseCase: createOutgoingPixUseCase,
       getPixKeyUseCase: getPixKeyUseCase,
+      getTransactionsLimitsUseCase: getTransactionsLimitsUseCase,
     );
 
     return TransferRequestConfirmationViewController(viewModel: viewModel);

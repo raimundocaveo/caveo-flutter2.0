@@ -47,56 +47,59 @@ class BarChartView<ViewModel extends BarChartViewModelProtocol> extends Stateles
           child: SingleChildScrollView(
             clipBehavior: Clip.none,
             scrollDirection: Axis.horizontal,
-            child: SizedBox(
-              width: 52.0 * viewModel.listBarGroups.length,
-              child: BarChart(
-                BarChartData(
-                  barTouchData: BarTouchData(
-                    touchTooltipData: BarTouchTooltipData(
-                      tooltipRoundedRadius: 30,
-                      tooltipBgColor: ApplicationColors.lightGrey03,
-                      getTooltipItem: (_, __, bar, section) {
-                        return BarTooltipItem(
-                          viewModel.currencyBilling(bar.toY),
-                          AppFonts.golosTextRegular(14, AppColors.darkGrey),
-                          children: [
-                            TextSpan(
-                              text: viewModel.sectionTooltipLabel(section),
-                              style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-                  titlesData: FlTitlesData(
-                    show: true,
-                    rightTitles: AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                    topTitles: AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                    bottomTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        getTitlesWidget: _bottomTitles,
-                        reservedSize: 40,
+            child: Align(
+              child: SizedBox(
+                width: 52.0 * viewModel.listBarGroups.length,
+                child: BarChart(
+                  BarChartData(
+                    barTouchData: BarTouchData(
+                      touchTooltipData: BarTouchTooltipData(
+                        tooltipRoundedRadius: 30,
+                        tooltipBgColor: ApplicationColors.lightGrey03,
+                        getTooltipItem: (_, __, bar, section) {
+                          return BarTooltipItem(
+                            viewModel.currencyBilling(bar.toY),
+                            AppFonts.golosTextRegular(14, AppColors.darkGrey),
+                            children: [
+                              TextSpan(
+                                text: viewModel.sectionTooltipLabel(section),
+                                style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
+                              ),
+                            ],
+                          );
+                        },
                       ),
                     ),
-                    leftTitles: AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
+                    titlesData: FlTitlesData(
+                      show: true,
+                      rightTitles: AxisTitles(
+                        sideTitles: SideTitles(showTitles: false),
+                      ),
+                      topTitles: AxisTitles(
+                        sideTitles: SideTitles(showTitles: false),
+                      ),
+                      bottomTitles: AxisTitles(
+                        sideTitles: SideTitles(
+                          showTitles: true,
+                          getTitlesWidget: _bottomTitles,
+                          reservedSize: 40,
+                        ),
+                      ),
+                      leftTitles: AxisTitles(
+                        sideTitles: SideTitles(showTitles: false),
+                      ),
                     ),
+                    barGroups: showingBarGroups,
+                    alignment: BarChartAlignment.center, // Centers the bars
+                    gridData: FlGridData(show: false),
+                    borderData: FlBorderData(show: false),
                   ),
-                  barGroups: showingBarGroups,
-                  alignment: BarChartAlignment.start,
-                  gridData: FlGridData(show: false),
-                  borderData: FlBorderData(show: false),
                 ),
               ),
             ),
           ),
         ),
+
         Legend(
           label: l10n.issuedInvoicesLabel,
           color: ApplicationColors.green,

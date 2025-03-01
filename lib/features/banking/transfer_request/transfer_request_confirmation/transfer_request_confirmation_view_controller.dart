@@ -8,6 +8,7 @@ import 'transfer_request_confirmation_view.dart';
 abstract class TransferRequestConfirmationProtocol extends TransferRequestConfirmationViewModelProtocol {
   void Function()? didTapNext;
 
+  void Function(String description)? showErrorMessage;
   void Function(num totalValue)? onTransferCompleted;
   void Function()? onTwoFaCompleted;
   void Function({ required String pixTransferKey, required String accountKey })? onTwoFaRequested;
@@ -90,6 +91,18 @@ class _TransferRequestConfirmationViewControllerState extends State<TransferRequ
             widget.viewModel.onTwoFaCompleted?.call();
           }
         },
+      );
+    };
+
+    widget.viewModel.showErrorMessage = (String description) {
+      showDefaultBottomSheet(
+        title: 'Erro ao efetuar transferência',
+        iconPath: Constants.icRedClosePath,
+        message: description,
+        confirmButtonLabel: 'Fechar',
+        onTapConfirmButton: Navigator.of(context).pop,
+        actionSpacingTop: 8,
+        height: 400
       );
     };
   }
