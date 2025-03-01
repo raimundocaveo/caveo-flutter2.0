@@ -14,6 +14,7 @@ class Constants {
   static const String documentCollectedKeyStorage = 'document_collected';
   static const String emailKeyStorage = 'email_storage';
   static const String passwordKeyStorage = 'password_storage';
+  static const String activeBankingAccountStorage = 'active_banking_account';
 
   static const String plusSignalLabel = '+';
   static const String smallerSignalLabel = '-';
@@ -181,6 +182,9 @@ class Constants {
   static const String icIssuerPath = '$_svgImagesPath/ic_issuer.svg';
   static const String icDownloadPath = '$_svgImagesPath/ic_download.svg';
   static const String icCopyCodePath = '$_svgImagesPath/ic_copy_code.svg';
+  static const String icCopyPix = '$_svgImagesPath/ic_copy_pix.svg';
+  static const String icPix = '$_svgImagesPath/ic_pix.svg';
+
   static const String icCodePaymentPath = '$_svgImagesPath/ic_code_payment.svg';
   static const String icCoinValuePath = '$_svgImagesPath/ic_coin_value.svg';
   static const String icHandCoin = '$_svgImagesPath/ic_hand_coin.svg';
@@ -207,6 +211,7 @@ class Constants {
   static const String icDotPath = '$_svgImagesPath/ic_dot.svg';
   static const String icWarning = '$_svgImagesPath/ic_warning.svg';
   static const String icError3d = '$_svgImagesPath/ic_error_3d.svg';
+  static const String icTerms = '$_svgImagesPath/ic_terms.svg';
   static const String icEmail = '$_svgImagesPath/ic_email.svg';
   static const String icArrowBack = '$_svgImagesPath/ic_arrow_back.svg';
   static const String icCalendar3d = '$_svgImagesPath/ic_calendar_3d.svg';

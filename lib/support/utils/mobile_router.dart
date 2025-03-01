@@ -416,6 +416,9 @@ class MobileRouter {
 
       return NotificationsFactory.notificationDetails(notificationId);
     },
+    BankingFactory.onboardingBankingRoute: (_) => BankingFactory.onboardingBanking(),
+    BankingFactory.accountDetailsRoute: (_) => BankingFactory.accountDetails(),
+    BankingFactory.pixClaimRoute: (_) => BankingFactory.pixClaim(),
   };
 
   static void redirectToAuthentication() {

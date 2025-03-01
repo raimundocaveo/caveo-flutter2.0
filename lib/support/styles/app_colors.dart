@@ -41,6 +41,8 @@ class AppColors {
   static const Color baseGrayTitle02 = Color.fromRGBO(107, 107, 107, 1);
   static const Color baseGreySubtitle02 = Color.fromRGBO(70, 70, 70, 1);
   static const Color baseGrayDarkerSubtitle = Color.fromRGBO(75, 85, 99, 1);
+  static const Color baseGrayLight = Color.fromRGBO(250, 250, 250, 1);
+  static const Color baseGreyBankingOnboardingText = Color.fromRGBO(55, 65, 81, 1);
 
   static const Color blue = Color.fromRGBO(41, 105, 255, 1);
   static const Color blue01 = Color.fromRGBO(33, 81, 193, 1);
@@ -84,4 +86,10 @@ class AppColors {
   static const Color notificationText = Color.fromRGBO(107, 114, 128, 1);
   static const Color notificationIcon = Color.fromRGBO(156, 163, 175, 1);
   static const Color notificationBubble = Color.fromRGBO(238, 238, 238, 1);
+
+  static const Color greenLight = Color.fromRGBO(74, 222, 128, 1);
+
+  static const Color checkboxBlue = Color.fromRGBO(96, 165, 250, 1);
+
+  static const Color checkboxContainerBlue = Color.fromRGBO(0, 99, 200, 1);
 }

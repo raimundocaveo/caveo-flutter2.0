@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+
 import '../../../api/routes/banking_routes.dart';
 
 class GetPixKeyInfoResponse {
@@ -44,7 +47,7 @@ class GetPixKeyInfoResponse {
 }
 
 abstract class GetPixKeyInfoUseCaseProtocol {
-  Future<GetPixKeyInfoResponse> execute(String pixKey, String documentNumber);
+  Future<GetPixKeyInfoResponse?> execute(String pixKey, String documentNumber);
 }
 
 class GetPixKeyInfoUseCase extends GetPixKeyInfoUseCaseProtocol {
@@ -53,9 +56,17 @@ class GetPixKeyInfoUseCase extends GetPixKeyInfoUseCaseProtocol {
   GetPixKeyInfoUseCase({required this.routes});
 
   @override
-  Future<GetPixKeyInfoResponse> execute(
-      String pixKey, String documentNumber) async {
-    final response = await routes.getPixKeyInfo(pixKey, documentNumber);
-    return GetPixKeyInfoResponse.fromJson(response);
+  Future<GetPixKeyInfoResponse?> execute(String pixKey, String documentNumber) async {
+    debugPrint('Getting pix key info...');
+
+    try {
+      final response = await routes.getPixKeyInfo(pixKey, documentNumber);
+
+      debugPrint('Pix key info response: $response');
+
+      return GetPixKeyInfoResponse.fromJson(response);
+    } on DioException catch (e) {
+      debugPrint('Error while getting pix key info: $e');
+    }
   }
 }

@@ -407,14 +407,21 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   void didTapTransfers() {
     _verifyHasCompany(
-      () {
+      () async {
         if(!userHasActiveBankingAccount) {
           return navigateToBankAccountOpening();
         }
 
-        onTapTransfers?.call(
-          pixKey: pixKey,
-          documentNumber: _profile?.cpf ?? '',
+        await verifyIfUserHasSeenActiveAccount?.call(
+          () {
+            onTapTransfers?.call(
+              pixKey: pixKey,
+              documentNumber: _profile?.cpf ?? '',
+            );
+          }, 
+          () {
+            navigateToBankingAccountOnboarding();
+          }
         );
       },
     );
@@ -600,12 +607,19 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   @override
   void didTapStatements() {
     _verifyHasCompany(
-      () {
+      () async {
         if(!userHasActiveBankingAccount) {
           return navigateToBankAccountOpening();
         }
 
-        onTapStatements?.call();
+        await verifyIfUserHasSeenActiveAccount?.call(
+          () {
+            onTapStatements?.call();
+          }, 
+          () {
+            navigateToBankingAccountOnboarding();
+          }
+        );
       },
     );
   }
@@ -641,14 +655,14 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       _totalIssuedInvoices = montlyTotal;
 
       final date = DateTime.now();
-
       barChartUseCase.execute(
         starDate: DateTime(date.year).yyyyMMdd(),
         endDate: date.yyyyMMdd(),
         success: (listTotalBilling) {
           _barChartData = listTotalBilling.map(
             (amount) {
-              _totalBarChart += amount.amount;
+
+              _totalBarChart = amount.amount;
 
               return BarChartBilling(day: 1, duty: 0, billing: amount.amount, month: amount.month);
             },
@@ -683,6 +697,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   void navigateToBankAccountOpening() {
     onTapBankAccountOpening?.call();
+  }
+
+  void navigateToBankingAccountOnboarding() {
+    onNavigateToBankingAccountOnboarding?.call();
   }
 
   @override

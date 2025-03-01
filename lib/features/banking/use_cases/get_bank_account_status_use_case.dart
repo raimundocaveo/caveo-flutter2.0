@@ -11,6 +11,7 @@ enum BankAccountStatusEnum {
   pendingContractSign,
   pendingFaceRecognition,
   pendingAccountOpening,
+  pendingDocuments,
   pendingAccountOpeningConfirmation,
   pending,
   active,
@@ -45,6 +46,8 @@ class BankAccountStatus {
         return BankAccountStatusEnum.pendingAccountOpening;
       case 'pending_account_opening_confirmation':
         return BankAccountStatusEnum.pendingAccountOpeningConfirmation;
+      case 'pending_documents':
+        return BankAccountStatusEnum.pendingDocuments;
       case 'pending':
         return BankAccountStatusEnum.pending;
       case 'active':

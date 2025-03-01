@@ -30,8 +30,6 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
   bool checkboxPrivacyPolicy = false;
   bool checkboxContract = false;
 
-
-
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;

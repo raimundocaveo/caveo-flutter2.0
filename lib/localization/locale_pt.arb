@@ -300,13 +300,13 @@
   "homeViewBankStatementLabel": "Extrato",
   "homeViewServicesLabel": "Serviços",
   "homeViewExtratosLabel": "Extratos",
-  "homeViewTaxesLabel": "Pagamento de Impostos",
+  "homeViewTaxesLabel": "Impostos",
   "homeViewStartLabel": "Início",
   "homeViewShortcutLabel": "Atalho",
   "homeViewReportLabel": "Relatório",
   "defaultHelloLabel": "Olá, {username}!",
   "homeViewPeriodChartLabel": "Período",
-  "homeViewTotalInvoiceChartLabel": "Total de Notas Fiscais emitidas",
+  "homeViewTotalInvoiceChartLabel": "Total de Notas Fiscais emitidas no mês",
   "@defaultHelloLabel": {
     "placeholders": {
       "username": {}
