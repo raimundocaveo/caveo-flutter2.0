@@ -10,12 +10,16 @@ import '../../use_cases/get_pix_key_use_case.dart';
 import 'transfer_request_key_view_controller.dart';
 
 class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
+  late final String? defaultPixKey;
+  late final String documentNumber;
+  late final num total;
+
   bool _isLoading = false;
   TransferKeyType? _selectedKeyType;
   bool _isButtonDisabled = true;
   String _inputValue = '';
   bool _hasPixKey = false;
-  String _pixKey = '';
+  late String _pixKey;
   bool _isValidatingKey = false;
 
   String? _pixCPFOption;
@@ -32,7 +36,12 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
     required this.getPixKeyInfoUseCase,
     required this.getPixKeyOptionsUseCase,
     required this.getPixKeyIsAuthorizedUseCase,
-  });
+    this.defaultPixKey = '',
+    required this.documentNumber,
+    required this.total,
+  }) {
+    _pixKey = defaultPixKey ?? '';
+  }
 
   @override
   String get selectedKeyType => _selectedKeyType?.label ?? '';
@@ -113,13 +122,14 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
 
     if(!isKeyAuthorized) {
       onRegisterNewPixKey?.call(
+        total: total,
         pixKey: pixKey,
         documentNumber: pixCPFOption!,
       );
       return;
     }
 
-    didTapNext?.call(pixKey, pixCPFOption!);
+    didTapNext?.call(total, pixKey, pixCPFOption!);
   }
 
   @override

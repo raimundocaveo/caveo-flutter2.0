@@ -21,6 +21,7 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
   final String pixKey;
 
   final String documentNumber;
+  late final num total;
   
   final GetUserProfileUseCase getProfileUseCase;
   final SendFaceRecognitionKeyAuthorizedAccountsUseCase sendFaceRecognitionKeyAuthorizedAccountsUseCase;
@@ -32,6 +33,7 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
     required this.getProfileUseCase,
     required this.sendFaceRecognitionKeyAuthorizedAccountsUseCase,
     required this.getPixKeyIsAuthorizedUseCase,
+    required this.total,
   });
   
   @override
@@ -195,6 +197,7 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
     onAuthorizedPress?.call(
       pixKey: pixKey,
       documentNumber: documentNumber,
+      total: total,
     );
   }
 }

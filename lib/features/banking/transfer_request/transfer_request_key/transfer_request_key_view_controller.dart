@@ -6,9 +6,9 @@ import '../../banking_factory.dart';
 import 'transfer_request_key_view.dart';
 
 abstract class TransferRequestKeyProtocol extends TransferRequestKeyViewModelProtocol {
-  void Function(String pixKey, String documentNumber)? didTapNext;
+  void Function(num total, String pixKey, String documentNumber)? didTapNext;
   void Function(String description)? showErrorMessage;
-  void Function({ required String pixKey, required String documentNumber })? onRegisterNewPixKey;
+  void Function({ required num total, required String pixKey, required String documentNumber })? onRegisterNewPixKey;
 }
 
 class TransferRequestKeyViewController<ViewModel extends TransferRequestKeyProtocol> extends StatefulWidget {
@@ -43,11 +43,12 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
   }
 
   Future<void> _bind() async {
-    widget.viewModel.didTapNext = (String pixKey, String documentNumber) async {
+    widget.viewModel.didTapNext = (num total, String pixKey, String documentNumber) async {
       await Navigator.pushNamed(
         context,
-        BankingFactory.transferRequestAmountRoute,
+        BankingFactory.transferRequestConfirmationRoute,
         arguments: {
+          'amount': total,
           'pixKey': pixKey,
           'documentNumber': documentNumber,
         },
@@ -65,7 +66,7 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
       );
     };
 
-    widget.viewModel.onRegisterNewPixKey = ({ required String pixKey, required String documentNumber }) async {
+    widget.viewModel.onRegisterNewPixKey = ({ required num total, required String pixKey, required String documentNumber }) async {
       showDefaultBottomSheet(
         title: 'Chave PIX destino não cadastrada',
         iconPath: Constants.icRedClosePath,
@@ -80,6 +81,7 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
             arguments: {
               'pixKey': pixKey,
               'documentNumber': documentNumber,
+              'total': total
             },
           );
           

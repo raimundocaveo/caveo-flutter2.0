@@ -50,10 +50,10 @@ class _TransferRequestResponseViewControllerState
   void _bind() {
     widget.viewModel.loadContent();
 
-    widget.viewModel.didTapNext = () {
-      Navigator.popUntil(
-        context,
-        ModalRoute.withName(HomeFactory.route),
+    widget.viewModel.didTapNext = () async {
+      await Navigator.of(context).pushNamedAndRemoveUntil(
+        HomeFactory.route,
+        (route) => false, 
       );
     };
 
