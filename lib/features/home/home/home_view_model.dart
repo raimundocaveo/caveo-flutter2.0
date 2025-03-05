@@ -275,8 +275,14 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
   @override
   Future<void> refreshChart() async {
+    _changeChartLoading(true);
+
     await getAccountBalance();
     await getMontlyInvoicesData();
+    await getNotificationsCount();
+    await verifyIfUserHasBankingAccount();
+
+    _changeChartLoading(false);
   }
 
   @override
@@ -636,6 +642,27 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   } 
 
   Future<void> getMontlyInvoicesData() async {
+    final date = DateTime.now();
+      
+    barChartUseCase.execute(
+      starDate: DateTime(date.year).yyyyMMdd(),
+      endDate: date.yyyyMMdd(),
+      success: (listTotalBilling) {
+        _barChartData = listTotalBilling.map(
+          (amount) {
+            return BarChartBilling(day: 1, duty: 0, billing: amount.amount, month: amount.month);
+        }, 
+        ).toList();
+
+        _totalBarChart = listTotalBilling.map((e) => e.amount).reduce((value, element) => value + element);
+
+        _barChartData?.sort((a, b) => a.month.compareTo(b.month));
+      },
+      failure: (error) async {
+        await Sentry.captureException(error);
+      },
+    );
+
     try {
       final invoices = await getMontlyInvoicesDatayUseCase.execute();
 
@@ -653,25 +680,6 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
           .reduce((value, element) => value + element);
 
       _totalIssuedInvoices = montlyTotal;
-
-      final date = DateTime.now();
-      barChartUseCase.execute(
-        starDate: DateTime(date.year).yyyyMMdd(),
-        endDate: date.yyyyMMdd(),
-        success: (listTotalBilling) {
-          _barChartData = listTotalBilling.map(
-            (amount) {
-
-              _totalBarChart = amount.amount;
-
-              return BarChartBilling(day: 1, duty: 0, billing: amount.amount, month: amount.month);
-            },
-          ).toList();
-        },
-        failure: (error) async {
-          await Sentry.captureException(error);
-        },
-      );
     } on DioException catch (e) {
       final errorMessage = e.response?.data?['message'];
       await Sentry.captureException(errorMessage ?? 'Error getting monthly invoices data');

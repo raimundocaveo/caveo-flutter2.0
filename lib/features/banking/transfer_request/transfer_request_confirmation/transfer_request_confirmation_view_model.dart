@@ -4,11 +4,13 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/general_extensions.dart';
+import '../../models/transactions_limits.dart';
 import '../../use_cases/confirm_2fa_pix_use_case.dart';
 import '../../use_cases/create_outgoing_pix_use_case.dart';
 import '../../use_cases/get_bank_account_use_case.dart';
 import '../../use_cases/get_pix_key_info_use_case.dart';
 import '../../use_cases/get_pix_key_use_case.dart';
+import '../../use_cases/get_transactions_limits_use_case.dart';
 import '../../use_cases/transfer_pix_use_case.dart';
 import 'transfer_request_confirmation_view_controller.dart';
 
@@ -32,6 +34,7 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
   final GetBankAccountUseCase getBankAccountUseCase;
   final CreateOutgoingPixUseCase createOutgoingPixUseCase;
   final GetPixKeyUseCase getPixKeyUseCase;
+  final GetTransactionsLimitsUseCase getTransactionsLimitsUseCase;
 
   TransferRequestConfirmationViewModel({
     required this.inputValue,
@@ -43,6 +46,7 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
     required this.getBankAccountUseCase,
     required this.createOutgoingPixUseCase,
     required this.getPixKeyUseCase,
+    required this.getTransactionsLimitsUseCase,
   });
 
   @override
@@ -106,6 +110,20 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
         throw Exception('Bank account not found');
       }
 
+      final transactionsLimits = await getTransactionsLimits();
+      
+      final hourNowInBrazil = DateTime.now().toUtc().hour - 3;
+      final isNightly = hourNowInBrazil >= 20 || hourNowInBrazil < 6;
+
+      final dailyAmountLimit = isNightly ? transactionsLimits.nightlyAmountLimit : transactionsLimits.dailyAmountLimit;
+      final dailyAmountUsed = isNightly ? transactionsLimits.nightlyAmountUsed : transactionsLimits.dailyAmountUsed;
+      final limitTitle = isNightly ? 'noturno' : 'diurno';
+
+      if (inputValue.toDouble() > (dailyAmountLimit ?? 0) - (dailyAmountUsed?? 0)) {
+        showErrorMessage?.call('Esta transferência excede o limite $limitTitle disponível de ${dailyAmountLimit?.toMoney()}, você ainda pode transferir ${((dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)).toMoney()}');
+        return;
+      }
+
       final response = await transferPixUseCase.execute(
         uuid.v4(),
         'key',
@@ -157,6 +175,28 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
       final message = errorResponse != null ? errorResponse['message'] : 'Erro ao confirmar transferência PIX';
 
       throw Exception(message);
+    }
+  }
+
+  Future<TransactionsLimits> getTransactionsLimits() async {
+    try {
+      return await getTransactionsLimitsUseCase.execute();
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+      return TransactionsLimits(
+        dailyAmountLimit: 0,
+        dailyAmountPercentage: 0,
+        dailyAmountUsed: 0,
+        selfDailyAmountLimit: 0,
+        selfDailyAmountPercentage: 0,
+        selfDailyAmountUsed: 0,
+        nightlyAmountLimit: 0,
+        nightlyAmountPercentage: 0,
+        nightlyAmountUsed: 0,
+        selfNightlyAmountLimit: 0,
+        selfNightlyAmountPercentage: 0,
+        selfNightlyAmountUsed: 0,
+      );
     }
   }
 }

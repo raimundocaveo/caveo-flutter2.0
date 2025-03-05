@@ -24,9 +24,9 @@ class DefaultFirebaseOptions {
 
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        return kDebugMode ? androidDebug : android;
+        return android;
       case TargetPlatform.iOS:
-        return kDebugMode ? iosDebug : ios;
+        return ios;
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
@@ -47,14 +47,6 @@ class DefaultFirebaseOptions {
     storageBucket: 'caveo-app-notification.appspot.com',
   );
 
-  static const FirebaseOptions androidDebug = FirebaseOptions(
-    apiKey: 'AIzaSyAsZ0ohE68Ok5TbGM3uPHfQpUCsd_3mbMo',
-    appId: '1:219733502148:android:5f33248eb8ee0544608191',
-    messagingSenderId: '219733502148',
-    projectId: 'caveo-app-development',
-    storageBucket: 'caveo-app-development.firebasestorage.app',
-  );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCzSIjTeKDZPiBLUkIk1NIyJlC0UCxvhqw',
     appId: '1:1049058299183:ios:a0c46a089f336caf8e25da',
@@ -63,15 +55,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'caveo-app-notification.appspot.com',
     iosClientId: '1049058299183-bo7tq365hb5jccv4rd0jn7ib5ivcrjep.apps.googleusercontent.com',
     iosBundleId: 'br.com.caveo.caveoapp',
-  );
-
-  static const FirebaseOptions iosDebug = FirebaseOptions(
-    apiKey: 'AIzaSyC2OSRdS0E_Th0ouqxwUJNzx8zQ9cXYR0c',
-    appId: '1:219733502148:ios:75defe437fd76e86608191',
-    messagingSenderId: '219733502148',
-    projectId: 'caveo-app-development',
-    storageBucket: 'caveo-app-development.firebasestorage.app',
-    iosClientId: '219733502148-tnrud4o5bfg377a5es97rk5j1put1hhl.apps.googleusercontent.com',
-    iosBundleId: 'br.com.caveo.caveoapp.debug',
   );
 }

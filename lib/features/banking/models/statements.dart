@@ -6,6 +6,7 @@ enum StatementType {
   pixDeposit,
   pixWithdrawal,
   bankSlipCovenantPayment,
+  internalFundsTransfer,
 }
 
 extension StatementTypeExtension on StatementType {
@@ -17,6 +18,8 @@ extension StatementTypeExtension on StatementType {
         return 'pix_withdrawal';
       case StatementType.bankSlipCovenantPayment:
         return 'bank_slip_covenant_payment';
+      case StatementType.internalFundsTransfer:
+        return 'internal_funds_transfer';
     }
   }
 
@@ -28,6 +31,8 @@ extension StatementTypeExtension on StatementType {
         return StatementType.pixWithdrawal;
       case 'bank_slip_covenant_payment':
         return StatementType.bankSlipCovenantPayment;
+      case 'internal_funds_transfer':
+        return StatementType.internalFundsTransfer;
       default:
         throw ArgumentError('Unknown StatementType: $type');
     }
@@ -41,6 +46,8 @@ extension StatementTypeExtension on StatementType {
         return AppColors.red;
       case StatementType.bankSlipCovenantPayment:
         return AppColors.blue;
+      case StatementType.internalFundsTransfer:
+        return AppColors.baseGrey;
       default:
         return AppColors.baseGrey;
     }
@@ -50,6 +57,7 @@ extension StatementTypeExtension on StatementType {
     switch (this) {
       case StatementType.pixDeposit:
       case StatementType.pixWithdrawal:
+      case StatementType.internalFundsTransfer:
         return Constants.icTransfer;
       case StatementType.bankSlipCovenantPayment:
         return Constants.icCoin;
@@ -66,7 +74,8 @@ extension StatementTypeExtension on StatementType {
         return 'Transferência Recebida';
       case StatementType.pixWithdrawal:
         return 'Transferência Enviada';
-        
+      case StatementType.internalFundsTransfer:
+        return 'Transferência Interna';
     }
   }
 
@@ -77,6 +86,8 @@ extension StatementTypeExtension on StatementType {
       case StatementType.pixDeposit:
         return 'Pix';
       case StatementType.pixWithdrawal:
+        return 'Pix';
+      case StatementType.internalFundsTransfer:
         return 'Pix';
     }
   }
