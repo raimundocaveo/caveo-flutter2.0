@@ -44,7 +44,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapBankStatement;
   void Function()? onTapMonthlyReport;
   void Function()? onTapCompanyRegister;
-  void Function({ required String pixKey, required String documentNumber })? onTapTransfers;
+  void Function({ String? pixKey, required String documentNumber })? onTapTransfers;
   void Function()? onTapStatements;
   void Function()? onCompanyIsNotReady;
   void Function()? goToSheduling;
@@ -168,8 +168,8 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
       Navigator.pushNamed(context, CompanyForm.route);
     };
 
-    widget.viewModel.onTapTransfers = ({ required String pixKey, required String documentNumber }) async {
-      if (widget.viewModel.hasPixKey) {
+    widget.viewModel.onTapTransfers = ({ String? pixKey, required String documentNumber }) async {
+      if (pixKey != null) {
         await Navigator.pushNamed(
           context,
           BankingFactory.transferRequestAmountRoute,

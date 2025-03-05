@@ -148,6 +148,8 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
       final totalValue = inputValue.toDouble();
       
       onTransferCompleted?.call(totalValue);
+
+      await createOutgoingPixUseCase.execute(pixKey);
     } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     }

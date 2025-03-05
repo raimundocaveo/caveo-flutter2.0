@@ -419,9 +419,11 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
         }
 
         await verifyIfUserHasSeenActiveAccount?.call(
-          () {
+          () async {
+            final pixKey = await getPixKeyUseCase.execute();
+
             onTapTransfers?.call(
-              pixKey: pixKey,
+              pixKey: pixKey.key,
               documentNumber: _profile?.cpf ?? '',
             );
           }, 
