@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -395,10 +396,34 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
     await launchUrl(Uri.parse(whatsappUrl));
   }
 
-  void _initializeFirebaseMessaging() {
-    Provider.of<PushNotification>(context, listen: false).init();
-    Provider.of<PushNotification>(context, listen: false).saveToken(context).catchError((error) async {
-      await Sentry.captureMessage('Error saving token: $error');
-    });
+  Future<void> _initializeFirebaseMessaging() async {
+    try {
+      await Provider.of<PushNotification>(context, listen: false).init();
+
+      if(!mounted) {
+        return;
+      }
+
+      await Provider.of<PushNotification>(context, listen: false).saveToken(context);
+    } on DioException catch (error, stackTrace) {
+      final request = error.requestOptions;
+      final response = error.response;
+
+      await Sentry.captureMessage(
+        'Failed to save push token',
+        withScope: (scope) {
+          scope.setContexts('error_response_data', error.response?.data);
+          scope.setContexts('error_message', error.message);
+          scope.setContexts('error_message', error.message);
+          scope.setContexts('status_code', response?.statusCode);
+          scope.setContexts('request_url', request.uri.toString());
+          scope.setContexts('request_method', request.method);
+          scope.setContexts('request_headers', request.headers);
+          scope.setContexts('request_data', request.data);
+          scope.setContexts('response_data', response?.data);
+          scope.setContexts('stack_trace', stackTrace.toString());
+        },
+      );
+    }
   }
 }

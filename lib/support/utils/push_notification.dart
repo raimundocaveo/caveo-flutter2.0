@@ -4,7 +4,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:provider/provider.dart';
-
 import '../../shared/models/notification/custom_notification_model.dart';
 import '../../shared/services/auth_service.dart';
 import '../../shared/services/notification/local_notification.dart';
@@ -31,24 +30,26 @@ class PushNotification {
 
     final isAuthorized = await requestAuthentication();
 
-    if(!isAuthorized) return;
+    if (!isAuthorized) {
+      return;
+    }
 
     final token = await messaging.getToken();
 
     if (token == null || token.isEmpty) {
       return;
     }
-
-    await authService.registerDeviceTokenFirebase(token);
     
     await authService.saveFirebasePushNotificationToken(token);
 
     messaging.onTokenRefresh.listen((newToken) { 
-      authService.registerDeviceTokenFirebase(newToken);
+      authService.saveFirebasePushNotificationToken(newToken);
     });
 
+    await authService.registerDeviceTokenFirebase(token);
+
     messaging.onTokenRefresh.listen((newToken) { 
-      authService.saveFirebasePushNotificationToken(newToken);
+      authService.registerDeviceTokenFirebase(newToken);
     });
   }
 
