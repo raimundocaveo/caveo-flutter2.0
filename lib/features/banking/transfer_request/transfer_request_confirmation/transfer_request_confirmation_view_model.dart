@@ -117,9 +117,10 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
 
       final dailyAmountLimit = isNightly ? transactionsLimits.nightlyAmountLimit : transactionsLimits.dailyAmountLimit;
       final dailyAmountUsed = isNightly ? transactionsLimits.nightlyAmountUsed : transactionsLimits.dailyAmountUsed;
+      final limitTitle = isNightly ? 'noturno' : 'diurno';
 
       if (inputValue.toDouble() > (dailyAmountLimit ?? 0) - (dailyAmountUsed?? 0)) {
-        showErrorMessage?.call('Esta transferência excede o limite diário disponível de ${dailyAmountLimit?.toMoney()}, você ainda pode transferir ${((dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)).toMoney()}');
+        showErrorMessage?.call('Esta transferência excede o limite $limitTitle disponível de ${dailyAmountLimit?.toMoney()}, você ainda pode transferir ${((dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)).toMoney()}');
         return;
       }
 
