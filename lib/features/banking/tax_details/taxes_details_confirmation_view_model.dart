@@ -198,8 +198,10 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       }
     } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace); 
+      showPaymentError?.call();
     } on Exception catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace); 
+      showPaymentError?.call();
     } finally {
       setPayingTaxLoadingState(false);
     }

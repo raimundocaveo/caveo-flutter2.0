@@ -153,7 +153,7 @@ class BankingFactory {
     return TaxDetailViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget transferRequestKey() {
+  static StatefulWidget transferRequestKey(num total, String? pixKey, String documentNumber) {
     final bankingRoutes = BankingRoutes();
     final getPixKeyUseCase = GetPixKeyUseCase(routes: bankingRoutes);
     final getPixKeyInfoUseCase = GetPixKeyInfoUseCase(routes: bankingRoutes);
@@ -165,12 +165,15 @@ class BankingFactory {
       getPixKeyInfoUseCase: getPixKeyInfoUseCase,
       getPixKeyOptionsUseCase: getPixKeyOptionsUseCase,
       getPixKeyIsAuthorizedUseCase: getPixKeyIsAuthorizedUseCase,
+      total: total,
+      defaultPixKey: pixKey,
+      documentNumber: documentNumber,
     );
 
     return TransferRequestKeyViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget transferRequestAmount(String pixKey, String documentNumber) {
+  static StatefulWidget transferRequestAmount() {
     final bankingRoutes = BankingRoutes();
 
     final getBankDetailsUseCase = GetBankAccountUseCase(routes: bankingRoutes);
@@ -178,8 +181,6 @@ class BankingFactory {
 
     final viewModel = TransferRequestAmountViewModel(
       getBankDetailsUseCase: getBankDetailsUseCase,
-      pixKey: pixKey,
-      documentNumber: documentNumber,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
     );
 
@@ -266,7 +267,7 @@ class BankingFactory {
     return AccountOpeningViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget pixKeyRegistration(String pixKey, String documentNumber) {
+  static StatefulWidget pixKeyRegistration(num total, String pixKey, String documentNumber) {
     final getProfileUseCase = GetUserProfileUseCase(routes: ProfileRoutes());
     final sendFaceRecognitionKeyAuthorizedAccountsUseCase = SendFaceRecognitionKeyAuthorizedAccountsUseCase(routes: BankingRoutes());
     final getPixKeyIsAuthorizedUseCase = GetPixKeyIsAuthorizedUseCase(routes: BankingRoutes());
@@ -277,6 +278,7 @@ class BankingFactory {
       getProfileUseCase: getProfileUseCase,
       sendFaceRecognitionKeyAuthorizedAccountsUseCase: sendFaceRecognitionKeyAuthorizedAccountsUseCase,
       getPixKeyIsAuthorizedUseCase: getPixKeyIsAuthorizedUseCase,
+      total: total,
     );
 
     return PixKeyRegistrationViewController(viewModel: viewModel);

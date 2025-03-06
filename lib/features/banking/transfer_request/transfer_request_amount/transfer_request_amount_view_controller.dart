@@ -7,11 +7,11 @@ import 'transfer_request_amount_view.dart';
 
 abstract class TransferRequestAmountProtocol
     extends TransferRequestAmountViewModelProtocol {
-  void Function(num inputValue, String pixKey, String documentNumber)?
-      didTapNext;
+  void Function(num inputValue, String? pixKey, String documentNumber)? didTapNext;
   void setLoadingState(bool isLoading);
 
   void Function()? showBalanceError;
+  void Function(String errorMessage)? showErrorMessage;
 }
 
 class TransferRequestAmountViewController<
@@ -50,7 +50,20 @@ class _TransferRequestAmountViewControllerState
   }
 
   Future<void> _bind() async {
-    widget.viewModel.didTapNext = (num inputValue, String pixKey, String documentNumber) async {
+    widget.viewModel.didTapNext = (num inputValue, String? pixKey, String documentNumber) async {
+      if(pixKey == null) {
+        await Navigator.pushNamed(
+          context,
+          BankingFactory.transferRequestKeyRoute,
+          arguments: {
+            'amount': inputValue,
+            'pixKey': pixKey,
+            'documentNumber': documentNumber,
+          },
+        );
+        return;
+      }
+
       await Navigator.pushNamed(
         context,
         BankingFactory.transferRequestConfirmationRoute,
@@ -71,6 +84,17 @@ class _TransferRequestAmountViewControllerState
         title: 'Erro ao realizar transferência',
         iconPath: Constants.icRedClosePath,
         message: 'Saldo insuficiente para a transferência.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
+      );
+    };
+
+    widget.viewModel.showErrorMessage = (String errorMessage) {
+      showDefaultBottomSheet(
+        title: 'Erro ao efetuar transferência',
+        iconPath: Constants.icRedClosePath,
+        message: errorMessage,
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
         height: 350,

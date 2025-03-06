@@ -4,24 +4,25 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../../api/routes/banking_routes.dart';
+import '../../../../api/routes/profile_routes.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../models/transactions_limits.dart';
 import '../../use_cases/get_bank_account_status_use_case.dart';
 import '../../use_cases/get_bank_account_use_case.dart';
+import '../../use_cases/get_pix_key_use_case.dart';
+import '../../use_cases/get_transactions_limits_use_case.dart';
+import '../../use_cases/get_user_profile_use_case.dart';
 import 'transfer_request_amount_view_controller.dart';
 
 class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   Timer? _bankDetailsPollingTimer;
-
-  late final String pixKey;
-  late final String documentNumber;
 
   final GetBankAccountUseCase getBankDetailsUseCase;
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
 
   TransferRequestAmountViewModel({
     required this.getBankDetailsUseCase,
-    required this.pixKey,
-    required this.documentNumber,
     required this.getBankAccountStatusUseCase,
   });
 
@@ -68,7 +69,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   }
 
   @override
-  void onPressContinue() {
+  Future<void> onPressContinue() async {
     final parsedValue = _inputValue
         .replaceAll('.', '')
         .replaceAll(',', '.')
@@ -77,13 +78,52 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
 
     final parseNum = num.parse(parsedValue);
 
+    final transactionsLimits = await getTransactionsLimits();
+
+    final hourNowInBrazil = DateTime.now().toUtc().hour - 3;
+    final isNightly = hourNowInBrazil >= 20 || hourNowInBrazil < 6;
+
+    final dailyAmountLimit = isNightly ? transactionsLimits.nightlyAmountLimit : transactionsLimits.dailyAmountLimit;
+    final dailyAmountUsed = isNightly ? transactionsLimits.nightlyAmountUsed : transactionsLimits.dailyAmountUsed;
+    final limitTitle = isNightly ? 'noturno' : 'diurno';
+
     if (parseNum > _balance) {
       showBalanceError?.call();
+    } else if (parseNum > (dailyAmountLimit ?? 0) - (dailyAmountUsed?? 0)) {
+      showErrorMessage?.call('Esta transferência excede o limite $limitTitle disponível de ${dailyAmountLimit?.toMoney()}, você ainda pode transferir ${((dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)).toMoney()}');
+      return;
     } else {
-      didTapNext?.call(parseNum, pixKey, documentNumber);
+      await handleContinueButton(parseNum);
     }
 
     notifyListeners();
+  }
+
+  Future<void> handleContinueButton(num total) async {
+    try {
+      final pixKey = await getPixKey();
+      final documentNumber = await getDocumentNumber();
+
+      didTapNext?.call(total, pixKey, documentNumber);
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+      showErrorMessage?.call('Erro ao carregar informações da transferência, tente novamente mais tarde');
+    }
+  }
+
+  Future<String?> getPixKey() async {
+    final response = await GetPixKeyUseCase(routes: BankingRoutes()).execute();
+    return response.key;
+  }
+
+  Future<String> getDocumentNumber() async {
+    final profile = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+
+    if(profile.cpf == null) {
+      throw Exception('CPF not found');
+    }
+
+    return profile.cpf!;
   }
 
   void startBankDetailsPolling() {
@@ -123,6 +163,28 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
       final errorMessage = e.response?.data['message'];
 
       await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
+    }
+  }
+
+  Future<TransactionsLimits> getTransactionsLimits() async {
+    try {
+      return await GetTransactionsLimitsUseCase(routes: BankingRoutes()).execute();
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+      return TransactionsLimits(
+        dailyAmountLimit: 0,
+        dailyAmountPercentage: 0,
+        dailyAmountUsed: 0,
+        selfDailyAmountLimit: 0,
+        selfDailyAmountPercentage: 0,
+        selfDailyAmountUsed: 0,
+        nightlyAmountLimit: 0,
+        nightlyAmountPercentage: 0,
+        nightlyAmountUsed: 0,
+        selfNightlyAmountLimit: 0,
+        selfNightlyAmountPercentage: 0,
+        selfNightlyAmountUsed: 0,
+      );
     }
   }
 }

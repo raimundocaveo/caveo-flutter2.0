@@ -274,6 +274,10 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       final message = e.response?.data?['message'] as String? ?? 'Erro ao pagar os impostos';
       debugPrint('Error paying taxes: $message');
       await Sentry.captureException(e, stackTrace: stackTrace); 
+      onPaymentError?.call();
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace); 
+      onPaymentError?.call();
     } finally {
       loadingNotifier.setLoadingState('paying_taxes', false);
     }

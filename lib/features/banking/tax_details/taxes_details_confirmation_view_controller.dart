@@ -12,6 +12,7 @@ abstract class TaxDetailProtocol extends TaxDetailViewModelProtocol {
   void Function({ required String paymentKey, required String accountId, required String billCode })? onTwoFaRequested;
   void Function()? onPaymentSuccessful;
   void Function()? showBalanceError;
+  void Function()? showPaymentError;
 }
 
 class TaxDetailViewController<ViewModel extends TaxDetailProtocol> extends StatefulWidget {
@@ -98,6 +99,17 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         title: 'Erro ao realizar transferência',
         iconPath: Constants.icRedClosePath,
         message: 'Saldo insuficiente para a transferência.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
+      );
+    };
+
+    widget.viewModel.showPaymentError = () {
+      showDefaultBottomSheet(
+        title: 'Erro ao realizar pagamento',
+        iconPath: Constants.icRedClosePath,
+        message: 'Ocorreu um erro ao realizar o pagamento. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
         height: 350,

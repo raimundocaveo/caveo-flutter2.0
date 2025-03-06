@@ -372,20 +372,18 @@ class MobileRouter {
 
       return BankingFactory.taxDetail(taxId);
     },
-    BankingFactory.transferRequestKeyRoute: (_) =>
-        BankingFactory.transferRequestKey(),
-    BankingFactory.transferRequestAmountRoute: (context) {
-      final args =
-          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+    BankingFactory.transferRequestKeyRoute: (context) {
+      final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
 
-      final pixKey = args['pixKey'] as String;
+      final total = args['amount'] as num;
+      final pixKey = args['pixKey'] as String?;
       final documentNumber = args['documentNumber'] as String;
 
-      return BankingFactory.transferRequestAmount(pixKey, documentNumber);
+      return BankingFactory.transferRequestKey(total, pixKey, documentNumber);
     },
+    BankingFactory.transferRequestAmountRoute: (_) => BankingFactory.transferRequestAmount(),
     BankingFactory.transferRequestConfirmationRoute: (context) {
-      final args =
-          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+      final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
 
       final amount = args['amount'] as double;
       final documentNumber = args['documentNumber'] as String;
@@ -405,10 +403,11 @@ class MobileRouter {
       final args =
           ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
           
+      final total = args['total'] as num;
       final pixKey = args['pixKey'] as String;
       final documentNumber = args['documentNumber'] as String;
 
-      return BankingFactory.pixKeyRegistration(pixKey, documentNumber);
+      return BankingFactory.pixKeyRegistration(total, pixKey, documentNumber);
     },
     NotificationsFactory.notificationsListRoute: (_) => NotificationsFactory.notificationsList(),
     NotificationsFactory.notificationDetailsRoute: (context) {

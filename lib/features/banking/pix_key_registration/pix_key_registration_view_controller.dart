@@ -12,7 +12,7 @@ abstract class PixKeyRegistrationProtocol extends PixKeyRegistrationViewModelPro
   @override
   LoadingNotifier get loadingNotifier;
 
-  void Function({ required String pixKey, required String documentNumber })? onAuthorizedPress;
+  void Function({ required num total, required String pixKey, required String documentNumber })? onAuthorizedPress;
 }
 
 class PixKeyRegistrationViewController<ViewModel extends PixKeyRegistrationProtocol> extends StatefulWidget {
@@ -69,11 +69,12 @@ class _PixKeyRegistrationViewControllerState extends State<PixKeyRegistrationVie
   void _bind() {
     widget.viewModel.loadContent();
 
-    widget.viewModel.onAuthorizedPress = ({ required String pixKey, required String documentNumber }) async {
+    widget.viewModel.onAuthorizedPress = ({ required num total, required String pixKey, required String documentNumber }) async {
       await Navigator.pushNamed(
         context,
-        BankingFactory.transferRequestAmountRoute,
+        BankingFactory.transferRequestConfirmationRoute,
         arguments: {
+          'amount': total,
           'pixKey': pixKey,
           'documentNumber': documentNumber,
         },
