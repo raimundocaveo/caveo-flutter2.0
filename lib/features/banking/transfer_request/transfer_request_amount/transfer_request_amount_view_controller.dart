@@ -92,7 +92,7 @@ class _TransferRequestAmountViewControllerState
 
     widget.viewModel.showErrorMessage = (String errorMessage) {
       showDefaultBottomSheet(
-        title: 'Ocorreu um erro',
+        title: 'Erro ao efetuar transferência',
         iconPath: Constants.icRedClosePath,
         message: errorMessage,
         cancelButtonLabel: 'Fechar',

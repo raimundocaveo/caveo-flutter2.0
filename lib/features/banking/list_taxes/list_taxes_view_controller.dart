@@ -13,6 +13,7 @@ abstract class ListTaxesProtocol extends ListTaxesViewModelProtocol {
   void Function(int taxId)? onTapTax;
   void Function()? onPaymentsSuccessful;
   void Function()? onPartialPaymentSuccessful;
+  void Function()? onPaymentError;
   void updateMonth(DateTime month);
 
   void cancelPolling();
@@ -111,6 +112,17 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         message: 'Alguns pagamentos foram efetuados com sucesso. Verifique os restantes.',
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
+      );
+    };
+
+     widget.viewModel.onPaymentError = () {
+      showDefaultBottomSheet(
+        title: 'Erro ao realizar os pagamentos',
+        iconPath: Constants.icRedClosePath,
+        message: 'Ocorreu um erro ao realizar os pagamentos. Por favor, tente novamente.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
       );
     };
   }
