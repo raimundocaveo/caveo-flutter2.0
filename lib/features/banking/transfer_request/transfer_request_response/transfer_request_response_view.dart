@@ -26,7 +26,7 @@ class TransferRequestResponseView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
-      title: 'Transferência Concluída',
+      title: 'Pix',
       body: RefreshIndicator(
         onRefresh: viewModel.reloadData,
         child: LayoutBuilder(builder: (_, constraints) {

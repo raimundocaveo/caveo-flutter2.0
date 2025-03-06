@@ -11,6 +11,7 @@ import '../../../../support/styles/app_fonts.dart';
 abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   String get inputValue;
   bool get isButtonDisabled;
+  bool get isSubmitting;
   TextEditingController get textController;
   bool get isLoading;
   String get balance;
@@ -30,7 +31,7 @@ class TransferRequestAmountView extends StatelessWidget {
     return ChangeNotifierProvider.value(
       value: viewModel,
       child: DefaultNewScaffold(
-        title: 'Transferência',
+        title: 'Pix',
         body: RefreshIndicator(
           onRefresh: viewModel.loadContent,
           child: LayoutBuilder(
@@ -126,14 +127,23 @@ class TransferRequestAmountView extends StatelessWidget {
                                 child: FloatingActionButton(
                                   disabledElevation: 0,
                                   elevation: 0,
-                                  onPressed: viewModel.isButtonDisabled
+                                  onPressed: viewModel.isButtonDisabled || viewModel.isSubmitting || viewModel.isLoading
                                       ? null
                                       : viewModel.onPressContinue,
-                                  backgroundColor: viewModel.isButtonDisabled
+                                  backgroundColor: viewModel.isButtonDisabled || viewModel.isSubmitting || viewModel.isLoading
                                       ? AppColors.baseGrayWithOpactity
                                       : AppColors.green,
-                                  child: const Icon(Icons.arrow_forward,
-                                      color: Colors.white),
+                                  child: viewModel.isSubmitting
+                                      ? const SizedBox(
+                                          width: 24,
+                                          height: 24,
+                                          child: CircularProgressIndicator(
+                                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                            strokeWidth: 2,
+                                          ),
+                                      )
+                                      : const Icon(Icons.arrow_forward, color: Colors.white),
+
                                 ),
                               );
                             },

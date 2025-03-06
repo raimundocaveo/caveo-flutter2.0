@@ -27,6 +27,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   });
 
   bool _isLoading = false;
+  bool _isSubmitting = false;
   String _inputValue = 'R\$ 0,00';
   bool _isButtonDisabled = true;
   num _balance = 0;
@@ -44,11 +45,19 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   bool get isLoading => _isLoading;
 
   @override
+  bool get isSubmitting => _isSubmitting;
+
+  @override
   String get balance => _balance.toDouble().toMoney();
 
   @override
   void setLoadingState(bool isLoading) {
     _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void setSubmittingState(bool isSubmitting) {
+    _isSubmitting = isSubmitting;
     notifyListeners();
   }
 
@@ -70,6 +79,8 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
 
   @override
   Future<void> onPressContinue() async {
+    setSubmittingState(true);
+    
     final parsedValue = _inputValue
         .replaceAll('.', '')
         .replaceAll(',', '.')
@@ -96,6 +107,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
       await handleContinueButton(parseNum);
     }
 
+    setSubmittingState(false);
     notifyListeners();
   }
 
