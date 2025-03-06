@@ -30,7 +30,7 @@ class TransferRequestConfirmationView extends StatelessWidget {
     return ChangeNotifierProvider.value(
       value: viewModel,
       child: DefaultNewScaffold(
-        title: 'Transferência',
+        title: 'Pix',
         body: RefreshIndicator(
           onRefresh: viewModel.loadContent,
           child: LayoutBuilder(

@@ -86,7 +86,7 @@ class TransferRequestKeyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
-      title: 'Transferência',
+      title: 'Pix',
       body: RefreshIndicator(
         onRefresh: () => viewModel.loadContent(),
         child: LayoutBuilder(builder: (_, constraints) {
