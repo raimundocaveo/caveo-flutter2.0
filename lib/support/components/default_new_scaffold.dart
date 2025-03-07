@@ -39,6 +39,8 @@ class DefaultNewScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final canGoBack = Navigator.canPop(context);
+
     return Scaffold(
       resizeToAvoidBottomInset: autoResize ?? true,
       extendBodyBehindAppBar: extendBodyBehindAppBar ?? false,
@@ -62,7 +64,7 @@ class DefaultNewScaffold extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          PreviousButton(onTap: onTap),
+                          canGoBack ? PreviousButton(onTap: onTap) : const SizedBox.square(dimension: 30),
                           Column(                        
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [

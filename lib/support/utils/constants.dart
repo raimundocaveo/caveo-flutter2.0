@@ -15,6 +15,7 @@ class Constants {
   static const String emailKeyStorage = 'email_storage';
   static const String passwordKeyStorage = 'password_storage';
   static const String activeBankingAccountStorage = 'active_banking_account';
+  static const String isFirstTimeSeeingOnboardingBankingStorage = 'is_first_time_seeing_onboarding_banking';
 
   static const String plusSignalLabel = '+';
   static const String smallerSignalLabel = '-';

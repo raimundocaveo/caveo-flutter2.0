@@ -687,7 +687,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     try {
       final bankAccountStatus = await getBankAccountStatusUseCase.getBankAccountStatus();
       
-      if(bankAccountStatus == BankAccountStatusEnum.notFound) {
+      if(bankAccountStatus == BankAccountStatusEnum.notFound || bankAccountStatus == BankAccountStatusEnum.pendingDocuments) {
         return;
       }
 
