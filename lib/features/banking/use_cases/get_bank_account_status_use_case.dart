@@ -86,13 +86,19 @@ class GetBankAccountStatusUseCase extends GetBankAccountStatusUseCaseProtocol {
 
   @override
   Future<BankAccountStatusEnum> getBankAccountStatus() async {
-    final response = await routes.getBankAccountStatus();
+    try {
+      final response = await routes.getBankAccountStatus();
 
-    if(response is DioException && response.response?.statusMessage == 'Account not found') {
-      return BankAccountStatusEnum.notFound;
+      return BankAccountStatus.fromMap(response).status;
+    } on DioException catch (e) {
+      final responseMessage = e.response?.data?['message'];
+      
+      if (responseMessage == 'Account not found') {
+        return BankAccountStatusEnum.notFound;
+      }
+
+      return BankAccountStatusEnum.error;
     }
-
-    return BankAccountStatus.fromMap(response).status;
   }
 
   @override
