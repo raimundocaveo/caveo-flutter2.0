@@ -51,7 +51,7 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
   bool get isFaceRecognitionLoading => loadingNotifier.getLoadingState('face_recognition');
 
   Timer? _poolingTimerKycProcessStatus;
-  final int _poolingIntervalForKycProcessStatus = 10; // #TODO: Get it from a websocket
+  final int _poolingIntervalForKycProcessStatus = 10;
 
   @override
   Future<void> reloadData() async {
