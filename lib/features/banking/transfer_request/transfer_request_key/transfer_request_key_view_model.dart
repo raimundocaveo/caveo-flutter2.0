@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -122,22 +123,31 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
       pixKey = inputValue;
     }
 
-    notifyListeners();
+    setValidatingKeyState(true);
 
-    final isPixKeyValid = await validatePixKey(pixKey);
+    try {
+      final isPixKeyValid = await validatePixKey(pixKey);
 
-    if (!isPixKeyValid) {
-      return;
+      if (!isPixKeyValid) {
+        return;
+      }
+
+      final isKeyAuthorized = await registerAuthorizedKey(pixKey);
+
+      debugPrint('isKeyAuthorized: $isKeyAuthorized');
+
+      if(!isKeyAuthorized) {
+        await doFaceRecognition(pixKey);
+        return;
+      }
+
+      didTapNext?.call(total, pixKey, pixCPFOption!);
+    } on DioException catch (e) {
+      final message = e.response?.data['message'] as String? ?? 'Erro ao validar chave Pix';
+      await Sentry.captureException(message);
+    } finally {
+      setValidatingKeyState(false);
     }
-
-    final isKeyAuthorized = await registerAuthorizedKey(pixKey);
-
-    if(!isKeyAuthorized) {
-      await doFaceRecognition(pixKey);
-      return;
-    }
-
-    didTapNext?.call(total, pixKey, pixCPFOption!);
   }
 
   @override
@@ -193,13 +203,20 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
 
       final imageKey = response['image_key'] as String;
       
-      unawaited(SendFaceRecognitionKeyAuthorizedAccountsUseCase(routes: BankingRoutes()).execute(
+      final faceRecognitionRequest = await SendFaceRecognitionKeyAuthorizedAccountsUseCase(routes: BankingRoutes()).execute(
         faceRecognitionKey: imageKey, 
         sessionId: sessionId, 
         targetPixKey: pixKey,
-      ).onError((error, stackTrace) {
-        return Future.error('Erro ao autorizar chave Pix');
-      }));
+      );
+      
+      if(faceRecognitionRequest.status == 'authorized') {
+        didTapNext?.call(
+          total,
+          pixKey,
+          pixCPFOption!,
+        );
+        return;
+      }
 
       onNavigateToRegisterNewPixKey?.call(
         total: total,
@@ -250,7 +267,6 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
   }
 
   Future<bool> validatePixKey(String key) async {
-    setValidatingKeyState(true);
 
     try {
       final response = await getPixKeyInfoUseCase.execute(key, pixCPFOption!);
@@ -265,8 +281,6 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
       _handlePixInfoDioError(e, key);
     } on Exception {
       showErrorMessage?.call('Erro inesperado ao validar chave Pix');
-    } finally {
-      setValidatingKeyState(false);
     }
 
     return false;

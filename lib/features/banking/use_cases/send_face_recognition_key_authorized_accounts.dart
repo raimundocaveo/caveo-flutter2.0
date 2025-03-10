@@ -8,15 +8,28 @@ import '../models/pix_key_authorization_status.dart';
 
 class FaceRecognitionResponse {
   final String id;
-  final PixKeyAuthorizationStatus status;
+  final String status;
 
   FaceRecognitionResponse({required this.id, required this.status});
 
   factory FaceRecognitionResponse.fromJson(Map<String, dynamic> json) {
     return FaceRecognitionResponse(
-      id: json['id'] ?? '',
-      status: json['status'] ?? 'unknown',
+      id: json['id'],
+      status: json['status'],
     );
+  }
+
+  PixKeyAuthorizationStatus get pixKeyAuthorizationStatus {
+    switch (status) {
+      case 'pending':
+        return PixKeyAuthorizationStatus.pending;
+      case 'authorized':
+        return PixKeyAuthorizationStatus.authorized;
+      case 'error':
+        return PixKeyAuthorizationStatus.error;
+      default:
+        return PixKeyAuthorizationStatus.error;
+    }
   }
 }
 
@@ -51,7 +64,7 @@ class SendFaceRecognitionKeyAuthorizedAccountsUseCase
     } on DioException catch (e) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao realizar o reconhecimento facial';
       await Sentry.captureException(message, stackTrace: e.stackTrace);
-      return FaceRecognitionResponse(id: '', status: PixKeyAuthorizationStatus.error);
+      return FaceRecognitionResponse(id: '', status: 'error');
     }
   }
 }

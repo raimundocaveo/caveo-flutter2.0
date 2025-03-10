@@ -13,6 +13,7 @@ import 'pix_key_registration_statuses_views/pix_key_registration_pending_view.da
 
 abstract class PixKeyRegistrationViewModelProtocol with ChangeNotifier {
   bool get isLoading;
+  bool get isFaceRecognitionLoading;
 
   String get pixKey;
   PixKeyAuthorizationStatus get pixKeyAuthorizationStatus;
@@ -20,6 +21,7 @@ abstract class PixKeyRegistrationViewModelProtocol with ChangeNotifier {
   LoadingNotifier get loadingNotifier;
 
   Future<void> reloadData();
+  Future<void> retryFaceRecognition();
   
   void didTapApprovedAccountAction();
 }
@@ -75,6 +77,8 @@ class PixKeyRegistrationView extends StatelessWidget {
   }
 
   StatelessWidget _renderContent() {
+    debugPrint('viewModel.pixKeyAuthorizationStatus: ${viewModel.pixKeyAuthorizationStatus}');
+
     switch (viewModel.pixKeyAuthorizationStatus) {
       case PixKeyAuthorizationStatus.authorized:
         return PixKeyRegistrationAuthorizedView(viewModel: viewModel);
@@ -111,8 +115,10 @@ class PixKeyRegistrationView extends StatelessWidget {
         );
       case PixKeyAuthorizationStatus.error:
         return RoundedButton(
-          onPressed: () {},
+          onPressed: viewModel.retryFaceRecognition,
           label: 'Tentar novamente',
+          loading: viewModel.isFaceRecognitionLoading,
+          disabled: viewModel.isFaceRecognitionLoading,
         );
       default:
         return const SizedBox();

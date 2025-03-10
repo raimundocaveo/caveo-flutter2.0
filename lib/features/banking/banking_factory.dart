@@ -51,7 +51,6 @@ import 'use_cases/get_transactions_limits_use_case.dart';
 import 'use_cases/get_user_profile_use_case.dart';
 import 'use_cases/pay_banking_taxes_use_case.dart';
 import 'use_cases/reissue_taxes_use_case.dart';
-import 'use_cases/send_face_recognition_key_authorized_accounts.dart';
 import 'use_cases/send_face_recognition_key_use_case.dart';
 import 'use_cases/transfer_pix_use_case.dart';
 
@@ -269,14 +268,12 @@ class BankingFactory {
 
   static StatefulWidget pixKeyRegistration(num total, String pixKey, String documentNumber) {
     final getProfileUseCase = GetUserProfileUseCase(routes: ProfileRoutes());
-    final sendFaceRecognitionKeyAuthorizedAccountsUseCase = SendFaceRecognitionKeyAuthorizedAccountsUseCase(routes: BankingRoutes());
     final getPixKeyIsAuthorizedUseCase = GetPixKeyIsAuthorizedUseCase(routes: BankingRoutes());
 
     final viewModel = PixKeyRegistrationViewModel(
       pixKey: pixKey,
       documentNumber: documentNumber,
       getProfileUseCase: getProfileUseCase,
-      sendFaceRecognitionKeyAuthorizedAccountsUseCase: sendFaceRecognitionKeyAuthorizedAccountsUseCase,
       getPixKeyIsAuthorizedUseCase: getPixKeyIsAuthorizedUseCase,
       total: total,
     );
