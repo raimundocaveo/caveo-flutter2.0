@@ -9,12 +9,10 @@ import '../../home/home_factory.dart';
 import '../models/pix_key_authorization_status.dart';
 import 'pix_key_registration_statuses_views/pix_key_registration_authorized_view.dart';
 import 'pix_key_registration_statuses_views/pix_key_registration_error_view.dart';
-import 'pix_key_registration_statuses_views/pix_key_registration_not_authorized.dart';
 import 'pix_key_registration_statuses_views/pix_key_registration_pending_view.dart';
 
 abstract class PixKeyRegistrationViewModelProtocol with ChangeNotifier {
   bool get isLoading;
-  bool get isFaceRecognitionLoading;
 
   String get pixKey;
   PixKeyAuthorizationStatus get pixKeyAuthorizationStatus;
@@ -22,7 +20,6 @@ abstract class PixKeyRegistrationViewModelProtocol with ChangeNotifier {
   LoadingNotifier get loadingNotifier;
 
   Future<void> reloadData();
-  Future<void> doFaceRecognition();
   
   void didTapApprovedAccountAction();
 }
@@ -81,8 +78,6 @@ class PixKeyRegistrationView extends StatelessWidget {
     switch (viewModel.pixKeyAuthorizationStatus) {
       case PixKeyAuthorizationStatus.authorized:
         return PixKeyRegistrationAuthorizedView(viewModel: viewModel);
-      case PixKeyAuthorizationStatus.notAuthorized:
-        return PixKeyRegistrationNotAuthorizedView(viewModel: viewModel);
       case PixKeyAuthorizationStatus.error:
         return PixKeyRegistrationErrorView(viewModel: viewModel);
       default:        
@@ -92,13 +87,6 @@ class PixKeyRegistrationView extends StatelessWidget {
 
   Widget _renderAction(BuildContext context) {
     switch (viewModel.pixKeyAuthorizationStatus) {
-      case PixKeyAuthorizationStatus.notAuthorized:
-        return RoundedButton(
-          onPressed: viewModel.doFaceRecognition,
-          label: 'Iniciar verificação facial',
-          loading: viewModel.isFaceRecognitionLoading,
-          disabled: viewModel.isFaceRecognitionLoading,
-        );
       case PixKeyAuthorizationStatus.pending:
         return RoundedButton(
           onPressed: () => Navigator.of(context).popUntil((route) => route.settings.name == HomeFactory.route),
