@@ -9,6 +9,7 @@ abstract class TransferRequestKeyProtocol extends TransferRequestKeyViewModelPro
   void Function(num total, String pixKey, String documentNumber)? didTapNext;
   void Function(String description)? showErrorMessage;
   void Function({ required num total, required String pixKey, required String documentNumber })? onRegisterNewPixKey;
+  void Function({ required num total, required String pixKey, required String documentNumber })? onNavigateToRegisterNewPixKey;
 }
 
 class TransferRequestKeyViewController<ViewModel extends TransferRequestKeyProtocol> extends StatefulWidget {
@@ -92,6 +93,18 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
           Navigator.of(context).pop();
         },
         height: 450
+      );
+    };
+
+    widget.viewModel.onNavigateToRegisterNewPixKey = ({ required num total, required String pixKey, required String documentNumber }) async {
+      await Navigator.pushNamed(
+        context,
+        BankingFactory.pixKeyRegistrationRoute,
+        arguments: {
+          'pixKey': pixKey,
+          'documentNumber': documentNumber,
+          'total': total
+        },
       );
     };
 

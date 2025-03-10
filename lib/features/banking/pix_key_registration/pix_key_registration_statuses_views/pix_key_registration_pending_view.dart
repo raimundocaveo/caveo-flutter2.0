@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
-import '../../../../support/utils/constants.dart';
-import '../../../../support/utils/svg_viewer.dart';
 import '../pix_key_registration_view.dart';
 
 class PixKeyRegistrationPendingView extends StatelessWidget {
@@ -14,48 +12,26 @@ class PixKeyRegistrationPendingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 32.0),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SvgViewer(
-            assetPath: Constants.icDocumentPath,
-            width: 124,
-            height: 124,
-            color: AppColors.blueHight,
-          ),
-
-          const SizedBox(height: 32.0),
-
           Text(
-            'Estamos verificando sua chave pix.',
-            textAlign: TextAlign.center,
-            style: AppFonts.golosTextSemiBold(14, AppColors.baseGrey),
+            'Estamos registrando\n'
+            'sua chave Pix! ⌛',
+            style: AppFonts.golosTextMedium(20, AppColors.baseGrey),
           ),
 
-          const SizedBox(height: 12.0),
+          const SizedBox(height: 20.0),
   
-          Column(
-            children: [
-              Text(
-                'Esse processo pode levar algum tempo.',
-                textAlign: TextAlign.center,
-                style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-              ),
-              const SizedBox(height: 8.0),
-              Text(
-                'Por favor, aguarde um momento.',
-                textAlign: TextAlign.center,
-                style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-              ),
-            ],
+          Text(
+            'Isso pode levar alguns minutos. Fique de\n'
+            'olho nas nossas notificações e volte daqui a \n'
+            'pouco. 😉 Te avisaremos quando estiver tudo\n'
+            'pronto para concluir sua transferência',
+            textAlign: TextAlign.start,
+            style: AppFonts.golosTextRegular(14, AppColors.baseGrey),
           ),
-
-          const SizedBox(height: 48.0),
-
-          const CircularProgressIndicator(
-            valueColor: AlwaysStoppedAnimation<Color>(AppColors.blueHight),
-          ),    
         ],
       ),
     );

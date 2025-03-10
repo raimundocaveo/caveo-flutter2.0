@@ -4,16 +4,23 @@ import '../../../api/routes/banking_routes.dart';
 import '../models/pix_key_authorization_status.dart';
   
 class PixKeyAuthorizationResponse {
+  final String id;
   final PixKeyAuthorizationStatus status;
 
-  PixKeyAuthorizationResponse({required this.status});
+  PixKeyAuthorizationResponse({required this.id, required this.status});
 
   factory PixKeyAuthorizationResponse.fromJson(Map<String, dynamic> json) {
-    return PixKeyAuthorizationResponse(status: PixKeyAuthorizationStatusExtension.fromString(json['status'] as String));
+    return PixKeyAuthorizationResponse(
+      id: json['id'] as String,
+      status: PixKeyAuthorizationStatusExtension.fromString(json['status'] as String),
+    );
   }
 
   Map<String, dynamic> toJson() {
-    return {'status': status.name};
+    return {
+      'id': id,
+      'status': status.name,
+    };
   }
 }
 
