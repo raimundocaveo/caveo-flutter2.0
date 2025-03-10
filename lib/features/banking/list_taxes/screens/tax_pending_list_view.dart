@@ -134,7 +134,7 @@ class TaxPendingListView extends StatelessWidget {
           _renderTotalPaidInfo(),
           const SizedBox(height: 16),
           Text(
-            'Avisaremos quando novos pagamento estiverem disponíveis!',
+            'Avisaremos quando novos pagamentos estiverem disponíveis!',
             style: AppFonts.golosTextMedium(16, AppColors.baseGrey),
           )
         ],

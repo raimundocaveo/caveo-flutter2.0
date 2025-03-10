@@ -254,22 +254,10 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   @override
   Future<void> payPendingTaxes() async {
-    final pendingTaxesIds = _pendingTaxes.map((tax) => tax!.id).toList();
-
     loadingNotifier.setLoadingState('paying_taxes', true);
 
     try {
-      final response = await payBankingTaxesUseCase.executeMultiple(taxIds: pendingTaxesIds);
-
-      final allPaymentsSuccessful = response.every((element) => element.paymentStatus != 'error');
-
-      if(allPaymentsSuccessful) {
-        onPaymentsSuccessful?.call();
-      } else {
-        onPartialPaymentSuccessful?.call();
-      }
-
-      await loadData();
+      onTapPayTaxes?.call();
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data?['message'] as String? ?? 'Erro ao pagar os impostos';
       debugPrint('Error paying taxes: $message');

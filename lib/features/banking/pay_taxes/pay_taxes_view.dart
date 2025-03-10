@@ -9,10 +9,9 @@ import '../../../support/styles/app_fonts.dart';
 abstract class PayTaxesViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isConfirmingPayment;
-  String get dasTotal;
-  String get inssTotal;
   String get totalPayment;
   String get totalBalanceAfterPayment;
+  List<Map<String, String>> get taxTotals;
   Future<void> reloadData();
   Future<void> confirmPayment();
 }
@@ -55,10 +54,12 @@ class PayTaxesView extends StatelessWidget {
                               const SizedBox(height: 16.0),
                               _buildPaymentRow('Valor dos Pagamentos',
                                   viewModel.totalPayment),
-                              _buildPaymentRow(
-                                  'Pagamento INSS', viewModel.inssTotal),
-                              _buildPaymentRow(
-                                  'Pagamento DAS', viewModel.dasTotal),
+                              ...viewModel.taxTotals.map(
+                                (tax) => _buildPaymentRow(
+                                  tax['label'] ?? '',
+                                  tax['value'] ?? '',
+                                ),
+                              ),
                               _buildPaymentRow('Saldo Após o Pagamento',
                                   viewModel.totalBalanceAfterPayment),
                               const SizedBox(height: 28.0),

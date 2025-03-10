@@ -1,11 +1,17 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../shared/caveo_app.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/constants.dart';
 import '../banking_factory.dart';
 import 'pay_taxes_view.dart';
 
 abstract class PayTaxesProtocol extends PayTaxesViewModelProtocol {
   void Function()? onTapContinue;
+  void Function()? onPaymentsSuccessful;
+  void Function()? onPartialPaymentSuccessful;
+  void Function()? onPaymentError;
+  void Function()? onBalanceError;
 
   void loadContent();
 }
@@ -67,6 +73,48 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
         arguments: {
           'IsMultiple': true,
         },
+      );
+    };
+
+    widget.viewModel.onPaymentsSuccessful = () {
+      showDefaultBottomSheet(
+        title: 'Pagamentos efetuados com sucessos',
+        iconPath: Constants.icSuccessInvoicingPath,
+        message: 'Os pagamentos foram efetuados com sucesso.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+      );
+    };
+
+    widget.viewModel.onPartialPaymentSuccessful = () {
+      showDefaultBottomSheet(
+        title: 'Pagamento parcial realizado',
+        iconPath: Constants.icSuccessInvoicingPath,
+        message: 'Alguns pagamentos foram efetuados com sucesso. Verifique os restantes.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+      );
+    };
+
+    widget.viewModel.onPaymentError = () {
+      showDefaultBottomSheet(
+        title: 'Erro ao realizar os pagamentos',
+        iconPath: Constants.icRedClosePath,
+        message: 'Ocorreu um erro ao realizar os pagamentos. Por favor, tente novamente.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
+      );
+    };
+
+    widget.viewModel.onBalanceError = () {
+      showDefaultBottomSheet(
+        title: 'Erro ao realizar os pagamentos',
+        iconPath: Constants.icRedClosePath,
+        message: 'Ocorreu um erro ao carregar o saldo da conta. Por favor, tente novamente.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
       );
     };
 

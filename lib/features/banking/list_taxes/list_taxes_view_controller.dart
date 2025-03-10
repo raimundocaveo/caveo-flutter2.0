@@ -14,6 +14,9 @@ abstract class ListTaxesProtocol extends ListTaxesViewModelProtocol {
   void Function()? onPaymentsSuccessful;
   void Function()? onPartialPaymentSuccessful;
   void Function()? onPaymentError;
+
+  void Function()? onTapPayTaxes;
+
   void updateMonth(DateTime month);
 
   void cancelPolling();
@@ -115,7 +118,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
       );
     };
 
-     widget.viewModel.onPaymentError = () {
+    widget.viewModel.onPaymentError = () {
       showDefaultBottomSheet(
         title: 'Erro ao realizar os pagamentos',
         iconPath: Constants.icRedClosePath,
@@ -124,6 +127,10 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         onTapCancelButton: Navigator.of(context).pop,
         height: 350,
       );
+    };
+
+    widget.viewModel.onTapPayTaxes = () {
+      Navigator.pushNamed(context, BankingFactory.payTaxesRoute);
     };
   }
 }

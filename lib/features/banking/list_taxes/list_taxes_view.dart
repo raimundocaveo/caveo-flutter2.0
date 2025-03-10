@@ -69,7 +69,7 @@ class ListTaxesView extends StatelessWidget {
     return ChangeNotifierProvider<ListTaxesViewModelProtocol>.value(
       value: viewModel,
       child: DefaultNewScaffold(
-        title: 'Pagamento de Impostos',
+        title: 'Impostos',
         body: RefreshIndicator(
           onRefresh: viewModel.loadData,
           child: AnimatedBuilder(

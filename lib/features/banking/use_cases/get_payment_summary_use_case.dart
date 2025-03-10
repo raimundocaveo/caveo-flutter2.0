@@ -5,11 +5,25 @@ import '../../../api/routes/banking_routes.dart';
 class PaymentSummary {
   final num das;
   final num inss;
+  final num csll;
+  final num irpj;
+  final num iss;
+  final num irrf;
+  final num cofins;
+  final num pis;
+  final num tfe;
   final num total;
-
+  
   PaymentSummary({
     required this.das,
     required this.inss,
+    required this.csll,
+    required this.irpj,
+    required this.iss,
+    required this.irrf,
+    required this.cofins,
+    required this.pis,
+    required this.tfe,
     required this.total,
   });
 }
@@ -31,6 +45,13 @@ class GetPaymentSummaryUseCase extends GetPaymentSummaryUseCaseProtocol {
     return PaymentSummary(
       das: response['das'],
       inss: response['inss'],
+      csll: response['csll'],
+      irpj: response['irpj'],
+      iss: response['iss'],
+      irrf: response['irrf'],
+      cofins: response['cofins'],
+      pis: response['pis'],
+      tfe: response['tfe'],
       total: response['total'],
     );
   }
