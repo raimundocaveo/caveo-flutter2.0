@@ -9,7 +9,7 @@ import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/services/storage_service.dart';
-import '../../../support/components/privacy_policy.dart';
+import '../../../support/components/privacy_policy_v2.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/extensions/popup_extensions.dart';
 import '../../../support/utils/constants.dart';
@@ -17,6 +17,7 @@ import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/push_notification.dart';
 import '../../banking/banking_factory.dart';
+import '../../banking/models/terms.dart';
 import '../../extract/extract_factory.dart';
 import '../../invoice/invoice_factory.dart';
 import '../../menu/menu_factory.dart';
@@ -39,7 +40,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapTaxes;
   void Function()? onTapServices;
   void Function()? onTapInvoices;
-  void Function()? showTermsOfUse;
+  void Function({ required List<Term> terms })? showTermsOfUse;
   void Function()? onTapMonthClosure;
   void Function()? onTapBankStatement;
   void Function()? onTapMonthlyReport;
@@ -211,31 +212,45 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
       );
     };
 
-    widget.viewModel.showTermsOfUse = () {
-      Future.delayed(const Duration(seconds: 2), () {
-        showModalBottomSheet(
-            context: context,
-            enableDrag: false,
-            isDismissible: true,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(16),
-                topRight: Radius.circular(16),
+    widget.viewModel.showTermsOfUse = ({ required List<Term> terms }) async {
+      return await showModalBottomSheet(
+        context: context,
+        enableDrag: true,
+        isDismissible: true,
+        isScrollControlled: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(16),
+            topRight: Radius.circular(16),
+          ),
+        ),
+        builder: (context) => PopScope(
+          onPopInvoked: (didPop) {},
+          child: Wrap(
+            children: [
+              PrivacyPolicyV2(
+                title: 'Termos de uso e\npolíticade privacidade',
+                iconPath: Constants.icTerms,
+                onComplete: () async {
+                  try {
+                    final authService = Provider.of<AuthService>(context, listen: false);
+
+                    await authService.saveAcceptedTermsOfServiceBanking();
+                  } on DioException catch (e) {
+                    final message = e.response?.data['message'];
+
+                    await Sentry.captureException(
+                      message,
+                      stackTrace: e.stackTrace,
+                    );
+                  }
+                },
+                terms: terms
               ),
-            ),
-            builder: (_) {
-              return WillPopScope(
-                onWillPop: () async => false,
-                child: PrivacyPolicy(
-                  icon: Icons.verified_user,
-                  title: Localize.instance.l10n.termsOfUsePrivacyPolicyTitle,
-                ),
-              );
-            }).whenComplete(() {
-          Provider.of<AuthService>(context, listen: false)
-              .saveAcceptedTermsOfUse();
-        });
-      });
+            ],
+          ),
+        ),
+      );
     };
 
     widget.viewModel.showDocumentCollector = (profile) {

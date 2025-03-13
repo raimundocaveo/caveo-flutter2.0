@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../features/banking/models/terms.dart';
 import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
-import '../utils/constants.dart';
 import '../utils/localize.dart';
 import '../utils/svg_viewer.dart';
 import 'custom_painter/rounded_bottom_path.dart';
-import 'terms_checkbox.dart';
+import 'show_terms_modal.dart';
+import 'terms_checkbox_v2.dart';
 
 class PrivacyPolicyV2 extends StatefulWidget {
   final String title;
@@ -16,10 +17,12 @@ class PrivacyPolicyV2 extends StatefulWidget {
   final String? iconPath;
   final Function()? onComplete;
   final double? svgHeight;
+  final List<Term> terms;
 
   const PrivacyPolicyV2({
     super.key,
     required this.title,
+    required this.terms,
     this.titleFontSize,
     this.onComplete,
     this.iconPath,
@@ -31,9 +34,15 @@ class PrivacyPolicyV2 extends StatefulWidget {
 }
 
 class _PrivacyPolicyState extends State<PrivacyPolicyV2> {
-  bool checkboxTermsOfUse = false;
-  bool checkboxPrivacyPolicy = false;
-  bool checkboxContract = false;
+  final Map<int, bool> _checkboxValues = {};
+
+  @override
+  void initState() {
+    super.initState();
+    for (var term in widget.terms) {
+      _checkboxValues[term.id] = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,27 +79,13 @@ class _PrivacyPolicyState extends State<PrivacyPolicyV2> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      TermsCheckbox(
-                        title: l10n.readAndAgreeLabel,
-                        subtitle: l10n.termsOfUseMessage,
-                        onChange: _updateCheckboxTermsOfUse,
-                        checkValue: checkboxTermsOfUse,
-                        link: Constants.termsOfUse,
-                      ),
-                      TermsCheckbox(
-                        title: l10n.readAndAgreeLabel,
-                        subtitle: l10n.privacyPolicyLabel,
-                        onChange: _updateCheckboxPrivacyPolicy,
-                        checkValue: checkboxPrivacyPolicy,
-                        link: Constants.privacyPolicy,
-                      ),
-                      TermsCheckbox(
-                        title: l10n.readAndAgreeLabel,
-                        subtitle: l10n.contractTermLabel,
-                        onChange: _updateCheckboxContract,
-                        checkValue: checkboxContract,
-                        link: Constants.contractOfUse,
-                      ),
+                      ...widget.terms.map((term) => TermsCheckboxV2(
+                            title: l10n.readAndAgreeLabel,
+                            subtitle: '${term.kind} (v${term.version})',
+                            onChange: (value) => _updateCheckboxState(term.id, value),
+                            checkValue: _checkboxValues[term.id] ?? false,
+                            onLinkTap: () => showTermsModal(context, term.kind, term.rawText),
+                          )),
                       const SizedBox(height: 16),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 24),
@@ -136,18 +131,10 @@ class _PrivacyPolicyState extends State<PrivacyPolicyV2> {
   }
 
   bool _validateCheckBox() {
-    return checkboxTermsOfUse && checkboxPrivacyPolicy && checkboxContract;
+    return _checkboxValues.values.every((checked) => checked);
   }
 
-  void _updateCheckboxTermsOfUse(bool? value) {
-    setState(() => checkboxTermsOfUse = value ?? false);
-  }
-
-  void _updateCheckboxPrivacyPolicy(bool? value) {
-    setState(() => checkboxPrivacyPolicy = value ?? false);
-  }
-
-  void _updateCheckboxContract(bool? value) {
-    setState(() => checkboxContract = value ?? false);
+  void _updateCheckboxState(int id, bool? value) {
+    setState(() => _checkboxValues[id] = value ?? false);
   }
 }

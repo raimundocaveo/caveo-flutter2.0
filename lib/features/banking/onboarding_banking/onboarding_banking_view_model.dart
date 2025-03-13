@@ -21,6 +21,7 @@ import '../../../support/utils/constants.dart';
 import '../../home/home_factory.dart';
 import '../banking_factory.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
+import '../use_cases/get_unsigned_terms_use_case.dart';
 import '../use_cases/get_user_profile_use_case.dart';
 import '../use_cases/send_face_recognition_key_use_case.dart';
 
@@ -83,6 +84,16 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   
 
   Future<void> showTermsOfServiceModal(BuildContext context, AsyncCallback onComplete) async {
+    final termsResponse = await GetUnsignedTermsUseCase(routes: BankingRoutes()).execute();
+
+    if(!context.mounted) return;
+
+    if(termsResponse.isEmpty) {
+      await confirmContractSign(context);
+      return;
+    }
+
+
     return await showModalBottomSheet(
       context: context,
       enableDrag: true,
@@ -104,7 +115,8 @@ class OnboardingBankingViewModel extends ChangeNotifier {
               title: 'Termos de uso e\npolíticade privacidade',
               iconPath: Constants.icTerms,
               onComplete: onComplete,
-            )
+              terms: termsResponse
+            ),
           ],
         ),
       ),
@@ -135,6 +147,7 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   }
 
   Future<void> confirmFaceRecognition() async {
+    loadingNotifier.setLoadingState('account_opening_loader', true);
     _bankingAccountStatus = BankAccountStatusEnum.pending;
     notifyListeners();
     
@@ -182,11 +195,15 @@ class OnboardingBankingViewModel extends ChangeNotifier {
         user.cpf!,
       );
 
-      if (rawResponse == null) {
+      if (rawResponse.isNull()) {
         throw Exception('Face recon response is null');
       }
 
-      final response = json.decode(rawResponse) as Map<String, dynamic>;
+      final response = json.decode(rawResponse!) as Map<String, dynamic>;
+
+      if (response.containsKey('error')) {
+        return;
+      }
 
       final imageKey = response['image_key'] as String;
 

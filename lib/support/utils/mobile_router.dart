@@ -398,7 +398,6 @@ class MobileRouter {
       return BankingFactory.transferRequestResponse(totalValue as num);
     },
     BankingFactory.statementsRoute: (_) => BankingFactory.statements(),
-    BankingFactory.accountOpeningRoute: (_) => BankingFactory.accountOpening(),
     BankingFactory.pixKeyRegistrationRoute: (context) {
       final args =
           ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;

@@ -77,6 +77,8 @@ dependencies:
   dartz: ^0.10.1
   badges: ^3.1.2
 
+  flutter_markdown: ^0.6.20
+
 dependency_overrides:
   ffi: 2.0.1
 

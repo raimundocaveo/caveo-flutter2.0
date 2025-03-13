@@ -4,8 +4,6 @@ import '../../api/routes/banking_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
 import 'account_details/account_details_view.dart';
-import 'account_opening/account_opening_view_controller.dart';
-import 'account_opening/account_opening_view_model.dart';
 import 'list_taxes/list_taxes_view_controller.dart';
 import 'list_taxes/list_taxes_view_model.dart';
 import 'onboarding_banking/onboarding_banking_view.dart';
@@ -51,7 +49,6 @@ import 'use_cases/get_transactions_limits_use_case.dart';
 import 'use_cases/get_user_profile_use_case.dart';
 import 'use_cases/pay_banking_taxes_use_case.dart';
 import 'use_cases/reissue_taxes_use_case.dart';
-import 'use_cases/send_face_recognition_key_use_case.dart';
 import 'use_cases/transfer_pix_use_case.dart';
 
 class BankingFactory {
@@ -65,7 +62,6 @@ class BankingFactory {
   static const String transferRequestResponseRoute = '/transfer-request-response';
   static const String statementsRoute = '/statements';
   static const String statementDetailsRoute = '/statement-details';
-  static const String accountOpeningRoute = '/account-opening';
   static const String pixKeyRegistrationRoute = '/pix-key-registration';
   static const String onboardingBankingRoute = '/onboarding-banking';
   static const String accountDetailsRoute = '/account-details';
@@ -247,23 +243,6 @@ class BankingFactory {
     );
 
     return StatementDetailsViewController(viewModel: viewModel);
-  }
-
-  static StatefulWidget accountOpening() {
-    final bankingRoutes = BankingRoutes();
-    final profileRoutes = ProfileRoutes();
-
-    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
-    final sendFaceRecognitionKeysUseCase = SendFaceRecognitionKeysUseCase(routes: bankingRoutes);
-    final getProfileUseCase = GetUserProfileUseCase(routes: profileRoutes);
-    
-    final viewModel = AccountOpeningViewModel(
-      getBankAccountStatusUseCase: getBankAccountStatusUseCase,
-      sendFaceRecognitionKeysUseCase: sendFaceRecognitionKeysUseCase,
-      getProfileUseCase: getProfileUseCase,
-    );
-
-    return AccountOpeningViewController(viewModel: viewModel);
   }
 
   static StatefulWidget pixKeyRegistration(num total, String pixKey, String documentNumber) {

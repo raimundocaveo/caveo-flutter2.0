@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import '../../../api/routes/banking_routes.dart';
 import '../../../models/graphic.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
@@ -18,6 +19,7 @@ import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../banking/use_cases/get_bank_account_use_case.dart';
 import '../../banking/use_cases/get_montly_invoices_data_use_case.dart';
 import '../../banking/use_cases/get_pix_key_use_case.dart';
+import '../../banking/use_cases/get_unsigned_terms_use_case.dart';
 import '../../banking/use_cases/get_user_profile_use_case.dart';
 import '../../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
@@ -324,8 +326,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     );
   }
 
-  void _onSuccessGetProfile() {
-    if (_verifyTermsOfUse()) return;
+  Future<void> _onSuccessGetProfile() async {
+    if (await _verifyTermsOfUse()) return;
     if (_verifySubscription()) return;
     if (_verifyDocuments()) return;
     if (_verifyStatusCompany()) return;
@@ -495,11 +497,17 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     }
   }
 
-  bool _verifyTermsOfUse() {
-    final hasTerms = _profile?.acceptedTermsOfUse ?? false;
+  Future<bool> _verifyTermsOfUse() async {
+    final termsResponse = await GetUnsignedTermsUseCase(routes: BankingRoutes()).execute();
 
-    if (!hasTerms) {
-      showTermsOfUse?.call();
+    if(termsResponse.isEmpty) {
+      return false;
+    }
+
+    final hasTerms = termsResponse.isNotEmpty;
+
+    if (hasTerms) {
+      showTermsOfUse?.call(terms: termsResponse);
       return true;
     }
 
