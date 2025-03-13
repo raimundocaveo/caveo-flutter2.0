@@ -177,50 +177,50 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
                   children: [
                     const SizedBox(width: 20),
                     Expanded(
-                      flex: 5,
-                      child: DropdownButton<String>(
-                        isExpanded: true,
-                        value: widget.viewModel.period,
-                        hint: SizedBox(
-                          width: double.infinity,
-                          child: Text(
-                            l10n.schedulingDateInformPeriodInputTitle,
-                            style: AppFonts.golosTextMedium(
-                                14, AppColors.darkGrey),
-                            softWrap: true,
-                            overflow: TextOverflow.visible,
-                          ),
-                        ),
-                        icon: widget.viewModel.period.isNull()
-                            ? const Icon(
-                                Icons.arrow_forward_ios_rounded,
-                                size: 18,
-                              )
-                            : const Padding(
-                                padding: EdgeInsets.only(left: 4),
-                                child: Icon(
-                                  Icons.check_rounded,
-                                  color: AppColors.green,
-                                ),
+                        flex: 5,
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            isExpanded: true,
+                            value: widget.viewModel.period,
+                            hint: SizedBox(
+                              width: double.infinity,
+                              child: Text(
+                                l10n.schedulingDateInformPeriodInputTitle,
+                                style: AppFonts.golosTextMedium(
+                                    14, AppColors.darkGrey),
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                               ),
-                        onChanged: widget.viewModel.didTapPeriodPicker,
-                        focusNode: meuFocusNode,
-                        items: widget.viewModel.periodList
-                            .map<DropdownMenuItem<String>>((String value) {
-                          return DropdownMenuItem<String>(
-                              value: value,
-                              alignment: Alignment.centerLeft,
-                              child: Expanded(
+                            ),
+                            icon: widget.viewModel.period.isNull()
+                                ? const Icon(
+                                    Icons.arrow_forward_ios_rounded,
+                                    size: 18,
+                                  )
+                                : const Padding(
+                                    padding: EdgeInsets.only(left: 4),
+                                    child: Icon(
+                                      Icons.check_rounded,
+                                      color: AppColors.green,
+                                    ),
+                                  ),
+                            onChanged: widget.viewModel.didTapPeriodPicker,
+                            focusNode: meuFocusNode,
+                            items: widget.viewModel.periodList
+                                .map<DropdownMenuItem<String>>((String value) {
+                              return DropdownMenuItem<String>(
+                                value: value,
+                                alignment: Alignment.centerLeft,
                                 child: Text(
                                   value,
                                   style: AppFonts.golosTextMedium(
                                       14, AppColors.darkGrey),
                                   softWrap: true,
                                 ),
-                              ));
-                        }).toList(),
-                      ),
-                    ),
+                              );
+                            }).toList(),
+                          ),
+                        )),
                     const SizedBox(width: 16),
                   ],
                 ),
