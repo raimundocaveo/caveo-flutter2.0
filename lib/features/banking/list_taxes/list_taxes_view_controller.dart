@@ -14,6 +14,7 @@ abstract class ListTaxesProtocol extends ListTaxesViewModelProtocol {
   void Function()? onPaymentsSuccessful;
   void Function()? onPartialPaymentSuccessful;
   void Function()? onPaymentError;
+  void Function()? onGetTaxError;
 
   void Function()? onTapPayTaxes;
 
@@ -123,6 +124,17 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         title: 'Erro ao realizar os pagamentos',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao realizar os pagamentos. Por favor, tente novamente.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
+      );
+    };
+
+    widget.viewModel.onGetTaxError = () {
+      showDefaultBottomSheet(
+        title: 'Erro ao buscar o imposto',
+        iconPath: Constants.icRedClosePath,
+        message: 'Ocorreu um erro ao tentar buscar os imposto. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
         height: 350,

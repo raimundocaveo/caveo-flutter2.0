@@ -4,8 +4,10 @@ import 'package:intl/intl.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../models/tax.dart';
+import '../../../shared/utils/launch_url.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../../support/utils/event_trigger.dart';
 import '../use_cases/confirm_2fa_taxes_use_case.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
@@ -28,6 +30,8 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   String _issuer = '';
 
   DateTime? _dueDate = DateTime.now();
+
+  late String _file;
 
   String _barcode = '';
 
@@ -108,6 +112,16 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   }
 
   @override
+  Future<void> didTapGenerateBill() async {
+    try {
+      await EventTrigger.triggerEvent(event: Event.gerou_boleto);
+      await LaunchUrl.launchInBrowser(_file);
+    } on Exception catch (_) {
+      onFailToLoadBillFile?.call();
+    }
+  }
+
+  @override
   Future<void> loadData() async {
     setLoadingState(true);
     
@@ -130,6 +144,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     _barcode = response.billCode;
     _paymentDate = response.paymentDate;
     _status = response.status;
+    _file = response.file;
   }
 
   @override

@@ -4,6 +4,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:provider/provider.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import '../../shared/models/notification/custom_notification_model.dart';
 import '../../shared/services/auth_service.dart';
 import '../../shared/services/notification/local_notification.dart';
@@ -26,42 +27,46 @@ class PushNotification {
   }
 
   Future<void> saveToken(BuildContext context) async {
-    final authService = Provider.of<AuthService>(context, listen: false);
+    try {
+      final authService = Provider.of<AuthService>(context, listen: false);
 
-    final isAuthorized = await requestAuthentication();
+      final isAuthorized = await requestAuthentication();
 
-    if (!isAuthorized) {
-      return;
+      if (!isAuthorized) {
+        return;
+      }
+
+      final token = await messaging.getToken();
+
+      if (token == null || token.isEmpty) {
+        return;
+      }
+
+      await authService.saveFirebasePushNotificationToken(token);
+
+      messaging.onTokenRefresh.listen((newToken) {
+        authService.saveFirebasePushNotificationToken(newToken);
+      });
+
+      await authService.registerDeviceTokenFirebase(token);
+
+      messaging.onTokenRefresh.listen((newToken) {
+        authService.registerDeviceTokenFirebase(newToken);
+      });
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
-
-    final token = await messaging.getToken();
-
-    if (token == null || token.isEmpty) {
-      return;
-    }
-    
-    await authService.saveFirebasePushNotificationToken(token);
-
-    messaging.onTokenRefresh.listen((newToken) { 
-      authService.saveFirebasePushNotificationToken(newToken);
-    });
-
-    await authService.registerDeviceTokenFirebase(token);
-
-    messaging.onTokenRefresh.listen((newToken) { 
-      authService.registerDeviceTokenFirebase(newToken);
-    });
   }
 
   Future<void> _configureForeground() async {
     final isAuthorized = await requestAuthentication();
 
-    if(!isAuthorized) return;
+    if (!isAuthorized) return;
 
     FirebaseMessaging.onMessage.listen((message) {
       final notification = message.notification;
       final android = message.notification?.android;
-      
+
       if (notification == null || android == null) {
         return;
       }
@@ -91,7 +96,7 @@ class PushNotification {
     if (!isAuthorized) return;
 
     final initialMsg = await FirebaseMessaging.instance.getInitialMessage();
-    
+
     _messageHandler(initialMsg);
   }
 

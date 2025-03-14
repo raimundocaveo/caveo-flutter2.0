@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
+import '../../../../support/utils/constants.dart';
 import '../../models/taxes.dart';
 
-class BankingTaxItem extends StatelessWidget {
+class BankingTaxItem extends StatefulWidget {
   final BankingTaxes tax;
   final void Function(int taxId)? onPressed;
 
@@ -16,11 +18,31 @@ class BankingTaxItem extends StatelessWidget {
   });
 
   @override
+  _BankingTaxItemState createState() => _BankingTaxItemState();
+}
+
+class _BankingTaxItemState extends State<BankingTaxItem> {
+  @override
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => onPressed?.call(tax.id),
+        onTap: () {
+          if (widget.tax?.id != null) {
+            widget.onPressed?.call(widget.tax.id);
+            return;
+          }
+
+          showDefaultBottomSheet(
+            title: 'Erro ao buscar detalhes do imposto',
+            iconPath: Constants.icRedClosePath,
+            message:
+                'Ocorreu um erro ao tentar buscar os detalhes do imposto. Por favor, tente novamente.',
+            cancelButtonLabel: 'Fechar',
+            onTapCancelButton: Navigator.of(context).pop,
+            height: 350,
+          );
+        },
         splashColor: _renderStatusColor().withOpacity(0.1),
         highlightColor: _renderStatusColor().withOpacity(0.05),
         borderRadius: BorderRadius.circular(4),
@@ -45,13 +67,15 @@ class BankingTaxItem extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          tax.category.toUpperCase(),
-                          style: AppFonts.golosTextMedium(14, AppColors.baseGrayTitle),
+                          widget.tax.category.toUpperCase(),
+                          style: AppFonts.golosTextMedium(
+                              14, AppColors.baseGrayTitle),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           _renderDescriptionText(),
-                          style: AppFonts.golosTextRegular(12, AppColors.baseGrayTitle),
+                          style: AppFonts.golosTextRegular(
+                              12, AppColors.baseGrayTitle),
                         ),
                       ],
                     ),
@@ -68,31 +92,31 @@ class BankingTaxItem extends StatelessWidget {
   }
 
   String _renderDescriptionText() {
-    switch (tax.status) {    
+    switch (widget.tax.status) {
       case BankingTaxStatus.paid:
-        return 'Pago em ${tax.paymentDate != null ? DateFormat('dd/MM/yyyy').format(tax.paymentDate!) : ''}';
+        return 'Pago em ${widget.tax.paymentDate != null ? DateFormat('dd/MM/yyyy').format(widget.tax.paymentDate!) : ''}';
       case BankingTaxStatus.pending:
-        return 'Vencimento em ${DateFormat('dd/MM/yyyy').format(tax.deadline)}';
+        return 'Vencimento em ${DateFormat('dd/MM/yyyy').format(widget.tax.deadline)}';
       case BankingTaxStatus.expired:
-        return 'Vencido em ${DateFormat('dd/MM/yyyy').format(tax.deadline)}';
+        return 'Vencido em ${DateFormat('dd/MM/yyyy').format(widget.tax.deadline)}';
       default:
-        return 'Vencimento em ${DateFormat('dd/MM/yyyy').format(tax.deadline)}';
+        return 'Vencimento em ${DateFormat('dd/MM/yyyy').format(widget.tax.deadline)}';
     }
   }
 
   Widget _renderRight() {
-    if (tax.status == BankingTaxStatus.expired) {
+    if (widget.tax.status == BankingTaxStatus.expired) {
       return const SizedBox();
     }
 
     return Text(
-      tax.value.toDouble().toMoney(),
+      widget.tax.value.toDouble().toMoney(),
       style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle),
     );
   }
 
   Color _renderStatusColor() {
-    switch (tax.status) {
+    switch (widget.tax.status) {
       case BankingTaxStatus.paid:
         return AppColors.green;
       case BankingTaxStatus.pending:
