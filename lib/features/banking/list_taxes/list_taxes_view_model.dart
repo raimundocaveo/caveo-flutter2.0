@@ -124,6 +124,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   @override
   void updateMonth(DateTime month) {
     _month = month;
+    debugPrint('Month selected: $_month');
     notifyListeners();
     getYearlyTaxes();
   }
@@ -146,7 +147,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar os dados da conta';
       debugPrint('Error fetching data: $message');
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      await Sentry.captureException(e, stackTrace: stackTrace);
     } finally {
       loadingNotifier.setLoadingState('page_loader', false);
     }
@@ -184,6 +185,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   Future<void> getYearlyTaxes() async {
     try {
+      debugPrint('Month selected: $_month');
       final response = await getYearlyTaxesUseCase.execute(paymentDate: _month.toString());
 
       _paidTaxes = response;
