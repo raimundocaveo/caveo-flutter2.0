@@ -111,7 +111,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
       showDefaultBottomSheet(
         title: 'Erro ao realizar os pagamentos',
         iconPath: Constants.icRedClosePath,
-        message: 'Ocorreu um erro ao carregar o saldo da conta. Por favor, tente novamente.',
+        message: 'Saldo insuficiente para a transferência.',
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
         height: 350,

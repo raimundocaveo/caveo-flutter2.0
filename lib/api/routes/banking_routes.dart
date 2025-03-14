@@ -71,6 +71,7 @@ abstract class BankingRoutesProtocol {
   Future<dynamic> getPaidTaxesMontly();
   Future<dynamic> getPixClaimStatus();
   Future<dynamic> startCnpjPixClaim({ required String pixCnpjKey });
+  Future<dynamic> getUnsignedTerms();
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -538,6 +539,17 @@ class BankingRoutes extends BankingRoutesProtocol {
         'pix_key': pixCnpjKey,
         'pix_key_type': 'cnpj',
       }
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getUnsignedTerms() async {
+    final endpoint = Endpoint(
+      method: Method.get,
+      path: '${ApiHost.painelAdminApiBaseUrl}/unsigned-terms',
+      external: true,
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
