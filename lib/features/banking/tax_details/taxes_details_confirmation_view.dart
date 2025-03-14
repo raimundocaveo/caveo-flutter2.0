@@ -29,16 +29,37 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
 
   Future<void> loadData();
   void copyBarcodeToClipboard();
+  Future<void> didTapGenerateBill();
   void recalculateTax();
   void payTax();
   Future<void> resendCode();
-  Future<void> confirm2faCode({ required String code, required String paymentKey, required String accountId, required String billCode });
+  Future<void> confirm2faCode(
+      {required String code,
+      required String paymentKey,
+      required String accountId,
+      required String billCode});
 }
 
 class TaxDetailView extends StatelessWidget {
   final TaxDetailViewModelProtocol viewModel;
 
   const TaxDetailView({super.key, required this.viewModel});
+
+  Widget _billDownload() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const SvgViewer(assetPath: Constants.icDownloadPath),
+        TextButton(
+          onPressed: viewModel.didTapGenerateBill,
+          child: Text(
+            'Download do boleto',
+            style: AppFonts.golosTextMedium(16, AppColors.green),
+          ),
+        )
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,35 +81,35 @@ class TaxDetailView extends StatelessWidget {
                       return Stack(
                         children: [
                           ListView(
-                            padding: const EdgeInsets.only(bottom: 80.0, top: 22.0),
+                            padding:
+                                const EdgeInsets.only(bottom: 80.0, top: 22.0),
                             children: [
                               _renderRow(
-                                title: 'Valor', 
-                                value: viewModel.amount, 
-                                icon: Constants.icBankMoneyPath
-                              ),
+                                  title: 'Valor',
+                                  value: viewModel.amount,
+                                  icon: Constants.icBankMoneyPath),
                               _renderRow(
-                                title: 'Emissor', 
-                                value: viewModel.issuer, 
-                                icon: Constants.icBankOutline
-                              ),
+                                  title: 'Emissor',
+                                  value: viewModel.issuer,
+                                  icon: Constants.icBankOutline),
                               _renderRow(
-                                title: 'Vencimento',
-                                value: viewModel.dueDate, 
-                                icon: Constants.icCalendarPath
-                              ),
+                                  title: 'Vencimento',
+                                  value: viewModel.dueDate,
+                                  icon: Constants.icCalendarPath),
                               _renderStatus(
-                                title: 'Pagamento', 
-                                status: viewModel.status, 
+                                title: 'Pagamento',
+                                status: viewModel.status,
                                 value: badgeStatus(),
-                                icon: Constants.icPaperMoneyPath, 
+                                icon: Constants.icPaperMoneyPath,
                               ),
                               _renderRow(
-                                title: 'Data de Pagamento',
-                                value: viewModel.paymentDate,
-                                icon: Constants.icCalendarPath
-                              ).visibility(viewModel.isPaymentDateAvailable),
-                              _renderBillcodeRow().visibility(viewModel.isBillcodeVisible),
+                                      title: 'Data de Pagamento',
+                                      value: viewModel.paymentDate,
+                                      icon: Constants.icCalendarPath)
+                                  .visibility(viewModel.isPaymentDateAvailable),
+                              _renderBillcodeRow()
+                                  .visibility(viewModel.isBillcodeVisible),
+                              _billDownload()
                             ],
                           ),
                           Positioned(
@@ -123,7 +144,7 @@ class TaxDetailView extends StatelessWidget {
             children: [
               SizedBox(
                 width: 40,
-                  child: SvgViewer(
+                child: SvgViewer(
                   height: 24,
                   assetPath: icon,
                   color: AppColors.grey,
@@ -137,7 +158,8 @@ class TaxDetailView extends StatelessWidget {
               const Spacer(),
               Text(
                 value,
-                style: AppFonts.golosTextMedium(14, AppColors.baseGrayDarkerSubtitle),
+                style: AppFonts.golosTextMedium(
+                    14, AppColors.baseGrayDarkerSubtitle),
               ),
             ],
           ),
@@ -177,7 +199,8 @@ class TaxDetailView extends StatelessWidget {
               ),
               const Spacer(),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
                 decoration: BoxDecoration(
                   color: _badgeColor().withAlpha(30),
                   borderRadius: const BorderRadius.all(Radius.circular(100.0)),

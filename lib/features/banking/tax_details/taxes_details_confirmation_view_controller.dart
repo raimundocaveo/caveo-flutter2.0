@@ -13,6 +13,7 @@ abstract class TaxDetailProtocol extends TaxDetailViewModelProtocol {
   void Function()? onPaymentSuccessful;
   void Function()? showBalanceError;
   void Function()? showPaymentError;
+  void Function()? onFailToLoadBillFile;
 }
 
 class TaxDetailViewController<ViewModel extends TaxDetailProtocol> extends StatefulWidget {
@@ -61,6 +62,17 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         title: 'Erro ao carregar dados',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao carregar os dados do imposto. Por favor, tente novamente.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
+      );
+    };
+
+    widget.viewModel.onFailToLoadBillFile = () {
+      showDefaultBottomSheet(
+        title: 'Erro ao buscar o boleto',
+        iconPath: Constants.icRedClosePath,
+        message: 'Ocorreu um erro ao carregar o boleto. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
         height: 350,
