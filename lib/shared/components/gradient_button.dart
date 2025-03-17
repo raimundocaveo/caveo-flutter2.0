@@ -10,7 +10,7 @@ class GradientButton extends StatelessWidget {
   final Widget child;
   final Color startColor;
   final Color endColor;
-  final double? sizeButtonHeight;
+  final double? height;
   final Color? flatColor;
   final Color? flatBorderColor;
   final Function()? onPressed;
@@ -30,7 +30,7 @@ class GradientButton extends StatelessWidget {
     this.flat = false,
     this.disabled = false,
     this.shape,
-    this.sizeButtonHeight,
+    this.height,
     this.innerPadding,
   });
 
@@ -39,7 +39,7 @@ class GradientButton extends StatelessWidget {
     const disabledColor = ApplicationColors.lightGrey;
 
     return SizedBox(
-      height: sizeButtonHeight ?? 48,
+      height: height ?? 48,
       child: Column(
         children: [
           Expanded(

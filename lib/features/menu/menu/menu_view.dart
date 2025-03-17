@@ -20,6 +20,7 @@ abstract class MenuViewModelProtocol with ChangeNotifier {
   String get userName;
   String get crmNumber;
   String get cnpjNumber;
+  bool get userHasActiveBankingAccount;
 
   void didTapSign();
   void didTapBank();
@@ -112,7 +113,7 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                             label: l10n.menuDataBankLabel,
                             iconPath: Constants.icBankMoneyPath,
                             onTap: viewModel.didTapBank,
-                          ),
+                          ).visibility(viewModel.userHasActiveBankingAccount),
                           MenuItem(
                             label: l10n.menuMyFilesLabel,
                             iconPath: Constants.icDocumentsStackPath,

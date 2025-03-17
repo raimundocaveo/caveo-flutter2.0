@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../support/utils/session_manager.dart';
 import '../interceptors/token_interceptor.dart';
@@ -20,11 +19,8 @@ class ApiProvider {
 
     _dio = dio ?? Dio(baseOptions);
 
-    if (kDebugMode) {
-      // _dio.interceptors.add(PrettyDioLogger(requestBody: true, requestHeader: true));
-    }
-
-    _dio.interceptors.add(TokenExpiredInterceptor(sessionManager: SessionManager.instance));
+    _dio.interceptors
+        .add(TokenExpiredInterceptor(sessionManager: SessionManager.instance));
   }
 
   Future<void> request({
@@ -68,6 +64,24 @@ class ApiProvider {
       success?.call(response.data);
     } on DioException catch (error) {
       failure?.call(error);
+    }
+  }
+
+  Future<dynamic> requestAsync({
+    required Endpoint endpoint,
+  }) async {
+    _dio.options.method = endpoint.method.name;
+    _dio.options.headers = await ApiHost.sessionHeaders;
+    _dio.options.queryParameters = endpoint.queryParameters ?? {};
+    _dio.options.baseUrl = ApiHost.baseURL;
+    _dio.options.contentType = endpoint.contentType ?? ContentType.json.value;
+    _dio.options.responseType = ResponseType.json;
+
+    try {
+      final response = await _dio.request(endpoint.path, data: endpoint.data);
+      return response.data;
+    } on DioException {
+      rethrow;
     }
   }
 }

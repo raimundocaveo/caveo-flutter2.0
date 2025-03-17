@@ -2,20 +2,26 @@ enum Method { get, put, post, patch, delete }
 
 class Endpoint {
   final String _path;
-  String version;
+  String? version;
   dynamic data;
   Method method;
   String? contentType;
+  bool? external;
   Map<String, dynamic>? queryParameters;
 
   Endpoint({
     required String path,
     required this.method,
-    required this.version,
+    this.version,
     this.data,
     this.contentType,
     this.queryParameters,
+    this.external,
   }) : _path = path;
+  
+  String get path {
+    if (external == true) return _path;
 
-  String get path => '/$version$_path';
+    return '/$version$_path';
+  }
 }

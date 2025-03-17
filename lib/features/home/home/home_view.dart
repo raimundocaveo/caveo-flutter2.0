@@ -1,3 +1,4 @@
+import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -25,6 +26,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   bool get isVisibleMoney;
   bool get isLoadingChart;
   bool get hasDigitalBank;
+  num get totalNotificationsUnread;
   int? get counterTaxes;
   double get cadastralStatus;
   BusinessProfile get businessProfile;
@@ -33,17 +35,22 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   BillingChartViewModeProtocol get billingChartViewModel;
   VoidCallback get showDialog;
   String get expirationInvoiceDate;
+  bool get userHasBankingAccount;
+  bool get userHasActiveBankingAccount;
 
   void didTapMenu();
   void refreshChart();
   void didTapTaxes();
+  void didTapStatements();
   void didTapServices();
   void didTapInvoices();
+  void didTapTransfers();
   void didTapSecretMoney();
   void didTapMonthClosure();
   void didTapMonthlyReport();
   void didTapBankStatement();
   void onChartChange(int page);
+  void didTapNotifactions();
 }
 
 class HomeView extends StatelessWidget {
@@ -84,15 +91,37 @@ class HomeView extends StatelessWidget {
                               avatarLink: viewModel.avatarLink,
                               title: l10n.defaultHelloLabel(viewModel.username),
                             ),
-                            IconButton(
-                              padding: EdgeInsets.zero,
-                              onPressed: viewModel.didTapSecretMoney,
-                              icon: SvgPicture.asset(
-                                height: 16,
-                                Constants.icOpenEyePath,
-                                color: viewModel.isVisibleMoney ? ApplicationColors.green : ApplicationColors.white,
-                              ),
-                            ),
+                            Row(
+                              children: [
+                                IconButton(
+                                  padding: EdgeInsets.zero,
+                                  onPressed: viewModel.didTapSecretMoney,
+                                  icon: SvgPicture.asset(
+                                    height: 16,
+                                    Constants.icOpenEyePath,
+                                  ),
+                                ),
+                                badges.Badge(
+                                  showBadge: viewModel.totalNotificationsUnread > 0,
+                                  position: badges.BadgePosition.topEnd(top: 2, end: 6),
+                                  badgeContent: Text(
+                                    viewModel.totalNotificationsUnread.toString(),
+                                    style: const TextStyle(
+                                      color: ApplicationColors.white,
+                                      fontSize: 10,
+                                    ),
+                                  ),
+                                  child: IconButton(
+                                    padding: EdgeInsets.zero,
+                                    onPressed: viewModel.didTapNotifactions,
+                                    icon: SvgPicture.asset(
+                                      height: 20,
+                                      Constants.icBellPath,
+                                    ),
+                                  ),
+                                )
+                              ],
+                            )
                           ],
                         ),
                       ),
@@ -110,14 +139,17 @@ class HomeView extends StatelessWidget {
                     builder: (_, __) {
                       return ListView(
                         children: [
-                          const SizedBox(height: 20),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 24),
-                            child: SizedBox(
-                              height: constraints.maxHeight / 2,
+                          const SizedBox(height: 36),
+                          DecoratedBox(
+                              decoration: const BoxDecoration(
+                                color: ApplicationColors.transparent
+                              ),
+                              child: SizedBox(
+                              height: constraints.maxWidth - (20 * 4),
+                              width: constraints.maxWidth - (24 * 4),
                               child: AnimatedSwitcher(
                                 duration: const Duration(seconds: 1),
-                                child: _showChartWidget(chartWidth: constraints.maxWidth),
+                                child: _showChartWidget(chartWidth: constraints.maxWidth - (24 * 4)),
                               ),
                             ),
                           ),
@@ -131,30 +163,31 @@ class HomeView extends StatelessWidget {
                             onTap: viewModel.didTapMonthClosure,
                             label: l10n.homeViewMonthlyClosureLabel,
                           ).visibility(viewModel.hasDigitalBank),
-                          const SizedBox(height: 16),
                           Center(
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  viewModel.hasDigitalBank ? const SizedBox(width: 20) : const SizedBox(width: 8),
+                                  const SizedBox(width: 16).visibility(viewModel.userHasBankingAccount),
                                   MenuOutlinedButton(
-                                    label: l10n.homeViewBankStatementLabel,
-                                    iconPath: Constants.icDolarPath,
-                                    onTap: viewModel.didTapBankStatement,
-                                  ).visibility(viewModel.hasDigitalBank),
-                                  const SizedBox(width: 8),
-                                  MenuOutlinedButton(
-                                    label: l10n.homeViewServicesLabel,
-                                    onTap: viewModel.didTapServices,
-                                    iconPath: Constants.icDocumentPath,
-                                  ),
+                                    label: 'Pix',
+                                    onTap: viewModel.didTapTransfers,
+                                    iconPath: Constants.icPix,
+                                  ).visibility(viewModel.userHasBankingAccount),
                                   const SizedBox(width: 8),
                                   MenuOutlinedButton(
                                     label: l10n.invoicesTitle,
                                     onTap: viewModel.didTapInvoices,
                                     iconPath: Constants.icPaperMoneyPath,
                                   ),
+                                  const SizedBox(width: 8)
+                                      .visibility(viewModel.hasDigitalBank),
+                                  MenuOutlinedButton(
+                                    label: l10n.homeViewBankStatementLabel,
+                                    iconPath: Constants.icDolarPath,
+                                    onTap: viewModel.didTapBankStatement,
+                                  ).visibility(viewModel.hasDigitalBank),
                                   const SizedBox(width: 8),
                                   MenuOutlinedButton(
                                     label: l10n.homeViewTaxesLabel,
@@ -163,11 +196,23 @@ class HomeView extends StatelessWidget {
                                     notifications: viewModel.counterTaxes,
                                   ),
                                   const SizedBox(width: 8),
+                                  MenuOutlinedButton(
+                                    label: l10n.homeViewExtratosLabel,
+                                    onTap: viewModel.didTapStatements,
+                                    iconPath: Constants.icReceipt,
+                                  ).visibility(viewModel.userHasBankingAccount),
+                                  const SizedBox(width: 8).visibility(viewModel.userHasBankingAccount),
+                                  MenuOutlinedButton(
+                                    label: l10n.homeViewServicesLabel,
+                                    onTap: viewModel.didTapServices,
+                                    iconPath: Constants.icDocumentPath,
+                                  ),
+                                  const SizedBox(width: 8),
                                 ],
                               ),
                             ),
                           ),
-                          const SizedBox(height: 32),
+                          const SizedBox(height: 24),
                         ],
                       );
                     },
@@ -175,7 +220,8 @@ class HomeView extends StatelessWidget {
                 },
               ),
             ),
-            floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.centerDocked,
             floatingActionButton: FloatingButtonCaveo(
               cadastralStatus: viewModel.cadastralStatus,
               businessProfile: viewModel.businessProfile,
@@ -215,20 +261,27 @@ class HomeView extends StatelessWidget {
 
   Widget _showChartWidget({required double chartWidth}) {
     if (viewModel.isLoadingChart) {
-      return const SizedBox.square(
-        dimension: 200,
-        child: CircularProgressIndicator(
+      return SizedBox.square(
+        dimension: chartWidth,
+        child: const CircularProgressIndicator(
           strokeWidth: 8,
           color: ApplicationColors.lightGrey80,
         ),
       );
     }
-    return PageView(
-      controller: viewModel.pageController,
-      onPageChanged: viewModel.onChartChange,
+
+    return Column(
       children: [
-        BillingChartView(viewModel: viewModel.billingChartViewModel),
-        BarChartView(viewModel: viewModel.barChartViewModel),
+        Expanded(
+          child: PageView(
+            controller: viewModel.pageController,
+            onPageChanged: viewModel.onChartChange,
+            children: [
+              BillingChartView(viewModel: viewModel.billingChartViewModel),
+              BarChartView(viewModel: viewModel.barChartViewModel),
+            ],
+          )
+        )
       ],
     );
   }

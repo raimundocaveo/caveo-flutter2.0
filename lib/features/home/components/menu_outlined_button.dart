@@ -42,6 +42,7 @@ class MenuOutlinedButton extends StatelessWidget {
                 children: [
                   SvgViewer(
                     assetPath: iconPath,
+                    color: Colors.white,
                   ),
                   Text(
                     label,

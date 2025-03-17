@@ -29,7 +29,11 @@ class UserResume extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 25,
-            backgroundImage: isLoading ? null : CachedNetworkImageProvider(avatarLink),
+            backgroundImage: isLoading
+                ? null
+                : avatarLink.isNotEmpty
+                    ? CachedNetworkImageProvider(avatarLink)
+                    : null,
           ),
           const SizedBox(width: 12),
           Column(

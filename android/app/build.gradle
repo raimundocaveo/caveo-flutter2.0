@@ -52,6 +52,10 @@ android {
         exclude 'META-INF/com.android.tools/proguard/coroutines.pro'
         pickFirst 'lib/armeabi-v7a/libassmidi.so'
         pickFirst 'lib/x86/libassmidi.so'
+        pickFirst 'lib/x86/libc++_shared.so'
+        pickFirst 'lib/x86_64/libc++_shared.so'
+        pickFirst 'lib/armeabi-v7a/libc++_shared.so'
+        pickFirst 'lib/arm64-v8a/libc++_shared.so'
         exclude 'META-INF/DEPENDENCIES'
         exclude 'META-INF/LICENSE'
         exclude 'META-INF/LICENSE.txt'
@@ -108,5 +112,5 @@ dependencies {
     implementation platform('com.google.firebase:firebase-bom:30.0.2')
     implementation 'com.google.firebase:firebase-analytics-ktx'
     implementation 'com.google.firebase:firebase-perf-ktx'
-
-}
+    implementation 'com.zaig.android:facerecon:v2.4.0'
+}   

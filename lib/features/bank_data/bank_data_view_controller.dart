@@ -1,21 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-import '../../models/agency_bank.dart';
-import '../../support/components/custom_snack_bar.dart';
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../support/extensions/snack_bar_extension.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
-import '../select_bank/di/select_bank_factory.dart';
 import 'bank_data_view.dart';
 
 abstract class BankDataProtocol extends BankDataViewModelProtocol {
-  void Function(String error)? onFailureBankData;
-  void Function()? onSaveBankData;
-  void Function()? onTapSelectBank;
-
-  void loadContent();
-  void updateAgencyBank(AgencyBank? agencyBank);
+  Future<void> loadContent();
+  Function(String error)? onFailureGetBankData;
+  Function(String text)? onCopyToClipboard;
 }
 
 class BankDataViewController extends StatefulWidget {
@@ -43,25 +37,27 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
   }
 
   void _bind() {
-    widget.viewModel.onSaveBankData = () {
-      showSnackBar(CustomSnackBar(text: l10n.bankDataSavedBankDataMessage));
-    };
-
-    widget.viewModel.onFailureBankData = (error) {
+    widget.viewModel.onFailureGetBankData = (error) {
       showDefaultBottomSheet(
-        title: l10n.alertTryAgainLaterTitle,
+        title: 'Erro ao carregar dados bancários',
         iconPath: Constants.icRedClosePath,
         message: error,
-        cancelButtonLabel: l10n.closeLabel,
+        cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
+        height: 350
       );
     };
-    widget.viewModel.onTapSelectBank = () {
-      Navigator.pushNamed(context, SelectBankFactory.route).then((bank) {
-        if (bank == null) return;
 
-        widget.viewModel.updateAgencyBank(bank as AgencyBank);
-      });
+    widget.viewModel.onCopyToClipboard = (text) {
+      Clipboard.setData(ClipboardData(text: text));
+      showDefaultBottomSheet(
+        title: 'Dados copiados',
+        iconPath: Constants.icCheckPagePath,
+        message: 'Os dados foram copiados para a área de transferência',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350
+      );
     };
   }
 }

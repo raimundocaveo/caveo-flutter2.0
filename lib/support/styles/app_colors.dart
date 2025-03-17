@@ -33,6 +33,16 @@ class AppColors {
   static const Color black12 = Color.fromRGBO(0, 0, 0, 0.12);
   static const Color darkerGrey = Color.fromRGBO(170, 178, 186, 1);
   static const Color transparent = Color.fromRGBO(0, 0, 0, 0);
+  static const Color baseGrey = Color.fromRGBO(96, 96, 96, 1);
+  static const Color baseGrayWithOpactity = Color.fromRGBO(96, 96, 96, 0.3);
+  static const Color baseDivider = Color.fromRGBO(229, 231, 235, 0.5);
+  static const Color baseGrayTitle = Color.fromRGBO(123, 133, 139, 1);
+  static const Color baseGreySubtitle = Color.fromRGBO(166, 173, 178, 1);
+  static const Color baseGrayTitle02 = Color.fromRGBO(107, 107, 107, 1);
+  static const Color baseGreySubtitle02 = Color.fromRGBO(70, 70, 70, 1);
+  static const Color baseGrayDarkerSubtitle = Color.fromRGBO(75, 85, 99, 1);
+  static const Color baseGrayLight = Color.fromRGBO(250, 250, 250, 1);
+  static const Color baseGreyBankingOnboardingText = Color.fromRGBO(55, 65, 81, 1);
 
   static const Color blue = Color.fromRGBO(41, 105, 255, 1);
   static const Color blue01 = Color.fromRGBO(33, 81, 193, 1);
@@ -65,4 +75,21 @@ class AppColors {
   static const Color lightRed = Color.fromRGBO(223, 80, 96, 1);
   static const Color disabledCancelButtonColor =
       Color.fromRGBO(232, 142, 151, 1);
+
+  static const Color blueBorder = Color.fromRGBO(223, 234, 242, 1);
+
+  static const Color chartGreen = Color.fromRGBO(132, 217, 133, 1);
+  static const Color chartYellow = Color.fromRGBO(234, 179, 8, 1);
+  static const Color chartGrey = Color.fromRGBO(107, 114, 128, 1);
+  static const Color chartGreySubtitle = Color.fromRGBO(156, 163, 175, 1);
+
+  static const Color notificationText = Color.fromRGBO(107, 114, 128, 1);
+  static const Color notificationIcon = Color.fromRGBO(156, 163, 175, 1);
+  static const Color notificationBubble = Color.fromRGBO(238, 238, 238, 1);
+
+  static const Color greenLight = Color.fromRGBO(74, 222, 128, 1);
+
+  static const Color checkboxBlue = Color.fromRGBO(96, 165, 250, 1);
+
+  static const Color checkboxContainerBlue = Color.fromRGBO(0, 99, 200, 1);
 }

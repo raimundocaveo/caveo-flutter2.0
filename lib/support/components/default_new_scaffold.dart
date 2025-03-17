@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/components/previous_button.dart';
+import '../extensions/widget_extension.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 import '../styles/application_colors.dart';
 import 'custom_painter/rounded_bottom_path.dart';
 
 class DefaultNewScaffold extends StatelessWidget {
-  final String title;
+  final Object title;
   final String? subtitle;
   final Widget body;
   final double? curveAppBar;
@@ -38,6 +39,8 @@ class DefaultNewScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final canGoBack = Navigator.canPop(context);
+
     return Scaffold(
       resizeToAvoidBottomInset: autoResize ?? true,
       extendBodyBehindAppBar: extendBodyBehindAppBar ?? false,
@@ -60,28 +63,27 @@ class DefaultNewScaffold extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          PreviousButton(onTap: onTap),
-                          Container(
-                            constraints: BoxConstraints(
-                                maxWidth:
-                                    MediaQuery.of(context).size.width * 0.78),
-                            child: Text(
-                              title,
-                              softWrap: true,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style:
-                                  AppFonts.golosTextMedium(16, AppColors.white),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          _subtitleWidget(),
-                          _actionWidget() ??
-                              const SizedBox.square(
-                                dimension: 30,
-                              )
+                          canGoBack ? PreviousButton(onTap: onTap) : const SizedBox.square(dimension: 30),
+                          Column(                        
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Container(
+                                constraints: BoxConstraints(
+                                maxWidth: MediaQuery.of(context).size.width * 0.78),
+                                child: title is String ? Text(
+                                  title as String,
+                                  softWrap: true,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppFonts.golosTextMedium(16, AppColors.white),
+                                ) : title as Widget,
+                              ),
+                              const SizedBox(height: 12).visibility(subtitle != null),
+                              _subtitleWidget()
+                            ],
+                           ),
+                          _actionWidget() ?? const SizedBox.square(dimension: 30)
                         ],
                       ),
                     ),

@@ -73,8 +73,10 @@ class AnswerInputView extends StatelessWidget {
     }
 
     if (fieldKind == 'multiple_choice') {
-      double textScaleFactor = MediaQuery.of(context).textScaleFactor;
-      double height = viewModel.listLenght * 85.0;
+      final textScaleFactor = MediaQuery.of(context).textScaleFactor;
+
+      var height = viewModel.listLenght * 85.0;
+      
       if (textScaleFactor > 1) {
         height *= textScaleFactor * 1.3;
       }

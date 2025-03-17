@@ -25,7 +25,7 @@
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleVersion</key>
-	<string>20250224.2109</string>
+	<string>20250310.2262</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
@@ -35,6 +35,8 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Precisamos da sua permissão para personalizar a sua experiência.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Para atualizar sua foto de perfil, conceda o acesso a sua câmera.</string>
 	<key>NSFaceIDUsageDescription</key>

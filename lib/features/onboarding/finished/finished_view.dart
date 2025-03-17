@@ -67,6 +67,7 @@ class FinishedView extends StatelessWidget {
                   endColor: ApplicationColors.white,
                   borderRadius: BorderRadius.circular(32.0),
                   startColor: ApplicationColors.white,
+                  height: textScale > 1 ? textScale * 65 : null,
                   child: Text(
                     l10n.iGotItEmojiLabel,
                     style: AppFonts.golosTextSemiBold(
@@ -74,7 +75,6 @@ class FinishedView extends StatelessWidget {
                       AppColors.baseBlue01,
                     ),
                   ),
-                  sizeButtonHeight: textScale > 1 ? textScale * 65 : null,
                 ),
               ),
               const SizedBox(height: 20),

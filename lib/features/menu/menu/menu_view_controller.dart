@@ -37,6 +37,7 @@ abstract class MenuProtocol extends MenuViewModelProtocol {
 
   void getProfile();
   void removeSession();
+  void verifyIfUserHasBankingAccount();
 }
 
 class MenuViewController extends StatefulWidget {
@@ -53,6 +54,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
   void initState() {
     super.initState();
     widget.viewModel.getProfile();
+    widget.viewModel.verifyIfUserHasBankingAccount();
     _bind();
   }
 

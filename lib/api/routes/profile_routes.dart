@@ -13,6 +13,7 @@ abstract class ProfileRoutesProtocol {
   void getWhatsAppUrl({Success? success, Failure? failure});
   void sendAgreement({required String date, Success? success, Failure? failure});
   void sendNps({required NpsRequest npsRequest, Success? success, Failure? failure});
+  Future<dynamic> getProfileAsync();
 }
 
 class ProfileRoutes extends ProfileRoutesProtocol {
@@ -27,6 +28,17 @@ class ProfileRoutes extends ProfileRoutesProtocol {
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+  @override
+  Future<dynamic> getProfileAsync() async {
+    final endpoint = Endpoint(
+      version: 'v3',
+      path: '/auth/myself',
+      method: Method.get,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
   }
 
   @override

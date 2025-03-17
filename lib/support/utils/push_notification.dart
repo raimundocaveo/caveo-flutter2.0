@@ -4,7 +4,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:provider/provider.dart';
-
+import 'package:sentry_flutter/sentry_flutter.dart';
 import '../../shared/models/notification/custom_notification_model.dart';
 import '../../shared/services/auth_service.dart';
 import '../../shared/services/notification/local_notification.dart';
@@ -13,6 +13,7 @@ import 'mobile_router.dart';
 
 class PushNotification {
   final messaging = FirebaseMessaging.instance;
+  final authService = AuthService();
 
   Future<void> init() async {
     await _configureTerminated();
@@ -20,53 +21,83 @@ class PushNotification {
     await _configureBackground();
   }
 
-  Future<bool> get _isAuthorized async {
+  Future<bool> requestAuthentication() async {
     final settings = await messaging.requestPermission();
     return settings.authorizationStatus == AuthorizationStatus.authorized;
   }
 
   Future<void> saveToken(BuildContext context) async {
-    if (await _isAuthorized) {
-      await messaging.getToken().then((token) {
-        Provider.of<AuthService>(context, listen: false).registerDeviceTokenFirebase(token ?? '');
-      });
+    try {
+      final authService = Provider.of<AuthService>(context, listen: false);
+
+      final isAuthorized = await requestAuthentication();
+
+      if (!isAuthorized) {
+        return;
+      }
+
+      final token = await messaging.getToken();
+
+      if (token == null || token.isEmpty) {
+        return;
+      }
+
+      await authService.saveFirebasePushNotificationToken(token);
 
       messaging.onTokenRefresh.listen((newToken) {
-        Provider.of<AuthService>(context, listen: false).registerDeviceTokenFirebase(newToken);
+        authService.saveFirebasePushNotificationToken(newToken);
       });
+
+      await authService.registerDeviceTokenFirebase(token);
+
+      messaging.onTokenRefresh.listen((newToken) {
+        authService.registerDeviceTokenFirebase(newToken);
+      });
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 
   Future<void> _configureForeground() async {
-    if (await _isAuthorized) {
-      FirebaseMessaging.onMessage.listen((message) {
-        final notification = message.notification;
-        final android = message.notification?.android;
-        if (notification != null && android != null) {
-          LocalNotification().showLocalNotification(
-            CustomNotificationModel(
-              id: android.hashCode,
-              body: notification.body ?? '',
-              title: notification.title ?? '',
-              payload: jsonEncode(message.data),
-            ),
-          );
-        }
-      });
-    }
+    final isAuthorized = await requestAuthentication();
+
+    if (!isAuthorized) return;
+
+    FirebaseMessaging.onMessage.listen((message) {
+      final notification = message.notification;
+      final android = message.notification?.android;
+
+      if (notification == null || android == null) {
+        return;
+      }
+
+      LocalNotification().showLocalNotification(
+        CustomNotificationModel(
+          id: android.hashCode,
+          body: notification.body ?? '',
+          title: notification.title ?? '',
+          payload: jsonEncode(message.data),
+        ),
+      );
+    });
   }
 
   Future<void> _configureBackground() async {
-    if (await _isAuthorized) {
-      FirebaseMessaging.onMessageOpenedApp.listen(_messageHandler);
-    }
+    final isAuthorized = await requestAuthentication();
+
+    if (!isAuthorized) return;
+
+    FirebaseMessaging.onMessageOpenedApp.listen(_messageHandler);
   }
 
   Future<void> _configureTerminated() async {
-    if (await _isAuthorized) {
-      final initialMsg = await FirebaseMessaging.instance.getInitialMessage();
-      _messageHandler(initialMsg);
-    }
+    final isAuthorized = await requestAuthentication();
+
+    if (!isAuthorized) return;
+
+    final initialMsg = await FirebaseMessaging.instance.getInitialMessage();
+
+    _messageHandler(initialMsg);
   }
 
   void _messageHandler(RemoteMessage? message) {
@@ -81,6 +112,7 @@ class PushNotification {
     if (linkExternal.isNotEmpty) {
       LaunchUrl.launchInBrowser(linkExternal);
     }
+
     if (route.isNotEmpty && body.isNotEmpty && linkExternal.isEmpty) {
       MobileRouter.navigatorKey.currentState?.pushNamed(route, arguments: body);
     }

@@ -97,8 +97,7 @@ class DocumentSendView extends StatelessWidget {
                           const SizedBox(height: 80),
                           GradientButton(
                             onPressed: viewModel.didTapNewForm,
-                            sizeButtonHeight:
-                                textScale > 1 ? textScale * 90 : null,
+                            height: textScale > 1 ? textScale * 90 : null,
                             endColor: ApplicationColors.white,
                             startColor: ApplicationColors.white,
                             innerPadding: const EdgeInsets.symmetric(
@@ -168,4 +167,28 @@ class DocumentSendView extends StatelessWidget {
       ),
     );
   }
+}
+
+double calculateButtonHeight(
+    BuildContext context, String text, double maxWidth) {
+  final textStyle =
+      AppFonts.golosTextSemiBold(18, ApplicationColors.baseBlue01);
+
+  // 🧐 Ajusta a escala da fonte baseada na acessibilidade do usuário
+  final textScaler = MediaQuery.of(context).textScaler;
+  final adjustedFontSize = textStyle.fontSize! * textScaler.scale(1.0);
+
+  final textSpan = TextSpan(
+      text: text, style: textStyle.copyWith(fontSize: adjustedFontSize));
+  final textPainter = TextPainter(
+    text: textSpan,
+    textDirection: TextDirection.ltr,
+    maxLines: null, // ✅ Permite múltiplas linhas
+  )..layout(
+      maxWidth: maxWidth); // 📏 Define largura máxima para quebra de linha
+
+  final textHeight = textPainter.height; // 📐 Altura ajustada do texto
+  const paddingVertical = 16.0; // 🎨 Adiciona padding extra
+
+  return textHeight + paddingVertical;
 }

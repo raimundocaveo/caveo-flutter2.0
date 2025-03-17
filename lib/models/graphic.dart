@@ -2,6 +2,7 @@ enum BillingStatus {
   notBilled,
   solicited,
   billed,
+  balance,
 }
 
 class BillingChart {

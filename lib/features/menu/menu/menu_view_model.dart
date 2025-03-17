@@ -1,8 +1,11 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/utils/session_manager.dart';
+import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../use_cases/stop_billing_use_case.dart';
 import 'menu_view_controller.dart';
@@ -14,11 +17,13 @@ class MenuViewModel extends MenuProtocol {
   final SessionManagerProtocol sessionManager;
   final ProfileUseCaseProtocol profileUserCase;
   final StopBillingUseCaseProtocol stopBillingUseCase;
+  final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
 
   MenuViewModel({
     required this.sessionManager,
     required this.profileUserCase,
     required this.stopBillingUseCase,
+    required this.getBankAccountStatusUseCase,
   });
 
   @override
@@ -46,6 +51,11 @@ class MenuViewModel extends MenuProtocol {
   bool get dontHaveDocumentsCollected {
     return kDebugMode || !(_profile.documentsCollected ?? false);
   }
+
+  bool _userHasActiveBankingAccount = false;
+
+  @override
+  bool get userHasActiveBankingAccount => _userHasActiveBankingAccount;
 
   @override
   void getProfile() {
@@ -142,5 +152,26 @@ class MenuViewModel extends MenuProtocol {
   void _setIsLoading({required bool isLoading}) {
     _isLoading = isLoading;
     notifyListeners();
+  }
+
+  @override
+  Future<void> verifyIfUserHasBankingAccount() async {
+    try {
+      final accountStatusResponse = await getBankAccountStatusUseCase.getBankAccountStatus();
+      _userHasActiveBankingAccount = accountStatusResponse == BankAccountStatusEnum.active;
+      notifyListeners();
+    } on DioException catch (e, stackTrace) {
+      final responseData = e.response?.data;
+
+      String? errorMessage;
+      
+      if (responseData is Map<String, dynamic> && responseData.containsKey('message')) {
+        errorMessage = responseData['message'];
+      } else {
+        errorMessage = 'Unknown error occurred';
+      }
+
+      await Sentry.captureException(errorMessage, stackTrace: stackTrace);
+    }
   }
 }

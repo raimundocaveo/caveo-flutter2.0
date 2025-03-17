@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../api/routes/banking_routes.dart';
 import '../../../shared/screens/auth/reset-password.dart';
 import '../../../shared/services/auth_service.dart';
+import '../../../shared/services/storage_service.dart';
 import '../../../shared/utils/input.dart';
 import '../../../shared/utils/validators.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -11,6 +13,8 @@ import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
+import '../../banking/banking_factory.dart';
+import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../home/home_factory.dart';
 import '../../subscription/subscription_view_controller.dart';
 import 'sign_in_view.dart';
@@ -84,8 +88,25 @@ class _SignInViewControllerState extends State<SignInViewController> {
       }
     };
 
-    widget.viewModel.onSuccessSignIn = () {
-      Navigator.pushReplacementNamed(context, HomeFactory.route);
+    widget.viewModel.onSuccessSignIn = () async {
+      final storage = context.read<StorageService>();
+      final isFirstTimeSeeingOnboardingBankingStorage = await storage.getSecureValue(key: Constants.isFirstTimeSeeingOnboardingBankingStorage);
+      final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
+
+      if(!mounted) return;
+
+      if(bankAccountStatus != BankAccountStatusEnum.pendingFaceRecognition && bankAccountStatus != BankAccountStatusEnum.pendingContractSign || isFirstTimeSeeingOnboardingBankingStorage == 'false') {
+        await Navigator.pushReplacementNamed(context, HomeFactory.route);
+        return;
+      }
+
+      if(isFirstTimeSeeingOnboardingBankingStorage == null) {
+        await storage.setSecureValue(key: Constants.isFirstTimeSeeingOnboardingBankingStorage, value: 'false');
+      }
+
+      if(!mounted) return;
+
+      await Navigator.pushReplacementNamed(context, BankingFactory.onboardingBankingRoute);
     };
 
     widget.viewModel.verifyKeyboard = () {

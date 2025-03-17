@@ -1,5 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../api/setup/api_host.dart';
+import '../../api/setup/api_provider.dart';
+import '../../api/setup/endpoint.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/session_manager.dart';
 import '../models/myself_model.dart';
@@ -13,11 +18,13 @@ abstract class AuthServiceProtocol {
   Future<String> whatsAppNumber();
   Future<void> removeCredentials();
   Future<void> saveAcceptedTermsOfUse();
+  Future<void> saveAcceptedTermsOfServiceBanking();
   Future<bool> verifyEmail(String email);
   Future<bool> passwordReset(String email);
   Future<Myself> myself({bool force = false});
   Future<dynamic> changePassword(String password);
   Future registerDeviceTokenFirebase(String tokenFirebase);
+  Future<void> saveFirebasePushNotificationToken(String token);
   Future<String> photoUploud(String id, String imageBase64);
   Future<void> saveCredentials(String email, String password);
   Future<String> updateAccount({required String phoneNumber, required String crm});
@@ -25,6 +32,7 @@ abstract class AuthServiceProtocol {
 
 class AuthService extends AuthServiceProtocol {
   ApiClient? client;
+  final ApiProvider _provider = ApiProvider();
   Myself? _myselfCache;
   final storageService = StorageService();
 
@@ -163,5 +171,45 @@ class AuthService extends AuthServiceProtocol {
     );
 
     await client?.patch(request, '');
+  }
+
+  @override
+  Future<void> saveAcceptedTermsOfServiceBanking() async {
+    var ipAddress = '';
+
+    try {
+      final response = await Dio().get('https://ipinfo.io/json');
+      ipAddress = response.data['ip'];
+    } on DioException catch (e) {
+      final message = e.response?.data['message'] ?? 'Erro ao obter o IP';
+      await Sentry.captureMessage(message);
+    }
+
+    if(ipAddress.isEmpty) {
+      throw PlatformException(code: 'IP_ADDRESS_NOT_FOUND', message: 'IP address not found');
+    }
+
+    final endpoint = Endpoint(
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/signed-contract',
+      method: Method.post,
+      external: true,
+      data: {
+        'ip_address': ipAddress
+      }
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<void> saveFirebasePushNotificationToken(String token) async {
+    final endpoint = Endpoint(
+      path: '${ApiHost.communicationServiceBaseUrl}/push-notification/subscribe',
+      method: Method.post,
+      external: true,
+      data: {'token': token},
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
   }
 }
