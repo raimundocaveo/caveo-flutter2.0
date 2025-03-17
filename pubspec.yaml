@@ -35,14 +35,14 @@ dependencies:
   # Utils
   pdfx: ^2.3.0
   intl: ^0.18.0
-  timezone: ^0.8.0
+  # timezone: ^0.8.0
   url_launcher: ^6.1.5
   share_plus: ^4.1.0
   image_picker: ^1.0.4
   webview_flutter: ^3.0.4
   mixpanel_flutter: ^1.6.0
   package_info_plus: ^5.0.1
-  flutter_app_badger: ^1.5.0
+  # flutter_app_badger: ^1.5.0
   mask_text_input_formatter: ^2.4.0
   app_tracking_transparency: ^2.0.6+1
   # I/O
@@ -58,8 +58,8 @@ dependencies:
   firebase_core: ^2.27.0
   firebase_analytics: ^10.8.9
   firebase_messaging: ^14.6.3
-  firebase_crashlytics: ^3.3.3
-  flutter_native_timezone: ^2.0.0
+  # firebase_crashlytics: ^3.3.3
+  # flutter_native_timezone: ^2.0.0 # not used
   firebase_in_app_messaging: ^0.7.4+17
   firebase_remote_config: ^4.3.17
   # State management
@@ -87,7 +87,6 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^2.0.1
   flutter_launcher_icons: ^0.13.1
-  sentry_flutter: ^8.11.0
 
 flutter_launcher_icons:
   android: "ic_launcher"
