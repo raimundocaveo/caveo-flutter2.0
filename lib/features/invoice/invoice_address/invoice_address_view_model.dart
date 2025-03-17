@@ -135,7 +135,6 @@ class InvoiceAddressViewModel extends InvoiceAddressProtocol {
       'belohorizonte',
       'brasilia',
       'dracena',
-      'ribeiraopreto',
       'portoalegre',
       'florianopolis',
       'cuiaba',
