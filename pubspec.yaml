@@ -56,8 +56,8 @@ dependencies:
 
   # Firebase
   firebase_core: ^2.27.0
-  firebase_analytics: ^10.8.9
-  firebase_messaging: ^14.6.3
+  firebase_analytics: ^10.6.0
+  firebase_messaging: ^14.6.6
   # firebase_crashlytics: ^3.3.3
   # flutter_native_timezone: ^2.0.0 # not used
   firebase_in_app_messaging: ^0.7.4+17
@@ -81,6 +81,7 @@ dependencies:
 
 dependency_overrides:
   ffi: 2.0.1
+  built_value: 8.6.3
 
 dev_dependencies:
   flutter_test:
