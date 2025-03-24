@@ -55,6 +55,7 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   void onPressTax(int taxId);
   Future<void> loadData();
   Future<void> recalculateTaxes();
+  void alertRecalculateTaxes();
   Future<void> payPendingTaxes();
   
 }
@@ -115,7 +116,7 @@ class ListTaxesView extends StatelessWidget {
     switch (viewModel.selectedSegment) {
       case TaxesListEnum.vencidos:
         return RoundedButton(
-          onPressed: viewModel.recalculateTaxes,
+          onPressed: viewModel.alertRecalculateTaxes,
           label: 'Recalcular impostos',
           loading: viewModel.isRecalculatingTaxes,
           disabled: viewModel.isRecalculatingTaxes,

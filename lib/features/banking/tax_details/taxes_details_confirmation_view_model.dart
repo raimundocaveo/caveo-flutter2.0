@@ -158,6 +158,11 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   }
 
   @override
+  Future<void> alertRecalculate() async {
+    onRecalculateAlert?.call();
+  }
+
+  @override
   Future<void> recalculateTax() async {
     setRecalculatingTaxesLoadingState(true);
 
@@ -166,8 +171,10 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       await loadData();
     } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace); 
+      onFailToRecalculate?.call();
     } on Exception catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace); 
+      onFailToRecalculate?.call();
     } finally {
       setRecalculatingTaxesLoadingState(false);
     }

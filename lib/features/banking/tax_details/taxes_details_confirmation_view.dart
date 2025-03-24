@@ -31,6 +31,7 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   void copyBarcodeToClipboard();
   Future<void> didTapGenerateBill();
   void recalculateTax();
+  void alertRecalculate();
   void payTax();
   Future<void> resendCode();
   Future<void> confirm2faCode(
@@ -40,18 +41,23 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
       required String billCode});
 }
 
-class TaxDetailView extends StatelessWidget {
+class TaxDetailView extends StatefulWidget {
   final TaxDetailViewModelProtocol viewModel;
 
   const TaxDetailView({super.key, required this.viewModel});
 
+  @override
+  State<TaxDetailView> createState() => _TaxDetailViewState();
+}
+
+class _TaxDetailViewState extends State<TaxDetailView> {
   Widget _billDownload() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const SvgViewer(assetPath: Constants.icDownloadPath),
         TextButton(
-          onPressed: viewModel.didTapGenerateBill,
+          onPressed: widget.viewModel.didTapGenerateBill,
           child: Text(
             'Download do boleto',
             style: AppFonts.golosTextMedium(16, AppColors.green),
@@ -64,17 +70,18 @@ class TaxDetailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
-      value: viewModel,
+      value: widget.viewModel,
       child: DefaultNewScaffold(
         title: 'Detalhes Do Impostos',
         body: RefreshIndicator(
-          onRefresh: () => viewModel.loadData(),
+          onRefresh: () => widget.viewModel.loadData(),
           child: LayoutBuilder(
             builder: (_, constraints) {
               return AnimatedBuilder(
-                animation: viewModel,
+                animation: widget.viewModel,
                 builder: (_, __) {
-                  if (viewModel.isLoading) return const LoadingPlaceholder();
+                  if (widget.viewModel.isLoading)
+                    return const LoadingPlaceholder();
 
                   return Consumer<TaxDetailViewModelProtocol>(
                     builder: (context, viewModel, _) {
@@ -242,7 +249,7 @@ class TaxDetailView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      viewModel.barcode,
+                      widget.viewModel.barcode,
                       style: AppFonts.golosTextMedium(14, AppColors.blue01),
                     ),
                   ],
@@ -250,7 +257,7 @@ class TaxDetailView extends StatelessWidget {
               ),
               IconButton(
                 icon: const Icon(Icons.copy, color: AppColors.blue01),
-                onPressed: viewModel.copyBarcodeToClipboard,
+                onPressed: widget.viewModel.copyBarcodeToClipboard,
               ),
             ],
           ),
@@ -260,7 +267,7 @@ class TaxDetailView extends StatelessWidget {
   }
 
   Color _badgeColor() {
-    switch (viewModel.status) {
+    switch (widget.viewModel.status) {
       case TaxStatus.expired:
         return AppColors.red;
       case TaxStatus.pending:
@@ -275,7 +282,7 @@ class TaxDetailView extends StatelessWidget {
   }
 
   String badgeStatus() {
-    switch (viewModel.status) {
+    switch (widget.viewModel.status) {
       case TaxStatus.expired:
         return 'Vencido';
       case TaxStatus.pending:
@@ -290,21 +297,21 @@ class TaxDetailView extends StatelessWidget {
   }
 
   Widget _renderAction() {
-    switch (viewModel.status) {
+    switch (widget.viewModel.status) {
       case TaxStatus.expired:
         return RoundedButton(
-          onPressed: viewModel.recalculateTax,
+          onPressed: widget.viewModel.alertRecalculate,
           label: 'Recalcular imposto',
-          disabled: viewModel.isRecalculatingTaxes,
-          loading: viewModel.isRecalculatingTaxes,
+          disabled: widget.viewModel.isRecalculatingTaxes,
+          loading: widget.viewModel.isRecalculatingTaxes,
         );
       case TaxStatus.pending:
         return RoundedButton(
-          onPressed: viewModel.payTax,
+          onPressed: widget.viewModel.payTax,
           label: 'Pagar com saldo da conta',
-          disabled: viewModel.isPayingTax,
-          loading: viewModel.isPayingTax,
-        ).visibility(viewModel.userHasActiveBankingAccount);
+          disabled: widget.viewModel.isPayingTax,
+          loading: widget.viewModel.isPayingTax,
+        ).visibility(widget.viewModel.userHasActiveBankingAccount);
       default:
         return const SizedBox();
     }

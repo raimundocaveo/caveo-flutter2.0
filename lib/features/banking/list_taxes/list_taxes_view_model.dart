@@ -217,6 +217,11 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   }
 
   @override
+  void alertRecalculateTaxes() {
+    onRecalculateTaxes?.call();
+  }
+
+  @override
   Future<void> recalculateTaxes() async {
     setRecalculatingTaxesLoadingState(true);
 
@@ -225,7 +230,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data?['message'] as String? ?? 'Erro ao recalcular os impostos';
       debugPrint('Error recalculating tributes: $message');
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      await Sentry.captureException(e, stackTrace: stackTrace);
+      onFailToRecalculate?.call();
     } finally {
       setRecalculatingTaxesLoadingState(false);
     }

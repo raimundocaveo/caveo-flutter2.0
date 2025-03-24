@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../shared/components/toast.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
 import 'taxes_details_confirmation_view.dart';
 
 abstract class TaxDetailProtocol extends TaxDetailViewModelProtocol {
@@ -14,6 +15,8 @@ abstract class TaxDetailProtocol extends TaxDetailViewModelProtocol {
   void Function()? showBalanceError;
   void Function()? showPaymentError;
   void Function()? onFailToLoadBillFile;
+  void Function()? onRecalculateAlert;
+  void Function()? onFailToRecalculate;
 }
 
 class TaxDetailViewController<ViewModel extends TaxDetailProtocol> extends StatefulWidget {
@@ -26,6 +29,9 @@ class TaxDetailViewController<ViewModel extends TaxDetailProtocol> extends State
 }
 
 class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
+
+  final l10n = Localize.instance.l10n;
+  
   @override
   void initState() {
     super.initState();
@@ -86,6 +92,33 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         message: 'O pagamento do imposto foi efetuado com sucesso!',
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
+      );
+    };
+
+    widget.viewModel.onRecalculateAlert = () {
+       showDefaultBottomSheet(
+        title: l10n.confirmTaxesRecalculationTitle,
+        iconPath: Constants.icWarning,
+        message: l10n.confirmTaxesRecalculationMessage,
+        cancelButtonLabel: 'Fechar',
+        confirmButtonLabel: 'Recalcular',
+        onTapConfirmButton: () {
+          widget.viewModel.recalculateTax();
+          Navigator.of(context).pop();
+        },
+        onTapCancelButton: Navigator.of(context).pop,
+        height: MediaQuery.of(context).size.height * 0.6,
+      );
+    };
+
+    widget.viewModel.onFailToRecalculate = () {
+      showDefaultBottomSheet(
+        title: 'Erro ao recalcular imposto',
+        iconPath: Constants.icRedClosePath,
+        message: 'Ocorreu um erro ao recalcular o imposto. Por favor, tente novamente.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
       );
     };
 
