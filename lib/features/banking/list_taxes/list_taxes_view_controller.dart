@@ -4,6 +4,7 @@ import '../../../shared/caveo_app.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/localize.dart';
 import '../../taxes/year_taxes/year_taxes_view_controller.dart';
 import '../banking_factory.dart';
 import 'list_taxes_view.dart';
@@ -15,6 +16,8 @@ abstract class ListTaxesProtocol extends ListTaxesViewModelProtocol {
   void Function()? onPartialPaymentSuccessful;
   void Function()? onPaymentError;
   void Function()? onGetTaxError;
+  void Function()? onRecalculateTaxes;
+  void Function()? onFailToRecalculate;
 
   void Function()? onTapPayTaxes;
 
@@ -36,6 +39,8 @@ class ListTaxesViewController<ViewModel extends ListTaxesProtocol> extends State
 }
 
 class _ListTaxesViewControllerState extends State<ListTaxesViewController> with WidgetsBindingObserver, RouteAware {
+  final l10n = Localize.instance.l10n;
+
   @override
   void initState() {
     super.initState();
@@ -135,6 +140,33 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         title: 'Erro ao buscar o imposto',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao tentar buscar os imposto. Por favor, tente novamente.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
+      );
+    };
+
+    widget.viewModel.onRecalculateTaxes = () {
+     showDefaultBottomSheet(
+       title: l10n.confirmTaxesRecalculationTitle,
+        iconPath: Constants.icWarning,
+         message: l10n.confirmTaxesRecalculationMessage,
+        cancelButtonLabel: 'Fechar',
+        confirmButtonLabel: 'Recalcular',
+        onTapConfirmButton: () {
+          widget.viewModel.recalculateTaxes();
+          Navigator.of(context).pop();
+        },
+        onTapCancelButton: Navigator.of(context).pop,
+        height: MediaQuery.of(context).size.height * 0.6,
+      );
+    };
+
+     widget.viewModel.onFailToRecalculate = () {
+      showDefaultBottomSheet(
+        title: 'Erro ao recalcular imposto',
+        iconPath: Constants.icRedClosePath,
+        message: 'Ocorreu um erro ao recalcular o imposto. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
         height: 350,
