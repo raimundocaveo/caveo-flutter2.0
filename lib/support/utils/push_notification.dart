@@ -56,6 +56,24 @@ class PushNotification {
     } on Exception catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
+
+    final token = await messaging.getToken();
+
+    if (token == null || token.isEmpty) {
+      return;
+    }
+
+    await authService.saveFirebasePushNotificationToken(token);
+
+    messaging.onTokenRefresh.listen((newToken) {
+      authService.saveFirebasePushNotificationToken(newToken);
+    });
+
+    await authService.registerDeviceTokenFirebase(token);
+
+    messaging.onTokenRefresh.listen((newToken) {
+      authService.registerDeviceTokenFirebase(newToken);
+    });
   }
 
   Future<void> _configureForeground() async {
