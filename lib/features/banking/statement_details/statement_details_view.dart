@@ -119,6 +119,13 @@ class StatementsView extends StatelessWidget {
                           bankAccountNumber:
                               transaction.sourceAccount.accountNumber,
                         ),
+                        const Divider(
+                            color: AppColors.baseGrayWithOpactity,
+                            thickness: 0.3,
+                            height: 32),
+                        _buildSection(
+                            title: 'ID da transação',
+                            content: transaction.transactionKey)
                       ] else if (transaction is PayTaxes) ...[
                         _buildSection(
                           title: 'Beneficiário',
