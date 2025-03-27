@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../home/home_factory.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
 import 'onboarding_banking_view_model.dart';
 import 'screens/account_active.dart';
@@ -11,7 +12,7 @@ import 'screens/account_pending.dart';
 import 'screens/account_pending_user.dart';
 
 class OnboardingBankingView extends StatefulWidget {
-  const OnboardingBankingView({ super.key });
+  const OnboardingBankingView({super.key});
 
   @override
   State<OnboardingBankingView> createState() => _OnboardingBankingViewState();
@@ -41,17 +42,23 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
       value: viewModel,
       child: Consumer<OnboardingBankingViewModel>(
         builder: (context, viewModel, child) {
-          return DefaultNewScaffold(
-            title: 'Abra sua conta',
-            body: RefreshIndicator(
-              onRefresh: viewModel.loadContent,
-              child: AnimatedBuilder(
-                animation: viewModel.loadingNotifier,
-                builder: (_, __) {
-                  if (viewModel.isLoading) return const LoadingPlaceholder();
+          return PopScope(
+            canPop: false,
+            onPopInvoked: (didPop) async {
+              await Navigator.pushReplacementNamed(context, HomeFactory.route);
+            },
+            child: DefaultNewScaffold(
+              title: 'Abra sua conta',
+              body: RefreshIndicator(
+                onRefresh: viewModel.loadContent,
+                child: AnimatedBuilder(
+                  animation: viewModel.loadingNotifier,
+                  builder: (_, __) {
+                    if (viewModel.isLoading) return const LoadingPlaceholder();
 
-                  return _renderContent();
-                },
+                    return _renderContent();
+                  },
+                ),
               ),
             ),
           );

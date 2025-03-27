@@ -75,12 +75,6 @@ class AccountPendingUser extends StatelessWidget {
                 disabled: viewModel.isAccountOpeningLoading,
               ),
               const SizedBox(height: 8),
-              RoundedButton(
-                onPressed: () => Navigator.pushReplacementNamed(context, HomeFactory.route),
-                label: 'Não quero abrir minha conta agora',
-                flatColor: AppColors.transparent,
-                flatTextColor: AppColors.green,
-              ),
             ],
           ),
         ),
