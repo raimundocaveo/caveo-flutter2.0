@@ -114,13 +114,6 @@ class ListTaxesView extends StatelessWidget {
 
   Widget _renderAction() {
     switch (viewModel.selectedSegment) {
-      case TaxesListEnum.vencidos:
-        return RoundedButton(
-          onPressed: viewModel.alertRecalculateTaxes,
-          label: 'Recalcular impostos',
-          loading: viewModel.isRecalculatingTaxes,
-          disabled: viewModel.isRecalculatingTaxes,
-        );
       case TaxesListEnum.mesAtual:
         return RoundedButton(
           onPressed: viewModel.payPendingTaxes,
