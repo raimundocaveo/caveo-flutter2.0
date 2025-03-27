@@ -43,6 +43,11 @@ class BankDataViewModel extends BankDataProtocol {
   @override
   String get accountDigit => _accountDigit;
 
+  String _bankName = 'N/A';
+
+  @override
+  String get bankName => _bankName;
+
   String _thirdPartyOwnershipDayLimit = 'N/A';
 
   @override
@@ -51,7 +56,8 @@ class BankDataViewModel extends BankDataProtocol {
   String _thirdPartyOwnershipDayLimitAvailable = 'N/A';
 
   @override
-  String get thirdPartyOwnershipDayLimitAvailable => _thirdPartyOwnershipDayLimitAvailable;
+  String get thirdPartyOwnershipDayLimitAvailable =>
+      _thirdPartyOwnershipDayLimitAvailable;
 
   String _thirdPartyOwnershipNightLimit = 'N/A';
 
@@ -61,9 +67,10 @@ class BankDataViewModel extends BankDataProtocol {
   String _thirdPartyOwnershipNightLimitAvailable = 'N/A';
 
   @override
-  String get thirdPartyOwnershipNightLimitAvailable => _thirdPartyOwnershipNightLimitAvailable;
+  String get thirdPartyOwnershipNightLimitAvailable =>
+      _thirdPartyOwnershipNightLimitAvailable;
 
-  void setLoadingState (bool isLoading) {
+  void setLoadingState(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
   }
@@ -76,7 +83,8 @@ class BankDataViewModel extends BankDataProtocol {
       await getBankAccount();
       await getTransactionsLimits();
     } on DioException catch (exception, stackTrace) {
-      onFailureGetBankData?.call('Ops! Algo deu errado. Tente novamente mais tarde.');
+      onFailureGetBankData
+          ?.call('Ops! Algo deu errado. Tente novamente mais tarde.');
       await Sentry.captureException(exception, stackTrace: stackTrace);
     } finally {
       setLoadingState(false);
@@ -89,14 +97,21 @@ class BankDataViewModel extends BankDataProtocol {
     _account = response?.accountNumber ?? 'N/A';
     _accountDigit = response?.accountDigit ?? 'N/A';
     _pixKey = response?.accountPixKey ?? 'N/A';
+    _bankName = 'QI SOCIEDADE DE CRÉDITO DIRETO S.A.';
   }
 
   Future<void> getTransactionsLimits() async {
     final response = await getTransactionsLimitsUseCase.execute();
-    _thirdPartyOwnershipDayLimit = response.dailyAmountLimit?.toMoney() ?? 'N/A';
-    _thirdPartyOwnershipNightLimit = response.nightlyAmountLimit?.toMoney() ?? 'N/A';
-    _thirdPartyOwnershipDayLimitAvailable = ((response.dailyAmountLimit ?? 0) - (response.dailyAmountUsed ?? 0)).toMoney();
-    _thirdPartyOwnershipNightLimitAvailable = ((response.nightlyAmountLimit ?? 0) - (response.nightlyAmountUsed ?? 0)).toMoney();
+    _thirdPartyOwnershipDayLimit =
+        response.dailyAmountLimit?.toMoney() ?? 'N/A';
+    _thirdPartyOwnershipNightLimit =
+        response.nightlyAmountLimit?.toMoney() ?? 'N/A';
+    _thirdPartyOwnershipDayLimitAvailable =
+        ((response.dailyAmountLimit ?? 0) - (response.dailyAmountUsed ?? 0))
+            .toMoney();
+    _thirdPartyOwnershipNightLimitAvailable =
+        ((response.nightlyAmountLimit ?? 0) - (response.nightlyAmountUsed ?? 0))
+            .toMoney();
   }
 
   @override
