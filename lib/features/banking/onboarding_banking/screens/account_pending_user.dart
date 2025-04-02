@@ -4,7 +4,6 @@ import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
-import '../../../home/home_factory.dart';
 import '../components/list_banking_onboarding_item.dart';
 import '../onboarding_banking_view_model.dart';
 
