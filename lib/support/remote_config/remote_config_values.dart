@@ -24,6 +24,10 @@ enum RemoteConfigValues {
   alert_overdue_taxes(
     'mobile_alert_overdue_taxes',
     true,
+  ),
+  welcome_screen_banking(
+    'mobile_welcome_screen_banking',
+    true,
   );
 
   final String key;

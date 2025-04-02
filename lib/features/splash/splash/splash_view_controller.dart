@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../../api/routes/banking_routes.dart';
-import '../../../shared/services/storage_service.dart';
-import '../../../support/utils/constants.dart';
+import '../../../support/remote_config/remote_config_provider.dart';
+import '../../../support/remote_config/remote_config_values.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../connection/di/connection_factory.dart';
@@ -50,19 +49,15 @@ class _SplashViewControllerState extends State<SplashViewController> {
     };
 
     widget.viewModel.onHasSession = () async { 
-      final storage = context.read<StorageService>();
-      final isFirstTimeSeeingOnboardingBankingStorage = await storage.getSecureValue(key: Constants.isFirstTimeSeeingOnboardingBankingStorage);
       final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
+
+      final isFeatureEnabled = RemoteConfigProvider.instance.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
 
       if(!mounted) return;
 
-      if(bankAccountStatus != BankAccountStatusEnum.pendingFaceRecognition && bankAccountStatus != BankAccountStatusEnum.pendingContractSign || isFirstTimeSeeingOnboardingBankingStorage == 'false') {
+      if((bankAccountStatus != BankAccountStatusEnum.pendingFaceRecognition && bankAccountStatus != BankAccountStatusEnum.pendingContractSign) || !isFeatureEnabled) {
         await Navigator.pushReplacementNamed(context, HomeFactory.route);
         return;
-      }
-
-      if(isFirstTimeSeeingOnboardingBankingStorage == null) {
-        await storage.setSecureValue(key: Constants.isFirstTimeSeeingOnboardingBankingStorage, value: 'false');
       }
 
       if(!mounted) return;
