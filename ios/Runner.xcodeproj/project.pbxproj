@@ -3,16 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		1A42DEFD265C7DD3009E4783 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1A42DEFC265C7DD3009E4783 /* GoogleService-Info.plist */; };
-		2533330F2D5659A100F25922 /* AppTrackingTransparency.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2533330E2D5659A100F25922 /* AppTrackingTransparency.framework */; };
-		25D53E812D81CBE500F309F5 /* AppTrackingTransparency.framework in Resources */ = {isa = PBXBuildFile; fileRef = 2533330E2D5659A100F25922 /* AppTrackingTransparency.framework */; };
-		25D53E822D81CC0200F309F5 /* AppTrackingTransparency.framework in Sources */ = {isa = PBXBuildFile; fileRef = 2533330E2D5659A100F25922 /* AppTrackingTransparency.framework */; };
-		25D53E832D81CC1D00F309F5 /* AppTrackingTransparency.framework in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2533330E2D5659A100F25922 /* AppTrackingTransparency.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7716975FABE26F759A7D9CB2 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B517DC8CAA719081B41FFD7E /* Pods_Runner.framework */; };
@@ -28,7 +24,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				25D53E832D81CC1D00F309F5 /* AppTrackingTransparency.framework in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 1;
@@ -66,7 +61,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2533330F2D5659A100F25922 /* AppTrackingTransparency.framework in Frameworks */,
 				7716975FABE26F759A7D9CB2 /* Pods_Runner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -225,7 +219,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				25D53E812D81CBE500F309F5 /* AppTrackingTransparency.framework in Resources */,
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				1A42DEFD265C7DD3009E4783 /* GoogleService-Info.plist in Resources */,
@@ -351,7 +344,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				25D53E822D81CC0200F309F5 /* AppTrackingTransparency.framework in Sources */,
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 			);
@@ -445,7 +437,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 20250310.2262;
+				CURRENT_PROJECT_VERSION = 20250402.2359;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
@@ -606,7 +598,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 20250310.2262;
+				CURRENT_PROJECT_VERSION = 20250402.2359;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
@@ -652,7 +644,7 @@
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20250310.2262;
+				CURRENT_PROJECT_VERSION = 20250402.2359;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
