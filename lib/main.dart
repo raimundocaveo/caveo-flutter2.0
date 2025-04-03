@@ -28,6 +28,7 @@ Future<void> main() async {
         options.dsn = 'https://ed5be708a6bce354fddd99370355f81c@o4508336305340416.ingest.us.sentry.io/4508434287362048';
         options.tracesSampleRate = 1.0;
         options.profilesSampleRate = 1.0;
+        options.sendDefaultPii = true;
       },
       appRunner: () => runApp(const AppModule()),
     );

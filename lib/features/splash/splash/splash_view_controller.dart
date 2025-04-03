@@ -51,14 +51,19 @@ class _SplashViewControllerState extends State<SplashViewController> {
     widget.viewModel.onHasSession = () async { 
       final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
 
-      final isFeatureEnabled = RemoteConfigProvider.instance.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
+      final remoteConfig = RemoteConfigProvider.instance;
+
+      final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
 
       if(!mounted) return;
 
-      if((bankAccountStatus != BankAccountStatusEnum.pendingFaceRecognition && bankAccountStatus != BankAccountStatusEnum.pendingContractSign) || !isFeatureEnabled) {
+      final isPendingVerification = bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition || bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
+
+      if (!isPendingVerification || !isFeatureEnabled) {
         await Navigator.pushReplacementNamed(context, HomeFactory.route);
         return;
       }
+
 
       if(!mounted) return;
 

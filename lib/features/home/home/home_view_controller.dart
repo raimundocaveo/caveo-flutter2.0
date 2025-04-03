@@ -1,3 +1,4 @@
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -93,6 +94,7 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
     _initializeFirebaseMessaging();
     _bind();
     widget.viewModel.loadInitialContent();
+    WidgetsFlutterBinding.ensureInitialized().addPostFrameCallback((_) => initPlugin());
   }
 
   @override
@@ -129,6 +131,44 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
   Widget build(BuildContext context) {
     return HomeView(viewModel: widget.viewModel);
   }
+
+  Future<void> initPlugin() async {
+    final status = await AppTrackingTransparency.trackingAuthorizationStatus;
+    
+    if (status != TrackingStatus.notDetermined || !mounted) {
+      return;
+    }
+
+    await showCustomTrackingDialog(context);
+
+    await Future.delayed(const Duration(milliseconds: 200));
+
+    await AppTrackingTransparency.requestTrackingAuthorization();
+  }
+
+   Future<void> showCustomTrackingDialog(BuildContext context) async =>
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Ajude a melhorar sua experiência'),
+          content: const Text(
+            'Podemos usar seus dados para oferecer conteúdos mais relevantes e personalizados. Sua privacidade é nossa prioridade, e você pode gerenciar isso a qualquer momento.'
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Não permitir'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Permitir'),
+            ),
+          ],
+        ),
+      );
+
 
   void _bind() {
     final l10n = Localize.instance.l10n;
