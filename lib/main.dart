@@ -30,7 +30,9 @@ Future<void> main() async {
         options.profilesSampleRate = 1.0;
         options.sendDefaultPii = true;
       },
-      appRunner: () => runApp(const AppModule()),
+      appRunner: () => runApp(
+        SentryWidget(child: const AppModule())
+      ),
     );
   } else {
     runApp(const AppModule());
