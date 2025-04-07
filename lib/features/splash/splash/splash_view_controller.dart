@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../../api/routes/banking_routes.dart';
-import '../../../shared/services/storage_service.dart';
-import '../../../support/utils/constants.dart';
+import '../../../support/remote_config/remote_config_provider.dart';
+import '../../../support/remote_config/remote_config_values.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../connection/di/connection_factory.dart';
@@ -13,13 +12,14 @@ import '../../session/session_factory.dart';
 import 'splash_view.dart';
 
 abstract class SplashProtocol extends SplashViewModelProtocol {
-  void Function()? onHasSession;
-  void Function()? goToOnboarding;
-  void Function()? goToConnectionState;
+  Future<void> Function()? onHasSession;
+  Future<void> Function()? goToOnboarding;
+  Future<void> Function()? goToConnectionState;
 
-  void Function()? onHasNotSession;
+  Future<void> Function()? onHasNotSession;
 
   void verifyIfHasSession(BuildContext context);
+  Future<void> Function()? initTracking;
 }
 
 class SplashViewController extends StatefulWidget {
@@ -45,37 +45,48 @@ class _SplashViewControllerState extends State<SplashViewController> {
   }
 
   void _bind() {
-    widget.viewModel.goToConnectionState = () {
-      if (mounted) Navigator.pushReplacementNamed(context, ConnectionFactory.route);
+    widget.viewModel.goToConnectionState = () async {
+      if (!mounted) return;
+
+      await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
     };
 
     widget.viewModel.onHasSession = () async { 
-      final storage = context.read<StorageService>();
-      final isFirstTimeSeeingOnboardingBankingStorage = await storage.getSecureValue(key: Constants.isFirstTimeSeeingOnboardingBankingStorage);
       final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
+
+      final remoteConfig = RemoteConfigProvider.instance;
+
+      final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
 
       if(!mounted) return;
 
-      if(bankAccountStatus != BankAccountStatusEnum.pendingFaceRecognition && bankAccountStatus != BankAccountStatusEnum.pendingContractSign || isFirstTimeSeeingOnboardingBankingStorage == 'false') {
+      final isPendingVerification = bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition || bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
+
+      if (!isPendingVerification || !isFeatureEnabled) {
         await Navigator.pushReplacementNamed(context, HomeFactory.route);
         return;
       }
 
-      if(isFirstTimeSeeingOnboardingBankingStorage == null) {
-        await storage.setSecureValue(key: Constants.isFirstTimeSeeingOnboardingBankingStorage, value: 'false');
-      }
 
       if(!mounted) return;
 
       await Navigator.pushReplacementNamed(context, BankingFactory.onboardingBankingRoute);
     };
 
-    widget.viewModel.onHasNotSession = () {
-      if (mounted) Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
+    widget.viewModel.onHasNotSession = () async {
+      if (!mounted) {
+        return;
+      }
+
+      await Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
     };
 
-    widget.viewModel.goToOnboarding = () {
-      if (mounted) Navigator.pushReplacementNamed(context, OnboardingFactory.onboardingRoute);
+    widget.viewModel.goToOnboarding = () async {
+      if (!mounted) {
+        return;
+      }
+      
+      await Navigator.pushReplacementNamed(context, OnboardingFactory.onboardingRoute);
     };
   }
 }

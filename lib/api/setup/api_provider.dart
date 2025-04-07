@@ -19,8 +19,7 @@ class ApiProvider {
 
     _dio = dio ?? Dio(baseOptions);
 
-    _dio.interceptors
-        .add(TokenExpiredInterceptor(sessionManager: SessionManager.instance));
+    _dio.interceptors.add(TokenExpiredInterceptor(sessionManager: SessionManager.instance));
   }
 
   Future<void> request({

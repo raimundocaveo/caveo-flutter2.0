@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../shared/components/previous_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../home/home_factory.dart';
@@ -49,6 +50,11 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
             },
             child: DefaultNewScaffold(
               title: 'Abra sua conta',
+              goBackButton: PreviousButton(
+                onTap: () async {
+                  await Navigator.pushReplacementNamed(context, HomeFactory.route);
+                },
+              ),
               body: RefreshIndicator(
                 onRefresh: viewModel.loadContent,
                 child: AnimatedBuilder(

@@ -20,6 +20,7 @@ class DefaultNewScaffold extends StatelessWidget {
   final FloatingActionButtonLocation? floatingActionButtonLocation;
   final VoidCallback? onTap;
   final bool? autoResize;
+  final Widget? goBackButton;
 
   const DefaultNewScaffold({
     super.key,
@@ -35,6 +36,7 @@ class DefaultNewScaffold extends StatelessWidget {
     this.autoResize,
     required this.title,
     required this.body,
+    this.goBackButton,
   });
 
   @override
@@ -64,7 +66,7 @@ class DefaultNewScaffold extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          canGoBack ? PreviousButton(onTap: onTap) : const SizedBox.square(dimension: 30),
+                          canGoBack ? PreviousButton(onTap: onTap) : goBackButton ?? const SizedBox.square(dimension: 30),
                           Column(                        
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
