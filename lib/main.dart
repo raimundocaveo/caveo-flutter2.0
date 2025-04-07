@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -17,8 +16,7 @@ Future<void> main() async {
     name: 'caveo',
     options: DefaultFirebaseOptions.currentPlatform,
   );
-
-  // Remote Config
+  
   final remoteConfig = RemoteConfigProvider.instance;
   await remoteConfig.initialize();
 
@@ -31,66 +29,12 @@ Future<void> main() async {
         options.sendDefaultPii = true;
       },
       appRunner: () => runApp(
-        SentryWidget(child: const AppInitializer(child: AppModule())),
+        SentryWidget(
+          child: const AppModule(),
+        ),
       ),
     );
   } else {
-    runApp(const AppInitializer(child: AppModule()));
-  }
-}
-
-class AppInitializer extends StatefulWidget {
-  final Widget child;
-  const AppInitializer({super.key, required this.child});
-
-  @override
-  State<AppInitializer> createState() => _AppInitializerState();
-}
-
-class _AppInitializerState extends State<AppInitializer> {
-  @override
-  void initState() {
-    super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      initTrackingRequest();
-    });
-  }
-
-  Future<void> initTrackingRequest() async {
-    final status = await AppTrackingTransparency.trackingAuthorizationStatus;
-
-    if (!mounted || status != TrackingStatus.notDetermined) return;
-
-    await showCustomTrackingDialog();
-    await Future.delayed(const Duration(milliseconds: 200));
-    await AppTrackingTransparency.requestTrackingAuthorization();
-  }
-
-  Future<void> showCustomTrackingDialog() async {
-    await showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Ajude a melhorar sua experiência'),
-        content: const Text(
-          'Podemos usar seus dados para oferecer conteúdos mais relevantes e personalizados. Sua privacidade é nossa prioridade, e você pode gerenciar isso a qualquer momento.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Não permitir'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Permitir'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return widget.child;
+    runApp(const AppModule());
   }
 }

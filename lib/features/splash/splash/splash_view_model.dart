@@ -7,6 +7,7 @@ import '../../../shared/services/storage_service.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/force_update.dart';
 import '../../../support/utils/session_manager.dart';
+import '../../../support/utils/tracking_handler.dart';
 import 'splash_view_controller.dart';
 
 class SplashViewModel extends SplashProtocol {
@@ -17,33 +18,37 @@ class SplashViewModel extends SplashProtocol {
   @override
   void verifyIfHasSession(BuildContext context) {
     Timer(const Duration(milliseconds: 1500), () {
-      sessionManager.verifySession().whenComplete(() {
+      sessionManager.verifySession().whenComplete(() async {
         ForceUpdate.instance.verifyVersion(
-          success: () {
+          success: () async {
+            await TrackingHandler.initTrackingRequest(context);
+
+            if(!context.mounted) return;
+
             if (sessionManager.hasSession) {
-              onHasSession?.call();
+              await onHasSession?.call();
             } else {
-              _verifyIfIsFirstAccess(context);
+              await _verifyIfIsFirstAccess(context);
             }
           },
-          failure: () {
-            goToConnectionState?.call();
+          failure: () async {
+            await goToConnectionState?.call();
           },
         );
       });
     });
   }
 
-  void _verifyIfIsFirstAccess(BuildContext context) {
+  Future<void> _verifyIfIsFirstAccess(BuildContext context) async {
     final storage = context.read<StorageService>();
 
-    storage.getSecureValue(key: Constants.isFirstAccessKeyStorage).then((isFirstAccess) {
+    await storage.getSecureValue(key: Constants.isFirstAccessKeyStorage).then((isFirstAccess) async {
       final verification = isFirstAccess ?? 'true';
 
       if (verification == 'true') {
-        goToOnboarding?.call();
+        await goToOnboarding?.call();
       } else {
-        onHasNotSession?.call();
+        await onHasNotSession?.call();
       }
     });
   }

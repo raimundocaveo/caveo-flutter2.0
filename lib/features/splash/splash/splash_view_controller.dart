@@ -12,13 +12,14 @@ import '../../session/session_factory.dart';
 import 'splash_view.dart';
 
 abstract class SplashProtocol extends SplashViewModelProtocol {
-  void Function()? onHasSession;
-  void Function()? goToOnboarding;
-  void Function()? goToConnectionState;
+  Future<void> Function()? onHasSession;
+  Future<void> Function()? goToOnboarding;
+  Future<void> Function()? goToConnectionState;
 
-  void Function()? onHasNotSession;
+  Future<void> Function()? onHasNotSession;
 
   void verifyIfHasSession(BuildContext context);
+  Future<void> Function()? initTracking;
 }
 
 class SplashViewController extends StatefulWidget {
@@ -44,8 +45,10 @@ class _SplashViewControllerState extends State<SplashViewController> {
   }
 
   void _bind() {
-    widget.viewModel.goToConnectionState = () {
-      if (mounted) Navigator.pushReplacementNamed(context, ConnectionFactory.route);
+    widget.viewModel.goToConnectionState = () async {
+      if (!mounted) return;
+
+      await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
     };
 
     widget.viewModel.onHasSession = () async { 
@@ -70,12 +73,20 @@ class _SplashViewControllerState extends State<SplashViewController> {
       await Navigator.pushReplacementNamed(context, BankingFactory.onboardingBankingRoute);
     };
 
-    widget.viewModel.onHasNotSession = () {
-      if (mounted) Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
+    widget.viewModel.onHasNotSession = () async {
+      if (!mounted) {
+        return;
+      }
+
+      await Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
     };
 
-    widget.viewModel.goToOnboarding = () {
-      if (mounted) Navigator.pushReplacementNamed(context, OnboardingFactory.onboardingRoute);
+    widget.viewModel.goToOnboarding = () async {
+      if (!mounted) {
+        return;
+      }
+      
+      await Navigator.pushReplacementNamed(context, OnboardingFactory.onboardingRoute);
     };
   }
 }
