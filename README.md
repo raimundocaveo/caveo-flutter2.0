@@ -1,6 +1,6 @@
 <div align="center">
     <h1 align="center">
-        <img align="center" alt="Caveo App" title="App Template" src=".github/caveo_logo.png"  width=20%/>
+        <img align="center" alt="Caveo App Logo" title="App Template" src=".github/caveo_logo.png"  width=20%/>
     </h1>
 </div>
 
