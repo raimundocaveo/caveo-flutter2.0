@@ -1,0 +1,24 @@
+name: Flutter deploy
+
+on:
+  push:
+    branches:
+      - develop
+  pull_request:
+    branches:
+      - "*"
+
+jobs:
+  flutter_job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          flutter-version: "3.16.9"
+
+      - name: Install dependencies
+        run: flutter pub get
