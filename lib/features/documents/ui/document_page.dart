@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../view_model/document_viewmodel.dart';
 import 'document_button.dart';
 import 'document_scaffold_widget.dart';
 import 'document_verification_widget.dart';
@@ -12,6 +14,29 @@ class DocumentPage extends StatefulWidget {
 }
 
 class _DocumentPageState extends State<DocumentPage> {
+  late DocumentViewModel viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = Provider.of<DocumentViewModel>(context, listen: false);
+
+    viewModel.selectFileCommand.addListener(() {
+
+     });
+  }
+
+  void _listenable() {
+    viewModel.selectFileCommand.execute();
+  }
+
+  @override
+  void dispose() {
+    viewModel.selectFileCommand.removeListener(() {});
+
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return DocumentScaffoldWidget(
@@ -70,13 +95,16 @@ class _BottomNavigation extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          SizedBox(
-              width: double.infinity,
-              child: DocumentButton(
-                variant: ButtonVariant.secondary,
-                text: 'Selecionar arquivo',
-                onPressed: () {},
-              )),
+          ListenableBuilder(
+            listenable: selectFileCommand.,
+            child: SizedBox(
+                width: double.infinity,
+                child: DocumentButton(
+                  variant: ButtonVariant.secondary,
+                  text: 'Selecionar arquivo',
+                  onPressed: () {},
+                )),
+          ),
         ],
       ),
     );
