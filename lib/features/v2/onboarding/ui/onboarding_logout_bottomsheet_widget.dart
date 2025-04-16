@@ -60,6 +60,7 @@ class OnboardingLogoutBottomsheetWidget extends StatelessWidget {
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
                     child: OnboardingButtonWidget(
+                        // isFill: false,
                         variant: ButtonVariant.secondary,
                         text: 'Sair da conta',
                         onPressed: () {}),
