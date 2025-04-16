@@ -4,7 +4,7 @@ import 'package:result_dart/result_dart.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class HelpButtonViewModel extends ChangeNotifier {
-  late final helpCommand = Command0(() => _handleWhatsappHelp());
+  late final helpCommand = Command0(_handleWhatsappHelp);
 
   final contactUrl = 'https://wa.me/551135396735';
 
