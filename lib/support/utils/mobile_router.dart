@@ -7,6 +7,7 @@ import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/connection/di/connection_factory.dart';
+import '../../features/documents/ui/document_page.dart';
 import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home_factory.dart';
@@ -90,6 +91,8 @@ class MobileRouter {
 
     //HOME
     HomeFactory.route: (_) => HomeFactory.home(),
+
+    '/onboarding/teste': (_) => const DocumentPage(),
 
     //SERVICE
     ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
@@ -373,7 +376,8 @@ class MobileRouter {
       return BankingFactory.taxDetail(taxId);
     },
     BankingFactory.transferRequestKeyRoute: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
 
       final total = args['amount'] as num;
       final pixKey = args['pixKey'] as String?;
@@ -381,9 +385,11 @@ class MobileRouter {
 
       return BankingFactory.transferRequestKey(total, pixKey, documentNumber);
     },
-    BankingFactory.transferRequestAmountRoute: (_) => BankingFactory.transferRequestAmount(),
+    BankingFactory.transferRequestAmountRoute: (_) =>
+        BankingFactory.transferRequestAmount(),
     BankingFactory.transferRequestConfirmationRoute: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
 
       final amount = args['amount'] as double;
       final documentNumber = args['documentNumber'] as String;
@@ -401,20 +407,23 @@ class MobileRouter {
     BankingFactory.pixKeyRegistrationRoute: (context) {
       final args =
           ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
-          
+
       final total = args['total'] as num;
       final pixKey = args['pixKey'] as String;
       final documentNumber = args['documentNumber'] as String;
 
       return BankingFactory.pixKeyRegistration(total, pixKey, documentNumber);
     },
-    NotificationsFactory.notificationsListRoute: (_) => NotificationsFactory.notificationsList(),
+    NotificationsFactory.notificationsListRoute: (_) =>
+        NotificationsFactory.notificationsList(),
     NotificationsFactory.notificationDetailsRoute: (context) {
-      final notificationId = ModalRoute.of(context)?.settings.arguments as String;
+      final notificationId =
+          ModalRoute.of(context)?.settings.arguments as String;
 
       return NotificationsFactory.notificationDetails(notificationId);
     },
-    BankingFactory.onboardingBankingRoute: (_) => BankingFactory.onboardingBanking(),
+    BankingFactory.onboardingBankingRoute: (_) =>
+        BankingFactory.onboardingBanking(),
     BankingFactory.accountDetailsRoute: (_) => BankingFactory.accountDetails(),
     BankingFactory.pixClaimRoute: (_) => BankingFactory.pixClaim(),
   };

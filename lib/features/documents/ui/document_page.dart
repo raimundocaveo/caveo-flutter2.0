@@ -21,18 +21,18 @@ class _DocumentPageState extends State<DocumentPage> {
     super.initState();
     viewModel = Provider.of<DocumentViewModel>(context, listen: false);
 
-    viewModel.selectFileCommand.addListener(() {
-
-     });
+    viewModel.selectFileCommand.addListener(_listenable);
   }
 
   void _listenable() {
-    viewModel.selectFileCommand.execute();
+    if (viewModel.selectFileCommand.isFailure) {
+      // debugPrint('errr');
+    }
   }
 
   @override
   void dispose() {
-    viewModel.selectFileCommand.removeListener(() {});
+    viewModel.selectFileCommand.removeListener(_listenable);
 
     super.dispose();
   }
@@ -81,6 +81,7 @@ class _BottomNavigation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = Provider.of<DocumentViewModel>(context, listen: false);
     return Padding(
       padding: const EdgeInsets.only(right: 16, left: 16, bottom: 48),
       child: Column(
@@ -96,14 +97,19 @@ class _BottomNavigation extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           ListenableBuilder(
-            listenable: selectFileCommand.,
-            child: SizedBox(
+            listenable: viewModel.selectFileCommand,
+            builder: (_, __) {
+              return SizedBox(
                 width: double.infinity,
                 child: DocumentButton(
                   variant: ButtonVariant.secondary,
+                  onPressed: () {
+                    viewModel.selectFileCommand.execute();
+                  },
                   text: 'Selecionar arquivo',
-                  onPressed: () {},
-                )),
+                ),
+              );
+            },
           ),
         ],
       ),
