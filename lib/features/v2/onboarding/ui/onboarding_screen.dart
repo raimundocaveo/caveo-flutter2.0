@@ -11,12 +11,12 @@ class OnboardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       appBar: OnboardingHeaderWidget(
-        leading: Padding(
+        leading: const Padding(
             padding: EdgeInsets.only(left: 16, top: 8, bottom: 8),
             child: OnboardingProfileButton()),
-        title: SvgViewer(
+        title: const SvgViewer(
           assetPath: Constants.icCaveoLogoPath,
           color: Color(0xFF65E07C),
           height: 35,
@@ -24,12 +24,12 @@ class OnboardingScreen extends StatelessWidget {
         ),
         actions: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: OnboardingHelpButton(),
           )
         ],
       ),
-      body: OnboardingBodyWidget(
+      body: const OnboardingBodyWidget(
         content: [
           Text('Olá, User'),
         ],
