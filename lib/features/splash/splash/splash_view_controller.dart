@@ -48,11 +48,12 @@ class _SplashViewControllerState extends State<SplashViewController> {
     widget.viewModel.goToConnectionState = () async {
       if (!mounted) return;
 
-      await Navigator.pushReplacementNamed(context, '/teste');
+      await Navigator.pushReplacementNamed(context, '/onboarding/user');
     };
 
     widget.viewModel.onHasSession = () async {
-      await Navigator.pushReplacementNamed(context, '/teste');
+      await Navigator.pushReplacementNamed(context, '/onboarding/user');
+
       final bankAccountStatus =
           await GetBankAccountStatusUseCase(routes: BankingRoutes())
               .getBankAccountStatus();

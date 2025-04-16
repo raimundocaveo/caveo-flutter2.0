@@ -37,6 +37,7 @@ import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
+import '../../features/v2/onboarding/user/ui/user_screen.dart';
 import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
@@ -373,7 +374,8 @@ class MobileRouter {
       return BankingFactory.taxDetail(taxId);
     },
     BankingFactory.transferRequestKeyRoute: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
 
       final total = args['amount'] as num;
       final pixKey = args['pixKey'] as String?;
@@ -381,9 +383,11 @@ class MobileRouter {
 
       return BankingFactory.transferRequestKey(total, pixKey, documentNumber);
     },
-    BankingFactory.transferRequestAmountRoute: (_) => BankingFactory.transferRequestAmount(),
+    BankingFactory.transferRequestAmountRoute: (_) =>
+        BankingFactory.transferRequestAmount(),
     BankingFactory.transferRequestConfirmationRoute: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
 
       final amount = args['amount'] as double;
       final documentNumber = args['documentNumber'] as String;
@@ -401,22 +405,28 @@ class MobileRouter {
     BankingFactory.pixKeyRegistrationRoute: (context) {
       final args =
           ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
-          
+
       final total = args['total'] as num;
       final pixKey = args['pixKey'] as String;
       final documentNumber = args['documentNumber'] as String;
 
       return BankingFactory.pixKeyRegistration(total, pixKey, documentNumber);
     },
-    NotificationsFactory.notificationsListRoute: (_) => NotificationsFactory.notificationsList(),
+    NotificationsFactory.notificationsListRoute: (_) =>
+        NotificationsFactory.notificationsList(),
     NotificationsFactory.notificationDetailsRoute: (context) {
-      final notificationId = ModalRoute.of(context)?.settings.arguments as String;
+      final notificationId =
+          ModalRoute.of(context)?.settings.arguments as String;
 
       return NotificationsFactory.notificationDetails(notificationId);
     },
-    BankingFactory.onboardingBankingRoute: (_) => BankingFactory.onboardingBanking(),
+    BankingFactory.onboardingBankingRoute: (_) =>
+        BankingFactory.onboardingBanking(),
     BankingFactory.accountDetailsRoute: (_) => BankingFactory.accountDetails(),
     BankingFactory.pixClaimRoute: (_) => BankingFactory.pixClaim(),
+
+    // V2
+    '/onboarding/user': (_) => const UserScreen(),
   };
 
   static void redirectToAuthentication() {
