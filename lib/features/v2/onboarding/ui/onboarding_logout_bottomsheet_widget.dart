@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../design-system/tokens.dart';
 import 'onboarding_button_widget.dart';
 
 class OnboardingLogoutBottomsheetWidget extends StatelessWidget {
@@ -29,31 +30,31 @@ class OnboardingLogoutBottomsheetWidget extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF3F4F6),
+                      color: Tokens.colors.neutral.s100,
                       borderRadius: BorderRadius.circular(999),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.person_outline,
-                      color: Color(0xFF6B7280),
+                      color: Tokens.colors.neutral.s500,
                       size: 56,
                     ),
                   ),
                   const SizedBox(width: 16),
-                  const Text(
+                  Text(
                     'Teste de título',
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF111827),
+                      color: Tokens.colors.neutral.s900,
                     ),
                   ),
                   const SizedBox(width: 16),
-                  const Text(
+                  Text(
                     'teste@mail.com',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
-                      color: Color(0xFF6B7280),
+                      color: Tokens.colors.neutral.s500,
                     ),
                   ),
                   const SizedBox(height: 24),

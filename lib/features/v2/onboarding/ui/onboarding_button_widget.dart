@@ -1,68 +1,120 @@
 import 'package:flutter/material.dart';
+import '../../../../design-system/tokens.dart';
 
 enum ButtonVariant { primary, success, secondary }
 
+class OnboardingButtonStyle {
+  final Color backgroundColor;
+  final Color textColor;
+  final BorderSide borderSide;
+
+  const OnboardingButtonStyle({
+    required this.backgroundColor,
+    required this.textColor,
+    required this.borderSide,
+  });
+}
+
 class OnboardingButtonWidget extends StatelessWidget {
+  // Button properties
   final ButtonVariant variant;
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final bool isFill;
+  final bool isDisabled;
 
-  const OnboardingButtonWidget(
-      {super.key,
-      required this.variant,
-      required this.text,
-      required this.onPressed,
-      this.isFill = true});
+  const OnboardingButtonWidget({
+    super.key,
+    this.variant = ButtonVariant.primary,
+    required this.text,
+    required this.onPressed,
+    this.isFill = true,
+    this.isDisabled = false,
+  });
+
+  OnboardingButtonStyle _getButtonStyle() {
+    // If button is disabled, return disabled style regardless of variant
+    if (isDisabled) {
+      return OnboardingButtonStyle(
+        backgroundColor: Tokens.colors.neutral.s200,
+        textColor: Tokens.colors.neutral.s400,
+        borderSide: BorderSide.none,
+      );
+    }
+
+    // Active button styles based on variant and isFill property
+    switch (variant) {
+      case ButtonVariant.primary:
+        return isFill
+            ? OnboardingButtonStyle(
+                backgroundColor: Tokens.colors.brand.s700,
+                textColor: Colors.white,
+                borderSide: BorderSide.none,
+              )
+            : OnboardingButtonStyle(
+                backgroundColor: Colors.transparent,
+                textColor: Tokens.colors.brand.s700,
+                borderSide: BorderSide(
+                  color: Tokens.colors.brand.s700,
+                  width: 2,
+                ),
+              );
+
+      case ButtonVariant.success:
+        return isFill
+            ? OnboardingButtonStyle(
+                backgroundColor: Tokens.colors.success.s500,
+                textColor: Colors.white,
+                borderSide: BorderSide.none,
+              )
+            : OnboardingButtonStyle(
+                backgroundColor: Colors.transparent,
+                textColor: Tokens.colors.success.s500,
+                borderSide: BorderSide(
+                  color: Tokens.colors.success.s500,
+                  width: 2,
+                ),
+              );
+
+      case ButtonVariant.secondary:
+        return isFill
+            ? OnboardingButtonStyle(
+                backgroundColor: Tokens.colors.neutral.s100,
+                textColor: Tokens.colors.neutral.s800,
+                borderSide: BorderSide.none,
+              )
+            : OnboardingButtonStyle(
+                backgroundColor: Colors.transparent,
+                textColor: Tokens.colors.neutral.s800,
+                borderSide: BorderSide(
+                  color: Tokens.colors.neutral.s800,
+                  width: 2,
+                ),
+              );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    Color backgroundColor = Colors.transparent;
-    Color textColor = Colors.black;
-    BorderSide borderSide = BorderSide.none;
-
-    switch (variant) {
-      case ButtonVariant.primary:
-        textColor = const Color(0xFF1D4ED8);
-        if (isFill) {
-          backgroundColor = const Color(0xFF1D4ED8);
-          textColor = Colors.white;
-        } else {
-          borderSide = BorderSide(color: const Color(0xFF1D4ED8), width: 2);
-        }
-        break;
-      case ButtonVariant.success:
-        textColor = const Color(0xFF22C55E);
-        if (isFill) {
-          backgroundColor = const Color(0xFF22C55E);
-          textColor = Colors.white;
-        } else {
-          borderSide = BorderSide(color: const Color(0xFF22C55E), width: 2);
-        }
-        break;
-      case ButtonVariant.secondary:
-        textColor = const Color(0xFFF3F4F6);
-        if (isFill) {
-          backgroundColor = const Color(0xFFF3F4F6);
-          textColor = Color(0xFF1F2937);
-        } else {
-          borderSide = BorderSide(color: const Color(0xFFF3F4F6), width: 2);
-        }
-        break;
-    }
+    final buttonStyle = _getButtonStyle();
 
     return OutlinedButton(
       style: OutlinedButton.styleFrom(
-        backgroundColor: backgroundColor,
-        side: borderSide,
+        backgroundColor: buttonStyle.backgroundColor,
+        side: buttonStyle.borderSide,
         minimumSize: const Size(64, 36),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(25),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       ),
-      onPressed: onPressed,
+      onPressed: isDisabled ? null : onPressed,
       child: Text(
         text,
         style: TextStyle(
-          color: textColor,
+          color: buttonStyle.textColor,
           fontWeight: FontWeight.w600,
+          fontSize: 14,
         ),
       ),
     );
