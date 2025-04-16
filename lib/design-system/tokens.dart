@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 
 class Tokens {
   // colors
-  static const colors = Colors();
+  static const colors = BaseColors();
 
   // spacing
   static const spacing = Spacing();
 }
 
-class Colors {
-  const Colors();
+class BaseColors {
+  const BaseColors();
 
   final brand = const ColorScale(
     s50: Color(0xFFEFF6FF),
