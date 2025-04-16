@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import '../view_models/help_button_viewmodel.dart';
 
 class OnboardingHelpButton extends StatefulWidget {
+  const OnboardingHelpButton({super.key});
+
   @override
   State<OnboardingHelpButton> createState() => _OnboardingHelpButtonState();
 }
@@ -15,9 +17,7 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
   void initState() {
     super.initState();
     viewModel = Provider.of<HelpButtonViewModel>(context, listen: false);
-    viewModel.helpCommand.addListener(() {
-      _listenable();
-    });
+    viewModel.helpCommand.addListener(_listenable);
   }
 
   void _listenable() {
