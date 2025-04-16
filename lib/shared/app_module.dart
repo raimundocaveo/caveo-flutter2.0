@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../features/v2/onboarding/providers/onboarding_providers.dart';
 import '../features/v2/onboarding/view_models/help_button_viewmodel.dart';
 import '../support/utils/push_notification.dart';
 import 'caveo_app.dart';
@@ -46,9 +47,7 @@ class AppModule extends StatelessWidget {
           final client = Provider.of<ApiClient>(context, listen: false);
           return FerramentaService(client: client);
         }),
-        ChangeNotifierProvider<HelpButtonViewModel>(
-          create: (context) => HelpButtonViewModel(),
-        ),
+        ...OnboardingProviders().execute(),
       ],
       child: const CaveoApp(),
     );
