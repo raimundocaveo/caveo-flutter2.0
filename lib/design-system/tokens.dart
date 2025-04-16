@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 class Tokens {
+  // colors
   static const colors = BaseColors();
 
   static const spacing = BaseSpacing();
