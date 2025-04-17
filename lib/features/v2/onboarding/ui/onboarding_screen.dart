@@ -7,9 +7,9 @@ import '../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../support/styles/app_fonts.dart';
 import '../../../../../support/utils/constants.dart';
 import '../../../../../support/utils/svg_viewer.dart';
+import '../../../../design-system/ui/button.dart';
 import '../../../../support/extensions/widget_extension.dart';
 import '../view_models/onboarding_viewmodel.dart';
-import 'onboarding_button_widget.dart';
 import 'onboarding_header_widget.dart';
 import 'onboarding_help_button.dart';
 import 'onboarding_profile_button.dart';
@@ -125,7 +125,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: ListenableBuilder(
             listenable: viewModel.loadCommand,
             builder: (_, __) {
-              return OnboardingButtonWidget(
+              return ButtonWidget(
                 text: 'Enviar Documentação',
                 onPressed: () {},
                 isDisabled: viewModel.sendDocumentsCommand.isRunning,
