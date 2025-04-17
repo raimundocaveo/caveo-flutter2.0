@@ -30,9 +30,6 @@ class OnboardingViewModel {
 
   AsyncResult<Unit> _handleSendDocuments() async {
     try {
-      // wait 3 seconds
-      await Future.delayed(const Duration(seconds: 3));
-
       return const Success(unit);
     } on DioException catch (e) {
       return Failure(e);

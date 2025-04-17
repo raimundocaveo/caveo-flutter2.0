@@ -123,12 +123,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
           child: ListenableBuilder(
-            listenable: viewModel.loadCommand,
+            listenable: Listenable.merge([
+              viewModel.loadCommand,
+              viewModel.sendDocumentsCommand,
+            ]),
             builder: (_, __) {
               return ButtonWidget(
                 text: 'Enviar Documentação',
-                onPressed: () {},
+                onPressed: viewModel.sendDocumentsCommand.execute,
                 isDisabled: viewModel.sendDocumentsCommand.isRunning,
+                isLoading: viewModel.sendDocumentsCommand.isRunning,
               ).visibility(!viewModel.loadCommand.isRunning);
             },
           ),
