@@ -425,8 +425,7 @@ class MobileRouter {
     BankingFactory.accountDetailsRoute: (_) => BankingFactory.accountDetails(),
     BankingFactory.pixClaimRoute: (_) => BankingFactory.pixClaim(),
 
-    // V2
-    '/onboarding/user': (_) => const OnboardingScreen(),
+    '/teste': (_) => const OnboardingScreen()
   };
 
   static void redirectToAuthentication() {
