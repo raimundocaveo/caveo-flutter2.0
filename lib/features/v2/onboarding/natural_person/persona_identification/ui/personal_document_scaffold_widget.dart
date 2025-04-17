@@ -28,17 +28,19 @@ class PersonalDocumentScaffoldWidget extends StatelessWidget {
         ),
         body: SafeArea(
           minimum: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              title,
-              const SizedBox(height: 8),
-              description != null ? description! : const SizedBox(),
-              const SizedBox(height: 24),
-              SingleChildScrollView(
-                child: body,
-              )
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                title,
+                const SizedBox(height: 8),
+                description != null ? description! : const SizedBox(),
+                const SizedBox(height: 24),
+                SingleChildScrollView(
+                  child: body,
+                )
+              ],
+            ),
           ),
         ));
   }
