@@ -16,20 +16,19 @@ class PersonalDocumentVerificationStepListWidget extends StatelessWidget {
           children: [
             PersonalDocumentVerificationStepWidget(
                 iconPath: Icons.person_outline,
-                title: 'O documento percente a você'),
+                title: 'O documento percente a você;'),
             SizedBox(height: 12),
             PersonalDocumentVerificationStepWidget(
                 iconPath: Icons.date_range_outlined,
-                title: 'Se não passou da data de validade'),
+                title: 'Está dentro da validade;'),
             SizedBox(height: 12),
             PersonalDocumentVerificationStepWidget(
                 iconPath: Icons.visibility_outlined,
-                title: 'Os dados saiam legíveis'),
+                title: 'Os dados estão legíveis;'),
             SizedBox(height: 12),
             PersonalDocumentVerificationStepWidget(
                 iconPath: Icons.flare_outlined,
-                title:
-                    'Se for foto, que não esteja tremida ou com uma iluminação ruim')
+                title: 'A foto não está tremida ou com pouca iluminação.')
           ],
         )
       ],
