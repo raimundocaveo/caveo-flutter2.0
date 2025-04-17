@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../../../support/utils/constants.dart';
 import '../../ui/onboarding_button_widget.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'personal_document_scaffold_widget.dart';
@@ -29,15 +27,15 @@ class _PersonalIdentificationScreenState
   }
 
   void _listenable() {
-    if (viewModel.selectFileCommand.isFailure) {
-      showDefaultBottomSheet(
-        title: 'Não foi possível selecionar o arquivo',
-        iconPath: Constants.icRedClosePath,
-        message: 'Tente novamente mais tarde',
-        cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
-      );
-    }
+    // if (viewModel.selectFileCommand.isFailure) {
+    //   showDefaultBottomSheet(
+    //     title: 'Não foi possível selecionar o arquivo',
+    //     iconPath: Constants.icRedClosePath,
+    //     message: 'Tente novamente mais tarde',
+    //     cancelButtonLabel: 'Fechar',
+    //     onTapCancelButton: Navigator.of(context).pop,
+    //   );
+    // }
 
     if (viewModel.selectFileCommand.isSuccess) {
       Navigator.of(context)
@@ -105,10 +103,17 @@ class _BottomNavigation extends StatelessWidget {
         children: [
           SizedBox(
             width: double.infinity,
-            child: OnboardingButtonWidget(
-              onPressed: () {},
-              text: 'Tirar foto do documento',
-            ),
+            child: ListenableBuilder(
+                listenable: viewModel.kycCommand,
+                builder: (context, snapshot) {
+                  return OnboardingButtonWidget(
+                    isLoading: viewModel.kycCommand.isRunning,
+                    onPressed: () {
+                      viewModel.kycCommand.execute();
+                    },
+                    text: 'Tirar foto do documento',
+                  );
+                }),
           ),
           const SizedBox(height: 8),
           ListenableBuilder(
