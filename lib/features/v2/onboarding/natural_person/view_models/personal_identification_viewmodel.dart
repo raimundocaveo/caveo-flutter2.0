@@ -5,18 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:uuid/uuid.dart';
-
-import '../../../../../qitech_keys.dart';
 import '../data/repositories/personal_document_repository.dart';
 import '../domain/entities/personal_identification_model.dart';
-import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
+import '../services/ocr_service.dart';
 
 class PersonalIdentificationViewModel extends ChangeNotifier {
   late final selectFileCommand = Command0(_handleAccessFile);
   late final validatingFileCommand = Command0(_handleValidatingFile);
-  late final kycCommand = Command0(_handleKyc);
-
-  final kycPlugin = kyc.FlutterKycQitech();
+  late final kycCommand = Command0(_handleOCR);
+  final OCRService _ocrService;
 
   PersonalIdentificationModel _personalIdentificationModel =
       PersonalIdentificationModel(
@@ -27,7 +24,10 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
   );
   final PersonalDocumentRepository _personalDocumentRepository;
 
-  PersonalIdentificationViewModel(this._personalDocumentRepository);
+  PersonalIdentificationViewModel(
+    this._personalDocumentRepository,
+    this._ocrService,
+  );
 
   void changeDocumentType(DocumentType documentType) {
     _personalIdentificationModel =
@@ -91,24 +91,19 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
     return const Success(true);
   }
 
-  AsyncResult<Unit> _handleKyc() async {
+  AsyncResult<Unit> _handleOCR() async {
     try {
-      final kycType =
-          isDrivingLicense ? kyc.CaaSDocumentType.cnh : kyc.CaaSDocumentType.rg;
+      final octType = isDrivingLicense
+          ? OCRServiceType.drivingLicense
+          : OCRServiceType.idCard;
 
-      final result = await kycPlugin.startOcr(
-        QitechApiKeys.faceReconKey,
-        kycType,
-        const Uuid().v4(),
-        '#111827',
-        '#ffffff',
-        kyc.CaaSEnvironment.sandbox,
-        false,
-        false,
+      final result = await _ocrService.execute(
+        type: octType,
+        sessionId: const Uuid().v4(),
       );
 
-      if (result == null) {
-        return Failure(Exception('KYC result is null'));
+      if (result.isError()) {
+        return Failure(Exception('Documento inválido'));
       }
 
       return const Success(unit);
