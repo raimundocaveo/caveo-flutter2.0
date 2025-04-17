@@ -91,7 +91,7 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
     return const Success(true);
   }
 
-  AsyncResult<Unit> _handleOCR() async {
+  AsyncResult<String> _handleOCR() async {
     try {
       final octType = isDrivingLicense
           ? OCRServiceType.drivingLicense
@@ -106,7 +106,25 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
         return Failure(Exception('Documento inválido'));
       }
 
-      return const Success(unit);
+      final response = result.getOrNull();
+
+      if (response?.error != null) {
+        return Failure(Exception('Documento inválido'));
+      }
+
+      final documentRecognitionResponse = response?.documentRecognitionResponse;
+
+      if (documentRecognitionResponse == null) {
+        return Failure(Exception('Documento inválido'));
+      }
+
+      final front = documentRecognitionResponse.front;
+
+      if (front == null || documentRecognitionResponse.back == null) {
+        return Failure(Exception('Documento inválido'));
+      }
+
+      return Success(front);
     } on Exception {
       return Failure(Exception('Falha ao iniciar o KYC'));
     }

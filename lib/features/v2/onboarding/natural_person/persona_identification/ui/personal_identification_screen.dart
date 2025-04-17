@@ -24,28 +24,27 @@ class _PersonalIdentificationScreenState
         Provider.of<PersonalIdentificationViewModel>(context, listen: false);
 
     viewModel.selectFileCommand.addListener(_listenable);
+    viewModel.kycCommand.addListener(_listenableOCR);
   }
 
   void _listenable() {
-    // if (viewModel.selectFileCommand.isFailure) {
-    //   showDefaultBottomSheet(
-    //     title: 'Não foi possível selecionar o arquivo',
-    //     iconPath: Constants.icRedClosePath,
-    //     message: 'Tente novamente mais tarde',
-    //     cancelButtonLabel: 'Fechar',
-    //     onTapCancelButton: Navigator.of(context).pop,
-    //   );
-    // }
-
     if (viewModel.selectFileCommand.isSuccess) {
       Navigator.of(context)
           .pushNamed('/onboarding/personal_document/validating');
     }
   }
 
+  void _listenableOCR() {
+    if (viewModel.kycCommand.isSuccess) {
+      Navigator.of(context)
+          .pushNamed('/onboarding/personal_document/face_recognition');
+    }
+  }
+
   @override
   void dispose() {
     viewModel.selectFileCommand.removeListener(_listenable);
+    viewModel.kycCommand.removeListener(_listenableOCR);
 
     super.dispose();
   }
