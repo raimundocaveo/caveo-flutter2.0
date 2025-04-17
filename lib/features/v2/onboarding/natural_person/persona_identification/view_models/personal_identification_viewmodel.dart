@@ -6,6 +6,9 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:uuid/uuid.dart';
 import '../data/repositories/personal_document_repository.dart';
+import '../domain/entities/document_model.dart';
+import '../domain/entities/driving_license.dart';
+import '../domain/entities/id_card_model.dart';
 import '../domain/entities/personal_identification_model.dart';
 import '../services/ocr_service.dart';
 
@@ -91,40 +94,37 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
     return const Success(true);
   }
 
-  AsyncResult<String> _handleOCR() async {
+  AsyncResult<DocumentModel> _handleOCR() async {
     try {
-      final octType = isDrivingLicense
-          ? OCRServiceType.drivingLicense
-          : OCRServiceType.idCard;
+      final ocrType =
+          isDrivingLicense ? DocumentType.drivingLicense : DocumentType.idCard;
 
       final result = await _ocrService.execute(
-        type: octType,
+        type: ocrType,
         sessionId: const Uuid().v4(),
       );
 
-      if (result.isError()) {
-        return Failure(Exception('Documento inválido'));
-      }
-
-      final response = result.getOrNull();
-
-      if (response?.error != null) {
-        return Failure(Exception('Documento inválido'));
-      }
-
-      final documentRecognitionResponse = response?.documentRecognitionResponse;
+      final documentRecognitionResponse =
+          result.getOrNull()?.documentRecognitionResponse;
 
       if (documentRecognitionResponse == null) {
         return Failure(Exception('Documento inválido'));
       }
 
-      final front = documentRecognitionResponse.front;
-
-      if (front == null || documentRecognitionResponse.back == null) {
-        return Failure(Exception('Documento inválido'));
+      if (ocrType == DocumentType.drivingLicense) {
+        return Success(DrivingLicense.create(
+          documentRecognitionResponse.front,
+        ));
       }
 
-      return Success(front);
+      if (ocrType == DocumentType.idCard) {
+        return Success(IdCardModel.create(
+          documentRecognitionResponse.front,
+          documentRecognitionResponse.back,
+        ));
+      }
+
+      return Failure(Exception('Documento inválido'));
     } on Exception {
       return Failure(Exception('Falha ao iniciar o KYC'));
     }

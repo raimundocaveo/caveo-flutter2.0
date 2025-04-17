@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 import 'package:result_dart/result_dart.dart';
 
+import '../domain/entities/document_model.dart';
 import 'ocr_service.dart';
 
 class OCRResponseSuccessOutputItem {
@@ -42,11 +43,11 @@ class OCRQitechImpl implements OCRService {
 
   OCRQitechImpl() : kycPlugin = kyc.FlutterKycQitech();
 
-  kyc.CaaSDocumentType getDocumentType(OCRServiceType type) {
+  kyc.CaaSDocumentType getDocumentType(DocumentType type) {
     switch (type) {
-      case OCRServiceType.drivingLicense:
+      case DocumentType.drivingLicense:
         return kyc.CaaSDocumentType.cnh;
-      case OCRServiceType.idCard:
+      case DocumentType.idCard:
         return kyc.CaaSDocumentType.rg;
       default:
         throw Exception('Unsupported document type');
@@ -55,7 +56,7 @@ class OCRQitechImpl implements OCRService {
 
   @override
   AsyncResult<OCRServiceOutput> execute({
-    required OCRServiceType type,
+    required DocumentType type,
     required String sessionId,
   }) async {
     try {

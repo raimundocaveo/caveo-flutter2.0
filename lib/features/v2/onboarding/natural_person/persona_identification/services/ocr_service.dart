@@ -1,12 +1,9 @@
 import 'package:result_dart/result_dart.dart';
 
-enum OCRServiceType {
-  drivingLicense,
-  idCard,
-}
+import '../domain/entities/document_model.dart';
 
 class OCRServiceResponse {
-  OCRServiceType documentType;
+  DocumentType documentType;
   String? back;
   String? front;
 
@@ -34,7 +31,7 @@ class OCRServiceOutput {
 
 abstract interface class OCRService {
   AsyncResult<OCRServiceOutput> execute({
-    required OCRServiceType type,
+    required DocumentType type,
     required String sessionId,
   });
 }

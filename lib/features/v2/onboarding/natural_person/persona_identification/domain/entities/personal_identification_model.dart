@@ -1,9 +1,6 @@
 import 'dart:io';
 
-enum DocumentType {
-  idCard,
-  drivingLicense,
-}
+import 'document_model.dart';
 
 class PersonalIdentificationFileModel {
   final File? file;
