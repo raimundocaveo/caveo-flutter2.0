@@ -36,9 +36,7 @@ class PersonalDocumentScaffoldWidget extends StatelessWidget {
                 const SizedBox(height: 8),
                 description != null ? description! : const SizedBox(),
                 const SizedBox(height: 24),
-                SingleChildScrollView(
-                  child: body,
-                )
+                body
               ],
             ),
           ),
