@@ -142,6 +142,7 @@ class BaseBorderRadius {
 class BaseTypography {
   const BaseTypography();
 
+  // Display 01
   final display01Regular = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w400,
@@ -163,6 +164,7 @@ class BaseTypography {
     letterSpacing: 0,
   );
 
+  // Heading 01
   final heading01Regular = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w400,
@@ -184,6 +186,7 @@ class BaseTypography {
     letterSpacing: 0,
   );
 
+  // Subheading 01
   final subheading01Regular = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w400,
@@ -205,6 +208,7 @@ class BaseTypography {
     letterSpacing: 0,
   );
 
+  // Paragraph 01
   final paragraph01Regular = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w400,
@@ -226,6 +230,7 @@ class BaseTypography {
     letterSpacing: 0,
   );
 
+  // Paragraph 02
   final paragraph02Regular = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w400,
@@ -247,6 +252,7 @@ class BaseTypography {
     letterSpacing: 0,
   );
 
+  // Paragraph 03
   final paragraph03Regular = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w400,
@@ -261,6 +267,7 @@ class BaseTypography {
     letterSpacing: 0,
   );
 
+  // Caption 01
   final caption01Regular = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w400,
