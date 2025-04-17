@@ -6,6 +6,9 @@ class Tokens {
 
   // spacing
   static const spacing = Spacing();
+
+  // typography
+  static const typography = BaseTypography();
 }
 
 class BaseColors {
@@ -126,4 +129,155 @@ class Spacing {
   final s72 = 72.0;
   final s76 = 76.0;
   final s80 = 80.0;
+}
+
+class BaseTypography {
+  const BaseTypography();
+
+  // Display 01
+  final display01Regular = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w400,
+    fontSize: 24,
+    letterSpacing: 0,
+  );
+
+  final display01Medium = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w500,
+    fontSize: 24,
+    letterSpacing: 0,
+  );
+
+  final display01Bold = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w700,
+    fontSize: 24,
+    letterSpacing: 0,
+  );
+
+  // Heading 01
+  final heading01Regular = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w400,
+    fontSize: 20,
+    letterSpacing: 0,
+  );
+
+  final heading01Medium = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w500,
+    fontSize: 20,
+    letterSpacing: 0,
+  );
+
+  final heading01Bold = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w700,
+    fontSize: 20,
+    letterSpacing: 0,
+  );
+
+  // Subheading 01
+  final subheading01Regular = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w400,
+    fontSize: 9,
+    letterSpacing: 0,
+  );
+
+  final subheading01Medium = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w500,
+    fontSize: 9,
+    letterSpacing: 0,
+  );
+
+  final subheading01Bold = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w700,
+    fontSize: 9,
+    letterSpacing: 0,
+  );
+
+  // Paragraph 01
+  final paragraph01Regular = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w400,
+    fontSize: 14,
+    letterSpacing: 0,
+  );
+
+  final paragraph01Medium = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w500,
+    fontSize: 14,
+    letterSpacing: 0,
+  );
+
+  final paragraph01Bold = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w700,
+    fontSize: 14,
+    letterSpacing: 0,
+  );
+
+  // Paragraph 02
+  final paragraph02Regular = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w400,
+    fontSize: 12,
+    letterSpacing: 0,
+  );
+
+  final paragraph02Medium = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w500,
+    fontSize: 10,
+    letterSpacing: 0,
+  );
+
+  final paragraph02Bold = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w700,
+    fontSize: 12,
+    letterSpacing: 0,
+  );
+
+  // Paragraph 03
+  final paragraph03Regular = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w400,
+    fontSize: 10,
+    letterSpacing: 0,
+  );
+
+  final paragraph03Bold = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w700,
+    fontSize: 10,
+    letterSpacing: 0,
+  );
+
+  // Caption 01
+  final caption01Regular = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w400,
+    fontSize: 8,
+    letterSpacing: 0,
+  );
+
+  final caption01Medium = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w500,
+    fontSize: 8,
+    letterSpacing: 0,
+  );
+
+  final caption01Bold = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w700,
+    fontSize: 8,
+    letterSpacing: 0,
+  );
 }
