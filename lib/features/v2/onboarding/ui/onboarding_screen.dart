@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../design-system/ui/button.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/svg_viewer.dart';
 import 'onboarding_body_widget.dart';
@@ -29,9 +30,14 @@ class OnboardingScreen extends StatelessWidget {
           )
         ],
       ),
-      body: const OnboardingBodyWidget(
+      body: OnboardingBodyWidget(
         content: [
-          Text('Olá, User'),
+          ButtonWidget(
+            text: 'Teste',
+            onPressed: () {},
+            isLoading: true,
+            isDisabled: true,
+          ),
         ],
       ),
     );
