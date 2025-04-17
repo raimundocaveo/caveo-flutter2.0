@@ -7,7 +7,6 @@ import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/connection/di/connection_factory.dart';
-import '../../features/documents/ui/document_page.dart';
 import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home_factory.dart';
@@ -38,8 +37,9 @@ import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
-import '../../features/v2/onboarding/natural_person/ui/personal_document_validating_widget.dart';
-import '../../features/v2/onboarding/natural_person/ui/personal_identification_screen.dart';
+import '../../features/v2/onboarding/natural_person/face_recognition/face_reconcognition_screen.dart';
+import '../../features/v2/onboarding/natural_person/persona_identification/ui/personal_document_validating_widget.dart';
+import '../../features/v2/onboarding/natural_person/persona_identification/ui/personal_identification_screen.dart';
 import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
@@ -94,11 +94,13 @@ class MobileRouter {
     //HOME
     HomeFactory.route: (_) => HomeFactory.home(),
 
-    '/onboarding/teste': (_) => const DocumentPage(),
+    // '/onboarding/teste': (_) => const DocumentPage(),
     '/onboarding/personal_document': (_) =>
         const PersonalIdentificationScreen(),
     '/onboarding/personal_document/validating': (_) =>
         const PersonalDocumentValidating(),
+    '/onboarding/personal_document/face_recognition': (_) =>
+        const FaceReconcognitionScreen(),
 
     //SERVICE
     ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
