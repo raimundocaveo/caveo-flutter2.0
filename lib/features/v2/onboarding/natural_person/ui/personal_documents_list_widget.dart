@@ -1,6 +1,9 @@
 import 'package:flutter/widgets.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../support/utils/constants.dart';
+import '../domain/entities/personal_identification_model.dart';
+import '../view_models/personal_identification_viewmodel.dart';
 import 'personal_document_select_widget.dart';
 
 class PersonalDocumentsListWidget extends StatefulWidget {
@@ -15,18 +18,32 @@ class _PersonalDocumentsListWidgetState
     extends State<PersonalDocumentsListWidget> {
   @override
   Widget build(BuildContext context) {
-    return const Flex(
+    final viewModel = context.watch<PersonalIdentificationViewModel>();
+
+    return Flex(
       direction: Axis.horizontal,
       children: [
         Flexible(
-            child: PersonalDocumentSelectWidget(
-                path: Constants.cnhPath,
-                description: 'Carteira de motorista (CNH)')),
-        SizedBox(width: 12),
+            child: GestureDetector(
+          onTap: () =>
+              viewModel.changeDocumentType(DocumentType.drivingLicense),
+          child: PersonalDocumentSelectWidget(
+            isSelected: viewModel.isDrivingLicense,
+            path: Constants.cnhPath,
+            description: 'Carteira de motorista (CNH)',
+          ),
+        )),
+        const SizedBox(width: 12),
         Flexible(
+          child: GestureDetector(
+            onTap: () => viewModel.changeDocumentType(DocumentType.idCard),
             child: PersonalDocumentSelectWidget(
-                path: Constants.rgPath,
-                description: 'Carteira de identidade (RG)')),
+              isSelected: viewModel.isIdCard,
+              path: Constants.rgPath,
+              description: 'Carteira de identidade (RG)',
+            ),
+          ),
+        ),
       ],
     );
   }

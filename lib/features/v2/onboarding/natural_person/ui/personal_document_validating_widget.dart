@@ -1,0 +1,58 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../../../design-system/tokens.dart';
+import '../../../../../support/utils/constants.dart';
+import '../view_models/personal_identification_viewmodel.dart';
+import 'document_scanner_widget.dart';
+
+class PersonalDocumentValidating extends StatefulWidget {
+  const PersonalDocumentValidating({super.key});
+
+  @override
+  State<PersonalDocumentValidating> createState() =>
+      _PersonalDocumentValidatingState();
+}
+
+class _PersonalDocumentValidatingState
+    extends State<PersonalDocumentValidating> {
+  late PersonalIdentificationViewModel viewModel;
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<PersonalIdentificationViewModel>();
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: Tokens.colors.neutral.s800,
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                DocumentScannerWidget(
+                  svgPath:
+                      viewModel.isIdCard ? Constants.rgPath : Constants.cnhPath,
+                ),
+                const SizedBox(height: 24),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Aguarde um instante enquanto fazemos a leitura dos dados em seu documento...',
+                      style: TextStyle(
+                          color: Tokens.colors.neutral.s50,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          height: 1.25),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

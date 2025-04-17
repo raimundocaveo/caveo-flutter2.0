@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../../support/utils/constants.dart';
 import '../../ui/onboarding_button_widget.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'personal_document_scaffold_widget.dart';
@@ -29,7 +30,18 @@ class _PersonalIdentificationScreenState
 
   void _listenable() {
     if (viewModel.selectFileCommand.isFailure) {
-      // debugPrint('errr');
+      showDefaultBottomSheet(
+        title: 'Não foi possível selecionar o arquivo',
+        iconPath: Constants.icRedClosePath,
+        message: 'Tente novamente mais tarde',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+      );
+    }
+
+    if (viewModel.selectFileCommand.isSuccess) {
+      Navigator.of(context)
+          .pushNamed('/onboarding/personal_document/validating');
     }
   }
 
@@ -42,9 +54,8 @@ class _PersonalIdentificationScreenState
 
   @override
   Widget build(BuildContext context) {
-    return PersonalDocumentScaffoldWidget(
-      bottomNavigation: _BottomNavigation(),
-      title: const Text(
+    return const PersonalDocumentScaffoldWidget(
+      title: Text(
         'Envie uma foto do seu RG ou CNH para podermos confirmar sua identidade',
         style: TextStyle(
           fontSize: 20,
@@ -53,7 +64,7 @@ class _PersonalIdentificationScreenState
           letterSpacing: -0.6,
         ),
       ),
-      description: const Text(
+      description: Text(
         'Selecione qual documento deseja utilizar:',
         style: TextStyle(
             color: Color(0xFF6B7280),
@@ -63,8 +74,8 @@ class _PersonalIdentificationScreenState
       body: Column(
         children: [
           PersonalDocumentVerificationWidget(),
-          const SizedBox(height: 24),
-          const InkWell(
+          SizedBox(height: 24),
+          InkWell(
             child: Text('Não possuo nacionalidade brasileira',
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
@@ -75,6 +86,7 @@ class _PersonalIdentificationScreenState
           )
         ],
       ),
+      bottomNavigation: _BottomNavigation(),
     );
   }
 }
@@ -86,8 +98,8 @@ class _BottomNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     final viewModel =
         Provider.of<PersonalIdentificationViewModel>(context, listen: false);
-    return Padding(
-      padding: const EdgeInsets.only(right: 16, left: 16, bottom: 48),
+    return SafeArea(
+      minimum: const EdgeInsets.only(right: 16, left: 16, bottom: 14),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -95,7 +107,7 @@ class _BottomNavigation extends StatelessWidget {
             width: double.infinity,
             child: OnboardingButtonWidget(
               onPressed: () {},
-              text: 'Tirar foto',
+              text: 'Tirar foto do documento',
             ),
           ),
           const SizedBox(height: 8),
@@ -105,6 +117,7 @@ class _BottomNavigation extends StatelessWidget {
               return SizedBox(
                 width: double.infinity,
                 child: OnboardingButtonWidget(
+                  isLoading: viewModel.selectFileCommand.isRunning,
                   variant: ButtonVariant.secondary,
                   onPressed: () {
                     viewModel.selectFileCommand.execute();

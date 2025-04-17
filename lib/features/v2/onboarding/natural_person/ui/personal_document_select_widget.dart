@@ -1,20 +1,29 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../../../design-system/tokens.dart';
 import '../../../../../support/utils/svg_viewer.dart';
 
 class PersonalDocumentSelectWidget extends StatelessWidget {
-  const PersonalDocumentSelectWidget(
-      {super.key, required this.path, required this.description});
-
   final String path;
   final String description;
+  final bool isSelected;
+
+  const PersonalDocumentSelectWidget({
+    super.key,
+    required this.path,
+    required this.description,
+    this.isSelected = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFD1D5DB)),
+        border: Border.all(
+            color: isSelected
+                ? Tokens.colors.success.s500
+                : Tokens.colors.neutral.s500),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(

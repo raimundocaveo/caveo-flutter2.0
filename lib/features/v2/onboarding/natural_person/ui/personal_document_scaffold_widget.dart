@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../design-system/tokens.dart';
+
 class PersonalDocumentScaffoldWidget extends StatelessWidget {
   const PersonalDocumentScaffoldWidget({
     super.key,
@@ -17,11 +19,12 @@ class PersonalDocumentScaffoldWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        resizeToAvoidBottomInset: true,
         persistentFooterAlignment: AlignmentDirectional.bottomCenter,
         bottomNavigationBar:
             bottomNavigation != null ? bottomNavigation! : const SizedBox(),
         appBar: AppBar(
-          leading: const Icon(Icons.arrow_back, color: Color(0xFF1E40AF)),
+          leading: Icon(Icons.arrow_back, color: Tokens.colors.brand.s800),
         ),
         body: SafeArea(
           minimum: const EdgeInsets.symmetric(horizontal: 16),

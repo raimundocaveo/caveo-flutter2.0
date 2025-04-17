@@ -22,6 +22,7 @@ class OnboardingButtonWidget extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool isFill;
   final bool isDisabled;
+  final bool isLoading;
 
   const OnboardingButtonWidget({
     super.key,
@@ -30,11 +31,11 @@ class OnboardingButtonWidget extends StatelessWidget {
     required this.onPressed,
     this.isFill = true,
     this.isDisabled = false,
+    this.isLoading = false,
   });
 
   OnboardingButtonStyle _getButtonStyle() {
-    // If button is disabled, return disabled style regardless of variant
-    if (isDisabled) {
+    if (isDisabled || isLoading) {
       return OnboardingButtonStyle(
         backgroundColor: Tokens.colors.neutral.s200,
         textColor: Tokens.colors.neutral.s400,
@@ -42,7 +43,6 @@ class OnboardingButtonWidget extends StatelessWidget {
       );
     }
 
-    // Active button styles based on variant and isFill property
     switch (variant) {
       case ButtonVariant.primary:
         return isFill
@@ -108,15 +108,17 @@ class OnboardingButtonWidget extends StatelessWidget {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       ),
-      onPressed: isDisabled ? null : onPressed,
-      child: Text(
-        text,
-        style: TextStyle(
-          color: buttonStyle.textColor,
-          fontWeight: FontWeight.w600,
-          fontSize: 14,
-        ),
-      ),
+      onPressed: isDisabled || isLoading ? null : onPressed,
+      child: isLoading
+          ? const CircularProgressIndicator()
+          : Text(
+              text,
+              style: TextStyle(
+                color: buttonStyle.textColor,
+                fontWeight: FontWeight.w600,
+                fontSize: 14,
+              ),
+            ),
     );
   }
 }

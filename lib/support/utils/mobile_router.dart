@@ -38,6 +38,8 @@ import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
+import '../../features/v2/onboarding/natural_person/ui/personal_document_validating_widget.dart';
+import '../../features/v2/onboarding/natural_person/ui/personal_identification_screen.dart';
 import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
@@ -93,6 +95,10 @@ class MobileRouter {
     HomeFactory.route: (_) => HomeFactory.home(),
 
     '/onboarding/teste': (_) => const DocumentPage(),
+    '/onboarding/personal_document': (_) =>
+        const PersonalIdentificationScreen(),
+    '/onboarding/personal_document/validating': (_) =>
+        const PersonalDocumentValidating(),
 
     //SERVICE
     ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
