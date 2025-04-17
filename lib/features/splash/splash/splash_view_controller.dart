@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../api/routes/banking_routes.dart';
+import '../../../router/router_config.dart';
 import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
 import '../../banking/banking_factory.dart';
@@ -43,11 +44,11 @@ class _SplashViewControllerState extends State<SplashViewController> {
 
   void _bind() {
     widget.viewModel.goToConnectionState = () async {
-      context.go('/onboarding');
+      router.go('/onboarding');
     };
 
     widget.viewModel.onHasSession = () async {
-      context.go('/onboarding');
+      router.go('/onboarding');
       final bankAccountStatus =
           await GetBankAccountStatusUseCase(routes: BankingRoutes())
               .getBankAccountStatus();
@@ -79,7 +80,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         return;
       }
 
-      context.go('/onboarding');
+      router.go('/onboarding');
 
       // await Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
     };
@@ -89,7 +90,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         return;
       }
 
-      context.go('/onboarding');
+      router.go('/onboarding');
 
       // await Navigator.pushReplacementNamed(
       //     context, OnboardingFactory.onboardingRoute);
