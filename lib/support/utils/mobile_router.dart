@@ -37,7 +37,7 @@ import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
-import '../../features/v2/onboarding/user/ui/user_screen.dart';
+import '../../features/v2/onboarding/ui/onboarding_screen.dart';
 import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
@@ -426,7 +426,7 @@ class MobileRouter {
     BankingFactory.pixClaimRoute: (_) => BankingFactory.pixClaim(),
 
     // V2
-    '/onboarding/user': (_) => const UserScreen(),
+    '/onboarding/user': (_) => const OnboardingScreen(),
   };
 
   static void redirectToAuthentication() {
