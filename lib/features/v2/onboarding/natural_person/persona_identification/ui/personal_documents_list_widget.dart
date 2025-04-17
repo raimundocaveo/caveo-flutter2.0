@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../../support/utils/constants.dart';
+import '../../../../../../support/utils/constants.dart';
 import '../domain/entities/personal_identification_model.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'personal_document_select_widget.dart';

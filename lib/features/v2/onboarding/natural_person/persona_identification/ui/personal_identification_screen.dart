@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../ui/onboarding_button_widget.dart';
+import '../../../ui/onboarding_button_widget.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'personal_document_scaffold_widget.dart';
 import 'personal_document_verification_widget.dart';

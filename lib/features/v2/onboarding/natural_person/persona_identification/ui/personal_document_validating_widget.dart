@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../../design-system/tokens.dart';
-import '../../../../../support/utils/constants.dart';
+import '../../../../../../design-system/tokens.dart';
+import '../../../../../../support/utils/constants.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'document_scanner_widget.dart';
 

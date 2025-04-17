@@ -1,7 +1,7 @@
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 import 'package:result_dart/result_dart.dart';
 
-import '../../../../../qitech_keys.dart';
+import '../../../../../../qitech_keys.dart';
 import 'ocr_service.dart';
 
 class OCRQitechImpl implements OCRService {

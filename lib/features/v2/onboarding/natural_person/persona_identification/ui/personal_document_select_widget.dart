@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../../../design-system/tokens.dart';
-import '../../../../../support/utils/svg_viewer.dart';
+import '../../../../../../design-system/tokens.dart';
+import '../../../../../../support/utils/svg_viewer.dart';
 
 class PersonalDocumentSelectWidget extends StatelessWidget {
   final String path;
