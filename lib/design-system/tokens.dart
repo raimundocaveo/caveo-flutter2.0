@@ -5,7 +5,10 @@ class Tokens {
   static const colors = BaseColors();
 
   // spacing
-  static const spacing = Spacing();
+  static const spacing = BaseSpacing();
+
+  // border radius
+  static const borderRadius = BaseBorderRadius();
 }
 
 class BaseColors {
@@ -103,8 +106,8 @@ class ColorScale {
   });
 }
 
-class Spacing {
-  const Spacing();
+class BaseSpacing {
+  const BaseSpacing();
 
   final s4 = 4.0;
   final s8 = 8.0;
@@ -126,4 +129,12 @@ class Spacing {
   final s72 = 72.0;
   final s76 = 76.0;
   final s80 = 80.0;
+}
+
+class BaseBorderRadius {
+  const BaseBorderRadius();
+
+  final r4 = 4.0;
+  final r8 = 8.0;
+  final r16 = 16.0;
 }
