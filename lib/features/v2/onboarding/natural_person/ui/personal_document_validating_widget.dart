@@ -18,6 +18,33 @@ class _PersonalDocumentValidatingState
   late PersonalIdentificationViewModel viewModel;
 
   @override
+  void initState() {
+    super.initState();
+    viewModel = context.read<PersonalIdentificationViewModel>();
+    viewModel.validatingFileCommand.addListener(_listenable);
+    viewModel.validatingFileCommand.execute();
+  }
+
+  void _listenable() {
+    if (viewModel.validatingFileCommand.isSuccess) {
+      viewModel.setFileValidation(true);
+      Navigator.of(context)
+          .pushReplacementNamed('/onboarding/face_reconcognition');
+    }
+
+    if (viewModel.validatingFileCommand.isFailure) {
+      Navigator.of(context).pop();
+      viewModel.setFileValidation(false);
+    }
+  }
+
+  @override
+  void dispose() {
+    viewModel.validatingFileCommand.removeListener(_listenable);
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<PersonalIdentificationViewModel>();
     return PopScope(

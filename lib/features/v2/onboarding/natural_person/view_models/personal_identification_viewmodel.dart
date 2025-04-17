@@ -5,19 +5,36 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../data/repositories/personal_document_repository.dart';
 import '../domain/entities/personal_identification_model.dart';
 
 class PersonalIdentificationViewModel extends ChangeNotifier {
   late final selectFileCommand = Command0(_handleAccessFile);
-  PersonalIdentificationModel _personalIdentificationModel;
+  late final validatingFileCommand = Command0(_handleValidatingFile);
 
-  PersonalIdentificationViewModel({
-    required PersonalIdentificationModel personalIdentificationModel,
-  }) : _personalIdentificationModel = personalIdentificationModel;
+  PersonalIdentificationModel _personalIdentificationModel =
+      PersonalIdentificationModel(
+    documentType: DocumentType.drivingLicense,
+    fileModel: PersonalIdentificationFileModel(
+      file: null,
+    ),
+  );
+  final PersonalDocumentRepository _personalDocumentRepository;
+
+  PersonalIdentificationViewModel(this._personalDocumentRepository);
 
   void changeDocumentType(DocumentType documentType) {
     _personalIdentificationModel =
         _personalIdentificationModel.copyWith(documentType: documentType);
+    notifyListeners();
+  }
+
+  void setFileValidation(bool isValid) {
+    _personalIdentificationModel = _personalIdentificationModel.copyWith(
+        fileModel: PersonalIdentificationFileModel(
+      file: _personalIdentificationModel.fileModel.file,
+      isValid: isValid,
+    ));
     notifyListeners();
   }
 
@@ -42,10 +59,26 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
 
     final file = File(filePath);
 
-    _personalIdentificationModel.copyWith(
+    _personalIdentificationModel = _personalIdentificationModel.copyWith(
       fileModel: _personalIdentificationModel.fileModel.copyWith(file: file),
     );
 
     return Success(file);
+  }
+
+  AsyncResult<bool> _handleValidatingFile() async {
+    final file = _personalIdentificationModel.fileModel.file;
+
+    if (file == null) {
+      return Failure(Exception('File is null'));
+    }
+
+    final result = await _personalDocumentRepository.validateDocument(file);
+
+    if (result.isError()) {
+      return Failure(Exception('Falha ao validar o documento'));
+    }
+
+    return const Success(true);
   }
 }

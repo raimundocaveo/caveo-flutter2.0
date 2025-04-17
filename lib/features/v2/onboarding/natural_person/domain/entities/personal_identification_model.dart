@@ -10,7 +10,7 @@ class PersonalIdentificationFileModel {
   final bool isValid;
 
   PersonalIdentificationFileModel({
-    this.file,
+    required this.file,
     this.isValid = false,
   });
 
@@ -27,7 +27,7 @@ class PersonalIdentificationFileModel {
 
 class PersonalIdentificationModel {
   final DocumentType documentType;
-  final PersonalIdentificationFileModel fileModel;
+  late PersonalIdentificationFileModel fileModel;
 
   PersonalIdentificationModel({
     required this.documentType,
