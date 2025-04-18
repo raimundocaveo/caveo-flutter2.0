@@ -43,11 +43,13 @@ class _SplashViewControllerState extends State<SplashViewController> {
 
   void _bind() {
     widget.viewModel.goToConnectionState = () async {
-      context.go('/onboarding');
+      if (!mounted) return;
     };
 
     widget.viewModel.onHasSession = () async {
-      context.go('/onboarding');
+      await Navigator.pushReplacementNamed(
+          context, '/onboarding/personal_document');
+
       final bankAccountStatus =
           await GetBankAccountStatusUseCase(routes: BankingRoutes())
               .getBankAccountStatus();
@@ -75,6 +77,8 @@ class _SplashViewControllerState extends State<SplashViewController> {
     };
 
     widget.viewModel.onHasNotSession = () async {
+      await Navigator.pushReplacementNamed(
+          context, '/onboarding/personal_document');
       if (!mounted) {
         return;
       }
@@ -85,6 +89,8 @@ class _SplashViewControllerState extends State<SplashViewController> {
     };
 
     widget.viewModel.goToOnboarding = () async {
+      await Navigator.pushReplacementNamed(
+          context, '/onboarding/personal_document');
       if (!mounted) {
         return;
       }
