@@ -23,7 +23,9 @@ class FaceRecognitionViewModel {
       return Failure(Exception('Document number is null'));
     }
     final service = await faceRecognition.execute(
-        sessionId: const Uuid().v4(), documentNumber: documentNumber);
+      sessionId: const Uuid().v4(),
+      documentNumber: documentNumber,
+    );
 
     if (service is Success) {
       return const Success(unit);

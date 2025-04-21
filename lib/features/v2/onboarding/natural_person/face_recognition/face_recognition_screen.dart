@@ -21,6 +21,24 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   void initState() {
     super.initState();
     viewModel = Provider.of<FaceRecognitionViewModel>(context, listen: false);
+
+    viewModel.faceRecognitionCommand.addListener(_listenable);
+  }
+
+  void _listenable() {
+    if (viewModel.faceRecognitionCommand.isFailure) {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        '/onboarding/personal_document/face_recognition/error',
+        (route) => false,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    viewModel.faceRecognitionCommand.removeListener(_listenable);
+    super.dispose();
   }
 
   @override
