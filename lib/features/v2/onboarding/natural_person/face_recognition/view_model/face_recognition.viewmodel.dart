@@ -16,11 +16,14 @@ class FaceRecognitionViewModel {
   );
 
   AsyncResult<Unit> _startFaceRecognition() async {
-    if (_personalIdentificationModel.fileModel.documentNumber == null) {
+    final documentNumber =
+        _personalIdentificationModel.fileModel.documentNumber;
+
+    if (documentNumber == null || documentNumber.isEmpty) {
       return Failure(Exception('Document number is null'));
     }
     final service = await faceRecognition.execute(
-        sessionId: const Uuid().v4(), documentNumber: '12345678900');
+        sessionId: const Uuid().v4(), documentNumber: documentNumber);
 
     if (service is Success) {
       return const Success(unit);

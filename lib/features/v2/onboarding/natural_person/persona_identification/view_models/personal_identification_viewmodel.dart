@@ -18,25 +18,17 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
   late final kycCommand = Command0(_handleOCR);
   final OCRService _ocrService;
 
-  PersonalIdentificationModel _personalIdentificationModel;
+  final PersonalIdentificationModel _personalIdentificationModel;
+
   final PersonalDocumentRepository _personalDocumentRepository;
 
   PersonalIdentificationViewModel(this._personalDocumentRepository,
       this._ocrService, this._personalIdentificationModel);
 
   void changeDocumentType(DocumentType documentType) {
-    _personalIdentificationModel =
-        _personalIdentificationModel.copyWith(documentType: documentType);
-    notifyListeners();
-  }
-
-  void setFileValidation(bool isValid) {
-    _personalIdentificationModel = _personalIdentificationModel.copyWith(
-      fileModel: _personalIdentificationModel.fileModel.copyWith(
-        file: _personalIdentificationModel.fileModel.file,
-        isValid: isValid,
-      ),
-    );
+    _personalIdentificationModel.documentType = _personalIdentificationModel
+        .copyWith(documentType: documentType)
+        .documentType;
     notifyListeners();
   }
 
@@ -64,11 +56,12 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
 
     final file = File(filePath);
 
-    _personalIdentificationModel = _personalIdentificationModel.copyWith(
-      fileModel: _personalIdentificationModel.fileModel.copyWith(
-        file: file,
-      ),
+    _personalIdentificationModel.fileModel =
+        _personalIdentificationModel.fileModel.copyWith(
+      file: file,
     );
+
+    notifyListeners();
 
     return Success(file);
   }
@@ -86,12 +79,13 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
       return Failure(Exception('Falha ao validar o documento'));
     }
 
-    _personalIdentificationModel = _personalIdentificationModel.copyWith(
-      fileModel: _personalIdentificationModel.fileModel.copyWith(
-        isValid: true,
-        documentNumber: result.getOrNull()!,
-      ),
+    _personalIdentificationModel.fileModel =
+        _personalIdentificationModel.fileModel.copyWith(
+      isValid: true,
+      documentNumber: result.getOrNull()!,
     );
+
+    notifyListeners();
 
     return const Success(true);
   }

@@ -10,12 +10,12 @@ class FaceRecognitionProviders {
   List<SingleChildWidget> execute() {
     return [
       Provider<FaceRecognitionService>(
-          create: (context) => FaceRecognitionQiTechService()),
-      ProxyProvider<PersonalIdentificationModel, FaceRecognitionViewModel>(
-        update: (context, personalModel, previousViewModel) =>
-            FaceRecognitionViewModel(
+        create: (context) => FaceRecognitionQiTechService(),
+      ),
+      Provider<FaceRecognitionViewModel>(
+        create: (context) => FaceRecognitionViewModel(
           context.read<FaceRecognitionService>(),
-          personalModel,
+          context.read<PersonalIdentificationModel>(),
         ),
       ),
     ];

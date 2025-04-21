@@ -27,14 +27,12 @@ class _PersonalDocumentValidatingState
 
   void _listenable() {
     if (viewModel.validatingFileCommand.isSuccess) {
-      viewModel.setFileValidation(true);
       Navigator.of(context).pushReplacementNamed(
           '/onboarding/personal_document/face_recognition');
     }
 
     if (viewModel.validatingFileCommand.isFailure) {
       Navigator.of(context).pop();
-      viewModel.setFileValidation(false);
     }
   }
 

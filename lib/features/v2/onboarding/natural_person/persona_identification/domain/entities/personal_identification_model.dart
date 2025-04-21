@@ -1,11 +1,13 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'document_model.dart';
 
 class PersonalIdentificationFileModel {
-  final File? file;
-  final bool isValid;
-  final String? documentNumber;
+  File? file;
+  bool isValid;
+  String? documentNumber;
 
   PersonalIdentificationFileModel({
     required this.file,
@@ -26,8 +28,8 @@ class PersonalIdentificationFileModel {
   }
 }
 
-class PersonalIdentificationModel {
-  final DocumentType documentType;
+class PersonalIdentificationModel extends ChangeNotifier {
+  DocumentType documentType;
   late PersonalIdentificationFileModel fileModel;
 
   PersonalIdentificationModel({
