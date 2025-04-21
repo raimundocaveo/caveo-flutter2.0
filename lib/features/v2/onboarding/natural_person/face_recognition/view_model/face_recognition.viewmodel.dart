@@ -1,7 +1,7 @@
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:uuid/uuid.dart';
-import '../../persona_identification/domain/entities/personal_identification_model.dart';
+import '../../personal_identification/domain/entities/personal_identification_model.dart';
 import '../services/face_recognition_service.dart';
 
 class FaceRecognitionViewModel {
