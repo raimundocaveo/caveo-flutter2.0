@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
 import '../../../api/routes/banking_routes.dart';
 import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../home/home_factory.dart';
+import '../../onboarding/onboarding_factory.dart';
+import '../../session/session_factory.dart';
 import 'splash_view.dart';
 
 abstract class SplashProtocol extends SplashViewModelProtocol {
@@ -83,9 +85,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         return;
       }
 
-      context.go('/onboarding');
-
-      // await Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
+      await Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
     };
 
     widget.viewModel.goToOnboarding = () async {
@@ -95,10 +95,8 @@ class _SplashViewControllerState extends State<SplashViewController> {
         return;
       }
 
-      context.go('/onboarding');
-
-      // await Navigator.pushReplacementNamed(
-      //     context, OnboardingFactory.onboardingRoute);
+      await Navigator.pushReplacementNamed(
+          context, OnboardingFactory.onboardingRoute);
     };
   }
 }
