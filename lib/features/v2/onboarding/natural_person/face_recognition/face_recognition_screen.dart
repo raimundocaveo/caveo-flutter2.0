@@ -20,7 +20,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   @override
   void initState() {
     super.initState();
-    viewModel = FaceRecognitionViewModel();
+    viewModel = Provider.of<FaceRecognitionViewModel>(context, listen: false);
   }
 
   @override
