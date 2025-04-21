@@ -9,11 +9,13 @@ import '../view_models/help_button_viewmodel.dart';
 class OnboardingProviders {
   List<SingleChildWidget> execute() {
     return [
-      Provider(
-        create: (context) => PersonalIdentificationModel(
+      Provider<PersonalIdentificationModel>(
+        create: (_) => PersonalIdentificationModel(
           documentType: DocumentType.drivingLicense,
-          fileModel:
-              PersonalIdentificationFileModel(file: null, documentNumber: ''),
+          fileModel: PersonalIdentificationFileModel(
+            file: null,
+            documentNumber: null,
+          ),
         ),
       ),
       Provider<HelpButtonViewModel>(

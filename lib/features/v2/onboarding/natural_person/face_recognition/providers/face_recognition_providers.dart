@@ -11,11 +11,11 @@ class FaceRecognitionProviders {
     return [
       Provider<FaceRecognitionService>(
           create: (context) => FaceRecognitionQiTechService()),
-      Provider<FaceRecognitionViewModel>(
-        create: (context) => FaceRecognitionViewModel(
-          faceRecognition: context.read<FaceRecognitionService>(),
-          personalIdentificationModel:
-              context.read<PersonalIdentificationModel>(),
+      ProxyProvider<PersonalIdentificationModel, FaceRecognitionViewModel>(
+        update: (context, personalModel, previousViewModel) =>
+            FaceRecognitionViewModel(
+          context.read<FaceRecognitionService>(),
+          personalModel,
         ),
       ),
     ];

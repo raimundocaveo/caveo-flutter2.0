@@ -16,11 +16,17 @@ class PersoanlIdentificationProviders {
       Provider<PersonalDocumentRepository>(
         create: (context) => PersonalDocumentRepositoryImpl(),
       ),
-      ChangeNotifierProvider<PersonalIdentificationViewModel>(
+      ChangeNotifierProxyProvider<PersonalIdentificationModel,
+          PersonalIdentificationViewModel>(
         create: (context) => PersonalIdentificationViewModel(
           context.read<PersonalDocumentRepository>(),
           context.read<OCRService>(),
           context.read<PersonalIdentificationModel>(),
+        ),
+        update: (context, personalModel, _) => PersonalIdentificationViewModel(
+          context.read<PersonalDocumentRepository>(),
+          context.read<OCRService>(),
+          personalModel,
         ),
       ),
     ];

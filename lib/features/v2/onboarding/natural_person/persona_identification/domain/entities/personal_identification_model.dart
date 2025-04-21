@@ -5,7 +5,7 @@ import 'document_model.dart';
 class PersonalIdentificationFileModel {
   final File? file;
   final bool isValid;
-  final String documentNumber;
+  final String? documentNumber;
 
   PersonalIdentificationFileModel({
     required this.file,

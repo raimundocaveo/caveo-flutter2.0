@@ -7,16 +7,17 @@ import '../services/face_recognition_service.dart';
 class FaceRecognitionViewModel {
   late final faceRecognitionCommand = Command0(_startFaceRecognition);
   final FaceRecognitionService faceRecognition;
-  final PersonalIdentificationModel personalIdentificationModel;
 
-  FaceRecognitionViewModel({
-    required this.faceRecognition,
-    required this.personalIdentificationModel,
-  });
+  final PersonalIdentificationModel _personalIdentificationModel;
+
+  FaceRecognitionViewModel(
+    this.faceRecognition,
+    this._personalIdentificationModel,
+  );
 
   AsyncResult<Unit> _startFaceRecognition() async {
-    if (personalIdentificationModel.fileModel.documentNumber.isEmpty) {
-      return Failure(Exception('ID card is not supported'));
+    if (_personalIdentificationModel.fileModel.documentNumber == null) {
+      return Failure(Exception('Document number is null'));
     }
     final service = await faceRecognition.execute(
         sessionId: const Uuid().v4(), documentNumber: '12345678900');
