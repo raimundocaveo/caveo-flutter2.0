@@ -18,8 +18,7 @@ class PersonResumeBoxWidget extends StatefulWidget {
 class _PersonResumeBoxWidgetState extends State<PersonResumeBoxWidget> {
   @override
   Widget build(BuildContext context) {
-    return Flex(
-      direction: Axis.vertical,
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
@@ -60,9 +59,9 @@ class PersonalDataSection extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(Tokens.spacing.s16),
       ),
-      child: Flex(
-        direction: Axis.horizontal,
-        children: [...data],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: data,
       ),
     );
   }

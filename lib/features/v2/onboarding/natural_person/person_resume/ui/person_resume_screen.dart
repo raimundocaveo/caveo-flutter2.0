@@ -23,38 +23,135 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
 
     return Scaffold(
       appBar: const OnboardingHeaderWidget(),
-      body: RefreshIndicator(
-        onRefresh: () => viewModel.resumeCommand.execute(),
-        child: AnimatedBuilder(
-          animation: viewModel.resumeCommand,
-          builder: (context, child) {
-            if (viewModel.resumeCommand.isRunning) {
-              return const LoadingPlaceholder();
-            }
+      body: SafeArea(
+        minimum: EdgeInsets.only(
+          bottom: Tokens.spacing.s24,
+        ),
+        child: RefreshIndicator(
+          onRefresh: () => viewModel.resumeCommand.execute(),
+          child: AnimatedBuilder(
+            animation: viewModel.resumeCommand,
+            builder: (context, child) {
+              if (viewModel.resumeCommand.isRunning) {
+                return const LoadingPlaceholder();
+              }
 
-            return ListView(
-              padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
-              children: [
-                Flex(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  direction: Axis.vertical,
-                  children: [
-                    const PersonResumeTitle(),
-                    SizedBox(height: Tokens.spacing.s24),
-                    PersonResumeBoxWidget(
-                      title: 'Documentos pessoais',
-                      data: [
-                        PersonalDataListWidget(
-                            subtitle: 'RG', data: '1', onTap: () {})
-                      ],
-                    )
-                  ],
-                )
-              ],
-            );
-          },
+              return ListView(
+                padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
+                children: [
+                  Flex(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    direction: Axis.vertical,
+                    children: [
+                      const PersonResumeTitle(),
+                      SizedBox(height: Tokens.spacing.s24),
+                      const PersonalDocuments(),
+                      const ComplementaryData(),
+                      const ProfessionalSituation()
+                    ],
+                  )
+                ],
+              );
+            },
+          ),
         ),
       ),
+    );
+  }
+}
+
+class ProfessionalSituation extends StatelessWidget {
+  const ProfessionalSituation({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return PersonResumeBoxWidget(
+      title: 'Situação Profissional',
+      data: [
+        PersonalDataListWidget(
+          subtitle: 'Cargo público',
+          data: 'Não sou servidor público concursado',
+          onTap: () {},
+        ),
+        SizedBox(height: Tokens.spacing.s16),
+        PersonalDataListWidget(
+          subtitle: 'MEI (Microempreendedor Individual)',
+          data: 'Não possuo MEI ativo',
+          onTap: () {},
+        ),
+        SizedBox(height: Tokens.spacing.s16),
+        PersonalDataListWidget(
+          subtitle: 'Sociedade empresarial',
+          data: 'Não sou sócio em outras empresas',
+          onTap: () {},
+        )
+      ],
+    );
+  }
+}
+
+class ComplementaryData extends StatelessWidget {
+  const ComplementaryData({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return PersonResumeBoxWidget(
+      title: 'Dados complementares',
+      data: [
+        PersonalDataListWidget(
+          subtitle: 'Data de nascimento',
+          data: '29/10/1990',
+          onTap: () {},
+        ),
+        SizedBox(height: Tokens.spacing.s16),
+        PersonalDataListWidget(
+          subtitle: 'Estado civil',
+          data: 'Solteiro(a)',
+          onTap: () {},
+        ),
+        SizedBox(height: Tokens.spacing.s16),
+        PersonalDataListWidget(
+          subtitle: 'Local de nascimento',
+          data: 'São Paulo, SP',
+          onTap: () {},
+        ),
+        SizedBox(height: Tokens.spacing.s16),
+        PersonalDataListWidget(
+          subtitle: 'Nome da mãe',
+          data: 'Maria Lourdes da Silva',
+          onTap: () {},
+        ),
+      ],
+    );
+  }
+}
+
+class PersonalDocuments extends StatelessWidget {
+  const PersonalDocuments({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return PersonResumeBoxWidget(
+      title: 'Documentos pessoais',
+      data: [
+        PersonalDataListWidget(
+          subtitle: 'RG',
+          data: '98.765.432-1',
+          onTap: () {},
+        ),
+        SizedBox(height: Tokens.spacing.s16),
+        PersonalDataListWidget(
+          subtitle: 'CPF',
+          data: '987.654.321-00',
+          onTap: () {},
+        )
+      ],
     );
   }
 }

@@ -16,6 +16,7 @@ class OnboardingHeaderWidget extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      surfaceTintColor: Colors.white,
       leading: leading ??
           IconButton(
             icon: const Icon(Icons.arrow_back),

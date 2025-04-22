@@ -17,19 +17,26 @@ class PersonalDataItemWidget extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          subtitle,
-          style: Tokens.typography.paragraph01Regular.copyWith(
-            color: Tokens.colors.neutral.s500,
-          ),
-        ),
-        SizedBox(
-          height: Tokens.spacing.s4,
-        ),
-        Text(
-          data,
-          style: Tokens.typography.paragraph01Medium.copyWith(
-            color: Tokens.colors.neutral.s900,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                subtitle,
+                style: Tokens.typography.paragraph01Regular.copyWith(
+                  color: Tokens.colors.neutral.s500,
+                ),
+              ),
+              SizedBox(
+                height: Tokens.spacing.s4,
+              ),
+              Text(
+                data,
+                style: Tokens.typography.paragraph01Medium.copyWith(
+                  color: Tokens.colors.neutral.s900,
+                ),
+              ),
+            ],
           ),
         ),
       ],
