@@ -1,0 +1,11 @@
+targets:
+  $default:
+    sources:
+      includes:
+        - lib/features/**/data/**
+        - lib/features/**/domain/**
+      exclude:
+        - lib/features/**/data/*.freezed.dart
+        - lib/features/**/data/*.g.dart
+        - lib/features/**/domain/*.freezed.dart
+        - lib/features/**/domain/*.g.dart
