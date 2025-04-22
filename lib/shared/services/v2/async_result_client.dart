@@ -1,21 +1,22 @@
+import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 
 abstract interface class AsyncResultClient {
-  AsyncResult<R> get<R extends Map<String, dynamic>>(
+  AsyncResult<Response> get(
     String resource, {
     Map<String, String>? headers,
   });
-  AsyncResult<R> post<R extends Map<String, dynamic>>(
+  AsyncResult<Response> post(
     String resource, {
     Map<String, String>? headers,
-    Map<String, dynamic>? body,
+    Object? body,
   });
-  AsyncResult<R> put<R extends Map<String, dynamic>>(
+  AsyncResult<Response> put(
     String resource, {
     Map<String, String>? headers,
-    Map<String, dynamic>? body,
+    Object? body,
   });
-  AsyncResult<R> delete<R extends Map<String, dynamic>>(
+  AsyncResult<Response> delete(
     String resource, {
     Map<String, String>? headers,
   });
