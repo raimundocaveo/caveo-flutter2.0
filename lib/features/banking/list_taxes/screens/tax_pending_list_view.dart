@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg_icons/flutter_svg_icons.dart';
 
+import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
 import '../../models/taxes.dart';
+import '../../tax_simulator/tax_simulator_view.dart';
 import '../components/banking_tax_item.dart';
 import '../list_taxes_view.dart';
 
@@ -21,7 +23,7 @@ class TaxPendingListView extends StatelessWidget {
       children: [
         _renderInfo().visibility(viewModel.userHasActiveBankingAccount),
         const SizedBox(height: 8),
-        _renderList(),
+        _renderList(context),
       ],
     );
   }
@@ -44,7 +46,7 @@ class TaxPendingListView extends StatelessWidget {
     );
   }
 
-  Widget _renderList() {
+  Widget _renderList(BuildContext context) {
     if(viewModel.pendingTaxes.isEmpty) {
       return _renderEmptyList();
     }
@@ -93,7 +95,13 @@ class TaxPendingListView extends StatelessWidget {
                     ),
                   ],
                 ),
-              )
+              ),
+              const SizedBox(height: 8),
+              RoundedButton(label: 'teste simulador', onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
+                );
+              },)
             ],
           )
         ),
