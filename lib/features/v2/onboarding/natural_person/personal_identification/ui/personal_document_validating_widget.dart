@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
-import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/utils/constants.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'document_scanner_widget.dart';
@@ -29,22 +28,13 @@ class _PersonalDocumentValidatingState
   void _listenable() {
     if (viewModel.validatingFileCommand.isSuccess) {
       Navigator.of(context).pushReplacementNamed(
-          '/onboarding/personal_document/face_recognition');
+        'onboarding/personal_document/validating/success',
+      );
     }
 
     if (viewModel.validatingFileCommand.isFailure) {
-      showDefaultBottomSheet(
-        isDismissible: false,
-        title: 'Documento inválido',
-        iconPath: Constants.icRedClosePath,
-        message:
-            'O documento não foi reconhecido. Tente novamente ou escolha outro documento.',
-        cancelButtonLabel: 'Fechar',
-        onTapCancelButton: () {
-          Navigator.of(context).pushNamedAndRemoveUntil(
-              '/onboarding/personal_document', (route) => false);
-        },
-        height: 350,
+      Navigator.of(context).pushReplacementNamed(
+        'onboarding/personal_document/validating/error',
       );
     }
   }

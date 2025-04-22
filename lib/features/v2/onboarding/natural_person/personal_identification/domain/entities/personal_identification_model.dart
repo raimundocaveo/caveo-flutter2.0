@@ -28,7 +28,7 @@ class PersonalIdentificationFileModel {
   }
 }
 
-class PersonalIdentificationModel extends ChangeNotifier {
+class PersonalIdentificationModel {
   DocumentType documentType;
   late PersonalIdentificationFileModel fileModel;
 

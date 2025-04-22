@@ -50,7 +50,8 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                     children: [
                       Padding(
                         padding: EdgeInsets.symmetric(
-                            horizontal: Tokens.spacing.s16),
+                          horizontal: Tokens.spacing.s16,
+                        ),
                         child: Column(
                           children: [
                             const PersonResumeTitle(),
@@ -64,12 +65,16 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                         decoration: const BoxDecoration(
                           color: Colors.white,
                         ),
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.0),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
                           child: Column(children: [
-                            PersonalDocuments(),
-                            ComplementaryData(),
-                            ProfessionalSituation()
+                            const PersonalDocuments(),
+                            const ComplementaryData(),
+                            const ProfessionalSituation(),
+                            SizedBox(
+                              height: Tokens.spacing.s24,
+                            ),
+                            Container()
                           ]),
                         ),
                       )

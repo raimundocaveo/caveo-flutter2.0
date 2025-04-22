@@ -9,7 +9,7 @@ import '../personal_identification/providers/personal_identification_providers.d
 class NaturalPersonProviders {
   List<SingleChildWidget> execute() {
     return [
-      ChangeNotifierProvider<PersonalIdentificationModel>(
+      Provider<PersonalIdentificationModel>(
         create: (_) => PersonalIdentificationModel(
           documentType: DocumentType.drivingLicense,
           fileModel: PersonalIdentificationFileModel(

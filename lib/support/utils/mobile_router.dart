@@ -40,6 +40,8 @@ import '../../features/taxes/taxes_factory.dart';
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_screen.dart';
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_validation_error.dart';
 import '../../features/v2/onboarding/natural_person/person_resume/ui/person_resume_screen.dart';
+import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_error_screen.dart';
+import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_success_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/personal_document_validating_widget.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/personal_identification_screen.dart';
 import '../../features/v2/onboarding/ui/onboarding_screen.dart';
@@ -435,6 +437,10 @@ class MobileRouter {
         const PersonalIdentificationScreen(),
     '/onboarding/personal_document/validating': (_) =>
         const PersonalDocumentValidating(),
+    '/onboarding/personal_document/validating/error': (_) =>
+        const DocumentValidatedErrorScreen(),
+    '/onboarding/personal_document/validating/success': (_) =>
+        const DocumentValidatedSuccessScreen(),
     '/onboarding/personal_document/face_recognition': (_) =>
         const FaceRecognitionScreen(),
     '/onboarding/personal_document/face_recognition/error': (_) =>
