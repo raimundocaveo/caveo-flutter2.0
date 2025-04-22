@@ -17,8 +17,7 @@ class OnboardingViewModel {
     try {
       final response = await _onboardingRepository.getCurrentOpeningStep();
 
-      debugPrint('current step: ${response.step}');
-      debugPrint('current question: ${response.currentQuestion}');
+      debugPrint('current step: ${response.getOrNull()}');
 
       return const Success(unit);
     } on DioException catch (e) {

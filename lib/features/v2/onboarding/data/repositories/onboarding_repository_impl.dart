@@ -1,16 +1,30 @@
+import 'package:result_dart/result_dart.dart';
+
+import '../../services/onboarding_service.dart';
 import '../models/get_opening_steps_response.dart';
 import 'onboarding_repository.dart';
 
 class OnboardingRepositoryImpl implements OnboardingRepository {
-  OnboardingRepositoryImpl();
+  final OnboardingService _onboardingService;
+
+  OnboardingRepositoryImpl({
+    required OnboardingService onboardingService,
+  }) : _onboardingService = onboardingService;
 
   @override
-  Future<GetOpeningStepsResponse> getCurrentOpeningStep() async {
-    final response = {
-      'step': 'user-documents-collecting',
-      'currentQuestion': 'personal-identification',
-    };
+  AsyncResult<GetOpeningStepsResponse> getCurrentOpeningStep() async {
+    final response = await _onboardingService.getCurrentOpeningStep();
 
-    return GetOpeningStepsResponse.fromJson(response);
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar etapa'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar etapa'));
+    }
+
+    return Success(data);
   }
 }

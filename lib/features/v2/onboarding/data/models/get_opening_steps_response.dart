@@ -1,16 +1,17 @@
-class GetOpeningStepsResponse {
-  final String step;
-  final String currentQuestion;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  GetOpeningStepsResponse({
-    required this.step,
-    required this.currentQuestion,
-  });
+import 'onboarding_enums.dart';
 
-  factory GetOpeningStepsResponse.fromJson(Map<String, dynamic> json) {
-    return GetOpeningStepsResponse(
-      step: json['step'],
-      currentQuestion: json['currentQuestion'],
-    );
-  }
+part 'get_opening_steps_response.freezed.dart';
+part 'get_opening_steps_response.g.dart';
+
+@freezed
+sealed class GetOpeningStepsResponse with _$GetOpeningStepsResponse {
+  const factory GetOpeningStepsResponse.success({
+    required OpeningStep step,
+    required OpeningQuestion currentQuestion,
+  }) = GetOpeningStepsResponseSuccess;
+
+  factory GetOpeningStepsResponse.fromJson(Map<String, dynamic> json) =>
+      _$GetOpeningStepsResponseFromJson(json);
 }
