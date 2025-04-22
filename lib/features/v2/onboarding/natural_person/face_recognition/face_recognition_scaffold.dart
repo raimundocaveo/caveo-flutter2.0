@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../design-system/tokens.dart';
-
 class FaceRecognitionScaffoldWidget extends StatelessWidget {
   const FaceRecognitionScaffoldWidget({
     super.key,
@@ -9,12 +7,14 @@ class FaceRecognitionScaffoldWidget extends StatelessWidget {
     this.description,
     required this.body,
     this.bottomNavigation,
+    this.leading,
   });
 
   final Widget title;
   final Widget? description;
   final Widget body;
   final Widget? bottomNavigation;
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,13 @@ class FaceRecognitionScaffoldWidget extends StatelessWidget {
         bottomNavigationBar:
             bottomNavigation != null ? bottomNavigation! : const SizedBox(),
         appBar: AppBar(
-          leading: Icon(Icons.arrow_back, color: Tokens.colors.brand.s800),
+          leading: leading ??
+              IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+              ),
         ),
         body: SafeArea(
           minimum: const EdgeInsets.symmetric(horizontal: 16),

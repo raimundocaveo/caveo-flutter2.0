@@ -27,14 +27,14 @@ class _PersonalDocumentValidatingState
 
   void _listenable() {
     if (viewModel.validatingFileCommand.isSuccess) {
-      Navigator.of(context).pushReplacementNamed(
-        'onboarding/personal_document/validating/success',
+      Navigator.of(context).pushNamed(
+        '/onboarding/personal_document/validating/success',
       );
     }
 
     if (viewModel.validatingFileCommand.isFailure) {
-      Navigator.of(context).pushReplacementNamed(
-        'onboarding/personal_document/validating/error',
+      Navigator.of(context).pushNamed(
+        '/onboarding/personal_document/validating/error',
       );
     }
   }

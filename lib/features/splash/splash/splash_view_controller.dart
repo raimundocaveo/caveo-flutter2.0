@@ -91,7 +91,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
     widget.viewModel.goToOnboarding = () async {
       await Navigator.pushReplacementNamed(
         context,
-        '/onboarding/personal_document/validating/success',
+        '/onboarding/personal_document',
       );
       if (!mounted) {
         return;

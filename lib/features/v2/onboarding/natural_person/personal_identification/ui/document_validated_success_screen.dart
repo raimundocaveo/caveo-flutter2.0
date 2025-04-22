@@ -11,35 +11,53 @@ class DocumentValidatedSuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: OnboardingHeaderWidget(
-        leading: Icon(
-          Icons.close_outlined,
-          color: Tokens.colors.brand.s900,
-        ),
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
-          child: DocumentValidatedViewerWidget(
-            front: context.read<DocumentValidatedViewModel>().frontBase64,
-            back: context.read<DocumentValidatedViewModel>().backBase64,
-            title: 'Documento validado com sucesso',
-            description:
-                'Seu documento foi validado com sucesso. Você pode continuar o processo de abertura de conta.',
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (_) {
+        Navigator.pushNamed(
+          context,
+          '/onboarding/personal_document',
+        );
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: OnboardingHeaderWidget(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () {
+              Navigator.pushNamed(
+                context,
+                '/onboarding/personal_document',
+              );
+            },
           ),
         ),
-      ),
-      bottomNavigationBar: SafeArea(
-        minimum: EdgeInsets.only(
-          bottom: Tokens.spacing.s20,
-          left: Tokens.spacing.s16,
-          right: Tokens.spacing.s16,
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
+            child: DocumentValidatedViewerWidget(
+              front: context.read<DocumentValidatedViewModel>().frontBase64,
+              back: context.read<DocumentValidatedViewModel>().backBase64,
+              title: 'Documento validado com sucesso',
+              description:
+                  'Seu documento foi validado com sucesso. Você pode continuar o processo de abertura de conta.',
+            ),
+          ),
         ),
-        child: ButtonWidget(
-          onPressed: () {},
-          text: 'Continuar',
+        bottomNavigationBar: SafeArea(
+          minimum: EdgeInsets.only(
+            bottom: Tokens.spacing.s20,
+            left: Tokens.spacing.s16,
+            right: Tokens.spacing.s16,
+          ),
+          child: ButtonWidget(
+            onPressed: () {
+              Navigator.of(context).pushNamed(
+                '/onboarding/personal_document/face_recognition',
+              );
+            },
+            text: 'Continuar',
+          ),
         ),
       ),
     );

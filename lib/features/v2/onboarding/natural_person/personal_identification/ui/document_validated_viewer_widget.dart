@@ -8,6 +8,7 @@ class DocumentValidatedViewerWidget extends StatelessWidget {
   final String? back;
   final String title;
   final String description;
+  final bool isSuccess;
 
   const DocumentValidatedViewerWidget({
     super.key,
@@ -15,6 +16,7 @@ class DocumentValidatedViewerWidget extends StatelessWidget {
     this.back,
     required this.title,
     required this.description,
+    this.isSuccess = true,
   });
 
   @override
@@ -67,8 +69,9 @@ class DocumentValidatedViewerWidget extends StatelessWidget {
         ),
         SizedBox(height: Tokens.spacing.s24),
         Icon(
-          Icons.check_circle,
-          color: Tokens.colors.success.s500,
+          isSuccess ? Icons.check_circle : Icons.cancel,
+          color:
+              isSuccess ? Tokens.colors.success.s500 : Tokens.colors.error.s500,
           size: Tokens.spacing.s56,
         ),
       ],

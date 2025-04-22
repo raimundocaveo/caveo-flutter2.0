@@ -29,10 +29,10 @@ class _FaceRecognitionValidationErrorState
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () {
-            Navigator.pushNamedAndRemoveUntil(
-                context,
-                '/onboarding/personal_document/face_recognition',
-                (route) => false);
+            Navigator.pushReplacementNamed(
+              context,
+              '/onboarding/personal_document/face_recognition',
+            );
           },
         ),
       ),
@@ -40,12 +40,12 @@ class _FaceRecognitionValidationErrorState
         minimum: const EdgeInsets.all(16.0),
         child: PopScope(
           canPop: false,
-          onPopInvoked: (didPop) => didPop
-              ? Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/onboarding/personal_document/face_recognition',
-                  (route) => false)
-              : null,
+          onPopInvoked: (didPop) => {
+            Navigator.pushReplacementNamed(
+              context,
+              '/onboarding/personal_document/face_recognition',
+            )
+          },
           child: Container(
             alignment: Alignment.center,
             transformAlignment: Alignment.center,
