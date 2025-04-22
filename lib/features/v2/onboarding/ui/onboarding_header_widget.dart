@@ -5,17 +5,20 @@ class OnboardingHeaderWidget extends StatelessWidget
   final Widget? leading;
   final Widget? title;
   final List<Widget>? actions;
+  final Color? backgroundColor;
 
   const OnboardingHeaderWidget({
     super.key,
     this.leading,
     this.title,
     this.actions,
+    this.backgroundColor,
   });
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      backgroundColor: backgroundColor,
       surfaceTintColor: Colors.white,
       leading: leading ??
           IconButton(

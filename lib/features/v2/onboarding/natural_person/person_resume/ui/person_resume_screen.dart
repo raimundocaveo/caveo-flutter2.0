@@ -22,7 +22,10 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
     final viewModel = context.watch<PersonResumeViewModel>();
 
     return Scaffold(
-      appBar: const OnboardingHeaderWidget(),
+      backgroundColor: Tokens.colors.neutral.s50,
+      appBar: OnboardingHeaderWidget(
+        backgroundColor: Tokens.colors.neutral.s50,
+      ),
       body: SafeArea(
         minimum: EdgeInsets.only(
           bottom: Tokens.spacing.s24,
@@ -37,17 +40,36 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
               }
 
               return ListView(
-                padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
                 children: [
                   Flex(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     direction: Axis.vertical,
                     children: [
-                      const PersonResumeTitle(),
-                      SizedBox(height: Tokens.spacing.s24),
-                      const PersonalDocuments(),
-                      const ComplementaryData(),
-                      const ProfessionalSituation()
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: Tokens.spacing.s16),
+                        child: Column(
+                          children: [
+                            const PersonResumeTitle(),
+                            SizedBox(
+                              height: Tokens.spacing.s24,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                        ),
+                        child: const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.0),
+                          child: Column(children: [
+                            PersonalDocuments(),
+                            ComplementaryData(),
+                            ProfessionalSituation()
+                          ]),
+                        ),
+                      )
                     ],
                   )
                 ],
