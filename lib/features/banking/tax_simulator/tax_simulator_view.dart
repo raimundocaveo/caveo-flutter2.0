@@ -8,9 +8,10 @@ class TaxSimulatorPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => TaxSimulatorViewModel(),
-      child: Scaffold(
+    return ChangeNotifierProvider<TaxSimulatorViewModel>(
+        create: (context) => TaxSimulatorViewModel(),
+        builder: (context, child) {
+          return Scaffold(
         appBar: AppBar(
           leading: IconButton(
             icon: Icon(
@@ -29,9 +30,14 @@ class TaxSimulatorPage extends StatelessWidget {
                 fontSize: 16), //colocar tipografia
           ),
         ),
-        body: const TaxSimulatorBody(),
-      ),
-    );
+              body: const TaxSimulatorBody(),
+              floatingActionButton: SafeArea(
+                maintainBottomViewPadding: true,
+                minimum: EdgeInsets.only(
+                    bottom: 0, left: Tokens.spacing.s32, right: 0),
+                child: const SimulatorButton(),
+              ));
+        });
   }
 }
 
@@ -83,77 +89,112 @@ class TaxSimulatorBody extends StatelessWidget {
           SizedBox(
             height: Tokens.spacing.s16,
           ),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: vm.isButtonEnabled
-                  ? () {
-                      // Ação ao clicar (pode chamar um método do ViewModel, navegar, etc)
-                    }
-                  : null,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: vm.isButtonEnabled
-                    ? Tokens.colors.brand.s700
-                    : Tokens.colors.neutral.s300,
-                foregroundColor: vm.isButtonEnabled
-                    ? Colors.white
-                    : Tokens.colors.neutral.s600,
-                padding: EdgeInsets.all(Tokens.spacing.s16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                elevation: vm.isButtonEnabled ? 2 : 0,
-              ),
-              child: const Text(
-                'Fazer simulação',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
-          ),
-          SizedBox(
-            height: Tokens.spacing.s16,
-          ),
-          Text(
-            'Esta é apenas uma simulação!',
-            style: Tokens.typography.paragraph01Medium,
-            textAlign: TextAlign.left,
-          ),
-          Text(
-            'Esta é apenas uma estimativa dos valores a pagar. O cálculo é aproximado e nenhuma informação é enviada para terceiros.',
-            style: Tokens.typography.paragraph01Regular.copyWith(
-              color: Tokens.colors.neutral.s500,
-            ),
-            textAlign: TextAlign.left,
-          ),
-          SizedBox(
-            height: Tokens.spacing.s24,
-          ),
-          Center(
-            child: InkWell(
-              onTap: () {
-                // Ação
-              },
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
+            SizedBox(
+              height: 400,
+              child: Flex(
+                direction: Axis.vertical,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Icon(
-                    Icons.help_outline,
-                    size: 16,
-                    color: Tokens.colors.neutral.s600,
+                  SizedBox(
+                    height: Tokens.spacing.s16,
                   ),
-                  SizedBox(width: Tokens.spacing.s4),
-                  Text(
-                    'Dúvidas frequentes',
-                    style: Tokens.typography.paragraph01Regular.copyWith(
-                      color: Tokens.colors.neutral.s600,
-                    ),
-                  ),
+                  const SimulatorHelper()
                 ],
               ),
             ),
+          
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class SimulatorHelper extends StatelessWidget {
+  const SimulatorHelper({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Esta é apenas uma simulação!',
+          style: Tokens.typography.paragraph01Medium,
+          textAlign: TextAlign.left,
+        ),
+        Text(
+          'Esta é apenas uma estimativa dos valores a pagar. O cálculo é aproximado e nenhuma informação é enviada para terceiros.',
+          style: Tokens.typography.paragraph01Regular.copyWith(
+            color: Tokens.colors.neutral.s500,
           ),
-        ]),
+          textAlign: TextAlign.left,
+        ),
+        SizedBox(
+          height: Tokens.spacing.s24,
+        ),
+        Center(
+          child: InkWell(
+            onTap: () {
+              // Ação
+            },
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.help_outline,
+                  size: 16,
+                  color: Tokens.colors.neutral.s600,
+                ),
+                SizedBox(width: Tokens.spacing.s4),
+                Text(
+                  'Dúvidas frequentes',
+                  style: Tokens.typography.paragraph01Regular.copyWith(
+                    color: Tokens.colors.neutral.s600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class SimulatorButton extends StatelessWidget {
+  const SimulatorButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<TaxSimulatorViewModel>();
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: vm.isButtonEnabled
+            ? () {
+                // Ação ao clicar (pode chamar um método do ViewModel, navegar, etc)
+              }
+            : null,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: vm.isButtonEnabled
+              ? Tokens.colors.brand.s700
+              : Tokens.colors.neutral.s300,
+          foregroundColor:
+              vm.isButtonEnabled ? Colors.white : Tokens.colors.neutral.s600,
+          padding: EdgeInsets.all(Tokens.spacing.s16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(999),
+          ),
+          elevation: vm.isButtonEnabled ? 2 : 0,
+        ),
+        child: const Text(
+          'Fazer simulação',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }
