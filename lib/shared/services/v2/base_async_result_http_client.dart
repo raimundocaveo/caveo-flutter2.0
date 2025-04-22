@@ -18,14 +18,17 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
   }
 
   @override
-  AsyncResult<R> get<R extends Map<String, dynamic>>(
+  AsyncResult<Response> get(
     String resource, {
     Map<String, String>? headers,
   }) async {
     try {
-      final response =
-          await _dio.get(resource, options: Options(headers: headers));
-      return Success(response.data as R);
+      final response = await _dio.get(
+        resource,
+        options: Options(headers: headers),
+      );
+
+      return Success(response);
     } on DioException catch (_) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     } on Exception catch (_) {
@@ -34,15 +37,19 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
   }
 
   @override
-  AsyncResult<R> post<R extends Map<String, dynamic>>(
+  AsyncResult<Response> post(
     String resource, {
     Map<String, String>? headers,
-    Map<String, dynamic>? body,
+    Object? body,
   }) async {
     try {
-      final response = await _dio.post(resource,
-          data: body, options: Options(headers: headers));
-      return Success(response.data as R);
+      final response = await _dio.post(
+        resource,
+        data: body,
+        options: Options(headers: headers),
+      );
+
+      return Success(response);
     } on DioException catch (e) {
       final errorMessage =
           e.response?.data['error']?['message'] ?? 'Ocorreu um erro inesperado';
@@ -53,15 +60,19 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
   }
 
   @override
-  AsyncResult<R> put<R extends Map<String, dynamic>>(
+  AsyncResult<Response> put(
     String resource, {
     Map<String, String>? headers,
-    Map<String, dynamic>? body,
+    Object? body,
   }) async {
     try {
-      final response = await _dio.put(resource,
-          data: body, options: Options(headers: headers));
-      return Success(response.data as R);
+      final response = await _dio.put(
+        resource,
+        data: body,
+        options: Options(headers: headers),
+      );
+
+      return Success(response);
     } on DioException catch (_) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     } on Exception catch (_) {
@@ -70,14 +81,17 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
   }
 
   @override
-  AsyncResult<R> delete<R extends Map<String, dynamic>>(
+  AsyncResult<Response> delete(
     String resource, {
     Map<String, String>? headers,
   }) async {
     try {
-      final response =
-          await _dio.delete(resource, options: Options(headers: headers));
-      return Success(response.data as R);
+      final response = await _dio.delete(
+        resource,
+        options: Options(headers: headers),
+      );
+
+      return Success(response);
     } on DioException catch (_) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     } on Exception catch (_) {
