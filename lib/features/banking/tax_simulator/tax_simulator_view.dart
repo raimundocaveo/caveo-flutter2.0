@@ -31,10 +31,18 @@ class TaxSimulatorPage extends StatelessWidget {
           ),
         ),
               body: const TaxSimulatorBody(),
-              floatingActionButton: SafeArea(
-                maintainBottomViewPadding: true,
-                minimum: EdgeInsets.only(
-                    bottom: 0, left: Tokens.spacing.s32, right: 0),
+              bottomNavigationBar: AnimatedPadding(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOut,
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom > 0
+                      ? MediaQuery.of(context).viewInsets.bottom +
+                          Tokens.spacing.s16
+                      : Tokens.spacing.s52,
+                  left: Tokens.spacing.s32,
+                  right: Tokens.spacing.s32,
+                  top: Tokens.spacing.s16,
+                ),
                 child: const SimulatorButton(),
               ));
         });
@@ -50,9 +58,11 @@ class TaxSimulatorBody extends StatelessWidget {
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: EdgeInsets.all(Tokens.spacing.s16),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
           Text(
             'Entenda quanto você vai pagar de tributos.',
             style: Tokens.typography.heading01Bold,
