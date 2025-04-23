@@ -9,6 +9,9 @@ class Tokens {
 
   // typography
   static const typography = BaseTypography();
+
+  // border radius
+  static const borderRadius = BaseBorderRadius();
 }
 
 class BaseColors {
@@ -104,6 +107,14 @@ class ColorScale {
     required this.s800,
     required this.s900,
   });
+}
+
+class BaseBorderRadius {
+  const BaseBorderRadius();
+
+  final r4 = 4.0;
+  final r8 = 8.0;
+  final r16 = 16.0;
 }
 
 class Spacing {
