@@ -58,63 +58,61 @@ class TaxSimulatorBody extends StatelessWidget {
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
-      child: SingleChildScrollView(
-        padding: EdgeInsets.all(Tokens.spacing.s16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-          Text(
-            'Entenda quanto você vai pagar de tributos.',
-            style: Tokens.typography.heading01Bold,
-          ),
-          SizedBox(height: Tokens.spacing.s16),
-          TextField(
-            controller: vm.incomeController,
-            keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              enabledBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Tokens.colors.neutral.s400),
-              ),
-              hintText: 'R\$ 0,00',
-              hintStyle: TextStyle(color: Tokens.colors.neutral.s400),
-              focusedBorder: UnderlineInputBorder(
-                borderSide:
-                    BorderSide(color: Tokens.colors.brand.s700, width: 2),
-              ),
-              suffixIcon: Icon(
-                Icons.mode_edit_outline_rounded,
-                color: Tokens.colors.neutral.s400,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            padding: EdgeInsets.all(Tokens.spacing.s16),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: IntrinsicHeight(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Entenda quanto você vai pagar de tributos.',
+                      style: Tokens.typography.heading01Bold,
+                    ),
+                    SizedBox(height: Tokens.spacing.s16),
+                    TextField(
+                      controller: vm.incomeController,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        enabledBorder: UnderlineInputBorder(
+                          borderSide:
+                              BorderSide(color: Tokens.colors.neutral.s400),
+                        ),
+                        hintText: 'R\$ 0,00',
+                        hintStyle: TextStyle(color: Tokens.colors.neutral.s400),
+                        focusedBorder: UnderlineInputBorder(
+                          borderSide: BorderSide(
+                              color: Tokens.colors.brand.s700, width: 2),
+                        ),
+                        suffixIcon: Icon(
+                          Icons.mode_edit_outline_rounded,
+                          color: Tokens.colors.neutral.s400,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: Tokens.spacing.s8),
+                    Text(
+                      'Informe seu faturamento e veja quanto você pagaria em tributos.',
+                      style: TextStyle(
+                        color: Tokens.colors.neutral.s600,
+                        fontSize: 12,
+                      ),
+                    ),
+                    SizedBox(height: Tokens.spacing.s16),
+
+                    // Exemplo:
+                    // if (vm.shouldShowMiddleContent) YourWidget(),
+
+                    const SimulatorHelper(),
+                  ],
+                ),
               ),
             ),
-          ),
-          SizedBox(
-            height: Tokens.spacing.s8,
-          ),
-          Text(
-            'Informe seu faturamento e veja quanto você pagaria em tributos.',
-            style: TextStyle(
-                color: Tokens.colors.neutral.s600,
-                fontSize: 12), //colocar tipografia
-          ),
-          SizedBox(
-            height: Tokens.spacing.s16,
-          ),
-            SizedBox(
-              height: 400,
-              child: Flex(
-                direction: Axis.vertical,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SizedBox(
-                    height: Tokens.spacing.s16,
-                  ),
-                  const SimulatorHelper()
-                ],
-              ),
-            ),
-          
-          ],
-        ),
+          );
+        },
       ),
     );
   }
