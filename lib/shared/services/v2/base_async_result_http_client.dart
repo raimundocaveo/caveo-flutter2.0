@@ -21,11 +21,15 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
   AsyncResult<Response> get(
     String resource, {
     Map<String, String>? headers,
+    Map<String, dynamic>? queryParameters,
   }) async {
     try {
       final response = await _dio.get(
         resource,
-        options: Options(headers: headers),
+        queryParameters: queryParameters,
+        options: Options(
+          headers: headers,
+        ),
       );
 
       return Success(response);

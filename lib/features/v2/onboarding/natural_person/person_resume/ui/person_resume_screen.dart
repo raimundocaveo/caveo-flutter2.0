@@ -73,7 +73,6 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                             SizedBox(
                               height: Tokens.spacing.s24,
                             ),
-                            Container()
                           ]),
                         ),
                       )

@@ -5,6 +5,7 @@ abstract interface class AsyncResultClient {
   AsyncResult<Response> get(
     String resource, {
     Map<String, String>? headers,
+    Map<String, dynamic>? queryParameters,
   });
   AsyncResult<Response> post(
     String resource, {

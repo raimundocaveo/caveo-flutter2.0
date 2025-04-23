@@ -79,10 +79,16 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
       return Failure(Exception('Falha ao validar o documento'));
     }
 
+    final documentNumber = result.getOrNull();
+
+    if (documentNumber == null) {
+      return Failure(Exception('Número do documento inválido'));
+    }
+
     _personalIdentificationModel.fileModel =
         _personalIdentificationModel.fileModel.copyWith(
       isValid: true,
-      documentNumber: result.getOrNull()!,
+      documentNumber: documentNumber,
     );
 
     notifyListeners();
@@ -108,16 +114,20 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
       }
 
       if (ocrType == DocumentType.drivingLicense) {
-        return Success(DrivingLicense.create(
-          documentRecognitionResponse.front,
-        ));
+        return Success(
+          DrivingLicense.create(
+            documentRecognitionResponse.front,
+          ),
+        );
       }
 
       if (ocrType == DocumentType.idCard) {
-        return Success(IdCardModel.create(
-          documentRecognitionResponse.front,
-          documentRecognitionResponse.back,
-        ));
+        return Success(
+          IdCardModel.create(
+            documentRecognitionResponse.front,
+            documentRecognitionResponse.back,
+          ),
+        );
       }
 
       return Failure(Exception('Documento inválido'));
