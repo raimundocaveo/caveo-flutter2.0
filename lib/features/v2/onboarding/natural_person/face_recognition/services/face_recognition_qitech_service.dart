@@ -36,8 +36,15 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
         return Failure(Exception('Response is null'));
       }
 
-      return Success(
-          FaceRecognitionServiceOutput.fromJson(jsonDecode(response)));
+      final output = FaceRecognitionServiceOutput.fromJson(
+        jsonDecode(response),
+      );
+
+      if (output.error != null) {
+        return Failure(Exception('Error: ${output.error}'));
+      }
+
+      return Success(output);
     } on Exception catch (e) {
       return Failure(Exception('Failed to start face recognition: $e'));
     }

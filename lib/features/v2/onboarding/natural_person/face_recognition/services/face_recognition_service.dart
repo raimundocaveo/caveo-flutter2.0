@@ -20,16 +20,14 @@ class FaceRecognitionServiceOutput {
   FaceRecognitionServiceOutput({
     this.error,
     this.imageOutput,
-  }) {
-    if (error != null && imageOutput == null) {
-      throw ArgumentError('success cannot be true when error is not null');
-    }
-  }
+  });
 
   factory FaceRecognitionServiceOutput.fromJson(Map<String, dynamic> json) {
     return FaceRecognitionServiceOutput(
-      error: json['error'] as String?,
-      imageOutput: FaceRecognitionServiceImageOutput.fromJson(json),
+      error: json['error'],
+      imageOutput: json['error'] != null
+          ? null
+          : FaceRecognitionServiceImageOutput.fromJson(json),
     );
   }
 }

@@ -27,20 +27,16 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
   void _listenable() {
     if (viewModel.faceRecognitionCommand.isSuccess) {
-      Navigator.pushNamedAndRemoveUntil(
+      Navigator.pushNamed(
         context,
         '/onboarding/personal_document/resume',
-        (route) => false,
       );
     }
 
-    if (viewModel.faceRecognitionCommand.isFailure) {
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        '/onboarding/personal_document/face_recognition/error',
-        (route) => false,
-      );
-    }
+    // if (viewModel.faceRecognitionCommand.isFailure) {
+    //   Navigator.pushReplacementNamed(
+    //       context, '/onboarding/personal_document/face_recognition/error');
+    // }
   }
 
   @override

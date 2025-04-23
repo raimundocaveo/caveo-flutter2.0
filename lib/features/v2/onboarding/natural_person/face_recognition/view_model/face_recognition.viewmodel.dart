@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:uuid/uuid.dart';
@@ -16,20 +17,24 @@ class FaceRecognitionViewModel {
   );
 
   AsyncResult<Unit> _startFaceRecognition() async {
-    final documentNumber =
-        _personalIdentificationModel.fileModel.documentNumber;
+    try {
+      final documentNumber =
+          _personalIdentificationModel.fileModel.documentNumber;
 
-    if (documentNumber == null || documentNumber.isEmpty) {
-      return Failure(Exception('Document number is null'));
-    }
-    final service = await faceRecognition.execute(
-      sessionId: const Uuid().v4(),
-      documentNumber: documentNumber,
-    );
+      if (documentNumber == null || documentNumber.isEmpty) {
+        return Failure(Exception('Document number is null'));
+      }
+      final service = await faceRecognition.execute(
+        sessionId: const Uuid().v4(),
+        documentNumber: documentNumber,
+      );
 
-    if (service is Success) {
+      if (service.isError()) {
+        return Failure(Exception('Failed to start face recognition'));
+      }
+
       return const Success(unit);
-    } else {
+    } on Exception {
       return Failure(Exception('Failed to start face recognition'));
     }
   }

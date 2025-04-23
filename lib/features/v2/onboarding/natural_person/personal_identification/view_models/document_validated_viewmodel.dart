@@ -1,6 +1,5 @@
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
-import '../../../../../../support/extensions/string_formatter.dart';
 import '../domain/entities/personal_identification_model.dart';
 import '../services/document_service.dart';
 
