@@ -178,6 +178,13 @@ class BaseTypography {
     letterSpacing: 0,
   );
 
+  final heading02Bold = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w700,
+    fontSize: 16,
+    letterSpacing: 0,
+  );
+
   // Subheading 01
   final subheading01Regular = const TextStyle(
     fontFamily: 'Golos Text',
