@@ -114,7 +114,7 @@ class _BottomNavigation extends StatelessWidget {
                 }),
           ),
           const SizedBox(height: 8),
-          viewModel.isDrivingLicense
+          viewModel.isIdCard
               ? const SizedBox.shrink()
               : ListenableBuilder(
                   listenable: viewModel.selectFileCommand,
