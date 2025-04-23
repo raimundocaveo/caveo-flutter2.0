@@ -24,7 +24,9 @@ class PersonalIdentificationProviders {
         ),
       ),
       Provider<DocumentValidatedViewModel>(
-        create: (context) => DocumentValidatedViewModel(),
+        create: (context) => DocumentValidatedViewModel(
+          context.read<DocumentService>(),
+        ),
       ),
       ChangeNotifierProvider<PersonalIdentificationViewModel>(
         create: (context) => PersonalIdentificationViewModel(

@@ -29,8 +29,8 @@ class DocumentValidatedErrorScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
             child: DocumentValidatedViewerWidget(
               isSuccess: false,
-              front: context.read<DocumentValidatedViewModel>().frontBase64,
-              back: context.read<DocumentValidatedViewModel>().backBase64,
+              front: context.read<DocumentValidatedViewModel>().frontImage,
+              back: context.read<DocumentValidatedViewModel>().backImage,
               title: 'Erro no documento',
               description:
                   'Seu documento foi validado com sucesso. Você pode continuar o processo de abertura de conta.',
