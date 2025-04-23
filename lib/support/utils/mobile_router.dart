@@ -42,7 +42,7 @@ import '../../features/v2/onboarding/natural_person/face_recognition/face_recogn
 import '../../features/v2/onboarding/natural_person/person_resume/ui/person_resume_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_error_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_success_screen.dart';
-import '../../features/v2/onboarding/natural_person/personal_identification/ui/personal_document_validating_widget.dart';
+import '../../features/v2/onboarding/natural_person/personal_identification/ui/personal_document_validating_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/personal_identification_screen.dart';
 import '../../features/v2/onboarding/ui/onboarding_screen.dart';
 import '../../features/wallet/models/document_arguments.dart';
@@ -436,7 +436,7 @@ class MobileRouter {
     '/onboarding/personal_document': (_) =>
         const PersonalIdentificationScreen(),
     '/onboarding/personal_document/validating': (_) =>
-        const PersonalDocumentValidating(),
+        const PersonalDocumentValidatingScreen(),
     '/onboarding/personal_document/validating/error': (_) =>
         const DocumentValidatedErrorScreen(),
     '/onboarding/personal_document/validating/success': (_) =>

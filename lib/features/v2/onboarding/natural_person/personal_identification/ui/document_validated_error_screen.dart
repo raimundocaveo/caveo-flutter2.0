@@ -21,9 +21,8 @@ class DocumentValidatedErrorScreen extends StatelessWidget {
       ),
       body: PopScope(
         canPop: false,
-        onPopInvoked: (didPop) => Navigator.of(context).pushNamedAndRemoveUntil(
+        onPopInvoked: (didPop) => Navigator.of(context).pushReplacementNamed(
           '/onboarding/personal_document',
-          (route) => false,
         ),
         child: SingleChildScrollView(
           child: Padding(
@@ -47,9 +46,8 @@ class DocumentValidatedErrorScreen extends StatelessWidget {
         ),
         child: ButtonWidget(
           onPressed: () {
-            Navigator.of(context).pushNamedAndRemoveUntil(
+            Navigator.of(context).pushReplacementNamed(
               '/onboarding/personal_document',
-              (route) => false,
             );
           },
           text: 'Fazer novamente',

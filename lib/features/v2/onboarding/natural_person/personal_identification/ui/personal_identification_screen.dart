@@ -37,7 +37,7 @@ class _PersonalIdentificationScreenState
   void _listenableOCR() {
     if (viewModel.kycCommand.isSuccess) {
       Navigator.of(context)
-          .pushNamed('/onboarding/personal_document/face_recognition');
+          .pushNamed('/onboarding/personal_document/validating');
     }
   }
 

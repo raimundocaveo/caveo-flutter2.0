@@ -5,16 +5,16 @@ import '../../../../../../support/utils/constants.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'document_scanner_widget.dart';
 
-class PersonalDocumentValidating extends StatefulWidget {
-  const PersonalDocumentValidating({super.key});
+class PersonalDocumentValidatingScreen extends StatefulWidget {
+  const PersonalDocumentValidatingScreen({super.key});
 
   @override
-  State<PersonalDocumentValidating> createState() =>
-      _PersonalDocumentValidatingState();
+  State<PersonalDocumentValidatingScreen> createState() =>
+      _PersonalDocumentValidatingScreenState();
 }
 
-class _PersonalDocumentValidatingState
-    extends State<PersonalDocumentValidating> {
+class _PersonalDocumentValidatingScreenState
+    extends State<PersonalDocumentValidatingScreen> {
   late PersonalIdentificationViewModel viewModel;
 
   @override

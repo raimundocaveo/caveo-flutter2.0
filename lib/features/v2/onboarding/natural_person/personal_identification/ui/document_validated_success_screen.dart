@@ -38,7 +38,7 @@ class DocumentValidatedSuccessScreen extends StatelessWidget {
             child: DocumentValidatedViewerWidget(
               front: context.read<DocumentValidatedViewModel>().frontBase64,
               back: context.read<DocumentValidatedViewModel>().backBase64,
-              title: 'Documento validado com sucesso',
+              title: 'Documento validado',
               description:
                   'Seu documento foi validado com sucesso. Você pode continuar o processo de abertura de conta.',
             ),

@@ -41,7 +41,7 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
   AsyncResult<File> _handleAccessFile() async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
-      allowedExtensions: ['jpg', 'jpeg', 'png', 'pdf'],
+      allowedExtensions: ['pdf'],
     );
 
     if (result == null) {

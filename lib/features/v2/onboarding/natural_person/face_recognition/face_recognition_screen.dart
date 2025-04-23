@@ -53,35 +53,40 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<FaceRecognitionViewModel>();
 
-    return FaceRecognitionScaffoldWidget(
-      title: Text(
-        'Vamos fazer o reconhecimento facial\npara confirmar sua identidade',
-        style: Tokens.typography.heading01Bold,
-      ),
-      body: const Flex(
-        direction: Axis.vertical,
-        children: [
-          FaceRecognitionInfo(),
-          SizedBox(height: 24),
-          FaceRecognitionStepsWidget()
-        ],
-      ),
-      bottomNavigation: SafeArea(
-        minimum: const EdgeInsets.only(right: 16, left: 16, bottom: 14),
-        child: ListenableBuilder(
-          listenable: viewModel.faceRecognitionCommand,
-          builder: (_, __) {
-            return SizedBox(
-              width: double.infinity,
-              child: OnboardingButtonWidget(
-                isLoading: viewModel.faceRecognitionCommand.isRunning,
-                onPressed: () {
-                  viewModel.faceRecognitionCommand.execute();
-                },
-                text: 'Continuar',
-              ),
-            );
-          },
+    return PopScope(
+      onPopInvoked: (_) {
+        Navigator.canPop(context);
+      },
+      child: FaceRecognitionScaffoldWidget(
+        title: Text(
+          'Vamos fazer o reconhecimento facial\npara confirmar sua identidade',
+          style: Tokens.typography.heading01Bold,
+        ),
+        body: const Flex(
+          direction: Axis.vertical,
+          children: [
+            FaceRecognitionInfo(),
+            SizedBox(height: 24),
+            FaceRecognitionStepsWidget()
+          ],
+        ),
+        bottomNavigation: SafeArea(
+          minimum: const EdgeInsets.only(right: 16, left: 16, bottom: 14),
+          child: ListenableBuilder(
+            listenable: viewModel.faceRecognitionCommand,
+            builder: (_, __) {
+              return SizedBox(
+                width: double.infinity,
+                child: OnboardingButtonWidget(
+                  isLoading: viewModel.faceRecognitionCommand.isRunning,
+                  onPressed: () {
+                    viewModel.faceRecognitionCommand.execute();
+                  },
+                  text: 'Continuar',
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
