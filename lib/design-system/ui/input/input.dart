@@ -14,6 +14,7 @@ class InputWidget extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final String? Function(String?)? validator;
   final String? hintText;
+  final InputBorder? border;
 
   const InputWidget({
     super.key,
@@ -28,6 +29,7 @@ class InputWidget extends StatefulWidget {
     this.onChanged,
     this.validator,
     this.hintText,
+    this.border = const UnderlineInputBorder(),
   });
 
   @override
@@ -63,73 +65,6 @@ class _InputWidgetState extends State<InputWidget> {
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        TextFormField(
-          controller: _controller,
-          focusNode: _focusNode,
-          enabled: !widget.disabled,
-          onChanged: widget.onChanged,
-          validator: widget.validator,
-          style: theme.textTheme.bodyLarge?.copyWith(
-            color: widget.disabled
-                ? theme.disabledColor
-                : theme.textTheme.bodyLarge?.color,
-          ),
-          decoration: InputDecoration(
-            labelText: widget.label,
-            hintText: widget.hintText,
-            helperText: widget.helperText,
-            errorText: _getErrorText(),
-            prefixIcon: _getPrefixIcon(),
-            suffixIcon: _getSuffixIcon(),
-            border: UnderlineInputBorder(
-              borderSide: BorderSide(
-                color: _getBorderColor(),
-              ),
-            ),
-            enabledBorder: UnderlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(
-                color: _getBorderColor(),
-              ),
-            ),
-            focusedBorder: UnderlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(
-                color: Tokens.colors.brand.s700,
-                width: 2,
-              ),
-            ),
-            errorBorder: UnderlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(
-                color: Tokens.colors.error.s500,
-              ),
-            ),
-            focusedErrorBorder: UnderlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(
-                color: Tokens.colors.error.s500,
-                width: 2,
-              ),
-            ),
-            // filled: true,
-            // fillColor: widget.disabled
-            //     ? theme.disabledColor.withOpacity(0.1)
-            //     : Colors.transparent,
-          ),
-        ),
-      ],
-    );
-  }
-
   String? _getErrorText() =>
       widget.error ? (widget.errorText ?? 'Error') : null;
 
@@ -162,5 +97,77 @@ class _InputWidgetState extends State<InputWidget> {
     if (widget.disabled) return Tokens.colors.neutral.s200;
 
     return Tokens.colors.neutral.s300;
+  }
+
+  InputBorder _getBorder() {
+    if (widget.border is UnderlineInputBorder) {
+      return UnderlineInputBorder(
+        borderRadius: const BorderRadius.all(
+          Radius.circular(8),
+        ),
+        borderSide: BorderSide(
+          color: _getBorderColor(),
+        ),
+      );
+    }
+    return OutlineInputBorder(
+      borderRadius: const BorderRadius.all(
+        Radius.circular(8),
+      ),
+      borderSide: BorderSide(
+        color: _getBorderColor(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        TextFormField(
+          controller: _controller,
+          focusNode: _focusNode,
+          enabled: !widget.disabled,
+          onChanged: widget.onChanged,
+          validator: widget.validator,
+          decoration: InputDecoration(
+            labelText: widget.label,
+            hintText: widget.hintText,
+            helperText: widget.helperText,
+            errorText: _getErrorText(),
+            prefixIcon: _getPrefixIcon(),
+            suffixIcon: _getSuffixIcon(),
+            border: UnderlineInputBorder(
+              borderRadius: const BorderRadius.all(
+                Radius.circular(8),
+              ),
+              borderSide: BorderSide(
+                color: _getBorderColor(),
+              ),
+            ),
+            enabledBorder: _getBorder(),
+            focusedBorder: _getBorder().copyWith(
+              borderSide: BorderSide(
+                color: Tokens.colors.brand.s700,
+                width: 2,
+              ),
+            ),
+            errorBorder: _getBorder().copyWith(
+              borderSide: BorderSide(
+                color: Tokens.colors.error.s500,
+              ),
+            ),
+            focusedErrorBorder: _getBorder().copyWith(
+              borderSide: BorderSide(
+                color: Tokens.colors.error.s500,
+                width: 2,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
