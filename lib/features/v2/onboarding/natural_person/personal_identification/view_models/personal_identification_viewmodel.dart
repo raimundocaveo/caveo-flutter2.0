@@ -29,12 +29,12 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
     _personalIdentificationModel.documentType = _personalIdentificationModel
         .copyWith(documentType: documentType)
         .documentType;
+
     notifyListeners();
   }
 
   bool get isDrivingLicense =>
       _personalIdentificationModel.documentType == DocumentType.drivingLicense;
-
   bool get isIdCard =>
       _personalIdentificationModel.documentType == DocumentType.idCard;
 

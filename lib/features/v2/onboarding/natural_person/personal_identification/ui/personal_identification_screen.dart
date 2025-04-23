@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../ui/onboarding_button_widget.dart';
+import '../../../../../../design-system/ui/button.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'personal_document_scaffold_widget.dart';
 import 'personal_document_verification_widget.dart';
@@ -72,15 +72,15 @@ class _PersonalIdentificationScreenState
         children: [
           PersonalDocumentVerificationWidget(),
           SizedBox(height: 24),
-          InkWell(
-            child: Text('Não possuo nacionalidade brasileira',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  height: 1.4,
-                  fontSize: 14,
-                  color: Color(0xFF1D4ED8),
-                )),
-          )
+          // InkWell(
+          //   child: Text('Não possuo nacionalidade brasileira',
+          //       style: TextStyle(
+          //         fontWeight: FontWeight.w600,
+          //         height: 1.4,
+          //         fontSize: 14,
+          //         color: Color(0xFF1D4ED8),
+          //       )),
+          // )
         ],
       ),
       bottomNavigation: _BottomNavigation(),
@@ -93,8 +93,7 @@ class _BottomNavigation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final viewModel =
-        Provider.of<PersonalIdentificationViewModel>(context, listen: false);
+    final viewModel = context.watch<PersonalIdentificationViewModel>();
     return SafeArea(
       minimum: const EdgeInsets.only(right: 16, left: 16, bottom: 14),
       child: Column(
@@ -105,7 +104,7 @@ class _BottomNavigation extends StatelessWidget {
             child: ListenableBuilder(
                 listenable: viewModel.kycCommand,
                 builder: (context, snapshot) {
-                  return OnboardingButtonWidget(
+                  return ButtonWidget(
                     isLoading: viewModel.kycCommand.isRunning,
                     onPressed: () {
                       viewModel.kycCommand.execute();
@@ -115,22 +114,24 @@ class _BottomNavigation extends StatelessWidget {
                 }),
           ),
           const SizedBox(height: 8),
-          ListenableBuilder(
-            listenable: viewModel.selectFileCommand,
-            builder: (_, __) {
-              return SizedBox(
-                width: double.infinity,
-                child: OnboardingButtonWidget(
-                  isLoading: viewModel.selectFileCommand.isRunning,
-                  variant: ButtonVariant.secondary,
-                  onPressed: () {
-                    viewModel.selectFileCommand.execute();
+          viewModel.isDrivingLicense
+              ? const SizedBox.shrink()
+              : ListenableBuilder(
+                  listenable: viewModel.selectFileCommand,
+                  builder: (_, __) {
+                    return SizedBox(
+                      width: double.infinity,
+                      child: ButtonWidget(
+                        isLoading: viewModel.selectFileCommand.isRunning,
+                        variant: ButtonVariant.secondary,
+                        onPressed: () {
+                          viewModel.selectFileCommand.execute();
+                        },
+                        text: 'Selecionar arquivo',
+                      ),
+                    );
                   },
-                  text: 'Selecionar arquivo',
-                ),
-              );
-            },
-          ),
+                )
         ],
       ),
     );
