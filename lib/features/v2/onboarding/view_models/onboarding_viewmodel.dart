@@ -3,21 +3,33 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../data/models/onboarding_model.dart';
 import '../data/repositories/onboarding_repository.dart';
 
-class OnboardingViewModel {
-  final OnboardingRepository _onboardingRepository;
+class OnboardingViewModel extends ChangeNotifier {
+  final OnboardingRepository onboardingRepository;
+
+  OnboardingModel onboardingModel;
 
   late final loadCommand = Command0(_handleLoad);
   late final sendDocumentsCommand = Command0(_handleSendDocuments);
 
-  OnboardingViewModel(this._onboardingRepository);
+  OnboardingViewModel({
+    required this.onboardingRepository,
+    required this.onboardingModel,
+  });
 
   AsyncResult<Unit> _handleLoad() async {
     try {
-      final response = await _onboardingRepository.getCurrentOpeningStep();
+      final response = await onboardingRepository.getCurrentOpeningStep();
 
-      debugPrint('current step: ${response.getOrNull()}');
+      final currentStep = response.getOrThrow().step;
+
+      onboardingModel = onboardingModel.copyWith(
+        currentStep: currentStep,
+      );
+
+      notifyListeners();
 
       return const Success(unit);
     } on DioException catch (e) {

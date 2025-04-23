@@ -13,6 +13,7 @@ import '../view_models/onboarding_viewmodel.dart';
 import 'onboarding_header_widget.dart';
 import 'onboarding_help_button.dart';
 import 'onboarding_profile_button.dart';
+import 'onboarding_timeline_widget.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -111,6 +112,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                       ),
                       SizedBox(height: Tokens.spacing.s24),
+                      OnboardingTimelineWidget(
+                        currentStep: viewModel.onboardingModel.currentStep,
+                      ),
                     ],
                   ),
                 ),

@@ -2,6 +2,8 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
 import '../../../../shared/services/v2/async_http_client.dart';
+import '../data/models/onboarding_enums.dart';
+import '../data/models/onboarding_model.dart';
 import '../data/repositories/onboarding_repository.dart';
 import '../data/repositories/onboarding_repository_impl.dart';
 import '../services/onboarding_service.dart';
@@ -26,9 +28,15 @@ class OnboardingProviders {
           onboardingService: context.read<OnboardingService>(),
         ),
       ),
-      Provider<OnboardingViewModel>(
+      Provider<OnboardingModel>(
+        create: (context) => const OnboardingModel(
+          currentStep: OpeningStep.companyDocumentsCollecting,
+        ),
+      ),
+      ChangeNotifierProvider<OnboardingViewModel>(
         create: (context) => OnboardingViewModel(
-          context.read<OnboardingRepository>(),
+          onboardingRepository: context.read<OnboardingRepository>(),
+          onboardingModel: context.read<OnboardingModel>(),
         ),
       ),
     ];

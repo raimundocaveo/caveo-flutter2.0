@@ -15,7 +15,8 @@ class Constants {
   static const String emailKeyStorage = 'email_storage';
   static const String passwordKeyStorage = 'password_storage';
   static const String activeBankingAccountStorage = 'active_banking_account';
-  static const String isFirstTimeSeeingOnboardingBankingStorage = 'is_first_time_seeing_onboarding_banking';
+  static const String isFirstTimeSeeingOnboardingBankingStorage =
+      'is_first_time_seeing_onboarding_banking';
 
   static const String plusSignalLabel = '+';
   static const String smallerSignalLabel = '-';
@@ -224,6 +225,8 @@ class Constants {
   static const String icTransfer = '$_svgImagesPath/ic_transfer.svg';
   static const String icReceipt = '$_svgImagesPath/ic_receipt.svg';
   static const String icChevronRight = '$_svgImagesPath/ic_chevron_right.svg';
+  static const String icActiveIndicator =
+      '$_svgImagesPath/ic_active_indicator.svg';
 
   static const String icServiceOthers = '$_svgImagesPath/ic_others.svg';
   static const String icServiceParticular = '$_svgImagesPath/ic_particular.svg';
