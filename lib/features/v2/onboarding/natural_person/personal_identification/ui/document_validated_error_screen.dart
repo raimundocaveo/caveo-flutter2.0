@@ -6,11 +6,31 @@ import '../../../ui/onboarding_header_widget.dart';
 import '../view_models/document_validated_viewmodel.dart';
 import 'document_validated_viewer_widget.dart';
 
-class DocumentValidatedErrorScreen extends StatelessWidget {
+class DocumentValidatedErrorScreen extends StatefulWidget {
   const DocumentValidatedErrorScreen({super.key});
 
   @override
+  State<DocumentValidatedErrorScreen> createState() =>
+      _DocumentValidatedErrorScreenState();
+}
+
+class _DocumentValidatedErrorScreenState
+    extends State<DocumentValidatedErrorScreen> {
+  late final DocumentValidatedViewModel _documentValidatedViewModel;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _documentValidatedViewModel =
+        Provider.of<DocumentValidatedViewModel>(context, listen: false);
+    _documentValidatedViewModel.getDocumentCommand.execute();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final documentValidatedViewModel =
+        context.watch<DocumentValidatedViewModel>();
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: OnboardingHeaderWidget(
@@ -24,19 +44,28 @@ class DocumentValidatedErrorScreen extends StatelessWidget {
         onPopInvoked: (didPop) => Navigator.of(context).pushReplacementNamed(
           '/onboarding/personal_document',
         ),
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
-            child: DocumentValidatedViewerWidget(
-              isSuccess: false,
-              front: context.read<DocumentValidatedViewModel>().frontImage,
-              back: context.read<DocumentValidatedViewModel>().backImage,
-              title: 'Erro no documento',
-              description:
-                  'Seu documento foi validado com sucesso. Você pode continuar o processo de abertura de conta.',
-            ),
-          ),
-        ),
+        child: ListenableBuilder(
+            listenable: documentValidatedViewModel.getDocumentCommand,
+            builder: (context, snapshot) {
+              if (documentValidatedViewModel.getDocumentCommand.isRunning) {
+                return const Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+              return SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
+                  child: DocumentValidatedViewerWidget(
+                    isSuccess: false,
+                    front: documentValidatedViewModel.frontImage,
+                    back: documentValidatedViewModel.backImage,
+                    title: 'Erro no documento',
+                    description:
+                        'Seu documento foi validado com sucesso. Você pode continuar o processo de abertura de conta.',
+                  ),
+                ),
+              );
+            }),
       ),
       bottomNavigationBar: SafeArea(
         minimum: EdgeInsets.only(
