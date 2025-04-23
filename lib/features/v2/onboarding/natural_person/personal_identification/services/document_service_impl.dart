@@ -17,7 +17,7 @@ class DocumentServiceImpl implements DocumentService {
   }
 
   @override
-  AsyncResult<DocumentResponse> getDocumentData(int userId) {
+  AsyncResult<DocumentResponse> getDocumentData(String documentNumber) {
     throw UnimplementedError();
   }
 }

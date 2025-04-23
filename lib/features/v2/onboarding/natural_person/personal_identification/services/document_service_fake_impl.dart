@@ -20,7 +20,7 @@ class DocumentServiceFakeImpl implements DocumentService {
   }
 
   @override
-  AsyncResult<DocumentResponse> getDocumentData(int userId) async {
+  AsyncResult<DocumentResponse> getDocumentData(String documentNumber) async {
     await Future.delayed(const Duration(seconds: 3));
 
     return Success(

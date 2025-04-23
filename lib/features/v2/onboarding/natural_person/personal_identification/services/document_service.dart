@@ -6,5 +6,5 @@ import '../domain/document_response.dart';
 
 abstract interface class DocumentService {
   AsyncResult<String> validateDocument(File file);
-  AsyncResult<DocumentResponse> getDocumentData(int userId);
+  AsyncResult<DocumentResponse> getDocumentData(String documentNumber);
 }

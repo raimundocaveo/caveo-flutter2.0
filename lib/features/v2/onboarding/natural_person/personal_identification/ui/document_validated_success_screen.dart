@@ -66,8 +66,8 @@ class _DocumentValidatedSuccessScreenState
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
                   child: DocumentValidatedViewerWidget(
-                    front: documentValidatedViewModel.backImage,
-                    back: documentValidatedViewModel.frontImage,
+                    front: documentValidatedViewModel.frontImage,
+                    back: documentValidatedViewModel.backImage,
                     title: 'Documento validado',
                     description:
                         'Seu documento foi validado com sucesso. Você pode continuar o processo de abertura de conta.',
