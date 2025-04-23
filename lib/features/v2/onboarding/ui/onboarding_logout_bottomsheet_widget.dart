@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
-import 'onboarding_button_widget.dart';
+import '../../../../design-system/ui/button.dart';
 
 class OnboardingLogoutBottomsheetWidget extends StatelessWidget {
   const OnboardingLogoutBottomsheetWidget({
@@ -60,8 +60,7 @@ class OnboardingLogoutBottomsheetWidget extends StatelessWidget {
                   const SizedBox(height: 24),
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
-                    child: OnboardingButtonWidget(
-                        // isFill: false,
+                    child: ButtonWidget(
                         variant: ButtonVariant.secondary,
                         text: 'Sair da conta',
                         onPressed: () {}),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'personal_document_scaffold_widget.dart';
@@ -51,39 +52,27 @@ class _PersonalIdentificationScreenState
 
   @override
   Widget build(BuildContext context) {
-    return const PersonalDocumentScaffoldWidget(
+    return PersonalDocumentScaffoldWidget(
       title: Text(
         'Envie uma foto do seu RG ou CNH para podermos confirmar sua identidade',
-        style: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
+        style: Tokens.typography.heading01Bold.copyWith(
           height: 1.2,
           letterSpacing: -0.6,
         ),
       ),
       description: Text(
         'Selecione qual documento deseja utilizar:',
-        style: TextStyle(
-            color: Color(0xFF6B7280),
-            fontSize: 14,
-            fontWeight: FontWeight.w400),
+        style: Tokens.typography.paragraph01Regular.copyWith(
+          color: Tokens.colors.neutral.s500,
+        ),
       ),
-      body: Column(
+      body: const Column(
         children: [
           PersonalDocumentVerificationWidget(),
           SizedBox(height: 24),
-          // InkWell(
-          //   child: Text('Não possuo nacionalidade brasileira',
-          //       style: TextStyle(
-          //         fontWeight: FontWeight.w600,
-          //         height: 1.4,
-          //         fontSize: 14,
-          //         color: Color(0xFF1D4ED8),
-          //       )),
-          // )
         ],
       ),
-      bottomNavigation: _BottomNavigation(),
+      bottomNavigation: const _BottomNavigation(),
     );
   }
 }

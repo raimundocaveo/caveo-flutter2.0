@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../../../design-system/tokens.dart';
+import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
-import '../../../ui/onboarding_button_widget.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../view_models/person_resume.viewmodel.dart';
 import 'person_resume_box_widget.dart';
@@ -98,7 +97,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
             bottom: Tokens
                 .spacing.s24, // Ajuste para garantir o espaçamento correto
           ),
-          child: OnboardingButtonWidget(
+          child: ButtonWidget(
             text: 'Continuar',
             variant: ButtonVariant.success,
             onPressed: () => {},

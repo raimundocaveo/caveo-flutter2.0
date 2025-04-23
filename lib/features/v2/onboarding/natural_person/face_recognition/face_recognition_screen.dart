@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../design-system/tokens.dart';
-import '../../ui/onboarding_button_widget.dart';
+import '../../../../../design-system/ui/button.dart';
 import 'face_recognition_scaffold.dart';
 import 'face_recognition_steps_widget.dart';
 import 'view_model/face_recognition.viewmodel.dart';
@@ -32,11 +32,6 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         '/onboarding/personal_document/resume',
       );
     }
-
-    // if (viewModel.faceRecognitionCommand.isFailure) {
-    //   Navigator.pushReplacementNamed(
-    //       context, '/onboarding/personal_document/face_recognition/error');
-    // }
   }
 
   @override
@@ -73,7 +68,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             builder: (_, __) {
               return SizedBox(
                 width: double.infinity,
-                child: OnboardingButtonWidget(
+                child: ButtonWidget(
                   isLoading: viewModel.faceRecognitionCommand.isRunning,
                   onPressed: () {
                     viewModel.faceRecognitionCommand.execute();

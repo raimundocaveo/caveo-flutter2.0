@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../../design-system/tokens.dart';
+
 class PersonalDocumentVerificationStepWidget extends StatelessWidget {
   const PersonalDocumentVerificationStepWidget(
       {super.key, required this.iconPath, required this.title});
@@ -23,11 +25,8 @@ class PersonalDocumentVerificationStepWidget extends StatelessWidget {
         child: Text(
           softWrap: true,
           title,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w400,
-            height: 1.5,
-            color: Color(0xFF111827),
+          style: Tokens.typography.paragraph01Regular.copyWith(
+            color: Tokens.colors.neutral.s900,
           ),
         ),
       )
