@@ -29,6 +29,7 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
     super.initState();
     viewModel = Provider.of<ReviewCompanyDataViewModel>(context, listen: false);
     viewModel.loadCommand.addListener(_listenable);
+    viewModel.onConfirmCommand.addListener(_listenable);
     viewModel.loadCommand.execute();
   }
 
@@ -41,6 +42,14 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
         onTapCancelButton: () {
           Navigator.pop(context);
         },
+      );
+    }
+
+    if (viewModel.onConfirmCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Erro ao enviar os dados',
+        iconPath: Constants.icRedClosePath,
+        message: 'Por favor, tente novamente mais tarde.',
       );
     }
   }
@@ -210,11 +219,18 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
             top: Tokens.spacing.s16,
             bottom: Tokens.spacing.s24,
           ),
-          child: ButtonWidget(
-            text: 'Confirmar dados e enviar',
-            variant: ButtonVariant.success,
-            onPressed: () => {},
-            isDisabled: !viewModel.reviewCompanyModel.hasConfirmedTerms,
+          child: ListenableBuilder(
+            listenable: viewModel.onConfirmCommand,
+            builder: (context, child) {
+              return ButtonWidget(
+                text: 'Confirmar dados e enviar',
+                variant: ButtonVariant.success,
+                onPressed: viewModel.onConfirmCommand.execute,
+                isLoading: viewModel.onConfirmCommand.isRunning,
+                isDisabled: !viewModel.reviewCompanyModel.hasConfirmedTerms ||
+                    viewModel.onConfirmCommand.isRunning,
+              );
+            },
           ),
         ),
       ),

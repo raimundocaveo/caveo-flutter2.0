@@ -7,6 +7,7 @@ import '../data/models/review_company_model.dart';
 
 class ReviewCompanyDataViewModel extends ChangeNotifier {
   late final loadCommand = Command0(_loadCommand);
+  late final onConfirmCommand = Command0(_onConfirmCommand);
 
   final OnboardingRepository _onboardingRepository;
 
@@ -48,5 +49,11 @@ class ReviewCompanyDataViewModel extends ChangeNotifier {
     );
 
     notifyListeners();
+  }
+
+  AsyncResult<Unit> _onConfirmCommand() async {
+    await Future.delayed(const Duration(seconds: 3));
+
+    return const Success(unit);
   }
 }
