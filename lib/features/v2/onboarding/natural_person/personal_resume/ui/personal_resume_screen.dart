@@ -5,9 +5,10 @@ import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../view_models/person_resume.viewmodel.dart';
-import 'person_resume_box_widget.dart';
-import 'person_resume_title_widget.dart';
-import 'personal_data_list_widget.dart';
+import 'personal_complementary_data.dart';
+import 'personal_personal_documents_widget.dart';
+import 'personal_professional_situation.dart';
+import 'personal_resume_title_widget.dart';
 
 class PersonResumeScreen extends StatefulWidget {
   const PersonResumeScreen({super.key});
@@ -68,8 +69,8 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 16.0),
                           child: Column(children: [
                             const PersonalDocuments(),
-                            const ComplementaryData(),
-                            const ProfessionalSituation(),
+                            const PersonalComplementaryData(),
+                            const PersonalProfessionalSituation(),
                             SizedBox(
                               height: Tokens.spacing.s24,
                             ),
@@ -103,102 +104,6 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class ProfessionalSituation extends StatelessWidget {
-  const ProfessionalSituation({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return PersonResumeBoxWidget(
-      title: 'Situação Profissional',
-      data: [
-        PersonalDataListWidget(
-          subtitle: 'Cargo público',
-          data: 'Não sou servidor público concursado',
-          onTap: () {},
-        ),
-        SizedBox(height: Tokens.spacing.s16),
-        PersonalDataListWidget(
-          subtitle: 'MEI (Microempreendedor Individual)',
-          data: 'Não possuo MEI ativo',
-          onTap: () {},
-        ),
-        SizedBox(height: Tokens.spacing.s16),
-        PersonalDataListWidget(
-          subtitle: 'Sociedade empresarial',
-          data: 'Não sou sócio em outras empresas',
-          onTap: () {},
-        )
-      ],
-    );
-  }
-}
-
-class ComplementaryData extends StatelessWidget {
-  const ComplementaryData({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return PersonResumeBoxWidget(
-      title: 'Dados complementares',
-      data: [
-        PersonalDataListWidget(
-          subtitle: 'Data de nascimento',
-          data: '29/10/1990',
-          onTap: () {},
-        ),
-        SizedBox(height: Tokens.spacing.s16),
-        PersonalDataListWidget(
-          subtitle: 'Estado civil',
-          data: 'Solteiro(a)',
-          onTap: () {},
-        ),
-        SizedBox(height: Tokens.spacing.s16),
-        PersonalDataListWidget(
-          subtitle: 'Local de nascimento',
-          data: 'São Paulo, SP',
-          onTap: () {},
-        ),
-        SizedBox(height: Tokens.spacing.s16),
-        PersonalDataListWidget(
-          subtitle: 'Nome da mãe',
-          data: 'Maria Lourdes da Silva',
-          onTap: () {},
-        ),
-      ],
-    );
-  }
-}
-
-class PersonalDocuments extends StatelessWidget {
-  const PersonalDocuments({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return PersonResumeBoxWidget(
-      title: 'Documentos pessoais',
-      data: [
-        PersonalDataListWidget(
-          subtitle: 'RG',
-          data: '98.765.432-1',
-          onTap: () {},
-        ),
-        SizedBox(height: Tokens.spacing.s16),
-        PersonalDataListWidget(
-          subtitle: 'CPF',
-          data: '987.654.321-00',
-          onTap: () {},
-        )
-      ],
     );
   }
 }

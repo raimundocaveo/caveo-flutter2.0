@@ -39,7 +39,7 @@ import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_screen.dart';
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_validation_error.dart';
-import '../../features/v2/onboarding/natural_person/person_resume/ui/person_resume_screen.dart';
+import '../../features/v2/onboarding/natural_person/personal_resume/ui/personal_resume_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_error_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_success_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/personal_document_validating_screen.dart';

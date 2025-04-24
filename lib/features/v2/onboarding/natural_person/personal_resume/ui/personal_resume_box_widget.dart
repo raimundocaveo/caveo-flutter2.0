@@ -33,36 +33,8 @@ class _PersonResumeBoxWidgetState extends State<PersonResumeBoxWidget> {
         SizedBox(
           height: Tokens.spacing.s12,
         ),
-        PersonalDataSection(
-          data: widget.data,
-        ),
+        ...widget.data
       ],
-    );
-  }
-}
-
-class PersonalDataSection extends StatelessWidget {
-  final List<Widget> data;
-
-  const PersonalDataSection({
-    super.key,
-    required this.data,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(Tokens.spacing.s16),
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: Tokens.colors.neutral.s300,
-        ),
-        borderRadius: BorderRadius.circular(Tokens.spacing.s16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: data,
-      ),
     );
   }
 }
