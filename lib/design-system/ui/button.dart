@@ -114,10 +114,8 @@ class ButtonWidget extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          AnimatedOpacity(
-            opacity: isLoading ? 0 : 1,
-            duration: const Duration(milliseconds: 200),
-            child: Text(
+          if (!isLoading)
+            Text(
               text,
               style: TextStyle(
                 color: buttonStyle.textColor,
@@ -125,11 +123,8 @@ class ButtonWidget extends StatelessWidget {
                 fontSize: 14,
               ),
             ),
-          ),
-          AnimatedOpacity(
-            opacity: isLoading ? 1 : 0,
-            duration: const Duration(milliseconds: 200),
-            child: SizedBox(
+          if (isLoading)
+            SizedBox(
               width: 20,
               height: 20,
               child: CircularProgressIndicator(
@@ -138,7 +133,6 @@ class ButtonWidget extends StatelessWidget {
                     AlwaysStoppedAnimation<Color>(buttonStyle.textColor),
               ),
             ),
-          ),
         ],
       ),
     );
