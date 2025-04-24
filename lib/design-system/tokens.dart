@@ -169,6 +169,13 @@ class BaseTypography {
     letterSpacing: 0,
   );
 
+  final heading02Regular = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w400,
+    fontSize: 16,
+    letterSpacing: 0,
+  );
+
   final heading01Medium = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w500,

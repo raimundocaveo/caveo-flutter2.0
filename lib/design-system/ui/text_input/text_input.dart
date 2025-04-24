@@ -69,21 +69,23 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       widget.error ? (widget.errorText ?? 'Error') : null;
 
   Icon? _getSuffixIcon() {
-    return widget.rightIcon != null
-        ? Icon(
-            widget.rightIcon,
-            color: _getIconColor(),
-          )
-        : null;
+    if (widget.rightIcon == null) return null;
+
+    return Icon(
+      size: 24,
+      widget.rightIcon,
+      color: _getIconColor(),
+    );
   }
 
   Icon? _getPrefixIcon() {
-    return widget.leftIcon != null
-        ? Icon(
-            widget.leftIcon,
-            color: _getIconColor(),
-          )
-        : null;
+    if (widget.leftIcon == null) return null;
+
+    return Icon(
+      size: 24,
+      widget.leftIcon,
+      color: _getIconColor(),
+    );
   }
 
   Color _getBorderColor() {
@@ -94,25 +96,22 @@ class _TextInputWidgetState extends State<TextInputWidget> {
   }
 
   Color _getIconColor() {
-    if (widget.disabled) return Tokens.colors.neutral.s200;
+    if (widget.disabled) return Tokens.colors.neutral.s400.withOpacity(0.3);
 
-    return Tokens.colors.neutral.s300;
+    return Tokens.colors.neutral.s400;
   }
 
   InputBorder _getBorder() {
     if (widget.border is UnderlineInputBorder) {
       return UnderlineInputBorder(
-        borderRadius: const BorderRadius.all(
-          Radius.circular(8),
-        ),
         borderSide: BorderSide(
           color: _getBorderColor(),
         ),
       );
     }
     return OutlineInputBorder(
-      borderRadius: const BorderRadius.all(
-        Radius.circular(8),
+      borderRadius: BorderRadius.all(
+        Radius.circular(Tokens.spacing.s8),
       ),
       borderSide: BorderSide(
         color: _getBorderColor(),
@@ -133,38 +132,41 @@ class _TextInputWidgetState extends State<TextInputWidget> {
           onChanged: widget.onChanged,
           validator: widget.validator,
           decoration: InputDecoration(
+            contentPadding: EdgeInsets.symmetric(
+              vertical: Tokens.spacing.s16,
+            ),
+            hintStyle: Tokens.typography.heading02Regular.copyWith(
+              color: Tokens.colors.neutral.s900.withOpacity(
+                widget.disabled ? 0.3 : 1,
+              ),
+            ),
+            prefixStyle: TextStyle(
+              color: _getIconColor(),
+            ),
+            suffixStyle: TextStyle(
+              color: _getIconColor(),
+            ),
+            prefixIconConstraints: const BoxConstraints(),
+            suffixIconConstraints: const BoxConstraints(),
             labelText: widget.label,
             hintText: widget.hintText,
             helperText: widget.helperText,
             errorText: _getErrorText(),
-            prefixIcon: _getPrefixIcon(),
-            suffixIcon: _getSuffixIcon(),
-            border: UnderlineInputBorder(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(8),
+            prefixIcon: Padding(
+              padding: EdgeInsets.only(
+                right: Tokens.spacing.s8,
               ),
-              borderSide: BorderSide(
-                color: _getBorderColor(),
-              ),
+              child: _getPrefixIcon(),
             ),
+            suffixIcon: Padding(
+              padding: EdgeInsets.only(left: Tokens.spacing.s8),
+              child: _getSuffixIcon(),
+            ),
+            border: _getBorder(),
             enabledBorder: _getBorder(),
-            focusedBorder: _getBorder().copyWith(
-              borderSide: BorderSide(
-                color: Tokens.colors.brand.s700,
-                width: 2,
-              ),
-            ),
-            errorBorder: _getBorder().copyWith(
-              borderSide: BorderSide(
-                color: Tokens.colors.error.s500,
-              ),
-            ),
-            focusedErrorBorder: _getBorder().copyWith(
-              borderSide: BorderSide(
-                color: Tokens.colors.error.s500,
-                width: 2,
-              ),
-            ),
+            focusedBorder: _getBorder(),
+            errorBorder: _getBorder(),
+            focusedErrorBorder: _getBorder(),
           ),
         ),
       ],
