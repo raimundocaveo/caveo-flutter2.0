@@ -15,6 +15,7 @@ class TextInputWidget extends StatefulWidget {
   final String? Function(String?)? validator;
   final String? hintText;
   final InputBorder? border;
+  final bool loading;
 
   const TextInputWidget({
     super.key,
@@ -24,6 +25,7 @@ class TextInputWidget extends StatefulWidget {
     this.rightIcon,
     this.disabled = false,
     this.error = false,
+    this.loading = false,
     this.errorText,
     this.controller,
     this.onChanged,
@@ -65,8 +67,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
     super.dispose();
   }
 
-  String? _getErrorText() =>
-      widget.error ? (widget.errorText ?? 'Error') : null;
+  String? _getErrorText() => widget.error ? (widget.errorText ?? 'Erro') : null;
 
   Icon? _getSuffixIcon() {
     if (widget.rightIcon == null) return null;
@@ -75,6 +76,19 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       size: 24,
       widget.rightIcon,
       color: _getIconColor(),
+    );
+  }
+
+  SizedBox? _getLoadingIcon() {
+    if (!widget.loading) return null;
+
+    return SizedBox(
+      height: 24,
+      width: 24,
+      child: CircularProgressIndicator(
+        strokeWidth: 2,
+        color: Tokens.colors.brand.s400,
+      ),
     );
   }
 
@@ -119,6 +133,37 @@ class _TextInputWidgetState extends State<TextInputWidget> {
     );
   }
 
+  Widget? _renderIcon(Icon? icon) {
+    if (widget.loading) return _getLoadingIcon();
+
+    if (icon == null) return null;
+    return icon;
+  }
+
+  Padding? _renderSuffixIcon() {
+    return widget.rightIcon != null
+        ? Padding(
+            padding: EdgeInsets.only(
+              left: Tokens.spacing.s8,
+            ),
+            child: _renderIcon(
+              _getSuffixIcon(),
+            ),
+          )
+        : null;
+  }
+
+  Padding? _renderPrefixIcon() {
+    return widget.leftIcon != null
+        ? Padding(
+            padding: EdgeInsets.only(
+              right: Tokens.spacing.s8,
+            ),
+            child: _getPrefixIcon(),
+          )
+        : null;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -140,6 +185,12 @@ class _TextInputWidgetState extends State<TextInputWidget> {
                 widget.disabled ? 0.3 : 1,
               ),
             ),
+            helperStyle: Tokens.typography.paragraph02Regular.copyWith(
+              color: Tokens.colors.neutral.s600,
+            ),
+            errorStyle: Tokens.typography.paragraph02Regular.copyWith(
+              color: Tokens.colors.error.s500,
+            ),
             prefixStyle: TextStyle(
               color: _getIconColor(),
             ),
@@ -152,16 +203,8 @@ class _TextInputWidgetState extends State<TextInputWidget> {
             hintText: widget.hintText,
             helperText: widget.helperText,
             errorText: _getErrorText(),
-            prefixIcon: Padding(
-              padding: EdgeInsets.only(
-                right: Tokens.spacing.s8,
-              ),
-              child: _getPrefixIcon(),
-            ),
-            suffixIcon: Padding(
-              padding: EdgeInsets.only(left: Tokens.spacing.s8),
-              child: _getSuffixIcon(),
-            ),
+            prefixIcon: _renderPrefixIcon(),
+            suffixIcon: _renderSuffixIcon(),
             border: _getBorder(),
             enabledBorder: _getBorder(),
             focusedBorder: _getBorder(),
