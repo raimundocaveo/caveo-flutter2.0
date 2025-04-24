@@ -73,7 +73,9 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
           },
           child: Container(
             constraints: const BoxConstraints(),
-            padding: const EdgeInsets.all(0),
+            padding: EdgeInsets.symmetric(
+              vertical: Tokens.spacing.s16,
+            ),
             decoration: BoxDecoration(
               border: Border.all(
                 color: _getBorderColor(),
