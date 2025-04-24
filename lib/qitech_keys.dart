@@ -6,7 +6,7 @@ import '../../.env.dart' as env;
 
 class QitechApiKeys {
   static String get deviceScanKey {
-    if(kDebugMode) {
+    if (kDebugMode) {
       return env.API_KEY_DEVICE_SCAN_STAGING;
     }
 
@@ -14,7 +14,7 @@ class QitechApiKeys {
   }
 
   static String get faceReconKey {
-    if(kDebugMode) {
+    if (kDebugMode) {
       return env.API_KEY_FACE_RECON_STAGING;
     }
 
@@ -22,17 +22,25 @@ class QitechApiKeys {
   }
 
   static String get faceReconKeyAccountAuthorization {
-    if(kDebugMode) {
+    if (kDebugMode) {
       return env.API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_STAGING;
     }
 
     return env.API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_PRODUCTION;
   }
+
+  static String get ocrKey {
+    if (kDebugMode) {
+      return env.API_KEY_OCR_STAGING;
+    }
+
+    return env.API_KEY_OCR_PRODUCTION;
+  }
 }
 
 class QiTechEnvironmentKeys {
   static device_scan.CaaSEnvironment get deviceScanEnvironment {
-    if(kDebugMode) {
+    if (kDebugMode) {
       return device_scan.CaaSEnvironment.sandbox;
     }
 
@@ -40,7 +48,7 @@ class QiTechEnvironmentKeys {
   }
 
   static kyc.CaaSEnvironment get faceReconEnvironment {
-    if(kDebugMode) {
+    if (kDebugMode) {
       return kyc.CaaSEnvironment.sandbox;
     }
 

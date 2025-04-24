@@ -8,6 +8,8 @@ class Tokens {
   static const borderRadius = BaseBorderRadius();
 
   static const typography = BaseTypography();
+
+  static const borderRadius = BaseBorderRadius();
 }
 
 class BaseColors {

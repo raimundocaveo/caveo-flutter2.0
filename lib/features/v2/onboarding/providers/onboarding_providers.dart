@@ -8,6 +8,7 @@ import '../data/repositories/onboarding_repository.dart';
 import '../data/repositories/onboarding_repository_impl.dart';
 import '../services/onboarding_service.dart';
 import '../services/onboarding_service_fake_impl.dart';
+import '../natural_person/providers/natural_person_providers.dart';
 import '../view_models/help_button_viewmodel.dart';
 import '../view_models/onboarding_viewmodel.dart';
 
@@ -39,6 +40,7 @@ class OnboardingProviders {
           onboardingModel: context.read<OnboardingModel>(),
         ),
       ),
+      ...NaturalPersonProviders().execute()
     ];
   }
 }
