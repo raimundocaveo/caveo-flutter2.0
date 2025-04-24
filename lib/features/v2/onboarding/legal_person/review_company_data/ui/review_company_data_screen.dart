@@ -3,9 +3,12 @@ import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
+import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
+import '../../../../../../support/utils/constants.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
+import '../data/models/review_company_model.dart';
 import '../view_models/review_company_data_viewmodel.dart';
 import 'review_company_select_city_widget.dart';
 
@@ -18,6 +21,35 @@ class ReviewCompanyDataScreen extends StatefulWidget {
 }
 
 class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
+  late ReviewCompanyDataViewModel viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = Provider.of<ReviewCompanyDataViewModel>(context, listen: false);
+    viewModel.loadCommand.addListener(_listenable);
+    viewModel.loadCommand.execute();
+  }
+
+  void _listenable() {
+    if (viewModel.loadCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Erro ao carregar os dados',
+        iconPath: Constants.icRedClosePath,
+        message: 'Por favor, tente novamente mais tarde.',
+        onTapCancelButton: () {
+          Navigator.pop(context);
+        },
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    viewModel.loadCommand.removeListener(_listenable);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<ReviewCompanyDataViewModel>();
@@ -106,7 +138,8 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                             InputInfoCard(
                               children: [
                                 ReviewCompanySelectCityWidget(
-                                  title: 'São Paulo, SP',
+                                  title: viewModel
+                                      .reviewCompanyModel.openingAddressState,
                                   onTap: () {},
                                 ),
                               ],
@@ -123,22 +156,22 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                               rows: [
                                 InputInfoRow(
                                   label: 'Nome da empresa',
-                                  value: 'MS Serviços Médicos',
+                                  value: viewModel
+                                      .reviewCompanyModel.enterpriseLegalName,
                                   onTap: () {},
                                   subText:
-                                      'Razão social: Mariana da Silva LTDA.',
+                                      '${viewModel.reviewCompanyModel.enterpriseLegalName} LTDA.',
                                 ),
-                                InputInfoRow(
-                                  label: 'Tipo de endereço',
-                                  value: 'Endereço Virtual Caveo',
-                                  onTap: () {},
-                                  tag: 'RÁTIS POR 1 ANO',
-                                  subText:
-                                      'R\$ 73,00/mês após período de 1 ano',
+                                _renderAddressTypeTag(
+                                  viewModel
+                                      .reviewCompanyModel.enterpriseAddressType,
                                 ),
                                 InputInfoRow(
                                   label: 'Sócios',
-                                  value: 'Não há outros sócios',
+                                  value: _renderPartnersTag(
+                                    viewModel
+                                        .reviewCompanyModel.hasOtherPartners,
+                                  ),
                                   onTap: () {},
                                 ),
                               ],
@@ -173,5 +206,34 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
         ),
       ),
     );
+  }
+
+  InputInfoRow _renderAddressTypeTag(
+      EnterpriseAddressType enterpriseAddressType) {
+    switch (enterpriseAddressType) {
+      case EnterpriseAddressType.virtualCaveo:
+        return InputInfoRow(
+          label: 'Tipo de endereço',
+          value: 'Endereço Virtual Caveo',
+          onTap: () {},
+          tag: 'GRÁTIS POR 1 ANO',
+          subText: 'R\$ 73,00/mês após período de 1 ano',
+        );
+      case EnterpriseAddressType.physical:
+        return InputInfoRow(
+          label: 'Tipo de endereço',
+          value: 'Endereço próprio',
+          onTap: () {},
+        );
+    }
+  }
+
+  String _renderPartnersTag(bool hasOtherPartners) {
+    switch (hasOtherPartners) {
+      case true:
+        return 'Um ou mais sócios';
+      case false:
+        return 'Não há outros sócios';
+    }
   }
 }
