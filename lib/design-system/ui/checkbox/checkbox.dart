@@ -42,8 +42,9 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
 
   Widget _buildCheckbox() {
     return Transform.scale(
-      scale: 20 / 18,
+      scale: 1,
       child: Checkbox(
+        visualDensity: VisualDensity.compact,
         value: widget.disabled ? false : widget.isChecked,
         onChanged: widget.disabled ? null : widget.onChanged,
         activeColor: Tokens.colors.success.s500,
@@ -71,7 +72,8 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
             widget.onChanged?.call(!widget.isChecked);
           },
           child: Container(
-            padding: const EdgeInsets.all(16),
+            constraints: const BoxConstraints(),
+            padding: const EdgeInsets.all(0),
             decoration: BoxDecoration(
               border: Border.all(
                 color: _getBorderColor(),
