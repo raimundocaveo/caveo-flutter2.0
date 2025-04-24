@@ -1,0 +1,27 @@
+import 'dart:io';
+import 'package:result_dart/result_dart.dart';
+import '../../services/document_service.dart';
+import 'personal_document_repository.dart';
+
+class PersonalDocumentRepositoryImpl implements PersonalDocumentRepository {
+  final DocumentService _documentService;
+
+  PersonalDocumentRepositoryImpl(this._documentService);
+
+  @override
+  AsyncResult<String> validateDocument(File file) async {
+    final response = await _documentService.validateDocument(file);
+
+    if (response.isError()) {
+      return Failure(Exception('Document validation failed'));
+    }
+
+    final documentNumber = response.getOrNull();
+
+    if (documentNumber == null) {
+      return Failure(Exception('Document number is null'));
+    }
+
+    return Success(documentNumber);
+  }
+}
