@@ -24,7 +24,13 @@ class PersonalDocumentScaffoldWidget extends StatelessWidget {
         bottomNavigationBar:
             bottomNavigation != null ? bottomNavigation! : const SizedBox(),
         appBar: AppBar(
-          leading: Icon(Icons.arrow_back, color: Tokens.colors.brand.s800),
+          leading: IconButton(
+            icon: Icon(
+              Icons.arrow_back,
+              color: Tokens.colors.brand.s800,
+            ),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
         ),
         body: SafeArea(
           minimum: const EdgeInsets.symmetric(horizontal: 16),

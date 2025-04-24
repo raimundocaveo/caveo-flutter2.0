@@ -6,7 +6,6 @@ import '../../../support/remote_config/remote_config_values.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../home/home_factory.dart';
-import '../../onboarding/onboarding_factory.dart';
 import '../../session/session_factory.dart';
 import 'splash_view.dart';
 
@@ -49,8 +48,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
     };
 
     widget.viewModel.onHasSession = () async {
-      await Navigator.pushReplacementNamed(
-          context, '/onboarding/personal_document');
+      await Navigator.pushReplacementNamed(context, '/onboarding');
 
       final bankAccountStatus =
           await GetBankAccountStatusUseCase(routes: BankingRoutes())
@@ -79,8 +77,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
     };
 
     widget.viewModel.onHasNotSession = () async {
-      await Navigator.pushReplacementNamed(
-          context, '/onboarding/personal_document');
+      await Navigator.pushReplacementNamed(context, '/onboarding');
       if (!mounted) {
         return;
       }
@@ -91,14 +88,15 @@ class _SplashViewControllerState extends State<SplashViewController> {
     widget.viewModel.goToOnboarding = () async {
       await Navigator.pushReplacementNamed(
         context,
-        '/onboarding/personal_document',
+        '/onboarding',
       );
       if (!mounted) {
         return;
       }
 
-      await Navigator.pushReplacementNamed(
-          context, OnboardingFactory.onboardingRoute);
+      await Navigator.pushReplacementNamed(context, '/onboarding');
+      // await Navigator.pushReplacementNamed(
+      //     context, OnboardingFactory.onboardingRoute);
     };
   }
 }

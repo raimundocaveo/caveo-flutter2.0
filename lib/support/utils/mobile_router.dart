@@ -72,7 +72,7 @@ class MobileRouter {
     SplashFactory.route: (_) => SplashFactory.splash(),
 
     //ONBOARDING
-    OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
+    // OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
 
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;
@@ -432,7 +432,7 @@ class MobileRouter {
     BankingFactory.accountDetailsRoute: (_) => BankingFactory.accountDetails(),
     BankingFactory.pixClaimRoute: (_) => BankingFactory.pixClaim(),
 
-    '/teste': (_) => const OnboardingScreen(),
+    '/onboarding': (_) => const OnboardingScreen(),
     '/onboarding/personal_document': (_) =>
         const PersonalIdentificationScreen(),
     '/onboarding/personal_document/validating': (_) =>
