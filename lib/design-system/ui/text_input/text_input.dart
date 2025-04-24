@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../tokens.dart';
 
-class InputWidget extends StatefulWidget {
+class TextInputWidget extends StatefulWidget {
   final String? label;
   final String? helperText;
   final IconData? leftIcon;
@@ -16,7 +16,7 @@ class InputWidget extends StatefulWidget {
   final String? hintText;
   final InputBorder? border;
 
-  const InputWidget({
+  const TextInputWidget({
     super.key,
     this.label,
     this.helperText,
@@ -33,10 +33,10 @@ class InputWidget extends StatefulWidget {
   });
 
   @override
-  State<InputWidget> createState() => _InputWidgetState();
+  State<TextInputWidget> createState() => _TextInputWidgetState();
 }
 
-class _InputWidgetState extends State<InputWidget> {
+class _TextInputWidgetState extends State<TextInputWidget> {
   late final TextEditingController _controller;
   late final FocusNode _focusNode;
   bool _isFocused = false;
