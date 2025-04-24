@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
@@ -175,6 +176,17 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                                   onTap: () {},
                                 ),
                               ],
+                            ),
+                            SizedBox(height: Tokens.spacing.s24),
+                            CheckboxWidget(
+                              isChecked: viewModel
+                                  .reviewCompanyModel.hasConfirmedTerms,
+                              text:
+                                  'Declaro que li e confirmo que os dados de abertura da empresa informados acima estão corretos.',
+                              onChanged: (value) {
+                                viewModel
+                                    .onTermsConfirmedChanged(value ?? false);
+                              },
                             )
                           ],
                         ),
@@ -202,6 +214,7 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
             text: 'Confirmar dados e enviar',
             variant: ButtonVariant.success,
             onPressed: () => {},
+            isDisabled: !viewModel.reviewCompanyModel.hasConfirmedTerms,
           ),
         ),
       ),

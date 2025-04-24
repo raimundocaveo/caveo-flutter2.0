@@ -17,6 +17,7 @@ class LegalPersonProviders {
           enterpriseLegalName: '',
           enterpriseAddressType: EnterpriseAddressType.virtualCaveo,
           hasOtherPartners: false,
+          hasConfirmedTerms: false,
         ),
       ),
       Provider<OnboardingService>(

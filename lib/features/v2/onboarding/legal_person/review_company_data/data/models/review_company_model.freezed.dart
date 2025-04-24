@@ -21,6 +21,7 @@ mixin _$ReviewCompanyModel {
   EnterpriseAddressType get enterpriseAddressType =>
       throw _privateConstructorUsedError;
   bool get hasOtherPartners => throw _privateConstructorUsedError;
+  bool get hasConfirmedTerms => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $ReviewCompanyModelCopyWith<ReviewCompanyModel> get copyWith =>
@@ -37,7 +38,8 @@ abstract class $ReviewCompanyModelCopyWith<$Res> {
       {String openingAddressState,
       String enterpriseLegalName,
       EnterpriseAddressType enterpriseAddressType,
-      bool hasOtherPartners});
+      bool hasOtherPartners,
+      bool hasConfirmedTerms});
 }
 
 /// @nodoc
@@ -57,6 +59,7 @@ class _$ReviewCompanyModelCopyWithImpl<$Res, $Val extends ReviewCompanyModel>
     Object? enterpriseLegalName = null,
     Object? enterpriseAddressType = null,
     Object? hasOtherPartners = null,
+    Object? hasConfirmedTerms = null,
   }) {
     return _then(_value.copyWith(
       openingAddressState: null == openingAddressState
@@ -75,6 +78,10 @@ class _$ReviewCompanyModelCopyWithImpl<$Res, $Val extends ReviewCompanyModel>
           ? _value.hasOtherPartners
           : hasOtherPartners // ignore: cast_nullable_to_non_nullable
               as bool,
+      hasConfirmedTerms: null == hasConfirmedTerms
+          ? _value.hasConfirmedTerms
+          : hasConfirmedTerms // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -91,7 +98,8 @@ abstract class _$$ReviewCompanyModelImplCopyWith<$Res>
       {String openingAddressState,
       String enterpriseLegalName,
       EnterpriseAddressType enterpriseAddressType,
-      bool hasOtherPartners});
+      bool hasOtherPartners,
+      bool hasConfirmedTerms});
 }
 
 /// @nodoc
@@ -109,6 +117,7 @@ class __$$ReviewCompanyModelImplCopyWithImpl<$Res>
     Object? enterpriseLegalName = null,
     Object? enterpriseAddressType = null,
     Object? hasOtherPartners = null,
+    Object? hasConfirmedTerms = null,
   }) {
     return _then(_$ReviewCompanyModelImpl(
       openingAddressState: null == openingAddressState
@@ -127,6 +136,10 @@ class __$$ReviewCompanyModelImplCopyWithImpl<$Res>
           ? _value.hasOtherPartners
           : hasOtherPartners // ignore: cast_nullable_to_non_nullable
               as bool,
+      hasConfirmedTerms: null == hasConfirmedTerms
+          ? _value.hasConfirmedTerms
+          : hasConfirmedTerms // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -138,7 +151,8 @@ class _$ReviewCompanyModelImpl implements _ReviewCompanyModel {
       {required this.openingAddressState,
       required this.enterpriseLegalName,
       required this.enterpriseAddressType,
-      required this.hasOtherPartners});
+      required this.hasOtherPartners,
+      required this.hasConfirmedTerms});
 
   @override
   final String openingAddressState;
@@ -148,10 +162,12 @@ class _$ReviewCompanyModelImpl implements _ReviewCompanyModel {
   final EnterpriseAddressType enterpriseAddressType;
   @override
   final bool hasOtherPartners;
+  @override
+  final bool hasConfirmedTerms;
 
   @override
   String toString() {
-    return 'ReviewCompanyModel(openingAddressState: $openingAddressState, enterpriseLegalName: $enterpriseLegalName, enterpriseAddressType: $enterpriseAddressType, hasOtherPartners: $hasOtherPartners)';
+    return 'ReviewCompanyModel(openingAddressState: $openingAddressState, enterpriseLegalName: $enterpriseLegalName, enterpriseAddressType: $enterpriseAddressType, hasOtherPartners: $hasOtherPartners, hasConfirmedTerms: $hasConfirmedTerms)';
   }
 
   @override
@@ -166,12 +182,19 @@ class _$ReviewCompanyModelImpl implements _ReviewCompanyModel {
             (identical(other.enterpriseAddressType, enterpriseAddressType) ||
                 other.enterpriseAddressType == enterpriseAddressType) &&
             (identical(other.hasOtherPartners, hasOtherPartners) ||
-                other.hasOtherPartners == hasOtherPartners));
+                other.hasOtherPartners == hasOtherPartners) &&
+            (identical(other.hasConfirmedTerms, hasConfirmedTerms) ||
+                other.hasConfirmedTerms == hasConfirmedTerms));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, openingAddressState,
-      enterpriseLegalName, enterpriseAddressType, hasOtherPartners);
+  int get hashCode => Object.hash(
+      runtimeType,
+      openingAddressState,
+      enterpriseLegalName,
+      enterpriseAddressType,
+      hasOtherPartners,
+      hasConfirmedTerms);
 
   @JsonKey(ignore: true)
   @override
@@ -186,7 +209,8 @@ abstract class _ReviewCompanyModel implements ReviewCompanyModel {
       {required final String openingAddressState,
       required final String enterpriseLegalName,
       required final EnterpriseAddressType enterpriseAddressType,
-      required final bool hasOtherPartners}) = _$ReviewCompanyModelImpl;
+      required final bool hasOtherPartners,
+      required final bool hasConfirmedTerms}) = _$ReviewCompanyModelImpl;
 
   @override
   String get openingAddressState;
@@ -196,6 +220,8 @@ abstract class _ReviewCompanyModel implements ReviewCompanyModel {
   EnterpriseAddressType get enterpriseAddressType;
   @override
   bool get hasOtherPartners;
+  @override
+  bool get hasConfirmedTerms;
   @override
   @JsonKey(ignore: true)
   _$$ReviewCompanyModelImplCopyWith<_$ReviewCompanyModelImpl> get copyWith =>

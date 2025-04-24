@@ -41,4 +41,12 @@ class ReviewCompanyDataViewModel extends ChangeNotifier {
 
     return const Success(unit);
   }
+
+  void onTermsConfirmedChanged(bool value) {
+    reviewCompanyModel = reviewCompanyModel.copyWith(
+      hasConfirmedTerms: value,
+    );
+
+    notifyListeners();
+  }
 }

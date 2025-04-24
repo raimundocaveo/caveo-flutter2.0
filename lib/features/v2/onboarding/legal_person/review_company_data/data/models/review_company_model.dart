@@ -14,5 +14,6 @@ class ReviewCompanyModel with _$ReviewCompanyModel {
     required String enterpriseLegalName,
     required EnterpriseAddressType enterpriseAddressType,
     required bool hasOtherPartners,
+    required bool hasConfirmedTerms,
   }) = _ReviewCompanyModel;
 }
