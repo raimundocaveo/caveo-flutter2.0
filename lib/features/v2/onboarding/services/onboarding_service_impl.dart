@@ -39,7 +39,7 @@ class OnboardingServiceImpl implements OnboardingService {
   AsyncResult<GetOpeningStepAnswersResponse> getOpeningStepAnswers() async {
     try {
       final result = await _httpClient.get(
-        '/onboarding/user-enterprise-information',
+        '/onboarding/opening/step/answers',
       );
 
       final response = result.getOrNull();
@@ -50,7 +50,9 @@ class OnboardingServiceImpl implements OnboardingService {
         );
       }
 
-      return Success(response.data);
+      return Success(
+        GetOpeningStepAnswersResponse.fromJson(response.data),
+      );
     } on DioException catch (e) {
       return Failure(
         AsyncResultException('Erro ao buscar informações da empresa: $e'),
