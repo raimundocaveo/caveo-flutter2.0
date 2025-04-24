@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../../design-system/tokens.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/placeholders/loading_placeholder.dart';
@@ -30,13 +29,27 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.initState();
     viewModel = Provider.of<OnboardingViewModel>(context, listen: false);
     viewModel.loadCommand.addListener(_listenable);
+    viewModel.sendDocumentsCommand.addListener(_listenableSendDocuments);
     viewModel.loadCommand.execute();
   }
 
-  @override
-  void dispose() {
-    super.dispose();
-    viewModel.loadCommand.removeListener(_listenable);
+  void _listenableSendDocuments() {
+    if (viewModel.sendDocumentsCommand.isSuccess) {
+      Navigator.of(context).pushNamed(
+        '/onboarding/personal_document',
+      );
+    }
+
+    if (viewModel.sendDocumentsCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Erro ao enviar a documentação',
+        iconPath: Constants.icRedClosePath,
+        message: 'Por favor, tente novamente mais tarde.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
+      );
+    }
   }
 
   void _listenable() {
@@ -52,6 +65,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         height: 350,
       );
     }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    viewModel.loadCommand.removeListener(_listenable);
+    viewModel.sendDocumentsCommand.removeListener(_listenableSendDocuments);
   }
 
   @override
@@ -132,12 +152,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               viewModel.sendDocumentsCommand,
             ]),
             builder: (_, __) {
-              return ButtonWidget(
-                text: 'Enviar Documentação',
-                onPressed: viewModel.sendDocumentsCommand.execute,
-                isDisabled: viewModel.sendDocumentsCommand.isRunning,
-                isLoading: viewModel.sendDocumentsCommand.isRunning,
-              ).visibility(!viewModel.loadCommand.isRunning);
+              return SafeArea(
+                minimum: const EdgeInsets.only(
+                  bottom: 14,
+                ),
+                child: ButtonWidget(
+                  text: 'Enviar Documentação',
+                  onPressed: viewModel.sendDocumentsCommand.execute,
+                  isDisabled: viewModel.sendDocumentsCommand.isRunning ||
+                      viewModel.loadCommand.isRunning,
+                  isLoading: viewModel.sendDocumentsCommand.isRunning ||
+                      viewModel.loadCommand.isRunning,
+                ).visibility(!viewModel.loadCommand.isRunning),
+              );
             },
           ),
         ),

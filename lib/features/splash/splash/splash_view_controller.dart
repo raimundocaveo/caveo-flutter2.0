@@ -6,7 +6,6 @@ import '../../../support/remote_config/remote_config_values.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../home/home_factory.dart';
-import '../../onboarding/onboarding_factory.dart';
 import '../../session/session_factory.dart';
 import 'splash_view.dart';
 
@@ -97,8 +96,9 @@ class _SplashViewControllerState extends State<SplashViewController> {
         return;
       }
 
-      await Navigator.pushReplacementNamed(
-          context, OnboardingFactory.onboardingRoute);
+      await Navigator.pushReplacementNamed(context, '/onboarding');
+      // await Navigator.pushReplacementNamed(
+      //     context, OnboardingFactory.onboardingRoute);
     };
   }
 }
