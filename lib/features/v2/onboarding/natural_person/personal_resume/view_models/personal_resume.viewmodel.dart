@@ -27,6 +27,24 @@ class PersonalResumeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateBirthDate(String birthDate) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelComplementaryData: personalResumeModel
+          .personalResumeModelComplementaryData
+          .copyWith(birthOfDate: birthDate),
+    );
+    notifyListeners();
+  }
+
+  void updateMotherName(String motherName) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelComplementaryData: personalResumeModel
+          .personalResumeModelComplementaryData
+          .copyWith(montherName: motherName),
+    );
+    notifyListeners();
+  }
+
   void updateSocialNumber(String cpf) {
     personalResumeModel = personalResumeModel.copyWith(
       personalResumeModelDocuments:

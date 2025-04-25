@@ -21,5 +21,18 @@ class PersonalResumeValidator extends LucidValidator<PersonalResumeModel> {
         .validCPF(
           message: 'CPF inválido',
         );
+
+    ruleFor(
+      (resume) => resume.personalResumeModelComplementaryData.montherName,
+      key: 'montherName',
+    )
+        .notEmpty(
+          message: 'Obrigatório.',
+        )
+        .must(
+          (name) => name?.trim().isNotEmpty ?? false,
+          'Obrigatório',
+          'montherName',
+        );
   }
 }

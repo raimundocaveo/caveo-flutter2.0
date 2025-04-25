@@ -5,6 +5,7 @@ import '../../../../../../design-system/ui/input_info/input_info_card_widget.dar
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../view_models/personal_resume.viewmodel.dart';
 import 'edit_complementary_data/ui/edit_complementary_data_date_of_birth_screen.dart';
+import 'edit_complementary_data/ui/edit_complementary_data_mother_name_screen.dart';
 import 'personal_resume_box_widget.dart';
 
 class PersonalComplementaryData extends StatelessWidget {
@@ -44,7 +45,13 @@ class PersonalComplementaryData extends StatelessWidget {
           InputInfoRow(
             label: 'Nome da mãe',
             value: viewModel.motherName,
-            onTap: () {},
+            onTap: () {
+              Navigator.of(context).push(
+                context.createPageUpTransition(
+                  const EditComplementaryDataMotherNameScreen(),
+                ),
+              );
+            },
           ),
         ])
       ],
