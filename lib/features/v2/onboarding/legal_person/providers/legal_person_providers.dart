@@ -6,6 +6,7 @@ import '../../data/repositories/onboarding_repository_impl.dart';
 import '../../services/onboarding_service.dart';
 import '../../services/onboarding_service_fake_impl.dart';
 import '../review_company_data/data/models/review_company_model.dart';
+import '../review_company_data/edit_opening_address/providers/edit_opening_address_provider.dart';
 import '../review_company_data/view_models/review_company_data_viewmodel.dart';
 
 class LegalPersonProviders {
@@ -34,6 +35,7 @@ class LegalPersonProviders {
           reviewCompanyModel: context.read<ReviewCompanyModel>(),
         ),
       ),
+      ...EditOpeningAddressProviders().execute(),
     ];
   }
 }

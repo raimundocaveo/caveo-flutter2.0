@@ -10,6 +10,7 @@ import '../../../../../../support/utils/constants.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
 import '../data/models/review_company_model.dart';
+import '../edit_opening_address/ui/edit_opening_address_screen.dart';
 import '../view_models/review_company_data_viewmodel.dart';
 import 'review_company_select_city_widget.dart';
 
@@ -29,7 +30,11 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
     super.initState();
     viewModel = Provider.of<ReviewCompanyDataViewModel>(context, listen: false);
     viewModel.loadCommand.addListener(_listenable);
-    viewModel.onConfirmCommand.addListener(_listenable);
+    viewModel.onConfirmCommand.addListener(_listenableOnConfirmCommand);
+    viewModel.onEditOpeningAddressCommand.addListener(
+      _listenableOnEditOpeningAddressCommand,
+    );
+
     viewModel.loadCommand.execute();
   }
 
@@ -44,7 +49,19 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
         },
       );
     }
+  }
 
+  void _listenableOnEditOpeningAddressCommand() {
+    if (viewModel.onEditOpeningAddressCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Erro ao editar o endereço de abertura da empresa',
+        iconPath: Constants.icRedClosePath,
+        message: 'Por favor, tente novamente mais tarde.',
+      );
+    }
+  }
+
+  void _listenableOnConfirmCommand() {
     if (viewModel.onConfirmCommand.isFailure) {
       showDefaultBottomSheet(
         title: 'Erro ao enviar os dados',
@@ -57,6 +74,10 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
   @override
   void dispose() {
     viewModel.loadCommand.removeListener(_listenable);
+    viewModel.onConfirmCommand.removeListener(_listenableOnConfirmCommand);
+    viewModel.onEditOpeningAddressCommand.removeListener(
+      _listenableOnEditOpeningAddressCommand,
+    );
     super.dispose();
   }
 
@@ -150,7 +171,8 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                                 ReviewCompanySelectCityWidget(
                                   title: viewModel
                                       .reviewCompanyModel.openingAddressState,
-                                  onTap: () {},
+                                  onTap: viewModel
+                                      .onEditOpeningAddressCommand.execute,
                                 ),
                               ],
                             ),

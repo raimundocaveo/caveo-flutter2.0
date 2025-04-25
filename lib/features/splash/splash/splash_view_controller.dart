@@ -48,7 +48,8 @@ class _SplashViewControllerState extends State<SplashViewController> {
     };
 
     widget.viewModel.onHasSession = () async {
-      await Navigator.pushReplacementNamed(context, '/onboarding');
+      await Navigator.pushReplacementNamed(
+          context, '/onboarding/legal_person/review_company_data');
 
       final bankAccountStatus =
           await GetBankAccountStatusUseCase(routes: BankingRoutes())
@@ -77,7 +78,8 @@ class _SplashViewControllerState extends State<SplashViewController> {
     };
 
     widget.viewModel.onHasNotSession = () async {
-      await Navigator.pushReplacementNamed(context, '/onboarding');
+      await Navigator.pushReplacementNamed(
+          context, '/onboarding/legal_person/review_company_data');
       if (!mounted) {
         return;
       }
@@ -88,13 +90,14 @@ class _SplashViewControllerState extends State<SplashViewController> {
     widget.viewModel.goToOnboarding = () async {
       await Navigator.pushReplacementNamed(
         context,
-        '/onboarding',
+        '/onboarding/legal_person/review_company_data',
       );
       if (!mounted) {
         return;
       }
 
-      await Navigator.pushReplacementNamed(context, '/onboarding');
+      await Navigator.pushReplacementNamed(
+          context, '/onboarding/legal_person/review_company_data');
       // await Navigator.pushReplacementNamed(
       //     context, OnboardingFactory.onboardingRoute);
     };

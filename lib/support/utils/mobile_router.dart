@@ -37,6 +37,7 @@ import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
+import '../../features/v2/onboarding/legal_person/review_company_data/edit_opening_address/ui/edit_opening_address_screen.dart';
 import '../../features/v2/onboarding/legal_person/review_company_data/ui/review_company_data_screen.dart';
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_screen.dart';
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_validation_error.dart';
@@ -449,6 +450,8 @@ class MobileRouter {
     '/onboarding/personal_document/resume': (_) => const PersonResumeScreen(),
     '/onboarding/legal_person/review_company_data': (_) =>
         const ReviewCompanyDataScreen(),
+    '/onboarding/legal_person/review_company_data/edit_opening_address': (_) =>
+        const EditOpeningAddressScreen(),
   };
 
   static void redirectToAuthentication() {
