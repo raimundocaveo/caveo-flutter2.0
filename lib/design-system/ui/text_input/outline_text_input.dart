@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'text_input.dart';
 
@@ -18,6 +19,7 @@ class OutlineTextInput extends TextInputWidget {
     ValueChanged<String>? onChanged,
     String? Function(String?)? validator,
     VoidCallback? onTapIcon,
+    List<TextInputFormatter>? inputFormatters,
   }) : super(
           key: key,
           label: label,
@@ -41,6 +43,7 @@ class OutlineTextInput extends TextInputWidget {
             left: onTapIcon != null ? 0 : 12,
             right: onTapIcon != null ? 0 : 12,
           ),
+          inputFormatters: inputFormatters,
           contentPadding: const EdgeInsets.symmetric(
             vertical: 16,
             horizontal: 16,

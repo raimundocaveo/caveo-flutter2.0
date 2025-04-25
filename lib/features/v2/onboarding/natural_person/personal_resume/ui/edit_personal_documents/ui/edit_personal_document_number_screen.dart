@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../../../../design-system/ui/button.dart';
@@ -21,6 +22,11 @@ class _EditPersonalDocumentNumberScreenState
   final TextEditingController _rgController = TextEditingController();
   late PersonalResumeViewModel _viewModel;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  final rgFormatter = MaskTextInputFormatter(
+    mask: '##.###.###-#',
+    filter: {'#': RegExp(r'[0-9]')},
+  );
 
   @override
   void initState() {
@@ -52,6 +58,7 @@ class _EditPersonalDocumentNumberScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             UnderlineTextInput(
+              inputFormatters: [rgFormatter],
               validator: (value) {
                 final result = _validateUpdatedValue(viewModel, value);
 

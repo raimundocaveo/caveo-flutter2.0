@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../tokens.dart';
 
@@ -25,12 +26,13 @@ abstract class TextInputWidget extends StatefulWidget {
   final EdgeInsetsGeometry? prefixIconPadding;
   final EdgeInsetsGeometry? suffixIconPadding;
   final VoidCallback? onTap;
+  List<TextInputFormatter>? inputFormatters;
 
   /// Returns the default border shape for this variant.
   @protected
   InputBorder getDefaultBorder();
 
-  const TextInputWidget({
+  TextInputWidget({
     Key? key,
     this.label,
     this.helperText,
@@ -54,6 +56,7 @@ abstract class TextInputWidget extends StatefulWidget {
     this.prefixIconPadding,
     this.suffixIconPadding,
     this.onTap,
+    this.inputFormatters = const [],
   }) : super(key: key);
 
   @override
@@ -148,6 +151,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       mainAxisSize: MainAxisSize.min,
       children: [
         TextFormField(
+          inputFormatters: widget.inputFormatters,
           onTap: widget.onTap,
           controller: _controller,
           focusNode: _focusNode,

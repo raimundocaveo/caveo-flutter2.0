@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../design-system/ui/text_input/underline_text_input.dart';
@@ -20,6 +21,10 @@ class _EditPersonalSocialNumberScreenState
   final TextEditingController _socialNumberController = TextEditingController();
   late PersonalResumeViewModel _viewModel;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final cpfFormatter = MaskTextInputFormatter(
+    mask: '###.###.###-##',
+    filter: {'#': RegExp(r'[0-9]')},
+  );
 
   @override
   void initState() {
@@ -60,6 +65,7 @@ class _EditPersonalSocialNumberScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             UnderlineTextInput(
+              inputFormatters: [cpfFormatter],
               validator: (value) {
                 final result = _validateUpdatedValue(viewModel, value);
 
