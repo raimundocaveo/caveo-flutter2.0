@@ -31,21 +31,6 @@ class TaxSimulatorPage extends StatelessWidget {
               ),
             ),
             body: const TaxSimulatorBody(),
-            bottomSheet: MediaQuery.removeViewInsets(
-              removeBottom: true,
-              context: context,
-              child: Container(
-                color: Colors.white,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxHeight: 150,
-                  ),
-                  child: const SimulatorHelper(),
-                ),
-              ),
-            ),
           );
         });
   }
@@ -63,42 +48,56 @@ class TaxSimulatorBody extends StatelessWidget {
       onTap: () => FocusScope.of(context).unfocus(),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          return Container(
-            height: constraints.maxHeight,
-            width: constraints.maxWidth,
-            child: Stack(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.only(bottom: 125),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: constraints.maxHeight,
-                        ),
-                        child: IntrinsicHeight(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              IncomeInputSection(
-                                  controller: vm.incomeController),
-                              const TaxesDetails(),
-                            ],
+          return Stack(
+            children: [
+              // Background content: scrollable with input + result + spacer
+              Positioned.fill(
+                child: Column(
+                  children: [
+                    Expanded(
+                      child:
+                          NotificationListener<SizeChangedLayoutNotification>(
+                        onNotification: (_) => true,
+                        child: SizeChangedLayoutNotifier(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 24),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                IncomeInputSection(
+                                    controller: vm.incomeController),
+                                const SizedBox(height: 24),
+                                // if (vm.shouldShowResult)
+                                if (true)
+                                  const TaxesDetails(), // <- with ExpansionTile
+                                const SizedBox(
+                                    height: 160), // Spacer for button
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  AnimatedPositioned(
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeOut,
-                    left: 16,
-                    right: 16,
-                    bottom: bottomInset > 0 ? bottomInset + 16 : 200,
-                    child: const SimulatorButton(),
-                  ),
-                ],
-)
+                    const Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      child: SimulatorHelper(),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Floating button
+              AnimatedPositioned(
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeOut,
+                left: 16,
+                right: 16,
+                bottom: bottomInset > 0 ? bottomInset + 16 : 170,
+                child: const SimulatorButton(),
+              ),
+            ],
           );
         },
       ),
