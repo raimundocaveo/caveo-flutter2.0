@@ -16,6 +16,14 @@ class PersonalResumeViewModel extends ChangeNotifier {
     required this.personalResumeModel,
   });
 
+  void updateRg(String rg) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelDocuments:
+          personalResumeModel.personalResumeModelDocuments.copyWith(rg: rg),
+    );
+    notifyListeners();
+  }
+
   String get rg =>
       personalResumeModel.personalResumeModelDocuments.rg ?? 'Não informado';
 

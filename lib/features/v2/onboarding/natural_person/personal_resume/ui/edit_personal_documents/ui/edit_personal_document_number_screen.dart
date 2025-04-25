@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../design-system/ui/text_input/underline_text_input.dart';
+import '../../../view_models/personal_resume.viewmodel.dart';
 import '../../personal_edit_scaffold.dart';
 
 class EditPersonalDocumentNumberScreen extends StatefulWidget {
@@ -14,6 +16,27 @@ class EditPersonalDocumentNumberScreen extends StatefulWidget {
 
 class _EditPersonalDocumentNumberScreenState
     extends State<EditPersonalDocumentNumberScreen> {
+  final TextEditingController _rgController = TextEditingController();
+  late PersonalResumeViewModel _viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _viewModel = Provider.of<PersonalResumeViewModel>(context, listen: false);
+    final rg = _viewModel.personalResumeModel.personalResumeModelDocuments.rg;
+
+    _rgController.value = TextEditingValue(
+      text: rg ?? '',
+      selection: TextSelection.collapsed(offset: rg?.length ?? 0),
+    );
+  }
+
+  @override
+  void dispose() {
+    _rgController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return PersonalEditScaffoldWidget(
@@ -22,6 +45,7 @@ class _EditPersonalDocumentNumberScreenState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           UnderlineTextInput(
+            controller: _rgController,
             hintText: 'RG',
             helperText:
                 'Digite do mesmo jeito que está em seus documentos de identidade.',
@@ -33,7 +57,12 @@ class _EditPersonalDocumentNumberScreenState
           ),
         ],
       ),
-      footer: ButtonWidget(text: 'Confirmar', onPressed: () {}),
+      footer: ButtonWidget(
+          text: 'Confirmar',
+          onPressed: () {
+            _viewModel.updateRg(_rgController.text);
+            Navigator.pop(context);
+          }),
     );
   }
 }
