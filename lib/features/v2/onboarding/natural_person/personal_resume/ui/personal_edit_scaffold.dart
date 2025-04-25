@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
-
 import '../../../../../../design-system/tokens.dart';
 import '../../../ui/onboarding_header_widget.dart';
 
 class PersonalEditScaffoldWidget extends StatefulWidget {
   final Widget body;
   final String title;
+  final Widget footer;
 
   const PersonalEditScaffoldWidget({
     super.key,
     required this.body,
     required this.title,
+    required this.footer,
   });
 
   @override
@@ -39,22 +40,25 @@ class _PersonalEditScaffoldWidgetState
           right: 16,
           bottom: 16,
         ),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                widget.title,
-                style: Tokens.typography.heading01Bold.copyWith(
-                  color: Tokens.colors.neutral.s900,
-                ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              widget.title,
+              style: Tokens.typography.heading01Bold.copyWith(
+                color: Tokens.colors.neutral.s900,
               ),
-              SizedBox(
-                height: Tokens.spacing.s16,
+            ),
+            SizedBox(
+              height: Tokens.spacing.s16,
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: widget.body,
               ),
-              widget.body
-            ],
-          ),
+            ),
+            widget.footer
+          ],
         ),
       ),
     );

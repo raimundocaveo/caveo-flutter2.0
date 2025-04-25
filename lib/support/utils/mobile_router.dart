@@ -451,8 +451,6 @@ class MobileRouter {
     '/onboarding/personal_document/resume': (_) => const PersonResumeScreen(),
     '/onboarding/legal_person/review_company_data': (_) =>
         const ReviewCompanyDataScreen(),
-    '/onboarding/personal_document/resume/edit/document_number': (_) =>
-        const EditPersonalDocumentNumber(),
   };
 
   static void redirectToAuthentication() {
