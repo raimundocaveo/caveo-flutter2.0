@@ -52,7 +52,7 @@ _$PersonalResumeModelComplementaryDataSuccessImpl
     _$$PersonalResumeModelComplementaryDataSuccessImplFromJson(
             Map<String, dynamic> json) =>
         _$PersonalResumeModelComplementaryDataSuccessImpl(
-          birthData: json['birthData'] as String?,
+          birthOfDate: json['birthOfDate'] as String?,
           maritalStatus: json['maritalStatus'] as String?,
           montherName: json['montherName'] as String?,
           address: json['address'] == null
@@ -64,7 +64,7 @@ _$PersonalResumeModelComplementaryDataSuccessImpl
 Map<String, dynamic> _$$PersonalResumeModelComplementaryDataSuccessImplToJson(
         _$PersonalResumeModelComplementaryDataSuccessImpl instance) =>
     <String, dynamic>{
-      'birthData': instance.birthData,
+      'birthOfDate': instance.birthOfDate,
       'maritalStatus': instance.maritalStatus,
       'montherName': instance.montherName,
       'address': instance.address,

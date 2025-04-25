@@ -473,7 +473,7 @@ PersonalResumeModelComplementaryData
 
 /// @nodoc
 mixin _$PersonalResumeModelComplementaryData {
-  String? get birthData => throw _privateConstructorUsedError;
+  String? get birthOfDate => throw _privateConstructorUsedError;
   String? get maritalStatus => throw _privateConstructorUsedError;
   String? get montherName => throw _privateConstructorUsedError;
   PersonalResumeModelAddress? get address => throw _privateConstructorUsedError;
@@ -494,7 +494,7 @@ abstract class $PersonalResumeModelComplementaryDataCopyWith<$Res> {
           PersonalResumeModelComplementaryData>;
   @useResult
   $Res call(
-      {String? birthData,
+      {String? birthOfDate,
       String? maritalStatus,
       String? montherName,
       PersonalResumeModelAddress? address});
@@ -516,15 +516,15 @@ class _$PersonalResumeModelComplementaryDataCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? birthData = freezed,
+    Object? birthOfDate = freezed,
     Object? maritalStatus = freezed,
     Object? montherName = freezed,
     Object? address = freezed,
   }) {
     return _then(_value.copyWith(
-      birthData: freezed == birthData
-          ? _value.birthData
-          : birthData // ignore: cast_nullable_to_non_nullable
+      birthOfDate: freezed == birthOfDate
+          ? _value.birthOfDate
+          : birthOfDate // ignore: cast_nullable_to_non_nullable
               as String?,
       maritalStatus: freezed == maritalStatus
           ? _value.maritalStatus
@@ -565,7 +565,7 @@ abstract class _$$PersonalResumeModelComplementaryDataSuccessImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String? birthData,
+      {String? birthOfDate,
       String? maritalStatus,
       String? montherName,
       PersonalResumeModelAddress? address});
@@ -588,15 +588,15 @@ class __$$PersonalResumeModelComplementaryDataSuccessImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? birthData = freezed,
+    Object? birthOfDate = freezed,
     Object? maritalStatus = freezed,
     Object? montherName = freezed,
     Object? address = freezed,
   }) {
     return _then(_$PersonalResumeModelComplementaryDataSuccessImpl(
-      birthData: freezed == birthData
-          ? _value.birthData
-          : birthData // ignore: cast_nullable_to_non_nullable
+      birthOfDate: freezed == birthOfDate
+          ? _value.birthOfDate
+          : birthOfDate // ignore: cast_nullable_to_non_nullable
               as String?,
       maritalStatus: freezed == maritalStatus
           ? _value.maritalStatus
@@ -619,7 +619,7 @@ class __$$PersonalResumeModelComplementaryDataSuccessImplCopyWithImpl<$Res>
 class _$PersonalResumeModelComplementaryDataSuccessImpl
     implements PersonalResumeModelComplementaryDataSuccess {
   const _$PersonalResumeModelComplementaryDataSuccessImpl(
-      {required this.birthData,
+      {required this.birthOfDate,
       required this.maritalStatus,
       required this.montherName,
       required this.address});
@@ -629,7 +629,7 @@ class _$PersonalResumeModelComplementaryDataSuccessImpl
       _$$PersonalResumeModelComplementaryDataSuccessImplFromJson(json);
 
   @override
-  final String? birthData;
+  final String? birthOfDate;
   @override
   final String? maritalStatus;
   @override
@@ -639,7 +639,7 @@ class _$PersonalResumeModelComplementaryDataSuccessImpl
 
   @override
   String toString() {
-    return 'PersonalResumeModelComplementaryData(birthData: $birthData, maritalStatus: $maritalStatus, montherName: $montherName, address: $address)';
+    return 'PersonalResumeModelComplementaryData(birthOfDate: $birthOfDate, maritalStatus: $maritalStatus, montherName: $montherName, address: $address)';
   }
 
   @override
@@ -647,8 +647,8 @@ class _$PersonalResumeModelComplementaryDataSuccessImpl
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$PersonalResumeModelComplementaryDataSuccessImpl &&
-            (identical(other.birthData, birthData) ||
-                other.birthData == birthData) &&
+            (identical(other.birthOfDate, birthOfDate) ||
+                other.birthOfDate == birthOfDate) &&
             (identical(other.maritalStatus, maritalStatus) ||
                 other.maritalStatus == maritalStatus) &&
             (identical(other.montherName, montherName) ||
@@ -658,8 +658,8 @@ class _$PersonalResumeModelComplementaryDataSuccessImpl
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, birthData, maritalStatus, montherName, address);
+  int get hashCode => Object.hash(
+      runtimeType, birthOfDate, maritalStatus, montherName, address);
 
   @JsonKey(ignore: true)
   @override
@@ -682,7 +682,7 @@ class _$PersonalResumeModelComplementaryDataSuccessImpl
 abstract class PersonalResumeModelComplementaryDataSuccess
     implements PersonalResumeModelComplementaryData {
   const factory PersonalResumeModelComplementaryDataSuccess(
-          {required final String? birthData,
+          {required final String? birthOfDate,
           required final String? maritalStatus,
           required final String? montherName,
           required final PersonalResumeModelAddress? address}) =
@@ -693,7 +693,7 @@ abstract class PersonalResumeModelComplementaryDataSuccess
       _$PersonalResumeModelComplementaryDataSuccessImpl.fromJson;
 
   @override
-  String? get birthData;
+  String? get birthOfDate;
   @override
   String? get maritalStatus;
   @override

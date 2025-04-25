@@ -24,6 +24,7 @@ abstract class TextInputWidget extends StatefulWidget {
   final VoidCallback? onTapIcon;
   final EdgeInsetsGeometry? prefixIconPadding;
   final EdgeInsetsGeometry? suffixIconPadding;
+  final VoidCallback? onTap;
 
   /// Returns the default border shape for this variant.
   @protected
@@ -52,6 +53,7 @@ abstract class TextInputWidget extends StatefulWidget {
     this.onTapIcon,
     this.prefixIconPadding,
     this.suffixIconPadding,
+    this.onTap,
   }) : super(key: key);
 
   @override
@@ -146,6 +148,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       mainAxisSize: MainAxisSize.min,
       children: [
         TextFormField(
+          onTap: widget.onTap,
           controller: _controller,
           focusNode: _focusNode,
           enabled: !widget.disabled,

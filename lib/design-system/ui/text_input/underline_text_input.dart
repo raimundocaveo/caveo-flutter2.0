@@ -18,6 +18,7 @@ class UnderlineTextInput extends TextInputWidget {
     ValueChanged<String>? onChanged,
     String? Function(String?)? validator,
     VoidCallback? onTapIcon,
+    VoidCallback? onTap,
   }) : super(
           key: key,
           label: label,
@@ -33,6 +34,7 @@ class UnderlineTextInput extends TextInputWidget {
           onChanged: onChanged,
           validator: validator,
           onTapIcon: onTapIcon,
+          onTap: onTap,
           contentPadding: const EdgeInsets.symmetric(
             vertical: 16,
           ),

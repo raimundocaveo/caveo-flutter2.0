@@ -33,7 +33,7 @@ sealed class PersonalResumeModelDocuments with _$PersonalResumeModelDocuments {
 sealed class PersonalResumeModelComplementaryData
     with _$PersonalResumeModelComplementaryData {
   const factory PersonalResumeModelComplementaryData({
-    required String? birthData,
+    required String? birthOfDate,
     required String? maritalStatus,
     required String? montherName,
     required PersonalResumeModelAddress? address,
