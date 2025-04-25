@@ -3,6 +3,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../shared/services/v2/async_http_client.dart';
 import '../../../../support/extensions/async_result_exception.dart';
+import '../data/models/get_opening_cities_response.dart';
 import '../data/models/get_opening_step_answers_response.dart';
 import '../data/models/get_opening_steps_response.dart';
 import 'onboarding_service.dart';
@@ -61,6 +62,27 @@ class OnboardingServiceImpl implements OnboardingService {
       return Failure(
         AsyncResultException('Erro ao buscar informações da empresa: $e'),
       );
+    }
+  }
+
+  @override
+  AsyncResult<GetOpeningCitiesResponse> getOpeningCities() async {
+    try {
+      final result = await _httpClient.get(
+        '/onboarding/opening/cities',
+      );
+
+      final response = result.getOrNull();
+
+      if (response == null) {
+        return Failure(AsyncResultException('Erro ao buscar cidades'));
+      }
+
+      return Success(GetOpeningCitiesResponse.fromJson(response.data));
+    } on DioException catch (e) {
+      return Failure(AsyncResultException('Erro ao buscar cidades: $e'));
+    } on Exception catch (e) {
+      return Failure(AsyncResultException('Erro ao buscar cidades: $e'));
     }
   }
 }

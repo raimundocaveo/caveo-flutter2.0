@@ -23,6 +23,8 @@ class ButtonWidget extends StatelessWidget {
   final bool isFill;
   final bool isDisabled;
   final bool isLoading;
+  final Widget? icon;
+  final double? iconSize;
 
   const ButtonWidget({
     super.key,
@@ -32,6 +34,8 @@ class ButtonWidget extends StatelessWidget {
     this.isFill = true,
     this.isDisabled = false,
     this.isLoading = false,
+    this.icon,
+    this.iconSize = 20,
   });
 
   ButtonStyle _getButtonStyle() {
@@ -115,13 +119,27 @@ class ButtonWidget extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           if (!isLoading)
-            Text(
-              text,
-              style: TextStyle(
-                color: buttonStyle.textColor,
-                fontWeight: FontWeight.w600,
-                fontSize: 14,
-              ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  text,
+                  style: Tokens.typography.heading02Medium.copyWith(
+                    color: buttonStyle.textColor,
+                  ),
+                ),
+                if (icon != null)
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: IconTheme(
+                      data: IconThemeData(
+                        color: buttonStyle.textColor,
+                        size: iconSize,
+                      ),
+                      child: icon!,
+                    ),
+                  ),
+              ],
             ),
           if (isLoading)
             SizedBox(
