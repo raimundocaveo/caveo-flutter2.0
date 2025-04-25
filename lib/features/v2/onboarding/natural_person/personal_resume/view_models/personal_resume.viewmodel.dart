@@ -4,16 +4,19 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../data/repositories/onboarding_repository.dart';
 import '../domain/entities/personal_resume_model.dart';
+import '../domain/validators/personal_resume_validator.dart';
 
 class PersonalResumeViewModel extends ChangeNotifier {
   late final resumeCommand = Command0(_resume);
   PersonalResumeModel personalResumeModel;
+  final PersonalResumeValidator validator;
 
   final OnboardingRepository onboardingRepository;
 
   PersonalResumeViewModel({
     required this.onboardingRepository,
     required this.personalResumeModel,
+    required this.validator,
   });
 
   void updateRg(String rg) {

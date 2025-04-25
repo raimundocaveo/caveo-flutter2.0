@@ -18,6 +18,7 @@ class _EditPersonalDocumentNumberScreenState
     extends State<EditPersonalDocumentNumberScreen> {
   final TextEditingController _rgController = TextEditingController();
   late PersonalResumeViewModel _viewModel;
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -39,28 +40,49 @@ class _EditPersonalDocumentNumberScreenState
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<PersonalResumeViewModel>();
     return PersonalEditScaffoldWidget(
       title: 'Documento de identificação (RG)',
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          UnderlineTextInput(
-            controller: _rgController,
-            hintText: 'RG',
-            helperText:
-                'Digite do mesmo jeito que está em seus documentos de identidade.',
-            rightIcon: const Icon(Icons.close_outlined),
-            onTapIcon: () {},
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-        ],
+      body: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            UnderlineTextInput(
+              validator: viewModel.validator.byField(
+                viewModel.personalResumeModel,
+                'rg',
+              ),
+              controller: _rgController,
+              hintText: 'RG',
+              helperText:
+                  'Digite do mesmo jeito que está em seus documentos de identidade.',
+              rightIcon: const Icon(Icons.close_outlined),
+              onTapIcon: () {
+                _rgController.clear();
+                _formKey.currentState?.validate();
+              },
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+          ],
+        ),
       ),
       footer: ButtonWidget(
           text: 'Confirmar',
           onPressed: () {
-            _viewModel.updateRg(_rgController.text);
+            _viewModel.updateRg(
+              _rgController.text,
+            );
+
+            final validator = viewModel.validator
+                .byField(viewModel.personalResumeModel, 'rg');
+
+            if (validator() != null) {
+              _formKey.currentState?.validate();
+              return;
+            }
             Navigator.pop(context);
           }),
     );
