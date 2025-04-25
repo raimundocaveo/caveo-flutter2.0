@@ -21,18 +21,17 @@ class _EditPersonalDocumentNumberScreenState
   final TextEditingController _rgController = TextEditingController();
   late PersonalResumeViewModel _viewModel;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  late String _initialRg;
 
   @override
   void initState() {
     super.initState();
     _viewModel = Provider.of<PersonalResumeViewModel>(context, listen: false);
-    final rg = _viewModel.personalResumeModel.personalResumeModelDocuments.rg;
+    final rg =
+        _viewModel.personalResumeModel.personalResumeModelDocuments.rg ?? '';
 
-    _initialRg = rg ?? '';
     _rgController.value = TextEditingValue(
-      text: _initialRg,
-      selection: TextSelection.collapsed(offset: rg?.length ?? 0),
+      text: rg,
+      selection: TextSelection.collapsed(offset: rg.length),
     );
   }
 
@@ -54,9 +53,7 @@ class _EditPersonalDocumentNumberScreenState
           children: [
             UnderlineTextInput(
               validator: (value) {
-                final rgValue = value ?? '';
-
-                final result = _validateUpdatedValue(viewModel, rgValue);
+                final result = _validateUpdatedValue(viewModel, value);
 
                 if (result != null) {
                   return result;
@@ -101,7 +98,7 @@ class _EditPersonalDocumentNumberScreenState
   }
 
   String? _validateUpdatedValue(
-      PersonalResumeViewModel viewModel, String rgValue) {
+      PersonalResumeViewModel viewModel, String? rgValue) {
     return PersonalResumeValidator().byField(
         viewModel.personalResumeModel.copyWith(
           personalResumeModelDocuments: PersonalResumeModelDocuments(
