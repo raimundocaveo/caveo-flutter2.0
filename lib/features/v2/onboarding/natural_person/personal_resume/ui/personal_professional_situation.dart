@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
+import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../view_models/personal_resume.viewmodel.dart';
+import 'edit_professional_data/edit_professional_data_partner.dart';
 import 'personal_resume_box_widget.dart';
 
 class PersonalProfessionalSituation extends StatelessWidget {
@@ -31,7 +33,13 @@ class PersonalProfessionalSituation extends StatelessWidget {
             InputInfoRow(
               label: 'Sociedade empresarial',
               value: viewModel.isPartner,
-              onTap: () {},
+              onTap: () {
+                Navigator.of(context).push(
+                  context.createPageUpTransition(
+                    const EditProfessionalDataPartnerScreen(),
+                  ),
+                );
+              },
             )
           ],
         ),

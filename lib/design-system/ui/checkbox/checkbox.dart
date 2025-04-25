@@ -84,7 +84,11 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
             ),
             child: Row(
               children: [
-                if (widget.side == CheckboxSide.left) _buildCheckbox(),
+                widget.side == CheckboxSide.left
+                    ? _buildCheckbox()
+                    : const SizedBox(
+                        width: 16,
+                      ),
                 Expanded(
                   child: Text(
                     widget.text,
@@ -94,7 +98,11 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
                     ),
                   ),
                 ),
-                if (widget.side == CheckboxSide.right) _buildCheckbox(),
+                widget.side == CheckboxSide.right
+                    ? _buildCheckbox()
+                    : const SizedBox(
+                        width: 16,
+                      ),
               ],
             ),
           ),

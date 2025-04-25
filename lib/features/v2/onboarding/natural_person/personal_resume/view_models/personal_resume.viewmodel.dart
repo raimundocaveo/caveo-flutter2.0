@@ -45,6 +45,24 @@ class PersonalResumeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateMaritalStatus(String maritalStatus) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelComplementaryData: personalResumeModel
+          .personalResumeModelComplementaryData
+          .copyWith(maritalStatus: maritalStatus),
+    );
+    notifyListeners();
+  }
+
+  void updateIsPartner(bool isPartner) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalInformationProfessionalStatus: personalResumeModel
+          .personalInformationProfessionalStatus
+          .copyWith(isPartner: isPartner),
+    );
+    notifyListeners();
+  }
+
   void updateSocialNumber(String cpf) {
     personalResumeModel = personalResumeModel.copyWith(
       personalResumeModelDocuments:
