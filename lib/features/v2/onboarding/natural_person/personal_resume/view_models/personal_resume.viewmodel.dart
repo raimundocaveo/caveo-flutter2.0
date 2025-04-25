@@ -27,6 +27,14 @@ class PersonalResumeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateSocialNumber(String cpf) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelDocuments:
+          personalResumeModel.personalResumeModelDocuments.copyWith(cpf: cpf),
+    );
+    notifyListeners();
+  }
+
   String get rg =>
       personalResumeModel.personalResumeModelDocuments.rg ?? 'Não informado';
 

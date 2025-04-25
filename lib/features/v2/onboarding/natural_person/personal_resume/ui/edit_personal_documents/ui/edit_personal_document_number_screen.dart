@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../design-system/ui/text_input/underline_text_input.dart';
+import '../../../domain/entities/personal_resume_model.dart';
+import '../../../domain/validators/personal_resume_validator.dart';
 import '../../../view_models/personal_resume.viewmodel.dart';
 import '../../personal_edit_scaffold.dart';
 
@@ -19,6 +21,7 @@ class _EditPersonalDocumentNumberScreenState
   final TextEditingController _rgController = TextEditingController();
   late PersonalResumeViewModel _viewModel;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  late String _initialRg;
 
   @override
   void initState() {
@@ -26,8 +29,9 @@ class _EditPersonalDocumentNumberScreenState
     _viewModel = Provider.of<PersonalResumeViewModel>(context, listen: false);
     final rg = _viewModel.personalResumeModel.personalResumeModelDocuments.rg;
 
+    _initialRg = rg ?? '';
     _rgController.value = TextEditingValue(
-      text: rg ?? '',
+      text: _initialRg,
       selection: TextSelection.collapsed(offset: rg?.length ?? 0),
     );
   }
@@ -49,11 +53,24 @@ class _EditPersonalDocumentNumberScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             UnderlineTextInput(
-              validator: viewModel.validator.byField(
-                viewModel.personalResumeModel,
-                'rg',
-              ),
+              validator: (value) {
+                final rgValue = value ?? '';
+
+                final result = _validateUpdatedValue(viewModel, rgValue);
+
+                if (result != null) {
+                  return result;
+                }
+
+                return null;
+              },
               controller: _rgController,
+              onChanged: (value) {
+                _rgController.value = TextEditingValue(
+                  text: value,
+                  selection: TextSelection.collapsed(offset: value.length),
+                );
+              },
               hintText: 'RG',
               helperText:
                   'Digite do mesmo jeito que está em seus documentos de identidade.',
@@ -70,21 +87,29 @@ class _EditPersonalDocumentNumberScreenState
         ),
       ),
       footer: ButtonWidget(
-          text: 'Confirmar',
-          onPressed: () {
-            _viewModel.updateRg(
-              _rgController.text,
-            );
+        text: 'Confirmar',
+        onPressed: () {
+          final isValid = _formKey.currentState?.validate() ?? false;
 
-            final validator = viewModel.validator
-                .byField(viewModel.personalResumeModel, 'rg');
-
-            if (validator() != null) {
-              _formKey.currentState?.validate();
-              return;
-            }
+          if (isValid) {
+            _viewModel.updateRg(_rgController.text);
             Navigator.pop(context);
-          }),
+          }
+        },
+      ),
     );
+  }
+
+  String? _validateUpdatedValue(
+      PersonalResumeViewModel viewModel, String rgValue) {
+    return PersonalResumeValidator().byField(
+        viewModel.personalResumeModel.copyWith(
+          personalResumeModelDocuments: PersonalResumeModelDocuments(
+            rg: rgValue,
+            cpf:
+                _viewModel.personalResumeModel.personalResumeModelDocuments.cpf,
+          ),
+        ),
+        'rg')();
   }
 }
