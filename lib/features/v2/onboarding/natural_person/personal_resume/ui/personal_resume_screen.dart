@@ -4,7 +4,7 @@ import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../ui/onboarding_header_widget.dart';
-import '../view_models/person_resume.viewmodel.dart';
+import '../view_models/personal_resume.viewmodel.dart';
 import 'personal_complementary_data.dart';
 import 'personal_personal_documents_widget.dart';
 import 'personal_professional_situation.dart';
@@ -20,7 +20,7 @@ class PersonResumeScreen extends StatefulWidget {
 class _PersonResumeScreenState extends State<PersonResumeScreen> {
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<PersonResumeViewModel>();
+    final viewModel = context.watch<PersonalResumeViewModel>();
 
     return Scaffold(
       backgroundColor: Tokens.colors.neutral.s50,

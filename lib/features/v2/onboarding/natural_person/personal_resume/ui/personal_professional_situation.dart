@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
+import '../view_models/personal_resume.viewmodel.dart';
 import 'personal_resume_box_widget.dart';
 
 class PersonalProfessionalSituation extends StatelessWidget {
@@ -10,6 +12,7 @@ class PersonalProfessionalSituation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<PersonalResumeViewModel>();
     return PersonResumeBoxWidget(
       title: 'Situação Profissional',
       data: [
@@ -17,17 +20,17 @@ class PersonalProfessionalSituation extends StatelessWidget {
           rows: [
             InputInfoRow(
               label: 'Cargo público',
-              value: 'Não sou servidor público concursado',
+              value: viewModel.publicServant,
               onTap: () {},
             ),
             InputInfoRow(
               label: 'MEI (Microempreendedor Individual)',
-              value: 'Não possuo MEI ativo',
+              value: viewModel.hasMEI,
               onTap: () {},
             ),
             InputInfoRow(
               label: 'Sociedade empresarial',
-              value: 'Não sou sócio em outras empresas',
+              value: viewModel.isPartner,
               onTap: () {},
             )
           ],

@@ -19,6 +19,26 @@ class OnboardingServiceFakeImpl implements OnboardingService {
     const response = GetOpeningStepAnswersResponse.success(
       personalInformation: PersonalInformation(
         name: 'Mariana da Silva',
+        personalInformationDocuments: PersonalInformationDocuments(
+          rg: '98.765.432-1',
+          cpf: '987.654.321-00',
+        ),
+        persinalInformationProfessionalStatus:
+            PersinalInformationProfessionalStatus(
+          isPublicServant: false,
+          hasMEI: false,
+          isPartner: false,
+        ),
+        personalInformationComplementaryData:
+            PersonalInformationComplementaryData(
+          birthData: '29/11/2000',
+          maritalStatus: 'Casadoo(a)',
+          montherName: 'Ivaneide',
+          address: PersonalInformationAddress(
+            city: 'São Paulo',
+            state: 'SP',
+          ),
+        ),
       ),
       enterpriseInformation: EnterpriseInformation(
         openingAddressState: 'São Paulo, SP',

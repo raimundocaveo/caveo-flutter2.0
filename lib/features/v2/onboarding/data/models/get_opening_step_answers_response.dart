@@ -21,10 +21,68 @@ sealed class GetOpeningStepAnswersResponse
 sealed class PersonalInformation with _$PersonalInformation {
   const factory PersonalInformation({
     required String name,
+    required PersonalInformationDocuments personalInformationDocuments,
+    required PersonalInformationComplementaryData
+        personalInformationComplementaryData,
+    required PersinalInformationProfessionalStatus
+        persinalInformationProfessionalStatus,
   }) = PersonalInformationSuccess;
 
   factory PersonalInformation.fromJson(Map<String, dynamic> json) =>
       _$PersonalInformationFromJson(json);
+}
+
+@freezed
+sealed class PersonalInformationDocuments with _$PersonalInformationDocuments {
+  const factory PersonalInformationDocuments({
+    required String? rg,
+    required String? cpf,
+  }) = PersonalInformationDocumentsSuccess;
+
+  factory PersonalInformationDocuments.fromJson(Map<String, dynamic> json) =>
+      _$PersonalInformationDocumentsFromJson(json);
+}
+
+@freezed
+sealed class PersonalInformationComplementaryData
+    with _$PersonalInformationComplementaryData {
+  const factory PersonalInformationComplementaryData({
+    required String? birthData,
+    required String? maritalStatus,
+    required String? montherName,
+    required PersonalInformationAddress? address,
+  }) = PersonalInformationComplementaryDataSuccess;
+
+  factory PersonalInformationComplementaryData.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$PersonalInformationComplementaryDataFromJson(json);
+}
+
+@freezed
+sealed class PersonalInformationAddress with _$PersonalInformationAddress {
+  const factory PersonalInformationAddress({
+    required String? city,
+    required String? state,
+  }) = PersonalInformationAddressSuccess;
+
+  factory PersonalInformationAddress.fromJson(Map<String, dynamic> json) =>
+      _$PersonalInformationAddressFromJson(json);
+}
+
+@freezed
+sealed class PersinalInformationProfessionalStatus
+    with _$PersinalInformationProfessionalStatus {
+  const factory PersinalInformationProfessionalStatus({
+    required bool isPublicServant,
+    required bool hasMEI,
+    required bool isPartner,
+  }) = PersinalInformationProfessionalStatusSuccess;
+
+  factory PersinalInformationProfessionalStatus.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      _$PersinalInformationProfessionalStatusFromJson(json);
 }
 
 @freezed

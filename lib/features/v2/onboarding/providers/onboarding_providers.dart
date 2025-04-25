@@ -41,6 +41,14 @@ class OnboardingProviders {
           onboardingModel: context.read<OnboardingModel>(),
         ),
       ),
+      Provider<OnboardingService>(
+        create: (context) => OnboardingServiceFakeImpl(),
+      ),
+      Provider<OnboardingRepository>(
+        create: (context) => OnboardingRepositoryImpl(
+          onboardingService: context.read<OnboardingService>(),
+        ),
+      ),
       ...NaturalPersonProviders().execute(),
       ...LegalPersonProviders().execute(),
     ];

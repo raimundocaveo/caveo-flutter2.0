@@ -1,13 +1,43 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
-import '../view_models/person_resume.viewmodel.dart';
+import '../../../data/repositories/onboarding_repository.dart';
+import '../domain/entities/personal_resume_model.dart';
+import '../view_models/personal_resume.viewmodel.dart';
 
 class PersonResumeProviders {
   List<SingleChildWidget> execute() {
     return [
-      ChangeNotifierProvider<PersonResumeViewModel>(
-        create: (_) => PersonResumeViewModel(),
+      Provider<PersonalResumeModel>(
+        create: (_) => const PersonalResumeModel(
+          name: 'Mariana da Silva',
+          personalResumeModelDocuments: PersonalResumeModelDocuments(
+            rg: '98.765.432-1',
+            cpf: '987.654.321-00',
+          ),
+          personalInformationProfessionalStatus:
+              PersonalInformationProfessionalStatus(
+            isPublicServant: false,
+            hasMEI: false,
+            isPartner: false,
+          ),
+          personalResumeModelComplementaryData:
+              PersonalResumeModelComplementaryData(
+            birthData: '29/11/2000',
+            maritalStatus: 'Casadoo(a)',
+            montherName: 'Ivaneide',
+            address: PersonalResumeModelAddress(
+              city: 'São Paulo',
+              state: 'SP',
+            ),
+          ),
+        ),
+      ),
+      ChangeNotifierProvider<PersonalResumeViewModel>(
+        create: (context) => PersonalResumeViewModel(
+          onboardingRepository: context.read<OnboardingRepository>(),
+          personalResumeModel: context.read<PersonalResumeModel>(),
+        ),
       ),
     ];
   }
