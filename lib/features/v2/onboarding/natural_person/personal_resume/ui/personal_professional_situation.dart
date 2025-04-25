@@ -6,6 +6,7 @@ import '../../../../../../support/extensions/router_page_up_transition_extension
 import '../view_models/personal_resume.viewmodel.dart';
 import 'edit_professional_data/edit_professional_data_mei.dart';
 import 'edit_professional_data/edit_professional_data_partner.dart';
+import 'edit_professional_data/edit_professional_data_public_servant.dart';
 import 'personal_resume_box_widget.dart';
 
 class PersonalProfessionalSituation extends StatelessWidget {
@@ -24,7 +25,13 @@ class PersonalProfessionalSituation extends StatelessWidget {
             InputInfoRow(
               label: 'Cargo público',
               value: viewModel.publicServant,
-              onTap: () {},
+              onTap: () {
+                Navigator.of(context).push(
+                  context.createPageUpTransition(
+                    const EditProfessionalPublicServantScreen(),
+                  ),
+                );
+              },
             ),
             InputInfoRow(
               label: 'MEI (Microempreendedor Individual)',
