@@ -37,22 +37,29 @@ class PersonalResumeViewModel extends ChangeNotifier {
           ?.toString() ??
       'Não informado';
 
+  String? get _city =>
+      personalResumeModel.personalResumeModelComplementaryData.address?.city;
+
+  String? get _state =>
+      personalResumeModel.personalResumeModelComplementaryData.address?.state;
+
   String get birthLocal =>
-      personalResumeModel.personalResumeModelComplementaryData.address?.city
-          ?.toString() ??
-      'Não informado';
+      _city == null || _state == null ? 'Não informado' : '$_city ($_state)';
 
   String get publicServant =>
       personalResumeModel.personalInformationProfessionalStatus.isPublicServant
-          .toString();
+          ? 'Sou servidor público concursado'
+          : 'Não sou servidor público concursado';
 
   String get hasMEI =>
       personalResumeModel.personalInformationProfessionalStatus.hasMEI
-          .toString();
+          ? 'Possuo MEI ativo'
+          : 'Não possuo MEI ativo';
 
   String get isPartner =>
       personalResumeModel.personalInformationProfessionalStatus.isPartner
-          .toString();
+          ? 'Sou sócio em outra(s) empresa(s)'
+          : 'Não sou sócio em outra empresa';
 
   AsyncResult<Unit> _resume() async {
     final response = await onboardingRepository.getOpeningStepAnswers();
