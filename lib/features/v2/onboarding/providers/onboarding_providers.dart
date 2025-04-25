@@ -6,6 +6,7 @@ import '../data/models/onboarding_enums.dart';
 import '../data/models/onboarding_model.dart';
 import '../data/repositories/onboarding_repository.dart';
 import '../data/repositories/onboarding_repository_impl.dart';
+import '../legal_person/providers/legal_person_providers.dart';
 import '../services/onboarding_service.dart';
 import '../services/onboarding_service_fake_impl.dart';
 import '../natural_person/providers/natural_person_providers.dart';
@@ -40,7 +41,8 @@ class OnboardingProviders {
           onboardingModel: context.read<OnboardingModel>(),
         ),
       ),
-      ...NaturalPersonProviders().execute()
+      ...NaturalPersonProviders().execute(),
+      ...LegalPersonProviders().execute(),
     ];
   }
 }

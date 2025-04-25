@@ -20,9 +20,17 @@ class InputInfoRow {
 }
 
 class InputInfoCard extends StatelessWidget {
-  final List<InputInfoRow> rows;
+  final List<InputInfoRow>? rows;
+  final List<Widget>? children;
 
-  const InputInfoCard({super.key, required this.rows});
+  const InputInfoCard({
+    super.key,
+    this.rows,
+    this.children,
+  }) : assert(
+          rows != null || children != null,
+          'Either rows or children must be provided',
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -33,24 +41,32 @@ class InputInfoCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
-        children: _buildRows(context),
+        children: _buildContent(),
       ),
     );
   }
 
-  List<Widget> _buildRows(BuildContext context) {
-    final children = <Widget>[];
+  List<Widget> _buildContent() {
+    if (children != null) {
+      return children!;
+    }
 
-    for (var i = 0; i < rows.length; i++) {
-      children.add(InputInfoCardRowWidget(
-        label: rows[i].label,
-        value: rows[i].value,
-        subText: rows[i].subText,
-        tag: rows[i].tag,
-        onTap: rows[i].onTap,
+    return _buildRows();
+  }
+
+  List<Widget> _buildRows() {
+    final result = <Widget>[];
+
+    for (var i = 0; i < rows!.length; i++) {
+      result.add(InputInfoCardRowWidget(
+        label: rows![i].label,
+        value: rows![i].value,
+        subText: rows![i].subText,
+        tag: rows![i].tag,
+        onTap: rows![i].onTap,
       ));
     }
 
-    return children;
+    return result;
   }
 }
