@@ -63,6 +63,24 @@ class PersonalResumeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateIsPublicServant(bool isPublicServant) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalInformationProfessionalStatus: personalResumeModel
+          .personalInformationProfessionalStatus
+          .copyWith(isPublicServant: isPublicServant),
+    );
+    notifyListeners();
+  }
+
+  void updateHasMEI(bool hasMEI) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalInformationProfessionalStatus: personalResumeModel
+          .personalInformationProfessionalStatus
+          .copyWith(hasMEI: hasMEI),
+    );
+    notifyListeners();
+  }
+
   void updateSocialNumber(String cpf) {
     personalResumeModel = personalResumeModel.copyWith(
       personalResumeModelDocuments:

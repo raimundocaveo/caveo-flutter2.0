@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../view_models/personal_resume.viewmodel.dart';
+import 'edit_professional_data/edit_professional_data_mei.dart';
 import 'edit_professional_data/edit_professional_data_partner.dart';
 import 'personal_resume_box_widget.dart';
 
@@ -28,7 +29,13 @@ class PersonalProfessionalSituation extends StatelessWidget {
             InputInfoRow(
               label: 'MEI (Microempreendedor Individual)',
               value: viewModel.hasMEI,
-              onTap: () {},
+              onTap: () {
+                Navigator.of(context).push(
+                  context.createPageUpTransition(
+                    const EditProfessionalDataMEIScreen(),
+                  ),
+                );
+              },
             ),
             InputInfoRow(
               label: 'Sociedade empresarial',

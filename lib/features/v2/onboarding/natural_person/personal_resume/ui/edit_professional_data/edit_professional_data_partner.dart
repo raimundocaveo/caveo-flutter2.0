@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../../../design-system/ui/button.dart';
-import '../../../../../../../../design-system/ui/text_input/underline_text_input.dart';
 import '../../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../view_models/personal_resume.viewmodel.dart';
 import '../personal_edit_scaffold.dart';
@@ -16,16 +15,11 @@ class EditProfessionalDataPartnerScreen extends StatefulWidget {
 
 class _EditProfessionalDataPartnerScreenState
     extends State<EditProfessionalDataPartnerScreen> {
-  final TextEditingController _motherNameController = TextEditingController();
-  late PersonalResumeViewModel _viewModel;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
     super.initState();
-    _viewModel = Provider.of<PersonalResumeViewModel>(context, listen: false);
-    final isPartner = _viewModel
-        .personalResumeModel.personalInformationProfessionalStatus.isPartner;
   }
 
   @override
@@ -39,9 +33,6 @@ class _EditProfessionalDataPartnerScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(
-              height: 20,
-            ),
             CheckboxWidget(
               side: CheckboxSide.right,
               isChecked: !viewModel.personalResumeModel
@@ -69,7 +60,6 @@ class _EditProfessionalDataPartnerScreenState
       footer: ButtonWidget(
           text: 'Confirmar',
           onPressed: () {
-            // _viewModel.updateIsPartner();
             Navigator.pop(context);
           }),
     );

@@ -6,13 +6,14 @@ class PersonalEditScaffoldWidget extends StatefulWidget {
   final Widget body;
   final String title;
   final Widget footer;
+  final String? description;
 
-  const PersonalEditScaffoldWidget({
-    super.key,
-    required this.body,
-    required this.title,
-    required this.footer,
-  });
+  const PersonalEditScaffoldWidget(
+      {super.key,
+      required this.body,
+      required this.title,
+      required this.footer,
+      this.description});
 
   @override
   State<PersonalEditScaffoldWidget> createState() =>
@@ -52,6 +53,21 @@ class _PersonalEditScaffoldWidgetState
             SizedBox(
               height: Tokens.spacing.s16,
             ),
+            widget.description != null
+                ? Column(
+                    children: [
+                      Text(
+                        widget.description!,
+                        style: Tokens.typography.paragraph01Regular.copyWith(
+                          color: Tokens.colors.neutral.s500,
+                        ),
+                      ),
+                      SizedBox(
+                        height: Tokens.spacing.s8,
+                      ),
+                    ],
+                  )
+                : const SizedBox.shrink(),
             Expanded(
               child: SingleChildScrollView(
                 child: widget.body,
