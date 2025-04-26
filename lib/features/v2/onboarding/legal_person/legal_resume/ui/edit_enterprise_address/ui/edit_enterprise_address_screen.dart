@@ -1,66 +1,53 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
-import '../../../../../../../design-system/tokens.dart';
-import '../../../../../../../design-system/ui/button.dart';
-import '../../../../../../../design-system/ui/text_input/outline_text_input.dart';
-import '../../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../../../../../support/placeholders/loading_placeholder.dart';
-import '../../../../../../../support/utils/constants.dart';
-import '../../../../../../../support/utils/mobile_router.dart';
-import '../../../../ui/onboarding_header_widget.dart';
-import '../../data/exceptions/not_supported_city_exception.dart';
-import '../../data/exceptions/not_supported_state_exception.dart';
-import '../view_models/edit_opening_address_viewmodel.dart';
+import '../../../../../../../../design-system/tokens.dart';
+import '../../../../../../../../design-system/ui/button.dart';
+import '../../../../../../../../design-system/ui/text_input/outline_text_input.dart';
+import '../../../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../../../../../support/placeholders/loading_placeholder.dart';
+import '../../../../../../../../support/utils/constants.dart';
+import '../../../../../ui/onboarding_header_widget.dart';
+import '../../../../domain/models/legal_person.dart';
+import '../../../data/exceptions/not_supported_city_exception.dart';
+import '../../../data/exceptions/not_supported_state_exception.dart';
+import '../../../view_models/legal_resume_viewmodel.dart';
 import 'cities_list_view/cities_list_view.dart';
 import 'not_supported_city_bottom_sheet.dart';
 import 'not_supported_state_bottom_sheet.dart';
 
-class EditOpeningAddressScreen extends StatefulWidget {
-  const EditOpeningAddressScreen({super.key});
+class EditEnterpriseAddressScreen extends StatefulWidget {
+  const EditEnterpriseAddressScreen({super.key});
 
   @override
-  State<EditOpeningAddressScreen> createState() =>
-      _EditOpeningAddressScreenState();
+  State<EditEnterpriseAddressScreen> createState() =>
+      _EditEnterpriseAddressScreenState();
 }
 
-class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
-  late EditOpeningAddressViewModel viewModel;
+class _EditEnterpriseAddressScreenState
+    extends State<EditEnterpriseAddressScreen> {
+  late LegalResumeViewModel viewModel;
 
   @override
   void initState() {
     super.initState();
 
-    viewModel = Provider.of<EditOpeningAddressViewModel>(
+    viewModel = Provider.of<LegalResumeViewModel>(
       context,
       listen: false,
     );
 
-    viewModel.loadCommand.execute();
-    viewModel.loadCommand.addListener(_listenableLoadCommand);
-    viewModel.saveCommand.addListener(_listenableSaveCommand);
+    viewModel.editOpeningAddressCommand.addListener(_listenable);
   }
 
-  void _listenableLoadCommand() {
-    if (viewModel.loadCommand.isFailure) {
-      showDefaultBottomSheet(
-        title: 'Erro ao carregar os dados',
-        iconPath: Constants.icRedClosePath,
-        message: 'Por favor, tente novamente mais tarde.',
-        onTapCancelButton: () {
-          Navigator.pop(context);
-        },
-      );
-    }
-  }
-
-  void _listenableSaveCommand() {
-    if (viewModel.saveCommand.isSuccess) {
+  void _listenable() {
+    if (viewModel.editOpeningAddressCommand.isSuccess) {
       Navigator.pop(context);
     }
 
-    if (viewModel.saveCommand.isFailure) {
-      final result = viewModel.saveCommand.value as FailureCommand;
+    if (viewModel.editOpeningAddressCommand.isFailure) {
+      final result =
+          viewModel.editOpeningAddressCommand.value as FailureCommand;
 
       if (result.error is NotSupportedStateException) {
         final error = result.error as NotSupportedStateException;
@@ -107,14 +94,13 @@ class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
 
   @override
   void dispose() {
-    viewModel.loadCommand.removeListener(_listenableLoadCommand);
-    viewModel.saveCommand.removeListener(_listenableSaveCommand);
+    viewModel.editOpeningAddressCommand.removeListener(_listenable);
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<EditOpeningAddressViewModel>();
+    final viewModel = context.watch<LegalResumeViewModel>();
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -164,7 +150,18 @@ class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
                       cities: viewModel.cities,
                       selectedCity:
                           viewModel.legalPerson.enterpriseOpeningAddress.city,
-                      onCityTap: viewModel.onCityTap,
+                      onCityTap: (city) {
+                        viewModel.updateEnterpriseOpeningAddress(
+                          EnterpriseAddress(
+                            city: city.name,
+                            state: city.state.name,
+                            street: '',
+                            number: '',
+                            neighborhood: '',
+                            zipCode: '',
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -187,17 +184,15 @@ class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
           child: ListenableBuilder(
             listenable: Listenable.merge([
               viewModel.loadCommand,
-              viewModel.saveCommand,
+              viewModel.editOpeningAddressCommand,
             ]),
             builder: (context, child) {
               return ButtonWidget(
                 text: 'Confirmar dados e enviar',
                 variant: ButtonVariant.success,
-                onPressed: viewModel.saveCommand.execute,
-                isLoading: viewModel.loadCommand.isRunning ||
-                    viewModel.saveCommand.isRunning,
-                isDisabled: viewModel.loadCommand.isRunning ||
-                    viewModel.saveCommand.isRunning,
+                onPressed: viewModel.editOpeningAddressCommand.execute,
+                isLoading: viewModel.editOpeningAddressCommand.isRunning,
+                isDisabled: viewModel.editOpeningAddressCommand.isRunning,
               );
             },
           ),

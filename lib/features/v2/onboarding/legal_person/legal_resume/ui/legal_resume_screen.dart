@@ -10,31 +10,28 @@ import '../../../../../../support/utils/constants.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
 import '../../domain/models/legal_person.dart';
-import '../view_models/review_company_data_viewmodel.dart';
-import 'review_company_select_city_widget.dart';
+import '../view_models/legal_resume_viewmodel.dart';
+import 'legal_resume_select_city_widget.dart';
 
-class ReviewCompanyDataScreen extends StatefulWidget {
-  const ReviewCompanyDataScreen({super.key});
+class LegalResumeScreen extends StatefulWidget {
+  const LegalResumeScreen({super.key});
 
   @override
-  State<ReviewCompanyDataScreen> createState() =>
-      _ReviewCompanyDataScreenState();
+  State<LegalResumeScreen> createState() => _LegalResumeScreenState();
 }
 
-class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
-  late ReviewCompanyDataViewModel viewModel;
+class _LegalResumeScreenState extends State<LegalResumeScreen> {
+  late LegalResumeViewModel viewModel;
 
   @override
   void initState() {
     super.initState();
-    viewModel = Provider.of<ReviewCompanyDataViewModel>(context, listen: false);
-    viewModel.loadCommand.addListener(_listenable);
-    viewModel.onConfirmCommand.addListener(_listenableOnConfirmCommand);
-    viewModel.onEditOpeningAddressCommand.addListener(
-      _listenableOnEditOpeningAddressCommand,
-    );
+    viewModel = Provider.of<LegalResumeViewModel>(context, listen: false);
 
+    viewModel.loadCommand.addListener(_listenable);
+    viewModel.loadCitiesCommand.addListener(_listenableCities);
     viewModel.loadCommand.execute();
+    viewModel.loadCitiesCommand.execute();
   }
 
   void _listenable() {
@@ -50,22 +47,10 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
     }
   }
 
-  void _listenableOnEditOpeningAddressCommand() {
-    if (viewModel.onEditOpeningAddressCommand.isFailure) {
+  void _listenableCities() {
+    if (viewModel.loadCitiesCommand.isFailure) {
       showDefaultBottomSheet(
-        title: 'Erro ao editar o endereço de abertura da empresa',
-        iconPath: Constants.icRedClosePath,
-        message: 'Por favor, tente novamente mais tarde.',
-      );
-    }
-  }
-
-  void _listenableOnConfirmCommand() {
-    if (viewModel.onConfirmCommand.isFailure) {
-      showDefaultBottomSheet(
-        title: 'Erro ao enviar os dados',
-        iconPath: Constants.icRedClosePath,
-        message: 'Por favor, tente novamente mais tarde.',
+        title: 'Erro ao carregar as cidades',
       );
     }
   }
@@ -73,16 +58,13 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
   @override
   void dispose() {
     viewModel.loadCommand.removeListener(_listenable);
-    viewModel.onConfirmCommand.removeListener(_listenableOnConfirmCommand);
-    viewModel.onEditOpeningAddressCommand.removeListener(
-      _listenableOnEditOpeningAddressCommand,
-    );
+    viewModel.loadCitiesCommand.removeListener(_listenableCities);
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<ReviewCompanyDataViewModel>();
+    final viewModel = context.watch<LegalResumeViewModel>();
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -167,11 +149,14 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                             SizedBox(height: Tokens.spacing.s12),
                             InputInfoCard(
                               children: [
-                                ReviewCompanySelectCityWidget(
-                                  title:
-                                      '${viewModel.legalPerson.enterpriseOpeningAddress.city}, ${viewModel.legalPerson.enterpriseOpeningAddress.state}',
-                                  onTap: viewModel
-                                      .onEditOpeningAddressCommand.execute,
+                                LegalResumeSelectCityWidget(
+                                  title: viewModel.enterpriseOpeningAddress,
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      '/onboarding/legal_person/legal_resume/edit_enterprise_address',
+                                    );
+                                  },
                                 ),
                               ],
                             ),
@@ -187,19 +172,18 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                               rows: [
                                 InputInfoRow(
                                   label: 'Nome da empresa',
-                                  value: viewModel
-                                      .legalPerson.enterpriseTradingName,
+                                  value: viewModel.enterpriseTradingName,
                                   onTap: () {},
                                   subText:
-                                      '${viewModel.legalPerson.enterpriseTradingName} LTDA.',
+                                      '${viewModel.enterpriseTradingName} LTDA.',
                                 ),
                                 _renderAddressTypeTag(
-                                  viewModel.legalPerson.enterpriseAddressType,
+                                  viewModel.enterpriseAddressType,
                                 ),
                                 InputInfoRow(
                                   label: 'Sócios',
                                   value: _renderPartnersTag(
-                                    viewModel.legalPerson.hasOtherPartners,
+                                    viewModel.hasOtherPartners,
                                   ),
                                   onTap: () {},
                                 ),
@@ -235,14 +219,14 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
             bottom: Tokens.spacing.s24,
           ),
           child: ListenableBuilder(
-            listenable: viewModel.onConfirmCommand,
+            listenable: viewModel.loadCommand,
             builder: (context, child) {
               return ButtonWidget(
                 text: 'Confirmar dados e enviar',
                 variant: ButtonVariant.success,
-                onPressed: viewModel.onConfirmCommand.execute,
-                isLoading: viewModel.onConfirmCommand.isRunning,
-                isDisabled: viewModel.onConfirmCommand.isRunning,
+                onPressed: viewModel.loadCommand.execute,
+                isLoading: viewModel.loadCommand.isRunning,
+                isDisabled: viewModel.loadCommand.isRunning,
               );
             },
           ),

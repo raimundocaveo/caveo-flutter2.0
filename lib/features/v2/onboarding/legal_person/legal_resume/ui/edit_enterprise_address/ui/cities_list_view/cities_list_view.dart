@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../../../design-system/tokens.dart';
-import '../../../../../data/models/get_opening_cities_response.dart';
+import '../../../../../../../../../design-system/tokens.dart';
+import '../../../../../../data/models/get_opening_cities_response.dart';
 import 'cities_list_view_item.dart';
 
 class CitiesListView extends StatelessWidget {
