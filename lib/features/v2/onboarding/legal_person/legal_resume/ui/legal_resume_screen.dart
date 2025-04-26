@@ -12,6 +12,7 @@ import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
 import '../../domain/models/legal_person.dart';
 import '../view_models/legal_resume_viewmodel.dart';
+import 'edit_partners/ui/edit_partners_screen.dart';
 import 'edit_trading_name/ui/edit_trading_name_screen.dart';
 import 'legal_resume_select_city_widget.dart';
 
@@ -192,7 +193,13 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                                   value: _renderPartnersTag(
                                     viewModel.hasOtherPartners,
                                   ),
-                                  onTap: () {},
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                      context.createPageUpTransition(
+                                        const EditPartnersScreen(),
+                                      ),
+                                    );
+                                  },
                                 ),
                               ],
                             ),
