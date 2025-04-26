@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'review_company_model.dart';
+part of 'company_registration_model.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -15,37 +15,40 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
-mixin _$ReviewCompanyModel {
+mixin _$CompanyRegistrationModel {
   String get openingAddressState => throw _privateConstructorUsedError;
   String get enterpriseLegalName => throw _privateConstructorUsedError;
   EnterpriseAddressType get enterpriseAddressType =>
       throw _privateConstructorUsedError;
   bool get hasOtherPartners => throw _privateConstructorUsedError;
   bool get hasConfirmedTerms => throw _privateConstructorUsedError;
+  List<OpeningCity> get openingCities => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
-  $ReviewCompanyModelCopyWith<ReviewCompanyModel> get copyWith =>
+  $CompanyRegistrationModelCopyWith<CompanyRegistrationModel> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $ReviewCompanyModelCopyWith<$Res> {
-  factory $ReviewCompanyModelCopyWith(
-          ReviewCompanyModel value, $Res Function(ReviewCompanyModel) then) =
-      _$ReviewCompanyModelCopyWithImpl<$Res, ReviewCompanyModel>;
+abstract class $CompanyRegistrationModelCopyWith<$Res> {
+  factory $CompanyRegistrationModelCopyWith(CompanyRegistrationModel value,
+          $Res Function(CompanyRegistrationModel) then) =
+      _$CompanyRegistrationModelCopyWithImpl<$Res, CompanyRegistrationModel>;
   @useResult
   $Res call(
       {String openingAddressState,
       String enterpriseLegalName,
       EnterpriseAddressType enterpriseAddressType,
       bool hasOtherPartners,
-      bool hasConfirmedTerms});
+      bool hasConfirmedTerms,
+      List<OpeningCity> openingCities});
 }
 
 /// @nodoc
-class _$ReviewCompanyModelCopyWithImpl<$Res, $Val extends ReviewCompanyModel>
-    implements $ReviewCompanyModelCopyWith<$Res> {
-  _$ReviewCompanyModelCopyWithImpl(this._value, this._then);
+class _$CompanyRegistrationModelCopyWithImpl<$Res,
+        $Val extends CompanyRegistrationModel>
+    implements $CompanyRegistrationModelCopyWith<$Res> {
+  _$CompanyRegistrationModelCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -60,6 +63,7 @@ class _$ReviewCompanyModelCopyWithImpl<$Res, $Val extends ReviewCompanyModel>
     Object? enterpriseAddressType = null,
     Object? hasOtherPartners = null,
     Object? hasConfirmedTerms = null,
+    Object? openingCities = null,
   }) {
     return _then(_value.copyWith(
       openingAddressState: null == openingAddressState
@@ -82,16 +86,21 @@ class _$ReviewCompanyModelCopyWithImpl<$Res, $Val extends ReviewCompanyModel>
           ? _value.hasConfirmedTerms
           : hasConfirmedTerms // ignore: cast_nullable_to_non_nullable
               as bool,
+      openingCities: null == openingCities
+          ? _value.openingCities
+          : openingCities // ignore: cast_nullable_to_non_nullable
+              as List<OpeningCity>,
     ) as $Val);
   }
 }
 
 /// @nodoc
-abstract class _$$ReviewCompanyModelImplCopyWith<$Res>
-    implements $ReviewCompanyModelCopyWith<$Res> {
-  factory _$$ReviewCompanyModelImplCopyWith(_$ReviewCompanyModelImpl value,
-          $Res Function(_$ReviewCompanyModelImpl) then) =
-      __$$ReviewCompanyModelImplCopyWithImpl<$Res>;
+abstract class _$$CompanyRegistrationModelImplCopyWith<$Res>
+    implements $CompanyRegistrationModelCopyWith<$Res> {
+  factory _$$CompanyRegistrationModelImplCopyWith(
+          _$CompanyRegistrationModelImpl value,
+          $Res Function(_$CompanyRegistrationModelImpl) then) =
+      __$$CompanyRegistrationModelImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -99,15 +108,18 @@ abstract class _$$ReviewCompanyModelImplCopyWith<$Res>
       String enterpriseLegalName,
       EnterpriseAddressType enterpriseAddressType,
       bool hasOtherPartners,
-      bool hasConfirmedTerms});
+      bool hasConfirmedTerms,
+      List<OpeningCity> openingCities});
 }
 
 /// @nodoc
-class __$$ReviewCompanyModelImplCopyWithImpl<$Res>
-    extends _$ReviewCompanyModelCopyWithImpl<$Res, _$ReviewCompanyModelImpl>
-    implements _$$ReviewCompanyModelImplCopyWith<$Res> {
-  __$$ReviewCompanyModelImplCopyWithImpl(_$ReviewCompanyModelImpl _value,
-      $Res Function(_$ReviewCompanyModelImpl) _then)
+class __$$CompanyRegistrationModelImplCopyWithImpl<$Res>
+    extends _$CompanyRegistrationModelCopyWithImpl<$Res,
+        _$CompanyRegistrationModelImpl>
+    implements _$$CompanyRegistrationModelImplCopyWith<$Res> {
+  __$$CompanyRegistrationModelImplCopyWithImpl(
+      _$CompanyRegistrationModelImpl _value,
+      $Res Function(_$CompanyRegistrationModelImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -118,8 +130,9 @@ class __$$ReviewCompanyModelImplCopyWithImpl<$Res>
     Object? enterpriseAddressType = null,
     Object? hasOtherPartners = null,
     Object? hasConfirmedTerms = null,
+    Object? openingCities = null,
   }) {
-    return _then(_$ReviewCompanyModelImpl(
+    return _then(_$CompanyRegistrationModelImpl(
       openingAddressState: null == openingAddressState
           ? _value.openingAddressState
           : openingAddressState // ignore: cast_nullable_to_non_nullable
@@ -140,19 +153,25 @@ class __$$ReviewCompanyModelImplCopyWithImpl<$Res>
           ? _value.hasConfirmedTerms
           : hasConfirmedTerms // ignore: cast_nullable_to_non_nullable
               as bool,
+      openingCities: null == openingCities
+          ? _value._openingCities
+          : openingCities // ignore: cast_nullable_to_non_nullable
+              as List<OpeningCity>,
     ));
   }
 }
 
 /// @nodoc
 
-class _$ReviewCompanyModelImpl implements _ReviewCompanyModel {
-  const _$ReviewCompanyModelImpl(
+class _$CompanyRegistrationModelImpl implements _CompanyRegistrationModel {
+  const _$CompanyRegistrationModelImpl(
       {required this.openingAddressState,
       required this.enterpriseLegalName,
       required this.enterpriseAddressType,
       required this.hasOtherPartners,
-      required this.hasConfirmedTerms});
+      required this.hasConfirmedTerms,
+      required final List<OpeningCity> openingCities})
+      : _openingCities = openingCities;
 
   @override
   final String openingAddressState;
@@ -164,17 +183,24 @@ class _$ReviewCompanyModelImpl implements _ReviewCompanyModel {
   final bool hasOtherPartners;
   @override
   final bool hasConfirmedTerms;
+  final List<OpeningCity> _openingCities;
+  @override
+  List<OpeningCity> get openingCities {
+    if (_openingCities is EqualUnmodifiableListView) return _openingCities;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_openingCities);
+  }
 
   @override
   String toString() {
-    return 'ReviewCompanyModel(openingAddressState: $openingAddressState, enterpriseLegalName: $enterpriseLegalName, enterpriseAddressType: $enterpriseAddressType, hasOtherPartners: $hasOtherPartners, hasConfirmedTerms: $hasConfirmedTerms)';
+    return 'CompanyRegistrationModel(openingAddressState: $openingAddressState, enterpriseLegalName: $enterpriseLegalName, enterpriseAddressType: $enterpriseAddressType, hasOtherPartners: $hasOtherPartners, hasConfirmedTerms: $hasConfirmedTerms, openingCities: $openingCities)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ReviewCompanyModelImpl &&
+            other is _$CompanyRegistrationModelImpl &&
             (identical(other.openingAddressState, openingAddressState) ||
                 other.openingAddressState == openingAddressState) &&
             (identical(other.enterpriseLegalName, enterpriseLegalName) ||
@@ -184,7 +210,9 @@ class _$ReviewCompanyModelImpl implements _ReviewCompanyModel {
             (identical(other.hasOtherPartners, hasOtherPartners) ||
                 other.hasOtherPartners == hasOtherPartners) &&
             (identical(other.hasConfirmedTerms, hasConfirmedTerms) ||
-                other.hasConfirmedTerms == hasConfirmedTerms));
+                other.hasConfirmedTerms == hasConfirmedTerms) &&
+            const DeepCollectionEquality()
+                .equals(other._openingCities, _openingCities));
   }
 
   @override
@@ -194,23 +222,26 @@ class _$ReviewCompanyModelImpl implements _ReviewCompanyModel {
       enterpriseLegalName,
       enterpriseAddressType,
       hasOtherPartners,
-      hasConfirmedTerms);
+      hasConfirmedTerms,
+      const DeepCollectionEquality().hash(_openingCities));
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$ReviewCompanyModelImplCopyWith<_$ReviewCompanyModelImpl> get copyWith =>
-      __$$ReviewCompanyModelImplCopyWithImpl<_$ReviewCompanyModelImpl>(
-          this, _$identity);
+  _$$CompanyRegistrationModelImplCopyWith<_$CompanyRegistrationModelImpl>
+      get copyWith => __$$CompanyRegistrationModelImplCopyWithImpl<
+          _$CompanyRegistrationModelImpl>(this, _$identity);
 }
 
-abstract class _ReviewCompanyModel implements ReviewCompanyModel {
-  const factory _ReviewCompanyModel(
-      {required final String openingAddressState,
-      required final String enterpriseLegalName,
-      required final EnterpriseAddressType enterpriseAddressType,
-      required final bool hasOtherPartners,
-      required final bool hasConfirmedTerms}) = _$ReviewCompanyModelImpl;
+abstract class _CompanyRegistrationModel implements CompanyRegistrationModel {
+  const factory _CompanyRegistrationModel(
+          {required final String openingAddressState,
+          required final String enterpriseLegalName,
+          required final EnterpriseAddressType enterpriseAddressType,
+          required final bool hasOtherPartners,
+          required final bool hasConfirmedTerms,
+          required final List<OpeningCity> openingCities}) =
+      _$CompanyRegistrationModelImpl;
 
   @override
   String get openingAddressState;
@@ -223,7 +254,9 @@ abstract class _ReviewCompanyModel implements ReviewCompanyModel {
   @override
   bool get hasConfirmedTerms;
   @override
+  List<OpeningCity> get openingCities;
+  @override
   @JsonKey(ignore: true)
-  _$$ReviewCompanyModelImplCopyWith<_$ReviewCompanyModelImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$CompanyRegistrationModelImplCopyWith<_$CompanyRegistrationModelImpl>
+      get copyWith => throw _privateConstructorUsedError;
 }

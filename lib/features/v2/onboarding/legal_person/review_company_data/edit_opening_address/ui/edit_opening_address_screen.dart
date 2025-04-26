@@ -11,6 +11,7 @@ import '../../../../../../../support/utils/mobile_router.dart';
 import '../../../../ui/onboarding_header_widget.dart';
 import '../../data/exceptions/not_supported_city_exception.dart';
 import '../../data/exceptions/not_supported_state_exception.dart';
+import '../../domain/models/company_registration_notifier.dart';
 import '../view_models/edit_opening_address_viewmodel.dart';
 import 'cities_list_view/cities_list_view.dart';
 import 'not_supported_city_bottom_sheet.dart';
@@ -30,10 +31,12 @@ class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
   @override
   void initState() {
     super.initState();
+
     viewModel = Provider.of<EditOpeningAddressViewModel>(
       context,
       listen: false,
     );
+
     viewModel.loadCommand.execute();
     viewModel.loadCommand.addListener(_listenableLoadCommand);
     viewModel.saveCommand.addListener(_listenableSaveCommand);
@@ -114,6 +117,9 @@ class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<EditOpeningAddressViewModel>();
 
+    final companyRegistrationNotifier =
+        context.watch<CompanyRegistrationNotifier>();
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: OnboardingHeaderWidget(
@@ -159,9 +165,9 @@ class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
                   ),
                   Expanded(
                     child: CitiesListView(
-                      cities: viewModel.editOpeningAddressModel.openingCities,
+                      cities: companyRegistrationNotifier.model.openingCities,
                       selectedCity:
-                          viewModel.editOpeningAddressModel.openingAddressState,
+                          companyRegistrationNotifier.model.openingAddressState,
                       onCityTap: viewModel.onCityTap,
                     ),
                   ),
@@ -195,9 +201,7 @@ class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
                 isLoading: viewModel.loadCommand.isRunning ||
                     viewModel.saveCommand.isRunning,
                 isDisabled: viewModel.loadCommand.isRunning ||
-                    viewModel.saveCommand.isRunning ||
-                    viewModel
-                        .editOpeningAddressModel.openingAddressState.isEmpty,
+                    viewModel.saveCommand.isRunning,
               );
             },
           ),

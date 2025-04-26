@@ -1,6 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'review_company_model.freezed.dart';
+import '../../../../data/models/get_opening_cities_response.dart';
+
+part 'company_registration_model.freezed.dart';
 
 enum EnterpriseAddressType {
   virtualCaveo,
@@ -8,12 +10,13 @@ enum EnterpriseAddressType {
 }
 
 @freezed
-class ReviewCompanyModel with _$ReviewCompanyModel {
-  const factory ReviewCompanyModel({
+class CompanyRegistrationModel with _$CompanyRegistrationModel {
+  const factory CompanyRegistrationModel({
     required String openingAddressState,
     required String enterpriseLegalName,
     required EnterpriseAddressType enterpriseAddressType,
     required bool hasOtherPartners,
     required bool hasConfirmedTerms,
-  }) = _ReviewCompanyModel;
+    required List<OpeningCity> openingCities,
+  }) = _CompanyRegistrationModel;
 }

@@ -4,8 +4,8 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../../../support/utils/mobile_router.dart';
 import '../../../data/repositories/onboarding_repository.dart';
-import '../data/models/review_company_model.dart';
-import '../edit_opening_address/ui/edit_opening_address_screen.dart';
+import '../domain/models/company_registration_model.dart';
+import '../domain/models/company_registration_notifier.dart';
 
 class ReviewCompanyDataViewModel extends ChangeNotifier {
   late final loadCommand = Command0(_loadCommand);
@@ -14,13 +14,13 @@ class ReviewCompanyDataViewModel extends ChangeNotifier {
       Command0(_onEditOpeningAddressCommand);
 
   final OnboardingRepository _onboardingRepository;
-
-  ReviewCompanyModel reviewCompanyModel;
+  final CompanyRegistrationNotifier _companyRegistrationNotifier;
 
   ReviewCompanyDataViewModel({
-    required this.reviewCompanyModel,
+    required CompanyRegistrationNotifier companyRegistrationNotifier,
     required OnboardingRepository onboardingRepository,
-  }) : _onboardingRepository = onboardingRepository;
+  })  : _onboardingRepository = onboardingRepository,
+        _companyRegistrationNotifier = companyRegistrationNotifier;
 
   AsyncResult<Unit> _loadCommand() async {
     final response = await _onboardingRepository.getOpeningStepAnswers();
@@ -35,12 +35,16 @@ class ReviewCompanyDataViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao buscar informações da empresa'));
     }
 
-    reviewCompanyModel = reviewCompanyModel.copyWith(
-      enterpriseLegalName: data.personalInformation.name,
-      enterpriseAddressType: EnterpriseAddressType.virtualCaveo,
-      hasOtherPartners: false,
-      openingAddressState: data.enterpriseInformation.openingAddressState,
-    );
+    _companyRegistrationNotifier
+        .updateEnterpriseLegalName(data.personalInformation.name);
+
+    _companyRegistrationNotifier
+        .updateEnterpriseAddressType(EnterpriseAddressType.virtualCaveo);
+
+    _companyRegistrationNotifier.updateHasOtherPartners(false);
+
+    _companyRegistrationNotifier.updateOpeningAddressState(
+        data.enterpriseInformation.openingAddressState);
 
     notifyListeners();
 
@@ -48,10 +52,7 @@ class ReviewCompanyDataViewModel extends ChangeNotifier {
   }
 
   void onTermsConfirmedChanged(bool value) {
-    reviewCompanyModel = reviewCompanyModel.copyWith(
-      hasConfirmedTerms: value,
-    );
-
+    _companyRegistrationNotifier.updateHasConfirmedTerms(value);
     notifyListeners();
   }
 

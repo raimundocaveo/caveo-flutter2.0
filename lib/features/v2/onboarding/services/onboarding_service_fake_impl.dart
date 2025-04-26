@@ -22,7 +22,7 @@ class OnboardingServiceFakeImpl implements OnboardingService {
         name: 'Mariana da Silva',
       ),
       enterpriseInformation: EnterpriseInformation(
-        openingAddressState: 'São Paulo, SP',
+        openingAddressState: 'Maceió',
       ),
     );
 

@@ -4,27 +4,24 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../data/models/get_opening_cities_response.dart';
 import '../../../../data/repositories/onboarding_repository.dart';
-import '../data/models/edit_opening_address_model.dart';
+import '../../domain/models/company_registration_model.dart';
+import '../../domain/models/company_registration_notifier.dart';
 
 class EditOpeningAddressViewModel extends ChangeNotifier {
   late final loadCommand = Command0(_loadCommand);
   late final saveCommand = Command0(_saveCommand);
 
   final OnboardingRepository _onboardingRepository;
-
-  EditOpeningAddressModel editOpeningAddressModel;
+  final CompanyRegistrationNotifier _companyRegistrationNotifier;
 
   EditOpeningAddressViewModel({
-    required this.editOpeningAddressModel,
     required OnboardingRepository onboardingRepository,
-  }) : _onboardingRepository = onboardingRepository;
+    required CompanyRegistrationNotifier companyRegistrationNotifier,
+  })  : _onboardingRepository = onboardingRepository,
+        _companyRegistrationNotifier = companyRegistrationNotifier;
 
   void onCityTap(OpeningCity city) {
-    editOpeningAddressModel = editOpeningAddressModel.copyWith(
-      openingAddressState: city.name,
-    );
-
-    notifyListeners();
+    _companyRegistrationNotifier.updateOpeningAddressState(city.name);
   }
 
   AsyncResult<Unit> _loadCommand() async {
@@ -40,9 +37,7 @@ class EditOpeningAddressViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao buscar informações da empresa'));
     }
 
-    editOpeningAddressModel = editOpeningAddressModel.copyWith(
-      openingCities: data.cities,
-    );
+    _companyRegistrationNotifier.updateOpeningCities(data.cities);
 
     return const Success(unit);
   }
