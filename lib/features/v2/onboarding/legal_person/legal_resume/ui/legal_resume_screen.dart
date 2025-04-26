@@ -12,6 +12,7 @@ import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
 import '../../domain/models/legal_person.dart';
 import '../view_models/legal_resume_viewmodel.dart';
+import 'edit_addres_type/ui/edit_address_type_screen.dart';
 import 'edit_partners/ui/edit_partners_screen.dart';
 import 'edit_trading_name/ui/edit_trading_name_screen.dart';
 import 'legal_resume_select_city_widget.dart';
@@ -187,6 +188,13 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                                 ),
                                 _renderAddressTypeTag(
                                   viewModel.enterpriseAddressType,
+                                  () {
+                                    Navigator.of(context).push(
+                                      context.createPageUpTransition(
+                                        const EditAddressTypeScreen(),
+                                      ),
+                                    );
+                                  },
                                 ),
                                 InputInfoRow(
                                   label: 'Sócios',
@@ -250,13 +258,15 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
   }
 
   InputInfoRow _renderAddressTypeTag(
-      EnterpriseAddressType enterpriseAddressType) {
+    EnterpriseAddressType enterpriseAddressType,
+    void Function() onTap,
+  ) {
     switch (enterpriseAddressType) {
       case EnterpriseAddressType.virtualCaveo:
         return InputInfoRow(
           label: 'Tipo de endereço',
           value: 'Endereço Virtual Caveo',
-          onTap: () {},
+          onTap: onTap,
           tag: 'GRÁTIS POR 1 ANO',
           subText: 'R\$ 73,00/mês após período de 1 ano',
         );
@@ -264,7 +274,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
         return InputInfoRow(
           label: 'Tipo de endereço',
           value: 'Endereço próprio',
-          onTap: () {},
+          onTap: onTap,
         );
     }
   }

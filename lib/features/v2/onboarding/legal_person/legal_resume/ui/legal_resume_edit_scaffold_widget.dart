@@ -5,15 +5,16 @@ import '../../../ui/onboarding_header_widget.dart';
 class LegalResumeEditScaffoldWidget extends StatefulWidget {
   final Widget body;
   final String title;
-  final Widget footer;
+  final Widget? footer;
   final String? description;
 
-  const LegalResumeEditScaffoldWidget(
-      {super.key,
-      required this.body,
-      required this.title,
-      required this.footer,
-      this.description});
+  const LegalResumeEditScaffoldWidget({
+    super.key,
+    required this.body,
+    required this.title,
+    this.footer,
+    this.description,
+  });
 
   @override
   State<LegalResumeEditScaffoldWidget> createState() =>
@@ -73,7 +74,7 @@ class _LegalResumeEditScaffoldWidgetState
                 child: widget.body,
               ),
             ),
-            widget.footer
+            widget.footer ?? const SizedBox.shrink(),
           ],
         ),
       ),
