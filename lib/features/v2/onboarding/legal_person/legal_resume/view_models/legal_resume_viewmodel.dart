@@ -42,6 +42,10 @@ class LegalResumeViewModel extends ChangeNotifier {
       '${data.personalInformation.name.substring(0, 2)} Serviços Médicos',
     );
 
+    updateEnterpriseLegalName(
+      '${data.personalInformation.name} LTDA',
+    );
+
     updateEnterpriseOpeningAddress(
       EnterpriseAddress(
         city: data.enterpriseInformation.enterpriseAddress.city,
@@ -124,7 +128,14 @@ class LegalResumeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateEnterpriseLegalName(String legalName) {
+    _legalPerson = _legalPerson.copyWith(enterpriseLegalName: legalName);
+    notifyListeners();
+  }
+
   String get enterpriseTradingName => _legalPerson.enterpriseTradingName;
+
+  String get enterpriseLegalName => _legalPerson.enterpriseLegalName;
 
   String get enterpriseOpeningAddress =>
       '${_legalPerson.enterpriseOpeningAddress.city}, ${_legalPerson.enterpriseOpeningAddress.state}';

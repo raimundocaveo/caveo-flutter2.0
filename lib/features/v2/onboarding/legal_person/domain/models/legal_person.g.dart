@@ -13,6 +13,7 @@ _$LegalPersonImpl _$$LegalPersonImplFromJson(Map<String, dynamic> json) =>
       enterpriseAddressType: $enumDecode(
           _$EnterpriseAddressTypeEnumMap, json['enterpriseAddressType']),
       enterpriseTradingName: json['enterpriseTradingName'] as String,
+      enterpriseLegalName: json['enterpriseLegalName'] as String,
       hasOtherPartners: json['hasOtherPartners'] as bool,
     );
 
@@ -22,6 +23,7 @@ Map<String, dynamic> _$$LegalPersonImplToJson(_$LegalPersonImpl instance) =>
       'enterpriseAddressType':
           _$EnterpriseAddressTypeEnumMap[instance.enterpriseAddressType]!,
       'enterpriseTradingName': instance.enterpriseTradingName,
+      'enterpriseLegalName': instance.enterpriseLegalName,
       'hasOtherPartners': instance.hasOtherPartners,
     };
 

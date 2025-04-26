@@ -5,12 +5,14 @@ import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
 import '../../domain/models/legal_person.dart';
 import '../view_models/legal_resume_viewmodel.dart';
+import 'edit_trading_name/ui/edit_trading_name_screen.dart';
 import 'legal_resume_select_city_widget.dart';
 
 class LegalResumeScreen extends StatefulWidget {
@@ -173,9 +175,14 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                                 InputInfoRow(
                                   label: 'Nome da empresa',
                                   value: viewModel.enterpriseTradingName,
-                                  onTap: () {},
-                                  subText:
-                                      '${viewModel.enterpriseTradingName} LTDA.',
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                      context.createPageUpTransition(
+                                        const EditTradingNameScreen(),
+                                      ),
+                                    );
+                                  },
+                                  subText: viewModel.enterpriseLegalName,
                                 ),
                                 _renderAddressTypeTag(
                                   viewModel.enterpriseAddressType,

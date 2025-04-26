@@ -14,6 +14,7 @@ class LegalPerson with _$LegalPerson {
     required EnterpriseAddress enterpriseOpeningAddress,
     required EnterpriseAddressType enterpriseAddressType,
     required String enterpriseTradingName,
+    required String enterpriseLegalName,
     required bool hasOtherPartners,
   }) = _LegalPerson;
 

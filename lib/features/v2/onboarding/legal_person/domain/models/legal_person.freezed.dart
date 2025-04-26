@@ -30,6 +30,8 @@ mixin _$LegalPerson {
       throw _privateConstructorUsedError;
   String get enterpriseTradingName => throw _privateConstructorUsedError;
   set enterpriseTradingName(String value) => throw _privateConstructorUsedError;
+  String get enterpriseLegalName => throw _privateConstructorUsedError;
+  set enterpriseLegalName(String value) => throw _privateConstructorUsedError;
   bool get hasOtherPartners => throw _privateConstructorUsedError;
   set hasOtherPartners(bool value) => throw _privateConstructorUsedError;
 
@@ -49,6 +51,7 @@ abstract class $LegalPersonCopyWith<$Res> {
       {EnterpriseAddress enterpriseOpeningAddress,
       EnterpriseAddressType enterpriseAddressType,
       String enterpriseTradingName,
+      String enterpriseLegalName,
       bool hasOtherPartners});
 
   $EnterpriseAddressCopyWith<$Res> get enterpriseOpeningAddress;
@@ -70,6 +73,7 @@ class _$LegalPersonCopyWithImpl<$Res, $Val extends LegalPerson>
     Object? enterpriseOpeningAddress = null,
     Object? enterpriseAddressType = null,
     Object? enterpriseTradingName = null,
+    Object? enterpriseLegalName = null,
     Object? hasOtherPartners = null,
   }) {
     return _then(_value.copyWith(
@@ -84,6 +88,10 @@ class _$LegalPersonCopyWithImpl<$Res, $Val extends LegalPerson>
       enterpriseTradingName: null == enterpriseTradingName
           ? _value.enterpriseTradingName
           : enterpriseTradingName // ignore: cast_nullable_to_non_nullable
+              as String,
+      enterpriseLegalName: null == enterpriseLegalName
+          ? _value.enterpriseLegalName
+          : enterpriseLegalName // ignore: cast_nullable_to_non_nullable
               as String,
       hasOtherPartners: null == hasOtherPartners
           ? _value.hasOtherPartners
@@ -114,6 +122,7 @@ abstract class _$$LegalPersonImplCopyWith<$Res>
       {EnterpriseAddress enterpriseOpeningAddress,
       EnterpriseAddressType enterpriseAddressType,
       String enterpriseTradingName,
+      String enterpriseLegalName,
       bool hasOtherPartners});
 
   @override
@@ -134,6 +143,7 @@ class __$$LegalPersonImplCopyWithImpl<$Res>
     Object? enterpriseOpeningAddress = null,
     Object? enterpriseAddressType = null,
     Object? enterpriseTradingName = null,
+    Object? enterpriseLegalName = null,
     Object? hasOtherPartners = null,
   }) {
     return _then(_$LegalPersonImpl(
@@ -148,6 +158,10 @@ class __$$LegalPersonImplCopyWithImpl<$Res>
       enterpriseTradingName: null == enterpriseTradingName
           ? _value.enterpriseTradingName
           : enterpriseTradingName // ignore: cast_nullable_to_non_nullable
+              as String,
+      enterpriseLegalName: null == enterpriseLegalName
+          ? _value.enterpriseLegalName
+          : enterpriseLegalName // ignore: cast_nullable_to_non_nullable
               as String,
       hasOtherPartners: null == hasOtherPartners
           ? _value.hasOtherPartners
@@ -164,6 +178,7 @@ class _$LegalPersonImpl implements _LegalPerson {
       {required this.enterpriseOpeningAddress,
       required this.enterpriseAddressType,
       required this.enterpriseTradingName,
+      required this.enterpriseLegalName,
       required this.hasOtherPartners});
 
   factory _$LegalPersonImpl.fromJson(Map<String, dynamic> json) =>
@@ -176,11 +191,13 @@ class _$LegalPersonImpl implements _LegalPerson {
   @override
   String enterpriseTradingName;
   @override
+  String enterpriseLegalName;
+  @override
   bool hasOtherPartners;
 
   @override
   String toString() {
-    return 'LegalPerson(enterpriseOpeningAddress: $enterpriseOpeningAddress, enterpriseAddressType: $enterpriseAddressType, enterpriseTradingName: $enterpriseTradingName, hasOtherPartners: $hasOtherPartners)';
+    return 'LegalPerson(enterpriseOpeningAddress: $enterpriseOpeningAddress, enterpriseAddressType: $enterpriseAddressType, enterpriseTradingName: $enterpriseTradingName, enterpriseLegalName: $enterpriseLegalName, hasOtherPartners: $hasOtherPartners)';
   }
 
   @JsonKey(ignore: true)
@@ -202,6 +219,7 @@ abstract class _LegalPerson implements LegalPerson {
       {required EnterpriseAddress enterpriseOpeningAddress,
       required EnterpriseAddressType enterpriseAddressType,
       required String enterpriseTradingName,
+      required String enterpriseLegalName,
       required bool hasOtherPartners}) = _$LegalPersonImpl;
 
   factory _LegalPerson.fromJson(Map<String, dynamic> json) =
@@ -216,6 +234,9 @@ abstract class _LegalPerson implements LegalPerson {
   @override
   String get enterpriseTradingName;
   set enterpriseTradingName(String value);
+  @override
+  String get enterpriseLegalName;
+  set enterpriseLegalName(String value);
   @override
   bool get hasOtherPartners;
   set hasOtherPartners(bool value);

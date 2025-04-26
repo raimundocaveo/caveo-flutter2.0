@@ -31,6 +31,7 @@ class LegalPersonProviders {
           ),
           enterpriseAddressType: EnterpriseAddressType.virtualCaveo,
           enterpriseTradingName: '',
+          enterpriseLegalName: '',
           hasOtherPartners: false,
         ),
       ),

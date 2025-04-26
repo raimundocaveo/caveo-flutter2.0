@@ -38,6 +38,7 @@ import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/edit_enterprise_address/ui/edit_enterprise_address_screen.dart';
+import '../../features/v2/onboarding/legal_person/legal_resume/ui/edit_trading_name/ui/edit_trading_name_screen.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/legal_resume_screen.dart';
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_screen.dart';
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_validation_error.dart';
