@@ -4,8 +4,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../../../support/utils/mobile_router.dart';
 import '../../../data/repositories/onboarding_repository.dart';
-import '../domain/models/company_registration_model.dart';
-import '../domain/models/company_registration_notifier.dart';
+import '../../domain/models/legal_person.dart';
 
 class ReviewCompanyDataViewModel extends ChangeNotifier {
   late final loadCommand = Command0(_loadCommand);
@@ -14,13 +13,15 @@ class ReviewCompanyDataViewModel extends ChangeNotifier {
       Command0(_onEditOpeningAddressCommand);
 
   final OnboardingRepository _onboardingRepository;
-  final CompanyRegistrationNotifier _companyRegistrationNotifier;
+  final LegalPerson _legalPerson;
+
+  LegalPerson get legalPerson => _legalPerson;
 
   ReviewCompanyDataViewModel({
-    required CompanyRegistrationNotifier companyRegistrationNotifier,
     required OnboardingRepository onboardingRepository,
+    required LegalPerson legalPerson,
   })  : _onboardingRepository = onboardingRepository,
-        _companyRegistrationNotifier = companyRegistrationNotifier;
+        _legalPerson = legalPerson;
 
   AsyncResult<Unit> _loadCommand() async {
     final response = await _onboardingRepository.getOpeningStepAnswers();
@@ -35,16 +36,18 @@ class ReviewCompanyDataViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao buscar informações da empresa'));
     }
 
-    _companyRegistrationNotifier
-        .updateEnterpriseLegalName(data.personalInformation.name);
+    _legalPerson.enterpriseTradingName = data.personalInformation.name;
+    _legalPerson.enterpriseAddressType = EnterpriseAddressType.virtualCaveo;
+    _legalPerson.hasOtherPartners = false;
 
-    _companyRegistrationNotifier
-        .updateEnterpriseAddressType(EnterpriseAddressType.virtualCaveo);
-
-    _companyRegistrationNotifier.updateHasOtherPartners(false);
-
-    _companyRegistrationNotifier.updateOpeningAddressState(
-        data.enterpriseInformation.openingAddressState);
+    _legalPerson.enterpriseOpeningAddress = EnterpriseAddress(
+      street: data.enterpriseInformation.enterpriseAddress.street,
+      number: data.enterpriseInformation.enterpriseAddress.number,
+      neighborhood: data.enterpriseInformation.enterpriseAddress.neighborhood,
+      city: data.enterpriseInformation.enterpriseAddress.city,
+      state: data.enterpriseInformation.enterpriseAddress.state,
+      zipCode: data.enterpriseInformation.enterpriseAddress.zipCode,
+    );
 
     notifyListeners();
 
@@ -52,7 +55,6 @@ class ReviewCompanyDataViewModel extends ChangeNotifier {
   }
 
   void onTermsConfirmedChanged(bool value) {
-    _companyRegistrationNotifier.updateHasConfirmedTerms(value);
     notifyListeners();
   }
 
@@ -62,6 +64,8 @@ class ReviewCompanyDataViewModel extends ChangeNotifier {
     await navigation?.pushNamed(
       '/onboarding/legal_person/review_company_data/edit_opening_address',
     );
+
+    notifyListeners();
 
     return const Success(unit);
   }

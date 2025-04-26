@@ -17,16 +17,23 @@ class OnboardingServiceFakeImpl implements OnboardingService {
 
   @override
   AsyncResult<GetOpeningStepAnswersResponse> getOpeningStepAnswers() async {
-    const response = GetOpeningStepAnswersResponse.success(
-      personalInformation: PersonalInformation(
+    final response = GetOpeningStepAnswersResponse.success(
+      personalInformation: const PersonalInformation(
         name: 'Mariana da Silva',
       ),
       enterpriseInformation: EnterpriseInformation(
-        openingAddressState: 'Maceió',
+        enterpriseAddress: EnterpriseAddress(
+          street: 'Rua das Flores',
+          number: '123',
+          neighborhood: 'Bairro das Flores',
+          city: 'São Paulo',
+          state: 'SP',
+          zipCode: '1234567890',
+        ),
       ),
     );
 
-    return const Success(response);
+    return Success(response);
   }
 
   @override

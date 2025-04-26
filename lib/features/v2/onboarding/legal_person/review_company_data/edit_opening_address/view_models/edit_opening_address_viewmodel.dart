@@ -4,24 +4,39 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../data/models/get_opening_cities_response.dart';
 import '../../../../data/repositories/onboarding_repository.dart';
-import '../../domain/models/company_registration_model.dart';
-import '../../domain/models/company_registration_notifier.dart';
+import '../../../domain/models/legal_person.dart';
+import '../domain/models/edit_opening_address.dart';
 
 class EditOpeningAddressViewModel extends ChangeNotifier {
   late final loadCommand = Command0(_loadCommand);
   late final saveCommand = Command0(_saveCommand);
 
   final OnboardingRepository _onboardingRepository;
-  final CompanyRegistrationNotifier _companyRegistrationNotifier;
+
+  final LegalPerson _legalPerson;
+  EditOpeningAddress _editOpeningAddress;
 
   EditOpeningAddressViewModel({
     required OnboardingRepository onboardingRepository,
-    required CompanyRegistrationNotifier companyRegistrationNotifier,
+    required LegalPerson legalPerson,
+    required EditOpeningAddress editOpeningAddress,
   })  : _onboardingRepository = onboardingRepository,
-        _companyRegistrationNotifier = companyRegistrationNotifier;
+        _legalPerson = legalPerson,
+        _editOpeningAddress = editOpeningAddress;
+
+  LegalPerson get legalPerson => _legalPerson;
+
+  List<OpeningCity> get cities => _editOpeningAddress.cities;
 
   void onCityTap(OpeningCity city) {
-    _companyRegistrationNotifier.updateOpeningAddressState(city.name);
+    _legalPerson.enterpriseOpeningAddress.city = city.name;
+    _legalPerson.enterpriseOpeningAddress.state = city.state.name;
+    _legalPerson.enterpriseOpeningAddress.street = '';
+    _legalPerson.enterpriseOpeningAddress.number = '';
+    _legalPerson.enterpriseOpeningAddress.neighborhood = '';
+    _legalPerson.enterpriseOpeningAddress.zipCode = '';
+
+    notifyListeners();
   }
 
   AsyncResult<Unit> _loadCommand() async {
@@ -37,7 +52,9 @@ class EditOpeningAddressViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao buscar informações da empresa'));
     }
 
-    _companyRegistrationNotifier.updateOpeningCities(data.cities);
+    _editOpeningAddress = _editOpeningAddress.copyWith(
+      cities: data.cities,
+    );
 
     return const Success(unit);
   }

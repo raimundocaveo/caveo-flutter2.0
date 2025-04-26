@@ -9,8 +9,7 @@ import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
-import '../domain/models/company_registration_model.dart';
-import '../domain/models/company_registration_notifier.dart';
+import '../../domain/models/legal_person.dart';
 import '../view_models/review_company_data_viewmodel.dart';
 import 'review_company_select_city_widget.dart';
 
@@ -84,9 +83,6 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<ReviewCompanyDataViewModel>();
-
-    final companyRegistrationNotifier =
-        context.watch<CompanyRegistrationNotifier>();
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -172,8 +168,8 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                             InputInfoCard(
                               children: [
                                 ReviewCompanySelectCityWidget(
-                                  title: companyRegistrationNotifier
-                                      .model.openingAddressState,
+                                  title:
+                                      '${viewModel.legalPerson.enterpriseOpeningAddress.city}, ${viewModel.legalPerson.enterpriseOpeningAddress.state}',
                                   onTap: viewModel
                                       .onEditOpeningAddressCommand.execute,
                                 ),
@@ -191,21 +187,19 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                               rows: [
                                 InputInfoRow(
                                   label: 'Nome da empresa',
-                                  value: companyRegistrationNotifier
-                                      .model.enterpriseLegalName,
+                                  value: viewModel
+                                      .legalPerson.enterpriseTradingName,
                                   onTap: () {},
                                   subText:
-                                      '${companyRegistrationNotifier.model.enterpriseLegalName} LTDA.',
+                                      '${viewModel.legalPerson.enterpriseTradingName} LTDA.',
                                 ),
                                 _renderAddressTypeTag(
-                                  companyRegistrationNotifier
-                                      .model.enterpriseAddressType,
+                                  viewModel.legalPerson.enterpriseAddressType,
                                 ),
                                 InputInfoRow(
                                   label: 'Sócios',
                                   value: _renderPartnersTag(
-                                    companyRegistrationNotifier
-                                        .model.hasOtherPartners,
+                                    viewModel.legalPerson.hasOtherPartners,
                                   ),
                                   onTap: () {},
                                 ),
@@ -213,14 +207,10 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                             ),
                             SizedBox(height: Tokens.spacing.s24),
                             CheckboxWidget(
-                              isChecked: companyRegistrationNotifier
-                                  .model.hasConfirmedTerms,
+                              isChecked: true,
                               text:
                                   'Declaro que li e confirmo que os dados de abertura da empresa informados acima estão corretos.',
-                              onChanged: (value) {
-                                companyRegistrationNotifier
-                                    .updateHasConfirmedTerms(value ?? false);
-                              },
+                              onChanged: (value) {},
                             )
                           ],
                         ),
@@ -252,9 +242,7 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                 variant: ButtonVariant.success,
                 onPressed: viewModel.onConfirmCommand.execute,
                 isLoading: viewModel.onConfirmCommand.isRunning,
-                isDisabled:
-                    !companyRegistrationNotifier.model.hasConfirmedTerms ||
-                        viewModel.onConfirmCommand.isRunning,
+                isDisabled: viewModel.onConfirmCommand.isRunning,
               );
             },
           ),

@@ -11,7 +11,6 @@ import '../../../../../../../support/utils/mobile_router.dart';
 import '../../../../ui/onboarding_header_widget.dart';
 import '../../data/exceptions/not_supported_city_exception.dart';
 import '../../data/exceptions/not_supported_state_exception.dart';
-import '../../domain/models/company_registration_notifier.dart';
 import '../view_models/edit_opening_address_viewmodel.dart';
 import 'cities_list_view/cities_list_view.dart';
 import 'not_supported_city_bottom_sheet.dart';
@@ -57,7 +56,7 @@ class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
 
   void _listenableSaveCommand() {
     if (viewModel.saveCommand.isSuccess) {
-      MobileRouter.navigatorKey.currentState?.pop();
+      Navigator.pop(context);
     }
 
     if (viewModel.saveCommand.isFailure) {
@@ -117,9 +116,6 @@ class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<EditOpeningAddressViewModel>();
 
-    final companyRegistrationNotifier =
-        context.watch<CompanyRegistrationNotifier>();
-
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: OnboardingHeaderWidget(
@@ -165,9 +161,9 @@ class _EditOpeningAddressScreenState extends State<EditOpeningAddressScreen> {
                   ),
                   Expanded(
                     child: CitiesListView(
-                      cities: companyRegistrationNotifier.model.openingCities,
+                      cities: viewModel.cities,
                       selectedCity:
-                          companyRegistrationNotifier.model.openingAddressState,
+                          viewModel.legalPerson.enterpriseOpeningAddress.city,
                       onCityTap: viewModel.onCityTap,
                     ),
                   ),

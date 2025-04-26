@@ -38,11 +38,34 @@ Map<String, dynamic> _$$PersonalInformationSuccessImplToJson(
 _$EnterpriseInformationSuccessImpl _$$EnterpriseInformationSuccessImplFromJson(
         Map<String, dynamic> json) =>
     _$EnterpriseInformationSuccessImpl(
-      openingAddressState: json['openingAddressState'] as String,
+      enterpriseAddress: EnterpriseAddress.fromJson(
+          json['enterpriseAddress'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$EnterpriseInformationSuccessImplToJson(
         _$EnterpriseInformationSuccessImpl instance) =>
     <String, dynamic>{
-      'openingAddressState': instance.openingAddressState,
+      'enterpriseAddress': instance.enterpriseAddress,
+    };
+
+_$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(
+        Map<String, dynamic> json) =>
+    _$EnterpriseAddressImpl(
+      street: json['street'] as String,
+      number: json['number'] as String,
+      neighborhood: json['neighborhood'] as String,
+      city: json['city'] as String,
+      state: json['state'] as String,
+      zipCode: json['zipCode'] as String,
+    );
+
+Map<String, dynamic> _$$EnterpriseAddressImplToJson(
+        _$EnterpriseAddressImpl instance) =>
+    <String, dynamic>{
+      'street': instance.street,
+      'number': instance.number,
+      'neighborhood': instance.neighborhood,
+      'city': instance.city,
+      'state': instance.state,
+      'zipCode': instance.zipCode,
     };
