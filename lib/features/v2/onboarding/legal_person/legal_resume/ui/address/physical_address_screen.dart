@@ -39,14 +39,13 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
             Row(
               children: [
                 Expanded(
-                  flex: 3,
+                  flex: 2,
                   child: OutlineTextInput(
                     hintText: 'Endereço',
                   ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
-                  flex: 1,
                   child: OutlineTextInput(
                     hintText: 'Número',
                   ),
