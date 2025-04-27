@@ -112,7 +112,12 @@ class _SelectPhysicalAddressConfirmationScreenState
           const SizedBox(height: 16),
           ButtonWidget(
             text: 'Continuar com o endereço próprio',
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pushNamed(
+                context,
+                '/onboarding/legal_person/legal_resume/edit_enterprise_address/verification',
+              );
+            },
             isDisabled: !_isTermsAccepted,
           ),
           const SizedBox(height: 16),

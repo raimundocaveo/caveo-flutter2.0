@@ -39,6 +39,7 @@ import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/address/address_type_screen.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/address/select_opening_city/select_address_screen.dart';
+import '../../features/v2/onboarding/legal_person/legal_resume/ui/address/select_physical_address_verification_screen.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/legal_resume_screen.dart';
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_screen.dart';
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_validation_error.dart';
@@ -452,6 +453,8 @@ class MobileRouter {
     '/onboarding/legal_person/legal_resume': (_) => const LegalResumeScreen(),
     '/onboarding/legal_person/legal_resume/edit_enterprise_address': (_) =>
         const SelectOpeningCityScreen(),
+    '/onboarding/legal_person/legal_resume/edit_enterprise_address/verification':
+        (_) => const SelectPhysicalAddressScreenVerification(),
   };
 
   static void redirectToAuthentication() {
