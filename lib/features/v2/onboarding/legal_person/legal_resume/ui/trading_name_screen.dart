@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../../../../../design-system/tokens.dart';
-import '../../../../../../../../design-system/ui/button.dart';
-import '../../../../../../../../design-system/ui/text_input/underline_text_input.dart';
-import '../../../view_models/legal_resume_viewmodel.dart';
-import '../../legal_resume_edit_scaffold_widget.dart';
+import '../../../../../../design-system/tokens.dart';
+import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../design-system/ui/text_input/underline_text_input.dart';
+import '../view_models/legal_resume_viewmodel.dart';
+import 'widgets/legal_resume_edit_scaffold_widget.dart';
 
-class EditTradingNameScreen extends StatefulWidget {
-  const EditTradingNameScreen({super.key});
+class TradingNameScreen extends StatefulWidget {
+  const TradingNameScreen({super.key});
 
   @override
-  State<EditTradingNameScreen> createState() => _EditTradingNameScreenState();
+  State<TradingNameScreen> createState() => _TradingNameScreenState();
 }
 
-class _EditTradingNameScreenState extends State<EditTradingNameScreen> {
+class _TradingNameScreenState extends State<TradingNameScreen> {
   final TextEditingController _tradingNameController = TextEditingController();
 
   late LegalResumeViewModel _viewModel;

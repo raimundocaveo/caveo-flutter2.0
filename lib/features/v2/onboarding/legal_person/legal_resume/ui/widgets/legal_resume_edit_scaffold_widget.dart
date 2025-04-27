@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../../../design-system/tokens.dart';
-import '../../../ui/onboarding_header_widget.dart';
+import '../../../../../../../design-system/tokens.dart';
+import '../../../../ui/onboarding_header_widget.dart';
 
 class LegalResumeEditScaffoldWidget extends StatefulWidget {
   final Widget body;

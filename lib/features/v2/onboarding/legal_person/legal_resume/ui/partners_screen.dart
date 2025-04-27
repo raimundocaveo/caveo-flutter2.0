@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../../../../../design-system/ui/button.dart';
-import '../../../../../../../../design-system/ui/checkbox/checkbox.dart';
-import '../../../view_models/legal_resume_viewmodel.dart';
-import '../../legal_resume_edit_scaffold_widget.dart';
+import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../design-system/ui/checkbox/checkbox.dart';
+import '../view_models/legal_resume_viewmodel.dart';
+import 'widgets/legal_resume_edit_scaffold_widget.dart';
 
-class EditPartnersScreen extends StatefulWidget {
-  const EditPartnersScreen({super.key});
+class PartnersScreen extends StatefulWidget {
+  const PartnersScreen({super.key});
 
   @override
-  State<EditPartnersScreen> createState() => _EditPartnersScreenState();
+  State<PartnersScreen> createState() => _PartnersScreenState();
 }
 
-class _EditPartnersScreenState extends State<EditPartnersScreen> {
+class _PartnersScreenState extends State<PartnersScreen> {
   late LegalResumeViewModel _viewModel;
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();

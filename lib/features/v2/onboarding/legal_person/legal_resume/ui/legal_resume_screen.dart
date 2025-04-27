@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/checkbox/checkbox.dart';
@@ -12,10 +13,10 @@ import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
 import '../../domain/models/legal_person.dart';
 import '../view_models/legal_resume_viewmodel.dart';
-import 'edit_addres_type/ui/edit_address_type_screen.dart';
-import 'edit_partners/ui/edit_partners_screen.dart';
-import 'edit_trading_name/ui/edit_trading_name_screen.dart';
-import 'legal_resume_select_city_widget.dart';
+import 'address/address_type_screen.dart';
+import 'trading_name_screen.dart';
+import 'widgets/legal_resume_select_city_widget.dart';
+import 'partners_screen.dart';
 
 class LegalResumeScreen extends StatefulWidget {
   const LegalResumeScreen({super.key});
@@ -180,7 +181,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                                   onTap: () {
                                     Navigator.of(context).push(
                                       context.createPageUpTransition(
-                                        const EditTradingNameScreen(),
+                                        const TradingNameScreen(),
                                       ),
                                     );
                                   },
@@ -191,7 +192,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                                   () {
                                     Navigator.of(context).push(
                                       context.createPageUpTransition(
-                                        const EditAddressTypeScreen(),
+                                        const AddressTypeScreen(),
                                       ),
                                     );
                                   },
@@ -204,7 +205,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                                   onTap: () {
                                     Navigator.of(context).push(
                                       context.createPageUpTransition(
-                                        const EditPartnersScreen(),
+                                        const PartnersScreen(),
                                       ),
                                     );
                                   },

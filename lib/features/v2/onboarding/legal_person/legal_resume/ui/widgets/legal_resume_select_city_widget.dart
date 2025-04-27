@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../design-system/tokens.dart';
+import '../../../../../../../design-system/tokens.dart';
 
 class LegalResumeSelectCityWidget extends StatelessWidget {
   final String title;

@@ -5,20 +5,21 @@ import '../../../../../../../../design-system/tokens.dart';
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../support/components/gradient_text.dart';
 import '../../../../../../../../support/extensions/router_page_up_transition_extension.dart';
-import '../../../../domain/models/legal_person.dart';
-import '../../../view_models/legal_resume_viewmodel.dart';
-import '../../edit_address_virtual_caveo/ui/edit_address_virtual_caveo_screen.dart';
-import '../../legal_resume_edit_scaffold_widget.dart';
+import '../../../domain/models/legal_person.dart';
+import '../../view_models/legal_resume_viewmodel.dart';
+import '../widgets/legal_resume_edit_scaffold_widget.dart';
+import 'select_physical_address_confirmation.dart';
 
-class EditAddressTypeScreen extends StatefulWidget {
-  const EditAddressTypeScreen({super.key});
+class AddressTypeScreen extends StatefulWidget {
+  const AddressTypeScreen({super.key});
 
   @override
-  State<EditAddressTypeScreen> createState() => _EditAddressTypeScreenState();
+  State<AddressTypeScreen> createState() => _AddressTypeScreenState();
 }
 
-class _EditAddressTypeScreenState extends State<EditAddressTypeScreen> {
+class _AddressTypeScreenState extends State<AddressTypeScreen> {
   late LegalResumeViewModel _viewModel;
+
   bool _virtualAddressSelected = true;
   bool _otherAddressSelected = false;
 
@@ -91,7 +92,7 @@ class _EditAddressTypeScreenState extends State<EditAddressTypeScreen> {
           if (_otherAddressSelected) {
             Navigator.of(context).push(
               context.createPageUpTransition(
-                const EditAddressVirtualCaveoScreen(),
+                const SelectPhysicalAddressConfirmationScreen(),
               ),
             );
           }

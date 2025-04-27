@@ -4,20 +4,20 @@ import '../../../../../../../../design-system/tokens.dart';
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../../../support/components/gradient_text.dart';
-import '../../../../domain/models/legal_person.dart';
-import '../../../view_models/legal_resume_viewmodel.dart';
-import '../../legal_resume_edit_scaffold_widget.dart';
+import '../../../domain/models/legal_person.dart';
+import '../../view_models/legal_resume_viewmodel.dart';
+import '../widgets/legal_resume_edit_scaffold_widget.dart';
 
-class EditAddressVirtualCaveoScreen extends StatefulWidget {
-  const EditAddressVirtualCaveoScreen({super.key});
+class SelectPhysicalAddressConfirmationScreen extends StatefulWidget {
+  const SelectPhysicalAddressConfirmationScreen({super.key});
 
   @override
-  State<EditAddressVirtualCaveoScreen> createState() =>
-      _EditAddressVirtualCaveoScreenState();
+  State<SelectPhysicalAddressConfirmationScreen> createState() =>
+      _SelectPhysicalAddressConfirmationScreenState();
 }
 
-class _EditAddressVirtualCaveoScreenState
-    extends State<EditAddressVirtualCaveoScreen> {
+class _SelectPhysicalAddressConfirmationScreenState
+    extends State<SelectPhysicalAddressConfirmationScreen> {
   bool _isTermsAccepted = false;
 
   @override

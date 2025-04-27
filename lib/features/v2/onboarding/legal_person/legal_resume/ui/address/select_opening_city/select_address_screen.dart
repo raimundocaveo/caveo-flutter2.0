@@ -12,20 +12,19 @@ import '../../../../domain/models/legal_person.dart';
 import '../../../data/exceptions/not_supported_city_exception.dart';
 import '../../../data/exceptions/not_supported_state_exception.dart';
 import '../../../view_models/legal_resume_viewmodel.dart';
-import 'cities_list_view/cities_list_view.dart';
-import 'not_supported_city_bottom_sheet.dart';
-import 'not_supported_state_bottom_sheet.dart';
+import 'widgets/cities_list_view.dart';
+import 'widgets/not_supported_city_bottom_sheet.dart';
+import 'widgets/not_supported_state_bottom_sheet.dart';
 
-class EditEnterpriseAddressScreen extends StatefulWidget {
-  const EditEnterpriseAddressScreen({super.key});
+class SelectOpeningCityScreen extends StatefulWidget {
+  const SelectOpeningCityScreen({super.key});
 
   @override
-  State<EditEnterpriseAddressScreen> createState() =>
-      _EditEnterpriseAddressScreenState();
+  State<SelectOpeningCityScreen> createState() =>
+      _SelectOpeningCityScreenState();
 }
 
-class _EditEnterpriseAddressScreenState
-    extends State<EditEnterpriseAddressScreen> {
+class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
   late LegalResumeViewModel viewModel;
 
   @override
