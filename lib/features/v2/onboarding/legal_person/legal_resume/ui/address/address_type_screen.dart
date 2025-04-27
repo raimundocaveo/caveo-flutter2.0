@@ -8,7 +8,8 @@ import '../../../../../../../../support/extensions/router_page_up_transition_ext
 import '../../../domain/models/legal_person.dart';
 import '../../view_models/legal_resume_viewmodel.dart';
 import '../widgets/legal_resume_edit_scaffold_widget.dart';
-import 'select_physical_address_confirmation.dart';
+import 'select_physical_address_confirmation_screen.dart';
+import 'select_virtual_address_confirmation_screen.dart';
 
 class AddressTypeScreen extends StatefulWidget {
   const AddressTypeScreen({super.key});
@@ -80,19 +81,38 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
 
           // if the virtual address is selected and the address type is virtual, we pop the screen
           if (_virtualAddressSelected && isVirtualAddress) {
-            return Navigator.pop(context);
+            return Navigator.popUntil(
+              context,
+              (route) =>
+                  route.settings.name ==
+                  '/onboarding/legal_person/legal_resume',
+            );
           }
 
-          // if the other address is selected and the address type is physical
+          // if the other address is selected and the address type is physical, we pop the screen
           if (_otherAddressSelected && isPhysicalAddress) {
-            return Navigator.pop(context);
+            return Navigator.popUntil(
+              context,
+              (route) =>
+                  route.settings.name ==
+                  '/onboarding/legal_person/legal_resume',
+            );
           }
 
-          // if the virtual address is selected and the address type is physical
+          // if the other address is selected and the address type is physical, we push the screen to confirm the physical address
           if (_otherAddressSelected) {
             Navigator.of(context).push(
               context.createPageUpTransition(
                 const SelectPhysicalAddressConfirmationScreen(),
+              ),
+            );
+          }
+
+          // if the virtual address is selected and the address type is physical, we push the screen to confirm the virtual address
+          if (_virtualAddressSelected) {
+            Navigator.of(context).push(
+              context.createPageUpTransition(
+                const SelectVirtualAddressConfirmationScreen(),
               ),
             );
           }

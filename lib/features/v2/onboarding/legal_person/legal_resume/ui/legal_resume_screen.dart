@@ -35,6 +35,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
 
     viewModel.loadCommand.addListener(_listenable);
     viewModel.loadCitiesCommand.addListener(_listenableCities);
+    viewModel.saveCommand.addListener(_listenableSave);
     viewModel.loadCommand.execute();
     viewModel.loadCitiesCommand.execute();
   }
@@ -60,10 +61,24 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
     }
   }
 
+  void _listenableSave() {
+    if (viewModel.saveCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Erro ao salvar os dados',
+        iconPath: Constants.icRedClosePath,
+        message: 'Por favor, tente novamente mais tarde.',
+        onTapCancelButton: () {
+          Navigator.pop(context);
+        },
+      );
+    }
+  }
+
   @override
   void dispose() {
     viewModel.loadCommand.removeListener(_listenable);
     viewModel.loadCitiesCommand.removeListener(_listenableCities);
+    viewModel.saveCommand.removeListener(_listenableSave);
     super.dispose();
   }
 
@@ -242,14 +257,21 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
             bottom: Tokens.spacing.s24,
           ),
           child: ListenableBuilder(
-            listenable: viewModel.loadCommand,
+            listenable: Listenable.merge(
+              [
+                viewModel.loadCommand,
+                viewModel.saveCommand,
+              ],
+            ),
             builder: (context, child) {
               return ButtonWidget(
                 text: 'Confirmar dados e enviar',
                 variant: ButtonVariant.success,
-                onPressed: viewModel.loadCommand.execute,
-                isLoading: viewModel.loadCommand.isRunning,
-                isDisabled: viewModel.loadCommand.isRunning,
+                onPressed: viewModel.saveCommand.execute,
+                isLoading: viewModel.loadCommand.isRunning ||
+                    viewModel.saveCommand.isRunning,
+                isDisabled: viewModel.loadCommand.isRunning ||
+                    viewModel.saveCommand.isRunning,
               );
             },
           ),

@@ -12,6 +12,7 @@ class LegalResumeViewModel extends ChangeNotifier {
   late final loadCommand = Command0(_loadCommand);
   late final loadCitiesCommand = Command0(_loadCitiesCommand);
   late final editOpeningAddressCommand = Command0(_editOpeningAddressCommand);
+  late final saveCommand = Command0(_saveCommand);
 
   LegalPerson _legalPerson;
 
@@ -58,7 +59,7 @@ class LegalResumeViewModel extends ChangeNotifier {
     );
 
     updateEnterpriseAddressType(
-      EnterpriseAddressType.virtualCaveo,
+      EnterpriseAddressType.physical,
     );
 
     notifyListeners();
@@ -121,6 +122,26 @@ class LegalResumeViewModel extends ChangeNotifier {
   void updateEnterpriseAddressType(EnterpriseAddressType addressType) {
     _legalPerson = _legalPerson.copyWith(enterpriseAddressType: addressType);
     notifyListeners();
+  }
+
+  AsyncResult<Unit> _saveCommand() async {
+    debugPrint(
+      'Address: ${_legalPerson.enterpriseOpeningAddress.city}, ${_legalPerson.enterpriseOpeningAddress.state}',
+    );
+    debugPrint(
+      'Address Type: ${_legalPerson.enterpriseAddressType}',
+    );
+    debugPrint(
+      'Trading Name: ${_legalPerson.enterpriseTradingName}',
+    );
+    debugPrint(
+      'Legal Name: ${_legalPerson.enterpriseLegalName}',
+    );
+    debugPrint(
+      'Has Other Partners: ${_legalPerson.hasOtherPartners}',
+    );
+
+    return const Success(unit);
   }
 
   void updateHasOtherPartners(bool hasOtherPartners) {
