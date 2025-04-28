@@ -130,11 +130,9 @@ class PersonalResumeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  String get rg =>
-      personalResumeModel.personalResumeModelDocuments.rg ?? 'Não informado';
+  String? get rg => personalResumeModel.personalResumeModelDocuments.rg;
 
-  String get cpf =>
-      personalResumeModel.personalResumeModelDocuments.cpf ?? 'Não informado';
+  String? get cpf => personalResumeModel.personalResumeModelDocuments.cpf;
 
   String? get birthDate =>
       personalResumeModel.personalResumeModelComplementaryData.birthOfDate;
@@ -147,10 +145,8 @@ class PersonalResumeViewModel extends ChangeNotifier {
       personalResumeModel.personalResumeModelComplementaryData.marriedStatus ??
       MarriedStatusType.partialCommunityOfProperty;
 
-  String get motherName =>
-      personalResumeModel.personalResumeModelComplementaryData.montherName
-          ?.toString() ??
-      'Não informado';
+  String? get motherName =>
+      personalResumeModel.personalResumeModelComplementaryData.montherName;
 
   String? get _city =>
       personalResumeModel.personalResumeModelComplementaryData.address?.city;
@@ -158,8 +154,8 @@ class PersonalResumeViewModel extends ChangeNotifier {
   String? get _state =>
       personalResumeModel.personalResumeModelComplementaryData.address?.state;
 
-  String get birthLocal =>
-      _city == null || _state == null ? 'Não informado' : '$_city ($_state)';
+  String? get birthLocal =>
+      _city == null || _state == null ? null : '$_city ($_state)';
 
   String get publicServant =>
       personalResumeModel.personalInformationProfessionalStatus.isPublicServant

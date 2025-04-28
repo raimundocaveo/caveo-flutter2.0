@@ -138,8 +138,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
             left: Tokens.spacing.s16,
             right: Tokens.spacing.s16,
             top: Tokens.spacing.s16,
-            bottom: Tokens
-                .spacing.s24, // Ajuste para garantir o espaçamento correto
+            bottom: Tokens.spacing.s24,
           ),
           child: ListenableBuilder(
             listenable: Listenable.merge([
@@ -153,8 +152,13 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                     !viewModel.hasRead.value,
                 isLoading: viewModel.resumeCommand.isRunning,
                 variant: ButtonVariant.success,
-                onPressed: () => {
-                  debugPrint('Continuar ${viewModel.personalResumeModel}'),
+                onPressed: () {
+                  final validator = viewModel.validator
+                      .validate(viewModel.personalResumeModel);
+
+                  if (!validator.isValid) {
+                    debugPrint('Erro de validação: ${validator.exceptions}');
+                  }
                 },
               );
             },

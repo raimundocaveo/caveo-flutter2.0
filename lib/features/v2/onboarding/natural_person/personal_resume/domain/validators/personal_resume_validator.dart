@@ -36,14 +36,26 @@ class PersonalResumeValidator extends LucidValidator<PersonalResumeModel> {
     ruleFor(
       (resume) => resume.personalResumeModelComplementaryData.montherName,
       key: 'montherName',
+    ).notEmptyOrNull(
+      message: 'Nome da mãe obrigatório.',
+    );
+
+    ruleFor(
+      (resume) => resume.personalResumeModelComplementaryData.address,
+      key: 'address',
     )
-        .notEmpty(
-          message: 'Obrigatório.',
+        .isNotNull(
+          message: 'Endereço obrigatório.',
         )
         .must(
-          (name) => name?.trim().isNotEmpty ?? false,
-          'Obrigatório',
-          'montherName',
+          (address) => address.city != null,
+          'Cidade obrigatória',
+          'city',
+        )
+        .must(
+          (address) => address.state != null,
+          'Estado obrigatório',
+          'state',
         );
   }
 }

@@ -20,7 +20,7 @@ class OnboardingServiceFakeImpl implements OnboardingService {
       personalInformation: PersonalInformation(
         name: 'Mariana da Silva',
         personalInformationDocuments: PersonalInformationDocuments(
-          rg: '98.765.432-1',
+          rg: null,
           cpf: '987.654.321-00',
         ),
         personalInformationProfessionalStatus:
@@ -34,10 +34,7 @@ class OnboardingServiceFakeImpl implements OnboardingService {
           birthOfDate: '29/11/2000',
           maritalStatus: 'Casado(a)',
           montherName: 'Ivaneide',
-          address: PersonalInformationAddress(
-            city: 'São Paulo',
-            state: 'SP',
-          ),
+          address: null,
         ),
       ),
       enterpriseInformation: EnterpriseInformation(
