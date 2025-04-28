@@ -1,0 +1,197 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:result_command/result_command.dart';
+import 'package:result_dart/result_dart.dart';
+
+import '../../../../../../support/extensions/files_extension.dart';
+import '../../../data/models/get_opening_cities_response.dart';
+import '../../../data/repositories/onboarding_repository.dart';
+import '../../domain/models/legal_person.dart';
+import '../data/exceptions/not_supported_city_exception.dart';
+import '../data/exceptions/not_supported_state_exception.dart';
+
+class LegalResumeViewModel extends ChangeNotifier {
+  late final loadCommand = Command0(_loadCommand);
+  late final loadCitiesCommand = Command0(_loadCitiesCommand);
+  late final editOpeningAddressCommand = Command0(_editOpeningAddressCommand);
+  late final saveCommand = Command0(_saveCommand);
+
+  LegalPerson _legalPerson;
+
+  LegalPerson get legalPerson => _legalPerson;
+
+  final OnboardingRepository _onboardingRepository;
+
+  LegalResumeViewModel({
+    required LegalPerson legalPerson,
+    required OnboardingRepository onboardingRepository,
+  })  : _legalPerson = legalPerson,
+        _onboardingRepository = onboardingRepository;
+
+  AsyncResult<Unit> _loadCommand() async {
+    final response = await _onboardingRepository.getOpeningStepAnswers();
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar informações da empresa'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar informações da empresa'));
+    }
+
+    updateEnterpriseTradingName(
+      '${data.personalInformation.name.substring(0, 2)} Serviços Médicos',
+    );
+
+    updateEnterpriseLegalName(
+      '${data.personalInformation.name} LTDA',
+    );
+
+    updateEnterpriseOpeningAddress(
+      EnterpriseAddress(
+        city: data.enterpriseInformation.enterpriseAddress.city,
+        state: data.enterpriseInformation.enterpriseAddress.state,
+        street: data.enterpriseInformation.enterpriseAddress.street,
+        number: data.enterpriseInformation.enterpriseAddress.number,
+        neighborhood: data.enterpriseInformation.enterpriseAddress.neighborhood,
+        zipCode: data.enterpriseInformation.enterpriseAddress.zipCode,
+      ),
+    );
+
+    updateEnterpriseAddressType(
+      EnterpriseAddressType.virtualCaveo,
+    );
+
+    notifyListeners();
+
+    return const Success(unit);
+  }
+
+  AsyncResult<Unit> _loadCitiesCommand() async {
+    final response = await _onboardingRepository.getOpeningCities();
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar informações da empresa'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar informações da empresa'));
+    }
+
+    _cities = data.cities;
+
+    notifyListeners();
+
+    return const Success(unit);
+  }
+
+  AsyncResult<Unit> _editOpeningAddressCommand() async {
+    final address = _legalPerson.enterpriseOpeningAddress;
+
+    if (address.city.isEmpty) {
+      return Failure(Exception('Cidade não selecionada'));
+    }
+
+    final city = _cities.firstWhere(
+      (city) => city.name == address.city,
+    );
+
+    if (!city.state.isSupported) {
+      return Failure(NotSupportedStateException(city.state.name));
+    }
+
+    if (!city.isSupported) {
+      return Failure(NotSupportedCityException(city.name, city.state.name));
+    }
+
+    return const Success(unit);
+  }
+
+  void updateEnterpriseOpeningAddress(EnterpriseAddress address) {
+    _legalPerson = _legalPerson.copyWith(enterpriseOpeningAddress: address);
+    notifyListeners();
+  }
+
+  void updateEnterpriseTradingName(String tradingName) {
+    _legalPerson = _legalPerson.copyWith(enterpriseTradingName: tradingName);
+    notifyListeners();
+  }
+
+  void updateEnterpriseAddressType(EnterpriseAddressType addressType) {
+    _legalPerson = _legalPerson.copyWith(enterpriseAddressType: addressType);
+    notifyListeners();
+  }
+
+  void updateIptuFile(File iptuFile) {
+    _legalPerson = _legalPerson.copyWith(
+      iptuFile: iptuFile.fileToBase64,
+    );
+    notifyListeners();
+  }
+
+  void updateRentalContractFile(File rentalContractFile) {
+    _legalPerson = _legalPerson.copyWith(
+      rentalContractFile: rentalContractFile.fileToBase64,
+    );
+
+    notifyListeners();
+  }
+
+  AsyncResult<Unit> _saveCommand() async {
+    debugPrint(
+      'Address: ${_legalPerson.enterpriseOpeningAddress.city}, ${_legalPerson.enterpriseOpeningAddress.state}',
+    );
+    debugPrint(
+      'Address Type: ${_legalPerson.enterpriseAddressType}',
+    );
+    debugPrint(
+      'Trading Name: ${_legalPerson.enterpriseTradingName}',
+    );
+    debugPrint(
+      'Legal Name: ${_legalPerson.enterpriseLegalName}',
+    );
+    debugPrint(
+      'Has Other Partners: ${_legalPerson.hasOtherPartners}',
+    );
+
+    return const Success(unit);
+  }
+
+  void updateHasOtherPartners(bool hasOtherPartners) {
+    _legalPerson = _legalPerson.copyWith(hasOtherPartners: hasOtherPartners);
+    notifyListeners();
+  }
+
+  void updateEnterpriseLegalName(String legalName) {
+    _legalPerson = _legalPerson.copyWith(enterpriseLegalName: legalName);
+    notifyListeners();
+  }
+
+  void updateHasAcceptedVirtualAddressCaveo(
+      bool hasAcceptedVirtualAddressCaveo) {
+    _legalPerson = _legalPerson.copyWith(
+        hasAcceptedVirtualAddressCaveo: hasAcceptedVirtualAddressCaveo);
+    notifyListeners();
+  }
+
+  String get enterpriseTradingName => _legalPerson.enterpriseTradingName;
+
+  String get enterpriseLegalName => _legalPerson.enterpriseLegalName;
+
+  String get enterpriseOpeningAddress =>
+      '${_legalPerson.enterpriseOpeningAddress.city}, ${_legalPerson.enterpriseOpeningAddress.state}';
+
+  EnterpriseAddressType get enterpriseAddressType =>
+      _legalPerson.enterpriseAddressType;
+
+  bool get hasOtherPartners => _legalPerson.hasOtherPartners;
+
+  List<OpeningCity> _cities = [];
+
+  List<OpeningCity> get cities => _cities;
+}

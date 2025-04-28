@@ -469,7 +469,7 @@ EnterpriseInformation _$EnterpriseInformationFromJson(
 
 /// @nodoc
 mixin _$EnterpriseInformation {
-  String get openingAddressState => throw _privateConstructorUsedError;
+  EnterpriseAddress get enterpriseAddress => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -483,7 +483,9 @@ abstract class $EnterpriseInformationCopyWith<$Res> {
           $Res Function(EnterpriseInformation) then) =
       _$EnterpriseInformationCopyWithImpl<$Res, EnterpriseInformation>;
   @useResult
-  $Res call({String openingAddressState});
+  $Res call({EnterpriseAddress enterpriseAddress});
+
+  $EnterpriseAddressCopyWith<$Res> get enterpriseAddress;
 }
 
 /// @nodoc
@@ -500,14 +502,22 @@ class _$EnterpriseInformationCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? openingAddressState = null,
+    Object? enterpriseAddress = null,
   }) {
     return _then(_value.copyWith(
-      openingAddressState: null == openingAddressState
-          ? _value.openingAddressState
-          : openingAddressState // ignore: cast_nullable_to_non_nullable
-              as String,
+      enterpriseAddress: null == enterpriseAddress
+          ? _value.enterpriseAddress
+          : enterpriseAddress // ignore: cast_nullable_to_non_nullable
+              as EnterpriseAddress,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $EnterpriseAddressCopyWith<$Res> get enterpriseAddress {
+    return $EnterpriseAddressCopyWith<$Res>(_value.enterpriseAddress, (value) {
+      return _then(_value.copyWith(enterpriseAddress: value) as $Val);
+    });
   }
 }
 
@@ -520,7 +530,10 @@ abstract class _$$EnterpriseInformationSuccessImplCopyWith<$Res>
       __$$EnterpriseInformationSuccessImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String openingAddressState});
+  $Res call({EnterpriseAddress enterpriseAddress});
+
+  @override
+  $EnterpriseAddressCopyWith<$Res> get enterpriseAddress;
 }
 
 /// @nodoc
@@ -536,13 +549,13 @@ class __$$EnterpriseInformationSuccessImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? openingAddressState = null,
+    Object? enterpriseAddress = null,
   }) {
     return _then(_$EnterpriseInformationSuccessImpl(
-      openingAddressState: null == openingAddressState
-          ? _value.openingAddressState
-          : openingAddressState // ignore: cast_nullable_to_non_nullable
-              as String,
+      enterpriseAddress: null == enterpriseAddress
+          ? _value.enterpriseAddress
+          : enterpriseAddress // ignore: cast_nullable_to_non_nullable
+              as EnterpriseAddress,
     ));
   }
 }
@@ -551,18 +564,18 @@ class __$$EnterpriseInformationSuccessImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$EnterpriseInformationSuccessImpl
     implements EnterpriseInformationSuccess {
-  const _$EnterpriseInformationSuccessImpl({required this.openingAddressState});
+  const _$EnterpriseInformationSuccessImpl({required this.enterpriseAddress});
 
   factory _$EnterpriseInformationSuccessImpl.fromJson(
           Map<String, dynamic> json) =>
       _$$EnterpriseInformationSuccessImplFromJson(json);
 
   @override
-  final String openingAddressState;
+  final EnterpriseAddress enterpriseAddress;
 
   @override
   String toString() {
-    return 'EnterpriseInformation(openingAddressState: $openingAddressState)';
+    return 'EnterpriseInformation(enterpriseAddress: $enterpriseAddress)';
   }
 
   @override
@@ -570,13 +583,13 @@ class _$EnterpriseInformationSuccessImpl
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$EnterpriseInformationSuccessImpl &&
-            (identical(other.openingAddressState, openingAddressState) ||
-                other.openingAddressState == openingAddressState));
+            (identical(other.enterpriseAddress, enterpriseAddress) ||
+                other.enterpriseAddress == enterpriseAddress));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, openingAddressState);
+  int get hashCode => Object.hash(runtimeType, enterpriseAddress);
 
   @JsonKey(ignore: true)
   @override
@@ -596,17 +609,260 @@ class _$EnterpriseInformationSuccessImpl
 
 abstract class EnterpriseInformationSuccess implements EnterpriseInformation {
   const factory EnterpriseInformationSuccess(
-          {required final String openingAddressState}) =
+          {required final EnterpriseAddress enterpriseAddress}) =
       _$EnterpriseInformationSuccessImpl;
 
   factory EnterpriseInformationSuccess.fromJson(Map<String, dynamic> json) =
       _$EnterpriseInformationSuccessImpl.fromJson;
 
   @override
-  String get openingAddressState;
+  EnterpriseAddress get enterpriseAddress;
   @override
   @JsonKey(ignore: true)
   _$$EnterpriseInformationSuccessImplCopyWith<
           _$EnterpriseInformationSuccessImpl>
       get copyWith => throw _privateConstructorUsedError;
+}
+
+EnterpriseAddress _$EnterpriseAddressFromJson(Map<String, dynamic> json) {
+  return _EnterpriseAddress.fromJson(json);
+}
+
+/// @nodoc
+mixin _$EnterpriseAddress {
+  String get street => throw _privateConstructorUsedError;
+  String get number => throw _privateConstructorUsedError;
+  String get neighborhood => throw _privateConstructorUsedError;
+  String get city => throw _privateConstructorUsedError;
+  String get state => throw _privateConstructorUsedError;
+  String get zipCode => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $EnterpriseAddressCopyWith<EnterpriseAddress> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $EnterpriseAddressCopyWith<$Res> {
+  factory $EnterpriseAddressCopyWith(
+          EnterpriseAddress value, $Res Function(EnterpriseAddress) then) =
+      _$EnterpriseAddressCopyWithImpl<$Res, EnterpriseAddress>;
+  @useResult
+  $Res call(
+      {String street,
+      String number,
+      String neighborhood,
+      String city,
+      String state,
+      String zipCode});
+}
+
+/// @nodoc
+class _$EnterpriseAddressCopyWithImpl<$Res, $Val extends EnterpriseAddress>
+    implements $EnterpriseAddressCopyWith<$Res> {
+  _$EnterpriseAddressCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? street = null,
+    Object? number = null,
+    Object? neighborhood = null,
+    Object? city = null,
+    Object? state = null,
+    Object? zipCode = null,
+  }) {
+    return _then(_value.copyWith(
+      street: null == street
+          ? _value.street
+          : street // ignore: cast_nullable_to_non_nullable
+              as String,
+      number: null == number
+          ? _value.number
+          : number // ignore: cast_nullable_to_non_nullable
+              as String,
+      neighborhood: null == neighborhood
+          ? _value.neighborhood
+          : neighborhood // ignore: cast_nullable_to_non_nullable
+              as String,
+      city: null == city
+          ? _value.city
+          : city // ignore: cast_nullable_to_non_nullable
+              as String,
+      state: null == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String,
+      zipCode: null == zipCode
+          ? _value.zipCode
+          : zipCode // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$EnterpriseAddressImplCopyWith<$Res>
+    implements $EnterpriseAddressCopyWith<$Res> {
+  factory _$$EnterpriseAddressImplCopyWith(_$EnterpriseAddressImpl value,
+          $Res Function(_$EnterpriseAddressImpl) then) =
+      __$$EnterpriseAddressImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String street,
+      String number,
+      String neighborhood,
+      String city,
+      String state,
+      String zipCode});
+}
+
+/// @nodoc
+class __$$EnterpriseAddressImplCopyWithImpl<$Res>
+    extends _$EnterpriseAddressCopyWithImpl<$Res, _$EnterpriseAddressImpl>
+    implements _$$EnterpriseAddressImplCopyWith<$Res> {
+  __$$EnterpriseAddressImplCopyWithImpl(_$EnterpriseAddressImpl _value,
+      $Res Function(_$EnterpriseAddressImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? street = null,
+    Object? number = null,
+    Object? neighborhood = null,
+    Object? city = null,
+    Object? state = null,
+    Object? zipCode = null,
+  }) {
+    return _then(_$EnterpriseAddressImpl(
+      street: null == street
+          ? _value.street
+          : street // ignore: cast_nullable_to_non_nullable
+              as String,
+      number: null == number
+          ? _value.number
+          : number // ignore: cast_nullable_to_non_nullable
+              as String,
+      neighborhood: null == neighborhood
+          ? _value.neighborhood
+          : neighborhood // ignore: cast_nullable_to_non_nullable
+              as String,
+      city: null == city
+          ? _value.city
+          : city // ignore: cast_nullable_to_non_nullable
+              as String,
+      state: null == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String,
+      zipCode: null == zipCode
+          ? _value.zipCode
+          : zipCode // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$EnterpriseAddressImpl implements _EnterpriseAddress {
+  _$EnterpriseAddressImpl(
+      {required this.street,
+      required this.number,
+      required this.neighborhood,
+      required this.city,
+      required this.state,
+      required this.zipCode});
+
+  factory _$EnterpriseAddressImpl.fromJson(Map<String, dynamic> json) =>
+      _$$EnterpriseAddressImplFromJson(json);
+
+  @override
+  final String street;
+  @override
+  final String number;
+  @override
+  final String neighborhood;
+  @override
+  final String city;
+  @override
+  final String state;
+  @override
+  final String zipCode;
+
+  @override
+  String toString() {
+    return 'EnterpriseAddress(street: $street, number: $number, neighborhood: $neighborhood, city: $city, state: $state, zipCode: $zipCode)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$EnterpriseAddressImpl &&
+            (identical(other.street, street) || other.street == street) &&
+            (identical(other.number, number) || other.number == number) &&
+            (identical(other.neighborhood, neighborhood) ||
+                other.neighborhood == neighborhood) &&
+            (identical(other.city, city) || other.city == city) &&
+            (identical(other.state, state) || other.state == state) &&
+            (identical(other.zipCode, zipCode) || other.zipCode == zipCode));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, street, number, neighborhood, city, state, zipCode);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$EnterpriseAddressImplCopyWith<_$EnterpriseAddressImpl> get copyWith =>
+      __$$EnterpriseAddressImplCopyWithImpl<_$EnterpriseAddressImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$EnterpriseAddressImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _EnterpriseAddress implements EnterpriseAddress {
+  factory _EnterpriseAddress(
+      {required final String street,
+      required final String number,
+      required final String neighborhood,
+      required final String city,
+      required final String state,
+      required final String zipCode}) = _$EnterpriseAddressImpl;
+
+  factory _EnterpriseAddress.fromJson(Map<String, dynamic> json) =
+      _$EnterpriseAddressImpl.fromJson;
+
+  @override
+  String get street;
+  @override
+  String get number;
+  @override
+  String get neighborhood;
+  @override
+  String get city;
+  @override
+  String get state;
+  @override
+  String get zipCode;
+  @override
+  @JsonKey(ignore: true)
+  _$$EnterpriseAddressImplCopyWith<_$EnterpriseAddressImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

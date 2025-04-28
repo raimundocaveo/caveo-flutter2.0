@@ -5,21 +5,12 @@ import '../../data/repositories/onboarding_repository.dart';
 import '../../data/repositories/onboarding_repository_impl.dart';
 import '../../services/onboarding_service.dart';
 import '../../services/onboarding_service_fake_impl.dart';
-import '../review_company_data/data/models/review_company_model.dart';
-import '../review_company_data/view_models/review_company_data_viewmodel.dart';
+import '../domain/models/legal_person.dart';
+import '../legal_resume/providers/legal_resume_provider.dart';
 
 class LegalPersonProviders {
   List<SingleChildWidget> execute() {
     return [
-      Provider<ReviewCompanyModel>(
-        create: (_) => const ReviewCompanyModel(
-          openingAddressState: '',
-          enterpriseLegalName: '',
-          enterpriseAddressType: EnterpriseAddressType.virtualCaveo,
-          hasOtherPartners: false,
-          hasConfirmedTerms: false,
-        ),
-      ),
       Provider<OnboardingService>(
         create: (context) => OnboardingServiceFakeImpl(),
       ),
@@ -28,12 +19,26 @@ class LegalPersonProviders {
           onboardingService: context.read<OnboardingService>(),
         ),
       ),
-      ChangeNotifierProvider<ReviewCompanyDataViewModel>(
-        create: (context) => ReviewCompanyDataViewModel(
-          onboardingRepository: context.read<OnboardingRepository>(),
-          reviewCompanyModel: context.read<ReviewCompanyModel>(),
+      Provider<LegalPerson>(
+        create: (_) => LegalPerson(
+          enterpriseOpeningAddress: EnterpriseAddress(
+            street: '',
+            number: '',
+            neighborhood: '',
+            city: '',
+            state: '',
+            zipCode: '',
+          ),
+          enterpriseAddressType: EnterpriseAddressType.virtualCaveo,
+          enterpriseTradingName: '',
+          enterpriseLegalName: '',
+          hasOtherPartners: false,
+          hasAcceptedVirtualAddressCaveo: false,
+          iptuFile: '',
+          rentalContractFile: '',
         ),
       ),
+      ...LegalResumeProviders().execute(),
     ];
   }
 }
