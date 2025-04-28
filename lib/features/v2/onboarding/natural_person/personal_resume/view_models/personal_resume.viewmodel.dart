@@ -3,14 +3,21 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../data/repositories/onboarding_repository.dart';
+import '../domain/entities/cities_model.dart';
 import '../domain/entities/personal_resume_model.dart';
 import '../domain/validators/personal_resume_validator.dart';
 
 class PersonalResumeViewModel extends ChangeNotifier {
   late final resumeCommand = Command0(_resume);
+  late final citiesCommand = Command0(_getCities);
   PersonalResumeModel personalResumeModel;
   final PersonalResumeValidator validator;
   final hasRead = ValueNotifier<bool>(false);
+
+  List<City> supportedCities = [];
+
+  final ValueNotifier<City?> _selectedCity = ValueNotifier<City?>(null);
+  ValueNotifier<City?> get selectedCity => _selectedCity;
 
   final OnboardingRepository onboardingRepository;
 
@@ -25,6 +32,25 @@ class PersonalResumeViewModel extends ChangeNotifier {
       personalResumeModelDocuments:
           personalResumeModel.personalResumeModelDocuments.copyWith(rg: rg),
     );
+    notifyListeners();
+  }
+
+  void updateSelectedCity(City? city) {
+    _selectedCity.value = city;
+
+    notifyListeners();
+  }
+
+  void updateLocalBirth(String city, String state) {
+    personalResumeModel = personalResumeModel.copyWith(
+        personalResumeModelComplementaryData:
+            personalResumeModel.personalResumeModelComplementaryData.copyWith(
+      address: personalResumeModel.personalResumeModelComplementaryData.address
+          ?.copyWith(
+        city: city,
+        state: state,
+      ),
+    ));
     notifyListeners();
   }
 
@@ -149,6 +175,34 @@ class PersonalResumeViewModel extends ChangeNotifier {
       personalResumeModel.personalInformationProfessionalStatus.isPartner
           ? 'Sou sócio em outra(s) empresa(s)'
           : 'Não sou sócio em outra empresa';
+
+  AsyncResult<Unit> _getCities() async {
+    final response = await onboardingRepository.getSupportedCities();
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar cidades'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar cidades'));
+    }
+
+    supportedCities = data
+        .map(
+          (e) => City(
+            name: e.name,
+            state: e.uf.name,
+            acronym: e.uf.acronym,
+          ),
+        )
+        .toList();
+
+    notifyListeners();
+
+    return const Success(unit);
+  }
 
   AsyncResult<Unit> _resume() async {
     await Future.delayed(const Duration(seconds: 2));
