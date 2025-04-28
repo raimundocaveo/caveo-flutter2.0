@@ -18,7 +18,7 @@ class FaceRecognitionStepWidget extends StatelessWidget {
       Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: Tokens.colors.neutral.s900,
+          color: Tokens.colors.neutral.s100,
           shape: BoxShape.circle,
         ),
         child: Icon(iconPath, color: Tokens.colors.neutral.s500),
