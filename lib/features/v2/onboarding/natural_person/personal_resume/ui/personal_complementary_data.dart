@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
+import '../../../../../../support/extensions/date_time_formatter.dart';
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../domain/entities/personal_resume_model.dart';
 import '../view_models/personal_resume.viewmodel.dart';
@@ -15,6 +16,18 @@ class PersonalComplementaryData extends StatelessWidget {
     super.key,
   });
 
+  String? _getDate(String? date) {
+    if (date == null) return null;
+    try {
+      return DateTime.parse(date.split('/').reversed.join('-'))
+          .toFormattedString(
+        DateFormatType.shortDisplay,
+      );
+    } on Exception {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<PersonalResumeViewModel>();
@@ -25,7 +38,7 @@ class PersonalComplementaryData extends StatelessWidget {
         InputInfoCard(rows: [
           InputInfoRow(
             label: 'Data de nascimento',
-            value: viewModel.birthDate,
+            value: _getDate(viewModel.birthDate) ?? 'Não informado',
             onTap: () {
               Navigator.of(context).push(
                 context.createPageUpTransition(

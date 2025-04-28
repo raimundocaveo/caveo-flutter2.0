@@ -22,6 +22,17 @@ class PersonalResumeValidator extends LucidValidator<PersonalResumeModel> {
           message: 'CPF inválido',
         );
 
+    ruleFor((resume) => resume.personalResumeModelComplementaryData.birthOfDate,
+            key: 'birthOfDate')
+        .must(
+          (birthOfDate) => birthOfDate != null,
+          'Data de nascimento inválida',
+          'birthOfDate',
+        )
+        .notEmpty(
+          message: 'Data de nascimento obrigatória.',
+        );
+
     ruleFor(
       (resume) => resume.personalResumeModelComplementaryData.montherName,
       key: 'montherName',

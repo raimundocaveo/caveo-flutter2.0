@@ -27,37 +27,39 @@ abstract class TextInputWidget extends StatefulWidget {
   final EdgeInsetsGeometry? suffixIconPadding;
   final VoidCallback? onTap;
   List<TextInputFormatter>? inputFormatters;
+  final bool readonly;
 
   /// Returns the default border shape for this variant.
   @protected
   InputBorder getDefaultBorder();
 
-  TextInputWidget({
-    Key? key,
-    this.label,
-    this.helperText,
-    this.leftIcon,
-    this.rightIcon,
-    this.disabled = false,
-    this.error = false,
-    this.errorText,
-    this.controller,
-    this.onChanged,
-    this.validator,
-    this.hintText,
-    this.border,
-    this.loading = false,
-    this.enabledBorder,
-    this.focusedBorder,
-    this.errorBorder,
-    this.focusedErrorBorder,
-    this.contentPadding,
-    this.onTapIcon,
-    this.prefixIconPadding,
-    this.suffixIconPadding,
-    this.onTap,
-    this.inputFormatters = const [],
-  }) : super(key: key);
+  TextInputWidget(
+      {Key? key,
+      this.label,
+      this.helperText,
+      this.leftIcon,
+      this.rightIcon,
+      this.disabled = false,
+      this.error = false,
+      this.errorText,
+      this.controller,
+      this.onChanged,
+      this.validator,
+      this.hintText,
+      this.border,
+      this.loading = false,
+      this.enabledBorder,
+      this.focusedBorder,
+      this.errorBorder,
+      this.focusedErrorBorder,
+      this.contentPadding,
+      this.onTapIcon,
+      this.prefixIconPadding,
+      this.suffixIconPadding,
+      this.onTap,
+      this.inputFormatters = const [],
+      this.readonly = false})
+      : super(key: key);
 
   @override
   State<TextInputWidget> createState() => _TextInputWidgetState();
@@ -151,6 +153,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       mainAxisSize: MainAxisSize.min,
       children: [
         TextFormField(
+          readOnly: widget.readonly,
           inputFormatters: widget.inputFormatters,
           onTap: widget.onTap,
           controller: _controller,

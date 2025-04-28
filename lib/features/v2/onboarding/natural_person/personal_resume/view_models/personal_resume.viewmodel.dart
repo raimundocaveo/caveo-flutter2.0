@@ -109,10 +109,8 @@ class PersonalResumeViewModel extends ChangeNotifier {
   String get cpf =>
       personalResumeModel.personalResumeModelDocuments.cpf ?? 'Não informado';
 
-  String get birthDate =>
-      personalResumeModel.personalResumeModelComplementaryData.birthOfDate
-          ?.toString() ??
-      'Não informado';
+  String? get birthDate =>
+      personalResumeModel.personalResumeModelComplementaryData.birthOfDate;
 
   MaritalStatus get maritalStatus =>
       personalResumeModel.personalResumeModelComplementaryData.maritalStatus ??
