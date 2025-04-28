@@ -41,15 +41,15 @@ extension MaritalStatusText on MaritalStatus {
   String get text {
     switch (this) {
       case MaritalStatus.single:
-        return 'Solteira ou solteiro';
+        return 'Solteiro(a)';
       case MaritalStatus.married:
-        return 'Casada ou casado';
+        return 'Casado(a)';
       case MaritalStatus.divorced:
-        return 'Divorciada ou divorciado';
+        return 'Divorciado(a)';
       case MaritalStatus.separated:
-        return 'Separada ou separado judicialmente';
+        return 'Separado(a) judicialmente';
       case MaritalStatus.widowed:
-        return 'Viúva ou viúvo';
+        return 'Viúvo(a)';
     }
   }
 }
