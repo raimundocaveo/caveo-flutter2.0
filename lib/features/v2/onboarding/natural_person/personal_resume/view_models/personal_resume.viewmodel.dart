@@ -45,12 +45,26 @@ class PersonalResumeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateMaritalStatus(String maritalStatus) {
+  void updateMaritalStatus(MaritalStatus maritalStatus) {
     personalResumeModel = personalResumeModel.copyWith(
       personalResumeModelComplementaryData: personalResumeModel
           .personalResumeModelComplementaryData
           .copyWith(maritalStatus: maritalStatus),
     );
+
+    if (maritalStatus != MaritalStatus.married) {
+      updateMarriedStatus(null);
+    }
+
+    notifyListeners();
+  }
+
+  void updateMarriedStatus(MarriedStatusType? married) {
+    personalResumeModel = personalResumeModel.copyWith(
+        personalResumeModelComplementaryData: personalResumeModel
+            .personalResumeModelComplementaryData
+            .copyWith(marriedStatus: married));
+
     notifyListeners();
   }
 
@@ -100,10 +114,13 @@ class PersonalResumeViewModel extends ChangeNotifier {
           ?.toString() ??
       'Não informado';
 
-  String get maritalStatus =>
-      personalResumeModel.personalResumeModelComplementaryData.maritalStatus
-          ?.toString() ??
-      'Não informado';
+  MaritalStatus get maritalStatus =>
+      personalResumeModel.personalResumeModelComplementaryData.maritalStatus ??
+      MaritalStatus.single;
+
+  MarriedStatusType get marriedStatus =>
+      personalResumeModel.personalResumeModelComplementaryData.marriedStatus ??
+      MarriedStatusType.partialCommunityOfProperty;
 
   String get motherName =>
       personalResumeModel.personalResumeModelComplementaryData.montherName

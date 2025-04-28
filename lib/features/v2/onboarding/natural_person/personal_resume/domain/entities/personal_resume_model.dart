@@ -29,13 +29,58 @@ sealed class PersonalResumeModelDocuments with _$PersonalResumeModelDocuments {
       _$PersonalResumeModelDocumentsFromJson(json);
 }
 
+enum MaritalStatus {
+  single,
+  married,
+  divorced,
+  separated,
+  widowed,
+}
+
+extension MaritalStatusText on MaritalStatus {
+  String get text {
+    switch (this) {
+      case MaritalStatus.single:
+        return 'Solteira ou solteiro';
+      case MaritalStatus.married:
+        return 'Casada ou casado';
+      case MaritalStatus.divorced:
+        return 'Divorciada ou divorciado';
+      case MaritalStatus.separated:
+        return 'Separada ou separado judicialmente';
+      case MaritalStatus.widowed:
+        return 'Viúva ou viúvo';
+    }
+  }
+}
+
+enum MarriedStatusType {
+  partialCommunityOfProperty,
+  universalCommunityOfProperty,
+  totalSeparationOfProperty,
+}
+
+extension MarriedStatusTypeText on MarriedStatusType {
+  String get text {
+    switch (this) {
+      case MarriedStatusType.partialCommunityOfProperty:
+        return 'Com comunhão parcial de bens';
+      case MarriedStatusType.universalCommunityOfProperty:
+        return 'Com comunhão universal de bens';
+      case MarriedStatusType.totalSeparationOfProperty:
+        return 'Com separação total de bens';
+    }
+  }
+}
+
 @freezed
 sealed class PersonalResumeModelComplementaryData
     with _$PersonalResumeModelComplementaryData {
   const factory PersonalResumeModelComplementaryData({
     required String? birthOfDate,
-    required String? maritalStatus,
+    required MaritalStatus? maritalStatus,
     required String? montherName,
+    MarriedStatusType? marriedStatus,
     required PersonalResumeModelAddress? address,
   }) = PersonalResumeModelComplementaryDataSuccess;
 

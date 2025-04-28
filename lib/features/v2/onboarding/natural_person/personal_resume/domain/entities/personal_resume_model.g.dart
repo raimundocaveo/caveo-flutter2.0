@@ -53,8 +53,11 @@ _$PersonalResumeModelComplementaryDataSuccessImpl
             Map<String, dynamic> json) =>
         _$PersonalResumeModelComplementaryDataSuccessImpl(
           birthOfDate: json['birthOfDate'] as String?,
-          maritalStatus: json['maritalStatus'] as String?,
+          maritalStatus: $enumDecodeNullable(
+              _$MaritalStatusEnumMap, json['maritalStatus']),
           montherName: json['montherName'] as String?,
+          marriedStatus: $enumDecodeNullable(
+              _$MarriedStatusTypeEnumMap, json['marriedStatus']),
           address: json['address'] == null
               ? null
               : PersonalResumeModelAddress.fromJson(
@@ -65,10 +68,26 @@ Map<String, dynamic> _$$PersonalResumeModelComplementaryDataSuccessImplToJson(
         _$PersonalResumeModelComplementaryDataSuccessImpl instance) =>
     <String, dynamic>{
       'birthOfDate': instance.birthOfDate,
-      'maritalStatus': instance.maritalStatus,
+      'maritalStatus': _$MaritalStatusEnumMap[instance.maritalStatus],
       'montherName': instance.montherName,
+      'marriedStatus': _$MarriedStatusTypeEnumMap[instance.marriedStatus],
       'address': instance.address,
     };
+
+const _$MaritalStatusEnumMap = {
+  MaritalStatus.single: 'single',
+  MaritalStatus.married: 'married',
+  MaritalStatus.divorced: 'divorced',
+  MaritalStatus.separated: 'separated',
+  MaritalStatus.widowed: 'widowed',
+};
+
+const _$MarriedStatusTypeEnumMap = {
+  MarriedStatusType.partialCommunityOfProperty: 'partialCommunityOfProperty',
+  MarriedStatusType.universalCommunityOfProperty:
+      'universalCommunityOfProperty',
+  MarriedStatusType.totalSeparationOfProperty: 'totalSeparationOfProperty',
+};
 
 _$PersonalResumeModelAddressSuccessImpl
     _$$PersonalResumeModelAddressSuccessImplFromJson(

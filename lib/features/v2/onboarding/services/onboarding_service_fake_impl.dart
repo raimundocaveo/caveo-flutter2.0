@@ -32,7 +32,7 @@ class OnboardingServiceFakeImpl implements OnboardingService {
         personalInformationComplementaryData:
             PersonalInformationComplementaryData(
           birthData: '29/11/2000',
-          maritalStatus: 'Casadoo(a)',
+          maritalStatus: 'Casado(a)',
           montherName: 'Ivaneide',
           address: PersonalInformationAddress(
             city: 'São Paulo',

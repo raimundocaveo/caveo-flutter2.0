@@ -3,8 +3,10 @@ import 'package:provider/provider.dart';
 
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
+import '../domain/entities/personal_resume_model.dart';
 import '../view_models/personal_resume.viewmodel.dart';
 import 'edit_complementary_data/ui/edit_complementary_data_date_of_birth_screen.dart';
+import 'edit_complementary_data/ui/edit_complementary_data_marital_status_screen.dart';
 import 'edit_complementary_data/ui/edit_complementary_data_mother_name_screen.dart';
 import 'personal_resume_box_widget.dart';
 
@@ -34,8 +36,14 @@ class PersonalComplementaryData extends StatelessWidget {
           ),
           InputInfoRow(
             label: 'Estado civil',
-            value: viewModel.maritalStatus,
-            onTap: () {},
+            value: viewModel.maritalStatus.text,
+            onTap: () {
+              Navigator.of(context).push(
+                context.createPageUpTransition(
+                  const EditComplementaryMaritalStatusScreen(),
+                ),
+              );
+            },
           ),
           InputInfoRow(
             label: 'Local de nascimento',

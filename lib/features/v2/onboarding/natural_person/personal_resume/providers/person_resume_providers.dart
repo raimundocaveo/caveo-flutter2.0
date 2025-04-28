@@ -25,7 +25,7 @@ class PersonResumeProviders {
           personalResumeModelComplementaryData:
               PersonalResumeModelComplementaryData(
             birthOfDate: '29/11/2000',
-            maritalStatus: 'Casadoo(a)',
+            maritalStatus: MaritalStatus.single,
             montherName: 'Ivaneide',
             address: PersonalResumeModelAddress(
               city: 'São Paulo',

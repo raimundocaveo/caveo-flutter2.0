@@ -474,8 +474,9 @@ PersonalResumeModelComplementaryData
 /// @nodoc
 mixin _$PersonalResumeModelComplementaryData {
   String? get birthOfDate => throw _privateConstructorUsedError;
-  String? get maritalStatus => throw _privateConstructorUsedError;
+  MaritalStatus? get maritalStatus => throw _privateConstructorUsedError;
   String? get montherName => throw _privateConstructorUsedError;
+  MarriedStatusType? get marriedStatus => throw _privateConstructorUsedError;
   PersonalResumeModelAddress? get address => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -495,8 +496,9 @@ abstract class $PersonalResumeModelComplementaryDataCopyWith<$Res> {
   @useResult
   $Res call(
       {String? birthOfDate,
-      String? maritalStatus,
+      MaritalStatus? maritalStatus,
       String? montherName,
+      MarriedStatusType? marriedStatus,
       PersonalResumeModelAddress? address});
 
   $PersonalResumeModelAddressCopyWith<$Res>? get address;
@@ -519,6 +521,7 @@ class _$PersonalResumeModelComplementaryDataCopyWithImpl<$Res,
     Object? birthOfDate = freezed,
     Object? maritalStatus = freezed,
     Object? montherName = freezed,
+    Object? marriedStatus = freezed,
     Object? address = freezed,
   }) {
     return _then(_value.copyWith(
@@ -529,11 +532,15 @@ class _$PersonalResumeModelComplementaryDataCopyWithImpl<$Res,
       maritalStatus: freezed == maritalStatus
           ? _value.maritalStatus
           : maritalStatus // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as MaritalStatus?,
       montherName: freezed == montherName
           ? _value.montherName
           : montherName // ignore: cast_nullable_to_non_nullable
               as String?,
+      marriedStatus: freezed == marriedStatus
+          ? _value.marriedStatus
+          : marriedStatus // ignore: cast_nullable_to_non_nullable
+              as MarriedStatusType?,
       address: freezed == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
@@ -566,8 +573,9 @@ abstract class _$$PersonalResumeModelComplementaryDataSuccessImplCopyWith<$Res>
   @useResult
   $Res call(
       {String? birthOfDate,
-      String? maritalStatus,
+      MaritalStatus? maritalStatus,
       String? montherName,
+      MarriedStatusType? marriedStatus,
       PersonalResumeModelAddress? address});
 
   @override
@@ -591,6 +599,7 @@ class __$$PersonalResumeModelComplementaryDataSuccessImplCopyWithImpl<$Res>
     Object? birthOfDate = freezed,
     Object? maritalStatus = freezed,
     Object? montherName = freezed,
+    Object? marriedStatus = freezed,
     Object? address = freezed,
   }) {
     return _then(_$PersonalResumeModelComplementaryDataSuccessImpl(
@@ -601,11 +610,15 @@ class __$$PersonalResumeModelComplementaryDataSuccessImplCopyWithImpl<$Res>
       maritalStatus: freezed == maritalStatus
           ? _value.maritalStatus
           : maritalStatus // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as MaritalStatus?,
       montherName: freezed == montherName
           ? _value.montherName
           : montherName // ignore: cast_nullable_to_non_nullable
               as String?,
+      marriedStatus: freezed == marriedStatus
+          ? _value.marriedStatus
+          : marriedStatus // ignore: cast_nullable_to_non_nullable
+              as MarriedStatusType?,
       address: freezed == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
@@ -622,6 +635,7 @@ class _$PersonalResumeModelComplementaryDataSuccessImpl
       {required this.birthOfDate,
       required this.maritalStatus,
       required this.montherName,
+      this.marriedStatus,
       required this.address});
 
   factory _$PersonalResumeModelComplementaryDataSuccessImpl.fromJson(
@@ -631,15 +645,17 @@ class _$PersonalResumeModelComplementaryDataSuccessImpl
   @override
   final String? birthOfDate;
   @override
-  final String? maritalStatus;
+  final MaritalStatus? maritalStatus;
   @override
   final String? montherName;
+  @override
+  final MarriedStatusType? marriedStatus;
   @override
   final PersonalResumeModelAddress? address;
 
   @override
   String toString() {
-    return 'PersonalResumeModelComplementaryData(birthOfDate: $birthOfDate, maritalStatus: $maritalStatus, montherName: $montherName, address: $address)';
+    return 'PersonalResumeModelComplementaryData(birthOfDate: $birthOfDate, maritalStatus: $maritalStatus, montherName: $montherName, marriedStatus: $marriedStatus, address: $address)';
   }
 
   @override
@@ -653,13 +669,15 @@ class _$PersonalResumeModelComplementaryDataSuccessImpl
                 other.maritalStatus == maritalStatus) &&
             (identical(other.montherName, montherName) ||
                 other.montherName == montherName) &&
+            (identical(other.marriedStatus, marriedStatus) ||
+                other.marriedStatus == marriedStatus) &&
             (identical(other.address, address) || other.address == address));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, birthOfDate, maritalStatus, montherName, address);
+  int get hashCode => Object.hash(runtimeType, birthOfDate, maritalStatus,
+      montherName, marriedStatus, address);
 
   @JsonKey(ignore: true)
   @override
@@ -683,8 +701,9 @@ abstract class PersonalResumeModelComplementaryDataSuccess
     implements PersonalResumeModelComplementaryData {
   const factory PersonalResumeModelComplementaryDataSuccess(
           {required final String? birthOfDate,
-          required final String? maritalStatus,
+          required final MaritalStatus? maritalStatus,
           required final String? montherName,
+          final MarriedStatusType? marriedStatus,
           required final PersonalResumeModelAddress? address}) =
       _$PersonalResumeModelComplementaryDataSuccessImpl;
 
@@ -695,9 +714,11 @@ abstract class PersonalResumeModelComplementaryDataSuccess
   @override
   String? get birthOfDate;
   @override
-  String? get maritalStatus;
+  MaritalStatus? get maritalStatus;
   @override
   String? get montherName;
+  @override
+  MarriedStatusType? get marriedStatus;
   @override
   PersonalResumeModelAddress? get address;
   @override
