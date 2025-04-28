@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
@@ -104,11 +105,24 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                             SizedBox(
                               height: Tokens.spacing.s24,
                             ),
+                            ValueListenableBuilder(
+                              valueListenable: viewModel.hasRead,
+                              builder: (context, value, child) {
+                                return CheckboxWidget(
+                                  isChecked: viewModel.hasRead.value,
+                                  onChanged: (value) {
+                                    viewModel.hasRead.value = value ?? false;
+                                  },
+                                  text:
+                                      'Declaro que li e confirmo que os dados pessoais informados acima estão corretos.',
+                                );
+                              },
+                            )
                           ]),
                         ),
                       )
                     ],
-                  )
+                  ),
                 ],
               );
             },
@@ -128,14 +142,20 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                 .spacing.s24, // Ajuste para garantir o espaçamento correto
           ),
           child: ListenableBuilder(
-            listenable: viewModel.resumeCommand,
+            listenable: Listenable.merge([
+              viewModel.resumeCommand,
+              viewModel.hasRead,
+            ]),
             builder: (context, child) {
               return ButtonWidget(
                 text: 'Continuar',
-                isDisabled: viewModel.resumeCommand.isRunning,
+                isDisabled: viewModel.resumeCommand.isRunning ||
+                    !viewModel.hasRead.value,
                 isLoading: viewModel.resumeCommand.isRunning,
                 variant: ButtonVariant.success,
-                onPressed: () => {},
+                onPressed: () => {
+                  debugPrint('Continuar ${viewModel.personalResumeModel}'),
+                },
               );
             },
           ),

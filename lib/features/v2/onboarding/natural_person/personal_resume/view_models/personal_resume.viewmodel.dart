@@ -10,6 +10,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
   late final resumeCommand = Command0(_resume);
   PersonalResumeModel personalResumeModel;
   final PersonalResumeValidator validator;
+  final hasRead = ValueNotifier<bool>(false);
 
   final OnboardingRepository onboardingRepository;
 

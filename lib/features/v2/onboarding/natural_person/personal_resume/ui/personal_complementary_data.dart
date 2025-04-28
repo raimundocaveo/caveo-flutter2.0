@@ -7,6 +7,7 @@ import '../../../../../../support/extensions/router_page_up_transition_extension
 import '../domain/entities/personal_resume_model.dart';
 import '../view_models/personal_resume.viewmodel.dart';
 import 'edit_complementary_data/ui/edit_complementary_data_date_of_birth_screen.dart';
+import 'edit_complementary_data/ui/edit_complementary_data_local_screen.dart';
 import 'edit_complementary_data/ui/edit_complementary_data_marital_status_screen.dart';
 import 'edit_complementary_data/ui/edit_complementary_data_mother_name_screen.dart';
 import 'personal_resume_box_widget.dart';
@@ -61,7 +62,13 @@ class PersonalComplementaryData extends StatelessWidget {
           InputInfoRow(
             label: 'Local de nascimento',
             value: viewModel.birthLocal,
-            onTap: () {},
+            onTap: () {
+              Navigator.of(context).push(
+                context.createPageUpTransition(
+                  const EditComplementaryDataLocalScreen(),
+                ),
+              );
+            },
           ),
           InputInfoRow(
             label: 'Nome da mãe',
