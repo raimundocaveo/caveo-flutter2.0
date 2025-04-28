@@ -108,7 +108,7 @@ class ListTaxesView extends StatelessWidget {
                           const SizedBox(height: 4),
                           _renderTotalPaidText(),
                           const SizedBox(height: 8),
-                          _renderPaymentAction(),
+                          _renderPaymentAction().visibility(viewModel.userHasActiveBankingAccount),
                           const SizedBox(height: 16),
                           const Text(
                           'Tributos',
