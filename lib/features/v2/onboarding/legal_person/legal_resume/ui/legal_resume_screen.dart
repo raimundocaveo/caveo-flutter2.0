@@ -1,36 +1,43 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
-import '../data/models/review_company_model.dart';
-import '../view_models/review_company_data_viewmodel.dart';
-import 'review_company_select_city_widget.dart';
+import '../../domain/models/legal_person.dart';
+import '../view_models/legal_resume_viewmodel.dart';
+import 'address/address_type_screen.dart';
+import 'trading_name_screen.dart';
+import 'widgets/legal_resume_select_city_widget.dart';
+import 'partners_screen.dart';
 
-class ReviewCompanyDataScreen extends StatefulWidget {
-  const ReviewCompanyDataScreen({super.key});
+class LegalResumeScreen extends StatefulWidget {
+  const LegalResumeScreen({super.key});
 
   @override
-  State<ReviewCompanyDataScreen> createState() =>
-      _ReviewCompanyDataScreenState();
+  State<LegalResumeScreen> createState() => _LegalResumeScreenState();
 }
 
-class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
-  late ReviewCompanyDataViewModel viewModel;
+class _LegalResumeScreenState extends State<LegalResumeScreen> {
+  late LegalResumeViewModel viewModel;
 
   @override
   void initState() {
     super.initState();
-    viewModel = Provider.of<ReviewCompanyDataViewModel>(context, listen: false);
+    viewModel = Provider.of<LegalResumeViewModel>(context, listen: false);
+
     viewModel.loadCommand.addListener(_listenable);
-    viewModel.onConfirmCommand.addListener(_listenable);
+    viewModel.loadCitiesCommand.addListener(_listenableCities);
+    viewModel.saveCommand.addListener(_listenableSave);
     viewModel.loadCommand.execute();
+    viewModel.loadCitiesCommand.execute();
   }
 
   void _listenable() {
@@ -44,12 +51,25 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
         },
       );
     }
+  }
 
-    if (viewModel.onConfirmCommand.isFailure) {
+  void _listenableCities() {
+    if (viewModel.loadCitiesCommand.isFailure) {
       showDefaultBottomSheet(
-        title: 'Erro ao enviar os dados',
+        title: 'Erro ao carregar as cidades',
+      );
+    }
+  }
+
+  void _listenableSave() {
+    if (viewModel.saveCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Erro ao salvar os dados',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
+        onTapCancelButton: () {
+          Navigator.pop(context);
+        },
       );
     }
   }
@@ -57,12 +77,14 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
   @override
   void dispose() {
     viewModel.loadCommand.removeListener(_listenable);
+    viewModel.loadCitiesCommand.removeListener(_listenableCities);
+    viewModel.saveCommand.removeListener(_listenableSave);
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<ReviewCompanyDataViewModel>();
+    final viewModel = context.watch<LegalResumeViewModel>();
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -147,10 +169,14 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                             SizedBox(height: Tokens.spacing.s12),
                             InputInfoCard(
                               children: [
-                                ReviewCompanySelectCityWidget(
-                                  title: viewModel
-                                      .reviewCompanyModel.openingAddressState,
-                                  onTap: () {},
+                                LegalResumeSelectCityWidget(
+                                  title: viewModel.enterpriseOpeningAddress,
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      '/onboarding/legal_person/legal_resume/edit_enterprise_address',
+                                    );
+                                  },
                                 ),
                               ],
                             ),
@@ -166,36 +192,47 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
                               rows: [
                                 InputInfoRow(
                                   label: 'Nome da empresa',
-                                  value: viewModel
-                                      .reviewCompanyModel.enterpriseLegalName,
-                                  onTap: () {},
-                                  subText:
-                                      '${viewModel.reviewCompanyModel.enterpriseLegalName} LTDA.',
+                                  value: viewModel.enterpriseTradingName,
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                      context.createPageUpTransition(
+                                        const TradingNameScreen(),
+                                      ),
+                                    );
+                                  },
+                                  subText: viewModel.enterpriseLegalName,
                                 ),
                                 _renderAddressTypeTag(
-                                  viewModel
-                                      .reviewCompanyModel.enterpriseAddressType,
+                                  viewModel.enterpriseAddressType,
+                                  () {
+                                    Navigator.of(context).push(
+                                      context.createPageUpTransition(
+                                        const AddressTypeScreen(),
+                                      ),
+                                    );
+                                  },
                                 ),
                                 InputInfoRow(
                                   label: 'Sócios',
                                   value: _renderPartnersTag(
-                                    viewModel
-                                        .reviewCompanyModel.hasOtherPartners,
+                                    viewModel.hasOtherPartners,
                                   ),
-                                  onTap: () {},
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                      context.createPageUpTransition(
+                                        const PartnersScreen(),
+                                      ),
+                                    );
+                                  },
                                 ),
                               ],
                             ),
                             SizedBox(height: Tokens.spacing.s24),
                             CheckboxWidget(
-                              isChecked: viewModel
-                                  .reviewCompanyModel.hasConfirmedTerms,
+                              isChecked: true,
                               text:
                                   'Declaro que li e confirmo que os dados de abertura da empresa informados acima estão corretos.',
-                              onChanged: (value) {
-                                viewModel
-                                    .onTermsConfirmedChanged(value ?? false);
-                              },
+                              onChanged: (value) {},
                             )
                           ],
                         ),
@@ -220,15 +257,21 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
             bottom: Tokens.spacing.s24,
           ),
           child: ListenableBuilder(
-            listenable: viewModel.onConfirmCommand,
+            listenable: Listenable.merge(
+              [
+                viewModel.loadCommand,
+                viewModel.saveCommand,
+              ],
+            ),
             builder: (context, child) {
               return ButtonWidget(
                 text: 'Confirmar dados e enviar',
                 variant: ButtonVariant.success,
-                onPressed: viewModel.onConfirmCommand.execute,
-                isLoading: viewModel.onConfirmCommand.isRunning,
-                isDisabled: !viewModel.reviewCompanyModel.hasConfirmedTerms ||
-                    viewModel.onConfirmCommand.isRunning,
+                onPressed: viewModel.saveCommand.execute,
+                isLoading: viewModel.loadCommand.isRunning ||
+                    viewModel.saveCommand.isRunning,
+                isDisabled: viewModel.loadCommand.isRunning ||
+                    viewModel.saveCommand.isRunning,
               );
             },
           ),
@@ -238,13 +281,15 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
   }
 
   InputInfoRow _renderAddressTypeTag(
-      EnterpriseAddressType enterpriseAddressType) {
+    EnterpriseAddressType enterpriseAddressType,
+    void Function() onTap,
+  ) {
     switch (enterpriseAddressType) {
       case EnterpriseAddressType.virtualCaveo:
         return InputInfoRow(
           label: 'Tipo de endereço',
           value: 'Endereço Virtual Caveo',
-          onTap: () {},
+          onTap: onTap,
           tag: 'GRÁTIS POR 1 ANO',
           subText: 'R\$ 73,00/mês após período de 1 ano',
         );
@@ -252,7 +297,7 @@ class _ReviewCompanyDataScreenState extends State<ReviewCompanyDataScreen> {
         return InputInfoRow(
           label: 'Tipo de endereço',
           value: 'Endereço próprio',
-          onTap: () {},
+          onTap: onTap,
         );
     }
   }

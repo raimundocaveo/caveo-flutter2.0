@@ -43,13 +43,20 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
   Widget _buildCheckbox() {
     return Transform.scale(
       scale: 1,
-      child: Checkbox(
-        visualDensity: VisualDensity.compact,
-        value: widget.disabled ? false : widget.isChecked,
-        onChanged: widget.disabled ? null : widget.onChanged,
-        activeColor: Tokens.colors.success.s500,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(999),
+      child: SizedBox(
+        width: 20,
+        height: 20,
+        child: Checkbox(
+          visualDensity: VisualDensity.compact,
+          value: widget.disabled ? false : widget.isChecked,
+          onChanged: widget.disabled ? null : widget.onChanged,
+          activeColor: Tokens.colors.success.s500,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(999),
+          ),
+          side: BorderSide(
+            color: _getBorderColor(),
+          ),
         ),
       ),
     );
@@ -75,6 +82,7 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
             constraints: const BoxConstraints(),
             padding: EdgeInsets.symmetric(
               vertical: Tokens.spacing.s16,
+              horizontal: Tokens.spacing.s16,
             ),
             decoration: BoxDecoration(
               border: Border.all(
@@ -84,11 +92,9 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
             ),
             child: Row(
               children: [
-                widget.side == CheckboxSide.left
-                    ? _buildCheckbox()
-                    : const SizedBox(
-                        width: 16,
-                      ),
+                if (widget.side == CheckboxSide.left) _buildCheckbox(),
+                if (widget.side == CheckboxSide.left)
+                  SizedBox(width: Tokens.spacing.s12),
                 Expanded(
                   child: Text(
                     widget.text,
@@ -98,11 +104,9 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
                     ),
                   ),
                 ),
-                widget.side == CheckboxSide.right
-                    ? _buildCheckbox()
-                    : const SizedBox(
-                        width: 16,
-                      ),
+                if (widget.side == CheckboxSide.right)
+                  SizedBox(width: Tokens.spacing.s12),
+                if (widget.side == CheckboxSide.right) _buildCheckbox(),
               ],
             ),
           ),

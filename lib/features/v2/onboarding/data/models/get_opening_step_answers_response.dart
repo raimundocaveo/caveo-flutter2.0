@@ -88,9 +88,24 @@ sealed class PersonalInformationProfessionalStatus
 @freezed
 sealed class EnterpriseInformation with _$EnterpriseInformation {
   const factory EnterpriseInformation({
-    required String openingAddressState,
+    required EnterpriseAddress enterpriseAddress,
   }) = EnterpriseInformationSuccess;
 
   factory EnterpriseInformation.fromJson(Map<String, dynamic> json) =>
       _$EnterpriseInformationFromJson(json);
+}
+
+@freezed
+class EnterpriseAddress with _$EnterpriseAddress {
+  factory EnterpriseAddress({
+    required String street,
+    required String number,
+    required String neighborhood,
+    required String city,
+    required String state,
+    required String zipCode,
+  }) = _EnterpriseAddress;
+
+  factory EnterpriseAddress.fromJson(Map<String, dynamic> json) =>
+      _$EnterpriseAddressFromJson(json);
 }

@@ -54,6 +54,10 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
         onTapCancelButton: Navigator.of(context).pop,
       );
     }
+
+    if (viewModel.saveResumeCommand.isSuccess) {
+      Navigator.pushNamed(context, '/onboarding/legal_person/legal_resume');
+    }
   }
 
   @override

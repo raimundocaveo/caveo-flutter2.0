@@ -256,7 +256,7 @@ class BaseTypography {
   final paragraph02Medium = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w500,
-    fontSize: 10,
+    fontSize: 12,
     letterSpacing: 0,
   );
 

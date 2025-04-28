@@ -197,9 +197,9 @@ class PersonalResumeViewModel extends ChangeNotifier {
     //   return Failure(Exception('Erro ao salvar informações da empresa'));
     // }
 
-    // return const Success(unit);
+    return const Success(unit);
 
-    return Failure(Exception('Erro ao salvar informações da empresa'));
+    // return Failure(Exception('Erro ao salvar informações da empresa'));
   }
 
   AsyncResult<Unit> _getCities() async {
