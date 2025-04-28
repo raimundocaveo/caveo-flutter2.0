@@ -33,9 +33,9 @@ _$PersonalInformationSuccessImpl _$$PersonalInformationSuccessImplFromJson(
           PersonalInformationComplementaryData.fromJson(
               json['personalInformationComplementaryData']
                   as Map<String, dynamic>),
-      persinalInformationProfessionalStatus:
-          PersinalInformationProfessionalStatus.fromJson(
-              json['persinalInformationProfessionalStatus']
+      personalInformationProfessionalStatus:
+          PersonalInformationProfessionalStatus.fromJson(
+              json['personalInformationProfessionalStatus']
                   as Map<String, dynamic>),
     );
 
@@ -46,8 +46,8 @@ Map<String, dynamic> _$$PersonalInformationSuccessImplToJson(
       'personalInformationDocuments': instance.personalInformationDocuments,
       'personalInformationComplementaryData':
           instance.personalInformationComplementaryData,
-      'persinalInformationProfessionalStatus':
-          instance.persinalInformationProfessionalStatus,
+      'personalInformationProfessionalStatus':
+          instance.personalInformationProfessionalStatus,
     };
 
 _$PersonalInformationDocumentsSuccessImpl
@@ -69,7 +69,7 @@ _$PersonalInformationComplementaryDataSuccessImpl
     _$$PersonalInformationComplementaryDataSuccessImplFromJson(
             Map<String, dynamic> json) =>
         _$PersonalInformationComplementaryDataSuccessImpl(
-          birthData: json['birthData'] as String?,
+          birthOfDate: json['birthOfDate'] as String?,
           maritalStatus: json['maritalStatus'] as String?,
           montherName: json['montherName'] as String?,
           address: json['address'] == null
@@ -81,7 +81,7 @@ _$PersonalInformationComplementaryDataSuccessImpl
 Map<String, dynamic> _$$PersonalInformationComplementaryDataSuccessImplToJson(
         _$PersonalInformationComplementaryDataSuccessImpl instance) =>
     <String, dynamic>{
-      'birthData': instance.birthData,
+      'birthOfDate': instance.birthOfDate,
       'maritalStatus': instance.maritalStatus,
       'montherName': instance.montherName,
       'address': instance.address,
@@ -102,17 +102,17 @@ Map<String, dynamic> _$$PersonalInformationAddressSuccessImplToJson(
       'state': instance.state,
     };
 
-_$PersinalInformationProfessionalStatusSuccessImpl
-    _$$PersinalInformationProfessionalStatusSuccessImplFromJson(
+_$PersonalInformationProfessionalStatusSuccessImpl
+    _$$PersonalInformationProfessionalStatusSuccessImplFromJson(
             Map<String, dynamic> json) =>
-        _$PersinalInformationProfessionalStatusSuccessImpl(
+        _$PersonalInformationProfessionalStatusSuccessImpl(
           isPublicServant: json['isPublicServant'] as bool,
           hasMEI: json['hasMEI'] as bool,
           isPartner: json['isPartner'] as bool,
         );
 
-Map<String, dynamic> _$$PersinalInformationProfessionalStatusSuccessImplToJson(
-        _$PersinalInformationProfessionalStatusSuccessImpl instance) =>
+Map<String, dynamic> _$$PersonalInformationProfessionalStatusSuccessImplToJson(
+        _$PersonalInformationProfessionalStatusSuccessImpl instance) =>
     <String, dynamic>{
       'isPublicServant': instance.isPublicServant,
       'hasMEI': instance.hasMEI,

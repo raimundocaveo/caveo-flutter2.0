@@ -23,15 +23,15 @@ class OnboardingServiceFakeImpl implements OnboardingService {
           rg: '98.765.432-1',
           cpf: '987.654.321-00',
         ),
-        persinalInformationProfessionalStatus:
-            PersinalInformationProfessionalStatus(
+        personalInformationProfessionalStatus:
+            PersonalInformationProfessionalStatus(
           isPublicServant: false,
           hasMEI: false,
           isPartner: false,
         ),
         personalInformationComplementaryData:
             PersonalInformationComplementaryData(
-          birthData: '29/11/2000',
+          birthOfDate: '29/11/2000',
           maritalStatus: 'Casado(a)',
           montherName: 'Ivaneide',
           address: PersonalInformationAddress(

@@ -12,10 +12,8 @@ class PersonResumeProviders {
       Provider<PersonalResumeModel>(
         create: (_) => const PersonalResumeModel(
           name: 'Mariana da Silva',
-          personalResumeModelDocuments: PersonalResumeModelDocuments(
-            rg: '98.765.432-1',
-            cpf: '987.654.321-00',
-          ),
+          personalResumeModelDocuments:
+              PersonalResumeModelDocuments(cpf: null, rg: null),
           personalInformationProfessionalStatus:
               PersonalInformationProfessionalStatus(
             isPublicServant: false,
@@ -24,12 +22,12 @@ class PersonResumeProviders {
           ),
           personalResumeModelComplementaryData:
               PersonalResumeModelComplementaryData(
-            birthOfDate: '1990-01-01',
+            birthOfDate: null,
             maritalStatus: MaritalStatus.single,
-            montherName: 'Ivaneide',
+            montherName: null,
             address: PersonalResumeModelAddress(
-              city: 'São Paulo',
-              state: 'SP',
+              city: null,
+              state: null,
             ),
           ),
         ),

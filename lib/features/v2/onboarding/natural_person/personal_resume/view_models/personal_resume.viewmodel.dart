@@ -150,6 +150,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
           : 'Não sou sócio em outra empresa';
 
   AsyncResult<Unit> _resume() async {
+    await Future.delayed(const Duration(seconds: 2));
     final response = await onboardingRepository.getOpeningStepAnswers();
 
     if (response.isError()) {
@@ -162,10 +163,43 @@ class PersonalResumeViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao buscar informações da empresa'));
     }
 
-    personalResumeModel =
-        personalResumeModel.copyWith(name: data.personalInformation.name);
+    final maritalStatus = MaritalStatus.values.firstWhere(
+      (status) =>
+          status.toString() ==
+          'MaritalStatus.${data.personalInformation.personalInformationComplementaryData.maritalStatus?.toString()}',
+      orElse: () => MaritalStatus.single,
+    );
 
-    notifyListeners();
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelComplementaryData:
+          PersonalResumeModelComplementaryData(
+        birthOfDate: data.personalInformation
+            .personalInformationComplementaryData.birthOfDate,
+        maritalStatus: maritalStatus,
+        montherName: data.personalInformation
+            .personalInformationComplementaryData.montherName,
+        address: PersonalResumeModelAddress(
+          city: data.personalInformation.personalInformationComplementaryData
+              .address?.city,
+          state: data.personalInformation.personalInformationComplementaryData
+              .address?.state,
+        ),
+      ),
+      name: data.personalInformation.name,
+      personalInformationProfessionalStatus:
+          PersonalInformationProfessionalStatus(
+        isPublicServant: data.personalInformation
+            .personalInformationProfessionalStatus.isPublicServant,
+        hasMEI: data
+            .personalInformation.personalInformationProfessionalStatus.hasMEI,
+        isPartner: data.personalInformation
+            .personalInformationProfessionalStatus.isPartner,
+      ),
+      personalResumeModelDocuments: PersonalResumeModelDocuments(
+        rg: data.personalInformation.personalInformationDocuments.rg,
+        cpf: data.personalInformation.personalInformationDocuments.cpf,
+      ),
+    );
 
     return const Success(unit);
   }

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
+import '../../../../../../support/utils/constants.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../view_models/personal_resume.viewmodel.dart';
 import 'personal_complementary_data.dart';
@@ -18,6 +20,34 @@ class PersonResumeScreen extends StatefulWidget {
 }
 
 class _PersonResumeScreenState extends State<PersonResumeScreen> {
+  late PersonalResumeViewModel viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = Provider.of<PersonalResumeViewModel>(context, listen: false);
+    viewModel.resumeCommand.addListener(_listenable);
+    viewModel.resumeCommand.execute();
+  }
+
+  void _listenable() {
+    if (viewModel.resumeCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Erro ao carregar os dados',
+        iconPath: Constants.icRedClosePath,
+        message: 'Tente novamente mais tarde',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    viewModel.resumeCommand.removeListener(_listenable);
+  }
+
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<PersonalResumeViewModel>();
@@ -97,10 +127,17 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
             bottom: Tokens
                 .spacing.s24, // Ajuste para garantir o espaçamento correto
           ),
-          child: ButtonWidget(
-            text: 'Continuar',
-            variant: ButtonVariant.success,
-            onPressed: () => {},
+          child: ListenableBuilder(
+            listenable: viewModel.resumeCommand,
+            builder: (context, child) {
+              return ButtonWidget(
+                text: 'Continuar',
+                isDisabled: viewModel.resumeCommand.isRunning,
+                isLoading: viewModel.resumeCommand.isRunning,
+                variant: ButtonVariant.success,
+                onPressed: () => {},
+              );
+            },
           ),
         ),
       ),

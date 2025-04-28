@@ -332,8 +332,8 @@ mixin _$PersonalInformation {
   PersonalInformationComplementaryData
       get personalInformationComplementaryData =>
           throw _privateConstructorUsedError;
-  PersinalInformationProfessionalStatus
-      get persinalInformationProfessionalStatus =>
+  PersonalInformationProfessionalStatus
+      get personalInformationProfessionalStatus =>
           throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -352,14 +352,14 @@ abstract class $PersonalInformationCopyWith<$Res> {
       {String name,
       PersonalInformationDocuments personalInformationDocuments,
       PersonalInformationComplementaryData personalInformationComplementaryData,
-      PersinalInformationProfessionalStatus
-          persinalInformationProfessionalStatus});
+      PersonalInformationProfessionalStatus
+          personalInformationProfessionalStatus});
 
   $PersonalInformationDocumentsCopyWith<$Res> get personalInformationDocuments;
   $PersonalInformationComplementaryDataCopyWith<$Res>
       get personalInformationComplementaryData;
-  $PersinalInformationProfessionalStatusCopyWith<$Res>
-      get persinalInformationProfessionalStatus;
+  $PersonalInformationProfessionalStatusCopyWith<$Res>
+      get personalInformationProfessionalStatus;
 }
 
 /// @nodoc
@@ -378,7 +378,7 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
     Object? name = null,
     Object? personalInformationDocuments = null,
     Object? personalInformationComplementaryData = null,
-    Object? persinalInformationProfessionalStatus = null,
+    Object? personalInformationProfessionalStatus = null,
   }) {
     return _then(_value.copyWith(
       name: null == name
@@ -394,11 +394,11 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
           ? _value.personalInformationComplementaryData
           : personalInformationComplementaryData // ignore: cast_nullable_to_non_nullable
               as PersonalInformationComplementaryData,
-      persinalInformationProfessionalStatus: null ==
-              persinalInformationProfessionalStatus
-          ? _value.persinalInformationProfessionalStatus
-          : persinalInformationProfessionalStatus // ignore: cast_nullable_to_non_nullable
-              as PersinalInformationProfessionalStatus,
+      personalInformationProfessionalStatus: null ==
+              personalInformationProfessionalStatus
+          ? _value.personalInformationProfessionalStatus
+          : personalInformationProfessionalStatus // ignore: cast_nullable_to_non_nullable
+              as PersonalInformationProfessionalStatus,
     ) as $Val);
   }
 
@@ -425,11 +425,11 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
 
   @override
   @pragma('vm:prefer-inline')
-  $PersinalInformationProfessionalStatusCopyWith<$Res>
-      get persinalInformationProfessionalStatus {
-    return $PersinalInformationProfessionalStatusCopyWith<$Res>(
-        _value.persinalInformationProfessionalStatus, (value) {
-      return _then(_value.copyWith(persinalInformationProfessionalStatus: value)
+  $PersonalInformationProfessionalStatusCopyWith<$Res>
+      get personalInformationProfessionalStatus {
+    return $PersonalInformationProfessionalStatusCopyWith<$Res>(
+        _value.personalInformationProfessionalStatus, (value) {
+      return _then(_value.copyWith(personalInformationProfessionalStatus: value)
           as $Val);
     });
   }
@@ -448,8 +448,8 @@ abstract class _$$PersonalInformationSuccessImplCopyWith<$Res>
       {String name,
       PersonalInformationDocuments personalInformationDocuments,
       PersonalInformationComplementaryData personalInformationComplementaryData,
-      PersinalInformationProfessionalStatus
-          persinalInformationProfessionalStatus});
+      PersonalInformationProfessionalStatus
+          personalInformationProfessionalStatus});
 
   @override
   $PersonalInformationDocumentsCopyWith<$Res> get personalInformationDocuments;
@@ -457,8 +457,8 @@ abstract class _$$PersonalInformationSuccessImplCopyWith<$Res>
   $PersonalInformationComplementaryDataCopyWith<$Res>
       get personalInformationComplementaryData;
   @override
-  $PersinalInformationProfessionalStatusCopyWith<$Res>
-      get persinalInformationProfessionalStatus;
+  $PersonalInformationProfessionalStatusCopyWith<$Res>
+      get personalInformationProfessionalStatus;
 }
 
 /// @nodoc
@@ -477,7 +477,7 @@ class __$$PersonalInformationSuccessImplCopyWithImpl<$Res>
     Object? name = null,
     Object? personalInformationDocuments = null,
     Object? personalInformationComplementaryData = null,
-    Object? persinalInformationProfessionalStatus = null,
+    Object? personalInformationProfessionalStatus = null,
   }) {
     return _then(_$PersonalInformationSuccessImpl(
       name: null == name
@@ -493,11 +493,11 @@ class __$$PersonalInformationSuccessImplCopyWithImpl<$Res>
           ? _value.personalInformationComplementaryData
           : personalInformationComplementaryData // ignore: cast_nullable_to_non_nullable
               as PersonalInformationComplementaryData,
-      persinalInformationProfessionalStatus: null ==
-              persinalInformationProfessionalStatus
-          ? _value.persinalInformationProfessionalStatus
-          : persinalInformationProfessionalStatus // ignore: cast_nullable_to_non_nullable
-              as PersinalInformationProfessionalStatus,
+      personalInformationProfessionalStatus: null ==
+              personalInformationProfessionalStatus
+          ? _value.personalInformationProfessionalStatus
+          : personalInformationProfessionalStatus // ignore: cast_nullable_to_non_nullable
+              as PersonalInformationProfessionalStatus,
     ));
   }
 }
@@ -509,7 +509,7 @@ class _$PersonalInformationSuccessImpl implements PersonalInformationSuccess {
       {required this.name,
       required this.personalInformationDocuments,
       required this.personalInformationComplementaryData,
-      required this.persinalInformationProfessionalStatus});
+      required this.personalInformationProfessionalStatus});
 
   factory _$PersonalInformationSuccessImpl.fromJson(
           Map<String, dynamic> json) =>
@@ -523,12 +523,12 @@ class _$PersonalInformationSuccessImpl implements PersonalInformationSuccess {
   final PersonalInformationComplementaryData
       personalInformationComplementaryData;
   @override
-  final PersinalInformationProfessionalStatus
-      persinalInformationProfessionalStatus;
+  final PersonalInformationProfessionalStatus
+      personalInformationProfessionalStatus;
 
   @override
   String toString() {
-    return 'PersonalInformation(name: $name, personalInformationDocuments: $personalInformationDocuments, personalInformationComplementaryData: $personalInformationComplementaryData, persinalInformationProfessionalStatus: $persinalInformationProfessionalStatus)';
+    return 'PersonalInformation(name: $name, personalInformationDocuments: $personalInformationDocuments, personalInformationComplementaryData: $personalInformationComplementaryData, personalInformationProfessionalStatus: $personalInformationProfessionalStatus)';
   }
 
   @override
@@ -545,10 +545,10 @@ class _$PersonalInformationSuccessImpl implements PersonalInformationSuccess {
                     personalInformationComplementaryData) ||
                 other.personalInformationComplementaryData ==
                     personalInformationComplementaryData) &&
-            (identical(other.persinalInformationProfessionalStatus,
-                    persinalInformationProfessionalStatus) ||
-                other.persinalInformationProfessionalStatus ==
-                    persinalInformationProfessionalStatus));
+            (identical(other.personalInformationProfessionalStatus,
+                    personalInformationProfessionalStatus) ||
+                other.personalInformationProfessionalStatus ==
+                    personalInformationProfessionalStatus));
   }
 
   @JsonKey(ignore: true)
@@ -558,7 +558,7 @@ class _$PersonalInformationSuccessImpl implements PersonalInformationSuccess {
       name,
       personalInformationDocuments,
       personalInformationComplementaryData,
-      persinalInformationProfessionalStatus);
+      personalInformationProfessionalStatus);
 
   @JsonKey(ignore: true)
   @override
@@ -581,8 +581,8 @@ abstract class PersonalInformationSuccess implements PersonalInformation {
           required final PersonalInformationDocuments personalInformationDocuments,
           required final PersonalInformationComplementaryData
               personalInformationComplementaryData,
-          required final PersinalInformationProfessionalStatus
-              persinalInformationProfessionalStatus}) =
+          required final PersonalInformationProfessionalStatus
+              personalInformationProfessionalStatus}) =
       _$PersonalInformationSuccessImpl;
 
   factory PersonalInformationSuccess.fromJson(Map<String, dynamic> json) =
@@ -595,8 +595,8 @@ abstract class PersonalInformationSuccess implements PersonalInformation {
   @override
   PersonalInformationComplementaryData get personalInformationComplementaryData;
   @override
-  PersinalInformationProfessionalStatus
-      get persinalInformationProfessionalStatus;
+  PersonalInformationProfessionalStatus
+      get personalInformationProfessionalStatus;
   @override
   @JsonKey(ignore: true)
   _$$PersonalInformationSuccessImplCopyWith<_$PersonalInformationSuccessImpl>
@@ -779,7 +779,7 @@ PersonalInformationComplementaryData
 
 /// @nodoc
 mixin _$PersonalInformationComplementaryData {
-  String? get birthData => throw _privateConstructorUsedError;
+  String? get birthOfDate => throw _privateConstructorUsedError;
   String? get maritalStatus => throw _privateConstructorUsedError;
   String? get montherName => throw _privateConstructorUsedError;
   PersonalInformationAddress? get address => throw _privateConstructorUsedError;
@@ -800,7 +800,7 @@ abstract class $PersonalInformationComplementaryDataCopyWith<$Res> {
           PersonalInformationComplementaryData>;
   @useResult
   $Res call(
-      {String? birthData,
+      {String? birthOfDate,
       String? maritalStatus,
       String? montherName,
       PersonalInformationAddress? address});
@@ -822,15 +822,15 @@ class _$PersonalInformationComplementaryDataCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? birthData = freezed,
+    Object? birthOfDate = freezed,
     Object? maritalStatus = freezed,
     Object? montherName = freezed,
     Object? address = freezed,
   }) {
     return _then(_value.copyWith(
-      birthData: freezed == birthData
-          ? _value.birthData
-          : birthData // ignore: cast_nullable_to_non_nullable
+      birthOfDate: freezed == birthOfDate
+          ? _value.birthOfDate
+          : birthOfDate // ignore: cast_nullable_to_non_nullable
               as String?,
       maritalStatus: freezed == maritalStatus
           ? _value.maritalStatus
@@ -871,7 +871,7 @@ abstract class _$$PersonalInformationComplementaryDataSuccessImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String? birthData,
+      {String? birthOfDate,
       String? maritalStatus,
       String? montherName,
       PersonalInformationAddress? address});
@@ -894,15 +894,15 @@ class __$$PersonalInformationComplementaryDataSuccessImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? birthData = freezed,
+    Object? birthOfDate = freezed,
     Object? maritalStatus = freezed,
     Object? montherName = freezed,
     Object? address = freezed,
   }) {
     return _then(_$PersonalInformationComplementaryDataSuccessImpl(
-      birthData: freezed == birthData
-          ? _value.birthData
-          : birthData // ignore: cast_nullable_to_non_nullable
+      birthOfDate: freezed == birthOfDate
+          ? _value.birthOfDate
+          : birthOfDate // ignore: cast_nullable_to_non_nullable
               as String?,
       maritalStatus: freezed == maritalStatus
           ? _value.maritalStatus
@@ -925,7 +925,7 @@ class __$$PersonalInformationComplementaryDataSuccessImplCopyWithImpl<$Res>
 class _$PersonalInformationComplementaryDataSuccessImpl
     implements PersonalInformationComplementaryDataSuccess {
   const _$PersonalInformationComplementaryDataSuccessImpl(
-      {required this.birthData,
+      {required this.birthOfDate,
       required this.maritalStatus,
       required this.montherName,
       required this.address});
@@ -935,7 +935,7 @@ class _$PersonalInformationComplementaryDataSuccessImpl
       _$$PersonalInformationComplementaryDataSuccessImplFromJson(json);
 
   @override
-  final String? birthData;
+  final String? birthOfDate;
   @override
   final String? maritalStatus;
   @override
@@ -945,7 +945,7 @@ class _$PersonalInformationComplementaryDataSuccessImpl
 
   @override
   String toString() {
-    return 'PersonalInformationComplementaryData(birthData: $birthData, maritalStatus: $maritalStatus, montherName: $montherName, address: $address)';
+    return 'PersonalInformationComplementaryData(birthOfDate: $birthOfDate, maritalStatus: $maritalStatus, montherName: $montherName, address: $address)';
   }
 
   @override
@@ -953,8 +953,8 @@ class _$PersonalInformationComplementaryDataSuccessImpl
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$PersonalInformationComplementaryDataSuccessImpl &&
-            (identical(other.birthData, birthData) ||
-                other.birthData == birthData) &&
+            (identical(other.birthOfDate, birthOfDate) ||
+                other.birthOfDate == birthOfDate) &&
             (identical(other.maritalStatus, maritalStatus) ||
                 other.maritalStatus == maritalStatus) &&
             (identical(other.montherName, montherName) ||
@@ -964,8 +964,8 @@ class _$PersonalInformationComplementaryDataSuccessImpl
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, birthData, maritalStatus, montherName, address);
+  int get hashCode => Object.hash(
+      runtimeType, birthOfDate, maritalStatus, montherName, address);
 
   @JsonKey(ignore: true)
   @override
@@ -988,7 +988,7 @@ class _$PersonalInformationComplementaryDataSuccessImpl
 abstract class PersonalInformationComplementaryDataSuccess
     implements PersonalInformationComplementaryData {
   const factory PersonalInformationComplementaryDataSuccess(
-          {required final String? birthData,
+          {required final String? birthOfDate,
           required final String? maritalStatus,
           required final String? montherName,
           required final PersonalInformationAddress? address}) =
@@ -999,7 +999,7 @@ abstract class PersonalInformationComplementaryDataSuccess
       _$PersonalInformationComplementaryDataSuccessImpl.fromJson;
 
   @override
-  String? get birthData;
+  String? get birthOfDate;
   @override
   String? get maritalStatus;
   @override
@@ -1181,40 +1181,40 @@ abstract class PersonalInformationAddressSuccess
       get copyWith => throw _privateConstructorUsedError;
 }
 
-PersinalInformationProfessionalStatus
-    _$PersinalInformationProfessionalStatusFromJson(Map<String, dynamic> json) {
-  return PersinalInformationProfessionalStatusSuccess.fromJson(json);
+PersonalInformationProfessionalStatus
+    _$PersonalInformationProfessionalStatusFromJson(Map<String, dynamic> json) {
+  return PersonalInformationProfessionalStatusSuccess.fromJson(json);
 }
 
 /// @nodoc
-mixin _$PersinalInformationProfessionalStatus {
+mixin _$PersonalInformationProfessionalStatus {
   bool get isPublicServant => throw _privateConstructorUsedError;
   bool get hasMEI => throw _privateConstructorUsedError;
   bool get isPartner => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
-  $PersinalInformationProfessionalStatusCopyWith<
-          PersinalInformationProfessionalStatus>
+  $PersonalInformationProfessionalStatusCopyWith<
+          PersonalInformationProfessionalStatus>
       get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $PersinalInformationProfessionalStatusCopyWith<$Res> {
-  factory $PersinalInformationProfessionalStatusCopyWith(
-          PersinalInformationProfessionalStatus value,
-          $Res Function(PersinalInformationProfessionalStatus) then) =
-      _$PersinalInformationProfessionalStatusCopyWithImpl<$Res,
-          PersinalInformationProfessionalStatus>;
+abstract class $PersonalInformationProfessionalStatusCopyWith<$Res> {
+  factory $PersonalInformationProfessionalStatusCopyWith(
+          PersonalInformationProfessionalStatus value,
+          $Res Function(PersonalInformationProfessionalStatus) then) =
+      _$PersonalInformationProfessionalStatusCopyWithImpl<$Res,
+          PersonalInformationProfessionalStatus>;
   @useResult
   $Res call({bool isPublicServant, bool hasMEI, bool isPartner});
 }
 
 /// @nodoc
-class _$PersinalInformationProfessionalStatusCopyWithImpl<$Res,
-        $Val extends PersinalInformationProfessionalStatus>
-    implements $PersinalInformationProfessionalStatusCopyWith<$Res> {
-  _$PersinalInformationProfessionalStatusCopyWithImpl(this._value, this._then);
+class _$PersonalInformationProfessionalStatusCopyWithImpl<$Res,
+        $Val extends PersonalInformationProfessionalStatus>
+    implements $PersonalInformationProfessionalStatusCopyWith<$Res> {
+  _$PersonalInformationProfessionalStatusCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -1246,27 +1246,27 @@ class _$PersinalInformationProfessionalStatusCopyWithImpl<$Res,
 }
 
 /// @nodoc
-abstract class _$$PersinalInformationProfessionalStatusSuccessImplCopyWith<$Res>
-    implements $PersinalInformationProfessionalStatusCopyWith<$Res> {
-  factory _$$PersinalInformationProfessionalStatusSuccessImplCopyWith(
-          _$PersinalInformationProfessionalStatusSuccessImpl value,
-          $Res Function(_$PersinalInformationProfessionalStatusSuccessImpl)
+abstract class _$$PersonalInformationProfessionalStatusSuccessImplCopyWith<$Res>
+    implements $PersonalInformationProfessionalStatusCopyWith<$Res> {
+  factory _$$PersonalInformationProfessionalStatusSuccessImplCopyWith(
+          _$PersonalInformationProfessionalStatusSuccessImpl value,
+          $Res Function(_$PersonalInformationProfessionalStatusSuccessImpl)
               then) =
-      __$$PersinalInformationProfessionalStatusSuccessImplCopyWithImpl<$Res>;
+      __$$PersonalInformationProfessionalStatusSuccessImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({bool isPublicServant, bool hasMEI, bool isPartner});
 }
 
 /// @nodoc
-class __$$PersinalInformationProfessionalStatusSuccessImplCopyWithImpl<$Res>
-    extends _$PersinalInformationProfessionalStatusCopyWithImpl<$Res,
-        _$PersinalInformationProfessionalStatusSuccessImpl>
+class __$$PersonalInformationProfessionalStatusSuccessImplCopyWithImpl<$Res>
+    extends _$PersonalInformationProfessionalStatusCopyWithImpl<$Res,
+        _$PersonalInformationProfessionalStatusSuccessImpl>
     implements
-        _$$PersinalInformationProfessionalStatusSuccessImplCopyWith<$Res> {
-  __$$PersinalInformationProfessionalStatusSuccessImplCopyWithImpl(
-      _$PersinalInformationProfessionalStatusSuccessImpl _value,
-      $Res Function(_$PersinalInformationProfessionalStatusSuccessImpl) _then)
+        _$$PersonalInformationProfessionalStatusSuccessImplCopyWith<$Res> {
+  __$$PersonalInformationProfessionalStatusSuccessImplCopyWithImpl(
+      _$PersonalInformationProfessionalStatusSuccessImpl _value,
+      $Res Function(_$PersonalInformationProfessionalStatusSuccessImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -1276,7 +1276,7 @@ class __$$PersinalInformationProfessionalStatusSuccessImplCopyWithImpl<$Res>
     Object? hasMEI = null,
     Object? isPartner = null,
   }) {
-    return _then(_$PersinalInformationProfessionalStatusSuccessImpl(
+    return _then(_$PersonalInformationProfessionalStatusSuccessImpl(
       isPublicServant: null == isPublicServant
           ? _value.isPublicServant
           : isPublicServant // ignore: cast_nullable_to_non_nullable
@@ -1295,16 +1295,16 @@ class __$$PersinalInformationProfessionalStatusSuccessImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$PersinalInformationProfessionalStatusSuccessImpl
-    implements PersinalInformationProfessionalStatusSuccess {
-  const _$PersinalInformationProfessionalStatusSuccessImpl(
+class _$PersonalInformationProfessionalStatusSuccessImpl
+    implements PersonalInformationProfessionalStatusSuccess {
+  const _$PersonalInformationProfessionalStatusSuccessImpl(
       {required this.isPublicServant,
       required this.hasMEI,
       required this.isPartner});
 
-  factory _$PersinalInformationProfessionalStatusSuccessImpl.fromJson(
+  factory _$PersonalInformationProfessionalStatusSuccessImpl.fromJson(
           Map<String, dynamic> json) =>
-      _$$PersinalInformationProfessionalStatusSuccessImplFromJson(json);
+      _$$PersonalInformationProfessionalStatusSuccessImplFromJson(json);
 
   @override
   final bool isPublicServant;
@@ -1315,14 +1315,14 @@ class _$PersinalInformationProfessionalStatusSuccessImpl
 
   @override
   String toString() {
-    return 'PersinalInformationProfessionalStatus(isPublicServant: $isPublicServant, hasMEI: $hasMEI, isPartner: $isPartner)';
+    return 'PersonalInformationProfessionalStatus(isPublicServant: $isPublicServant, hasMEI: $hasMEI, isPartner: $isPartner)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$PersinalInformationProfessionalStatusSuccessImpl &&
+            other is _$PersonalInformationProfessionalStatusSuccessImpl &&
             (identical(other.isPublicServant, isPublicServant) ||
                 other.isPublicServant == isPublicServant) &&
             (identical(other.hasMEI, hasMEI) || other.hasMEI == hasMEI) &&
@@ -1338,32 +1338,32 @@ class _$PersinalInformationProfessionalStatusSuccessImpl
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$PersinalInformationProfessionalStatusSuccessImplCopyWith<
-          _$PersinalInformationProfessionalStatusSuccessImpl>
+  _$$PersonalInformationProfessionalStatusSuccessImplCopyWith<
+          _$PersonalInformationProfessionalStatusSuccessImpl>
       get copyWith =>
-          __$$PersinalInformationProfessionalStatusSuccessImplCopyWithImpl<
-                  _$PersinalInformationProfessionalStatusSuccessImpl>(
+          __$$PersonalInformationProfessionalStatusSuccessImplCopyWithImpl<
+                  _$PersonalInformationProfessionalStatusSuccessImpl>(
               this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$PersinalInformationProfessionalStatusSuccessImplToJson(
+    return _$$PersonalInformationProfessionalStatusSuccessImplToJson(
       this,
     );
   }
 }
 
-abstract class PersinalInformationProfessionalStatusSuccess
-    implements PersinalInformationProfessionalStatus {
-  const factory PersinalInformationProfessionalStatusSuccess(
+abstract class PersonalInformationProfessionalStatusSuccess
+    implements PersonalInformationProfessionalStatus {
+  const factory PersonalInformationProfessionalStatusSuccess(
           {required final bool isPublicServant,
           required final bool hasMEI,
           required final bool isPartner}) =
-      _$PersinalInformationProfessionalStatusSuccessImpl;
+      _$PersonalInformationProfessionalStatusSuccessImpl;
 
-  factory PersinalInformationProfessionalStatusSuccess.fromJson(
+  factory PersonalInformationProfessionalStatusSuccess.fromJson(
           Map<String, dynamic> json) =
-      _$PersinalInformationProfessionalStatusSuccessImpl.fromJson;
+      _$PersonalInformationProfessionalStatusSuccessImpl.fromJson;
 
   @override
   bool get isPublicServant;
@@ -1373,8 +1373,8 @@ abstract class PersinalInformationProfessionalStatusSuccess
   bool get isPartner;
   @override
   @JsonKey(ignore: true)
-  _$$PersinalInformationProfessionalStatusSuccessImplCopyWith<
-          _$PersinalInformationProfessionalStatusSuccessImpl>
+  _$$PersonalInformationProfessionalStatusSuccessImplCopyWith<
+          _$PersonalInformationProfessionalStatusSuccessImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
 
