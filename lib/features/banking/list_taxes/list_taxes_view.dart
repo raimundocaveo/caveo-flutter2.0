@@ -155,10 +155,6 @@ class ListTaxesView extends StatelessWidget {
   }
   
   Widget _renderTotalPaidText() {
-    if (viewModel.totalTaxesPaidAndPending == 0.toDouble().toMoney()) {
-      return SizedBox();
-    }
-
     if ((viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid) && viewModel.totalTaxesPaidAndPending != 0.toDouble().toMoney()) {
       return RichText(
             text: TextSpan(
@@ -167,6 +163,8 @@ class ListTaxesView extends StatelessWidget {
             ),
           );
     }
+
+    return SizedBox();
   }
 
   Widget _renderPaymentAction() {
