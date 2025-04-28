@@ -34,6 +34,13 @@ mixin _$LegalPerson {
   set enterpriseLegalName(String value) => throw _privateConstructorUsedError;
   bool get hasOtherPartners => throw _privateConstructorUsedError;
   set hasOtherPartners(bool value) => throw _privateConstructorUsedError;
+  bool get hasAcceptedVirtualAddressCaveo => throw _privateConstructorUsedError;
+  set hasAcceptedVirtualAddressCaveo(bool value) =>
+      throw _privateConstructorUsedError;
+  String get iptuFile => throw _privateConstructorUsedError;
+  set iptuFile(String value) => throw _privateConstructorUsedError;
+  String get rentalContractFile => throw _privateConstructorUsedError;
+  set rentalContractFile(String value) => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -52,7 +59,10 @@ abstract class $LegalPersonCopyWith<$Res> {
       EnterpriseAddressType enterpriseAddressType,
       String enterpriseTradingName,
       String enterpriseLegalName,
-      bool hasOtherPartners});
+      bool hasOtherPartners,
+      bool hasAcceptedVirtualAddressCaveo,
+      String iptuFile,
+      String rentalContractFile});
 
   $EnterpriseAddressCopyWith<$Res> get enterpriseOpeningAddress;
 }
@@ -75,6 +85,9 @@ class _$LegalPersonCopyWithImpl<$Res, $Val extends LegalPerson>
     Object? enterpriseTradingName = null,
     Object? enterpriseLegalName = null,
     Object? hasOtherPartners = null,
+    Object? hasAcceptedVirtualAddressCaveo = null,
+    Object? iptuFile = null,
+    Object? rentalContractFile = null,
   }) {
     return _then(_value.copyWith(
       enterpriseOpeningAddress: null == enterpriseOpeningAddress
@@ -97,6 +110,18 @@ class _$LegalPersonCopyWithImpl<$Res, $Val extends LegalPerson>
           ? _value.hasOtherPartners
           : hasOtherPartners // ignore: cast_nullable_to_non_nullable
               as bool,
+      hasAcceptedVirtualAddressCaveo: null == hasAcceptedVirtualAddressCaveo
+          ? _value.hasAcceptedVirtualAddressCaveo
+          : hasAcceptedVirtualAddressCaveo // ignore: cast_nullable_to_non_nullable
+              as bool,
+      iptuFile: null == iptuFile
+          ? _value.iptuFile
+          : iptuFile // ignore: cast_nullable_to_non_nullable
+              as String,
+      rentalContractFile: null == rentalContractFile
+          ? _value.rentalContractFile
+          : rentalContractFile // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 
@@ -123,7 +148,10 @@ abstract class _$$LegalPersonImplCopyWith<$Res>
       EnterpriseAddressType enterpriseAddressType,
       String enterpriseTradingName,
       String enterpriseLegalName,
-      bool hasOtherPartners});
+      bool hasOtherPartners,
+      bool hasAcceptedVirtualAddressCaveo,
+      String iptuFile,
+      String rentalContractFile});
 
   @override
   $EnterpriseAddressCopyWith<$Res> get enterpriseOpeningAddress;
@@ -145,6 +173,9 @@ class __$$LegalPersonImplCopyWithImpl<$Res>
     Object? enterpriseTradingName = null,
     Object? enterpriseLegalName = null,
     Object? hasOtherPartners = null,
+    Object? hasAcceptedVirtualAddressCaveo = null,
+    Object? iptuFile = null,
+    Object? rentalContractFile = null,
   }) {
     return _then(_$LegalPersonImpl(
       enterpriseOpeningAddress: null == enterpriseOpeningAddress
@@ -167,6 +198,18 @@ class __$$LegalPersonImplCopyWithImpl<$Res>
           ? _value.hasOtherPartners
           : hasOtherPartners // ignore: cast_nullable_to_non_nullable
               as bool,
+      hasAcceptedVirtualAddressCaveo: null == hasAcceptedVirtualAddressCaveo
+          ? _value.hasAcceptedVirtualAddressCaveo
+          : hasAcceptedVirtualAddressCaveo // ignore: cast_nullable_to_non_nullable
+              as bool,
+      iptuFile: null == iptuFile
+          ? _value.iptuFile
+          : iptuFile // ignore: cast_nullable_to_non_nullable
+              as String,
+      rentalContractFile: null == rentalContractFile
+          ? _value.rentalContractFile
+          : rentalContractFile // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -179,7 +222,10 @@ class _$LegalPersonImpl implements _LegalPerson {
       required this.enterpriseAddressType,
       required this.enterpriseTradingName,
       required this.enterpriseLegalName,
-      required this.hasOtherPartners});
+      required this.hasOtherPartners,
+      required this.hasAcceptedVirtualAddressCaveo,
+      required this.iptuFile,
+      required this.rentalContractFile});
 
   factory _$LegalPersonImpl.fromJson(Map<String, dynamic> json) =>
       _$$LegalPersonImplFromJson(json);
@@ -194,10 +240,16 @@ class _$LegalPersonImpl implements _LegalPerson {
   String enterpriseLegalName;
   @override
   bool hasOtherPartners;
+  @override
+  bool hasAcceptedVirtualAddressCaveo;
+  @override
+  String iptuFile;
+  @override
+  String rentalContractFile;
 
   @override
   String toString() {
-    return 'LegalPerson(enterpriseOpeningAddress: $enterpriseOpeningAddress, enterpriseAddressType: $enterpriseAddressType, enterpriseTradingName: $enterpriseTradingName, enterpriseLegalName: $enterpriseLegalName, hasOtherPartners: $hasOtherPartners)';
+    return 'LegalPerson(enterpriseOpeningAddress: $enterpriseOpeningAddress, enterpriseAddressType: $enterpriseAddressType, enterpriseTradingName: $enterpriseTradingName, enterpriseLegalName: $enterpriseLegalName, hasOtherPartners: $hasOtherPartners, hasAcceptedVirtualAddressCaveo: $hasAcceptedVirtualAddressCaveo, iptuFile: $iptuFile, rentalContractFile: $rentalContractFile)';
   }
 
   @JsonKey(ignore: true)
@@ -220,7 +272,10 @@ abstract class _LegalPerson implements LegalPerson {
       required EnterpriseAddressType enterpriseAddressType,
       required String enterpriseTradingName,
       required String enterpriseLegalName,
-      required bool hasOtherPartners}) = _$LegalPersonImpl;
+      required bool hasOtherPartners,
+      required bool hasAcceptedVirtualAddressCaveo,
+      required String iptuFile,
+      required String rentalContractFile}) = _$LegalPersonImpl;
 
   factory _LegalPerson.fromJson(Map<String, dynamic> json) =
       _$LegalPersonImpl.fromJson;
@@ -240,6 +295,15 @@ abstract class _LegalPerson implements LegalPerson {
   @override
   bool get hasOtherPartners;
   set hasOtherPartners(bool value);
+  @override
+  bool get hasAcceptedVirtualAddressCaveo;
+  set hasAcceptedVirtualAddressCaveo(bool value);
+  @override
+  String get iptuFile;
+  set iptuFile(String value);
+  @override
+  String get rentalContractFile;
+  set rentalContractFile(String value);
   @override
   @JsonKey(ignore: true)
   _$$LegalPersonImplCopyWith<_$LegalPersonImpl> get copyWith =>

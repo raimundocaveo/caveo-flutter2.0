@@ -16,6 +16,9 @@ class LegalPerson with _$LegalPerson {
     required String enterpriseTradingName,
     required String enterpriseLegalName,
     required bool hasOtherPartners,
+    required bool hasAcceptedVirtualAddressCaveo,
+    required String iptuFile,
+    required String rentalContractFile,
   }) = _LegalPerson;
 
   factory LegalPerson.fromJson(Map<String, dynamic> json) =>

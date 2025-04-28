@@ -24,6 +24,8 @@ class SelectPhysicalAddressScreenVerification extends StatefulWidget {
 
 class _SelectPhysicalAddressScreenVerificationState
     extends State<SelectPhysicalAddressScreenVerification> {
+  late final viewModel = context.read<LegalResumeViewModel>();
+
   String addressType = 'Comercial';
   String addressOwnership = 'Próprio';
   final ScrollController _scrollController = ScrollController();
@@ -82,6 +84,10 @@ class _SelectPhysicalAddressScreenVerificationState
         iptuFileName = result.files.single.name;
         isIptuSelected = true;
       });
+
+      if (iptuFile != null) {
+        viewModel.updateIptuFile(iptuFile!);
+      }
     } on Exception catch (e) {
       _showErrorDialog(
         'Não foi possível selecionar o documento. Tente novamente. $e',
@@ -105,6 +111,10 @@ class _SelectPhysicalAddressScreenVerificationState
         rentalContractFileName = result.files.single.name;
         isRentalContractSelected = true;
       });
+
+      if (rentalContractFile != null) {
+        viewModel.updateRentalContractFile(rentalContractFile!);
+      }
     } on Exception catch (e) {
       _showErrorDialog(
         'Não foi possível selecionar o documento. Tente novamente. $e',
@@ -229,22 +239,21 @@ class _SelectPhysicalAddressScreenVerificationState
                         },
                       ),
                     ),
-                    if (isResidentialAvailable)
-                      SizedBox(width: Tokens.spacing.s16),
-                    if (isResidentialAvailable)
-                      Expanded(
-                        child: CheckboxWidget(
-                          text: 'Residencial',
-                          isChecked: addressType == 'Residencial',
-                          onChanged: (value) {
-                            if (value ?? false) {
-                              setState(() {
-                                addressType = 'Residencial';
-                              });
-                            }
-                          },
-                        ),
+                    SizedBox(width: Tokens.spacing.s16),
+                    Expanded(
+                      child: CheckboxWidget(
+                        text: 'Residencial',
+                        isChecked: addressType == 'Residencial',
+                        onChanged: (value) {
+                          if (value ?? false) {
+                            setState(() {
+                              addressType = 'Residencial';
+                            });
+                          }
+                        },
+                        disabled: !isResidentialAvailable,
                       ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 24),

@@ -80,12 +80,25 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
               EnterpriseAddressType.physical;
 
           // if the virtual address is selected and the address type is virtual, we pop the screen
-          if (_virtualAddressSelected && isVirtualAddress) {
+          if (_virtualAddressSelected &&
+              isVirtualAddress &&
+              _viewModel.legalPerson.hasAcceptedVirtualAddressCaveo) {
             return Navigator.popUntil(
               context,
               (route) =>
                   route.settings.name ==
                   '/onboarding/legal_person/legal_resume',
+            );
+          }
+
+          // if the virtual address is selected and has not accepted the virtual address, we push the screen to confirm the virtual address
+          if (_virtualAddressSelected &&
+              isVirtualAddress &&
+              !_viewModel.legalPerson.hasAcceptedVirtualAddressCaveo) {
+            Navigator.of(context).push(
+              context.createPageUpTransition(
+                const SelectVirtualAddressConfirmationScreen(),
+              ),
             );
           }
 
@@ -108,7 +121,6 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
             );
           }
 
-          // if the virtual address is selected and the address type is physical, we push the screen to confirm the virtual address
           if (_virtualAddressSelected) {
             Navigator.of(context).push(
               context.createPageUpTransition(

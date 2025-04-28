@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../../../support/extensions/files_extension.dart';
 import '../../../data/models/get_opening_cities_response.dart';
 import '../../../data/repositories/onboarding_repository.dart';
 import '../../domain/models/legal_person.dart';
@@ -59,7 +62,7 @@ class LegalResumeViewModel extends ChangeNotifier {
     );
 
     updateEnterpriseAddressType(
-      EnterpriseAddressType.physical,
+      EnterpriseAddressType.virtualCaveo,
     );
 
     notifyListeners();
@@ -124,6 +127,21 @@ class LegalResumeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateIptuFile(File iptuFile) {
+    _legalPerson = _legalPerson.copyWith(
+      iptuFile: iptuFile.fileToBase64,
+    );
+    notifyListeners();
+  }
+
+  void updateRentalContractFile(File rentalContractFile) {
+    _legalPerson = _legalPerson.copyWith(
+      rentalContractFile: rentalContractFile.fileToBase64,
+    );
+
+    notifyListeners();
+  }
+
   AsyncResult<Unit> _saveCommand() async {
     debugPrint(
       'Address: ${_legalPerson.enterpriseOpeningAddress.city}, ${_legalPerson.enterpriseOpeningAddress.state}',
@@ -151,6 +169,13 @@ class LegalResumeViewModel extends ChangeNotifier {
 
   void updateEnterpriseLegalName(String legalName) {
     _legalPerson = _legalPerson.copyWith(enterpriseLegalName: legalName);
+    notifyListeners();
+  }
+
+  void updateHasAcceptedVirtualAddressCaveo(
+      bool hasAcceptedVirtualAddressCaveo) {
+    _legalPerson = _legalPerson.copyWith(
+        hasAcceptedVirtualAddressCaveo: hasAcceptedVirtualAddressCaveo);
     notifyListeners();
   }
 

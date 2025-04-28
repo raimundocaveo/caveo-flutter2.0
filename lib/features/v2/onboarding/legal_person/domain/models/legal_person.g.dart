@@ -15,6 +15,10 @@ _$LegalPersonImpl _$$LegalPersonImplFromJson(Map<String, dynamic> json) =>
       enterpriseTradingName: json['enterpriseTradingName'] as String,
       enterpriseLegalName: json['enterpriseLegalName'] as String,
       hasOtherPartners: json['hasOtherPartners'] as bool,
+      hasAcceptedVirtualAddressCaveo:
+          json['hasAcceptedVirtualAddressCaveo'] as bool,
+      iptuFile: json['iptuFile'] as String,
+      rentalContractFile: json['rentalContractFile'] as String,
     );
 
 Map<String, dynamic> _$$LegalPersonImplToJson(_$LegalPersonImpl instance) =>
@@ -25,6 +29,9 @@ Map<String, dynamic> _$$LegalPersonImplToJson(_$LegalPersonImpl instance) =>
       'enterpriseTradingName': instance.enterpriseTradingName,
       'enterpriseLegalName': instance.enterpriseLegalName,
       'hasOtherPartners': instance.hasOtherPartners,
+      'hasAcceptedVirtualAddressCaveo': instance.hasAcceptedVirtualAddressCaveo,
+      'iptuFile': instance.iptuFile,
+      'rentalContractFile': instance.rentalContractFile,
     };
 
 const _$EnterpriseAddressTypeEnumMap = {

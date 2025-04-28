@@ -177,6 +177,8 @@ class _SelectVirtualAddressConfirmationScreenState
               setState(() {
                 hasSelectedTerms = value ?? false;
               });
+
+              viewModel.updateHasAcceptedVirtualAddressCaveo(value ?? false);
             },
           ),
         ],
