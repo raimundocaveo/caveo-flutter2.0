@@ -148,8 +148,8 @@ class ListTaxesView extends StatelessWidget {
     }
     return RichText(
       text: TextSpan(
-        text: 'Este valor não inclui juros e taxas dos tributos vencidos',
-        style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+        text: '* Este valor não inclui juros e taxas dos tributos vencidos',
+        style: AppFonts.golosTextRegular(10, AppColors.baseGrey),
       ),
     );
   }
@@ -167,27 +167,6 @@ class ListTaxesView extends StatelessWidget {
             ),
           );
     }
-
-    return RichText(
-            text: TextSpan(
-              text: 'Você já pagou ',
-              style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-              children: [
-                TextSpan(
-                  text: viewModel.totalTaxesPaid,
-                  style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
-                ),
-                TextSpan(
-                  text: ' de ',
-                  style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-                ),
-                TextSpan(
-                  text: viewModel.totalTaxesPaidAndPending,
-                  style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
-                ),
-              ],
-            ),
-          );
   }
 
   Widget _renderPaymentAction() {
@@ -212,7 +191,7 @@ class ListTaxesView extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 16),
           Align(
             alignment: Alignment.centerLeft,
             child: IntrinsicWidth(
