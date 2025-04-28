@@ -40,29 +40,31 @@ class _EditComplementaryDataLocalScreenState
                 height: Tokens.spacing.s16,
               ),
               ListenableBuilder(
-                listenable: viewModel.citiesCommand,
-                builder: (context, child) {
-                  if (viewModel.citiesCommand.isRunning) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
+                  listenable: viewModel.citiesCommand,
+                  builder: (context, child) {
+                    if (viewModel.citiesCommand.isRunning) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
 
-                  return Column(
-                    children: [
-                      ...viewModel.supportedCities.map(
-                        (city) => ValueListenableBuilder(
-                          valueListenable: viewModel.selectedCity,
-                          builder: (context, value, child) {
-                            return CitieItemWidget(
-                              city: city,
-                              isSelected: viewModel.selectedCity.value == city,
-                            );
-                          },
-                        ),
+                    return Column(
+                      children: List.generate(
+                        viewModel.supportedCities.length,
+                        (index) {
+                          final city = viewModel.supportedCities[index];
+                          return ValueListenableBuilder(
+                            valueListenable: viewModel.selectedCity,
+                            builder: (context, value, child) {
+                              return CitieItemWidget(
+                                city: city,
+                                isSelected:
+                                    viewModel.selectedCity.value == city,
+                              );
+                            },
+                          );
+                        },
                       ),
-                    ],
-                  );
-                },
-              ),
+                    );
+                  })
             ],
           ),
         ),

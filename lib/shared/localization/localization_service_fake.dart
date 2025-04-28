@@ -18,7 +18,7 @@ class LocalizationServiceFake implements LocalizationService {
         isSupported: true,
         addressType: [],
       ),
-      LocalizationServiceCitiesOutput(
+      const LocalizationServiceCitiesOutput(
         id: "2",
         name: 'Rio de Janeiro',
         uf: LocalizationServiceStateOutput(
@@ -30,7 +30,7 @@ class LocalizationServiceFake implements LocalizationService {
         isSupported: true,
         addressType: [],
       ),
-      LocalizationServiceCitiesOutput(
+      const LocalizationServiceCitiesOutput(
         id: "3",
         name: 'Belo Horizonte',
         uf: LocalizationServiceStateOutput(
@@ -40,6 +40,30 @@ class LocalizationServiceFake implements LocalizationService {
           isSupported: false,
         ),
         isSupported: false,
+        addressType: [],
+      ),
+      const LocalizationServiceCitiesOutput(
+        id: "4",
+        name: 'Salvador',
+        uf: LocalizationServiceStateOutput(
+          id: "4",
+          name: 'Bahia',
+          acronym: 'BA',
+          isSupported: true,
+        ),
+        isSupported: true,
+        addressType: [],
+      ),
+      const LocalizationServiceCitiesOutput(
+        id: "5",
+        name: 'Curitiba',
+        uf: LocalizationServiceStateOutput(
+          id: "5",
+          name: 'Paraná',
+          acronym: 'PR',
+          isSupported: true,
+        ),
+        isSupported: true,
         addressType: [],
       ),
     ];
