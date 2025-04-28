@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
@@ -38,7 +39,8 @@ class PersonResumeProviders {
       ChangeNotifierProvider<PersonalResumeViewModel>(
         create: (context) => PersonalResumeViewModel(
           onboardingRepository: context.read<OnboardingRepository>(),
-          personalResumeModel: context.read<PersonalResumeModel>(),
+          personalResumeModelNotifier:
+              ValueNotifier(context.read<PersonalResumeModel>()),
           validator: context.read<PersonalResumeValidator>(),
         ),
       ),

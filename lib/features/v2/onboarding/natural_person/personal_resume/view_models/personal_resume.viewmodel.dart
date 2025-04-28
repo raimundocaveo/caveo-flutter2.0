@@ -10,7 +10,17 @@ import '../domain/validators/personal_resume_validator.dart';
 class PersonalResumeViewModel extends ChangeNotifier {
   late final resumeCommand = Command0(_resume);
   late final citiesCommand = Command0(_getCities);
-  PersonalResumeModel personalResumeModel;
+  late final saveResumeCommand = Command0(_saveResume);
+
+  final ValueNotifier<PersonalResumeModel> personalResumeModelNotifier;
+
+  PersonalResumeModel get personalResumeModel =>
+      personalResumeModelNotifier.value;
+
+  set personalResumeModel(PersonalResumeModel value) {
+    personalResumeModelNotifier.value = value;
+  }
+
   final PersonalResumeValidator validator;
   final hasRead = ValueNotifier<bool>(false);
 
@@ -23,7 +33,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
 
   PersonalResumeViewModel({
     required this.onboardingRepository,
-    required this.personalResumeModel,
+    required this.personalResumeModelNotifier,
     required this.validator,
   });
 
@@ -171,6 +181,26 @@ class PersonalResumeViewModel extends ChangeNotifier {
       personalResumeModel.personalInformationProfessionalStatus.isPartner
           ? 'Sou sócio em outra(s) empresa(s)'
           : 'Não sou sócio em outra empresa';
+
+  AsyncResult<Unit> _saveResume() async {
+    final validator = this.validator.validate(personalResumeModel);
+
+    if (!validator.isValid) {
+      return Failure(Exception(validator.exceptions.first.message.toString()));
+    }
+
+    // final response = await onboardingRepository.saveOpeningStepAnswers(
+    //   personalResumeModel,
+    // );
+
+    // if (response.isError()) {
+    //   return Failure(Exception('Erro ao salvar informações da empresa'));
+    // }
+
+    // return const Success(unit);
+
+    return Failure(Exception('Erro ao salvar informações da empresa'));
+  }
 
   AsyncResult<Unit> _getCities() async {
     final response = await onboardingRepository.getSupportedCities();

@@ -28,6 +28,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
     super.initState();
     viewModel = Provider.of<PersonalResumeViewModel>(context, listen: false);
     viewModel.resumeCommand.addListener(_listenable);
+    viewModel.saveResumeCommand.addListener(_listenableSaveResume);
     viewModel.resumeCommand.execute();
   }
 
@@ -43,10 +44,25 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
     }
   }
 
+  void _listenableSaveResume() {
+    if (viewModel.saveResumeCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Erro ao salvar os dados',
+        iconPath: Constants.icRedClosePath,
+        message: 'Tente novamente mais tarde',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+      );
+    }
+  }
+
   @override
   void dispose() {
     super.dispose();
     viewModel.resumeCommand.removeListener(_listenable);
+    viewModel.saveResumeCommand.removeListener(_listenableSaveResume);
+    viewModel.hasRead.dispose();
+    viewModel.selectedCity.dispose();
   }
 
   @override
@@ -144,27 +160,30 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
             listenable: Listenable.merge([
               viewModel.resumeCommand,
               viewModel.hasRead,
+              viewModel.personalResumeModelNotifier
             ]),
             builder: (context, child) {
               return ButtonWidget(
                 text: 'Continuar',
-                isDisabled: viewModel.resumeCommand.isRunning ||
-                    !viewModel.hasRead.value,
+                isDisabled: _handleValidateForm(viewModel),
                 isLoading: viewModel.resumeCommand.isRunning,
                 variant: ButtonVariant.success,
-                onPressed: () {
-                  final validator = viewModel.validator
-                      .validate(viewModel.personalResumeModel);
-
-                  if (!validator.isValid) {
-                    debugPrint('Erro de validação: ${validator.exceptions}');
-                  }
-                },
+                onPressed: () => viewModel.saveResumeCommand.execute(),
               );
             },
           ),
         ),
       ),
     );
+  }
+
+  bool _handleValidateForm(PersonalResumeViewModel viewModel) {
+    final isLoading = viewModel.resumeCommand.isRunning;
+    final isValid = viewModel.validator
+        .validate(viewModel.personalResumeModelNotifier.value)
+        .isValid;
+    final hasRead = viewModel.hasRead.value;
+
+    return isLoading || !isValid || !hasRead;
   }
 }
