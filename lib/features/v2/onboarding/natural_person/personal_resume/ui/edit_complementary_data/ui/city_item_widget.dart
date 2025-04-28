@@ -21,6 +21,13 @@ class CitieItemWidget extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       selected: isSelected,
       selectedColor: Tokens.colors.brand.s700,
+      trailing: isSelected
+          ? Icon(
+              color: Tokens.colors.brand.s700,
+              Icons.check,
+              size: 16,
+            )
+          : const SizedBox.shrink(),
       title: Text(
         '${city.name}, ${city.acronym}',
         style: Tokens.typography.paragraph01Medium.copyWith(
