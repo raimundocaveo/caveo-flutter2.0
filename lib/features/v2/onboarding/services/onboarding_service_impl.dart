@@ -6,6 +6,7 @@ import '../../../../support/extensions/async_result_exception.dart';
 import '../data/models/get_opening_cities_response.dart';
 import '../data/models/get_opening_step_answers_response.dart';
 import '../data/models/get_opening_steps_response.dart';
+import '../data/models/onboarding_enums.dart';
 import 'onboarding_service.dart';
 
 class OnboardingServiceImpl implements OnboardingService {
@@ -19,7 +20,7 @@ class OnboardingServiceImpl implements OnboardingService {
   AsyncResult<GetOpeningStepsResponse> getCurrentOpeningStep() async {
     try {
       final result = await _httpClient.get(
-        '/onboarding/current-opening-step',
+        '/onboarding/opening/step',
       );
 
       final response = result.getOrNull();

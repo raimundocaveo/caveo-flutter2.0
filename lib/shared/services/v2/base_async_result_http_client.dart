@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../support/extensions/async_result_exception.dart';
+import '../../../support/utils/session_manager.dart';
 import 'async_result_client.dart';
 
 base class BaseAsyncResultDioClient implements AsyncResultClient {
@@ -15,6 +16,18 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       requestHeader: false,
       responseHeader: false,
     ));
+
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) async {
+          final token = SessionManager.instance.user?.token;
+          if (token == null) return handler.next(options);
+
+          options.headers['Authorization'] = 'Bearer $token';
+          return handler.next(options);
+        },
+      ),
+    );
   }
 
   @override

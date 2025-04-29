@@ -17,6 +17,7 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$OnboardingModel {
   OpeningStep get currentStep => throw _privateConstructorUsedError;
+  OpeningQuestion get currentAnswer => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $OnboardingModelCopyWith<OnboardingModel> get copyWith =>
@@ -29,7 +30,7 @@ abstract class $OnboardingModelCopyWith<$Res> {
           OnboardingModel value, $Res Function(OnboardingModel) then) =
       _$OnboardingModelCopyWithImpl<$Res, OnboardingModel>;
   @useResult
-  $Res call({OpeningStep currentStep});
+  $Res call({OpeningStep currentStep, OpeningQuestion currentAnswer});
 }
 
 /// @nodoc
@@ -46,12 +47,17 @@ class _$OnboardingModelCopyWithImpl<$Res, $Val extends OnboardingModel>
   @override
   $Res call({
     Object? currentStep = null,
+    Object? currentAnswer = null,
   }) {
     return _then(_value.copyWith(
       currentStep: null == currentStep
           ? _value.currentStep
           : currentStep // ignore: cast_nullable_to_non_nullable
               as OpeningStep,
+      currentAnswer: null == currentAnswer
+          ? _value.currentAnswer
+          : currentAnswer // ignore: cast_nullable_to_non_nullable
+              as OpeningQuestion,
     ) as $Val);
   }
 }
@@ -64,7 +70,7 @@ abstract class _$$OnboardingModelImplCopyWith<$Res>
       __$$OnboardingModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({OpeningStep currentStep});
+  $Res call({OpeningStep currentStep, OpeningQuestion currentAnswer});
 }
 
 /// @nodoc
@@ -79,12 +85,17 @@ class __$$OnboardingModelImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? currentStep = null,
+    Object? currentAnswer = null,
   }) {
     return _then(_$OnboardingModelImpl(
       currentStep: null == currentStep
           ? _value.currentStep
           : currentStep // ignore: cast_nullable_to_non_nullable
               as OpeningStep,
+      currentAnswer: null == currentAnswer
+          ? _value.currentAnswer
+          : currentAnswer // ignore: cast_nullable_to_non_nullable
+              as OpeningQuestion,
     ));
   }
 }
@@ -92,14 +103,17 @@ class __$$OnboardingModelImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$OnboardingModelImpl implements _OnboardingModel {
-  const _$OnboardingModelImpl({required this.currentStep});
+  const _$OnboardingModelImpl(
+      {required this.currentStep, required this.currentAnswer});
 
   @override
   final OpeningStep currentStep;
+  @override
+  final OpeningQuestion currentAnswer;
 
   @override
   String toString() {
-    return 'OnboardingModel(currentStep: $currentStep)';
+    return 'OnboardingModel(currentStep: $currentStep, currentAnswer: $currentAnswer)';
   }
 
   @override
@@ -108,11 +122,13 @@ class _$OnboardingModelImpl implements _OnboardingModel {
         (other.runtimeType == runtimeType &&
             other is _$OnboardingModelImpl &&
             (identical(other.currentStep, currentStep) ||
-                other.currentStep == currentStep));
+                other.currentStep == currentStep) &&
+            (identical(other.currentAnswer, currentAnswer) ||
+                other.currentAnswer == currentAnswer));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, currentStep);
+  int get hashCode => Object.hash(runtimeType, currentStep, currentAnswer);
 
   @JsonKey(ignore: true)
   @override
@@ -123,11 +139,14 @@ class _$OnboardingModelImpl implements _OnboardingModel {
 }
 
 abstract class _OnboardingModel implements OnboardingModel {
-  const factory _OnboardingModel({required final OpeningStep currentStep}) =
-      _$OnboardingModelImpl;
+  const factory _OnboardingModel(
+      {required final OpeningStep currentStep,
+      required final OpeningQuestion currentAnswer}) = _$OnboardingModelImpl;
 
   @override
   OpeningStep get currentStep;
+  @override
+  OpeningQuestion get currentAnswer;
   @override
   @JsonKey(ignore: true)
   _$$OnboardingModelImplCopyWith<_$OnboardingModelImpl> get copyWith =>

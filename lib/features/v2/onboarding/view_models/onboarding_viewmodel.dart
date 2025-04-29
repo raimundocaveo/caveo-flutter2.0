@@ -5,6 +5,8 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../models/user_session.dart';
 import '../../../../support/utils/session_manager.dart';
+import '../../../scheduling/di/scheduling_factory.dart';
+import '../data/models/onboarding_enums.dart';
 import '../data/models/onboarding_model.dart';
 import '../data/repositories/onboarding_repository.dart';
 
@@ -41,9 +43,11 @@ class OnboardingViewModel extends ChangeNotifier {
       final response = await onboardingRepository.getCurrentOpeningStep();
 
       final currentStep = response.getOrThrow().step;
+      final currentAnswer = response.getOrThrow().currentQuestion;
 
       onboardingModel = onboardingModel.copyWith(
         currentStep: currentStep,
+        currentAnswer: currentAnswer,
       );
 
       notifyListeners();
@@ -56,9 +60,34 @@ class OnboardingViewModel extends ChangeNotifier {
     }
   }
 
-  AsyncResult<Unit> _handleSendDocuments() async {
+  final stepToScreenMap = {
+    OpeningStep.userDocumentsCollecting: '/onboarding/personal_document',
+    OpeningStep.companyDocumentsCollecting:
+        '/onboarding/legal_person/legal_resume',
+    OpeningStep.digitalCertificateNaturalPerson:
+        SchedulingFactory.schedulingHomeRoute,
+    OpeningStep.digitalCertificateNaturalIssued:
+        SchedulingFactory.schedulingDoneRoute
+  };
+
+  AsyncResult<String> _handleSendDocuments() async {
     try {
-      return const Success(unit);
+      final screen = stepToScreenMap[onboardingModel.currentStep];
+
+      if (screen == null) {
+        return Failure(Exception('Invalid onboarding step'));
+      }
+
+      if (onboardingModel.currentAnswer == OpeningQuestion.faceRecognition) {
+        return const Success('/onboarding/personal_document/face_recognition');
+      }
+
+      if (onboardingModel.currentAnswer ==
+          OpeningQuestion.personalIdentification) {
+        return const Success('/onboarding/personal_document/resume');
+      }
+
+      return Success(screen);
     } on DioException catch (e) {
       return Failure(e);
     } on Exception catch (e) {

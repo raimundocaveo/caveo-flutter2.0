@@ -11,7 +11,7 @@ import '../data/repositories/onboarding_repository_impl.dart';
 import '../legal_person/providers/legal_person_providers.dart';
 import '../natural_person/providers/natural_person_providers.dart';
 import '../services/onboarding_service.dart';
-import '../services/onboarding_service_fake_impl.dart';
+import '../services/onboarding_service_impl.dart';
 import '../view_models/help_button_viewmodel.dart';
 import '../view_models/onboarding_viewmodel.dart';
 
@@ -28,7 +28,9 @@ class OnboardingProviders {
         create: (context) => LocalizationServiceFake(),
       ),
       Provider<OnboardingService>(
-        create: (context) => OnboardingServiceFakeImpl(),
+        create: (context) => OnboardingServiceImpl(
+          httpClient: AsyncHttpClient(type: HttpClientType.painelAdmin),
+        ),
       ),
       Provider<OnboardingRepository>(
         create: (context) => OnboardingRepositoryImpl(
@@ -39,6 +41,7 @@ class OnboardingProviders {
       Provider<OnboardingModel>(
         create: (context) => const OnboardingModel(
           currentStep: OpeningStep.companyDocumentsCollecting,
+          currentAnswer: OpeningQuestion.personalIdentification,
         ),
       ),
       ChangeNotifierProvider<OnboardingViewModel>(
@@ -48,7 +51,9 @@ class OnboardingProviders {
         ),
       ),
       Provider<OnboardingService>(
-        create: (context) => OnboardingServiceFakeImpl(),
+        create: (context) => OnboardingServiceImpl(
+          httpClient: AsyncHttpClient(type: HttpClientType.painelAdmin),
+        ),
       ),
       ...NaturalPersonProviders().execute(),
       ...LegalPersonProviders().execute(),

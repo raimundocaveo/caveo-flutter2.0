@@ -33,6 +33,6 @@ const _$OpeningStepEnumMap = {
 const _$OpeningQuestionEnumMap = {
   OpeningQuestion.personalIdentification: 'personalIdentification',
   OpeningQuestion.faceRecognition: 'faceRecognition',
-  OpeningQuestion.personalInfo: 'personalInfo',
-  OpeningQuestion.enterpriseInfo: 'enterpriseInfo',
+  OpeningQuestion.personalInformation: 'personalInformation',
+  OpeningQuestion.enterpriseInformation: 'enterpriseInformation',
 };
