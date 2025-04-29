@@ -35,7 +35,7 @@ class _DocumentValidatedSuccessScreenState
     return PopScope(
       canPop: false,
       onPopInvoked: (_) {
-        Navigator.pushNamed(
+        Navigator.popAndPushNamed(
           context,
           '/onboarding/personal_document',
         );
@@ -46,7 +46,7 @@ class _DocumentValidatedSuccessScreenState
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              Navigator.pushNamed(
+              Navigator.popAndPushNamed(
                 context,
                 '/onboarding/personal_document',
               );

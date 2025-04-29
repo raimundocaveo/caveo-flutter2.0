@@ -5,7 +5,7 @@ import 'input_info_card_row_widget.dart';
 
 class InputInfoRow {
   final String label;
-  final String value;
+  final String? value;
   final String? subText;
   final String? tag;
   final VoidCallback onTap;

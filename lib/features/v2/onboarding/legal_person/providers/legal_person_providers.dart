@@ -1,6 +1,6 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
-
+import '../../../../../shared/localization/localization_service.dart';
 import '../../data/repositories/onboarding_repository.dart';
 import '../../data/repositories/onboarding_repository_impl.dart';
 import '../../services/onboarding_service.dart';
@@ -17,6 +17,7 @@ class LegalPersonProviders {
       Provider<OnboardingRepository>(
         create: (context) => OnboardingRepositoryImpl(
           onboardingService: context.read<OnboardingService>(),
+          localizationService: context.read<LocalizationService>(),
         ),
       ),
       Provider<LegalPerson>(

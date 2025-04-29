@@ -1,0 +1,287 @@
+import 'package:flutter/material.dart';
+import 'package:result_command/result_command.dart';
+import 'package:result_dart/result_dart.dart';
+
+import '../../../data/repositories/onboarding_repository.dart';
+import '../domain/entities/cities_model.dart';
+import '../domain/entities/personal_resume_model.dart';
+import '../domain/validators/personal_resume_validator.dart';
+
+class PersonalResumeViewModel extends ChangeNotifier {
+  late final resumeCommand = Command0(_resume);
+  late final citiesCommand = Command0(_getCities);
+  late final saveResumeCommand = Command0(_saveResume);
+
+  final ValueNotifier<PersonalResumeModel> personalResumeModelNotifier;
+
+  PersonalResumeModel get personalResumeModel =>
+      personalResumeModelNotifier.value;
+
+  set personalResumeModel(PersonalResumeModel value) {
+    personalResumeModelNotifier.value = value;
+  }
+
+  final PersonalResumeValidator validator;
+  final hasRead = ValueNotifier<bool>(false);
+
+  List<City> supportedCities = [];
+
+  final ValueNotifier<City?> _selectedCity = ValueNotifier<City?>(null);
+  ValueNotifier<City?> get selectedCity => _selectedCity;
+
+  final OnboardingRepository onboardingRepository;
+
+  PersonalResumeViewModel({
+    required this.onboardingRepository,
+    required this.personalResumeModelNotifier,
+    required this.validator,
+  });
+
+  void updateRg(String rg) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelDocuments:
+          personalResumeModel.personalResumeModelDocuments.copyWith(rg: rg),
+    );
+    notifyListeners();
+  }
+
+  void updateSelectedCity(City? city) {
+    _selectedCity.value = city;
+
+    notifyListeners();
+  }
+
+  void updateLocalBirth(String city, String state) {
+    personalResumeModel = personalResumeModel.copyWith(
+        personalResumeModelComplementaryData:
+            personalResumeModel.personalResumeModelComplementaryData.copyWith(
+      address: personalResumeModel.personalResumeModelComplementaryData.address
+          ?.copyWith(
+        city: city,
+        state: state,
+      ),
+    ));
+    notifyListeners();
+  }
+
+  void updateBirthDate(String birthDate) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelComplementaryData: personalResumeModel
+          .personalResumeModelComplementaryData
+          .copyWith(birthOfDate: birthDate),
+    );
+    notifyListeners();
+  }
+
+  void updateMotherName(String motherName) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelComplementaryData: personalResumeModel
+          .personalResumeModelComplementaryData
+          .copyWith(montherName: motherName),
+    );
+    notifyListeners();
+  }
+
+  void updateMaritalStatus(MaritalStatus maritalStatus) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelComplementaryData: personalResumeModel
+          .personalResumeModelComplementaryData
+          .copyWith(maritalStatus: maritalStatus),
+    );
+
+    if (maritalStatus != MaritalStatus.married) {
+      updateMarriedStatus(null);
+    }
+
+    notifyListeners();
+  }
+
+  void updateMarriedStatus(MarriedStatusType? married) {
+    personalResumeModel = personalResumeModel.copyWith(
+        personalResumeModelComplementaryData: personalResumeModel
+            .personalResumeModelComplementaryData
+            .copyWith(marriedStatus: married));
+
+    notifyListeners();
+  }
+
+  void updateIsPartner(bool isPartner) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalInformationProfessionalStatus: personalResumeModel
+          .personalInformationProfessionalStatus
+          .copyWith(isPartner: isPartner),
+    );
+    notifyListeners();
+  }
+
+  void updateIsPublicServant(bool isPublicServant) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalInformationProfessionalStatus: personalResumeModel
+          .personalInformationProfessionalStatus
+          .copyWith(isPublicServant: isPublicServant),
+    );
+    notifyListeners();
+  }
+
+  void updateHasMEI(bool hasMEI) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalInformationProfessionalStatus: personalResumeModel
+          .personalInformationProfessionalStatus
+          .copyWith(hasMEI: hasMEI),
+    );
+    notifyListeners();
+  }
+
+  void updateSocialNumber(String cpf) {
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelDocuments:
+          personalResumeModel.personalResumeModelDocuments.copyWith(cpf: cpf),
+    );
+    notifyListeners();
+  }
+
+  String? get rg => personalResumeModel.personalResumeModelDocuments.rg;
+
+  String? get cpf => personalResumeModel.personalResumeModelDocuments.cpf;
+
+  String? get birthDate =>
+      personalResumeModel.personalResumeModelComplementaryData.birthOfDate;
+
+  MaritalStatus get maritalStatus =>
+      personalResumeModel.personalResumeModelComplementaryData.maritalStatus ??
+      MaritalStatus.single;
+
+  MarriedStatusType get marriedStatus =>
+      personalResumeModel.personalResumeModelComplementaryData.marriedStatus ??
+      MarriedStatusType.partialCommunityOfProperty;
+
+  String? get motherName =>
+      personalResumeModel.personalResumeModelComplementaryData.montherName;
+
+  String? get _city =>
+      personalResumeModel.personalResumeModelComplementaryData.address?.city;
+
+  String? get _state =>
+      personalResumeModel.personalResumeModelComplementaryData.address?.state;
+
+  String? get birthLocal =>
+      _city == null || _state == null ? null : '$_city ($_state)';
+
+  String get publicServant =>
+      personalResumeModel.personalInformationProfessionalStatus.isPublicServant
+          ? 'Sou servidor público concursado'
+          : 'Não sou servidor público concursado';
+
+  String get hasMEI =>
+      personalResumeModel.personalInformationProfessionalStatus.hasMEI
+          ? 'Possuo MEI ativo'
+          : 'Não possuo MEI ativo';
+
+  String get isPartner =>
+      personalResumeModel.personalInformationProfessionalStatus.isPartner
+          ? 'Sou sócio em outra(s) empresa(s)'
+          : 'Não sou sócio em outra empresa';
+
+  AsyncResult<Unit> _saveResume() async {
+    final validator = this.validator.validate(personalResumeModel);
+
+    if (!validator.isValid) {
+      return Failure(Exception(validator.exceptions.first.message.toString()));
+    }
+
+    // final response = await onboardingRepository.saveOpeningStepAnswers(
+    //   personalResumeModel,
+    // );
+
+    // if (response.isError()) {
+    //   return Failure(Exception('Erro ao salvar informações da empresa'));
+    // }
+
+    return const Success(unit);
+
+    // return Failure(Exception('Erro ao salvar informações da empresa'));
+  }
+
+  AsyncResult<Unit> _getCities() async {
+    final response = await onboardingRepository.getSupportedCities();
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar cidades'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar cidades'));
+    }
+
+    supportedCities = data
+        .map(
+          (e) => City(
+            name: e.name,
+            state: e.uf.name,
+            acronym: e.uf.acronym,
+          ),
+        )
+        .toList();
+
+    notifyListeners();
+
+    return const Success(unit);
+  }
+
+  AsyncResult<Unit> _resume() async {
+    await Future.delayed(const Duration(seconds: 2));
+    final response = await onboardingRepository.getOpeningStepAnswers();
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar informações da empresa'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar informações da empresa'));
+    }
+
+    final maritalStatus = MaritalStatus.values.firstWhere(
+      (status) =>
+          status.toString() ==
+          'MaritalStatus.${data.personalInformation.personalInformationComplementaryData.maritalStatus?.toString()}',
+      orElse: () => MaritalStatus.single,
+    );
+
+    personalResumeModel = personalResumeModel.copyWith(
+      personalResumeModelComplementaryData:
+          PersonalResumeModelComplementaryData(
+        birthOfDate: data.personalInformation
+            .personalInformationComplementaryData.birthOfDate,
+        maritalStatus: maritalStatus,
+        montherName: data.personalInformation
+            .personalInformationComplementaryData.montherName,
+        address: PersonalResumeModelAddress(
+          city: data.personalInformation.personalInformationComplementaryData
+              .address?.city,
+          state: data.personalInformation.personalInformationComplementaryData
+              .address?.state,
+        ),
+      ),
+      name: data.personalInformation.name,
+      personalInformationProfessionalStatus:
+          PersonalInformationProfessionalStatus(
+        isPublicServant: data.personalInformation
+            .personalInformationProfessionalStatus.isPublicServant,
+        hasMEI: data
+            .personalInformation.personalInformationProfessionalStatus.hasMEI,
+        isPartner: data.personalInformation
+            .personalInformationProfessionalStatus.isPartner,
+      ),
+      personalResumeModelDocuments: PersonalResumeModelDocuments(
+        rg: data.personalInformation.personalInformationDocuments.rg,
+        cpf: data.personalInformation.personalInformationDocuments.cpf,
+      ),
+    );
+
+    return const Success(unit);
+  }
+}

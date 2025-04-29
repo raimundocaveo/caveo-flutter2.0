@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'text_input.dart';
 
@@ -18,6 +19,9 @@ class UnderlineTextInput extends TextInputWidget {
     ValueChanged<String>? onChanged,
     String? Function(String?)? validator,
     VoidCallback? onTapIcon,
+    VoidCallback? onTap,
+    List<TextInputFormatter>? inputFormatters,
+    bool readonly = false,
   }) : super(
           key: key,
           label: label,
@@ -33,6 +37,9 @@ class UnderlineTextInput extends TextInputWidget {
           onChanged: onChanged,
           validator: validator,
           onTapIcon: onTapIcon,
+          onTap: onTap,
+          readonly: readonly,
+          inputFormatters: inputFormatters,
           contentPadding: const EdgeInsets.symmetric(
             vertical: 16,
           ),

@@ -4,7 +4,7 @@ import '../../tokens.dart';
 
 class InputInfoCardRowWidget extends StatelessWidget {
   final String label;
-  final String value;
+  final String? value;
   final String? subText;
   final String? tag;
   final VoidCallback onTap;
@@ -57,7 +57,7 @@ class InputInfoCardRowWidget extends StatelessWidget {
 
   Widget _buildTextColumn({
     required String label,
-    required String value,
+    required String? value,
     String? subText,
     String? tag,
     required VoidCallback onTap,
@@ -72,8 +72,12 @@ class InputInfoCardRowWidget extends StatelessWidget {
           ),
         ),
         Text(
-          value,
-          style: Tokens.typography.paragraph01Medium,
+          value ?? 'Não informado',
+          style: Tokens.typography.paragraph01Medium.copyWith(
+            color: value != null
+                ? Tokens.colors.neutral.s900
+                : Tokens.colors.neutral.s300,
+          ),
         ),
         if (tag != null)
           Container(

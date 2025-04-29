@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../tokens.dart';
 
@@ -24,35 +25,41 @@ abstract class TextInputWidget extends StatefulWidget {
   final VoidCallback? onTapIcon;
   final EdgeInsetsGeometry? prefixIconPadding;
   final EdgeInsetsGeometry? suffixIconPadding;
+  final VoidCallback? onTap;
+  List<TextInputFormatter>? inputFormatters;
+  final bool readonly;
 
   /// Returns the default border shape for this variant.
   @protected
   InputBorder getDefaultBorder();
 
-  const TextInputWidget({
-    Key? key,
-    this.label,
-    this.helperText,
-    this.leftIcon,
-    this.rightIcon,
-    this.disabled = false,
-    this.error = false,
-    this.errorText,
-    this.controller,
-    this.onChanged,
-    this.validator,
-    this.hintText,
-    this.border,
-    this.loading = false,
-    this.enabledBorder,
-    this.focusedBorder,
-    this.errorBorder,
-    this.focusedErrorBorder,
-    this.contentPadding,
-    this.onTapIcon,
-    this.prefixIconPadding,
-    this.suffixIconPadding,
-  }) : super(key: key);
+  TextInputWidget(
+      {Key? key,
+      this.label,
+      this.helperText,
+      this.leftIcon,
+      this.rightIcon,
+      this.disabled = false,
+      this.error = false,
+      this.errorText,
+      this.controller,
+      this.onChanged,
+      this.validator,
+      this.hintText,
+      this.border,
+      this.loading = false,
+      this.enabledBorder,
+      this.focusedBorder,
+      this.errorBorder,
+      this.focusedErrorBorder,
+      this.contentPadding,
+      this.onTapIcon,
+      this.prefixIconPadding,
+      this.suffixIconPadding,
+      this.onTap,
+      this.inputFormatters = const [],
+      this.readonly = false})
+      : super(key: key);
 
   @override
   State<TextInputWidget> createState() => _TextInputWidgetState();
@@ -146,6 +153,9 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       mainAxisSize: MainAxisSize.min,
       children: [
         TextFormField(
+          readOnly: widget.readonly,
+          inputFormatters: widget.inputFormatters,
+          onTap: widget.onTap,
           controller: _controller,
           focusNode: _focusNode,
           enabled: !widget.disabled,
