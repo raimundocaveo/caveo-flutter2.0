@@ -73,7 +73,8 @@ class _MenuViewControllerState extends State<MenuViewController> {
     };
 
     widget.viewModel.onTapRegistrationSteps = () {
-      EventTrigger.triggerEvent(event: Event.visualizou_progresso_situacao_cadastro);
+      EventTrigger.triggerEvent(
+          event: Event.visualizou_progresso_situacao_cadastro);
 
       Navigator.pushNamed(context, RegistrationStepsViewController.route);
     };
@@ -81,7 +82,8 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onTapCompanyWallet = (document) {
       EventTrigger.triggerEvent(event: Event.visualizou_documentos);
 
-      Navigator.pushNamed(context, WalletViewController.route, arguments: document);
+      Navigator.pushNamed(context, WalletViewController.route,
+          arguments: document);
     };
 
     widget.viewModel.onTapCustomers = () {
@@ -97,7 +99,9 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onTapHelpMe = () {
       EventTrigger.triggerEvent(event: Event.visualizou_ajuda);
       // TODO : Implement UseCase for this next MR
-      Provider.of<AuthService>(context, listen: false).whatsAppNumber().then((link) => LaunchUrl.launchInBrowser(link));
+      Provider.of<AuthService>(context, listen: false)
+          .whatsAppNumber()
+          .then((link) => LaunchUrl.launchInBrowser(link));
     };
 
     widget.viewModel.onTapMyData = () {
@@ -109,13 +113,14 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onTapMyWallet = (enterpriseId) {
       EventTrigger.triggerEvent(event: Event.visualizou_documentos);
 
-      Navigator.pushNamed(context, WalletViewController.route, arguments: enterpriseId);
+      Navigator.pushNamed(context, WalletViewController.route,
+          arguments: enterpriseId);
     };
 
     widget.viewModel.onTapSendDocuments = (user) {
       EventTrigger.triggerEvent(event: Event.visualizou_coleta_documentos);
 
-      Navigator.pushNamed(context, OnboardingFactory.documentSendRoute, arguments: user);
+      Navigator.pushNamed(context, '/onboarding', arguments: user);
     };
 
     widget.viewModel.onTapSign = () {

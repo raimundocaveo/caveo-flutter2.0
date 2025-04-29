@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'onboarding_logout_bottomsheet_widget.dart';
 
 class OnboardingProfileButton extends StatelessWidget {
@@ -16,7 +15,7 @@ class OnboardingProfileButton extends StatelessWidget {
           context: context,
           isScrollControlled: true,
           builder: (_) {
-            return const OnboardingLogoutBottomsheetWidget();
+            return OnboardingLogoutBottomsheetWidget();
           },
         );
       },

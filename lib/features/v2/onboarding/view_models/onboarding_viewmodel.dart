@@ -3,21 +3,38 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../models/user_session.dart';
+import '../../../../support/utils/session_manager.dart';
 import '../data/models/onboarding_model.dart';
 import '../data/repositories/onboarding_repository.dart';
 
 class OnboardingViewModel extends ChangeNotifier {
   final OnboardingRepository onboardingRepository;
+  final SessionManagerProtocol _sessionManager = SessionManager.instance;
 
   OnboardingModel onboardingModel;
 
   late final loadCommand = Command0(_handleLoad);
   late final sendDocumentsCommand = Command0(_handleSendDocuments);
+  late final getUserDataCommand = Command0(_handleUserSession);
+  late final logoutCommand = Command0(logout);
 
   OnboardingViewModel({
     required this.onboardingRepository,
     required this.onboardingModel,
   });
+
+  AsyncResult<Unit> logout() async {
+    try {
+      await _sessionManager.removeSession();
+
+      return const Success(unit);
+    } on Exception {
+      return Failure(Exception('Logout failed'));
+    }
+  }
+
+  UserSession? get user => _sessionManager.user;
 
   AsyncResult<Unit> _handleLoad() async {
     try {
@@ -46,6 +63,20 @@ class OnboardingViewModel extends ChangeNotifier {
       return Failure(e);
     } on Exception catch (e) {
       return Failure(e);
+    }
+  }
+
+  AsyncResult<UserSession> _handleUserSession() async {
+    try {
+      final user = _sessionManager.user;
+
+      if (user == null) {
+        return Failure(Exception('User not found'));
+      }
+
+      return Success(user);
+    } on Exception {
+      return Failure(Exception('User not found'));
     }
   }
 }

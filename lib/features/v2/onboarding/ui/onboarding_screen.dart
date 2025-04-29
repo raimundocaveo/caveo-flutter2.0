@@ -30,7 +30,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     viewModel = Provider.of<OnboardingViewModel>(context, listen: false);
     viewModel.loadCommand.addListener(_listenable);
     viewModel.sendDocumentsCommand.addListener(_listenableSendDocuments);
+    viewModel.getUserDataCommand.addListener(_listenableGetUserData);
+    viewModel.getUserDataCommand.execute();
     viewModel.loadCommand.execute();
+  }
+
+  Future<void> _listenableGetUserData() async {
+    if (viewModel.getUserDataCommand.isFailure) {
+      await viewModel.logout();
+    }
   }
 
   void _listenableSendDocuments() {
@@ -79,18 +87,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final viewModel = context.watch<OnboardingViewModel>();
 
     return Scaffold(
-      appBar: const OnboardingHeaderWidget(
+      appBar: OnboardingHeaderWidget(
         leading: Padding(
-          padding: EdgeInsets.only(left: 16, top: 8, bottom: 8),
+          padding: const EdgeInsets.only(left: 16, top: 8, bottom: 8),
           child: OnboardingProfileButton(),
         ),
-        title: SvgViewer(
+        title: const SvgViewer(
           assetPath: Constants.icCaveoLogoPath,
           color: Color(0xFF65E07C),
           height: 35,
           width: 35,
         ),
-        actions: [
+        actions: const [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: OnboardingHelpButton(),
@@ -115,7 +123,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Olá, Mariana!',
+                        'Olá, ${viewModel.user?.name ?? '-'}',
                         style: AppFonts.golosTextRegular(
                           18,
                           Tokens.colors.neutral.s500,
