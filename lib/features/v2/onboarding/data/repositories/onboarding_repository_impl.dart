@@ -6,6 +6,7 @@ import '../../services/onboarding_service.dart';
 import '../models/get_opening_cities_response.dart';
 import '../models/get_opening_step_answers_response.dart';
 import '../models/get_opening_steps_response.dart';
+import '../models/save_answers_request.dart';
 import 'onboarding_repository.dart';
 
 class OnboardingRepositoryImpl implements OnboardingRepository {
@@ -81,6 +82,23 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
 
     if (data == null) {
       return Failure(Exception('Erro ao buscar cidades'));
+    }
+
+    return Success(data);
+  }
+
+  @override
+  AsyncResult<Unit> saveOpeningStepAnswers(SaveAnswersRequest input) async {
+    final response = await _onboardingService.saveOpeningStepAnswers(input);
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao salvar informações da empresa'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao salvar informações da empresa'));
     }
 
     return Success(data);

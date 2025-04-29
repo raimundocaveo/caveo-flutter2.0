@@ -1,0 +1,1165 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'save_answers_request.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+
+SaveAnswersRequest _$SaveAnswersRequestFromJson(Map<String, dynamic> json) {
+  return _SaveAnswersRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SaveAnswersRequest {
+  @JsonKey(name: 'personal-information')
+  PersonalInformation? get personalInformation =>
+      throw _privateConstructorUsedError;
+  @JsonKey(name: 'enterprise-information')
+  EnterpriseInformation? get enterpriseInformation =>
+      throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $SaveAnswersRequestCopyWith<SaveAnswersRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SaveAnswersRequestCopyWith<$Res> {
+  factory $SaveAnswersRequestCopyWith(
+          SaveAnswersRequest value, $Res Function(SaveAnswersRequest) then) =
+      _$SaveAnswersRequestCopyWithImpl<$Res, SaveAnswersRequest>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'personal-information')
+      PersonalInformation? personalInformation,
+      @JsonKey(name: 'enterprise-information')
+      EnterpriseInformation? enterpriseInformation});
+
+  $PersonalInformationCopyWith<$Res>? get personalInformation;
+  $EnterpriseInformationCopyWith<$Res>? get enterpriseInformation;
+}
+
+/// @nodoc
+class _$SaveAnswersRequestCopyWithImpl<$Res, $Val extends SaveAnswersRequest>
+    implements $SaveAnswersRequestCopyWith<$Res> {
+  _$SaveAnswersRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? personalInformation = freezed,
+    Object? enterpriseInformation = freezed,
+  }) {
+    return _then(_value.copyWith(
+      personalInformation: freezed == personalInformation
+          ? _value.personalInformation
+          : personalInformation // ignore: cast_nullable_to_non_nullable
+              as PersonalInformation?,
+      enterpriseInformation: freezed == enterpriseInformation
+          ? _value.enterpriseInformation
+          : enterpriseInformation // ignore: cast_nullable_to_non_nullable
+              as EnterpriseInformation?,
+    ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $PersonalInformationCopyWith<$Res>? get personalInformation {
+    if (_value.personalInformation == null) {
+      return null;
+    }
+
+    return $PersonalInformationCopyWith<$Res>(_value.personalInformation!,
+        (value) {
+      return _then(_value.copyWith(personalInformation: value) as $Val);
+    });
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $EnterpriseInformationCopyWith<$Res>? get enterpriseInformation {
+    if (_value.enterpriseInformation == null) {
+      return null;
+    }
+
+    return $EnterpriseInformationCopyWith<$Res>(_value.enterpriseInformation!,
+        (value) {
+      return _then(_value.copyWith(enterpriseInformation: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$SaveAnswersRequestImplCopyWith<$Res>
+    implements $SaveAnswersRequestCopyWith<$Res> {
+  factory _$$SaveAnswersRequestImplCopyWith(_$SaveAnswersRequestImpl value,
+          $Res Function(_$SaveAnswersRequestImpl) then) =
+      __$$SaveAnswersRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'personal-information')
+      PersonalInformation? personalInformation,
+      @JsonKey(name: 'enterprise-information')
+      EnterpriseInformation? enterpriseInformation});
+
+  @override
+  $PersonalInformationCopyWith<$Res>? get personalInformation;
+  @override
+  $EnterpriseInformationCopyWith<$Res>? get enterpriseInformation;
+}
+
+/// @nodoc
+class __$$SaveAnswersRequestImplCopyWithImpl<$Res>
+    extends _$SaveAnswersRequestCopyWithImpl<$Res, _$SaveAnswersRequestImpl>
+    implements _$$SaveAnswersRequestImplCopyWith<$Res> {
+  __$$SaveAnswersRequestImplCopyWithImpl(_$SaveAnswersRequestImpl _value,
+      $Res Function(_$SaveAnswersRequestImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? personalInformation = freezed,
+    Object? enterpriseInformation = freezed,
+  }) {
+    return _then(_$SaveAnswersRequestImpl(
+      personalInformation: freezed == personalInformation
+          ? _value.personalInformation
+          : personalInformation // ignore: cast_nullable_to_non_nullable
+              as PersonalInformation?,
+      enterpriseInformation: freezed == enterpriseInformation
+          ? _value.enterpriseInformation
+          : enterpriseInformation // ignore: cast_nullable_to_non_nullable
+              as EnterpriseInformation?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SaveAnswersRequestImpl implements _SaveAnswersRequest {
+  const _$SaveAnswersRequestImpl(
+      {@JsonKey(name: 'personal-information') this.personalInformation,
+      @JsonKey(name: 'enterprise-information') this.enterpriseInformation});
+
+  factory _$SaveAnswersRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SaveAnswersRequestImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'personal-information')
+  final PersonalInformation? personalInformation;
+  @override
+  @JsonKey(name: 'enterprise-information')
+  final EnterpriseInformation? enterpriseInformation;
+
+  @override
+  String toString() {
+    return 'SaveAnswersRequest(personalInformation: $personalInformation, enterpriseInformation: $enterpriseInformation)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SaveAnswersRequestImpl &&
+            (identical(other.personalInformation, personalInformation) ||
+                other.personalInformation == personalInformation) &&
+            (identical(other.enterpriseInformation, enterpriseInformation) ||
+                other.enterpriseInformation == enterpriseInformation));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, personalInformation, enterpriseInformation);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SaveAnswersRequestImplCopyWith<_$SaveAnswersRequestImpl> get copyWith =>
+      __$$SaveAnswersRequestImplCopyWithImpl<_$SaveAnswersRequestImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SaveAnswersRequestImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _SaveAnswersRequest implements SaveAnswersRequest {
+  const factory _SaveAnswersRequest(
+          {@JsonKey(name: 'personal-information')
+          final PersonalInformation? personalInformation,
+          @JsonKey(name: 'enterprise-information')
+          final EnterpriseInformation? enterpriseInformation}) =
+      _$SaveAnswersRequestImpl;
+
+  factory _SaveAnswersRequest.fromJson(Map<String, dynamic> json) =
+      _$SaveAnswersRequestImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'personal-information')
+  PersonalInformation? get personalInformation;
+  @override
+  @JsonKey(name: 'enterprise-information')
+  EnterpriseInformation? get enterpriseInformation;
+  @override
+  @JsonKey(ignore: true)
+  _$$SaveAnswersRequestImplCopyWith<_$SaveAnswersRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PersonalInformation _$PersonalInformationFromJson(Map<String, dynamic> json) {
+  return _PersonalInformation.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PersonalInformation {
+  String get rg => throw _privateConstructorUsedError;
+  String get cpf => throw _privateConstructorUsedError;
+  String get birthDate => throw _privateConstructorUsedError;
+  String get maritalStatus => throw _privateConstructorUsedError;
+  String get motherName => throw _privateConstructorUsedError;
+  PlaceOfBirth get address => throw _privateConstructorUsedError;
+  bool get isPublicServant => throw _privateConstructorUsedError;
+  bool get hasMei => throw _privateConstructorUsedError;
+  bool get isPartner => throw _privateConstructorUsedError;
+  bool get isVirtualOfficeOptant => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $PersonalInformationCopyWith<PersonalInformation> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PersonalInformationCopyWith<$Res> {
+  factory $PersonalInformationCopyWith(
+          PersonalInformation value, $Res Function(PersonalInformation) then) =
+      _$PersonalInformationCopyWithImpl<$Res, PersonalInformation>;
+  @useResult
+  $Res call(
+      {String rg,
+      String cpf,
+      String birthDate,
+      String maritalStatus,
+      String motherName,
+      PlaceOfBirth address,
+      bool isPublicServant,
+      bool hasMei,
+      bool isPartner,
+      bool isVirtualOfficeOptant});
+
+  $PlaceOfBirthCopyWith<$Res> get address;
+}
+
+/// @nodoc
+class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
+    implements $PersonalInformationCopyWith<$Res> {
+  _$PersonalInformationCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? rg = null,
+    Object? cpf = null,
+    Object? birthDate = null,
+    Object? maritalStatus = null,
+    Object? motherName = null,
+    Object? address = null,
+    Object? isPublicServant = null,
+    Object? hasMei = null,
+    Object? isPartner = null,
+    Object? isVirtualOfficeOptant = null,
+  }) {
+    return _then(_value.copyWith(
+      rg: null == rg
+          ? _value.rg
+          : rg // ignore: cast_nullable_to_non_nullable
+              as String,
+      cpf: null == cpf
+          ? _value.cpf
+          : cpf // ignore: cast_nullable_to_non_nullable
+              as String,
+      birthDate: null == birthDate
+          ? _value.birthDate
+          : birthDate // ignore: cast_nullable_to_non_nullable
+              as String,
+      maritalStatus: null == maritalStatus
+          ? _value.maritalStatus
+          : maritalStatus // ignore: cast_nullable_to_non_nullable
+              as String,
+      motherName: null == motherName
+          ? _value.motherName
+          : motherName // ignore: cast_nullable_to_non_nullable
+              as String,
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as PlaceOfBirth,
+      isPublicServant: null == isPublicServant
+          ? _value.isPublicServant
+          : isPublicServant // ignore: cast_nullable_to_non_nullable
+              as bool,
+      hasMei: null == hasMei
+          ? _value.hasMei
+          : hasMei // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isPartner: null == isPartner
+          ? _value.isPartner
+          : isPartner // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isVirtualOfficeOptant: null == isVirtualOfficeOptant
+          ? _value.isVirtualOfficeOptant
+          : isVirtualOfficeOptant // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $PlaceOfBirthCopyWith<$Res> get address {
+    return $PlaceOfBirthCopyWith<$Res>(_value.address, (value) {
+      return _then(_value.copyWith(address: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$PersonalInformationImplCopyWith<$Res>
+    implements $PersonalInformationCopyWith<$Res> {
+  factory _$$PersonalInformationImplCopyWith(_$PersonalInformationImpl value,
+          $Res Function(_$PersonalInformationImpl) then) =
+      __$$PersonalInformationImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String rg,
+      String cpf,
+      String birthDate,
+      String maritalStatus,
+      String motherName,
+      PlaceOfBirth address,
+      bool isPublicServant,
+      bool hasMei,
+      bool isPartner,
+      bool isVirtualOfficeOptant});
+
+  @override
+  $PlaceOfBirthCopyWith<$Res> get address;
+}
+
+/// @nodoc
+class __$$PersonalInformationImplCopyWithImpl<$Res>
+    extends _$PersonalInformationCopyWithImpl<$Res, _$PersonalInformationImpl>
+    implements _$$PersonalInformationImplCopyWith<$Res> {
+  __$$PersonalInformationImplCopyWithImpl(_$PersonalInformationImpl _value,
+      $Res Function(_$PersonalInformationImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? rg = null,
+    Object? cpf = null,
+    Object? birthDate = null,
+    Object? maritalStatus = null,
+    Object? motherName = null,
+    Object? address = null,
+    Object? isPublicServant = null,
+    Object? hasMei = null,
+    Object? isPartner = null,
+    Object? isVirtualOfficeOptant = null,
+  }) {
+    return _then(_$PersonalInformationImpl(
+      rg: null == rg
+          ? _value.rg
+          : rg // ignore: cast_nullable_to_non_nullable
+              as String,
+      cpf: null == cpf
+          ? _value.cpf
+          : cpf // ignore: cast_nullable_to_non_nullable
+              as String,
+      birthDate: null == birthDate
+          ? _value.birthDate
+          : birthDate // ignore: cast_nullable_to_non_nullable
+              as String,
+      maritalStatus: null == maritalStatus
+          ? _value.maritalStatus
+          : maritalStatus // ignore: cast_nullable_to_non_nullable
+              as String,
+      motherName: null == motherName
+          ? _value.motherName
+          : motherName // ignore: cast_nullable_to_non_nullable
+              as String,
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as PlaceOfBirth,
+      isPublicServant: null == isPublicServant
+          ? _value.isPublicServant
+          : isPublicServant // ignore: cast_nullable_to_non_nullable
+              as bool,
+      hasMei: null == hasMei
+          ? _value.hasMei
+          : hasMei // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isPartner: null == isPartner
+          ? _value.isPartner
+          : isPartner // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isVirtualOfficeOptant: null == isVirtualOfficeOptant
+          ? _value.isVirtualOfficeOptant
+          : isVirtualOfficeOptant // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PersonalInformationImpl implements _PersonalInformation {
+  const _$PersonalInformationImpl(
+      {required this.rg,
+      required this.cpf,
+      required this.birthDate,
+      required this.maritalStatus,
+      required this.motherName,
+      required this.address,
+      required this.isPublicServant,
+      required this.hasMei,
+      required this.isPartner,
+      required this.isVirtualOfficeOptant});
+
+  factory _$PersonalInformationImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PersonalInformationImplFromJson(json);
+
+  @override
+  final String rg;
+  @override
+  final String cpf;
+  @override
+  final String birthDate;
+  @override
+  final String maritalStatus;
+  @override
+  final String motherName;
+  @override
+  final PlaceOfBirth address;
+  @override
+  final bool isPublicServant;
+  @override
+  final bool hasMei;
+  @override
+  final bool isPartner;
+  @override
+  final bool isVirtualOfficeOptant;
+
+  @override
+  String toString() {
+    return 'PersonalInformation(rg: $rg, cpf: $cpf, birthDate: $birthDate, maritalStatus: $maritalStatus, motherName: $motherName, address: $address, isPublicServant: $isPublicServant, hasMei: $hasMei, isPartner: $isPartner, isVirtualOfficeOptant: $isVirtualOfficeOptant)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PersonalInformationImpl &&
+            (identical(other.rg, rg) || other.rg == rg) &&
+            (identical(other.cpf, cpf) || other.cpf == cpf) &&
+            (identical(other.birthDate, birthDate) ||
+                other.birthDate == birthDate) &&
+            (identical(other.maritalStatus, maritalStatus) ||
+                other.maritalStatus == maritalStatus) &&
+            (identical(other.motherName, motherName) ||
+                other.motherName == motherName) &&
+            (identical(other.address, address) || other.address == address) &&
+            (identical(other.isPublicServant, isPublicServant) ||
+                other.isPublicServant == isPublicServant) &&
+            (identical(other.hasMei, hasMei) || other.hasMei == hasMei) &&
+            (identical(other.isPartner, isPartner) ||
+                other.isPartner == isPartner) &&
+            (identical(other.isVirtualOfficeOptant, isVirtualOfficeOptant) ||
+                other.isVirtualOfficeOptant == isVirtualOfficeOptant));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      rg,
+      cpf,
+      birthDate,
+      maritalStatus,
+      motherName,
+      address,
+      isPublicServant,
+      hasMei,
+      isPartner,
+      isVirtualOfficeOptant);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PersonalInformationImplCopyWith<_$PersonalInformationImpl> get copyWith =>
+      __$$PersonalInformationImplCopyWithImpl<_$PersonalInformationImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PersonalInformationImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _PersonalInformation implements PersonalInformation {
+  const factory _PersonalInformation(
+      {required final String rg,
+      required final String cpf,
+      required final String birthDate,
+      required final String maritalStatus,
+      required final String motherName,
+      required final PlaceOfBirth address,
+      required final bool isPublicServant,
+      required final bool hasMei,
+      required final bool isPartner,
+      required final bool isVirtualOfficeOptant}) = _$PersonalInformationImpl;
+
+  factory _PersonalInformation.fromJson(Map<String, dynamic> json) =
+      _$PersonalInformationImpl.fromJson;
+
+  @override
+  String get rg;
+  @override
+  String get cpf;
+  @override
+  String get birthDate;
+  @override
+  String get maritalStatus;
+  @override
+  String get motherName;
+  @override
+  PlaceOfBirth get address;
+  @override
+  bool get isPublicServant;
+  @override
+  bool get hasMei;
+  @override
+  bool get isPartner;
+  @override
+  bool get isVirtualOfficeOptant;
+  @override
+  @JsonKey(ignore: true)
+  _$$PersonalInformationImplCopyWith<_$PersonalInformationImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PlaceOfBirth _$PlaceOfBirthFromJson(Map<String, dynamic> json) {
+  return _PlaceOfBirth.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PlaceOfBirth {
+  String get state => throw _privateConstructorUsedError;
+  String get city => throw _privateConstructorUsedError;
+  int get cityId => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $PlaceOfBirthCopyWith<PlaceOfBirth> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PlaceOfBirthCopyWith<$Res> {
+  factory $PlaceOfBirthCopyWith(
+          PlaceOfBirth value, $Res Function(PlaceOfBirth) then) =
+      _$PlaceOfBirthCopyWithImpl<$Res, PlaceOfBirth>;
+  @useResult
+  $Res call({String state, String city, int cityId});
+}
+
+/// @nodoc
+class _$PlaceOfBirthCopyWithImpl<$Res, $Val extends PlaceOfBirth>
+    implements $PlaceOfBirthCopyWith<$Res> {
+  _$PlaceOfBirthCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? state = null,
+    Object? city = null,
+    Object? cityId = null,
+  }) {
+    return _then(_value.copyWith(
+      state: null == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String,
+      city: null == city
+          ? _value.city
+          : city // ignore: cast_nullable_to_non_nullable
+              as String,
+      cityId: null == cityId
+          ? _value.cityId
+          : cityId // ignore: cast_nullable_to_non_nullable
+              as int,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$PlaceOfBirthImplCopyWith<$Res>
+    implements $PlaceOfBirthCopyWith<$Res> {
+  factory _$$PlaceOfBirthImplCopyWith(
+          _$PlaceOfBirthImpl value, $Res Function(_$PlaceOfBirthImpl) then) =
+      __$$PlaceOfBirthImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String state, String city, int cityId});
+}
+
+/// @nodoc
+class __$$PlaceOfBirthImplCopyWithImpl<$Res>
+    extends _$PlaceOfBirthCopyWithImpl<$Res, _$PlaceOfBirthImpl>
+    implements _$$PlaceOfBirthImplCopyWith<$Res> {
+  __$$PlaceOfBirthImplCopyWithImpl(
+      _$PlaceOfBirthImpl _value, $Res Function(_$PlaceOfBirthImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? state = null,
+    Object? city = null,
+    Object? cityId = null,
+  }) {
+    return _then(_$PlaceOfBirthImpl(
+      state: null == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String,
+      city: null == city
+          ? _value.city
+          : city // ignore: cast_nullable_to_non_nullable
+              as String,
+      cityId: null == cityId
+          ? _value.cityId
+          : cityId // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PlaceOfBirthImpl implements _PlaceOfBirth {
+  const _$PlaceOfBirthImpl(
+      {required this.state, required this.city, required this.cityId});
+
+  factory _$PlaceOfBirthImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PlaceOfBirthImplFromJson(json);
+
+  @override
+  final String state;
+  @override
+  final String city;
+  @override
+  final int cityId;
+
+  @override
+  String toString() {
+    return 'PlaceOfBirth(state: $state, city: $city, cityId: $cityId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PlaceOfBirthImpl &&
+            (identical(other.state, state) || other.state == state) &&
+            (identical(other.city, city) || other.city == city) &&
+            (identical(other.cityId, cityId) || other.cityId == cityId));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, state, city, cityId);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PlaceOfBirthImplCopyWith<_$PlaceOfBirthImpl> get copyWith =>
+      __$$PlaceOfBirthImplCopyWithImpl<_$PlaceOfBirthImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PlaceOfBirthImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _PlaceOfBirth implements PlaceOfBirth {
+  const factory _PlaceOfBirth(
+      {required final String state,
+      required final String city,
+      required final int cityId}) = _$PlaceOfBirthImpl;
+
+  factory _PlaceOfBirth.fromJson(Map<String, dynamic> json) =
+      _$PlaceOfBirthImpl.fromJson;
+
+  @override
+  String get state;
+  @override
+  String get city;
+  @override
+  int get cityId;
+  @override
+  @JsonKey(ignore: true)
+  _$$PlaceOfBirthImplCopyWith<_$PlaceOfBirthImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+EnterpriseInformation _$EnterpriseInformationFromJson(
+    Map<String, dynamic> json) {
+  return _EnterpriseInformation.fromJson(json);
+}
+
+/// @nodoc
+mixin _$EnterpriseInformation {
+  Address get address => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $EnterpriseInformationCopyWith<EnterpriseInformation> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $EnterpriseInformationCopyWith<$Res> {
+  factory $EnterpriseInformationCopyWith(EnterpriseInformation value,
+          $Res Function(EnterpriseInformation) then) =
+      _$EnterpriseInformationCopyWithImpl<$Res, EnterpriseInformation>;
+  @useResult
+  $Res call({Address address});
+
+  $AddressCopyWith<$Res> get address;
+}
+
+/// @nodoc
+class _$EnterpriseInformationCopyWithImpl<$Res,
+        $Val extends EnterpriseInformation>
+    implements $EnterpriseInformationCopyWith<$Res> {
+  _$EnterpriseInformationCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? address = null,
+  }) {
+    return _then(_value.copyWith(
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as Address,
+    ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $AddressCopyWith<$Res> get address {
+    return $AddressCopyWith<$Res>(_value.address, (value) {
+      return _then(_value.copyWith(address: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$EnterpriseInformationImplCopyWith<$Res>
+    implements $EnterpriseInformationCopyWith<$Res> {
+  factory _$$EnterpriseInformationImplCopyWith(
+          _$EnterpriseInformationImpl value,
+          $Res Function(_$EnterpriseInformationImpl) then) =
+      __$$EnterpriseInformationImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({Address address});
+
+  @override
+  $AddressCopyWith<$Res> get address;
+}
+
+/// @nodoc
+class __$$EnterpriseInformationImplCopyWithImpl<$Res>
+    extends _$EnterpriseInformationCopyWithImpl<$Res,
+        _$EnterpriseInformationImpl>
+    implements _$$EnterpriseInformationImplCopyWith<$Res> {
+  __$$EnterpriseInformationImplCopyWithImpl(_$EnterpriseInformationImpl _value,
+      $Res Function(_$EnterpriseInformationImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? address = null,
+  }) {
+    return _then(_$EnterpriseInformationImpl(
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as Address,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$EnterpriseInformationImpl implements _EnterpriseInformation {
+  const _$EnterpriseInformationImpl({required this.address});
+
+  factory _$EnterpriseInformationImpl.fromJson(Map<String, dynamic> json) =>
+      _$$EnterpriseInformationImplFromJson(json);
+
+  @override
+  final Address address;
+
+  @override
+  String toString() {
+    return 'EnterpriseInformation(address: $address)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$EnterpriseInformationImpl &&
+            (identical(other.address, address) || other.address == address));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, address);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$EnterpriseInformationImplCopyWith<_$EnterpriseInformationImpl>
+      get copyWith => __$$EnterpriseInformationImplCopyWithImpl<
+          _$EnterpriseInformationImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$EnterpriseInformationImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _EnterpriseInformation implements EnterpriseInformation {
+  const factory _EnterpriseInformation({required final Address address}) =
+      _$EnterpriseInformationImpl;
+
+  factory _EnterpriseInformation.fromJson(Map<String, dynamic> json) =
+      _$EnterpriseInformationImpl.fromJson;
+
+  @override
+  Address get address;
+  @override
+  @JsonKey(ignore: true)
+  _$$EnterpriseInformationImplCopyWith<_$EnterpriseInformationImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+Address _$AddressFromJson(Map<String, dynamic> json) {
+  return _Address.fromJson(json);
+}
+
+/// @nodoc
+mixin _$Address {
+  String get city => throw _privateConstructorUsedError;
+  String get state => throw _privateConstructorUsedError;
+  String get street => throw _privateConstructorUsedError;
+  String get number => throw _privateConstructorUsedError;
+  String get neighborhood => throw _privateConstructorUsedError;
+  String? get complement => throw _privateConstructorUsedError;
+  String get zipCode => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $AddressCopyWith<Address> get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AddressCopyWith<$Res> {
+  factory $AddressCopyWith(Address value, $Res Function(Address) then) =
+      _$AddressCopyWithImpl<$Res, Address>;
+  @useResult
+  $Res call(
+      {String city,
+      String state,
+      String street,
+      String number,
+      String neighborhood,
+      String? complement,
+      String zipCode});
+}
+
+/// @nodoc
+class _$AddressCopyWithImpl<$Res, $Val extends Address>
+    implements $AddressCopyWith<$Res> {
+  _$AddressCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? city = null,
+    Object? state = null,
+    Object? street = null,
+    Object? number = null,
+    Object? neighborhood = null,
+    Object? complement = freezed,
+    Object? zipCode = null,
+  }) {
+    return _then(_value.copyWith(
+      city: null == city
+          ? _value.city
+          : city // ignore: cast_nullable_to_non_nullable
+              as String,
+      state: null == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String,
+      street: null == street
+          ? _value.street
+          : street // ignore: cast_nullable_to_non_nullable
+              as String,
+      number: null == number
+          ? _value.number
+          : number // ignore: cast_nullable_to_non_nullable
+              as String,
+      neighborhood: null == neighborhood
+          ? _value.neighborhood
+          : neighborhood // ignore: cast_nullable_to_non_nullable
+              as String,
+      complement: freezed == complement
+          ? _value.complement
+          : complement // ignore: cast_nullable_to_non_nullable
+              as String?,
+      zipCode: null == zipCode
+          ? _value.zipCode
+          : zipCode // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$AddressImplCopyWith<$Res> implements $AddressCopyWith<$Res> {
+  factory _$$AddressImplCopyWith(
+          _$AddressImpl value, $Res Function(_$AddressImpl) then) =
+      __$$AddressImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String city,
+      String state,
+      String street,
+      String number,
+      String neighborhood,
+      String? complement,
+      String zipCode});
+}
+
+/// @nodoc
+class __$$AddressImplCopyWithImpl<$Res>
+    extends _$AddressCopyWithImpl<$Res, _$AddressImpl>
+    implements _$$AddressImplCopyWith<$Res> {
+  __$$AddressImplCopyWithImpl(
+      _$AddressImpl _value, $Res Function(_$AddressImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? city = null,
+    Object? state = null,
+    Object? street = null,
+    Object? number = null,
+    Object? neighborhood = null,
+    Object? complement = freezed,
+    Object? zipCode = null,
+  }) {
+    return _then(_$AddressImpl(
+      city: null == city
+          ? _value.city
+          : city // ignore: cast_nullable_to_non_nullable
+              as String,
+      state: null == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String,
+      street: null == street
+          ? _value.street
+          : street // ignore: cast_nullable_to_non_nullable
+              as String,
+      number: null == number
+          ? _value.number
+          : number // ignore: cast_nullable_to_non_nullable
+              as String,
+      neighborhood: null == neighborhood
+          ? _value.neighborhood
+          : neighborhood // ignore: cast_nullable_to_non_nullable
+              as String,
+      complement: freezed == complement
+          ? _value.complement
+          : complement // ignore: cast_nullable_to_non_nullable
+              as String?,
+      zipCode: null == zipCode
+          ? _value.zipCode
+          : zipCode // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AddressImpl implements _Address {
+  const _$AddressImpl(
+      {required this.city,
+      required this.state,
+      required this.street,
+      required this.number,
+      required this.neighborhood,
+      required this.complement,
+      required this.zipCode});
+
+  factory _$AddressImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AddressImplFromJson(json);
+
+  @override
+  final String city;
+  @override
+  final String state;
+  @override
+  final String street;
+  @override
+  final String number;
+  @override
+  final String neighborhood;
+  @override
+  final String? complement;
+  @override
+  final String zipCode;
+
+  @override
+  String toString() {
+    return 'Address(city: $city, state: $state, street: $street, number: $number, neighborhood: $neighborhood, complement: $complement, zipCode: $zipCode)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AddressImpl &&
+            (identical(other.city, city) || other.city == city) &&
+            (identical(other.state, state) || other.state == state) &&
+            (identical(other.street, street) || other.street == street) &&
+            (identical(other.number, number) || other.number == number) &&
+            (identical(other.neighborhood, neighborhood) ||
+                other.neighborhood == neighborhood) &&
+            (identical(other.complement, complement) ||
+                other.complement == complement) &&
+            (identical(other.zipCode, zipCode) || other.zipCode == zipCode));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, city, state, street, number,
+      neighborhood, complement, zipCode);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddressImplCopyWith<_$AddressImpl> get copyWith =>
+      __$$AddressImplCopyWithImpl<_$AddressImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AddressImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _Address implements Address {
+  const factory _Address(
+      {required final String city,
+      required final String state,
+      required final String street,
+      required final String number,
+      required final String neighborhood,
+      required final String? complement,
+      required final String zipCode}) = _$AddressImpl;
+
+  factory _Address.fromJson(Map<String, dynamic> json) = _$AddressImpl.fromJson;
+
+  @override
+  String get city;
+  @override
+  String get state;
+  @override
+  String get street;
+  @override
+  String get number;
+  @override
+  String get neighborhood;
+  @override
+  String? get complement;
+  @override
+  String get zipCode;
+  @override
+  @JsonKey(ignore: true)
+  _$$AddressImplCopyWith<_$AddressImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

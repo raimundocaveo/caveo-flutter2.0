@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../data/models/save_answers_request.dart';
 import '../../../data/repositories/onboarding_repository.dart';
+import '../../../view_models/onboarding_viewmodel.dart';
 import '../domain/entities/cities_model.dart';
 import '../domain/entities/personal_resume_model.dart';
 import '../domain/validators/personal_resume_validator.dart';
@@ -11,6 +13,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
   late final resumeCommand = Command0(_resume);
   late final citiesCommand = Command0(_getCities);
   late final saveResumeCommand = Command0(_saveResume);
+  final OnboardingViewModel onboardingViewModel;
 
   final ValueNotifier<PersonalResumeModel> personalResumeModelNotifier;
 
@@ -35,6 +38,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
     required this.onboardingRepository,
     required this.personalResumeModelNotifier,
     required this.validator,
+    required this.onboardingViewModel,
   });
 
   void updateRg(String rg) {
@@ -183,23 +187,46 @@ class PersonalResumeViewModel extends ChangeNotifier {
           : 'Não sou sócio em outra empresa';
 
   AsyncResult<Unit> _saveResume() async {
-    final validator = this.validator.validate(personalResumeModel);
+    final modelValidator = validator.validate(personalResumeModel);
 
-    if (!validator.isValid) {
-      return Failure(Exception(validator.exceptions.first.message.toString()));
+    if (!modelValidator.isValid) {
+      return Failure(
+          Exception(modelValidator.exceptions.first.message.toString()));
     }
 
-    // final response = await onboardingRepository.saveOpeningStepAnswers(
-    //   personalResumeModel,
-    // );
+    final response =
+        await onboardingRepository.saveOpeningStepAnswers(SaveAnswersRequest(
+      personalInformation: PersonalInformation(
+        motherName: personalResumeModel
+            .personalResumeModelComplementaryData.montherName!,
+        isVirtualOfficeOptant: false,
+        cpf: personalResumeModel.personalResumeModelDocuments.cpf!,
+        rg: personalResumeModel.personalResumeModelDocuments.rg!,
+        hasMei:
+            personalResumeModel.personalInformationProfessionalStatus.hasMEI,
+        isPartner:
+            personalResumeModel.personalInformationProfessionalStatus.isPartner,
+        isPublicServant: personalResumeModel
+            .personalInformationProfessionalStatus.isPublicServant,
+        birthDate: personalResumeModel
+            .personalResumeModelComplementaryData.birthOfDate!,
+        maritalStatus: personalResumeModel
+            .personalResumeModelComplementaryData.maritalStatus!.text,
+        address: PlaceOfBirth(
+          cityId: 1,
+          city: personalResumeModel
+              .personalResumeModelComplementaryData.address!.city!,
+          state: personalResumeModel
+              .personalResumeModelComplementaryData.address!.state!,
+        ),
+      ),
+    ));
 
-    // if (response.isError()) {
-    //   return Failure(Exception('Erro ao salvar informações da empresa'));
-    // }
+    if (response.isError()) {
+      return Failure(Exception('Erro ao salvar informações da empresa'));
+    }
 
     return const Success(unit);
-
-    // return Failure(Exception('Erro ao salvar informações da empresa'));
   }
 
   AsyncResult<Unit> _getCities() async {
@@ -231,6 +258,12 @@ class PersonalResumeViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _resume() async {
+    final userName = onboardingViewModel.user?.name;
+
+    if (userName == null) {
+      return Failure(Exception('Erro ao buscar informações do usuário'));
+    }
+
     final response = await onboardingRepository.getOpeningStepAnswers();
 
     if (response.isError()) {
@@ -241,6 +274,10 @@ class PersonalResumeViewModel extends ChangeNotifier {
 
     if (data == null) {
       return Failure(Exception('Erro ao buscar informações da empresa'));
+    }
+
+    if (userName == null) {
+      return Failure(Exception('Erro ao buscar informações do usuário'));
     }
 
     final maritalStatus = MaritalStatus.values.firstWhere(
@@ -264,7 +301,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
           state: data.personalInformation.address.state,
         ),
       ),
-      name: "Trocar nome",
+      name: userName,
       personalInformationProfessionalStatus:
           PersonalInformationProfessionalStatus(
         isPublicServant: data.personalInformation.isPublicServant,

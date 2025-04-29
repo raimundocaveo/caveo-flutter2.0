@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
 import '../../../data/repositories/onboarding_repository.dart';
+import '../../../view_models/onboarding_viewmodel.dart';
 import '../domain/entities/personal_resume_model.dart';
 import '../domain/validators/personal_resume_validator.dart';
 import '../view_models/personal_resume.viewmodel.dart';
@@ -42,6 +43,7 @@ class PersonResumeProviders {
           personalResumeModelNotifier:
               ValueNotifier(context.read<PersonalResumeModel>()),
           validator: context.read<PersonalResumeValidator>(),
+          onboardingViewModel: context.read<OnboardingViewModel>(),
         ),
       ),
     ];

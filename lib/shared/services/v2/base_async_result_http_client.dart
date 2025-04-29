@@ -46,7 +46,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       );
 
       return Success(response);
-    } on DioException catch (_) {
+    } on DioException catch (exception) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     } on Exception catch (_) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));

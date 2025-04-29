@@ -50,11 +50,6 @@ class OnboardingProviders {
           onboardingModel: context.read<OnboardingModel>(),
         ),
       ),
-      Provider<OnboardingService>(
-        create: (context) => OnboardingServiceImpl(
-          httpClient: AsyncHttpClient(type: HttpClientType.painelAdmin),
-        ),
-      ),
       ...NaturalPersonProviders().execute(),
       ...LegalPersonProviders().execute(),
     ];

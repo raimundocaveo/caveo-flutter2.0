@@ -47,6 +47,10 @@ class AppModule extends StatelessWidget {
           final client = Provider.of<ApiClient>(context, listen: false);
           return FerramentaService(client: client);
         }),
+        Provider<FerramentaService>(create: (context) {
+          final client = Provider.of<ApiClient>(context, listen: false);
+          return FerramentaService(client: client);
+        }),
         ...OnboardingProviders().execute(),
       ],
       child: const CaveoApp(),
