@@ -65,8 +65,6 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
     super.dispose();
     viewModel.resumeCommand.removeListener(_listenable);
     viewModel.saveResumeCommand.removeListener(_listenableSaveResume);
-    viewModel.hasRead.dispose();
-    viewModel.selectedCity.dispose();
   }
 
   @override

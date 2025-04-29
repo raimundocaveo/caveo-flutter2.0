@@ -28,6 +28,12 @@ class _DocumentValidatedSuccessScreenState
   }
 
   @override
+  void dispose() {
+    super.dispose();
+    _documentValidatedViewModel.getDocumentCommand.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final documentValidatedViewModel =
         context.watch<DocumentValidatedViewModel>();
@@ -35,7 +41,7 @@ class _DocumentValidatedSuccessScreenState
     return PopScope(
       canPop: false,
       onPopInvoked: (_) {
-        Navigator.popAndPushNamed(
+        Navigator.pushNamed(
           context,
           '/onboarding/personal_document',
         );
@@ -46,7 +52,7 @@ class _DocumentValidatedSuccessScreenState
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              Navigator.popAndPushNamed(
+              Navigator.pushNamed(
                 context,
                 '/onboarding/personal_document',
               );

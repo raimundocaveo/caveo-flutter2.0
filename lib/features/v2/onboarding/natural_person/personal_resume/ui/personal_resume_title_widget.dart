@@ -22,7 +22,7 @@ class PersonResumeTitle extends StatelessWidget {
           ),
           SizedBox(height: Tokens.spacing.s8),
           Text(
-            'Verifique se suas informações estão certas? Informe também as que estão faltando.',
+            'Verifique se suas informações estão certas. Informe também as que estão faltando.',
             style: Tokens.typography.paragraph01Regular.copyWith(
               color: Tokens.colors.neutral.s600,
             ),

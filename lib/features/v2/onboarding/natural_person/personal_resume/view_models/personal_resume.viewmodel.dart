@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../data/models/onboarding_enums.dart';
 import '../../../data/models/save_answers_request.dart';
 import '../../../data/repositories/onboarding_repository.dart';
 import '../../../view_models/onboarding_viewmodel.dart';
@@ -11,7 +12,7 @@ import '../domain/validators/personal_resume_validator.dart';
 
 class PersonalResumeViewModel extends ChangeNotifier {
   late final resumeCommand = Command0(_resume);
-  late final citiesCommand = Command0(_getCities);
+  late final citiesCommand = Command1(_getCities);
   late final saveResumeCommand = Command0(_saveResume);
   final OnboardingViewModel onboardingViewModel;
 
@@ -66,6 +67,20 @@ class PersonalResumeViewModel extends ChangeNotifier {
       ),
     ));
     notifyListeners();
+  }
+
+  String aplicarMascaraRG(String rg) {
+    final numeros = rg.replaceAll(RegExp(r'\D'), '');
+    if (numeros.length != 9) return rg;
+
+    return '${numeros.substring(0, 2)}.${numeros.substring(2, 5)}.${numeros.substring(5, 8)}-${numeros.substring(8)}';
+  }
+
+  String aplicarMascaraCPF(String cpf) {
+    final numeros = cpf.replaceAll(RegExp(r'\D'), '');
+    if (numeros.length != 11) return cpf;
+
+    return '${numeros.substring(0, 3)}.${numeros.substring(3, 6)}.${numeros.substring(6, 9)}-${numeros.substring(9)}';
   }
 
   void updateBirthDate(String birthDate) {
@@ -168,8 +183,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
   String? get _state =>
       personalResumeModel.personalResumeModelComplementaryData.address?.state;
 
-  String? get birthLocal =>
-      _city == null || _state == null ? null : '$_city ($_state)';
+  String? get birthLocal => _city == null ? null : '$_city';
 
   String get publicServant =>
       personalResumeModel.personalInformationProfessionalStatus.isPublicServant
@@ -194,14 +208,20 @@ class PersonalResumeViewModel extends ChangeNotifier {
           Exception(modelValidator.exceptions.first.message.toString()));
     }
 
+    String clearDocumentNumber(String documentNumber) {
+      return documentNumber.replaceAll(RegExp(r'[^0-9]'), '');
+    }
+
     final response =
         await onboardingRepository.saveOpeningStepAnswers(SaveAnswersRequest(
+      currentStep: OpeningStep.userDocumentsCollecting,
       personalInformation: PersonalInformation(
         motherName: personalResumeModel
             .personalResumeModelComplementaryData.montherName!,
-        isVirtualOfficeOptant: false,
-        cpf: personalResumeModel.personalResumeModelDocuments.cpf!,
-        rg: personalResumeModel.personalResumeModelDocuments.rg!,
+        cpf: clearDocumentNumber(
+            personalResumeModel.personalResumeModelDocuments.cpf!),
+        rg: clearDocumentNumber(
+            personalResumeModel.personalResumeModelDocuments.rg!),
         hasMei:
             personalResumeModel.personalInformationProfessionalStatus.hasMEI,
         isPartner:
@@ -212,13 +232,8 @@ class PersonalResumeViewModel extends ChangeNotifier {
             .personalResumeModelComplementaryData.birthOfDate!,
         maritalStatus: personalResumeModel
             .personalResumeModelComplementaryData.maritalStatus!.text,
-        address: PlaceOfBirth(
-          cityId: 1,
-          city: personalResumeModel
-              .personalResumeModelComplementaryData.address!.city!,
-          state: personalResumeModel
-              .personalResumeModelComplementaryData.address!.state!,
-        ),
+        placeOfBirth: personalResumeModel
+            .personalResumeModelComplementaryData.address!.city!,
       ),
     ));
 
@@ -229,7 +244,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
     return const Success(unit);
   }
 
-  AsyncResult<Unit> _getCities() async {
+  AsyncResult<Unit> _getCities(String filter) async {
     final response = await onboardingRepository.getSupportedCities();
 
     if (response.isError()) {
@@ -289,7 +304,6 @@ class PersonalResumeViewModel extends ChangeNotifier {
 
     final isEmptyCPF = data.personalInformation.cpf == null ||
         data.personalInformation.cpf?.isEmpty == true;
-
     personalResumeModel = personalResumeModel.copyWith(
       personalResumeModelComplementaryData:
           PersonalResumeModelComplementaryData(
@@ -297,9 +311,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
         maritalStatus: maritalStatus,
         montherName: data.personalInformation.motherName,
         address: PersonalResumeModelAddress(
-          city: data.personalInformation.address.city,
-          state: data.personalInformation.address.state,
-        ),
+            city: data.personalInformation.placeOfBirth, state: null),
       ),
       name: userName,
       personalInformationProfessionalStatus:
@@ -309,8 +321,12 @@ class PersonalResumeViewModel extends ChangeNotifier {
         isPartner: data.personalInformation.isPartner,
       ),
       personalResumeModelDocuments: PersonalResumeModelDocuments(
-        rg: data.personalInformation.rg,
-        cpf: isEmptyCPF ? null : data.personalInformation.cpf,
+        rg: data.personalInformation.rg != null
+            ? aplicarMascaraRG(data.personalInformation.rg!)
+            : userName,
+        cpf: isEmptyCPF
+            ? null
+            : aplicarMascaraCPF(data.personalInformation.cpf!),
       ),
     );
 

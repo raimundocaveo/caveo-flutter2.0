@@ -96,6 +96,39 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
     return const Success(true);
   }
 
+  AsyncResult<DocumentModel> _saveIDCard(OCRServiceResponse response) async {
+    final result = await _personalDocumentRepository.processDocument(response);
+
+    if (result.isError()) {
+      return Failure(Exception('Falha ao salvar o documento'));
+    }
+
+    return Success(IdCardModel.create(
+      response.front,
+      response.back,
+    ));
+  }
+
+  AsyncResult<DocumentModel> _saveDrivingLicense(
+      OCRServiceResponse response) async {
+    final file = _personalIdentificationModel.fileModel.file;
+
+    if (file == null) {
+      return Failure(Exception('File is null'));
+    }
+
+    final result = await _personalDocumentRepository.processDocument(response);
+
+    if (result.isError()) {
+      return Failure(Exception('Falha ao salvar o documento'));
+    }
+
+    return Success(DrivingLicense.create(
+      response.front,
+      response.back,
+    ));
+  }
+
   AsyncResult<DocumentModel> _handleOCR() async {
     try {
       final ocrType =
@@ -114,20 +147,11 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
       }
 
       if (ocrType == DocumentType.drivingLicense) {
-        return Success(
-          DrivingLicense.create(
-            documentRecognitionResponse.front,
-          ),
-        );
+        return _saveDrivingLicense(documentRecognitionResponse);
       }
 
       if (ocrType == DocumentType.idCard) {
-        return Success(
-          IdCardModel.create(
-            documentRecognitionResponse.front,
-            documentRecognitionResponse.back,
-          ),
-        );
+        return _saveIDCard(documentRecognitionResponse);
       }
 
       return Failure(Exception('Documento inválido'));

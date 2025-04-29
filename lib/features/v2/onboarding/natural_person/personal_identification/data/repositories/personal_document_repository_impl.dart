@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:result_dart/result_dart.dart';
 import '../../services/document_service.dart';
+import '../../services/ocr_service.dart';
 import 'personal_document_repository.dart';
 
 class PersonalDocumentRepositoryImpl implements PersonalDocumentRepository {
@@ -11,6 +12,23 @@ class PersonalDocumentRepositoryImpl implements PersonalDocumentRepository {
   @override
   AsyncResult<String> validateDocument(File file) async {
     final response = await _documentService.validateDocument(file);
+
+    if (response.isError()) {
+      return Failure(Exception('Document validation failed'));
+    }
+
+    final documentNumber = response.getOrNull();
+
+    if (documentNumber == null) {
+      return Failure(Exception('Document number is null'));
+    }
+
+    return Success(documentNumber);
+  }
+
+  @override
+  AsyncResult<String> processDocument(OCRServiceResponse input) async {
+    final response = await _documentService.processDocument(input);
 
     if (response.isError()) {
       return Failure(Exception('Document validation failed'));

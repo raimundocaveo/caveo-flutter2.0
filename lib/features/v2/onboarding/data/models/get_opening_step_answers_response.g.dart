@@ -31,8 +31,7 @@ _$PersonalInformationSuccessImpl _$$PersonalInformationSuccessImplFromJson(
       birthDate: json['birthDate'] as String?,
       maritalStatus: json['maritalStatus'] as String?,
       motherName: json['motherName'] as String?,
-      address: PersonalInformationAddress.fromJson(
-          json['address'] as Map<String, dynamic>),
+      placeOfBirth: json['placeOfBirth'] as String,
       isPublicServant: json['isPublicServant'] as bool,
       hasMei: json['hasMei'] as bool,
       isPartner: json['isPartner'] as bool,
@@ -46,7 +45,7 @@ Map<String, dynamic> _$$PersonalInformationSuccessImplToJson(
       'birthDate': instance.birthDate,
       'maritalStatus': instance.maritalStatus,
       'motherName': instance.motherName,
-      'address': instance.address,
+      'placeOfBirth': instance.placeOfBirth,
       'isPublicServant': instance.isPublicServant,
       'hasMei': instance.hasMei,
       'isPartner': instance.isPartner,
@@ -72,12 +71,14 @@ _$EnterpriseInformationSuccessImpl _$$EnterpriseInformationSuccessImplFromJson(
     _$EnterpriseInformationSuccessImpl(
       address:
           EnterpriseAddress.fromJson(json['address'] as Map<String, dynamic>),
+      isVirtualOfficeOptant: json['isVirtualOfficeOptant'] as bool,
     );
 
 Map<String, dynamic> _$$EnterpriseInformationSuccessImplToJson(
         _$EnterpriseInformationSuccessImpl instance) =>
     <String, dynamic>{
       'address': instance.address,
+      'isVirtualOfficeOptant': instance.isVirtualOfficeOptant,
     };
 
 _$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(

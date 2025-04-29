@@ -26,6 +26,7 @@ mixin _$SaveAnswersRequest {
   @JsonKey(name: 'enterprise-information')
   EnterpriseInformation? get enterpriseInformation =>
       throw _privateConstructorUsedError;
+  OpeningStep get currentStep => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -43,7 +44,8 @@ abstract class $SaveAnswersRequestCopyWith<$Res> {
       {@JsonKey(name: 'personal-information')
       PersonalInformation? personalInformation,
       @JsonKey(name: 'enterprise-information')
-      EnterpriseInformation? enterpriseInformation});
+      EnterpriseInformation? enterpriseInformation,
+      OpeningStep currentStep});
 
   $PersonalInformationCopyWith<$Res>? get personalInformation;
   $EnterpriseInformationCopyWith<$Res>? get enterpriseInformation;
@@ -64,6 +66,7 @@ class _$SaveAnswersRequestCopyWithImpl<$Res, $Val extends SaveAnswersRequest>
   $Res call({
     Object? personalInformation = freezed,
     Object? enterpriseInformation = freezed,
+    Object? currentStep = null,
   }) {
     return _then(_value.copyWith(
       personalInformation: freezed == personalInformation
@@ -74,6 +77,10 @@ class _$SaveAnswersRequestCopyWithImpl<$Res, $Val extends SaveAnswersRequest>
           ? _value.enterpriseInformation
           : enterpriseInformation // ignore: cast_nullable_to_non_nullable
               as EnterpriseInformation?,
+      currentStep: null == currentStep
+          ? _value.currentStep
+          : currentStep // ignore: cast_nullable_to_non_nullable
+              as OpeningStep,
     ) as $Val);
   }
 
@@ -116,7 +123,8 @@ abstract class _$$SaveAnswersRequestImplCopyWith<$Res>
       {@JsonKey(name: 'personal-information')
       PersonalInformation? personalInformation,
       @JsonKey(name: 'enterprise-information')
-      EnterpriseInformation? enterpriseInformation});
+      EnterpriseInformation? enterpriseInformation,
+      OpeningStep currentStep});
 
   @override
   $PersonalInformationCopyWith<$Res>? get personalInformation;
@@ -137,6 +145,7 @@ class __$$SaveAnswersRequestImplCopyWithImpl<$Res>
   $Res call({
     Object? personalInformation = freezed,
     Object? enterpriseInformation = freezed,
+    Object? currentStep = null,
   }) {
     return _then(_$SaveAnswersRequestImpl(
       personalInformation: freezed == personalInformation
@@ -147,6 +156,10 @@ class __$$SaveAnswersRequestImplCopyWithImpl<$Res>
           ? _value.enterpriseInformation
           : enterpriseInformation // ignore: cast_nullable_to_non_nullable
               as EnterpriseInformation?,
+      currentStep: null == currentStep
+          ? _value.currentStep
+          : currentStep // ignore: cast_nullable_to_non_nullable
+              as OpeningStep,
     ));
   }
 }
@@ -156,7 +169,8 @@ class __$$SaveAnswersRequestImplCopyWithImpl<$Res>
 class _$SaveAnswersRequestImpl implements _SaveAnswersRequest {
   const _$SaveAnswersRequestImpl(
       {@JsonKey(name: 'personal-information') this.personalInformation,
-      @JsonKey(name: 'enterprise-information') this.enterpriseInformation});
+      @JsonKey(name: 'enterprise-information') this.enterpriseInformation,
+      required this.currentStep});
 
   factory _$SaveAnswersRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$SaveAnswersRequestImplFromJson(json);
@@ -167,10 +181,12 @@ class _$SaveAnswersRequestImpl implements _SaveAnswersRequest {
   @override
   @JsonKey(name: 'enterprise-information')
   final EnterpriseInformation? enterpriseInformation;
+  @override
+  final OpeningStep currentStep;
 
   @override
   String toString() {
-    return 'SaveAnswersRequest(personalInformation: $personalInformation, enterpriseInformation: $enterpriseInformation)';
+    return 'SaveAnswersRequest(personalInformation: $personalInformation, enterpriseInformation: $enterpriseInformation, currentStep: $currentStep)';
   }
 
   @override
@@ -181,13 +197,15 @@ class _$SaveAnswersRequestImpl implements _SaveAnswersRequest {
             (identical(other.personalInformation, personalInformation) ||
                 other.personalInformation == personalInformation) &&
             (identical(other.enterpriseInformation, enterpriseInformation) ||
-                other.enterpriseInformation == enterpriseInformation));
+                other.enterpriseInformation == enterpriseInformation) &&
+            (identical(other.currentStep, currentStep) ||
+                other.currentStep == currentStep));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, personalInformation, enterpriseInformation);
+  int get hashCode => Object.hash(
+      runtimeType, personalInformation, enterpriseInformation, currentStep);
 
   @JsonKey(ignore: true)
   @override
@@ -206,11 +224,11 @@ class _$SaveAnswersRequestImpl implements _SaveAnswersRequest {
 
 abstract class _SaveAnswersRequest implements SaveAnswersRequest {
   const factory _SaveAnswersRequest(
-          {@JsonKey(name: 'personal-information')
-          final PersonalInformation? personalInformation,
-          @JsonKey(name: 'enterprise-information')
-          final EnterpriseInformation? enterpriseInformation}) =
-      _$SaveAnswersRequestImpl;
+      {@JsonKey(name: 'personal-information')
+      final PersonalInformation? personalInformation,
+      @JsonKey(name: 'enterprise-information')
+      final EnterpriseInformation? enterpriseInformation,
+      required final OpeningStep currentStep}) = _$SaveAnswersRequestImpl;
 
   factory _SaveAnswersRequest.fromJson(Map<String, dynamic> json) =
       _$SaveAnswersRequestImpl.fromJson;
@@ -221,6 +239,8 @@ abstract class _SaveAnswersRequest implements SaveAnswersRequest {
   @override
   @JsonKey(name: 'enterprise-information')
   EnterpriseInformation? get enterpriseInformation;
+  @override
+  OpeningStep get currentStep;
   @override
   @JsonKey(ignore: true)
   _$$SaveAnswersRequestImplCopyWith<_$SaveAnswersRequestImpl> get copyWith =>
@@ -238,11 +258,10 @@ mixin _$PersonalInformation {
   String get birthDate => throw _privateConstructorUsedError;
   String get maritalStatus => throw _privateConstructorUsedError;
   String get motherName => throw _privateConstructorUsedError;
-  PlaceOfBirth get address => throw _privateConstructorUsedError;
+  String get placeOfBirth => throw _privateConstructorUsedError;
   bool get isPublicServant => throw _privateConstructorUsedError;
   bool get hasMei => throw _privateConstructorUsedError;
   bool get isPartner => throw _privateConstructorUsedError;
-  bool get isVirtualOfficeOptant => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -262,13 +281,10 @@ abstract class $PersonalInformationCopyWith<$Res> {
       String birthDate,
       String maritalStatus,
       String motherName,
-      PlaceOfBirth address,
+      String placeOfBirth,
       bool isPublicServant,
       bool hasMei,
-      bool isPartner,
-      bool isVirtualOfficeOptant});
-
-  $PlaceOfBirthCopyWith<$Res> get address;
+      bool isPartner});
 }
 
 /// @nodoc
@@ -289,11 +305,10 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
     Object? birthDate = null,
     Object? maritalStatus = null,
     Object? motherName = null,
-    Object? address = null,
+    Object? placeOfBirth = null,
     Object? isPublicServant = null,
     Object? hasMei = null,
     Object? isPartner = null,
-    Object? isVirtualOfficeOptant = null,
   }) {
     return _then(_value.copyWith(
       rg: null == rg
@@ -316,10 +331,10 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
           ? _value.motherName
           : motherName // ignore: cast_nullable_to_non_nullable
               as String,
-      address: null == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as PlaceOfBirth,
+      placeOfBirth: null == placeOfBirth
+          ? _value.placeOfBirth
+          : placeOfBirth // ignore: cast_nullable_to_non_nullable
+              as String,
       isPublicServant: null == isPublicServant
           ? _value.isPublicServant
           : isPublicServant // ignore: cast_nullable_to_non_nullable
@@ -332,19 +347,7 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
           ? _value.isPartner
           : isPartner // ignore: cast_nullable_to_non_nullable
               as bool,
-      isVirtualOfficeOptant: null == isVirtualOfficeOptant
-          ? _value.isVirtualOfficeOptant
-          : isVirtualOfficeOptant // ignore: cast_nullable_to_non_nullable
-              as bool,
     ) as $Val);
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $PlaceOfBirthCopyWith<$Res> get address {
-    return $PlaceOfBirthCopyWith<$Res>(_value.address, (value) {
-      return _then(_value.copyWith(address: value) as $Val);
-    });
   }
 }
 
@@ -362,14 +365,10 @@ abstract class _$$PersonalInformationImplCopyWith<$Res>
       String birthDate,
       String maritalStatus,
       String motherName,
-      PlaceOfBirth address,
+      String placeOfBirth,
       bool isPublicServant,
       bool hasMei,
-      bool isPartner,
-      bool isVirtualOfficeOptant});
-
-  @override
-  $PlaceOfBirthCopyWith<$Res> get address;
+      bool isPartner});
 }
 
 /// @nodoc
@@ -388,11 +387,10 @@ class __$$PersonalInformationImplCopyWithImpl<$Res>
     Object? birthDate = null,
     Object? maritalStatus = null,
     Object? motherName = null,
-    Object? address = null,
+    Object? placeOfBirth = null,
     Object? isPublicServant = null,
     Object? hasMei = null,
     Object? isPartner = null,
-    Object? isVirtualOfficeOptant = null,
   }) {
     return _then(_$PersonalInformationImpl(
       rg: null == rg
@@ -415,10 +413,10 @@ class __$$PersonalInformationImplCopyWithImpl<$Res>
           ? _value.motherName
           : motherName // ignore: cast_nullable_to_non_nullable
               as String,
-      address: null == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as PlaceOfBirth,
+      placeOfBirth: null == placeOfBirth
+          ? _value.placeOfBirth
+          : placeOfBirth // ignore: cast_nullable_to_non_nullable
+              as String,
       isPublicServant: null == isPublicServant
           ? _value.isPublicServant
           : isPublicServant // ignore: cast_nullable_to_non_nullable
@@ -430,10 +428,6 @@ class __$$PersonalInformationImplCopyWithImpl<$Res>
       isPartner: null == isPartner
           ? _value.isPartner
           : isPartner // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isVirtualOfficeOptant: null == isVirtualOfficeOptant
-          ? _value.isVirtualOfficeOptant
-          : isVirtualOfficeOptant // ignore: cast_nullable_to_non_nullable
               as bool,
     ));
   }
@@ -448,11 +442,10 @@ class _$PersonalInformationImpl implements _PersonalInformation {
       required this.birthDate,
       required this.maritalStatus,
       required this.motherName,
-      required this.address,
+      required this.placeOfBirth,
       required this.isPublicServant,
       required this.hasMei,
-      required this.isPartner,
-      required this.isVirtualOfficeOptant});
+      required this.isPartner});
 
   factory _$PersonalInformationImpl.fromJson(Map<String, dynamic> json) =>
       _$$PersonalInformationImplFromJson(json);
@@ -468,19 +461,17 @@ class _$PersonalInformationImpl implements _PersonalInformation {
   @override
   final String motherName;
   @override
-  final PlaceOfBirth address;
+  final String placeOfBirth;
   @override
   final bool isPublicServant;
   @override
   final bool hasMei;
   @override
   final bool isPartner;
-  @override
-  final bool isVirtualOfficeOptant;
 
   @override
   String toString() {
-    return 'PersonalInformation(rg: $rg, cpf: $cpf, birthDate: $birthDate, maritalStatus: $maritalStatus, motherName: $motherName, address: $address, isPublicServant: $isPublicServant, hasMei: $hasMei, isPartner: $isPartner, isVirtualOfficeOptant: $isVirtualOfficeOptant)';
+    return 'PersonalInformation(rg: $rg, cpf: $cpf, birthDate: $birthDate, maritalStatus: $maritalStatus, motherName: $motherName, placeOfBirth: $placeOfBirth, isPublicServant: $isPublicServant, hasMei: $hasMei, isPartner: $isPartner)';
   }
 
   @override
@@ -496,14 +487,13 @@ class _$PersonalInformationImpl implements _PersonalInformation {
                 other.maritalStatus == maritalStatus) &&
             (identical(other.motherName, motherName) ||
                 other.motherName == motherName) &&
-            (identical(other.address, address) || other.address == address) &&
+            (identical(other.placeOfBirth, placeOfBirth) ||
+                other.placeOfBirth == placeOfBirth) &&
             (identical(other.isPublicServant, isPublicServant) ||
                 other.isPublicServant == isPublicServant) &&
             (identical(other.hasMei, hasMei) || other.hasMei == hasMei) &&
             (identical(other.isPartner, isPartner) ||
-                other.isPartner == isPartner) &&
-            (identical(other.isVirtualOfficeOptant, isVirtualOfficeOptant) ||
-                other.isVirtualOfficeOptant == isVirtualOfficeOptant));
+                other.isPartner == isPartner));
   }
 
   @JsonKey(ignore: true)
@@ -515,11 +505,10 @@ class _$PersonalInformationImpl implements _PersonalInformation {
       birthDate,
       maritalStatus,
       motherName,
-      address,
+      placeOfBirth,
       isPublicServant,
       hasMei,
-      isPartner,
-      isVirtualOfficeOptant);
+      isPartner);
 
   @JsonKey(ignore: true)
   @override
@@ -543,11 +532,10 @@ abstract class _PersonalInformation implements PersonalInformation {
       required final String birthDate,
       required final String maritalStatus,
       required final String motherName,
-      required final PlaceOfBirth address,
+      required final String placeOfBirth,
       required final bool isPublicServant,
       required final bool hasMei,
-      required final bool isPartner,
-      required final bool isVirtualOfficeOptant}) = _$PersonalInformationImpl;
+      required final bool isPartner}) = _$PersonalInformationImpl;
 
   factory _PersonalInformation.fromJson(Map<String, dynamic> json) =
       _$PersonalInformationImpl.fromJson;
@@ -563,15 +551,13 @@ abstract class _PersonalInformation implements PersonalInformation {
   @override
   String get motherName;
   @override
-  PlaceOfBirth get address;
+  String get placeOfBirth;
   @override
   bool get isPublicServant;
   @override
   bool get hasMei;
   @override
   bool get isPartner;
-  @override
-  bool get isVirtualOfficeOptant;
   @override
   @JsonKey(ignore: true)
   _$$PersonalInformationImplCopyWith<_$PersonalInformationImpl> get copyWith =>
@@ -758,6 +744,7 @@ EnterpriseInformation _$EnterpriseInformationFromJson(
 /// @nodoc
 mixin _$EnterpriseInformation {
   Address get address => throw _privateConstructorUsedError;
+  bool get isVirtualOfficeOptant => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -771,7 +758,7 @@ abstract class $EnterpriseInformationCopyWith<$Res> {
           $Res Function(EnterpriseInformation) then) =
       _$EnterpriseInformationCopyWithImpl<$Res, EnterpriseInformation>;
   @useResult
-  $Res call({Address address});
+  $Res call({Address address, bool isVirtualOfficeOptant});
 
   $AddressCopyWith<$Res> get address;
 }
@@ -791,12 +778,17 @@ class _$EnterpriseInformationCopyWithImpl<$Res,
   @override
   $Res call({
     Object? address = null,
+    Object? isVirtualOfficeOptant = null,
   }) {
     return _then(_value.copyWith(
       address: null == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
               as Address,
+      isVirtualOfficeOptant: null == isVirtualOfficeOptant
+          ? _value.isVirtualOfficeOptant
+          : isVirtualOfficeOptant // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 
@@ -818,7 +810,7 @@ abstract class _$$EnterpriseInformationImplCopyWith<$Res>
       __$$EnterpriseInformationImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({Address address});
+  $Res call({Address address, bool isVirtualOfficeOptant});
 
   @override
   $AddressCopyWith<$Res> get address;
@@ -837,12 +829,17 @@ class __$$EnterpriseInformationImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? address = null,
+    Object? isVirtualOfficeOptant = null,
   }) {
     return _then(_$EnterpriseInformationImpl(
       address: null == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
               as Address,
+      isVirtualOfficeOptant: null == isVirtualOfficeOptant
+          ? _value.isVirtualOfficeOptant
+          : isVirtualOfficeOptant // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -850,17 +847,20 @@ class __$$EnterpriseInformationImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$EnterpriseInformationImpl implements _EnterpriseInformation {
-  const _$EnterpriseInformationImpl({required this.address});
+  const _$EnterpriseInformationImpl(
+      {required this.address, required this.isVirtualOfficeOptant});
 
   factory _$EnterpriseInformationImpl.fromJson(Map<String, dynamic> json) =>
       _$$EnterpriseInformationImplFromJson(json);
 
   @override
   final Address address;
+  @override
+  final bool isVirtualOfficeOptant;
 
   @override
   String toString() {
-    return 'EnterpriseInformation(address: $address)';
+    return 'EnterpriseInformation(address: $address, isVirtualOfficeOptant: $isVirtualOfficeOptant)';
   }
 
   @override
@@ -868,12 +868,14 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$EnterpriseInformationImpl &&
-            (identical(other.address, address) || other.address == address));
+            (identical(other.address, address) || other.address == address) &&
+            (identical(other.isVirtualOfficeOptant, isVirtualOfficeOptant) ||
+                other.isVirtualOfficeOptant == isVirtualOfficeOptant));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, address);
+  int get hashCode => Object.hash(runtimeType, address, isVirtualOfficeOptant);
 
   @JsonKey(ignore: true)
   @override
@@ -891,14 +893,17 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
 }
 
 abstract class _EnterpriseInformation implements EnterpriseInformation {
-  const factory _EnterpriseInformation({required final Address address}) =
-      _$EnterpriseInformationImpl;
+  const factory _EnterpriseInformation(
+      {required final Address address,
+      required final bool isVirtualOfficeOptant}) = _$EnterpriseInformationImpl;
 
   factory _EnterpriseInformation.fromJson(Map<String, dynamic> json) =
       _$EnterpriseInformationImpl.fromJson;
 
   @override
   Address get address;
+  @override
+  bool get isVirtualOfficeOptant;
   @override
   @JsonKey(ignore: true)
   _$$EnterpriseInformationImplCopyWith<_$EnterpriseInformationImpl>

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../../../support/utils/constants.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'personal_document_scaffold_widget.dart';
 import 'personal_document_verification_widget.dart';
@@ -38,7 +40,17 @@ class _PersonalIdentificationScreenState
   void _listenableOCR() {
     if (viewModel.kycCommand.isSuccess) {
       Navigator.of(context)
-          .pushNamed('/onboarding/personal_document/validating');
+          .pushNamed('/onboarding/personal_document/face_recognition');
+    }
+
+    if (viewModel.kycCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Falha ao validar o documento',
+        iconPath: Constants.icRedClosePath,
+        message: 'Houve um erro ao validar o documento. Tente novamente.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+      );
     }
   }
 

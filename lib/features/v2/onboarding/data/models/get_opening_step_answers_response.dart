@@ -25,7 +25,7 @@ sealed class PersonalInformation with _$PersonalInformation {
     required String? birthDate,
     required String? maritalStatus,
     required String? motherName,
-    required PersonalInformationAddress address,
+    required String placeOfBirth,
     required bool isPublicServant,
     required bool hasMei,
     required bool isPartner,
@@ -50,6 +50,7 @@ sealed class PersonalInformationAddress with _$PersonalInformationAddress {
 sealed class EnterpriseInformation with _$EnterpriseInformation {
   const factory EnterpriseInformation({
     required EnterpriseAddress address,
+    required bool isVirtualOfficeOptant,
   }) = EnterpriseInformationSuccess;
 
   factory EnterpriseInformation.fromJson(Map<String, dynamic> json) =>

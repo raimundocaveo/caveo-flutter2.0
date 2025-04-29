@@ -18,6 +18,8 @@ class EditComplementaryDataLocalScreen extends StatefulWidget {
 
 class _EditComplementaryDataLocalScreenState
     extends State<EditComplementaryDataLocalScreen> {
+  final TextEditingController _controller = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<PersonalResumeViewModel>();
@@ -29,12 +31,15 @@ class _EditComplementaryDataLocalScreenState
             children: [
               OutlineTextInput(
                 onChanged: (value) {
-                  viewModel.citiesCommand.execute();
+                  viewModel.citiesCommand.execute(value);
                 },
+                controller: _controller,
                 hintText: 'Buscar por cidade',
                 leftIcon: const Icon(Icons.search),
                 rightIcon: const Icon(Icons.close_sharp),
-                onTapIcon: () {},
+                onTapIcon: () {
+                  _controller.clear();
+                },
               ),
               SizedBox(
                 height: Tokens.spacing.s16,

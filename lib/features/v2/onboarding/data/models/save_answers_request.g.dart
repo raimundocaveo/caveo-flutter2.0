@@ -17,6 +17,7 @@ _$SaveAnswersRequestImpl _$$SaveAnswersRequestImplFromJson(
           ? null
           : EnterpriseInformation.fromJson(
               json['enterprise-information'] as Map<String, dynamic>),
+      currentStep: $enumDecode(_$OpeningStepEnumMap, json['currentStep']),
     );
 
 Map<String, dynamic> _$$SaveAnswersRequestImplToJson(
@@ -24,7 +25,17 @@ Map<String, dynamic> _$$SaveAnswersRequestImplToJson(
     <String, dynamic>{
       'personal-information': instance.personalInformation,
       'enterprise-information': instance.enterpriseInformation,
+      'currentStep': _$OpeningStepEnumMap[instance.currentStep]!,
     };
+
+const _$OpeningStepEnumMap = {
+  OpeningStep.userDocumentsCollecting: 'userDocumentsCollecting',
+  OpeningStep.companyDocumentsCollecting: 'companyDocumentsCollecting',
+  OpeningStep.digitalCertificateNaturalPerson:
+      'digitalCertificateNaturalPerson',
+  OpeningStep.digitalCertificateNaturalIssued:
+      'digitalCertificateNaturalIssued',
+};
 
 _$PersonalInformationImpl _$$PersonalInformationImplFromJson(
         Map<String, dynamic> json) =>
@@ -34,11 +45,10 @@ _$PersonalInformationImpl _$$PersonalInformationImplFromJson(
       birthDate: json['birthDate'] as String,
       maritalStatus: json['maritalStatus'] as String,
       motherName: json['motherName'] as String,
-      address: PlaceOfBirth.fromJson(json['address'] as Map<String, dynamic>),
+      placeOfBirth: json['placeOfBirth'] as String,
       isPublicServant: json['isPublicServant'] as bool,
       hasMei: json['hasMei'] as bool,
       isPartner: json['isPartner'] as bool,
-      isVirtualOfficeOptant: json['isVirtualOfficeOptant'] as bool,
     );
 
 Map<String, dynamic> _$$PersonalInformationImplToJson(
@@ -49,11 +59,10 @@ Map<String, dynamic> _$$PersonalInformationImplToJson(
       'birthDate': instance.birthDate,
       'maritalStatus': instance.maritalStatus,
       'motherName': instance.motherName,
-      'address': instance.address,
+      'placeOfBirth': instance.placeOfBirth,
       'isPublicServant': instance.isPublicServant,
       'hasMei': instance.hasMei,
       'isPartner': instance.isPartner,
-      'isVirtualOfficeOptant': instance.isVirtualOfficeOptant,
     };
 
 _$PlaceOfBirthImpl _$$PlaceOfBirthImplFromJson(Map<String, dynamic> json) =>
@@ -74,12 +83,14 @@ _$EnterpriseInformationImpl _$$EnterpriseInformationImplFromJson(
         Map<String, dynamic> json) =>
     _$EnterpriseInformationImpl(
       address: Address.fromJson(json['address'] as Map<String, dynamic>),
+      isVirtualOfficeOptant: json['isVirtualOfficeOptant'] as bool,
     );
 
 Map<String, dynamic> _$$EnterpriseInformationImplToJson(
         _$EnterpriseInformationImpl instance) =>
     <String, dynamic>{
       'address': instance.address,
+      'isVirtualOfficeOptant': instance.isVirtualOfficeOptant,
     };
 
 _$AddressImpl _$$AddressImplFromJson(Map<String, dynamic> json) =>

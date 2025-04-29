@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'onboarding_enums.dart';
+
 part 'save_answers_request.freezed.dart';
 part 'save_answers_request.g.dart';
 
@@ -10,6 +12,7 @@ class SaveAnswersRequest with _$SaveAnswersRequest {
     PersonalInformation? personalInformation,
     @JsonKey(name: 'enterprise-information')
     EnterpriseInformation? enterpriseInformation,
+    required OpeningStep currentStep,
   }) = _SaveAnswersRequest;
 
   factory SaveAnswersRequest.fromJson(Map<String, dynamic> json) =>
@@ -24,11 +27,10 @@ class PersonalInformation with _$PersonalInformation {
     required String birthDate,
     required String maritalStatus,
     required String motherName,
-    required PlaceOfBirth address,
+    required String placeOfBirth,
     required bool isPublicServant,
     required bool hasMei,
     required bool isPartner,
-    required bool isVirtualOfficeOptant,
   }) = _PersonalInformation;
 
   factory PersonalInformation.fromJson(Map<String, dynamic> json) =>
@@ -51,6 +53,7 @@ sealed class PlaceOfBirth with _$PlaceOfBirth {
 class EnterpriseInformation with _$EnterpriseInformation {
   const factory EnterpriseInformation({
     required Address address,
+    required bool isVirtualOfficeOptant,
   }) = _EnterpriseInformation;
 
   factory EnterpriseInformation.fromJson(Map<String, dynamic> json) =>

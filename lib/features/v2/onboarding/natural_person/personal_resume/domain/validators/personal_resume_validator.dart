@@ -51,11 +51,6 @@ class PersonalResumeValidator extends LucidValidator<PersonalResumeModel> {
           (address) => address.city != null,
           'Cidade obrigatória',
           'city',
-        )
-        .must(
-          (address) => address.state != null,
-          'Estado obrigatório',
-          'state',
         );
   }
 }
