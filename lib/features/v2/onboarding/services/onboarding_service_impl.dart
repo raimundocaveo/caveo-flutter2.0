@@ -48,7 +48,7 @@ class OnboardingServiceImpl implements OnboardingService {
 
       if (response == null) {
         return Failure(
-          AsyncResultException('Erro ao buscar informações da empresa'),
+          AsyncResultException('Erro ao buscar informações'),
         );
       }
 

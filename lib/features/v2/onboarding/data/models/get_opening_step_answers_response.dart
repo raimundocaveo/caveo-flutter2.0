@@ -20,12 +20,15 @@ sealed class GetOpeningStepAnswersResponse
 @freezed
 sealed class PersonalInformation with _$PersonalInformation {
   const factory PersonalInformation({
-    required String name,
-    required PersonalInformationDocuments personalInformationDocuments,
-    required PersonalInformationComplementaryData
-        personalInformationComplementaryData,
-    required PersonalInformationProfessionalStatus
-        personalInformationProfessionalStatus,
+    required String? rg,
+    required String? cpf,
+    required String? birthDate,
+    required String? maritalStatus,
+    required String? motherName,
+    required PersonalInformationAddress address,
+    required bool isPublicServant,
+    required bool hasMei,
+    required bool isPartner,
   }) = PersonalInformationSuccess;
 
   factory PersonalInformation.fromJson(Map<String, dynamic> json) =>
@@ -33,37 +36,10 @@ sealed class PersonalInformation with _$PersonalInformation {
 }
 
 @freezed
-sealed class PersonalInformationDocuments with _$PersonalInformationDocuments {
-  const factory PersonalInformationDocuments({
-    required String? rg,
-    required String? cpf,
-  }) = PersonalInformationDocumentsSuccess;
-
-  factory PersonalInformationDocuments.fromJson(Map<String, dynamic> json) =>
-      _$PersonalInformationDocumentsFromJson(json);
-}
-
-@freezed
-sealed class PersonalInformationComplementaryData
-    with _$PersonalInformationComplementaryData {
-  const factory PersonalInformationComplementaryData({
-    required String? birthOfDate,
-    required String? maritalStatus,
-    required String? montherName,
-    required PersonalInformationAddress? address,
-  }) = PersonalInformationComplementaryDataSuccess;
-
-  factory PersonalInformationComplementaryData.fromJson(
-    Map<String, dynamic> json,
-  ) =>
-      _$PersonalInformationComplementaryDataFromJson(json);
-}
-
-@freezed
 sealed class PersonalInformationAddress with _$PersonalInformationAddress {
   const factory PersonalInformationAddress({
-    required String? city,
     required String? state,
+    required String? city,
   }) = PersonalInformationAddressSuccess;
 
   factory PersonalInformationAddress.fromJson(Map<String, dynamic> json) =>
@@ -71,24 +47,9 @@ sealed class PersonalInformationAddress with _$PersonalInformationAddress {
 }
 
 @freezed
-sealed class PersonalInformationProfessionalStatus
-    with _$PersonalInformationProfessionalStatus {
-  const factory PersonalInformationProfessionalStatus({
-    required bool isPublicServant,
-    required bool hasMEI,
-    required bool isPartner,
-  }) = PersonalInformationProfessionalStatusSuccess;
-
-  factory PersonalInformationProfessionalStatus.fromJson(
-    Map<String, dynamic> json,
-  ) =>
-      _$PersonalInformationProfessionalStatusFromJson(json);
-}
-
-@freezed
 sealed class EnterpriseInformation with _$EnterpriseInformation {
   const factory EnterpriseInformation({
-    required EnterpriseAddress enterpriseAddress,
+    required EnterpriseAddress address,
   }) = EnterpriseInformationSuccess;
 
   factory EnterpriseInformation.fromJson(Map<String, dynamic> json) =>

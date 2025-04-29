@@ -7,6 +7,7 @@ import 'package:result_dart/result_dart.dart';
 import '../../../../../../support/extensions/files_extension.dart';
 import '../../../data/models/get_opening_cities_response.dart';
 import '../../../data/repositories/onboarding_repository.dart';
+import '../../../view_models/onboarding_viewmodel.dart';
 import '../../domain/models/legal_person.dart';
 import '../data/exceptions/not_supported_city_exception.dart';
 import '../data/exceptions/not_supported_state_exception.dart';
@@ -16,6 +17,7 @@ class LegalResumeViewModel extends ChangeNotifier {
   late final loadCitiesCommand = Command0(_loadCitiesCommand);
   late final editOpeningAddressCommand = Command0(_editOpeningAddressCommand);
   late final saveCommand = Command0(_saveCommand);
+  late final OnboardingViewModel onboardingViewModel;
 
   LegalPerson _legalPerson;
 
@@ -42,22 +44,24 @@ class LegalResumeViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao buscar informações da empresa'));
     }
 
-    updateEnterpriseTradingName(
-      '${data.personalInformation.name.substring(0, 2)} Serviços Médicos',
-    );
+    final userName = onboardingViewModel.user?.name;
 
-    updateEnterpriseLegalName(
-      '${data.personalInformation.name} LTDA',
-    );
+    if (userName == null) {
+      return Failure(Exception('Erro ao buscar informações do usuário'));
+    }
+
+    updateEnterpriseTradingName('${userName.substring(0, 2)} Serviços Médicos');
+
+    updateEnterpriseLegalName('$userName LTDA');
 
     updateEnterpriseOpeningAddress(
       EnterpriseAddress(
-        city: data.enterpriseInformation.enterpriseAddress.city,
-        state: data.enterpriseInformation.enterpriseAddress.state,
-        street: data.enterpriseInformation.enterpriseAddress.street,
-        number: data.enterpriseInformation.enterpriseAddress.number,
-        neighborhood: data.enterpriseInformation.enterpriseAddress.neighborhood,
-        zipCode: data.enterpriseInformation.enterpriseAddress.zipCode,
+        city: data.enterpriseInformation.address.city,
+        state: data.enterpriseInformation.address.state,
+        street: data.enterpriseInformation.address.street,
+        number: data.enterpriseInformation.address.number,
+        neighborhood: data.enterpriseInformation.address.neighborhood,
+        zipCode: data.enterpriseInformation.address.zipCode,
       ),
     );
 

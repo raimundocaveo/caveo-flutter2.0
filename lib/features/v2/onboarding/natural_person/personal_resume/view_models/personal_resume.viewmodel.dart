@@ -231,7 +231,6 @@ class PersonalResumeViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _resume() async {
-    await Future.delayed(const Duration(seconds: 2));
     final response = await onboardingRepository.getOpeningStepAnswers();
 
     if (response.isError()) {
@@ -247,38 +246,34 @@ class PersonalResumeViewModel extends ChangeNotifier {
     final maritalStatus = MaritalStatus.values.firstWhere(
       (status) =>
           status.toString() ==
-          'MaritalStatus.${data.personalInformation.personalInformationComplementaryData.maritalStatus?.toString()}',
+          'MaritalStatus.${data.personalInformation.maritalStatus?.toString()}',
       orElse: () => MaritalStatus.single,
     );
+
+    final isEmptyCPF = data.personalInformation.cpf == null ||
+        data.personalInformation.cpf?.isEmpty == true;
 
     personalResumeModel = personalResumeModel.copyWith(
       personalResumeModelComplementaryData:
           PersonalResumeModelComplementaryData(
-        birthOfDate: data.personalInformation
-            .personalInformationComplementaryData.birthOfDate,
+        birthOfDate: data.personalInformation.birthDate,
         maritalStatus: maritalStatus,
-        montherName: data.personalInformation
-            .personalInformationComplementaryData.montherName,
+        montherName: data.personalInformation.motherName,
         address: PersonalResumeModelAddress(
-          city: data.personalInformation.personalInformationComplementaryData
-              .address?.city,
-          state: data.personalInformation.personalInformationComplementaryData
-              .address?.state,
+          city: data.personalInformation.address.city,
+          state: data.personalInformation.address.state,
         ),
       ),
-      name: data.personalInformation.name,
+      name: "Trocar nome",
       personalInformationProfessionalStatus:
           PersonalInformationProfessionalStatus(
-        isPublicServant: data.personalInformation
-            .personalInformationProfessionalStatus.isPublicServant,
-        hasMEI: data
-            .personalInformation.personalInformationProfessionalStatus.hasMEI,
-        isPartner: data.personalInformation
-            .personalInformationProfessionalStatus.isPartner,
+        isPublicServant: data.personalInformation.isPublicServant,
+        hasMEI: data.personalInformation.hasMei,
+        isPartner: data.personalInformation.isPartner,
       ),
       personalResumeModelDocuments: PersonalResumeModelDocuments(
-        rg: data.personalInformation.personalInformationDocuments.rg,
-        cpf: data.personalInformation.personalInformationDocuments.cpf,
+        rg: data.personalInformation.rg,
+        cpf: isEmptyCPF ? null : data.personalInformation.cpf,
       ),
     );
 

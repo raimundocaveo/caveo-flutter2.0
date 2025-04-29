@@ -83,7 +83,7 @@ class OnboardingViewModel extends ChangeNotifier {
       }
 
       if (onboardingModel.currentAnswer ==
-          OpeningQuestion.personalIdentification) {
+          OpeningQuestion.personalInformation) {
         return const Success('/onboarding/personal_document/resume');
       }
 

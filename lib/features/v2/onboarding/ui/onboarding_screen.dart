@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/placeholders/loading_placeholder.dart';
@@ -43,9 +44,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _listenableSendDocuments() {
     if (viewModel.sendDocumentsCommand.isSuccess) {
-      Navigator.of(context).pushNamed(
-        '/onboarding/personal_document',
-      );
+      final result =
+          viewModel.sendDocumentsCommand.value as SuccessCommand<String>;
+      Navigator.of(context).pushNamed(result.value);
     }
 
     if (viewModel.sendDocumentsCommand.isFailure) {
