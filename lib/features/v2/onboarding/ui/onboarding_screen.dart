@@ -38,7 +38,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _listenableGetUserData() async {
     if (viewModel.getUserDataCommand.isFailure) {
-      await viewModel.logout();
+      showDefaultBottomSheet(
+        title: 'Erro ao carregar as informações',
+        iconPath: Constants.icRedClosePath,
+        message: 'Por favor, tente novamente mais tarde.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: () async => await viewModel.logout(),
+        height: 350,
+      );
     }
   }
 

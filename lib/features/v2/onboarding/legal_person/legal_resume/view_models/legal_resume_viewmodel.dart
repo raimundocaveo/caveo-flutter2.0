@@ -17,7 +17,7 @@ class LegalResumeViewModel extends ChangeNotifier {
   late final loadCitiesCommand = Command0(_loadCitiesCommand);
   late final editOpeningAddressCommand = Command0(_editOpeningAddressCommand);
   late final saveCommand = Command0(_saveCommand);
-  late final OnboardingViewModel onboardingViewModel;
+  final OnboardingViewModel onboardingViewModel;
 
   LegalPerson _legalPerson;
 
@@ -28,6 +28,7 @@ class LegalResumeViewModel extends ChangeNotifier {
   LegalResumeViewModel({
     required LegalPerson legalPerson,
     required OnboardingRepository onboardingRepository,
+    required this.onboardingViewModel,
   })  : _legalPerson = legalPerson,
         _onboardingRepository = onboardingRepository;
 
@@ -50,7 +51,11 @@ class LegalResumeViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao buscar informações do usuário'));
     }
 
-    updateEnterpriseTradingName('${userName.substring(0, 2)} Serviços Médicos');
+    final fullName = userName.split(RegExp(r'\s+'));
+
+    updateEnterpriseTradingName(
+      '${fullName.elementAt(0)} Serviços Médicos',
+    );
 
     updateEnterpriseLegalName('$userName LTDA');
 

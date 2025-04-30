@@ -41,7 +41,7 @@ class _DocumentValidatedErrorScreenState
       ),
       body: PopScope(
         canPop: false,
-        onPopInvoked: (didPop) => Navigator.of(context).pushReplacementNamed(
+        onPopInvoked: (didPop) => Navigator.of(context).popAndPushNamed(
           '/onboarding/personal_document',
         ),
         child: ListenableBuilder(

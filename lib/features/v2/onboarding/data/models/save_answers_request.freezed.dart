@@ -26,6 +26,8 @@ mixin _$SaveAnswersRequest {
   @JsonKey(name: 'enterprise-information')
   EnterpriseInformation? get enterpriseInformation =>
       throw _privateConstructorUsedError;
+  @JsonKey(name: 'face-recognition')
+  FaceRecon? get faceRecognition => throw _privateConstructorUsedError;
   OpeningStep get currentStep => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -45,10 +47,12 @@ abstract class $SaveAnswersRequestCopyWith<$Res> {
       PersonalInformation? personalInformation,
       @JsonKey(name: 'enterprise-information')
       EnterpriseInformation? enterpriseInformation,
+      @JsonKey(name: 'face-recognition') FaceRecon? faceRecognition,
       OpeningStep currentStep});
 
   $PersonalInformationCopyWith<$Res>? get personalInformation;
   $EnterpriseInformationCopyWith<$Res>? get enterpriseInformation;
+  $FaceReconCopyWith<$Res>? get faceRecognition;
 }
 
 /// @nodoc
@@ -66,6 +70,7 @@ class _$SaveAnswersRequestCopyWithImpl<$Res, $Val extends SaveAnswersRequest>
   $Res call({
     Object? personalInformation = freezed,
     Object? enterpriseInformation = freezed,
+    Object? faceRecognition = freezed,
     Object? currentStep = null,
   }) {
     return _then(_value.copyWith(
@@ -77,6 +82,10 @@ class _$SaveAnswersRequestCopyWithImpl<$Res, $Val extends SaveAnswersRequest>
           ? _value.enterpriseInformation
           : enterpriseInformation // ignore: cast_nullable_to_non_nullable
               as EnterpriseInformation?,
+      faceRecognition: freezed == faceRecognition
+          ? _value.faceRecognition
+          : faceRecognition // ignore: cast_nullable_to_non_nullable
+              as FaceRecon?,
       currentStep: null == currentStep
           ? _value.currentStep
           : currentStep // ignore: cast_nullable_to_non_nullable
@@ -109,6 +118,18 @@ class _$SaveAnswersRequestCopyWithImpl<$Res, $Val extends SaveAnswersRequest>
       return _then(_value.copyWith(enterpriseInformation: value) as $Val);
     });
   }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $FaceReconCopyWith<$Res>? get faceRecognition {
+    if (_value.faceRecognition == null) {
+      return null;
+    }
+
+    return $FaceReconCopyWith<$Res>(_value.faceRecognition!, (value) {
+      return _then(_value.copyWith(faceRecognition: value) as $Val);
+    });
+  }
 }
 
 /// @nodoc
@@ -124,12 +145,15 @@ abstract class _$$SaveAnswersRequestImplCopyWith<$Res>
       PersonalInformation? personalInformation,
       @JsonKey(name: 'enterprise-information')
       EnterpriseInformation? enterpriseInformation,
+      @JsonKey(name: 'face-recognition') FaceRecon? faceRecognition,
       OpeningStep currentStep});
 
   @override
   $PersonalInformationCopyWith<$Res>? get personalInformation;
   @override
   $EnterpriseInformationCopyWith<$Res>? get enterpriseInformation;
+  @override
+  $FaceReconCopyWith<$Res>? get faceRecognition;
 }
 
 /// @nodoc
@@ -145,6 +169,7 @@ class __$$SaveAnswersRequestImplCopyWithImpl<$Res>
   $Res call({
     Object? personalInformation = freezed,
     Object? enterpriseInformation = freezed,
+    Object? faceRecognition = freezed,
     Object? currentStep = null,
   }) {
     return _then(_$SaveAnswersRequestImpl(
@@ -156,6 +181,10 @@ class __$$SaveAnswersRequestImplCopyWithImpl<$Res>
           ? _value.enterpriseInformation
           : enterpriseInformation // ignore: cast_nullable_to_non_nullable
               as EnterpriseInformation?,
+      faceRecognition: freezed == faceRecognition
+          ? _value.faceRecognition
+          : faceRecognition // ignore: cast_nullable_to_non_nullable
+              as FaceRecon?,
       currentStep: null == currentStep
           ? _value.currentStep
           : currentStep // ignore: cast_nullable_to_non_nullable
@@ -170,6 +199,7 @@ class _$SaveAnswersRequestImpl implements _SaveAnswersRequest {
   const _$SaveAnswersRequestImpl(
       {@JsonKey(name: 'personal-information') this.personalInformation,
       @JsonKey(name: 'enterprise-information') this.enterpriseInformation,
+      @JsonKey(name: 'face-recognition') this.faceRecognition,
       required this.currentStep});
 
   factory _$SaveAnswersRequestImpl.fromJson(Map<String, dynamic> json) =>
@@ -182,11 +212,14 @@ class _$SaveAnswersRequestImpl implements _SaveAnswersRequest {
   @JsonKey(name: 'enterprise-information')
   final EnterpriseInformation? enterpriseInformation;
   @override
+  @JsonKey(name: 'face-recognition')
+  final FaceRecon? faceRecognition;
+  @override
   final OpeningStep currentStep;
 
   @override
   String toString() {
-    return 'SaveAnswersRequest(personalInformation: $personalInformation, enterpriseInformation: $enterpriseInformation, currentStep: $currentStep)';
+    return 'SaveAnswersRequest(personalInformation: $personalInformation, enterpriseInformation: $enterpriseInformation, faceRecognition: $faceRecognition, currentStep: $currentStep)';
   }
 
   @override
@@ -198,14 +231,16 @@ class _$SaveAnswersRequestImpl implements _SaveAnswersRequest {
                 other.personalInformation == personalInformation) &&
             (identical(other.enterpriseInformation, enterpriseInformation) ||
                 other.enterpriseInformation == enterpriseInformation) &&
+            (identical(other.faceRecognition, faceRecognition) ||
+                other.faceRecognition == faceRecognition) &&
             (identical(other.currentStep, currentStep) ||
                 other.currentStep == currentStep));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, personalInformation, enterpriseInformation, currentStep);
+  int get hashCode => Object.hash(runtimeType, personalInformation,
+      enterpriseInformation, faceRecognition, currentStep);
 
   @JsonKey(ignore: true)
   @override
@@ -228,6 +263,7 @@ abstract class _SaveAnswersRequest implements SaveAnswersRequest {
       final PersonalInformation? personalInformation,
       @JsonKey(name: 'enterprise-information')
       final EnterpriseInformation? enterpriseInformation,
+      @JsonKey(name: 'face-recognition') final FaceRecon? faceRecognition,
       required final OpeningStep currentStep}) = _$SaveAnswersRequestImpl;
 
   factory _SaveAnswersRequest.fromJson(Map<String, dynamic> json) =
@@ -240,10 +276,148 @@ abstract class _SaveAnswersRequest implements SaveAnswersRequest {
   @JsonKey(name: 'enterprise-information')
   EnterpriseInformation? get enterpriseInformation;
   @override
+  @JsonKey(name: 'face-recognition')
+  FaceRecon? get faceRecognition;
+  @override
   OpeningStep get currentStep;
   @override
   @JsonKey(ignore: true)
   _$$SaveAnswersRequestImplCopyWith<_$SaveAnswersRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FaceRecon _$FaceReconFromJson(Map<String, dynamic> json) {
+  return _FaceRecon.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FaceRecon {
+  String get key => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $FaceReconCopyWith<FaceRecon> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FaceReconCopyWith<$Res> {
+  factory $FaceReconCopyWith(FaceRecon value, $Res Function(FaceRecon) then) =
+      _$FaceReconCopyWithImpl<$Res, FaceRecon>;
+  @useResult
+  $Res call({String key});
+}
+
+/// @nodoc
+class _$FaceReconCopyWithImpl<$Res, $Val extends FaceRecon>
+    implements $FaceReconCopyWith<$Res> {
+  _$FaceReconCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? key = null,
+  }) {
+    return _then(_value.copyWith(
+      key: null == key
+          ? _value.key
+          : key // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$FaceReconImplCopyWith<$Res>
+    implements $FaceReconCopyWith<$Res> {
+  factory _$$FaceReconImplCopyWith(
+          _$FaceReconImpl value, $Res Function(_$FaceReconImpl) then) =
+      __$$FaceReconImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String key});
+}
+
+/// @nodoc
+class __$$FaceReconImplCopyWithImpl<$Res>
+    extends _$FaceReconCopyWithImpl<$Res, _$FaceReconImpl>
+    implements _$$FaceReconImplCopyWith<$Res> {
+  __$$FaceReconImplCopyWithImpl(
+      _$FaceReconImpl _value, $Res Function(_$FaceReconImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? key = null,
+  }) {
+    return _then(_$FaceReconImpl(
+      key: null == key
+          ? _value.key
+          : key // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FaceReconImpl implements _FaceRecon {
+  const _$FaceReconImpl({required this.key});
+
+  factory _$FaceReconImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FaceReconImplFromJson(json);
+
+  @override
+  final String key;
+
+  @override
+  String toString() {
+    return 'FaceRecon(key: $key)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FaceReconImpl &&
+            (identical(other.key, key) || other.key == key));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, key);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FaceReconImplCopyWith<_$FaceReconImpl> get copyWith =>
+      __$$FaceReconImplCopyWithImpl<_$FaceReconImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FaceReconImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _FaceRecon implements FaceRecon {
+  const factory _FaceRecon({required final String key}) = _$FaceReconImpl;
+
+  factory _FaceRecon.fromJson(Map<String, dynamic> json) =
+      _$FaceReconImpl.fromJson;
+
+  @override
+  String get key;
+  @override
+  @JsonKey(ignore: true)
+  _$$FaceReconImplCopyWith<_$FaceReconImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

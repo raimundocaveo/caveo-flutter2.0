@@ -17,6 +17,10 @@ _$SaveAnswersRequestImpl _$$SaveAnswersRequestImplFromJson(
           ? null
           : EnterpriseInformation.fromJson(
               json['enterprise-information'] as Map<String, dynamic>),
+      faceRecognition: json['face-recognition'] == null
+          ? null
+          : FaceRecon.fromJson(
+              json['face-recognition'] as Map<String, dynamic>),
       currentStep: $enumDecode(_$OpeningStepEnumMap, json['currentStep']),
     );
 
@@ -25,6 +29,7 @@ Map<String, dynamic> _$$SaveAnswersRequestImplToJson(
     <String, dynamic>{
       'personal-information': instance.personalInformation,
       'enterprise-information': instance.enterpriseInformation,
+      'face-recognition': instance.faceRecognition,
       'currentStep': _$OpeningStepEnumMap[instance.currentStep]!,
     };
 
@@ -37,6 +42,16 @@ const _$OpeningStepEnumMap = {
       'digitalCertificateNaturalIssued',
   OpeningStep.userFaceRecognition: 'userFaceRecognition',
 };
+
+_$FaceReconImpl _$$FaceReconImplFromJson(Map<String, dynamic> json) =>
+    _$FaceReconImpl(
+      key: json['key'] as String,
+    );
+
+Map<String, dynamic> _$$FaceReconImplToJson(_$FaceReconImpl instance) =>
+    <String, dynamic>{
+      'key': instance.key,
+    };
 
 _$PersonalInformationImpl _$$PersonalInformationImplFromJson(
         Map<String, dynamic> json) =>

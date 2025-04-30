@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'onboarding_enums.dart';
@@ -12,11 +14,20 @@ class SaveAnswersRequest with _$SaveAnswersRequest {
     PersonalInformation? personalInformation,
     @JsonKey(name: 'enterprise-information')
     EnterpriseInformation? enterpriseInformation,
+    @JsonKey(name: 'face-recognition') FaceRecon? faceRecognition,
     required OpeningStep currentStep,
   }) = _SaveAnswersRequest;
 
   factory SaveAnswersRequest.fromJson(Map<String, dynamic> json) =>
       _$SaveAnswersRequestFromJson(json);
+}
+
+@freezed
+sealed class FaceRecon with _$FaceRecon {
+  const factory FaceRecon({required String key}) = _FaceRecon;
+
+  factory FaceRecon.fromJson(Map<String, dynamic> json) =>
+      _$FaceReconFromJson(json);
 }
 
 @freezed

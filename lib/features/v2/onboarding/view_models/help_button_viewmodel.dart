@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 class HelpButtonViewModel {
   late final helpCommand = Command0(_handleWhatsappHelp);
 
-  final contactUrl = 'https://wa.me/551135396735';
+  final contactUrl = 'https://wa.me/5511974952021';
 
   AsyncResult<Unit> _handleWhatsappHelp() async {
     final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(contactUrl));

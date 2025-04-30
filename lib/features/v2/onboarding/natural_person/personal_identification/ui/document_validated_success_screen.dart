@@ -40,19 +40,16 @@ class _DocumentValidatedSuccessScreenState
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (_) {
-        Navigator.pushNamed(
-          context,
-          '/onboarding/personal_document',
-        );
-      },
+      onPopInvoked: (didPop) => Navigator.of(context).popAndPushNamed(
+        '/onboarding/personal_document',
+      ),
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: OnboardingHeaderWidget(
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              Navigator.pushNamed(
+              Navigator.popAndPushNamed(
                 context,
                 '/onboarding/personal_document',
               );

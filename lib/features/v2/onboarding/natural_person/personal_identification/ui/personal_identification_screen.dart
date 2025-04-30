@@ -40,7 +40,7 @@ class _PersonalIdentificationScreenState
   void _listenableOCR() {
     if (viewModel.kycCommand.isSuccess) {
       Navigator.of(context)
-          .pushNamed('/onboarding/personal_document/validating');
+          .pushNamed('/onboarding/personal_document/validating/success');
     }
 
     if (viewModel.kycCommand.isFailure) {

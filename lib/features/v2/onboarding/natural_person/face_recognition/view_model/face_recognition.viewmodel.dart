@@ -1,7 +1,9 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:uuid/uuid.dart';
+import '../../../data/models/onboarding_enums.dart';
+import '../../../data/models/save_answers_request.dart';
 import '../../../data/repositories/onboarding_repository.dart';
 import '../../personal_identification/domain/entities/personal_identification_model.dart';
 
@@ -59,12 +61,26 @@ class FaceRecognitionViewModel {
         documentNumber: documentNumber,
       );
 
-      if (service.isError()) {
+      final imageKey = service.getOrNull()?.imageOutput?.imageKey;
+
+      if (service.isError() || imageKey == null) {
         return Failure(Exception('Failed to start face recognition'));
       }
 
+      final saveKeyResult = await onboardingRepository.saveOpeningStepAnswers(
+        SaveAnswersRequest(
+          currentStep: OpeningStep.userFaceRecognition,
+          faceRecognition: FaceRecon(key: imageKey),
+        ),
+      );
+
+      if (saveKeyResult.isError()) {
+        return Failure(Exception('Failed to save face recognition key'));
+      }
+
       return const Success(unit);
-    } on Exception {
+    } on Exception catch (e) {
+      debugPrint(e.toString());
       return Failure(Exception('Failed to start face recognition'));
     }
   }

@@ -28,7 +28,7 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
         true,
         false,
         true,
-        true,
+        false,
         documentNumber,
       );
 
