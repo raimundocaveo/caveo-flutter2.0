@@ -14,7 +14,7 @@ import '../data/exceptions/not_supported_state_exception.dart';
 
 class LegalResumeViewModel extends ChangeNotifier {
   late final loadCommand = Command0(_loadCommand);
-  late final loadCitiesCommand = Command0(_loadCitiesCommand);
+  late final loadCitiesCommand = Command2(_loadCitiesCommand);
   late final editOpeningAddressCommand = Command0(_editOpeningAddressCommand);
   late final saveCommand = Command0(_saveCommand);
   final OnboardingViewModel onboardingViewModel;
@@ -80,8 +80,14 @@ class LegalResumeViewModel extends ChangeNotifier {
     return const Success(unit);
   }
 
-  AsyncResult<Unit> _loadCitiesCommand() async {
-    final response = await _onboardingRepository.getOpeningCities();
+  AsyncResult<Unit> _loadCitiesCommand(
+    String? uf,
+    String? name,
+  ) async {
+    final response = await _onboardingRepository.getOpeningCities(
+      name: name,
+      uf: uf,
+    );
 
     if (response.isError()) {
       return Failure(Exception('Erro ao buscar informações da empresa'));

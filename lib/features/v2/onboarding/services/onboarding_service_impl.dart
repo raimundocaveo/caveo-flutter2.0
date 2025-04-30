@@ -67,10 +67,15 @@ class OnboardingServiceImpl implements OnboardingService {
   }
 
   @override
-  AsyncResult<GetOpeningCitiesResponse> getOpeningCities() async {
+  AsyncResult<GetOpeningCitiesResponse> getOpeningCities(
+      {String? uf, String? name}) async {
     try {
       final result = await _httpClient.get(
-        '/onboarding/opening/cities',
+        '/address',
+        queryParameters: {
+          'uf': uf,
+          'name': name,
+        },
       );
 
       final response = result.getOrNull();
@@ -79,7 +84,13 @@ class OnboardingServiceImpl implements OnboardingService {
         return Failure(AsyncResultException('Erro ao buscar cidades'));
       }
 
-      return Success(GetOpeningCitiesResponse.fromJson(response.data));
+      final citiesJson = response.data as List<dynamic>;
+
+      return Success(
+        GetOpeningCitiesResponse.success(
+            cities:
+                citiesJson.map((city) => OpeningCity.fromJson(city)).toList()),
+      );
     } on DioException catch (e) {
       return Failure(AsyncResultException('Erro ao buscar cidades: $e'));
     } on Exception catch (e) {

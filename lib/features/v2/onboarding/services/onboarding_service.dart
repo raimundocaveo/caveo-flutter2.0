@@ -8,6 +8,9 @@ import '../data/models/save_answers_request.dart';
 abstract interface class OnboardingService {
   AsyncResult<GetOpeningStepsResponse> getCurrentOpeningStep();
   AsyncResult<GetOpeningStepAnswersResponse> getOpeningStepAnswers();
-  AsyncResult<GetOpeningCitiesResponse> getOpeningCities();
+  AsyncResult<GetOpeningCitiesResponse> getOpeningCities({
+    String? uf,
+    String? name,
+  });
   AsyncResult<Unit> saveOpeningStepAnswers(SaveAnswersRequest input);
 }

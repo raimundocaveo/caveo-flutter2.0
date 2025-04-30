@@ -37,7 +37,6 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
     viewModel.loadCitiesCommand.addListener(_listenableCities);
     viewModel.saveCommand.addListener(_listenableSave);
     viewModel.loadCommand.execute();
-    viewModel.loadCitiesCommand.execute();
   }
 
   void _listenable() {
@@ -49,6 +48,13 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
         onTapCancelButton: () {
           Navigator.pop(context);
         },
+      );
+    }
+
+    if (viewModel.loadCommand.isSuccess) {
+      viewModel.loadCitiesCommand.execute(
+        viewModel.legalPerson.enterpriseOpeningAddress.state,
+        viewModel.legalPerson.enterpriseOpeningAddress.city,
       );
     }
   }

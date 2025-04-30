@@ -10,6 +10,9 @@ abstract interface class OnboardingRepository {
   AsyncResult<GetOpeningStepsResponse> getCurrentOpeningStep();
   AsyncResult<GetOpeningStepAnswersResponse> getOpeningStepAnswers();
   AsyncResult<List<LocalizationServiceCitiesOutput>> getSupportedCities();
-  AsyncResult<GetOpeningCitiesResponse> getOpeningCities();
+  AsyncResult<GetOpeningCitiesResponse> getOpeningCities({
+    String? uf,
+    String? name,
+  });
   AsyncResult<Unit> saveOpeningStepAnswers(SaveAnswersRequest input);
 }

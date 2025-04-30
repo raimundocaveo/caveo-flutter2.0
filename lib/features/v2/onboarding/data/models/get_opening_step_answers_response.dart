@@ -51,6 +51,8 @@ sealed class EnterpriseInformation with _$EnterpriseInformation {
   const factory EnterpriseInformation({
     required EnterpriseAddress? address,
     required bool isVirtualOfficeOptant,
+    required String? iptuFile,
+    required String? rentalContractFile,
   }) = EnterpriseInformationSuccess;
 
   factory EnterpriseInformation.fromJson(Map<String, dynamic> json) =>

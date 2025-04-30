@@ -54,8 +54,14 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
   }
 
   @override
-  AsyncResult<GetOpeningCitiesResponse> getOpeningCities() async {
-    final response = await _onboardingService.getOpeningCities();
+  AsyncResult<GetOpeningCitiesResponse> getOpeningCities({
+    String? uf,
+    String? name,
+  }) async {
+    final response = await _onboardingService.getOpeningCities(
+      name: name,
+      uf: uf,
+    );
 
     if (response.isError()) {
       return Failure(Exception('Erro ao buscar cidades'));
@@ -67,7 +73,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
       return Failure(Exception('Erro ao buscar cidades'));
     }
 
-    return Success(data);
+    return Success(data as GetOpeningCitiesResponse);
   }
 
   @override

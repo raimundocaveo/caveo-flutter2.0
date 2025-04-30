@@ -73,6 +73,8 @@ _$EnterpriseInformationSuccessImpl _$$EnterpriseInformationSuccessImplFromJson(
           ? null
           : EnterpriseAddress.fromJson(json['address'] as Map<String, dynamic>),
       isVirtualOfficeOptant: json['isVirtualOfficeOptant'] as bool,
+      iptuFile: json['iptuFile'] as String?,
+      rentalContractFile: json['rentalContractFile'] as String?,
     );
 
 Map<String, dynamic> _$$EnterpriseInformationSuccessImplToJson(
@@ -80,6 +82,8 @@ Map<String, dynamic> _$$EnterpriseInformationSuccessImplToJson(
     <String, dynamic>{
       'address': instance.address,
       'isVirtualOfficeOptant': instance.isVirtualOfficeOptant,
+      'iptuFile': instance.iptuFile,
+      'rentalContractFile': instance.rentalContractFile,
     };
 
 _$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(
