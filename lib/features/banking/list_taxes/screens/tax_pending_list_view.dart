@@ -21,7 +21,7 @@ class TaxPendingListView extends StatelessWidget {
       children: [
         _renderInfo().visibility(viewModel.userHasActiveBankingAccount),
         const SizedBox(height: 8),
-        _renderList(context),
+        _renderList(),
       ],
     );
   }
@@ -44,7 +44,7 @@ class TaxPendingListView extends StatelessWidget {
     );
   }
 
-  Widget _renderList(BuildContext context) {
+  Widget _renderList() {
     if(viewModel.pendingTaxes.isEmpty) {
       return _renderEmptyList();
     }
@@ -93,8 +93,7 @@ class TaxPendingListView extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),
-                const SizedBox(height: 8),
+              )
             ],
           )
         ),
