@@ -158,6 +158,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
                             number: '',
                             neighborhood: '',
                             zipCode: '',
+                            complement: '',
                           ),
                         );
                       },

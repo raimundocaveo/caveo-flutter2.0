@@ -48,6 +48,7 @@ _$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(
       city: json['city'] as String,
       state: json['state'] as String,
       zipCode: json['zipCode'] as String,
+      complement: json['complement'] as String,
     );
 
 Map<String, dynamic> _$$EnterpriseAddressImplToJson(
@@ -59,4 +60,5 @@ Map<String, dynamic> _$$EnterpriseAddressImplToJson(
       'city': instance.city,
       'state': instance.state,
       'zipCode': instance.zipCode,
+      'complement': instance.complement,
     };

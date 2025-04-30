@@ -162,13 +162,15 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
             listenable: Listenable.merge([
               viewModel.resumeCommand,
               viewModel.hasRead,
-              viewModel.personalResumeModelNotifier
+              viewModel.personalResumeModelNotifier,
+              viewModel.saveResumeCommand
             ]),
             builder: (context, child) {
               return ButtonWidget(
                 text: 'Continuar',
                 isDisabled: _handleValidateForm(viewModel),
-                isLoading: viewModel.resumeCommand.isRunning,
+                isLoading: viewModel.resumeCommand.isRunning ||
+                    viewModel.saveResumeCommand.isRunning,
                 variant: ButtonVariant.success,
                 onPressed: () => viewModel.saveResumeCommand.execute(),
               );

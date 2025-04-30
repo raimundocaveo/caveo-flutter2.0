@@ -1005,6 +1005,7 @@ mixin _$EnterpriseAddress {
   String get city => throw _privateConstructorUsedError;
   String get state => throw _privateConstructorUsedError;
   String get zipCode => throw _privateConstructorUsedError;
+  String get complement => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1024,7 +1025,8 @@ abstract class $EnterpriseAddressCopyWith<$Res> {
       String neighborhood,
       String city,
       String state,
-      String zipCode});
+      String zipCode,
+      String complement});
 }
 
 /// @nodoc
@@ -1046,6 +1048,7 @@ class _$EnterpriseAddressCopyWithImpl<$Res, $Val extends EnterpriseAddress>
     Object? city = null,
     Object? state = null,
     Object? zipCode = null,
+    Object? complement = null,
   }) {
     return _then(_value.copyWith(
       street: null == street
@@ -1072,6 +1075,10 @@ class _$EnterpriseAddressCopyWithImpl<$Res, $Val extends EnterpriseAddress>
           ? _value.zipCode
           : zipCode // ignore: cast_nullable_to_non_nullable
               as String,
+      complement: null == complement
+          ? _value.complement
+          : complement // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -1090,7 +1097,8 @@ abstract class _$$EnterpriseAddressImplCopyWith<$Res>
       String neighborhood,
       String city,
       String state,
-      String zipCode});
+      String zipCode,
+      String complement});
 }
 
 /// @nodoc
@@ -1110,6 +1118,7 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
     Object? city = null,
     Object? state = null,
     Object? zipCode = null,
+    Object? complement = null,
   }) {
     return _then(_$EnterpriseAddressImpl(
       street: null == street
@@ -1136,6 +1145,10 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
           ? _value.zipCode
           : zipCode // ignore: cast_nullable_to_non_nullable
               as String,
+      complement: null == complement
+          ? _value.complement
+          : complement // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -1149,7 +1162,8 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
       required this.neighborhood,
       required this.city,
       required this.state,
-      required this.zipCode});
+      required this.zipCode,
+      required this.complement});
 
   factory _$EnterpriseAddressImpl.fromJson(Map<String, dynamic> json) =>
       _$$EnterpriseAddressImplFromJson(json);
@@ -1166,10 +1180,12 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
   final String state;
   @override
   final String zipCode;
+  @override
+  final String complement;
 
   @override
   String toString() {
-    return 'EnterpriseAddress(street: $street, number: $number, neighborhood: $neighborhood, city: $city, state: $state, zipCode: $zipCode)';
+    return 'EnterpriseAddress(street: $street, number: $number, neighborhood: $neighborhood, city: $city, state: $state, zipCode: $zipCode, complement: $complement)';
   }
 
   @override
@@ -1183,13 +1199,15 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
                 other.neighborhood == neighborhood) &&
             (identical(other.city, city) || other.city == city) &&
             (identical(other.state, state) || other.state == state) &&
-            (identical(other.zipCode, zipCode) || other.zipCode == zipCode));
+            (identical(other.zipCode, zipCode) || other.zipCode == zipCode) &&
+            (identical(other.complement, complement) ||
+                other.complement == complement));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, street, number, neighborhood, city, state, zipCode);
+  int get hashCode => Object.hash(runtimeType, street, number, neighborhood,
+      city, state, zipCode, complement);
 
   @JsonKey(ignore: true)
   @override
@@ -1213,7 +1231,8 @@ abstract class _EnterpriseAddress implements EnterpriseAddress {
       required final String neighborhood,
       required final String city,
       required final String state,
-      required final String zipCode}) = _$EnterpriseAddressImpl;
+      required final String zipCode,
+      required final String complement}) = _$EnterpriseAddressImpl;
 
   factory _EnterpriseAddress.fromJson(Map<String, dynamic> json) =
       _$EnterpriseAddressImpl.fromJson;
@@ -1230,6 +1249,8 @@ abstract class _EnterpriseAddress implements EnterpriseAddress {
   String get state;
   @override
   String get zipCode;
+  @override
+  String get complement;
   @override
   @JsonKey(ignore: true)
   _$$EnterpriseAddressImplCopyWith<_$EnterpriseAddressImpl> get copyWith =>

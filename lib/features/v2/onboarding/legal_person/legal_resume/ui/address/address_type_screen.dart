@@ -29,7 +29,6 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
     super.initState();
     _viewModel = Provider.of<LegalResumeViewModel>(context, listen: false);
 
-    // Initialize the selection based on current value
     if (_viewModel.enterpriseAddressType == EnterpriseAddressType.physical) {
       _virtualAddressSelected = false;
       _otherAddressSelected = true;
@@ -37,6 +36,12 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
       _virtualAddressSelected = true;
       _otherAddressSelected = false;
     }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _viewModel = Provider.of<LegalResumeViewModel>(context);
   }
 
   @override

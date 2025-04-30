@@ -67,6 +67,7 @@ class LegalResumeViewModel extends ChangeNotifier {
         number: data.enterpriseInformation.address?.number ?? '',
         neighborhood: data.enterpriseInformation.address?.neighborhood ?? '',
         zipCode: data.enterpriseInformation.address?.zipCode ?? '',
+        complement: data.enterpriseInformation.address?.complement ?? '',
       ),
     );
 
@@ -178,6 +179,14 @@ class LegalResumeViewModel extends ChangeNotifier {
 
   void updateEnterpriseLegalName(String legalName) {
     _legalPerson = _legalPerson.copyWith(enterpriseLegalName: legalName);
+    notifyListeners();
+  }
+
+  void updateZipCode(String zipCode) {
+    _legalPerson = _legalPerson.copyWith(
+      enterpriseOpeningAddress:
+          _legalPerson.enterpriseOpeningAddress.copyWith(zipCode: zipCode),
+    );
     notifyListeners();
   }
 

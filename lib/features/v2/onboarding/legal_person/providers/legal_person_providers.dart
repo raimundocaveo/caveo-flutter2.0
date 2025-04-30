@@ -25,6 +25,7 @@ class LegalPersonProviders {
             city: '',
             state: '',
             zipCode: '',
+            complement: '',
           ),
           enterpriseAddressType: EnterpriseAddressType.virtualCaveo,
           enterpriseTradingName: '',

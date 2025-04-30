@@ -66,6 +66,7 @@ class EnterpriseAddress with _$EnterpriseAddress {
     required String city,
     required String state,
     required String zipCode,
+    required String complement,
   }) = _EnterpriseAddress;
 
   factory EnterpriseAddress.fromJson(Map<String, dynamic> json) =>
