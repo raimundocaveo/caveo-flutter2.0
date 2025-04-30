@@ -30,6 +30,11 @@ class PersonalResumeViewModel extends ChangeNotifier {
 
   List<City> supportedCities = [];
 
+  void setSupportedCities(List<City> cities) {
+    supportedCities = cities;
+    notifyListeners();
+  }
+
   final ValueNotifier<City?> _selectedCity = ValueNotifier<City?>(null);
   ValueNotifier<City?> get selectedCity => _selectedCity;
 
@@ -245,7 +250,8 @@ class PersonalResumeViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _getCities(String filter) async {
-    final response = await onboardingRepository.getSupportedCities();
+    final response =
+        await onboardingRepository.getSupportedCities(name: filter);
 
     if (response.isError()) {
       return Failure(Exception('Erro ao buscar cidades'));

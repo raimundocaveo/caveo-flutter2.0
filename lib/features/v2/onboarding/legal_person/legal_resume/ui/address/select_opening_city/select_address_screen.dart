@@ -9,6 +9,7 @@ import '../../../../../../../../design-system/ui/text_input/outline_text_input.d
 import '../../../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../../../support/utils/constants.dart';
+import '../../../../../../../invoice/models/city.dart';
 import '../../../../../ui/onboarding_header_widget.dart';
 import '../../../../domain/models/legal_person.dart';
 import '../../../data/exceptions/not_supported_city_exception.dart';
@@ -26,9 +27,23 @@ class SelectOpeningCityScreen extends StatefulWidget {
       _SelectOpeningCityScreenState();
 }
 
+class _Address {
+  String city;
+  String state;
+
+  _Address({
+    required this.city,
+    required this.state,
+  });
+}
+
 class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
   late LegalResumeViewModel viewModel;
   Timer? _debounceTimer;
+  _Address selectedCity = _Address(
+    city: '',
+    state: '',
+  );
 
   final TextEditingController _cityController = TextEditingController();
 
@@ -47,6 +62,15 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
 
   void _listenable() {
     if (viewModel.editOpeningAddressCommand.isSuccess) {
+      viewModel.updateEnterpriseOpeningAddress(EnterpriseAddress(
+        city: selectedCity.city,
+        state: selectedCity.state,
+        street: '',
+        number: '',
+        neighborhood: '',
+        zipCode: '',
+        complement: '',
+      ));
       Navigator.pop(context);
     }
 
@@ -103,6 +127,10 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
     _debounceTimer?.cancel();
     viewModel.editOpeningAddressCommand.removeListener(_listenable);
     super.dispose();
+    selectedCity = _Address(
+      city: '',
+      state: '',
+    );
   }
 
   @override
@@ -156,6 +184,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
                       rightIcon: const Icon(Icons.close_outlined),
                       onTapIcon: () {
                         _cityController.clear();
+                        viewModel.updateCities([]);
                       },
                       onChanged: (value) {
                         if (_debounceTimer?.isActive ?? false) {
@@ -176,20 +205,14 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
 
                       return CitiesListView(
                         cities: viewModel.cities,
-                        selectedCity:
-                            viewModel.legalPerson.enterpriseOpeningAddress.city,
+                        selectedCity: selectedCity.city,
                         onCityTap: (city) {
-                          viewModel.updateEnterpriseOpeningAddress(
-                            EnterpriseAddress(
+                          setState(() {
+                            selectedCity = _Address(
                               city: city.name,
                               state: city.state.name,
-                              street: '',
-                              number: '',
-                              neighborhood: '',
-                              zipCode: '',
-                              complement: '',
-                            ),
-                          );
+                            );
+                          });
                         },
                       );
                     }),
@@ -220,7 +243,10 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
               return ButtonWidget(
                 text: 'Confirmar dados e enviar',
                 variant: ButtonVariant.success,
-                onPressed: viewModel.editOpeningAddressCommand.execute,
+                onPressed: () {
+                  viewModel.editOpeningAddressCommand
+                      .execute(selectedCity.city);
+                },
                 isLoading: viewModel.editOpeningAddressCommand.isRunning,
                 isDisabled: viewModel.editOpeningAddressCommand.isRunning,
               );

@@ -73,13 +73,20 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
       return Failure(Exception('Erro ao buscar cidades'));
     }
 
-    return Success(data as GetOpeningCitiesResponse);
+    return Success(data);
   }
 
   @override
-  AsyncResult<List<LocalizationServiceCitiesOutput>>
-      getSupportedCities() async {
-    final response = await _localizationService.getCities();
+  AsyncResult<List<LocalizationServiceCitiesOutput>> getSupportedCities({
+    String? name,
+  }) async {
+    if (name == null || name.isEmpty) {
+      return Failure(Exception('Nome da cidade não pode ser vazio'));
+    }
+
+    final response = await _localizationService.getCities(
+      name: name,
+    );
     if (response.isError()) {
       return Failure(Exception('Erro ao buscar cidades'));
     }

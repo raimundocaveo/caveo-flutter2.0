@@ -13,8 +13,9 @@ class LocalizationServiceImpl implements LocalizationService {
   });
 
   @override
-  AsyncResult<List<LocalizationServiceCitiesOutput>> getCities(
-      {String? name}) async {
+  AsyncResult<List<LocalizationServiceCitiesOutput>> getCities({
+    String? name,
+  }) async {
     final response = await httpClient.get(
       '/address',
       queryParameters: {

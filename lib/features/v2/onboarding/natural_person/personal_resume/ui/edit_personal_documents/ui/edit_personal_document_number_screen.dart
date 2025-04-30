@@ -66,18 +66,16 @@ class _EditPersonalDocumentNumberScreenState
                 return null;
               },
               controller: _rgController,
-              onChanged: (value) {
-                _rgController.value = TextEditingValue(
-                  text: value,
-                );
-              },
               hintText: 'RG',
               helperText:
                   'Digite do mesmo jeito que está em seus documentos de identidade.',
-              rightIcon: const Icon(Icons.close_outlined),
+              rightIcon: _rgController.text.isEmpty
+                  ? null
+                  : const Icon(Icons.close_outlined),
               onTapIcon: () {
                 _rgController.clear();
-                _formKey.currentState?.validate();
+
+                viewModel.setSupportedCities([]);
               },
             ),
             const SizedBox(

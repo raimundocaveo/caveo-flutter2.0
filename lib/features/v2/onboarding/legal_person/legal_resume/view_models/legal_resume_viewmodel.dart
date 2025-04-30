@@ -17,7 +17,7 @@ import '../data/exceptions/not_supported_state_exception.dart';
 class LegalResumeViewModel extends ChangeNotifier {
   late final loadCommand = Command0(_loadCommand);
   late final loadCitiesCommand = Command2(_loadCitiesCommand);
-  late final editOpeningAddressCommand = Command0(_editOpeningAddressCommand);
+  late final editOpeningAddressCommand = Command1(_editOpeningAddressCommand);
   late final saveCommand = Command0(_saveCommand);
   final OnboardingViewModel onboardingViewModel;
 
@@ -56,7 +56,7 @@ class LegalResumeViewModel extends ChangeNotifier {
     final fullName = userName.split(RegExp(r'\s+'));
 
     updateEnterpriseTradingName(
-      '${fullName.elementAt(0)} Serviços Médicos',
+      '${fullName.elementAt(0)} ${fullName.elementAt(1)} Serviços Médicos',
     );
 
     updateEnterpriseLegalName('$userName LTDA');
@@ -108,15 +108,9 @@ class LegalResumeViewModel extends ChangeNotifier {
     return const Success(unit);
   }
 
-  AsyncResult<Unit> _editOpeningAddressCommand() async {
-    final address = _legalPerson.enterpriseOpeningAddress;
-
-    if (address.city.isEmpty) {
-      return Failure(Exception('Cidade não selecionada'));
-    }
-
+  AsyncResult<Unit> _editOpeningAddressCommand(String data) async {
     final city = _cities.firstWhere(
-      (city) => city.name == address.city,
+      (cityData) => cityData.name == data,
     );
 
     if (!city.state.isSupported) {
@@ -246,6 +240,11 @@ class LegalResumeViewModel extends ChangeNotifier {
   bool get hasOtherPartners => _legalPerson.hasOtherPartners;
 
   List<OpeningCity> _cities = [];
+
+  void updateCities(List<OpeningCity> cities) {
+    _cities = cities;
+    notifyListeners();
+  }
 
   List<OpeningCity> get cities => _cities;
 }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -6,7 +7,6 @@ import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../../../ui/onboarding_header_widget.dart';
 import '../../../view_models/personal_resume.viewmodel.dart';
-import '../../personal_edit_scaffold.dart';
 import 'city_item_widget.dart';
 
 class EditComplementaryDataLocalScreen extends StatefulWidget {
@@ -20,6 +20,22 @@ class EditComplementaryDataLocalScreen extends StatefulWidget {
 class _EditComplementaryDataLocalScreenState
     extends State<EditComplementaryDataLocalScreen> {
   final TextEditingController _controller = TextEditingController();
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String value) {
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), () {
+      final viewModel = context.read<PersonalResumeViewModel>();
+      viewModel.citiesCommand.execute(value);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,9 +63,7 @@ class _EditComplementaryDataLocalScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 OutlineTextInput(
-                  onChanged: (value) {
-                    viewModel.citiesCommand.execute(value);
-                  },
+                  onChanged: _onSearchChanged,
                   controller: _controller,
                   hintText: 'Buscar por cidade',
                   leftIcon: const Icon(Icons.search),

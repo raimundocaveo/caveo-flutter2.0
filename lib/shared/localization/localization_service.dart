@@ -25,5 +25,7 @@ class LocalizationServiceCitiesOutput {
 }
 
 abstract interface class LocalizationService {
-  AsyncResult<List<LocalizationServiceCitiesOutput>> getCities();
+  AsyncResult<List<LocalizationServiceCitiesOutput>> getCities({
+    String? name,
+  });
 }

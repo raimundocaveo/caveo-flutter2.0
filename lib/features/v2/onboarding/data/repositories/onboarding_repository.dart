@@ -9,7 +9,9 @@ import '../models/save_answers_request.dart';
 abstract interface class OnboardingRepository {
   AsyncResult<GetOpeningStepsResponse> getCurrentOpeningStep();
   AsyncResult<GetOpeningStepAnswersResponse> getOpeningStepAnswers();
-  AsyncResult<List<LocalizationServiceCitiesOutput>> getSupportedCities();
+  AsyncResult<List<LocalizationServiceCitiesOutput>> getSupportedCities({
+    String? name,
+  });
   AsyncResult<GetOpeningCitiesResponse> getOpeningCities({
     String? uf,
     String? name,
