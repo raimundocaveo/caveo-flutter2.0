@@ -35,10 +35,7 @@ class _EditPersonalDocumentNumberScreenState
     final rg =
         _viewModel.personalResumeModel.personalResumeModelDocuments.rg ?? '';
 
-    _rgController.value = TextEditingValue(
-      text: rg,
-      selection: TextSelection.collapsed(offset: rg.length),
-    );
+    _rgController.text = rg;
   }
 
   @override
@@ -72,7 +69,6 @@ class _EditPersonalDocumentNumberScreenState
               onChanged: (value) {
                 _rgController.value = TextEditingValue(
                   text: value,
-                  selection: TextSelection.collapsed(offset: value.length),
                 );
               },
               hintText: 'RG',

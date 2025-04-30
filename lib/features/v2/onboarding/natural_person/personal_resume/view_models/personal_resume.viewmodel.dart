@@ -259,11 +259,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
 
     supportedCities = data
         .map(
-          (e) => City(
-            name: e.name,
-            state: e.uf.name,
-            acronym: e.uf.acronym,
-          ),
+          (e) => City(name: e.name, state: e.uf.name),
         )
         .toList();
 

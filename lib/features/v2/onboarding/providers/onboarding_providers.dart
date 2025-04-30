@@ -2,7 +2,8 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
 import '../../../../shared/localization/localization_service.dart';
-import '../../../../shared/localization/localization_service_fake.dart';
+
+import '../../../../shared/localization/localization_service_impl.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
 import '../data/models/onboarding_enums.dart';
 import '../data/models/onboarding_model.dart';
@@ -25,7 +26,9 @@ class OnboardingProviders {
         create: (context) => AsyncHttpClient(),
       ),
       Provider<LocalizationService>(
-        create: (context) => LocalizationServiceFake(),
+        create: (context) => LocalizationServiceImpl(
+          httpClient: AsyncHttpClient(type: HttpClientType.painelAdmin),
+        ),
       ),
       Provider<OnboardingService>(
         create: (context) => OnboardingServiceImpl(

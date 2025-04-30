@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../../../../../design-system/tokens.dart';
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../design-system/ui/text_input/outline_text_input.dart';
+import '../../../../../ui/onboarding_header_widget.dart';
 import '../../../view_models/personal_resume.viewmodel.dart';
 import '../../personal_edit_scaffold.dart';
 import 'city_item_widget.dart';
@@ -23,57 +24,84 @@ class _EditComplementaryDataLocalScreenState
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<PersonalResumeViewModel>();
-    return PersonalEditScaffoldWidget(
-        title: 'Local de nascimento',
-        body: Form(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              OutlineTextInput(
-                onChanged: (value) {
-                  viewModel.citiesCommand.execute(value);
-                },
-                controller: _controller,
-                hintText: 'Buscar por cidade',
-                leftIcon: const Icon(Icons.search),
-                rightIcon: const Icon(Icons.close_sharp),
-                onTapIcon: () {
-                  _controller.clear();
-                },
-              ),
-              SizedBox(
-                height: Tokens.spacing.s16,
-              ),
-              ListenableBuilder(
+    return Scaffold(
+      appBar: OnboardingHeaderWidget(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          color: Tokens.colors.brand.s800,
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
+      extendBody: true,
+      extendBodyBehindAppBar: true,
+      body: SafeArea(
+        minimum: EdgeInsets.only(
+          bottom: Tokens.spacing.s24,
+        ),
+        child: Form(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                OutlineTextInput(
+                  onChanged: (value) {
+                    viewModel.citiesCommand.execute(value);
+                  },
+                  controller: _controller,
+                  hintText: 'Buscar por cidade',
+                  leftIcon: const Icon(Icons.search),
+                  rightIcon: const Icon(Icons.close_sharp),
+                  onTapIcon: () {
+                    _controller.clear();
+                  },
+                ),
+                SizedBox(
+                  height: Tokens.spacing.s16,
+                ),
+                ListenableBuilder(
                   listenable: viewModel.citiesCommand,
                   builder: (context, child) {
                     if (viewModel.citiesCommand.isRunning) {
                       return const Center(child: CircularProgressIndicator());
                     }
 
-                    return Column(
-                      children: List.generate(
-                        viewModel.supportedCities.length,
-                        (index) {
+                    return Expanded(
+                      child: ListView.separated(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Tokens.spacing.s16,
+                        ),
+                        shrinkWrap: true,
+                        itemCount: viewModel.supportedCities.length,
+                        separatorBuilder: (_, index) => Divider(
+                          height: 1,
+                          color: Tokens.colors.neutral.s200,
+                        ),
+                        itemBuilder: (_, index) {
                           final city = viewModel.supportedCities[index];
-                          return ValueListenableBuilder(
-                            valueListenable: viewModel.selectedCity,
-                            builder: (context, value, child) {
-                              return CitieItemWidget(
-                                city: city,
-                                isSelected:
-                                    viewModel.selectedCity.value == city,
-                              );
-                            },
+                          return CitieItemWidget(
+                            city: city,
+                            isSelected: viewModel.selectedCity.value == city,
                           );
                         },
                       ),
                     );
-                  })
-            ],
+                  },
+                ),
+              ],
+            ),
           ),
         ),
-        footer: ListenableBuilder(
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: EdgeInsets.only(
+          left: Tokens.spacing.s16,
+          right: Tokens.spacing.s16,
+          bottom: Tokens.spacing.s24,
+        ),
+        child: ListenableBuilder(
           listenable: viewModel,
           builder: (context, child) {
             return ButtonWidget(
@@ -92,6 +120,8 @@ class _EditComplementaryDataLocalScreenState
               },
             );
           },
-        ));
+        ),
+      ),
+    );
   }
 }

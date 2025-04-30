@@ -111,12 +111,6 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
 
   AsyncResult<DocumentModel> _saveDrivingLicense(
       OCRServiceResponse response) async {
-    final file = _personalIdentificationModel.fileModel.file;
-
-    if (file == null) {
-      return Failure(Exception('File is null'));
-    }
-
     final result = await _personalDocumentRepository.processDocument(response);
 
     if (result.isError()) {

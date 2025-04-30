@@ -29,7 +29,7 @@ class CitieItemWidget extends StatelessWidget {
             )
           : const SizedBox.shrink(),
       title: Text(
-        '${city.name}, ${city.acronym}',
+        '${city.name}, ${city.state}',
         style: Tokens.typography.paragraph01Medium.copyWith(
           color: isSelected
               ? Tokens.colors.brand.s700

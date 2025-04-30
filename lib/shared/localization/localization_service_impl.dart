@@ -1,6 +1,7 @@
 import 'package:result_dart/result_dart.dart';
 import 'package:result_dart/src/types.dart';
 
+import '../../features/v2/onboarding/data/models/get_opening_cities_response.dart';
 import '../services/v2/async_http_client.dart';
 import 'localization_service.dart';
 
@@ -12,11 +13,12 @@ class LocalizationServiceImpl implements LocalizationService {
   });
 
   @override
-  AsyncResult<List<LocalizationServiceCitiesOutput>> getCities() async {
-    final response = await this.httpClient.get(
-      '/cidades',
+  AsyncResult<List<LocalizationServiceCitiesOutput>> getCities(
+      {String? name}) async {
+    final response = await httpClient.get(
+      '/address',
       queryParameters: {
-        "filter": 'a',
+        'name': name,
       },
     );
 
@@ -29,20 +31,23 @@ class LocalizationServiceImpl implements LocalizationService {
       return Failure(Exception('Erro ao buscar cidades'));
     }
 
-    final cities = data
-        .map<LocalizationServiceCitiesOutput>(
-            (city) => LocalizationServiceCitiesOutput(
-                  id: city['id'],
-                  name: city['name'],
-                  uf: LocalizationServiceStateOutput(
-                    id: city['uf']['id'],
-                    name: city['uf']['name'],
-                    acronym: city['uf']['isoCode'],
-                    isSupported: city['uf']['isSupported'],
-                  ),
-                  isSupported: city['is_supported'],
-                  addressType: city['address_type'],
-                ))
+    final citiesJson = data as List<dynamic>;
+
+    final result = GetOpeningCitiesResponse.success(
+        cities: citiesJson.map((city) => OpeningCity.fromJson(city)).toList());
+
+    final cities = result.cities
+        .map(
+          (city) => LocalizationServiceCitiesOutput(
+            id: city.id.toString(),
+            name: city.name,
+            uf: LocalizationServiceStateOutput(
+              id: city.state.id.toString(),
+              name: city.state.name,
+              isSupported: city.state.isSupported,
+            ),
+          ),
+        )
         .toList();
     return Success(cities);
   }
