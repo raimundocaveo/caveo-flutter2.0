@@ -9,6 +9,7 @@ import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart'
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
+import '../../../../../scheduling/di/scheduling_factory.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
 import '../../domain/models/legal_person.dart';
@@ -76,6 +77,14 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
         onTapCancelButton: () {
           Navigator.pop(context);
         },
+      );
+    }
+
+    if (viewModel.saveCommand.isSuccess) {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        SchedulingFactory.schedulingHomeRoute,
+        (route) => false,
       );
     }
   }

@@ -6,6 +6,8 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../../../support/extensions/files_extension.dart';
 import '../../../data/models/get_opening_cities_response.dart';
+import '../../../data/models/onboarding_enums.dart';
+import '../../../data/models/save_answers_request.dart';
 import '../../../data/repositories/onboarding_repository.dart';
 import '../../../view_models/onboarding_viewmodel.dart';
 import '../../domain/models/legal_person.dart';
@@ -174,6 +176,34 @@ class LegalResumeViewModel extends ChangeNotifier {
     debugPrint(
       'Has Other Partners: ${_legalPerson.hasOtherPartners}',
     );
+
+    final response = await _onboardingRepository.saveOpeningStepAnswers(
+      SaveAnswersRequest(
+        currentStep: OpeningStep.digitalCertificateNaturalPerson,
+        enterpriseInformation: EnterpriseInformation(
+          address: Address(
+            street: _legalPerson.enterpriseOpeningAddress.street,
+            number: _legalPerson.enterpriseOpeningAddress.number,
+            neighborhood: _legalPerson.enterpriseOpeningAddress.neighborhood,
+            city: _legalPerson.enterpriseOpeningAddress.city,
+            state: _legalPerson.enterpriseOpeningAddress.state,
+            zipCode: _legalPerson.enterpriseOpeningAddress.zipCode,
+            complement: _legalPerson.enterpriseOpeningAddress.complement,
+          ),
+          isVirtualOfficeOptant: _legalPerson.enterpriseAddressType ==
+              EnterpriseAddressType.virtualCaveo,
+        ),
+      ),
+    );
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao salvar informações da empresa'));
+    }
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao salvar informações da empresa'));
+    }
 
     return const Success(unit);
   }
