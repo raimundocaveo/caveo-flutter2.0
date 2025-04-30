@@ -28,6 +28,7 @@ class LegalResumeScreen extends StatefulWidget {
 
 class _LegalResumeScreenState extends State<LegalResumeScreen> {
   late LegalResumeViewModel viewModel;
+  bool hasAcceptedTerms = false;
 
   @override
   void initState() {
@@ -244,10 +245,14 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                             ),
                             SizedBox(height: Tokens.spacing.s24),
                             CheckboxWidget(
-                              isChecked: true,
+                              isChecked: hasAcceptedTerms,
                               text:
                                   'Declaro que li e confirmo que os dados de abertura da empresa informados acima estão corretos.',
-                              onChanged: (value) {},
+                              onChanged: (value) {
+                                setState(() {
+                                  hasAcceptedTerms = !hasAcceptedTerms;
+                                });
+                              },
                             )
                           ],
                         ),
@@ -286,7 +291,8 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                 isLoading: viewModel.loadCommand.isRunning ||
                     viewModel.saveCommand.isRunning,
                 isDisabled: viewModel.loadCommand.isRunning ||
-                    viewModel.saveCommand.isRunning,
+                    viewModel.saveCommand.isRunning ||
+                    hasAcceptedTerms == false,
               );
             },
           ),
