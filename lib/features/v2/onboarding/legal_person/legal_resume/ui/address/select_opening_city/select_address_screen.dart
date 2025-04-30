@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 import '../../../../../../../../design-system/tokens.dart';
@@ -26,6 +28,7 @@ class SelectOpeningCityScreen extends StatefulWidget {
 
 class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
   late LegalResumeViewModel viewModel;
+  Timer? _debounceTimer;
 
   final TextEditingController _cityController = TextEditingController();
 
@@ -39,13 +42,6 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
     );
 
     viewModel.editOpeningAddressCommand.addListener(_listenable);
-    _cityController.text = viewModel.legalPerson.enterpriseOpeningAddress.city;
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-
     _cityController.text = viewModel.legalPerson.enterpriseOpeningAddress.city;
   }
 
@@ -104,6 +100,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
 
   @override
   void dispose() {
+    _debounceTimer?.cancel();
     viewModel.editOpeningAddressCommand.removeListener(_listenable);
     super.dispose();
   }
@@ -161,9 +158,13 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
                         _cityController.clear();
                       },
                       onChanged: (value) {
-                        viewModel.legalPerson.enterpriseOpeningAddress.city =
-                            _cityController.text.trim();
-                        viewModel.loadCitiesCommand.execute(null, value);
+                        if (_debounceTimer?.isActive ?? false) {
+                          _debounceTimer!.cancel();
+                        }
+
+                        _debounceTimer = Timer(
+                            const Duration(milliseconds: 500),
+                            () => updateCitiesList(viewModel));
                       },
                     ),
                   ),
@@ -228,5 +229,11 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
         ),
       ),
     );
+  }
+
+  void updateCitiesList(LegalResumeViewModel viewModel) {
+    final trimmedValue = _cityController.text.trim();
+    _cityController.text = trimmedValue;
+    viewModel.loadCitiesCommand.execute(null, _cityController.text);
   }
 }
