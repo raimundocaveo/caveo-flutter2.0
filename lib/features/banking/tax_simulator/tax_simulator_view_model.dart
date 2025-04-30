@@ -1,18 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../api/routes/taxes_routes.dart';
+import '../use_cases/tax_simulator_use_case.dart';
+
 class TaxSimulatorViewModel extends ChangeNotifier {
   final TextEditingController incomeController = TextEditingController();
-  String _rawIncome = '';
-  bool get isButtonEnabled => getParsedIncome() > 0;
+  final TaxSimulatorUseCase _useCase;
 
-  TaxSimulatorViewModel() {
+  TaxSimulatorViewModel()
+      : _useCase = TaxSimulatorUseCase(
+          routes: TaxesRoutes(),
+        ) {
     incomeController.addListener(_onIncomeChanged);
+  }
+
+  String _rawIncome = '';
+  bool _isLoading = false;
+  String? _error;
+  TaxSimulateResponse? _response;
+  bool _shouldShowResult = false;
+
+  bool get isButtonEnabled => getParsedIncome() > 0;
+  bool get isLoading => _isLoading;
+  String? get error => _error;
+  TaxSimulateResponse? get result => _response;
+
+  bool get shouldShowResult => _shouldShowResult;
+  set shouldShowResult(bool value) {
+    _shouldShowResult = value;
+    notifyListeners();
   }
 
   void _onIncomeChanged() {
     final digitsOnly = incomeController.text.replaceAll(RegExp(r'[^0-9]'), '');
-
     _rawIncome = digitsOnly;
 
     if (digitsOnly.isEmpty) {
@@ -40,9 +61,40 @@ class TaxSimulatorViewModel extends ChangeNotifier {
     return double.parse(_rawIncome) / 100;
   }
 
+  Future<void> simulateTax() async {
+    _isLoading = true;
+    _error = null;
+    _response = null;
+    notifyListeners();
+
+    try {
+      final value = getParsedIncome();
+      final result = await _useCase.execute(value: value);
+      _response = result;
+      shouldShowResult = true;
+    } catch (e) {
+      _error = e.toString();
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
   @override
   void dispose() {
     incomeController.dispose();
     super.dispose();
+  }
+
+  String formatCurrency(double value) {
+    final valueStr = value.toStringAsFixed(2);
+    final parts = valueStr.split('.');
+    final integerPart = parts[0];
+    final decimalPart = parts[1];
+
+    final reg = RegExp(r'\B(?=(\d{3})+(?!\d))');
+    final formattedInt = integerPart.replaceAllMapped(reg, (match) => '.');
+
+    return 'R\$ $formattedInt,$decimalPart';
   }
 }

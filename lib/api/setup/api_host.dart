@@ -28,6 +28,14 @@ class ApiHost {
     return env.BASE_API_BANKING_TRANSFERS_PRODUCTION;
   }
 
+  static String get accountingBaseURL {
+    if (kDebugMode) {
+      return env.BASE_API_ACCOUNTING_STAGING;
+    }
+
+    return env.BASE_API_ACCOUNTING_PRODUCTION;
+  }
+
   static String get communicationServiceBaseUrl {
     if (kDebugMode) {
       return env.BASE_API_COMMUNICATION_SERVICE_STAGING;

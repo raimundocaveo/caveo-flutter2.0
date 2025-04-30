@@ -20,7 +20,7 @@ class Endpoint {
   }) : _path = path;
   
   String get path {
-    if (external == true) return _path;
+    if (external == true || version == null) return _path;
 
     return '/$version$_path';
   }

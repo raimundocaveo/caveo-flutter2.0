@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
+import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
 import '../support/utils/push_notification.dart';
 import 'caveo_app.dart';
 import 'providers/home_app_provider.dart';
@@ -45,6 +47,10 @@ class AppModule extends StatelessWidget {
           final client = Provider.of<ApiClient>(context, listen: false);
           return FerramentaService(client: client);
         }),
+        Provider<TaxSimulatorViewModel>(
+            create: (context) => TaxSimulatorViewModel()),
+        Provider<ContactButtonViewModel>(
+            create: (context) => ContactButtonViewModel()),
       ],
       child: const CaveoApp(),
     );
