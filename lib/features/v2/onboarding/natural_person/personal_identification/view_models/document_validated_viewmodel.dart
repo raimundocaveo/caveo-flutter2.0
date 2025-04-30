@@ -14,8 +14,13 @@ class DocumentValidatedViewModel {
 
   late final getDocumentCommand = Command0(_getDocumentData);
 
-  String frontImage = '';
-  String? backImage = null;
+  String? frontImageUrl() {
+    return _personalIdentificationModel.frontImage;
+  }
+
+  String? backImageUrl() {
+    return _personalIdentificationModel.backImage;
+  }
 
   AsyncResult<Unit> _getDocumentData() async {
     final documentNumber =
@@ -25,8 +30,16 @@ class DocumentValidatedViewModel {
       return Failure(Exception('Document number is null'));
     }
 
+    final backImage = _personalIdentificationModel.backImage;
+    final frontImage = _personalIdentificationModel.frontImage;
+
+    if (frontImage == null) {
+      return Failure(Exception('Front image is null'));
+    }
+
     final response = await _documentService.getDocumentData(
-      documentNumber,
+      frontImage,
+      backImage,
     );
 
     if (response.isError()) {
@@ -39,8 +52,8 @@ class DocumentValidatedViewModel {
       return Failure(Exception('Document data is null'));
     }
 
-    frontImage = documentResponse.frontImage;
-    backImage = documentResponse.backImage;
+    _personalIdentificationModel.frontImage = documentResponse.frontImage;
+    _personalIdentificationModel.backImage = documentResponse.backImage;
 
     return const Success(unit);
   }

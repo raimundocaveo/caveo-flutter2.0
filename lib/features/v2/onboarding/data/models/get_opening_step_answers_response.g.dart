@@ -31,7 +31,7 @@ _$PersonalInformationSuccessImpl _$$PersonalInformationSuccessImplFromJson(
       birthDate: json['birthDate'] as String?,
       maritalStatus: json['maritalStatus'] as String?,
       motherName: json['motherName'] as String?,
-      placeOfBirth: json['placeOfBirth'] as String,
+      placeOfBirth: json['placeOfBirth'] as String?,
       isPublicServant: json['isPublicServant'] as bool,
       hasMei: json['hasMei'] as bool,
       isPartner: json['isPartner'] as bool,
@@ -69,8 +69,9 @@ Map<String, dynamic> _$$PersonalInformationAddressSuccessImplToJson(
 _$EnterpriseInformationSuccessImpl _$$EnterpriseInformationSuccessImplFromJson(
         Map<String, dynamic> json) =>
     _$EnterpriseInformationSuccessImpl(
-      address:
-          EnterpriseAddress.fromJson(json['address'] as Map<String, dynamic>),
+      address: json['address'] == null
+          ? null
+          : EnterpriseAddress.fromJson(json['address'] as Map<String, dynamic>),
       isVirtualOfficeOptant: json['isVirtualOfficeOptant'] as bool,
     );
 

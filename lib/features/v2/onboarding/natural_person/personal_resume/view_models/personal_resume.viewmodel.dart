@@ -291,10 +291,6 @@ class PersonalResumeViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao buscar informações da empresa'));
     }
 
-    if (userName == null) {
-      return Failure(Exception('Erro ao buscar informações do usuário'));
-    }
-
     final maritalStatus = MaritalStatus.values.firstWhere(
       (status) =>
           status.toString() ==

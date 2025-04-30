@@ -331,7 +331,7 @@ mixin _$PersonalInformation {
   String? get birthDate => throw _privateConstructorUsedError;
   String? get maritalStatus => throw _privateConstructorUsedError;
   String? get motherName => throw _privateConstructorUsedError;
-  String get placeOfBirth => throw _privateConstructorUsedError;
+  String? get placeOfBirth => throw _privateConstructorUsedError;
   bool get isPublicServant => throw _privateConstructorUsedError;
   bool get hasMei => throw _privateConstructorUsedError;
   bool get isPartner => throw _privateConstructorUsedError;
@@ -354,7 +354,7 @@ abstract class $PersonalInformationCopyWith<$Res> {
       String? birthDate,
       String? maritalStatus,
       String? motherName,
-      String placeOfBirth,
+      String? placeOfBirth,
       bool isPublicServant,
       bool hasMei,
       bool isPartner});
@@ -378,7 +378,7 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
     Object? birthDate = freezed,
     Object? maritalStatus = freezed,
     Object? motherName = freezed,
-    Object? placeOfBirth = null,
+    Object? placeOfBirth = freezed,
     Object? isPublicServant = null,
     Object? hasMei = null,
     Object? isPartner = null,
@@ -404,10 +404,10 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
           ? _value.motherName
           : motherName // ignore: cast_nullable_to_non_nullable
               as String?,
-      placeOfBirth: null == placeOfBirth
+      placeOfBirth: freezed == placeOfBirth
           ? _value.placeOfBirth
           : placeOfBirth // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       isPublicServant: null == isPublicServant
           ? _value.isPublicServant
           : isPublicServant // ignore: cast_nullable_to_non_nullable
@@ -439,7 +439,7 @@ abstract class _$$PersonalInformationSuccessImplCopyWith<$Res>
       String? birthDate,
       String? maritalStatus,
       String? motherName,
-      String placeOfBirth,
+      String? placeOfBirth,
       bool isPublicServant,
       bool hasMei,
       bool isPartner});
@@ -463,7 +463,7 @@ class __$$PersonalInformationSuccessImplCopyWithImpl<$Res>
     Object? birthDate = freezed,
     Object? maritalStatus = freezed,
     Object? motherName = freezed,
-    Object? placeOfBirth = null,
+    Object? placeOfBirth = freezed,
     Object? isPublicServant = null,
     Object? hasMei = null,
     Object? isPartner = null,
@@ -489,10 +489,10 @@ class __$$PersonalInformationSuccessImplCopyWithImpl<$Res>
           ? _value.motherName
           : motherName // ignore: cast_nullable_to_non_nullable
               as String?,
-      placeOfBirth: null == placeOfBirth
+      placeOfBirth: freezed == placeOfBirth
           ? _value.placeOfBirth
           : placeOfBirth // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       isPublicServant: null == isPublicServant
           ? _value.isPublicServant
           : isPublicServant // ignore: cast_nullable_to_non_nullable
@@ -538,7 +538,7 @@ class _$PersonalInformationSuccessImpl implements PersonalInformationSuccess {
   @override
   final String? motherName;
   @override
-  final String placeOfBirth;
+  final String? placeOfBirth;
   @override
   final bool isPublicServant;
   @override
@@ -609,7 +609,7 @@ abstract class PersonalInformationSuccess implements PersonalInformation {
       required final String? birthDate,
       required final String? maritalStatus,
       required final String? motherName,
-      required final String placeOfBirth,
+      required final String? placeOfBirth,
       required final bool isPublicServant,
       required final bool hasMei,
       required final bool isPartner}) = _$PersonalInformationSuccessImpl;
@@ -628,7 +628,7 @@ abstract class PersonalInformationSuccess implements PersonalInformation {
   @override
   String? get motherName;
   @override
-  String get placeOfBirth;
+  String? get placeOfBirth;
   @override
   bool get isPublicServant;
   @override
@@ -816,7 +816,7 @@ EnterpriseInformation _$EnterpriseInformationFromJson(
 
 /// @nodoc
 mixin _$EnterpriseInformation {
-  EnterpriseAddress get address => throw _privateConstructorUsedError;
+  EnterpriseAddress? get address => throw _privateConstructorUsedError;
   bool get isVirtualOfficeOptant => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -831,9 +831,9 @@ abstract class $EnterpriseInformationCopyWith<$Res> {
           $Res Function(EnterpriseInformation) then) =
       _$EnterpriseInformationCopyWithImpl<$Res, EnterpriseInformation>;
   @useResult
-  $Res call({EnterpriseAddress address, bool isVirtualOfficeOptant});
+  $Res call({EnterpriseAddress? address, bool isVirtualOfficeOptant});
 
-  $EnterpriseAddressCopyWith<$Res> get address;
+  $EnterpriseAddressCopyWith<$Res>? get address;
 }
 
 /// @nodoc
@@ -850,14 +850,14 @@ class _$EnterpriseInformationCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? address = null,
+    Object? address = freezed,
     Object? isVirtualOfficeOptant = null,
   }) {
     return _then(_value.copyWith(
-      address: null == address
+      address: freezed == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
-              as EnterpriseAddress,
+              as EnterpriseAddress?,
       isVirtualOfficeOptant: null == isVirtualOfficeOptant
           ? _value.isVirtualOfficeOptant
           : isVirtualOfficeOptant // ignore: cast_nullable_to_non_nullable
@@ -867,8 +867,12 @@ class _$EnterpriseInformationCopyWithImpl<$Res,
 
   @override
   @pragma('vm:prefer-inline')
-  $EnterpriseAddressCopyWith<$Res> get address {
-    return $EnterpriseAddressCopyWith<$Res>(_value.address, (value) {
+  $EnterpriseAddressCopyWith<$Res>? get address {
+    if (_value.address == null) {
+      return null;
+    }
+
+    return $EnterpriseAddressCopyWith<$Res>(_value.address!, (value) {
       return _then(_value.copyWith(address: value) as $Val);
     });
   }
@@ -883,10 +887,10 @@ abstract class _$$EnterpriseInformationSuccessImplCopyWith<$Res>
       __$$EnterpriseInformationSuccessImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({EnterpriseAddress address, bool isVirtualOfficeOptant});
+  $Res call({EnterpriseAddress? address, bool isVirtualOfficeOptant});
 
   @override
-  $EnterpriseAddressCopyWith<$Res> get address;
+  $EnterpriseAddressCopyWith<$Res>? get address;
 }
 
 /// @nodoc
@@ -902,14 +906,14 @@ class __$$EnterpriseInformationSuccessImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? address = null,
+    Object? address = freezed,
     Object? isVirtualOfficeOptant = null,
   }) {
     return _then(_$EnterpriseInformationSuccessImpl(
-      address: null == address
+      address: freezed == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
-              as EnterpriseAddress,
+              as EnterpriseAddress?,
       isVirtualOfficeOptant: null == isVirtualOfficeOptant
           ? _value.isVirtualOfficeOptant
           : isVirtualOfficeOptant // ignore: cast_nullable_to_non_nullable
@@ -930,7 +934,7 @@ class _$EnterpriseInformationSuccessImpl
       _$$EnterpriseInformationSuccessImplFromJson(json);
 
   @override
-  final EnterpriseAddress address;
+  final EnterpriseAddress? address;
   @override
   final bool isVirtualOfficeOptant;
 
@@ -971,7 +975,7 @@ class _$EnterpriseInformationSuccessImpl
 
 abstract class EnterpriseInformationSuccess implements EnterpriseInformation {
   const factory EnterpriseInformationSuccess(
-          {required final EnterpriseAddress address,
+          {required final EnterpriseAddress? address,
           required final bool isVirtualOfficeOptant}) =
       _$EnterpriseInformationSuccessImpl;
 
@@ -979,7 +983,7 @@ abstract class EnterpriseInformationSuccess implements EnterpriseInformation {
       _$EnterpriseInformationSuccessImpl.fromJson;
 
   @override
-  EnterpriseAddress get address;
+  EnterpriseAddress? get address;
   @override
   bool get isVirtualOfficeOptant;
   @override

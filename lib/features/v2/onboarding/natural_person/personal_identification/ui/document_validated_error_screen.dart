@@ -57,11 +57,11 @@ class _DocumentValidatedErrorScreenState
                   padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
                   child: DocumentValidatedViewerWidget(
                     isSuccess: false,
-                    front: documentValidatedViewModel.frontImage,
-                    back: documentValidatedViewModel.backImage,
+                    front: null,
+                    back: null,
                     title: 'Erro no documento',
                     description:
-                        'Seu documento foi validado com sucesso. Você pode continuar o processo de abertura de conta.',
+                        'Opa, houve um erro na leitura do seu documento e ele não está legível. Vamos tentar de novo? Ajuste a câmera, o enquadramento e a luz do ambiente e envie mais uma vez.',
                   ),
                 ),
               );

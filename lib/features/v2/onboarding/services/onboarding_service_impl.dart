@@ -6,7 +6,6 @@ import '../../../../support/extensions/async_result_exception.dart';
 import '../data/models/get_opening_cities_response.dart';
 import '../data/models/get_opening_step_answers_response.dart';
 import '../data/models/get_opening_steps_response.dart';
-import '../data/models/onboarding_enums.dart';
 import '../data/models/save_answers_request.dart';
 import 'onboarding_service.dart';
 

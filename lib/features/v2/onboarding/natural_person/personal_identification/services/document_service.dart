@@ -7,6 +7,7 @@ import 'ocr_service.dart';
 
 abstract interface class DocumentService {
   AsyncResult<String> validateDocument(File file);
-  AsyncResult<DocumentResponse> getDocumentData(String documentNumber);
+  AsyncResult<DocumentResponse> getDocumentData(
+      String frontkey, String? backKey);
   AsyncResult<String> processDocument(OCRServiceResponse response);
 }

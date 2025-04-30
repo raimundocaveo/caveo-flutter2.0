@@ -28,6 +28,8 @@ class PersonalIdentificationFileModel {
 class PersonalIdentificationModel {
   DocumentType documentType;
   late PersonalIdentificationFileModel fileModel;
+  String? frontImage;
+  String? backImage;
 
   PersonalIdentificationModel({
     required this.documentType,

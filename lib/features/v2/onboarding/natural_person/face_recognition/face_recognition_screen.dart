@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
+import '../personal_identification/domain/entities/personal_identification_model.dart';
+
 import 'face_recognition_scaffold.dart';
 import 'face_recognition_steps_widget.dart';
 import 'view_model/face_recognition.viewmodel.dart';
@@ -17,11 +19,15 @@ class FaceRecognitionScreen extends StatefulWidget {
 class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   late FaceRecognitionViewModel viewModel;
 
+  late PersonalIdentificationModel personalIdentificationModel;
+
   @override
   void initState() {
     super.initState();
     viewModel = Provider.of<FaceRecognitionViewModel>(context, listen: false);
 
+    personalIdentificationModel =
+        Provider.of<PersonalIdentificationModel>(context, listen: false);
     viewModel.faceRecognitionCommand.addListener(_listenable);
   }
 
@@ -36,8 +42,8 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
   @override
   void dispose() {
-    viewModel.faceRecognitionCommand.removeListener(_listenable);
     super.dispose();
+    viewModel.faceRecognitionCommand.removeListener(_listenable);
   }
 
   @override

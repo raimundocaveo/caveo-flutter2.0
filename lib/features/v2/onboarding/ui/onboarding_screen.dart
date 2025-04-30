@@ -88,18 +88,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final viewModel = context.watch<OnboardingViewModel>();
 
     return Scaffold(
-      appBar: OnboardingHeaderWidget(
+      appBar: const OnboardingHeaderWidget(
         leading: Padding(
-          padding: const EdgeInsets.only(left: 16, top: 8, bottom: 8),
+          padding: EdgeInsets.only(left: 16, top: 8, bottom: 8),
           child: OnboardingProfileButton(),
         ),
-        title: const SvgViewer(
+        title: SvgViewer(
           assetPath: Constants.icCaveoLogoPath,
           color: Color(0xFF65E07C),
           height: 35,
           width: 35,
         ),
-        actions: const [
+        actions: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: OnboardingHelpButton(),

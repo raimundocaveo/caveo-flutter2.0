@@ -28,6 +28,7 @@ const _$OpeningStepEnumMap = {
       'digitalCertificateNaturalPerson',
   OpeningStep.digitalCertificateNaturalIssued:
       'digitalCertificateNaturalIssued',
+  OpeningStep.userFaceRecognition: 'userFaceRecognition',
 };
 
 const _$OpeningQuestionEnumMap = {

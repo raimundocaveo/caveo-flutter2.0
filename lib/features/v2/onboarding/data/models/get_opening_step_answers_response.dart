@@ -25,7 +25,7 @@ sealed class PersonalInformation with _$PersonalInformation {
     required String? birthDate,
     required String? maritalStatus,
     required String? motherName,
-    required String placeOfBirth,
+    required String? placeOfBirth,
     required bool isPublicServant,
     required bool hasMei,
     required bool isPartner,
@@ -49,7 +49,7 @@ sealed class PersonalInformationAddress with _$PersonalInformationAddress {
 @freezed
 sealed class EnterpriseInformation with _$EnterpriseInformation {
   const factory EnterpriseInformation({
-    required EnterpriseAddress address,
+    required EnterpriseAddress? address,
     required bool isVirtualOfficeOptant,
   }) = EnterpriseInformationSuccess;
 

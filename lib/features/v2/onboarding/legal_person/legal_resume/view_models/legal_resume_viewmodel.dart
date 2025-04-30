@@ -56,12 +56,12 @@ class LegalResumeViewModel extends ChangeNotifier {
 
     updateEnterpriseOpeningAddress(
       EnterpriseAddress(
-        city: data.enterpriseInformation.address.city,
-        state: data.enterpriseInformation.address.state,
-        street: data.enterpriseInformation.address.street,
-        number: data.enterpriseInformation.address.number,
-        neighborhood: data.enterpriseInformation.address.neighborhood,
-        zipCode: data.enterpriseInformation.address.zipCode,
+        city: data.enterpriseInformation.address?.city ?? '',
+        state: data.enterpriseInformation.address?.state ?? '',
+        street: data.enterpriseInformation.address?.street ?? '',
+        number: data.enterpriseInformation.address?.number ?? '',
+        neighborhood: data.enterpriseInformation.address?.neighborhood ?? '',
+        zipCode: data.enterpriseInformation.address?.zipCode ?? '',
       ),
     );
 

@@ -35,6 +35,7 @@ const _$OpeningStepEnumMap = {
       'digitalCertificateNaturalPerson',
   OpeningStep.digitalCertificateNaturalIssued:
       'digitalCertificateNaturalIssued',
+  OpeningStep.userFaceRecognition: 'userFaceRecognition',
 };
 
 _$PersonalInformationImpl _$$PersonalInformationImplFromJson(

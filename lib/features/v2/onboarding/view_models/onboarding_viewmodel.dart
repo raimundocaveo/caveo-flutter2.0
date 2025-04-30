@@ -67,7 +67,9 @@ class OnboardingViewModel extends ChangeNotifier {
     OpeningStep.digitalCertificateNaturalPerson:
         SchedulingFactory.schedulingHomeRoute,
     OpeningStep.digitalCertificateNaturalIssued:
-        SchedulingFactory.schedulingDoneRoute
+        SchedulingFactory.schedulingDoneRoute,
+    OpeningStep.userFaceRecognition:
+        '/onboarding/personal_document/face_recognition',
   };
 
   AsyncResult<String> _handleSendDocuments() async {
@@ -76,10 +78,6 @@ class OnboardingViewModel extends ChangeNotifier {
 
       if (screen == null) {
         return Failure(Exception('Invalid onboarding step'));
-      }
-
-      if (onboardingModel.currentAnswer == OpeningQuestion.faceRecognition) {
-        return const Success('/onboarding/personal_document/face_recognition');
       }
 
       if (onboardingModel.currentAnswer ==

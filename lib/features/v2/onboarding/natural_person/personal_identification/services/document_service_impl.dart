@@ -35,11 +35,13 @@ class DocumentServiceImpl implements DocumentService {
   }
 
   @override
-  AsyncResult<DocumentResponse> getDocumentData(String documentNumber) async {
+  AsyncResult<DocumentResponse> getDocumentData(
+      String frontKey, String? backKey) async {
     final response = await _client.get(
-      '/document/data',
+      'onboarding/documents/ocr',
       queryParameters: {
-        'documentNumber': documentNumber,
+        'ocr_front_key': frontKey,
+        'ocr_back_key': backKey,
       },
     );
 
