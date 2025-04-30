@@ -20,8 +20,9 @@ class TaxSimulatorViewModel extends ChangeNotifier {
   String? _error;
   TaxSimulateResponse? _response;
   bool _shouldShowResult = false;
-
-  bool get isButtonEnabled => getParsedIncome() > 0;
+  bool get isIncomeTooLow => getParsedIncome() < 177.64;
+  bool get isButtonEnabled => getParsedIncome() >= 177.64;
+  bool get hasUserStartedTyping => _rawIncome.isNotEmpty;
   bool get isLoading => _isLoading;
   String? get error => _error;
   TaxSimulateResponse? get result => _response;
@@ -62,6 +63,12 @@ class TaxSimulatorViewModel extends ChangeNotifier {
   }
 
   Future<void> simulateTax() async {
+    if (getParsedIncome() < 177.64) {
+      _error = 'O valor mínimo para simulação é R\$ 177,64';
+      notifyListeners();
+      return;
+    }
+  
     _isLoading = true;
     _error = null;
     _response = null;

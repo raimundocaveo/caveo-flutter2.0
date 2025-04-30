@@ -175,6 +175,7 @@ class IncomeInputSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<TaxSimulatorViewModel>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -193,7 +194,12 @@ class IncomeInputSection extends StatelessWidget {
             hintText: 'R\$ 0,00',
             hintStyle: TextStyle(color: Tokens.colors.neutral.s400),
             focusedBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Tokens.colors.brand.s700, width: 2),
+              borderSide: BorderSide(
+                color: (vm.isIncomeTooLow && vm.hasUserStartedTyping)
+                    ? Tokens.colors.error.s500
+                    : Tokens.colors.brand.s700,
+                width: 2,
+              ),
             ),
             suffixIcon: Icon(
               Icons.mode_edit_outline_rounded,
@@ -202,14 +208,22 @@ class IncomeInputSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: Tokens.spacing.s8),
+        if (vm.isIncomeTooLow && vm.hasUserStartedTyping)
+          Text(
+            'O valor mínimo é R\$ 177,64',
+            style: Tokens.typography.paragraph01Regular.copyWith(
+              color: Tokens.colors.error.s500,
+            ),
+          )
+        else
         Text(
           'É só informar a previsão de qual será o seu faturamento.',
-          style: TextStyle(
-            color: Tokens.colors.neutral.s600,
-            fontSize: 12,
-          ),
+            style: Tokens.typography.paragraph01Regular.copyWith(
+              color: Tokens.colors.neutral.s600,
+            ),
         ),
-        SizedBox(height: Tokens.spacing.s16),
+        SizedBox(height: Tokens.spacing.s8),
+        
       ],
     );
   }
