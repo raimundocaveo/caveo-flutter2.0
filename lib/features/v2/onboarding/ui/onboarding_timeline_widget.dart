@@ -14,21 +14,23 @@ class OnboardingTimelineWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const timelineItems = [
+    final timelineItems = [
       _TimelineItemData(
-        title: 'Documentação para abrir sua empresa e conta PJ Inteligente',
-        description:
-            'É rapidinho! Você só vai precisar ter em mãos um documento de identificação, como CNH ou RG, e confirmar alguns dados.',
-        step: OpeningStep.userDocumentsCollecting,
-        alternateStep: OpeningStep.companyDocumentsCollecting,
-      ),
+          title: 'Documentação para abrir sua empresa e conta PJ Inteligente',
+          description:
+              'É rapidinho! Você só vai precisar ter em mãos um documento de identificação, como CNH ou RG, e confirmar alguns dados.',
+          step: OpeningStep.userDocumentsCollecting,
+          alternateStep: OpeningStep.companyDocumentsCollecting,
+          isCompleted: currentStep.index > 0),
       _TimelineItemData(
         title: 'Agendar emissão do Certificado Digital',
         step: OpeningStep.digitalCertificateNaturalPerson,
+        isCompleted: currentStep.index > 2,
       ),
       _TimelineItemData(
         title: 'Emissão do Certificado Digital',
         step: OpeningStep.digitalCertificateNaturalIssued,
+        isCompleted: currentStep.index > 3,
       ),
     ];
 
@@ -95,10 +97,12 @@ class OnboardingTimelineWidget extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _TimelineDotIndicator(isActive: isActive),
+        _TimelineDotIndicator(
+            isActive: isActive, isCompleted: item.isCompleted),
         SizedBox(width: Tokens.spacing.s16),
         Expanded(
           child: _TimelineContentItem(
+            isCompleted: item.isCompleted,
             title: item.title,
             description: item.description,
           ),
@@ -116,29 +120,44 @@ class OnboardingTimelineWidget extends StatelessWidget {
 
 class _TimelineDotIndicator extends StatelessWidget {
   final bool isActive;
+  final bool isCompleted;
 
   const _TimelineDotIndicator({
     required this.isActive,
+    required this.isCompleted,
   });
+
+  DotIndicator getDot() {
+    return DotIndicator(
+      size: 24.0,
+      color: isActive
+          ? Tokens.colors.brand.s500.withOpacity(0.10)
+          : Tokens.colors.neutral.s50,
+      border: Border.all(
+        color: isActive
+            ? Tokens.colors.brand.s500.withOpacity(0.10)
+            : Tokens.colors.neutral.s300,
+        width: 2.0,
+      ),
+      child: isActive ? _buildActiveIndicator() : null,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 24.0,
-      child: DotIndicator(
-        size: 24.0,
-        color: isActive
-            ? Tokens.colors.brand.s500.withOpacity(0.10)
-            : Tokens.colors.neutral.s50,
-        border: Border.all(
-          color: isActive
-              ? Tokens.colors.brand.s500.withOpacity(0.10)
-              : Tokens.colors.neutral.s300,
-          width: 2.0,
-        ),
-        child: isActive ? _buildActiveIndicator() : null,
-      ),
-    );
+        width: 24.0,
+        child: isCompleted
+            ? DotIndicator(
+                size: 24.0,
+                color: Tokens.colors.success.s500,
+                child: Icon(
+                  size: 12.0,
+                  Icons.check,
+                  color: Tokens.colors.neutral.s50,
+                ),
+              )
+            : getDot());
   }
 
   Widget _buildActiveIndicator() {
@@ -184,10 +203,12 @@ class _TimelineDotIndicator extends StatelessWidget {
 class _TimelineContentItem extends StatelessWidget {
   final String title;
   final String? description;
+  final bool isCompleted;
 
   const _TimelineContentItem({
     required this.title,
     this.description,
+    required this.isCompleted,
   });
 
   @override
@@ -218,11 +239,13 @@ class _TimelineItemData {
   final String? description;
   final OpeningStep step;
   final OpeningStep? alternateStep;
+  final bool isCompleted;
 
   const _TimelineItemData({
     required this.title,
     this.description,
     required this.step,
     this.alternateStep,
+    this.isCompleted = false,
   });
 }
