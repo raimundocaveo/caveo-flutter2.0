@@ -88,8 +88,8 @@ class OnboardingServiceImpl implements OnboardingService {
 
       return Success(
         GetOpeningCitiesResponse.success(
-            cities:
-                citiesJson.map((city) => OpeningCity.fromJson(city)).toList()),
+          cities: citiesJson.map((city) => OpeningCity.fromJson(city)).toList(),
+        ),
       );
     } on DioException catch (e) {
       return Failure(AsyncResultException('Erro ao buscar cidades: $e'));

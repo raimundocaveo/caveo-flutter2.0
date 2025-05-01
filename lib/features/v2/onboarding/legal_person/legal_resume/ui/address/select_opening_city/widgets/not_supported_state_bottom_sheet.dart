@@ -56,17 +56,20 @@ class _NotSupportedStateBottomSheetState
             ),
           ),
           SizedBox(height: Tokens.spacing.s16),
-          ListenableBuilder(
-            listenable: viewModel.helpCommand,
-            builder: (context, child) {
-              return ButtonWidget(
-                isLoading: viewModel.helpCommand.isRunning,
-                text: 'Falar com a gente',
-                onPressed: () => viewModel.helpCommand.execute(),
-                icon: const Icon(Icons.open_in_new),
-                variant: ButtonVariant.success,
-              );
-            },
+          SafeArea(
+            minimum: const EdgeInsets.only(bottom: 16),
+            child: ListenableBuilder(
+              listenable: viewModel.helpCommand,
+              builder: (context, child) {
+                return ButtonWidget(
+                  isLoading: viewModel.helpCommand.isRunning,
+                  text: 'Falar com a gente',
+                  onPressed: () => viewModel.helpCommand.execute(),
+                  icon: const Icon(Icons.open_in_new),
+                  variant: ButtonVariant.success,
+                );
+              },
+            ),
           ),
         ],
       ),

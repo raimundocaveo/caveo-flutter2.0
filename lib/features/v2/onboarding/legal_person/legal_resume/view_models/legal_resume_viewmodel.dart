@@ -118,7 +118,8 @@ class LegalResumeViewModel extends ChangeNotifier {
     }
 
     if (!city.isSupported) {
-      return Failure(NotSupportedCityException(city.name, city.state.name));
+      return Failure(NotSupportedCityException(
+          city.state.capitalCity.name, city.state.name));
     }
 
     return const Success(unit);
