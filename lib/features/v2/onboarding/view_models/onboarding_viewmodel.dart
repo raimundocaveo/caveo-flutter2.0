@@ -80,11 +80,6 @@ class OnboardingViewModel extends ChangeNotifier {
         return Failure(Exception('Invalid onboarding step'));
       }
 
-      if (onboardingModel.currentAnswer ==
-          OpeningQuestion.personalInformation) {
-        return const Success('/onboarding/personal_document/resume');
-      }
-
       return Success(screen);
     } on DioException catch (e) {
       return Failure(e);

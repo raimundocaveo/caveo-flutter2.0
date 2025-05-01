@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:uuid/uuid.dart';
+import '../../../../../../support/extensions/files_extension.dart';
+import '../data/model/process_document_request.dart';
 import '../data/repositories/personal_document_repository.dart';
 import '../domain/entities/document_model.dart';
 import '../domain/entities/driving_license.dart';
@@ -73,7 +75,11 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
       return Failure(Exception('File is null'));
     }
 
-    final result = await _personalDocumentRepository.validateDocument(file);
+    final result = await _personalDocumentRepository.processDocument(
+      ProcessDocumentRequest(
+        base64: file.fileToBase64,
+      ),
+    );
 
     if (result.isError()) {
       return Failure(Exception('Falha ao validar o documento'));
@@ -96,30 +102,42 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
     return const Success(true);
   }
 
-  AsyncResult<DocumentModel> _saveIDCard(OCRServiceResponse response) async {
-    final result = await _personalDocumentRepository.processDocument(response);
+  AsyncResult<DocumentModel> _saveIDCard(ProcessDocumentRequest input) async {
+    final result = await _personalDocumentRepository.processDocument(input);
 
     if (result.isError()) {
+      return Failure(Exception('Falha ao salvar o documento'));
+    }
+
+    final ocrKeys = input.ocrKey;
+
+    if (ocrKeys == null) {
       return Failure(Exception('Falha ao salvar o documento'));
     }
 
     return Success(IdCardModel.create(
-      response.front,
-      response.back,
+      ocrKeys.first,
+      ocrKeys.last,
     ));
   }
 
   AsyncResult<DocumentModel> _saveDrivingLicense(
-      OCRServiceResponse response) async {
-    final result = await _personalDocumentRepository.processDocument(response);
+      ProcessDocumentRequest input) async {
+    final result = await _personalDocumentRepository.processDocument(input);
 
     if (result.isError()) {
       return Failure(Exception('Falha ao salvar o documento'));
     }
 
+    final ocrKeys = input.ocrKey;
+
+    if (ocrKeys == null) {
+      return Failure(Exception('Falha ao salvar o documento'));
+    }
+
     return Success(DrivingLicense.create(
-      response.front,
-      response.back,
+      ocrKeys.first,
+      ocrKeys.last,
     ));
   }
 
@@ -141,11 +159,25 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
       }
 
       if (ocrType == DocumentType.drivingLicense) {
-        return _saveDrivingLicense(documentRecognitionResponse);
+        return _saveDrivingLicense(
+          ProcessDocumentRequest(
+            ocrKey: [
+              documentRecognitionResponse.front,
+              documentRecognitionResponse.back,
+            ],
+          ),
+        );
       }
 
       if (ocrType == DocumentType.idCard) {
-        return _saveIDCard(documentRecognitionResponse);
+        return _saveIDCard(
+          ProcessDocumentRequest(
+            ocrKey: [
+              documentRecognitionResponse.front,
+              documentRecognitionResponse.back,
+            ],
+          ),
+        );
       }
 
       return Failure(Exception('Documento inválido'));

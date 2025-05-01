@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../../../shared/services/v2/async_result_client.dart';
+import '../data/model/process_document_request.dart';
 import '../domain/document_response.dart';
 import 'document_service.dart';
 import 'ocr_service.dart';
@@ -61,11 +62,10 @@ class DocumentServiceImpl implements DocumentService {
   }
 
   @override
-  AsyncResult<String> processDocument(OCRServiceResponse response) async {
+  AsyncResult<String> processDocument(ProcessDocumentRequest input) async {
     try {
-      final result = await _client.post('/onboarding/process-document', body: {
-        'ocr_key': [response.front, response.back]
-      });
+      final result = await _client.post('/onboarding/process-document',
+          body: {'ocr_key': input.ocrKey, 'base64': input.base64});
 
       if (result.isError()) {
         return Failure(Exception('Error to process document'));

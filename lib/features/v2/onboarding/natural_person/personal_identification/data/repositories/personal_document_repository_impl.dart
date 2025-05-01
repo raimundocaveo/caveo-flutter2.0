@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:result_dart/result_dart.dart';
 import '../../services/document_service.dart';
 import '../../services/ocr_service.dart';
+import '../model/process_document_request.dart';
 import 'personal_document_repository.dart';
 
 class PersonalDocumentRepositoryImpl implements PersonalDocumentRepository {
@@ -27,7 +28,7 @@ class PersonalDocumentRepositoryImpl implements PersonalDocumentRepository {
   }
 
   @override
-  AsyncResult<String> processDocument(OCRServiceResponse input) async {
+  AsyncResult<String> processDocument(ProcessDocumentRequest input) async {
     final response = await _documentService.processDocument(input);
 
     if (response.isError()) {

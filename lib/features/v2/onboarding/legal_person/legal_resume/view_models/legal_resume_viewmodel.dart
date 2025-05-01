@@ -173,7 +173,7 @@ class LegalResumeViewModel extends ChangeNotifier {
 
     final response = await _onboardingRepository.saveOpeningStepAnswers(
       SaveAnswersRequest(
-        currentStep: OpeningStep.digitalCertificateNaturalPerson,
+        currentStep: OpeningStep.companyDocumentsCollecting,
         enterpriseInformation: EnterpriseInformation(
           address: Address(
             street: _legalPerson.enterpriseOpeningAddress.street,
