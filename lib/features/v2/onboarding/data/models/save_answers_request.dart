@@ -63,6 +63,8 @@ sealed class PlaceOfBirth with _$PlaceOfBirth {
 @freezed
 class EnterpriseInformation with _$EnterpriseInformation {
   const factory EnterpriseInformation({
+    String? iptuFile,
+    String? rentalContractFile,
     required Address address,
     required bool isVirtualOfficeOptant,
   }) = _EnterpriseInformation;

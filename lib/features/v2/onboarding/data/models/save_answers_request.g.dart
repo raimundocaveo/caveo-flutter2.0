@@ -98,6 +98,8 @@ Map<String, dynamic> _$$PlaceOfBirthImplToJson(_$PlaceOfBirthImpl instance) =>
 _$EnterpriseInformationImpl _$$EnterpriseInformationImplFromJson(
         Map<String, dynamic> json) =>
     _$EnterpriseInformationImpl(
+      iptuFile: json['iptuFile'] as String?,
+      rentalContractFile: json['rentalContractFile'] as String?,
       address: Address.fromJson(json['address'] as Map<String, dynamic>),
       isVirtualOfficeOptant: json['isVirtualOfficeOptant'] as bool,
     );
@@ -105,6 +107,8 @@ _$EnterpriseInformationImpl _$$EnterpriseInformationImplFromJson(
 Map<String, dynamic> _$$EnterpriseInformationImplToJson(
         _$EnterpriseInformationImpl instance) =>
     <String, dynamic>{
+      'iptuFile': instance.iptuFile,
+      'rentalContractFile': instance.rentalContractFile,
       'address': instance.address,
       'isVirtualOfficeOptant': instance.isVirtualOfficeOptant,
     };

@@ -917,6 +917,8 @@ EnterpriseInformation _$EnterpriseInformationFromJson(
 
 /// @nodoc
 mixin _$EnterpriseInformation {
+  String? get iptuFile => throw _privateConstructorUsedError;
+  String? get rentalContractFile => throw _privateConstructorUsedError;
   Address get address => throw _privateConstructorUsedError;
   bool get isVirtualOfficeOptant => throw _privateConstructorUsedError;
 
@@ -932,7 +934,11 @@ abstract class $EnterpriseInformationCopyWith<$Res> {
           $Res Function(EnterpriseInformation) then) =
       _$EnterpriseInformationCopyWithImpl<$Res, EnterpriseInformation>;
   @useResult
-  $Res call({Address address, bool isVirtualOfficeOptant});
+  $Res call(
+      {String? iptuFile,
+      String? rentalContractFile,
+      Address address,
+      bool isVirtualOfficeOptant});
 
   $AddressCopyWith<$Res> get address;
 }
@@ -951,10 +957,20 @@ class _$EnterpriseInformationCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? iptuFile = freezed,
+    Object? rentalContractFile = freezed,
     Object? address = null,
     Object? isVirtualOfficeOptant = null,
   }) {
     return _then(_value.copyWith(
+      iptuFile: freezed == iptuFile
+          ? _value.iptuFile
+          : iptuFile // ignore: cast_nullable_to_non_nullable
+              as String?,
+      rentalContractFile: freezed == rentalContractFile
+          ? _value.rentalContractFile
+          : rentalContractFile // ignore: cast_nullable_to_non_nullable
+              as String?,
       address: null == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
@@ -984,7 +1000,11 @@ abstract class _$$EnterpriseInformationImplCopyWith<$Res>
       __$$EnterpriseInformationImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({Address address, bool isVirtualOfficeOptant});
+  $Res call(
+      {String? iptuFile,
+      String? rentalContractFile,
+      Address address,
+      bool isVirtualOfficeOptant});
 
   @override
   $AddressCopyWith<$Res> get address;
@@ -1002,10 +1022,20 @@ class __$$EnterpriseInformationImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? iptuFile = freezed,
+    Object? rentalContractFile = freezed,
     Object? address = null,
     Object? isVirtualOfficeOptant = null,
   }) {
     return _then(_$EnterpriseInformationImpl(
+      iptuFile: freezed == iptuFile
+          ? _value.iptuFile
+          : iptuFile // ignore: cast_nullable_to_non_nullable
+              as String?,
+      rentalContractFile: freezed == rentalContractFile
+          ? _value.rentalContractFile
+          : rentalContractFile // ignore: cast_nullable_to_non_nullable
+              as String?,
       address: null == address
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
@@ -1022,11 +1052,18 @@ class __$$EnterpriseInformationImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$EnterpriseInformationImpl implements _EnterpriseInformation {
   const _$EnterpriseInformationImpl(
-      {required this.address, required this.isVirtualOfficeOptant});
+      {this.iptuFile,
+      this.rentalContractFile,
+      required this.address,
+      required this.isVirtualOfficeOptant});
 
   factory _$EnterpriseInformationImpl.fromJson(Map<String, dynamic> json) =>
       _$$EnterpriseInformationImplFromJson(json);
 
+  @override
+  final String? iptuFile;
+  @override
+  final String? rentalContractFile;
   @override
   final Address address;
   @override
@@ -1034,7 +1071,7 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
 
   @override
   String toString() {
-    return 'EnterpriseInformation(address: $address, isVirtualOfficeOptant: $isVirtualOfficeOptant)';
+    return 'EnterpriseInformation(iptuFile: $iptuFile, rentalContractFile: $rentalContractFile, address: $address, isVirtualOfficeOptant: $isVirtualOfficeOptant)';
   }
 
   @override
@@ -1042,6 +1079,10 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$EnterpriseInformationImpl &&
+            (identical(other.iptuFile, iptuFile) ||
+                other.iptuFile == iptuFile) &&
+            (identical(other.rentalContractFile, rentalContractFile) ||
+                other.rentalContractFile == rentalContractFile) &&
             (identical(other.address, address) || other.address == address) &&
             (identical(other.isVirtualOfficeOptant, isVirtualOfficeOptant) ||
                 other.isVirtualOfficeOptant == isVirtualOfficeOptant));
@@ -1049,7 +1090,8 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, address, isVirtualOfficeOptant);
+  int get hashCode => Object.hash(runtimeType, iptuFile, rentalContractFile,
+      address, isVirtualOfficeOptant);
 
   @JsonKey(ignore: true)
   @override
@@ -1068,12 +1110,18 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
 
 abstract class _EnterpriseInformation implements EnterpriseInformation {
   const factory _EnterpriseInformation(
-      {required final Address address,
+      {final String? iptuFile,
+      final String? rentalContractFile,
+      required final Address address,
       required final bool isVirtualOfficeOptant}) = _$EnterpriseInformationImpl;
 
   factory _EnterpriseInformation.fromJson(Map<String, dynamic> json) =
       _$EnterpriseInformationImpl.fromJson;
 
+  @override
+  String? get iptuFile;
+  @override
+  String? get rentalContractFile;
   @override
   Address get address;
   @override

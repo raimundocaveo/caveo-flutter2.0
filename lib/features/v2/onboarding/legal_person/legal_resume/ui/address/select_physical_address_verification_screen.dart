@@ -8,6 +8,7 @@ import '../../../../../../../design-system/tokens.dart';
 import '../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../../design-system/ui/file_input/file_input.dart';
+import '../../../../../../../support/extensions/files_extension.dart';
 import '../../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../ui/onboarding_header_widget.dart';
 import '../../../../ui/onboarding_help_button.dart';
@@ -42,6 +43,19 @@ class _SelectPhysicalAddressScreenVerificationState
   bool isRentalContractSelected = false;
 
   bool isResidentialAvailable = false;
+
+  bool _isInvalidForm() {
+    if (iptuFile == null || iptuFileName.isEmpty) {
+      return true;
+    }
+
+    if (addressOwnership == 'Alugado' &&
+        (rentalContractFile == null || rentalContractFileName.isEmpty)) {
+      return true;
+    }
+
+    return false;
+  }
 
   @override
   void initState() {
@@ -386,6 +400,7 @@ class _SelectPhysicalAddressScreenVerificationState
             children: [
               ButtonWidget(
                   text: 'Confirmar',
+                  isDisabled: _isInvalidForm(),
                   onPressed: () {
                     Navigator.of(context).push(
                       context.createPageUpTransition(

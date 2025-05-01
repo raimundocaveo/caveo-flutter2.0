@@ -10,7 +10,9 @@ import '../../view_models/legal_resume_viewmodel.dart';
 import '../widgets/legal_resume_edit_scaffold_widget.dart';
 
 class PhysicalAddressScreen extends StatefulWidget {
-  const PhysicalAddressScreen({super.key});
+  const PhysicalAddressScreen({
+    super.key,
+  });
 
   @override
   State<PhysicalAddressScreen> createState() => _PhysicalAddressScreenState();
