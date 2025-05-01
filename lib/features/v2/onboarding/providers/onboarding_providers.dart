@@ -43,7 +43,7 @@ class OnboardingProviders {
       ),
       Provider<OnboardingModel>(
         create: (context) => const OnboardingModel(
-          currentStep: OpeningStep.companyDocumentsCollecting,
+          currentStep: null,
           currentAnswer: OpeningQuestion.personalIdentification,
         ),
       ),

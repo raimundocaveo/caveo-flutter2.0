@@ -9,7 +9,7 @@ part of 'get_opening_steps_response.dart';
 _$GetOpeningStepsResponseSuccessImpl
     _$$GetOpeningStepsResponseSuccessImplFromJson(Map<String, dynamic> json) =>
         _$GetOpeningStepsResponseSuccessImpl(
-          step: $enumDecode(_$OpeningStepEnumMap, json['step']),
+          step: $enumDecodeNullable(_$OpeningStepEnumMap, json['step']),
           currentQuestion:
               $enumDecode(_$OpeningQuestionEnumMap, json['currentQuestion']),
         );
@@ -17,7 +17,7 @@ _$GetOpeningStepsResponseSuccessImpl
 Map<String, dynamic> _$$GetOpeningStepsResponseSuccessImplToJson(
         _$GetOpeningStepsResponseSuccessImpl instance) =>
     <String, dynamic>{
-      'step': _$OpeningStepEnumMap[instance.step]!,
+      'step': _$OpeningStepEnumMap[instance.step],
       'currentQuestion': _$OpeningQuestionEnumMap[instance.currentQuestion]!,
     };
 

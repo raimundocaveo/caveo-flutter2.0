@@ -5,7 +5,7 @@ import '../../../../design-system/tokens.dart';
 import '../data/models/onboarding_enums.dart';
 
 class OnboardingTimelineWidget extends StatelessWidget {
-  final OpeningStep currentStep;
+  final OpeningStep? currentStep;
 
   const OnboardingTimelineWidget({
     super.key,
@@ -21,16 +21,16 @@ class OnboardingTimelineWidget extends StatelessWidget {
               'É rapidinho! Você só vai precisar ter em mãos um documento de identificação, como CNH ou RG, e confirmar alguns dados.',
           step: OpeningStep.userDocumentsCollecting,
           alternateStep: OpeningStep.companyDocumentsCollecting,
-          isCompleted: currentStep.index > 0),
+          isCompleted: (currentStep?.index ?? -1) > 0),
       _TimelineItemData(
         title: 'Agendar emissão do Certificado Digital',
         step: OpeningStep.digitalCertificateNaturalPerson,
-        isCompleted: currentStep.index > 2,
+        isCompleted: (currentStep?.index ?? -1) > 2,
       ),
       _TimelineItemData(
         title: 'Emissão do Certificado Digital',
         step: OpeningStep.digitalCertificateNaturalIssued,
-        isCompleted: currentStep.index > 3,
+        isCompleted: (currentStep?.index ?? -1) > 3,
       ),
     ];
 

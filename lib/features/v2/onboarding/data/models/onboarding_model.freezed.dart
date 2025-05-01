@@ -16,7 +16,7 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$OnboardingModel {
-  OpeningStep get currentStep => throw _privateConstructorUsedError;
+  OpeningStep? get currentStep => throw _privateConstructorUsedError;
   OpeningQuestion get currentAnswer => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
@@ -30,7 +30,7 @@ abstract class $OnboardingModelCopyWith<$Res> {
           OnboardingModel value, $Res Function(OnboardingModel) then) =
       _$OnboardingModelCopyWithImpl<$Res, OnboardingModel>;
   @useResult
-  $Res call({OpeningStep currentStep, OpeningQuestion currentAnswer});
+  $Res call({OpeningStep? currentStep, OpeningQuestion currentAnswer});
 }
 
 /// @nodoc
@@ -46,14 +46,14 @@ class _$OnboardingModelCopyWithImpl<$Res, $Val extends OnboardingModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? currentStep = null,
+    Object? currentStep = freezed,
     Object? currentAnswer = null,
   }) {
     return _then(_value.copyWith(
-      currentStep: null == currentStep
+      currentStep: freezed == currentStep
           ? _value.currentStep
           : currentStep // ignore: cast_nullable_to_non_nullable
-              as OpeningStep,
+              as OpeningStep?,
       currentAnswer: null == currentAnswer
           ? _value.currentAnswer
           : currentAnswer // ignore: cast_nullable_to_non_nullable
@@ -70,7 +70,7 @@ abstract class _$$OnboardingModelImplCopyWith<$Res>
       __$$OnboardingModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({OpeningStep currentStep, OpeningQuestion currentAnswer});
+  $Res call({OpeningStep? currentStep, OpeningQuestion currentAnswer});
 }
 
 /// @nodoc
@@ -84,14 +84,14 @@ class __$$OnboardingModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? currentStep = null,
+    Object? currentStep = freezed,
     Object? currentAnswer = null,
   }) {
     return _then(_$OnboardingModelImpl(
-      currentStep: null == currentStep
+      currentStep: freezed == currentStep
           ? _value.currentStep
           : currentStep // ignore: cast_nullable_to_non_nullable
-              as OpeningStep,
+              as OpeningStep?,
       currentAnswer: null == currentAnswer
           ? _value.currentAnswer
           : currentAnswer // ignore: cast_nullable_to_non_nullable
@@ -107,7 +107,7 @@ class _$OnboardingModelImpl implements _OnboardingModel {
       {required this.currentStep, required this.currentAnswer});
 
   @override
-  final OpeningStep currentStep;
+  final OpeningStep? currentStep;
   @override
   final OpeningQuestion currentAnswer;
 
@@ -140,11 +140,11 @@ class _$OnboardingModelImpl implements _OnboardingModel {
 
 abstract class _OnboardingModel implements OnboardingModel {
   const factory _OnboardingModel(
-      {required final OpeningStep currentStep,
+      {required final OpeningStep? currentStep,
       required final OpeningQuestion currentAnswer}) = _$OnboardingModelImpl;
 
   @override
-  OpeningStep get currentStep;
+  OpeningStep? get currentStep;
   @override
   OpeningQuestion get currentAnswer;
   @override

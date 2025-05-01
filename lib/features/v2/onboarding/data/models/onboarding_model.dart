@@ -7,7 +7,7 @@ part 'onboarding_model.freezed.dart';
 @freezed
 class OnboardingModel with _$OnboardingModel {
   const factory OnboardingModel({
-    required OpeningStep currentStep,
+    required OpeningStep? currentStep,
     required OpeningQuestion currentAnswer,
   }) = _OnboardingModel;
 }

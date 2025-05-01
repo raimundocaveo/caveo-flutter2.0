@@ -8,7 +8,7 @@ part 'get_opening_steps_response.g.dart';
 @freezed
 sealed class GetOpeningStepsResponse with _$GetOpeningStepsResponse {
   const factory GetOpeningStepsResponse.success({
-    required OpeningStep step,
+    required OpeningStep? step,
     required OpeningQuestion currentQuestion,
   }) = GetOpeningStepsResponseSuccess;
 

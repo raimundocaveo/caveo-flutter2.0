@@ -21,23 +21,24 @@ GetOpeningStepsResponse _$GetOpeningStepsResponseFromJson(
 
 /// @nodoc
 mixin _$GetOpeningStepsResponse {
-  OpeningStep get step => throw _privateConstructorUsedError;
+  OpeningStep? get step => throw _privateConstructorUsedError;
   OpeningQuestion get currentQuestion => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(OpeningStep step, OpeningQuestion currentQuestion)
+    required TResult Function(
+            OpeningStep? step, OpeningQuestion currentQuestion)
         success,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(OpeningStep step, OpeningQuestion currentQuestion)?
+    TResult? Function(OpeningStep? step, OpeningQuestion currentQuestion)?
         success,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(OpeningStep step, OpeningQuestion currentQuestion)?
+    TResult Function(OpeningStep? step, OpeningQuestion currentQuestion)?
         success,
     required TResult orElse(),
   }) =>
@@ -70,7 +71,7 @@ abstract class $GetOpeningStepsResponseCopyWith<$Res> {
           $Res Function(GetOpeningStepsResponse) then) =
       _$GetOpeningStepsResponseCopyWithImpl<$Res, GetOpeningStepsResponse>;
   @useResult
-  $Res call({OpeningStep step, OpeningQuestion currentQuestion});
+  $Res call({OpeningStep? step, OpeningQuestion currentQuestion});
 }
 
 /// @nodoc
@@ -87,14 +88,14 @@ class _$GetOpeningStepsResponseCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? step = null,
+    Object? step = freezed,
     Object? currentQuestion = null,
   }) {
     return _then(_value.copyWith(
-      step: null == step
+      step: freezed == step
           ? _value.step
           : step // ignore: cast_nullable_to_non_nullable
-              as OpeningStep,
+              as OpeningStep?,
       currentQuestion: null == currentQuestion
           ? _value.currentQuestion
           : currentQuestion // ignore: cast_nullable_to_non_nullable
@@ -112,7 +113,7 @@ abstract class _$$GetOpeningStepsResponseSuccessImplCopyWith<$Res>
       __$$GetOpeningStepsResponseSuccessImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({OpeningStep step, OpeningQuestion currentQuestion});
+  $Res call({OpeningStep? step, OpeningQuestion currentQuestion});
 }
 
 /// @nodoc
@@ -128,14 +129,14 @@ class __$$GetOpeningStepsResponseSuccessImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? step = null,
+    Object? step = freezed,
     Object? currentQuestion = null,
   }) {
     return _then(_$GetOpeningStepsResponseSuccessImpl(
-      step: null == step
+      step: freezed == step
           ? _value.step
           : step // ignore: cast_nullable_to_non_nullable
-              as OpeningStep,
+              as OpeningStep?,
       currentQuestion: null == currentQuestion
           ? _value.currentQuestion
           : currentQuestion // ignore: cast_nullable_to_non_nullable
@@ -156,7 +157,7 @@ class _$GetOpeningStepsResponseSuccessImpl
       _$$GetOpeningStepsResponseSuccessImplFromJson(json);
 
   @override
-  final OpeningStep step;
+  final OpeningStep? step;
   @override
   final OpeningQuestion currentQuestion;
 
@@ -190,7 +191,8 @@ class _$GetOpeningStepsResponseSuccessImpl
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(OpeningStep step, OpeningQuestion currentQuestion)
+    required TResult Function(
+            OpeningStep? step, OpeningQuestion currentQuestion)
         success,
   }) {
     return success(step, currentQuestion);
@@ -199,7 +201,7 @@ class _$GetOpeningStepsResponseSuccessImpl
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(OpeningStep step, OpeningQuestion currentQuestion)?
+    TResult? Function(OpeningStep? step, OpeningQuestion currentQuestion)?
         success,
   }) {
     return success?.call(step, currentQuestion);
@@ -208,7 +210,7 @@ class _$GetOpeningStepsResponseSuccessImpl
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(OpeningStep step, OpeningQuestion currentQuestion)?
+    TResult Function(OpeningStep? step, OpeningQuestion currentQuestion)?
         success,
     required TResult orElse(),
   }) {
@@ -257,7 +259,7 @@ class _$GetOpeningStepsResponseSuccessImpl
 abstract class GetOpeningStepsResponseSuccess
     implements GetOpeningStepsResponse {
   const factory GetOpeningStepsResponseSuccess(
-          {required final OpeningStep step,
+          {required final OpeningStep? step,
           required final OpeningQuestion currentQuestion}) =
       _$GetOpeningStepsResponseSuccessImpl;
 
@@ -265,7 +267,7 @@ abstract class GetOpeningStepsResponseSuccess
       _$GetOpeningStepsResponseSuccessImpl.fromJson;
 
   @override
-  OpeningStep get step;
+  OpeningStep? get step;
   @override
   OpeningQuestion get currentQuestion;
   @override
