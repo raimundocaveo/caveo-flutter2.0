@@ -39,7 +39,11 @@ jobs:
       - name: Build IPA
         run: |
           flutter clean
-          flutter build ipa --release
+          flutter build ipa --flavor development \
+            --target lib/main_development.dart \
+            --export-options-plist ExportOptions.plist \
+            --allow-provisioning-updates \
+            --release
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
