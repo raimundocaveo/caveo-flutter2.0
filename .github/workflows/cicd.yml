@@ -20,6 +20,16 @@ jobs:
           flutter-version: 3.16.9
       - run: flutter pub get
       - run: flutter build ipa --release --no-codesign
+      - name: Import code-signing certificates
+        uses: apple-actions/import-codesign-certs@v3
+        with:
+          p12-file-base64: ${{ secrets.APPSTORE_CERTIFICATES_FILE_BASE64 }}
+          p12-password: ${{ secrets.APPSTORE_CERTIFICATES_PASSWORD }}
+      - name: Upload iOS build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-release-app
+          path: build/ios/ipa/Runner.ipa
       - name: "Upload app to TestFlight"
         uses: apple-actions/upload-testflight-build@v3.0.0
         with:
