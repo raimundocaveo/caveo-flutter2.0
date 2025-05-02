@@ -173,7 +173,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   bottom: 14,
                 ),
                 child: ButtonWidget(
-                  text: 'Enviar Documentação',
+                  text: 'Enviar documentação',
                   onPressed: viewModel.sendDocumentsCommand.execute,
                   isDisabled: viewModel.sendDocumentsCommand.isRunning ||
                       viewModel.loadCommand.isRunning,

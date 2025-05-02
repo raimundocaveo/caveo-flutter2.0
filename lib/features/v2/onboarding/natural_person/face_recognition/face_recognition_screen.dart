@@ -56,7 +56,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       },
       child: FaceRecognitionScaffoldWidget(
         title: Text(
-          'Vamos fazer o reconhecimento facial\npara confirmar sua identidade',
+          'Vamos fazer o reconhecimento facial para confirmar sua identidade',
           style: Tokens.typography.heading01Bold,
         ),
         body: const Flex(

@@ -5,14 +5,7 @@ import '../entities/personal_resume_model.dart';
 class PersonalResumeValidator extends LucidValidator<PersonalResumeModel> {
   PersonalResumeValidator() {
     ruleFor((resume) => resume.personalResumeModelDocuments.rg, key: 'rg')
-        .notEmpty(message: 'O RG é obrigatório.')
-        .must(
-          (rg) =>
-              rg != null &&
-              RegExp(r'^\d{2}\.\d{3}\.\d{3}-[0-9Xx]$').hasMatch(rg),
-          'RG inválido',
-          'rg',
-        );
+        .notEmpty(message: 'O RG é obrigatório.');
 
     ruleFor((resume) => resume.personalResumeModelDocuments.cpf, key: 'cpf')
         .notEmpty(

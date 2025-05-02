@@ -23,11 +23,6 @@ class _EditPersonalDocumentNumberScreenState
   late PersonalResumeViewModel _viewModel;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  final rgFormatter = MaskTextInputFormatter(
-    mask: '##.###.###-#',
-    filter: {'#': RegExp(r'[0-9]')},
-  );
-
   @override
   void initState() {
     super.initState();
@@ -55,7 +50,6 @@ class _EditPersonalDocumentNumberScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             UnderlineTextInput(
-              inputFormatters: [rgFormatter],
               validator: (value) {
                 final result = _validateUpdatedValue(viewModel, value);
 
