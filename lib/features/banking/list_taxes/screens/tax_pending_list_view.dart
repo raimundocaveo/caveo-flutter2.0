@@ -19,28 +19,9 @@ class TaxPendingListView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _renderInfo().visibility(viewModel.userHasActiveBankingAccount),
         const SizedBox(height: 8),
         _renderList(),
       ],
-    );
-  }
-
-  Widget _renderInfo() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: RichText(
-        text: TextSpan(
-          text: 'Saldo disponível de ',
-          style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-          children: [
-            TextSpan(
-              text: viewModel.totalBalance,
-              style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
-            ),
-          ],
-        ),
-      ),
     );
   }
 

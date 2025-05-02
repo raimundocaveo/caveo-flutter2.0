@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../../api/design-system/tokens.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/svg_viewer.dart';
+import '../tax_simulator_view.dart';
 import 'components/contact_button_viewmodel.dart';
 import 'how_to_pay_screen.dart';
 import 'taxes_billing_date_screen.dart';
@@ -79,7 +80,9 @@ class SimulatorButton extends StatelessWidget {
           padding: EdgeInsets.zero,
         ),
         onPressed: () {
-          Navigator.pop(context);
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
+          );
         },
         child: Row(
           children: [

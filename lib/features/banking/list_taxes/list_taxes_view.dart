@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../api/design-system/tokens.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/components/cupertino_sliding_segemented_control.dart';
@@ -12,6 +13,7 @@ import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../models/taxes.dart';
+import '../tax_simulator/FAQ/faq_view.dart';
 import 'screens/tax_overdue_list_view.dart';
 import 'screens/tax_paid_list_view.dart';
 import 'screens/tax_pending_list_view.dart';
@@ -138,6 +140,41 @@ class ListTaxesView extends StatelessWidget {
             },
           ),
         ),
+        floatingActionButton: faqButton(context),
+      ),
+    );
+  }
+
+  Widget faqButton(BuildContext context) {
+    return TextButton(
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.zero,
+        minimumSize: const Size(0, 0),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      onPressed: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const FaqPage()),
+        );
+      },
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.help_outline,
+            size: 16,
+            color: Tokens.colors.neutral.s600,
+          ),
+          SizedBox(width: Tokens.spacing.s4),
+          Text(
+            'Entenda seus tributos',
+            style: Tokens.typography.heading02Bold.copyWith(
+              color: Tokens.colors.neutral.s600,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
       ),
     );
   }
