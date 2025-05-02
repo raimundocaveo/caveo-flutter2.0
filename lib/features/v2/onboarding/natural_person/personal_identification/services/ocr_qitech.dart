@@ -69,8 +69,8 @@ class OCRQitechImpl implements OCRService {
         '#1D4ED8',
         '#ffffff',
         kReleaseMode
-            ? kyc.CaaSEnvironment.sandbox
-            : kyc.CaaSEnvironment.production,
+            ? kyc.CaaSEnvironment.production
+            : kyc.CaaSEnvironment.sandbox,
         false,
         false,
       );

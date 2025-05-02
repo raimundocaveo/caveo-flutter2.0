@@ -57,7 +57,8 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
     );
 
     viewModel.editOpeningAddressCommand.addListener(_listenable);
-    _cityController.text = viewModel.legalPerson.enterpriseOpeningAddress.city;
+    _cityController.text =
+        viewModel.legalPerson.enterpriseOpeningAddress.city ?? '-';
   }
 
   void _listenable() {

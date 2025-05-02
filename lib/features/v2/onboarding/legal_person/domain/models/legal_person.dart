@@ -28,13 +28,13 @@ class LegalPerson with _$LegalPerson {
 @unfreezed
 class EnterpriseAddress with _$EnterpriseAddress {
   factory EnterpriseAddress({
-    required String street,
-    required String number,
-    required String neighborhood,
-    required String city,
-    required String state,
-    required String zipCode,
-    required String complement,
+    required String? street,
+    required String? number,
+    required String? neighborhood,
+    required String? city,
+    required String? state,
+    required String? zipCode,
+    required String? complement,
   }) = _EnterpriseAddress;
 
   factory EnterpriseAddress.fromJson(Map<String, dynamic> json) =>

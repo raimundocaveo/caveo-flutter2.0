@@ -210,7 +210,10 @@ class PersonalResumeViewModel extends ChangeNotifier {
 
     if (!modelValidator.isValid) {
       return Failure(
-          Exception(modelValidator.exceptions.first.message.toString()));
+        Exception(
+          modelValidator.exceptions.first.message.toString(),
+        ),
+      );
     }
 
     String clearDocumentNumber(String documentNumber) {
@@ -224,9 +227,9 @@ class PersonalResumeViewModel extends ChangeNotifier {
         motherName: personalResumeModel
             .personalResumeModelComplementaryData.montherName!,
         cpf: clearDocumentNumber(
-            personalResumeModel.personalResumeModelDocuments.cpf!),
+            personalResumeModel.personalResumeModelDocuments.cpf ?? ''),
         rg: clearDocumentNumber(
-            personalResumeModel.personalResumeModelDocuments.rg!),
+            personalResumeModel.personalResumeModelDocuments.rg ?? ''),
         hasMei:
             personalResumeModel.personalInformationProfessionalStatus.hasMEI,
         isPartner:
@@ -321,7 +324,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
       personalResumeModelDocuments: PersonalResumeModelDocuments(
         rg: data.personalInformation.rg != null
             ? aplicarMascaraRG(data.personalInformation.rg!)
-            : userName,
+            : null,
         cpf: isEmptyCPF
             ? null
             : aplicarMascaraCPF(data.personalInformation.cpf!),

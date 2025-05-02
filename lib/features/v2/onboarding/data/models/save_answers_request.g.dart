@@ -115,13 +115,13 @@ Map<String, dynamic> _$$EnterpriseInformationImplToJson(
 
 _$AddressImpl _$$AddressImplFromJson(Map<String, dynamic> json) =>
     _$AddressImpl(
-      city: json['city'] as String,
-      state: json['state'] as String,
-      street: json['street'] as String,
-      number: json['number'] as String,
-      neighborhood: json['neighborhood'] as String,
+      city: json['city'] as String?,
+      state: json['state'] as String?,
+      street: json['street'] as String?,
+      number: json['number'] as String?,
+      neighborhood: json['neighborhood'] as String?,
       complement: json['complement'] as String?,
-      zipCode: json['zipCode'] as String,
+      zipCode: json['zipCode'] as String?,
     );
 
 Map<String, dynamic> _$$AddressImplToJson(_$AddressImpl instance) =>

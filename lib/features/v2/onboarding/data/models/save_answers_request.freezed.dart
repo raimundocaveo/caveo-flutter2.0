@@ -1138,13 +1138,13 @@ Address _$AddressFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Address {
-  String get city => throw _privateConstructorUsedError;
-  String get state => throw _privateConstructorUsedError;
-  String get street => throw _privateConstructorUsedError;
-  String get number => throw _privateConstructorUsedError;
-  String get neighborhood => throw _privateConstructorUsedError;
+  String? get city => throw _privateConstructorUsedError;
+  String? get state => throw _privateConstructorUsedError;
+  String? get street => throw _privateConstructorUsedError;
+  String? get number => throw _privateConstructorUsedError;
+  String? get neighborhood => throw _privateConstructorUsedError;
   String? get complement => throw _privateConstructorUsedError;
-  String get zipCode => throw _privateConstructorUsedError;
+  String? get zipCode => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1157,13 +1157,13 @@ abstract class $AddressCopyWith<$Res> {
       _$AddressCopyWithImpl<$Res, Address>;
   @useResult
   $Res call(
-      {String city,
-      String state,
-      String street,
-      String number,
-      String neighborhood,
+      {String? city,
+      String? state,
+      String? street,
+      String? number,
+      String? neighborhood,
       String? complement,
-      String zipCode});
+      String? zipCode});
 }
 
 /// @nodoc
@@ -1179,43 +1179,43 @@ class _$AddressCopyWithImpl<$Res, $Val extends Address>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? city = null,
-    Object? state = null,
-    Object? street = null,
-    Object? number = null,
-    Object? neighborhood = null,
+    Object? city = freezed,
+    Object? state = freezed,
+    Object? street = freezed,
+    Object? number = freezed,
+    Object? neighborhood = freezed,
     Object? complement = freezed,
-    Object? zipCode = null,
+    Object? zipCode = freezed,
   }) {
     return _then(_value.copyWith(
-      city: null == city
+      city: freezed == city
           ? _value.city
           : city // ignore: cast_nullable_to_non_nullable
-              as String,
-      state: null == state
+              as String?,
+      state: freezed == state
           ? _value.state
           : state // ignore: cast_nullable_to_non_nullable
-              as String,
-      street: null == street
+              as String?,
+      street: freezed == street
           ? _value.street
           : street // ignore: cast_nullable_to_non_nullable
-              as String,
-      number: null == number
+              as String?,
+      number: freezed == number
           ? _value.number
           : number // ignore: cast_nullable_to_non_nullable
-              as String,
-      neighborhood: null == neighborhood
+              as String?,
+      neighborhood: freezed == neighborhood
           ? _value.neighborhood
           : neighborhood // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       complement: freezed == complement
           ? _value.complement
           : complement // ignore: cast_nullable_to_non_nullable
               as String?,
-      zipCode: null == zipCode
+      zipCode: freezed == zipCode
           ? _value.zipCode
           : zipCode // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ) as $Val);
   }
 }
@@ -1228,13 +1228,13 @@ abstract class _$$AddressImplCopyWith<$Res> implements $AddressCopyWith<$Res> {
   @override
   @useResult
   $Res call(
-      {String city,
-      String state,
-      String street,
-      String number,
-      String neighborhood,
+      {String? city,
+      String? state,
+      String? street,
+      String? number,
+      String? neighborhood,
       String? complement,
-      String zipCode});
+      String? zipCode});
 }
 
 /// @nodoc
@@ -1248,43 +1248,43 @@ class __$$AddressImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? city = null,
-    Object? state = null,
-    Object? street = null,
-    Object? number = null,
-    Object? neighborhood = null,
+    Object? city = freezed,
+    Object? state = freezed,
+    Object? street = freezed,
+    Object? number = freezed,
+    Object? neighborhood = freezed,
     Object? complement = freezed,
-    Object? zipCode = null,
+    Object? zipCode = freezed,
   }) {
     return _then(_$AddressImpl(
-      city: null == city
+      city: freezed == city
           ? _value.city
           : city // ignore: cast_nullable_to_non_nullable
-              as String,
-      state: null == state
+              as String?,
+      state: freezed == state
           ? _value.state
           : state // ignore: cast_nullable_to_non_nullable
-              as String,
-      street: null == street
+              as String?,
+      street: freezed == street
           ? _value.street
           : street // ignore: cast_nullable_to_non_nullable
-              as String,
-      number: null == number
+              as String?,
+      number: freezed == number
           ? _value.number
           : number // ignore: cast_nullable_to_non_nullable
-              as String,
-      neighborhood: null == neighborhood
+              as String?,
+      neighborhood: freezed == neighborhood
           ? _value.neighborhood
           : neighborhood // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       complement: freezed == complement
           ? _value.complement
           : complement // ignore: cast_nullable_to_non_nullable
               as String?,
-      zipCode: null == zipCode
+      zipCode: freezed == zipCode
           ? _value.zipCode
           : zipCode // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }
@@ -1305,19 +1305,19 @@ class _$AddressImpl implements _Address {
       _$$AddressImplFromJson(json);
 
   @override
-  final String city;
+  final String? city;
   @override
-  final String state;
+  final String? state;
   @override
-  final String street;
+  final String? street;
   @override
-  final String number;
+  final String? number;
   @override
-  final String neighborhood;
+  final String? neighborhood;
   @override
   final String? complement;
   @override
-  final String zipCode;
+  final String? zipCode;
 
   @override
   String toString() {
@@ -1361,30 +1361,30 @@ class _$AddressImpl implements _Address {
 
 abstract class _Address implements Address {
   const factory _Address(
-      {required final String city,
-      required final String state,
-      required final String street,
-      required final String number,
-      required final String neighborhood,
+      {required final String? city,
+      required final String? state,
+      required final String? street,
+      required final String? number,
+      required final String? neighborhood,
       required final String? complement,
-      required final String zipCode}) = _$AddressImpl;
+      required final String? zipCode}) = _$AddressImpl;
 
   factory _Address.fromJson(Map<String, dynamic> json) = _$AddressImpl.fromJson;
 
   @override
-  String get city;
+  String? get city;
   @override
-  String get state;
+  String? get state;
   @override
-  String get street;
+  String? get street;
   @override
-  String get number;
+  String? get number;
   @override
-  String get neighborhood;
+  String? get neighborhood;
   @override
   String? get complement;
   @override
-  String get zipCode;
+  String? get zipCode;
   @override
   @JsonKey(ignore: true)
   _$$AddressImplCopyWith<_$AddressImpl> get copyWith =>

@@ -316,20 +316,20 @@ EnterpriseAddress _$EnterpriseAddressFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$EnterpriseAddress {
-  String get street => throw _privateConstructorUsedError;
-  set street(String value) => throw _privateConstructorUsedError;
-  String get number => throw _privateConstructorUsedError;
-  set number(String value) => throw _privateConstructorUsedError;
-  String get neighborhood => throw _privateConstructorUsedError;
-  set neighborhood(String value) => throw _privateConstructorUsedError;
-  String get city => throw _privateConstructorUsedError;
-  set city(String value) => throw _privateConstructorUsedError;
-  String get state => throw _privateConstructorUsedError;
-  set state(String value) => throw _privateConstructorUsedError;
-  String get zipCode => throw _privateConstructorUsedError;
-  set zipCode(String value) => throw _privateConstructorUsedError;
-  String get complement => throw _privateConstructorUsedError;
-  set complement(String value) => throw _privateConstructorUsedError;
+  String? get street => throw _privateConstructorUsedError;
+  set street(String? value) => throw _privateConstructorUsedError;
+  String? get number => throw _privateConstructorUsedError;
+  set number(String? value) => throw _privateConstructorUsedError;
+  String? get neighborhood => throw _privateConstructorUsedError;
+  set neighborhood(String? value) => throw _privateConstructorUsedError;
+  String? get city => throw _privateConstructorUsedError;
+  set city(String? value) => throw _privateConstructorUsedError;
+  String? get state => throw _privateConstructorUsedError;
+  set state(String? value) => throw _privateConstructorUsedError;
+  String? get zipCode => throw _privateConstructorUsedError;
+  set zipCode(String? value) => throw _privateConstructorUsedError;
+  String? get complement => throw _privateConstructorUsedError;
+  set complement(String? value) => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -344,13 +344,13 @@ abstract class $EnterpriseAddressCopyWith<$Res> {
       _$EnterpriseAddressCopyWithImpl<$Res, EnterpriseAddress>;
   @useResult
   $Res call(
-      {String street,
-      String number,
-      String neighborhood,
-      String city,
-      String state,
-      String zipCode,
-      String complement});
+      {String? street,
+      String? number,
+      String? neighborhood,
+      String? city,
+      String? state,
+      String? zipCode,
+      String? complement});
 }
 
 /// @nodoc
@@ -366,43 +366,43 @@ class _$EnterpriseAddressCopyWithImpl<$Res, $Val extends EnterpriseAddress>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? street = null,
-    Object? number = null,
-    Object? neighborhood = null,
-    Object? city = null,
-    Object? state = null,
-    Object? zipCode = null,
-    Object? complement = null,
+    Object? street = freezed,
+    Object? number = freezed,
+    Object? neighborhood = freezed,
+    Object? city = freezed,
+    Object? state = freezed,
+    Object? zipCode = freezed,
+    Object? complement = freezed,
   }) {
     return _then(_value.copyWith(
-      street: null == street
+      street: freezed == street
           ? _value.street
           : street // ignore: cast_nullable_to_non_nullable
-              as String,
-      number: null == number
+              as String?,
+      number: freezed == number
           ? _value.number
           : number // ignore: cast_nullable_to_non_nullable
-              as String,
-      neighborhood: null == neighborhood
+              as String?,
+      neighborhood: freezed == neighborhood
           ? _value.neighborhood
           : neighborhood // ignore: cast_nullable_to_non_nullable
-              as String,
-      city: null == city
+              as String?,
+      city: freezed == city
           ? _value.city
           : city // ignore: cast_nullable_to_non_nullable
-              as String,
-      state: null == state
+              as String?,
+      state: freezed == state
           ? _value.state
           : state // ignore: cast_nullable_to_non_nullable
-              as String,
-      zipCode: null == zipCode
+              as String?,
+      zipCode: freezed == zipCode
           ? _value.zipCode
           : zipCode // ignore: cast_nullable_to_non_nullable
-              as String,
-      complement: null == complement
+              as String?,
+      complement: freezed == complement
           ? _value.complement
           : complement // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ) as $Val);
   }
 }
@@ -416,13 +416,13 @@ abstract class _$$EnterpriseAddressImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String street,
-      String number,
-      String neighborhood,
-      String city,
-      String state,
-      String zipCode,
-      String complement});
+      {String? street,
+      String? number,
+      String? neighborhood,
+      String? city,
+      String? state,
+      String? zipCode,
+      String? complement});
 }
 
 /// @nodoc
@@ -436,43 +436,43 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? street = null,
-    Object? number = null,
-    Object? neighborhood = null,
-    Object? city = null,
-    Object? state = null,
-    Object? zipCode = null,
-    Object? complement = null,
+    Object? street = freezed,
+    Object? number = freezed,
+    Object? neighborhood = freezed,
+    Object? city = freezed,
+    Object? state = freezed,
+    Object? zipCode = freezed,
+    Object? complement = freezed,
   }) {
     return _then(_$EnterpriseAddressImpl(
-      street: null == street
+      street: freezed == street
           ? _value.street
           : street // ignore: cast_nullable_to_non_nullable
-              as String,
-      number: null == number
+              as String?,
+      number: freezed == number
           ? _value.number
           : number // ignore: cast_nullable_to_non_nullable
-              as String,
-      neighborhood: null == neighborhood
+              as String?,
+      neighborhood: freezed == neighborhood
           ? _value.neighborhood
           : neighborhood // ignore: cast_nullable_to_non_nullable
-              as String,
-      city: null == city
+              as String?,
+      city: freezed == city
           ? _value.city
           : city // ignore: cast_nullable_to_non_nullable
-              as String,
-      state: null == state
+              as String?,
+      state: freezed == state
           ? _value.state
           : state // ignore: cast_nullable_to_non_nullable
-              as String,
-      zipCode: null == zipCode
+              as String?,
+      zipCode: freezed == zipCode
           ? _value.zipCode
           : zipCode // ignore: cast_nullable_to_non_nullable
-              as String,
-      complement: null == complement
+              as String?,
+      complement: freezed == complement
           ? _value.complement
           : complement // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }
@@ -493,19 +493,19 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
       _$$EnterpriseAddressImplFromJson(json);
 
   @override
-  String street;
+  String? street;
   @override
-  String number;
+  String? number;
   @override
-  String neighborhood;
+  String? neighborhood;
   @override
-  String city;
+  String? city;
   @override
-  String state;
+  String? state;
   @override
-  String zipCode;
+  String? zipCode;
   @override
-  String complement;
+  String? complement;
 
   @override
   String toString() {
@@ -529,38 +529,38 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
 
 abstract class _EnterpriseAddress implements EnterpriseAddress {
   factory _EnterpriseAddress(
-      {required String street,
-      required String number,
-      required String neighborhood,
-      required String city,
-      required String state,
-      required String zipCode,
-      required String complement}) = _$EnterpriseAddressImpl;
+      {required String? street,
+      required String? number,
+      required String? neighborhood,
+      required String? city,
+      required String? state,
+      required String? zipCode,
+      required String? complement}) = _$EnterpriseAddressImpl;
 
   factory _EnterpriseAddress.fromJson(Map<String, dynamic> json) =
       _$EnterpriseAddressImpl.fromJson;
 
   @override
-  String get street;
-  set street(String value);
+  String? get street;
+  set street(String? value);
   @override
-  String get number;
-  set number(String value);
+  String? get number;
+  set number(String? value);
   @override
-  String get neighborhood;
-  set neighborhood(String value);
+  String? get neighborhood;
+  set neighborhood(String? value);
   @override
-  String get city;
-  set city(String value);
+  String? get city;
+  set city(String? value);
   @override
-  String get state;
-  set state(String value);
+  String? get state;
+  set state(String? value);
   @override
-  String get zipCode;
-  set zipCode(String value);
+  String? get zipCode;
+  set zipCode(String? value);
   @override
-  String get complement;
-  set complement(String value);
+  String? get complement;
+  set complement(String? value);
   @override
   @JsonKey(ignore: true)
   _$$EnterpriseAddressImplCopyWith<_$EnterpriseAddressImpl> get copyWith =>

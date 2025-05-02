@@ -76,13 +76,13 @@ class EnterpriseInformation with _$EnterpriseInformation {
 @freezed
 class Address with _$Address {
   const factory Address({
-    required String city,
-    required String state,
-    required String street,
-    required String number,
-    required String neighborhood,
+    required String? city,
+    required String? state,
+    required String? street,
+    required String? number,
+    required String? neighborhood,
     required String? complement,
-    required String zipCode,
+    required String? zipCode,
   }) = _Address;
 
   factory Address.fromJson(Map<String, dynamic> json) =>
