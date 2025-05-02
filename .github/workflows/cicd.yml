@@ -35,13 +35,26 @@ jobs:
         with:
           p12-file-base64: ${{ secrets.APPSTORE_CERTIFICATES_FILE_BASE64 }}
           p12-password: ${{ secrets.APPSTORE_CERTIFICATES_PASSWORD }}
-      - name: Generate IPA file
-        run: flutter build ipa --release
+
+      - name: Build IPA
+        run: |
+          flutter clean
+          flutter build ipa --flavor development \
+            --target lib/main_development.dart \
+            --export-options-plist ExportOptions.plist \
+            --release
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-ipa
+          path: build/ios/ipa/*.ipa
       - name: Upload iOS build artifact
         uses: actions/upload-artifact@v4
         with:
           name: ios-release-app
           path: build/ios/ipa/Runner.ipa
+
       - name: "Upload app to TestFlight"
         uses: apple-actions/upload-testflight-build@v3.0.0
         with:
