@@ -255,6 +255,12 @@ class Constants {
   static const String imgStepsFinished =
       '$_pngImagesPath/img_steps_finished.png';
   static const String imgConfetti = '$_svgImagesPath/img_confetti.svg';
+  static const String calculatorIcon = '$_svgImagesPath/calculator.svg';
+  static const String indefiniteIcon = '$_svgImagesPath/indefinite.svg';
+  static const String paymentsBudgetIcon =
+      '$_svgImagesPath/payments_budget.svg';
+  static const String percentIcon = '$_svgImagesPath/percent.svg';
+  static const String refreshIcon = '$_svgImagesPath/refresh.svg';
 
   //Animations
   static const String congratulationsOpenCompanyAnimation =
@@ -320,4 +326,5 @@ class Constants {
 
   // Whatsapp
   static const String whatsappDigigitalCertificateIssuer = '551135396735';
+  static const String whatsappGeneralContact = '5511974952021';
 }

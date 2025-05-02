@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../../../api/routes/taxes_routes.dart';
+import '../use_cases/tax_simulator_use_case.dart';
+
+class TaxSimulatorViewModel extends ChangeNotifier {
+  final TextEditingController incomeController = TextEditingController();
+  final TaxSimulatorUseCase _useCase;
+
+  TaxSimulatorViewModel()
+      : _useCase = TaxSimulatorUseCase(
+          routes: TaxesRoutes(),
+        ) {
+    incomeController.addListener(_onIncomeChanged);
+  }
+
+  String _rawIncome = '';
+  bool _isLoading = false;
+  String? _error;
+  TaxSimulateResponse? _response;
+  bool _shouldShowResult = false;
+  bool get isIncomeTooLow => getParsedIncome() < 177.64;
+  bool get isButtonEnabled => getParsedIncome() >= 177.64;
+  bool get hasUserStartedTyping => _rawIncome.isNotEmpty;
+  bool get isLoading => _isLoading;
+  String? get error => _error;
+  TaxSimulateResponse? get result => _response;
+
+  bool get shouldShowResult => _shouldShowResult;
+  set shouldShowResult(bool value) {
+    _shouldShowResult = value;
+    notifyListeners();
+  }
+
+  void _onIncomeChanged() {
+    final digitsOnly = incomeController.text.replaceAll(RegExp(r'[^0-9]'), '');
+    _rawIncome = digitsOnly;
+
+    if (digitsOnly.isEmpty) {
+      incomeController.value = const TextEditingValue(
+        text: 'R\$ 0,00',
+        selection: TextSelection.collapsed(offset: 8),
+      );
+      notifyListeners();
+      return;
+    }
+
+    final value = double.parse(digitsOnly) / 100;
+    final formatted =
+        NumberFormat.currency(locale: 'pt_BR', symbol: 'R\$').format(value);
+
+    incomeController.value = TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(offset: formatted.length),
+    );
+    notifyListeners();
+  }
+
+  double getParsedIncome() {
+    if (_rawIncome.isEmpty) return 0.0;
+    return double.parse(_rawIncome) / 100;
+  }
+
+  Future<void> simulateTax() async {
+    if (getParsedIncome() < 177.64) {
+      _error = 'O valor mínimo para simulação é R\$ 177,64';
+      notifyListeners();
+      return;
+    }
+  
+    _isLoading = true;
+    _error = null;
+    _response = null;
+    notifyListeners();
+
+    try {
+      final value = getParsedIncome();
+      final result = await _useCase.execute(value: value);
+      _response = result;
+      shouldShowResult = true;
+    } catch (e) {
+      _error = e.toString();
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  @override
+  void dispose() {
+    incomeController.dispose();
+    super.dispose();
+  }
+
+  String formatCurrency(double value) {
+    final valueStr = value.toStringAsFixed(2);
+    final parts = valueStr.split('.');
+    final integerPart = parts[0];
+    final decimalPart = parts[1];
+
+    final reg = RegExp(r'\B(?=(\d{3})+(?!\d))');
+    final formattedInt = integerPart.replaceAllMapped(reg, (match) => '.');
+
+    return 'R\$ $formattedInt,$decimalPart';
+  }
+}

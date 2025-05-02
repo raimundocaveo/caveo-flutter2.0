@@ -1,5 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
+import '../setup/api_host.dart';
 import '../setup/api_provider.dart';
 import '../setup/endpoint.dart';
 
@@ -32,6 +34,11 @@ abstract class TaxesRoutesProtocol {
   void payAllTaxes({required String id, Success? success, Failure? failure});
   void recalculateTaxes({Success? success, Failure? failure});
   void reissueAllTaxes({required Success success, Failure failure});
+  Future<void> simulateTax({
+    void Function(DioException)? failure,
+    void Function(dynamic)? success,
+    required double value,
+  });
 }
 
 class TaxesRoutes extends TaxesRoutesProtocol {
@@ -61,6 +68,29 @@ class TaxesRoutes extends TaxesRoutesProtocol {
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);
+  }
+
+@override
+  Future<void> simulateTax({
+    void Function(DioException)? failure,
+    void Function(dynamic)? success,
+    required double value,
+  }) async {
+    final endpoint = Endpoint(
+      method: Method.post,
+      path: '${ApiHost.accountingBaseURL}/accounting/tax/simulate',
+      external: true,
+      data: {
+        'value': value,
+      },
+    );
+
+    try {
+      final response = await _provider.requestAsync(endpoint: endpoint);
+      success?.call(response);
+    } on DioException catch (e) {
+      failure?.call(e);
+    }
   }
 
   @override

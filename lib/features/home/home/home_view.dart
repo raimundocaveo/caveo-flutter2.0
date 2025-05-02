@@ -10,6 +10,7 @@ import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
+import '../../banking/tax_simulator/tax_simulator_view.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
 import '../components/bottom_app_bar_item.dart';
@@ -180,6 +181,16 @@ class HomeView extends StatelessWidget {
                                     label: l10n.invoicesTitle,
                                     onTap: viewModel.didTapInvoices,
                                     iconPath: Constants.icPaperMoneyPath,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  MenuOutlinedButton(
+                                    label: 'Simulador tributos',
+                                    onTap: () => Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                          builder: (_) =>
+                                              const TaxSimulatorPage()),
+                                    ),
+                                    iconPath: Constants.calculatorIcon,
                                   ),
                                   const SizedBox(width: 8)
                                       .visibility(viewModel.hasDigitalBank),
