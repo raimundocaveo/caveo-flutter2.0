@@ -19,8 +19,7 @@ jobs:
           channel: stable
           flutter-version: 3.16.9
       - run: flutter pub get
-      - run: flutter build ipa --flavor staging --target lib/main_staging.dart --release --no-codesign
-  
+
   build:
     name: Build iOS Staging Development
     needs: [prebuild]
@@ -32,6 +31,8 @@ jobs:
         with:
           p12-file-base64: ${{ secrets.APPSTORE_CERTIFICATES_FILE_BASE64 }}
           p12-password: ${{ secrets.APPSTORE_CERTIFICATES_PASSWORD }}
+      - name: Generate IPA file
+        run: flutter build ipa --release
       - name: Upload iOS build artifact
         uses: actions/upload-artifact@v4
         with:
