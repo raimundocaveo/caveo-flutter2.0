@@ -9,7 +9,7 @@ on:
       - main
 
 jobs:
-  build:
+  prebuild:
     name: Build iOS Production Development
     runs-on: macos-latest
     steps:
@@ -19,7 +19,14 @@ jobs:
           channel: stable
           flutter-version: 3.16.9
       - run: flutter pub get
-      - run: flutter build ipa --release --no-codesign
+      - run: flutter build ipa --flavor staging --target lib/main_staging.dart --release --no-codesign
+  
+  build:
+    name: Build iOS Staging Development
+    needs: [prebuild]
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
       - name: Import code-signing certificates
         uses: apple-actions/import-codesign-certs@v3
         with:
