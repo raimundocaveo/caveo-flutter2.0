@@ -19,16 +19,16 @@ jobs:
           channel: stable
           flutter-version: 3.16.9
       - run: flutter pub get
-      - run: flutter build ipa --release
+      - run: flutter build ipa --release --no-codesign
       - name: Upload iOS build artifact
         uses: actions/upload-artifact@v4
         with:
           name: ios-release-app
-          path: build/ios/iphoneos/Runner.app
+          path: build/ios/ipa/Runner.ipa
       - name: "Upload app to TestFlight"
         uses: apple-actions/upload-testflight-build@v3.0.0
         with:
-          app-path: "build/ios/iphoneos/Runner.app"
+          app-path: "build/ios/ipa/Runner.ipa"
           issuer-id: ${{ secrets.APPSTORE_ISSUER_ID }}
           api-key-id: ${{ secrets.APPSTORE_API_KEY_ID }}
           api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
