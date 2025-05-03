@@ -7,12 +7,12 @@
 name: CICD - Staging Development
 
 on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to build'
+        required: true
+        default: 'main'
 
 jobs:
   prebuild:
@@ -20,6 +20,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch }}
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -31,11 +33,13 @@ jobs:
     needs: [prebuild]
     runs-on: macos-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch }}
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           flutter-version: 3.16.9
-      - uses: actions/checkout@v4
       - name: Delete existing temporary keychain if it exists
         run: |
           KEYCHAIN_PATH="$HOME/Library/Keychains/signing_temp.keychain-db"
@@ -53,23 +57,42 @@ jobs:
 
       - name: Build IPA
         run: |
-          flutter build ipa --release
+          flutter build ipa \
+            --flavor production \
+            --target lib/main_production.dart \
+            --release
+          find $(pwd)/build -name "*.ipa"
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: ios-ipa
           path: build/ios/ipa/*.ipa
+          if-no-files-found: warn
+
+      - name: Find IPA file
+        id: find-ipa
+        run: |
+          IPA_PATH=$(find $(pwd)/build -name "*.ipa" | head -n 1)
+          if [ -n "$IPA_PATH" ]; then
+            echo "Found IPA at: $IPA_PATH"
+            echo "ipa_path=$IPA_PATH" >> $GITHUB_OUTPUT
+          else
+            echo "No IPA file found!"
+            exit 1
+          fi
+
       - name: Upload iOS build artifact
         uses: actions/upload-artifact@v4
         with:
           name: ios-release-app
-          path: build/ios/ipa/Runner.ipa
+          path: ${{ steps.find-ipa.outputs.ipa_path }}
+          if-no-files-found: error
 
       - name: "Upload app to TestFlight"
         uses: apple-actions/upload-testflight-build@v3.0.0
         with:
-          app-path: "build/ios/ipa/Runner.ipa"
+          app-path: ${{ steps.find-ipa.outputs.ipa_path }}
           issuer-id: ${{ secrets.APPSTORE_ISSUER_ID }}
           api-key-id: ${{ secrets.APPSTORE_API_KEY_ID }}
           api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
