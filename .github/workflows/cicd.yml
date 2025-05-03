@@ -1,3 +1,9 @@
+# CICD - Staging Development
+#
+# When running locally with nektos/act, use:
+# act --artifact-server-path /tmp/artifacts
+# (Make sure to create the directory first: mkdir -p /tmp/artifacts)
+
 name: CICD - Staging Development
 
 on:
@@ -30,6 +36,15 @@ jobs:
           channel: stable
           flutter-version: 3.16.9
       - uses: actions/checkout@v4
+      - name: Delete existing temporary keychain if it exists
+        run: |
+          KEYCHAIN_PATH="$HOME/Library/Keychains/signing_temp.keychain-db"
+          if [ -f "$KEYCHAIN_PATH" ]; then
+            security delete-keychain "$KEYCHAIN_PATH"
+            echo "Deleted existing temporary keychain."
+          else
+            echo "No existing temporary keychain found."
+          fi
       - name: Import code-signing certificates
         uses: apple-actions/import-codesign-certs@v3
         with:
@@ -38,9 +53,9 @@ jobs:
 
       - name: Build IPA
         run: |
-          flutter clean
-          flutter build ipa
-            --allow-provisioning-updates \
+          flutter build ipa \
+            --flavor production \
+            --target lib/main_production.dart \
             --release
 
       - name: Upload IPA
