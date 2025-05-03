@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       branch:
-        description: 'Branch to build'
+        description: "Branch to build"
         required: true
-        default: 'main'
+        default: "main"
 
 jobs:
   prebuild:
@@ -40,6 +40,14 @@ jobs:
         with:
           channel: stable
           flutter-version: 3.16.9
+      - name: Clear Xcode Cache
+        run: |
+          rm -rf ~/Library/Developer/Xcode/DerivedData/*
+          defaults write com.apple.dt.XCBuild EnableSwiftBuildSystemIntegration 1
+      - name: Configure Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer
+          xcrun simctl list
       - name: Delete existing temporary keychain if it exists
         run: |
           KEYCHAIN_PATH="$HOME/Library/Keychains/signing_temp.keychain-db"
@@ -57,10 +65,13 @@ jobs:
 
       - name: Build IPA
         run: |
+          flutter clean
+          flutter pub get
           flutter build ipa \
             --flavor production \
             --target lib/main_production.dart \
-            --release
+            --release \
+            --no-tree-shake-icons
           find $(pwd)/build -name "*.ipa"
 
       - name: Upload IPA
