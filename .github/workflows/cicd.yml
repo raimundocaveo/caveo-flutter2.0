@@ -37,8 +37,6 @@ jobs:
       - name: Build IPA
         run: |
           flutter build ipa \
-            --flavor production \
-            --target lib/main_production.dart \
             --release
           # Debug - list files to ensure IPA path is correct
           find $(pwd)/build -name "*.ipa"
