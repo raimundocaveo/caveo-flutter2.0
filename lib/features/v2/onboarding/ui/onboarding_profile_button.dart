@@ -14,6 +14,7 @@ class OnboardingProfileButton extends StatelessWidget {
         showModalBottomSheet(
           context: context,
           isScrollControlled: true,
+          elevation: 0,
           builder: (_) {
             return OnboardingLogoutBottomsheetWidget();
           },
