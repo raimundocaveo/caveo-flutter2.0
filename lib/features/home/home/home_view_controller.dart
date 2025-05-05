@@ -267,7 +267,8 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.showStatusCompany = () {
-      Navigator.pushNamed(context, RegistrationStepsViewController.route)
+      Navigator.pushReplacementNamed(
+              context, RegistrationStepsViewController.route)
           .then((_) {
         widget.viewModel.verifyNextNps();
       });

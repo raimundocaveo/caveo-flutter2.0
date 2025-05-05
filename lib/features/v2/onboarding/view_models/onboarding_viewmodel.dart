@@ -5,6 +5,8 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../models/user_session.dart';
 import '../../../../support/utils/session_manager.dart';
+import '../../../menu/registration_steps/registration_steps_view_controller.dart';
+import '../../../register_company/di/register_company_factory.dart';
 import '../../../scheduling/di/scheduling_factory.dart';
 import '../data/models/onboarding_enums.dart';
 import '../data/models/onboarding_model.dart';
@@ -64,12 +66,12 @@ class OnboardingViewModel extends ChangeNotifier {
     OpeningStep.userDocumentsCollecting: '/onboarding/personal_document',
     OpeningStep.companyDocumentsCollecting:
         '/onboarding/legal_person/legal_resume',
+    OpeningStep.userFaceRecognition:
+        '/onboarding/personal_document/face_recognition',
     OpeningStep.digitalCertificateNaturalPerson:
         SchedulingFactory.schedulingHomeRoute,
     OpeningStep.digitalCertificateNaturalPersonIssued:
-        SchedulingFactory.schedulingDoneRoute,
-    OpeningStep.userFaceRecognition:
-        '/onboarding/personal_document/face_recognition',
+        RegistrationStepsViewController.route,
   };
 
   AsyncResult<String> _handleSendDocuments() async {
