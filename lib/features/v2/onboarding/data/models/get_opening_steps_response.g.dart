@@ -26,8 +26,8 @@ const _$OpeningStepEnumMap = {
   OpeningStep.companyDocumentsCollecting: 'companyDocumentsCollecting',
   OpeningStep.digitalCertificateNaturalPerson:
       'digitalCertificateNaturalPerson',
-  OpeningStep.digitalCertificateNaturalIssued:
-      'digitalCertificateNaturalIssued',
+  OpeningStep.digitalCertificateNaturalPersonIssued:
+      'digitalCertificateNaturalPersonIssued',
   OpeningStep.userFaceRecognition: 'userFaceRecognition',
 };
 

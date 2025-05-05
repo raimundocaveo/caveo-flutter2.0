@@ -29,7 +29,7 @@ class OnboardingTimelineWidget extends StatelessWidget {
       ),
       _TimelineItemData(
         title: 'Emissão do Certificado Digital',
-        step: OpeningStep.digitalCertificateNaturalIssued,
+        step: OpeningStep.digitalCertificateNaturalPersonIssued,
         isCompleted: (currentStep?.index ?? -1) > 3,
       ),
     ];

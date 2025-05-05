@@ -2,7 +2,8 @@ enum OpeningStep {
   userDocumentsCollecting,
   companyDocumentsCollecting,
   digitalCertificateNaturalPerson,
-  digitalCertificateNaturalIssued,
+
+  digitalCertificateNaturalPersonIssued,
   userFaceRecognition,
 }
 

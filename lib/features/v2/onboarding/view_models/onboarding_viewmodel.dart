@@ -66,7 +66,7 @@ class OnboardingViewModel extends ChangeNotifier {
         '/onboarding/legal_person/legal_resume',
     OpeningStep.digitalCertificateNaturalPerson:
         SchedulingFactory.schedulingHomeRoute,
-    OpeningStep.digitalCertificateNaturalIssued:
+    OpeningStep.digitalCertificateNaturalPersonIssued:
         SchedulingFactory.schedulingDoneRoute,
     OpeningStep.userFaceRecognition:
         '/onboarding/personal_document/face_recognition',
