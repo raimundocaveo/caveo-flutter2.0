@@ -125,14 +125,6 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
               ),
             );
           }
-
-          if (_virtualAddressSelected) {
-            Navigator.of(context).push(
-              context.createPageUpTransition(
-                const SelectVirtualAddressConfirmationScreen(),
-              ),
-            );
-          }
         },
       ),
     );

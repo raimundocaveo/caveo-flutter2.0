@@ -15,6 +15,7 @@ import '../../../ui/onboarding_help_button.dart';
 import '../../domain/models/legal_person.dart';
 import '../view_models/legal_resume_viewmodel.dart';
 import 'address/address_type_screen.dart';
+import 'address/select_virtual_address_confirmation_screen.dart';
 import 'trading_name_screen.dart';
 import 'widgets/legal_resume_select_city_widget.dart';
 import 'partners_screen.dart';
@@ -287,7 +288,24 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
               return ButtonWidget(
                 text: 'Confirmar dados e enviar',
                 variant: ButtonVariant.success,
-                onPressed: viewModel.saveCommand.execute,
+                onPressed: () {
+                  final hasPendingVirtualContract =
+                      !viewModel.legalPerson.hasAcceptedVirtualAddressCaveo &&
+                          viewModel.enterpriseAddressType ==
+                              EnterpriseAddressType.virtualCaveo;
+
+                  if (hasPendingVirtualContract) {
+                    Navigator.of(context).push(
+                      context.createPageUpTransition(
+                        const SelectVirtualAddressConfirmationScreen(),
+                      ),
+                    );
+
+                    return;
+                  }
+
+                  viewModel.saveCommand.execute();
+                },
                 isLoading: viewModel.loadCommand.isRunning ||
                     viewModel.saveCommand.isRunning,
                 isDisabled: viewModel.loadCommand.isRunning ||

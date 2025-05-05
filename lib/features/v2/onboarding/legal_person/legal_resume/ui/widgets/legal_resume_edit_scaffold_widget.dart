@@ -7,6 +7,7 @@ class LegalResumeEditScaffoldWidget extends StatefulWidget {
   final String title;
   final Widget? footer;
   final String? description;
+  final Function()? onPressed;
 
   const LegalResumeEditScaffoldWidget({
     super.key,
@@ -14,6 +15,7 @@ class LegalResumeEditScaffoldWidget extends StatefulWidget {
     required this.title,
     this.footer,
     this.description,
+    this.onPressed,
   });
 
   @override
@@ -29,7 +31,7 @@ class _LegalResumeEditScaffoldWidgetState
       appBar: OnboardingHeaderWidget(
         leading: IconButton(
           iconSize: 32,
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: widget.onPressed ?? () => Navigator.of(context).pop(),
           icon: Icon(
             Icons.close,
             color: Tokens.colors.brand.s800,
