@@ -1,6 +1,6 @@
 const BASE_API_URL_STAGING = 'https://caveo-api-prod.dev.caveo.com.br';
 
-const BASE_API_URL_PRODUCTION = 'https://api.caveo.jera.com.br';
+const BASE_API_URL_PRODUCTION = 'https://caveo-api-prod.dev.caveo.com.br';
 
 const BASE_ADMIN_URL_PRODUCTION = 'https://admin.caveo.com.br';
 
@@ -14,24 +14,24 @@ const BASE_API_BANKING_TRANSFERS_PRODUCTION = 'https://api.caveo.com.br/caveo-ba
 
 const API_KEY_FACE_RECON_STAGING = '95ffca18-9345-41c6-b6b8-f4eb7f4d37c5';
 
-const API_KEY_FACE_RECON_PRODUCTION = 'b59dba62-7cc1-4275-9352-37846dd0b129';
+const API_KEY_FACE_RECON_PRODUCTION = '95ffca18-9345-41c6-b6b8-f4eb7f4d37c5';
 
 const API_KEY_DEVICE_SCAN_STAGING = '46e0cdba-1b34-4821-966a-0b022a24cabb';
 
-const API_KEY_DEVICE_SCAN_PRODUCTION = '3fc70265-bf4f-43b8-86c8-1bf1f5baec5e';
+const API_KEY_DEVICE_SCAN_PRODUCTION = '46e0cdba-1b34-4821-966a-0b022a24cabb';
 
 const BASE_API_COMMUNICATION_SERVICE_STAGING = 'https://api.dev.caveo.com.br/communication-service';
 
 const BASE_API_COMMUNICATION_SERVICE_PRODUCTION = 'https://api.caveo.com.br/communication-service';
 
-const BASE_API_PAINEL_ADMIN_API_STAGING ='http://192.168.0.14:3002/api';
+const BASE_API_PAINEL_ADMIN_API_STAGING = 'https://api.dev.caveo.com.br/painel-admin-api/api';
 
-const BASE_API_PAINEL_ADMIN_API_PRODUCTION = 'https://api.caveo.com.br/painel-admin-api/api';
+const BASE_API_PAINEL_ADMIN_API_PRODUCTION = 'https://api.dev.caveo.com.br/painel-admin-api/api';
 
 const API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_STAGING = '23feb744-9cfb-4901-99d6-08d7caf88ec2';
 
-const API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_PRODUCTION = 'b3f6d6a4-46ff-4a06-98d3-0c7d262e1f07';
+const API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_PRODUCTION = '23feb744-9cfb-4901-99d6-08d7caf88ec2';
 
 const API_KEY_OCR_STAGING = '49a000e6-0385-4d26-bfef-3ead996b1f6c';
 
-const API_KEY_OCR_PRODUCTION = 'da770201-cb05-4c5e-9155-6a1cecfb6525';
+const API_KEY_OCR_PRODUCTION = '49a000e6-0385-4d26-bfef-3ead996b1f6c';

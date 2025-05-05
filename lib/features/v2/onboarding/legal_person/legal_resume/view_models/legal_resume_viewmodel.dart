@@ -53,10 +53,17 @@ class LegalResumeViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao buscar informações do usuário'));
     }
 
-    final fullName = userName.split(RegExp(r'\s+'));
+    final name = userName.split(RegExp(r'\s+'));
+
+    final firstName = name.elementAtOrNull(0) ?? '';
+
+    final lastName = name.elementAtOrNull(1) ?? '';
+
+    final lastNameTrimmed = lastName.trim();
+    final fullName = '$firstName $lastNameTrimmed';
 
     updateEnterpriseTradingName(
-      '${fullName.elementAt(0)} ${fullName.elementAt(1)} Serviços Médicos',
+      '$fullName Serviços Médicos',
     );
 
     updateEnterpriseLegalName('$userName LTDA');
@@ -108,9 +115,9 @@ class LegalResumeViewModel extends ChangeNotifier {
     return const Success(unit);
   }
 
-  AsyncResult<Unit> _editOpeningAddressCommand(String data) async {
+  AsyncResult<Unit> _editOpeningAddressCommand(String selectedCityId) async {
     final city = _cities.firstWhere(
-      (cityData) => cityData.name == data,
+      (cityData) => cityData.id.toString() == selectedCityId,
     );
 
     if (!city.state.isSupported) {

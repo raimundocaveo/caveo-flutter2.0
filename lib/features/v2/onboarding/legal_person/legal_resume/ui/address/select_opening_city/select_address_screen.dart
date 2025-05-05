@@ -30,10 +30,14 @@ class SelectOpeningCityScreen extends StatefulWidget {
 class _Address {
   String city;
   String state;
+  String cityId;
+  String stateId;
 
   _Address({
     required this.city,
     required this.state,
+    required this.cityId,
+    required this.stateId,
   });
 }
 
@@ -43,6 +47,8 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
   _Address selectedCity = _Address(
     city: '',
     state: '',
+    cityId: '',
+    stateId: '',
   );
 
   final TextEditingController _cityController = TextEditingController();
@@ -131,6 +137,8 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
     selectedCity = _Address(
       city: '',
       state: '',
+      cityId: '',
+      stateId: '',
     );
   }
 
@@ -206,12 +214,14 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
 
                       return CitiesListView(
                         cities: viewModel.cities,
-                        selectedCity: selectedCity.city,
+                        selectedCity: selectedCity.cityId,
                         onCityTap: (city) {
                           setState(() {
                             selectedCity = _Address(
                               city: city.name,
                               state: city.state.name,
+                              cityId: city.id.toString(),
+                              stateId: city.state.id.toString(),
                             );
                           });
                         },
@@ -246,7 +256,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
                 variant: ButtonVariant.success,
                 onPressed: () {
                   viewModel.editOpeningAddressCommand
-                      .execute(selectedCity.city);
+                      .execute(selectedCity.cityId);
                 },
                 isLoading: viewModel.editOpeningAddressCommand.isRunning,
                 isDisabled: viewModel.editOpeningAddressCommand.isRunning,
