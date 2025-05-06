@@ -211,6 +211,7 @@ class LegalResumeViewModel extends ChangeNotifier {
             state: _legalPerson.enterpriseOpeningAddress.state,
             zipCode: _legalPerson.enterpriseOpeningAddress.zipCode,
             complement: _legalPerson.enterpriseOpeningAddress.complement,
+            addressType: _legalPerson.enterprisePropertyType,
           ),
           isVirtualOfficeOptant: _legalPerson.enterpriseAddressType ==
               EnterpriseAddressType.virtualCaveo,

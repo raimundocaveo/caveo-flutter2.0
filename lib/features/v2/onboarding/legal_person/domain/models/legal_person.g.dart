@@ -44,8 +44,8 @@ const _$EnterpriseAddressTypeEnumMap = {
 };
 
 const _$EnterprisePropertyTypeEnumMap = {
-  EnterprisePropertyType.commercial: 'commercial',
-  EnterprisePropertyType.residential: 'residential',
+  EnterprisePropertyType.commercial: 'COMMERCIAL',
+  EnterprisePropertyType.residential: 'RESIDENTIAL',
 };
 
 _$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(

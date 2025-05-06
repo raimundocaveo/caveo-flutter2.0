@@ -122,6 +122,8 @@ _$AddressImpl _$$AddressImplFromJson(Map<String, dynamic> json) =>
       neighborhood: json['neighborhood'] as String?,
       complement: json['complement'] as String?,
       zipCode: json['zipCode'] as String?,
+      addressType: $enumDecodeNullable(
+          _$EnterprisePropertyTypeEnumMap, json['addressType']),
     );
 
 Map<String, dynamic> _$$AddressImplToJson(_$AddressImpl instance) =>
@@ -133,4 +135,10 @@ Map<String, dynamic> _$$AddressImplToJson(_$AddressImpl instance) =>
       'neighborhood': instance.neighborhood,
       'complement': instance.complement,
       'zipCode': instance.zipCode,
+      'addressType': _$EnterprisePropertyTypeEnumMap[instance.addressType],
     };
+
+const _$EnterprisePropertyTypeEnumMap = {
+  EnterprisePropertyType.commercial: 'COMMERCIAL',
+  EnterprisePropertyType.residential: 'RESIDENTIAL',
+};

@@ -8,8 +8,12 @@ enum EnterpriseAddressType {
   physical,
 }
 
+@JsonEnum()
 enum EnterprisePropertyType {
+  @JsonValue('COMMERCIAL')
   commercial,
+
+  @JsonValue('RESIDENTIAL')
   residential,
 }
 

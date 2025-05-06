@@ -29,7 +29,6 @@ class _SelectPhysicalAddressScreenVerificationState
     extends State<SelectPhysicalAddressScreenVerification> {
   late final viewModel = context.read<LegalResumeViewModel>();
 
-  // String addressType = 'Comercial';
   String addressOwnership = 'Próprio';
   final ScrollController _scrollController = ScrollController();
   final GlobalKey _rentalSectionKey = GlobalKey();

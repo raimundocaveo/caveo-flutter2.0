@@ -1145,6 +1145,7 @@ mixin _$Address {
   String? get neighborhood => throw _privateConstructorUsedError;
   String? get complement => throw _privateConstructorUsedError;
   String? get zipCode => throw _privateConstructorUsedError;
+  EnterprisePropertyType? get addressType => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1163,7 +1164,8 @@ abstract class $AddressCopyWith<$Res> {
       String? number,
       String? neighborhood,
       String? complement,
-      String? zipCode});
+      String? zipCode,
+      EnterprisePropertyType? addressType});
 }
 
 /// @nodoc
@@ -1186,6 +1188,7 @@ class _$AddressCopyWithImpl<$Res, $Val extends Address>
     Object? neighborhood = freezed,
     Object? complement = freezed,
     Object? zipCode = freezed,
+    Object? addressType = freezed,
   }) {
     return _then(_value.copyWith(
       city: freezed == city
@@ -1216,6 +1219,10 @@ class _$AddressCopyWithImpl<$Res, $Val extends Address>
           ? _value.zipCode
           : zipCode // ignore: cast_nullable_to_non_nullable
               as String?,
+      addressType: freezed == addressType
+          ? _value.addressType
+          : addressType // ignore: cast_nullable_to_non_nullable
+              as EnterprisePropertyType?,
     ) as $Val);
   }
 }
@@ -1234,7 +1241,8 @@ abstract class _$$AddressImplCopyWith<$Res> implements $AddressCopyWith<$Res> {
       String? number,
       String? neighborhood,
       String? complement,
-      String? zipCode});
+      String? zipCode,
+      EnterprisePropertyType? addressType});
 }
 
 /// @nodoc
@@ -1255,6 +1263,7 @@ class __$$AddressImplCopyWithImpl<$Res>
     Object? neighborhood = freezed,
     Object? complement = freezed,
     Object? zipCode = freezed,
+    Object? addressType = freezed,
   }) {
     return _then(_$AddressImpl(
       city: freezed == city
@@ -1285,6 +1294,10 @@ class __$$AddressImplCopyWithImpl<$Res>
           ? _value.zipCode
           : zipCode // ignore: cast_nullable_to_non_nullable
               as String?,
+      addressType: freezed == addressType
+          ? _value.addressType
+          : addressType // ignore: cast_nullable_to_non_nullable
+              as EnterprisePropertyType?,
     ));
   }
 }
@@ -1299,7 +1312,8 @@ class _$AddressImpl implements _Address {
       required this.number,
       required this.neighborhood,
       required this.complement,
-      required this.zipCode});
+      required this.zipCode,
+      required this.addressType});
 
   factory _$AddressImpl.fromJson(Map<String, dynamic> json) =>
       _$$AddressImplFromJson(json);
@@ -1318,10 +1332,12 @@ class _$AddressImpl implements _Address {
   final String? complement;
   @override
   final String? zipCode;
+  @override
+  final EnterprisePropertyType? addressType;
 
   @override
   String toString() {
-    return 'Address(city: $city, state: $state, street: $street, number: $number, neighborhood: $neighborhood, complement: $complement, zipCode: $zipCode)';
+    return 'Address(city: $city, state: $state, street: $street, number: $number, neighborhood: $neighborhood, complement: $complement, zipCode: $zipCode, addressType: $addressType)';
   }
 
   @override
@@ -1337,13 +1353,15 @@ class _$AddressImpl implements _Address {
                 other.neighborhood == neighborhood) &&
             (identical(other.complement, complement) ||
                 other.complement == complement) &&
-            (identical(other.zipCode, zipCode) || other.zipCode == zipCode));
+            (identical(other.zipCode, zipCode) || other.zipCode == zipCode) &&
+            (identical(other.addressType, addressType) ||
+                other.addressType == addressType));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, city, state, street, number,
-      neighborhood, complement, zipCode);
+      neighborhood, complement, zipCode, addressType);
 
   @JsonKey(ignore: true)
   @override
@@ -1367,7 +1385,8 @@ abstract class _Address implements Address {
       required final String? number,
       required final String? neighborhood,
       required final String? complement,
-      required final String? zipCode}) = _$AddressImpl;
+      required final String? zipCode,
+      required final EnterprisePropertyType? addressType}) = _$AddressImpl;
 
   factory _Address.fromJson(Map<String, dynamic> json) = _$AddressImpl.fromJson;
 
@@ -1385,6 +1404,8 @@ abstract class _Address implements Address {
   String? get complement;
   @override
   String? get zipCode;
+  @override
+  EnterprisePropertyType? get addressType;
   @override
   @JsonKey(ignore: true)
   _$$AddressImplCopyWith<_$AddressImpl> get copyWith =>

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../legal_person/domain/models/legal_person.dart';
 import 'onboarding_enums.dart';
 
 part 'save_answers_request.freezed.dart';
@@ -83,6 +84,7 @@ class Address with _$Address {
     required String? neighborhood,
     required String? complement,
     required String? zipCode,
+    required EnterprisePropertyType? addressType,
   }) = _Address;
 
   factory Address.fromJson(Map<String, dynamic> json) =>
