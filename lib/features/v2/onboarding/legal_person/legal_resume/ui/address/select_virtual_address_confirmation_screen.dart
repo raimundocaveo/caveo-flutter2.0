@@ -153,17 +153,21 @@ class _SelectVirtualAddressConfirmationScreenState
                   height: 32,
                 ),
                 Center(
-                  child: InkWell(
-                    onTap: () {
-                      debugPrint('Ver detalhes das condições');
-                    },
-                    child: Text(
-                      'Ver detalhes das condições',
-                      style: Tokens.typography.paragraph01Medium.copyWith(
-                        color: Tokens.colors.brand.s500,
-                      ),
-                    ),
-                  ),
+                  child: ListenableBuilder(
+                      listenable: viewModel.getVirtualOfficeContractCommand,
+                      builder: (context, snapshot) {
+                        return InkWell(
+                          onTap: () {
+                            viewModel.getVirtualOfficeContractCommand.execute();
+                          },
+                          child: Text(
+                            'Ver detalhes das condições',
+                            style: Tokens.typography.paragraph01Medium.copyWith(
+                              color: Tokens.colors.brand.s500,
+                            ),
+                          ),
+                        );
+                      }),
                 )
               ],
             ),

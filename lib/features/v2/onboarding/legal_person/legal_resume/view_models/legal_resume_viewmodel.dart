@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../../../shared/services/virtual-office-contract/virtual-office-contract-service.dart';
 import '../../../../../../support/extensions/files_extension.dart';
 import '../../../data/models/get_opening_cities_response.dart';
 import '../../../data/models/onboarding_enums.dart';
@@ -18,6 +19,8 @@ class LegalResumeViewModel extends ChangeNotifier {
   late final loadCommand = Command0(_loadCommand);
   late final loadCitiesCommand = Command2(_loadCitiesCommand);
   late final editOpeningAddressCommand = Command1(_editOpeningAddressCommand);
+  late final getVirtualOfficeContractCommand =
+      Command0(_handleGetVirtualOfficeContract);
   late final saveCommand = Command0(_saveCommand);
   final OnboardingViewModel onboardingViewModel;
 
@@ -26,11 +29,13 @@ class LegalResumeViewModel extends ChangeNotifier {
   LegalPerson get legalPerson => _legalPerson;
 
   final OnboardingRepository _onboardingRepository;
+  final VirtualOfficeContractService virtualOfficeContractService;
 
   LegalResumeViewModel({
     required LegalPerson legalPerson,
     required OnboardingRepository onboardingRepository,
     required this.onboardingViewModel,
+    required this.virtualOfficeContractService,
   })  : _legalPerson = legalPerson,
         _onboardingRepository = onboardingRepository;
 
@@ -257,4 +262,21 @@ class LegalResumeViewModel extends ChangeNotifier {
   }
 
   List<OpeningCity> get cities => _cities;
+
+  AsyncResult<Unit> _handleGetVirtualOfficeContract() async {
+    final response =
+        await virtualOfficeContractService.getVirtualOfficeContract();
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar informações do contrato'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar informações do contrato'));
+    }
+
+    return const Success(unit);
+  }
 }
