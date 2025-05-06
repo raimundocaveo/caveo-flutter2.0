@@ -75,7 +75,7 @@ class MobileRouter {
     SplashFactory.route: (_) => SplashFactory.splash(),
 
     //ONBOARDING
-    // OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
+    OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
 
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;

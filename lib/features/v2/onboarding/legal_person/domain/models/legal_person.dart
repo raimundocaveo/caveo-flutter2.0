@@ -8,11 +8,17 @@ enum EnterpriseAddressType {
   physical,
 }
 
+enum EnterprisePropertyType {
+  commercial,
+  residential,
+}
+
 @unfreezed
 class LegalPerson with _$LegalPerson {
   factory LegalPerson({
     required EnterpriseAddress enterpriseOpeningAddress,
     required EnterpriseAddressType enterpriseAddressType,
+    required EnterprisePropertyType enterprisePropertyType,
     required String enterpriseTradingName,
     required String enterpriseLegalName,
     required bool hasOtherPartners,
@@ -28,6 +34,7 @@ class LegalPerson with _$LegalPerson {
 @unfreezed
 class EnterpriseAddress with _$EnterpriseAddress {
   factory EnterpriseAddress({
+    required bool isResidentialAvailable,
     required String? street,
     required String? number,
     required String? neighborhood,

@@ -175,7 +175,7 @@ class _SelectVirtualAddressConfirmationScreenState
           const SizedBox(height: 8),
           CheckboxWidget(
             text: 'Declaro estar de acordo com as condições '
-                'para contratação do endereço virtual Caveo.',
+                'para contratação do Endereço Virtual Caveo.',
             isChecked: hasSelectedTerms,
             onChanged: (value) {
               setState(() {

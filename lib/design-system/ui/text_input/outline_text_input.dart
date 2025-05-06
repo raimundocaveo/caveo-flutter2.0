@@ -20,6 +20,7 @@ class OutlineTextInput extends TextInputWidget {
     String? Function(String?)? validator,
     VoidCallback? onTapIcon,
     List<TextInputFormatter>? inputFormatters,
+    TextInputType keyboardType = TextInputType.text,
   }) : super(
           key: key,
           label: label,
@@ -35,6 +36,7 @@ class OutlineTextInput extends TextInputWidget {
           onChanged: onChanged,
           validator: validator,
           onTapIcon: onTapIcon,
+          keyboardType: keyboardType,
           prefixIconPadding: EdgeInsets.only(
             left: onTapIcon != null ? 0 : 12,
             right: onTapIcon != null ? 0 : 12,

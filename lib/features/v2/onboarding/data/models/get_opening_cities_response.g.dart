@@ -26,6 +26,8 @@ _$OpeningCityImpl _$$OpeningCityImplFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       isSupported: json['isSupported'] as bool,
       state: OpeningState.fromJson(json['state'] as Map<String, dynamic>),
+      addressType:
+          $enumDecodeNullable(_$PropertyTypeEnumMap, json['addressType']),
     );
 
 Map<String, dynamic> _$$OpeningCityImplToJson(_$OpeningCityImpl instance) =>
@@ -34,7 +36,14 @@ Map<String, dynamic> _$$OpeningCityImplToJson(_$OpeningCityImpl instance) =>
       'name': instance.name,
       'isSupported': instance.isSupported,
       'state': instance.state,
+      'addressType': _$PropertyTypeEnumMap[instance.addressType],
     };
+
+const _$PropertyTypeEnumMap = {
+  PropertyType.physicalAddress: 'PHYSICAL_ADDRESS',
+  PropertyType.coworking: 'COWORKING',
+  PropertyType.both: 'BOTH',
+};
 
 _$CapitalCityImpl _$$CapitalCityImplFromJson(Map<String, dynamic> json) =>
     _$CapitalCityImpl(

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../../../shared/services/address/address-service.dart';
 import '../../../../../../shared/services/virtual-office-contract/virtual-office-contract-service.dart';
 import '../../../../../../support/extensions/files_extension.dart';
 import '../../../data/models/get_opening_cities_response.dart';
@@ -22,6 +23,8 @@ class LegalResumeViewModel extends ChangeNotifier {
   late final getVirtualOfficeContractCommand =
       Command0(_handleGetVirtualOfficeContract);
   late final saveCommand = Command0(_saveCommand);
+  late final updateZipCodeCommand = Command1(_updateZipCode);
+
   final OnboardingViewModel onboardingViewModel;
 
   LegalPerson _legalPerson;
@@ -30,12 +33,14 @@ class LegalResumeViewModel extends ChangeNotifier {
 
   final OnboardingRepository _onboardingRepository;
   final VirtualOfficeContractService virtualOfficeContractService;
+  final AddressService addressService;
 
   LegalResumeViewModel({
     required LegalPerson legalPerson,
     required OnboardingRepository onboardingRepository,
     required this.onboardingViewModel,
     required this.virtualOfficeContractService,
+    required this.addressService,
   })  : _legalPerson = legalPerson,
         _onboardingRepository = onboardingRepository;
 
@@ -75,6 +80,7 @@ class LegalResumeViewModel extends ChangeNotifier {
 
     updateEnterpriseOpeningAddress(
       EnterpriseAddress(
+        isResidentialAvailable: false,
         city: data.enterpriseInformation.address?.city ?? '',
         state: data.enterpriseInformation.address?.state ?? '',
         street: data.enterpriseInformation.address?.street ?? '',
@@ -92,6 +98,13 @@ class LegalResumeViewModel extends ChangeNotifier {
     notifyListeners();
 
     return const Success(unit);
+  }
+
+  void updateEnterprisePropertyType(
+    EnterprisePropertyType propertyType,
+  ) {
+    _legalPerson = _legalPerson.copyWith(enterprisePropertyType: propertyType);
+    notifyListeners();
   }
 
   AsyncResult<Unit> _loadCitiesCommand(
@@ -278,5 +291,22 @@ class LegalResumeViewModel extends ChangeNotifier {
     }
 
     return const Success(unit);
+  }
+
+  AsyncResult<AddressServiceResponse> _updateZipCode(String zipCode) async {
+    final response =
+        await addressService.getAddress(zipCode.replaceAll(RegExp(r'\D'), ''));
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar informações do endereço'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar informações do endereço'));
+    }
+
+    return Success(data);
   }
 }

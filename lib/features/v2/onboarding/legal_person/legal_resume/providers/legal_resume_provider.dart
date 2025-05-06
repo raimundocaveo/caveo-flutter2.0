@@ -1,6 +1,7 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
+import '../../../../../../shared/services/address/address-service.dart';
 import '../../../../../../shared/services/virtual-office-contract/virtual-office-contract-service.dart';
 import '../../../data/repositories/onboarding_repository.dart';
 import '../../../view_models/onboarding_viewmodel.dart';
@@ -17,6 +18,7 @@ class LegalResumeProviders {
           onboardingViewModel: context.read<OnboardingViewModel>(),
           virtualOfficeContractService:
               context.read<VirtualOfficeContractService>(),
+          addressService: context.read<AddressService>(),
         ),
       ),
     ];

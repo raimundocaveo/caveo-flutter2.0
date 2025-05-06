@@ -10,6 +10,7 @@ import '../../../../../../../../support/extensions/modal_bottom_sheet_extensions
 import '../../../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../../../support/utils/constants.dart';
 import '../../../../../../../invoice/models/city.dart';
+import '../../../../../data/models/get_opening_cities_response.dart';
 import '../../../../../ui/onboarding_header_widget.dart';
 import '../../../../domain/models/legal_person.dart';
 import '../../../data/exceptions/not_supported_city_exception.dart';
@@ -32,12 +33,14 @@ class _Address {
   String state;
   String cityId;
   String stateId;
+  PropertyType propertyType;
 
   _Address({
     required this.city,
     required this.state,
     required this.cityId,
     required this.stateId,
+    required this.propertyType,
   });
 }
 
@@ -49,6 +52,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
     state: '',
     cityId: '',
     stateId: '',
+    propertyType: PropertyType.coworking,
   );
 
   final TextEditingController _cityController = TextEditingController();
@@ -70,6 +74,8 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
   void _listenable() {
     if (viewModel.editOpeningAddressCommand.isSuccess) {
       viewModel.updateEnterpriseOpeningAddress(EnterpriseAddress(
+        isResidentialAvailable:
+            selectedCity.propertyType != PropertyType.coworking,
         city: selectedCity.city,
         state: selectedCity.state,
         street: '',
@@ -139,6 +145,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
       state: '',
       cityId: '',
       stateId: '',
+      propertyType: PropertyType.coworking,
     );
   }
 
@@ -222,6 +229,8 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
                               state: city.state.name,
                               cityId: city.id.toString(),
                               stateId: city.state.id.toString(),
+                              propertyType:
+                                  city.addressType ?? PropertyType.coworking,
                             );
                           });
                         },

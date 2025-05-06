@@ -7,12 +7,17 @@ import '../support/utils/push_notification.dart';
 import 'caveo_app.dart';
 import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
+import 'services/address/address-service-impl.dart';
+import 'services/address/address-service.dart';
 import 'services/auth_service.dart';
 import 'services/cliente_service.dart';
 import 'services/empresa_service.dart';
 import 'services/ferramenta_service.dart';
 import 'services/servico_service.dart';
 import 'services/storage_service.dart';
+import 'services/v2/async_http_client.dart';
+import 'services/virtual-office-contract/virtual-office-contract-service-impl.dart';
+import 'services/virtual-office-contract/virtual-office-contract-service.dart';
 
 class AppModule extends StatelessWidget {
   const AppModule({super.key});
@@ -51,6 +56,16 @@ class AppModule extends StatelessWidget {
           final client = Provider.of<ApiClient>(context, listen: false);
           return FerramentaService(client: client);
         }),
+        Provider<VirtualOfficeContractService>(
+          create: (context) => VirtualOfficeContractServiceImpl(
+            client: AsyncHttpClient(),
+          ),
+        ),
+        Provider<AddressService>(
+          create: (context) => AddressServiceImpl(
+            client: AsyncHttpClient(type: null),
+          ),
+        ),
         ...OnboardingProviders().execute(),
       ],
       child: const CaveoApp(),

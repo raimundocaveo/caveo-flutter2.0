@@ -9,9 +9,11 @@ import '../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../../design-system/ui/file_input/file_input.dart';
 import '../../../../../../../support/extensions/files_extension.dart';
+import '../../../../../../../support/extensions/general_extensions.dart';
 import '../../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../ui/onboarding_header_widget.dart';
 import '../../../../ui/onboarding_help_button.dart';
+import '../../../domain/models/legal_person.dart';
 import '../../view_models/legal_resume_viewmodel.dart';
 import 'physical_address_screen.dart';
 
@@ -27,7 +29,7 @@ class _SelectPhysicalAddressScreenVerificationState
     extends State<SelectPhysicalAddressScreenVerification> {
   late final viewModel = context.read<LegalResumeViewModel>();
 
-  String addressType = 'Comercial';
+  // String addressType = 'Comercial';
   String addressOwnership = 'Próprio';
   final ScrollController _scrollController = ScrollController();
   final GlobalKey _rentalSectionKey = GlobalKey();
@@ -41,8 +43,6 @@ class _SelectPhysicalAddressScreenVerificationState
   File? rentalContractFile;
   String rentalContractFileName = '';
   bool isRentalContractSelected = false;
-
-  bool isResidentialAvailable = false;
 
   bool _isInvalidForm() {
     if (iptuFile == null || iptuFileName.isEmpty) {
@@ -243,12 +243,13 @@ class _SelectPhysicalAddressScreenVerificationState
                     Expanded(
                       child: CheckboxWidget(
                         text: 'Comercial',
-                        isChecked: addressType == 'Comercial',
+                        isChecked:
+                            viewModel.legalPerson.enterprisePropertyType ==
+                                EnterprisePropertyType.commercial,
                         onChanged: (value) {
                           if (value ?? false) {
-                            setState(() {
-                              addressType = 'Comercial';
-                            });
+                            viewModel.updateEnterprisePropertyType(
+                                EnterprisePropertyType.commercial);
                           }
                         },
                       ),
@@ -257,15 +258,17 @@ class _SelectPhysicalAddressScreenVerificationState
                     Expanded(
                       child: CheckboxWidget(
                         text: 'Residencial',
-                        isChecked: addressType == 'Residencial',
+                        isChecked:
+                            viewModel.legalPerson.enterprisePropertyType ==
+                                EnterprisePropertyType.residential,
                         onChanged: (value) {
                           if (value ?? false) {
-                            setState(() {
-                              addressType = 'Residencial';
-                            });
+                            viewModel.updateEnterprisePropertyType(
+                                EnterprisePropertyType.residential);
                           }
                         },
-                        disabled: !isResidentialAvailable,
+                        disabled: !viewModel.legalPerson
+                            .enterpriseOpeningAddress.isResidentialAvailable,
                       ),
                     ),
                   ],

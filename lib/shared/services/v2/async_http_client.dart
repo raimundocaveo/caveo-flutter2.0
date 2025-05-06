@@ -13,7 +13,7 @@ enum HttpClientType {
 
 final class AsyncHttpClient extends BaseAsyncResultDioClient {
   AsyncHttpClient({
-    HttpClientType type = HttpClientType.apiProd,
+    HttpClientType? type = HttpClientType.apiProd,
   }) : super(AsyncHttpClient._createBaseOptions(type));
 
   static Map<HttpClientType, String> get baseUrl => {
@@ -24,9 +24,11 @@ final class AsyncHttpClient extends BaseAsyncResultDioClient {
         HttpClientType.communicationService: ApiHost.communicationServiceBaseUrl
       };
 
-  static BaseOptions _createBaseOptions(HttpClientType type) {
+  static BaseOptions _createBaseOptions(HttpClientType? type) {
     return BaseOptions(
-      baseUrl: AsyncHttpClient.baseUrl[type] ?? ApiHost.baseURL,
+      baseUrl: type == null
+          ? ApiHost.baseURL
+          : (AsyncHttpClient.baseUrl[type] ?? ApiHost.baseURL),
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',

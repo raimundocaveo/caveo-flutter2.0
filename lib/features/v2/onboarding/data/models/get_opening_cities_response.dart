@@ -13,6 +13,15 @@ class GetOpeningCitiesResponse with _$GetOpeningCitiesResponse {
       _$GetOpeningCitiesResponseFromJson(json);
 }
 
+enum PropertyType {
+  @JsonValue('PHYSICAL_ADDRESS')
+  physicalAddress,
+  @JsonValue('COWORKING')
+  coworking,
+  @JsonValue('BOTH')
+  both,
+}
+
 @freezed
 class OpeningCity with _$OpeningCity {
   const factory OpeningCity({
@@ -20,6 +29,7 @@ class OpeningCity with _$OpeningCity {
     required String name,
     required bool isSupported,
     required OpeningState state,
+    required PropertyType? addressType,
   }) = _OpeningCity;
 
   factory OpeningCity.fromJson(Map<String, dynamic> json) =>

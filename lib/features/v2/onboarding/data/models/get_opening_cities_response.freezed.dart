@@ -263,6 +263,7 @@ mixin _$OpeningCity {
   String get name => throw _privateConstructorUsedError;
   bool get isSupported => throw _privateConstructorUsedError;
   OpeningState get state => throw _privateConstructorUsedError;
+  PropertyType? get addressType => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -276,7 +277,12 @@ abstract class $OpeningCityCopyWith<$Res> {
           OpeningCity value, $Res Function(OpeningCity) then) =
       _$OpeningCityCopyWithImpl<$Res, OpeningCity>;
   @useResult
-  $Res call({int id, String name, bool isSupported, OpeningState state});
+  $Res call(
+      {int id,
+      String name,
+      bool isSupported,
+      OpeningState state,
+      PropertyType? addressType});
 
   $OpeningStateCopyWith<$Res> get state;
 }
@@ -298,6 +304,7 @@ class _$OpeningCityCopyWithImpl<$Res, $Val extends OpeningCity>
     Object? name = null,
     Object? isSupported = null,
     Object? state = null,
+    Object? addressType = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -316,6 +323,10 @@ class _$OpeningCityCopyWithImpl<$Res, $Val extends OpeningCity>
           ? _value.state
           : state // ignore: cast_nullable_to_non_nullable
               as OpeningState,
+      addressType: freezed == addressType
+          ? _value.addressType
+          : addressType // ignore: cast_nullable_to_non_nullable
+              as PropertyType?,
     ) as $Val);
   }
 
@@ -336,7 +347,12 @@ abstract class _$$OpeningCityImplCopyWith<$Res>
       __$$OpeningCityImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name, bool isSupported, OpeningState state});
+  $Res call(
+      {int id,
+      String name,
+      bool isSupported,
+      OpeningState state,
+      PropertyType? addressType});
 
   @override
   $OpeningStateCopyWith<$Res> get state;
@@ -357,6 +373,7 @@ class __$$OpeningCityImplCopyWithImpl<$Res>
     Object? name = null,
     Object? isSupported = null,
     Object? state = null,
+    Object? addressType = freezed,
   }) {
     return _then(_$OpeningCityImpl(
       id: null == id
@@ -375,6 +392,10 @@ class __$$OpeningCityImplCopyWithImpl<$Res>
           ? _value.state
           : state // ignore: cast_nullable_to_non_nullable
               as OpeningState,
+      addressType: freezed == addressType
+          ? _value.addressType
+          : addressType // ignore: cast_nullable_to_non_nullable
+              as PropertyType?,
     ));
   }
 }
@@ -386,7 +407,8 @@ class _$OpeningCityImpl implements _OpeningCity {
       {required this.id,
       required this.name,
       required this.isSupported,
-      required this.state});
+      required this.state,
+      required this.addressType});
 
   factory _$OpeningCityImpl.fromJson(Map<String, dynamic> json) =>
       _$$OpeningCityImplFromJson(json);
@@ -399,10 +421,12 @@ class _$OpeningCityImpl implements _OpeningCity {
   final bool isSupported;
   @override
   final OpeningState state;
+  @override
+  final PropertyType? addressType;
 
   @override
   String toString() {
-    return 'OpeningCity(id: $id, name: $name, isSupported: $isSupported, state: $state)';
+    return 'OpeningCity(id: $id, name: $name, isSupported: $isSupported, state: $state, addressType: $addressType)';
   }
 
   @override
@@ -414,12 +438,15 @@ class _$OpeningCityImpl implements _OpeningCity {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.isSupported, isSupported) ||
                 other.isSupported == isSupported) &&
-            (identical(other.state, state) || other.state == state));
+            (identical(other.state, state) || other.state == state) &&
+            (identical(other.addressType, addressType) ||
+                other.addressType == addressType));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, isSupported, state);
+  int get hashCode =>
+      Object.hash(runtimeType, id, name, isSupported, state, addressType);
 
   @JsonKey(ignore: true)
   @override
@@ -440,7 +467,8 @@ abstract class _OpeningCity implements OpeningCity {
       {required final int id,
       required final String name,
       required final bool isSupported,
-      required final OpeningState state}) = _$OpeningCityImpl;
+      required final OpeningState state,
+      required final PropertyType? addressType}) = _$OpeningCityImpl;
 
   factory _OpeningCity.fromJson(Map<String, dynamic> json) =
       _$OpeningCityImpl.fromJson;
@@ -453,6 +481,8 @@ abstract class _OpeningCity implements OpeningCity {
   bool get isSupported;
   @override
   OpeningState get state;
+  @override
+  PropertyType? get addressType;
   @override
   @JsonKey(ignore: true)
   _$$OpeningCityImplCopyWith<_$OpeningCityImpl> get copyWith =>

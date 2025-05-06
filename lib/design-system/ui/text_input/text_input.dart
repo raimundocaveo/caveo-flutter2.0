@@ -28,38 +28,40 @@ abstract class TextInputWidget extends StatefulWidget {
   final VoidCallback? onTap;
   List<TextInputFormatter>? inputFormatters;
   final bool readonly;
+  final TextInputType keyboardType;
 
   /// Returns the default border shape for this variant.
   @protected
   InputBorder getDefaultBorder();
 
-  TextInputWidget(
-      {Key? key,
-      this.label,
-      this.helperText,
-      this.leftIcon,
-      this.rightIcon,
-      this.disabled = false,
-      this.error = false,
-      this.errorText,
-      this.controller,
-      this.onChanged,
-      this.validator,
-      this.hintText,
-      this.border,
-      this.loading = false,
-      this.enabledBorder,
-      this.focusedBorder,
-      this.errorBorder,
-      this.focusedErrorBorder,
-      this.contentPadding,
-      this.onTapIcon,
-      this.prefixIconPadding,
-      this.suffixIconPadding,
-      this.onTap,
-      this.inputFormatters = const [],
-      this.readonly = false})
-      : super(key: key);
+  TextInputWidget({
+    Key? key,
+    this.label,
+    this.helperText,
+    this.leftIcon,
+    this.rightIcon,
+    this.disabled = false,
+    this.error = false,
+    this.errorText,
+    this.controller,
+    this.onChanged,
+    this.validator,
+    this.hintText,
+    this.border,
+    this.loading = false,
+    this.enabledBorder,
+    this.focusedBorder,
+    this.errorBorder,
+    this.focusedErrorBorder,
+    this.contentPadding,
+    this.onTapIcon,
+    this.prefixIconPadding,
+    this.suffixIconPadding,
+    this.onTap,
+    this.inputFormatters = const [],
+    this.readonly = false,
+    this.keyboardType = TextInputType.text,
+  }) : super(key: key);
 
   @override
   State<TextInputWidget> createState() => _TextInputWidgetState();
@@ -91,13 +93,16 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       widget.error ? (widget.errorText ?? 'Error') : null;
 
   Widget? _buildIcon(Icon? icon, bool isPrefix) {
-    if (widget.loading) {
-      return SizedBox(
-        height: 24,
-        width: 24,
-        child: CircularProgressIndicator(
-          strokeWidth: 2,
-          color: Tokens.colors.brand.s400,
+    if (widget.loading && !isPrefix) {
+      return Padding(
+        padding: const EdgeInsets.only(right: 8.0),
+        child: SizedBox(
+          height: 24,
+          width: 24,
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: Tokens.colors.brand.s400,
+          ),
         ),
       );
     }
@@ -157,11 +162,17 @@ class _TextInputWidgetState extends State<TextInputWidget> {
           inputFormatters: widget.inputFormatters,
           onTap: widget.onTap,
           controller: _controller,
+          keyboardType: widget.keyboardType,
           focusNode: _focusNode,
           enabled: !widget.disabled,
           onChanged: widget.onChanged,
           validator: widget.validator,
           decoration: InputDecoration(
+            enabled: !widget.disabled,
+            filled: true,
+            fillColor: widget.disabled
+                ? Tokens.colors.neutral.s200
+                : Tokens.colors.neutral.s50,
             contentPadding: widget.contentPadding ??
                 EdgeInsets.symmetric(vertical: Tokens.spacing.s16),
             hintStyle: Tokens.typography.heading02Regular.copyWith(
@@ -180,6 +191,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
             border: baseBorder,
             enabledBorder: enabledBorder,
             focusedBorder: focusedBorder,
+            disabledBorder: enabledBorder,
             errorBorder: errorBorder,
             focusedErrorBorder: focusedErrorBorder,
           ),

@@ -12,6 +12,8 @@ _$LegalPersonImpl _$$LegalPersonImplFromJson(Map<String, dynamic> json) =>
           json['enterpriseOpeningAddress'] as Map<String, dynamic>),
       enterpriseAddressType: $enumDecode(
           _$EnterpriseAddressTypeEnumMap, json['enterpriseAddressType']),
+      enterprisePropertyType: $enumDecode(
+          _$EnterprisePropertyTypeEnumMap, json['enterprisePropertyType']),
       enterpriseTradingName: json['enterpriseTradingName'] as String,
       enterpriseLegalName: json['enterpriseLegalName'] as String,
       hasOtherPartners: json['hasOtherPartners'] as bool,
@@ -26,6 +28,8 @@ Map<String, dynamic> _$$LegalPersonImplToJson(_$LegalPersonImpl instance) =>
       'enterpriseOpeningAddress': instance.enterpriseOpeningAddress,
       'enterpriseAddressType':
           _$EnterpriseAddressTypeEnumMap[instance.enterpriseAddressType]!,
+      'enterprisePropertyType':
+          _$EnterprisePropertyTypeEnumMap[instance.enterprisePropertyType]!,
       'enterpriseTradingName': instance.enterpriseTradingName,
       'enterpriseLegalName': instance.enterpriseLegalName,
       'hasOtherPartners': instance.hasOtherPartners,
@@ -39,9 +43,15 @@ const _$EnterpriseAddressTypeEnumMap = {
   EnterpriseAddressType.physical: 'physical',
 };
 
+const _$EnterprisePropertyTypeEnumMap = {
+  EnterprisePropertyType.commercial: 'commercial',
+  EnterprisePropertyType.residential: 'residential',
+};
+
 _$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(
         Map<String, dynamic> json) =>
     _$EnterpriseAddressImpl(
+      isResidentialAvailable: json['isResidentialAvailable'] as bool,
       street: json['street'] as String?,
       number: json['number'] as String?,
       neighborhood: json['neighborhood'] as String?,
@@ -54,6 +64,7 @@ _$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(
 Map<String, dynamic> _$$EnterpriseAddressImplToJson(
         _$EnterpriseAddressImpl instance) =>
     <String, dynamic>{
+      'isResidentialAvailable': instance.isResidentialAvailable,
       'street': instance.street,
       'number': instance.number,
       'neighborhood': instance.neighborhood,

@@ -1,5 +1,4 @@
 import 'package:result_dart/result_dart.dart';
-import 'package:result_dart/src/types.dart';
 
 import '../../features/v2/onboarding/data/models/get_opening_cities_response.dart';
 import '../services/v2/async_http_client.dart';
@@ -42,6 +41,7 @@ class LocalizationServiceImpl implements LocalizationService {
           (city) => LocalizationServiceCitiesOutput(
             id: city.id.toString(),
             name: city.name,
+            propertyType: _getPropertyType(city),
             uf: LocalizationServiceStateOutput(
               id: city.state.id.toString(),
               name: city.state.name,
@@ -51,5 +51,17 @@ class LocalizationServiceImpl implements LocalizationService {
         )
         .toList();
     return Success(cities);
+  }
+
+  PropertyType _getPropertyType(OpeningCity city) {
+    if (city.addressType == null) {
+      return PropertyType.coworking;
+    }
+
+    if (city.addressType == PropertyType.physicalAddress) {
+      return PropertyType.physicalAddress;
+    }
+
+    return PropertyType.coworking;
   }
 }

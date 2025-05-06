@@ -18,7 +18,9 @@ class LegalPersonProviders {
       ),
       Provider<LegalPerson>(
         create: (_) => LegalPerson(
+          enterprisePropertyType: EnterprisePropertyType.commercial,
           enterpriseOpeningAddress: EnterpriseAddress(
+            isResidentialAvailable: false,
             street: '',
             number: '',
             neighborhood: '',

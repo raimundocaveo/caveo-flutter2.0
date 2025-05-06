@@ -78,15 +78,8 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
       footer: ButtonWidget(
         text: 'Confirmar',
         onPressed: () {
-          final isVirtualAddress = _viewModel.enterpriseAddressType ==
-              EnterpriseAddressType.virtualCaveo;
-
-          final isPhysicalAddress = _viewModel.enterpriseAddressType ==
-              EnterpriseAddressType.physical;
-
           // if the virtual address is selected and the address type is virtual, we pop the screen
           if (_virtualAddressSelected &&
-              isVirtualAddress &&
               _viewModel.legalPerson.hasAcceptedVirtualAddressCaveo) {
             return Navigator.popUntil(
               context,
@@ -98,22 +91,11 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
 
           // if the virtual address is selected and has not accepted the virtual address, we push the screen to confirm the virtual address
           if (_virtualAddressSelected &&
-              isVirtualAddress &&
               !_viewModel.legalPerson.hasAcceptedVirtualAddressCaveo) {
             Navigator.of(context).push(
               context.createPageUpTransition(
                 const SelectVirtualAddressConfirmationScreen(),
               ),
-            );
-          }
-
-          // if the other address is selected and the address type is physical, we pop the screen
-          if (_otherAddressSelected && isPhysicalAddress) {
-            return Navigator.popUntil(
-              context,
-              (route) =>
-                  route.settings.name ==
-                  '/onboarding/legal_person/legal_resume',
             );
           }
 

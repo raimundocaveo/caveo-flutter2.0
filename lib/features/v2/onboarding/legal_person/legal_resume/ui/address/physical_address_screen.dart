@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
 import '../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../design-system/ui/text_input/outline_text_input.dart';
 
+import '../../../../../../../shared/services/address/address-service.dart';
+import '../../../../data/models/save_answers_request.dart';
 import '../../../domain/models/legal_person.dart';
 import '../../../domain/validators/physical_address_validator.dart';
 import '../../view_models/legal_resume_viewmodel.dart';
@@ -29,6 +32,8 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
   final TextEditingController _cityController = TextEditingController();
   final TextEditingController _stateController = TextEditingController();
 
+  late final LegalResumeViewModel viewModel;
+
   final cepFormatter = MaskTextInputFormatter(
     mask: '#####-###',
     filter: {'#': RegExp(r'[0-9]')},
@@ -37,6 +42,26 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
   @override
   void initState() {
     super.initState();
+    final viewModel = Provider.of<LegalResumeViewModel>(context, listen: false);
+    viewModel.updateZipCodeCommand.addListener(_listenable);
+  }
+
+  void _listenable() {
+    if (viewModel.updateZipCodeCommand.isSuccess) {
+      final address = viewModel.updateZipCodeCommand.value
+          as SuccessCommand<AddressServiceResponse>;
+
+      _streetController.text = address.value.logradouro;
+      _neighborhoodController.text = address.value.bairro;
+      _cityController.text = address.value.localidade;
+      _stateController.text = address.value.estado;
+    }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    viewModel.updateZipCodeCommand.removeListener(_listenable);
   }
 
   String? _validateUpdatedZipCode(EnterpriseAddress model, String? zipCode) {
@@ -84,25 +109,36 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<LegalResumeViewModel>();
+    viewModel = context.watch<LegalResumeViewModel>();
 
     return LegalResumeEditScaffoldWidget(
       title: 'Endereço do responsável pela empresa',
       body: Form(
-        // autovalidateMode: AutovalidateMode.onUserInteraction,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            OutlineTextInput(
-              controller: _zipCodeController,
-              inputFormatters: [cepFormatter],
-              validator: (value) => _validateUpdatedZipCode(
-                viewModel.legalPerson.enterpriseOpeningAddress,
-                value,
-              ),
-              hintText: 'CEP',
-            ),
+            ListenableBuilder(
+                listenable: viewModel.updateZipCodeCommand,
+                builder: (context, snapshot) {
+                  return OutlineTextInput(
+                    keyboardType: TextInputType.number,
+                    controller: _zipCodeController,
+                    inputFormatters: [cepFormatter],
+                    loading: viewModel.updateZipCodeCommand.isRunning,
+                    validator: (value) => _validateUpdatedZipCode(
+                      viewModel.legalPerson.enterpriseOpeningAddress,
+                      value,
+                    ),
+                    onChanged: (value) {
+                      if (value.length == 9) {
+                        viewModel.updateZipCodeCommand.execute(value);
+                      }
+                    },
+                    hintText: 'CEP',
+                  );
+                }),
             const SizedBox(height: 16),
             Row(
               children: [
@@ -114,6 +150,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
                       viewModel.legalPerson.enterpriseOpeningAddress,
                       value,
                     ),
+                    disabled: true,
                     hintText: 'Endereço',
                   ),
                 ),
@@ -144,6 +181,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
                 value,
               ),
               hintText: 'Bairro',
+              disabled: true,
             ),
             const SizedBox(height: 16),
             Row(
@@ -156,6 +194,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
                       viewModel.legalPerson.enterpriseOpeningAddress,
                       value,
                     ),
+                    disabled: true,
                     hintText: 'Cidade',
                   ),
                 ),
@@ -167,6 +206,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
                       viewModel.legalPerson.enterpriseOpeningAddress,
                       value,
                     ),
+                    disabled: true,
                     hintText: 'Estado',
                   ),
                 ),
@@ -175,34 +215,40 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
           ],
         ),
       ),
-      footer: ButtonWidget(
-        text: 'Confirmar',
-        onPressed: () {
-          final isValid = _formKey.currentState?.validate() ?? false;
+      footer: ListenableBuilder(
+          listenable: viewModel.updateZipCodeCommand,
+          builder: (context, snapshot) {
+            return ButtonWidget(
+              text: 'Confirmar',
+              isLoading: viewModel.updateZipCodeCommand.isRunning,
+              isDisabled: viewModel.updateZipCodeCommand.isRunning,
+              onPressed: () {
+                final isValid = _formKey.currentState?.validate() ?? false;
 
-          if (isValid) {
-            viewModel.updateEnterpriseAddressType(
-              EnterpriseAddressType.physical,
+                if (isValid) {
+                  viewModel.updateEnterpriseAddressType(
+                    EnterpriseAddressType.physical,
+                  );
+                  viewModel.updateEnterpriseOpeningAddress(
+                    viewModel.legalPerson.enterpriseOpeningAddress.copyWith(
+                      zipCode: _zipCodeController.text,
+                      street: _streetController.text,
+                      number: _numberController.text,
+                      complement: _complementController.text,
+                      neighborhood: _neighborhoodController.text,
+                      city: _cityController.text,
+                      state: _stateController.text,
+                    ),
+                  );
+                  Navigator.of(context).popUntil(
+                    (route) =>
+                        route.settings.name ==
+                        '/onboarding/legal_person/legal_resume',
+                  );
+                }
+              },
             );
-            viewModel.updateEnterpriseOpeningAddress(
-              viewModel.legalPerson.enterpriseOpeningAddress.copyWith(
-                zipCode: _zipCodeController.text,
-                street: _streetController.text,
-                number: _numberController.text,
-                complement: _complementController.text,
-                neighborhood: _neighborhoodController.text,
-                city: _cityController.text,
-                state: _stateController.text,
-              ),
-            );
-            Navigator.of(context).popUntil(
-              (route) =>
-                  route.settings.name ==
-                  '/onboarding/legal_person/legal_resume',
-            );
-          }
-        },
-      ),
+          }),
     );
   }
 }

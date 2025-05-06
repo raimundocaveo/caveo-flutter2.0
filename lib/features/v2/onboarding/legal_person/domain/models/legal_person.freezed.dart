@@ -28,6 +28,10 @@ mixin _$LegalPerson {
       throw _privateConstructorUsedError;
   set enterpriseAddressType(EnterpriseAddressType value) =>
       throw _privateConstructorUsedError;
+  EnterprisePropertyType get enterprisePropertyType =>
+      throw _privateConstructorUsedError;
+  set enterprisePropertyType(EnterprisePropertyType value) =>
+      throw _privateConstructorUsedError;
   String get enterpriseTradingName => throw _privateConstructorUsedError;
   set enterpriseTradingName(String value) => throw _privateConstructorUsedError;
   String get enterpriseLegalName => throw _privateConstructorUsedError;
@@ -57,6 +61,7 @@ abstract class $LegalPersonCopyWith<$Res> {
   $Res call(
       {EnterpriseAddress enterpriseOpeningAddress,
       EnterpriseAddressType enterpriseAddressType,
+      EnterprisePropertyType enterprisePropertyType,
       String enterpriseTradingName,
       String enterpriseLegalName,
       bool hasOtherPartners,
@@ -82,6 +87,7 @@ class _$LegalPersonCopyWithImpl<$Res, $Val extends LegalPerson>
   $Res call({
     Object? enterpriseOpeningAddress = null,
     Object? enterpriseAddressType = null,
+    Object? enterprisePropertyType = null,
     Object? enterpriseTradingName = null,
     Object? enterpriseLegalName = null,
     Object? hasOtherPartners = null,
@@ -98,6 +104,10 @@ class _$LegalPersonCopyWithImpl<$Res, $Val extends LegalPerson>
           ? _value.enterpriseAddressType
           : enterpriseAddressType // ignore: cast_nullable_to_non_nullable
               as EnterpriseAddressType,
+      enterprisePropertyType: null == enterprisePropertyType
+          ? _value.enterprisePropertyType
+          : enterprisePropertyType // ignore: cast_nullable_to_non_nullable
+              as EnterprisePropertyType,
       enterpriseTradingName: null == enterpriseTradingName
           ? _value.enterpriseTradingName
           : enterpriseTradingName // ignore: cast_nullable_to_non_nullable
@@ -146,6 +156,7 @@ abstract class _$$LegalPersonImplCopyWith<$Res>
   $Res call(
       {EnterpriseAddress enterpriseOpeningAddress,
       EnterpriseAddressType enterpriseAddressType,
+      EnterprisePropertyType enterprisePropertyType,
       String enterpriseTradingName,
       String enterpriseLegalName,
       bool hasOtherPartners,
@@ -170,6 +181,7 @@ class __$$LegalPersonImplCopyWithImpl<$Res>
   $Res call({
     Object? enterpriseOpeningAddress = null,
     Object? enterpriseAddressType = null,
+    Object? enterprisePropertyType = null,
     Object? enterpriseTradingName = null,
     Object? enterpriseLegalName = null,
     Object? hasOtherPartners = null,
@@ -186,6 +198,10 @@ class __$$LegalPersonImplCopyWithImpl<$Res>
           ? _value.enterpriseAddressType
           : enterpriseAddressType // ignore: cast_nullable_to_non_nullable
               as EnterpriseAddressType,
+      enterprisePropertyType: null == enterprisePropertyType
+          ? _value.enterprisePropertyType
+          : enterprisePropertyType // ignore: cast_nullable_to_non_nullable
+              as EnterprisePropertyType,
       enterpriseTradingName: null == enterpriseTradingName
           ? _value.enterpriseTradingName
           : enterpriseTradingName // ignore: cast_nullable_to_non_nullable
@@ -220,6 +236,7 @@ class _$LegalPersonImpl implements _LegalPerson {
   _$LegalPersonImpl(
       {required this.enterpriseOpeningAddress,
       required this.enterpriseAddressType,
+      required this.enterprisePropertyType,
       required this.enterpriseTradingName,
       required this.enterpriseLegalName,
       required this.hasOtherPartners,
@@ -235,6 +252,8 @@ class _$LegalPersonImpl implements _LegalPerson {
   @override
   EnterpriseAddressType enterpriseAddressType;
   @override
+  EnterprisePropertyType enterprisePropertyType;
+  @override
   String enterpriseTradingName;
   @override
   String enterpriseLegalName;
@@ -249,7 +268,7 @@ class _$LegalPersonImpl implements _LegalPerson {
 
   @override
   String toString() {
-    return 'LegalPerson(enterpriseOpeningAddress: $enterpriseOpeningAddress, enterpriseAddressType: $enterpriseAddressType, enterpriseTradingName: $enterpriseTradingName, enterpriseLegalName: $enterpriseLegalName, hasOtherPartners: $hasOtherPartners, hasAcceptedVirtualAddressCaveo: $hasAcceptedVirtualAddressCaveo, iptuFile: $iptuFile, rentalContractFile: $rentalContractFile)';
+    return 'LegalPerson(enterpriseOpeningAddress: $enterpriseOpeningAddress, enterpriseAddressType: $enterpriseAddressType, enterprisePropertyType: $enterprisePropertyType, enterpriseTradingName: $enterpriseTradingName, enterpriseLegalName: $enterpriseLegalName, hasOtherPartners: $hasOtherPartners, hasAcceptedVirtualAddressCaveo: $hasAcceptedVirtualAddressCaveo, iptuFile: $iptuFile, rentalContractFile: $rentalContractFile)';
   }
 
   @JsonKey(ignore: true)
@@ -270,6 +289,7 @@ abstract class _LegalPerson implements LegalPerson {
   factory _LegalPerson(
       {required EnterpriseAddress enterpriseOpeningAddress,
       required EnterpriseAddressType enterpriseAddressType,
+      required EnterprisePropertyType enterprisePropertyType,
       required String enterpriseTradingName,
       required String enterpriseLegalName,
       required bool hasOtherPartners,
@@ -286,6 +306,9 @@ abstract class _LegalPerson implements LegalPerson {
   @override
   EnterpriseAddressType get enterpriseAddressType;
   set enterpriseAddressType(EnterpriseAddressType value);
+  @override
+  EnterprisePropertyType get enterprisePropertyType;
+  set enterprisePropertyType(EnterprisePropertyType value);
   @override
   String get enterpriseTradingName;
   set enterpriseTradingName(String value);
@@ -316,6 +339,8 @@ EnterpriseAddress _$EnterpriseAddressFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$EnterpriseAddress {
+  bool get isResidentialAvailable => throw _privateConstructorUsedError;
+  set isResidentialAvailable(bool value) => throw _privateConstructorUsedError;
   String? get street => throw _privateConstructorUsedError;
   set street(String? value) => throw _privateConstructorUsedError;
   String? get number => throw _privateConstructorUsedError;
@@ -344,7 +369,8 @@ abstract class $EnterpriseAddressCopyWith<$Res> {
       _$EnterpriseAddressCopyWithImpl<$Res, EnterpriseAddress>;
   @useResult
   $Res call(
-      {String? street,
+      {bool isResidentialAvailable,
+      String? street,
       String? number,
       String? neighborhood,
       String? city,
@@ -366,6 +392,7 @@ class _$EnterpriseAddressCopyWithImpl<$Res, $Val extends EnterpriseAddress>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? isResidentialAvailable = null,
     Object? street = freezed,
     Object? number = freezed,
     Object? neighborhood = freezed,
@@ -375,6 +402,10 @@ class _$EnterpriseAddressCopyWithImpl<$Res, $Val extends EnterpriseAddress>
     Object? complement = freezed,
   }) {
     return _then(_value.copyWith(
+      isResidentialAvailable: null == isResidentialAvailable
+          ? _value.isResidentialAvailable
+          : isResidentialAvailable // ignore: cast_nullable_to_non_nullable
+              as bool,
       street: freezed == street
           ? _value.street
           : street // ignore: cast_nullable_to_non_nullable
@@ -416,7 +447,8 @@ abstract class _$$EnterpriseAddressImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String? street,
+      {bool isResidentialAvailable,
+      String? street,
       String? number,
       String? neighborhood,
       String? city,
@@ -436,6 +468,7 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? isResidentialAvailable = null,
     Object? street = freezed,
     Object? number = freezed,
     Object? neighborhood = freezed,
@@ -445,6 +478,10 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
     Object? complement = freezed,
   }) {
     return _then(_$EnterpriseAddressImpl(
+      isResidentialAvailable: null == isResidentialAvailable
+          ? _value.isResidentialAvailable
+          : isResidentialAvailable // ignore: cast_nullable_to_non_nullable
+              as bool,
       street: freezed == street
           ? _value.street
           : street // ignore: cast_nullable_to_non_nullable
@@ -481,7 +518,8 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$EnterpriseAddressImpl implements _EnterpriseAddress {
   _$EnterpriseAddressImpl(
-      {required this.street,
+      {required this.isResidentialAvailable,
+      required this.street,
       required this.number,
       required this.neighborhood,
       required this.city,
@@ -492,6 +530,8 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
   factory _$EnterpriseAddressImpl.fromJson(Map<String, dynamic> json) =>
       _$$EnterpriseAddressImplFromJson(json);
 
+  @override
+  bool isResidentialAvailable;
   @override
   String? street;
   @override
@@ -509,7 +549,7 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
 
   @override
   String toString() {
-    return 'EnterpriseAddress(street: $street, number: $number, neighborhood: $neighborhood, city: $city, state: $state, zipCode: $zipCode, complement: $complement)';
+    return 'EnterpriseAddress(isResidentialAvailable: $isResidentialAvailable, street: $street, number: $number, neighborhood: $neighborhood, city: $city, state: $state, zipCode: $zipCode, complement: $complement)';
   }
 
   @JsonKey(ignore: true)
@@ -529,7 +569,8 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
 
 abstract class _EnterpriseAddress implements EnterpriseAddress {
   factory _EnterpriseAddress(
-      {required String? street,
+      {required bool isResidentialAvailable,
+      required String? street,
       required String? number,
       required String? neighborhood,
       required String? city,
@@ -540,6 +581,9 @@ abstract class _EnterpriseAddress implements EnterpriseAddress {
   factory _EnterpriseAddress.fromJson(Map<String, dynamic> json) =
       _$EnterpriseAddressImpl.fromJson;
 
+  @override
+  bool get isResidentialAvailable;
+  set isResidentialAvailable(bool value);
   @override
   String? get street;
   set street(String? value);
