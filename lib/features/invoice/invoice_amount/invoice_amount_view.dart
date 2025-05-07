@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/currency _input_formatter.dart';
 import '../../../support/components/default_new_scaffold.dart';
@@ -86,6 +87,7 @@ class InvoiceAmountView extends StatelessWidget {
                       ),
                     ),
                   ),
+                  const TaxSimulator(),
                 ],
               ),
               const Spacer(),
@@ -108,6 +110,42 @@ class InvoiceAmountView extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class TaxSimulator extends StatelessWidget {
+  const TaxSimulator({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        border: Border.all(color: Tokens.colors.success.s500),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Simulação de tributos',
+            style: Tokens.typography.paragraph01Medium.copyWith(
+              foreground: Paint()
+                ..shader = LinearGradient(
+                  colors: [
+                    Tokens.colors.brand.s500,
+                    Tokens.colors.success.s500,
+                  ],
+                ).createShader(
+                  const Rect.fromLTWH(0, 0, 200, 0),
+                ),
+            ),
+          ),
+        ],
       ),
     );
   }
