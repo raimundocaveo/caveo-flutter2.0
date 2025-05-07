@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../../api/design-system/tokens.dart';
+import '../../../../../design-system/tokens.dart';
 import 'contact_button_viewmodel.dart';
 
 class ContactButton extends StatelessWidget {

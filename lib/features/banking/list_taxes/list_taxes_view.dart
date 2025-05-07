@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../api/design-system/tokens.dart';
+import '../../../design-system/tokens.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/components/cupertino_sliding_segemented_control.dart';

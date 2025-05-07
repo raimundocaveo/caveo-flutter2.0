@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../api/design-system/tokens.dart';
+import '../../../design-system/tokens.dart';
 import '../use_cases/tax_simulator_use_case.dart';
 import './tax_simulator_view_model.dart';
 import 'FAQ/faq_view.dart';
