@@ -73,7 +73,7 @@ abstract class BankingRoutesProtocol {
   Future<dynamic> startCnpjPixClaim({ required String pixCnpjKey });
   Future<dynamic> getUnsignedTerms();
   Future<dynamic> updateTaxStatus({
-    required String taxId,
+    required double taxId,
   });
 }
 
@@ -244,11 +244,11 @@ class BankingRoutes extends BankingRoutesProtocol {
   }
 
   @override
-  Future<dynamic> updateTaxStatus({required String taxId}) async {
+  Future<dynamic> updateTaxStatus({required double taxId}) async {
     final endpoint = Endpoint(
-      version: 'v4',
-      path: '/tributos/taxes/paid',
+      path: '${ApiHost.painelAdminApiBaseUrl}/tributos/taxes/paid',
       method: Method.post,
+      external: true,
       data: {
         'taxId': taxId,
       },

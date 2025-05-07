@@ -248,17 +248,15 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
     try {
       await updateTaxStatusUseCase.execute(
-        taxId: _taxId,
+        taxId: double.parse(_taxId),
       );
-
-      await loadData();
 
       return true;
     } on DioException catch (e, stackTrace) {
-      // await Sentry.captureException(e, stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return false;
     } on Exception catch (e, stackTrace) {
-      // await Sentry.captureException(e, stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return false;
     } finally {
       setUpdatingTaxStatusLoadingState(false);
