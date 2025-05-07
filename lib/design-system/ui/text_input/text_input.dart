@@ -169,7 +169,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
           validator: widget.validator,
           decoration: InputDecoration(
             enabled: !widget.disabled,
-            filled: true,
+            filled: widget.disabled,
             fillColor: widget.disabled
                 ? Tokens.colors.neutral.s200
                 : Tokens.colors.neutral.s50,
