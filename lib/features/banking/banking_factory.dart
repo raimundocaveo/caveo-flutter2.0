@@ -50,6 +50,7 @@ import 'use_cases/get_user_profile_use_case.dart';
 import 'use_cases/pay_banking_taxes_use_case.dart';
 import 'use_cases/reissue_taxes_use_case.dart';
 import 'use_cases/transfer_pix_use_case.dart';
+import 'use_cases/update_tax_status_use_case.dart';
 
 class BankingFactory {
   static const String listTaxesRoute = '/list_taxes';
@@ -143,6 +144,7 @@ class BankingFactory {
       getBankAccountUseCase: getBankAccountUseCase,
       confirm2faTaxPaymentUseCase: confirm2faTaxPaymentUseCase,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+      updateTaxStatusUseCase: UpdateTaxStatusUseCase(routes: bankingRoutes),
     );
 
     return TaxDetailViewController(viewModel: viewModel);

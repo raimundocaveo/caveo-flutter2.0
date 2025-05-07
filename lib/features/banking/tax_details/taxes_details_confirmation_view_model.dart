@@ -14,6 +14,7 @@ import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_banking_tax_by_id.dart';
 import '../use_cases/pay_banking_taxes_use_case.dart';
 import '../use_cases/reissue_taxes_use_case.dart';
+import '../use_cases/update_tax_status_use_case.dart';
 import 'taxes_details_confirmation_view_controller.dart';
 
 class TaxDetailViewModel extends TaxDetailProtocol {
@@ -77,9 +78,15 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   @override
   bool get userHasActiveBankingAccount => _userHasActiveBankingAccount;
 
+  bool _isUpdatingTaxStatus = false;
+
+  @override
+  bool get isUpdatingTaxStatus => _isUpdatingTaxStatus;
+
   final GetTaxesByIdUseCase getTaxesByIdUseCase;
   final ReissueTaxesUseCase reissueTaxesUseCase;
   final PayBankingTaxesUseCase payBankingTaxesUseCase;
+  final UpdateTaxStatusUseCase updateTaxStatusUseCase;
   final GetBankAccountUseCase getBankAccountUseCase;
   final Confirm2faTaxPaymentUseCase confirm2faTaxPaymentUseCase;
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
@@ -89,6 +96,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     required this.getTaxesByIdUseCase,
     required this.reissueTaxesUseCase,
     required this.payBankingTaxesUseCase,
+      required this.updateTaxStatusUseCase,
     required this.getBankAccountUseCase,
     required this.confirm2faTaxPaymentUseCase,
     required this.getBankAccountStatusUseCase
@@ -226,6 +234,34 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       showPaymentError?.call();
     } finally {
       setPayingTaxLoadingState(false);
+    }
+  }
+
+  void setUpdatingTaxStatusLoadingState(bool isUpdating) {
+    _isUpdatingTaxStatus = isUpdating;
+    notifyListeners();
+  }
+
+  @override
+  Future<bool> updateTaxStatus(status) async {
+    setUpdatingTaxStatusLoadingState(true);
+
+    try {
+      await updateTaxStatusUseCase.execute(
+        taxId: _taxId,
+      );
+
+      await loadData();
+
+      return true;
+    } on DioException catch (e, stackTrace) {
+      // await Sentry.captureException(e, stackTrace: stackTrace);
+      return false;
+    } on Exception catch (e, stackTrace) {
+      // await Sentry.captureException(e, stackTrace: stackTrace);
+      return false;
+    } finally {
+      setUpdatingTaxStatusLoadingState(false);
     }
   }
 

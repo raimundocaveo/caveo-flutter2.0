@@ -72,6 +72,9 @@ abstract class BankingRoutesProtocol {
   Future<dynamic> getPixClaimStatus();
   Future<dynamic> startCnpjPixClaim({ required String pixCnpjKey });
   Future<dynamic> getUnsignedTerms();
+  Future<dynamic> updateTaxStatus({
+    required String taxId,
+  });
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -235,6 +238,20 @@ class BankingRoutes extends BankingRoutesProtocol {
       version: 'v4',
       path: '/banco/payment-summary',
       method: Method.get,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> updateTaxStatus({required String taxId}) async {
+    final endpoint = Endpoint(
+      version: 'v4',
+      path: '/tributos/taxes/paid',
+      method: Method.post,
+      data: {
+        'taxId': taxId,
+      },
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
