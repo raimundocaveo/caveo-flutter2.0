@@ -188,7 +188,9 @@ class PersonalResumeViewModel extends ChangeNotifier {
   String? get _state =>
       personalResumeModel.personalResumeModelComplementaryData.address?.state;
 
-  String? get birthLocal => _city == null ? null : '$_city, $_state';
+  String? get birthLocal => _city == null
+      ? null
+      : '$_city ${_state != null ? _state!.toString() : ''}';
 
   String get publicServant =>
       personalResumeModel.personalInformationProfessionalStatus.isPublicServant
