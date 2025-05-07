@@ -27,7 +27,7 @@ class SelectPhysicalAddressScreenVerification extends StatefulWidget {
 
 class _SelectPhysicalAddressScreenVerificationState
     extends State<SelectPhysicalAddressScreenVerification> {
-  late final viewModel = context.read<LegalResumeViewModel>();
+  late final LegalResumeViewModel viewModel;
 
   String addressOwnership = 'Próprio';
   final ScrollController _scrollController = ScrollController();
@@ -59,6 +59,7 @@ class _SelectPhysicalAddressScreenVerificationState
   @override
   void initState() {
     super.initState();
+    viewModel = Provider.of<LegalResumeViewModel>(context, listen: false);
   }
 
   @override

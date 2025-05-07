@@ -42,7 +42,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
   @override
   void initState() {
     super.initState();
-    final viewModel = Provider.of<LegalResumeViewModel>(context, listen: false);
+    viewModel = Provider.of<LegalResumeViewModel>(context, listen: false);
     viewModel.updateZipCodeCommand.addListener(_listenable);
   }
 
@@ -109,7 +109,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
 
   @override
   Widget build(BuildContext context) {
-    viewModel = context.watch<LegalResumeViewModel>();
+    final viewModel = context.watch<LegalResumeViewModel>();
 
     return LegalResumeEditScaffoldWidget(
       title: 'Endereço do responsável pela empresa',
