@@ -157,6 +157,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
                 const SizedBox(width: 16),
                 Expanded(
                   child: OutlineTextInput(
+                    keyboardType: TextInputType.number,
                     controller: _numberController,
                     validator: (value) => _validateUpdatedNumber(
                       viewModel.legalPerson.enterpriseOpeningAddress,
