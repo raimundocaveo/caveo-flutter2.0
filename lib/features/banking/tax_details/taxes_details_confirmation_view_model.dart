@@ -83,6 +83,11 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   @override
   bool get isUpdatingTaxStatus => _isUpdatingTaxStatus;
 
+  bool _isUpdateVisible = false;
+
+  @override
+  bool get isUpdateVisible => _isUpdateVisible;
+
   final GetTaxesByIdUseCase getTaxesByIdUseCase;
   final ReissueTaxesUseCase reissueTaxesUseCase;
   final PayBankingTaxesUseCase payBankingTaxesUseCase;
@@ -153,6 +158,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     _paymentDate = response.paymentDate;
     _status = response.status;
     _file = response.file;
+    _isUpdateVisible = !isPaymentDateAvailable;
   }
 
   @override
@@ -243,13 +249,16 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   }
 
   @override
-  Future<bool> updateTaxStatus(status) async {
+  Future<bool> updateTaxStatus() async {
     setUpdatingTaxStatusLoadingState(true);
 
     try {
       await updateTaxStatusUseCase.execute(
         taxId: double.parse(_taxId),
       );
+      _status = TaxStatus.paid;
+      _paymentDate = DateTime.now();
+      notifyListeners();
 
       return true;
     } on DioException catch (e, stackTrace) {

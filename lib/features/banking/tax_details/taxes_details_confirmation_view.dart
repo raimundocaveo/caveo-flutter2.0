@@ -5,8 +5,8 @@ import 'package:provider/provider.dart';
 
 import '../../../models/tax.dart';
 import '../../../shared/components/rounded_button.dart';
-import '../../../shared/components/toast.dart';
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
@@ -17,11 +17,12 @@ import '../../../support/utils/svg_viewer.dart';
 abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   bool get isLoading;
   bool get isRecalculatingTaxes;
-  bool get isUpdatingTaxStatus;
   bool get isPayingTax;
   bool get isBillcodeVisible;
   bool get isPaymentDateAvailable;
   bool get userHasActiveBankingAccount;
+  bool get isUpdatingTaxStatus;
+  bool get isUpdateVisible;
 
   String get amount;
   String get issuer;
@@ -36,13 +37,13 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   void recalculateTax();
   void alertRecalculate();
   void payTax();
-  Future<bool> updateTaxStatus(status);
   Future<void> resendCode();
   Future<void> confirm2faCode(
       {required String code,
       required String paymentKey,
       required String accountId,
       required String billCode});
+  Future<bool> updateTaxStatus();
 }
 
 class TaxDetailView extends StatefulWidget {
@@ -98,7 +99,7 @@ class _TaxDetailViewState extends State<TaxDetailView> {
                               const SelectableInputTile(
                                 label: 'Marcar como pago',
                                 isSelected: false,
-                              ).visibility(!viewModel.isPaymentDateAvailable),
+                              ).visibility(viewModel.isUpdateVisible),
                               _renderRow(
                                   title: 'Valor',
                                   value: viewModel.amount,
@@ -484,9 +485,16 @@ class BottomSheetHelper {
   }
 }
 
-class _ConfirmPaymentBottomSheetContent extends StatelessWidget {
+class _ConfirmPaymentBottomSheetContent extends StatefulWidget {
   const _ConfirmPaymentBottomSheetContent();
 
+  @override
+  State<_ConfirmPaymentBottomSheetContent> createState() =>
+      _ConfirmPaymentBottomSheetContentState();
+}
+
+class _ConfirmPaymentBottomSheetContentState
+    extends State<_ConfirmPaymentBottomSheetContent> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<TaxDetailViewModelProtocol>();
@@ -519,17 +527,20 @@ class _ConfirmPaymentBottomSheetContent extends StatelessWidget {
             loading: viewModel.isUpdatingTaxStatus,
             disabled: viewModel.isUpdatingTaxStatus,
             onPressed: () async {
-              final wasSuccessful = await viewModel.updateTaxStatus('PAGO');
+              final wasSuccessful = await viewModel.updateTaxStatus();
 
               if (wasSuccessful) {
                 Navigator.of(context).pop(true);
               } else {
                 Navigator.of(context).pop(false);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  ToastAlerts.failureMessage(
-                    message:
-                        'Erro ao marcar imposto como pago, tente novamente mais tarde.',
-                  ),
+                showDefaultBottomSheet(
+                  title: 'Erro ao marcar como pago',
+                  iconPath: Constants.icRedClosePath,
+                  message:
+                      'Ocorreu um erro ao marcar tributo como pago. Por favor, tente novamente.',
+                  cancelButtonLabel: 'Fechar',
+                  onTapCancelButton: Navigator.of(context).pop,
+                  height: 350,
                 );
               }
             },
