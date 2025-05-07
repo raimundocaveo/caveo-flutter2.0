@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../models/tax.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
@@ -424,9 +425,11 @@ class _SelectableInputTileState extends State<SelectableInputTile>
             height: checkSize * 0.7,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.grey.shade400),
+              border: Border.all(color: Tokens.colors.neutral.s500),
               color:
-                  widget.isSelected ? Colors.grey.shade400 : Colors.transparent,
+                  widget.isSelected
+                  ? Tokens.colors.neutral.s500
+                  : Colors.transparent,
             ),
           ),
         ),
@@ -434,14 +437,18 @@ class _SelectableInputTileState extends State<SelectableInputTile>
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
+      padding: EdgeInsets.symmetric(
+          horizontal: Tokens.spacing.s16, vertical: Tokens.spacing.s32),
       child: InkWell(
         onTap: _handleTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: EdgeInsets.symmetric(
+              horizontal: Tokens.spacing.s16, vertical: Tokens.spacing.s12),
           decoration: BoxDecoration(
             border: Border.all(
-                color: hasConfirmed ? Colors.green : Colors.grey.shade400,
+                color: hasConfirmed
+                    ? Tokens.colors.success.s500
+                    : Tokens.colors.neutral.s500,
                 width: 1),
             borderRadius: BorderRadius.circular(16),
             color: Colors.transparent,
@@ -451,7 +458,8 @@ class _SelectableInputTileState extends State<SelectableInputTile>
               Expanded(
                 child: Text(
                   hasConfirmed ? 'Imposto pago' : widget.label,
-                  style: const TextStyle(fontSize: 16, color: Colors.black),
+                  style: Tokens.typography.paragraph01Regular
+                      .copyWith(color: Tokens.colors.neutral.s600),
                 ),
               ),
               trailing,
