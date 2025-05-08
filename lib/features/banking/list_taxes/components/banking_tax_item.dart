@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg_icons/flutter_svg_icons.dart';
 import 'package:intl/intl.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -46,18 +47,41 @@ class _BankingTaxItemState extends State<BankingTaxItem> {
         splashColor: _renderStatusColor().withOpacity(0.1),
         highlightColor: _renderStatusColor().withOpacity(0.05),
         borderRadius: BorderRadius.circular(4),
+        child: Container(
+        decoration: const BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color: AppColors.baseDivider,
+              width: 1,
+            ),
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 24.0),
           child: Row(
             children: [
-              Container(
-                width: 1,
-                height: 35,
-                margin: const EdgeInsets.only(right: 8.0),
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Container(
                 decoration: BoxDecoration(
-                  color: _renderStatusColor(),
-                  borderRadius: BorderRadius.circular(2),
+                  color: Colors.transparent,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: AppColors.baseDivider,
+                    width: 1,
+                  ),
                 ),
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: SvgIcon(
+                      icon: widget.tax.status == BankingTaxStatus.paid ? const SvgIconData(Constants.icCheck) : const SvgIconData(Constants.icDocumentSingle),
+                      size: 24,
+                      color: _renderStatusColor(),
+                    ),
+                  ),
+                ),
+              ),
               ),
               Expanded(
                 child: Row(
@@ -67,15 +91,14 @@ class _BankingTaxItemState extends State<BankingTaxItem> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          widget.tax.category.toUpperCase(),
+                          '${widget.tax.category.toUpperCase()} - ${getMonthString(widget.tax.month)} ${widget.tax.year}',
                           style: AppFonts.golosTextMedium(
                               14, AppColors.baseGrayTitle),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           _renderDescriptionText(),
-                          style: AppFonts.golosTextRegular(
-                              12, AppColors.baseGrayTitle),
+                          style: widget.tax.status == BankingTaxStatus.expired ? AppFonts.golosTextRegular(12, AppColors.error) : AppFonts.golosTextRegular(12, AppColors.baseGrayTitle),
                         ),
                       ],
                     ),
@@ -88,6 +111,7 @@ class _BankingTaxItemState extends State<BankingTaxItem> {
           ),
         ),
       ),
+    )
     );
   }
 
@@ -98,20 +122,32 @@ class _BankingTaxItemState extends State<BankingTaxItem> {
       case BankingTaxStatus.pending:
         return 'Vencimento em ${DateFormat('dd/MM/yyyy').format(widget.tax.deadline)}';
       case BankingTaxStatus.expired:
-        return 'Vencido em ${DateFormat('dd/MM/yyyy').format(widget.tax.deadline)}';
+        return 'Venceu em ${DateFormat('dd/MM/yyyy').format(widget.tax.deadline)}';
       default:
         return 'Vencimento em ${DateFormat('dd/MM/yyyy').format(widget.tax.deadline)}';
     }
   }
 
   Widget _renderRight() {
-    if (widget.tax.status == BankingTaxStatus.expired) {
-      return const SizedBox();
-    }
-
-    return Text(
-      widget.tax.value.toDouble().toMoney(),
-      style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle),
+    return Padding(
+      padding: const EdgeInsets.only(right: 0),
+      child: Row(
+        children: [
+          Text(
+            widget.tax.value.toDouble().toMoney(),
+            style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle),
+          ),
+          const SizedBox(width: 4),
+          const Padding(
+            padding: EdgeInsets.only(left: 12),
+            child: SvgIcon(
+              icon: SvgIconData(Constants.icAngleRight),
+              size: 12,
+              color: AppColors.baseGrayWithOpactity,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -123,7 +159,7 @@ class _BankingTaxItemState extends State<BankingTaxItem> {
       case BankingTaxStatus.waiting:
         return AppColors.blueHight;
       case BankingTaxStatus.expired:
-        return AppColors.red;
+        return AppColors.error;
       default:
         return AppColors.green;
     }

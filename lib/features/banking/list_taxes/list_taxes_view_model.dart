@@ -43,7 +43,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   bool _userHasActiveBankingAccount = false;
 
-  TaxesListEnum _selectedSegment = TaxesListEnum.mesAtual;
+  TaxesListEnum _selectedSegment = TaxesListEnum.em_aberto;
 
   List<BankingTaxes?> _pendingTaxes = [];
 
@@ -157,8 +157,9 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     try {
       final response = await getTaxesUseCase.execute();
 
-    _pendingTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.pending, BankingTaxStatus.waiting]);
+    _pendingTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.pending, BankingTaxStatus.expired]);
     _overdueTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.expired]);
+
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar os impostos';
       debugPrint('Error fetching taxes: $message');

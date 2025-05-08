@@ -19,28 +19,9 @@ class TaxPendingListView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _renderInfo().visibility(viewModel.userHasActiveBankingAccount),
         const SizedBox(height: 8),
         _renderList(),
       ],
-    );
-  }
-
-  Widget _renderInfo() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: RichText(
-        text: TextSpan(
-          text: 'Saldo disponível de ',
-          style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-          children: [
-            TextSpan(
-              text: viewModel.totalBalance,
-              style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -49,98 +30,86 @@ class TaxPendingListView extends StatelessWidget {
       return _renderEmptyList();
     }
 
+    final groupedTaxes = viewModel.pendingTaxes
+      .whereType<BankingTaxes>()
+      .fold<Map<BankingTaxStatus, List<BankingTaxes>>>({}, (map, tax) {
+    map.putIfAbsent(tax.status, () => []).add(tax);
+    return map;
+  });
+
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24), 
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              RichText(
-                text: TextSpan(
-                  text: 'Você ainda deve pagar ',
-                  style: AppFonts.golosTextRegular(16, AppColors.baseGrey),
-                  children: [
-                    TextSpan(
-                      text: viewModel.totalTaxesPending,
-                      style: AppFonts.golosTextMedium(16, AppColors.baseGrey),
-                    ),
-                    TextSpan(
-                      text: ' em impostos neste mês',
-                      style: AppFonts.golosTextRegular(16, AppColors.baseGrey),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 8),
-              RichText(
-                text: TextSpan(
-                  text: 'Você já pagou ',
-                  style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-                  children: [
-                    TextSpan(
-                      text: viewModel.totalTaxesPaid,
-                      style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
-                    ),
-                    TextSpan(
-                      text: ' de ',
-                      style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-                    ),
-                    TextSpan(
-                      text: viewModel.totalTaxesPaidAndPending,
-                      style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
-                    ),
-                  ],
-                ),
-              )
-            ],
-          )
-        ),
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: groupedTaxes.entries.map((entry) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            child: Text(
+              _getStatusLabel(entry.key),
+              style: AppFonts.golosTextMedium(14, AppColors.baseGrey),
+            ),
+          ),
+          Column(
+            children: entry.value
+                .map((tax) => BankingTaxItem(
+                      tax: tax,
+                      onPressed: (taxId) => viewModel.onPressTax(taxId),
+                    ))
+                .toList(),
+          ),
+        ],
+      );
+    }).toList(),
+  );
+}
 
-        const SizedBox(height: 24),
-
-        Column(
-          children: viewModel.pendingTaxes
-            .whereType<BankingTaxes>()
-            .map((tax) => BankingTaxItem(
-              tax: tax,
-              onPressed: (taxId) => viewModel.onPressTax(taxId),
-            ))
-            .toList(),
-        ),
-      ],
-    );
+  String _getStatusLabel(BankingTaxStatus status) {
+    switch (status) {
+      case BankingTaxStatus.paid:
+        return 'Pagos';
+      case BankingTaxStatus.pending:
+        return 'A vencer';
+      case BankingTaxStatus.expired:
+        return 'Vencidos';
+      default:
+        return 'Outros';
+    }
   }
 
   Widget _renderEmptyList() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 24),
+    child: Center(
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          RichText(
-            text: TextSpan(
-              text: 'Fique Tranquilo! ',
-              style: AppFonts.golosTextMedium(16, AppColors.baseGrey),
-              children: [
-                TextSpan(
-                  text: 'Não existem impostos em aberto no momento.',
-                  style: AppFonts.golosTextRegular(16, AppColors.baseGrey),
-                ),
-              ],
-            ),
+          const SvgIcon(
+            icon: SvgIconData(Constants.icDocumentSingle),
+            size: 48,
+            color: AppColors.baseGrayWithOpactity,
           ),
           const SizedBox(height: 16),
-          _renderTotalPaidInfo(),
-          const SizedBox(height: 16),
-          Text(
-            'Avisaremos quando novos pagamentos estiverem disponíveis!',
-            style: AppFonts.golosTextMedium(16, AppColors.baseGrey),
-          )
+          RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+              text: 'Sem tributos pendentes no momento',
+              style: AppFonts.golosTextMedium(16, AppColors.baseGrey),
+            ),
+          ),
+          const SizedBox(height: 8),
+          RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+              text: 'Se houver tributos disponíveis, eles serão exibidos aqui para consulta e pagamento.',
+              style: AppFonts.golosTextMedium(16, AppColors.baseGrayWithOpactity),
+            ),
+          ),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _renderTotalPaidInfo() {
     return Container(

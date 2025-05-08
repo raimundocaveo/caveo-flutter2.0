@@ -139,7 +139,7 @@ class PayTaxesViewModel extends PayTaxesProtocol {
   Future<void> payPendingTaxes() async {
     final response = await GetAllTaxesUseCase(routes: BankingRoutes()).execute();
 
-    final pendingTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.pending, BankingTaxStatus.waiting]);
+    final pendingTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.pending, BankingTaxStatus.expired]);
 
     final pendingTaxesIds = pendingTaxes.map((tax) => tax.id).toList();
 
@@ -173,7 +173,7 @@ class PayTaxesViewModel extends PayTaxesProtocol {
       onPaymentError?.call();
     }
   }
-
+  
   List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, List<BankingTaxStatus> status) {
     return taxes.where((tax) => status.contains(tax.status)).toList();
   }

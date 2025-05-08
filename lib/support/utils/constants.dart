@@ -88,6 +88,7 @@ class Constants {
 
   static const String subscriptionPath = '$_svgImagesPath/subscription.svg';
   static const String icCheckPagePath = '$_svgImagesPath/ic_check_page.svg';
+  static const String icCheck = '$_svgImagesPath/ic_check.svg';
   static const String icTodoPath = '$_svgImagesPath/ic_todo.svg';
   static const String icDoctorPath = '$_svgImagesPath/ic_doctor.svg';
   static const String icMagnifierPath = '$_svgImagesPath/ic_magnifier.svg';
@@ -116,6 +117,8 @@ class Constants {
   static const String icArrowLeftPath = '$_svgImagesPath/ic_arrow_left.svg';
   static const String icRecentClock = '$_svgImagesPath/ic_recent_clock.svg';
 
+  static const String icDocument = '$_svgImagesPath/ic_document.svg';
+  static const String icDocumentSingle = '$_svgImagesPath/ic_document_single.svg';
   static const String icDocumentsSafePath =
       '$_svgImagesPath/ic_documents_safe.svg';
   static const String imCardPath = '$_pngImagesPath/ic_credit_card.png';
@@ -143,6 +146,7 @@ class Constants {
       '$_svgImagesPath/ic_original_caveo.svg';
   static const String icPaperMoneyPath = '$_svgImagesPath/ic_paper_money.svg';
   static const String icAngleLeftPath = '$_svgImagesPath/ic_angle_left.svg';
+  static const String icAngleRight = '$_svgImagesPath/ic_angle_right_1.svg';
   static const String icAngleRightPath = '$_svgImagesPath/ic_angle_right.svg';
   static const String icAngleDownPath = '$_svgImagesPath/ic_angle_down.svg';
   static const String icHomePath = '$_svgImagesPath/ic_home.svg';
@@ -256,6 +260,12 @@ class Constants {
   static const String imgStepsFinished =
       '$_pngImagesPath/img_steps_finished.png';
   static const String imgConfetti = '$_svgImagesPath/img_confetti.svg';
+  static const String calculatorIcon = '$_svgImagesPath/calculator.svg';
+  static const String indefiniteIcon = '$_svgImagesPath/indefinite.svg';
+  static const String paymentsBudgetIcon =
+      '$_svgImagesPath/payments_budget.svg';
+  static const String percentIcon = '$_svgImagesPath/percent.svg';
+  static const String refreshIcon = '$_svgImagesPath/refresh.svg';
 
   //Animations
   static const String congratulationsOpenCompanyAnimation =
@@ -321,4 +331,5 @@ class Constants {
 
   // Whatsapp
   static const String whatsappDigigitalCertificateIssuer = '551135396735';
+  static const String whatsappGeneralContact = '5511974952021';
 }

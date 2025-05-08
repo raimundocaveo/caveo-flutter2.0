@@ -32,4 +32,9 @@ class MaskFormatters {
     mask: Constants.cnpjMask,
     filter: {'0': RegExp(r'[0-9]')},
   );
+
+  final moneyFormatter = MaskTextInputFormatter(
+    mask: 'R\$ ###.###.###,##',
+    filter: {"#": RegExp(r'[0-9]')},
+  );
 }

@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../features/v2/onboarding/providers/onboarding_providers.dart';
 import '../features/v2/onboarding/view_models/help_button_viewmodel.dart';
+import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
+import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
 import '../support/utils/push_notification.dart';
 import 'caveo_app.dart';
 import 'providers/home_app_provider.dart';
@@ -52,10 +54,6 @@ class AppModule extends StatelessWidget {
           final client = Provider.of<ApiClient>(context, listen: false);
           return FerramentaService(client: client);
         }),
-        Provider<FerramentaService>(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
-          return FerramentaService(client: client);
-        }),
         Provider<VirtualOfficeContractService>(
           create: (context) => VirtualOfficeContractServiceImpl(
             client: AsyncHttpClient(),
@@ -66,6 +64,10 @@ class AppModule extends StatelessWidget {
             client: AsyncHttpClient(type: null),
           ),
         ),
+        Provider<TaxSimulatorViewModel>(
+            create: (context) => TaxSimulatorViewModel()),
+        Provider<ContactButtonViewModel>(
+            create: (context) => ContactButtonViewModel()),
         ...OnboardingProviders().execute(),
       ],
       child: const CaveoApp(),

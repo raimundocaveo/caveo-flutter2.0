@@ -1,32 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/components/cupertino_sliding_segemented_control.dart';
+import '../../../support/components/custom_sliding_segemented_control.dart' show CustomSegmentedControl;
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../models/taxes.dart';
+import '../tax_simulator/FAQ/faq_view.dart';
 import 'screens/tax_overdue_list_view.dart';
 import 'screens/tax_paid_list_view.dart';
 import 'screens/tax_pending_list_view.dart';
 
 enum TaxesListEnum {
+  em_aberto,
   vencidos,
-  mesAtual,
   pagos,
 }
 
 extension TaxesListEnumExtension on TaxesListEnum {
   String get label {
     switch (this) {
+      case TaxesListEnum.em_aberto:
+        return 'Todos em Aberto';
       case TaxesListEnum.vencidos:
         return 'Vencidos';
-      case TaxesListEnum.mesAtual:
-        return 'Mês Atual';
       case TaxesListEnum.pagos:
         return 'Pagos';
     }
@@ -81,11 +85,46 @@ class ListTaxesView extends StatelessWidget {
               return Consumer<ListTaxesViewModelProtocol>(
                 builder: (context, viewModel, _) {
                   return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SegmentedControls(viewModel: viewModel),
-                      
-                      const SizedBox(height: 16).visibility(viewModel.selectedSegment != TaxesListEnum.vencidos),
-
+                      Padding(
+                        padding: const EdgeInsets.only(left: 24, right: 24, top: 24),
+                        child: 
+                        Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          RichText(
+                            text: TextSpan(
+                              text: 'Total em aberto',
+                              style: AppFonts.golosTextRegular(16, AppColors.baseGrey),
+                            ),
+                          ),
+                          RichText(
+                            text: TextSpan(
+                              text: viewModel.totalTaxesPending,
+                              style: AppFonts.golosTextRegular(32, AppColors.baseGrey),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          _renderValueInfoText(),
+                          const SizedBox(height: 4),
+                          _renderTotalPaidText(),
+                          const SizedBox(height: 8),
+                          _renderPaymentAction().visibility(viewModel.userHasActiveBankingAccount),
+                          const SizedBox(height: 16),
+                          const Text(
+                          'Tributos',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                            color: AppColors.baseGrey,
+                          ),
+                        ),
+                        ],
+                      )
+                      ),
+                      SegmentedControls(viewModel: viewModel),   
+                      const SizedBox(height: 16),                   
                       Expanded(
                         child: ListView(
                           physics: const AlwaysScrollableScrollPhysics(),
@@ -94,13 +133,6 @@ class ListTaxesView extends StatelessWidget {
                           ],
                         ),
                       ),
-                      
-                      SafeArea(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: _renderAction(),
-                        )
-                      ).visibility(actionVisibility(viewModel.selectedSegment)),
                     ],
                   );
                 },
@@ -108,30 +140,133 @@ class ListTaxesView extends StatelessWidget {
             },
           ),
         ),
+        floatingActionButton: faqButton(context),
       ),
     );
   }
 
-  Widget _renderAction() {
-    switch (viewModel.selectedSegment) {
-      case TaxesListEnum.mesAtual:
-        return RoundedButton(
-          onPressed: viewModel.payPendingTaxes,
-          label: 'Pagar impostos',
-          loading: viewModel.isPayingTaxes,
-          disabled: viewModel.isPayingTaxes,
-        ).visibility(viewModel.userHasActiveBankingAccount);
-      default:
-        return const SizedBox();
+  Widget faqButton(BuildContext context) {
+    return TextButton(
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.zero,
+        minimumSize: const Size(0, 0),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      onPressed: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const FaqPage()),
+        );
+      },
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.help_outline,
+            size: 16,
+            color: Tokens.colors.neutral.s600,
+          ),
+          SizedBox(width: Tokens.spacing.s4),
+          Text(
+            'Entenda seus tributos',
+            style: Tokens.typography.heading02Bold.copyWith(
+              color: Tokens.colors.neutral.s600,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _renderValueInfoText() {
+    if (viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid) {
+        return SizedBox();
     }
+    return RichText(
+      text: TextSpan(
+        text: '* Este valor não inclui juros e taxas dos tributos vencidos',
+        style: AppFonts.golosTextRegular(10, AppColors.baseGrey),
+      ),
+    );
+  }
+  
+  Widget _renderTotalPaidText() {
+    if ((viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid) && viewModel.totalTaxesPaidAndPending != 0.toDouble().toMoney()) {
+      return RichText(
+            text: TextSpan(
+              text: '🎉 Você pagou todos seus tributos em aberto',
+              style: AppFonts.golosTextRegular(12, AppColors.green),
+            ),
+          );
+    }
+
+    return SizedBox();
+  }
+
+  Widget _renderPaymentAction() {
+    if ((viewModel.totalTaxesPaidAndPending == 0.toDouble().toMoney()) || (viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid)) {
+      return SizedBox();
+    }
+
+    return SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          RichText(
+            text: TextSpan(
+              text: 'Saldo disponível de ',
+              style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+              children: [
+                TextSpan(
+                  text: viewModel.totalBalance,
+                  style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: IntrinsicWidth(
+              child: RoundedButton(
+                onPressed: viewModel.payPendingTaxes,
+                label: 'Pagar',
+                loading: viewModel.isPayingTaxes,
+                disabled: viewModel.isPayingTaxes,
+              ),
+            ),
+          ),
+        ]
+      )
+    );
+  }
+
+  Widget _renderInfo() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: RichText(
+        text: TextSpan(
+          text: 'Saldo disponível de ',
+          style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+          children: [
+            TextSpan(
+              text: viewModel.totalBalance,
+              style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   StatelessWidget _renderContent(selectedSegment) {
     switch (selectedSegment) {
+      case TaxesListEnum.em_aberto:
+        return TaxPendingListView(viewModel: viewModel);
       case TaxesListEnum.vencidos:
         return TaxOverdueListView(viewModel: viewModel);
-      case TaxesListEnum.mesAtual:
-        return TaxPendingListView(viewModel: viewModel);
       case TaxesListEnum.pagos:
         return TaxPaidListView(viewModel: viewModel);
       default:
@@ -141,12 +276,12 @@ class ListTaxesView extends StatelessWidget {
 
   bool actionVisibility(selectedSegment) {
     switch (selectedSegment) {
+      case TaxesListEnum.em_aberto:
+        return viewModel.pendingTaxes.isNotEmpty;
       case TaxesListEnum.vencidos:
         return viewModel.overdueTaxes.isNotEmpty;
-      case TaxesListEnum.mesAtual:
-        return viewModel.pendingTaxes.isNotEmpty;
       case TaxesListEnum.pagos:
-        return viewModel.overdueTaxes.isNotEmpty;
+        return viewModel.paidTaxes.isNotEmpty;
       default:
         throw Exception('Invalid segment');    
     }
@@ -166,33 +301,34 @@ class SegmentedControls extends StatelessWidget {
         color: AppColors.white,
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Center(
-        child: SegmentedControl<TaxesListEnum>(
-          groupValue: viewModel.selectedSegment,
-          onValueChanged: _onValueChanged,
-          children: _buildSegmentChildren(),
-          defaultBackgroundColor: AppColors.transparent,
-        ),
+      child: CustomSegmentedControl<TaxesListEnum>(
+        groupValue: viewModel.selectedSegment,
+        children: _buildSegmentChildren(),
+        onValueChanged: _onValueChanged,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
       ),
     );
   }
 
-  Map<TaxesListEnum, Widget> _buildSegmentChildren() {
-    return TaxesListEnum.values.asMap().map(
-          (index, type) => MapEntry(
-            type,
-            Text(
+Map<TaxesListEnum, Widget> _buildSegmentChildren() {
+  return TaxesListEnum.values.asMap().map(
+        (index, type) => MapEntry(
+          type,
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+            child: Text(
               type.label,
               style: AppFonts.golosTextRegular(
                 11,
                 viewModel.selectedSegment == type
-                    ? AppColors.white
+                    ? AppColors.blueHight
                     : AppColors.baseGreySubtitle,
               ),
             ),
           ),
-        );
-  }
+        ),
+      );
+}
 
   void _onValueChanged(TaxesListEnum? value) {
     if (value == null) return;
