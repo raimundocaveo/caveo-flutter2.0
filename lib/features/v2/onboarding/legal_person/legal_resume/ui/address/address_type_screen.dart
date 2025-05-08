@@ -81,6 +81,9 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
           // if the virtual address is selected and the address type is virtual, we pop the screen
           if (_virtualAddressSelected &&
               _viewModel.legalPerson.hasAcceptedVirtualAddressCaveo) {
+            _viewModel.updateEnterpriseAddressType(
+              EnterpriseAddressType.virtualCaveo,
+            );
             return Navigator.popUntil(
               context,
               (route) =>
@@ -101,6 +104,9 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
 
           // if the other address is selected and the address type is physical, we push the screen to confirm the physical address
           if (_otherAddressSelected) {
+            _viewModel.updateEnterpriseAddressType(
+              EnterpriseAddressType.physical,
+            );
             Navigator.of(context).push(
               context.createPageUpTransition(
                 const SelectPhysicalAddressConfirmationScreen(),
