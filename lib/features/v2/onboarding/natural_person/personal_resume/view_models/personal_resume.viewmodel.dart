@@ -190,7 +190,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
 
   String? get birthLocal => _city == null
       ? null
-      : '$_city ${_state != null ? _state!.toString() : ''}';
+      : '$_city, ${_state != null ? _state!.toString() : ''}';
 
   String get publicServant =>
       personalResumeModel.personalInformationProfessionalStatus.isPublicServant
