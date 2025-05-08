@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
@@ -17,6 +18,7 @@ import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/push_notification.dart';
 import '../../banking/banking_factory.dart';
+import '../../banking/list_taxes/list_taxes_view.dart';
 import '../../banking/models/terms.dart';
 import '../../extract/extract_factory.dart';
 import '../../invoice/invoice_factory.dart';
@@ -322,27 +324,24 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
     };
 
     widget.viewModel.onOverdueTaxesExpired = () {
-      final expirationDate = widget.viewModel.expirationInvoiceDate;
-
-      final expirationDateWithoutYear =
-          expirationDate.substring(0, expirationDate.length - 5);
-
-      showDefaultPopUp(
+      showDefaultBottomSheet(
+        title: 'Tributo vencido',
         iconPath: Constants.icAttention3dYellow,
-        message: l10n.overdueTaxesExpiredMessage(expirationDateWithoutYear),
-        confirmButtonLabel: 'Recalcular meus Impostos',
+        message:
+            'Opa, você tem tributo(s) vencido(s). Que tal recalcular e pagar agora mesmo?',
+        confirmButtonLabel: 'Ver tributos vencidos',
         buttonFontSize: 16,
-        messageFontSize: 13,
-        onTapConfirmButton: () async {
-          await Navigator.pushNamed(context, OverdueTaxesViewController.route,
-              arguments: {
-                'expirationDate': expirationDate,
-              });
-
-          if (mounted) {
-            Navigator.pop(context);
-          }
+        titleFontSize: 20,
+        onTapConfirmButton: () {
+          Navigator.pushNamed(context, BankingFactory.listTaxesRoute);
         },
+        actionSpacingBottom: 16,
+        confirmButtonColor: Tokens.colors.error.s500,
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: () {
+          Navigator.of(context).pop();
+        },
+        height: 420,
       );
     };
 
