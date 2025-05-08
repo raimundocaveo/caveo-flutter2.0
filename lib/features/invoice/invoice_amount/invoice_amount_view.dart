@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/currency _input_formatter.dart';
 import '../../../support/components/default_new_scaffold.dart';
@@ -86,6 +87,10 @@ class InvoiceAmountView extends StatelessWidget {
                       ),
                     ),
                   ),
+                  SizedBox(
+                    height: Tokens.spacing.s24,
+                  ),
+                  const TaxSimulator(),
                 ],
               ),
               const Spacer(),
@@ -96,7 +101,9 @@ class InvoiceAmountView extends StatelessWidget {
                     return RoundedButton(
                       flat: true,
                       flatColor: AppColors.green,
-                      flatBorderColor: AppColors.green,
+                      flatBorderColor: viewModel.isButtonDisabled
+                          ? AppColors.transparent
+                          : AppColors.green,
                       disabled: viewModel.isButtonDisabled,
                       onPressed: viewModel.didTapNextStep,
                       label: l10n.invoiceAmountContinueInputTitle,
@@ -111,4 +118,78 @@ class InvoiceAmountView extends StatelessWidget {
       ),
     );
   }
+}
+
+class TaxSimulator extends StatelessWidget {
+  const TaxSimulator({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(Tokens.spacing.s16),
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        border: Border.all(color: Tokens.colors.success.s500),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Simulação de tributos',
+            style: Tokens.typography.paragraph01Bold.copyWith(
+              foreground: Paint()
+                ..shader = LinearGradient(
+                  colors: [
+                    Tokens.colors.brand.s500,
+                    Tokens.colors.success.s500,
+                  ],
+                ).createShader(
+                  const Rect.fromLTWH(0, 0, 200, 0),
+                ),
+            ),
+          ),
+          SizedBox(
+            height: Tokens.spacing.s8,
+          ),
+          _simulatorRow(
+              Icons.monetization_on_outlined, 'Total bruto', 'R\$ 250,00'),
+          _simulatorRow(Icons.savings_outlined, 'Total líquido', 'R\$ 250,00'),
+          _simulatorRow(Icons.feed_outlined, 'Total de tributos', 'R\$ 250,00'),
+          _simulatorRow(Icons.calendar_today_outlined,
+              'Vencimento dos tributos', '5/10/25'),
+          Text(
+            '*são informações estimadas e referem-se apenas a esta nota fiscal',
+            style: Tokens.typography.paragraph02Regular
+                .copyWith(color: Tokens.colors.neutral.s500),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+Widget _simulatorRow(IconData icon, String label, String value) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8.0),
+    child: Row(
+      children: [
+        Expanded(
+          child: Row(
+            children: [
+              Icon(icon, color: Tokens.colors.neutral.s400),
+              const SizedBox(width: 8),
+              Text(label,
+                  style: Tokens.typography.paragraph01Regular
+                      .copyWith(color: Tokens.colors.neutral.s500)),
+            ],
+          ),
+        ),
+        Text(value,
+            style: Tokens.typography.paragraph01Bold
+                .copyWith(color: Tokens.colors.neutral.s500)),
+      ],
+    ),
+  );
 }
