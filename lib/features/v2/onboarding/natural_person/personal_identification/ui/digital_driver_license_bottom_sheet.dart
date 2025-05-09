@@ -30,35 +30,16 @@ class _DigitalDriverLicenseBottomSheetState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Envie sua CNH conforme exigido pelo governo',
+              'Envie sua CNH digital',
               style: Tokens.typography.heading01Bold.copyWith(
                 color: Tokens.colors.neutral.s900,
               ),
             ),
-            SizedBox(height: Tokens.spacing.s8),
-            RichText(
-              text: TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'Para validar sua identidade, ',
-                    style: Tokens.typography.paragraph01Regular.copyWith(
-                      color: Tokens.colors.neutral.s500,
-                    ),
-                  ),
-                  TextSpan(
-                    text: 'aceitamos apenas a CNH no modelo digital oficial ',
-                    style: Tokens.typography.paragraph01Regular.copyWith(
-                      color: Tokens.colors.brand.s700,
-                    ),
-                  ),
-                  TextSpan(
-                    text:
-                        'disponível no app Carteira Digital de Trânsito (gov.br).',
-                    style: Tokens.typography.paragraph01Regular.copyWith(
-                      color: Tokens.colors.neutral.s500,
-                    ),
-                  ),
-                ],
+            SizedBox(height: Tokens.spacing.s16),
+            Text(
+              'Para confirmarmos sua identidade, aceitamos apenas o arquivo da sua CNH digital.',
+              style: Tokens.typography.paragraph01Regular.copyWith(
+                color: Tokens.colors.neutral.s600,
               ),
             ),
             SizedBox(height: Tokens.spacing.s24),

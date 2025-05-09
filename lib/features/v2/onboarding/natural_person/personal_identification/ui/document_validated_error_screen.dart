@@ -78,7 +78,7 @@ class _DocumentValidatedErrorScreenState
                         front: null,
                         title: 'Erro no documento',
                         description:
-                            'Opa, houve um erro na leitura do seu documento e ele não está legível. Vamos tentar de novo? Ajuste a câmera, o enquadramento e a luz do ambiente e envie mais uma vez.',
+                            'Houve um erro na leitura do seu documento e não foi possível processá-lo. Por favor, envie novamente.',
                       ),
                     ],
                   ),
