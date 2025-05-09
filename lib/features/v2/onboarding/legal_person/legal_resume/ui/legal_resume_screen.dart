@@ -208,7 +208,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                             InputInfoCard(
                               rows: [
                                 InputInfoRow(
-                                  label: 'Nome da empresa',
+                                  label: 'Nome fantasia',
                                   value: viewModel.enterpriseTradingName,
                                   onTap: () {
                                     Navigator.of(context).push(
@@ -217,7 +217,8 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                                       ),
                                     );
                                   },
-                                  subText: viewModel.enterpriseLegalName,
+                                  subText:
+                                      'Nome empresarial: ${viewModel.enterpriseLegalName}',
                                 ),
                                 _renderAddressTypeTag(
                                   viewModel.enterpriseAddressType,
@@ -344,7 +345,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
   String _renderPartnersTag(bool hasOtherPartners) {
     switch (hasOtherPartners) {
       case true:
-        return 'Um ou mais sócios';
+        return 'Mais de um sócio';
       case false:
         return 'Não há outros sócios';
     }

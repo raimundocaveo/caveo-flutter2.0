@@ -39,6 +39,8 @@ class _PartnersScreenState extends State<PartnersScreen> {
 
     return LegalResumeEditScaffoldWidget(
       title: 'Sócios da empresa',
+      description:
+          'Informe abaixo a quantidade de sócios que a sua empresa possuirá.',
       body: Form(
         key: _formKey,
         child: Column(
@@ -47,7 +49,7 @@ class _PartnersScreenState extends State<PartnersScreen> {
             CheckboxWidget(
               side: CheckboxSide.right,
               isChecked: !_hasOtherPartners,
-              text: 'Não incluir sócios',
+              text: 'Não há outros sócios',
               onChanged: (value) {
                 setState(() {
                   _hasOtherPartners = false;
@@ -58,7 +60,7 @@ class _PartnersScreenState extends State<PartnersScreen> {
             CheckboxWidget(
               side: CheckboxSide.right,
               isChecked: _hasOtherPartners,
-              text: 'Minha empresa terá um ou mais sócios',
+              text: 'Mais de um sócio',
               onChanged: (value) {
                 setState(() {
                   _hasOtherPartners = true;

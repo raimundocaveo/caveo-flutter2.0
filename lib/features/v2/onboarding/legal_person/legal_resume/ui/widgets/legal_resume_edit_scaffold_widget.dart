@@ -54,7 +54,7 @@ class _LegalResumeEditScaffoldWidgetState
               ),
             ),
             SizedBox(
-              height: Tokens.spacing.s16,
+              height: Tokens.spacing.s8,
             ),
             widget.description != null
                 ? Column(
@@ -66,7 +66,7 @@ class _LegalResumeEditScaffoldWidgetState
                         ),
                       ),
                       SizedBox(
-                        height: Tokens.spacing.s8,
+                        height: Tokens.spacing.s16,
                       ),
                     ],
                   )

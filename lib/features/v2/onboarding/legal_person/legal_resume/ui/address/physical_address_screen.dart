@@ -112,7 +112,9 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
     final viewModel = context.watch<LegalResumeViewModel>();
 
     return LegalResumeEditScaffoldWidget(
-      title: 'Endereço do responsável pela empresa',
+      title: 'Confirme o endereço de sua empresa',
+      description:
+          'O endereço da empresa informado abaixo deve corresponder ao do imóvel relacionado no IPTU anexado anteriormente.',
       body: Form(
         autovalidateMode: AutovalidateMode.onUserInteraction,
         key: _formKey,
