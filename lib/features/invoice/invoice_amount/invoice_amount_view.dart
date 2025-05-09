@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/currency _input_formatter.dart';
 import '../../../support/components/default_new_scaffold.dart';
@@ -10,15 +12,20 @@ import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
+import '../../banking/use_cases/tax_simulator_use_case.dart';
 
 abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
   bool get isButtonDisabled;
   String get clientName;
   String get invoiceAmount;
+  TextEditingController get controller;
 
   void didTapNextStep();
   void updateInvoiceAmount(String amount);
   void updateNSFE(double amount);
+
+  bool get shouldShowTaxSimulation;
+  TaxSimulateResponse? get taxSimulationResult;
 }
 
 class InvoiceAmountView extends StatelessWidget {
@@ -35,80 +42,178 @@ class InvoiceAmountView extends StatelessWidget {
       body: DefaultScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 32),
-                child: Text(
-                  l10n.invoiceAmountWhatValueLabel,
-                  style: AppFonts.golosTextSemiBold(16, AppColors.black),
-                ),
-              ),
-              Row(
-                children: [
-                  const SvgViewer(assetPath: Constants.icCompanyPath),
-                  const SizedBox(width: 12),
-                  Flexible(
-                    child: Text(
-                      viewModel.clientName,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppFonts.golosTextRegular(14, AppColors.black),
-                    ),
-                  )
-                ],
-              ),
-              const SizedBox(height: 32),
-              Column(
+          child: AnimatedBuilder(
+            animation: viewModel,
+            builder: (_, __) {
+              return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    l10n.invoiceAmountDigitAmountInputHint,
-                    style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    initialValue: viewModel.invoiceAmount,
-                    keyboardType: TextInputType.number,
-                    onChanged: viewModel.updateInvoiceAmount,
-                    style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, CurrencyInputFormatter()],
-                    decoration: InputDecoration(
-                      hintText: l10n.invoiceAmountCurrencyInputHint,
-                      hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
-                        borderRadius: BorderRadius.circular(30.0),
-                      ),
-                      border: OutlineInputBorder(
-                        borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
-                        borderRadius: BorderRadius.circular(30.0),
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 32),
+                    child: Text(
+                      l10n.invoiceAmountWhatValueLabel,
+                      style: AppFonts.golosTextSemiBold(16, AppColors.black),
                     ),
                   ),
-                ],
-              ),
-              const Spacer(),
-              SafeArea(
-                child: AnimatedBuilder(
-                  animation: viewModel,
-                  builder: (_, __) {
-                    return RoundedButton(
+                  Row(
+                    children: [
+                      const SvgViewer(assetPath: Constants.icCompanyPath),
+                      const SizedBox(width: 12),
+                      Flexible(
+                        child: Text(
+                          viewModel.clientName,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppFonts.golosTextRegular(14, AppColors.black),
+                        ),
+                      )
+                    ],
+                  ),
+                  const SizedBox(height: 32),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        l10n.invoiceAmountDigitAmountInputHint,
+                        style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: viewModel.controller,
+                        keyboardType: TextInputType.number,
+                        onChanged: viewModel.updateInvoiceAmount,
+                        style:
+                            AppFonts.golosTextRegular(14, AppColors.darkGrey),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          CurrencyInputFormatter(),
+                        ],
+                        decoration: InputDecoration(
+                          hintText: l10n.invoiceAmountCurrencyInputHint,
+                          hintStyle: AppFonts.golosTextRegular(
+                              14, AppColors.lightGrey04),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: AppColors.lightGrey04.withOpacity(0.5)),
+                            borderRadius: BorderRadius.circular(30.0),
+                          ),
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: AppColors.blueHight.withOpacity(0.5)),
+                            borderRadius: BorderRadius.circular(30.0),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      if (viewModel.shouldShowTaxSimulation &&
+                          viewModel.taxSimulationResult != null)
+                        TaxSimulator(data: viewModel.taxSimulationResult!),
+                    ],
+                  ),
+                  const Spacer(),
+                  SafeArea(
+                    child: RoundedButton(
                       flat: true,
                       flatColor: AppColors.green,
-                      flatBorderColor: AppColors.green,
+                      flatBorderColor: viewModel.isButtonDisabled
+                          ? AppColors.transparent
+                          : AppColors.green,
                       disabled: viewModel.isButtonDisabled,
                       onPressed: viewModel.didTapNextStep,
                       label: l10n.invoiceAmountContinueInputTitle,
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(height: 20),
-            ],
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                ],
+              );
+            },
           ),
         ),
       ),
     );
   }
+}
+
+class TaxSimulator extends StatelessWidget {
+  final TaxSimulateResponse data;
+
+  const TaxSimulator({super.key, required this.data});
+
+  @override
+  Widget build(BuildContext context) {
+    final currencyFormatter = NumberFormat.simpleCurrency(
+        locale: 'pt_BR', decimalDigits: 2, name: '');
+    final value = currencyFormatter.format(data.value);
+    final netIncome = currencyFormatter.format(data.netIncome);
+    final totalTaxes = currencyFormatter.format(data.totalTaxes);
+    final now = DateTime.now();
+    final dueDate = DateTime(now.year, now.month, 20);
+    final formattedDueDate = DateFormat('dd/MM/yyyy').format(dueDate);
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(Tokens.spacing.s16),
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        border: Border.all(color: Tokens.colors.success.s500),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Simulação de tributos',
+            style: Tokens.typography.paragraph01Bold.copyWith(
+              foreground: Paint()
+                ..shader = LinearGradient(
+                  colors: [
+                    Tokens.colors.brand.s500,
+                    Tokens.colors.success.s500,
+                  ],
+                ).createShader(
+                  const Rect.fromLTWH(0, 0, 200, 0),
+                ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          _simulatorRow(
+              Icons.monetization_on_outlined, 'Total bruto', 'R\$ $value'),
+          _simulatorRow(
+              Icons.savings_outlined, 'Total líquido', 'R\$ $netIncome'),
+          _simulatorRow(
+              Icons.feed_outlined, 'Total de tributos', 'R\$ $totalTaxes'),
+          _simulatorRow(Icons.calendar_today_outlined,
+              'Vencimento dos tributos', formattedDueDate),
+          Text(
+            '*são informações estimadas e referem-se apenas a esta nota fiscal',
+            style: Tokens.typography.paragraph02Regular
+                .copyWith(color: Tokens.colors.neutral.s500),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+Widget _simulatorRow(IconData icon, String label, String value) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8.0),
+    child: Row(
+      children: [
+        Expanded(
+          child: Row(
+            children: [
+              Icon(icon, color: Tokens.colors.neutral.s400),
+              const SizedBox(width: 8),
+              Text(label,
+                  style: Tokens.typography.paragraph01Regular
+                      .copyWith(color: Tokens.colors.neutral.s500)),
+            ],
+          ),
+        ),
+        Text(value,
+            style: Tokens.typography.paragraph01Bold
+                .copyWith(color: Tokens.colors.neutral.s500)),
+      ],
+    ),
+  );
 }
