@@ -1,8 +1,11 @@
 buildscript {
     ext.kotlin_version = '1.8.20'
+    ext.minSdkVersion = '19'
+    ext.targetSdkVersion = '32'
     repositories {
         google()
-        jcenter()
+        mavenCentral()
+        maven { url 'https://sdks.zaig.com.br/' }
     }
 
     dependencies {
@@ -19,7 +22,7 @@ allprojects {
     repositories {
         maven { url 'https://sdks.zaig.com.br/' }
         google()
-        jcenter()
+        mavenCentral()
     }
 }
 
