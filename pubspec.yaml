@@ -106,6 +106,7 @@ flutter:
     - assets/images/
     - assets/images/png/
     - assets/images/svg/
+    - assets/animations/
   fonts:
     - family: CaveoIcons
       fonts:
