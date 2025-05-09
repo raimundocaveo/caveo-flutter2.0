@@ -5,6 +5,7 @@ import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/utils/constants.dart';
 import '../view_models/personal_identification_viewmodel.dart';
+import 'digital_driver_license_bottom_sheet.dart';
 import 'personal_document_scaffold_widget.dart';
 import 'personal_document_verification_widget.dart';
 
@@ -126,7 +127,13 @@ class _BottomNavigation extends StatelessWidget {
                         isLoading: viewModel.selectFileCommand.isRunning,
                         variant: ButtonVariant.secondary,
                         onPressed: () {
-                          viewModel.selectFileCommand.execute();
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            builder: (_) {
+                              return const DigitalDriverLicenseBottomSheet();
+                            },
+                          );
                         },
                         text: 'Selecionar arquivo',
                       ),

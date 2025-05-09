@@ -114,7 +114,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
     return LegalResumeEditScaffoldWidget(
       title: 'Confirme o endereço de sua empresa',
       description:
-          'O endereço da empresa informado abaixo deve corresponder ao do imóvel relacionado no IPTU anexado anteriormente.',
+          'O endereço da empresa deve ser igual ao do imóvel descrito no IPTU que você anexou.',
       body: Form(
         autovalidateMode: AutovalidateMode.onUserInteraction,
         key: _formKey,
