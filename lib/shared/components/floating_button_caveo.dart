@@ -80,11 +80,16 @@ class FloatingButtonCaveo extends StatelessWidget {
                     final hasCompanySet = await CheckFunctions.checkHasCompany(context);
                     const companyIsReady = 6;
 
-                    if (hasCompanySet || (cadastralStatus == companyIsReady ||
-                        businessProfile == BusinessProfile.accountingExchange)) {
-                          await Navigator.pushNamed(context, '/invoice_list');
-                          return;
-                        }
+                    if (!hasCompanySet) {
+                      await Navigator.pushReplacement(
+                          context, MaterialPageRoute(builder: (context) => const CompanyForm()));
+                      return;
+                    } else if (cadastralStatus == companyIsReady ||
+                    businessProfile == BusinessProfile.accountingExchange) {
+                      await Navigator.pushNamed(context, '/invoice_list');
+                      return;
+                    }
+
                     showDialog();
                     
                   },
