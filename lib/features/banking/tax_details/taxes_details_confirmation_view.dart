@@ -131,7 +131,8 @@ class _TaxDetailViewState extends State<TaxDetailView> {
                               ),
                               _renderBillcodeRow()
                                   .visibility(viewModel.isBillcodeVisible),
-                              _billDownload()
+                              _billDownload().visibility(viewModel.status !=
+                                  TaxStatus.paid),
                             ],
                           )
                         ],
