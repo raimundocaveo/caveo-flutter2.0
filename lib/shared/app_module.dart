@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../features/v2/onboarding/providers/onboarding_providers.dart';
+import '../features/v2/onboarding/view_models/help_button_viewmodel.dart';
 import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
 import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
 import '../support/utils/push_notification.dart';
 import 'caveo_app.dart';
 import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
+import 'services/address/address-service-impl.dart';
+import 'services/address/address-service.dart';
 import 'services/auth_service.dart';
 import 'services/cliente_service.dart';
 import 'services/empresa_service.dart';
 import 'services/ferramenta_service.dart';
 import 'services/servico_service.dart';
 import 'services/storage_service.dart';
+import 'services/v2/async_http_client.dart';
+import 'services/virtual-office-contract/virtual-office-contract-service-impl.dart';
+import 'services/virtual-office-contract/virtual-office-contract-service.dart';
 
 class AppModule extends StatelessWidget {
   const AppModule({super.key});
@@ -47,10 +54,21 @@ class AppModule extends StatelessWidget {
           final client = Provider.of<ApiClient>(context, listen: false);
           return FerramentaService(client: client);
         }),
+        Provider<VirtualOfficeContractService>(
+          create: (context) => VirtualOfficeContractServiceImpl(
+            client: AsyncHttpClient(),
+          ),
+        ),
+        Provider<AddressService>(
+          create: (context) => AddressServiceImpl(
+            client: AsyncHttpClient(type: null),
+          ),
+        ),
         Provider<TaxSimulatorViewModel>(
             create: (context) => TaxSimulatorViewModel()),
         Provider<ContactButtonViewModel>(
             create: (context) => ContactButtonViewModel()),
+        ...OnboardingProviders().execute(),
       ],
       child: const CaveoApp(),
     );

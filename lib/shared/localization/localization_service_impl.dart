@@ -1,0 +1,67 @@
+import 'package:result_dart/result_dart.dart';
+
+import '../../features/v2/onboarding/data/models/get_opening_cities_response.dart';
+import '../services/v2/async_http_client.dart';
+import 'localization_service.dart';
+
+class LocalizationServiceImpl implements LocalizationService {
+  final AsyncHttpClient httpClient;
+
+  LocalizationServiceImpl({
+    required this.httpClient,
+  });
+
+  @override
+  AsyncResult<List<LocalizationServiceCitiesOutput>> getCities({
+    String? name,
+  }) async {
+    final response = await httpClient.get(
+      '/address',
+      queryParameters: {
+        'name': name,
+      },
+    );
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar cidades'));
+    }
+
+    final data = response.getOrNull()?.data;
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar cidades'));
+    }
+
+    final citiesJson = data as List<dynamic>;
+
+    final result = GetOpeningCitiesResponse.success(
+        cities: citiesJson.map((city) => OpeningCity.fromJson(city)).toList());
+
+    final cities = result.cities
+        .map(
+          (city) => LocalizationServiceCitiesOutput(
+            id: city.id.toString(),
+            name: city.name,
+            propertyType: _getPropertyType(city),
+            uf: LocalizationServiceStateOutput(
+              id: city.state.id.toString(),
+              name: city.state.name,
+              isSupported: city.state.isSupported,
+            ),
+          ),
+        )
+        .toList();
+    return Success(cities);
+  }
+
+  PropertyType _getPropertyType(OpeningCity city) {
+    if (city.addressType == null) {
+      return PropertyType.coworking;
+    }
+
+    if (city.addressType == PropertyType.physicalAddress) {
+      return PropertyType.physicalAddress;
+    }
+
+    return PropertyType.coworking;
+  }
+}

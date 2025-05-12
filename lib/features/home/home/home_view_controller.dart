@@ -42,7 +42,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapTaxes;
   void Function()? onTapServices;
   void Function()? onTapInvoices;
-  void Function({ required List<Term> terms })? showTermsOfUse;
+  void Function({required List<Term> terms})? showTermsOfUse;
   void Function()? onTapMonthClosure;
   void Function()? onTapBankStatement;
   void Function()? onTapMonthlyReport;
@@ -57,7 +57,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onOverdueTaxesExpired;
   void Function(String description)? showErrorMessage;
   void Function()? onOverdueTaxesExpiring;
-  Future<void> Function(void Function()? onCompleted, void Function()? onFalse)? verifyIfUserHasSeenActiveAccount;
+  Future<void> Function(void Function()? onCompleted, void Function()? onFalse)?
+      verifyIfUserHasSeenActiveAccount;
   void Function()? onNavigateToBankingAccountOnboarding;
 
   void Function()? showStatusCompany;
@@ -85,7 +86,8 @@ class HomeViewController extends StatefulWidget {
   State<HomeViewController> createState() => _HomeViewControllerState();
 }
 
-class _HomeViewControllerState extends State<HomeViewController> with WidgetsBindingObserver, RouteAware {
+class _HomeViewControllerState extends State<HomeViewController>
+    with WidgetsBindingObserver, RouteAware {
   final l10n = Localize.instance.l10n;
 
   @override
@@ -110,7 +112,8 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
     if (state == AppLifecycleState.resumed) {
       // Reload content when the app comes back to the foreground
       widget.viewModel.loadContent();
-    } else if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+    } else if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused) {
       // Cancel polling when the app goes into the background
       widget.viewModel.cancelPolling();
     }
@@ -172,17 +175,21 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
     };
 
     widget.viewModel.onTapTransfers = () async {
-      await Navigator.pushNamed(context, BankingFactory.transferRequestAmountRoute);
+      await Navigator.pushNamed(
+          context, BankingFactory.transferRequestAmountRoute);
     };
 
     widget.viewModel.onTapBankAccountOpening = () {
       Navigator.pushNamed(context, BankingFactory.onboardingBankingRoute);
     };
 
-    widget.viewModel.verifyIfUserHasSeenActiveAccount = (void Function()? onCompleted, void Function()? onFalse) async {
+    widget.viewModel.verifyIfUserHasSeenActiveAccount =
+        (void Function()? onCompleted, void Function()? onFalse) async {
       final storage = context.read<StorageService>();
 
-      final verification = await storage.getSecureValue(key: Constants.activeBankingAccountStorage); // TODO: save this on database
+      final verification = await storage.getSecureValue(
+          key: Constants
+              .activeBankingAccountStorage); // TODO: save this on database
 
       if (verification == 'true' && verification != null) {
         onCompleted?.call();
@@ -214,7 +221,7 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
       );
     };
 
-    widget.viewModel.showTermsOfUse = ({ required List<Term> terms }) async {
+    widget.viewModel.showTermsOfUse = ({required List<Term> terms}) async {
       return await showModalBottomSheet(
         context: context,
         enableDrag: true,
@@ -231,24 +238,24 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
           child: Wrap(
             children: [
               PrivacyPolicyV2(
-                title: 'Termos de uso e\npolíticade privacidade',
-                iconPath: Constants.icTerms,
-                onComplete: () async {
-                  try {
-                    final authService = Provider.of<AuthService>(context, listen: false);
+                  title: 'Termos de uso e\npolíticade privacidade',
+                  iconPath: Constants.icTerms,
+                  onComplete: () async {
+                    try {
+                      final authService =
+                          Provider.of<AuthService>(context, listen: false);
 
-                    await authService.saveAcceptedTermsOfServiceBanking();
-                  } on DioException catch (e) {
-                    final message = e.response?.data['message'];
+                      await authService.saveAcceptedTermsOfServiceBanking();
+                    } on DioException catch (e) {
+                      final message = e.response?.data['message'];
 
-                    await Sentry.captureException(
-                      message,
-                      stackTrace: e.stackTrace,
-                    );
-                  }
-                },
-                terms: terms
-              ),
+                      await Sentry.captureException(
+                        message,
+                        stackTrace: e.stackTrace,
+                      );
+                    }
+                  },
+                  terms: terms),
             ],
           ),
         ),
@@ -256,12 +263,14 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
     };
 
     widget.viewModel.showDocumentCollector = (profile) {
-      Navigator.pushNamed(context, OnboardingFactory.documentSendRoute,
+      Navigator.pushNamedAndRemoveUntil(
+          context, '/onboarding', (route) => false,
           arguments: profile);
     };
 
     widget.viewModel.showStatusCompany = () {
-      Navigator.pushNamed(context, RegistrationStepsViewController.route)
+      Navigator.pushReplacementNamed(
+              context, RegistrationStepsViewController.route)
           .then((_) {
         widget.viewModel.verifyNextNps();
       });
@@ -351,13 +360,12 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
 
     widget.viewModel.showErrorMessage = (String description) {
       showDefaultBottomSheet(
-        title: 'Erro',
-        iconPath: Constants.icRedClosePath,
-        message: description,
-        cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
-        height: 370
-      );
+          title: 'Erro',
+          iconPath: Constants.icRedClosePath,
+          message: description,
+          cancelButtonLabel: 'Fechar',
+          onTapCancelButton: Navigator.of(context).pop,
+          height: 370);
     };
 
     widget.viewModel.onTapNotifications = () {
@@ -401,11 +409,12 @@ class _HomeViewControllerState extends State<HomeViewController> with WidgetsBin
     try {
       await Provider.of<PushNotification>(context, listen: false).init();
 
-      if(!mounted) {
+      if (!mounted) {
         return;
       }
 
-      await Provider.of<PushNotification>(context, listen: false).saveToken(context);
+      await Provider.of<PushNotification>(context, listen: false)
+          .saveToken(context);
     } on DioException catch (error, stackTrace) {
       final request = error.requestOptions;
       final response = error.response;

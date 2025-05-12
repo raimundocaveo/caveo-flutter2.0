@@ -23,12 +23,14 @@ extension StateBottomSheetExtension on State {
       Color? confirmButtonColor,
     String? cancelButtonLabel,
     bool hasDeleteButton = false,
+    bool isDismissible = true,
     required String title,
     void Function()? onTapConfirmButton,
     void Function()? onTapCancelButton,
     void Function()? onComplete
   }) {
     showModalBottomSheet(
+      isDismissible: isDismissible,
       context: context,
       enableDrag: false,
       isScrollControlled: true,

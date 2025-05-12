@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
 class Tokens {
-  // colors
   static const colors = BaseColors();
 
-  // spacing
-  static const spacing = Spacing();
+  static const spacing = BaseSpacing();
 
-  // typography
+  static const borderRadius = BaseBorderRadius();
+
   static const typography = BaseTypography();
 }
 
@@ -106,8 +105,16 @@ class ColorScale {
   });
 }
 
-class Spacing {
-  const Spacing();
+class BaseBorderRadius {
+  const BaseBorderRadius();
+
+  final r4 = 4.0;
+  final r8 = 8.0;
+  final r16 = 16.0;
+}
+
+class BaseSpacing {
+  const BaseSpacing();
 
   final s4 = 4.0;
   final s8 = 8.0;
@@ -164,10 +171,24 @@ class BaseTypography {
     letterSpacing: 0,
   );
 
+  final heading02Regular = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w400,
+    fontSize: 16,
+    letterSpacing: 0,
+  );
+
   final heading01Medium = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w500,
     fontSize: 20,
+    letterSpacing: 0,
+  );
+
+  final heading02Medium = const TextStyle(
+    fontFamily: 'Golos Text',
+    fontWeight: FontWeight.w500,
+    fontSize: 16,
     letterSpacing: 0,
   );
 
@@ -240,7 +261,7 @@ class BaseTypography {
   final paragraph02Medium = const TextStyle(
     fontFamily: 'Golos Text',
     fontWeight: FontWeight.w500,
-    fontSize: 10,
+    fontSize: 12,
     letterSpacing: 0,
   );
 
