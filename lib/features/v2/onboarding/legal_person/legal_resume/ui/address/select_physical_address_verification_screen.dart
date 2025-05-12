@@ -414,6 +414,8 @@ class _SelectPhysicalAddressScreenVerificationState
               const SizedBox(height: 16),
               InkWell(
                 onTap: () {
+                  viewModel.updateEnterpriseAddressType(
+                      EnterpriseAddressType.virtualCaveo);
                   Navigator.popUntil(
                     context,
                     ModalRoute.withName(

@@ -11,8 +11,7 @@ class PhysicalAddressValidator extends LucidValidator<EnterpriseAddress> {
 
     ruleFor((address) => address.street, key: 'street')
         .notEmpty(message: 'Campo obrigatório')
-        .minLength(1, message: 'Campo obrigatório')
-        .minLength(3, message: 'O endereço deve conter no mínimo 3 caracteres');
+        .minLength(1, message: 'Campo obrigatório');
 
     ruleFor((address) => address.number, key: 'number')
         .notEmpty(message: 'Campo obrigatório')
@@ -20,17 +19,14 @@ class PhysicalAddressValidator extends LucidValidator<EnterpriseAddress> {
 
     ruleFor((address) => address.neighborhood, key: 'neighborhood')
         .notEmpty(message: 'Campo obrigatório')
-        .minLength(1, message: 'Campo obrigatório')
-        .minLength(3, message: 'O bairro deve conter no mínimo 3 caracteres');
+        .minLength(1, message: 'Campo obrigatório');
 
     ruleFor((address) => address.city, key: 'city')
         .notEmpty(message: 'Campo obrigatório')
-        .minLength(1, message: 'Campo obrigatório')
-        .minLength(3, message: 'A cidade deve conter no mínimo 3 caracteres');
+        .minLength(1, message: 'Campo obrigatório');
 
     ruleFor((address) => address.state, key: 'state')
         .notEmpty(message: 'Campo obrigatório')
-        .minLength(1, message: 'Campo obrigatório')
-        .minLength(2, message: 'O estado deve conter no mínimo 2 caracteres');
+        .minLength(1, message: 'Campo obrigatório');
   }
 }

@@ -219,15 +219,6 @@ class VirtualAddressOption extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            InkWell(
-              onTap: () {},
-              child: Text(
-                'Ver condições da assinatura',
-                style: Tokens.typography.paragraph02Medium.copyWith(
-                  color: Tokens.colors.brand.s500,
-                ),
-              ),
-            ),
             const SizedBox(height: 18),
             _buildBenefitItem('Não tenha seu endereço pessoal exposto'),
             _buildBenefitItem('Garantia de aprovação pela prefeitura'),

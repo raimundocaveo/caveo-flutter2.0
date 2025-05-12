@@ -77,7 +77,7 @@ class _TradingNameScreenState extends State<TradingNameScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'A Razão Social será:',
+                    'O nome empresarial será:',
                     style: Tokens.typography.paragraph01Medium.copyWith(
                       color: Tokens.colors.brand.s800,
                     ),
