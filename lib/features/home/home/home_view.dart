@@ -184,7 +184,7 @@ class HomeView extends StatelessWidget {
                                   ),
                                   const SizedBox(width: 8),
                                   MenuOutlinedButton(
-                                    label: 'Simulador tributos',
+                                    label: 'Simulador de tributos',
                                     onTap: () => Navigator.of(context).push(
                                       MaterialPageRoute(
                                           builder: (_) =>
