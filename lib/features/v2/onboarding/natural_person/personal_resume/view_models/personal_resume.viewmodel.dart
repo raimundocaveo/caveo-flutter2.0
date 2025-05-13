@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../../../support/extensions/general_extensions.dart';
 import '../../../data/models/onboarding_enums.dart';
 import '../../../data/models/save_answers_request.dart';
 import '../../../data/repositories/onboarding_repository.dart';
@@ -117,6 +118,19 @@ class PersonalResumeViewModel extends ChangeNotifier {
       updateMarriedStatus(null);
     }
 
+    final isMarriedAndMarriedStatusNull = maritalStatus ==
+            MaritalStatus.married &&
+        personalResumeModel.personalResumeModelComplementaryData.marriedStatus
+            .isNull();
+
+    if (isMarriedAndMarriedStatusNull) {
+      personalResumeModel = personalResumeModel.copyWith(
+        personalResumeModelComplementaryData:
+            personalResumeModel.personalResumeModelComplementaryData.copyWith(
+                marriedStatus: MarriedStatusType.partialCommunityOfProperty),
+      );
+    }
+
     notifyListeners();
   }
 
@@ -175,9 +189,8 @@ class PersonalResumeViewModel extends ChangeNotifier {
       personalResumeModel.personalResumeModelComplementaryData.maritalStatus ??
       MaritalStatus.single;
 
-  MarriedStatusType get marriedStatus =>
-      personalResumeModel.personalResumeModelComplementaryData.marriedStatus ??
-      MarriedStatusType.partialCommunityOfProperty;
+  MarriedStatusType? get marriedStatus =>
+      personalResumeModel.personalResumeModelComplementaryData.marriedStatus;
 
   String? get motherName =>
       personalResumeModel.personalResumeModelComplementaryData.montherName;

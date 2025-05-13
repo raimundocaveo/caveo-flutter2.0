@@ -52,6 +52,8 @@ class _EditComplementaryMaritalStatusScreenState
       ),
       footer: ButtonWidget(
         text: 'Confirmar',
+        isDisabled: viewModel.maritalStatus == MaritalStatus.married &&
+            viewModel.marriedStatus == null,
         onPressed: () {
           Navigator.of(context).pop();
         },
