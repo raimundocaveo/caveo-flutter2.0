@@ -5,9 +5,7 @@ import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
-import '../../connection/di/connection_factory.dart';
 import '../../home/home_factory.dart';
-import '../../onboarding/onboarding_factory.dart';
 import '../../session/session_factory.dart';
 import 'splash_view.dart';
 
@@ -47,30 +45,33 @@ class _SplashViewControllerState extends State<SplashViewController> {
   void _bind() {
     widget.viewModel.goToConnectionState = () async {
       if (!mounted) return;
-
-      await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
     };
 
-    widget.viewModel.onHasSession = () async { 
-      final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
+    widget.viewModel.onHasSession = () async {
+      final bankAccountStatus =
+          await GetBankAccountStatusUseCase(routes: BankingRoutes())
+              .getBankAccountStatus();
 
       final remoteConfig = RemoteConfigProvider.instance;
 
-      final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
+      final isFeatureEnabled = remoteConfig
+          .getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
 
-      if(!mounted) return;
+      if (!mounted) return;
 
-      final isPendingVerification = bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition || bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
+      final isPendingVerification =
+          bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition ||
+              bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
 
       if (!isPendingVerification || !isFeatureEnabled) {
         await Navigator.pushReplacementNamed(context, HomeFactory.route);
         return;
       }
 
+      if (!mounted) return;
 
-      if(!mounted) return;
-
-      await Navigator.pushReplacementNamed(context, BankingFactory.onboardingBankingRoute);
+      await Navigator.pushReplacementNamed(
+          context, BankingFactory.onboardingBankingRoute);
     };
 
     widget.viewModel.onHasNotSession = () async {
@@ -85,8 +86,8 @@ class _SplashViewControllerState extends State<SplashViewController> {
       if (!mounted) {
         return;
       }
-      
-      await Navigator.pushReplacementNamed(context, OnboardingFactory.onboardingRoute);
+
+      await Navigator.pushReplacementNamed(context, '/onboarding');
     };
   }
 }

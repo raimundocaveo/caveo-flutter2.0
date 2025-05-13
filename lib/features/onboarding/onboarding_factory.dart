@@ -25,7 +25,7 @@ import 'use_cases/save_form_use_case.dart';
 import 'use_cases/sign_document_use_case.dart';
 
 class OnboardingFactory {
-  static const String onboardingRoute = '/onboarding';
+  static const String onboardingRoute = '/onboarding/apresentation';
   static const String documentSendRoute = '/document_send';
   static const String finishedRoute = '/finished';
   static const String formRoute = '/onboarding_form';

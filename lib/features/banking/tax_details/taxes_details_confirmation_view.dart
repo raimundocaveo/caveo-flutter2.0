@@ -1,10 +1,13 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../models/tax.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
@@ -19,6 +22,8 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   bool get isBillcodeVisible;
   bool get isPaymentDateAvailable;
   bool get userHasActiveBankingAccount;
+  bool get isUpdatingTaxStatus;
+  bool get isUpdateVisible;
 
   String get amount;
   String get issuer;
@@ -39,6 +44,7 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
       required String paymentKey,
       required String accountId,
       required String billCode});
+  Future<bool> updateTaxStatus();
 }
 
 class TaxDetailView extends StatefulWidget {
@@ -72,7 +78,7 @@ class _TaxDetailViewState extends State<TaxDetailView> {
     return ChangeNotifierProvider.value(
       value: widget.viewModel,
       child: DefaultNewScaffold(
-        title: 'Detalhes Do Impostos',
+        title: 'Detalhes do imposto',
         body: RefreshIndicator(
           onRefresh: () => widget.viewModel.loadData(),
           child: LayoutBuilder(
@@ -91,6 +97,10 @@ class _TaxDetailViewState extends State<TaxDetailView> {
                             padding:
                                 const EdgeInsets.only(bottom: 80.0, top: 22.0),
                             children: [
+                              const SelectableInputTile(
+                                label: 'Marcar como pago',
+                                isSelected: false,
+                              ).visibility(viewModel.isUpdateVisible),
                               _renderRow(
                                   title: 'Valor',
                                   value: viewModel.amount,
@@ -114,17 +124,17 @@ class _TaxDetailViewState extends State<TaxDetailView> {
                                       value: viewModel.paymentDate,
                                       icon: Constants.icCalendarPath)
                                   .visibility(viewModel.isPaymentDateAvailable),
+                              Padding(
+                                padding:
+                                    const EdgeInsets.fromLTRB(24, 24, 24, 8),
+                                child: _renderAction(),
+                              ),
                               _renderBillcodeRow()
                                   .visibility(viewModel.isBillcodeVisible),
-                              _billDownload()
+                              _billDownload().visibility(viewModel.status !=
+                                  TaxStatus.paid),
                             ],
-                          ),
-                          Positioned(
-                            bottom: 32.0,
-                            left: 16.0,
-                            right: 16.0,
-                            child: _renderAction(),
-                          ),
+                          )
                         ],
                       );
                     },
@@ -315,5 +325,237 @@ class _TaxDetailViewState extends State<TaxDetailView> {
       default:
         return const SizedBox();
     }
+  }
+}
+
+class SelectableInputTile extends StatefulWidget {
+  final String label;
+  final bool isSelected;
+
+  const SelectableInputTile({
+    super.key,
+    required this.label,
+    required this.isSelected,
+  });
+
+  @override
+  State<SelectableInputTile> createState() => _SelectableInputTileState();
+}
+
+class _SelectableInputTileState extends State<SelectableInputTile>
+    with TickerProviderStateMixin {
+  bool showFinalImage = false;
+  bool isAnimating = false;
+  bool hasConfirmed = false;
+
+  late final AnimationController _lottieController;
+
+  @override
+  void initState() {
+    super.initState();
+    _lottieController = AnimationController(vsync: this);
+  }
+
+  Future<void> _handleTap() async {
+    final confirmed = await BottomSheetHelper.showSimpleBottomSheet(
+        context: context,
+        viewModel:
+            Provider.of<TaxDetailViewModelProtocol>(context, listen: false));
+
+    if (!mounted || !confirmed) return;
+
+    await Future.delayed(const Duration(milliseconds: 300));
+
+    if (!mounted) return;
+
+    setState(() {
+      isAnimating = true;
+      hasConfirmed = true;
+    });
+  }
+
+  @override
+  void dispose() {
+    _lottieController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    Widget trailing;
+
+    const checkSize = 36.0;
+
+    if (isAnimating) {
+      trailing = SizedBox(
+        height: checkSize,
+        width: checkSize,
+        child: Lottie.asset(
+          'assets/animations/check.json',
+          controller: _lottieController,
+          onLoaded: (composition) {
+            _lottieController.duration = composition.duration;
+            _lottieController.forward().whenComplete(() {
+              if (mounted) {
+                setState(() {
+                  isAnimating = false;
+                  _lottieController.stop();
+                });
+              }
+            });
+          },
+        ),
+      );
+    } else if (hasConfirmed) {
+      trailing = SizedBox(
+        height: checkSize,
+        width: checkSize,
+        child: Lottie.asset(
+          'assets/animations/check.json',
+          controller: _lottieController,
+          repeat: false,
+        ),
+      );
+    } else {
+      trailing = SizedBox(
+        width: checkSize,
+        height: checkSize,
+        child: Center(
+          child: Container(
+            width: checkSize * 0.7,
+            height: checkSize * 0.7,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Tokens.colors.neutral.s500),
+              color:
+                  widget.isSelected
+                  ? Tokens.colors.neutral.s500
+                  : Colors.transparent,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: EdgeInsets.symmetric(
+          horizontal: Tokens.spacing.s16, vertical: Tokens.spacing.s32),
+      child: InkWell(
+        onTap: _handleTap,
+        child: Container(
+          padding: EdgeInsets.symmetric(
+              horizontal: Tokens.spacing.s16, vertical: Tokens.spacing.s12),
+          decoration: BoxDecoration(
+            border: Border.all(
+                color: hasConfirmed
+                    ? Tokens.colors.success.s500
+                    : Tokens.colors.neutral.s500,
+                width: 1),
+            borderRadius: BorderRadius.circular(16),
+            color: Colors.transparent,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  hasConfirmed ? 'Imposto pago' : widget.label,
+                  style: Tokens.typography.paragraph01Regular
+                      .copyWith(color: Tokens.colors.neutral.s600),
+                ),
+              ),
+              trailing,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class BottomSheetHelper {
+  static Future<bool> showSimpleBottomSheet({
+    required BuildContext context,
+    required TaxDetailViewModelProtocol viewModel,
+  }) async {
+    return await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (_) {
+        return ChangeNotifierProvider<TaxDetailViewModelProtocol>.value(
+          value: viewModel,
+          child: const _ConfirmPaymentBottomSheetContent(),
+        );
+      },
+    ).then((value) => value ?? false);
+  }
+}
+
+class _ConfirmPaymentBottomSheetContent extends StatefulWidget {
+  const _ConfirmPaymentBottomSheetContent();
+
+  @override
+  State<_ConfirmPaymentBottomSheetContent> createState() =>
+      _ConfirmPaymentBottomSheetContentState();
+}
+
+class _ConfirmPaymentBottomSheetContentState
+    extends State<_ConfirmPaymentBottomSheetContent> {
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<TaxDetailViewModelProtocol>();
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 40),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.topRight,
+            child: IconButton(
+              icon: const Icon(Icons.close, size: 20),
+              onPressed: () => Navigator.of(context).pop(false),
+            ),
+          ),
+          const Text(
+            'Você confirma já ter realizado o pagamento desse imposto?',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Marque o imposto como pago somente após ter feito o pagamento, evitando conflitos no controle de seus tributos quitados.',
+            style: TextStyle(fontSize: 16, color: Color(0xFF6B7280)),
+          ),
+          const SizedBox(height: 16),
+          RoundedButton(
+            label: 'Sim, confirmar pagamento',
+            loading: viewModel.isUpdatingTaxStatus,
+            disabled: viewModel.isUpdatingTaxStatus,
+            onPressed: () async {
+              final wasSuccessful = await viewModel.updateTaxStatus();
+
+              if (wasSuccessful) {
+                Navigator.of(context).pop(true);
+              } else {
+                Navigator.of(context).pop(false);
+                showDefaultBottomSheet(
+                  title: 'Erro ao marcar como pago',
+                  iconPath: Constants.icRedClosePath,
+                  message:
+                      'Ocorreu um erro ao marcar tributo como pago. Por favor, tente novamente.',
+                  cancelButtonLabel: 'Fechar',
+                  onTapCancelButton: Navigator.of(context).pop,
+                  height: 350,
+                );
+              }
+            },
+          ),
+        ],
+      ),
+    );
   }
 }

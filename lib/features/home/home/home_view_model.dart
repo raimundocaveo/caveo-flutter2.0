@@ -38,7 +38,8 @@ import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'home_view_controller.dart';
 
-class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegate {
+class HomeViewModel extends HomeProtocol
+    implements BillingChartViewModelDelegate {
   int _currentChart = 0;
   late int _currentSectionBillingChart;
   List<bool> _isSelectedCharts = [true, false];
@@ -163,7 +164,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   bool get userHasActiveBankingAccount => _userHasActiveBankingAccount;
 
   Timer? _pollingTimerAccountStatus;
-  final int _poolingIntervalForAccountStatus = 60; // #TODO: Get it from a websocket
+  final int _poolingIntervalForAccountStatus =
+      60; // #TODO: Get it from a websocket
 
   Timer? _pollingTimerChartData;
   final int _poolingIntervalForChartData = 60; // #TODO: Get it from a websocket
@@ -195,7 +197,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       await getNotificationsCount();
     } on DioException catch (e) {
       debugPrint('Error: $e');
-      final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
+      final message = e.response?.data['message'] as String? ??
+          'Erro ao carregar o status da conta';
       debugPrint('Error: $e');
       showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
       await Sentry.captureException(message);
@@ -217,7 +220,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
 
       await getNotificationsCount();
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar o status da conta';
+      final message = e.response?.data?['message'] as String? ??
+          'Erro ao carregar o status da conta';
       debugPrint('Error while loading content: $message');
       await Sentry.captureException(message, stackTrace: stackTrace);
     } finally {
@@ -226,7 +230,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   Future<void> startPollingForAccountStatus() async {
-    _pollingTimerAccountStatus = Timer.periodic(Duration(seconds: _poolingIntervalForAccountStatus), (timer) async {
+    _pollingTimerAccountStatus = Timer.periodic(
+        Duration(seconds: _poolingIntervalForAccountStatus), (timer) async {
       await verifyIfUserHasBankingAccount();
 
       notifyListeners();
@@ -238,7 +243,8 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   Future<void> startPollingForChartData() async {
-    _pollingTimerChartData = Timer.periodic(Duration(seconds: _poolingIntervalForChartData), (timer) async {
+    _pollingTimerChartData = Timer.periodic(
+        Duration(seconds: _poolingIntervalForChartData), (timer) async {
       await loadChartData();
       notifyListeners();
     });
@@ -327,10 +333,12 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   Future<void> _onSuccessGetProfile() async {
+    if (_verifyDocuments()) return;
+    if (_verifyScheduling()) return;
+    if (_verifyStatusCompany()) return;
     if (await _verifyTermsOfUse()) return;
     if (_verifySubscription()) return;
-    if (_verifyDocuments()) return;
-    if (_verifyStatusCompany()) return;
+
     if (_verifyScheduling()) return;
     if (verifyNextNps()) return;
 
@@ -416,18 +424,15 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void didTapTransfers() {
     _verifyHasCompany(
       () async {
-        if(!userHasActiveBankingAccount) {
+        if (!userHasActiveBankingAccount) {
           return navigateToBankAccountOpening();
         }
 
-        await verifyIfUserHasSeenActiveAccount?.call(
-          () async {
-            onTapTransfers?.call();
-          }, 
-          () {
-            navigateToBankingAccountOnboarding();
-          }
-        );
+        await verifyIfUserHasSeenActiveAccount?.call(() async {
+          onTapTransfers?.call();
+        }, () {
+          navigateToBankingAccountOnboarding();
+        });
       },
     );
   }
@@ -468,7 +473,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     final npsArguments = NpsArguments(nps: nps, userId: userId);
 
     showNps?.call(npsArguments);
-    
+
     return true;
   }
 
@@ -498,9 +503,10 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   }
 
   Future<bool> _verifyTermsOfUse() async {
-    final termsResponse = await GetUnsignedTermsUseCase(routes: BankingRoutes()).execute();
+    final termsResponse =
+        await GetUnsignedTermsUseCase(routes: BankingRoutes()).execute();
 
-    if(termsResponse.isEmpty) {
+    if (termsResponse.isEmpty) {
       return false;
     }
 
@@ -572,7 +578,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     notifyListeners();
   }
 
-  bool _verifySubscription() {  
+  bool _verifySubscription() {
     final hasSubscription = _profile?.hasSubscription ?? false;
 
     if (!hasSubscription) return false;
@@ -619,18 +625,15 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
   void didTapStatements() {
     _verifyHasCompany(
       () async {
-        if(!userHasActiveBankingAccount) {
+        if (!userHasActiveBankingAccount) {
           return navigateToBankAccountOpening();
         }
 
-        await verifyIfUserHasSeenActiveAccount?.call(
-          () {
-            onTapStatements?.call();
-          }, 
-          () {
-            navigateToBankingAccountOnboarding();
-          }
-        );
+        await verifyIfUserHasSeenActiveAccount?.call(() {
+          onTapStatements?.call();
+        }, () {
+          navigateToBankingAccountOnboarding();
+        });
       },
     );
   }
@@ -644,22 +647,25 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
-  } 
+  }
 
   Future<void> getMontlyInvoicesData() async {
     final date = DateTime.now();
-      
+
     barChartUseCase.execute(
       starDate: DateTime(date.year).yyyyMMdd(),
       endDate: date.yyyyMMdd(),
       success: (listTotalBilling) {
         _barChartData = listTotalBilling.map(
           (amount) {
-            return BarChartBilling(day: 1, duty: 0, billing: amount.amount, month: amount.month);
-        }, 
+            return BarChartBilling(
+                day: 1, duty: 0, billing: amount.amount, month: amount.month);
+          },
         ).toList();
 
-        _totalBarChart = listTotalBilling.map((e) => e.amount).reduce((value, element) => value + element);
+        _totalBarChart = listTotalBilling
+            .map((e) => e.amount)
+            .reduce((value, element) => value + element);
 
         _barChartData?.sort((a, b) => a.month.compareTo(b.month));
       },
@@ -671,7 +677,7 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
     try {
       final invoices = await getMontlyInvoicesDatayUseCase.execute();
 
-      if(invoices.faturado.isEmpty) {
+      if (invoices.faturado.isEmpty) {
         return;
       }
 
@@ -680,27 +686,32 @@ class HomeViewModel extends HomeProtocol implements BillingChartViewModelDelegat
       final thisYear = DateTime.now().year;
 
       final montlyTotal = invoices.faturado
-      .where((element) => element.mes == thisMonth && element.ano == thisYear)
-      .map((e) => e.valor)
-      .fold(0.0, (value, element) => value + element);
+          .where(
+              (element) => element.mes == thisMonth && element.ano == thisYear)
+          .map((e) => e.valor)
+          .fold(0.0, (value, element) => value + element);
 
       _totalIssuedInvoices = montlyTotal;
     } on DioException catch (e) {
       final errorMessage = e.response?.data?['message'];
-      await Sentry.captureException(errorMessage ?? 'Error getting monthly invoices data');
+      await Sentry.captureException(
+          errorMessage ?? 'Error getting monthly invoices data');
     }
   }
 
   Future<void> verifyIfUserHasBankingAccount() async {
     try {
-      final bankAccountStatus = await getBankAccountStatusUseCase.getBankAccountStatus();
-      
-      if(bankAccountStatus == BankAccountStatusEnum.notFound || bankAccountStatus == BankAccountStatusEnum.pendingDocuments) {
+      final bankAccountStatus =
+          await getBankAccountStatusUseCase.getBankAccountStatus();
+
+      if (bankAccountStatus == BankAccountStatusEnum.notFound ||
+          bankAccountStatus == BankAccountStatusEnum.pendingDocuments) {
         return;
       }
 
       _userHasBankingAccount = true;
-      _userHasActiveBankingAccount = bankAccountStatus == BankAccountStatusEnum.active;  
+      _userHasActiveBankingAccount =
+          bankAccountStatus == BankAccountStatusEnum.active;
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {

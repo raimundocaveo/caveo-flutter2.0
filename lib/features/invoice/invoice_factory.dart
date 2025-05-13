@@ -7,12 +7,14 @@ import '../../api/routes/invoices_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../api/routes/query_tools_routes.dart';
 import '../../api/routes/services_routes.dart';
+import '../../api/routes/taxes_routes.dart';
 import '../../models/date_range.dart';
 import '../../models/editable_form_arguments.dart';
 import '../../models/invoice.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
+import '../banking/use_cases/tax_simulator_use_case.dart';
 import '../client_flow/use_cases/update_client_use_case.dart';
 import '../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../menu/use_cases/stop_billing_use_case.dart';
@@ -113,6 +115,7 @@ class InvoiceFactory {
       invoice: arguments.value,
       isEditable: arguments.isEditable,
       updateClientUseCase: updateClientUseCase,
+      taxSimulatorUseCase: TaxSimulatorUseCase(routes: TaxesRoutes()),
     );
 
     return InvoiceAmountViewController(

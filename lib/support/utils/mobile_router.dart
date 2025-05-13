@@ -37,6 +37,17 @@ import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
+import '../../features/v2/onboarding/legal_person/legal_resume/ui/address/select_opening_city/select_address_screen.dart';
+import '../../features/v2/onboarding/legal_person/legal_resume/ui/address/select_physical_address_verification_screen.dart';
+import '../../features/v2/onboarding/legal_person/legal_resume/ui/legal_resume_screen.dart';
+import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_screen.dart';
+import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_validation_error.dart';
+import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_error_screen.dart';
+import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_success_screen.dart';
+import '../../features/v2/onboarding/natural_person/personal_identification/ui/personal_document_validating_screen.dart';
+import '../../features/v2/onboarding/natural_person/personal_resume/ui/personal_resume_screen.dart';
+import '../../features/v2/onboarding/natural_person/personal_identification/ui/personal_identification_screen.dart';
+import '../../features/v2/onboarding/ui/onboarding_screen.dart';
 import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
@@ -373,7 +384,8 @@ class MobileRouter {
       return BankingFactory.taxDetail(taxId);
     },
     BankingFactory.transferRequestKeyRoute: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
 
       final total = args['amount'] as num;
       final pixKey = args['pixKey'] as String?;
@@ -381,9 +393,11 @@ class MobileRouter {
 
       return BankingFactory.transferRequestKey(total, pixKey, documentNumber);
     },
-    BankingFactory.transferRequestAmountRoute: (_) => BankingFactory.transferRequestAmount(),
+    BankingFactory.transferRequestAmountRoute: (_) =>
+        BankingFactory.transferRequestAmount(),
     BankingFactory.transferRequestConfirmationRoute: (context) {
-      final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+      final args =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
 
       final amount = args['amount'] as double;
       final documentNumber = args['documentNumber'] as String;
@@ -401,22 +415,45 @@ class MobileRouter {
     BankingFactory.pixKeyRegistrationRoute: (context) {
       final args =
           ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
-          
+
       final total = args['total'] as num;
       final pixKey = args['pixKey'] as String;
       final documentNumber = args['documentNumber'] as String;
 
       return BankingFactory.pixKeyRegistration(total, pixKey, documentNumber);
     },
-    NotificationsFactory.notificationsListRoute: (_) => NotificationsFactory.notificationsList(),
+    NotificationsFactory.notificationsListRoute: (_) =>
+        NotificationsFactory.notificationsList(),
     NotificationsFactory.notificationDetailsRoute: (context) {
-      final notificationId = ModalRoute.of(context)?.settings.arguments as String;
+      final notificationId =
+          ModalRoute.of(context)?.settings.arguments as String;
 
       return NotificationsFactory.notificationDetails(notificationId);
     },
-    BankingFactory.onboardingBankingRoute: (_) => BankingFactory.onboardingBanking(),
+    BankingFactory.onboardingBankingRoute: (_) =>
+        BankingFactory.onboardingBanking(),
     BankingFactory.accountDetailsRoute: (_) => BankingFactory.accountDetails(),
     BankingFactory.pixClaimRoute: (_) => BankingFactory.pixClaim(),
+
+    '/onboarding': (_) => const OnboardingScreen(),
+    '/onboarding/personal_document': (_) =>
+        const PersonalIdentificationScreen(),
+    '/onboarding/personal_document/validating': (_) =>
+        const PersonalDocumentValidatingScreen(),
+    '/onboarding/personal_document/validating/error': (_) =>
+        const DocumentValidatedErrorScreen(),
+    '/onboarding/personal_document/validating/success': (_) =>
+        const DocumentValidatedSuccessScreen(),
+    '/onboarding/personal_document/face_recognition': (_) =>
+        const FaceRecognitionScreen(),
+    '/onboarding/personal_document/face_recognition/error': (_) =>
+        const FaceRecognitionValidationError(),
+    '/onboarding/personal_document/resume': (_) => const PersonResumeScreen(),
+    '/onboarding/legal_person/legal_resume': (_) => const LegalResumeScreen(),
+    '/onboarding/legal_person/legal_resume/edit_enterprise_address': (_) =>
+        const SelectOpeningCityScreen(),
+    '/onboarding/legal_person/legal_resume/edit_enterprise_address/verification':
+        (_) => const SelectPhysicalAddressScreenVerification(),
   };
 
   static void redirectToAuthentication() {

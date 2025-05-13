@@ -18,7 +18,7 @@ const API_KEY_FACE_RECON_PRODUCTION = 'b59dba62-7cc1-4275-9352-37846dd0b129';
 
 const API_KEY_DEVICE_SCAN_STAGING = '46e0cdba-1b34-4821-966a-0b022a24cabb';
 
-const API_KEY_DEVICE_SCAN_PRODUCTION = '3fc70265-bf4f-43b8-86c8-1bf1f5baec5e';
+const API_KEY_DEVICE_SCAN_PRODUCTION = 'b59dba62-7cc1-4275-9352-37846dd0b129';
 
 const BASE_API_COMMUNICATION_SERVICE_STAGING = 'https://api.dev.caveo.com.br/communication-service';
 
@@ -28,6 +28,14 @@ const BASE_API_PAINEL_ADMIN_API_STAGING = 'https://api.dev.caveo.com.br/painel-a
 
 const BASE_API_PAINEL_ADMIN_API_PRODUCTION = 'https://api.caveo.com.br/painel-admin-api/api';
 
+const BASE_API_ACCOUNTING_STAGING = 'https://api.caveo.com.br/caveo-accounting';
+
+const BASE_API_ACCOUNTING_PRODUCTION = 'https://api.caveo.com.br/caveo-accounting';
+
 const API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_STAGING = '23feb744-9cfb-4901-99d6-08d7caf88ec2';
 
 const API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_PRODUCTION = 'b3f6d6a4-46ff-4a06-98d3-0c7d262e1f07';
+
+const API_KEY_OCR_STAGING = '49a000e6-0385-4d26-bfef-3ead996b1f6c';
+
+const API_KEY_OCR_PRODUCTION = '0b8582b8-3dcc-449f-be42-c4c49bc46b1c';

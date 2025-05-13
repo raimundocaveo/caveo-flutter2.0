@@ -1,6 +1,10 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+
 import '../../../models/invoice.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
+import '../../banking/use_cases/tax_simulator_use_case.dart';
 import '../../client_flow/use_cases/update_client_use_case.dart';
 import 'invoice_amount_view_controller.dart';
 
@@ -10,8 +14,54 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   final Invoice invoice;
   final bool isEditable;
   final UpdateClientUseCaseProtocol updateClientUseCase;
+  final TaxSimulatorUseCaseProtocol taxSimulatorUseCase;
+  @override
+  TaxSimulateResponse? taxSimulationResult;
+  bool _shouldShowTaxSimulation = false;
+  @override
+  bool get shouldShowTaxSimulation => _shouldShowTaxSimulation;
+  @override
+  final TextEditingController controller = TextEditingController();
+  Timer? _debounce;
 
-  InvoiceAmountViewModel({required this.invoice, required this.isEditable, required this.updateClientUseCase});
+  InvoiceAmountViewModel({
+    required this.invoice,
+    required this.isEditable,
+    required this.updateClientUseCase,
+    required this.taxSimulatorUseCase,
+  }) {
+    controller.text = invoice.amount?.toMoney() ?? '';
+
+    controller.addListener(() {
+      final text = controller.text;
+      _invoiceAmount = text.isEmpty ? 0.0 : text.moneyToDouble();
+
+      _debounce?.cancel();
+      _debounce = Timer(const Duration(seconds: 1), () {
+        simulateTaxes();
+      });
+
+      notifyListeners();
+    });
+  }
+
+  Future<void> simulateTaxes() async {
+    if (_invoiceAmount == 0) {
+      _shouldShowTaxSimulation = false;
+      notifyListeners();
+      return;
+    }
+
+    try {
+      final result = await taxSimulatorUseCase.execute(value: _invoiceAmount);
+      taxSimulationResult = result;
+      _shouldShowTaxSimulation = true;
+      notifyListeners();
+    } catch (e) {
+      _shouldShowTaxSimulation = false;
+      notifyListeners();
+    }
+  }
 
   @override
   String get clientName => invoice.client?.name ?? '';
@@ -31,8 +81,6 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
       onTapNextStep?.call(invoice);
     }
   }
-
-
 
   @override
   void updateNSFE(double? amount) {
@@ -63,6 +111,9 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
     for (var service in listOfServices) {
       _invoiceAmount += service.valorServico ?? 0.0;
     }
+    controller.text = _invoiceAmount.toMoney();
+    simulateTaxes();
+    notifyListeners();
   }
 
   @override

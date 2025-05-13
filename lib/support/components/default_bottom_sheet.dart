@@ -23,6 +23,7 @@ class DefaultBottomSheet extends StatelessWidget {
   final double titleFontSize;
   final double actionSpacingTop;
   final double actionSpacingBottom;
+  final Color? confirmButtonColor;
 
   final void Function()? onTapConfirmButton;
   final void Function()? onTapCancelButton;
@@ -37,6 +38,7 @@ class DefaultBottomSheet extends StatelessWidget {
     this.cancelButtonLabel,
     this.onTapCancelButton,
     this.svgHeight,
+    this.confirmButtonColor,
     required this.buttonFontSize,
     required this.descriptionFontSize,
     required this.titleFontSize,
@@ -129,7 +131,7 @@ class DefaultBottomSheet extends StatelessWidget {
       child: RoundedButton(
         onPressed: onTapConfirmButton,
         label: confirmButtonLabel ?? l10n.confirmInputTitle,
-        flatColor: ApplicationColors.greenMainButton01,
+        flatColor: confirmButtonColor ?? ApplicationColors.greenMainButton01,
       ),
     );
   }

@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../../../../design-system/tokens.dart';
+import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../support/utils/svg_viewer.dart';
+import '../../../ui/onboarding_header_widget.dart';
+import '../view_models/document_validated_viewmodel.dart';
+import 'document_validated_viewer_widget.dart';
+
+class DocumentValidatedErrorScreen extends StatefulWidget {
+  const DocumentValidatedErrorScreen({super.key});
+
+  @override
+  State<DocumentValidatedErrorScreen> createState() =>
+      _DocumentValidatedErrorScreenState();
+}
+
+class _DocumentValidatedErrorScreenState
+    extends State<DocumentValidatedErrorScreen> {
+  late final DocumentValidatedViewModel _documentValidatedViewModel;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _documentValidatedViewModel =
+        Provider.of<DocumentValidatedViewModel>(context, listen: false);
+    _documentValidatedViewModel.getDocumentCommand.execute();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final documentValidatedViewModel =
+        context.watch<DocumentValidatedViewModel>();
+    return PopScope(
+      onPopInvoked: (didPop) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          Navigator.of(context).popUntil(
+            (route) => route.settings.name == '/onboarding/personal_document',
+          );
+        });
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: OnboardingHeaderWidget(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                Navigator.of(context).popUntil(
+                  (route) =>
+                      route.settings.name == '/onboarding/personal_document',
+                );
+              });
+            },
+            color: Tokens.colors.brand.s900,
+          ),
+        ),
+        body: ListenableBuilder(
+            listenable: documentValidatedViewModel.getDocumentCommand,
+            builder: (context, snapshot) {
+              if (documentValidatedViewModel.getDocumentCommand.isRunning) {
+                return const Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+              return SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
+                  child: const Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgViewer(
+                        assetPath: 'assets/file-upload-error.svg',
+                      ),
+                      DocumentValidatedViewerWidget(
+                        isSuccess: false,
+                        front: null,
+                        title: 'Erro no documento',
+                        description:
+                            'Houve um erro na leitura do seu documento e não foi possível processá-lo. Por favor, envie novamente.',
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+        bottomNavigationBar: SafeArea(
+          minimum: EdgeInsets.only(
+            bottom: Tokens.spacing.s20,
+            left: Tokens.spacing.s16,
+            right: Tokens.spacing.s16,
+          ),
+          child: ButtonWidget(
+            onPressed: () {
+              Navigator.of(context).popUntil(
+                (route) =>
+                    route.settings.name == '/onboarding/personal_document',
+              );
+            },
+            text: 'Fazer novamente',
+          ),
+        ),
+      ),
+    );
+  }
+}

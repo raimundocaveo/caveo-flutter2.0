@@ -20,14 +20,17 @@ extension StateBottomSheetExtension on State {
     String? iconPath,
     String? message,
     String? confirmButtonLabel,
+      Color? confirmButtonColor,
     String? cancelButtonLabel,
     bool hasDeleteButton = false,
+    bool isDismissible = true,
     required String title,
     void Function()? onTapConfirmButton,
     void Function()? onTapCancelButton,
     void Function()? onComplete
   }) {
     showModalBottomSheet(
+      isDismissible: isDismissible,
       context: context,
       enableDrag: false,
       isScrollControlled: true,
@@ -47,6 +50,7 @@ extension StateBottomSheetExtension on State {
           hasDeleteButton: hasDeleteButton,
           iconPath: iconPath,
           message: message,
+          confirmButtonColor: confirmButtonColor,
           cancelButtonLabel: cancelButtonLabel,
           confirmButtonLabel: confirmButtonLabel ?? Localize.instance.l10n.confirmInputTitle,
           onTapCancelButton: onTapCancelButton,

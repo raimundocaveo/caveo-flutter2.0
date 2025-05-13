@@ -23,7 +23,7 @@ class SplashViewModel extends SplashProtocol {
           success: () async {
             await TrackingHandler.initTrackingRequest(context);
 
-            if(!context.mounted) return;
+            if (!context.mounted) return;
 
             if (sessionManager.hasSession) {
               await onHasSession?.call();
@@ -42,7 +42,9 @@ class SplashViewModel extends SplashProtocol {
   Future<void> _verifyIfIsFirstAccess(BuildContext context) async {
     final storage = context.read<StorageService>();
 
-    await storage.getSecureValue(key: Constants.isFirstAccessKeyStorage).then((isFirstAccess) async {
+    await storage
+        .getSecureValue(key: Constants.isFirstAccessKeyStorage)
+        .then((isFirstAccess) async {
       final verification = isFirstAccess ?? 'true';
 
       if (verification == 'true') {

@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../view_models/help_button_viewmodel.dart';
+
+class OnboardingHelpButton extends StatefulWidget {
+  const OnboardingHelpButton({super.key});
+
+  @override
+  State<OnboardingHelpButton> createState() => _OnboardingHelpButtonState();
+}
+
+class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
+  late HelpButtonViewModel viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = Provider.of<HelpButtonViewModel>(context, listen: false);
+    viewModel.helpCommand.addListener(_listenable);
+  }
+
+  void _listenable() {
+    final viewModel = context.read<HelpButtonViewModel>();
+
+    if (viewModel.helpCommand.isFailure) {
+      debugPrint('jkflsjdalkf');
+    }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    viewModel.helpCommand.removeListener(_listenable);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<HelpButtonViewModel>();
+
+    return OutlinedButton(
+      style: ButtonStyle(
+        padding: MaterialStateProperty.all<EdgeInsetsGeometry>(
+          const EdgeInsets.all(0),
+        ),
+        side: MaterialStateProperty.all(BorderSide.none),
+        backgroundColor:
+            const MaterialStatePropertyAll<Color>(Colors.transparent),
+        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+          const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(8)),
+          ),
+        ),
+      ),
+      onPressed: () {
+        viewModel.helpCommand.execute();
+      },
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text(
+            'Ajuda',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF6B7280),
+            ),
+          ),
+          const SizedBox(width: 8),
+          ListenableBuilder(
+              listenable: viewModel.helpCommand,
+              builder: (context, snapshot) {
+                if (viewModel.helpCommand.isRunning) {
+                  return const SizedBox(
+                    height: 16,
+                    width: 16,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Color(0xFF6B7280),
+                    ),
+                  );
+                }
+
+                return const Icon(
+                  Icons.help_outline,
+                  color: Color(0xFF6B7280),
+                );
+              }),
+        ],
+      ),
+    );
+  }
+}
