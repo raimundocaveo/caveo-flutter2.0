@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as qi_tech;
 import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 
@@ -48,7 +50,7 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
 
       final output = FaceRecognitionServiceOutput(
         imageOutput: FaceRecognitionServiceImageOutput(
-          imageKey: response,
+          imageKey: jsonDecode(response)['image_key'],
           sessionId: sessionId,
         ),
       );

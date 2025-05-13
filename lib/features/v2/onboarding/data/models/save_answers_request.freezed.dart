@@ -455,6 +455,7 @@ mixin _$PersonalInformation {
   bool get isPublicServant => throw _privateConstructorUsedError;
   bool get hasMei => throw _privateConstructorUsedError;
   bool get isPartner => throw _privateConstructorUsedError;
+  String? get matrimonialRegime => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -477,7 +478,8 @@ abstract class $PersonalInformationCopyWith<$Res> {
       String placeOfBirth,
       bool isPublicServant,
       bool hasMei,
-      bool isPartner});
+      bool isPartner,
+      String? matrimonialRegime});
 }
 
 /// @nodoc
@@ -502,6 +504,7 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
     Object? isPublicServant = null,
     Object? hasMei = null,
     Object? isPartner = null,
+    Object? matrimonialRegime = freezed,
   }) {
     return _then(_value.copyWith(
       rg: null == rg
@@ -540,6 +543,10 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
           ? _value.isPartner
           : isPartner // ignore: cast_nullable_to_non_nullable
               as bool,
+      matrimonialRegime: freezed == matrimonialRegime
+          ? _value.matrimonialRegime
+          : matrimonialRegime // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -561,7 +568,8 @@ abstract class _$$PersonalInformationImplCopyWith<$Res>
       String placeOfBirth,
       bool isPublicServant,
       bool hasMei,
-      bool isPartner});
+      bool isPartner,
+      String? matrimonialRegime});
 }
 
 /// @nodoc
@@ -584,6 +592,7 @@ class __$$PersonalInformationImplCopyWithImpl<$Res>
     Object? isPublicServant = null,
     Object? hasMei = null,
     Object? isPartner = null,
+    Object? matrimonialRegime = freezed,
   }) {
     return _then(_$PersonalInformationImpl(
       rg: null == rg
@@ -622,6 +631,10 @@ class __$$PersonalInformationImplCopyWithImpl<$Res>
           ? _value.isPartner
           : isPartner // ignore: cast_nullable_to_non_nullable
               as bool,
+      matrimonialRegime: freezed == matrimonialRegime
+          ? _value.matrimonialRegime
+          : matrimonialRegime // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -638,7 +651,8 @@ class _$PersonalInformationImpl implements _PersonalInformation {
       required this.placeOfBirth,
       required this.isPublicServant,
       required this.hasMei,
-      required this.isPartner});
+      required this.isPartner,
+      required this.matrimonialRegime});
 
   factory _$PersonalInformationImpl.fromJson(Map<String, dynamic> json) =>
       _$$PersonalInformationImplFromJson(json);
@@ -661,10 +675,12 @@ class _$PersonalInformationImpl implements _PersonalInformation {
   final bool hasMei;
   @override
   final bool isPartner;
+  @override
+  final String? matrimonialRegime;
 
   @override
   String toString() {
-    return 'PersonalInformation(rg: $rg, cpf: $cpf, birthDate: $birthDate, maritalStatus: $maritalStatus, motherName: $motherName, placeOfBirth: $placeOfBirth, isPublicServant: $isPublicServant, hasMei: $hasMei, isPartner: $isPartner)';
+    return 'PersonalInformation(rg: $rg, cpf: $cpf, birthDate: $birthDate, maritalStatus: $maritalStatus, motherName: $motherName, placeOfBirth: $placeOfBirth, isPublicServant: $isPublicServant, hasMei: $hasMei, isPartner: $isPartner, matrimonialRegime: $matrimonialRegime)';
   }
 
   @override
@@ -686,7 +702,9 @@ class _$PersonalInformationImpl implements _PersonalInformation {
                 other.isPublicServant == isPublicServant) &&
             (identical(other.hasMei, hasMei) || other.hasMei == hasMei) &&
             (identical(other.isPartner, isPartner) ||
-                other.isPartner == isPartner));
+                other.isPartner == isPartner) &&
+            (identical(other.matrimonialRegime, matrimonialRegime) ||
+                other.matrimonialRegime == matrimonialRegime));
   }
 
   @JsonKey(ignore: true)
@@ -701,7 +719,8 @@ class _$PersonalInformationImpl implements _PersonalInformation {
       placeOfBirth,
       isPublicServant,
       hasMei,
-      isPartner);
+      isPartner,
+      matrimonialRegime);
 
   @JsonKey(ignore: true)
   @override
@@ -728,7 +747,8 @@ abstract class _PersonalInformation implements PersonalInformation {
       required final String placeOfBirth,
       required final bool isPublicServant,
       required final bool hasMei,
-      required final bool isPartner}) = _$PersonalInformationImpl;
+      required final bool isPartner,
+      required final String? matrimonialRegime}) = _$PersonalInformationImpl;
 
   factory _PersonalInformation.fromJson(Map<String, dynamic> json) =
       _$PersonalInformationImpl.fromJson;
@@ -751,6 +771,8 @@ abstract class _PersonalInformation implements PersonalInformation {
   bool get hasMei;
   @override
   bool get isPartner;
+  @override
+  String? get matrimonialRegime;
   @override
   @JsonKey(ignore: true)
   _$$PersonalInformationImplCopyWith<_$PersonalInformationImpl> get copyWith =>

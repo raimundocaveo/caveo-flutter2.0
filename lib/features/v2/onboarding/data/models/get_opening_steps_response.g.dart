@@ -23,12 +23,12 @@ Map<String, dynamic> _$$GetOpeningStepsResponseSuccessImplToJson(
 
 const _$OpeningStepEnumMap = {
   OpeningStep.userDocumentsCollecting: 'userDocumentsCollecting',
+  OpeningStep.userFaceRecognition: 'userFaceRecognition',
   OpeningStep.companyDocumentsCollecting: 'companyDocumentsCollecting',
   OpeningStep.digitalCertificateNaturalPerson:
       'digitalCertificateNaturalPerson',
   OpeningStep.digitalCertificateNaturalPersonIssued:
       'digitalCertificateNaturalPersonIssued',
-  OpeningStep.userFaceRecognition: 'userFaceRecognition',
 };
 
 const _$OpeningQuestionEnumMap = {

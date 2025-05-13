@@ -44,6 +44,7 @@ class PersonalInformation with _$PersonalInformation {
     required bool isPublicServant,
     required bool hasMei,
     required bool isPartner,
+    required String? matrimonialRegime,
   }) = _PersonalInformation;
 
   factory PersonalInformation.fromJson(Map<String, dynamic> json) =>

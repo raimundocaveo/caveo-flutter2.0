@@ -222,10 +222,26 @@ class PersonalResumeViewModel extends ChangeNotifier {
       return documentNumber.replaceAll(RegExp(r'[^0-9]'), '');
     }
 
+    String? MatrimonialRegime(MarriedStatusType? matrimonialRegime) {
+      switch (matrimonialRegime) {
+        case MarriedStatusType.partialCommunityOfProperty:
+          return 'partialCommunityOfProperty';
+        case MarriedStatusType.totalSeparationOfProperty:
+          return 'totalSeparationOfProperty';
+        case MarriedStatusType.universalCommunityOfProperty:
+          return 'universalCommunityOfProperty';
+
+        default:
+          return null;
+      }
+    }
+
     final response =
         await onboardingRepository.saveOpeningStepAnswers(SaveAnswersRequest(
       currentStep: OpeningStep.userDocumentsCollecting,
       personalInformation: PersonalInformation(
+        matrimonialRegime: MatrimonialRegime(personalResumeModel
+            .personalResumeModelComplementaryData.marriedStatus),
         motherName: personalResumeModel
             .personalResumeModelComplementaryData.montherName!,
         cpf: clearDocumentNumber(
