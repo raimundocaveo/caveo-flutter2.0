@@ -236,8 +236,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
       }
     }
 
-    final response =
-        await onboardingRepository.saveOpeningStepAnswers(SaveAnswersRequest(
+    final request = SaveAnswersRequest(
       currentStep: OpeningStep.userDocumentsCollecting,
       personalInformation: PersonalInformation(
         matrimonialRegime: MatrimonialRegime(personalResumeModel
@@ -261,7 +260,9 @@ class PersonalResumeViewModel extends ChangeNotifier {
         placeOfBirth: personalResumeModel
             .personalResumeModelComplementaryData.address!.city!,
       ),
-    ));
+    );
+
+    final response = await onboardingRepository.saveOpeningStepAnswers(request);
 
     if (response.isError()) {
       return Failure(Exception('Erro ao salvar informações da empresa'));
